@@ -36,6 +36,63 @@ differs always has a reason in the text.
 | `phase` | a condition that is known from the start is taken out sooner or later | whether the function is the first of its unit |
 | `symbols` | so many symbols more in front of the function | the headers |
 
+## The witnesses for the number of symbols
+
+A function whose code turns with the numbers of the functions that it calls tells how many symbols the original's unit had more
+than ours ([regalloc.md](regalloc.md#how-many-symbols-stood-in-front)). These are all in the 20 units with open functions,
+measured on 2026-12-25; the exact units were not asked. The table is what this prints, in two minutes:
+
+```
+homm4 vc6 symbols --table adventure_ai adventure_map combat_creature combat_spell_single_target combat_window \
+    dialog_caravan_creation dialog_view_world player seminary_window
+```
+
+| unit | address | function | of all numbers | the original's with so many symbols more |
+|:---|:---|:---|---:|:---|
+| `adventure_ai` | `0x00484da0` | `t_ai_army_builder::build_initial_armies` | 99.936% | 0 to 45,263, 45,328 to 100,000 |
+| `adventure_map` | `0x004d2190` | `t_adventure_map::write` | 99.996% | 0 to 41,781, 41,786 to 100,000 |
+| `adventure_map` | `0x004f3cd0` | `t_adventure_tile::operator=` | 29.799% | 0 to 3,190, 42,119 to 68,725, 68,727 |
+| `combat_creature` | `0x005eb4a0` | `t_combat_creature::t_combat_creature` | 47.555% | 0 to 15,668, 49,318, 49,320 to 81,203 and 1 more ranges |
+| `combat_creature` | `0x005ec320` | `t_combat_creature::get_ai_melee_value_per_hit` | 86.418% | 0 to 48,554, 62,136, 62,138 to 100,000 |
+| `combat_creature` | `0x005ec470` | `t_combat_creature::get_ai_ranged_value_per_hit` | 85.902% | 0 to 48,550, 62,648, 62,650 to 100,000 |
+| `combat_creature` | `0x005efa80` | `t_combat_creature::project_interference_bonus` | 32.967% | 0 to 7,992, 48,555 to 73,527, 73,529 |
+| `combat_creature` | `0x005f2c50` | `t_combat_creature::add_damage` | 50.269% | 0 to 19,165, 53,598 to 84,700, 84,702 |
+| `combat_creature` | `0x005f91a0` | `t_combat_creature::get_ai_speed_value` | 61.789% | 0 to 22,301, 48,350 to 87,836, 87,838 |
+| `combat_spell_single_target` | `0x006152e0` | `t_spell_aging::get_cancel_weight` | 99.984% | 0 to 33,950, 33,959 to 99,485, 99,487 and 2 more ranges |
+| `combat_spell_single_target` | `0x006156e0` | `t_spell_anti_magic::ai_weight` | 86.318% | 2,368 to 56,588, 56,590, 67,903 and 1 more ranges |
+| `combat_spell_single_target` | `0x00617810` | `t_strength_spell::ai_weight` | 99.984% | 0 to 33,922, 33,931 to 99,457, 99,459 and 2 more ranges |
+| `combat_spell_single_target` | `0x006179e0` | `t_strength_spell::get_cancel_weight` | 99.984% | 0 to 33,925, 33,934 to 99,460, 99,462 and 2 more ranges |
+| `combat_spell_single_target` | `0x00617ef0` | `t_spell_fear::ai_weight` | 98.976% | 0 to 33,737, 34,250 to 99,272, 99,274 and 2 more ranges |
+| `combat_spell_single_target` | `0x00618950` | `t_spell_first_strike::get_value` | 96.544% | 0 to 32,521, 34,250 to 98,056, 98,058 and 2 more ranges |
+| `combat_spell_single_target` | `0x00619110` | `t_spell_fortune::ai_weight` | 99.984% | 0 to 33,950, 33,959 to 99,485, 99,487 and 2 more ranges |
+| `combat_spell_single_target` | `0x006192b0` | `t_spell_fortune::get_cancel_weight` | 99.984% | 0 to 33,950, 33,959 to 99,485, 99,487 and 2 more ranges |
+| `combat_spell_single_target` | `0x00619480` | `t_spell_misfortune::ai_weight` | 99.984% | 0 to 33,953, 33,962 to 99,488, 99,490 and 2 more ranges |
+| `combat_spell_single_target` | `0x00619580` | `t_spell_misfortune::get_cancel_weight` | 99.984% | 0 to 33,953, 33,962 to 99,488, 99,490 and 2 more ranges |
+| `combat_spell_single_target` | `0x00619c40` | `t_spell_disrupting_ray::get_value` | 99.984% | 0 to 33,953, 33,962 to 99,488, 99,490 and 2 more ranges |
+| `combat_spell_single_target` | `0x0061f990` | `t_spell_ward::ai_weight` | 99.984% | 0 to 33,950, 33,959 to 99,485, 99,487 and 2 more ranges |
+| `combat_spell_single_target` | `0x0061fb80` | `t_spell_ward::get_cancel_weight` | 99.984% | 0 to 33,953, 33,962 to 99,488, 99,490 and 2 more ranges |
+| `combat_window` | `0x00631d80` | `t_combat_window::display_creature_action` | 27.844% | 0 to 7,877, 53,448 to 73,412, 73,414 |
+| `dialog_caravan_creation` | `0x00688220` | `t_dialog_caravan_creation::init_dialog` | 98.293% | 0 to 17,082, 17,510 to 38,928, 39,354 and 4 more ranges |
+| `dialog_view_world` | `0x00702520` | `_Sort_0` | 99.125% | 106, 108 to 31,379, 31,381 and 8 more ranges |
+| `dialog_view_world` | `0x007029d0` | `_Sort` | 97.696% | 0 to 30,343, 30,345, 31,240 and 10 more ranges |
+| `player` | `0x007e4940` | `calculate_battle_victory_points` | 99.808% | 0 to 49,855, 50,048 to 100,000 |
+| `seminary_window` | `0x0083d7f0` | `t_seminary_window::t_seminary_window` | 56.069% | 0 to 13,557, 36,582 to 79,092, 79,094 |
+
+**Together they hold for 2,368 to 3,190 symbols more.** The only other range, 67,903 to 68,727, is the same one 65,536 further: a
+hash has 16 bits.
+
+- Each end rests on one function: the lower one on `t_spell_anti_magic::ai_weight`, whose text has every distance of the debug build
+  of 2002, the upper one on `t_adventure_tile::operator=`. Only one more asks for further symbols at all, `_Sort_0` of
+  `dialog_view_world` for 108. These two are open with our headers and exact with the symbols.
+- The number is what a unit lacks, whether in the precompiled header or in its own. The ends come from two units, so they make one
+  range only if the same header is missing in both.
+- `<windows.h>` adds 40,955 to 45,758. `adventure_map`, `combat_window`, `dialog_caravan_creation`, `dialog_view_world` and `player`
+  include it themselves and say nothing about it. `combat_creature` does not: its `add_damage` rules it out, and
+  `get_ai_melee_value_per_hit` does so also with the 8,237 of the DirectX headers and the containers on top.
+- None of the nine units includes a header of DirectX. Another version of those moves no row.
+
+After a change of the headers run the command again: the rows move by as many symbols as came in front.
+
 ## How it searches
 
 It compiles one function alone, behind the one that stands in front of it, from the files that the first pass left

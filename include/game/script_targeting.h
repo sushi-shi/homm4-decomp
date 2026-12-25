@@ -5,9 +5,11 @@
 #ifndef SCRIPT_TARGETING_H
 #define SCRIPT_TARGETING_H
 
-#include "hero.h"
+#include "hero_scriptable_event.h"
 #include "script_context.h"
 #include "script_target_type.h"
+
+class t_hero;
 
 t_hero const*           select_hero_by_target(t_script_hero_target target, t_creature_array const* garrison,
                                               t_hero const* hero, t_creature_array const* army,

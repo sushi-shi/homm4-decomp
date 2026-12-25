@@ -3052,8 +3052,8 @@ bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 
 			result = true;
 			event->set_execution_flag();
-			event->execute_effects(map.get_current_player(), frame.get());
-			if (frame.get() != 0)
+			event->execute_effects(map.get_current_player(), frame);
+			if (frame)
 				frame->update();
 
 			t_abstract_script_action const& script = event->get_script();
@@ -3061,7 +3061,7 @@ bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 			script.execute(t_script_context_town(&map, this, this, 0, 0, &get_position(), this));
 			if (map.is_game_over())
 				return false;
-			if (frame.get() != 0)
+			if (frame)
 				frame->update();
 			post_execute_validate(this);
 			if (t_abstract_script_action::pending_removal())

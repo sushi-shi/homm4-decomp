@@ -468,11 +468,8 @@ static t_bitmap_pool& get_portraits_52()
 VA(0x00656890, 0x271)
 std::string get_creature_name(t_creature_type type, int count, bool with_article, bool capitalize)
 {
-	std::string name;
-
-	read_traits();
-
-	t_creature_traits const& traits = k_creature_traits[type];
+	std::string              name;
+	t_creature_traits const& traits = get_traits(type);
 
 	if (with_article)
 	{
@@ -505,6 +502,7 @@ static t_bitmap_pool& get_portraits_82();
 VA(0x00656b10, 0xf4)
 t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int size)
 {
+	assert(type != k_creature_none);
 	read_traits();
 	if (size < k_large_portrait_size)
 		return get_portraits_52().get(k_creature_traits[type].portrait);

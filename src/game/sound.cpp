@@ -46,7 +46,10 @@ namespace
 {
 	class t_sound_player;
 
-	// Handlers to call when an event of Windows is set.
+	// Handlers to call when an event of Windows is set. Nothing adds one, the sounds are asked for
+	// their position instead.
+	//
+	// Evidence: the debug build has a function create_events, which the game has not.
 	class t_sync_list
 	{
 	public:
@@ -92,7 +95,7 @@ public:
 
 protected:
 	IDirectSound*                               m_direct_sound;
-	_DIG_DRIVER*                                m_miles_driver;
+	_DIG_DRIVER*                                m_miles_driver; // Dead in retail (never used): not even set
 	bool                                        m_is_shut_down;
 	bool                                        m_is_initialized;
 	IDirectSoundBuffer*                         m_primary_buffer;

@@ -108,11 +108,11 @@ A form is better proven if it gives the code of both programs. What it has decid
 | `t_battlefield::get_impeded_angles` 0x572370 | the code of Complete | `footprint_size` is shifted in place, there is no variable for the half |
 | `t_battlefield::initialize_cell_vertex_map` 0x563580 | the code of Complete | the parity is asked of `position.column`, not of `start` |
 | `get_class_name` 0x737750, `get_class_description` | the code of Complete | `set_data`, which is copied into both, converts the entry in the assignment |
-| `draw_adventure_tile_4_bit_mask` 0x707a90 | the code of Complete | open; older than the add-ons |
-| `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | open; older than the add-ons |
-| `t_battlefield::open_gate`, `check_gate_close` | the calls of Complete | open; `mark_gate` was too large to be copied then, too |
-| `t_town::read` 0x89bf40 | the same gap in the budget, and a narrower one: 29 to 34 tuples where Complete allows 27 to 46 | open; the missing text is older than the add-ons. `window.h` in `town.h` gives both programs the order of the two `size()` |
-| `t_dialog_caravan_creation::update_text_and_creators` 0x68f1f0 | without `can_act()` the same size and the same row of 241 calls, with 0 to 47 tuples more; the registers and the frame differ | open; `get()` at the twelve texts costs 48 and is too much for it |
+| `draw_adventure_tile_4_bit_mask` 0x707a90 | the code of Complete | the mask comes before the shift in the four `light_*` functions, as in `alpha_8` |
+| `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | exact with a chosen form, which is not proven; what it stands for is older than the add-ons |
+| `t_battlefield::open_gate`, `check_gate_close` | the calls of Complete | both are exact with a chosen form of `mark_gate`, which is not proven; `mark_gate` was too large to be copied then, too |
+| `t_town::read` 0x89bf40 | the same gap in the budget, and a narrower one: 29 to 34 tuples where Complete allows 27 to 46 | exact with a chosen form, which is not proven; what it stands for is older than the add-ons. `window.h` in `town.h` gives both programs the order of the two `size()` |
+| `t_dialog_caravan_creation::update_text_and_creators` 0x68f1f0 | without `can_act()` the same size and the same row of 241 calls, with 0 to 47 tuples more; the registers and the frame differ | exact with a chosen form, which is not proven; `get()` at the twelve texts costs 48, fits Complete and is too much for 1.0: one call goes elsewhere |
 | `t_adventure_map::use_replay_shroud` 0x4e2690 | the two buffers as members of the map | the members that the debug build constructs and Complete does not |
 
 **What it does not prove.** Where both programs agree, any text that gives this code will do for both, as with Complete alone. A

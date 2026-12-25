@@ -131,7 +131,7 @@ protected:
 	t_shared_array<unsigned char> m_block_alpha; // 2 bits for 32 pixels: what set_block_alpha found
 }; // SIZE(t_bitmap_layer, 0x4c)
 
-// In the colors of the screen.
+// In the colors of the screen. Its transparency has 0 or 4 bits: no color stands for "transparent".
 class t_bitmap_layer_16 : public t_bitmap_layer
 {
 public:

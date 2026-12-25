@@ -1,4 +1,3 @@
-// What the obelisks of a color lead to: the reward, and how many of them a player has to visit.
 #include "precompiled.h"
 
 #include "obelisk_data.h"
@@ -20,7 +19,7 @@ VA(0x007c5fa0, 0xff)
 t_obelisk_data::t_obelisk_data()
 {
 	clear_needed_count();
-	set_reward_list_to_defaults(t_obelisk_color(0));
+	set_reward_list_to_defaults(k_obelisk_gold);
 }
 
 void t_obelisk_data::clear_needed_count()

@@ -1,4 +1,3 @@
-// An action that waits until an animation has shown its key frame.
 #include "precompiled.h"
 #include "delay_effect.h"
 

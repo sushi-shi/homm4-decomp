@@ -384,7 +384,7 @@ void t_scenario_dialog::create_text()
 		if (m_has_voice_over)
 			time = m_voice_over_time * 1000;
 		else
-			time = text.size() * 100;
+			time = text.size() * 100; // a tenth of a second for each character
 		m_voice_text = new t_scrolling_text_window(get_font(k_voice_text_font_size), rect, this, text,
 		                                           t_pixel_24(0, 0, 0), time);
 		m_voice_text->set_scroll_position(20);
@@ -424,6 +424,7 @@ void t_scenario_dialog::initialize()
 		m_difficulty = m_map->get_player_difficulty();
 	g_old_music_volume = get_music_volume();
 
+	// The voice has to be heard: the music plays seven decibels below the sounds.
 	int volume = get_sound_volume() - 700;
 
 	if (volume < k_silent)
@@ -540,6 +541,8 @@ void t_scenario_dialog::init_voice_over()
 	play_voice_over_sound();
 }
 
+// Retail bug: a scenario without a text has no window for it, so this button and the one that
+// replays end the game there.
 VA(0x0067c6e0, 0xb4)
 void t_scenario_dialog::pause_clicked(t_button* button)
 {

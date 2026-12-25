@@ -42,7 +42,6 @@ namespace
 	}
 }
 
-// Dead in retail (never called).
 std::string const& get_adv_action_name(t_adv_actor_action_id action)
 {
 	return get_adv_actor_action_properties(action).name;

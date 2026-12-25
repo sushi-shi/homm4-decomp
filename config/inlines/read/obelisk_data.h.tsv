@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_obelisk_data::get_needed_count() const	108fc32308e9	-
+t_obelisk_data::get_reward_list() const	8142ead93ad7	-

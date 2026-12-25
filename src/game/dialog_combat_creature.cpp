@@ -1,5 +1,3 @@
-// The popup with everything about a creature in a battle: its portrait, its
-// numbers and the spells on it.
 #include "precompiled.h"
 
 #include "dialog_combat_creature.h"
@@ -300,6 +298,8 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 	text = format_string("%i", static_cast<int>(ranged_defense * 10.0f + 0.5f));
 	create_text_window("ranged_defense_value", text, 0, k_justify_center, "");
 
+	// One point is three cells of the battlefield, as in the texts of the artifacts. The windows
+	// that sell creatures show the cells: 27 for a Bandit, here 9.
 	int movement = creature->get_combat_movement() / 300;
 
 	bonus = movement - stack->get_combat_movement() / 300;

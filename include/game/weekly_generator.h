@@ -20,9 +20,9 @@ public:
 	{
 		return static_cast<t_material>(get_major_subtype());
 	}
-	int get_production() const
+	int get_production() const // of the material that it gives this week
 	{
-		return get_production(get_material());
+		return get_production(m_production.material);
 	}
 	static int get_production(t_material material); // in a week
 

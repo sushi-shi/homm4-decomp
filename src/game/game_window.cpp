@@ -255,6 +255,7 @@ void t_window::close_window()
 	remove_from_drawing();
 }
 
+// Evidence: 2002 compares `visible == m_is_visible`; Complete's instruction has the member first (cmp [esi+0xa0], bl).
 VA(0x0071f490, 0x91)
 void t_window::set_visible(bool visible)
 {

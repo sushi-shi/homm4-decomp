@@ -359,10 +359,14 @@ static void flatten_castle(t_combat_castle const& castle, std::vector<t_cached_p
 }
 
 // The first row before the castle.
+//
+// Evidence: 2002 has `result` in front, as find_castle_inside_row; the copy in initialize_map (0x005619de) clears it behind the
+// constructor of `model`, so Complete declares it there.
 static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
 	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 	t_map_point_2d                           position;
+	int                                      row = 0;
 	t_cached_ptr<t_compound_object_model>    model;
 	int                                      result = 0;
 
@@ -371,7 +375,7 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 		model = models[i];
 
 		position = items[i].position;
-		int row = model->get_footprint_size().row + (position.row >> 4);
+		row = model->get_footprint_size().row + (position.row >> 4);
 		if (row > result)
 			result = row;
 	}

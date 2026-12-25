@@ -152,7 +152,7 @@ namespace
 		DATA(0x00a8ef98)
 		static std::vector<t_creature_type> creatures[k_creature_level_count];
 		DATA(0x00a8f000)
-		static bool is_initialized;
+		static bool is_initialized = false;
 
 		if (!is_initialized)
 		{

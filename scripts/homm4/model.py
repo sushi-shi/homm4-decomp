@@ -144,7 +144,8 @@ def main(argv: list[str] | None = None) -> int:
     claimed: dict[int, tuple[str, str, str]] = {}           # rva -> scope, name, where
     data: dict[int, tuple[str, str, str]] = {}
     owner: dict[int, str] = {}
-    for unit in sources():
+    compiled = [unit for unit in sources() if (CLAIMS / f"{unit}.tsv").is_file()]
+    for unit in compiled:
         for row in tsv.read(CLAIMS / f"{unit}.tsv"):
             if row["rva"] == "-":
                 continue
@@ -233,6 +234,8 @@ def main(argv: list[str] | None = None) -> int:
           + ", ".join(f"{count:,} {origin}" for origin, count in origins.most_common())
           + f"); {untranslated:,} imported ones are descriptions; "
           f"{dropped} stood at several addresses and are left out")
+    if missing := len(sources()) - len(compiled):
+        print(f"[model] {missing} of {len(sources())} units were not compiled yet: their names are those of homm4-symbols")
     return 0
 
 

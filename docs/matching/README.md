@@ -62,7 +62,7 @@ homm4 build --fast abbreviate_number
 This prints each function whose score moved, and then what could not be compared, for example:
 
 ```
-[build]   unnamed: _k_suffixes has no address; it may be 0x970358 (5 uses)
+[build]   unnamed: _k_suffixes has no address; it may be 0x970358 (6 uses)
 ```
 
 The proposal comes from the place where the original has its reference. Check that the address holds what you
@@ -78,8 +78,8 @@ homm4 sema diff insert_commas --source       # the same with our source lines
 homm4 sema diff insert_commas --why-bytes    # the first byte that differs, and its kind
 ```
 
-With the condition written as `result.empty() || number > 0`, the summary shows two different branches and
-names the source line. The original tests `number` first.
+With the condition written as `result.empty() || number > 0`, the score falls to 98.60%. The summary says `branches flips`, names
+the source line and proposes `--branches` as the next view. The original tests `number` first.
 
 When the statements look right and the code still differs, ask the compiler ([docs/vc6](../vc6/README.md)):
 
@@ -95,7 +95,7 @@ nothing is wrong with its source: the unit lacks a function in front of it, ofte
 
 ## 4. Commit
 
-Commit the source. The coordinator banks the scores when the checks run.
+Commit the source, and not the tables of scores: `homm4 status update` writes them after a build of all units.
 
 ## References that need a reason
 
@@ -122,8 +122,7 @@ statement of 2.2 or later in Complete. As long as it is not exact, look for that
 ```sh
 homm4 sema shape abbreviate_number              # every function of a unit, those of its headers included
 homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines
-homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances
-homm4 sema shape                                # every unit with source
+homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances. The first time it compiles every unit with one
 homm4 sema shape --helpers adv_shrine           # inline functions that its first user no longer calls, and shorter functions
 ```
 
@@ -518,7 +517,7 @@ of a template, first ask where its members are defined.
 
 ## What the order of code and data says
 
-`homm4 order` and `homm4 data` compare it. What was behind the findings, in the order of their number:
+`homm4 order` and `homm4 data` compare it, once all units are compiled. What was behind the findings, in the order of their number:
 
 - **Type information** (`??_R0` to `??_R4`). The classes that one function needs are written in the order of a hash of
   addresses in the compiler's memory. Such a group can turn with any edit above it, so it says nothing about the source. To

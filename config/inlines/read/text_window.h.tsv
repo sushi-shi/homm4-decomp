@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_scrolling_text_window::set_elapsed_time(int)	433496dbb7e9	h4-combatwin	read beside 2002, no difference
-t_scrolling_text_window::set_end_handler(t_handler_1<t_window *>)	1be100bd773a	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::get_font() const	d49fd7adb10c	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::get_row_count() const	bee009aaefcc	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::get_scroll_range() const	a00d98a91ef1	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::get_text() const	798167b9d803	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::set_center_horizontal(bool)	208ac239d881	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::set_center_vertical(bool)	a13b3123407d	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::set_justification(t_justification)	b7aef2913a40	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::set_right_justified(bool)	724082428f5b	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::set_scroll_position(int)	b897980d913f	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::set_start_at_bottom(bool)	a834749f1125	h4-inline	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+name	hash	note
+t_scrolling_text_window::set_elapsed_time(int)	433496dbb7e9	read beside 2002, no difference
+t_scrolling_text_window::set_end_handler(t_handler_1<t_window *>)	1be100bd773a	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::get_font() const	d49fd7adb10c	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::get_row_count() const	bee009aaefcc	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::get_scroll_range() const	a00d98a91ef1	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::get_text() const	798167b9d803	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::set_center_horizontal(bool)	208ac239d881	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::set_center_vertical(bool)	a13b3123407d	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::set_justification(t_justification)	b7aef2913a40	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::set_right_justified(bool)	724082428f5b	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::set_scroll_position(int)	b897980d913f	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
+t_text_window::set_start_at_bottom(bool)	a834749f1125	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002

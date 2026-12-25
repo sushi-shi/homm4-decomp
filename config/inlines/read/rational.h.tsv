@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_rational::t_rational<t_type>(const t_rational<t_type> &)	5d97081bcf61	names2	equal to 2002
-t_rational::t_rational<t_type>(t_type)	4d3c58e4f5bd	names2	equal to 2002
-t_rational::t_rational<t_type>(t_type, t_type)	f8e80d719354	names2	equal to 2002
+name	hash	note
+t_rational::t_rational<t_type>(const t_rational<t_type> &)	5d97081bcf61	equal to 2002
+t_rational::t_rational<t_type>(t_type)	4d3c58e4f5bd	equal to 2002
+t_rational::t_rational<t_type>(t_type, t_type)	f8e80d719354	equal to 2002

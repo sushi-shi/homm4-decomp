@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_load_game::finish()	0322817e201e	names1	beside 2002; hotkey, help and the network flag came with Complete
-t_dialog_load_game::get_file_name() const	1bffaf86b39e	names1	beside 2002; hotkey, help and the network flag came with Complete
-t_dialog_load_game::get_full_name() const	93b78268c29d	names1	beside 2002; hotkey, help and the network flag came with Complete
-t_dialog_load_game::get_header() const	78d4bd86d7b8	names1	beside 2002; hotkey, help and the network flag came with Complete
-t_dialog_load_game::load_click(t_button *)	97bf975a9ea0	names1	beside 2002; hotkey, help and the network flag came with Complete
-t_dialog_load_game::select_file(t_file_dialog_data &)	d04577b11c8e	names1	beside 2002; hotkey, help and the network flag came with Complete
+name	hash	note
+t_dialog_load_game::finish()	0322817e201e	beside 2002; hotkey, help and the network flag came with Complete
+t_dialog_load_game::get_file_name() const	1bffaf86b39e	beside 2002; hotkey, help and the network flag came with Complete
+t_dialog_load_game::get_full_name() const	93b78268c29d	beside 2002; hotkey, help and the network flag came with Complete
+t_dialog_load_game::get_header() const	78d4bd86d7b8	beside 2002; hotkey, help and the network flag came with Complete
+t_dialog_load_game::load_click(t_button *)	97bf975a9ea0	beside 2002; hotkey, help and the network flag came with Complete
+t_dialog_load_game::select_file(t_file_dialog_data &)	d04577b11c8e	beside 2002; hotkey, help and the network flag came with Complete

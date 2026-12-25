@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_artifact::get_slot() const	d0e19831879b	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::has_effect(t_artifact_effect_type) const	8a0e62759864	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
-t_artifact::is_potion() const	9205263f6be1	names1	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+name	hash	note
+t_artifact::get_slot() const	d0e19831879b	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::has_effect(t_artifact_effect_type) const	8a0e62759864	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::is_potion() const	9205263f6be1	read beside 2002; what differs belongs to m_is_combined, which came with Complete

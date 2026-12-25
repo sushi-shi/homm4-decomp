@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_border_gate::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9d3dddaa0612	h4-combatwin	no difference to 2002
-t_adv_border_gate::blocks_army(const t_creature_array &, t_path_search_type) const	be793bf7c684	h4-combatwin	no difference to 2002
-t_adv_border_gate::is_triggered_by(const t_creature_array &) const	be793bf7c684	h4-combatwin	no difference to 2002
-t_adv_border_gate::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c230aad96f64	h4-combatwin	no difference to 2002
-t_adv_border_gate::t_adv_border_gate(const std::string &)	b4f911769096	h4-combatwin	no difference to 2002
-t_adv_border_gate::write(std::streambuf &) const	2b468da56bb2	h4-combatwin	no difference to 2002
+name	hash	note
+t_adv_border_gate::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9d3dddaa0612	no difference to 2002
+t_adv_border_gate::blocks_army(const t_creature_array &, t_path_search_type) const	be793bf7c684	no difference to 2002
+t_adv_border_gate::is_triggered_by(const t_creature_array &) const	be793bf7c684	no difference to 2002
+t_adv_border_gate::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c230aad96f64	no difference to 2002
+t_adv_border_gate::t_adv_border_gate(const std::string &)	b4f911769096	no difference to 2002
+t_adv_border_gate::write(std::streambuf &) const	2b468da56bb2	no difference to 2002

@@ -1,8 +1,8 @@
-# Written by `homm4 import-symbols` from homm4-symbols at 03817e378522c531bda08346bde71a742a6b60d9.
+# Written by `homm4 import-symbols` from homm4-symbols at 84f8d56a36712fc25333900419d8e104211e23a0.
 # Do not edit: correct a name there and import again.
 #
 # 52903566c8c9d670  maps/complete-3.0/target.json
-# 91689532a596c192  maps/complete-3.0/names.tsv
+# 412868f1d2db3a61  maps/complete-3.0/names.tsv
 # da670fe38f1b9361  symbols/symbols.tsv
 # 3b538da0544a3ca3  symbols/objs.tsv
 # 2a381c93fba35f38  symbols/dyninit.tsv
@@ -11233,7 +11233,7 @@ rva	tier	kind	unit	name
 0x22be30	B	ordinary	combat_window	?get_terrain_map@t_combat_window@@QAEPAVt_battlefield_terrain_map@@XZ
 0x22be40	B	ordinary	combat_window	?set_height@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1@Z
 0x22bf60	B	ordinary	-	void __thiscall t_combat_window::create_battlefield(class t_battlefield_creator &, bool, enum t_town_type, enum t_town_type, int)
-0x22c680	B	static	combat_window	?get_preferred_texture@@YAHW4t_terrain_type@@@Z
+0x22c680	A	static	combat_window	?get_alternate_texture@@YAHW4t_terrain_type@@@Z
 0x22c6c0	B	static	combat_window	?place_terrain@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1W4t_terrain_type@@H@Z
 0x22c7a0	B	static	-	static void __cdecl place_terrain(class t_battlefield_terrain_map &, struct t_map_point_2d const &, struct t_map_point_2d const &, int const *, class t_combat_random_number_generator &)
 0x22c900	A	static	combat_window	?get_terrain_weights@@YAXABVt_adventure_map@@PAHABUt_level_map_point_2d@@ABUt_map_point_2d@@@Z

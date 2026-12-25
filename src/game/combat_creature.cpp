@@ -7,7 +7,7 @@
 #include "animated_window.h"
 #include "animation.h"
 #include "artifact.h"
-#include "artifact_prop.h"
+#include "artifact_props.h"
 #include "attack.h"
 #include "attack_angle.h"
 #include "battlefield.h"

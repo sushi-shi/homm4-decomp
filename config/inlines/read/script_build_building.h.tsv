@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_build_building::get_building() const	a29ef857645f	names5	equal to 2002
-t_script_build_building::t_script_build_building()	a724b3594641	names5	equal to 2002
+name	hash	note
+t_script_build_building::get_building() const	a29ef857645f	equal to 2002
+t_script_build_building::t_script_build_building()	a724b3594641	equal to 2002

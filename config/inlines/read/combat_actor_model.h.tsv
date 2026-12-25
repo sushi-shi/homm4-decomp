@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_actor_model::get_height() const	8f5b707ad9ff	h4-combatwin	read beside 2002, no difference
-t_combat_actor_model::get_key_frame(t_combat_actor_action_id) const	1a9ebdfc8a93	h4-combatwin	read beside 2002, no difference
-t_combat_actor_model::get_missile_offset(t_direction) const	230b53f34c64	h4-combatwin	read beside 2002, no difference
-t_combat_actor_model::get_postwalk_distance() const	748b6b45e399	h4-combatwin	read beside 2002, no difference
-t_combat_actor_model::get_prewalk_distance() const	d2c00193c78c	h4-combatwin	read beside 2002, no difference
-t_combat_actor_model::get_walk_distance() const	177767c886ab	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_combat_actor_model::get_height() const	8f5b707ad9ff	read beside 2002, no difference
+t_combat_actor_model::get_key_frame(t_combat_actor_action_id) const	1a9ebdfc8a93	read beside 2002, no difference
+t_combat_actor_model::get_missile_offset(t_direction) const	230b53f34c64	read beside 2002, no difference
+t_combat_actor_model::get_postwalk_distance() const	748b6b45e399	read beside 2002, no difference
+t_combat_actor_model::get_prewalk_distance() const	d2c00193c78c	read beside 2002, no difference
+t_combat_actor_model::get_walk_distance() const	177767c886ab	read beside 2002, no difference

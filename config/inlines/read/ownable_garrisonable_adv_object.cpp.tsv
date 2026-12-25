@@ -1,41 +1,41 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::to_owned_version(int)	44f218f2509f	names1	equal to 2002
-t_ownable_garrisonable_adv_object::compute_scouting_range() const	9e16b120e8a0	names1	equal to 2002
-t_ownable_garrisonable_adv_object::copy_events(t_counted_ptr<t_ownable_built_in_event> *, const std::vector<t_counted_ptr<t_ownable_continuous_event> > &, const std::vector<t_counted_ptr<t_ownable_timed_event> > &, const std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	9c45c773975a	names1	equal to 2002
-t_ownable_garrisonable_adv_object::destroy()	9b3831856973	names1	equal to 2002
-t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event, t_army *)	f6758e72b9b6	names1	2002 has the distances of the abandoned mine's; the counted map and the three tests of is_game_over are Complete's
-t_ownable_garrisonable_adv_object::get_anti_stealth_level() const	37937863151d	names1	equal to 2002
-t_ownable_garrisonable_adv_object::get_ownable_garrison()	53dedd0ef0a7	names1	equal to 2002
-t_ownable_garrisonable_adv_object::get_virtual_position(t_adv_map_point &) const	d8bac3dd7628	names1	equal to 2002
-t_ownable_garrisonable_adv_object::initialize(t_adventure_map &)	91a4bb4e2cf5	names1	cache_adventure_object_state is Complete's, else equal to 2002
-t_ownable_garrisonable_adv_object::is_deleted_by_deletion_marker() const	471923a36e09	names1	equal to 2002
-t_ownable_garrisonable_adv_object::is_triggered_by(const t_creature_array &) const	bb3922cae740	names1	equal to 2002
-t_ownable_garrisonable_adv_object::on_begin_turn()	d274928887f6	names1	equal to 2002
-t_ownable_garrisonable_adv_object::on_end_turn()	0478783be694	names1	equal to 2002
-t_ownable_garrisonable_adv_object::on_event_record_start()	d6a91c728d1a	names1	Complete's own, not in 2002; read, nothing written out
-t_ownable_garrisonable_adv_object::place(t_adventure_map &, const t_adv_map_point &)	18ac0fd04670	names1	equal to 2002
-t_ownable_garrisonable_adv_object::place_gravestone()	80afe1ed8a03	names1	equal to 2002
-t_ownable_garrisonable_adv_object::preplacement(t_adventure_map &, int)	e6f8ffa3769c	names1	equal to 2002
-t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_map &)	684817c51661	names1	equal to 2002 but the call of execute, which was virtual there
-t_ownable_garrisonable_adv_object::process_new_day()	4d55ec152efd	names1	equal to 2002
-t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map &, bool)	ebaf8a5bbf01	names1	equal to 2002 but the call of execute, which was virtual there
-t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_map &, const std::string &)	9403ef3edbe9	names1	equal to 2002 but the call of execute, which was virtual there
-t_ownable_garrisonable_adv_object::read(std::streambuf &, const t_qualified_adv_object_type &)	0fca943eae1c	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_built_in_events_from_map(std::streambuf &, unsigned short)	b31e1bbf471b	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_continuous_events_from_map(std::streambuf &, unsigned short)	e9700692e19c	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf &, unsigned short)	a8a94d75b441	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_events(std::streambuf &, int)	a4eb88bf0d8b	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_from_map(std::streambuf &, t_progress_handler *)	41aa1161dd11	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_garrison_from_map(std::streambuf &, unsigned short)	eba261d0dd25	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_postplacement(t_adventure_map &)	5460b4c33b26	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_timed_events_from_map(std::streambuf &, unsigned short)	d1a3b2a2a09b	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_triggerable_events_from_map(std::streambuf &, unsigned short)	81a231fd9046	names1	equal to 2002
-t_ownable_garrisonable_adv_object::read_version(std::streambuf &, const t_qualified_adv_object_type &, int)	a76b4b151350	names1	equal to 2002
-t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army *)	9da9eade7049	names1	the dialog of 2002 took one frame more; else equal, three calls of can_remove_garrison
-t_ownable_garrisonable_adv_object::select_on_map()	77c1a8bb385d	names1	Complete's own, not in 2002; read, nothing written out
-t_ownable_garrisonable_adv_object::set_owner(int)	644789b1a374	names1	equal to 2002
-t_ownable_garrisonable_adv_object::t_ownable_garrisonable_adv_object(const std::string &)	af9b6b8c16fd	names1	equal to 2002
-t_ownable_garrisonable_adv_object::update_state()	9d7c26c9c3f0	names1	Complete's own, not in 2002; read, nothing written out
-t_ownable_garrisonable_adv_object::write(std::streambuf &) const	c49396ff374e	names1	equal to 2002
-t_ownable_garrisonable_adv_object::write_events(std::streambuf &) const	9a22489e3c54	names1	equal to 2002
+name	hash	note
+-::to_owned_version(int)	44f218f2509f	equal to 2002
+t_ownable_garrisonable_adv_object::compute_scouting_range() const	9e16b120e8a0	equal to 2002
+t_ownable_garrisonable_adv_object::copy_events(t_counted_ptr<t_ownable_built_in_event> *, const std::vector<t_counted_ptr<t_ownable_continuous_event> > &, const std::vector<t_counted_ptr<t_ownable_timed_event> > &, const std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	9c45c773975a	equal to 2002
+t_ownable_garrisonable_adv_object::destroy()	9b3831856973	equal to 2002
+t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event, t_army *)	f6758e72b9b6	2002 has the distances of the abandoned mine's; the counted map and the three tests of is_game_over are Complete's
+t_ownable_garrisonable_adv_object::get_anti_stealth_level() const	37937863151d	equal to 2002
+t_ownable_garrisonable_adv_object::get_ownable_garrison()	53dedd0ef0a7	equal to 2002
+t_ownable_garrisonable_adv_object::get_virtual_position(t_adv_map_point &) const	d8bac3dd7628	equal to 2002
+t_ownable_garrisonable_adv_object::initialize(t_adventure_map &)	91a4bb4e2cf5	cache_adventure_object_state is Complete's, else equal to 2002
+t_ownable_garrisonable_adv_object::is_deleted_by_deletion_marker() const	471923a36e09	equal to 2002
+t_ownable_garrisonable_adv_object::is_triggered_by(const t_creature_array &) const	bb3922cae740	equal to 2002
+t_ownable_garrisonable_adv_object::on_begin_turn()	d274928887f6	equal to 2002
+t_ownable_garrisonable_adv_object::on_end_turn()	0478783be694	equal to 2002
+t_ownable_garrisonable_adv_object::on_event_record_start()	d6a91c728d1a	Complete's own, not in 2002; read, nothing written out
+t_ownable_garrisonable_adv_object::place(t_adventure_map &, const t_adv_map_point &)	18ac0fd04670	equal to 2002
+t_ownable_garrisonable_adv_object::place_gravestone()	80afe1ed8a03	equal to 2002
+t_ownable_garrisonable_adv_object::preplacement(t_adventure_map &, int)	e6f8ffa3769c	equal to 2002
+t_ownable_garrisonable_adv_object::process_continuous_events(t_adventure_map &)	684817c51661	equal to 2002 but the call of execute, which was virtual there
+t_ownable_garrisonable_adv_object::process_new_day()	4d55ec152efd	equal to 2002
+t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map &, bool)	ebaf8a5bbf01	equal to 2002 but the call of execute, which was virtual there
+t_ownable_garrisonable_adv_object::process_triggerable_events(t_adventure_map &, const std::string &)	9403ef3edbe9	equal to 2002 but the call of execute, which was virtual there
+t_ownable_garrisonable_adv_object::read(std::streambuf &, const t_qualified_adv_object_type &)	0fca943eae1c	equal to 2002
+t_ownable_garrisonable_adv_object::read_built_in_events_from_map(std::streambuf &, unsigned short)	b31e1bbf471b	equal to 2002
+t_ownable_garrisonable_adv_object::read_continuous_events_from_map(std::streambuf &, unsigned short)	e9700692e19c	equal to 2002
+t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf &, unsigned short)	a8a94d75b441	equal to 2002
+t_ownable_garrisonable_adv_object::read_events(std::streambuf &, int)	a4eb88bf0d8b	equal to 2002
+t_ownable_garrisonable_adv_object::read_from_map(std::streambuf &, t_progress_handler *)	41aa1161dd11	equal to 2002
+t_ownable_garrisonable_adv_object::read_garrison_from_map(std::streambuf &, unsigned short)	eba261d0dd25	equal to 2002
+t_ownable_garrisonable_adv_object::read_postplacement(t_adventure_map &)	5460b4c33b26	equal to 2002
+t_ownable_garrisonable_adv_object::read_timed_events_from_map(std::streambuf &, unsigned short)	d1a3b2a2a09b	equal to 2002
+t_ownable_garrisonable_adv_object::read_triggerable_events_from_map(std::streambuf &, unsigned short)	81a231fd9046	equal to 2002
+t_ownable_garrisonable_adv_object::read_version(std::streambuf &, const t_qualified_adv_object_type &, int)	a76b4b151350	equal to 2002
+t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army *)	9da9eade7049	the dialog of 2002 took one frame more; else equal, three calls of can_remove_garrison
+t_ownable_garrisonable_adv_object::select_on_map()	77c1a8bb385d	Complete's own, not in 2002; read, nothing written out
+t_ownable_garrisonable_adv_object::set_owner(int)	644789b1a374	equal to 2002
+t_ownable_garrisonable_adv_object::t_ownable_garrisonable_adv_object(const std::string &)	af9b6b8c16fd	equal to 2002
+t_ownable_garrisonable_adv_object::update_state()	9d7c26c9c3f0	Complete's own, not in 2002; read, nothing written out
+t_ownable_garrisonable_adv_object::write(std::streambuf &) const	c49396ff374e	equal to 2002
+t_ownable_garrisonable_adv_object::write_events(std::streambuf &) const	9a22489e3c54	equal to 2002

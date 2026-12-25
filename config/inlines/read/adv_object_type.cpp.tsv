@@ -1,63 +1,63 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::get_abandoned_mine_properties()	56c8e609d285	h4-inline	read beside 2002, nothing lost
--::get_artifact_pile_properties()	5f112e81057d	h4-inline	read beside 2002, nothing lost
--::get_artifact_properties()	9385d1235b5d	h4-inline	read beside 2002, nothing lost
--::get_border_guard_properties(t_adv_object_type, const std::string &)	852cc2ef265a	h4-inline	read beside 2002, nothing lost
--::get_bridge_properties()	51d85de94764	h4-inline	read beside 2002, nothing lost
--::get_chain_properties()	c8d50259ddf3	h4-inline	read beside 2002, nothing lost
--::get_coliseum_properties()	3b9324dd4263	h4-inline	read beside 2002, nothing lost
--::get_conservatory_properties()	5ec932a500c8	h4-inline	read beside 2002, nothing lost
--::get_creature_bank_properties()	e59c6b3debd1	h4-inline	read beside 2002, nothing lost
--::get_decorative_properties()	324bc620383f	h4-inline	read beside 2002, nothing lost
--::get_exhausted_mine_properties()	cdd9e381d905	h4-inline	read beside 2002, nothing lost
--::get_fountain_properties()	6bab2de0e7f7	h4-inline	read beside 2002, nothing lost
--::get_garrison_properties()	b19c391612c9	h4-inline	read beside 2002, nothing lost
--::get_gateway_properties(t_adv_object_type, const std::string &)	1580a8c7be05	h4-inline	read beside 2002, nothing lost
--::get_hut_of_the_magi_properties(t_adv_object_type, const std::string &)	2c8c4858c4f0	h4-inline	read beside 2002, nothing lost
--::get_keymaster_tent_properties()	4514c71803c3	h4-inline	read beside 2002, nothing lost
--::get_magic_gem_properties()	918a9797c983	h4-inline	read beside 2002, nothing lost
--::get_mana_recharger_properties()	55660599bc64	h4-inline	read beside 2002, nothing lost
--::get_material_pile_properties()	de3f76de915a	h4-inline	read beside 2002, nothing lost
--::get_mine_properties()	8167aa727257	h4-inline	read beside 2002, nothing lost
--::get_movement_booster_properties()	5d5e237eeb44	h4-inline	read beside 2002, nothing lost
--::get_obelisk_marker_properties()	f0f312d03329	h4-inline	read beside 2002, nothing lost
--::get_obelisk_properties()	eaa2c08ddc5d	h4-inline	read beside 2002, nothing lost
--::get_obelisk_properties(t_adv_object_type, const std::string &)	7d6d902fce19	h4-inline	read beside 2002, nothing lost
--::get_pathfinder_properties()	7499a087ac5d	h4-inline	read beside 2002, nothing lost
--::get_properties_array()	6295bf481606	h4-inline	read beside 2002, nothing lost
--::get_random_artifact_properties()	8fb674978ce4	h4-inline	read beside 2002, nothing lost
--::get_random_creature_dwelling_properties()	ccdd720cc221	h4-inline	read beside 2002, nothing lost
--::get_random_monster_properties()	8f59e69197b2	h4-inline	read beside 2002, nothing lost
--::get_random_shrine_properties()	102fa95be692	h4-inline	read beside 2002, nothing lost
--::get_random_town_properties(t_adv_object_type, const std::string &)	7bae7cabeeb2	h4-inline	read beside 2002, nothing lost
--::get_school_properties()	85a4a790cd6a	h4-inline	read beside 2002, nothing lost
--::get_seers_hut_properties()	1dd8a3c0ad12	h4-inline	read beside 2002, nothing lost
--::get_shrine_properties()	af18ca2d4877	h4-inline	read beside 2002, nothing lost
--::get_shrine_subtype_properties(const std::string &)	71d224766d30	h4-inline	read beside 2002, nothing lost
--::get_subterranean_gate_properties()	99f92b55e630	h4-inline	read beside 2002, nothing lost
--::get_system_adv_object_properties()	61d9ad7ed0eb	h4-inline	read beside 2002, nothing lost
--::get_teacher_properties()	9b4d44d5d2e4	h4-inline	read beside 2002, nothing lost
--::get_temple_properties()	b3ecbc40ffa6	h4-inline	read beside 2002, nothing lost
--::get_tower_properties()	fa55af8d7a31	h4-inline	read beside 2002, nothing lost
--::get_town_properties()	3983581df367	h4-inline	read beside 2002, nothing lost
--::get_treasure_properties()	68480b71a338	h4-inline	read beside 2002, nothing lost
--::get_vein_properties()	24ac8860cf7f	h4-inline	read beside 2002, nothing lost
--::get_victory_flag_properties()	2ffab1202041	h4-inline	read beside 2002, nothing lost
--::get_weekly_material_generator_properties()	e2e2bf078309	h4-inline	read beside 2002, nothing lost
--::t_properties_array::operator[](int) const	baeabe834a1f	h4-inline	read beside 2002, nothing lost
--::t_properties_map::t_properties_map()	62ea239e9055	h4-inline	read beside 2002, nothing lost
-get_adv_object_type(const std::string &)	962d5cc55a59	h4-inline	read beside 2002, nothing lost
-get_adv_object_type_properties(t_adv_object_type)	823c57946beb	h4-inline	read beside 2002, nothing lost
-operator<(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	7c71624e8d96	h4-inline	read beside 2002, nothing lost
-operator<=(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	2f945dc36fe1	h4-inline	read beside 2002, nothing lost
-operator>(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	f69922fc271a	h4-inline	read beside 2002, nothing lost
-operator>=(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	9950780a58db	h4-inline	read beside 2002, nothing lost
-t_adv_object_major_subtype_properties::get_subtype_value(const std::string &) const	bc55da00becd	h4-inline	read beside 2002, nothing lost
-t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(const std::string &, int, const t_adv_object_minor_subtype_properties *)	00424126347b	h4-inline	read beside 2002, nothing lost
-t_adv_object_type_properties::get_subtype_value(const std::string &) const	c8ed60510f71	h4-inline	read beside 2002, nothing lost
-t_adv_object_type_properties::t_adv_object_type_properties()	56dc42df4e26	h4-inline	read beside 2002, nothing lost
-t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type, const std::string &, int, const t_adv_object_major_subtype_properties *)	bfe59570cc58	h4-inline	read beside 2002, nothing lost
-t_qualified_adv_object_type::t_qualified_adv_object_type()	5a3c681f252e	h4-inline	read beside 2002, nothing lost
-t_qualified_adv_object_type::t_qualified_adv_object_type(t_adv_object_type, int, int)	5eea6b22a28e	h4-inline	read beside 2002, nothing lost
-write(std::streambuf &, const t_qualified_adv_object_type &)	1d34db868acc	h4-inline	read beside 2002, nothing lost
+name	hash	note
+-::get_abandoned_mine_properties()	56c8e609d285	read beside 2002, nothing lost
+-::get_artifact_pile_properties()	5f112e81057d	read beside 2002, nothing lost
+-::get_artifact_properties()	9385d1235b5d	read beside 2002, nothing lost
+-::get_border_guard_properties(t_adv_object_type, const std::string &)	852cc2ef265a	read beside 2002, nothing lost
+-::get_bridge_properties()	51d85de94764	read beside 2002, nothing lost
+-::get_chain_properties()	c8d50259ddf3	read beside 2002, nothing lost
+-::get_coliseum_properties()	3b9324dd4263	read beside 2002, nothing lost
+-::get_conservatory_properties()	5ec932a500c8	read beside 2002, nothing lost
+-::get_creature_bank_properties()	e59c6b3debd1	read beside 2002, nothing lost
+-::get_decorative_properties()	324bc620383f	read beside 2002, nothing lost
+-::get_exhausted_mine_properties()	cdd9e381d905	read beside 2002, nothing lost
+-::get_fountain_properties()	6bab2de0e7f7	read beside 2002, nothing lost
+-::get_garrison_properties()	b19c391612c9	read beside 2002, nothing lost
+-::get_gateway_properties(t_adv_object_type, const std::string &)	1580a8c7be05	read beside 2002, nothing lost
+-::get_hut_of_the_magi_properties(t_adv_object_type, const std::string &)	2c8c4858c4f0	read beside 2002, nothing lost
+-::get_keymaster_tent_properties()	4514c71803c3	read beside 2002, nothing lost
+-::get_magic_gem_properties()	918a9797c983	read beside 2002, nothing lost
+-::get_mana_recharger_properties()	55660599bc64	read beside 2002, nothing lost
+-::get_material_pile_properties()	de3f76de915a	read beside 2002, nothing lost
+-::get_mine_properties()	8167aa727257	read beside 2002, nothing lost
+-::get_movement_booster_properties()	5d5e237eeb44	read beside 2002, nothing lost
+-::get_obelisk_marker_properties()	f0f312d03329	read beside 2002, nothing lost
+-::get_obelisk_properties()	eaa2c08ddc5d	read beside 2002, nothing lost
+-::get_obelisk_properties(t_adv_object_type, const std::string &)	7d6d902fce19	read beside 2002, nothing lost
+-::get_pathfinder_properties()	7499a087ac5d	read beside 2002, nothing lost
+-::get_properties_array()	6295bf481606	read beside 2002, nothing lost
+-::get_random_artifact_properties()	8fb674978ce4	read beside 2002, nothing lost
+-::get_random_creature_dwelling_properties()	ccdd720cc221	read beside 2002, nothing lost
+-::get_random_monster_properties()	8f59e69197b2	read beside 2002, nothing lost
+-::get_random_shrine_properties()	102fa95be692	read beside 2002, nothing lost
+-::get_random_town_properties(t_adv_object_type, const std::string &)	7bae7cabeeb2	read beside 2002, nothing lost
+-::get_school_properties()	85a4a790cd6a	read beside 2002, nothing lost
+-::get_seers_hut_properties()	1dd8a3c0ad12	read beside 2002, nothing lost
+-::get_shrine_properties()	af18ca2d4877	read beside 2002, nothing lost
+-::get_shrine_subtype_properties(const std::string &)	71d224766d30	read beside 2002, nothing lost
+-::get_subterranean_gate_properties()	99f92b55e630	read beside 2002, nothing lost
+-::get_system_adv_object_properties()	61d9ad7ed0eb	read beside 2002, nothing lost
+-::get_teacher_properties()	9b4d44d5d2e4	read beside 2002, nothing lost
+-::get_temple_properties()	b3ecbc40ffa6	read beside 2002, nothing lost
+-::get_tower_properties()	fa55af8d7a31	read beside 2002, nothing lost
+-::get_town_properties()	3983581df367	read beside 2002, nothing lost
+-::get_treasure_properties()	68480b71a338	read beside 2002, nothing lost
+-::get_vein_properties()	24ac8860cf7f	read beside 2002, nothing lost
+-::get_victory_flag_properties()	2ffab1202041	read beside 2002, nothing lost
+-::get_weekly_material_generator_properties()	e2e2bf078309	read beside 2002, nothing lost
+-::t_properties_array::operator[](int) const	baeabe834a1f	read beside 2002, nothing lost
+-::t_properties_map::t_properties_map()	62ea239e9055	read beside 2002, nothing lost
+get_adv_object_type(const std::string &)	962d5cc55a59	read beside 2002, nothing lost
+get_adv_object_type_properties(t_adv_object_type)	823c57946beb	read beside 2002, nothing lost
+operator<(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	7c71624e8d96	read beside 2002, nothing lost
+operator<=(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	2f945dc36fe1	read beside 2002, nothing lost
+operator>(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	f69922fc271a	read beside 2002, nothing lost
+operator>=(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	9950780a58db	read beside 2002, nothing lost
+t_adv_object_major_subtype_properties::get_subtype_value(const std::string &) const	bc55da00becd	read beside 2002, nothing lost
+t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(const std::string &, int, const t_adv_object_minor_subtype_properties *)	00424126347b	read beside 2002, nothing lost
+t_adv_object_type_properties::get_subtype_value(const std::string &) const	c8ed60510f71	read beside 2002, nothing lost
+t_adv_object_type_properties::t_adv_object_type_properties()	56dc42df4e26	read beside 2002, nothing lost
+t_adv_object_type_properties::t_adv_object_type_properties(t_adv_object_type, const std::string &, int, const t_adv_object_major_subtype_properties *)	bfe59570cc58	read beside 2002, nothing lost
+t_qualified_adv_object_type::t_qualified_adv_object_type()	5a3c681f252e	read beside 2002, nothing lost
+t_qualified_adv_object_type::t_qualified_adv_object_type(t_adv_object_type, int, int)	5eea6b22a28e	read beside 2002, nothing lost
+write(std::streambuf &, const t_qualified_adv_object_type &)	1d34db868acc	read beside 2002, nothing lost

@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_shroud_remover::get_version() const	8b3316bdc822	names3	read beside 2002, nothing lost
-t_shroud_remover::get_visited(unsigned int)	0abac8859c3d	names3	read beside 2002, nothing lost
-t_shroud_remover::set_visited(unsigned int)	dc997543febc	names3	read beside 2002, nothing lost
+name	hash	note
+t_shroud_remover::get_version() const	8b3316bdc822	read beside 2002, nothing lost
+t_shroud_remover::get_visited(unsigned int)	0abac8859c3d	read beside 2002, nothing lost
+t_shroud_remover::set_visited(unsigned int)	dc997543febc	read beside 2002, nothing lost

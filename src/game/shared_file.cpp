@@ -79,6 +79,7 @@ bool t_resource_shared_file::close()
 	return result;
 }
 
+// Dead in retail (never called).
 bool t_resource_shared_file::is_open()
 {
 	if (m_file.get() == 0)

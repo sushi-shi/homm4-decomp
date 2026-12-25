@@ -80,8 +80,8 @@ void t_script_branch_action::add_icons(t_basic_dialog*                          
 }
 
 // Evidence: the debug build has the execute functions in the derived classes, and they call
-// get_true_subaction() and get_false_subaction(). With these calls add_icons and finish_execute,
-// which came later, would not be exact.
+// get_true_subaction() and get_false_subaction(). add_icons and finish_execute came later and read
+// the members.
 VA(0x008231d0, 0x114)
 void t_script_branch_action::execute(t_script_context_hero const&                      context,
                                      t_counted_ptr<t_script_action_execution_context>& execution) const

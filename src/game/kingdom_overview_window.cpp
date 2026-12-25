@@ -453,6 +453,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 
 	set_bar_height(value, 1500, bar, image, window);
 
+	// The bar shows how strong the army is, by the experience that it is worth, on a logarithmic scale from 100 to 18000.
 	value = army->get_creatures().get_experience_value();
 	value = (log(value) - log(100.0)) * 1000.0;
 	int maximum = (log(18000.0) - log(100.0)) * 1000.0;
@@ -931,6 +932,8 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 		text = format_string("%i", hero->get_hit_points());
 	m_hit_points_text->set_text(text);
 	m_spell_points_text->set_text(format_string("%i", hero->get_spell_points()));
+	// Retail bug: shows what the hero is worth to an enemy, 100 for each level and 100 more, where the other windows show the
+	// experience.
 	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
 
 	std::string help;

@@ -2983,6 +2983,7 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 	int                             size = attacker.get_footprint_size() + range * 2;
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
+	t_attackable_object*            other;
 	t_map_point_2d                  position = angle.position;
 	int                             arc = attacker.get_arc_attack();
 	std::list<t_attackable_object*> result;
@@ -3008,7 +3009,7 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 			if (object == 0)
 				continue;
 
-			t_attackable_object* other = object->get_attackable_object();
+			other = object->get_attackable_object();
 
 			if (!other->is_alive())
 				continue;
@@ -5453,8 +5454,8 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 {
 	t_map_point_2d                                 cell;
 	t_combat_creature_list                         result;
-	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
+	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	unsigned long                                  time = get_time();
 	bool                                           is_on_map = cell_hit_test(point, cell);
 

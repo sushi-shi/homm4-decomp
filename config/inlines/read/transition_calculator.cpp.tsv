@@ -4,7 +4,7 @@ name	hash	note
 -::choose_set(t_road_type, t_road_type)	40db597d9a98	read beside 2002, nothing lost
 -::choose_set(t_tile_visibility, t_tile_visibility)	bf2d10bfaa23	read beside 2002, nothing lost
 -::clamp_to_map(const t_map &, t_map_point_2d &)	c4193679de8e	read beside 2002, nothing lost
--::clamp_to_map(int, const t_screen_point &, t_map_point_2d &)	08bd22a7514f	compiled with five int locals more, each set to a variable: equal in length, no call to compare; which ones is not to be seen; before: not Complete's change but the branch's: March and July 2002 have our code, January 2003 another. tried: five int locals more, each set to a variable: equal in length, no call to compare. Fitted, so not in the source. untried: the text of the program of January 2003
+-::clamp_to_map(int, const t_screen_point &, t_map_point_2d &)	08bd22a7514f	not Complete's change but the branch's: March and July 2002 have our code, January 2003 another. tried: five int locals more, each set to a variable: equal in length, no call to compare. Fitted, so not in the source. untried: the text of the program of January 2003
 -::get_diagonal_priority(t_full_terrain_type)	a693e4886257	read beside 2002, nothing lost
 -::get_diagonal_priority(t_road_type)	bae4695ca920	read beside 2002, nothing lost
 -::get_edge_priority(t_full_terrain_type)	d4b9035e44ed	read beside 2002, nothing lost

@@ -415,9 +415,15 @@ void t_seminary_window::hero_selection_change(t_creature_array_window* window, i
 	choose_skill(0, m_skill_index);
 }
 
+// A button that is released again changes nothing. The first variable is not used.
+//
+// Evidence: the 2002 build builds a local of eight bytes in front of the condition. With it size and calls are those of 2002, and
+// buy_clicked, which has this function inside, keeps its variables where the game has them. The class t_skill is chosen.
 VA(0x00840720, 0x4a)
 void t_seminary_window::choose_skill(t_button* button, int index)
 {
+	t_skill skill;
+
 	if (button != 0)
 	{
 		if (!button->is_pressed())

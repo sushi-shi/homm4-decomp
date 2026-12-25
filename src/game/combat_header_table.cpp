@@ -43,7 +43,8 @@ void t_combat_header_table::fill_obstacle_array(std::vector<t_combat_header_obst
 	}
 }
 
-// Dead in retail (never called): the date and the time of the table as a text, "3/14/2002   2:05 PM".
+// Dead in retail (never called): the date and the time of the table as a text, such as
+// "3/14/2002   2:05 PM".
 //
 // Evidence: size and calls are those of October 2002, and the Mac version keeps the four texts between those of combat_creature and
 // combat_label. How the hour is taken apart is a guess: "/" and "%" have the 39 bytes that stand in front of the first text there,

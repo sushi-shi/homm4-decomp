@@ -579,7 +579,7 @@ void t_new_map_options_dialog::create_controls()
 	t_screen_point          point;
 	t_text_window*          text_window;
 	t_bitmap_layer const*   layer;
-	t_window*               player_box;
+	t_window*               player_box; // the parent keeps it
 	t_toggle_button*        guard_button;
 
 	rect = m_bitmaps->find("name_title")->get_rect() + origin;

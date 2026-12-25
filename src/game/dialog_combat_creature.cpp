@@ -83,7 +83,7 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 
 	t_cached_ptr<t_bitmap_layer> portrait;
 	t_bitmap_layer*              layer;
-	t_window*                    window;
+	t_window*                    window; // the parent keeps each of them
 
 	rect = m_bitmaps->find("portrait")->get_rect() - m_origin;
 	portrait = creature->get_portrait(k_large_portrait_size, false);

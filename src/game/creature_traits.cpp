@@ -9,6 +9,7 @@
 
 #include "bitmap_group_cache.h"
 #include "bitmap_pool.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "installed_expansion.h"
 #include "pointer_cache.h"
@@ -124,7 +125,7 @@ namespace
 		{ k_building_dwelling_7, k_creature_thunderbird },
 		{ k_building_dwelling_8, k_creature_behemoth },
 	};
-	int const k_dwelling_creature_count = sizeof(k_dwelling_creatures) / sizeof(k_dwelling_creatures[0]);
+	int const k_dwelling_creature_count = ELEMENTS_OF(k_dwelling_creatures);
 
 	DATA(0x00985550)
 	t_creature_type const k_gathering_storm_creatures[] = {
@@ -133,7 +134,7 @@ namespace
 		k_creature_gargantuan,
 		k_creature_dark_champion,
 	};
-	int const k_gathering_storm_count = sizeof(k_gathering_storm_creatures) / sizeof(k_gathering_storm_creatures[0]);
+	int const k_gathering_storm_count = ELEMENTS_OF(k_gathering_storm_creatures);
 
 	DATA(0x00985560)
 	t_creature_type const k_winds_of_war_creatures[] = {
@@ -141,7 +142,7 @@ namespace
 		k_creature_frenzied_gnasher,
 		k_creature_mega_dragon,
 	};
-	int const k_winds_of_war_count = sizeof(k_winds_of_war_creatures) / sizeof(k_winds_of_war_creatures[0]);
+	int const k_winds_of_war_count = ELEMENTS_OF(k_winds_of_war_creatures);
 
 	// The spells that creatures cast.
 	class t_creature_spell_library
@@ -420,7 +421,7 @@ static void read_traits()
 VA(0x00655f90, 0x18f)
 static void set_abilities()
 {
-	for (int i = 0; i < sizeof(k_abilities) / sizeof(k_abilities[0]); i++)
+	for (int i = 0; i < ELEMENTS_OF(k_abilities); i++)
 	{
 		t_creature_type type = k_abilities[i].get_type();
 
@@ -556,7 +557,7 @@ t_creature_spell_library::t_creature_spell_library()
 		{ k_creature_evil_sorceress, k_spell_mass_slow },
 		{ k_creature_dark_champion, k_spell_terror },
 	};
-	int const k_creature_spell_count = sizeof(k_creature_spells) / sizeof(k_creature_spells[0]);
+	int const k_creature_spell_count = ELEMENTS_OF(k_creature_spells);
 	int       i;
 
 	for (i = 0; i < k_creature_count; i++)
@@ -632,7 +633,7 @@ t_missile_type get_missile_type(t_creature_type type)
 			{ k_creature_evil_sorceress, k_missile_magic },
 			{ k_creature_catapult, k_missile_fireball_2 },
 		};
-		int const k_creature_missile_count = sizeof(k_creature_missiles) / sizeof(k_creature_missiles[0]);
+		int const k_creature_missile_count = ELEMENTS_OF(k_creature_missiles);
 		int       i;
 
 		s_missiles_set = true;

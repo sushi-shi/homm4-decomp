@@ -31,7 +31,7 @@ t_bitmap_raw_24::~t_bitmap_raw_24()
 VA(0x00599710, 0x135)
 bool t_bitmap_raw_24::read(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned long>(stream);
+	int version = get<unsigned long>(stream); // nobody looks at the version
 	int height = get<unsigned long>(stream);
 	int width = get<unsigned long>(stream);
 	int size = get<unsigned long>(stream);

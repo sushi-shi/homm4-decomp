@@ -5,7 +5,6 @@
 #include <algorithm>
 #include <memory.h>
 
-#include "abstract_creature.h"
 #include "battlefield.h"
 #include "battlefield_cell.h"
 #include "battlefield_size.h"

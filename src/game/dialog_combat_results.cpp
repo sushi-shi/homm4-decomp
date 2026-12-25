@@ -80,6 +80,7 @@ void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* w
 	if (has_intro)
 		intro_name = bink_info_array[result].name;
 	loop_name = bink_info_array[result].loop_name;
+	// the parent keeps it
 	t_bink_window* bink = new t_bink_window(origin, intro_name, loop_name, window, 100, bink_info_array[result].loops, false, 0);
 }
 }
@@ -158,7 +159,7 @@ void t_combat_results_dialog::create_icons()
 	t_screen_point               origin(0, 0);
 	t_screen_rect                rect;
 	t_bitmap_layer*              layer;
-	t_window*                    window;
+	t_window*                    window; // the parent keeps each of them
 	t_bitmap_layer_cache_window* portrait;
 	t_creature_select_window*    creatures;
 	bool                         winner = false;

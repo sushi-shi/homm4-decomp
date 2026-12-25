@@ -1101,8 +1101,8 @@ VA(0x00848770, 0x15c)
 void t_simulated_combat::report_results(t_adventure_frame* frame)
 {
 	bool remote = m_players[1] != 0 && !m_players[1]->is_computer() && !m_players[1]->is_local();
-	bool local = m_players[0] != 0 && !m_players[0]->is_computer() && m_players[0]->is_local()
-	             || m_players[1] != 0 && !m_players[1]->is_computer() && m_players[1]->is_local();
+	bool local = (m_players[0] != 0 && !m_players[0]->is_computer() && m_players[0]->is_local())
+	             || (m_players[1] != 0 && !m_players[1]->is_computer() && m_players[1]->is_local());
 
 	if (remote)
 	{
@@ -1291,8 +1291,8 @@ float t_simulated_combat::query_combat_value() const
 	}
 	aggression = ai.scale_for_combat_aggression(m_armies[0]->get_owner(), m_armies[1]->get_owner());
 
-	float old_defender_value = m_armies[1]->ai_value();
-	float new_defender_value = defender.ai_value();
+	float old_defender_value = m_armies[1]->ai_value(); // Dead in retail (never read)
+	float new_defender_value = defender.ai_value(); // Dead in retail (never read)
 
 	result = 0;
 	if (m_armies[1]->get_owner() == 0)

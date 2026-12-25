@@ -81,6 +81,7 @@ length is another one, with the cause:
 ```
  link/heroes4.exe  link/heroes4.map -------------+
  gen/link_view.exe  link-order.tsv --------------+
+ gaps.tsv ------------------------------------+
  gen/symbol_names.tsv  functions.tsv ------------+--> link-diff ----> text
 ```
 
@@ -119,17 +120,31 @@ Our source with the compiler of the Traditional Chinese edition beside that prog
  gen/symbol_names.tsv  objdiff/raw/  objdiff/report/ -------------------------------------------------/     sema diff --second-target
 ```
 
-The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read a
-line). The debug build of 2002 is the strong witness and stands first: a function with its size and calls is settled, and where it has a
-call more, the functions that fit its distance are named. Code that only looks like a helper is proposed for functions that 2002 does not
-have. `homm4 inlines --progress` counts both kinds and what is left to read. A function whose parameters changed after
-2002 is compared with the one function of 2002 that has its name and class (`other parameters there`).
+The calls that the Mac program still makes and our source does not, `homm4 mac` ([what they are worth](../matching/mac-program.md)). Both
+programs are optional inputs in `project.toml`, and nothing else reads them. `homm4 mac pairs --write` is the only writer of the pairs:
 
-`inlines/game.tsv` is written by `homm4 inlines --write` from our source and the map of 2002, its column `cost` by `homm4 vc6 costs`; the
-other tables hold what the libraries give and were collected, in the same columns. `inlines/lost.tsv` says what became of the inline
-functions that 2002 has first in a unit and ours lacked, `inlines/read/FILE.tsv` which functions somebody has read. `sema inlines UNIT --read`
-leaves a function alone that somebody has read and that is still the same; the function itself as the target, or `--again`, enters it
-anew. `homm4 inlines --repeats` looks for text that stands three times and has no helper.
+```
+ orig/mac-2.2/Heroes 4.pef ---------------------+
+ debug/UNIT.obj --> mac/ours.pickle ------------+--> mac pairs --> retail/mac-pairs.tsv --\
+                                                                                           |
+ gen/link_view.exe  orig/us-2.2/heroes4.exe -- once --> mac/us-2.2.tsv --------------------+--> mac leads --> mac/leads.tsv  groups.tsv
+ symbols/shapes.tsv --> mac/2002.pickle ---------------------------------------------------+--> mac calls --> text
+ reviews/mac.tsv --------------------------------------------------------------------------/
+```
+
+The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read
+a line). The debug build is the strong witness and stands first: a function with its size and calls is settled, and where it has a
+call more, the functions that fit its distance are named. Code that only looks like a helper is proposed for functions that the
+debug build does not have. `homm4 inlines --progress` counts both kinds and what is left to read. A function whose parameters
+changed after the debug build is compared with the one function of the debug build that has its name and class (`other parameters
+there`).
+
+`inlines/game.tsv` is written by `homm4 inlines --write` from our source and the debug map, its column `cost` by `homm4 vc6
+costs`; the other tables hold what the libraries give and were collected, in the same columns. `inlines/lost.tsv` says what became
+of the inline functions that the debug build has first in a unit and ours lacked, `inlines/read/FILE.tsv` which functions somebody
+has read. `sema inlines UNIT --read` leaves a function alone that somebody has read and that is still the same; the function
+itself as the target, or `--again`, enters it anew. `homm4 inlines --repeats` looks for text that stands three times and has no
+helper.
 
 ```
  src/  include/ ---------- trees, with libclang --> trees/UNIT.json --\
@@ -163,6 +178,8 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 - **Names meet in one place.** `model` joins claims, imported names and names given by hand. Two claims on one
   address, a claim that is not the start of a function and a wrong size stop it. `normalize` reads only its
   result.
+- **A line is a line of the file.** The compiler counts anew behind a `#line` (it stands above each use of `__LINE__` whose number the
+  original has kept); `core.line_numbers` turns its numbers back before anything else reads them.
 - **`normalize` gives both objects of a unit the same names** and writes down what it could not settle:
 
   | Finding | Meaning |
@@ -177,12 +194,12 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 - **`cc` of the unit with `/Yc` has a second output**, `objdiff/base/precompiled.pch`. Every unit with `/Yu` reads it, so ninja
   makes it first, in both graphs.
 - **Nothing reads the ledger** except `status`.
-- **`sema shape` ends in text.** It compares our source with the debug build of October 2002, and nothing reads its result
-  or the objects in `debug/`. `homm4 build` does not make them.
-  `--helpers` turns it into the search for lost helpers: which inline functions a unit used first in 2002 (`lost`), which only ours
-  calls that early (`extra`), and which of its functions have fewer calls than there (`calls`). One of those has the helper written
-  out. `called` is a helper that our unit calls but keeps in a source file, `absent` an ordinary function that ours lacks. `name` is one
-  of ours that stands in 2002 under another name: class, signature and calls agree.
+- **`sema shape` ends in text.** It compares our source with the debug build of October 2002, and nothing reads its result or the
+  objects in `debug/`. `homm4 build` does not make them. `--helpers` turns it into the search for lost helpers: which inline
+  functions a unit used first in the debug build (`lost`), which only ours calls that early (`extra`), and which of its functions
+  have fewer calls than there (`calls`). One of those has the helper written out. `called` is a helper that our unit calls but
+  keeps in a source file, `absent` an ordinary function that ours lacks. `name` is one of ours that stands in the debug build
+  under another name: class, signature and calls agree.
 - **`vc6` ends in text too.** The objects of the copied compiler are compared with those of the untouched one and
   deleted; none of them reaches `objdiff/`. `vc6 predict-inline` also reads our object and `raw/`, as `sema` does.
 - **`order` ends in text.** A function of ours that stands elsewhere than in the executable was defined in another place, or

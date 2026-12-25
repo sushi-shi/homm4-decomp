@@ -1,5 +1,5 @@
 # Macros and inline functions of Bink. Collected from the headers.
 name	kind	origin	home	evidence	signature	body	cost	first	uses	note
-BinkSoundUseDirectSound	macro	bink	bink.h	vendor	int BinkSoundUseDirectSound(void* lpDS)	return BinkSetSoundSystem(BinkOpenDirectSound, (unsigned int)lpDS);	-	-	-	header of Bink 0.5a; the game's DLL is later
-BinkSoundUseMiles	macro	bink	bink.h	vendor	void BinkSoundUseMiles(hdigdriver)	-	-	-	-	header of Bink 0.5a: BinkSetSoundSystem(BinkOpenMiles,(u32)hdigdriver); the game does not import BinkOpenMiles
-RAD_align	macro	bink	rad.h	vendor	void RAD_align(var)	-	-	-	-	a declaration, header of Bink 0.5a: var; u8 junk##var[4-(sizeof(var)&3)];
+BinkSoundUseDirectSound	macro	bink	bink.h	vendor	int BinkSoundUseDirectSound(void* lpDS)	return BinkSetSoundSystem(BinkOpenDirectSound, (unsigned int)lpDS);	-	-	-	header of Bink 1.0p
+BinkSoundUseMiles	macro	bink	bink.h	vendor	void BinkSoundUseMiles(hdigdriver)	-	-	-	-	header of Bink 1.0p: BinkSetSoundSystem(BinkOpenMiles,(u32)hdigdriver); the game does not import BinkOpenMiles
+RAD_align	macro	bink	rad.h	vendor	void RAD_align(var)	-	-	-	-	a declaration, header of Bink 1.0p: var; u8 junk##var[4-(sizeof(var)&3)];

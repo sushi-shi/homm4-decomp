@@ -242,7 +242,7 @@ void t_dialog_school_of_magic::hero_selection_change(t_creature_select_window* w
 	{
 		if (m_hero_window->is_enabled(i) && m_hero_window->is_selected(i))
 		{
-			t_hero* hero = m_hero_window->get_creature(i)->get_hero();
+			t_hero* hero = m_hero_window->get_creature(i)->get_hero(); // Dead in retail (never read)
 
 			m_price += k_price;
 		}

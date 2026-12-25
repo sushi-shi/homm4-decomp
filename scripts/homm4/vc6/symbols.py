@@ -216,12 +216,21 @@ def run(args: argparse.Namespace) -> int:
         raise SystemExit("[vc6] no function of these units is a witness")
     names = readable({one.name for one in found})
     found.sort(key=lambda one: one.share)
-    for one in found:
+    if args.table:
+        print("\n".join(table(found, names, index.image.base)))
+    for one in [] if args.table else found:
         print(f"{one.rva + index.image.base:#010x}  {one.unit:24} {names[one.name][:48]:48} {one.share:8.3%}  {told(one.kept, 4)}")
     print(f"[vc6] all {len(found)}: {agreement(found)}")
     if len(found) > 2:                  # so that one rare function does not pass for the evidence of all
         print(f"[vc6] without the first: {agreement(found[1:])}")
     return 0
+
+
+def table(found: list[Witness], names: dict[str, str], base: int) -> list[str]:
+    """The witnesses as the table of docs/vc6/state-oracle.md, by unit and address, so that two runs can be compared."""
+    rows = [f"| `{one.unit}` | `{one.rva + base:#010x}` | `{names[one.name].partition('(')[0]}` | {one.share:.3%} | {told(one.kept, 3)} |"
+            for one in sorted(found, key=lambda one: (one.unit, one.rva))]
+    return ["| unit | address | function | of all numbers | the original's with so many symbols more |", "|:---|:---|:---|---:|:---|", *rows]
 
 
 def agreement(found: list[Witness]) -> str:

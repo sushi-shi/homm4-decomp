@@ -93,7 +93,12 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         "changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot become equal.", "",
         *table("lrrrr", ("Section", "Identical bytes", "Identical", "Size in the file (original / ours)", "Size in memory (original / ours)"),
                *((f"`{p.name}`" if p.name.startswith(".") else p.name, f"{p.same:,} / {p.bytes:,}", share(p), pair(p.size, p.our_size),
-                  pair(p.memory, p.our_memory) if p.memory else "") for p in state.parts)), ""]
+                  pair(p.memory, p.our_memory) if p.memory else "") for p in state.parts)), "",
+        "Known gaps: data of the original for which we have no variable, listed in",
+        "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
+        *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),
+               *((f"`{gap.start + 0x400000:#x}`", f"`{gap.section}`", f"{gap.end - gap.start:,}", f"`{gap.before}`, `{gap.after}`",
+                  gap.conclusion) for gap in tables.gaps())), ""]
 
 
 def block(rows: dict[int, Row], state: link_state.State | None) -> str:

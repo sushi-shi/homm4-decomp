@@ -301,6 +301,31 @@ def apart(row: Row) -> list[tuple[int, int, int]]:
     return found
 
 
+def within(function: Compiled) -> tuple[str, ...]:
+    """What a function calls, without the check of the stack at its end."""
+    calls = [name for _, name in function.calls]
+    if calls and calls[-1] == "__chkesp" and function.size - function.calls[-1][0] < 16:
+        calls.pop()
+    return tuple(calls)
+
+
+def written_out(row: Row, helpers: dict[tuple[str, ...], list[str]]) -> list[tuple[int, int, list[str]]]:
+    """Where 2002 has one call and ours all calls of a helper, in its order: the offsets of our first and last call, the helpers."""
+    if row.verdict not in (SIZE, CALLS):
+        return []
+    names = [name for _, name in row.ours.calls]
+    ours, debug = [0, *(at for at, _ in row.ours.calls)], [0, *row.debug.calls]
+    distances = [[end - start for start, end in zip(side, side[1:])] for side in (ours, debug)]
+    found = []
+    for tag, first, last, there, end in difflib.SequenceMatcher(None, *distances, autojunk=False).get_opcodes():
+        most = (last - first) - (end - there) + 1           # calls of a helper that makes the counts agree; fewer if ours has more besides
+        if tag != "equal":
+            found += [(ours[at + 1], ours[at + length], sorted(set(which) - {row.name}))
+                      for length in range(2, most + 1) for at in range(first, last - length + 1)
+                      if (which := helpers.get(tuple(names[at:at + length]))) and set(which) != {row.name}]
+    return found
+
+
 def detail(row: Row, verbose: bool) -> None:
     """The stretch of the function that differs, with our statements; --verbose lists all calls."""
     print(f"[shape {row.name} [{row.unit}]: ours {f'{row.ours.size:#x}' if row.ours else '-'}, "

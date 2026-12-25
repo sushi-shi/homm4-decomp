@@ -1,7 +1,8 @@
 // An object of the battlefield that moves: a creature with the pictures of its model.
 //
-// Evidence: partial. The virtual functions stand in the order of the table 0x00982540 of t_combat_creature, the members come from
-// the constructor 0x005d5060, the setters behind it and the reader 0x005d5c90.
+// Evidence: partial. The virtual functions stand in the order of the table 0x00982540 of
+// t_combat_creature, the members come from the constructor 0x005d5060, the setters behind it
+// and the reader 0x005d5c90.
 #ifndef COMBAT_ACTOR_H
 #define COMBAT_ACTOR_H
 
@@ -101,7 +102,7 @@ public:
 	}
 	void           set_animation(t_counted_idle_processor* animation);
 	void           set_color(int hue, int hue_amount, int saturation, int brightness);
-	void           set_current_action(t_combat_actor_action_id action, int frame);
+	void           set_current_action(t_combat_actor_action_id action, int frame = 0);
 	void           set_current_direction(t_direction direction);
 	void           set_current_frame_num(int frame);
 	void           set_model(t_cached_ptr<t_combat_actor_model> model);

@@ -1,7 +1,7 @@
 // The kinds of actions in the scripts of a map.
 //
-// Evidence: the numbers and their meaning come from the table of keywords in script_action_type and from
-// the classes t_script_action_base<number, class>. The names of the values are ours.
+// Evidence: the numbers and their meaning come from the table of keywords in script_action_type and
+// from the classes t_script_action_base<number, class>. The names of the values are ours.
 #ifndef SCRIPT_ACTION_TYPE_H
 #define SCRIPT_ACTION_TYPE_H
 

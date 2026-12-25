@@ -48,13 +48,13 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 	t_sound_cache     music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_mana)->play(get_sound_volume());
 	if (m_days_left > 0)
 	{
 		std::string text;
 
 		text = get_text("help_empty");
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -85,7 +85,7 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 	if (!has_hero)
 	{
 		text = get_text("no_heroes");
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -94,14 +94,14 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 		text = get_text("heroes_dead");
 		if (text == "")
 			text = k_text_dead_heroes_ineligible;
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
 	if (!can_gain)
 	{
 		text = get_text("empty");
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -110,7 +110,7 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 
 	dialog = new t_dialog_mana_vortex(frame, frame);
 	dialog->init_dialog(&hero_array, 0, get_text("Name"), get_text("Initial"), get_text("Accepted"));
-	if (dialog->run_modal(false))
+	if (dialog->run_modal())
 	{
 		m_days_left = k_days_until_full;
 		frame->update_army(army);

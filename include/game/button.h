@@ -149,7 +149,8 @@ protected:
 	t_text_window*                 m_released_text;
 };
 
-// Makes a button from the layers name_released, name_pressed and so on of an image. Without the first there is no button.
+// Makes a button from the layers name_released, name_pressed and so on of an image. Without the
+// first there is no button.
 t_button* create_button(t_cached_ptr<t_bitmap_group> group, std::string name, t_window* parent, t_screen_point point);
 void      set_button_layers(t_button* button, t_cached_ptr<t_bitmap_group> group, std::string name);
 

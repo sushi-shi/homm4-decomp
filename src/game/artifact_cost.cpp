@@ -28,8 +28,8 @@ namespace
 		int m_cost;
 	};
 
-	// Evidence: the virtual members that the compiler makes stand in front of visit_spell, so the constructor stood there. It is
-	// expanded everywhere.
+	// Evidence: the virtual members that the compiler makes stand in front of visit_spell, so the
+	// constructor stood there. It is expanded everywhere.
 	t_cost_visitor::t_cost_visitor(int cost)
 		: m_cost(cost)
 	{

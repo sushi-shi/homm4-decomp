@@ -1,8 +1,8 @@
-// Makes the objects of the adventure map from the names of their models. A class registers itself for a type of
-// object with a static t_object_registration; it may do so for one subtype only.
+// Makes the objects of the adventure map from the names of their models. A class registers itself
+// for a type of object with a static t_object_registration; it may do so for one subtype only.
 //
-// Evidence: the debug map has the classes and functions; the initializer of g_garrison_registration (0x00442380) gives the
-// layout of a registration.
+// Evidence: the debug map has the classes and functions; the initializer of g_garrison_registration
+// (0x00442380) gives the layout of a registration.
 #ifndef OBJECT_REGISTRATION_H
 #define OBJECT_REGISTRATION_H
 
@@ -34,7 +34,8 @@ t_stationary_adventure_object* t_object_factory<t_object>::create(std::string co
 	return new t_object(model_name);
 }
 
-// For the classes whose constructor wants the type too, because the subtype decides about more than the picture.
+// For the classes whose constructor wants the type too, because the subtype decides
+// about more than the picture.
 template <class t_object>
 class t_object_factory_with_type : public t_object_factory_base
 {

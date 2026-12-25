@@ -1,6 +1,7 @@
 // The kinds of terrain, in the order in which maps number them.
 //
-// Evidence: the table of keywords at 0x009958d8. The names of the constants are ours, after the keywords.
+// Evidence: the table of keywords at 0x009958d8. The names of the constants are
+// ours, after the keywords.
 #ifndef TERRAIN_TYPE_H
 #define TERRAIN_TYPE_H
 

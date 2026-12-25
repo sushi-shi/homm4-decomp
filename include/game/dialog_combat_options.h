@@ -1,4 +1,5 @@
-// The options dialog of the combat: what the combat shows, and the buttons for a new game, loading, saving and quitting.
+// The options dialog of the combat: what the combat shows, and the buttons for a new game,
+// loading, saving and quitting.
 #ifndef DIALOG_COMBAT_OPTIONS_H
 #define DIALOG_COMBAT_OPTIONS_H
 

@@ -128,16 +128,16 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 
 	m_bitmaps = k_teleporter_bitmaps.get();
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	layer = m_bitmaps->find("text_scroll");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	layer = m_bitmaps->find("title_scroll");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 
 	m_frame_layer = m_bitmaps->find("mini_map_frame");
 	rect = m_frame_layer->get_rect();
 	position = rect.top_left();
-	m_frame_window = new t_bitmap_layer_window(m_frame_layer, origin, this, true);
+	m_frame_window = new t_bitmap_layer_window(m_frame_layer, origin, this);
 	rect = m_bitmaps->find("mini_map_1")->get_rect();
 	offset = position - rect.top_left();
 
@@ -145,13 +145,13 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_teleporter_entrance::ok_click));
 	set_help(button, help, "accept");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	rect = m_bitmaps->find("cancel_button")->get_rect();
 	button = new t_button(g_cancel_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_teleporter_entrance::close_click));
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	m_marker_layer = m_bitmaps->find("marker");
 	rect = m_marker_layer->get_rect();
@@ -189,7 +189,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 		rect -= rect.top_left();
 		mini_map = new t_mini_map_marker_window(*map, rect, m_frame->get_map_window(), map_button);
 		m_maps.push_back(mini_map);
-		window = new t_bitmap_layer_window(m_marker_layer, t_screen_point(0, 0), mini_map, true);
+		window = new t_bitmap_layer_window(m_marker_layer, t_screen_point(0, 0), mini_map);
 		m_markers.push_back(window);
 		map_button->enable(true);
 		map_button->update_size();
@@ -197,8 +197,8 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 
 		sprintf(name, "name_%d", i + 1);
 		rect = m_bitmaps->find(name)->get_rect();
-		text_window = new t_text_window(get_font(22), rect, this, format_string(""), t_pixel_24(0, 0, 0), false, false);
-		text_window->set_center_horizontal(true);
+		text_window = new t_text_window(get_font(22), rect, this, format_string(""), t_pixel_24(0, 0, 0));
+		text_window->set_center_horizontal();
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		m_name_windows.push_back(text_window);
 	}
@@ -219,12 +219,12 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	show_exits(m_first_exit);
 
 	rect = m_bitmaps->find("title")->get_rect() + text_origin;
-	text_window = new t_text_window(get_font(22), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(22), rect, this, title, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	rect = m_bitmaps->find("text")->get_rect() + text_origin;
-	text_window = new t_text_window(get_font(20), rect, this, text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(20), rect, this, text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
@@ -267,8 +267,8 @@ void t_dialog_teleporter_entrance::map_scrollbar_move(t_scrollbar* scrollbar, in
 	show_exits(m_first_exit);
 }
 
-// Retail bug: after a cancel this is -1 only while the first exits are shown. Otherwise it is the exit before the first
-// one shown, and the army is sent there.
+// Retail bug: after a cancel this is -1 only while the first exits are shown. Otherwise it is the
+// exit before the first one shown, and the army is sent there.
 VA(0x006fa300, 0xf)
 int t_dialog_teleporter_entrance::get_selected_exit()
 {
@@ -289,7 +289,7 @@ void t_dialog_teleporter_entrance::map_clicked(t_button* button, int index)
 void t_dialog_teleporter_entrance::ok_click(t_button* button)
 {
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x006fa340, 0x1b)
@@ -297,7 +297,7 @@ void t_dialog_teleporter_entrance::close_click(t_button* button)
 {
 	m_selected_map = -1;
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 VA(0x006fa360, 0x26)

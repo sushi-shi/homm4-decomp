@@ -62,7 +62,8 @@ static void draw_horizontal(t_abstract_bitmap<unsigned short>& bitmap, t_screen_
 		*ptr++ = color;
 }
 
-// Retail bug: a line is left out if its upper end lies below the width of the bitmap, not right of it.
+// Retail bug: a line is left out if its upper end lies below the width of the
+// bitmap, not right of it.
 VA(0x00727b00, 0x59)
 static void draw_vertical(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int bottom, unsigned short color)
 {

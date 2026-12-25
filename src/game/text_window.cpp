@@ -81,7 +81,8 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_window* parent, char 
 	m_buttons_are_visible = false;
 }
 
-// A text that is too high gets a scroll bar, two buttons if the window is low, and nothing if it is too low for them.
+// A text that is too high gets a scroll bar, two buttons if the window is low, and nothing
+// if it is too low for them.
 VA(0x00885ff0, 0x73f)
 void t_text_window::init_scrollbar()
 {
@@ -104,7 +105,7 @@ void t_text_window::init_scrollbar()
 			t_screen_rect control_rect = rect;
 
 			control_rect.left = rect.width() - m_scrollbar->get_width();
-			m_scrollbar->move(control_rect, true);
+			m_scrollbar->move(control_rect);
 			m_scrollbar_is_visible = true;
 			m_scrollbar->set_position(0);
 			control_rect = rect;

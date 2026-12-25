@@ -1,4 +1,5 @@
-// Hiring creatures through the creature portal of a town: a button for every kind that the portal can bring.
+// Hiring creatures through the creature portal of a town: a button for every kind
+// that the portal can bring.
 #ifndef DIALOG_CREATURE_PORTAL_H
 #define DIALOG_CREATURE_PORTAL_H
 

@@ -1,4 +1,5 @@
-// A line of text over a creature in combat. Of several lines the one with the highest priority is shown.
+// A line of text over a creature in combat. Of several lines the one with the
+// highest priority is shown.
 #ifndef COMBAT_ACTION_MESSAGE_H
 #define COMBAT_ACTION_MESSAGE_H
 

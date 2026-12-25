@@ -280,8 +280,8 @@ void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_s
 
 	m_window = new t_window(rect, k_invisible, setup);
 
-	// Evidence: one variable for all eight places. The Mac version keeps them in one place of its frame, where every other
-	// object has its own; the code of the Chinese edition needs it too.
+	// Evidence: one variable for all eight places. The Mac version keeps them in one place of its
+	// frame, where every other object has its own; the code of the Chinese edition needs it too.
 	t_screen_point offset = layout.color.top_left() - layout.panel.top_left();
 
 	m_color_window = new t_bitmap_group_window(k_flags.get(), offset, 0, m_window);
@@ -522,8 +522,8 @@ void t_network_setup::t_player_panel::set_visible(bool visible)
 	m_window->set_visible(visible);
 }
 
-// Evidence: set_name_dimmed does the same as the last line, but read() shows in Complete and in the Chinese edition that it
-// is not called.
+// Evidence: set_name_dimmed does the same as the last line, but read() shows in Complete and in the
+// Chinese edition that it is not called.
 VA(0x006eafd0, 0xfc)
 void t_network_setup::t_player_panel::set_ready(bool ready)
 {

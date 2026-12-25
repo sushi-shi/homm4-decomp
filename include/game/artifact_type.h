@@ -1,6 +1,7 @@
 // The artifacts, how good they are and where a hero wears them.
 //
-// Evidence: the values and the names of the constants follow the tables of keywords in artifact_keyword.cpp.
+// Evidence: the values and the names of the constants follow the tables of keywords
+// in artifact_keyword.cpp.
 #ifndef ARTIFACT_TYPE_H
 #define ARTIFACT_TYPE_H
 

@@ -54,7 +54,8 @@ public:
 	static char const extension[];
 };
 
-// Goes through the rows in the order of their first strings and gives the first two strings of each.
+// Goes through the rows in the order of their first strings and gives the first
+// two strings of each.
 class t_string_table_const_iterator
 {
 public:

@@ -37,13 +37,13 @@ VA(0x00803a70, 0xd6)
 t_resurrection_spell::~t_resurrection_spell()
 {
 	if (m_menu != 0)
-		m_menu->close(true);
+		m_menu->close();
 }
 
 VA(0x00803b50, 0x15)
 int t_resurrection_spell::get_basic_health_power() const
 {
-	return m_caster->get_spell_power(m_spell, -1);
+	return m_caster->get_spell_power(m_spell);
 }
 
 VA(0x00803b70, 0x60)
@@ -128,7 +128,7 @@ std::string t_resurrection_spell::get_text(t_combat_creature* creature)
 	int power = get_health_power(*creature);
 
 	if (power <= creature->get_wounds())
-		return replace_keywords(k_text_heal, "%creatures", creature->get_name(false, -1));
+		return replace_keywords(k_text_heal, "%creatures", creature->get_name(false));
 
 	std::string name;
 	int         number = (power - creature->get_wounds()) / creature->get_hit_points() + 1;
@@ -142,7 +142,7 @@ static std::string get_name_text(t_combat_creature* creature, int number)
 {
 	if (creature->get_hero() == 0)
 		return format_string("%i ", number) + creature->get_name(false, number);
-	return creature->get_name(false, -1);
+	return creature->get_name(false);
 }
 
 VA(0x00804710, 0x278)
@@ -163,8 +163,8 @@ t_mouse_window* t_resurrection_spell::mouse_move(t_screen_point const& point, st
 	if (number == 0)
 	{
 		t_combat_creature*  creature;
-		// Evidence: the game looks the cell up and does not use it. The debug build of 2002 has a call
-		// of the length of the last line behind it, and none beside get_caster() above.
+		// Evidence: the game looks the cell up and does not use it. The debug build has a call of
+		// the length of the last line behind it, and none beside get_caster() above.
 		t_battlefield_cell& cell = battlefield.get_cell(position);
 		bool                defender = caster.belongs_to_defender(); // Dead in retail (never read)
 
@@ -254,7 +254,7 @@ bool t_resurrection_spell::left_click(t_screen_point const& point)
 	{
 		creature = *iterator;
 		handler = add_argument(bound_handler(*this, &t_resurrection_spell::resurrect), creature);
-		m_menu->add_item(get_text(creature), handler, "");
+		m_menu->add_item(get_text(creature), handler);
 	}
 	m_menu->open(get_mouse_position(window));
 	m_battlefield.get_window()->set_help_balloon_text("");
@@ -421,7 +421,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 			}
 			target->set_normal_alpha(0);
 		}
-		creature->set_current_action(k_combat_actor_action_die, 0);
+		creature->set_current_action(k_combat_actor_action_die);
 		creature->set_spell(m_spell, message, 0, k_spell_source_cast);
 		battlefield.place_object(creature, t_map_point_2d(creature->get_position()));
 		creature->show_resurrection(message);
@@ -436,7 +436,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 
 double t_animate_dead::get_cancel_weight(t_combat_creature const& target) const
 {
-	double value = target.get_ai_value(target.get_total_hits(false, k_spell_none));
+	double value = target.get_ai_value(target.get_total_hits());
 
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
@@ -451,7 +451,8 @@ t_combat_creature_list t_animate_dead::get_targets(t_screen_point const& point) 
 	t_combat_creature_list           targets;
 	t_combat_creature_list::iterator iterator;
 	t_combat_creature_list::iterator current;
-	std::string                      reason; // Evidence: the game makes and destroys a string that it does not use.
+	// Evidence: the game makes and destroys a string that it does not use.
+	std::string                      reason;
 
 	targets = m_battlefield.get_creatures_with_casualties(point, true, true);
 	iterator = targets.begin();
@@ -564,7 +565,7 @@ int t_raise_undead::get_basic_health_power() const
 	t_creature_type type = get_summoned_creature(m_spell);
 	int             hit_points = get_traits(type).hit_points;
 
-	return m_caster->get_spell_power(m_spell, -1) * hit_points;
+	return m_caster->get_spell_power(m_spell) * hit_points;
 }
 
 VA(0x008067b0, 0xa3)
@@ -578,7 +579,7 @@ int t_raise_undead::get_health_power(t_combat_creature const& target) const
 
 int t_raise_undead::get_undead_number(t_combat_creature const* creature) const
 {
-	int             number = m_caster->get_spell_power(m_spell, -1);
+	int             number = m_caster->get_spell_power(m_spell);
 	t_creature_type type = get_summoned_creature(m_spell);
 	int             hit_points = get_traits(type).hit_points;
 	int             bodies = creature->get_salvageable_bodies();
@@ -602,7 +603,7 @@ std::string t_raise_undead::get_text(t_combat_creature* creature)
 	std::string     name;
 
 	name = format_string("%i ", number) + get_creature_name(type, number, false, false);
-	return replace_keywords(k_text_raise_undead, "%undead", name, "%the_creatures", creature->get_name(true, -1));
+	return replace_keywords(k_text_raise_undead, "%undead", name, "%the_creatures", creature->get_name(true));
 }
 
 namespace
@@ -717,7 +718,8 @@ std::string t_acid::get_text(t_combat_creature* creature)
 
 namespace
 {
-// One creature dies and another one gets twice its hit points. The player first chooses the one that dies.
+// One creature dies and another one gets twice its hit points. The player first
+// chooses the one that dies.
 class t_sacrifice : public t_resurrection_spell
 {
 public:
@@ -792,9 +794,9 @@ bool t_sacrifice::can_cast_on(t_combat_creature* target, std::string* reason) co
 		if (reason != 0)
 		{
 			if (target->get_number() == 1)
-				*reason = replace_keywords(k_text_sacrifice_is, "%the_creature", target->get_name(true, -1));
+				*reason = replace_keywords(k_text_sacrifice_is, "%the_creature", target->get_name(true));
 			else
-				*reason = replace_keywords(k_text_sacrifice_are, "%the_creatures", target->get_name(true, -1));
+				*reason = replace_keywords(k_text_sacrifice_are, "%the_creatures", target->get_name(true));
 		}
 		return false;
 	}
@@ -818,7 +820,7 @@ void t_sacrifice::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int p
 	t_combat_action_message message(*m_caster, get_action_text(false), k_combat_action_message_priority_2);
 
 	handler = add_2nd_argument(bound_handler(*this, &t_sacrifice::do_resurrection), message);
-	m_health = target->get_total_hits(false, k_spell_none) * 2;
+	m_health = target->get_total_hits() * 2;
 	m_battlefield.start_animation(*m_target, k_spell_sacrifice, handler, message);
 	m_target->clear_spell(k_spell_guardian_angel, message);
 	m_target->kill_permanently(number, message);

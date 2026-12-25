@@ -1,8 +1,8 @@
 // The way of an army over the adventure map.
 //
-// Evidence: the functions of the unit adventure_path_finder that read and write a path, and the vftables 0x00978e00 and
-// 0x00978e68. write_path_data() (0x004fd680) has the bit fields of t_adventure_path_data; adventure_enemy_marker shows
-// what those about the enemies mean.
+// Evidence: the functions of the unit adventure_path_finder that read and write a path, and the
+// vftables 0x00978e00 and 0x00978e68. write_path_data() (0x004fd680) has the bit fields of
+// t_adventure_path_data; adventure_enemy_marker shows what those about the enemies mean.
 #ifndef ADVENTURE_PATH_H
 #define ADVENTURE_PATH_H
 
@@ -25,8 +25,8 @@ enum t_army_path_state
 	k_army_path_by_terrain  // for push(): over land or on a ship, by the terrain
 };
 
-// What is known about the way to one cell of the map. The two sets of members about the enemies are for all enemies and
-// for those that the player sees.
+// What is known about the way to one cell of the map. The two sets of members about the enemies are
+// for all enemies and for those that the player sees.
 struct t_adventure_path_data
 {
 	unsigned        is_reached : 1;

@@ -39,8 +39,9 @@ std::string strip_type_and_extension(std::string name)
 
 // Dead in retail (never called), like the three below.
 //
-// Evidence: the sizes and calls of the four are those of the debug build of October 2002; that the folder ends with a backslash is
-// ours. That build has a fifth, get_folder_name(std::string), whose 0x12c bytes and eleven calls do not tell what it cuts off.
+// Evidence: the sizes and calls of the four are those of the debug build; that the folder ends with
+// a backslash is ours. That build has a fifth, get_folder_name(std::string), whose 0x12c bytes and
+// eleven calls do not tell what it cuts off.
 std::string strip_folder(std::string name)
 {
 	int position = name.rfind('\\');

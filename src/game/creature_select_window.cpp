@@ -147,9 +147,11 @@ t_creature_toggle_window::t_creature_toggle_window(t_screen_point point, t_windo
 {
 }
 
-// Dead in retail (never called): add() binds the function of the base class, and the button group releases the others.
+// Dead in retail (never called): add() binds the function of the base class, and the button
+// group releases the others.
 //
-// Evidence: the body follows from the length of the function in the build of October 2002 (0xdc) and from the distances of its calls.
+// Evidence: the body follows from the length of the function in the debug build (0xdc) and from
+// the distances of its calls.
 void t_creature_toggle_window::button_click(t_button* button, t_creature_stack* creature)
 {
 	for (int i = 0; i < m_buttons.size(); i++)

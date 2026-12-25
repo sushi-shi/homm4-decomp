@@ -1,6 +1,7 @@
 // The actions that change the attack, the defense, the speed or the most spell points of a hero.
 //
-// The keywords in a map call the attack "damage" (inc_damage) and the defense "max_hp" (inc_max_hp).
+// The keywords in a map call the attack "damage" (inc_damage) and the defense
+// "max_hp" (inc_max_hp).
 #ifndef SCRIPT_ADJUST_HERO_ATTRIBUTE_H
 #define SCRIPT_ADJUST_HERO_ATTRIBUTE_H
 

@@ -29,7 +29,7 @@ namespace
 
 VA(0x00794770, 0x16a)
 t_memory_window::t_memory_window()
-	: t_text_window(::get_font(30), t_screen_rect(0, 0, 100, 30), 0, "0 MB", t_pixel_24(255, 255, 255), false, false),
+	: t_text_window(::get_font(30), t_screen_rect(0, 0, 100, 30), 0, "0 MB", t_pixel_24(255, 255, 255)),
 	  t_idle_processor(0, 1000)
 {
 	m_megabytes = 0;
@@ -51,7 +51,7 @@ void close_memory_window()
 {
 	if (g_memory_window == 0)
 		return;
-	g_memory_window->close(true);
+	g_memory_window->close();
 	g_memory_window = 0;
 }
 

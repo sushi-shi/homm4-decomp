@@ -1,4 +1,5 @@
-// The search for the ways over the battlefield, for a creature and for the placement of the obstacles.
+// The search for the ways over the battlefield, for a creature and for the
+// placement of the obstacles.
 #include "precompiled.h"
 #include "combat_path_finder_base.h"
 

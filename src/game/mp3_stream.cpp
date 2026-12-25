@@ -55,8 +55,9 @@ namespace
 	};
 }
 
-// Evidence: these two were written with `= false`, since they lie behind the function pointers. In front of them, at
-// 0x00ac0060, lies one more byte that nothing in the executable refers to. The debug build of 2002 has no other variable here.
+// Evidence: these two were written with `= false`, since they lie behind the function pointers. In
+// front of them, at 0x00ac0060, lies one more byte that nothing in the executable refers to. The
+// debug build has no other variable here.
 
 DATA(0x00ac0061)
 bool t_mp3_stream::g_ASI_is_intitalized = false;

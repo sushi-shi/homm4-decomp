@@ -1,4 +1,5 @@
-// The dialog in which the players of a network game choose their colors and alignments before the game begins.
+// The dialog in which the players of a network game choose their colors and
+// alignments before the game begins.
 //
 // Evidence: the names of the functions are those of homm4-symbols.
 #ifndef NETWORK_SETUP_H

@@ -147,7 +147,8 @@ bool t_campaign_file_ref::read(std::streambuf& stream)
 	return true;
 }
 
-// The first byte says which of the two follows: 1 for the keyword of a campaign, 0 for the name of a file.
+// The first byte says which of the two follows: 1 for the keyword of a campaign,
+// 0 for the name of a file.
 VA(0x005ad490, 0x53)
 bool t_campaign_file_ref::write(std::streambuf& stream) const
 {

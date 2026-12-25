@@ -1,7 +1,8 @@
 #ifndef GREATEST_COMMON_DIVISOR_H
 #define GREATEST_COMMON_DIVISOR_H
 
-// Evidence: a template, because the copy of battlefield.cpp stands with those of the templates at the end, far behind its first user.
+// Evidence: a template, because the copy of battlefield.cpp stands with those of the templates at
+// the end, far behind its first user.
 template <class t_type>
 inline t_type greatest_common_divisor(t_type left, t_type right)
 {

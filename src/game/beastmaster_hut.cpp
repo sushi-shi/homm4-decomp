@@ -53,11 +53,11 @@ void t_beastmaster_hut::show_dialog(std::string const& text, t_level_map_point_2
 	t_counted_ptr<t_basic_dialog> dialog;
 
 	dialog = new t_basic_dialog(0);
-	dialog->set_text(replace_keywords(text, m_skill, k_mastery_basic), k_justify_center);
+	dialog->set_text(replace_keywords(text, m_skill, k_mastery_basic));
 	dialog->add_skill(t_skill(m_skill, k_mastery_basic), false);
 	dialog->add_ok_button();
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
-	dialog->run_modal(false);
+	dialog->open(get_dialog_bottom(point));
+	dialog->run_modal();
 }
 
 VA(0x0058ae80, 0xb8d)
@@ -117,12 +117,12 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 	}
 	if (!has_heroes)
 	{
-		ok_dialog(get_text("no_heroes"), get_dialog_bottom(point), "", false);
+		ok_dialog(get_text("no_heroes"), get_dialog_bottom(point));
 		return;
 	}
 	if (are_dead)
 	{
-		ok_dialog(get_text("dead_heroes"), get_dialog_bottom(point), "", false);
+		ok_dialog(get_text("dead_heroes"), get_dialog_bottom(point));
 		return;
 	}
 	if (learner_count == 0)
@@ -141,8 +141,8 @@ void t_beastmaster_hut::activate_trigger(t_army* army, t_adv_map_point const& po
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume(), false, false);
-	if (dialog->run_modal(false) == 0)
+	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume());
+	if (dialog->run_modal() == 0)
 	{
 		play_music(music);
 		return;
@@ -188,12 +188,12 @@ void t_beastmaster_hut::right_click(t_mouse_event const& event, t_adventure_fram
 
 	t_popup_window* popup = new t_popup_window(point, main_window);
 
-	popup->set_cursor(frame->get_cursor(false), true);
+	popup->set_cursor(frame->get_cursor(false));
 	dialog = new t_basic_dialog(popup);
 	dialog->add_skill(t_skill(m_skill, k_mastery_basic), false);
 	assert(!text.empty());
 	text[0] = toupper(text[0]);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->open(t_screen_point(0, 0), main_window->get_client_rect() - point, true, k_align_top, false);
 	popup->fit_to_parent_rect();
 }

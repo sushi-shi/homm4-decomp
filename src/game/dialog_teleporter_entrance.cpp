@@ -168,7 +168,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 		m_scrollbar->set_limits(0, exits.size() < k_exits_shown ? 0 : exits.size() - k_exits_shown);
 	}
 
-	t_screen_point            view_size = map->get_view_size();
+	t_screen_point            view_size(map->get_view_size());
 	t_mini_map_marker_window* mini_map;
 
 	m_frame_positions.clear();

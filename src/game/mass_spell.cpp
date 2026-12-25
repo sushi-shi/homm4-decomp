@@ -325,7 +325,8 @@ double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 	if (power > wounds)
 		power = target.get_wounds();
 
-	double       value = target.get_ai_value_per_hit() * power;
+	int          healed = power;
+	double       value = target.get_ai_value_per_hit() * healed;
 	t_spell_list spells;
 
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
@@ -483,6 +484,7 @@ public:
 t_combat_spell_registration<t_spell_evil_hour> const k_evil_hour_registration(k_spell_evil_hour);
 }
 
+// Evidence: 2002 multiplies with the chance only `if (is_curse(m_spell))`. The game has no test.
 VA(0x0078df80, 0x64)
 double t_spell_affects_all::ai_weight(t_combat_creature const& target) const
 {
@@ -490,7 +492,8 @@ double t_spell_affects_all::ai_weight(t_combat_creature const& target) const
 
 	if (target.belongs_to_defender() != m_caster->get_controller())
 		value = -value;
-	return m_caster->get_spell_chance(target, m_spell) * value * 0.01;
+	value = m_caster->get_spell_chance(target, m_spell) * value * 0.01;
+	return value;
 }
 
 VA(0x0078dff0, 0x41)

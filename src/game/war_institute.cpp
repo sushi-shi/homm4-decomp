@@ -264,7 +264,7 @@ bool t_war_institute::has_upgradable_skills(t_hero* hero) const
 	assert((m_allowed_skills | m_preferred_skills) == m_allowed_skills);
 	for (skill = skills.begin(); skill != skills.end(); skill++)
 	{
-		if (m_allowed_skills.test(skill->type))
+		if (m_allowed_skills[skill->type])
 			return true;
 	}
 	return false;

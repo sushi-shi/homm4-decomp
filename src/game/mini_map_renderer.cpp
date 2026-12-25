@@ -104,8 +104,8 @@ namespace
 	VA(0x0079eab0, 0x86)
 	t_internal_map_data* get_map_data_ptr(t_abstract_adventure_map const& adventure_map)
 	{
-		t_map_data_map&          map_data_map = *get_map_data_map_ptr();
-		t_map_data_map::iterator map_data = map_data_map.find(&adventure_map);
+		t_map_data_map const&          map_data_map = *get_map_data_map_ptr();
+		t_map_data_map::const_iterator map_data = map_data_map.find(&adventure_map);
 
 		t_internal_map_data* result;
 

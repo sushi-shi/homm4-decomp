@@ -195,6 +195,8 @@ combat by hand, also where it is no error, is on [a page of its own](quick-comba
 
 ## Heroes, spells and artifacts
 
+How heroes grow, with the numbers, is told on [a page of its own](heroes.md).
+
 - **A Witch's Hut can make an Archmage, and the hero does not become one.** Whoever has the class of two schools of magic and two
   levels in other schools learns one more there, and that is enough. The hut does not look for the new class, so it comes only
   with the next skill. The altars and the schools look at once, and so does the hut for the heroes of a computer player. The maps
@@ -282,6 +284,8 @@ All of it is read in the code; the tables agree with it.
 | Arsenal of a Stronghold | names all wares but one | it sells a Shield, too. The other five shops have it right | `0x0059ACC0` |
 
 ## Towns and buildings
+
+What a town brings, and what it costs, is told on [a page of its own](towns.md).
 
 - **[crash] The arrow down ends the game in a town that has no army beside it.** The button that moves the garrison into the army
   is hidden there, but it still hears its key. It takes a player with eight armies, or a town without a free place around it;
@@ -476,6 +480,10 @@ How they think, what they count and what they forget is told on [a page of its o
 - **The Veteran's Guild and the Library are worth nothing to them, and their heroes learn nothing there.** The game asks what the
   Basic level of a skill would be worth, which the hero has already. That is 0 and less than the price, and the value for every
   hero becomes a division of 0 by 0. The maps have 398 of the two, on 133 maps. (measured in the maps, `0x0051A420`)
+- **Their heroes do not get their new class when they gain a level.** The game looks for it only if somebody was asked for the
+  skill, and nobody asks the computer. So a Knight of theirs with much Life Magic stays a Knight and has nothing of the Crusader,
+  until an altar, a school or a script of the map makes up for it. Heroes whom the map places at a high level have the right
+  class. (read, `0x0072BCA0`, `0x00730A30`)
 - **Their dead heroes learn**, at the universities, the schools and the huts, also when no living one is there.
   (read, `0x007660A0`, `0x00819560`, `0x0058AE80`)
 
@@ -586,6 +594,9 @@ people play.
 - **With three people the game can stand still when a second one leaves.** To see who plays on, each computer looks at its first
   player, and that can be a computer player or one who has lost. Red, blue and green: blue leaves, later red leaves in the own
   turn, and green waits for ever. (read, `0x004C23E0`)
+- **Combat is offered too often.** It should come back among the three skills at every third level. If your hero wins on the turn
+  of a player at another computer, your computer asks with a copy of the hero and does not send back that Combat was offered. So
+  it comes again at the next level, in place of another skill. (read, `0x00851590`)
 - **Who ends a turn and leaves at once loses it.** The others hear "has left" before they have seen the turn to its end. They go
   back to the map before it, and the computer plays the turn anew. (read, `0x004C1760`)
 - **Everything that a saved game forgets is forgotten with each turn.** The map comes to your computer in the form of a saved

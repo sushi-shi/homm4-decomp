@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_adv_abandoned_mine::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	c457a6b79589	1.x does not call set_default_result; everything else agrees with 2002
+t_adv_abandoned_mine::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	c457a6b79589	1.x does not call set_default_result; everything else agrees with 2002; compiled so: equal
 t_adv_abandoned_mine::execute_script(t_garrison_scriptable_event, t_army *)	4e92f61709db	compiled with a virtual execute: equal
-t_adv_abandoned_mine::initialize(t_adventure_map &)	a94012b36a32	1.x does not call cache_adventure_object_state; otherwise as in 2002
+t_adv_abandoned_mine::initialize(t_adventure_map &)	a94012b36a32	1.x does not call cache_adventure_object_state; otherwise as in 2002; compiled so: equal
 t_adv_abandoned_mine::on_event_record_start()	d6a91c728d1a	only in Complete, folded with t_creature_bank::on_event_record_start; nothing to compare
 t_adv_abandoned_mine::process_continuous_events(t_adventure_map &)	a21779fc039f	compiled with a virtual execute: equal
 t_adv_abandoned_mine::process_timed_events(t_adventure_map &, bool)	96bb54b56e00	t_abstract_script_action::execute was virtual in 1.x (+12); otherwise as in 2002

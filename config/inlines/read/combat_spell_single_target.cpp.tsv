@@ -61,11 +61,11 @@ name	hash	note
 -::t_powered_blessing::ai_weight(const t_combat_creature &) const	284aa591e203	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_powered_blessing::get_cancel_weight(const t_combat_creature &) const	e8d572adcaaf	every distance of 2002: the power is named
 -::t_powered_blessing::t_powered_blessing(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_self_target_spell::begin_casting()	47e3ff05a9f7	every distance of 2002 except ok_dialog (15 for 13: a parameter more in Complete)
+-::t_self_target_spell::begin_casting()	47e3ff05a9f7	ok_dialog's further argument is Complete's; compiled without it: equal, 11 calls
 -::t_self_target_spell::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_self_target_spell::execute(t_combat_creature &)	482f522b716e	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_self_target_spell::generate_combat_ai_action_list(t_combat_ai &)	34f30d09416d	read with the distances of 2002; conditions that end the function are returns of their own
--::t_self_target_spell::get_value(const t_combat_creature &, int) const	5c4543ef3aa5	2002 calls one function more, first of all (36 to the check of its stack, as for a virtual function without parameters, then its result is stored: get_hit_points as in regeneration would fit); Complete does not call it; all the rest is equal
+-::t_self_target_spell::get_value(const t_combat_creature &, int) const	5c4543ef3aa5	2002 calls one function more, first of all, and Complete does not call it; compiled with get_hit_points(): all 12 calls, left 1 byte at that call, so perhaps another function
 -::t_self_target_spell::initiate_remote_casting()	6b4c700ca9a6	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_self_target_spell::t_self_target_spell(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_simple_single_target_spell::ai_weight(const t_combat_creature &) const	e0d974215032	read with the distances of 2002; conditions that end the function are returns of their own
@@ -81,7 +81,7 @@ name	hash	note
 -::t_spell_anti_magic::t_spell_anti_magic(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_berserk::ai_weight(const t_combat_creature &) const	8994e4bcf50b	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_berserk::get_cancel_weight(const t_combat_creature &) const	56d2a519e727	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_berserk::get_weight(const t_combat_creature &, bool) const	95cbc79833aa	same calls and statements as 2002; 9 bytes are the place of `this` in the frame: it uses it three times with 3 bytes, we with 6
+-::t_spell_berserk::get_weight(const t_combat_creature &, bool) const	95cbc79833aa	same statements as 2002; compiled: all 32 calls, left 9 bytes, the place of `this` in the frame: it uses it three times with 3 bytes, we with 6
 -::t_spell_berserk::t_spell_berserk(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bless::ai_weight(const t_combat_creature &) const	750182acc003	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bless::get_cancel_weight(const t_combat_creature &) const	98424203b601	read with the distances of 2002; conditions that end the function are returns of their own
@@ -120,7 +120,7 @@ name	hash	note
 -::t_spell_fire_aura::t_spell_fire_aura(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_first_strike::ai_weight(const t_combat_creature &) const	ffb476b0f88e	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_first_strike::get_cancel_weight(const t_combat_creature &) const	05635eae160a	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_first_strike::get_value(const t_combat_creature &) const	d4e49d8bcf42	the three calls were assert(angle.position != creature->get_cell_position()): the same places are asserted in get_melee_exchange_effect; `value -= normal_value` as a statement of its own. Left: 5 bytes behind angles.size(), which int size = angles.size() would have, but the game's code has not; before: OPEN, 0x5f bytes: 2002 has three calls more between get_closest and get_cell_position (distances 12, d, 20, then 1a as here), and the frame is over 0x80 bytes; its first has_ability has 5 bytes more in front
+-::t_spell_first_strike::get_value(const t_combat_creature &) const	d4e49d8bcf42	int size = angles.size() stands in 2002, the game's code has it not; compiled so: all 47 calls, left 3 bytes behind get_closest, a place in the frame
 -::t_spell_first_strike::t_spell_first_strike(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_flight::ai_weight(const t_combat_creature &) const	8d84fa05b512	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_flight::get_cancel_weight(const t_combat_creature &) const	5af4ee4cdfc5	read with the distances of 2002; conditions that end the function are returns of their own
@@ -181,7 +181,7 @@ name	hash	note
 -::t_spell_spell_shackle::get_value(const t_combat_creature &) const	b3428f7ab23e	every distance of 2002: early returns, one test for both values, cost is named, damage is the first operand
 -::t_spell_spell_shackle::t_spell_spell_shackle(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_toughness::t_spell_toughness(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_vampiric_touch::ai_weight(const t_combat_creature &) const	931e46a96edf	as long as 2002; it calls the offense before the attacks (31, 10, 1d, 24, 1d for 1b, 2c, 24, 14, 20). `average * offense * (attacks + 1) * 0.5 * reduction * number` has every distance of 2002, but then SP5 and RTM call the offense first and 22 instructions differ: Complete has another order
+-::t_spell_vampiric_touch::ai_weight(const t_combat_creature &) const	931e46a96edf	2002: average * offense * (attacks + 1) * 0.5 * reduction * number, compiled so: equal, 26 calls; the game's code calls the attacks before the offense: Complete has another order
 -::t_spell_vampiric_touch::t_spell_vampiric_touch(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_ward::ai_weight(const t_combat_creature &) const	e29460536088	every distance of 2002: value += protection, then return
 -::t_spell_ward::get_cancel_weight(const t_combat_creature &) const	1d9bcbc6d7c7	read with the distances of 2002; conditions that end the function are returns of their own

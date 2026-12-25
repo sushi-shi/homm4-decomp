@@ -2824,6 +2824,7 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 	while (iter != end)
 	{
 		t_counted_ptr<t_town> town = *iter++;
+		t_adv_map_point       point; // Dead in retail (never used)
 
 		if (town.get() == destination || town->get_ai_town_data_cache()->is_threatened() || town->empty())
 			continue;

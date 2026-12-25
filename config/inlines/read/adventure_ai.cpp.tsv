@@ -12,6 +12,7 @@ reinforce_army(const t_adventure_ai &, t_creature_array &, t_creature_array &)	f
 request_player(t_adventure_map &, const t_player *, bool)	1ba8f59756f4	1.x of 2002 is another code here; Complete's is exact (one more call at the start, one block)
 set_combat_effectiveness(t_simulated_combat &, const t_creature_array &, const t_creature_array &)	fefb74e5d5a2	only in Complete; read
 shuffle_armies(const t_adventure_ai &, t_creature_array &, t_creature_array &, bool &, bool)	a24c55f78253	2002 does not call swap_artifacts
+survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, float &)	0291264763b7	mapevents
 t_adv_ai_data_cache::get_alignment_modifier(const t_creature_array *, t_town_type)	8c9ba6d62363	named reference as in 2002
 t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame
 t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	cd00ac5b9b50	the list is named first, as in 2002; exact with both compilers
@@ -24,8 +25,8 @@ t_adventure_ai::calculate_value_of_location(const t_adv_map_point &)	d7aaf28476d
 t_adventure_ai::choose_alternate_destination(t_adv_map_point &, float &)	da2919ddbd5a	one condition as in 2002
 t_adventure_ai::consider_alternate_destinations(bool)	d634064a3d57	nested as in 2002
 t_adventure_ai::consider_building_options()	07c4b2b04174	only places in the frame
-t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling>, t_town_list &)	d78d34c018e3	best_town.get() == 0 as in 2002; the rest is only places in the frame
-t_adventure_ai::consider_town_caravans(t_town_list &)	b74279ffc75f	2002 has one call more on the town and no update_state
+t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling>, t_town_list &)	1f67b24daa0d	mapevents
+t_adventure_ai::consider_town_caravans(t_town_list &)	ddee560eb2b9	mapevents
 t_adventure_ai::convert_town_values_to_scaling_factors(int, std::vector<float> &)	ff117d588bf1	order as in 2002
 t_adventure_ai::do_neutral_player()	8197af984c06	named patrol type as in 2002
 t_adventure_ai::do_turn(t_adventure_frame *)	b079f1cfa769	read beside 2002 and the Mac 2.2.2: every statement agrees; set_cursor_visible in front of the first return is Complete's. Not explained: four calls behind the first flush and one behind the second (0x12 0x11 0xd 0x2d and 0x12; no arguments to clean up behind the single one), a switched-off block in Complete (docs/vc6/inlining.md)
@@ -51,7 +52,6 @@ t_creature_purchaser::calculate_dwelling_purchase_options(const t_adv_dwelling &
 t_creature_purchaser::calculate_tavern_options(const t_town &)	8f102384d1ef	equal to 2002: -6 is the place of index, near there
 t_creature_purchaser::calculate_town_purchase_options(const t_town &)	d7d188b4db6a	2002 has no discount
 t_creature_purchaser::execute_best_purchase(std::vector<t_production_option>::iterator, int, int, int)	9a7a49efeef6	+5 in front of the first operator-= not explained (all else is equal to 2002; read beside the Mac 2.2.2, same tests and order)
-t_creature_purchaser::execute_best_purchase(t_production_option *, int, int, int)	9a7a49efeef6	5 bytes more at the start of 2002, not found
 t_creature_purchaser::go_shopping(t_adv_dwelling &, t_creature_array &)	22869a0d41df	endless loop as in 2002 (2 bytes left); 2002 does not tell the armies
 t_creature_purchaser::go_shopping(t_town &, t_creature_array &, t_creature_array *, bool)	07a41f8bfade	endless loop as in 2002 (2 bytes left); 2002 does not tell the armies
 t_creature_purchaser::query_shopping_value()	34038ca7add0	as long as 2002; the test of the endless loop stands at the end there
@@ -59,4 +59,6 @@ t_creature_purchaser::t_creature_purchaser(const t_adv_dwelling &, const t_creat
 t_creature_purchaser::t_creature_purchaser(const t_town &)	70865b466f5b	2002 has no discount
 t_creature_purchaser::t_creature_purchaser(const t_town &, const t_creature_array &, const t_creature_array *, bool, bool)	86d5b9f5eeb4	2002 has no discount
 t_creature_purchaser::~t_creature_purchaser()	01cdf74dd475	the loop that frees the unused heroes is Complete's; the two members are destroyed as in 2002
+value_lost_in_combat(const t_creature_array *, const t_creature_array *, bool)	acdcb4fb4b8d	mapevents
+value_of_combat(const t_creature_array *, const t_creature_array *)	f31cbf6b2b82	mapevents
 value_of_reinforcement(const t_town *, const t_creature_array &, const t_creature_array &)	959133d0249f	assert behind the two copies (words ours) and a named result came back from 2002; the rest is near and far places of the two armies and the result

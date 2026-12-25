@@ -242,10 +242,12 @@ namespace
 
 		for (; i != end; i++)
 		{
-			assert(map.is_valid(*i));
+			t_map_point_2d const& point = *i;
+
+			assert(map.is_valid(point));
 			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
-				t_map_point_2d neighbor = *i + get_direction_offset(direction);
+				t_map_point_2d neighbor = point + get_direction_offset(direction);
 
 				if (map.is_valid(neighbor))
 					result.insert(neighbor);
@@ -2189,7 +2191,7 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 		default:
 			event = 0;
 		}
-		if (!event)
+		if (event.get() == 0)
 			return false;
 		if (!event->read(stream, version))
 			return false;
@@ -5021,7 +5023,7 @@ void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& po
 		return;
 
 	// In halves of a cell.
-	t_map_point_2d center = point * 2 + size;
+	t_map_point_2d center = t_map_point_2d(point) * 2 + size;
 	t_map_rect_2d  rect = get_visibility_rect(center, scouting_range, get_size());
 
 	t_map_segment_overlay<t_tile_visibility_data> overlay(rect, t_tile_visibility_data(false));
@@ -5125,12 +5127,15 @@ void t_adventure_map::increase_visibility(int team, t_level_map_point_2d const& 
                                           t_skill_mastery anti_stealth, t_vector_set<t_visibility_point>& changes,
                                           t_increase_visibility_type type)
 {
+	assert(team >= 0 && team < k_max_players);
+	assert(visibility >= k_tile_unexplored && visibility < k_tile_visibility_count);
+	assert(anti_stealth >= k_mastery_none && anti_stealth < k_skill_mastery_count);
 	if (scouting_range <= 0)
 		return;
 
 	// In halves of a cell.
-	int                  square_radius = square(scouting_range) * 4;
-	t_map_point_2d       center = point * 2 + size;
+	int                  square_radius = scouting_range * scouting_range * 4;
+	t_map_point_2d       center = t_map_point_2d(point) * 2 + size;
 	t_map_rect_2d        rect = get_visibility_rect(center, scouting_range, get_size());
 	t_level_map_point_2d position(0, 0, point.level);
 
@@ -5151,7 +5156,9 @@ void t_adventure_map::increase_visibility(int team, t_level_map_point_2d const& 
 			int row = position.row * 2 - center.row + 1;
 			int column = position.column * 2 - center.column + 1;
 
-			if (row * row + column * column <= square_radius)
+			int distance = row * row + column * column;
+
+			if (distance <= square_radius)
 				do_increase_visibility(get_tile(position), position, team, visibility, anti_stealth, type, changes);
 		}
 	}
@@ -5201,7 +5208,7 @@ void t_adventure_map::on_visibility_changed(int team, int level, t_vector_set<t_
 	if (m_shroud_transition_maps[team].get() != 0)
 	{
 		t_shroud_transition_calculator  calculator;
-		t_map_point_set                 test_points = build_transition_test_set(*this, points);
+		t_map_point_set const&          test_points = build_transition_test_set(*this, points);
 		t_map_point_set::const_iterator end = test_points.end();
 
 		for (t_map_point_set::const_iterator i = test_points.begin(); i != end; i++)
@@ -5610,7 +5617,7 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 VA(0x004e3440, 0x133)
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event)
 {
-	assert(event != 0);
+	assert(object != 0 && event != 0);
 	if (!event->is_valid())
 		return;
 	event->set_players_turn_on(m_current_player);
@@ -5701,7 +5708,7 @@ bool t_adventure_map::record_remove_event(t_adventure_object* object)
 		t_adventure_object_memory_cache*              cache = m_object_caches->get_memory_cache(object);
 		t_counted_ptr<t_memory_buffer_counted> const& state = cache->get_data_buffer();
 
-		if (!state)
+		if (state == 0)
 			return false;
 		event = new t_adventure_event_remove(object, position, state);
 	}
@@ -6184,10 +6191,10 @@ void t_adventure_map::store_carry_out_data()
 VA(0x004e5880, 0x104)
 bool t_adventure_map::has_empty_boat(t_player const& player)
 {
-	std::list<t_counted_ptr<t_army> >::iterator i = m_armies.begin();
-	std::list<t_counted_ptr<t_army> >::iterator end = m_armies.end();
+	std::list<t_counted_ptr<t_army> >::const_iterator i;
+	std::list<t_counted_ptr<t_army> >::const_iterator end = m_armies.end();
 
-	for (; i != end; i++)
+	for (i = m_armies.begin(); i != end; i++)
 	{
 		t_counted_ptr<t_army> army = *i;
 
@@ -6215,8 +6222,9 @@ int t_adventure_map::get_team_lighthouse_count(int player_number) const
 	if (player_number < 0)
 		return 0;
 
-	int count = 0;
-	int team = m_players[player_number]->get_team();
+	int             count = 0;
+	t_player const& player = *m_players[player_number];
+	int             team = player.get_team();
 
 	for (int i = 0; i < m_players.size(); i++)
 	{
@@ -6333,9 +6341,9 @@ std::bitset<k_spell_count> t_adventure_map::select_spells(std::bitset<k_spell_co
 	if (spells.none())
 		return spells;
 
-	int spell;
+	t_spell spell;
 
-	for (spell = 0; spell < k_spell_count; spell++)
+	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
 		if (spells.test(spell))
 			break;
@@ -6343,15 +6351,20 @@ std::bitset<k_spell_count> t_adventure_map::select_spells(std::bitset<k_spell_co
 
 	int lowest_count = m_spell_counts[spell];
 
-	for (; spell < k_spell_count; spell++)
+	for (; spell < k_spell_count; enum_incr(spell))
 	{
-		if (spells.test(spell) && lowest_count > m_spell_counts[spell])
+		if (!spells.test(spell))
+			continue;
+		if (lowest_count > m_spell_counts[spell])
 			lowest_count = m_spell_counts[spell];
 	}
-	for (spell = 0; spell < k_spell_count; spell++)
+	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (spells.test(spell) && m_spell_counts[spell] <= lowest_count)
-			result.set(spell);
+		if (!spells.test(spell))
+			continue;
+		if (m_spell_counts[spell] > lowest_count)
+			continue;
+		result.set(spell);
 	}
 	return result;
 }
@@ -6363,13 +6376,17 @@ void t_adventure_map::add_defeated_hero(t_hero* hero)
 
 	if (std::find(m_defeated_heroes.begin(), m_defeated_heroes.end(), defeated_hero) == m_defeated_heroes.end())
 		m_defeated_heroes.push_back(defeated_hero);
+	else
+		assert(false);
 }
 
 VA(0x004e6020, 0x2a9)
 void t_adventure_map::store_map_score(int score, int days)
 {
-	if (!m_carry_out_data)
+	assert(is_multi_scenario());
+	if (m_carry_out_data == 0)
 		m_carry_out_data = new t_carryover_data;
+	assert(m_carry_out_data->get_scenario_score_count() == get_map_number());
 	m_carry_out_data->add_scenario_score(score, days);
 }
 

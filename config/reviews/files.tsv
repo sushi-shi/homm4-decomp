@@ -579,6 +579,23 @@ include/game/resource_file_dir.h	8	0	-
 include/game/resource_traits.h	0	0	-
 include/game/respawn_point.h	2	0	-
 include/game/resurrect_heroes.h	0	0	-
+include/game/resurrection_spell.h	0	0	-
+include/game/run_combat.h	0	0	-
+include/game/sanctuary.h	0	0	-
+include/game/saved_combat.h	2	0	-
+include/game/saved_game_header.h	0	0	-
+include/game/scale_bitmap.h	0	0	-
+include/game/scaled_adventure_map_drawer.h	0	0	-
+include/game/scaled_animation_cache.h	3	0	-
+include/game/scenario_cut_scene_id.h	0	0	-
+include/game/scenario_cut_scene_info.h	4	0	-
+include/game/scenario_info_window.h	0	0	-
+include/game/school_of_magic.h	0	0	-
+include/game/score_computer.h	0	0	-
+include/game/screen_point.h	20	0	-
+include/game/screen_rect.h	27	0	-
+include/game/screen_resolution.h	0	0	-
+include/game/script_action_execution_context.h	1	0	-
 src/game/new_map_options_dialog.cpp	22	0	-
 src/game/null_grail_data_source.cpp	2	0	-
 src/game/obelisk_data.cpp	6	1	-
@@ -609,7 +626,7 @@ src/game/placed_event_trigger.cpp	15	0	-
 src/game/play_combat_animation.cpp	4	0	two calls of the constructor in 2002 are not known
 src/game/play_combat_flight.cpp	7	1	2002 has compute_next_waypoint in another form
 src/game/play_combat_walk.cpp	7	0	-
-src/game/player.cpp	98	0	ai_calculate_resource_demand takes the three options with the least value, without a note
+src/game/player.cpp	98	0	-
 src/game/player_color.cpp	1	0	-
 src/game/player_scroll_window.cpp	4	0	-
 src/game/popup_window.cpp	15	0	-
@@ -635,6 +652,18 @@ src/game/resource_file.cpp	4	0	-
 src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say
 src/game/respawn_point.cpp	6	0	-
 src/game/resurrect_heroes.cpp	1	0	-
+src/game/resurrection_spell.cpp	59	0	-
+src/game/run_combat.cpp	10	0	-
+src/game/sanctuary.cpp	30	0	-
+src/game/saved_combat.cpp	26	0	-
+src/game/scale_bitmap.cpp	6	0	-
+src/game/scaled_adventure_map_drawer.cpp	17	0	-
+src/game/scaled_animation_cache.cpp	3	0	-
+src/game/scenario_cut_scene_id.cpp	10	0	-
+src/game/scenario_cut_scene_info.cpp	6	0	-
+src/game/scenario_info_window.cpp	5	0	-
+src/game/school_of_magic.cpp	16	0	-
+src/game/score_computer.cpp	6	0	-
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-

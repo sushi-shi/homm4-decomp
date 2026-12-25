@@ -63,6 +63,8 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 		return;
 	if (army->get_owner()->is_computer())
 	{
+		// Retail bug: has_visited is not asked, neither here nor in sum_available_skill_values, so
+		// a hero of the computer can come back and buy the second skill too.
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_hero* hero = (*army)[i].get_hero();

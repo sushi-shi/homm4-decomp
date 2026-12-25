@@ -30,7 +30,9 @@ enum t_town_gate_status
 	k_town_gate_status_count
 };
 
-// Whether a side can retreat or surrender. The names are ours.
+// Whether a side can retreat or surrender.
+//
+// Evidence: the names are ours.
 enum t_escape_status
 {
 	k_escape_possible,

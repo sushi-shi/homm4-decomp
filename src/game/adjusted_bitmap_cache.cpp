@@ -40,7 +40,8 @@ t_bitmap_group* t_adjusted_bitmap_cache_data::do_get(t_progress_handler* handler
 
 		if (source != 0)
 		{
-			PROFILE_BLOCK("Adjust bitmap brightness", 0x43);
+#line 67
+			PROFILE_BLOCK("Adjust bitmap brightness");
 
 			t_bitmap_group::const_iterator layer = source->begin();
 

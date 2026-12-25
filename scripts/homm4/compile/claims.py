@@ -137,6 +137,15 @@ def opening(path: Path, number: int) -> int:
     return lines[0] if len(lines) == 1 else next(line for line in lines if tokens(path).definition(line))
 
 
+def brace(path: Path, line: int) -> int:
+    """The line of the opening brace, from the line that `functions` gives: that of a constructor in its class without initializers is
+    the one above the brace, `t_a()`."""
+    text = tokens(path)
+    at = bisect_right(text.lines, line)
+    above = at and at < len(text.items) and text.items[at].text == "{" and text.items[at - 1].text == ")" and text.definition(line) is None
+    return text.lines[at] if above else line
+
+
 def inside(path: Path, first: int, count: int) -> int:
     """The line whose number is `count` more than that of the opening brace on line `first`. If `#line` goes back in a function, two
     lines have one number: the brace or the empty line above it, and the statement for which it stands there. So the last one."""

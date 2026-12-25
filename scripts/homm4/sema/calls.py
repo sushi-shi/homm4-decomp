@@ -118,7 +118,7 @@ def beside(unit: str, files: Collection[str] | None = None) -> dict[tuple[str, i
     if (nearest := debug_link.nearest(unit)) is None:
         return {}
     object_, changed = shape.object_of(unit), nearest[1]
-    where = {symbol.name: (str(path.relative_to(ROOT)), line) for symbol, path, line in claims.functions(object_)
+    where = {symbol.name: (str(path.relative_to(ROOT)), claims.brace(path, line)) for symbol, path, line in claims.functions(object_)
              if path and str(path.relative_to(ROOT)) not in changed}
     found, helpers = {}, defaultdict(list)
     for one in shape.compiled(object_):

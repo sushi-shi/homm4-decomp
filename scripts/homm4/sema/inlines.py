@@ -17,7 +17,10 @@
                                      are still to be read; the table is build/inlines-state.tsv. It also counts the distances that
                                      `sema inlines` proposes by, so run it after a merge
   homm4 inlines --refresh            the database again, after a helper has changed or come in
-  homm4 inlines --write              config/inlines/game.tsv from the source, the objects of the debug build and its map
+  homm4 inlines --write              config/inlines/game.tsv from the source, the objects of the debug build and its map. "2002" is the
+                                     answer of a debug object, so every unit must have one made from the source as it is; else it
+                                     names those that lack one and writes nothing. A note stays with its function when the signature
+                                     changes, and one whose function is gone is printed
   homm4 inlines --places             the similar places of the whole game, counted and listed; with --least
   homm4 inlines --repeats            the other direction: runs of statements that come three times or more and have no helper, with how
                                      many of the places have the length and the calls of 2002 (there they were written out)
@@ -64,7 +67,7 @@ from homm4.build import debug_link
 from homm4.cleanliness import patterns, scan, trees
 from homm4.compare import report
 from homm4.compile import claims
-from homm4.core import cpp_tokens, tables, tsv
+from homm4.core import cpp_tokens, hold, tables, tsv
 from homm4.core.project import ROOT
 from homm4.sema import brief, calls, listing, shape
 from homm4.sema.calls import ALONE, DIFFERS, SETTLED, STATES, UNKNOWN, Debug, beside
@@ -82,6 +85,8 @@ SETTLED_LOST = ("put back", "there already", "replaced")
 #: Written by --progress: every function of the game with its state.
 STATE = ROOT / "build/inlines-state.tsv"
 LEAST = 3.0
+#: The note of a row for a helper that only 2002 has.
+ABSENT = "not in our source"
 BANNER = "Written by `homm4 inlines --write`: what a compiler may put into its caller, from our source and the map of 2002."
 
 
@@ -146,7 +151,55 @@ def is_row(function: dict) -> bool:
                                                     or patterns.weight(function["body"]) <= 24)
 
 
-def game_rows(units: dict[str, list[dict]], known: dict[tuple[str, str], dict[str, str]]) -> list[Row]:
+def parameters(signature: str) -> str:
+    """The types of the parameters without names and defaults: a function keeps them when it moves out of its class."""
+    text = re.sub(r"operator\s*\(\s*\)", "operator", re.sub(r"^\s*template\s*<.*?>\s*(?=\w)", "", signature))
+    parts, depth, end = [""], 0, len(text)
+    for at in range(text.find("(") + 1, len(text)):
+        if text[at] == ")" and not depth:
+            end = at
+            break
+        depth += (text[at] in "(<[") - (text[at] in ")>]")
+        if text[at] == "," and not depth:
+            parts.append("")
+        else:
+            parts[-1] += text[at]
+    types = [re.sub(r"(?<=[\s&*>])\w+$", "", part.partition("=")[0].strip()).replace(" ", "") for part in parts]
+    return f"({','.join(types)}){'const' * bool(re.match(r'[)]\s*const', text[end:]))}"
+
+
+#: What a row of the table and a function of the source have in common, the surest first.
+SAME = (lambda name, signature, home: (name, signature, home.partition(":")[0]), lambda name, signature, home: (name, signature),
+        lambda name, signature, home: (name, parameters(signature)), lambda name, signature, home: (name, parameters(signature).count(",")),
+        lambda name, signature, home: name)
+
+
+def take_over(rows: list[Row], known: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Give each function what the table says of it: evidence, first unit, note, and the cost, unless signature and body are others now.
+    Several of one name and signature are told apart only if the table says the same of them. Returns the notes whose function is gone."""
+    known = [row for row in known if row["body"] != "-" or row["uses"] != "-" or not row["note"].startswith(ABSENT)]
+    for step, same in enumerate(SAME):
+        former, fresh = defaultdict(list), defaultdict(list)
+        for row in known:
+            former[same(row["name"], row["signature"], row["home"])].append(row)
+        for row in rows:
+            fresh[same(row.name, row.signature, row.home)].append(row)
+        placed = []
+        for key, found in fresh.items():
+            old = former.get(key, [])
+            if not old or len({row["note"] for row in old}) > 1:
+                continue
+            for row in found:
+                row.evidence, row.first, row.note = old[0]["evidence"], old[0]["first"], old[0]["note"]
+                if step < 2 or len(old) == 1 and text_of(row.text) == old[0]["body"]:
+                    row.cost = old[0]["cost"]
+            placed += [*map(id, found), *map(id, old)]
+        placed = set(placed)
+        known, rows = [row for row in known if id(row) not in placed], [row for row in rows if id(row) not in placed]
+    return [row for row in known if row["note"] != "-"]
+
+
+def game_rows(units: dict[str, list[dict]]) -> list[Row]:
     calls = Counter()
     for found in units.values():
         for function in found:
@@ -159,9 +212,7 @@ def game_rows(units: dict[str, list[dict]], known: dict[tuple[str, str], dict[st
             home = f"{one['file'].removeprefix('include/game/')}:{one['line']}"
             kind = "inline" if one["kind"] == "free" and one["inline"] else "ordinary" if one["kind"] == "free" or \
                 one["kind"] == "member" and not one["inline"] else one["kind"]
-            old = known.get((one["name"], one["signature"]), {})
-            rows.append(Row(one["name"], kind, "game", home, old.get("evidence", "ours"), one["signature"], "", old.get("cost", "-"),
-                            old.get("first", "-"), str(calls[one["name"]]), old.get("note", "-"), one["body"]))
+            rows.append(Row(one["name"], kind, "game", home, "ours", one["signature"], "", "-", "-", str(calls[one["name"]]), "-", one["body"]))
             rows[-1].text = one
     return rows
 
@@ -199,8 +250,9 @@ def stamp() -> str:
 
 def refresh() -> dict:
     units = trees.every(list(scan.units()))
-    known = {(row["name"], row["signature"]): row for row in tsv.read(GAME)} if GAME.is_file() else {}
-    rows = game_rows(units, known) + collected_rows()
+    rows = game_rows(units)
+    take_over(rows, tsv.read(GAME) if GAME.is_file() else [])
+    rows += collected_rows()
     users = defaultdict(set)
     for found in units.values():
         for function in found:
@@ -770,7 +822,7 @@ def named_in_2002(unit: str) -> dict[tuple[str, int], list[str]]:
     if (nearest := debug_link.nearest(unit)) is not None:
         for symbol, path, line in claims.functions(shape.object_of(unit)):
             if path and str(path.relative_to(ROOT)) not in nearest[1]:
-                found[str(path.relative_to(ROOT)), line].append(shape.plain(symbol.name))
+                found[str(path.relative_to(ROOT)), claims.brace(path, line)].append(shape.plain(symbol.name))
     return dict(found)
 
 
@@ -787,7 +839,7 @@ def absent(ours: set[str], shapes: list[shape.Shape]) -> list[Row]:
             continue
         found[name] = Row(name, "static" if one.kind == "static" else "member" if class_ in classes else "inline", "game", "-", "2002",
                           brief.short(text), "-", "-", one.unit, "-",
-                          f"not in our source; {one.sizes[-1]} bytes and {len(one.calls)} calls without optimization")
+                          f"{ABSENT}; {one.sizes[-1]} bytes and {len(one.calls)} calls without optimization")
     return list(found.values())
 
 
@@ -820,6 +872,11 @@ def enter_costs(costs: dict[tuple[str, int], set[int]]) -> int:
 
 
 def write(args: argparse.Namespace) -> int:
+    lacking = [unit for unit in scan.units() if (nearest := debug_link.nearest(unit)) is None or nearest[1]]
+    if lacking:
+        die(f"{len(lacking)} units have no debug object that was made from the source as it is, so their functions would lose the proof of "
+            f"2002: {' '.join(lacking[:hold.MANY])}{' ...' * (len(lacking) > hold.MANY)}. `homm4 debug-map UNIT...` makes some here, "
+            f"`homm4 debug-map --renew` all of them in the checkout of the main branch")
     units = trees.every(list(scan.units()))
     with ProcessPoolExecutor(scan.JOBS) as pool:
         compiled = defaultdict(list)
@@ -828,8 +885,8 @@ def write(args: argparse.Namespace) -> int:
                 compiled[place] += names
     _, common = shape.debug_shapes()
     there = {shape.plain(one.name): one for one in tables.shapes()} | common
-    old = {(row["name"], row["signature"]): row for row in tsv.read(GAME)} if GAME.is_file() else {}
-    paired, rows = set(), game_rows(units, old)
+    paired, rows = set(), game_rows(units)
+    gone = take_over(rows, tsv.read(GAME) if GAME.is_file() else [])
     for row in rows:
         function = row.text
         names = compiled.get((function["file"], function["body"][2]), [])
@@ -837,13 +894,15 @@ def write(args: argparse.Namespace) -> int:
         paired |= set(names)
         row.evidence, row.first = ("2002", found[0].unit) if found else ("ours", "-")
         row.body = text_of(function)
-        row.uses, row.note = "-", old.get((row.name, row.signature), {}).get("note", "-")
+        row.uses = "-"
     rows += absent({row.name for row in rows}, [one for one in tables.shapes() if one.kind in ("inline", "static")
                                                 and shape.plain(one.name) not in paired])
     tsv.write(GAME, HEADER, [row.fields() for row in sorted(rows, key=lambda row: (row.name, row.signature, row.home))],
               BANNER)
     refresh()
     print(f"[{len(rows)} rows: {dict(Counter(row.kind for row in rows))}; {sum(row.evidence == '2002' for row in rows)} in the map of 2002]")
+    for row in gone:
+        print(f"[its function is gone, and with it the note: {row['name']}, {row['signature']}: {row['note']}]")
     return 0
 
 

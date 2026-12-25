@@ -274,6 +274,9 @@ bool t_beastmaster_hut::write(std::streambuf& stream) const
 	return m_visited_players.write(stream);
 }
 
+// Retail bug: the hut of the witch has no function of its own for this, as the School of War has
+// beside the School of Magic. So as long as a computer player does not know the skill of that hut,
+// it counts for the skills of might, which nobody can learn there.
 VA(0x0058c270, 0xe2)
 float t_beastmaster_hut::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {

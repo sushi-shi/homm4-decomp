@@ -36,7 +36,8 @@ MARKS = tuple((name, re.compile(pattern)) for name, pattern in (
     ("compiler", r"\btuples?\b|\bin a register\b|\bDiffers:|\bwith both compilers\b|\bcompiler evaluates\b|\bmore symbols come before\b"),
 ))
 #: The heading of code that the game does not run -> what a reader of the source gets.
-DEAD = re.compile(r"Dead in retail \((never read|never called|never reached|never used|redundant|debug build only)\)")
+DEAD = re.compile(r"Dead in retail \((never read|never called|never reached|never used|redundant|debug build only)"
+                  r"( but by [\w:~]+\(\)[^()]*)?\)")
 LABELS = {"never read": "Never read", "never called": "Never called", "never reached": "Unreachable", "never used": "Unused",
           "redundant": "Redundant", "debug build only": "Debug only"}
 #: A sentence can begin with a name of the code, in lower case.
@@ -148,7 +149,7 @@ def sentences(text: str, verdict: Verdict) -> str:
 
 def headings(text: str) -> str:
     """`Dead in retail (never called):` in a reader's words."""
-    text = DEAD.sub(lambda match: LABELS[match[1]], text)
+    text = DEAD.sub(lambda match: LABELS[match[1]] + (match[2] or ""), text)
     return re.sub(rf"^({'|'.join(LABELS.values())}):$", r"\1.", text)
 
 

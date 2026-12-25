@@ -124,9 +124,9 @@ functions with 65,880 calls:
 
 | The pair | What the Mac shows | Other than ours |
 | --- | --- | --- |
-| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions: 38 changed, 6 in units in work |
-| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write`, changed; `t_adventure_frame::game_over` |
-| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three; two changed, `t_adventure_frame::dig` is not exact with it |
+| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions, all changed |
+| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write` and `t_adventure_frame::game_over`, both changed |
+| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three, all changed. `t_adventure_frame::dig` also turns with the number of symbols in front of it |
 | the same, if the second base class only hands on to one table: `get_creature()`, `get_attack_range()` | nothing | |
 | `get()`, the conversion, `->` and `*` of a counted or cached pointer | nothing: both compilers copy them, one load is left | |
 | a const and a plain getter, or a twin in the base class, each with its own address | which one is called | none |
@@ -902,7 +902,15 @@ copy, and the function moved to its next user. In the original it is a call, so 
   much earlier. The other editions of the game decide which: seven of them are seven draws, since of the pairs far apart any two
   editions agree in half. A pair that always stands the same way is close there, and one that turns is far apart. In `abstract_town.h`
   `t_ownable_continuous_event` was named behind the timed and the triggerable event, in `campaign_file_header.h`
-  `t_campaign_file_header` in front of `t_single_scenario_campaign_file_header`.
+  `t_campaign_file_header` in front of `t_single_scenario_campaign_file_header`. In `overlay_adv_object_image.h` the 24-bit image comes
+  first, and both images of `underlay_adv_object_image.h` were named long before their subimages.
+  The pairs of deferred handlers turn in the seven editions as often as the calculated memory says, at every distance: 22 of 426
+  signs below 1 KB, where 21 are expected, and 83 of 359 at 2 to 3 KB, where 91 are. So their templates and the order of their first
+  uses are right, and what is wrong in those units is only where the memory starts.
+  Three places are open. One class of each pair was named much earlier, and it is not known in which header:
+  `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
+  `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
+  `t_memory_bitmap<t_pixel_24>` in `bitmap_raw`.
   The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
   ("ambiguous") and the others get 1.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
@@ -912,7 +920,10 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **Tables of virtual functions, strings and variables** do not turn. A wrong place there is a wrong place in the source.
 - **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
-  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
+  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example. So for a class with
+  virtual functions the place of the constructor is proven where `homm4 order` and `homm4 data` agree. Tried on three constructors
+  that the debug build does not have (`t_scrollbar_button`, `t_artifact_execution_context`, `t_add_creature_action_context`):
+  written behind the class, each sends two destructors to a wrong place, so all three stand in the class.
 - **A static function** is compiled once compiled code refers to it. So its code stands behind its first user, wherever it is
   defined, and its address does not tell where that is. **It is defined in front of its first user, without a declaration.** All 434
   static functions in the map of the debug build (106 units) stand where such a definition puts them, several of one user in the order

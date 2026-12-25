@@ -16,7 +16,7 @@
 #include "alignment_relationship.h"
 // Evidence: in the debug build <iostream> is read here, behind ai_town_data_cache.h and in front
 // of army.h: with it all initializers have their numbers.
-#include <iostream>
+#include "debug_message.h"
 #include "army.h"
 #include "army_array.h"
 #include "army_info_window.h"
@@ -937,6 +937,10 @@ bool t_town::has_built() const
 }
 
 // A new dwelling has half of a week's growth, and half a creature more.
+//
+// Retail bug: nobody asks whether the building stands already. An event that builds it once more
+// sets the creatures that wait in the dwelling, or the portal, back to those of a new one, and
+// lets the heroes use a grove, an arena, an academy or training grounds again.
 VA(0x00894270, 0x130)
 void t_town::create_building(t_town_building building)
 {
@@ -1592,6 +1596,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -1634,6 +1639,7 @@ void receive_town_lost(t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -3616,6 +3622,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -3675,6 +3682,7 @@ void receive_killed_caravans(t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

@@ -76,8 +76,6 @@ class t_adventure_path;
 class t_external_string;
 class t_army;
 class t_ownable_garrisonable_adv_object;
-class t_path_arrow;
-class t_selection_marker;
 class t_hero;
 class t_map_header;
 class t_owned_adv_object;
@@ -714,7 +712,7 @@ protected:
 	}
 	void sink_object(int object_id)
 	{
-		on_object_placed(object_id);
+		on_object_sunk(object_id);
 	}
 	void calculate_ferry_groups() const; // again, after a ferry has been added or removed
 	void calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry, t_level_map_point_2d_list& points, t_bool_array& tested,
@@ -902,7 +900,7 @@ private:
 	t_counted_ptr<t_adventure_object_cache_manager> m_object_caches;
 	std::list<t_respawn_point>                      m_respawn_points;
 	t_counted_ptr<t_saved_combat>                   m_saved_combat;
-	t_counted_ptr<t_selection_marker>               m_selection_marker;
+	t_counted_ptr<t_adventure_object>               m_selection_marker;
 	std::list<t_counted_ptr<t_adv_shipyard> >       m_shipyards;
 	t_owned_ptr<t_shroud_transition_map>            m_shroud_transition_maps[k_max_players]; // by team; 0 for the computer's
 	int                                             m_next_single_use_id;

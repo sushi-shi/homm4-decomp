@@ -67,6 +67,9 @@ static t_external_string const k_text_resurrects_heroes("sanctuary_resurrects_he
 
 // Retail bug: t_player::build_creature_stack_set() does not look into the sanctuaries. So whoever
 // is in one when a map of a campaign is won does not go along to the next, and is missing there.
+//
+// Retail bug: the text of the sea sanctuary does not say that it costs 200 gold a day. Only
+// the one on land tells it.
 VA(0x0080b120, 0x4eb)
 void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {

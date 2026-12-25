@@ -4905,6 +4905,10 @@ SOURCE=..\..\include\game\paint_surface.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\palette_creator.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\password_challenge_listener.h
 # End Source File
 # Begin Source File

@@ -867,6 +867,8 @@ protected:
 t_combat_spell_registration<t_spell_song_of_peace> k_song_of_peace_registration(k_spell_song_of_peace);
 }
 
+// Evidence: the debug build multiplies the value by a constant that the release does without, so it
+// is a factor of 1, among the factors of 0.5 to 3 that the other spells have at this place.
 VA(0x00616fb0, 0xf2)
 double t_spell_song_of_peace::get_value(t_combat_creature const& target) const
 {
@@ -886,7 +888,7 @@ double t_spell_song_of_peace::get_value(t_combat_creature const& target) const
 		}
 	}
 
-	double                  value = target.get_ai_value_per_action();
+	double                  value = target.get_ai_value_per_action() * 1.0;
 	t_battlefield&          battlefield = m_battlefield;
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 
@@ -1577,7 +1579,7 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 
 		t_attack_angle_list const& angles = cache.get_attack_angles(target, *creature, false);
 
-		if (angles.size() == 0)
+		if (angles.empty())
 			continue;
 
 		bool strikes_first = creature->has_ability(k_ability_first_strike) && !target.has_ability(k_ability_first_strike);
@@ -2914,9 +2916,13 @@ public:
 t_combat_spell_registration<t_self_target_spell> const k_self_target_registration(k_spell_celestial_armor);
 }
 
+// Evidence: the debug build begins with an assert that compares a member with a small number. Its
+// text is not known; the class is registered for this one spell.
 VA(0x0061ce60, 0x16f)
 double t_self_target_spell::get_value(t_combat_creature const& target, int power) const
 {
+	assert(m_spell == k_spell_celestial_armor);
+
 	t_battlefield&          battlefield = m_battlefield;
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 	int                     losses = cache.get_approximate_losses(target);
@@ -3899,10 +3905,8 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double attacks = target.get_attacks(false) + 1;
-	double strength = attacks * target.get_offense(false);
-	double total_strength = strength * target.get_number();
-	double value = total_strength * target.get_ai_melee_reduction() * average * 0.5;
+	double value = average * target.get_offense(false) * (target.get_attacks(false) + 1) * 0.5 * target.get_ai_melee_reduction()
+	             * target.get_number();
 	double new_value = value * 1.5;
 	double own_value = target.get_ai_value_per_hit() * target.get_number() * target.get_hit_points();
 

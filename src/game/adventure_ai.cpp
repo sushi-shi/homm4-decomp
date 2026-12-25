@@ -274,6 +274,9 @@ bool get_adjacent_space(t_adventure_map& map, t_adventure_object const* object, 
 
 } // namespace
 
+// Retail bug: update() only draws anew what the windows hold. The gold, the materials and the lists
+// of towns and armies stay those of the player before until the next turn of a human; see
+// t_adventure_frame::show_local_player().
 VA(0x00479710, 0x279)
 void request_player(t_adventure_map& map, t_player const* player, bool always)
 {

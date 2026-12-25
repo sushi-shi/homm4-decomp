@@ -30,7 +30,7 @@ A saved game holds both pools whole, that of the map and that for the next one. 
 | level | worked out from the experience | | 0x00728DB0 | not cut on arrival |
 | skills, class, name, portrait, biography | yes | 0x007338C0 | 0x00728DB0 | |
 | spells the hero knows | yes | 0x007338C0 | 0x00728DB0 | |
-| spells of a book or scroll in hand | only after the next change of artifacts | | | 0x00728DB0 does not work them out |
+| spells of a book or scroll in hand | only after the next change of artifacts | | | `t_hero` 0x00728DB0 does not work them out |
 | lasting gains in attack, defence, speed and so on | yes | 0x007338C0 | 0x00728DB0 | what was for a time is taken off |
 | spell points, movement | no: both are full | | 0x005BEF90 | |
 | wounds, and what the hero has visited or bought | no | | | |

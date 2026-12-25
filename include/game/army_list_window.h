@@ -65,19 +65,22 @@ public:
 
 protected:
 	// The windows of a ring.
+	//
+	// Evidence: the debug build copies pointers to t_bitmap_layer_window here. That all five images
+	// are such pointers is chosen: they are made as this class.
 	struct t_item
 	{
 		t_army*                                    army; // 0 for an empty ring
 		t_button*                                  button;
-		t_counted_ptr<t_window>                    background; // of an empty ring
-		t_counted_ptr<t_window>                    highlight;
-		t_counted_ptr<t_window>                    frame;
+		t_counted_ptr<t_bitmap_layer_window>       background; // of an empty ring
+		t_counted_ptr<t_bitmap_layer_window>       highlight;
+		t_counted_ptr<t_bitmap_layer_window>       frame;
 		t_counted_ptr<t_window>                    move_window;
-		t_counted_ptr<t_window>                    move_image;
+		t_counted_ptr<t_bitmap_layer_window>       move_image;
 		t_counted_ptr<t_window>                    move_bar; // cuts the image off at its height
 		t_counted_ptr<t_bitmap_layer_cache_window> portrait;
 		t_counted_ptr<t_window>                    strength_window;
-		t_counted_ptr<t_window>                    strength_image;
+		t_counted_ptr<t_bitmap_layer_window>       strength_image;
 		t_counted_ptr<t_window>                    strength_bar;
 	}; // SIZE(t_item, 0x30)
 

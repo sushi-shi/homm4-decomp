@@ -5386,7 +5386,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		}
 		if (only_computers)
 			game_over(k_game_over_lost, -1, true);
-		else if (!m_map->has_standard_victory_condition())
+		else if (!m_map->get_standard_victory_condition())
 		{
 			if (turn_ends && !m_map->is_game_over())
 				do_end_turn(false);

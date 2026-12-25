@@ -444,10 +444,6 @@ public:
 		m_loss_condition_strings[color] = text;
 	}
 	void            set_numeric_script_variable(std::string const& name, int value);
-	bool            has_standard_victory_condition() const
-	{
-		return m_standard_victory_condition;
-	}
 	void            set_standard_victory_condition(bool value)
 	{
 		m_standard_victory_condition = value;

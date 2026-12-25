@@ -15,13 +15,14 @@
 
 #include "abstract_creature.h"
 #include "abstract_target.h"
-#include "artifact.h"
 #include "artifact_spell_immunity.h"
-#include "creature_stack.h"
 #include "spell.h"
 
+class t_artifact;
+class t_artifact_list;
 class t_combat_action_message;
 class t_creature_array;
+class t_creature_stack;
 
 enum t_spell_source
 {

@@ -6,6 +6,7 @@
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "button_bitmaps.h"
+#include "font.h"
 #include "mouse_event.h"
 #include "override_input_handler.h"
 #include "sound.h"

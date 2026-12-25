@@ -13,6 +13,7 @@
 #include "adv_map_point.h"
 #include "adv_object_map_info.h"
 #include "counted_object.h"
+#include "creature_array.h"
 #include "handler.h"
 #include "player_color.h"
 #include "screen_point.h"

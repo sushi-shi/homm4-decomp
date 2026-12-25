@@ -2,10 +2,12 @@
 // to weigh such a plan.
 //
 // Evidence: nothing reads m_unknown_28, and no caller gives a value for it. The debug map has
-// the second number of the constructor of t_combat_ai_spell_single_action, without a name. In
-// Complete the destructor of t_abstract_combat_ai_spell_action stands in front of get_caster
-// of the spell (0x005dfd60 to 0x005dfde0): it is written in the class, and this header does
-// not include combat_spell.h.
+// the second number of the constructor of t_combat_ai_spell_single_action, without a name.
+//
+// t_abstract_combat_ai_spell_action does not declare a destructor: in Complete (0x005dfd80, and
+// expanded in 0x00615160 and 0x00716fd0) as in the debug build it does not set the table of virtual
+// functions, which one that is written does. Open: in Complete it stands in front of
+// t_combat_spell::get_caster (0x005dfde0), as if a header needed it before the constructor does.
 #ifndef ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 
@@ -23,9 +25,6 @@ public:
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight);
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell, bool never_use, double weight,
 	                                  double unknown);
-	virtual ~t_abstract_combat_ai_spell_action()
-	{
-	}
 
 protected:
 	t_counted_ptr<t_combat_spell> m_spell;

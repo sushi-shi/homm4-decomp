@@ -693,7 +693,9 @@ of a template, first ask where its members are defined.
   order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
 - **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
 - **A written `~t_class() {}` in the class** puts the destructor and `??_G` at the place of the class in its header; without it they
-  stand behind the first function that needs them. The base of the inflating buffer and `t_abstract_combat_ai_spell_action` have one.
+  stand behind the first function that needs them. The base of the inflating buffer has one. The code tells the two apart: a
+  written destructor sets the table of virtual functions first (`mov dword ptr [esi], offset ??_7...`), one that the compiler
+  makes does not. So do not write one for the order alone: `t_abstract_combat_ai_spell_action` has none, though its place asks for it.
 - **A constructor of its own in the debug map** proves no constructor in the source where the class derives from a `std::list` or a
   `std::set`: the compiler makes one with the same calls. Its place tells which it is (the lists of `combat_creature_list.h`).
 - **A template that comes too late with us** can be asked for by a header that our unit reads too late. An inline function of an ordinary

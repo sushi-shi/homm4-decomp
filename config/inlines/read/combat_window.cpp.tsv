@@ -68,10 +68,10 @@ t_combat_window::force_combat_termination(t_combat_result)	a14a0ca4c99f	names1	2
 t_combat_window::get_new_army_ptr()	a2d698e1dd1e	names1	equal to 2002
 t_combat_window::get_terrain_map()	2a894d09cccf	names1	equal to 2002
 t_combat_window::initialize()	55b1c5ee3f84	names1	as in 2002; the network's part and m_declined_retreat = false are Complete's
-t_combat_window::key_down(t_key_event)	de60dcfe08ce	names1	2002 has only F9 and F10; chat, F4, the shading and the grid are Complete's
-t_combat_window::load_game()	575074543a27	names1	one call more between the reference to itself and close in 2002, and one more state of unwinding; undecided, no form of ours fits
+t_combat_window::key_down(t_key_event)	8f38c298b1fd	names1	the cursor modes as in 2002; chat, F4, the shading and the grid are Complete's, read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::load_game()	575074543a27	names1	equal to 2002 but for one thing: there the network session of the adventure frame is taken before the two close and handed to launch (get_network_session, +12 and +7); Complete has no such session. Read beside the Mac 2.2.2, same calls and order
 t_combat_window::melee_click(t_button *)	b4f911769096	names1	equal to 2002
-t_combat_window::menu_click(int)	3bbd9219122a	names1	simpler in 2002, the cheats and the grid are Complete's
+t_combat_window::menu_click(int)	0766d65417f9	names1	every command returns true by itself, as the distances of 2002 and the Mac 2.2.2 show; the question before quitting, the two cheats for the scenario and is_network() are Complete's
 t_combat_window::message_processed()	959fdb1b718a	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_action_started(t_network_message *)	f47d5f61062e	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_auto_combat_off(t_network_message *)	a92235e1db0e	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
@@ -92,17 +92,17 @@ t_combat_window::net_send_move_to_attack(const t_combat_target &, const t_map_po
 t_combat_window::net_send_retreat()	838ef42b06ff	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_send_skip_creature_id()	c76600dea349	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_surrender_requested(t_network_message *)	5afeb01124e1	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::new_game()	7bb27096c0ac	names1	one call more between the reference to itself and close in 2002, and one more state of unwinding; undecided, no form of ours fits
+t_combat_window::new_game()	7bb27096c0ac	names1	equal to 2002 but for one thing: there the network session of the adventure frame is taken before the two close and handed to launch (get_network_session, +12 and +7); Complete has no such session. Read beside the Mac 2.2.2, same calls and order
 t_combat_window::on_close()	a134c65d0721	names1	as in 2002; the network manager is Complete's, and stop_music has another frame
-t_combat_window::options_click(t_button *)	1eb283a15cfe	names1	as in 2002; the reference to itself, the shading and the grid are Complete's
+t_combat_window::options_click(t_button *)	1eb283a15cfe	names1	as in 2002; the reference to itself, the shading and the grid are Complete's; read beside the Mac 2.2.2, same calls and conditions
 t_combat_window::place_combatants(t_town_image_level)	366c6420a29a	names1	2002 works out the castle level inside; is_computer() && allows_auto_arrange() is Complete's
 t_combat_window::process_action_messages()	49aac2f2247b	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_message(t_counted_ptr<t_network_message>)	ce2243484b55	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_retreat_messages()	003d69427661	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_start_messages()	953cdb2d68f1	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions; exact with SP5, 4 tuples short with RTM
-t_combat_window::remove_termination_listener(t_combat_termination_listener *)	b6af270a83ee	names1	Complete's own, not in 2002; read, nothing written out
+t_combat_window::remove_termination_listener(t_combat_termination_listener *)	b6af270a83ee	names1	Complete's own, not in 2002; read beside the Mac 2.2.2, same loop
 t_combat_window::retreat_click(t_button *)	a931d3e9eb63	names1	as in 2002 but for the network and the fourth argument of ok_dialog
-t_combat_window::save_game()	e729ea8d6c32	names1	void in 2002, and it writes the battlefield; Complete's version is decided by the bytes
+t_combat_window::save_game()	e729ea8d6c32	names1	void in 2002, and it writes the battlefield; Complete's version read beside the Mac 2.2.2, same calls and conditions
 t_combat_window::set_cursor_mode(t_combat_cursor_mode)	bed0626cdc99	names1	equal to 2002
 t_combat_window::set_new_army_ptr(t_counted_ptr<t_army> &)	f1006f72a04e	names1	equal to 2002
 t_combat_window::show_cancel_spell_button(bool)	b0f3e87b75d0	names1	equal to 2002

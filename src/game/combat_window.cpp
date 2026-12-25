@@ -2376,58 +2376,56 @@ bool t_combat_window::menu_click(int item)
 
 	switch (item)
 	{
+		case k_menu_new_game:
+			new_game();
+			return true;
 		case k_menu_load_game:
 			load_game();
-			break;
+			return true;
+		case k_menu_save_game:
+			save_game();
+			return true;
 		case k_menu_quit:
 			if (yes_no_dialog(k_text_do_you_want_to_quit, false))
 				m_context->get_adventure_frame()->do_quit(0);
-			break;
-		case k_menu_save_game:
-			save_game();
-			break;
-		default:
-			if (!m_context->get_adventure_map()->is_network())
-			{
-				switch (item)
-				{
-					case k_cheat_lose_combat:
-						if (is_defender)
-							force_combat_termination(k_combat_result_defender_defeated);
-						else
-							force_combat_termination(k_combat_result_attacker_defeated);
-						return true;
-					case k_cheat_win_combat:
-						if (is_defender)
-							force_combat_termination(k_combat_result_attacker_defeated);
-						else
-							force_combat_termination(k_combat_result_defender_defeated);
-						return true;
-					case k_cheat_win_scenario:
-					case k_cheat_lose_scenario:
-					{
-						t_counted_ptr<t_combat_window> self = this;
-						t_adventure_frame*             frame = m_context->get_adventure_frame();
-
-						if (frame != 0)
-							frame->game_over(t_game_over_result(item == k_cheat_win_scenario),
-							                 frame->get_map()->get_local_player().get_team(), true);
-						return true;
-					}
-					case k_cheat_tatooed_white_trash:
-						hero_model_cheat(*m_battlefield, k_cheating_adam);
-						return true;
-					case k_cheat_old_man_jack:
-						hero_model_cheat(*m_battlefield, k_cheating_jack);
-						return true;
-				}
-			}
-			return t_window::menu_click(item);
-		case k_menu_new_game:
-			new_game();
-			break;
+			return true;
 	}
-	return true;
+	if (!m_context->get_adventure_map()->is_network())
+	{
+		switch (item)
+		{
+			case k_cheat_lose_combat:
+				if (is_defender)
+					force_combat_termination(k_combat_result_defender_defeated);
+				else
+					force_combat_termination(k_combat_result_attacker_defeated);
+				return true;
+			case k_cheat_win_combat:
+				if (is_defender)
+					force_combat_termination(k_combat_result_attacker_defeated);
+				else
+					force_combat_termination(k_combat_result_defender_defeated);
+				return true;
+			case k_cheat_win_scenario:
+			case k_cheat_lose_scenario:
+			{
+				t_counted_ptr<t_combat_window> self = this;
+				t_adventure_frame*             frame = m_context->get_adventure_frame();
+
+				if (frame != 0)
+					frame->game_over(t_game_over_result(item == k_cheat_win_scenario),
+					                 frame->get_map()->get_local_player().get_team(), true);
+				return true;
+			}
+			case k_cheat_tatooed_white_trash:
+				hero_model_cheat(*m_battlefield, k_cheating_adam);
+				return true;
+			case k_cheat_old_man_jack:
+				hero_model_cheat(*m_battlefield, k_cheating_jack);
+				return true;
+		}
+	}
+	return t_window::menu_click(item);
 }
 
 VA(0x00632bc0, 0x122)
@@ -2649,11 +2647,10 @@ bool t_combat_window::key_down(t_key_event event)
 	{
 		if (g_cheats_window != 0 && g_cheats_window->is_open())
 			g_cheats_window->close(true);
-		if (!m_context->get_adventure_map()->is_network())
-		{
-			g_cheats_window = 0;
-			g_cheats_window = new t_dialog_cheat(this, m_context->get_adventure_map());
-		}
+		if (m_context->get_adventure_map()->is_network())
+			return true;
+		g_cheats_window = 0;
+		g_cheats_window = new t_dialog_cheat(this, m_context->get_adventure_map());
 		return true;
 	}
 	if (event.check_key_event(k_key_f4, 0))

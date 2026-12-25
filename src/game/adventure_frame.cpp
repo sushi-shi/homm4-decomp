@@ -1877,8 +1877,8 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
                                                                         t_town_list& occupied_towns,
                                                                         int&         occupied_count) const
 {
-	t_adventure_map*              map = get_map();
-	t_player&                     player = map->get_current_player();
+	t_adventure_map const*        map = get_map();
+	t_player const&               player = map->get_current_player();
 	int                           player_number = map->get_current_player_number();
 	t_caravan_set                 caravans = player.get_caravans();
 	t_caravan_set::iterator       i;

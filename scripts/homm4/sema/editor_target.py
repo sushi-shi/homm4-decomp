@@ -2,6 +2,7 @@
 
     homm4 second-target --editor UNIT...            the pairs of these units in config/retail/editor-pairs.tsv, compiled and compared
     homm4 second-target --editor --find UNIT...     and which other functions without an address in Complete the editor has, too
+    homm4 second-target --editor --order UNIT...    which of our functions stand in another place there: homm4.sema.editor_order
 
 campaign_editor.exe of Complete was linked four days after the game, from the same source and by the same compiler. It calls functions
 that nobody calls in the game, so it is the only program that shows their code:
@@ -74,14 +75,19 @@ def compile_unit(unit: str) -> Path:
     return out
 
 
+def game_name(name: str) -> str:
+    """The name that the game's object has for it."""
+    return model.plain(FASTCALL.sub(r"\1A", name))
+
+
 def functions(path: Path) -> dict[str, Function]:
-    """The functions of an object under the names of the game's object."""
+    """The functions of an object in its order, under the names of the game's object."""
     found, object_ = {}, coff.Coff.read(path)
     inside = defaultdict(list)
     for symbol in object_.symbols:
         if symbol.section > 0 and symbol.type == coff.FUNCTION_TYPE:
             inside[symbol.section].append(symbol)
-    for number, symbols in inside.items():
+    for number, symbols in sorted(inside.items()):
         section = object_.sections[number - 1]
         symbols.sort(key=lambda symbol: symbol.value)
         for symbol, end in zip(symbols, [*(other.value for other in symbols[1:]), section.size]):
@@ -93,7 +99,7 @@ def functions(path: Path) -> dict[str, Function]:
                     code[at:at + 4] = bytes(4)
             while code and code[-1] in (0x90, 0xCC):        # the linker's or the compiler's filling
                 code.pop()
-            name = model.plain(FASTCALL.sub(r"\1A", symbol.name))
+            name = game_name(symbol.name)
             found[name] = Function(name, bytes(code), tuple(fields))
     return found
 
@@ -131,16 +137,21 @@ def places(ours: Function, there: int) -> list[tuple[str, int]]:
     return found
 
 
+def pattern(ours: Function) -> bytes:
+    """The code as a regular expression, with anything in its fields."""
+    found, last = b"", 0
+    for at, *_ in ours.fields:
+        found += re.escape(ours.code[last:at]) + b"[\\s\\S]{4}"
+        last = at + 4
+    return found + re.escape(ours.code[last:])
+
+
 def standing(ours: Function) -> list[int]:
     """Where the editor has this code."""
     if ours.fixed < ANCHOR:
         return []
-    pattern, last = b"", 0
-    for at, *_ in ours.fields:
-        pattern += re.escape(ours.code[last:at]) + b"[\\s\\S]{4}"
-        last = at + 4
     start = program().text.rva
-    return [start + hit.start() for hit in re.finditer(pattern + re.escape(ours.code[last:]), text())
+    return [start + hit.start() for hit in re.finditer(pattern(ours), text())
             if not (start + hit.start()) % 16 and difference(ours, start + hit.start()) is None]
 
 

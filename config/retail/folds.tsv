@@ -49,6 +49,7 @@ rva	name	reason
 0x5950	??1?$t_isometric_vertex_map@E@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x5950	??1?$t_isometric_vertex_map@H@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x5950	??1?$t_isometric_vertex_map@Vt_battlefield_cell_vertex@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_adventure_map
+0x6880	?on_floating_object@t_abstract_adventure_map@@IAEXH@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map
 0x74b0	??0?$t_quad@ABVt_battlefield_cell_vertex@@@@QAE@ABVt_battlefield_cell_vertex@@000@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x74b0	??0t_map_rect_2d@@QAE@HHHH@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x7f30	?insert@?$vector@_NV?$allocator@_N@std@@@std@@QAEXPA_NIAB_N@Z	equal bodies and references; the copy that was kept stands in abstract_adventure_map

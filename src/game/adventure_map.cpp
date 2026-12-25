@@ -807,7 +807,7 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 	assign_global_id(0, global_id);
 	assert(global_id != 0);
 	assert(m_global_ids[global_id].get() != object);
-	on_floating_object(number);
+	on_removing_object(number);
 	t_map_renderer::on_removing_adv_object(*this, number);
 	t_mini_map_renderer::on_removing_adv_object(*this, number);
 

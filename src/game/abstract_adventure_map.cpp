@@ -849,7 +849,6 @@ void t_abstract_adventure_map::unstamp_object(int object_id)
 	}
 }
 
-VA(0x00406880, 0xd)
 void t_abstract_adventure_map::on_floating_object(int object_id)
 {
 	on_removing_object(object_id);
@@ -894,6 +893,7 @@ void t_abstract_adventure_map::on_object_sunk(int object_id)
 	on_object_placed(object_id);
 }
 
+VA(0x00406880, 0xd)
 void t_abstract_adventure_map::on_removing_object(int object_id)
 {
 	unstamp_object(object_id);

@@ -437,8 +437,9 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 
 // The width of the window is asked for in front of the new dialog and not used.
 //
-// Evidence: the 2002 build has two calls there. The first one returns 16 bytes, the second one takes them, and its result
-// is thrown away. Of the inline functions of that build only get_client_rect with width or height does this; width is chosen.
+// Evidence: the debug build has two calls there. The first one returns 16 bytes, the second one
+// takes them, and its result is thrown away. Of the inline functions of that build only
+// get_client_rect with width or height does this; width is chosen.
 VA(0x00840770, 0x385)
 void t_seminary_window::buy_clicked(t_button* button)
 {

@@ -327,7 +327,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 		m_creature_windows[index].m_ability_icons[i] = new t_skill_icon(rect, this);
 	}
 	layer = m_bitmaps->find("abilities_frame");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	update_creature_quantity(window, type, quantity);
 	update_creature_stats(window, type, building);
 }

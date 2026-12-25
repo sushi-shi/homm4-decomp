@@ -481,7 +481,7 @@ public:
 			return 0;
 		return result->second;
 	}
-	int get_new_caravan_id()
+	unsigned long get_new_caravan_id()
 	{
 		return m_next_caravan_id++;
 	}
@@ -874,7 +874,7 @@ private:
 	int                                   m_saved_game_version; // of the file that the map comes from; -1 for none
 	bool                                  m_can_choose_position;
 	bool                                  m_is_multi_scenario;
-	int                                   m_next_caravan_id;
+	unsigned long                         m_next_caravan_id;
 	t_creature_type                       m_next_month_creature; // the wandering armies of the next month
 	std::vector<t_adv_obelisk>            m_obelisks;
 	t_level_map_point_2d                  m_obelisk_artifact_positions[k_obelisk_color_count];

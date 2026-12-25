@@ -253,14 +253,14 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_cast_spell);
 
-		put<short>(*message, spell);
+		put<unsigned short>(*message, spell);
 		put(*message, m_is_from_artifact);
 		if (m_is_from_artifact)
 		{
 			put<signed char>(*message, m_artifact_slot);
 			put(*message, m_backpack_index);
 		}
-		put<short>(*message, targets.size());
+		put<unsigned short>(*message, targets.size());
 
 		t_combat_target_list::const_iterator target;
 

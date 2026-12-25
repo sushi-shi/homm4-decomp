@@ -322,7 +322,7 @@ bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_c
 			return false;
 	}
 	put<signed char>(*message, result);
-	put<int>(*message, artifacts.size());
+	put<unsigned long>(*message, artifacts.size());
 
 	t_artifact_list::const_iterator artifact;
 
@@ -352,7 +352,7 @@ bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t
 	}
 	result = static_cast<t_combat_result>(get<signed char>(stream));
 
-	int count = get<int>(stream);
+	int count = get<unsigned long>(stream);
 
 	while (count != 0)
 	{

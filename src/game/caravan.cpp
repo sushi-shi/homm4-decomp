@@ -200,7 +200,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 	if (version < 3)
 		m_id = m_map->get_new_caravan_id();
 	else
-		m_id = get<int>(stream);
+		m_id = get<unsigned long>(stream);
 	return true;
 }
 
@@ -214,6 +214,6 @@ bool t_caravan::write(std::streambuf& stream) const
 	write_adventure_global_id(stream, m_destination->get_global_id());
 	if (!write_string16(stream, m_origin_name))
 		return false;
-	put<int>(stream, m_id);
+	put(stream, m_id);
 	return true;
 }

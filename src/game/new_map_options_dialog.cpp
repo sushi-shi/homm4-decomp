@@ -590,7 +590,9 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 // Evidence: with the rectangles and points that the frame of the debug build has room for, this
 // build and the Chinese edition both need two texts with set_justification, four with
 // set_center_horizontal, and m_background as a t_window. Chosen, not proven: the two texts with
-// set_justification, and that player_box and background are both t_window (one of them would do).
+// set_justification, for any of the four titles would do, and that player_box and background
+// are both t_window (one of them would do). Complete, the Chinese edition, 2.2 and 1.0 fit all
+// of these.
 VA(0x007c1e20, 0x3160)
 void t_new_map_options_dialog::create_controls()
 {

@@ -2341,7 +2341,9 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 
 	// Chosen for the match, not proven: `end`, and `is_last` that is set to false twice. In the
 	// debug build this loop has the size of `for (;;)` and 10 bytes more in front of
-	// top_left(), in all four edges.
+	// top_left(), in all four edges. Complete, the Chinese edition, 2.2, 1.1, 1.0 and the campaign
+	// editor fit this text, too. None of them fits a bool that takes the comparison, with or without
+	// `== true` behind it, or __min.
 	for (;;)
 	{
 		int  end = rect.right;

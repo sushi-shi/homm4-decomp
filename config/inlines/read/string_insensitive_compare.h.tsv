@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+string_insensitive_compare(const char *, const std::string &)	99a3bebefb8e	names1	size and calls equal 2002, or came with Complete
+t_string_insensitive_less::operator()(const std::string &, const std::string &) const	dcf3c4659dbf	names1	size and calls equal 2002, or came with Complete

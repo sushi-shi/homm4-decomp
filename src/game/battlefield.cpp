@@ -170,14 +170,12 @@ VA(0x0055e1b0, 0x28)
 t_attack_angle const* t_attack_angle_list::get_closest() const
 {
 	t_attack_angle const* result = 0;
-	const_iterator        angle = begin();
-	const_iterator        stop = end();
+	const_iterator        angle;
 
-	while (angle != stop)
+	for (angle = begin(); angle != end(); ++angle)
 	{
 		if (result == 0 || angle->path_cost < result->path_cost)
 			result = angle;
-		++angle;
 	}
 	return result;
 }
@@ -186,14 +184,12 @@ VA(0x0055e1e0, 0x28)
 t_attack_angle const* t_attack_angle_list::get_farthest() const
 {
 	t_attack_angle const* result = 0;
-	const_iterator        angle = begin();
-	const_iterator        stop = end();
+	const_iterator        angle;
 
-	while (angle != stop)
+	for (angle = begin(); angle != end(); ++angle)
 	{
 		if (result == 0 || angle->path_cost > result->path_cost)
 			result = angle;
-		++angle;
 	}
 	return result;
 }
@@ -338,19 +334,18 @@ static void flatten_castle(t_combat_castle const& castle, std::vector<t_cached_p
 // The first row before the castle.
 static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
+	int                                      result = 0;
 	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 	t_map_point_2d                           position;
+	int                                      row = 0;
 	t_cached_ptr<t_compound_object_model>    model;
-	int                                      result = 0;
 
 	for (int i = 0; i < items.size(); i++)
 	{
 		model = models[i];
 
 		position = items[i].position;
-
-		int row = model->get_footprint_size().row + (position.row >> 4);
-
+		row = model->get_footprint_size().row + (position.row >> 4);
 		if (row > result)
 			result = row;
 	}
@@ -359,16 +354,15 @@ static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_p
 
 static int find_castle_inside_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
+	int                                      result = 0;
 	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 	t_map_point_2d                           position;
-	int                                      result = 0;
+	int                                      row = 0;
 
 	for (int i = 0; i < items.size(); i++)
 	{
 		position = items[i].position;
-
-		int row = position.row >> 4;
-
+		row = position.row >> 4;
 		if (row > result)
 			result = row;
 	}
@@ -817,20 +811,23 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 VA(0x00562e90, 0x7a)
 void t_battlefield::set_forbidden_cells()
 {
-	int row = m_map.get_size();
+	t_map_point_2d point;
 
-	while (row-- != 0)
+	point.row = m_map.get_size();
+	while (point.row-- != 0)
 	{
-		t_map_point_2d      point(row, m_map.get_row_start(row));
-		int                 end = m_map.get_row_end(row);
+		point.column = m_map.get_row_start(point.row);
+
+		int                 end = m_map.get_row_end(point.row);
 		t_battlefield_cell* cell = &m_map.get(point);
 
 		cell->set_forbidden(true);
-		for (; point.column < end; point.column++)
+		while (point.column < end)
 		{
-			if (point.column + row <= 54)
+			if (point.column + point.row <= 54)
 				cell->set_forbidden(true);
 			cell++;
+			point.column++;
 		}
 		cell[-1].set_forbidden(true);
 	}
@@ -896,13 +893,16 @@ void t_battlefield::set_creature_drawing_order(t_combat_creature& creature)
 VA(0x00563180, 0x56)
 void t_battlefield::remove(t_combat_creature* creature)
 {
-	for (t_combat_creature_list::iterator position = m_creatures.begin(); position != m_creatures.end(); ++position)
+	t_combat_creature_list::iterator position = m_creatures.begin();
+
+	while (position != m_creatures.end())
 	{
 		if (position->get() == creature)
 		{
 			m_creatures.erase(position);
 			return;
 		}
+		position++;
 	}
 }
 
@@ -931,6 +931,7 @@ int t_battlefield::compute_terrain_height(t_map_point_2d const& position) const
 
 	left = (left - top) * offset.row / 16 + top;
 	right = (bottom - right) * offset.row / 16 + right;
+
 	int height = (right - left) * offset.column / 16 + left;
 	return height;
 }
@@ -1515,7 +1516,10 @@ bool t_battlefield::off_map(int size, t_map_point_2d const& position) const
 VA(0x005653a0, 0x1f)
 bool t_battlefield::off_map(t_combat_object_base const& object, t_map_point_2d const& position) const
 {
-	return off_map(object.get_footprint().get_size(), position);
+	t_combat_footprint const& footprint = object.get_footprint();
+	int                       size = footprint.get_size();
+
+	return off_map(size, position);
 }
 
 VA(0x005653c0, 0xcd)
@@ -1744,8 +1748,8 @@ static t_cached_ptr<t_bitmap_group> get_message_icon(double scale)
 VA(0x00566b60, 0x34c)
 void t_battlefield::add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color, t_message_icon icon)
 {
-	t_map_point_3d               position = object.get_position();
 	t_screen_point               point;
+	t_map_point_3d               position = object.get_position();
 	t_cached_ptr<t_bitmap_group> bitmaps;
 
 	switch (icon)
@@ -2000,8 +2004,9 @@ bool t_battlefield::show_good_morale()
 	{
 		t_combat_creature* other = *position;
 
-		if (other->get_number() != 0 && !other->is_incapacitated() && !other->has_moved() && other->got_good_morale()
-		    && other->show_morale_animation())
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->got_good_morale() && other->show_morale_animation())
 			shown = true;
 	}
 	return shown;
@@ -2016,7 +2021,9 @@ bool t_battlefield::show_bad_morale()
 	{
 		t_combat_creature* other = *position;
 
-		if (other->get_number() != 0 && !other->is_incapacitated() && !other->has_moved() && other->show_morale_animation())
+		if (other->get_number() == 0 || other->is_incapacitated() || other->has_moved())
+			continue;
+		if (other->show_morale_animation())
 			shown = true;
 	}
 	return shown;
@@ -3734,7 +3741,9 @@ t_wall_bonus t_battlefield::crosses_wall(t_map_point_2d const& start, t_map_poin
 	}
 	if (steps < 0)
 		return k_wall_bonus_none;
-	return sign.row < 0 ? k_wall_bonus_defender : k_wall_bonus_attacker;
+	if (sign.row < 0)
+		return k_wall_bonus_defender;
+	return k_wall_bonus_attacker;
 }
 // Every call is expanded, so the program has no copy of its own.
 t_wall_bonus t_battlefield::crosses_wall(t_combat_creature const& attacker, t_attackable_object const& target) const
@@ -4059,8 +4068,9 @@ void t_battlefield::left_button_down(t_screen_point const& point)
 {
 	if (m_state != k_combat_state_player_turn || m_is_dialog_delay)
 		return;
-	if (m_spell != 0)
-		m_spell->left_button_down(point);
+	if (m_spell == 0)
+		return;
+	m_spell->left_button_down(point);
 }
 
 VA(0x00571de0, 0x8e)
@@ -4086,13 +4096,12 @@ void t_battlefield::cast_default_spell(t_screen_point const& point)
 	if (spell == k_spell_none)
 		return;
 	m_spell = create_combat_spell(*this, spell);
-	if (m_spell != 0)
-	{
-		set_buttons();
-		if (!m_spell->begin_casting() || !m_spell->left_click(point))
-			m_spell = 0;
-		set_buttons();
-	}
+	if (m_spell == 0)
+		return;
+	set_buttons();
+	if (!m_spell->begin_casting() || !m_spell->left_click(point))
+		m_spell = 0;
+	set_buttons();
 }
 
 VA(0x00571f20, 0x233)
@@ -5088,7 +5097,7 @@ void t_battlefield::initialize_morale()
 		m_initial_hits[i] = 0;
 		m_morale_changes[i] = 0;
 	}
-	for (; position != stop; ++position)
+	for (; position != stop; position++)
 	{
 		(*position)->check_morale();
 		m_initial_hits[(*position)->belongs_to_defender()] += (*position)->get_total_hits(false, k_spell_none);
@@ -5239,9 +5248,11 @@ t_player* t_battlefield::get_player(bool defender) const
 VA(0x005768a0, 0x25)
 t_player_color t_battlefield::get_player_color(bool defender) const
 {
-	if (m_players[defender] == 0)
+	t_player* player = m_players[defender];
+
+	if (player == 0)
 		return k_player_gray;
-	return m_players[defender]->get_color();
+	return player->get_color();
 }
 
 VA(0x005768d0, 0xd9)
@@ -5336,7 +5347,8 @@ t_combat_creature_list t_battlefield::get_resurrection_targets(t_screen_point co
 	position = result.begin();
 	while (position != result.end())
 	{
-		current = position++;
+		current = position;
+		position++;
 		if (!can_place(**current, (*current)->get_cell_position()) || !can_affect(*m_acting_creature, spell, **current))
 			result.erase(current);
 	}
@@ -5660,8 +5672,13 @@ int t_battlefield::get_active_creature_count(bool defender) const
 	{
 		t_combat_creature const* creature = *position;
 
-		if (creature->get_controller() == defender && creature->get_number() != 0 && !creature->is_incapacitated())
-			result++;
+		if (creature->get_controller() != defender)
+			continue;
+		if (creature->get_number() == 0)
+			continue;
+		if (creature->is_incapacitated())
+			continue;
+		result++;
 	}
 	return result;
 }
@@ -6099,7 +6116,8 @@ int t_battlefield::calculate_surrender_cost(bool defender) const
 
 	if (percentage > get_diplomacy_surrender_percentage(diplomacy))
 		percentage = get_diplomacy_surrender_percentage(diplomacy);
-	return cost * percentage * 0.01;
+	cost = cost * percentage * 0.01;
+	return cost;
 }
 
 VA(0x00579a30, 0x82)

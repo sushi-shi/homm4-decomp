@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_shrine::get_alignment() const	e4ef390f5382	h4-townwin	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
+t_adv_shrine::get_skill_level() const	88fa370c4d67	h4-townwin	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
+t_adv_shrine::get_spell_level() const	037c7c0c801d	h4-townwin	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
+t_random_adv_shrine::get_spell_level() const	037c7c0c801d	h4-townwin	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)

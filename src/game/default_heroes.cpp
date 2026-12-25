@@ -300,7 +300,7 @@ bool t_default_hero_list::read(std::streambuf& stream)
 	return true;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 std::string get_default_biography(int biography_id)
 {
 	read_table();
@@ -336,7 +336,7 @@ t_default_hero get_default_hero(int biography_id)
 	return result;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 t_hero_class get_default_hero_class(int biography_id)
 {
 	read_table();
@@ -344,7 +344,7 @@ t_hero_class get_default_hero_class(int biography_id)
 	return g_default_heroes[biography_id].hero_class;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool get_default_is_male(int biography_id)
 {
 	read_table();

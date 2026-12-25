@@ -67,24 +67,43 @@ def main_checkout() -> Path:
     raise SystemExit(f"[link] no checkout has {MAIN}: name the folder of the common debug objects")
 
 
+def common_folder() -> Path:
+    """The debug objects of the main branch, for all checkouts."""
+    return (main_checkout() / cc.DEBUG.relative_to(ROOT)).resolve()
+
+
 @cache
 def digest(name: str) -> str:
     path = ROOT / name
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ""
 
 
+def changed(folder: Path, unit: str) -> set[str] | None:
+    """The files that the object was made from and that are others in this checkout; None: there is no object, or nobody knows."""
+    record = folder / f"{unit}.obj.key"
+    if not record.is_file() or not (folder / f"{unit}.obj").is_file():
+        return None
+    files = [line.split(" ", 1) for line in record.read_text().splitlines() if not line.startswith(("tool ", "command ", "clock "))]
+    return {name for sum_, name in files if digest(name) != sum_}
+
+
 def current(folder: Path, unit: str) -> bool:
     """Whether the files that the object was made from are those of this checkout."""
-    record = folder / f"{unit}.obj.key"
-    if not record.is_file():
-        return False
-    files = [line.split(" ", 1) for line in record.read_text().splitlines() if not line.startswith(("tool ", "command ", "clock "))]
-    return all(digest(name) == sum_ for sum_, name in files)
+    return changed(folder, unit) == set()
+
+
+def nearest(unit: str) -> tuple[Path, set[str]] | None:
+    """The object that fits the sources of this checkout best, its own or that of the main branch, and the files that are others now."""
+    own, shared = (changed(folder, unit) for folder in (cc.DEBUG, common_folder()))
+    if own is None and shared is None:
+        return None
+    mine = shared is None or own is not None and len(own) <= len(shared)
+    return (cc.DEBUG if mine else common_folder()) / f"{unit}.obj", own if mine else shared
 
 
 def choose(common: Path | None = None) -> list[Choice]:
     """An object for each unit that has one."""
-    common = (common or main_checkout() / cc.DEBUG.relative_to(ROOT)).resolve()
+    common = (common or common_folder()).resolve()
     found, old, own = [], [], 0
     for unit in sources():
         ours, shared = cc.DEBUG / f"{unit}.obj", common / f"{unit}.obj"

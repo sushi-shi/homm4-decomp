@@ -2511,6 +2511,7 @@ void t_battlefield::end_ranged_attack(int attacks)
 			m_acting_creature->clear_spell(k_spell_berserk, t_combat_action_message());
 			return;
 		}
+		assert(m_acting_creature->has_area_effect_attack());
 		add_action(handler, false);
 		begin_area_effect_attack(*m_acting_creature, m_target_position, false);
 		return;

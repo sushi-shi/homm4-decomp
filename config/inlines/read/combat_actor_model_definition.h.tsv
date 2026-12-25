@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_actor_model_definition::get_height() const	2ab5276bda28	names1	equal to 2002
+t_combat_actor_model_definition::get_key_frame(t_combat_actor_action_id) const	51572f7096f7	names1	equal to 2002
+t_combat_actor_model_definition::get_missile_origin(t_direction) const	ba09356992c3	names1	equal to 2002
+t_combat_actor_model_definition::set_height(int)	cecfb0228801	names1	equal to 2002
+t_combat_actor_model_definition::set_key_frame(t_combat_actor_action_id, int)	f57b5e8e8196	names1	equal to 2002
+t_combat_actor_model_definition::set_missile_origin(t_direction, const t_map_point_3d &)	52b10461c1b8	names1	equal to 2002
+t_combat_actor_model_definition::t_combat_actor_model_definition()	bfccc660541a	names1	equal to 2002

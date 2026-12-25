@@ -1561,9 +1561,10 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 	return false;
 }
 
-// Retail bug: the bonus is a percentage, and the division drops the fraction. The legs, torso, arms
-// and head of Legion give 50, which counts as 0. So the computer sees no worth in the growth that
-// they bring. Only the whole statue with its 100 counts. No player sees it: these artifacts were cut.
+// Retail bug: the bonus is a percentage, and the division drops the fraction. The legs,
+// torso, arms and head of Legion give 50, which counts as 0. So the computer sees no worth in
+// the growth that they bring. Only the whole statue with its 100 counts. No player sees it:
+// these artifacts were cut.
 VA(0x0051c4b0, 0x50)
 bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& effect)
 {

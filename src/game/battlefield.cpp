@@ -2969,9 +2969,12 @@ static int get_next_waypoint_index(t_combat_path const& path, int movement)
 {
 	for (int i = 0; i < path.size(); i++)
 	{
-		if (path[i].cost <= movement && !path[i].is_obstacle)
+		t_combat_path_point const& point = path[i];
+
+		if (point.cost <= movement && !point.is_obstacle)
 			return i;
 	}
+	assert(false);
 	return 0;
 }
 
@@ -3202,7 +3205,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	point = attacker.get_footprint_center(position);
 	start = point;
 	distance = target.get_object()->get_footprint_center(target_position) - point;
-	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size()) * 8 + 144;
+	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + 18) * 8;
 	sign = sign_of(distance);
 	distance = abs(distance);
 	length = distance.column;
@@ -3947,7 +3950,10 @@ int t_battlefield::get_range_factor(t_combat_creature const& creature, t_combat_
 
 	if (result == k_ranged_result_blocked || found != &target)
 		return 0;
-	return creature.get_range_effect(creature.get_edge_distance(target), result == k_ranged_result_obscured);
+
+	int factor = creature.get_range_effect(creature.get_edge_distance(target), result == k_ranged_result_obscured);
+
+	return factor;
 }
 
 DATA(0x00aa0f50)
@@ -4619,18 +4625,22 @@ void t_battlefield::get_berserk_targets(t_combat_creature const& creature, t_com
 
 		t_attack_angle_list const& angles = m_data_cache.get_attack_angles(creature, *target, false);
 
-		if (angles.empty())
-			continue;
-		angle = *angles.get_closest();
-		if (!result.empty())
+		if (!angles.empty())
 		{
-			if (best_cost < angle.path_cost)
-				continue;
-			if (best_cost > angle.path_cost)
-				result.clear();
+			angle = *angles.get_closest();
+
+			int cost = angle.path_cost;
+
+			if (!result.empty())
+			{
+				if (best_cost < cost)
+					continue;
+				if (best_cost > cost)
+					result.clear();
+			}
+			result.push_back(target);
+			best_cost = cost;
 		}
-		result.push_back(target);
-		best_cost = angle.path_cost;
 	}
 }
 
@@ -4673,8 +4683,8 @@ void t_battlefield::choose_berserk_melee_action()
 VA(0x00573ca0, 0x245)
 void t_battlefield::choose_berserk_ranged_action()
 {
-	t_combat_creature_list           targets;
 	t_combat_creature_list::iterator position;
+	t_combat_creature_list           targets;
 	int                              best_distance;
 
 	for (position = m_creatures.begin(); position != m_creatures.end(); position++)
@@ -4717,7 +4727,10 @@ void t_battlefield::choose_berserk_ranged_action()
 		if (index-- == 0)
 			break;
 	}
-	begin_ranged_attack((*position).get());
+
+	t_combat_creature* target = (*position).get();
+
+	begin_ranged_attack(target);
 }
 
 VA(0x00573ef0, 0x451)
@@ -5005,8 +5018,8 @@ void t_delayed_spell_animation::operator()(t_window* window)
 	m_previous_handler(window);
 	animation_ended();
 	m_battlefield.start_animation(m_creature, m_spell, m_handler, m_message);
-	m_previous_handler = t_handler_1<t_window*>();
-	m_handler = t_handler_1<t_window*>();
+	m_previous_handler = 0;
+	m_handler = 0;
 	m_message.clear();
 }
 

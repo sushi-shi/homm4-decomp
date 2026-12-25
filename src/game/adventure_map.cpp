@@ -389,11 +389,9 @@ namespace
 	VA(0x004cb680, 0x2f6)
 	void distribute_artifacts(t_carryover_data& carryover_data, t_adventure_map& map, bool by_color)
 	{
-		t_artifact_set const& allowed = map.get_carry_in_artifacts();
+		carryover_data.take_artifacts_from_heroes(map.get_carry_in_artifacts());
 
-		carryover_data.take_artifacts_from_heroes(allowed);
-
-		std::vector<t_carryover_artifact> artifacts = carryover_data.retrieve_artifacts(allowed);
+		std::vector<t_carryover_artifact> artifacts = carryover_data.retrieve_artifacts(map.get_carry_in_artifacts());
 
 		if (artifacts.empty())
 			return;
@@ -411,7 +409,7 @@ namespace
 				continue;
 			is_done = true;
 
-			t_creature_stack_set stacks = build_creature_stack_set(map, player_number);
+			t_creature_stack_set const& stacks = build_creature_stack_set(map, player_number);
 
 			if (stacks.empty())
 				continue;
@@ -1540,19 +1538,19 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put<char>(stream, m_can_choose_position);
 	write_terrain_map(stream);
 
-	int                  level_count = m_tiles.get_levels();
-	int                  size = m_tiles.get_size();
-	t_adv_map_point      point;
+	t_adv_map_point                point;
+	int                            level_count = m_tiles.get_levels();
+	int                            size = m_tiles.get_size();
+	t_adventure_tile_vertex const* vertex;
+	int                            count;
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
 		for (point.row = 0; point.row < size + 1; point.row++)
 		{
 			point.column = m_vertices.get_row_start(point.row);
-
-			t_adventure_tile_vertex const* vertex = &m_vertices.get(point);
-			int                            count = m_vertices.get_row_size(point.row);
-
+			vertex = &m_vertices.get(point);
+			count = m_vertices.get_row_size(point.row);
 			handler->increment(count * 5);
 			while (count--)
 			{
@@ -1668,11 +1666,11 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 		if (node->object != 0)
 		{
 			handler->increment(k_progress_per_object);
-			if (!write_adventure_object(stream, header, node->object.get()))
-			{
-				assert(false);
+
+			t_adventure_object* object = node->object.get();
+
+			if (!write_adventure_object(stream, header, object))
 				return;
-			}
 		}
 	}
 	if (!write_caravans(stream))
@@ -1698,10 +1696,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	{
 		put<char>(stream, 1);
 		if (!combat->write(stream))
-		{
-			assert(false);
 			return;
-		}
 	}
 	put(stream, m_standard_victory_condition);
 	put(stream, m_victory_timer);
@@ -2118,7 +2113,8 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			if (m_carry_in_data != 0)
 			{
 				assert(m_carry_out_data != 0);
-				// The debug build adds the score to m_carry_in_data as well; Complete does not.
+				// The debug build checks the count of m_carry_in_data and adds the score there as
+				// well; Complete does neither.
 				assert(m_carry_out_data->get_scenario_score_count() == i);
 				m_carry_out_data->add_scenario_score(score, 0);
 			}
@@ -2784,8 +2780,8 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 	}
 }
 
-// Evidence: the debug build has i++ in the loop. Complete copies more of the destructor of the path
-// finder than i++ leaves room for.
+// Evidence: with this name of the path finder the size and all distances from call to call are
+// those of the debug build.
 VA(0x004d7e90, 0x3b7)
 void t_adventure_map::mark_danger()
 {
@@ -2808,9 +2804,9 @@ void t_adventure_map::mark_danger()
 	int                                         team = player->get_team();
 	std::list<t_counted_ptr<t_army> >::iterator i;
 	std::list<t_counted_ptr<t_army> >::iterator end = m_armies.end();
-	t_adventure_path_finder                     finder(*this);
+	t_adventure_path_finder                     path_finder(*this);
 
-	finder.set_path_type(k_path_search_shown_danger);
+	path_finder.set_path_type(k_path_search_shown_danger);
 	for (i = m_armies.begin(); i != end; ++i)
 	{
 		t_army& army = **i;
@@ -2821,8 +2817,8 @@ void t_adventure_map::mark_danger()
 			continue;
 		if (army.empty() || army.is_graveyard())
 			continue;
-		finder.set_army(&army);
-		mark_attack_area(army, *this, finder);
+		path_finder.set_army(&army);
+		mark_attack_area(army, *this, path_finder);
 	}
 }
 
@@ -2875,13 +2871,11 @@ void t_adventure_map::clear_selection()
 	m_selection_marker = 0;
 }
 
-// Evidence: the debug build has no tests for the replay map.
+// Evidence: the debug build does not ask the frame.
 VA(0x004d8520, 0x12c)
 void t_adventure_map::display_selection(t_adventure_object* object)
 {
-	if (m_is_replay_map == true)
-		return;
-	if (object->get_map_id() == -1)
+	if (m_is_replay_map == true || object->get_map_id() == -1)
 		return;
 
 	t_adventure_frame* frame = 0;
@@ -4557,30 +4551,30 @@ void t_adventure_map::process_placed_events(std::string const& name, t_army& arm
 	{
 		t_counted_ptr<t_global_placed_event>& event = m_placed_events[i];
 
-		if (string_insensitive_compare(event->get_name(), name) != 0
-		    || !event->ownership_test(&get_current_player()))
-			continue;
-		if (event->get_message().size() != 0)
-			get_map_window()->halt_movement();
-
-		t_adventure_frame* frame = army.get_adventure_frame();
-
-		event->execute_effects(*army.get_owner(), frame);
-		frame->update();
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &army.get_position(), object.get()));
-		if (is_game_over())
-			return;
-		frame->update();
-		post_execute_validate(&army);
-		if (t_abstract_script_action::pending_removal())
+		if (string_insensitive_compare(event->get_name(), name) == 0 && event->ownership_test(&get_current_player()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_global_placed_event;
+			if (event->get_message().size() != 0)
+				get_map_window()->halt_movement();
+
+			t_adventure_frame* frame = army.get_adventure_frame();
+
+			event->execute_effects(*army.get_owner(), frame);
+			frame->update();
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &army.get_position(), object.get()));
+			if (is_game_over())
+				return;
+			frame->update();
+			post_execute_validate(&army);
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_global_placed_event;
+			}
+			process_continuous_events(frame);
 		}
-		process_continuous_events(frame);
 	}
 }
 
@@ -6225,7 +6219,9 @@ void t_adventure_map::remove_caravan(t_counted_ptr<t_caravan> caravan)
 	i = m_caravans.find(caravan);
 	while (i != m_caravans.end() && *i != caravan)
 		i++;
-	if (i != m_caravans.end())
+	if (i == m_caravans.end())
+		assert(false);
+	else
 		m_caravans.erase(i);
 	if (m_is_recording_events)
 	{

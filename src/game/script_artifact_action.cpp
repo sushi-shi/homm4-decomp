@@ -165,7 +165,7 @@ void t_script_take_artifact::make_adjustment(t_creature_stack* stack, t_creature
 
 		if (hero != 0)
 		{
-			for (t_artifact_slot slot = k_artifact_slot_bow; !found && slot < k_artifact_slot_count; enum_incr(slot))
+			for (t_artifact_slot slot = k_artifact_slot_bow; !found && slot < k_artifact_slot_hero_count; enum_incr(slot))
 			{
 				if (hero->get_artifact(slot).get_icon() == icon)
 				{
@@ -225,7 +225,7 @@ void t_script_take_artifact::make_adjustment(t_creature_array* army,
 
 			if (hero != 0)
 			{
-				for (t_artifact_slot slot = k_artifact_slot_bow; !found && slot < k_artifact_slot_count; enum_incr(slot))
+				for (t_artifact_slot slot = k_artifact_slot_bow; !found && slot < k_artifact_slot_hero_count; enum_incr(slot))
 				{
 					if (hero->get_artifact(slot).get_icon() == icon)
 					{

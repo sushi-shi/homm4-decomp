@@ -385,20 +385,6 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	trim(result, creature.get_combat_movement());
 }
 
-VA(0x0050cc90, 0x40)
-bool operator<(t_attack_angle const& left, t_attack_angle const& right)
-{
-	if (left.angle < right.angle)
-		return true;
-	if (left.angle > right.angle)
-		return false;
-	if (left.position.row < right.position.row)
-		return true;
-	if (left.position.row > right.position.row)
-		return false;
-	return left.position.column < right.position.column;
-}
-
 VA(0x0050ccd0, 0x13a)
 t_combat_creature_list const& t_ai_combat_data_cache::get_creature_interferes_with_list(t_combat_creature const& creature)
 {

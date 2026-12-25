@@ -828,10 +828,10 @@ bool is_legal(t_town_type town, t_town_building building)
 
 // Dead in retail (never called), and incomplete: two more calls follow init().
 //
-// Evidence: in the debug build (0x21f bytes) they stand at 0x1df and at 0x1f6. By their distances
-// the first asks a member function without arguments and stores its result in a member of the town,
-// and the second calls a function of another member. Which ones is not known. The name of the model
-// is from the Mac version, which kept the text without the function.
+// Evidence: in the debug build (0x21f bytes) they stand at 0x1df and at 0x1f6. By its distance the
+// first is a member function without arguments of t_town, t_abstract_town or their first base. The
+// 18 bytes behind it fit more than one form, so the second and the two names are not known. The
+// name of the model is from the Mac version, which kept the text without the function.
 t_town::t_town()
 	: t_abstract_town("castle-towns.order fort")
 {
@@ -937,6 +937,10 @@ bool t_town::has_built() const
 }
 
 // A new dwelling has half of a week's growth, and half a creature more.
+//
+// Retail bug: nobody asks whether the building stands already. An event that builds it once more
+// sets the creatures that wait in the dwelling, or the portal, back to those of a new one, and
+// lets the heroes use a grove, an arena, an academy or training grounds again.
 VA(0x00894270, 0x130)
 void t_town::create_building(t_town_building building)
 {

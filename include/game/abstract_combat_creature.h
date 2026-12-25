@@ -1,7 +1,7 @@
 // A creature or a hero in combat without its place on the battlefield: the rules look at this part,
 // and the calculation of a combat that nobody watches needs no more.
 //
-// Evidence: partial. The virtual functions stand in the order of the tables 0x0097065c, 0x0097066c
+// Evidence: the virtual functions stand in the order of the tables 0x0097065c, 0x0097066c
 // and 0x0097067c, with the names of the debug map. The members come from the constructors
 // 0x0040c040 and 0x0040c400 and from read (0x0040d2b0), their names from the functions of one line
 // behind them. The place of t_abstract_target in front of t_has_defense and the table of virtual

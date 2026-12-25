@@ -165,7 +165,7 @@ static void tally_army(t_creature_array const& army, t_player& player, t_map_siz
 		int j;
 		int value;
 
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			value = get_artifact_value(stack.get_artifact(slot), map_size);
 			if (value > 0)

@@ -36,7 +36,7 @@ include/game/abstract_stationary_adv_object.h	0	0
 include/game/abstract_target.h	2	0	
 src/game/abstract_tile.cpp	14	0	read twice
 include/game/abstract_tile.h	39	0	
-src/game/abstract_town.cpp	44	0	
+src/game/abstract_town.cpp	44	0	read twice
 include/game/abstract_town.h	7	0	
 src/game/academy.cpp	5	0	
 include/game/academy.h	0	0	
@@ -73,7 +73,7 @@ src/game/adv_chain_link.cpp	1	0
 include/game/adv_chain_link.h	0	0	
 src/game/adv_coliseum.cpp	5	0	
 include/game/adv_coliseum.h	0	0	
-src/game/adv_dwelling.cpp	36	1	
+src/game/adv_dwelling.cpp	36	1	read twice
 include/game/adv_dwelling.h	5	0	
 src/game/adv_ferry.cpp	5	0	
 include/game/adv_ferry.h	0	0	
@@ -114,20 +114,17 @@ src/game/adv_actor_model.cpp	15	0
 include/game/adv_actor_model.h	2	0	
 src/game/adv_actor_model_cache.cpp	15	0	
 include/game/adv_actor_model_cache.h	0	0	
-include/game/adventure_ai.h	4	0	
-src/game/adventure_ai.cpp	162	14	do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
-src/game/adventure_ai.cpp	162	13	do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 include/game/adventure_ai.h	4	0	read twice
-src/game/adventure_ai.cpp	162	13	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
+src/game/adventure_ai.cpp	162	14	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names
 include/game/adv_object_model.h	11	0	
 src/game/adv_object_model_cache.cpp	2	0	
 include/game/adv_object_model_cache.h	0	0	
 src/game/adv_object_strings.cpp	10	0	
 include/game/adv_object_strings.h	0	0	
-src/game/adv_object_type.cpp	64	0	
-include/game/adv_object_type.h	6	0	
-include/game/adv_object_type_properties.h	14	0	
+src/game/adv_object_type.cpp	64	0	-
+include/game/adv_object_type.h	6	0	-
+include/game/adv_object_type_properties.h	14	0	-
 src/game/adv_ocean_bottle.cpp	2	0	
 include/game/adv_ocean_bottle.h	0	0	
 src/game/adv_prison.cpp	11	0	
@@ -154,7 +151,7 @@ src/game/adv_teleporter_exit.cpp	4	0
 include/game/adv_teleporter_exit.h	1	0	
 src/game/adv_temple.cpp	11	0	show_bonus and get_result stand in front of their callers; the thunks are in the order of the executable now
 include/game/adv_temple.h	1	0	
-src/game/adv_trading_post.cpp	2	0	
+src/game/adv_trading_post.cpp	2	0	read twice
 include/game/adv_trading_post.h	0	0	
 src/game/adv_training_grounds.cpp	4	0	
 include/game/adv_training_grounds.h	0	0	
@@ -219,8 +216,8 @@ include/game/adventure_map.h	86	0
 src/game/adventure_map.cpp	286	1	choose_next_month_creature is not exact. Against the debug build stay: one place in the frame of get_or_add_player_number, 6 bytes in get_random_potion, two calls in attach_event_to_adventure_map; what Complete arranged anew is not worked out
 include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
 src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
-include/game/ai_town_data_cache.h	6	0	-
-src/game/ai_town_data_cache.cpp	2	0	-
+include/game/ai_town_data_cache.h	6	0	read twice
+src/game/ai_town_data_cache.cpp	2	0	read twice
 include/game/attackable_obstacle.h	1	0	-
 src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
 include/game/adventure_map_view_cell.h	12	0	-
@@ -245,11 +242,7 @@ include/game/adventure_treasure_map.h	0	0	-
 src/game/adventure_treasure_map.cpp	8	0	-
 include/game/ai_army_builder.h	0	0	read twice
 include/game/ai_army_data_cache.h	16	0	read twice; three members that nothing in Complete reads
-include/game/ai_combat_data_cache.h	5	1	eight members that nothing in Complete reads
-src/game/ai_combat_data_cache.cpp	38	2	a point that generate_attack_angles never uses
 include/game/ai_importance.h	0	0	-
-include/game/ai_town_data_cache.h	6	0	read twice
-src/game/ai_town_data_cache.cpp	2	0	read twice
 include/game/alignment_relationship.h	0	0	-
 src/game/alignment_relationship.cpp	1	0	-
 include/game/angle.h	1	0	-
@@ -302,22 +295,15 @@ src/game/ai_value.cpp	100	2	read twice; ai_value_of_magic_skill_increase calls o
 include/game/army.h	10	0	-
 src/game/army.cpp	103	0	-
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names; read twice
-src/game/army_dialog_base.cpp	54	0	read twice
-include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
-src/game/army_dialog_base.cpp	54	1	-
+src/game/army_dialog_base.cpp	54	1	read twice
 include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess; read twice
 src/game/army_list_window.cpp	21	0	read twice
-src/game/army_dialog_base.cpp	54	1	read twice
-include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
-src/game/army_list_window.cpp	21	0	-
 include/game/artifact_props.h	57	0	-
 include/game/attack.h	0	0	-
 src/game/attack.cpp	19	0	resolve names the ids of the creatures in front of three rolls and not of the fourth
 include/game/attack_angle.h	0	0	-
 include/game/attackable_object.h	6	0	-
 src/game/attackable_object.cpp	15	0	-
-include/game/attackable_obstacle.h	1	0	-
-src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
 
 # 3: automatic_spells to combat_context_army
 include/game/automatic_spells.h	0	0	-
@@ -396,7 +382,7 @@ include/game/button_cache.h	1	0	-
 include/game/button_group.h	1	0	-
 src/game/button_group.cpp	7	0	comments
 include/game/buy_building_detail.h	0	0	-
-src/game/buy_building_detail.cpp	5	0	-
+src/game/buy_building_detail.cpp	5	0	read twice
 include/game/buy_building_window.h	0	0	read twice
 src/game/buy_building_window.cpp	8	0	comments, and the indentation of two switches; read twice
 include/game/cache_base.h	2	0	-
@@ -418,11 +404,11 @@ src/game/campfire.cpp	5	0	-
 include/game/can_cast.h	0	0	-
 src/game/can_cast.cpp	35	0	new Retail bug: Immortality replaces a stronger Guardian Angel (check_existing)
 include/game/caravan.h	6	0	-
-src/game/caravan.cpp	9	0	-
+src/game/caravan.cpp	9	0	read twice
 include/game/caravan_memory_cache.h	0	0	-
-src/game/caravan_memory_cache.cpp	16	0	-
+src/game/caravan_memory_cache.cpp	16	0	read twice
 include/game/caravan_set.h	1	0	-
-src/game/caravan_set.cpp	8	0	-
+src/game/caravan_set.cpp	8	0	read twice
 include/game/carryover_data.h	5	0	the hero lists are heaps: said at the members
 src/game/carryover_data.cpp	37	1	new Retail bug: append and distribute_human_heroes break the heaps; k_town_none and k_hero_class_none for -1; read twice
 include/game/carryover_hero.h	0	0	-
@@ -557,8 +543,6 @@ include/game/combat_spell_registration.h	3	0	-
 src/game/combat_spell_registration.cpp	4	0	-
 include/game/combat_spell_single_target.h	2	0	read twice
 src/game/combat_spell_single_target.cpp	220	0	read twice
-include/game/combat_spell_single_target.h	2	0	-
-src/game/combat_spell_single_target.cpp	220	0	read twice
 include/game/combat_start_position.h	0	0	-
 src/game/combat_start_position.cpp	0	0	-
 include/game/combat_target.h	6	0	-
@@ -636,7 +620,6 @@ include/game/creature_traits.h	2	0	-
 src/game/creature_traits.cpp	24	0	which two creatures is_ownable leaves out is chosen
 include/game/default_artifacts.h	0	0	-
 src/game/default_artifacts.cpp	96	0	k_artifact_effect_creature_defense of Angel's Blade should be k_artifact_effect_demon_slayer; read twice
-src/game/default_artifacts.cpp	96	0	-
 
 # 5: default_heroes to help_balloon
 include/game/default_heroes.h	4	0	-
@@ -670,7 +653,7 @@ src/game/dialog_campaign_selection.cpp	9	0	read twice
 include/game/dialog_caravan_arrivals.h	0	0	-
 src/game/dialog_caravan_arrivals.cpp	9	0	the place of `point` and `offset` in init_dialog: the Chinese edition speaks against that of the debug build
 include/game/dialog_caravan_creation.h	2	0	a member that nothing uses has no name
-src/game/dialog_caravan_creation.cpp	37	1	cancel without `inline`; the braces in update_text_and_creators and the two centered texts in init_dialog are chosen
+src/game/dialog_caravan_creation.cpp	37	1	cancel without `inline`; the braces in update_text_and_creators and the two centered texts in init_dialog are chosen; read twice
 include/game/dialog_caravan_initial.h	0	0	-
 src/game/dialog_caravan_initial.cpp	3	0	-
 include/game/dialog_caravan_view.h	0	0	-
@@ -679,7 +662,7 @@ include/game/dialog_charm.h	1	0	-
 src/game/dialog_charm.cpp	8	0	-
 include/game/dialog_cheat.h	0	0	-
 include/game/dialog_choose_lord.h	0	0	-
-src/game/dialog_choose_lord.cpp	10	0	-
+src/game/dialog_choose_lord.cpp	10	0	read twice
 include/game/dialog_cinematic.h	0	0	-
 src/game/dialog_cinematic.cpp	6	0	-
 include/game/dialog_coliseum.h	2	0	a member that nothing uses has no name
@@ -691,7 +674,7 @@ src/game/dialog_combat_options.cpp	8	0	-
 include/game/dialog_combat_results.h	0	0	-
 src/game/dialog_combat_results.cpp	11	0	-
 include/game/dialog_creature_portal.h	0	0	-
-src/game/dialog_creature_portal.cpp	3	0	-
+src/game/dialog_creature_portal.cpp	3	0	read twice
 include/game/dialog_enemy_runs.h	2	0	-
 src/game/dialog_enemy_runs.cpp	4	0	-
 include/game/dialog_file.h	0	0	-
@@ -703,7 +686,7 @@ src/game/dialog_garrison.cpp	12	0	create_garrison_window: a third question of th
 include/game/dialog_high_score.h	0	0	-
 src/game/dialog_high_score.cpp	15	0	-
 include/game/dialog_kingdom_trade.h	0	0	a member that nothing uses has no name
-src/game/dialog_kingdom_trade.cpp	13	0	-
+src/game/dialog_kingdom_trade.cpp	13	0	read twice
 src/game/dialog_learned_spells.cpp	3	0	-
 include/game/dialog_load_game.h	0	0	-
 src/game/dialog_load_game.cpp	7	0	-
@@ -714,7 +697,7 @@ src/game/dialog_magic_university.cpp	1	0	-
 include/game/dialog_mana_vortex.h	0	0	a member that nothing uses has no name
 src/game/dialog_mana_vortex.cpp	6	0	-
 include/game/dialog_marketplace.h	1	0	-
-src/game/dialog_marketplace.cpp	16	0	market_material_clicked: a call at the start of the debug build is not known, Complete has none
+src/game/dialog_marketplace.cpp	16	0	market_material_clicked: a call at the start of the debug build is not known, Complete has none; read twice
 include/game/dialog_necromancy.h	0	0	-
 src/game/dialog_necromancy.cpp	10	0	-
 src/game/dialog_network_direct_connect.cpp	6	0	-
@@ -974,7 +957,7 @@ src/game/network_peer.cpp	21	0	new in Complete; a wide name is copied to a narro
 include/game/network_player_info.h	1	0	
 include/game/network_player_map.h	0	0	
 src/game/network_player_map.cpp	4	0	
-src/game/network_session.cpp	3	0	
+src/game/new_class_dialog.cpp	3	0	
 include/game/network_setup.h	1	0	four members without a name
 include/game/new_game_details.h	6	0	m_unknown_102: no name that is proven
 src/game/new_game_details.cpp	3	0	
@@ -1197,7 +1180,7 @@ src/game/script_arithmetic_expression.cpp	16	0	-
 src/game/script_army_boolean_expression.cpp	19	0	-
 src/game/script_artifact_action.cpp	10	0	-
 src/game/script_branch_action.cpp	13	0	-
-src/game/script_build_building.cpp	8	0	-
+src/game/script_build_building.cpp	8	0	read twice
 src/game/script_change_owner.cpp	8	0	-
 src/game/script_combat.cpp	20	0	-
 src/game/script_conditional_action.cpp	8	0	-
@@ -1253,14 +1236,9 @@ src/game/scenario_cut_scene_id.cpp	10	0	-
 src/game/scenario_cut_scene_info.cpp	6	0	-
 src/game/scenario_info_window.cpp	5	0	-
 src/game/school_of_magic.cpp	16	0	read twice
-src/game/score_computer.cpp	6	0	-
-include/game/adv_object_type.h	6	0	-
-include/game/adv_object_type_properties.h	14	0	-
-include/game/map_renderer.h	4	0	-
-src/game/adv_object_type.cpp	64	0	-
-src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
-src/game/school_of_magic.cpp	16	0	-
 src/game/score_computer.cpp	6	0	read twice
+include/game/map_renderer.h	4	0	-
+src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-
@@ -1273,8 +1251,6 @@ include/game/sequence_loader.h	0	0	-
 src/game/sequence_loader.cpp	4	0	-
 include/game/simulated_combat.h	17	0	read twice
 src/game/simulated_combat.cpp	49	3	record_results: the debug build has two calls more that are not explained; read twice
-include/game/simulated_combat.h	17	0	read twice
-src/game/simulated_combat.cpp	49	3	read twice; record_results: the debug build has two calls more that are not explained
 include/game/seminary_window.h	0	0	-
 src/game/seminary_window.cpp	16	0	read twice
 include/game/shared_array.h	13	0	-
@@ -1310,8 +1286,7 @@ include/game/skill_type.h	0	0	-
 include/game/sorted_clip_list.h	0	0	-
 src/game/sorted_clip_list.cpp	30	0	read twice
 include/game/sound.h	6	0	-
-src/game/sound.cpp	45	0	create_buffer, play and update: a few bytes or a call of the debug build are not explained; read twice
-src/game/sound.cpp	45	1	create_buffer, play and update: a few bytes or a call of the debug build are not explained
+src/game/sound.cpp	45	1	create_buffer, play and update: a few bytes or a call of the debug build are not explained; read twice
 include/game/sound_cache.h	1	0	-
 src/game/sound_cache.cpp	18	0	-
 include/game/sound_configurations.h	0	0	-
@@ -1412,14 +1387,12 @@ include/game/town_list.h	0	0	-
 include/game/town_list_bitmaps.h	0	0	-
 include/game/town_list_window.h	2	0	read twice
 src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known; read twice
-include/game/town_list_window.h	2	0	-
-src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known
 include/game/town_prison_window.h	0	0	a member that nothing uses has no name
 src/game/town_prison_window.cpp	8	0	-
 include/game/town_properties.h	0	0	-
 src/game/town_properties.cpp	3	0	-
 include/game/town_school_skills.h	0	0	-
-src/game/town_school_skills.cpp	1	0	-
+src/game/town_school_skills.cpp	1	0	read twice
 include/game/town_type.h	0	0	-
 src/game/town_type.cpp	1	0	-
 include/game/town_type_set.h	2	0	-
@@ -1459,7 +1432,7 @@ src/game/war_institute.cpp	15	0	read twice
 include/game/wave_stream.h	0	0	-
 src/game/wave_stream.cpp	2	0	-
 include/game/weekly_generator.h	2	0	-
-src/game/weekly_generator.cpp	20	0	-
+src/game/weekly_generator.cpp	20	0	read twice
 include/game/window.h	23	0	-
 include/game/window_background.h	4	0	-
 src/game/window_background.cpp	8	0	-

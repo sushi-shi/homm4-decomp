@@ -188,12 +188,16 @@ an error only where another part of the game shows what was wanted:
 - **The Potion of Immortality**: its text promises it for every combat.
 - **Equal speed**: the two kinds of combat ask the same question and answer it the other way round.
 
-**We cannot tell** whether Tactics, Leadership and the artifacts for the whole army were left out on purpose. Offense and Defense
-are read a few lines away, so they may have been forgotten; there is no trace of it.
+**Tactics, Leadership and the artifacts for the whole army** we count as left out on purpose, or never thought of: no edition from
+the first release to Complete reads them here, and the debug build of 2002 has no test and no switched-off line at that place. So
+nothing was lost on the way.
+
+**How old it is.** All these errors are in the first release of March 2002, and nobody touched them in the patches and add-ons.
+Only the Catapult's is new: it came with Winds of War, and so did its ability.
 
 ## Why it is so
 
 This is our reading; nothing in the program says it. Quick combat looks like a tool of the computer players that was later given
 to the players. It counts what is easy to count for a whole army and leaves out what needs a field. The creatures and artifacts of
-the two expansions got their new abilities in the combat by hand, and nobody added them here. And an error in it is hard to see:
+the two add-ons got their new abilities in the combat by hand, and nobody added them here. And an error in it is hard to see:
 one gets a result, and a result always looks possible.

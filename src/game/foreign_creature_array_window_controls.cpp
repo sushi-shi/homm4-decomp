@@ -69,7 +69,7 @@ VA(0x0071cd00, 0xde)
 void setup_foreign_creature_array_window_controls(t_adventure_map& map, t_creature_array_window* window)
 {
 	if (map.get_map_window() != 0 && map.get_map_window()->get_frame() != 0 &&
-	    map.get_map_window()->get_frame()->get_replay_map() != 0)
+	    !map.get_map_window()->get_frame()->can_act())
 	{
 		window->set_allow_drags(false);
 		return;

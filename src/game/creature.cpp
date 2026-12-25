@@ -297,7 +297,7 @@ int t_creature::get_number() const
 }
 
 VA(0x0063dc10, 0x2a)
-t_cached_ptr<t_bitmap_layer> t_creature::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_creature::get_portrait(int size, bool as_living) const
 {
 	return get_creature_portrait(m_type, size);
 }
@@ -366,17 +366,17 @@ bool t_creature::knows_spell(t_spell spell) const
 }
 
 VA(0x0063dd90, 0xbc)
-int t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_creature::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
-	if (base < 0)
-		base = m_number;
+	if (number < 0)
+		number = m_number;
 
 	int percentage = grail_data.get_grail_spell_bonus(get_spell_alignment(spell)) + 100;
 
 	if (spell == k_spell_rebirth)
 		return get_basic_spell_power(spell, 0, m_number * percentage);
 	if (spell_is(spell, k_spell_property_damage | k_spell_property_summoning, false) || spell == k_spell_resurrection)
-		return get_basic_spell_power(spell, 0, get_traits().spell_power * percentage * base / 100);
+		return get_basic_spell_power(spell, 0, get_traits().spell_power * percentage * number / 100);
 	return get_basic_spell_power(spell, 0, percentage);
 }
 
@@ -502,19 +502,19 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 }
 
 VA(0x0063e2c0, 0x18)
-void t_creature::get_income(int days, t_material_array& result) const
+void t_creature::get_income(int day, t_material_array& result) const
 {
 	if (m_type == k_creature_peasant)
 		result[k_gold] += m_number;
 }
 
 VA(0x0063e2e0, 0xbf)
-void t_creature::process_new_day(t_player* player, bool in_town, t_creature_array* army, int day)
+void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
-	t_creature_stack::process_new_day(player, in_town, army, day);
+	t_creature_stack::process_new_day(player, creatures_grow, army, day);
 	if (m_type == k_creature_peasant && player != 0)
 		player->gain(k_gold, get_number());
-	if (player != 0 || !in_town)
+	if (player != 0 || !creatures_grow)
 		return;
 
 	int growth = (m_number << 8) / 10;

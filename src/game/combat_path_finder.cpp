@@ -17,7 +17,7 @@
 #include "va.h"
 
 int const k_step_cost = 100;
-int const k_tower_cost = 400;        // to climb down from a tower
+int const k_tower_cost = 400;        // to climb onto a tower or down from it
 int const k_attack_only_cost = 500;  // of a step that only an attack can make
 int const k_battlefield_edge = 200;
 
@@ -80,7 +80,7 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 			first.is_obstacle = false;
 			first.is_tower = false;
 			first.is_wall = false;
-			first.is_attack_only = false;
+			first.is_in_attack_reach = false;
 			first.last_point = start;
 			first.direction = get_direction(start, point);
 			m_queue.push(first);
@@ -355,11 +355,11 @@ void t_combat_path_finder::generate_paths()
 
 				if (distance > maximum_attack_distance)
 					continue;
-				if (data.is_attack_only && data.attack_distance <= distance)
+				if (data.is_in_attack_reach && data.attack_distance <= distance)
 					continue;
 				data.cost = old_data.cost + k_attack_only_cost;
 				data.last_point = point;
-				data.is_attack_only = true;
+				data.is_in_attack_reach = true;
 				data.direction = direction;
 				data.attack_distance = distance;
 				m_queue.push(t_combat_path_point(position, data));
@@ -371,11 +371,11 @@ void t_combat_path_finder::generate_paths()
 			{
 				if (old_data.cost > movement)
 					continue;
-				if (data.is_attack_only && data.attack_distance <= (direction & 1) + 2)
+				if (data.is_in_attack_reach && data.attack_distance <= (direction & 1) + 2)
 					continue;
 				data.cost = old_data.cost + k_attack_only_cost;
 				data.last_point = point;
-				data.is_attack_only = true;
+				data.is_in_attack_reach = true;
 				data.direction = direction;
 				data.attack_distance = (direction & 1) + 2;
 				m_queue.push(t_combat_path_point(position, data));
@@ -416,7 +416,7 @@ void t_combat_path_finder::generate_paths()
 			if (data.is_reached && cost >= data.cost)
 				continue;
 			data.attack_distance = (direction & 1) + 2;
-			data.is_attack_only = old_data.cost <= movement;
+			data.is_in_attack_reach = old_data.cost <= movement;
 			data.landing_point = position;
 			data.cost = cost;
 			data.blocked_cost = blocked_cost;

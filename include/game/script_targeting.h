@@ -1,7 +1,7 @@
 // Finds whom a script is about, and runs the scripts of heroes.
 //
 // The first army is the garrison of a town, the second the one the script is about; a script of a town has no
-// second army, and then the garrison stands together with the one that visits the town.
+// second army, and then the target "army" means the other army, the one at the town.
 #ifndef SCRIPT_TARGETING_H
 #define SCRIPT_TARGETING_H
 

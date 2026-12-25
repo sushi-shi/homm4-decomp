@@ -41,9 +41,10 @@ public:
 
 protected:
 	void send_battle_message(t_army const* army, std::string const& name) const; // to the owner of the attacked army
-	// Moves the army to the cells next to the exit. An army that stands in the way is attacked. The handler is called when
-	// the army has arrived.
-	void teleport_army(t_gateway_base const& exit, t_army* army, t_adventure_frame* frame, bool attack_own_army,
+	// Moves the army to the cells next to the exit. An enemy's army that stands in the way is attacked. An army of the same
+	// player or of an ally exchanges creatures with it if meet_own_army is set; else the way is refused. The handler is called
+	// when the army has arrived.
+	void teleport_army(t_gateway_base const& exit, t_army* army, t_adventure_frame* frame, bool meet_own_army,
 	                   std::string const& text = "", t_handler_1<t_army*> handler = t_handler_1<t_army*>());
 
 	std::string m_name; // empty if it has only that of its kind

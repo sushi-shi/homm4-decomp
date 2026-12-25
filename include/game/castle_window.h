@@ -60,7 +60,7 @@ protected:
 	};
 
 	void close_click(t_button* button);
-	void create_creature_window(t_screen_rect& rect, t_creature_type type, t_town_building building, int quantity, int index);
+	void create_creature_window(t_screen_rect& position, t_creature_type type, t_town_building building, int quantity, int index);
 	void material_update();
 	void purchase_all_click(t_button* button);
 	void recruit_creatures(t_button* button, int index);

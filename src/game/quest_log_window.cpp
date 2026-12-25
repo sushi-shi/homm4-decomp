@@ -22,8 +22,12 @@
 #include "tile_size.h"
 #include "va.h"
 
-DATA(0x00ac1638)
-static t_bitmap_group_cache k_quest_log_bitmaps("dialog.quest_log");
+namespace
+{
+	DATA(0x00ac1638)
+	t_bitmap_group_cache k_quest_log_bitmaps("dialog.quest_log");
+}
+
 DATA(0x00ac1620)
 static t_external_string const k_text_quest_log("quest_log_title.misc");
 

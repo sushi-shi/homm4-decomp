@@ -14,7 +14,8 @@
 
 namespace
 {
-	// An ally keeps the heroes and gets no creatures in exchange for others.
+	// Nothing can be taken from an ally. The player can give creatures, but no hero, and only to an empty place or to creatures of
+	// the same kind.
 	VA(0x0071cb70, 0xd6)
 	void validate_allied_drag_drop(t_creature_array_window::t_drag_drop_validate_data const& data, bool& valid,
 	                               int player_number)

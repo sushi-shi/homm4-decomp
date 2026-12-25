@@ -781,7 +781,7 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	new_path_finder.reset(new t_adventure_path_finder(*m_adventure_map));
 	path_finder = new_path_finder.get();
 	path_finder->set_army(enemy);
-	path_finder->set_path_type(k_path_search_1);
+	path_finder->set_path_type(k_path_search_enemy_attack);
 	if (!path_finder->get_path(army->get_position(), path))
 		return;
 	handler();
@@ -810,7 +810,7 @@ void t_adventure_map_window::move_enemy_army(t_army* army, t_adv_map_point const
 	t_adventure_path_finder path_finder(*m_adventure_map);
 
 	path_finder.set_army(army);
-	path_finder.set_path_type(k_path_search_1);
+	path_finder.set_path_type(k_path_search_enemy_attack);
 	if (!path_finder.get_path(point, path))
 		return;
 	m_enemy_army = army;

@@ -14,10 +14,10 @@ class t_creature_icon_window : public t_window
 {
 public:
 	// The creature may be 0.
-	t_creature_icon_window(t_screen_rect const& rect, t_window* parent, t_abstract_creature const* creature, bool living);
+	t_creature_icon_window(t_screen_rect const& rect, t_window* parent, t_abstract_creature const* creature, bool as_living);
 
 	void clear_creature();
-	void set_creature(t_abstract_creature const* creature, bool living);
+	void set_creature(t_abstract_creature const* creature, bool as_living);
 
 protected:
 	t_cached_ptr<t_bitmap_group> m_bitmaps;

@@ -38,7 +38,7 @@ struct t_saved_game_header
 	int                 id;                               // a random number
 	int                 size;                             // rows, and columns
 	int                 teams[k_max_players];      // from 49, else 1
-	unsigned int        turn_duration_index;              // from 51
+	unsigned int        turn_duration;                    // from 51: in milliseconds, 0 without a limit
 	int                 version;                          // from 12 to 58
 	unsigned int        expansion;                        // from 57
 };

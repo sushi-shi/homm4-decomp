@@ -418,6 +418,8 @@ void t_seminary_window::hero_selection_change(t_creature_array_window* window, i
 VA(0x00840720, 0x4a)
 void t_seminary_window::choose_skill(t_button* button, int index)
 {
+	t_screen_point origin(0, 0); // Dead in retail (never used)
+
 	if (button != 0)
 	{
 		if (!button->is_pressed())
@@ -433,8 +435,6 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 //
 // Evidence: the 2002 build has two calls there. The first one returns 16 bytes, the second one takes them, and its result
 // is thrown away. Of the inline functions of that build only get_client_rect with width or height does this; width is chosen.
-// Open: the empty title in the check has another place in the frame. It gets the right one when choose_skill has one more
-// temporary of eight bytes or more, also in the branch that is dead here; 2002 has a call at +22 there that is not known.
 VA(0x00840770, 0x385)
 void t_seminary_window::buy_clicked(t_button* button)
 {

@@ -685,7 +685,7 @@ static void mark_path_area(t_isometric_map<bool>& map, t_combat_creature const& 
 
 static void mark_path_cell(t_isometric_map<bool>& map, t_combat_creature const& creature, t_map_point_2d const& position)
 {
-	t_battlefield&            battlefield = creature.get_battlefield();
+	t_battlefield&            battlefield = creature.get_battlefield(); // Dead in retail (never read)
 	t_combat_footprint const& footprint = creature.get_footprint();
 	int                       size = footprint.get_size();
 	t_map_point_2d            offset;

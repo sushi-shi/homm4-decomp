@@ -203,7 +203,7 @@ VA(0x0087c390, 0x3b7)
 double get_summoning_value(t_combat_creature const& caster, t_combat_creature const& target, t_creature_type type, int number)
 {
 	t_battlefield&                   battlefield = caster.get_battlefield();
-	t_creature_traits const&         traits = get_traits(type);
+	t_creature_traits const&         traits = get_traits(type); // Dead in retail (never read)
 	double                           scale = battlefield.get_model_scale();
 	bool                             defender = caster.get_controller();
 	// Evidence: the game asks for the army and gives none to the creature.

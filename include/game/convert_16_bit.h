@@ -107,10 +107,10 @@ inline int alpha_blend16(int background, int color, int opacity)
 
 	opacity += (opacity >> 3) & 1;
 
-	return ((((color & g_red_blue_16_bit_mask) - (background & g_red_blue_16_bit_mask)) * opacity
-	         + ((background & g_red_blue_16_bit_mask) << 4)) & g_red_blue_16_bit_mask_shifted)
-	     + ((((color & g_green_16_bit_mask) - (background & g_green_16_bit_mask)) * opacity
-	         + ((background & g_green_16_bit_mask) << 4)) & g_green_16_bit_mask_shifted) >> 4;
+	return (((((color & g_red_blue_16_bit_mask) - (background & g_red_blue_16_bit_mask)) * opacity
+	          + ((background & g_red_blue_16_bit_mask) << 4)) & g_red_blue_16_bit_mask_shifted)
+	      + ((((color & g_green_16_bit_mask) - (background & g_green_16_bit_mask)) * opacity
+	          + ((background & g_green_16_bit_mask) << 4)) & g_green_16_bit_mask_shifted)) >> 4;
 }
 
 #endif

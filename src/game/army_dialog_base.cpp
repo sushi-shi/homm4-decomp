@@ -817,7 +817,7 @@ void t_army_dialog_base::update_statistics()
 	}
 	else
 	{
-		t_creature const* creature = stack.get_creature();
+		t_creature const* creature = stack.get_creature(); // Dead in retail (never read)
 
 		if (stack.get_maximum_spell_points() > 0)
 		{
@@ -915,7 +915,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 	else
 	{
 		t_adventure_map*  map = m_frame->get_map();
-		int               player_number = map->get_local_player_number();
+		int               player_number = map->get_local_player_number(); // Dead in retail (never read)
 		t_creature_stack& stack = (*army)[slot];
 
 		if (stack.get_number() == 0)
@@ -1090,7 +1090,7 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 	int                                   i;
 	int                                   index;
 	t_hero*                               hero = stack.get_hero();
-	int                                   artifact_count = 0;
+	int                                   artifact_count = 0; // Dead in retail (never read)
 	t_artifact_slot                       slot;
 	t_stack_with_backpack&                backpack = dynamic_cast<t_stack_with_backpack&>(stack);
 	std::vector<t_sorted_artifacts_index> artifacts;
@@ -1450,7 +1450,7 @@ bool t_army_dialog_base::key_down(t_key_event event)
 	if (event.check_key_event(' ', 0))
 	{
 		t_adventure_map* map = m_frame->get_map();
-		int              player_number = map->get_local_player_number();
+		int              player_number = map->get_local_player_number(); // Dead in retail (never read)
 
 		if (m_creature_window.get() != 0 && m_creature_window->get_army() != 0 && m_army_window.get() != 0
 		    && m_army_window->get_army() != 0 && !is_restricted(false) && !is_restricted(true))

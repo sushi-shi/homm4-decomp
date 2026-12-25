@@ -462,7 +462,7 @@ std::vector<t_skill> t_hero::get_upgradable_skills() const
 	{
 		skill.mastery = m_skills[skill.type];
 
-		t_skill_type primary_skill = get_primary_skill(skill.type);
+		t_skill_type primary_skill = get_primary_skill(skill.type); // Dead in retail (never read)
 
 		if (skill.mastery < k_mastery_basic || skill.mastery >= k_mastery_grandmaster)
 			continue;
@@ -1786,7 +1786,7 @@ bool t_hero::read_from_map(std::streambuf& stream)
 	    || !read_string16(stream, m_biography) || !read_name_from_map(stream, version)
 	    || !read_skills_from_map(stream, version, skills) || !read_spellbook_from_map(stream, version)
 	    || !read_artifacts_from_map(stream, version)
-	    || version >= 1 && !t_stack_with_backpack::read_from_map(stream)
+	    || (version >= 1 && !t_stack_with_backpack::read_from_map(stream))
 	    || !read_built_in_events_from_map(stream, version) || !read_timed_events_from_map(stream, version)
 	    || !read_triggerable_events_from_map(stream, version) || !read_continuous_events_from_map(stream, version)
 	    || !read_ai_importance_from_map(stream, version))
@@ -1971,7 +1971,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 	while (count > 0)
 	{
 		t_counted_ptr<t_ownable_timed_event> event = new t_ownable_timed_event;
-		bool                                 succeeded;
+		bool                                 succeeded; // Dead in retail (never read): a failure is not noticed
 
 		if (version < 10)
 			succeeded = read_old_timed_event(stream, script_version, *event);

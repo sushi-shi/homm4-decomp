@@ -599,7 +599,7 @@ t_combat_window::t_combat_window(t_saved_combat& saved_combat, t_window* parent)
 	: t_window(k_opaque, parent)
 {
 	t_combat_context* context = saved_combat.get_context();
-	t_battlefield*    battlefield = saved_combat.get_battlefield();
+	t_battlefield*    battlefield = saved_combat.get_battlefield(); // Dead in retail (never read)
 
 	m_is_message_processor = false;
 	m_context = context;

@@ -142,7 +142,7 @@ with the event, this army, the garrison or the other army; a hero of an army can
 
 ## What the game does otherwise than the words say
 
-- `combat` goes on with its second action, "if defeated" in the editor, whoever wins: 0x00824330 always returns false. 17 of
+- `combat` goes on with its second action, "if defeated" in the editor, whoever wins: `t_script_combat::do_action` 0x00824330 always returns false. 17 of
   the 27 have something in the first one. For two Pandora's boxes, one in the Chaos campaign and one in "The Ultimate Mug of
   Ale", that is the treasure, which nobody ever gets. Three maps have the victory in the second one, as if their
   makers had known.

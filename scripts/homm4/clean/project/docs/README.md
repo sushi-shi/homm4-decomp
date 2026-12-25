@@ -6,6 +6,7 @@ These notes follow the English Complete 3.0 for Windows.
 | --- | --- |
 | Which mistakes does the original game make? | [Errors in the original game](bugs.md) |
 | What was planned and never came, and what is never shown? | [Cheats, hidden things and cut features](cut-features.md) |
+| Which older texts, sounds and pictures are left in the files? | [What the archives still remember](old-members.md) |
 | What did the add-ons change in the rules and the program? | [What changed since the first release](versions.md) |
 | Which code is older than Heroes IV? | [What Heroes IV took from Heroes III](heroes3.md) |
 | How large can a map, an army or a number be? | [Limits of the engine](engine-limits.md) |

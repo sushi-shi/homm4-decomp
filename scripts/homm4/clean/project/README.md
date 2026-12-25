@@ -22,6 +22,7 @@ This branch is generated. To change something, see
 
 - [Errors in the original game](docs/bugs.md)
 - [Cheats, hidden things and cut features](docs/cut-features.md)
+- [What the archives still remember of older versions](docs/old-members.md)
 - [What came from Heroes III](docs/heroes3.md)
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)

@@ -222,8 +222,56 @@ include/game/dialog_creature_portal.h	0	0	-
 src/game/dialog_creature_portal.cpp	3	0	-
 include/game/dialog_enemy_runs.h	2	0	-
 src/game/dialog_enemy_runs.cpp	4	0	-
+include/game/dialog_file.h	0	0	-
+src/game/dialog_file.cpp	14	0	-
+include/game/dialog_full_army.h	0	0	-
+src/game/dialog_full_army.cpp	14	0	close_click: two calls of the debug build in its loop are not known, Complete does it otherwise
+include/game/dialog_garrison.h	0	0	-
+src/game/dialog_garrison.cpp	12	0	create_garrison_window: a third question of the debug build in front of select_first() is not known, Complete has none
+include/game/dialog_high_score.h	0	0	-
+src/game/dialog_high_score.cpp	15	0	-
+include/game/dialog_kingdom_trade.h	0	0	a member that nothing uses has no name
+src/game/dialog_kingdom_trade.cpp	13	0	-
+src/game/dialog_learned_spells.cpp	3	0	-
+include/game/dialog_load_game.h	0	0	-
+src/game/dialog_load_game.cpp	7	0	-
+include/game/dialog_magic_gem.h	0	0	a member that nothing uses has no name
+src/game/dialog_magic_gem.cpp	8	0	-
+include/game/dialog_magic_university.h	0	0	-
+src/game/dialog_magic_university.cpp	1	0	-
+include/game/dialog_mana_vortex.h	0	0	a member that nothing uses has no name
+src/game/dialog_mana_vortex.cpp	6	0	-
+include/game/dialog_marketplace.h	1	0	-
+src/game/dialog_marketplace.cpp	16	0	market_material_clicked: a call at the start of the debug build is not known, Complete has none
+include/game/dialog_necromancy.h	0	0	-
+src/game/dialog_necromancy.cpp	10	0	-
+src/game/dialog_network_direct_connect.cpp	6	0	-
+src/game/dialog_network_host_game.cpp	10	0	-
+include/game/dialog_network_join.h	0	0	three members that nothing uses have no name
+src/game/dialog_network_join.cpp	47	0	-
+src/game/dialog_network_setup_player_panel.cpp	38	0	-
+include/game/dialog_options_base.h	1	0	-
+src/game/dialog_options_base.cpp	13	0	-
 include/game/dialog_password.h	1	0	-
 src/game/dialog_password.cpp	5	1	ok_clicked writes close_with_result out
+include/game/dialog_resurrect.h	0	0	-
+src/game/dialog_resurrect.cpp	4	0	-
+include/game/dialog_save_game.h	0	0	-
+src/game/dialog_save_game.cpp	7	0	-
+include/game/dialog_school_of_magic.h	0	0	-
+src/game/dialog_school_of_magic.cpp	8	0	choose_skill: a register of the debug build differs
+include/game/dialog_score.h	0	0	two members that nothing reads have no name
+src/game/dialog_score.cpp	9	0	create_text: 7 bytes of the debug build, a constant in a local, are not explained
+include/game/dialog_teleporter_entrance.h	0	0	a member that nothing uses has no name
+src/game/dialog_teleporter_entrance.cpp	18	0	show_exits: 31 bytes of the debug build without a call are not known, Complete has none
+include/game/dialog_tree_of_knowledge.h	0	0	-
+src/game/dialog_tree_of_knowledge.cpp	8	0	-
+include/game/dialog_view_world.h	0	0	-
+src/game/dialog_view_world.cpp	68	1	-
+include/game/dialog_war_institute.h	0	0	-
+src/game/dialog_war_institute.cpp	7	0	-
+include/game/draw_adventure_tile.h	7	0	-
+src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match
 include/game/fireball.h	0	0	-
 src/game/fireball.cpp	63	0	3 bytes of t_fireball_releaser::compute_origin in the debug build have no explanation
 

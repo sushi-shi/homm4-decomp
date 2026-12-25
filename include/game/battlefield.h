@@ -74,7 +74,6 @@ class t_combat_non_blocking_message_displayer;
 class t_combat_object_model_cache;
 class t_combat_path;
 class t_combat_object_base;
-class t_combat_object_model_cache;
 class t_combat_spell;
 class t_combat_target;
 class t_combat_user_action;
@@ -95,7 +94,6 @@ struct t_map_point_2d;
 struct t_map_point_3d;
 struct t_pixel_24;
 struct t_screen_point;
-struct t_skill;
 
 // The little picture beside a text that rises from a creature.
 //

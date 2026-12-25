@@ -23,6 +23,7 @@ The [project README](../README.md) covers building and running the game.
 | `Never called`, `Never read`, `Unreachable`, `Unused`, `Redundant` | The original has this code or data, but the game does not use it. |
 | `Debug only` | Only a build with `_DEBUG` has it. |
 | `Ours, not proven:` | Without this form the compiler writes other code than the original has. How it really was written is not known. |
+| `A placeholder:` | Something of the original is missing here, and this only stands in its place. |
 
 A number in a `#line` belongs to the function behind it: the original keeps
 it in a text for its developers.

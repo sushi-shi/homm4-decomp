@@ -889,7 +889,7 @@ int t_combat_creature::get_speed() const
 VA(0x005edb60, 0x7)
 t_combat_label* t_combat_creature::get_label() const
 {
-	return m_label.get();
+	return m_label;
 }
 
 VA(0x005edb70, 0x33)
@@ -4554,7 +4554,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 
 	write_abilities(stream, m_abilities);
 	put<unsigned char>(stream, m_is_underlay);
-	writer.write(m_label.get());
+	writer.write(m_label);
 	put<short>(stream, m_luck_bonus);
 	writer.write(m_magic_leech_client.get());
 	put<short>(stream, m_magic_resistance_bonus);

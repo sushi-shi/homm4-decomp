@@ -3198,7 +3198,7 @@ void t_adventure_map::choose_next_month_creature()
 		for (i = get_armies_begin(); i != get_armies_end(); i++)
 		{
 			if ((*i)->get_owner_color() == k_player_gray)
-				army_points.push_back((*i)->get_respawn_data());
+				army_points.push_back(i->get()->get_respawn_data());
 		}
 		points = &army_points;
 	}
@@ -4340,7 +4340,7 @@ void t_adventure_map::set_boolean_script_variable(std::string const& name, bool 
 	if (i == m_boolean_script_variables.end())
 		m_boolean_script_variables.insert(t_boolean_variable_map::value_type(name, value));
 	else
-		i->second = value;
+		(*i).second = value;
 }
 
 VA(0x004dda20, 0x11c)
@@ -4762,8 +4762,8 @@ void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 	if (i == m_deletion_markers.end())
 		return;
 
-	std::list<t_adv_map_point>&                             points = i->second;
-	std::list<t_counted_ptr<t_stationary_adventure_object> > objects;
+	std::list<t_adv_map_point>&                   points = i->second;
+	std::list<t_counted_ptr<t_adventure_object> > objects;
 
 	for (std::list<t_adv_map_point>::iterator point = points.begin(); point != points.end();)
 	{
@@ -5439,7 +5439,7 @@ bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 		if (m_shroud_transition_maps[team].get() == 0)
 			continue;
 
-		t_shroud_transition_map const* transition_map = m_shroud_transition_maps[team].get();
+		t_shroud_transition_map const& transition_map = *m_shroud_transition_maps[team];
 		int size = get_size();
 		int level_count = get_num_levels();
 
@@ -5454,7 +5454,7 @@ bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 				for (point.column = get_row_start(point.row); point.column < row_end; point.column++)
 				{
 					std::vector<t_shroud_transition> const& transitions
-						= transition_map->get_transitions(t_level_map_point_2d(point, level));
+						= transition_map.get_transitions(t_level_map_point_2d(point, level));
 
 					put<unsigned char>(stream, transitions.size());
 
@@ -5773,7 +5773,7 @@ void t_adventure_map::memory_cache_refrence_remove(unsigned int global_id)
 VA(0x004e3580, 0x7)
 t_adventure_object_cache_manager* t_adventure_map::get_cache_manager()
 {
-	return m_object_caches.get();
+	return m_object_caches;
 }
 
 VA(0x004e3590, 0x1a2)
@@ -6035,11 +6035,11 @@ void t_adventure_map::update_event_buffer()
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
 
-	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
+	if (event != m_events.end() && event->get()->get_event_tick() >= first_tick)
 		return;
 	while (event != m_events.end())
 	{
-		if ((*event)->get_event_tick() >= first_tick)
+		if (event->get()->get_event_tick() >= first_tick)
 		{
 			last = event;
 			break;
@@ -6316,7 +6316,7 @@ t_counted_ptr<t_carryover_data> t_adventure_map::build_carry_out_data()
 {
 	if (!m_is_carry_out_data_stored)
 		store_carry_out_data();
-	return m_carry_out_data;
+	return m_carry_out_data.get();
 }
 
 // Takes from all players the heroes and artifacts that go on to the next map of the campaign.
@@ -6400,13 +6400,13 @@ t_counted_const_ptr<t_carryover_data> t_adventure_map::get_carry_in_data()
 // Dead in retail (never called).
 t_carryover_data const* t_adventure_map::get_carry_out_data() const
 {
-	return m_carry_out_data;
+	return m_carry_out_data.get();
 }
 
 // Dead in retail (never called).
 t_carryover_data* t_adventure_map::get_carry_out_data()
 {
-	return m_carry_out_data;
+	return m_carry_out_data.get();
 }
 
 VA(0x004e59b0, 0x2a)

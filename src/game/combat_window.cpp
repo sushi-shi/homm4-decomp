@@ -2075,9 +2075,9 @@ void t_combat_window::create_displays(t_window* background)
 VA(0x00631940, 0x123)
 void t_combat_window::update_status_icons()
 {
-	bool shows_icons = m_displayers.size() == 0;
-	bool shows_creature = m_ready_creature != 0 && m_displayers.size() == 0;
-	bool shows_action = m_displayers.size() != 0;
+	bool shows_icons = m_displayers.empty();
+	bool shows_creature = m_ready_creature != 0 && m_displayers.empty();
+	bool shows_action = !m_displayers.empty();
 	int  i;
 
 	if (shows_action)
@@ -2176,7 +2176,7 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 {
 	if (!message.is_displayable())
 		return;
-	if (m_displayers.size() != 0)
+	if (!m_displayers.empty())
 	{
 		if (m_message.get_creature() != message.get_creature() || m_message.get_text() != message.get_text())
 		{
@@ -2194,15 +2194,14 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 VA(0x00631f20, 0x63)
 void t_combat_window::end_displayed_creature_action(t_combat_action_message_displayer& displayer)
 {
-	if (m_displayers.begin() == m_displayers.end())
-		return;
+	t_displayer_list::iterator it;
 
-	t_displayer_list::iterator it = std::find(m_displayers.begin(), m_displayers.end(), &displayer);
-
+	for (it = m_displayers.begin(); it != m_displayers.end() && *it != &displayer; it++)
+		;
 	if (it == m_displayers.end())
 		return;
 	m_displayers.erase(it);
-	if (m_displayers.size() == 0)
+	if (m_displayers.empty())
 	{
 		m_message.clear();
 		update_status_icons();

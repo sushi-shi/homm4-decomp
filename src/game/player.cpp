@@ -1095,7 +1095,7 @@ void t_player::ai_calculate_artifact_values()
 
 	while (garrison != garrison_end)
 	{
-		t_creature_array& creatures = (*garrison++)->get_garrison();
+		t_creature_array& creatures = (**garrison++).get_garrison();
 
 		ai_calculate_artifact_values(creatures, counts);
 	}

@@ -408,11 +408,11 @@ public:
 	// The gate, the towers and the walls.
 	t_stationary_combat_object_list::iterator castle_begin()
 	{
-		return m_stationary_objects.begin();
+		return m_castle_objects.begin();
 	}
 	t_stationary_combat_object_list::iterator castle_end()
 	{
-		return m_stationary_objects.end();
+		return m_castle_objects.end();
 	}
 	bool                                gate_is_blocked() const; // by a creature that stands in it
 	bool                                gate_is_open() const;
@@ -779,7 +779,7 @@ protected:
 	t_battlefield_window*                             m_window; // 0 if the player does not watch
 	bool                                              m_waits_for_remote_action;
 	t_bitmap_cursor                                   m_walk_cursor;
-	t_stationary_combat_object_list                   m_stationary_objects;
+	t_stationary_combat_object_list                   m_castle_objects;
 };
 
 int         get_area_attack_radius(t_combat_creature const& creature); // in cells

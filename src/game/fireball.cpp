@@ -393,6 +393,18 @@ void t_area_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target,
 	m_battlefield.set_spell(this);
 	cast(target, position, power, true);
 }
+// Dead in retail (never called).
+double t_area_spell::get_square_value(t_map_point_2d const& position) const
+{
+	t_combat_creature_list           targets;
+	t_combat_creature_list::iterator iterator;
+	double                           value = 0.0;
+
+	targets = get_targets(m_caster, position);
+	for (iterator = targets.begin(); iterator != targets.end(); ++iterator)
+		value += ai_weight(**iterator);
+	return value;
+}
 
 bool t_area_spell::get_map_point(t_screen_point const& point, t_map_point_2d& position) const
 {

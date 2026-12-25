@@ -471,9 +471,10 @@ void t_adv_dwelling::run_recruit_dialog(t_window* parent, t_adventure_frame* fra
 {
 	t_creature_type          type = get_creature_type();
 	t_creature_traits const& traits = get_traits(type);
-	int                      count = get_population();
-	int                      cost = traits.cost[k_gold] * count / count;
+	int                      count = m_population / k_population_unit;
+	int                      cost = traits.cost[k_gold] * count;
 
+	cost /= count;
 	cost = (cost * (100 - army.get_recruitment_discount()) + 50) / 100;
 	if (cost < 0)
 		cost = 0;

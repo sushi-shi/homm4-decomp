@@ -5,21 +5,21 @@ name	hash	by	note
 -::t_dialog_sanctuary::enable_entry(bool)	ba9e59310411	names3	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_text(const std::string &)	400f69114aa2	names3	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_title(const std::string &)	9402d091a530	names3	read beside 2002, nothing lost
--::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	4a349113b42f	names3	read beside 2002, nothing lost
-t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9fcd4d61a58a	names3	2002 has a call of a member with one parameter before resurrect_heroes; not found
+-::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	4a349113b42f	h4-clean	Complete derives the dialog from t_adventure_frame_listener too (constructor and destructor); 1 byte at a t_text_window from the turn of the registers. The rest is equal
+t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	553554540f57	h4-clean	every distance of 2002: a t_screen_point(0, 0) is constructed behind the text, as in dialog_score and dialog_campaign
 t_sanctuary::compute_scouting_range() const	594a38fadee1	names3	read beside 2002, nothing lost
-t_sanctuary::dump_visitors()	caca1940b42f	names3	update_state came after 2002
+t_sanctuary::dump_visitors()	caca1940b42f	h4-clean	Complete added update_state at the end; the rest is equal
 t_sanctuary::get_anti_stealth_level() const	37937863151d	names3	read beside 2002, nothing lost
 t_sanctuary::get_version() const	21669551f51c	names3	read beside 2002, nothing lost
-t_sanctuary::initialize(t_adventure_map &)	f18df78e224f	names3	the cached state came after 2002
+t_sanctuary::initialize(t_adventure_map &)	f18df78e224f	h4-clean	Complete added cache_adventure_object_state; the rest is equal
 t_sanctuary::is_deleted_by_deletion_marker() const	471923a36e09	names3	read beside 2002, nothing lost
 t_sanctuary::is_triggered_by(const t_creature_array &) const	bb3922cae740	names3	read beside 2002, nothing lost
-t_sanctuary::left_double_click(const t_mouse_event &, t_adventure_frame *)	af11e7d419ce	names3	yes_no_dialog got a parameter after 2002
+t_sanctuary::left_double_click(const t_mouse_event &, t_adventure_frame *)	af11e7d419ce	h4-clean	2 bytes at yes_no_dialog, which has a parameter more in Complete; the rest is equal
 t_sanctuary::on_begin_turn()	d274928887f6	names3	read beside 2002, nothing lost
 t_sanctuary::on_end_turn()	0478783be694	names3	read beside 2002, nothing lost
 t_sanctuary::on_event_record_start()	d6a91c728d1a	names3	read beside 2002, nothing lost
 t_sanctuary::place(t_adventure_map &, const t_adv_map_point &)	03544ac17dfb	names3	read beside 2002, nothing lost
-t_sanctuary::process_new_day()	8b9fe7ffba7b	names3	2002 asks the hero with a virtual function that has a parameter, not is_dead()
+t_sanctuary::process_new_day()	5095425badd6	h4-clean	every distance of 2002: continue for no hero
 t_sanctuary::read(std::streambuf &, const t_qualified_adv_object_type &, int)	273cb84bb0b3	names3	read beside 2002, nothing lost
 t_sanctuary::read_postplacement(t_adventure_map &)	5460b4c33b26	names3	read beside 2002, nothing lost
 t_sanctuary::right_click(const t_mouse_event &, t_adventure_frame *)	310aeb0db3e0	names3	read beside 2002, nothing lost

@@ -136,7 +136,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 	offset.row = half_size;
 	offset.column = half_size;
 
-	int                                    circumference = (int)(radius * k_pi * 2.0);
+	int                                    circumference = static_cast<int>(radius * k_pi * 2.0);
 	int                                    count = circumference / actor->get_footprint_size() >> 4;
 	t_map_point_2d                         position;
 	t_combat_action_message                message(target, get_action_text(false), k_combat_action_message_priority_2);
@@ -146,8 +146,8 @@ void t_fire_ring::execute(t_combat_creature& target)
 	{
 		double angle = i * 2 * k_pi / count + k_pi * 0.25;
 
-		position.row = (int)(sin(angle) * radius);
-		position.column = (int)(cos(angle) * radius);
+		position.row = static_cast<int>(sin(angle) * radius);
+		position.column = static_cast<int>(cos(angle) * radius);
 		position += center;
 		position -= offset;
 		if (m_battlefield.off_map(*actor, position >> 4))

@@ -53,7 +53,7 @@ namespace
 	int const k_keyword_count = ELEMENTS_OF(k_keywords);
 
 	t_enum_map<t_obstacle_type> k_keyword_map(k_keywords, k_keywords + k_keyword_count, k_obstacle_type_count,
-	                                          t_obstacle_type(-1));
+	                                          k_obstacle_none);
 }
 
 VA(0x007c8830, 0x13a)

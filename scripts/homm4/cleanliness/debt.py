@@ -35,7 +35,7 @@ KINDS = {
     "enum kept as int": "an int that receives a value of an enum, and no other number",
     "bare number": "3 or more, outside of constants, tables and enums",
     "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
-    "reinterpret_cast": "",
+    "reinterpret_cast": "that no function or field of Windows or of a library asks for; from void* a static_cast does it",
     "const_cast": "",
     "C cast": "(type)x",
     "placeholder": "a declaration whose name says that its meaning is not known",

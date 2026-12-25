@@ -303,14 +303,14 @@ private:
 	bool                                      m_is_replaying;
 	t_cached_ptr<t_bitmap_group>              m_bitmaps;        // of the frame, for the resolution
 	t_window_list                             m_non_permanent_windows; // made again for each resolution
-	int                                       m_key_scroll_direction;
+	t_direction                               m_key_scroll_direction;
 	std::bitset<6>                            m_is_out_of_game; // eliminated, retired or gone: no second report of a lost connection
 	t_listener_list                           m_listeners;
 	t_counted_ptr<t_button>                   m_marketplace_button;
 	t_material_display                        m_materials;
 	t_material_display                        m_gold;           // with 800 points
 	t_counted_ptr<t_mini_map_window>          m_mini_map;
-	int                                       m_scroll_direction;
+	t_direction                               m_scroll_direction;
 	t_counted_ptr<t_button>                   m_move_army_button;
 	t_counted_ptr<t_mouse_window>             m_sample_cursor;
 	t_counted_ptr<t_button>                   m_overview_button;

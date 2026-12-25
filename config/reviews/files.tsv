@@ -17,7 +17,7 @@ file	functions	changed	left
 # 7: new_map_options_dialog to scrollbar
 include/game/new_map_options_dialog.h	3	0	-
 include/game/null_grail_data_source.h	1	0	-
-include/game/obelisk_color.h	0	0	loops that begin with t_obelisk_color(0) in adventure_map and adventure_frame
+include/game/obelisk_color.h	0	0	two loops of adventure_frame begin with t_obelisk_color(0)
 include/game/obelisk_data.h	2	0	-
 include/game/obelisk_marker.h	4	0	-
 include/game/obelisk_reward.h	0	0	-

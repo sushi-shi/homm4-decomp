@@ -1,5 +1,7 @@
 #include "precompiled.h"
 #include "dialog_booty.h"
+
+#include <assert.h>
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "artifact.h"
@@ -135,6 +137,8 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 {
 	m_first = 0;
 	m_dragged = -1;
+	assert(m_artifacts->size() > 0);
+	assert(!m_creatures->empty());
 	m_bitmaps = k_bitmaps.get();
 
 	t_help_block const&   help = get_help_block("booty");

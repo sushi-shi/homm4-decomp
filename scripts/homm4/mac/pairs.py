@@ -158,12 +158,14 @@ class Pairing:
             if match := re.match(r"const (.*)::`vftable'", texts.get(name, "")):
                 mine[common(match[1])].append((offset, name, entries))
         for at, table in self.there.tables().items():
-            their[common(table.type)].append((-table.offset, at, table.entries))
+            # a function that overrides one of a second base, too, stands there once more, as a thunk
+            once = [entry for slot, entry in enumerate(table.entries) if entry is None or entry not in table.entries[:slot]]
+            their[common(table.type)].append((-table.offset, at, once))
         for type_ in mine.keys() & their.keys():
             if len(mine[type_]) == len(their[type_]):
-                for (_, name, here), (_, at, there) in zip(sorted(mine[type_]), sorted(their[type_])):
+                for (_, name, here), (offset, at, there) in zip(sorted(mine[type_]), sorted(their[type_])):
                     self.data[at] = name
-                    found[tuple(method(entry) for entry in here), len(there)].append((here, there))
+                    found[tuple(method(entry) for entry in here), len(there)].append((here, there, offset == 0))
         return found
 
     def evidence(self, shapes: dict) -> dict[tuple, list[Counter[int]]]:
@@ -171,7 +173,7 @@ class Pairing:
         slots of its base class, so tables that begin alike speak for one another."""
         found, seen = defaultdict(Counter), set()
         for (names, _), group in shapes.items():
-            for here, there in group:
+            for here, there, _ in group:
                 for i, name in enumerate(here):
                     beginning = names[:i + 1]
                     for j, start in enumerate(there):
@@ -223,8 +225,8 @@ class Pairing:
         return free if total[1] > 1.3 * total[0] + 20 else ordered
 
     def tables(self) -> int:
-        """Pair the functions of the virtual tables."""
-        self.tokens, votes = {}, defaultdict(Counter)
+        """Pair the functions of the virtual tables. The first table of each class speaks first: the others name the same functions."""
+        self.tokens, votes, first = {}, defaultdict(Counter), defaultdict(Counter)
         shapes = self.shapes()
         evidence = self.evidence(shapes)
         for (names, long), group in shapes.items():
@@ -232,10 +234,12 @@ class Pairing:
             slots = self.slots([[columns[i][j] for i in range(len(names))] for j in range(long)], len(names) == long)
             for j, (i, margin) in slots.items():
                 if margin >= 2.5:
-                    for here, there in group:
+                    for here, there, is_first in group:
                         if there[j] and here[i] in self.here.functions:
                             votes[there[j]][here[i]] += 1
-        return self.settle(votes, "table", 1, 3)
+                            if is_first:
+                                first[there[j]][here[i]] += 1
+        return self.settle(first, "table", 1, 3) + self.settle(votes, "table", 1, 3)
 
     # ------------------------------------------------------------------ calls
     def keys(self, start: int) -> tuple[list[str | None], list[int | None]]:

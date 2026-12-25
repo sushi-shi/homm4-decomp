@@ -45,7 +45,6 @@ protected:
 	struct t_hero_data
 	{
 
-
 		t_counted_ptr<t_bitmap_layer_window> window;
 		t_cached_ptr<t_bitmap_layer>         portrait;
 		std::vector<t_default_hero>          heroes; // from whom the player can choose

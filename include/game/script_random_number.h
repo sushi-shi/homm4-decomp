@@ -17,13 +17,13 @@ public:
 	virtual bool read_from_map(std::streambuf& stream, int version);
 	virtual bool write(std::streambuf& stream) const;
 
-	int get_max_value() const
-	{
-		return m_max_value;
-	}
 	int get_min_value() const
 	{
 		return m_min_value;
+	}
+	int get_max_value() const
+	{
+		return m_max_value;
 	}
 
 private:

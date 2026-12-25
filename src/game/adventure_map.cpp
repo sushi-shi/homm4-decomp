@@ -1536,19 +1536,19 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put<char>(stream, m_can_choose_position);
 	write_terrain_map(stream);
 
-	int                  level_count = m_tiles.get_levels();
-	int                  size = m_tiles.get_size();
-	t_adv_map_point      point;
+	t_adv_map_point                point;
+	int                            level_count = m_tiles.get_levels();
+	int                            size = m_tiles.get_size();
+	t_adventure_tile_vertex const* vertex;
+	int                            count;
 
 	for (point.level = 0; point.level < level_count; point.level++)
 	{
 		for (point.row = 0; point.row < size + 1; point.row++)
 		{
 			point.column = m_vertices.get_row_start(point.row);
-
-			t_adventure_tile_vertex const* vertex = &m_vertices.get(point);
-			int                            count = m_vertices.get_row_size(point.row);
-
+			vertex = &m_vertices.get(point);
+			count = m_vertices.get_row_size(point.row);
 			handler->increment(count * 5);
 			while (count--)
 			{
@@ -1664,11 +1664,11 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 		if (node->object != 0)
 		{
 			handler->increment(k_progress_per_object);
-			if (!write_adventure_object(stream, header, node->object.get()))
-			{
-				assert(false);
+
+			t_adventure_object* object = node->object.get();
+
+			if (!write_adventure_object(stream, header, object))
 				return;
-			}
 		}
 	}
 	if (!write_caravans(stream))
@@ -1694,10 +1694,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	{
 		put<char>(stream, 1);
 		if (!combat->write(stream))
-		{
-			assert(false);
 			return;
-		}
 	}
 	put(stream, m_standard_victory_condition);
 	put(stream, m_victory_timer);
@@ -2114,7 +2111,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 			if (m_carry_in_data != 0)
 			{
 				assert(m_carry_out_data != 0);
-				// 2002 adds the score to m_carry_in_data as well; Complete does not.
+				// 2002 checks the count of m_carry_in_data and adds the score there as well; Complete does neither.
 				assert(m_carry_out_data->get_scenario_score_count() == i);
 				m_carry_out_data->add_scenario_score(score, 0);
 			}
@@ -2778,7 +2775,7 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 	}
 }
 
-// Evidence: 2002 has i++ in the loop. Complete copies more of the destructor of the path finder than i++ leaves room for.
+// Evidence: with this name of the path finder the size and all distances from call to call are those of 2002.
 VA(0x004d7e90, 0x3b7)
 void t_adventure_map::mark_danger()
 {
@@ -2801,9 +2798,9 @@ void t_adventure_map::mark_danger()
 	int                                         team = player->get_team();
 	std::list<t_counted_ptr<t_army> >::iterator i;
 	std::list<t_counted_ptr<t_army> >::iterator end = m_armies.end();
-	t_adventure_path_finder                     finder(*this);
+	t_adventure_path_finder                     path_finder(*this);
 
-	finder.set_path_type(k_path_search_shown_danger);
+	path_finder.set_path_type(k_path_search_shown_danger);
 	for (i = m_armies.begin(); i != end; ++i)
 	{
 		t_army& army = **i;
@@ -2814,8 +2811,8 @@ void t_adventure_map::mark_danger()
 			continue;
 		if (army.empty() || army.is_graveyard())
 			continue;
-		finder.set_army(&army);
-		mark_attack_area(army, *this, finder);
+		path_finder.set_army(&army);
+		mark_attack_area(army, *this, path_finder);
 	}
 }
 

@@ -2089,7 +2089,7 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
-// Dead in retail (never called).
+// Dead in retail (never called but by ai_get_best_spell(), which is dead as well).
 std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 {
 	return m_damage_spells;

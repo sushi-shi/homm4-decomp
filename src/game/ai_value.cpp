@@ -1442,6 +1442,37 @@ float ai_value_of_spell(t_hero const* hero, t_spell spell, t_creature_array cons
 	return ai_value_of_generic_spell(hero, spell, army);
 }
 
+// Dead in retail (never called): the spell of the hero that does the most damage, and how much that
+// is. The computer player keeps the list of such spells for it.
+//
+// Evidence: size and all 9 calls are those of the debug build. Nothing else there uses the operator[]
+// of a constant std::vector<t_spell>, or t_adventure_ai::get_damage_spells().
+t_spell ai_get_best_spell(t_hero const* hero, t_creature_array const* army, int& value)
+{
+	float                       best_damage = 0;
+	t_spell                     best_spell = k_spell_none;
+	std::vector<t_spell> const& spells = army->get_map()->get_ai().get_damage_spells();
+	int                         count = spells.size();
+
+	for (int i = 0; i < count; i++)
+	{
+		t_spell spell = spells[i];
+
+		if (!hero->in_spellbook(spell))
+			continue;
+
+		float damage = ai_get_spell_damage(spell, hero);
+
+		if (damage > best_damage)
+		{
+			best_damage = damage;
+			best_spell = spell;
+		}
+	}
+	value = best_damage;
+	return best_spell;
+}
+
 VA(0x0051bd20, 0x245)
 t_artifact_value_query::t_artifact_value_query(t_creature_array const* army, t_creature_stack const* stack, t_artifact_type type)
 	: army(army), stack(stack), replaced_value(0), is_rejected(false), value(0)

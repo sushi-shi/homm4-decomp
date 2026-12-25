@@ -87,6 +87,8 @@ float ai_summed_skill_value(float cost, t_skill_type first, t_skill_type last, t
 float ai_value_of_generic_damage_spell_amount(t_hero const* hero, int amount);
 float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army, t_town_type alignment, int level);
 float ai_value_of_spell(t_hero const* hero, t_spell spell, t_creature_array const* army, bool ignore_requirements);
+// Which spell of the hero does the most damage; the damage goes into value.
+t_spell ai_get_best_spell(t_hero const* hero, t_creature_array const* army, int& value);
 
 // The value for the hero, less than 0 if the hero should keep what is worn: only for both hands,
 // the rings and the miscellaneous places.

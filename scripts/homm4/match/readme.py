@@ -100,7 +100,7 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         "libraries. What nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
         "Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts",
         "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). One more object holds no code and no data. It",
-        "only names four functions of the C runtime that missing C files of GameSpy called.", "",
+        "only names five functions of the C runtime that missing C files of GameSpy called.", "",
         *table("lrrrr", ("Section", "Equal", "Unknown", "Different", "Stand-ins"),
                *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)"
                                          for count in (p.beside, p.unknown, size - p.beside - p.unknown - p.cut, p.cut)))

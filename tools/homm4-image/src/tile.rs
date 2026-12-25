@@ -13,7 +13,7 @@
 //!  column     0             31 32            63
 //! ```
 
-use homm4_read::{Ends, Reader};
+use homm4_read::{Ends, Full, Reader, Writer};
 
 use crate::{refuse, Error, Opacity, Palette, Point, Refusal, Surface};
 
@@ -69,6 +69,30 @@ impl<'a> Tile<'a> {
     fn split(reader: &mut Reader<'a>) -> Result<Self, Ends> {
         let size = usize::try_from(reader.u32()?).unwrap_or(usize::MAX);
         Ok(Self { columns: reader.take(size)?, starts: reader.take(usize::from(WIDTH) * 4)? })
+    }
+
+    /// Writes the columns one behind the other, each with the fewest runs.
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let size = writer.at();
+        writer.u32(0)?;
+        let first = writer.at();
+        let mut starts = [0; WIDTH as usize];
+        for (x, start) in (0..WIDTH).zip(&mut starts) {
+            *start = writer.at() - first;
+            let (top, rows) = column(x);
+            let mut row = top;
+            for run in self.column(x) {
+                writer.u8(run.top - row)?;
+                writer.u8(run.indices.len() as u8)?;
+                writer.put(run.indices)?;
+                row = run.top + run.indices.len() as u8;
+            }
+            if row < top + rows {
+                writer.u8(top + rows - row)?;
+            }
+        }
+        writer.count32_at(size, writer.at() - first)?;
+        starts.into_iter().try_for_each(|start| writer.count32(start))
     }
 
     /// The runs of a column that are drawn.
@@ -175,6 +199,16 @@ impl<'a> Terrain<'a> {
         Ok(Self { palette, tiles })
     }
 
+    /// Writes the tiles as they were read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.tiles().try_for_each(|(_, tile)| tile.write(writer))?;
+        writer.count32(self.palette.len())?;
+        self.palette.write(writer)
+    }
+
     /// The tiles, each with its x and y.
     pub fn tiles(&self) -> impl Iterator<Item = ((u8, u8), Tile<'a>)> + 'a {
         let mut reader = self.tiles;
@@ -236,6 +270,25 @@ impl<'a> Mask<'a> {
         Ok(Self { code, pixels })
     }
 
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let bits = if self.is_soft() { 4 } else { 1 };
+        writer.u32(self.code)?;
+        writer.u8(bits)?;
+        for x in 0..WIDTH {
+            let (top, rows) = column(x);
+            let mut first = top;
+            while first < top + rows {
+                let end = (first + 8 / bits).min(top + rows);
+                writer.u8((first..end).fold(0, |byte, y| {
+                    let level = self.opacity(x, y).level() & ((1 << bits) - 1);
+                    byte | level << ((y - first) * bits)
+                }))?;
+                first = end;
+            }
+        }
+        Ok(())
+    }
+
     /// Whether its pixels have levels, and are not only seen or not.
     #[must_use]
     pub const fn is_soft(&self) -> bool {
@@ -287,6 +340,12 @@ impl<'a> MaskSet<'a> {
         Ok(Self { name, count, masks })
     }
 
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.string16(self.name)?;
+        writer.u32(self.count)?;
+        self.masks().try_for_each(|mask| mask.write(writer))
+    }
+
     /// Its masks.
     pub fn masks(&self) -> impl Iterator<Item = Mask<'a>> + 'a {
         let Self { count, mut masks, .. } = *self;
@@ -315,6 +374,15 @@ impl<'a> Transitions<'a> {
             MaskSet::read(reader)?;
         }
         Ok(Self { count, sets })
+    }
+
+    /// Writes the sets as they were read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u8(self.count)?;
+        self.sets().try_for_each(|set| set.write(writer))
     }
 
     /// The sets in the order of the file.

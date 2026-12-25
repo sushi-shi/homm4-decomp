@@ -34,7 +34,7 @@ protected:
 }; // SIZE(t_script_give_artifact, 0x1c)
 
 template <>
-class t_script_action<k_script_give_artifact> : public t_script_action_base<k_script_give_artifact, t_script_give_artifact>
+class t_script_action<k_script_give_artifacts> : public t_script_action_base<k_script_give_artifacts, t_script_give_artifact>
 {
 };
 
@@ -48,7 +48,7 @@ protected:
 }; // SIZE(t_script_take_artifact, 0x1c)
 
 template <>
-class t_script_action<k_script_take_artifact> : public t_script_action_base<k_script_take_artifact, t_script_take_artifact>
+class t_script_action<k_script_take_artifacts> : public t_script_action_base<k_script_take_artifacts, t_script_take_artifact>
 {
 };
 

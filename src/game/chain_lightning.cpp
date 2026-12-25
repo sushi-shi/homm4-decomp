@@ -18,30 +18,30 @@
 
 namespace
 {
-int const k_maximum_targets = 5;
+	int const k_maximum_targets = 5;
 
-t_combat_spell_registration<t_chain_lightning> const k_registration(k_spell_chain_lightning);
+	t_combat_spell_registration<t_chain_lightning> const k_registration(k_spell_chain_lightning);
 
-// Goes from creature to creature.
-class t_chain_bolt : public t_handler_base_1<t_window*>
-{
-public:
-	t_chain_bolt(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target,
-	             int power, t_combat_action_message const& message);
+	// Goes from creature to creature.
+	class t_chain_bolt : public t_handler_base_1<t_window*>
+	{
+	public:
+		t_chain_bolt(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target,
+		             int power, t_combat_action_message const& message);
 
-	virtual void operator()(t_window*);
+		virtual void operator()(t_window*);
 
-	void impact();
+		void impact();
 
-protected:
-	void get_next_target();
+	protected:
+		void get_next_target();
 
-	t_combat_action_message          m_message;
-	t_combat_creature_list           m_targets; // so far
-	t_battlefield&                   m_battlefield;
-	t_counted_ptr<t_combat_creature> m_caster;
-	int                              m_power;
-}; // SIZE(t_chain_bolt, 0x3c)
+		t_combat_action_message          m_message;
+		t_combat_creature_list           m_targets; // so far
+		t_battlefield&                   m_battlefield;
+		t_counted_ptr<t_combat_creature> m_caster;
+		int                              m_power;
+	}; // SIZE(t_chain_bolt, 0x3c)
 }
 
 VA(0x005c7960, 0x159)

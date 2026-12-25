@@ -104,8 +104,6 @@ protected:
 	t_sound_thread                              m_thread;
 }; // SIZE(t_direct_sound_object, 0x34)
 
-static t_direct_sound_object& get_direct_sound();
-
 namespace
 {
 	// A sound with its buffer of DirectSound. A long sound plays its buffer in a loop: while one
@@ -292,12 +290,6 @@ IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, i
 	return buffer;
 }
 
-VA(0x0085b5c0, 0x5)
-t_direct_sound_wrapper_base& get_directsound_wrapper()
-{
-	return get_direct_sound();
-}
-
 VA(0x0085b5d0, 0x7c)
 static t_direct_sound_object& get_direct_sound()
 {
@@ -305,6 +297,12 @@ static t_direct_sound_object& get_direct_sound()
 	static t_counted_ptr<t_direct_sound_object> direct_sound = new t_direct_sound_object;
 
 	return *direct_sound;
+}
+
+VA(0x0085b5c0, 0x5)
+t_direct_sound_wrapper_base& get_directsound_wrapper()
+{
+	return get_direct_sound();
 }
 
 namespace

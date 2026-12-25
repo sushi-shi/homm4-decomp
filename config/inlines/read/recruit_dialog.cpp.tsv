@@ -10,7 +10,7 @@ t_recruit_dialog::close_dialog()	41e30498de26	Complete's own
 t_recruit_dialog::create_buttons()	a250c513c704	equal to 2002 now: rect declared before help
 t_recruit_dialog::create_icons()	e301a91a07dc	equal to 2002 now: origin declared before help
 t_recruit_dialog::create_text()	1d75a2f24f3a	compiled without set_center_vertical and with format_string("%i") at the seven amounts: equal to 2002 in size and calls; both are changes of Complete
-t_recruit_dialog::initialize(t_creature_type, int, const t_material_array &, t_cached_ptr<t_bitmap_group>, int)	c833ad275a7e	compiled with get_screen_rect() for m_parent->get_screen_rect(), twice: equal, 69 calls
+t_recruit_dialog::initialize(t_creature_type, int, const t_material_array &, t_cached_ptr<t_bitmap_group>, int)	c833ad275a7e	compiled with get_screen_rect() for m_parent->get_screen_rect(), twice: equal, 69 calls; Complete: 97
 t_recruit_dialog::maximum_clicked(t_button *)	33f00ed15004	read beside 2002, nothing lost
 t_recruit_dialog::purchase_clicked(t_button *)	7d86cd8377d6	read beside 2002, nothing lost
 t_recruit_dialog::set_ability_icons()	94d06d4f3e6d	read beside 2002, nothing lost

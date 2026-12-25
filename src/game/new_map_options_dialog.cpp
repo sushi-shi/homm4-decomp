@@ -269,7 +269,7 @@ void t_new_map_options_dialog::set_difficulty(t_difficulty difficulty)
 		m_difficulty_left_button->enable(false);
 	else
 		m_difficulty_left_button->enable(true);
-	if (m_difficulty == k_difficulty_heroic)
+	if (m_difficulty == k_difficulty_champion)
 		m_difficulty_right_button->enable(false);
 	else
 		m_difficulty_right_button->enable(true);
@@ -280,7 +280,7 @@ void t_new_map_options_dialog::options_increase_difficulty(t_button* button)
 {
 	enum_incr(m_difficulty);
 	if (m_difficulty >= k_difficulty_count)
-		m_difficulty = k_difficulty_heroic;
+		m_difficulty = k_difficulty_champion;
 	set_difficulty(m_difficulty);
 }
 
@@ -680,8 +680,8 @@ void t_new_map_options_dialog::create_controls()
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
 	// Evidence: the debug build constructs fourteen rectangles and points here. Its frame
-	// has room near the front for the two unused ones only as points; the names of the
-	// five unused ones are ours.
+	// has room near the front for name_point and team_point only as points; the names of
+	// the five unused ones are ours.
 	t_screen_rect                name_rect;
 	t_screen_rect                name_text_rect;        // Dead in retail (never used)
 	t_screen_rect                color_rect;

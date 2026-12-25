@@ -162,6 +162,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 	m_give_button = create_button(m_bitmaps, "give", this, t_screen_point(0, 0));
 	handler = bound_handler(*this, &t_dialog_kingdom_trade::give_clicked);
 	m_give_button->set_click_handler(handler);
+	// Retail bug: the table has no help for "give" and "maximum" (it has "trade").
 	set_help(m_give_button, help, "give");
 
 	point = m_bitmaps->find("max_button")->get_rect().top_left() + offset;
@@ -299,7 +300,7 @@ void t_dialog_kingdom_trade::close_click(t_button* button)
 	close();
 }
 
-// Folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
 void t_dialog_kingdom_trade::close_dialog()
 {
 	if (is_open())

@@ -2,7 +2,7 @@
 
 use core::num::NonZeroU8;
 
-use homm4_read::{Ends, Reader};
+use homm4_read::{Ends, Flag, Full, Reader, Writer};
 
 use crate::sequence::Part;
 use crate::{refuse, Error, ImageSequence, Point, Rect, Refusal};
@@ -14,6 +14,10 @@ struct Bits<'a>(&'a [u8]);
 impl<'a> Bits<'a> {
     fn read(reader: &mut Reader<'a>, count: u64) -> Result<Self, Ends> {
         reader.take(usize::try_from(count.div_ceil(8)).unwrap_or(usize::MAX)).map(Self)
+    }
+
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.put(self.0)
     }
 
     fn get(&self, place: usize) -> bool {
@@ -47,9 +51,18 @@ pub struct Footprint<'a> {
     /// Cells in y.
     pub height: u16,
     impassable: Bits<'a>,
-    triggers: Option<Edges<'a>>,
+    triggers: Triggers<'a>,
     blocked: Option<Edges<'a>>,
     heights: &'a [u8],
+}
+
+/// Where the object is triggered.
+#[derive(Clone, Copy, Debug)]
+enum Triggers<'a> {
+    /// At these edges.
+    Edges(Edges<'a>),
+    /// The file says something about cells instead, which the game does not use.
+    Unused(Bits<'a>),
 }
 
 /// Something about the upper left and the upper right edges of cells.
@@ -57,6 +70,13 @@ pub struct Footprint<'a> {
 struct Edges<'a> {
     left: Bits<'a>,
     right: Bits<'a>,
+}
+
+impl Edges<'_> {
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        self.left.write(writer)?;
+        self.right.write(writer)
+    }
 }
 
 /// Which of the two upper edges of a cell.
@@ -89,14 +109,32 @@ impl<'a> Footprint<'a> {
             Ok(Edges { left: Bits::read(reader, w * (h + 1) * each)?, right: Bits::read(reader, (w + 1) * h * each)? })
         };
         let impassable = Bits::read(reader, w * h)?;
-        let triggers = if has_triggers { Some(edges(reader, 1)?) } else { None };
-        if !has_triggers {
-            Bits::read(reader, w * h)?;
-        }
+        let triggers = if has_triggers {
+            Triggers::Edges(edges(reader, 1)?)
+        } else {
+            Triggers::Unused(Bits::read(reader, w * h)?)
+        };
         let blocked = if version >= 6 { Some(edges(reader, 2)?) } else { None };
         let heights =
             if version >= 6 { reader.take(usize::try_from((w + 1) * (h + 1)).unwrap_or(usize::MAX))? } else { &[] };
         Ok(Self { width, height, impassable, triggers, blocked, heights })
+    }
+
+    fn write(&self, writer: &mut Writer<'_>, version: u16) -> Result<(), Full> {
+        if version >= 3 {
+            writer.u16(matches!(self.triggers, Triggers::Edges(_)).into())?;
+        }
+        writer.u16(self.width)?;
+        writer.u16(self.height)?;
+        self.impassable.write(writer)?;
+        match &self.triggers {
+            Triggers::Edges(edges) => edges.write(writer)?,
+            Triggers::Unused(cells) => cells.write(writer)?,
+        }
+        if let Some(edges) = &self.blocked {
+            edges.write(writer)?;
+        }
+        writer.put(self.heights)
     }
 
     /// Whether the cell cannot be entered. False outside the footprint.
@@ -121,7 +159,7 @@ impl<'a> Footprint<'a> {
     /// objects that do not say.
     #[must_use]
     pub fn is_trigger(&self, edge: Edge, x: u16, y: u16) -> Option<bool> {
-        let Edges { left, right } = self.triggers?;
+        let Triggers::Edges(Edges { left, right }) = self.triggers else { return None };
         let place = self.edge(edge, x, y);
         let bits = if edge == Edge::Left { left } else { right };
         Some(place.is_some_and(|place| bits.get(place)))
@@ -155,6 +193,13 @@ pub struct Named<'a> {
     pub number: u16,
     /// Its name.
     pub name: &'a [u8],
+}
+
+impl Named<'_> {
+    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.number)?;
+        writer.string16(self.name)
+    }
 }
 
 /// Which cells of an adventure object the game treats as flat ground.
@@ -191,6 +236,8 @@ pub enum Layering<'a> {
 pub struct Depths<'a> {
     first: i32,
     offsets: &'a [u8],
+    /// Also with the columns that only the shadow touches.
+    stored: &'a [u8],
 }
 
 impl<'a> Depths<'a> {
@@ -210,11 +257,12 @@ impl<'a> Depths<'a> {
         if i64::from(end) - i64::from(first) != i64::try_from(count).unwrap_or(i64::MAX) {
             return refuse(reader, Refusal::Unknown("number of depth columns"));
         }
-        let depths = Self { first, offsets };
+        let stored = offsets;
+        let skipped = first;
         let (first, end) = columns(image.rect(Part::Image));
         let wanted = usize::try_from(end - first).unwrap_or(0) * 2;
-        let skipped = usize::try_from(first - depths.first).unwrap_or(0) * 2;
-        Ok(Self { first, offsets: offsets.get(skipped..skipped + wanted).unwrap_or_default() })
+        let skipped = usize::try_from(first - skipped).unwrap_or(0) * 2;
+        Ok(Self { first, offsets: offsets.get(skipped..skipped + wanted).unwrap_or_default(), stored })
     }
 
     /// The depth of each column, from the left.
@@ -271,6 +319,8 @@ pub struct AdvObject<'a> {
     pub flag: Option<Point>,
     /// How it is drawn among others.
     pub layering: Layering<'a>,
+    /// The number of the version of the layering.
+    pub layering_version: u16,
     /// The frames.
     pub image: ImageSequence<'a>,
 }
@@ -323,7 +373,47 @@ impl<'a> AdvObject<'a> {
         } else {
             Layering::Overlay(Depths::read(reader, layering_version, &image)?)
         };
-        Ok(Self { version, frames_per_second, footprint, kind, flatness, flag, layering, image })
+        Ok(Self { version, frames_per_second, footprint, kind, flatness, flag, layering, layering_version, image })
+    }
+
+    /// Writes the object as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        writer.u8(self.frames_per_second)?;
+        self.footprint.write(writer, self.version)?;
+        if let Some(kind) = &self.kind {
+            writer.u16(0)?;
+            kind.iter().try_for_each(|named| named.write(writer))?;
+        }
+        if self.version >= 4 {
+            writer.u8(match self.flatness {
+                Flatness::None => 0,
+                Flatness::Impassable => 1,
+                Flatness::All => 2,
+            })?;
+        }
+        if self.version >= 5 {
+            writer.u8(self.flag.is_some().into())?;
+            self.flag.map_or(Ok(()), |place| place.write(writer))?;
+        }
+        writer.u8(matches!(self.layering, Layering::Underlay).into())?;
+        if self.version >= 1 {
+            writer.u16(self.layering_version)?;
+        }
+        if self.layering_version >= 1 {
+            writer.u16(1)?;
+            self.image.write(writer)?;
+        } else {
+            self.image.write_version(writer)?;
+        }
+        if let Layering::Overlay(depths) = &self.layering {
+            writer.count32(depths.stored.len() / 2)?;
+            writer.put(depths.stored)?;
+        }
+        Ok(())
     }
 }
 
@@ -365,19 +455,18 @@ pub struct CombatObject<'a> {
 
 /// The part of a [`CombatObject`] that makes it an obstacle.
 #[derive(Clone, Copy, Debug)]
-#[allow(clippy::struct_excessive_bools, reason = "independent answers, each a byte of the file")]
 pub struct Obstacle<'a> {
     /// The byte that `t_stationary_combat_object::blocks_movement` returns.
-    pub blocks_movement: bool,
+    pub blocks_movement: Flag,
     /// Named by elimination: the debug build has `can_be_destroyed`, and the functions of the other four are known. No
     /// use of this byte was looked up.
-    pub can_be_destroyed: bool,
+    pub can_be_destroyed: Flag,
     /// `t_summon_obstacle::execute` chooses only among objects with this byte set.
-    pub can_be_summoned: bool,
+    pub can_be_summoned: Flag,
     /// The byte that `t_stationary_combat_object::hinders_movement` returns.
-    pub hinders_movement: bool,
+    pub hinders_movement: Flag,
     /// The byte that `t_stationary_combat_object::obscures_vision` returns.
-    pub obscures_vision: bool,
+    pub obscures_vision: Flag,
     /// Type of the obstacle. Outside 0 to 0x25 the game takes 0x25.
     pub kind: Named<'a>,
 }
@@ -402,7 +491,7 @@ impl<'a> CombatObject<'a> {
         let is_underlay = reader.u8()? != 0;
         let obstacle = if version >= 1 {
             let [blocks_movement, can_be_destroyed, can_be_summoned, hinders_movement, obscures_vision] =
-                reader.array()?.map(|byte| byte != 0);
+                reader.array()?.map(Flag);
             let kind = Named { number: reader.u16()?, name: reader.string16()? };
             Some(Obstacle {
                 blocks_movement,
@@ -417,5 +506,31 @@ impl<'a> CombatObject<'a> {
         };
         let image = ImageSequence::read(reader)?;
         Ok(Self { version, footprint, height, frames_per_second, is_underlay, obstacle, image })
+    }
+
+    /// Writes the object as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.version)?;
+        let (width, height) = self.footprint;
+        writer.u8(width)?;
+        if self.version >= 2 {
+            writer.u8(height)?;
+        }
+        writer.put(&[self.height, self.frames_per_second.get(), self.is_underlay.into()])?;
+        if let Some(obstacle) = &self.obstacle {
+            let answers = [
+                obstacle.blocks_movement,
+                obstacle.can_be_destroyed,
+                obstacle.can_be_summoned,
+                obstacle.hinders_movement,
+                obstacle.obscures_vision,
+            ];
+            writer.put(&answers.map(|Flag(answer)| answer))?;
+            obstacle.kind.write(writer)?;
+        }
+        self.image.write(writer)
     }
 }

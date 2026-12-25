@@ -26,21 +26,38 @@
 
 namespace
 {
-struct t_position_selection_data
-{
-	std::list<t_player_color>      selected; // the last click stands first
-	t_counted_ptr<t_toggle_button> buttons[k_max_players];
-	unsigned char                  maximum_count;
-};
-
-VA(0x005adba0, 0xed)
-void position_click(t_button* button, t_position_selection_data& data, t_player_color color)
-{
-	std::list<t_player_color>::iterator position;
-	std::list<t_player_color>::iterator next;
-
-	if (button->is_pressed())
+	struct t_position_selection_data
 	{
+		std::list<t_player_color>      selected; // the last click stands first
+		t_counted_ptr<t_toggle_button> buttons[k_max_players];
+		unsigned char                  maximum_count;
+	};
+
+	VA(0x005adba0, 0xed)
+	void position_click(t_button* button, t_position_selection_data& data, t_player_color color)
+	{
+		std::list<t_player_color>::iterator position;
+		std::list<t_player_color>::iterator next;
+
+		if (button->is_pressed())
+		{
+			for (position = data.selected.begin(); position != data.selected.end(); position = next)
+			{
+				next = position;
+				++next;
+				if (*position == color)
+					data.selected.erase(position);
+			}
+			data.selected.push_front(color);
+			while (data.selected.size() > data.maximum_count)
+				data.buttons[data.selected.back()]->set_pressed(false);
+			return;
+		}
+		if (data.selected.size() == 1)
+		{
+			button->set_pressed(true);
+			return;
+		}
 		for (position = data.selected.begin(); position != data.selected.end(); position = next)
 		{
 			next = position;
@@ -48,23 +65,6 @@ void position_click(t_button* button, t_position_selection_data& data, t_player_
 			if (*position == color)
 				data.selected.erase(position);
 		}
-		data.selected.push_front(color);
-		while (data.selected.size() > data.maximum_count)
-			data.buttons[data.selected.back()]->set_pressed(false);
-		return;
-	}
-	if (data.selected.size() == 1)
-	{
-		button->set_pressed(true);
-		return;
-	}
-	for (position = data.selected.begin(); position != data.selected.end(); position = next)
-	{
-		next = position;
-		++next;
-		if (*position == color)
-			data.selected.erase(position);
-	}
 }
 }
 
@@ -108,6 +108,7 @@ bool do_campaign_position_choice_dialog(t_campaign_position_choice const& choice
 			}
 			else
 			{
+				// The right click shows the name too, not the story of the hero.
 				int biography_id = get_default_biography_id_from_portrait_id(portrait);
 
 				if (biography_id >= 0)

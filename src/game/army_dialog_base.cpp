@@ -1455,8 +1455,8 @@ bool t_army_dialog_base::key_down(t_key_event event)
 		t_adventure_map* map = m_frame->get_map();
 		int              player_number = map->get_local_player_number(); // Dead in retail (never read)
 
-		if (m_creature_window.get() != 0 && m_creature_window->get_army() != 0 && m_army_window.get() != 0
-		    && m_army_window->get_army() != 0 && !is_restricted(false) && !is_restricted(true))
+		if (m_creature_window && m_creature_window->get_army() && m_army_window && m_army_window->get_army()
+		    && !is_restricted(false) && !is_restricted(true))
 			m_creature_window->swap(m_army_window);
 		return true;
 	}

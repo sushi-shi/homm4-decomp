@@ -111,7 +111,7 @@ bool t_transition_mask::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_transition_mask::write(std::streambuf& stream) const
 {
 	stream << m_code << m_bits;
@@ -139,7 +139,7 @@ bool t_transition_set::read(std::streambuf& stream)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool t_transition_set::write(std::streambuf& stream) const
 {
 	const_iterator ptr;
@@ -169,7 +169,7 @@ bool read(std::streambuf& stream, t_transition_set_array& array)
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 bool write(std::streambuf& stream, t_transition_set_array const& array)
 {
 	stream.sputc(array.size());

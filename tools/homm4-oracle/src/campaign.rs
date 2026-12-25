@@ -90,10 +90,15 @@ pub fn show(reader: &mut Reader<'_>) -> Result<String, Failure> {
 }
 
 fn header(lines: &mut Vec<String>, header: &MapHeader<'_>) {
-    let MapHeader { version, expansion, size, levels, number, difficulty, towns_win, multiplayer, .. } = header;
-    lines.push(format!("version {version}, expansion {expansion}, {size} x {size} x {levels}, number {number:#x}"));
+    let MapHeader { version, expansion, size, levels, terrain_seed, difficulty, standard_victory, multiplayer, .. } =
+        header;
+    lines.push(format!(
+        "version {version}, expansion {expansion}, {size} x {size} x {levels}, seed of the terrain {terrain_seed:#x}"
+    ));
     lines.push(format!("name {}\ndescription {}", latin1(header.name), latin1(header.description)));
-    lines.push(format!("difficulty {difficulty}, all towns win {towns_win}, for several people {multiplayer}"));
+    lines.push(format!(
+        "difficulty {difficulty}, standard victory {standard_victory}, for several people {multiplayer}"
+    ));
     for Player { colour, human, unused, towns } in header.players.iter() {
         let towns: Vec<u16> = towns.0.iter().collect();
         let mind = if human { "human" } else { "computer" };
@@ -109,7 +114,7 @@ fn header(lines: &mut Vec<String>, header: &MapHeader<'_>) {
         let Some(CutScene { text, picture, voice }) = scene else { continue };
         lines.push(format!("{when}: picture {}, voice {}: {}", latin1(picture), latin1(voice), latin1(text)));
     }
-    lines.push(format!("text {}", latin1(header.text)));
+    lines.push(format!("carryover {}", latin1(header.carryover)));
 }
 
 /// Numbers of things, and one letter for each cell.

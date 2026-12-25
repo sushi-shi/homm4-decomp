@@ -53,26 +53,23 @@ of the credits has 2,091 bytes; the new one has 2,233 and did not fit where the 
 member. The new directory has 304,294 bytes, 6 more than the old one, so it went behind the credits.
 
 But the rule needs the archive as it was before each change, and only the last one of that is left. The order and the gaps
-are therefore kept as data. Five archives have no gaps and the directory in front, although their members do not stand in its order. A
-tool must have closed the gaps and kept the order; how it did that is not known.
+are therefore kept as data. Five archives have no gaps and the directory in front, although their members do not stand in
+its order. A tool must have closed the gaps and kept the order; how it did that is not known.
 
 ### What stands in the gaps
 
+- `storm.h4r`: four older directories, two older sounds, and the second half of a third.
+- `text.h4r`: an older directory, four older texts and tables, and the ends of two more.
+- `updates.h4r`: an older picture, and the ends of two directories.
 - `x2_override.h4r`: a directory with 2,121 members and the older credits, whole.
-- `storm.h4r`: three older directories, with 103, 123 and 124 members, and two older sounds, whole:
-  `sound.Evil Sorceress.Flinch.h4d` with 224,013 bytes (now 35,343) and `sound.gargantuan.Melee.h4d` with 341,347 (now 58,777). The
-  third names a member that is gone, `sound.dark champion.Cast_Spell.h4d`.
-- `text.h4r`: an older directory; whole: the older `strings.campaign_editor.dialogs.h4d` and
-  `strings.intro voice over text.h4d` that it names, a table of 98,570 bytes that begins with "General string table for
-  Heroes 4", and one of 22,890 bytes.
-- `updates.h4r`: one whole member of 7,859 bytes and the rest of others.
 
-The other bytes begin in the middle of something older, whose beginning was written over.
+What is different in them stands in [What the archives still remember](../research/old-members.md).
 
-### One late member
+### A member with a wrong time
 
-`adv_object.rocks.Grass.20.h4d` in `heroes4.h4r` has the time 27 July 2018 and no folder. All other members of that archive are
-older than June 2002. Who changed it, and what, is not known.
+`adv_object.rocks.Grass.20.h4d` in `heroes4.h4r` has the time 27 July 2018. All other members of that archive are older than June
+2002, and those beside it are of 27 November 2001. Nobody changed it later: a disc of the first game from July 2002 has the
+same member with the same time. So a clock was wrong.
 
 ## A folder for an archive
 

@@ -6,8 +6,8 @@ t_owned_adv_object::get_player_color() const	e4246ae1d871	equal to 2002
 t_owned_adv_object::get_scouting_range() const	7e98eaff327b	equal to 2002
 t_owned_adv_object::initialize(t_adventure_map &)	3bca2e3ae88d	equal to 2002
 t_owned_adv_object::place(t_adventure_map &, const t_adv_map_point &)	2e3236f1e4f5	equal to 2002
-t_owned_adv_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	9357ff9557b7	equal to 2002
+t_owned_adv_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	332c517781fb	equal to 2002
 t_owned_adv_object::set_owner(int)	9d5775520e98	equal to 2002
 t_owned_adv_object::setup_flag_color()	c59b504f4d5e	equal to 2002
 t_owned_adv_object::update_state()	2447638be4a0	equal to 2002
-t_owned_adv_object::write(std::streambuf &) const	892063042a73	equal to 2002
+t_owned_adv_object::write(std::streambuf &) const	0ee7d6a427a1	equal to 2002

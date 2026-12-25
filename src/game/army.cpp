@@ -1006,19 +1006,19 @@ VA(0x005232e0, 0x32a)
 bool t_army::write_object(std::streambuf& stream) const
 {
 	t_actor::write_object(stream);
-	put<char>(stream, m_owner_number);
-	put<char>(stream, m_boat_type);
+	put<signed char>(stream, m_owner_number);
+	put<signed char>(stream, m_boat_type);
 	t_creature_array::write(stream);
 	::write(stream, &m_destination, sizeof(m_destination));
-	put<short>(stream, t_abstract_script_action::get_version());
+	put<unsigned short>(stream, t_abstract_script_action::get_version());
 	if (!write_built_in_events(stream) || !write_events(stream, m_timed_events) || !write_events(stream, m_triggerable_events)
 	    || !write_events(stream, m_continuous_events))
 		return false;
-	put<char>(stream, m_initial_alignment);
+	put<signed char>(stream, m_initial_alignment);
 	put<int>(stream, m_initial_creature_experience);
 	put<int>(stream, m_initial_growth);
 	put<int>(stream, m_initial_hero_experience);
-	put<char>(stream, m_ai_wander_direction);
+	put<signed char>(stream, m_ai_wander_direction);
 	put<unsigned char>(stream, m_initial_importance);
 	return true;
 }
@@ -1029,11 +1029,11 @@ bool t_army::read(std::streambuf& stream, int version)
 	if (!t_actor::read(stream, version))
 		return false;
 	m_initial_color = k_player_gray;
-	m_owner_number = get<char>(stream);
+	m_owner_number = get<signed char>(stream);
 	if (version < 2)
 		m_boat_type = k_town_none;
 	else
-		m_boat_type = t_town_type(get<char>(stream));
+		m_boat_type = t_town_type(get<signed char>(stream));
 	if (version < 5)
 	{
 		if (!read_version(stream, 0))
@@ -1067,7 +1067,7 @@ bool t_army::read(std::streambuf& stream, int version)
 	}
 	if (version >= 5)
 	{
-		m_initial_alignment = t_town_type(get<char>(stream));
+		m_initial_alignment = t_town_type(get<signed char>(stream));
 		m_initial_creature_experience = get<int>(stream);
 		m_initial_growth = get<int>(stream);
 		m_initial_hero_experience = get<int>(stream);
@@ -1075,7 +1075,7 @@ bool t_army::read(std::streambuf& stream, int version)
 	else
 		compute_initial_alignment_and_xp();
 	if (version >= 6)
-		m_ai_wander_direction = get<char>(stream);
+		m_ai_wander_direction = get<signed char>(stream);
 	if (version < 8)
 		m_initial_importance = k_ai_importance_normal;
 	else
@@ -1127,10 +1127,10 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	if (version >= 4)
 	{
-		if (version < 5 || get<char>(stream) != 0)
+		if (version < 5 || get<signed char>(stream) != 0)
 		{
-			set_patrol_type(t_patrol_type(get<char>(stream) + 1));
-			set_patrol_radius(get<char>(stream));
+			set_patrol_type(t_patrol_type(get<signed char>(stream) + 1));
+			set_patrol_radius(get<signed char>(stream));
 			if (get_patrol_radius() < 0)
 				set_patrol_type(k_patrol_none);
 			if (get_patrol_type() == k_patrol_guard)
@@ -1157,7 +1157,7 @@ bool t_army::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 	}
 	if (version >= 7)
 	{
-		m_boat_type = t_town_type(get<char>(stream));
+		m_boat_type = t_town_type(get<signed char>(stream));
 		if (m_boat_type != k_town_none && (m_boat_type < 0 || m_boat_type >= k_town_type_count))
 			return false;
 	}
@@ -2081,7 +2081,7 @@ bool read_events_from_map(std::streambuf& stream, int version, std::vector<t_cou
 template <class t_event>
 bool write_events(std::streambuf& stream, std::vector<t_counted_ptr<t_event> > const& events)
 {
-	put<short>(stream, events.size());
+	put<unsigned short>(stream, events.size());
 
 	std::vector<t_counted_ptr<t_event> >::const_iterator end = events.end();
 	std::vector<t_counted_ptr<t_event> >::const_iterator event;

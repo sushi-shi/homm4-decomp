@@ -615,7 +615,7 @@ private:
 	bool                                    m_is_blocking;
 	int                                     m_block_chance;
 	t_cheating_state                        m_cheating_state;
-	long                                    m_creature_id; // the random numbers of the combat depend on it
+	unsigned long                           m_creature_id; // the random numbers of the combat depend on it
 	t_spell                                 m_default_spell;
 	bool                                    m_is_defending;
 	int                                     m_defense_bonus;

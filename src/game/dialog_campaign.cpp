@@ -242,7 +242,7 @@ void t_scenario_dialog::create_buttons()
 
 	if (m_is_prologue)
 	{
-		button = new t_button(g_large_button.get(), find_location("back"), this, k_text_cancel_button);
+		button = new t_button(g_large_button.get(), find_location("back"), this, k_text_cancel);
 		button->set_click_handler(bound_handler(*this, &t_scenario_dialog::cancel_clicked));
 		button->add_hotkey(t_key_event(k_key_escape));
 		set_help(button, shared_help, "cancel");
@@ -430,9 +430,7 @@ void t_scenario_dialog::initialize()
 		volume = k_silent;
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
-	// The debug build called init_voice_over() here, which did nothing but call
-	// one method of the dialog.
-	play_voice_over_sound();
+	init_voice_over();
 	assert(m_header != 0);
 	if (m_is_prologue)
 		m_bitmaps = k_campaign_bitmaps.get();
@@ -533,6 +531,13 @@ void t_scenario_dialog::scenario_details_clicked(t_button* button)
 		return;
 	m_scenario_info_window->set_visible(false);
 	m_scenario_details_window->set_visible(true);
+}
+
+// Evidence: the debug build has this function and calls it in initialize(). In Complete it is
+// written out there, which shows what it calls.
+void t_scenario_dialog::init_voice_over()
+{
+	play_voice_over_sound();
 }
 
 VA(0x0067c6e0, 0xb4)

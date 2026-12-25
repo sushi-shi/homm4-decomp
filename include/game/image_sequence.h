@@ -189,11 +189,25 @@ public:
 	t_image_sequence_base(t_image_sequence_base_base const& sequence, t_group const& frames);
 
 	// 0 for a frame without a layer.
-	t_bitmap_layer const* get_frame_ptr(int frame_num) const;
+	t_bitmap_layer const* get_frame_ptr(int frame_num) const
+	{
+		unsigned long index = get_frame_index(frame_num);
+
+		if (index == empty_frame_index())
+			return 0;
+		return &m_frames[index];
+	}
 
 protected:
 	virtual void delete_layer(unsigned long layer_index);
-	t_bitmap_layer const* get_frame_shadow_ptr(int frame_num) const;
+	t_bitmap_layer const* get_frame_shadow_ptr(int frame_num) const
+	{
+		unsigned long index = get_shadow_index(frame_num);
+
+		if (index == empty_frame_index())
+			return 0;
+		return &m_frames[index];
+	}
 	virtual t_bitmap_layer& get_layer_base(unsigned long layer_index);
 	virtual t_bitmap_layer const& get_layer_base(unsigned long layer_index) const;
 	virtual unsigned long get_layer_count() const;
@@ -221,30 +235,10 @@ t_image_sequence_base<t_group>::t_image_sequence_base(t_image_sequence_base_base
 }
 
 template <class t_group>
-t_bitmap_layer const* t_image_sequence_base<t_group>::get_frame_ptr(int frame_num) const
-{
-	unsigned long index = get_frame_index(frame_num);
-
-	if (index == empty_frame_index())
-		return 0;
-	return &m_frames[index];
-}
-
-template <class t_group>
 void t_image_sequence_base<t_group>::delete_layer(unsigned long layer_index)
 {
 	assert(layer_index >= 0 && layer_index < m_frames.size());
 	m_frames.erase(m_frames.begin() + layer_index);
-}
-
-template <class t_group>
-t_bitmap_layer const* t_image_sequence_base<t_group>::get_frame_shadow_ptr(int frame_num) const
-{
-	unsigned long index = get_shadow_index(frame_num);
-
-	if (index == empty_frame_index())
-		return 0;
-	return &m_frames[index];
 }
 
 template <class t_group>

@@ -38,7 +38,8 @@ DATA(0x00ac0790) static t_external_string const k_text_turn_length_10("new_map_t
 DATA(0x00ac0778) static t_external_string const k_text_turn_length_11("new_map_turn_length_11.misc");
 
 // Dead in retail (never used): its constructor shows it, as those of the next constants show them.
-DATA(0x00ac0698) static t_external_string const k_text_turn_lengths[] = {
+DATA(0x00ac0698)
+static t_external_string const k_text_turn_lengths[] = {
 	k_text_turn_length_1, k_text_turn_length_2, k_text_turn_length_3,  k_text_turn_length_4,
 	k_text_turn_length_5, k_text_turn_length_6, k_text_turn_length_7,  k_text_turn_length_8,
 	k_text_turn_length_9, k_text_turn_length_10, k_text_turn_length_11,
@@ -109,7 +110,8 @@ int t_new_map_options_dialog::get_turn_duration() const
 	return get_turn_time_limit(m_turn_duration_index);
 }
 
-DATA(0x00ac0640) extern t_external_string const k_text_computer_player("Computer.new_game");
+DATA(0x00ac0640)
+extern t_external_string const k_text_computer_player("Computer.new_game");
 
 VA(0x007bf6d0, 0x341)
 void t_new_map_options_dialog::set_human(int player, bool human)
@@ -215,7 +217,8 @@ void t_new_map_options_dialog::set_color(int player, t_player_color color)
 	images->highlighted->set_bitmap(layer, false);
 }
 
-DATA(0x00ac0628) static t_external_string const k_text_random_alignment("new_map_random_alignment.misc");
+DATA(0x00ac0628)
+static t_external_string const k_text_random_alignment("new_map_random_alignment.misc");
 
 VA(0x007bff90, 0x264)
 void t_new_map_options_dialog::set_alignment(int player, t_town_type alignment)
@@ -238,14 +241,16 @@ void t_new_map_options_dialog::set_alignment(int player, t_town_type alignment)
 	banner->set_right_click_text(name);
 }
 
-DATA(0x00ac05c0) extern t_external_string const k_difficult_balloon_help[k_difficulty_count] = {
+DATA(0x00ac05c0)
+extern t_external_string const k_difficult_balloon_help[k_difficulty_count] = {
 	t_external_string("new_map_difficulty_balloon_help_easy.misc"),
 	t_external_string("new_map_difficulty_balloon_help_normal.misc"),
 	t_external_string("new_map_difficulty_balloon_help_hard.misc"),
 	t_external_string("new_map_difficulty_balloon_help_expert.misc"),
 	t_external_string("new_map_difficulty_balloon_help_impossible.misc"),
 };
-DATA(0x00ac0558) extern t_external_string const k_difficulty_help[k_difficulty_count] = {
+DATA(0x00ac0558)
+extern t_external_string const k_difficulty_help[k_difficulty_count] = {
 	t_external_string("new_map_difficulty_help_easy.misc"),
 	t_external_string("new_map_difficulty_help_normal.misc"),
 	t_external_string("new_map_difficulty_help_hard.misc"),
@@ -404,8 +409,10 @@ bool t_compare_setups::operator()(t_player_setup const& left, t_player_setup con
 
 } // namespace
 
-DATA(0x00ac0540) static t_external_string const k_text_win_condition("new_map_win_condition.misc");
-DATA(0x00ac0528) static t_external_string const k_text_loss_condition("new_map_loss_condition.misc");
+DATA(0x00ac0540)
+static t_external_string const k_text_win_condition("new_map_win_condition.misc");
+DATA(0x00ac0528)
+static t_external_string const k_text_loss_condition("new_map_loss_condition.misc");
 
 VA(0x007c0e60, 0x5a5)
 void t_new_map_options_dialog::set_controls()

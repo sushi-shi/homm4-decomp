@@ -727,6 +727,7 @@ bool t_adventure_object::process_triggerable_events(t_adventure_map& map, std::s
 	return false;
 }
 
+// Dead in retail (never called).
 bool t_adventure_object::is_under_fog_of_war(int team) const
 {
 	return is_on_map() && ::is_under_fog_of_war(*m_map, team, m_position, get_footprint().get_size());

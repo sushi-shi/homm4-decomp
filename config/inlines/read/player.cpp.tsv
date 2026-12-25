@@ -23,7 +23,7 @@ t_player::add_town(t_town *)	c80593f3dbbd	compiled without the search from the b
 t_player::ai_calculate_artifact_values()	ece0510a5405	equal to 2002 as it stands, every call and distance
 t_player::ai_calculate_artifact_values(const t_creature_array &, int *)	d3ace086cc6a	compiled with one comparison of the level more (k_artifact_fragment fits as well as any other value, which one it was is not known): equal; the game does not have it
 t_player::ai_calculate_reserved_funds(int)	ed1801c1a144	equal to 2002 with a while loop, put in
-t_player::ai_calculate_resource_demand(int)	e675e068046c	all 54 calls; +3: new_option lies 4 bytes further down in the frame there
+t_player::ai_calculate_resource_demand(int)	e675e068046c	all 54 calls; +3: new_option lies 4 bytes further down in the frame there; compiled: the 54 calls agree, left one difference of 3 bytes, a place in the frame
 t_player::ai_get_artifact_value(t_artifact_level) const	f44becb0d3f5	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::ai_get_discretionary_amount(int) const	374bf7dbb489	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::ai_get_discretionary_funds() const	1871b70a3604	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
@@ -46,7 +46,7 @@ t_player::get_armies()	acfb8e5753f9	equal to 2002 as it stands, every call and d
 t_player::get_armies() const	acfb8e5753f9	equal to 2002 as it stands, every call and distance
 t_player::get_building_delay() const	8b3316bdc822	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::get_garrisons() const	f47acea627a9	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
-t_player::get_income(int) const	96acc6281db6	form of 2002, put in: the loop that clears, army, object and creatures as locals, as in get_income_text; all 33 calls; -6: the pointer to the garrison lies within 0x80 there
+t_player::get_income(int) const	96acc6281db6	the loop that clears, army, object and creatures as locals, as in get_income_text; all 33 calls; -6: the pointer to the garrison lies within 0x80 there; compiled: the 33 calls agree, left one difference of 6 bytes, a place in the frame
 t_player::get_income_text(int, int, std::string &)	c4fffbbfa3fd	all 85 calls; +3: creatures of a garrison lies beyond 0x80 there
 t_player::get_last_event_tick() const	2769dc545acf	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
 t_player::get_magic_dampener_bonus() const	c1606d896029	equal to 2002: the plain loop over the towns, without a local for the end, put in

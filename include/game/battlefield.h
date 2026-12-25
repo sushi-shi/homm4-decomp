@@ -232,7 +232,7 @@ public:
 		return m_cursor_mode;
 	}
 	void                                change_model(t_combat_creature& creature, t_cached_ptr<t_combat_actor_model> model);
-	bool                                can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill) const;
+	bool                                can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill);
 	void                                check_gate_close();
 	void                                close_creature_dialog();
 	void                                creature_dialog_closed();
@@ -379,14 +379,6 @@ public:
 		t_combat_creature_list const& creatures = m_data_cache.get_interferes_with_creature_list(creature);
 
 		return !creatures.empty();
-	}
-	t_combat_creature_list::const_iterator creatures_begin() const
-	{
-		return m_creatures.begin();
-	}
-	t_combat_creature_list::const_iterator creatures_end() const
-	{
-		return m_creatures.end();
 	}
 	t_combat_creature_list::iterator    creatures_begin()
 	{
@@ -741,8 +733,8 @@ protected:
 	int                                               m_morale_changes[2];
 	t_counted_ptr<t_combat_area_shader>               m_area_shader;
 	t_timed_callback                                  m_shading_callback;
-	long                                              m_next_battlefield_id;
-	long                                              m_next_stationary_object_id;
+	unsigned long                                     m_next_battlefield_id;
+	unsigned long                                     m_next_stationary_object_id;
 	t_bitmap_cursor                                   m_normal_cursor;
 	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // those with a smaller depth stand behind
 	int                                               m_initial_hits[2];

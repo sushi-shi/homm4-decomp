@@ -473,7 +473,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	int                     i;
 
 	for (i = 0; i < map_count; i++)
-		map_lengths[i] = get<long>(stream);
+		map_lengths[i] = get<unsigned long>(stream);
 
 	std::streampos start = stream.pubseekoff(0, std::ios::cur);
 

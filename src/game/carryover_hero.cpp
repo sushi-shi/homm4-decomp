@@ -148,10 +148,10 @@ bool t_carryover_hero::read_from_map(std::streambuf& stream, t_progress_handler*
 			return false;
 		if (version >= 2)
 		{
-			if (get<char>(stream))
+			if (get<signed char>(stream))
 			{
-				m_patrol_type = static_cast<t_patrol_type>(get<char>(stream) + 1);
-				m_patrol_radius = get<char>(stream);
+				m_patrol_type = static_cast<t_patrol_type>(get<signed char>(stream) + 1);
+				m_patrol_radius = get<signed char>(stream);
 			}
 			if (!read_hero_built_in_events_from_map(stream, m_built_in_events)
 			    || !read_hero_timed_events_from_map(stream, m_timed_events)

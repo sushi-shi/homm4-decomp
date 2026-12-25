@@ -3,7 +3,8 @@
 // Evidence: the constructor and the destructor fix the members of both classes, the debug map has
 // the names of the functions. What the header of t_map_renderer includes stands here: the
 // initializers of script_creature_action, which sees this window but not the adventure map, are
-// those of the size of a tile and of abstract_tile.h.
+// those of the size of a tile and of abstract_tile.h. The members of t_abstract_bitmap stand in
+// front of those of t_shared_ptr<t_dib_section>, so t_dib_section is known here.
 #ifndef ADVENTURE_MAP_WINDOW_H
 #define ADVENTURE_MAP_WINDOW_H
 
@@ -12,6 +13,7 @@
 #include "bitmap_cursor.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
+#include "dib_section.h"
 #include "handler.h"
 #include "map_renderer.h"
 #include "shared_ptr.h"
@@ -26,8 +28,6 @@ class t_animation;
 class t_army;
 class t_army_mover;
 struct t_adventure_path_point;
-template <class t_pixel>
-class t_dib_section;
 
 // What the window of the game and the one of a teleporter have in common.
 class t_adventure_map_window_base : public t_window, public t_map_renderer

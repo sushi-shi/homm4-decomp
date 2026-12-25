@@ -26,7 +26,7 @@
 #include "streambuf_operators.h"
 #include "text_window.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 #include "va.h"
 
@@ -237,6 +237,7 @@ void send_necromancy_results(t_player* player, t_hero* healer, t_creature_array 
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -276,5 +277,6 @@ void receive_necromancy_results(t_window* window, t_adventure_map* map, std::str
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

@@ -1,8 +1,9 @@
 # Maps that show errors of the game
 
-Twenty-three small maps in which errors from [the list for players](../research/bugs.md) show themselves on the first or second
-day. `homm4-oracle` writes them all; `tools/homm4-oracle/src/test_map/errors.rs` has everything that is in them, with the scripts
-in [our text form](../formats/scripts.md). They are ours and hold nothing of the game's data but the names of pictures.
+None of these maps has been played yet: what is said here comes from reading the code. Twenty-three small maps in which errors
+from [the list for players](../research/bugs.md) show themselves on the first or second day. `homm4-oracle` writes them all;
+`tools/homm4-oracle/src/test_map/errors.rs` has everything that is in them, with the scripts in [our text
+form](../formats/scripts.md). They are ours and hold nothing of the game's data but the names of pictures.
 
 ```sh
 cd tools
@@ -73,7 +74,7 @@ at 96, 48.
 **23 Immortality.** A hero with a Potion of Immortality and a squire, against 100 crusaders at 96, 48.
 - Switch quick combat on, open the window of the hero, drink the potion, and attack.
 - Wrong: the hero is dead or a prisoner. To compare: load, and fight yourself; the hero comes back once in the combat.
-- Saved, before the combat: `....shared.active_spells[immortality]` of the hero.
+- Saved, before the combat: `....shared.active_spells[guardian angel]` of the hero, for the potion gives that spell on the map.
 
 ## Towns
 

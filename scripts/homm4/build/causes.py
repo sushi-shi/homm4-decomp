@@ -7,7 +7,7 @@ homm4.build.beside counts what is equal by name. Here every other byte of .text,
     order       a field leads to an adjustor that LINK merged on one side only: the order of the classes is in its checksum. Also
                 the bit for an ambiguous base in ??_R3, and padding behind type information that has another neighbour
     name        ours has it in the same place, but the original's thing has no name in our tables: one of the game
-    library     the same for a thing of a library
+    library     the same for a thing of a library. What stands between two things of a library and equals nothing of ours is listed
     alone       it is equal, but nothing leads to it: it stands between two things that lie beside ours
 
     there    | f | . | g |          `.` stands behind f and in front of g on both sides, and nothing refers to it: the end of a
@@ -49,6 +49,7 @@ SECTIONS = (".text", ".rdata", ".data")
 PADDING = {0x00, 0x90, 0xCC}
 CLASS_BITS = 4                          # the place of the attributes in ??_R3
 AMBIGUOUS = 4                           # the bit
+NOT_BESIDE = "nothing of ours lies beside it"
 
 
 class Share(NamedTuple):
@@ -188,8 +189,8 @@ class Causes:
         if len(set(data)) == 1 and data[0] in PADDING:
             return self.share("order", hole, "padding")
         if near and all(map(self.in_library, near)):
-            return self.share("library", hole, data[:16].hex())
-        return self.share("mistake", hole, f"nothing of ours lies beside it: {data[:16].hex()}")
+            return self.share("library", hole, f"{NOT_BESIDE}: {data[:16].hex()}")
+        return self.share("mistake", hole, f"{NOT_BESIDE}: {data[:16].hex()}")
 
     def beside_at(self, hole: Hole, here: int) -> int:
         """The verdict on a hole that is laid beside a place of ours. What it refers to in itself has moved with it."""
@@ -252,6 +253,9 @@ class Causes:
             yield f"{cause}:"
             for share in sorted(share for share in self.shares if share.cause == cause):
                 yield f"  {share.rva + self.theirs.base:#x} {share.size:>6} {share.section:<7} {share.text}"
+        yield "library, not shown to be equal:"
+        for share in sorted(share for share in self.shares if share.cause == "library" and share.text.startswith(NOT_BESIDE)):
+            yield f"  {share.rva + self.theirs.base:#x} {share.size:>6} {share.section:<7} {share.text}"
         yield f"{'out of order':<27}{'things':>8}{'bytes':>10}"
         for (section, what), sizes in sorted(self.moved().items()):
             yield f"  {section:<7} {what:<17}{len(sizes):>8,}{sum(sizes):>10,}"

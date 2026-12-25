@@ -60,7 +60,7 @@
 #include "turn_duration_timer.h"
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 static int const k_map_version = 10;
 static int const k_map_version_artifacts = 2;
@@ -1076,6 +1076,7 @@ void receive_max_level_reached(t_network_message* message, t_window* window)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

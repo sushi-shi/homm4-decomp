@@ -24,7 +24,7 @@ name	hash	note
 -::t_sync_list::~t_sync_list()	c7dd13f26c1c	equal to 2002, or differs in one register
 get_direct_sound()	c446b2a08548	equal to 2002, or differs in one register
 get_directsound_wrapper()	2ecbf9aa0a19	equal to 2002, or differs in one register
-get_linear_volume(int)	8f8c5191be21	equal to 2002, or differs in one register
+get_linear_volume(int)	a7f93bc5d874	the map of 2002 lists the real constants with the first object that needs each: no 0.001 at all; compiled with / 1000.0, put in: equal to 2002; exact; before: equal to 2002, or differs in one register
 get_millibel_volume(int)	104a4771b580	equal to 2002, or differs in one register
 stop_all_sounds()	bbf3de504448	equal to 2002, or differs in one register
 t_direct_sound_object::add(t_sound_player *)	d5a79de80acd	equal to 2002, or differs in one register

@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-get_angle(const t_map_point_2d &)	8fb64a112cd1	read beside 2002, nothing lost
+get_angle(const t_map_point_2d &)	296beec3b367	the map of 2002 lists the real constants with the first object that needs each: 180.0 first in angle.obj, no -180.0; compiled with * 180.0 and angle + 360, put in: equal to 2002; the optimizer makes -180.0 and 360 - angle of it: exact; before: read beside 2002, nothing lost
 get_angle(const t_map_point_2d &, const t_map_point_2d &)	a7b899367246	read beside 2002, nothing lost
 get_difference(int, int)	cc831ea64df5	read beside 2002, nothing lost
 get_direction(const t_map_point_2d &, const t_map_point_2d &)	05810a9a269a	equal to 2002 now (int: the angle changes in steps; points: get_angle(end - start) in a local)
 get_direction(int)	cfcbd8e0f4c1	equal to 2002 now (int: the angle changes in steps; points: get_angle(end - start) in a local)
-get_map_angle(const t_screen_point &, const t_screen_point &)	97fbd209ccdd	equal to 2002 now: 360 - angle first, then + 45
+get_map_angle(const t_screen_point &, const t_screen_point &)	0eccfac8915f	the map of 2002 lists the real constants with the first object that needs each: 180.0 first in angle.obj, no -180.0; compiled with * 180.0 and angle += 360, put in: equal to 2002; exact; before: equal to 2002 now: 360 - angle first, then + 45

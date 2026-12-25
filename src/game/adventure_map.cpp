@@ -1318,6 +1318,8 @@ bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
                                 t_map_header const& header)
 {
+	// Evidence: as in the readers of the events above.
+	assert(header.version >= 20);
 	tile.read(stream, get_tile_version_from_map_version(header.version));
 }
 

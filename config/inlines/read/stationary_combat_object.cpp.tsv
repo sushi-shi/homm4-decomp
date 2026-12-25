@@ -27,12 +27,12 @@ t_stationary_combat_object::is_underlay() const	4def9f6cb332	equal to 2002
 t_stationary_combat_object::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	equal to 2002
 t_stationary_combat_object::obscures_vision() const	1285d2c6e32c	equal to 2002
 t_stationary_combat_object::on_idle()	b0539c925489	equal to 2002
+t_stationary_combat_object::on_placed()	b4f911769096	in the map of 2002 and in the Mac's table, equal to 2002 in size and calls; Complete folds it with other empty functions
 t_stationary_combat_object::on_removed()	f84c4497e55e	equal to 2002 but for the place of m_battlefield (+3, a larger base class there)
-t_stationary_combat_object::place_during_read(t_battlefield &)	4fd21f7d235f	not explained: 2002 goes on behind place_object with four calls more, which Complete does not have: one on a this without an offset, two that fit pointer->question, and an assert by its length
+t_stationary_combat_object::place_during_read(t_battlefield &)	4fd21f7d235f	2002 has four calls more behind place_object (5, b and 2 bytes in front of them, then an assertion on a bool) and two locals of 4 bytes more, by the length of the prologue; not known. Complete does not have them
 t_stationary_combat_object::read(t_combat_reader &)	fe3c9fdc8b8b	the version handed to read_data and the id are Complete's; else equal to 2002
 t_stationary_combat_object::set_frame(int)	5cac6b3923ce	equal to 2002 but for the place of m_battlefield (+3 at both uses, a larger base class there)
 t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, const t_combat_object_model_cache &, bool)	f6e462217ca4	has_id and the id are Complete's; else equal to 2002, where m_battlefield is 4 bytes farther and so beyond 0x80 (+3): a larger base class, as in combat_actor
 t_stationary_combat_object::t_stationary_combat_object(t_battlefield &, t_compound_object *)	f55785562ee9	the id is Complete's; else equal to 2002 but for the place of m_battlefield (+3, a larger base class there)
 t_stationary_combat_object::write(t_combat_writer &) const	1f582bdd2a52	the id is Complete's; else equal to 2002
 t_stationary_combat_object::~t_stationary_combat_object()	b4f911769096	equal to 2002
-t_stationary_combat_object::on_placed()	b4f911769096	in the map of 2002 and in the Mac's table, equal to 2002 in size and calls; Complete folds it with other empty functions

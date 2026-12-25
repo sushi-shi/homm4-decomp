@@ -44,7 +44,7 @@ name	hash	note
 add_high_priority_spell(std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	9ce1632eb677	read beside 2002, nothing lost
 add_pathing_destinations(const t_adventure_map *, int, const t_adventure_path_point &, t_adventure_path_finder &, const t_map_rect_2d &)	b1812969e481	read beside 2002, nothing lost
 add_random_spell(std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, std::bitset<k_spell_count> &, t_adventure_map &)	c3321bd83cdf	read beside 2002, nothing lost
-add_spell(t_spell, std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, t_adventure_map &)	ca8b5337fddc	2002 has a second assert with two calls before the first; not found
+add_spell(t_spell, std::vector<t_guild_spell> &, std::bitset<k_spell_count> &, t_adventure_map &)	ca8b5337fddc	equal to 2002
 ai_distribute_value_to_requirements(t_town *, t_town_building, const float *, float *)	eede1ed7233f	read beside 2002, nothing lost
 aid_adjacent_armies(t_town *, int, int)	030834275cdf	2002 constructs one map point more; not found
 create_nearby_army_with_hero(t_army_array *, t_adventure_map *, t_town *, int, t_hero *)	6d0a1d609128	read beside 2002, nothing lost
@@ -83,7 +83,7 @@ t_town::can_buy(t_town_building) const	047f5b10f7e1	read beside 2002, nothing lo
 t_town::captured(t_army *, t_adventure_frame *)	b85c42c94e44	compiled without the message to the loser over the network and with a test of the new owner more (is_local, by fit): equal
 t_town::check_bonus_buildings(t_army *, t_window *, bool)	ecb51450dbaf	compiled without the test for can_act at the beginning: equal
 t_town::create_building(t_town_building)	b9da3145489b	equal to 2002 but for update_state, which is virtual in Complete: 15 bytes for the call and 2 for the saved register
-t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	compiled without the price in gold (the traits' cost is used directly) and with an assert on one local at the end: equal (the text of the assert is not known, count >= 0 fits)
+t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	compiled without the price in gold (the traits' cost is used directly): equal, with the assertion at the end, put in; its words are ours, it compares one local with 0
 t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	773b095ab875	same calls, two bytes: a local beyond 0x80
 t_town::destroy()	0f4924fbf888	read beside 2002, nothing lost
 t_town::display_growth_breakdown_window(t_town_building, t_window *)	3ea9286dc12f	compiled without the plural name of the creature and without set_default_result: 113 calls each; what is left is the frame alone: nine places of 3 or 6 bytes, locals on the other side of 0x80

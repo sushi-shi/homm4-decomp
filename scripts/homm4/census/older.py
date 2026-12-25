@@ -14,11 +14,12 @@ import re
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from typing import NamedTuple
 
 import capstone
 
 from homm4.census import second_program
-from homm4.census.second_program import Function, Program
+from homm4.census.second_program import Function
 from homm4.core import coff, tsv
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, SPEC
@@ -47,44 +48,55 @@ def without_offsets(function: Function) -> bytes:
     return hashlib.md5("\n".join(lines).encode()).digest()
 
 
-def same_code(ours: Program, theirs: Program) -> set[int]:
+class Code(NamedTuple):
+    """What is left of a function for the comparison."""
+    exact: bytes                    # a checksum of its bytes without the addresses
+    loose: bytes                    # and of its instructions without the offsets
+    size: int
+    leads: tuple[tuple[int, int], ...]      # kind and place of each address in it
+
+
+def codes(path: Path) -> dict[int, Code]:
+    return {one.rva: Code(hashlib.md5(repr(one.shape).encode()).digest(), without_offsets(one), len(one.code),
+                          tuple((field.kind, field.place) for field in one.fields)) for one in second_program.read(path).functions}
+
+
+def same_code(ours: dict[int, Code], theirs: dict[int, Code]) -> set[int]:
     """The functions with the same bytes there whose calls lead to the same functions."""
-    there, here = defaultdict(list), Counter(function.shape for function in ours.functions)
-    for function in theirs.functions:
-        there[function.shape].append(function)
-    pairs = [(one, there[one.shape][0]) for one in ours.functions if here[one.shape] == 1 == len(there[one.shape])]
+    there, here = defaultdict(list), Counter(one.exact for one in ours.values())
+    for rva, one in theirs.items():
+        there[one.exact].append(rva)
+    pairs = {rva: there[one.exact][0] for rva, one in ours.items() if here[one.exact] == 1 == len(there[one.exact])}
     votes: dict[int, Counter[int]] = defaultdict(Counter)
-    for one, other in pairs:
-        for mine, their in zip(one.fields, other.fields):
-            votes[mine.place][their.place] += 1
-    places = {place: count.most_common(1)[0][0] for place, count in votes.items()} | {one.rva: other.rva for one, other in pairs}
+    for rva, other in pairs.items():
+        for (_, mine), (_, their) in zip(ours[rva].leads, theirs[other].leads):
+            votes[mine][their] += 1
+    places = {place: count.most_common(1)[0][0] for place, count in votes.items()} | pairs
 
-    def agrees(one: Function, other: Function) -> bool:
-        return all(mine.kind != coff.REL32 or places.get(mine.place, their.place) == their.place
-                   or 0 <= mine.place - one.rva == their.place - other.rva < len(one.code)
-                   for mine, their in zip(one.fields, other.fields))
+    def agrees(rva: int, other: int) -> bool:
+        return all(kind != coff.REL32 or places.get(mine, their) == their or 0 <= mine - rva == their - other < ours[rva].size
+                   for (kind, mine), (_, their) in zip(ours[rva].leads, theirs[other].leads))
 
-    return {one.rva for one in ours.functions if any(agrees(one, other) for other in there[one.shape])}
+    return {rva for rva, one in ours.items() if any(agrees(rva, other) for other in there[one.exact])}
 
 
 def write() -> int:
     paths = [Path(VIEW), *(ROOT / SPEC["inputs"][name]["path"] for name in VERSIONS.values())]
     if missing := [str(path) for path in paths if not path.is_file()]:
         raise SystemExit(f"[older] not there: {', '.join(missing)}; homm4 init stages the programs")
-    with ProcessPoolExecutor(3) as pool:
-        ours, *others = pool.map(second_program.read, paths)
-        loose = [dict(zip((one.rva for one in program.functions), pool.map(without_offsets, program.functions, chunksize=500)))
-                 for program in (ours, *others)]
-    known = [(same_code(ours, program), set(codes.values())) for program, codes in zip(others, loose[1:])]
+    # A program takes gigabytes while it is read: one after the other, each in a process of its own.
+    with ProcessPoolExecutor(1, max_tasks_per_child=1) as pool:
+        ours, *others = pool.map(codes, paths)
+    known = [(same_code(ours, theirs), {one.loose for one in theirs.values()}) for theirs in others]
     rows = []
-    for one in ours.functions:
-        answers = ["same" if one.rva in same else "offsets" if loose[0][one.rva] in codes else "-" for same, codes in known]
+    for rva, one in sorted(ours.items()):
+        answers = ["same" if rva in same else "offsets" if one.loose in loose else "-" for same, loose in known]
         if answers != ["-"] * len(answers):
-            rows.append((f"{one.rva:#x}", *answers))
+            rows.append((f"{rva:#x}", *answers))
     tsv.write(TABLE, ["rva", *VERSIONS], rows,
-              "Functions of Complete that the programs of July 2002 (1.1) and October 2002 (2.2) have with the same code: homm4 debug-map "
+              "Functions of Complete that the programs of July 2002 (1.1) and October 2002 (2.2) have with the same code: homm4 debug-map\n"
               "--versions. What is not here has other code in both, or none.")
-    print(f"[older] {len(rows)} of {len(ours.functions)} functions; " + ", ".join(
+    print(f"[older] {len(rows)} of {len(ours)} functions; " + ", ".join(
         f"{version}: {sum(row[at] == 'same' for row in rows)} the same, {sum(row[at] == 'offsets' for row in rows)} but for offsets"
         for at, version in enumerate(VERSIONS, 1)))
     return 0

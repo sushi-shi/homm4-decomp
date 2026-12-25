@@ -18,7 +18,7 @@ on our own debug objects:
                 mov [ebp-x], 0cccccccch     mov eax, 0cccccccch; mov [ebp-x], eax     rep stosd
 
 A fourth dword makes the function shorter, and from the tenth on another one does not show. So 3 bytes more in front of the first call are
-a local that nobody reads where our frame has 4 to 8 dwords, but a constant where it has 3. `homm4 debug-map --open` marks the notes that
+a local that nobody reads where our frame has 4 to 8 dwords, but a constant where it has 3. `homm4 sema open` marks the notes that
 say otherwise.
 """
 from __future__ import annotations

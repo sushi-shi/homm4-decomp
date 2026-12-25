@@ -307,9 +307,9 @@ Complete changed it. [The page of open forms](../todos/debug-forms.md) says for 
 Complete, and open, and for each open one what was compiled already. Read it before you try a form:
 
 ```sh
-homm4 debug-map --open sound                    # what is left in a unit, with the last note of each function
-homm4 debug-map --open                          # the number of open functions of each unit
-homm4 debug-map --write-readme                  # the page again, after notes or sources have changed
+homm4 sema open sound                    # what is left in a unit, with the last note of each function
+homm4 sema open                          # the number of open functions of each unit
+homm4 sema open --write-readme           # the page again, after notes or sources have changed
 ```
 
 **The note.** Whoever looks at an open function leaves a note, also when nothing came out. The newest part stands first:

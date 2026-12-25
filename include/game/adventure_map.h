@@ -514,8 +514,8 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
-	// Evidence: in 2002 it was !is_land(point). This body makes its callers in the game agree; only calculate_ferry_groups wants it
-	// dearer for the inliner (41 to 47 tuples, not 40).
+	// Evidence: in 2002 it was !is_land(point). With this body the callers are exact but calculate_ferry_groups and, for a budget,
+	// t_army_mover::initialize. A named tile makes the first exact (not in the Chinese build) and loses four others.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
 		return m_tiles.get(point).is_ocean();

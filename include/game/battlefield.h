@@ -636,14 +636,6 @@ public:
 	                                                       t_spell spell, t_combat_action_message const& message);
 	void                                start_pre_action_animation(t_combat_creature& creature, t_spell spell,
 	                                                               t_combat_action_message const& message);
-	t_stationary_combat_object_list::const_iterator stationary_objects_begin() const
-	{
-		return m_stationary_objects.begin();
-	}
-	t_stationary_combat_object_list::const_iterator stationary_objects_end() const
-	{
-		return m_stationary_objects.end();
-	}
 	t_screen_point                      subcell_to_screen_point(t_map_point_3d const& position) const;
 	void                                unstamp(t_abstract_combat_object* object, t_combat_footprint const& footprint,
 	                                            t_map_point_2d const& position);

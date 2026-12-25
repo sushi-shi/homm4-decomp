@@ -469,7 +469,7 @@ bool t_area_spell::left_click(t_screen_point const& point)
 VA(0x00717e70, 0x300)
 void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_point_2d position, bool mirrored)
 {
-	t_counted_ptr<t_unsaved_combat_actor> actor;
+	t_counted_ptr<t_combat_actor> actor;
 	t_combat_action_message message(*m_caster, get_action_text(mirrored), k_combat_action_message_priority_2);
 
 	actor = new t_unsaved_combat_actor(&m_battlefield, model, k_combat_actor_action_prewalk, k_direction_northeast);

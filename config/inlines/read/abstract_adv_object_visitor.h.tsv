@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_abstract_adv_object_visitor::~t_abstract_adv_object_visitor()	b4f911769096	names2	empty; no debug object calls it, 2002 has no such name

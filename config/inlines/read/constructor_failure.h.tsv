@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_constructor_failure::build_msg()	8c08e7b44a56	names2	2002 made the text there ("...failed..."): a string, then build_msg(reason); Complete has no such text
+t_constructor_failure::build_msg(const std::string &)	bae4695ca920	names2	2002 made a text of five calls there ("...failed..."); Complete has no such text

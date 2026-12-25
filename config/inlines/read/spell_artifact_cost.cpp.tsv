@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+fill_gaps(int *)	ef2d9f217734	names2	Complete's own, read: no helper is written out
+get_spell_artifact_cost(t_artifact_type, int)	011f5dfef6f4	names2	Complete's own, read: no helper is written out
+initialize()	c539d7ff3c77	names2	Complete's own, read: no helper is written out

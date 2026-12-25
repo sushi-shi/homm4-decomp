@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_abstract_town::get_buildings() const	279aef30025d	names2	read beside 2002, nothing lost
+t_abstract_town::get_garrison()	080f7fa6370c	names2	read beside 2002, nothing lost
+t_abstract_town::get_garrison() const	080f7fa6370c	names2	read beside 2002, nothing lost
+t_abstract_town::get_type() const	38a00a163490	names2	read beside 2002, nothing lost
+t_abstract_town::has(t_town_building) const	e78b841da4fd	names2	read beside 2002, nothing lost
+t_abstract_town::is_hero_in_nobility_list(t_hero *) const	45daa743cbfd	names2	read beside 2002, nothing lost
+t_abstract_town::is_legal(t_town_building) const	b549a98ee488	names2	read beside 2002, nothing lost

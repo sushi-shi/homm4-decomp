@@ -7,6 +7,7 @@
 #include "creature_stack.h"
 #include "drag_creature.h"
 #include "handler.h"
+#include "minimum_maximum.h"
 
 #include "va.h"
 
@@ -58,9 +59,9 @@ namespace
 	void allied_split_handler(t_creature_array_window::t_split_min_max_data& data, int player_number)
 	{
 		if (data.source->get_owner_number() != player_number)
-			*data.source_minimum = std::_cpp_max(1, (*data.source)[data.source_slot].get_number());
+			*data.source_minimum = maximum(1, (*data.source)[data.source_slot].get_number());
 		if (data.dest->get_owner_number() != player_number)
-			*data.dest_minimum = std::_cpp_max(1, (*data.dest)[data.dest_slot].get_number());
+			*data.dest_minimum = maximum(1, (*data.dest)[data.dest_slot].get_number());
 	}
 }
 

@@ -13,6 +13,12 @@ static t_bitmap_group_cache const k_scroll_bitmaps("adventure.day_scroll");
 
 static int const k_step = 20;
 
+t_clickable_text::t_clickable_text(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
+                                   t_pixel_24 const& color)
+	: t_text_window(font, rect, parent, text, color, false, false), m_click_handler(0)
+{
+}
+
 VA(0x00839f50, 0x1a)
 void t_clickable_text::left_button_down(t_mouse_event const& event)
 {

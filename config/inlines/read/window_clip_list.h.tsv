@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_window_clip_list::begin()	df3667f15d22	names2	equal to 2002 in size and calls
+t_window_clip_list::begin() const	df3667f15d22	names2	equal to 2002 in size and calls
+t_window_clip_list::empty() const	ada538a5218d	names2	equal to 2002 in size and calls
+t_window_clip_list::end()	b546a95d8a4b	names2	equal to 2002 in size and calls
+t_window_clip_list::end() const	b546a95d8a4b	names2	equal to 2002 in size and calls

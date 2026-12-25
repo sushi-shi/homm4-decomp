@@ -193,25 +193,27 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 VA(0x008a8570, 0x21a)
 void t_town_prison_window::update_frames(int first_prisoner)
 {
+	t_screen_point   position;
 	t_adventure_map* map = m_frame->get_map();
 	int              i;
+	int              prisoner = first_prisoner;
 
 	for (i = 0; i < m_flags.size(); i++)
 		m_flags[i]->set_visible(false);
 	m_first_prisoner = first_prisoner;
 	for (i = 0; i < m_portraits.size(); i++)
 	{
-		t_hero* hero = m_prisoners[first_prisoner].hero;
+		t_hero* hero = m_prisoners[prisoner].hero;
 
 		m_portraits[i]->set_bitmap(hero->get_portrait(k_small_portrait_size, false), false);
 		m_portraits[i]->set_help_balloon_text(hero->get_name(false, -1));
 
-		std::string    name = format_string("hero_%i_flag", i + 1);
-		t_screen_point position = m_bitmaps->find(name)->get_rect().top_left();
+		std::string name = format_string("hero_%i_flag", i + 1);
 
-		m_flags[first_prisoner]->move(position);
-		m_flags[first_prisoner]->set_visible(true);
-		first_prisoner++;
+		position = m_bitmaps->find(name)->get_rect().top_left();
+		m_flags[prisoner]->move(position);
+		m_flags[prisoner]->set_visible(true);
+		prisoner++;
 	}
 }
 

@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+add_spells(std::vector<t_automatic_spell_set> &, t_skill_type, const t_spell *, int)	ebdd926013b1	names1	equal to 2002
+get_automatic_spells()	dfa2a18cd1b0	names1	equal to 2002

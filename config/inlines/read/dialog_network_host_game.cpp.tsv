@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_host_game::cancel_clicked(t_button *)	313bb20a90ea	names2	new in Complete, read without 2002
+t_host_game::create_game_info()	55b364b81bd2	names2	new in Complete; the blanks in front are taken away in place three times (also in _join and _setup): with an inline function for it erase is no longer expanded, 81.12
+t_host_game::create_windows(t_window *)	babc74a25be2	names2	new in Complete, read without 2002
+t_host_game::find_location(const std::string &) const	ca6b36fe0a10	names2	new in Complete, read without 2002
+t_host_game::find_rect(const std::string &) const	b4d9cc3adfec	names2	new in Complete, read without 2002
+t_host_game::get_game_info() const	0ac1fad6a748	names2	new in Complete, read without 2002
+t_host_game::load_saved_game_clicked(t_button *)	c20b2ca56bcc	names2	new in Complete, read without 2002
+t_host_game::ok_clicked(t_button *)	eaa77b9798ef	names2	new in Complete, read without 2002
+t_host_game::scrollbar_move(t_scrollbar *, int)	d4c01b306173	names2	new in Complete, read without 2002
+t_host_game::t_host_game(t_window *, bool)	3fcaa112b773	names2	new in Complete, read without 2002

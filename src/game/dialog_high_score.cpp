@@ -370,11 +370,12 @@ VA(0x006bba70, 0x261)
 t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, std::string const& name, int line_count,
                                                      bool is_font_size, bool center)
 {
-	t_screen_rect        rect;
-	t_cached_ptr<t_font> font;
-	t_text_window*       window;
+	t_screen_rect         rect;
+	t_cached_ptr<t_font>  font;
+	t_text_window*        window;
+	t_bitmap_layer const* layer = m_layout->find(name);
 
-	rect = m_layout->find(name)->get_rect();
+	rect = layer->get_rect();
 	if (is_font_size)
 		font = get_font(line_count);
 	else
@@ -391,11 +392,12 @@ t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, st
                                                      t_screen_point offset, bool center, bool center_vertical,
                                                      t_window* parent, int line_count)
 {
-	t_screen_rect        rect;
-	t_cached_ptr<t_font> font;
-	t_text_window*       window;
+	t_screen_rect         rect;
+	t_cached_ptr<t_font>  font;
+	t_text_window*        window;
+	t_bitmap_layer const* layer = m_layout->find(name);
 
-	rect = m_layout->find(name)->get_rect();
+	rect = layer->get_rect();
 	font = get_font(rect.height() / line_count);
 	rect += offset;
 	window = new t_text_window(font, rect, parent, text, t_pixel_24(0, 0, 0), false, false);

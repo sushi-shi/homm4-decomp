@@ -16,7 +16,6 @@
 #include "va.h"
 
 t_external_string const k_text_dead_heroes_ineligible("dead_heroes_ineligible.misc");
-t_external_string const k_text_visited("visited.object");
 
 void t_single_use_object::set_use_id(t_adventure_map& map)
 {
@@ -141,6 +140,8 @@ bool t_single_use_object::visited() const
 	}
 	return has_visitor && has_all;
 }
+
+t_external_string const k_text_visited("visited.object");
 
 VA(0x0084a050, 0x1f3)
 std::string t_single_use_object::get_balloon_help() const

@@ -121,7 +121,7 @@ t_stack_with_backpack::is_spell_active(t_spell) const	3f5f9ca77a69	names2	read b
 t_stack_with_backpack::on_begin_turn(t_player *, t_creature_array *)	e6468929c2f8	names2	read beside 2002, nothing lost
 t_stack_with_backpack::on_end_turn(t_player *, t_creature_array *)	44e4ec7110b3	names2	read beside 2002, nothing lost
 t_stack_with_backpack::read_from_map(std::streambuf &)	cbca82b7f0e3	names2	no statement differs: a t_artifact had 4 bytes less in 2002, so two places of the frame lie within 0x80
-t_stack_with_backpack::read_header(std::streambuf &, int &)	3fe7b1a8fcbf	names2	read beside 2002, nothing lost
+t_stack_with_backpack::read_header(std::streambuf &, int &)	3fe7b1a8fcbf	names2	equal to 2002 now: the setter of the movement
 t_stack_with_backpack::redistribute_artifacts(t_creature_array &, t_artifact_list &)	bd77a1e2ef36	names2	no statement differs: a t_artifact had 4 bytes less in 2002, so a temporary lies within 0x80
 t_stack_with_backpack::remove_backpack(int)	d91bce2fe38d	names2	read beside 2002, nothing lost
 t_stack_with_backpack::set_spell(t_spell, bool)	88839f315dd1	names2	read beside 2002, nothing lost

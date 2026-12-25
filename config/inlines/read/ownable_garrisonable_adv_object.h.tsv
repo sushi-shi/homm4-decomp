@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_ownable_garrisonable_adv_object::can_remove_garrison() const	bc0d70b437ef	names1	equal to 2002
+t_ownable_garrisonable_adv_object::get_garrison()	080f7fa6370c	names1	equal to 2002
+t_ownable_garrisonable_adv_object::get_garrison() const	080f7fa6370c	names1	equal to 2002
+t_ownable_garrisonable_adv_object::set_can_remove_garrison(bool)	3603e1e5dbf2	names1	equal to 2002

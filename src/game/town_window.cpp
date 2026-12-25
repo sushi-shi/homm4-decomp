@@ -732,7 +732,7 @@ void t_town_window::create_buttons()
 	position = layer->get_rect().top_left();
 	m_lord_button = new t_button(position, this);
 	m_lord_button->set_click_handler(
-		discard_argument<t_button*>(bound_handler(*this, &t_town_window::choose_lord).get()));
+		discard_argument<t_button*>(bound_handler(*this, &t_town_window::choose_lord)));
 	m_lord_button->add_hotkey(t_key_event(k_hotkeys_lordship.c_str()[0], 0));
 	m_lord_portrait = new t_bitmap_layer_window(0, t_screen_point(0, 0), m_lord_button, true);
 	m_lord_button->set_released_image(m_lord_portrait);
@@ -887,7 +887,7 @@ void t_town_window::create_building_windows()
 		m_building_buttons[k_building_mana_vortex]->set_click_handler(bound_handler(*this, &t_town_window::mana_vortex));
 	if (m_building_buttons[k_building_caravan] != 0)
 		m_building_buttons[k_building_caravan]->set_click_handler(
-			discard_argument<t_button*>(bound_handler(*this, &t_town_window::display_caravan_window).get()));
+			discard_argument<t_button*>(bound_handler(*this, &t_town_window::display_caravan_window)));
 }
 
 VA(0x008af5f0, 0x153)
@@ -2111,7 +2111,7 @@ VA(0x008b8630, 0x47)
 void t_town_window::on_close()
 {
 	stop_listening();
-	if (g_cheats_window && g_cheats_window->is_open())
+	if (g_cheats_window != 0 && g_cheats_window->is_open())
 		g_cheats_window->close(true);
 	g_cheats_window = 0;
 }

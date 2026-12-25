@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_sea_chest::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	d76779e5e62d	h4-leaf2	size and calls equal to 2002
+t_adv_sea_chest::initialize(t_adventure_map &)	09e96a3ac473	h4-leaf2	size and calls equal to 2002
+t_adv_sea_chest::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c1589842dd7c	h4-leaf2	size and calls equal to 2002
+t_adv_sea_chest::right_click(const t_mouse_event &, t_adventure_frame *)	735b644eaa9b	h4-leaf2	size and calls equal to 2002
+t_adv_sea_chest::t_adv_sea_chest(const std::string &)	3fc1fdb0846e	h4-leaf2	size and calls equal to 2002
+t_adv_sea_chest::write(std::streambuf &) const	4f3c67a1a572	h4-leaf2	size and calls equal to 2002

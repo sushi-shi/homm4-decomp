@@ -1,16 +1,16 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
--::t_summon_phantom::ai_weight(const t_combat_creature &) const	782c2d63405a	leaf5	read with the distances of 2002; begin_casting is another version there
--::t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	f58b4918e729	leaf5	read with the distances of 2002; begin_casting is another version there
--::t_summon_phantom::get_cancel_weight(const t_combat_creature &) const	77e4092890cb	leaf5	read with the distances of 2002; begin_casting is another version there
--::t_summon_phantom::t_summon_phantom(t_battlefield &, t_spell)	b4f911769096	leaf5	read with the distances of 2002; begin_casting is another version there
-get_closest_enemy(const t_combat_creature &, const t_map_point_2d &)	75d14243a547	leaf5	read with the distances of 2002; begin_casting is another version there
-get_summoning_value(const t_combat_creature &, const t_combat_creature &, t_creature_type, int)	d254ebef0294	leaf5	read with the distances of 2002; begin_casting is another version there
-place_summoned_creature(const t_combat_creature &, t_combat_creature *)	ef93ba3c1cf6	leaf5	read with the distances of 2002; begin_casting is another version there
-t_summoning_spell::begin_casting()	646dd1696a50	leaf5	read with the distances of 2002; begin_casting is another version there
-t_summoning_spell::begin_remote_casting(const t_combat_target_list &)	696edb3bae56	leaf5	read with the distances of 2002; begin_casting is another version there
-t_summoning_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	11664b9bcd20	leaf5	read with the distances of 2002; begin_casting is another version there
-t_summoning_spell::execute(t_combat_creature &)	ea2ad14a9b77	leaf5	read with the distances of 2002; begin_casting is another version there
-t_summoning_spell::generate_combat_ai_action_list(t_combat_ai &)	1dc144e2c56a	leaf5	read with the distances of 2002; begin_casting is another version there
-t_summoning_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	leaf5	read with the distances of 2002; begin_casting is another version there
-t_summoning_spell::initiate_remote_casting()	6b4c700ca9a6	leaf5	read with the distances of 2002; begin_casting is another version there
+-::t_summon_phantom::ai_weight(const t_combat_creature &) const	44f9cca6c77c	names5	2002 calls get_hero(), not get_const_hero(), and asks the target's side first; both put in, only together exact: 99.95 -> 100. 2002 uses battlefield in the last line, the game m_battlefield
+-::t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	398a546e4c3f	names5	2002: get_hero() and an unread caster->get_current_direction(), both put in; only together exact
+-::t_summon_phantom::get_cancel_weight(const t_combat_creature &) const	77e4092890cb	names5	equal to 2002
+-::t_summon_phantom::t_summon_phantom(t_battlefield &, t_spell)	b4f911769096	names5	equal to 2002
+get_closest_enemy(const t_combat_creature &, const t_map_point_2d &)	36da2aa6bcb8	names5	2002: if (!is_first && distance >= result) continue; put in
+get_summoning_value(const t_combat_creature &, const t_combat_creature &, t_creature_type, int)	d254ebef0294	names5	as in 2002, but there the creature gets the army and get_player(defender)
+place_summoned_creature(const t_combat_creature &, t_combat_creature *)	b2b3c0020352	names5	form of 2002, put in: 93.67 -> 100. Offset, cell and difference are locals, the iterators are declared behind the test, get_footprint_size() << 3 is written out. 2002's random generator had other arguments
+t_summoning_spell::begin_casting()	5fa9fcb1146d	names5	2002: caster->get_current_direction() into a local that nothing reads, put in; it is the call site that the inliner's budget lacked: 91.40 -> 100. 2002 gave the creature the army and get_player(defender); no text and no network call there
+t_summoning_spell::begin_remote_casting(const t_combat_target_list &)	696edb3bae56	names5	not in 2002 with this signature; read, no helper is written out
+t_summoning_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	11664b9bcd20	names5	equal to 2002
+t_summoning_spell::execute(t_combat_creature &)	ea2ad14a9b77	names5	equal to 2002
+t_summoning_spell::generate_combat_ai_action_list(t_combat_ai &)	4cb4a55c8068	names5	equal to 2002 since get_ai_value_per_hit() stands first. Open at 97.00: the second return list leaves 44 for the nested begin(), the original had 43, so 2 to 11 more were spent before
+t_summoning_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	names5	equal to 2002
+t_summoning_spell::initiate_remote_casting()	6b4c700ca9a6	names5	not in 2002 with this signature; read, no helper is written out

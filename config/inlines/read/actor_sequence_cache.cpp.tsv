@@ -1,0 +1,19 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::compare_sequence_cache_key(const t_sequence_cache_key &, const t_sequence_cache_key &)	ac3d33ddeb05	names1	equal to 2002
+-::get_scaled_sequence_cache_ptr_map()	e86e2afaa905	names1	equal to 2002
+-::get_sequence_cache_ptr_map()	a52ad19994b5	names1	equal to 2002
+-::t_scaled_sequence_cache::t_scaled_sequence_cache(const std::string &, const t_screen_point &, double)	b4f911769096	names1	equal to 2002
+-::t_scaled_sequence_cache_data::do_read(std::streambuf &, t_progress_handler *)	efdf361db878	names1	equal to 2002
+-::t_scaled_sequence_cache_data::t_scaled_sequence_cache_data(const std::string &, const t_screen_point &, double)	2be7ebc9c8e9	names1	equal to 2002
+-::t_scaled_sequence_cache_key::t_scaled_sequence_cache_key(const std::string &, const t_screen_point &, double)	db5887b518a2	names1	equal to 2002
+-::t_scaled_sequence_cache_key_less::operator()(const t_scaled_sequence_cache_key &, const t_scaled_sequence_cache_key &) const	764ea596c946	names1	equal to 2002
+-::t_scaled_sequence_cache_ptr::t_scaled_sequence_cache_ptr(t_scaled_sequence_cache *)	b4f911769096	names1	equal to 2002
+-::t_sequence_cache::t_sequence_cache(const std::string &, const t_screen_point &)	b4f911769096	names1	equal to 2002
+-::t_sequence_cache_data::do_read(std::streambuf &, t_progress_handler *)	4982ced29d78	names1	equal to 2002
+-::t_sequence_cache_data::t_sequence_cache_data(const std::string &, const t_screen_point &)	af12a3800461	names1	equal to 2002
+-::t_sequence_cache_key::t_sequence_cache_key(const std::string &, const t_screen_point &)	e61598ad9919	names1	equal to 2002
+-::t_sequence_cache_key_less::operator()(const t_sequence_cache_key &, const t_sequence_cache_key &) const	fe88c7c6e2bc	names1	equal to 2002
+actor_sequence_cache_details::t_initializer::t_initializer()	d864dd805f5c	names1	equal to 2002
+get_actor_sequence_cache(const std::string &, const t_screen_point &)	1c13b246002a	names1	equal to 2002
+get_scaled_actor_sequence_cache(const std::string &, const t_screen_point &, double)	148701982090	names1	equal to 2002

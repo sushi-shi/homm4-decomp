@@ -139,10 +139,7 @@ template <class t_base, class t_image, class t_subimage> class t_overlay_adv_obj
 	                                             t_overlay_adv_object_subimage>;
 
 public:
-	t_overlay_adv_object_image_base(t_image const& image)
-		: m_image(image)
-	{
-	}
+	t_overlay_adv_object_image_base(t_image const& image);
 	// From an image with other colors. Before the copying constructor, as in the base.
 	template <class t_other_base, class t_other_image, class t_other_subimage>
 	t_overlay_adv_object_image_base(
@@ -151,62 +148,89 @@ public:
 	{
 		build_subimage_vector(get_left_column(), get_right_column());
 	}
-	t_overlay_adv_object_image_base(t_overlay_adv_object_image_base const& other, t_image const& image)
-		: t_base(other), t_overlay_adv_object_image_base_base(other), m_image(image)
-	{
-		std::vector<t_subimage>::const_iterator subimage;
-
-		m_subimage_vector.reserve(other.m_subimage_vector.size());
-		for (subimage = other.m_subimage_vector.begin(); subimage != other.m_subimage_vector.end(); subimage++)
-			m_subimage_vector.push_back(t_subimage(m_image, subimage->get_column()));
-	}
-	t_overlay_adv_object_image_base(t_base const& other, t_image const& image)
-		: t_base(other), t_overlay_adv_object_image_base_base(other.get_rect()), m_image(image)
-	{
-		build_subimage_vector(get_left_column(), get_right_column());
-	}
+	t_overlay_adv_object_image_base(t_overlay_adv_object_image_base const& other, t_image const& image);
+	t_overlay_adv_object_image_base(t_base const& other, t_image const& image);
 
 	virtual typename t_base::t_abstract_subimage const& get_subimage(int subimage_num) const
 	{
 		assert(subimage_num >= 0 && subimage_num < m_subimage_vector.size());
 		return m_subimage_vector[subimage_num];
 	}
-	virtual int get_subimage_count() const
-	{
-		return m_subimage_vector.size();
-	}
+	virtual int get_subimage_count() const;
 
 protected:
-	virtual void on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect)
-	{
-		int left;
-		int right;
-
-		t_overlay_adv_object_image_base_base::on_rect_changed(old_rect, new_rect);
-		left = get_left_col(new_rect.left);
-		right = get_right_col(new_rect.right);
-		if (left != get_left_col(old_rect.left) || right != get_right_col(old_rect.right))
-			build_subimage_vector(left, right);
-	}
+	virtual void on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect);
 
 private:
-	void build_subimage_vector(int left_column, int right_column)
-	{
-		std::vector<t_subimage> subimages;
-
-		subimages.reserve(right_column - left_column);
-		for (int column = left_column; column != right_column; column++)
-			subimages.push_back(t_subimage(m_image, column));
-		m_subimage_vector.swap(subimages);
-	}
-	virtual t_screen_rect get_image_rect() const
-	{
-		return get_rect();
-	}
+	void build_subimage_vector(int left_column, int right_column);
+	virtual t_screen_rect get_image_rect() const;
 
 	t_image const&          m_image;
 	std::vector<t_subimage> m_subimage_vector;
 };
+
+template <class t_base, class t_image, class t_subimage>
+t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::t_overlay_adv_object_image_base(t_image const& image)
+	: m_image(image)
+{
+}
+
+template <class t_base, class t_image, class t_subimage>
+t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::t_overlay_adv_object_image_base(
+	t_overlay_adv_object_image_base const& other, t_image const& image)
+	: t_base(other), t_overlay_adv_object_image_base_base(other), m_image(image)
+{
+	std::vector<t_subimage>::const_iterator subimage;
+
+	m_subimage_vector.reserve(other.m_subimage_vector.size());
+	for (subimage = other.m_subimage_vector.begin(); subimage != other.m_subimage_vector.end(); subimage++)
+		m_subimage_vector.push_back(t_subimage(m_image, subimage->get_column()));
+}
+
+template <class t_base, class t_image, class t_subimage>
+t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::t_overlay_adv_object_image_base(
+	t_base const& other, t_image const& image)
+	: t_base(other), t_overlay_adv_object_image_base_base(other.get_rect()), m_image(image)
+{
+	build_subimage_vector(get_left_column(), get_right_column());
+}
+
+template <class t_base, class t_image, class t_subimage>
+int t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage_count() const
+{
+	return m_subimage_vector.size();
+}
+
+template <class t_base, class t_image, class t_subimage>
+void t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::on_rect_changed(t_screen_rect const& old_rect,
+                                                                                    t_screen_rect const& new_rect)
+{
+	int left;
+	int right;
+
+	t_overlay_adv_object_image_base_base::on_rect_changed(old_rect, new_rect);
+	left = get_left_col(new_rect.left);
+	right = get_right_col(new_rect.right);
+	if (left != get_left_col(old_rect.left) || right != get_right_col(old_rect.right))
+		build_subimage_vector(left, right);
+}
+
+template <class t_base, class t_image, class t_subimage>
+void t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::build_subimage_vector(int left_column, int right_column)
+{
+	std::vector<t_subimage> subimages;
+
+	subimages.reserve(right_column - left_column);
+	for (int column = left_column; column != right_column; column++)
+		subimages.push_back(t_subimage(m_image, column));
+	m_subimage_vector.swap(subimages);
+}
+
+template <class t_base, class t_image, class t_subimage>
+t_screen_rect t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::get_image_rect() const
+{
+	return get_rect();
+}
 
 class t_overlay_adv_object_image_24
 	: public t_overlay_adv_object_image_base<t_simple_adv_object_image_24, t_overlay_adv_object_image_24,

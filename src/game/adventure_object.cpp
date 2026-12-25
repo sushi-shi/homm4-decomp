@@ -32,6 +32,9 @@
 #include "vector_set.h"
 #include "visibility_point.h"
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 namespace
 {
 

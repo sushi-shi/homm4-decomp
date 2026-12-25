@@ -1,0 +1,123 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::draw_rect(const t_screen_rect &, t_abstract_bitmap<unsigned short> &, unsigned short, const t_screen_rect &)	51e65825325a	names1	equal to 2002
+-::get_color(const t_abstract_adventure_map &, const t_shroud_transition_map *, const t_tile_color_map *, const std::vector<unsigned short> &, int, const t_level_map_point_2d &, bool, bool)	4631b461448e	names1	the tile colors are Complete's, else the statements of 2002
+-::get_lit_terrain_color(const t_abstract_adventure_map &, const t_level_map_point_2d &, const t_abstract_adventure_tile &, int, bool, bool)	0bd556a11460	names1	equal to 2002
+-::get_map_data_map_ptr()	d1222caade44	names1	equal to 2002
+-::get_map_data_ptr(const t_abstract_adventure_map &)	5df1f5f9b5f1	names1	equal to 2002; statements of 2002
+-::get_player_color(t_player_color)	d3fe7b077b72	names1	equal to 2002
+-::get_player_color_source_table()	91949c655860	names1	equal to 2002 in size and calls (only its decorated name differs)
+-::get_terrain_color(const t_abstract_adventure_map &, const t_map_point_2d &, const t_abstract_adventure_tile &, int)	a191637f5d82	names1	equal to 2002
+-::get_terrain_color(t_terrain_type, int)	46dcecfc5767	names1	equal to 2002
+-::get_terrain_color_source_table()	474f7d8af639	names1	equal to 2002
+-::invalidate_viewport_rect(t_screen_rect, const t_screen_rect &, t_clip_list &)	581dcc7b752b	names1	equal to 2002
+-::t_player_color_table_maintainer::build_color_table()	30c92cd195d6	names1	equal to 2002
+-::t_player_color_table_maintainer::on_pixel_masks_changed()	0d253b76b05d	names1	equal to 2002
+-::t_player_color_table_maintainer::t_player_color_table_maintainer(unsigned short (&)[7])	9d879ecc2a78	names1	equal to 2002
+-::t_terrain_color_table_maintainer::build_color_table()	3009a9a73f90	names1	equal to 2002
+-::t_terrain_color_table_maintainer::on_pixel_masks_changed()	c7863a8ffd46	names1	equal to 2002
+-::t_terrain_color_table_maintainer::t_terrain_color_table_maintainer(unsigned short *(&)[19])	99a860ce81d1	names1	equal to 2002
+-::transitions_to_unexplored(const t_shroud_transition_map &, const t_level_map_point_2d &)	9a4a8229ac53	names1	equal to 2002
+mini_map_renderer_details::t_internal_map_data::add_renderer(t_mini_map_renderer *, t_counted_ptr<t_tile_color_map> &)	c7d52edecd98	names1	the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_adv_object_moved(int)	0e4b0d356d33	names1	equal to 2002; the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_adv_object_placed(int)	c6ce7da8a0a0	names1	equal to 2002; the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_moving_adv_object(int)	32c36952b1af	names1	equal to 2002; the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_removing_adv_object(int)	ba39e0ab7c46	names1	equal to 2002; the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	2bc6b31dc0c1	names1	equal to 2002; the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::refresh()	24aec2f6ea1c	names1	equal to 2002; the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::remove_renderer(t_mini_map_renderer *)	514bff73830c	names1	equal to 2002; the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::t_internal_map_data(const t_abstract_adventure_map &)	fea1708472cd	names1	the color map is Complete's, else equal to 2002
+t_mini_map_renderer::create_back_buffer(const t_screen_point &)	285165291342	names1	equal to 2002
+t_mini_map_renderer::get_adventure_map() const	4347db9a1a4c	names1	equal to 2002
+t_mini_map_renderer::get_tile_rect(const t_map_point_2d &) const	2dff13a16f48	names1	corners of 2002; open: one of the two axes multiplied out (18 bytes), which one is not to be seen
+t_mini_map_renderer::get_view_level() const	0122fdd27aa2	names1	equal to 2002
+t_mini_map_renderer::get_view_size() const	4b81541be779	names1	equal to 2002
+t_mini_map_renderer::get_viewport_rect() const	f2901f3c78e3	names1	equal to 2002
+t_mini_map_renderer::mini_to_view(const t_screen_point &) const	23efb93a669e	names1	equal to 2002
+t_mini_map_renderer::mini_to_view(const t_screen_rect &) const	5458d25bc949	names1	equal to 2002
+t_mini_map_renderer::on_adv_object_moved(const t_abstract_adventure_map &, int)	48f58e1f6b89	names1	equal to 2002
+t_mini_map_renderer::on_adv_object_placed(const t_abstract_adventure_map &, int)	f92c603e0a90	names1	equal to 2002
+t_mini_map_renderer::on_moving_adv_object(const t_abstract_adventure_map &, int)	778bed3ec802	names1	equal to 2002
+t_mini_map_renderer::on_rect_dirtied(const t_screen_rect &)	9a8d04f152ba	names1	equal to 2002
+t_mini_map_renderer::on_removing_adv_object(const t_abstract_adventure_map &, int)	54e05438e8d3	names1	equal to 2002
+t_mini_map_renderer::on_view_level_changed(int)	20c85c9d94a4	names1	equal to 2002
+t_mini_map_renderer::on_view_resized(const t_screen_point &)	7c837027783e	names1	equal to 2002
+t_mini_map_renderer::on_visibility_changed(const t_abstract_adventure_map &, int, int, const t_vector_set<t_map_point_2d> &)	cc9a469b1261	names1	equal to 2002
+t_mini_map_renderer::refresh(const t_abstract_adventure_map &)	e67ecb652dd5	names1	equal to 2002
+t_mini_map_renderer::resize(const t_screen_point &)	53ec1068dafd	names1	equal to 2002
+t_mini_map_renderer::set_team_view(int)	f9880b9cd209	names1	equal to 2002
+t_mini_map_renderer::set_view_level(int)	ce6e2190cff5	names1	equal to 2002
+t_mini_map_renderer::set_viewport_rect(const t_screen_rect &)	2c09ca79ace9	names1	equal to 2002
+t_mini_map_renderer::t_impl::dirty(const t_clip_list &)	dcafdc6caf4f	names1	equal to 2002
+t_mini_map_renderer::t_impl::dirty(const t_screen_rect &)	43ba49b87d1e	names1	equal to 2002
+t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	f8286f225baa	names1	h4-frame has it open; the colors and the view of nothing are Complete's, the rest of the differences is their larger frame
+t_mini_map_renderer::t_impl::get_object_extent(int) const	c4a58d23d3fb	names1	open: 2002 multiplies out one of the two axes (18 bytes), which one is not to be seen
+t_mini_map_renderer::t_impl::invalidate_object(int)	d1f667ebba59	names1	equal to 2002
+t_mini_map_renderer::t_impl::on_adv_object_moved(int)	abbeea185cdb	names1	equal to 2002
+t_mini_map_renderer::t_impl::on_adv_object_placed(int)	abbeea185cdb	names1	equal to 2002
+t_mini_map_renderer::t_impl::on_moving_adv_object(int)	abbeea185cdb	names1	equal to 2002
+t_mini_map_renderer::t_impl::on_removing_adv_object(int)	abbeea185cdb	names1	equal to 2002
+t_mini_map_renderer::t_impl::on_terrain_changed(const t_vector_set<t_map_point_2d> &)	b474ce4c70c1	names1	2002's has the level as an argument; else equal
+t_mini_map_renderer::t_impl::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	130f138369f2	names1	2002 compares the level in on_terrain_changed, which got it as an argument
+t_mini_map_renderer::t_impl::refresh()	e88a4339680d	names1	equal to 2002
+t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer &, t_mini_map_renderer_client *, const t_abstract_adventure_map &, int)	58c604906868	names1	the color map is Complete's, else equal to 2002
+t_mini_map_renderer::t_impl::~t_impl()	65e95feb790e	names1	the color map is Complete's, else equal to 2002
+t_mini_map_renderer::t_mini_map_renderer(const t_abstract_adventure_map &, int)	75df7c5a1322	names1	equal to 2002
+t_mini_map_renderer::t_mini_map_renderer(t_mini_map_renderer_client &, const t_abstract_adventure_map &, int)	bd575512ebc8	names1	equal to 2002
+t_mini_map_renderer::update(const t_screen_rect &)	7aed96888a7b	names1	equal to 2002
+t_mini_map_renderer::view_to_mini(const t_screen_point &) const	091a38843f78	names1	equal to 2002
+t_mini_map_renderer::view_to_mini(const t_screen_rect &) const	33446f9e8bc0	names1	equal to 2002
+t_mini_map_renderer::~t_mini_map_renderer()	b4f911769096	names1	equal to 2002
+t_mini_map_renderer_client::on_rect_dirtied(const t_screen_rect &)	b4f911769096	names1	equal to 2002
+t_mini_map_renderer_client::on_view_level_changed(int)	b4f911769096	names1	equal to 2002
+t_mini_map_renderer_client::on_view_resized(const t_screen_point &)	b4f911769096	names1	equal to 2002
+-::draw_rect(const t_screen_rect &, t_abstract_bitmap<unsigned short> &, unsigned short, const t_screen_rect &)	51e65825325a	names5	equal to 2002
+-::get_lit_terrain_color(const t_abstract_adventure_map &, const t_level_map_point_2d &, const t_abstract_adventure_tile &, int, bool, bool)	0bd556a11460	names5	equal to 2002
+-::get_map_data_map_ptr()	d1222caade44	names5	equal to 2002
+-::get_player_color(t_player_color)	d3fe7b077b72	names5	equal to 2002
+-::get_terrain_color(const t_abstract_adventure_map &, const t_map_point_2d &, const t_abstract_adventure_tile &, int)	a191637f5d82	names5	equal to 2002
+-::get_terrain_color(t_terrain_type, int)	46dcecfc5767	names5	equal to 2002
+-::get_terrain_color_source_table()	474f7d8af639	names5	equal to 2002
+-::invalidate_viewport_rect(t_screen_rect, const t_screen_rect &, t_clip_list &)	581dcc7b752b	names5	equal to 2002
+-::t_player_color_table_maintainer::build_color_table()	30c92cd195d6	names5	equal to 2002
+-::t_player_color_table_maintainer::on_pixel_masks_changed()	0d253b76b05d	names5	equal to 2002
+-::t_player_color_table_maintainer::t_player_color_table_maintainer(unsigned short (&)[7])	9d879ecc2a78	names5	equal to 2002
+-::t_terrain_color_table_maintainer::build_color_table()	3009a9a73f90	names5	equal to 2002
+-::t_terrain_color_table_maintainer::on_pixel_masks_changed()	c7863a8ffd46	names5	equal to 2002
+-::t_terrain_color_table_maintainer::t_terrain_color_table_maintainer(unsigned short *(&)[19])	99a860ce81d1	names5	equal to 2002
+-::transitions_to_unexplored(const t_shroud_transition_map &, const t_level_map_point_2d &)	9a4a8229ac53	names5	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_adv_object_moved(int)	0e4b0d356d33	names5	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_adv_object_placed(int)	c6ce7da8a0a0	names5	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_moving_adv_object(int)	32c36952b1af	names5	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_removing_adv_object(int)	ba39e0ab7c46	names5	equal to 2002
+mini_map_renderer_details::t_internal_map_data::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	2bc6b31dc0c1	names5	equal to 2002
+mini_map_renderer_details::t_internal_map_data::refresh()	24aec2f6ea1c	names5	equal to 2002
+mini_map_renderer_details::t_internal_map_data::remove_renderer(t_mini_map_renderer *)	514bff73830c	names5	equal to 2002
+t_mini_map_renderer::get_adventure_map() const	4347db9a1a4c	names5	equal to 2002
+t_mini_map_renderer::get_view_level() const	0122fdd27aa2	names5	equal to 2002
+t_mini_map_renderer::get_view_size() const	4b81541be779	names5	equal to 2002
+t_mini_map_renderer::get_viewport_rect() const	f2901f3c78e3	names5	equal to 2002
+t_mini_map_renderer::mini_to_view(const t_screen_point &) const	23efb93a669e	names5	equal to 2002
+t_mini_map_renderer::mini_to_view(const t_screen_rect &) const	5458d25bc949	names5	equal to 2002
+t_mini_map_renderer::on_adv_object_moved(const t_abstract_adventure_map &, int)	48f58e1f6b89	names5	equal to 2002
+t_mini_map_renderer::on_adv_object_placed(const t_abstract_adventure_map &, int)	f92c603e0a90	names5	equal to 2002
+t_mini_map_renderer::on_moving_adv_object(const t_abstract_adventure_map &, int)	778bed3ec802	names5	equal to 2002
+t_mini_map_renderer::on_removing_adv_object(const t_abstract_adventure_map &, int)	54e05438e8d3	names5	equal to 2002
+t_mini_map_renderer::on_visibility_changed(const t_abstract_adventure_map &, int, int, const t_vector_set<t_map_point_2d> &)	cc9a469b1261	names5	equal to 2002
+t_mini_map_renderer::refresh(const t_abstract_adventure_map &)	e67ecb652dd5	names5	equal to 2002
+t_mini_map_renderer::set_viewport_rect(const t_screen_rect &)	2c09ca79ace9	names5	equal to 2002
+t_mini_map_renderer::t_impl::dirty(const t_clip_list &)	dcafdc6caf4f	names5	equal to 2002
+t_mini_map_renderer::t_impl::dirty(const t_screen_rect &)	43ba49b87d1e	names5	equal to 2002
+t_mini_map_renderer::t_impl::on_adv_object_moved(int)	abbeea185cdb	names5	equal to 2002
+t_mini_map_renderer::t_impl::on_adv_object_placed(int)	abbeea185cdb	names5	equal to 2002
+t_mini_map_renderer::t_impl::on_moving_adv_object(int)	abbeea185cdb	names5	equal to 2002
+t_mini_map_renderer::t_impl::on_removing_adv_object(int)	abbeea185cdb	names5	equal to 2002
+t_mini_map_renderer::t_impl::refresh()	e88a4339680d	names5	equal to 2002
+t_mini_map_renderer::t_mini_map_renderer(const t_abstract_adventure_map &, int)	75df7c5a1322	names5	equal to 2002
+t_mini_map_renderer::t_mini_map_renderer(t_mini_map_renderer_client &, const t_abstract_adventure_map &, int)	bd575512ebc8	names5	equal to 2002
+t_mini_map_renderer::view_to_mini(const t_screen_point &) const	091a38843f78	names5	equal to 2002
+t_mini_map_renderer::view_to_mini(const t_screen_rect &) const	33446f9e8bc0	names5	equal to 2002
+t_mini_map_renderer::~t_mini_map_renderer()	b4f911769096	names5	equal to 2002
+t_mini_map_renderer_client::on_rect_dirtied(const t_screen_rect &)	b4f911769096	names5	equal to 2002
+t_mini_map_renderer_client::on_view_level_changed(int)	b4f911769096	names5	equal to 2002
+t_mini_map_renderer_client::on_view_resized(const t_screen_point &)	b4f911769096	names5	equal to 2002

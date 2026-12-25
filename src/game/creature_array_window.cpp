@@ -983,7 +983,7 @@ void t_creature_array_window::merge(t_creature_array_window* other, bool take_cr
 		if (other_army[i].get_number() == 0)
 			continue;
 
-		t_hero const* hero = other_army[i].get_const_hero();
+		t_hero const* hero = other_army[i].get_hero();
 
 		if (hero != 0)
 		{

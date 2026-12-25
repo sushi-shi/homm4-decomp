@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_abstract_combat_ai_action::t_abstract_combat_ai_action(t_battlefield &)	385cf8f5ed4b	names2	new in Complete; 2002 has (battlefield, never use, weight) alone
+t_abstract_combat_ai_action::t_abstract_combat_ai_action(t_battlefield &, bool, double, int, int, int)	6cd8fc10f4cd	names2	that of 2002 with three numbers more, 4 bytes each; calls agree

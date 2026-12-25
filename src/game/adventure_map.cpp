@@ -947,6 +947,12 @@ void t_adventure_map::read_heights(std::streambuf& stream, t_progress_handler* h
 	}
 }
 
+// Dead in retail (never called).
+void t_adventure_map::add_player(t_counted_ptr<t_player> player)
+{
+	m_players.push_back(player);
+}
+
 VA(0x004cf440, 0x451)
 bool t_adventure_map::set_players(t_map_header const& header, t_player_setup const* setups)
 {
@@ -3907,6 +3913,22 @@ void t_adventure_map::add_whirlpool(t_counted_ptr<t_adv_whirlpool> const& whirlp
 	m_whirlpools.push_back(whirlpool);
 }
 
+// Dead in retail (never called).
+//
+// Evidence: 2002 has it and the const forms of the three functions below, and the distances of their calls give the statements.
+std::vector<t_counted_const_ptr<t_adv_ferry> > t_adventure_map::get_ferries() const
+{
+	std::vector<t_counted_const_ptr<t_adv_ferry> > result;
+
+	result.reserve(m_ferry_group_numbers.size());
+
+	t_ferry_group_map::const_iterator i;
+
+	for (i = m_ferry_group_numbers.begin(); i != m_ferry_group_numbers.end(); i++)
+		result.push_back(i->first);
+	return result;
+}
+
 VA(0x004dc1d0, 0x293)
 std::vector<t_counted_const_ptr<t_adv_ferry> > t_adventure_map::get_ferries_in_group(
 	t_counted_const_ptr<t_adv_ferry> ferry) const
@@ -3946,6 +3968,23 @@ std::vector<t_counted_ptr<t_gateway> > t_adventure_map::get_gateways(int type)
 	return std::vector<t_counted_ptr<t_gateway> >();
 }
 
+// Dead in retail (never called).
+std::vector<t_counted_const_ptr<t_gateway> > t_adventure_map::get_gateways(int type) const
+{
+	std::vector<t_counted_const_ptr<t_gateway> > result;
+
+	assert(type >= 0 && type < k_gateway_type_count);
+	if (type >= 0 && type < k_gateway_type_count)
+	{
+		std::vector<t_counted_ptr<t_gateway> >::const_iterator i;
+
+		result.reserve(m_gateways[type].size());
+		for (i = m_gateways[type].begin(); i != m_gateways[type].end(); i++)
+			result.push_back(t_counted_const_ptr<t_gateway>(*i));
+	}
+	return result;
+}
+
 VA(0x004dc510, 0xa0)
 std::vector<t_counted_ptr<t_adv_teleporter_exit> > t_adventure_map::get_teleporter_exits(int type)
 {
@@ -3955,10 +3994,39 @@ std::vector<t_counted_ptr<t_adv_teleporter_exit> > t_adventure_map::get_teleport
 	return std::vector<t_counted_ptr<t_adv_teleporter_exit> >();
 }
 
+// Dead in retail (never called).
+std::vector<t_counted_const_ptr<t_adv_teleporter_exit> > t_adventure_map::get_teleporter_exits(int type) const
+{
+	std::vector<t_counted_const_ptr<t_adv_teleporter_exit> > result;
+
+	assert(type >= 0 && type < k_gateway_type_count);
+	if (type >= 0 && type < k_gateway_type_count)
+	{
+		std::vector<t_counted_ptr<t_adv_teleporter_exit> >::const_iterator i;
+
+		result.reserve(m_teleporter_exits[type].size());
+		for (i = m_teleporter_exits[type].begin(); i != m_teleporter_exits[type].end(); i++)
+			result.push_back(t_counted_const_ptr<t_adv_teleporter_exit>(*i));
+	}
+	return result;
+}
+
 VA(0x004dc5b0, 0x86)
 std::vector<t_counted_ptr<t_adv_whirlpool> > t_adventure_map::get_whirlpools()
 {
 	return m_whirlpools;
+}
+
+// Dead in retail (never called).
+std::vector<t_counted_const_ptr<t_adv_whirlpool> > t_adventure_map::get_whirlpools() const
+{
+	std::vector<t_counted_const_ptr<t_adv_whirlpool> >           result;
+	std::vector<t_counted_ptr<t_adv_whirlpool> >::const_iterator i;
+
+	result.reserve(m_whirlpools.size());
+	for (i = m_whirlpools.begin(); i != m_whirlpools.end(); i++)
+		result.push_back(t_counted_const_ptr<t_adv_whirlpool>(*i));
+	return result;
 }
 
 VA(0x004dc640, 0xf1)
@@ -4230,6 +4298,23 @@ VA(0x004dd8f0, 0x7)
 std::vector<t_counted_ptr<t_adv_subterranean_gate> > const& t_adventure_map::get_subterranean_gates()
 {
 	return m_subterranean_gates;
+}
+
+// Dead in retail (never called).
+//
+// Evidence: the distances of the calls in 2002. That the value for all colors is -1 is ours: only its size of one byte is known.
+std::vector<t_adv_obelisk> t_adventure_map::get_obelisk_list(int color)
+{
+	std::vector<t_adv_obelisk> result;
+
+	for (int i = 0; i < m_obelisks.size(); i++)
+	{
+		if (color == -1)
+			result.push_back(m_obelisks[i]);
+		else if (m_obelisks[i].get_major_subtype() == color)
+			result.push_back(m_obelisks[i]);
+	}
+	return result;
 }
 
 VA(0x004dd900, 0x11c)
@@ -5645,6 +5730,12 @@ void t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base* even
 	send_event(event);
 }
 
+// Dead in retail (never called).
+void t_adventure_map::memory_cache_refrence_remove(unsigned int global_id)
+{
+	m_object_caches->remove(global_id);
+}
+
 VA(0x004e3580, 0x7)
 t_adventure_object_cache_manager* t_adventure_map::get_cache_manager()
 {
@@ -6089,6 +6180,48 @@ bool t_adventure_map::write_caravans(std::streambuf& stream) const
 	return true;
 }
 
+// Dead in retail (never called).
+//
+// Evidence: the distances of the calls in 2002 give the statements of the two functions; the names of the locals are ours.
+t_ai_importance t_adventure_map::get_ai_importance_for_artifact(t_artifact const& artifact) const
+{
+	t_artifact_type                        type = artifact.get_icon();
+	t_spell                                spell = k_spell_none;
+	t_artifact_effect_list const&          effects = artifact.get_effects();
+	t_artifact_effect_list::const_iterator i;
+
+	for (i = effects.begin(); spell == k_spell_none && i != effects.end(); i++)
+	{
+		t_counted_ptr<t_artifact_effect> effect = *i;
+		t_artifact_prop::t_single_spell* spell_effect = dynamic_cast<t_artifact_prop::t_single_spell*>(effect.get());
+
+		if (spell_effect != 0)
+			spell = spell_effect->get_spell();
+	}
+	return get_ai_importance_for_artifact(type, spell);
+}
+
+// Dead in retail (never called).
+t_ai_importance t_adventure_map::get_ai_importance_for_artifact(t_artifact_type type, t_spell spell) const
+{
+	if (type == k_artifact_parchment || type == k_artifact_scroll)
+	{
+		t_spell_ai_importance_map const& spells =
+			type == k_artifact_parchment ? m_parchment_importance : m_scroll_importance;
+		t_spell_ai_importance_map::const_iterator i = spells.find(spell);
+
+		if (i == spells.end())
+			return k_ai_importance_normal;
+		return i->second;
+	}
+
+	t_artifact_ai_importance_map::const_iterator i = m_artifact_importance.find(type);
+
+	if (i == m_artifact_importance.end())
+		return k_ai_importance_normal;
+	return i->second;
+}
+
 // The game has only the copies in its callers.
 bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int version)
 {
@@ -6212,6 +6345,18 @@ VA(0x004e5990, 0x20)
 t_counted_const_ptr<t_carryover_data> t_adventure_map::get_carry_in_data()
 {
 	return m_carry_in_data;
+}
+
+// Dead in retail (never called).
+t_carryover_data const* t_adventure_map::get_carry_out_data() const
+{
+	return m_carry_out_data;
+}
+
+// Dead in retail (never called).
+t_carryover_data* t_adventure_map::get_carry_out_data()
+{
+	return m_carry_out_data;
 }
 
 VA(0x004e59b0, 0x2a)

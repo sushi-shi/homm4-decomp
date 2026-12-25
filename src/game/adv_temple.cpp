@@ -278,19 +278,19 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 	{
 		case t_linkage_data::k_link_life:
 			m_alignment = k_town_life;
-			break;
+			return false;
 		case t_linkage_data::k_link_order:
 			m_alignment = k_town_order;
-			break;
+			return false;
 		case t_linkage_data::k_link_death:
 			m_alignment = k_town_death;
-			break;
+			return false;
 		case t_linkage_data::k_link_chaos:
 			m_alignment = k_town_chaos;
-			break;
+			return false;
 		case t_linkage_data::k_link_nature:
 			m_alignment = k_town_nature;
-			break;
+			return false;
 		case t_linkage_data::k_link_unknown:
 			return true;
 		default:

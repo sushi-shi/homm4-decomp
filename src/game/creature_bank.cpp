@@ -130,6 +130,7 @@ namespace
 		t_pointer_cache<t_table> cache("creature_banks");
 		t_cached_ptr<t_table>    table = cache.get();
 		t_table::iterator        row;
+		t_creature_type          creature;
 
 		row = table->begin();
 		row++;
@@ -151,7 +152,7 @@ namespace
 
 			for (i = 0; i < k_creature_kinds; i++)
 			{
-				t_creature_type creature = get_creature(cells[k_column_creatures + i * k_columns_of_creature + 2]);
+				creature = get_creature(cells[k_column_creatures + i * k_columns_of_creature + 2]);
 
 				if (creature == k_creature_none)
 					continue;
@@ -160,7 +161,10 @@ namespace
 				int number = atoi(cells[k_column_creatures + i * k_columns_of_creature].c_str());
 
 				traits.counts.push_back(number);
-				number = atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str()) * k_growth_scale;
+
+				double growth = atof(cells[k_column_creatures + i * k_columns_of_creature + 1].c_str());
+
+				number = growth * k_growth_scale;
 				traits.growth.push_back(number);
 			}
 			for (i = 0; i < k_material_count; i++)

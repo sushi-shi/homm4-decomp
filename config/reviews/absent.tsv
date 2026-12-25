@@ -116,23 +116,14 @@ battlefield_preset_map	?is_iso_cell_alpha@t_alpha_iterator@@QAE_NHHH@Z	not deter
 battlefield_preset_map	?is_iso_cell_invisible@t_alpha_iterator@@QAE_NHHH@Z	not determinable		It makes the map of a battlefield from three pictures: work of an editor.
 bink_wrapper	?draw_to@t_bink_wrapper@@QAEXAAV?$t_abstract_bitmap@G@@ABUt_screen_rect@@1@Z	not determinable		Four calls and no test of m_bink, so its body is not that of its neighbours.
 bink_wrapper	?read@t_bink_wrapper@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	not determinable		It returns a constant, true or false.
-bink_wrapper	?write@t_bink_wrapper@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	not determinable		Four calls and no test of m_bink, so its body is not that of its neighbours.
+bink_wrapper	?write@t_bink_wrapper@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	not determinable		It reads a file opened with "rb" (fseek, ftell, fread) and writes it to the stream; size and calls do not settle the body.
 bitmap_raw_cache	?do_read@t_scaled_bitmap_raw_cache_data@?%c:\work\game\bitmap_raw_cache.cpp@@MAEPAVt_bitmap_raw_16@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	dropped		Virtual, and the executable has no type information of t_scaled_bitmap_raw_cache_data.
 blacksmith_window	?creature_double_click@t_blacksmith_window@@IAEXPAVt_creature_array_window@@H@Z	not determinable		One call with two arguments; which function is open.
 button	?set_text@t_button@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	not determinable		Four times the same five calls, for the four images.
-color_count	??0t_color_count@@QAE@ABUt_pixel_24@@@Z	not determinable		Complete's link order still has the unit, but no code of it.
-color_cube	??0t_color_cube@@QAE@XZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_cube	?cut@t_color_cube@@IAEXHAAV1@H@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_cube	?cut@t_color_cube@@QAE?AW4t_axis@@AAV1@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_cube	?find_best_cut@t_color_cube@@IBEHHAAVt_color_sum@@AA_J@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_cube	?init@t_color_cube@@QAEXAAV?$vector@V?$t_counted_ptr@Ut_color_count@@@@V?$allocator@V?$t_counted_ptr@Ut_color_count@@@@@std@@@std@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_cube	?set_indexes@t_color_cube@@QAEXG@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_cube	?verify@t_color_cube@@QAEXXZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_sum	??0t_color_sum@@QAE@XZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_sum	??Yt_color_sum@@QAEAAV0@ABUt_color_count@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_sum	??Zt_color_sum@@QAEAAV0@ABUt_color_count@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_sum	?get_average@t_color_sum@@QBE?AUt_pixel_24@@XZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-color_sum	?get_delta@t_color_sum@@QBE_JXZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
+color_cube	?cut@t_color_cube@@IAEXHAAV1@H@Z	not determinable		It moves the colors below the value to the other cube, axis by axis; the 142 bytes behind that, without a call, are open.
+color_cube	?cut@t_color_cube@@QAE?AW4t_axis@@AAV1@@Z	not determinable		It has a local t_color_cube and calls find_best_cut; size and calls do not settle the body.
+color_cube	?init@t_color_cube@@QAEXAAV?$vector@V?$t_counted_ptr@Ut_color_count@@@@V?$allocator@V?$t_counted_ptr@Ut_color_count@@@@@std@@@std@@@Z	not determinable		It sorts the colors by each axis into the lists; the statements of the loop behind that are open.
+color_cube	?verify@t_color_cube@@QAEXXZ	not determinable		A loop over a list and asserts behind it; size and calls do not settle the body.
 combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	not determinable		Size and calls do not settle the body.
 combat_creature	?clear_spells@t_combat_creature@@AAEXW4t_town_type@@ABVt_combat_action_message@@@Z	not determinable		Size and calls do not settle the body.
 combat_creature	?get_basic_damage_multiplier@@YANABVt_combat_creature@@_N@Z	not determinable		Size and calls do not settle the body.

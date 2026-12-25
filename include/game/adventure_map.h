@@ -88,9 +88,9 @@ struct t_player_setup;
 
 enum k_spell_effects_event_id;
 
-// Which of the points increase_visibility() shows.
 extern t_external_string const k_text_password_incorrect;
 
+// Which of the points increase_visibility() shows.
 enum t_increase_visibility_type
 {
 	k_increase_visibility_all,  // land and water
@@ -164,7 +164,7 @@ public:
 	void                           display_selection(t_adventure_object* object);
 	void                           display_path(t_adventure_path const& path, int movement); // that the army still has
 	void                           add_defeated_hero(t_hero* hero);
-	void                           add_free_materials(); // to the current player
+	void                           add_free_materials(); // to the player at this computer
 	void                           add_to_total_income(int amount); // in gold a day, of a town or a mine, whoever owns it
 	void                           add_obelisk_marker(t_obelisk_color color, t_obelisk_marker const& marker)
 	{
@@ -207,11 +207,11 @@ public:
 	{
 		m_default_heroes.discard(biography_id, portrait_id);
 	}
-	// What is left of the data of the map before while the map is read, later the
-	// data for the next map.
 	void                                  add_deletion_marker(std::string const& name, t_adv_map_point const& point);
 	t_counted_ptr<t_carryover_data>       build_carry_out_data(); // stores it first if that has not happened
 	t_counted_const_ptr<t_carryover_data> get_carry_in_data();
+	// What is left of the data of the map before while the map is read, later the
+	// data for the next map.
 	t_carryover_data const*               get_carry_out_data() const;
 	t_carryover_data*                     get_carry_out_data();
 	int                                   get_new_single_use_id()
@@ -282,7 +282,7 @@ public:
 	bool           record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
 	bool           record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
 	bool           record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to);
-	void           decrement_victory_timer() // after the day of the last player, while a team holds the place
+	void           decrement_victory_timer() // after the day of the last player, while a team has all towns
 	{
 		m_victory_timer--;
 	}
@@ -418,7 +418,8 @@ public:
 	// The object that an army sets off when it comes to the point from the direction.
 	t_adventure_object* get_trigger_object(t_adv_map_point const& point, t_direction direction, t_creature_array const* army) const;
 	t_adventure_object* get_trigger_object(t_adv_map_point const& point, t_creature_array const* army) const;
-	// The points whose visibility changes come into the set.
+	// The points whose visibility changes come into the set. In the attack range the army sees one
+	// level of stealth more.
 	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
 	                         int attack_range, t_skill_mastery anti_stealth, t_vector_set<t_visibility_point>& changes);
 	void increase_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
@@ -653,7 +654,9 @@ public:
 	int   get_team_lighthouse_count(int player_number) const;
 	void  initialize_players(t_difficulty difficulty);
 	bool  has_human_players(int team) const;
-	int   which_team_owns_all_towns() const; // -1 if there is none
+	// -1 if there is none, or if only computer players of the team have towns. Towns
+	// without an owner do not count.
+	int   which_team_owns_all_towns() const;
 	int   get_saved_game_version() const
 	{
 		return m_saved_game_version;
@@ -838,7 +841,7 @@ private:
 	bool                                              m_danger_is_valid;
 	int                                               m_day;
 	mutable t_default_hero_list                       m_default_heroes;
-	std::vector<t_counted_ptr<t_hero> >               m_defeated_heroes;
+	std::vector<t_counted_ptr<t_hero> >               m_defeated_heroes; // keeps them alive for m_mapped_heroes
 	t_scenario_cut_scene_info                         m_epilogue;
 	std::list<t_counted_ptr<t_adventure_event_base> > m_events;
 	t_saved_game_header                               m_event_header;
@@ -902,7 +905,7 @@ private:
 	t_counted_ptr<t_selection_marker>               m_selection_marker;
 	std::list<t_counted_ptr<t_adv_shipyard> >       m_shipyards;
 	t_owned_ptr<t_shroud_transition_map>            m_shroud_transition_maps[k_max_players]; // by team; 0 for the computer's
-	int                                             m_next_single_use_id; // at 0x6b0
+	int                                             m_next_single_use_id;
 	t_spell_ai_importance_map                       m_scroll_importance; // by the spell on it
 	int  m_spell_counts[k_spell_count]; // how often a mage guild, a shrine or a parchment got it
 	bool m_standard_victory_condition;
@@ -916,11 +919,11 @@ private:
 	t_triggerable_event_vector m_triggerable_events;
 	t_continuous_event_vector  m_continuous_events;
 	t_artifact_set             m_used_artifacts; // they are not found again before all others were
-	std::bitset<k_spell_count> m_used_parchments; // the same for the spells of parchments and scrolls
+	std::bitset<k_spell_count> m_used_parchments; // Dead in retail (never used)
 	std::vector<t_bool_array>  m_used_names; // of the lists in random_names
 	t_isometric_vertex_map<t_adventure_tile_vertex> m_vertices;
 	std::string                                     m_victory_condition_strings[k_max_players];
-	int m_victory_timer; // days until the team wins that holds the place of the victory condition
+	int m_victory_timer; // days until the team that has all towns wins
 	std::vector<t_counted_ptr<t_adv_whirlpool> > m_whirlpools;
 	int                                          m_winning_team; // -1 for none
 }; // SIZE(t_adventure_map, 0xb0c)

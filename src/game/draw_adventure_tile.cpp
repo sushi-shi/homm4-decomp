@@ -56,9 +56,11 @@ namespace
 		g_red_overflow_mask = (g_red_16_bit_mask << 1) & ~g_red_16_bit_mask;
 		g_inverted_red_overflow_mask = ~g_red_overflow_mask;
 		g_overflow_mask = g_blue_overflow_mask | g_green_overflow_mask | g_red_overflow_mask;
-		g_low_bit_mask = (g_blue_16_bit_mask & ~(g_blue_16_bit_mask << 1))
-		               | (g_green_16_bit_mask & ~(g_green_16_bit_mask << 1))
-		               | (g_red_16_bit_mask & ~(g_red_16_bit_mask << 1));
+		int blue_low_bit = g_blue_16_bit_mask & ~(g_blue_16_bit_mask << 1);
+		int green_low_bit = g_green_16_bit_mask & ~(g_green_16_bit_mask << 1);
+		int red_low_bit = g_red_16_bit_mask & ~(g_red_16_bit_mask << 1);
+
+		g_low_bit_mask = blue_low_bit | green_low_bit | red_low_bit;
 		g_inverted_low_bit_mask = ~g_low_bit_mask;
 	}
 
@@ -772,13 +774,22 @@ namespace
 			case 5:
 			case 6:
 			case 7:
-				return (background * (16 - opacity) + alpha * opacity) >> 4;
+			{
+				unsigned int background_opacity = 16 - opacity;
+
+				return (background * background_opacity + alpha * opacity) >> 4;
+			}
 			case 9:
 			case 10:
 			case 12:
 			case 14:
+			{
 				opacity++;
-				return (background * (16 - opacity) + alpha * opacity) >> 4;
+
+				unsigned int background_opacity = 16 - opacity;
+
+				return (background * background_opacity + alpha * opacity) >> 4;
+			}
 			case 15:
 				return alpha;
 			default:

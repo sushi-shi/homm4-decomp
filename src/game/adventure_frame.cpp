@@ -137,8 +137,8 @@
 #include "va.h"
 
 extern t_animation_cache g_sample_cursor;
-static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
-static bool        possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
+static void              execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
+static bool              possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
 
 // Dead in retail (never read):
 DATA(0x00a992a8)
@@ -164,8 +164,8 @@ DATA(0x00a99238)
 static t_button_cache const k_overview_button("button.overview");
 DATA(0x00a99228)
 static t_button_cache const k_spell_button("button.spell");
-t_button_cache g_surface_button("button.surface");
-t_button_cache g_underground_button("button.underground");
+t_button_cache              g_surface_button("button.surface");
+t_button_cache              g_underground_button("button.underground");
 DATA(0x00a991f8)
 static t_button_cache const k_end_turn_button("button.end_turn");
 DATA(0x00a991e8)
@@ -1858,7 +1858,7 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
 	t_player&                     player = map->get_current_player();
 	int                           player_number = map->get_current_player_number();
 	t_caravan_set                 caravans = player.get_caravans();
-	t_caravan_set::const_iterator i;
+	t_caravan_set::iterator       i;
 	t_town*                       town = 0;
 	t_town_list*                  towns;
 	int*                          count;
@@ -3808,7 +3808,7 @@ bool t_adventure_frame::menu_click(int item)
 				          true);
 			}
 			return true;
-		// Dead in retail (never used): the menu of the released game has other texts for these.
+		// Typed as codes, the next three only mark the player as a cheater; they do nothing else.
 		case k_cheat_max_luck:
 			return true;
 		case k_cheat_max_morale:
@@ -4046,7 +4046,7 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 
 		if (get_map()->is_valid(point))
 		{
-			t_adventure_path path;
+			t_adventure_path        path;
 			t_adventure_map*        map = get_map();
 			t_adventure_tile const& tile = (*map)[point]; // Dead in retail (never read)
 

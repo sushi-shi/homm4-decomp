@@ -701,9 +701,10 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 		{
 			for (i = 0; i < k_size; i++)
 			{
-				if (diplomacy_creatures[i].get_number() != 0)
-					cost += diplomacy_creatures[i].get_creature()->get_traits().cost[k_gold]
-						* diplomacy_creatures[i].get_number();
+				if (diplomacy_creatures[i].get_number() == 0)
+					continue;
+				cost += diplomacy_creatures[i].get_creature()->get_traits().cost[k_gold]
+					* diplomacy_creatures[i].get_number();
 			}
 			cost >>= 1;
 			if (player->ai_get_discretionary_amount(k_gold) > cost)
@@ -753,7 +754,10 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 
 	dialog = new t_dialog_charm(diplomacy_creatures, charmed_creatures, diplomacy_mastery, charm_mastery,
 	                            player->get_funds()[k_gold], frame);
-	switch (dialog->run_modal())
+
+	int result = dialog->run_modal();
+
+	switch (result)
 	{
 		case t_dialog_charm::k_result_close:
 			return;
@@ -806,9 +810,8 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 				m_map->record_teleport_event(army, old_position, position);
 			destroy();
 			army->move(position);
-			army->set_boat_type(boat_type);
-			if (!army->has_seamans_hat())
-				army->expend_all_movement();
+			army->m_boat_type = boat_type;
+			army->expend_embarkation_movement();
 			army->update_state();
 			frame->reset_pathfinder();
 			frame->refresh_path();
@@ -854,10 +857,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 
 		if (!use_quick_combat() && get_owner() == 0 && army->is_local_human())
 		{
-			float value = t_creature_array::ai_value();
-			float army_value = army->t_creature_array::ai_value();
-
-			if (army_value >= value * 5.0)
+			if (army->ai_value() >= ai_value() * 5.0)
 			{
 				t_counted_ptr<t_dialog_enemy_runs> dialog = new t_dialog_enemy_runs(frame);
 
@@ -877,14 +877,14 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 	if ((get_owner() == 0 || get_owner()->is_computer()) && get_owner() == army->get_owner())
 	{
 		if (m_is_graveyard)
-			reinforce_army(get_map()->get_ai(), *army, *this);
+			reinforce_army(get_map()->get_ai(), army->get_creatures(), get_creatures());
 		else if (army->is_graveyard())
-			reinforce_army(get_map()->get_ai(), *this, *army);
+			reinforce_army(get_map()->get_ai(), get_creatures(), army->get_creatures());
 		else
 		{
 			bool is_left_stronger;
 
-			shuffle_armies(get_map()->get_ai(), *this, *army, is_left_stronger, true);
+			shuffle_armies(get_map()->get_ai(), get_creatures(), army->get_creatures(), is_left_stronger, true);
 		}
 		return;
 	}
@@ -993,11 +993,7 @@ t_player_color t_army::get_owner_color() const
 VA(0x005232a0, 0x29)
 t_player_color t_army::get_player_color() const
 {
-	t_player* owner = get_owner();
-
-	if (owner != 0)
-		return owner->get_color();
-	return m_initial_color;
+	return get_owner_color();
 }
 
 VA(0x005232d0, 0x6)
@@ -1741,7 +1737,7 @@ void t_army::compute_initial_alignment_and_xp()
 
 				t_creature_traits const& traits = get_traits(creature->get_creature_type());
 
-				m_initial_growth += traits.growth * traits.experience / 7;
+				m_initial_growth += traits.growth * traits.experience / k_days_in_week;
 			}
 		}
 	}

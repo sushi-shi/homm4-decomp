@@ -1110,7 +1110,9 @@ void t_dialog_caravan_creation::update_location(int index)
 // Evidence: not exact. The original copies the destructor of the last text for several creatures;
 // that needs 152 of the budget and gets 151 here, with both compilers (17 to 57 tuples more in the
 // function would do). All calls stand where they stand in the debug build but for the argument of
-// m_buy_button->enable, so what is missing leaves no trace there.
+// m_buy_button->enable. The program 1.0 has the same calls without can_act(), and without it our
+// text makes them too, so what is missing came with that condition or after it. With an if and an
+// else that set a variable all calls are right, but the value is made in al, not in eax.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

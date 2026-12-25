@@ -22,7 +22,7 @@ t_quicksand_spell::get_cancel_weight(const t_combat_creature &) const	e0d9742150
 t_quicksand_spell::get_map_point(const t_screen_point &, t_map_point_2d &) const	eb9c770b4581	only the places of the members, 3 bytes at each use: the shader and its map in front of them are Complete's
 t_quicksand_spell::initiate_remote_casting()	2e1cb2ba190d	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand_spell::is_covered(const t_map_point_2d &) const	304f94d39721	only the places of the members, 3 bytes at each use: the shader and its map in front of them are Complete's
-t_quicksand_spell::left_click(const t_screen_point &)	721f5929c8df	only the places of the members, 3 bytes at each use: the shader and its map in front of them are Complete's
-t_quicksand_spell::mouse_move(const t_screen_point &, std::string &)	a7de1dc10c38	the shader is Complete's (removed at the end, made and filled in the loop: 17 calls); else only the places of the members behind it, 3 bytes at each use, and one short jump: all of the difference
-t_quicksand_spell::t_quicksand_spell(t_battlefield &, t_spell)	ded22c20daca	m_shader_map and m_color are Complete's, the shader that marks the line: 3 calls with their bytes; the members behind them lie beyond 0x80 now, 3 bytes at each use: all of the difference
+t_quicksand_spell::left_click(const t_screen_point &)	94b110f70c19	only the places of the members, 3 bytes at each use: the shader and its map in front of them are Complete's
+t_quicksand_spell::mouse_move(const t_screen_point &, std::string &)	bfa5d9085319	compiled without the shader, its map and its color, which are Complete's: equal
+t_quicksand_spell::t_quicksand_spell(t_battlefield &, t_spell)	ded22c20daca	compiled without m_shader, m_shader_map and m_color, which are Complete's: equal
 t_quicksand_spell::~t_quicksand_spell()	839a64e43ab5	the shader is Complete's: remove_object and the two destructors, all of the difference

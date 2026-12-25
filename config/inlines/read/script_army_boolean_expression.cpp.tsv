@@ -9,7 +9,7 @@ t_script_army_has_alignment::evaluate(const t_expression_context_town &) const	8
 t_script_army_has_alignment::read(std::streambuf &, int)	9d4aa9dabc75	no difference to 2002
 t_script_army_has_alignment::read_from_map(std::streambuf &, int)	d0a9dfe14559	no difference to 2002
 t_script_army_has_alignment::write(std::streambuf &) const	70e01370a508	no difference to 2002
-t_script_army_has_hero::do_evaluate(const t_creature_array *) const	ae17b80706ed	no difference to 2002
+t_script_army_has_hero::do_evaluate(const t_creature_array *) const	9873aaa64e0b	no difference to 2002
 t_script_army_has_hero::evaluate(const t_expression_context_army &) const	e09e2351eca1	no difference to 2002
 t_script_army_has_hero::evaluate(const t_expression_context_global &) const	471923a36e09	no difference to 2002
 t_script_army_has_hero::evaluate(const t_expression_context_hero &) const	0780fcef576d	no difference to 2002

@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 get_potion_vector()	c2634d38cacc	equal to 2002
-t_adv_blacksmith::create_items_list()	d186e62e23e2	equal to 2002 but for the artifacts that are made from the types
-t_adv_blacksmith::t_adv_blacksmith(const std::string &)	b4f911769096	Complete: the base t_adv_blacksmith_base was split off, 2002's constructor is in both
-t_adv_blacksmith_base::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	b1547080aebf	2002's t_adv_blacksmith::activate_trigger with the potions, items and weapons as parameters
+t_adv_blacksmith::create_items_list()	d186e62e23e2	compiled with arrays of t_artifact_type for the three arrays of artifacts and with one class: 40 of 43 distances equal. Left: 36 bytes and one call between the test at the start and get_allowed_artifacts (38, 20, 25 there; 29, 18 here), not known; Complete has nothing there
+t_adv_blacksmith::t_adv_blacksmith(const std::string &)	b4f911769096	compiled as one class with its base, the arrays holding types: the four constructors are equal. Left: the vector tables are 6 and 4 bytes longer, for functions that only Complete has or had not yet, and three calls of 33 bytes each fill the three arrays, which Complete does not, since a t_artifact has a constructor
+t_adv_blacksmith_base::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	715d9e3ffc2d	2002's t_adv_blacksmith::activate_trigger with the potions, items and weapons as members of the base; read again in its text of today, nothing written out
 t_adv_blacksmith_base::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	44f218f2509f	only in Complete, no helper fits
 t_adv_blacksmith_base::calculate_purchase_options(std::map<float, int> &, const t_creature_array &) const	11471f30508a	never called; 2002 has it in t_adv_blacksmith, 6 bytes more before each query (a type in a local) and other loops
 t_adv_blacksmith_base::get_version() const	e8bbd2f875d0	only in Complete, no helper fits
@@ -14,10 +14,10 @@ t_adv_blacksmith_base::t_adv_blacksmith_base(const std::string &)	b4f911769096	s
 t_adv_blacksmith_base::visit(t_hero *)	b4f911769096	only in Complete, no helper fits
 t_adv_blacksmith_base::write(std::streambuf &) const	67ba82d60af7	equal to 2002's t_adv_blacksmith::write but for the arrays
 t_adv_conservatory::add_item(t_artifact *&, t_spell)	ae9e6d056276	only in Complete, no helper fits
-t_adv_conservatory::create_items_list()	73f08886847c	m_allowed_spells[spell] and required[spell], three continue; the Mac names test, set and reset for the other three; exact with SP5 and RTM
+t_adv_conservatory::create_items_list()	37963a353ca0	not in 2002; read in its text of today: each test of a set by test() or [], the shared part is add_item(), nothing written out
 t_adv_conservatory::read_from_map(std::streambuf &, t_progress_handler *)	7e75c960ca28	only in Complete, no helper fits
-t_adv_conservatory::t_adv_conservatory(const std::string &)	91b027b97faf	only in Complete, no helper fits
-t_adv_random_conservatory::place(t_adventure_map &, const t_adv_map_point &)	c7d449614500	only in Complete, no helper fits
+t_adv_conservatory::t_adv_conservatory(const std::string &)	d736c7571451	only in Complete, no helper fits
+t_adv_random_conservatory::place(t_adventure_map &, const t_adv_map_point &)	56e9e58fb04f	not in 2002; read in its text of today: the setters of t_adv_conservatory are called, nothing written out
 t_adv_random_conservatory::preplacement(t_adventure_map &, int)	9bea580deab4	only in Complete, no helper fits
 t_adv_random_conservatory::read_from_map(std::streambuf &, t_progress_handler *)	ed7b6859c817	only in Complete, no helper fits
-t_adv_random_conservatory::t_adv_random_conservatory(const std::string &)	5eb84a8bb8da	only in Complete, no helper fits
+t_adv_random_conservatory::t_adv_random_conservatory(const std::string &)	d68724fc865c	only in Complete, no helper fits

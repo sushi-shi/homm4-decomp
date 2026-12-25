@@ -27,8 +27,11 @@ from homm4.sema import brief, shape
 LEADS, GROUPS = ROOT / "build/mac/leads.tsv", ROOT / "build/mac/groups.tsv"
 REVIEWS = ROOT / "config/reviews/mac.tsv"
 COMPARED = ROOT / "build/mac/2002.pickle"
-SUGGESTED, UNTOLD, VERSION, TAKEN, REFUSED = STATES = ("suggested", "cannot be told", "version may differ", "taken", "refused")
+SUGGESTED, TYPE, UNTOLD, VERSION, TAKEN, REFUSED = STATES = ("suggested", "type", "cannot be told", "version may differ", "taken", "refused")
 NEW = "not in 2002"
+#: Numbers in a file have the byte order of the PC. The Mac turns each of them around, so it cannot take a whole array or structure.
+ONE_VALUE = re.compile(r"\?(get|put)@@YA|\?\?[56]@YA")
+MANY_VALUES = re.compile(r"\?(read|write)@@YAHAAV\?\$basic_streambuf")
 
 
 def titles(names: Iterable[str]) -> dict[str, str]:
@@ -169,6 +172,14 @@ class Leads:
                 and {event.what for event in here.events if event.kind == "text"} <= texts
                 and {f"text {text}" for text in texts} <= self.pairing.closure(name))
 
+    @staticmethod
+    def many_values(name: str, reach: Reach) -> bool:
+        """Whether ours reads or writes bytes itself, not in the helpers for one value or for a string."""
+        functions = ours.source().functions
+        return any(MANY_VALUES.match(event.what) for one in {name, *reach.inside} & functions.keys()
+                   if not ONE_VALUE.match(one) and "string16" not in one
+                   for event in functions[one].events if event.kind == "call")
+
     def through(self, name: str, wanted: Sequence[str]) -> str | None:
         """A function of another unit that ours calls and that makes the call: perhaps an inline one, which the Mac's compiler copied."""
         functions = ours.source().functions
@@ -253,9 +264,14 @@ class Leads:
                 state, reason = SUGGESTED, ()
                 if review := self.reviews.get((name, known or f"{helper:#x}")):
                     state, reason = review["state"], (review["note"],)
+                elif self.there.system(start, 0) or self.there.system(helper):
+                    state, reason = UNTOLD, ("the Mac has code of its own there: it calls the system",)
+                elif any(ONE_VALUE.match(one) for one in ([known] if known else likely.get(helper, ()))) \
+                        and self.many_values(name, reach):
+                    state, reason = UNTOLD, ("byte order: the Mac reads and writes value by value what Windows takes at once",)
                 elif known and (some := sorted(one for one in reach.inside if one in ours.source().functions and one != known
                                                and pairs.method(one) == pairs.method(known) and _scope(one) == _scope(known))):
-                    reason = ("ours calls another overload or instance of it: a hint at a type", *some[:3])
+                    state, reason = TYPE, ("ours calls another overload or instance of it", *some[:3])
                 elif outer := self.through(name, [known] if known else likely.get(helper, ())):
                     reason = ("ours reaches it only through a function of another unit; an inline one?", outer)
                 elif not known and (some := self.plausible(helper, offered[helper])):

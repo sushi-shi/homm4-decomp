@@ -1,5 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_script_no_op::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	not in 2002, where t_abstract_script_action had the empty ones; empty here
+t_script_no_op::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	not in 2002, where t_abstract_script_action had the empty ones; empty here
+t_script_no_op::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	not in 2002, where t_abstract_script_action had the empty ones; empty here
+t_script_no_op::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	not in 2002, where t_abstract_script_action had the empty ones; empty here
+t_script_no_op::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	not in 2002, where t_abstract_script_action had the empty ones; empty here
 t_script_remove::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	read beside 2002, no difference
 t_script_remove::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	read beside 2002, no difference
 t_script_remove::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	e63270e98148	read beside 2002, no difference

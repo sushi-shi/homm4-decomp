@@ -93,7 +93,6 @@ ai_value	?get_generic_creature_artifact_effect_value@@YAMABVt_artifact@@@Z	not d
 army_dialog_base	?backpack_down_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 army_dialog_base	?backpack_up_click@t_army_dialog_base@@IAEXPAVt_button@@@Z	reworked	army_dialog_base.cpp	The two buttons are a scrollbar in Complete, whose handler sets m_backpack_offset.
 basic_dialog	?add_mana@t_basic_dialog@@QAEXH@Z	not determinable	basic_dialog.cpp	The shape of add_spell_points; the icon and the text are not known.
-battlefield	?can_place@t_battlefield@@QBE_NABVt_combat_object_base@@ABUt_map_point_2d@@PBVt_abstract_combat_object@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 battlefield	?can_see_subcell@t_battlefield@@QBE_NABVt_combat_creature@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 battlefield	?compute_terrain_height_under_object@t_battlefield@@QBEHABVt_abstract_combat_object@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
 battlefield	?enemy_adjacent@t_battlefield@@QBE_NABVt_combat_creature@@ABUt_map_point_2d@@@Z	not determinable		An overload that Complete does not call; our source has the other one.
@@ -145,7 +144,6 @@ combat_path_finder	?contains_quicksand@t_combat_path_finder@@IBE_NABUt_map_point
 combat_path_finder	?contains_water@t_combat_path_finder@@IBE_NABUt_map_point_2d@@@Z	not determinable		Known: false for no creature, for a point outside of the battlefield and for one that flies, then every cell of its footprint; which three questions a cell is asked is not.
 combat_window	?net_callback@t_combat_window@@KA_NPAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
 combat_window	?is_all_snow@@YA_NAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@H@Z	not determinable		Size and calls do not settle the body.
-combat_window	?quit@t_combat_window@@QAEXXZ	not determinable		It ends as the menu does, yes_no_dialog and then do_quit(0) of the frame; the test in front of that, five calls, is not known.
 combat_window	?find_nearest_town@t_combat_window@@QBEPAVt_town@@_NAA_N1PAUt_adv_map_point@@@Z	reworked	t_combat_escape_data::find_towns	Complete's t_combat_escape_data looks for the towns.
 combat_window	?net_async_disconnected@t_combat_window@@IAE_NJ@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?net_async_drop_player@t_combat_window@@IAE_NK@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.

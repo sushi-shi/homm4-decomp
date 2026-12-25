@@ -2,7 +2,7 @@
 name	hash	note
 -::t_memory_window::on_idle()	46328eb98a3b	equal to 2002
 -::t_memory_window::t_memory_window()	7bcfd6945616	equal to 2002
-close_memory_window()	3cc7dde3214b	equal to 2002
+close_memory_window()	c09f6d7c0202	equal to 2002
 memory_window_is_open()	9de71b007d2a	equal to 2002
 move_memory_window_to_front()	98da0c5aad49	equal to 2002
-show_memory_window()	e15243520aa2	Complete: asks show_cheat_menus
+show_memory_window()	4e0fe7f1a995	move_memory_window_to_front() put in for its written out body, as in 2002: equal without a trial; before: Complete: asks show_cheat_menus

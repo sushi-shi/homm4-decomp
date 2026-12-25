@@ -66,7 +66,7 @@ void t_adv_border_guard::activate_trigger(t_army* army, t_adv_map_point const& p
 
 		tent_name = ::get_name(t_qualified_adv_object_type(k_adv_object_keymaster_tent, m_color));
 		text = replace_keywords(get_text("Denied"), "%keymaster_tent_name", tent_name);
-		
+
 		t_basic_dialog* dialog = new t_basic_dialog(0);
 		dialog->set_text(text);
 		dialog->add_ok_button();
@@ -159,7 +159,7 @@ bool t_adv_border_guard::write(std::streambuf& stream) const
 VA(0x0043a100, 0x38)
 bool t_adv_border_guard::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	int unused = get<int>(stream);
+	int unused = get<int>(stream); // Dead in retail (never read): the 0 of write
 
 	return true;
 }

@@ -30,6 +30,7 @@
 #include "creature_stack.h"
 #include "creature_traits.h"
 #include "delay_effect.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
@@ -155,7 +156,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	{
 		m_default_spell = ::get_default_spell(type);
 		if (m_default_spell != k_spell_none && !is_curse(m_default_spell))
-			m_preferred_action = t_combat_cursor_mode(3);
+			m_preferred_action = k_combat_cursor_mode_spell;
 	}
 	else
 	{
@@ -698,13 +699,12 @@ double t_combat_creature::get_ai_value_per_hit() const
 
 		if (value < ranged_value)
 			value = ranged_value;
-		
+
 		double spellcasting_value = get_ai_spellcasting_value_per_hit();
 
 		if (value < spellcasting_value)
 			value = spellcasting_value;
 
-		
 		double tactics_value = get_ai_tactics_value_per_hit();
 
 		if (value < tactics_value)
@@ -1358,7 +1358,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 				t_combat_creature_list                    creatures;
 
 				if (has_arc_breath)
-					objects = battlefield.get_multi_attack_targets(*this, target, angle, get_attack_range() + 9, true, false);
+					objects = battlefield.get_multi_attack_targets(*this, target, angle, get_attack_range() + k_breath_range, true, false);
 				else
 					objects = battlefield.get_multi_attack_targets(*this, target, angle, false, true);
 				for (it = objects.begin(); it != objects.end(); ++it)
@@ -1373,7 +1373,7 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 	}
 
 	t_combat_creature_list::iterator it;
-	t_combat_creature_list::iterator end = creatures.end();
+	t_combat_creature_list::iterator end = creatures.end(); // Dead in retail (never read)
 
 	for (it = creatures.begin(); it != creatures.end(); ++it)
 		get_melee_effect(**it, distance, result);
@@ -1559,7 +1559,6 @@ std::string t_combat_creature::get_object_name() const
 {
 	return m_creature_stack->get_name(false, m_number);
 }
-
 
 // Every call of the four is expanded, so the program has no copy of its own.
 int t_combat_creature::get_tactics_defense_bonus() const
@@ -1949,7 +1948,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 		duration = 1;
 		break;
 	case k_spell_sanctuary:
-		duration = 6;
+		duration = k_sanctuary_turns;
 		break;
 	}
 	if (duration > 0 && this == m_battlefield.get_acting_creature())
@@ -2427,7 +2426,7 @@ void t_combat_creature::clear_spell(t_spell spell, t_combat_action_message const
 		animate_death(false, message);
 		return;
 	case k_spell_frozen:
-		set_color(0, 0, 256, 256);
+		set_color(0, 0, k_normal_saturation, k_normal_brightness);
 		break;
 	case k_spell_magic_leech:
 		m_magic_leech_client = 0;
@@ -2598,14 +2597,14 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 	}
 
 	int       martyr_damage = 0;
+	int       hits;
 	t_handler martyr_action;
 
 	if (is_active(k_spell_martyr) && m_martyr_protector->get_number() > 0)
 	{
 		martyr_damage = damage;
 
-		int hits = m_martyr_protector->get_total_hits() - m_martyr_protector->get_new_damage();
-
+		hits = m_martyr_protector->get_total_hits() - m_martyr_protector->get_new_damage();
 		if (hits < 0)
 			hits = 0;
 		if (hits < martyr_damage)
@@ -2622,10 +2621,9 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 			m_new_damage_is_permanent = false;
 	}
 
-	int total_hits = get_total_hits();
-
-	if (m_new_damage + damage > total_hits)
-		damage = total_hits - m_new_damage;
+	hits = get_total_hits();
+	if (m_new_damage + damage > hits)
+		damage = hits - m_new_damage;
 	if (damage < 0)
 		damage = 0;
 	m_new_damage += damage;
@@ -3827,7 +3825,7 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 {
 	// Evidence: the 12 bytes of this reference stand here in the debug build. Nothing uses it, here
 	// and in the next function.
-	t_battlefield& battlefield = m_battlefield;
+	t_battlefield& battlefield = m_battlefield; // Dead in retail (never read)
 	int            attacks = get_attacks(false);
 
 	assert(angle.position != position);
@@ -3870,7 +3868,7 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
                                                   t_attack_angle const& angle, t_map_point_2d const& position,
                                                   bool retaliates) const
 {
-	t_battlefield& battlefield = m_battlefield;
+	t_battlefield& battlefield = m_battlefield; // Dead in retail (never read)
 	bool           attacker_first = false;
 	bool           target_first = false;
 
@@ -4280,7 +4278,7 @@ bool t_combat_creature::has_nonmissile_damage_spells() const
 		k_spell_inferno, k_spell_kreegan_fire, k_spell_lightning
 	};
 
-	return ::can_cast_spells(*this, nonmissile_damage_spells, sizeof(nonmissile_damage_spells) / sizeof(nonmissile_damage_spells[0]));
+	return ::can_cast_spells(*this, nonmissile_damage_spells, ELEMENTS_OF(nonmissile_damage_spells));
 }
 
 VA(0x005f8ee0, 0x2d)
@@ -4294,7 +4292,7 @@ bool t_combat_creature::has_damage_spells() const
 		k_spell_lightning, k_spell_magic_arrow, k_spell_magic_fist
 	};
 
-	return ::can_cast_spells(*this, damage_spells, sizeof(damage_spells) / sizeof(damage_spells[0]));
+	return ::can_cast_spells(*this, damage_spells, ELEMENTS_OF(damage_spells));
 }
 
 VA(0x005f8f10, 0x2d)
@@ -4306,7 +4304,7 @@ bool t_combat_creature::has_missile_spells() const
 		k_spell_fire_bolt, k_spell_ice_bolt, k_spell_magic_arrow, k_spell_magic_fist
 	};
 
-	return ::can_cast_spells(*this, missile_spells, sizeof(missile_spells) / sizeof(missile_spells[0]));
+	return ::can_cast_spells(*this, missile_spells, ELEMENTS_OF(missile_spells));
 }
 
 // What it is worth to go farther in a turn: the nearest enemy is reached in fewer turns.
@@ -4562,7 +4560,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 		m_is_elevated = false;
 	// In an older game the sanctuary had no end.
 	if (version < 3 && m_spell_effects[k_spell_sanctuary].is_active && m_spell_effects[k_spell_sanctuary].duration <= 0)
-		m_spell_effects[k_spell_sanctuary].duration = 6;
+		m_spell_effects[k_spell_sanctuary].duration = k_sanctuary_turns;
 	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
 		if (m_spell_effects[spell].is_active)
@@ -4578,8 +4576,8 @@ bool t_combat_creature::read(t_combat_reader& reader)
 
 	m_hue = 0;
 	m_hue_delta = 0;
-	m_saturation = 256;
-	m_brightness = 256;
+	m_saturation = k_normal_saturation;
+	m_brightness = k_normal_brightness;
 	set_color(hue, hue_amount, saturation, brightness);
 	set_wait_animation();
 	return true;

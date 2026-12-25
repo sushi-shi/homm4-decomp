@@ -185,7 +185,7 @@ t_spellbook_window::t_spellbook_window(t_abstract_creature const* creature, t_wi
 	init(rect);
 
 	t_screen_point         position;
-	t_screen_point         origin;
+	t_screen_point         origin(0, 0);
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
 	t_bitmap_layer_window* window;
 
@@ -1216,8 +1216,8 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	else
 		frame = m_frames->find(k_town_keyword[alignment]);
 
-	// Evidence: the debug build has one call here that takes `this` and one address, and its
-	// result is not used. That the call is get_rect is a reading, after scroll_spells, which
+	// Evidence: the debug build has one call here that takes `this` and one address, and
+	// drops the result. That the call is get_rect is a reading, after scroll_spells, which
 	// has it in the same place.
 	t_screen_rect rect = frame->get_rect(); // Dead in retail (never used)
 

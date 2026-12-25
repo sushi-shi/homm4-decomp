@@ -176,7 +176,10 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 
 			metatile_info.set_texture_num(road_type, texture_num);
 		}
-		metatile_info.set_offset(t_map_point_2d(random_number_generator() % 3, random_number_generator() % 3));
+
+		t_map_point_2d offset(random_number_generator() % 3, random_number_generator() % 3);
+
+		metatile_info.set_offset(offset);
 	}
 
 	t_level_map_point_2d metatile_point;
@@ -374,23 +377,23 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 
 						std::sort(metatiles.begin(), metatiles.end(), t_intersecting_metatile_info_ordinal_compare());
 
-						std::vector<t_intersecting_metatile_info>::iterator metatile;
+						std::vector<t_intersecting_metatile_info>::iterator last_metatile;
 
-						for (metatile = metatiles.begin(); true; metatile++)
+						for (last_metatile = metatiles.begin(); true; last_metatile++)
 						{
-							assert(metatile != metatiles.end());
-							if (metatile->covers_tile)
+							assert(last_metatile != metatiles.end());
+							if (last_metatile->covers_tile)
 								break;
 						}
-						metatile++;
+						last_metatile++;
 
 						std::vector<t_map_point_2d> metatile_points;
 
-						metatile_points.reserve(metatile - metatiles.begin());
-						while (metatile != metatiles.begin())
+						metatile_points.reserve(last_metatile - metatiles.begin());
+						while (last_metatile != metatiles.begin())
 						{
-							metatile--;
-							metatile_points.push_back(metatile->point);
+							last_metatile--;
+							metatile_points.push_back(last_metatile->point);
 						}
 
 						t_tile_info& tile_info = metatile_data.tile_infos[tile.column][tile.row];

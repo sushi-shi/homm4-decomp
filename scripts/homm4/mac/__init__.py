@@ -19,14 +19,17 @@ that our source calls. So a call there that ours reaches nowhere can be a helper
 2.  The versions differ. The Mac program is 2.2.2, Complete is 3.0, the debug build of October 2002 is older than both. A call that only
     the Mac has can be code that changed. The US program of 2.2 for Windows tells where it can: if Complete still has its code, the version
     is not the reason.
-3.  A pair of functions can be wrong. `calls` shows whether the rest of the function agrees.
+3.  The Mac has code of its own: it calls another system, and with the other byte order it reads and writes numbers one by one where
+    Windows takes a whole array.
+4.  A pair of functions can be wrong. `calls` shows whether the rest of the function agrees.
 
 Look at each row beside Complete, 2002 and the Chinese program before the source changes. Complete's own code decides, then 2002, which
 copied nothing (`homm4 sema inlines`, `homm4 sema shape`), and the Mac last. What became of a row goes into config/reviews/mac.tsv.
 
     leads.tsv       meaning
-    state           suggested; cannot be told: ours calls functions there that have no pair yet, one of them may be it; version may
-                    differ: Complete has not the code of 2.2, or nothing tells and other calls or texts differ, too; taken, refused: read
+    state           suggested; type: ours calls another overload or instance of the same function; cannot be told: ours calls functions
+                    there that have no pair yet, one of them may be it, or the reason says; version may differ: Complete has not the
+                    code of 2.2, or nothing tells and other calls or texts differ, too; taken, refused: read
     helper, size    the function that is called: its offset in the Mac program and its bytes there
     callers         how many functions there call it. Many callers and no name come first: one helper, many places
     name, fits      ours, if it has a pair; else inline functions of 2002 that our source lacks, with about that size and that many calls
@@ -34,6 +37,7 @@ copied nothing (`homm4 sema inlines`, `homm4 sema shape`), and the Mac last. Wha
     2002            what the debug build has at that place: the function is not in 2002; or so many calls where ours has so many, and so
                     many bytes more. It copied nothing, so a call that we lack makes its number larger; such rows and those that it
                     cannot judge come first. A place that is equal has no row
+    reason          why it cannot be told; or that ours reaches the call only through a function of another unit, perhaps an inline one
     same            the other calls and the texts of both functions agree
     us-2.2          1.000: Complete still has the code of 2.2
 

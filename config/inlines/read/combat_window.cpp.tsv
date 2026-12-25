@@ -11,34 +11,34 @@ name	hash	note
 -::t_remote_battlefield_creator::t_remote_battlefield_creator(t_combat_window *, t_combat_context *, const int *, const t_combat_escape_data *, t_town_image_level, t_town_type, bool)	81c356fbc77f	Complete's own, not in 2002; create read beside the Mac 2.2.2, same arguments
 -::t_remote_battlefield_creator::~t_remote_battlefield_creator()	b4f911769096	Complete's own, not in 2002; create read beside the Mac 2.2.2, same arguments
 -::t_surrender_request_listener::is_accepted() const	a6c7988b451e	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
--::t_surrender_request_listener::process_message(t_counted_ptr<t_network_message>)	41d79c325abf	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+-::t_surrender_request_listener::process_message(t_counted_ptr<t_network_message>)	96240f8d3266	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 -::t_surrender_request_listener::t_surrender_request_listener(unsigned long)	67428e269c12	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
--::t_surrender_request_listener::wait_for_answer()	d47a31a915a7	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
--::t_surrender_request_listener::~t_surrender_request_listener()	4a76dd298f25	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+-::t_surrender_request_listener::wait_for_answer()	f82e02dfd9c4	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+-::t_surrender_request_listener::~t_surrender_request_listener()	f781f1ba2b4b	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 add_point(t_battlefield_terrain_map &, const t_map_point_2d &, const t_map_point_2d &, int &, int &)	0191ef9c6e09	equal to 2002
 auto_arrange(t_creature_array &, const t_creature_array &)	067b5dc3769a	as in 2002; one byte (a register) at the end and the places of counts, count and enemy_count in the frame differ, which only names decide
 back_row_creature(const t_creature_stack &)	4b9e5064c976	equal to 2002
-choose_center_point(const t_adventure_map &, const t_level_map_point_2d &, t_combat_random_number_generator &)	43afeb98e099	as in 2002 but for the random numbers; 9 bytes more in the last loop there, undecided
+choose_center_point(const t_adventure_map &, const t_level_map_point_2d &, t_combat_random_number_generator &)	ae70bd5c0bd4	compiled without the random numbers of the combat (random(size) in 2002): equal, with it++ at the end and names of locals that give the places of 2002 in the frame; both stand in the source now; before: as in 2002 but for the random numbers; 9 bytes more in the last loop there, undecided
 choose_height(t_battlefield_terrain_map &, const t_map_rect_2d &, const t_map_point_2d &, int, t_combat_random_number_generator &)	a98e8de1c29c	as in 2002 but for the arguments of the combat's random numbers
 choose_terrain(const t_adventure_map &, t_battlefield_terrain_map &, const t_level_map_point_2d &, t_combat_random_number_generator &)	1f78081bb9c4	as in 2002 but for the arguments of the combat's random numbers
 create_river(t_battlefield_terrain_map &, t_combat_random_number_generator &)	65a5b7016568	as in 2002 but for the arguments of the combat's random numbers
 draw_river(t_battlefield_terrain_map &, const t_map_point_2d &, const t_map_point_2d &, t_combat_random_number_generator &)	59ab845b4ede	as in 2002 but for the arguments of the combat's random numbers
-get_alternate_texture(t_terrain_type)	68b11419efd5	name of 2002; 20 bytes without a call in front of the memset there, undecided
+get_alternate_texture(t_terrain_type)	68b11419efd5	left: 20 bytes without a call in front of memset, not known (two returns of 10 bytes would fit); the function of the game has nothing there; the other place equal
 get_battlefield_preset_map_resource_attacker(t_town_type)	5dced3429dba	equal to 2002
 get_battlefield_preset_map_resource_bridge(t_combat_type)	8ecf1e8ca54f	equal to 2002
 get_battlefield_preset_map_resource_defender(t_town_type)	bddf4608aa22	equal to 2002
 get_battlefield_preset_map_resource_single(t_town_type)	e5184507f63d	equal to 2002
-get_preferred_texture(t_terrain_type)	7deade9cb006	name of 2002; 20 bytes without a call in front of the memset there, undecided
-get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, t_town_type, t_town_type, const t_adv_map_point &)	9a44ab33cafc	2002 takes the two creature arrays and has other code (0x3e0); Complete's version is decided by the bytes
+get_preferred_texture(t_terrain_type)	7deade9cb006	left: 20 bytes without a call in front of memset, not known (two returns of 10 bytes would fit); the function of the game has nothing there; the other place equal
+get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, t_town_type, t_town_type, const t_adv_map_point &)	cdaaef28d800	compiled with the two armies, their is_boat() and get_boat_type() instead of the two types, == true and == false in the second and third condition, and three locals that nothing uses (two ints and a bool, set at the start): equal; else and size() != 0 stand in the source now; before: 2002 takes the two creature arrays and has other code (0x3e0); Complete's version is decided by the bytes
 get_terrain(const t_adventure_map &, const t_level_map_point_2d &)	267cf986ca15	equal to 2002
-get_terrain_weights(const t_adventure_map &, int *, const t_level_map_point_2d &, const t_map_point_2d &)	c6f63ad69671	another form in 2002 (the terrain named and asserted, a sum over a named product, width and height cut to 16); the game's bytes decide
-hero_model_cheat(t_battlefield &, t_cheating_state)	f1da6fc0209c	as in 2002 but for the fourth argument of ok_dialog
+get_terrain_weights(const t_adventure_map &, int *, const t_level_map_point_2d &, const t_map_point_2d &)	59e8af4b380c	the terrain with its assert and the weight as locals are of 2002 and stand in the source now; left: 5 bytes in front of memset, 33 in front of <<=, 10 in front of the first >>, not known; the other 18 places equal; before: another form in 2002 (the terrain named and asserted, a sum over a named product, width and height cut to 16); the game's bytes decide
+hero_model_cheat(t_battlefield &, t_cheating_state)	077839c36f18	as in 2002 but for the fourth argument of ok_dialog
 is_all_snow(t_battlefield_terrain_map &, const t_map_point_2d &, int)	53f0615a6ded	same calls; one more dword in the frame in 2002, a local whose meaning is unknown
 is_river(const t_adventure_map &, const t_level_map_point_2d &)	ebc3bc842ffa	equal to 2002
 kill_creatures(t_battlefield &, bool)	b81bdc3885dc	equal to 2002
 move_away_from_wall(t_battlefield &, t_combat_creature &)	8868ed9734ce	equal to 2002
 place_alternate_texture(t_battlefield_terrain_map &, t_combat_random_number_generator &)	a2761245ef58	as in 2002 but for the arguments of the combat's random numbers
-place_army(t_battlefield &, t_creature_array &, t_formation_type, t_player_color, bool)	d0624840eb67	2002 has two asserts and one more unused local (unknown); the visitor for the heroes is Complete's; open: the order of two operands
+place_army(t_battlefield &, t_creature_array &, t_formation_type, t_player_color, bool)	1048187305de	the size less one is worked out at the constructor; a point that nothing uses and two asserts, one with can_place's third argument; the visitor for the heroes is Complete's, 2002 gave the creature a player: each byte has its place; before: 2002 has two asserts and one more unused local (unknown); the visitor for the heroes is Complete's; open: the order of two operands
 place_terrain(t_battlefield_terrain_map &, const t_map_point_2d &, const t_map_point_2d &, const int *, t_combat_random_number_generator &)	d00a226794d7	as in 2002 but for the arguments of the combat's random numbers
 place_terrain(t_battlefield_terrain_map &, const t_map_point_2d &, const t_map_point_2d &, t_terrain_type, int)	cd2cff9de96c	equal to 2002
 randomize_elevation(t_battlefield_terrain_map &, t_combat_random_number_generator &)	edf57d339cd7	as in 2002 but for the arguments of the combat's random numbers
@@ -51,10 +51,10 @@ t_combat_window::add_termination_listener(t_combat_termination_listener *)	3c274
 t_combat_window::auto_combat_click(t_button *)	8440ef47be02	as in 2002; net_send_auto_combat is Complete's
 t_combat_window::cancel_spell_click(t_button *)	c234a0df43bb	equal to 2002
 t_combat_window::cast_spell_click(t_button *)	92001b35e4a4	equal to 2002
-t_combat_window::create_battlefield(t_battlefield_creator &, bool, t_town_type, t_town_type, int)	cac2479efae6	the two armies, the sizes and the window as in 2002; there it has no parameters, one call more on the tile and other preset maps
-t_combat_window::create_buttons(t_window *)	be872fe18619	equal to 2002
-t_combat_window::create_displays(t_window *)	ecef7bd62055	equal to 2002
-t_combat_window::defend_click(t_button *)	4adbc80a517a	another version of the network message in 2002, else equal; Complete's message as on the Mac 2.2.2
+t_combat_window::create_battlefield(t_battlefield_creator &, bool, t_town_type, t_town_type, long)	cac2479efae6	compiled without the creator, the parameters and the random numbers, with the two armies, get_town() == 0, new t_battlefield and one more tile.get_terrain() that nothing uses: equal; with that unused call SP5 has one call more than the game
+t_combat_window::create_buttons(t_window *)	ba8dddf332e5	equal to 2002
+t_combat_window::create_displays(t_window *)	1ac4abbd848c	equal to 2002
+t_combat_window::defend_click(t_button *)	e7b889c81a27	compiled without the message: m_battlefield->defend() equal; the 18 calls in front of it in 2002 are a message of the old network library, Complete sends a t_network_message, as on the Mac 2.2.2
 t_combat_window::display_creature_action(t_combat_action_message_displayer &, const t_combat_action_message &)	c01d44422d46	equal to 2002
 t_combat_window::display_creature_ready(const t_combat_creature *)	ab60f0315917	as in 2002; the robe of the guardian is Complete's
 t_combat_window::enable_all_buttons(bool)	c8caf4fccacb	equal to 2002
@@ -64,57 +64,58 @@ t_combat_window::enable_cast_spell(bool)	301b19597322	equal to 2002
 t_combat_window::enable_options(bool)	214113f862aa	equal to 2002
 t_combat_window::enable_wait(bool)	f9d7f557efb2	equal to 2002
 t_combat_window::end_displayed_creature_action(t_combat_action_message_displayer &)	be6a9ed6e340	equal to 2002
-t_combat_window::force_combat_termination(t_combat_result)	a14a0ca4c99f	2002 has the calls of a network message here and no listeners; the two loops over the creatures are equal
+t_combat_window::force_combat_termination(t_combat_result)	bb00fc6d982e	compiled without the listeners: equal from kill_creatures on, with two separate ifs and set_result(), which stand in the source now; in front of them 2002 has the same 18 calls of the old network library as in defend_click; before: 2002 has the calls of a network message here and no listeners; the two loops over the creatures are equal
 t_combat_window::get_new_army_ptr()	a2d698e1dd1e	equal to 2002
 t_combat_window::get_terrain_map()	2a894d09cccf	equal to 2002
-t_combat_window::initialize()	55b1c5ee3f84	as in 2002; the network's part and m_declined_retreat = false are Complete's
-t_combat_window::key_down(t_key_event)	8f38c298b1fd	the cursor modes as in 2002; chat, F4, the shading and the grid are Complete's, read beside the Mac 2.2.2, same calls and conditions
-t_combat_window::load_game()	575074543a27	equal to 2002 but for one thing: there the network session of the adventure frame is taken before the two close and handed to launch (get_network_session, +12 and +7); Complete has no such session. Read beside the Mac 2.2.2, same calls and order
+t_combat_window::initialize()	5eea19ecd8b3	compiled without the network: equal in front of it and behind it; between close_active_sounds and get_map_window 2002 has 11 calls of its own for the old network library
+t_combat_window::key_down(t_key_event)	cbd64f8fdc6f	compiled without the chat window, F4, the shading, the grid and the test of is_network(): equal
+t_combat_window::load_game()	50e882ea3ded	equal to 2002 but for one thing: there the network session of the adventure frame is taken before the two close and handed to launch (get_network_session, +12 and +7); Complete has no such session. Read beside the Mac 2.2.2, same calls and order
 t_combat_window::melee_click(t_button *)	b4f911769096	equal to 2002
-t_combat_window::menu_click(int)	0766d65417f9	every command returns true by itself, as the distances of 2002 and the Mac 2.2.2 show; the question before quitting, the two cheats for the scenario and is_network() are Complete's
+t_combat_window::menu_click(int)	ce0b7bdf8cf6	compiled without is_network() and the two commands for the scenario: equal, if the last case (old man jack) goes on to t_window::menu_click instead of returning true, as it does in 2002; the call of quit() is of 2002 and stands in the source now; before: every command returns true by itself, as the distances of 2002 and the Mac 2.2.2 show; the question before quitting, the two cheats for the scenario and is_network() are Complete's
 t_combat_window::message_processed()	959fdb1b718a	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_action_started(t_network_message *)	f47d5f61062e	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_action_started(t_network_message *)	83df2b58f3dd	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_auto_combat_off(t_network_message *)	a92235e1db0e	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_begin_move(t_network_message *)	5595e3e94fed	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_begin_ranged_attack(t_network_message *)	443f424ce868	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_cast_spell(t_network_message *)	9e9d36fbd7a5	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_drop_player(t_network_message *)	d853eecb7767	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_drop_player(t_network_message *)	55d91137965c	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_first_action_received(t_network_message *)	fc565329725b	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_move_to_attack(t_network_message *)	6166ffc5850b	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_request_surrender()	3868e47aaebc	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_request_surrender()	6ddd0c6d2b7e	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_retreat(t_network_message *)	6a484cf71656	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_send_action_started(unsigned int)	3c69c7df256b	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_send_auto_combat()	1e3fff9fdd55	another version of the network in 2002; read beside the Mac 2.2.2, same calls and conditions
-t_combat_window::net_send_begin_move(const t_map_point_2d &)	78fd1aae1f75	another version of the network in 2002; read beside the Mac 2.2.2, same calls and conditions
-t_combat_window::net_send_begin_ranged_attack(const t_combat_target &)	5ae03dd5ad33	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_send_first_action_received()	edb6ae183286	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_send_move_to_attack(const t_combat_target &, const t_map_point_2d &, bool)	1dfc1879f91d	another version of the network in 2002; read beside the Mac 2.2.2, same calls and conditions
-t_combat_window::net_send_retreat()	838ef42b06ff	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_send_skip_creature_id()	c76600dea349	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_surrender_requested(t_network_message *)	5afeb01124e1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::new_game()	7bb27096c0ac	equal to 2002 but for one thing: there the network session of the adventure frame is taken before the two close and handed to launch (get_network_session, +12 and +7); Complete has no such session. Read beside the Mac 2.2.2, same calls and order
-t_combat_window::on_close()	a134c65d0721	as in 2002; the network manager is Complete's, and stop_music has another frame
-t_combat_window::options_click(t_button *)	1eb283a15cfe	as in 2002; the reference to itself, the shading and the grid are Complete's; read beside the Mac 2.2.2, same calls and conditions
-t_combat_window::place_combatants(t_town_image_level)	366c6420a29a	2002 works out the castle level inside; is_computer() && allows_auto_arrange() is Complete's
+t_combat_window::net_send_action_started(unsigned int)	2960c59a5736	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_send_auto_combat()	11238d383bf5	the body of 2002 is the test of m_is_network_game and a message of the old network library, none of whose functions Complete has, and no show_communications_failure; two calls more (3a 18) in front of the message; Complete's version read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::net_send_begin_move(const t_map_point_2d &)	2ac4da93fd5f	the body of 2002 is the test of m_is_network_game and a message of the old network library, none of whose functions Complete has, and no show_communications_failure; Complete's version read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::net_send_begin_ranged_attack(const t_combat_target &)	d72b03b2f1e5	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_send_first_action_received()	4a7b17271e4b	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_send_move_to_attack(const t_combat_target &, const t_map_point_2d &, bool)	c0ecf764c2ca	the body of 2002 is the test of m_is_network_game and a message of the old network library, none of whose functions Complete has, and no show_communications_failure; it takes the target as t_abstract_combat_object *; Complete's version read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::net_send_retreat()	3064e5489675	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_send_skip_creature_id()	b4e5e719991d	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_surrender_requested(t_network_message *)	65699f0c1ab7	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::new_game()	82967664ca3d	equal to 2002 but for one thing: there the network session of the adventure frame is taken before the two close and handed to launch (get_network_session, +12 and +7); Complete has no such session. Read beside the Mac 2.2.2, same calls and order
+t_combat_window::on_close()	ddd81d4c3c27	compiled without the network manager: equal
+t_combat_window::options_click(t_button *)	ef3a4b4bc013	compiled without the reference to itself, is_open(), the shading and the grid: equal
+t_combat_window::place_combatants(t_town_image_level)	366c6420a29a	compiled without allows_auto_arrange and the parameter, with switch (town->get_castle_level()) and the player as last argument of place_army: equal
 t_combat_window::process_action_messages()	49aac2f2247b	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::process_message(t_counted_ptr<t_network_message>)	ce2243484b55	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::process_message(t_counted_ptr<t_network_message>)	8aa1ee232259	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_retreat_messages()	003d69427661	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_start_messages()	953cdb2d68f1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions; exact with SP5, 4 tuples short with RTM
+t_combat_window::quit()	6df10b886964	2002 has five calls (18 30 41 48 60) in front of yes_no_dialog, a test that is not known; Complete does not have it, menu_click has expanded the rest; from yes_no_dialog on equal
 t_combat_window::remove_termination_listener(t_combat_termination_listener *)	b6af270a83ee	Complete's own, not in 2002; read beside the Mac 2.2.2, same loop
-t_combat_window::retreat_click(t_button *)	a931d3e9eb63	as in 2002 but for the network and the fourth argument of ok_dialog
-t_combat_window::save_game()	e729ea8d6c32	void in 2002, and it writes the battlefield; Complete's version read beside the Mac 2.2.2, same calls and conditions
+t_combat_window::retreat_click(t_button *)	e535e9b85ca2	as in 2002 but for the network and the fourth argument of ok_dialog
+t_combat_window::save_game()	a6c9789e3d41	void in 2002, and it writes the battlefield; Complete's version read beside the Mac 2.2.2, same calls and conditions
 t_combat_window::set_cursor_mode(t_combat_cursor_mode)	bed0626cdc99	equal to 2002
 t_combat_window::set_new_army_ptr(t_counted_ptr<t_army> &)	f1006f72a04e	equal to 2002
 t_combat_window::show_cancel_spell_button(bool)	b0f3e87b75d0	equal to 2002
-t_combat_window::show_communications_failure()	35a0f5edee03	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::show_communications_failure()	66e5caf0f145	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::start()	a1543b5bdf0b	equal to 2002
-t_combat_window::surrender_click(t_button *)	20f968b0f865	as in 2002 but for the network and the fourth argument of ok_dialog
-t_combat_window::t_combat_window(t_combat_context *, t_window *, const int *, const t_combat_escape_data *, t_town_image_level, t_town_type, bool, bool, t_town_type, t_town_type, int)	a078cc80edce	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions; open: 1 to 3 tuples short with both compilers, no witness
+t_combat_window::surrender_click(t_button *)	2d6948a78de7	as in 2002 but for the network and the fourth argument of ok_dialog
+t_combat_window::t_combat_window(t_combat_context *, t_window *, const int *, const t_combat_escape_data *, t_town_image_level, t_town_type, bool, bool, t_town_type, t_town_type, int)	a078cc80edce	new in Complete; read beside the Mac 2.2.2, same calls, order and conditions; the seed goes on as a long
 t_combat_window::t_combat_window(t_combat_context *, t_window *, const t_combat_escape_data *, int)	2c8a686756b1	2002's constructor (0x183); the escape data, the seed, the creators, the town and the grid are Complete's
-t_combat_window::t_combat_window(t_saved_combat &, t_window *)	7e79e9201356	as in 2002; the members and flags of the network, the boats' town types, !is_sea_battle and the grid are Complete's
+t_combat_window::t_combat_window(t_saved_combat &, t_window *)	7e79e9201356	compiled without the base t_network_message_processor, the two lists, the flags of the network, m_is_defender and the grid, and with the two armies for get_preset_maps: equal; the fifth member with a constructor is m_chat_window here, 2002 has another one in its place
 t_combat_window::update_status_icons()	2cbb8b895d4c	equal to 2002
-t_combat_window::wait_click(t_button *)	b7a27ff41230	another version of the network message in 2002, else equal; Complete's message as on the Mac 2.2.2
-t_combat_window::~t_combat_window()	33db867b61c3	as in 2002; the network manager and the cheat window are Complete's
+t_combat_window::wait_click(t_button *)	5360ceaf9254	compiled without the message: m_battlefield->wait_action() equal; the 18 calls in front of it in 2002 are a message of the old network library, Complete sends a t_network_message, as on the Mac 2.2.2
+t_combat_window::~t_combat_window()	fd936996e7a9	compiled without the network manager and the cheat window: the nine members equal; 2002 has three calls in front of them (3d 1b 7) for the old network library
 tighten_square_formation(t_battlefield &, t_combat_creature **)	fa769de48ab2	equal to 2002
 tighten_tight_formation(t_battlefield &, t_combat_creature **)	daa131b2ef01	equal to 2002
 update_active_spell_effects(t_battlefield &)	fb3828da9049	equal to 2002

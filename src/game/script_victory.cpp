@@ -19,13 +19,14 @@ void t_script_win_game::do_action(t_adventure_map* map, t_player* player,
 
 	t_adventure_frame* frame = map->get_map_window()->get_frame();
 
-	if (frame == 0)
-		return;
-	window->halt_movement();
-	if (same_team(&map->get_local_player(), player))
-		frame->game_over(k_game_over_won, player->get_team(), true);
-	else
-		frame->game_over(k_game_over_lost, player->get_team(), true);
+	if (frame != 0)
+	{
+		window->halt_movement();
+		if (same_team(&map->get_local_player(), player))
+			frame->game_over(k_game_over_won, player->get_team(), true);
+		else
+			frame->game_over(k_game_over_lost, player->get_team(), true);
+	}
 }
 
 VA(0x00837a30, 0x40)
@@ -41,10 +42,11 @@ void t_script_lose_game::do_action(t_adventure_map* map, t_player* player,
 
 	t_adventure_frame* frame = map->get_map_window()->get_frame();
 
-	if (frame == 0)
-		return;
-	window->halt_movement();
-	frame->evaluate_victory_condition();
+	if (frame != 0)
+	{
+		window->halt_movement();
+		frame->evaluate_victory_condition();
+	}
 }
 
 VA(0x00837a70, 0xe)

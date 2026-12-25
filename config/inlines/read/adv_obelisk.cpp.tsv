@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_adv_obelisk::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	1cd59deb71a5	read beside 2002, nothing lost
+t_adv_obelisk::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	e04d9f45de48	read beside 2002, nothing lost
 t_adv_obelisk::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	300afcc17332	read beside 2002, nothing lost
 t_adv_obelisk::get_version() const	e8bbd2f875d0	read beside 2002, nothing lost
 t_adv_obelisk::initialize(t_adventure_map &)	b4f911769096	read beside 2002, nothing lost
 t_adv_obelisk::place(t_adventure_map &, const t_adv_map_point &)	a50a8f2d9b6f	read beside 2002, nothing lost
-t_adv_obelisk::place_artifact(t_adventure_map *, t_army *)	c20a1c11c956	Complete has the obelisk itself as a center and pushes in another order; 2002 calls six functions more in the loop over the cells
+t_adv_obelisk::place_artifact(t_adventure_map *, t_army *)	c6f3a68faa5c	compiled as 2002 had it (the search location of the obelisk itself was added after the size, only the first object of a cell was looked at, without blocks_army, difference and found, radius inside the loop over the markers): equal; extent and direction stand outside of the loops as there, and search_locations, object_positions and chosen_index are names that fit the frame of 2002; before: Complete has the obelisk itself as a center and pushes in another order; 2002 calls six functions more in the loop over the cells
 t_adv_obelisk::read(std::streambuf &, const t_qualified_adv_object_type &, int)	006d10d93db8	read beside 2002, nothing lost
 t_adv_obelisk::t_adv_obelisk(const std::string &)	b4f911769096	read beside 2002, nothing lost
 t_adv_obelisk::write(std::streambuf &) const	f1e1e84b15dc	read beside 2002, nothing lost

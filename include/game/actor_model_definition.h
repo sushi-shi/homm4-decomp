@@ -52,9 +52,7 @@ public:
 		: m_offset(0, 0)
 	{
 	}
-	virtual ~t_actor_model_definition_base()
-	{
-	}
+	virtual ~t_actor_model_definition_base();
 
 	t_screen_point const& get_offset() const
 	{
@@ -97,6 +95,10 @@ private:
 	int            m_postwalk_length;
 };
 
+inline t_actor_model_definition_base::~t_actor_model_definition_base()
+{
+}
+
 template <class t_traits>
 class t_actor_model_definition : public t_actor_model_definition_base
 {
@@ -111,13 +113,8 @@ public:
 		k_cell_height = t_traits::k_cell_height
 	};
 
-	t_actor_model_definition()
-		: m_footprint_size(k_min_footprint_size)
-	{
-	}
-	virtual ~t_actor_model_definition()
-	{
-	}
+	t_actor_model_definition();
+	virtual ~t_actor_model_definition();
 
 	int get_footprint_size() const
 	{
@@ -154,5 +151,16 @@ private:
 	int                                                        m_footprint_size;
 	t_static_vector<t_actor_action_definition, k_action_count> m_actions;
 };
+
+template <class t_traits>
+t_actor_model_definition<t_traits>::t_actor_model_definition()
+	: m_footprint_size(k_min_footprint_size)
+{
+}
+
+template <class t_traits>
+t_actor_model_definition<t_traits>::~t_actor_model_definition()
+{
+}
 
 #endif

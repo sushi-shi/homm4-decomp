@@ -792,6 +792,7 @@ rva	name	reason
 0x29290	??Yt_map_point_2d@@QAEAAU0@ABU0@@Z	equal bodies and references; the copy that was kept stands in abstract_adv_actor
 0x2b050	??1t_cache@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2c840	??1?$t_abstract_cache@Vt_adv_actor_model_definition@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
+0x2c860	??_G?$t_abstract_cache@Vt_adv_actor_model@@@@UAEPAXI@Z	equal bodies and references; both copies are in this unit, and the one that was kept has the place of this one
 0x2cae0	??0?$t_static_vector@Vt_actor_action_definition@@$08@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@V?$basic_filebuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache
 0x2cf60	??1?$t_owned_ptr@V?$basic_streambuf@DU?$char_traits@D@std@@@std@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adv_actor_model_cache

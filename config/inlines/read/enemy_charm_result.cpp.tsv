@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 receive_enemy_charm_result(t_counted_ptr<t_network_message>, t_window *)	984cc3f0eae0	not in the build of 2002; nothing found
-show_enemy_charm_result(bool, t_hero *, const t_creature_array &, t_window *)	70a1fcbdaf1a	not in the build of 2002; nothing found
-show_enemy_charm_result(t_player *, bool, t_hero *, t_creature_array &, t_window *)	7b1ed01ebd1c	not in the build of 2002; nothing found
+show_enemy_charm_result(bool, t_hero *, const t_creature_array &, t_window *)	f2e3b1b06257	not in the build of 2002; nothing found
+show_enemy_charm_result(t_player *, bool, t_hero *, t_creature_array &, t_window *)	0f84c891dd58	not in the build of 2002; nothing found

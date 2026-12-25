@@ -985,7 +985,7 @@ VA(0x006e3220, 0x16b6)
 void t_network_setup::create_text()
 {
 	t_help_block const&     help = get_help_block("multiplayer_setup");
-	t_counted_ptr<t_window> unused; // Dead in retail (never used): the game sets it to zero
+	t_counted_ptr<t_window> unused_window; // Dead in retail (never used): the game sets it to zero
 	t_screen_rect           rect;
 	t_text_window*          window;
 
@@ -1254,7 +1254,7 @@ void t_network_setup::store_player_setup()
 }
 
 VA(0x006e5510, 0x7)
-t_player_setup const* t_network_setup::get_player_setup() const
+t_player_setup* t_network_setup::get_player_setup()
 {
 	return m_player_setup;
 }

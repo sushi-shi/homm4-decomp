@@ -188,7 +188,7 @@ int t_deflate_filter::sync_compressed()
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
-	int   result;
+	int   result; // Dead in retail (never read): an error of zlib is not noticed
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
@@ -245,7 +245,7 @@ int t_deflate_filter::overflow_compress(int c)
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
-	int   result;
+	int   result; // Dead in retail (never read): an error of zlib is not noticed
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);

@@ -1,17 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_high_score_dialog::t_high_score_dialog(t_window *, t_high_scores &, bool)	d48a58593b0b	equal to 2002
-t_high_score_dialog::t_impl::add_text(const std::string &, const std::string &, int, bool, bool)	c43acfb34bdf	2002: the layer is a local, put in
-t_high_score_dialog::t_impl::add_text(const std::string &, const std::string &, t_screen_point, bool, bool, t_window *, int)	0c2a50f9c9ef	2002: the layer is a local, put in
+t_high_score_dialog::t_impl::add_text(const std::string &, const std::string &, int, bool, bool)	f1e7ca84f71b	2002: the layer is a local, put in
+t_high_score_dialog::t_impl::add_text(const std::string &, const std::string &, t_screen_point, bool, bool, t_window *, int)	5132429f7fb7	2002: the layer is a local, put in
 t_high_score_dialog::t_impl::campaign_clicked(t_button *)	fbb16b1cf804	show_scores() has no argument in 2002
-t_high_score_dialog::t_impl::initialize()	74a0681edef4	Complete changed it: the player's name is an edit window with two handlers, a bar behind a new line, one call of set_position more
-t_high_score_dialog::t_impl::ok_clicked(t_button *)	6b0ed59eb9ce	equal to 2002
+t_high_score_dialog::t_impl::initialize()	bfe4bd65edbd	compiled without the first set_position, with a text instead of the edit window of the player name (and its two handlers) and the bar behind the texts: equal to the debug build in size and calls; before: Complete changed it: the player's name is an edit window with two handlers, a bar behind a new line, one call of set_position more
+t_high_score_dialog::t_impl::ok_clicked(t_button *)	5c2af04a85b4	equal to 2002
 t_high_score_dialog::t_impl::player_name_change(t_text_edit_window *)	b4f911769096	not in 2002 with this signature; read, no helper is written out
 t_high_score_dialog::t_impl::player_name_end_edit(t_text_edit_window *)	e38a9f5c6786	not in 2002 with this signature; read, no helper is written out
 t_high_score_dialog::t_impl::reset_clicked(t_button *)	ee72af7a2993	show_scores() has no argument in 2002
 t_high_score_dialog::t_impl::scrollbar_move(t_scrollbar *, int)	331bddbf6ada	as 2002 but for store_player_name(), Complete's
-t_high_score_dialog::t_impl::show_scores(bool)	cd696d0bd443	show_scores() has no argument in 2002: the lines of the player who enters a name are of Complete
 t_high_score_dialog::t_impl::standard_clicked(t_button *)	caafe8e9c4ab	show_scores() has no argument in 2002
 t_high_score_dialog::t_impl::store_player_name()	1e708ca7308c	not in 2002 with this signature; read, no helper is written out
-t_high_score_dialog::t_impl::t_impl(t_high_score_dialog &, t_high_scores &, bool)	394fd1edba43	equal to 2002
+t_high_score_dialog::t_impl::t_impl(t_high_score_dialog &, t_high_scores &, bool)	13001a1ad556	equal to 2002
 t_high_score_dialog::~t_high_score_dialog()	b4f911769096	equal to 2002
+t_high_score_dialog::t_impl::show_scores(bool)	2d1a64783248	compiled without the argument, begin_edit and the two calls of highlight: equal to the debug build in size and calls, together with three locals that nothing uses there (two that a constructor without arguments makes and a pointer that starts with 0). From there: line and entry stand at the top and start with 0, index is counted at the end of the loop; before: show_scores() has no argument in 2002: the lines of the player who enters a name are of Complete

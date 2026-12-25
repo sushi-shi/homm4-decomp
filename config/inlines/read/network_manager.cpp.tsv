@@ -18,7 +18,7 @@ t_network_manager::handle_message(unsigned long, void *)	47c1ebf13350	only read:
 t_network_manager::is_active() const	59f62c46768f	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
 t_network_manager::kick_player(unsigned long)	dbc3f56f0a99	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
 t_network_manager::on_idle()	461194aa712a	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
-t_network_manager::receive(unsigned long, void *, unsigned long, unsigned long)	3cd9ff2ed466	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
+t_network_manager::receive(unsigned long, unsigned char *, unsigned long, unsigned long)	085e791f0fd3	2002 lacks it; read beside the Mac (0x637bf0): the same calls in the same order in both halves, a message in one piece and a message in several; the Mac turns the byte order of the two sizes in addition; the four parts for the log stand written out there too
 t_network_manager::remove_message_processor(t_network_message_processor *)	e068c3af1ff9	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
 t_network_manager::send(unsigned long, t_counted_ptr<t_network_message>, bool, bool)	f951eb8f2609	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
 t_network_manager::set_accepting_players(bool)	e52a50fc4f97	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
@@ -28,5 +28,6 @@ t_network_manager::suspend_messages(bool)	682506f32b7f	only read: is_active() wo
 t_network_manager::t_network_manager()	f9ce1af30b09	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
 t_network_manager::terminate()	a7011d6f4123	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
 t_network_manager::~t_network_manager()	c115095a0cf2	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
+t_network_message_processor::message_processed()	b4f911769096	2002 lacks the class; empty, folded with the empty functions at 0x0040f600
 t_network_message_processor_registration::t_network_message_processor_registration(t_network_message_processor *)	b3f17b6e0964	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
 t_network_message_processor_registration::~t_network_message_processor_registration()	c3ec545a6a6c	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong

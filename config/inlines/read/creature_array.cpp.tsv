@@ -8,17 +8,17 @@ t_creature_array::add(const t_artifact &)	eea0e15d011c	equal to 2002
 t_creature_array::add(t_counted_ptr<t_creature_stack>, int)	2a9defd7a237	equal to 2002
 t_creature_array::add(t_creature_type, int, int)	b691ebca2d90	equal to 2002
 t_creature_array::add_bonus(t_stat_type, int)	e3341d690d04	equal to 2002: a named pointer; before: the test for an empty slot is Complete's; the call was virtual in 2002
-t_creature_array::add_experience(int, t_adventure_frame *, bool)	a78bab33404b	equal to 2002: six continues and a named weight; before: 2002 has other arguments; read, nothing written out
+t_creature_array::add_experience(int, t_adventure_frame *, bool)	7d60c22c9cca	equal to 2002: six continues and a named weight; before: 2002 has other arguments; read, nothing written out
 t_creature_array::add_move_bonus(int, const t_qualified_adv_object_type &, int)	d065f8ad54d2	equal to 2002
 t_creature_array::ai_get_most_powerful(float &, float &) const	20fc184ad4e7	equal to 2002
 t_creature_array::ai_start_turn()	387d9a1c27a9	equal to 2002
-t_creature_array::ai_value() const	f51f3fc3874b	same calls; 2002 multiplies the value by one constant more (+12)
+t_creature_array::ai_value() const	8867017c3da3	equal to 2002: it asks get_const_creature() itself; before: same calls; 2002 multiplies the value by one constant more (+12)
 t_creature_array::ai_value_creatures(bool) const	21d673b653d2	equal to 2002
-t_creature_array::ai_value_including_dead() const	8fb8f594ba15	+12 behind the value is one multiplication by a constant more (fld, fmul, fstp), +13 in front of get_hero not explained; 1.0 and Complete have our code
+t_creature_array::ai_value_including_dead() const	139e08698b80	equal to 2002: it asks get_const_hero() and get_const_creature() themselves; before: +12 behind the value is one multiplication by a constant more (fld, fmul, fstp), +13 in front of get_hero not explained; 1.0 and Complete have our code
 t_creature_array::can_add(t_creature_type) const	a702f8b0cf2b	equal to 2002
 t_creature_array::can_add_hero() const	e94fea83eca9	equal to 2002
 t_creature_array::change_movement(int)	e94ceef404ad	equal to 2002
-t_creature_array::check_hero_levels(bool)	761283ade57b	the frame is an argument as in 2002; behind check_level it is Complete's; before: Complete's additions; the rest as in 2002
+t_creature_array::check_hero_levels(bool)	761283ade57b	compiled with update_class(show_dialogs && get_owner() != 0), a bool as in 2002, in place of the question for the computer: all 9 calls; left: 5 bytes in front of update_class and one place of the frame, not known
 t_creature_array::clear()	3a28c146c639	equal to 2002
 t_creature_array::clear(int)	4ef21bf2ae91	equal to 2002
 t_creature_array::compute_scouting_range() const	e90cf28e1e91	equal to 2002

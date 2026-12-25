@@ -4,5 +4,5 @@ t_bitmap_layer_window::is_contained(t_screen_point) const	bfa493b1ca26	read besi
 t_bitmap_layer_window::on_bitmap_changed()	b4f911769096	read beside 2002, no difference
 t_bitmap_layer_window::paint(t_paint_surface &)	46d0f1160579	read beside 2002, no difference
 t_bitmap_layer_window::set_bitmap(const t_bitmap_layer *, bool)	1581df826f31	read beside 2002, no difference
-t_bitmap_layer_window::set_bitmap(const t_bitmap_layer *, t_screen_point)	ce600cbe9eb7	read beside 2002, no difference
+t_bitmap_layer_window::set_bitmap(const t_bitmap_layer *, t_screen_point)	8dafcd7d5c13	read beside 2002, no difference
 t_bitmap_layer_window::t_bitmap_layer_window(const t_bitmap_layer *, t_screen_point, t_window *, bool)	9de76a93610d	read beside 2002, no difference

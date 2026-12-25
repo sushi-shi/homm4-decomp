@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_dialog_tree_of_knowledge::buy_clicked(t_button *)	e3942b1c76ef	2002 has five calls more in the loop: another version
-t_dialog_tree_of_knowledge::close_clicked(t_button *)	313bb20a90ea	read beside 2002, no difference
+t_dialog_tree_of_knowledge::buy_clicked(t_button *)	3c6a6ec33e69	compiled with the body of t_hero::add_experience_level (which 2002 lacks) written out in the loop, level, experience, base and result as locals, two branches and then add_experience(result, 0, 0, 0): equal to the debug build in size and calls. The function is of Complete; before: 2002 has five calls more in the loop: another version
+t_dialog_tree_of_knowledge::close_clicked(t_button *)	146806225c3a	read beside 2002, no difference
 t_dialog_tree_of_knowledge::close_dialog()	09c7346116ab	read beside 2002, no difference
 t_dialog_tree_of_knowledge::get_gained_experience()	b16769baebdf	read beside 2002, no difference
 t_dialog_tree_of_knowledge::get_selected_heroes()	096acfca3bfa	read beside 2002, no difference
-t_dialog_tree_of_knowledge::init_dialog(const std::vector<t_hero *> &, const std::string &, const std::string &, const std::string &, const t_single_use_object &, t_army *, int)	656b28570ec7	no result type (2002: int, and no code for a value); `position.x = position.x + abs(...)`: exact with SP5 and RTM
+t_dialog_tree_of_knowledge::init_dialog(const std::vector<t_hero *> &, const std::string &, const std::string &, const std::string &, const t_single_use_object &, t_army *, int)	5e0c5d4730c4	no result type (2002: int, and no code for a value); `position.x = position.x + abs(...)`: exact with SP5 and RTM
 t_dialog_tree_of_knowledge::selection_change(t_creature_select_window *, t_creature_stack *)	63cf9e94218c	read beside 2002, no difference
 t_dialog_tree_of_knowledge::t_dialog_tree_of_knowledge(t_adventure_frame *)	b4f911769096	accounted for: the listener is Complete's (-22, -13, 1 call)

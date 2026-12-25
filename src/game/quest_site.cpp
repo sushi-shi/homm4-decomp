@@ -117,6 +117,7 @@ t_abstract_script_action const& t_quest_origin_site::get_triggered_script() cons
 VA(0x007ed680, 0x2ff)
 bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int* script_version)
 {
+	assert(version >= 0 && version <= k_site_version);
 	if (version < 0 || version > k_site_version)
 		return false;
 	if (version < 1)
@@ -244,13 +245,14 @@ void t_quest_origin_site::place(t_adventure_map& map, t_adv_map_point const& poi
 
 	for (i = k_player_red; i < k_max_players; enum_incr(i))
 	{
-		if (m_visited[i] && !m_completed[i])
-		{
-			t_player* player = map.get_player(i);
+		if (!m_visited[i] || m_completed[i])
+			continue;
 
-			if (player != 0)
-				player->add(this);
-		}
+		t_player* player = map.get_player(i);
+
+		if (player == 0)
+			continue;
+		player->add(this);
 	}
 }
 
@@ -325,12 +327,14 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 	if (!is_visited)
 	{
 		on_initial_visit(army, point, direction, frame);
-		if (get_completion_condition().evaluate(context))
+		is_complete = get_completion_condition().evaluate(context);
+		if (is_complete)
 			on_complete(army, point, direction, frame);
 	}
 	else if (!is_complete)
 	{
-		if (get_completion_condition().evaluate(context))
+		is_complete = get_completion_condition().evaluate(context);
+		if (is_complete)
 			on_complete(army, point, direction, frame);
 		else
 			on_revisited(army, point, direction, frame);

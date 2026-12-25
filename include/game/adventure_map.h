@@ -92,6 +92,8 @@ enum t_increase_visibility_type
 	k_increase_visibility_water // only the water
 };
 
+int const k_days_in_week = 7;
+
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {
 public:
@@ -158,6 +160,7 @@ public:
 	{
 		m_obelisk_markers[color].push_back(marker);
 	}
+	void            add_player(t_counted_ptr<t_player> player);
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);
@@ -773,7 +776,6 @@ protected:
 	void read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
 	               t_map_header const& header);
 	void mark_danger(); // for the selected army
-	void add_player(t_counted_ptr<t_player> player);
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
 	virtual void stamp_object(int object_id);
 	void stamp_object_height(t_adventure_object const& object);

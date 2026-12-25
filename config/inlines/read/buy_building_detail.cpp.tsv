@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_buy_building_detail::buy(t_button *)	0322817e201e	equal to 2002
-t_buy_building_detail::cancel(t_button *)	313bb20a90ea	equal to 2002
+t_buy_building_detail::buy(t_button *)	152ca38269b8	equal to 2002
+t_buy_building_detail::cancel(t_button *)	146806225c3a	equal to 2002
 t_buy_building_detail::close_dialog()	132faf78860d	not in 2002 with this signature; read, no helper is written out
-t_buy_building_detail::create_material_icons(const t_material_array &)	f0dfabd49657	2002: rect, icon_rect, offset and text declared at the top and assigned, put in; number = 1 stands behind the offset in the game, at the top in 2002; the rest is the place in the frame
-t_buy_building_detail::t_buy_building_detail(t_town *, t_town_building, t_window *, t_adventure_frame *)	bb2679878e5c	the constructor of 2002 takes no frame and is no listener of it; the rest agrees
+t_buy_building_detail::create_material_icons(const t_material_array &)	779f5807d0c3	number counts from 0 and number + 1 is printed, continue for what costs nothing: equal without a trial; before: 2002: rect, icon_rect, offset and text declared at the top and assigned, put in; number = 1 stands behind the offset in the game, at the top in 2002; the rest is the place in the frame
+t_buy_building_detail::t_buy_building_detail(t_town *, t_town_building, t_window *, t_adventure_frame *)	2beb96003f13	compiled without the frame (parameter and listener base): equal

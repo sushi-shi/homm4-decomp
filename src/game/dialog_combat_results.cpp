@@ -241,22 +241,28 @@ DATA(0x00ab8f70)
 static t_external_string const k_text_creatures_lost_loser("creatures_lost_loser.combat");
 
 // Retail bug: the text for an enemy who surrenders is that for one who retreats,
-// k_text_enemy_surrenders is never used.
+// and nothing reads k_text_enemy_surrenders.
 VA(0x006ac080, 0xa18)
 void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_data)
 {
-	std::string     text;
-	std::string     victor_text;
-	t_screen_point  position(0, 0);
-	t_bitmap_layer* layer = m_bitmaps->find("cut_scene");
-	t_screen_rect   rect = layer->get_rect();
+	std::string               text;
+	std::string               victor_text;
+	t_screen_point            position(0, 0);
+	t_screen_rect             rect;
+	t_bitmap_layer*           layer = 0;
+	bool                      won;
+	t_combat_cinematic_result cinematic;
 
+	layer = m_bitmaps->find("cut_scene");
+	rect = layer->get_rect();
 	position.x = rect.left;
 	position.y = rect.top;
+	if (!m_is_defender)
+		won = attacker_won(m_result);
+	else
+		won = defender_won(m_result);
 
-	bool                      won = !m_is_defender ? attacker_won(m_result) : defender_won(m_result);
-	std::string               town_name;
-	t_combat_cinematic_result cinematic;
+	std::string town_name;
 
 	victor_text = k_text_victorious;
 	switch (m_result)

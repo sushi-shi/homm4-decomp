@@ -43,6 +43,7 @@
 #include "dialog_choose_lord.h"
 #include "dialog_creature_portal.h"
 #include "dialog_mana_vortex.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
@@ -410,7 +411,7 @@ t_bitmap_group* t_layout_cache_data::do_read(std::streambuf& stream, t_progress_
 	if (group.read(stream, handler))
 	{
 		// Evidence: the function calls get_main_window_rect and does nothing with the result.
-		t_screen_rect window_rect = get_main_window_rect();
+		t_screen_rect window_rect = get_main_window_rect(); // Dead in retail (never read)
 
 		if (m_origins.size() == 0)
 		{
@@ -777,7 +778,7 @@ void t_town_window::create_building_image(t_town_building building, int height)
 
 	t_screen_point position = rect.top_left();
 	// Evidence: the function computes this point and does nothing with it.
-	t_screen_point origin = to_client(m_backdrop_window->get_screen_rect().top_left());
+	t_screen_point origin = to_client(m_backdrop_window->get_screen_rect().top_left()); // Dead in retail (never read)
 	t_button*      button = new t_button(position, m_backdrop_window);
 
 	button->set_visible(false);
@@ -1144,6 +1145,8 @@ void t_town_window::creature_double_click(t_creature_array_window* window, int s
 VA(0x008b0f80, 0x62)
 void t_town_window::move_down_click(t_button* button)
 {
+	assert(m_garrison_window != 0);
+
 	t_army* army = m_army;
 	bool    is_foreign = army->get_owner_number() != m_frame->get_map()->get_local_player_number();
 
@@ -1154,6 +1157,8 @@ void t_town_window::move_down_click(t_button* button)
 VA(0x008b0ff0, 0x55)
 void t_town_window::move_up_click(t_button* button)
 {
+	assert(m_garrison_window != 0);
+
 	bool is_foreign = m_town->get_owner_number() != m_frame->get_map()->get_local_player_number();
 
 	if (m_army_window != 0)
@@ -1422,7 +1427,7 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 	t_bitmap_layer const&     first_layer = (*animation)[0];
 	t_screen_rect             animation_rect = animation->get_rect();
 	t_window*                 window = old_window;
-	t_bitmap_layer_window*    layer_window;
+	t_bitmap_layer_window*    layer_window; // the parent keeps each of them
 	t_screen_rect             rect;
 
 	rect = animation_rect - first_layer.get_rect().top_left();
@@ -1453,7 +1458,7 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 		}
 	}
 
-	t_animated_window* animated_window = new t_animated_window(animation, origin, 100, window);
+	t_animated_window* animated_window = new t_animated_window(animation, origin, 100, window); // the parent keeps it
 
 	return window;
 }
@@ -1723,7 +1728,7 @@ void t_town_window::hire_hero(t_button* button)
 	m_garrison_window->update();
 	m_material_display.update();
 	set_dwelling_icons();
-	m_town->set_tavern_delay(7);
+	m_town->set_tavern_delay(k_days_in_week);
 	m_town->check_bonus_buildings(m_army.get(), this, true);
 	m_garrison_window->update();
 	update_nobility_display();
@@ -1948,6 +1953,7 @@ void t_town_window::create_dwelling_icons()
 	{
 		// Evidence: the debug build keeps the new window in a variable, 9 bytes,
 		// and nothing reads it.
+		// the parent keeps it
 		t_bitmap_layer_window* rings = new t_bitmap_layer_window(layer, -origin, m_background);
 	}
 	for (i = 0; i < k_dwelling_icon_count; i++)
@@ -2433,7 +2439,7 @@ void t_town_window::check_for_grail()
 		armies[1] = &m_army->get_creatures();
 	else
 		armies[1] = 0;
-	for (i = 0; artifact == 0 && i < sizeof(armies) / sizeof(armies[0]); i++)
+	for (i = 0; artifact == 0 && i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == 0 || armies[i]->get_owner_number() != m_town->get_map()->get_local_player_number())
 			continue;

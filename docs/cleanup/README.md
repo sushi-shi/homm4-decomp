@@ -5,6 +5,8 @@ what a reconstruction leaves behind, without giving up what is proven. It follow
 [homm3-decomp](https://github.com/sushi-shi/homm3-decomp/blob/decomp-complete-4.0/docs/cleanup/README.md), with one
 difference: here no lever is accepted for a match.
 
+What applies here of its rules, and how far we are, stands in [the comparison](audit.md).
+
 ## How to find it
 
 ```sh
@@ -50,6 +52,9 @@ is reported as spent.
 - [Control flow](control-flow.md): `goto`, bare blocks, loops, assignments in conditions
 - [Members](members.md): order, size, and those without a meaning
 - [Null pointer constants](null-constants.md)
+- [Default arguments](default-arguments.md)
+- [Warnings of the compilers](compiler-warnings.md)
+- [Names that are ours](name-review.md), and what proves the others
 
 ## Two forms that both are original
 

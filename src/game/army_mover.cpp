@@ -293,13 +293,13 @@ void t_army_mover::prepare_move(int frame)
 	int walk_count;
 	int walk_distance;
 	int total;
-	int length;
+	int length = 0;
 
 	if (action == k_adv_actor_action_postwalk)
 	{
 		walk_count = 0;
 		walk_distance = 0;
-		total = postwalk_length;
+		total = postwalk_length * (frame_count - frame) / frame_count;
 	}
 	else
 	{
@@ -603,27 +603,32 @@ void t_army_mover::play_walking_sound()
 VA(0x00545d90, 0x2c0)
 void t_army_mover::enter_new_square()
 {
+	assert(m_path_index < m_path.size());
+
 	t_adventure_map&              map = *m_army->get_map();
 	t_adventure_path_point const& point = m_path[m_path_index];
+	t_screen_point                start;
+	t_screen_point                end;
 
 	m_half_distance = -m_scale;
+	start = get_screen_point(map, *m_army, m_army->get_position());
+	end = get_screen_point(map, *m_army, point);
 
-	t_screen_point start = get_screen_point(map, *m_army, m_army->get_position());
-	t_screen_point end = get_screen_point(map, *m_army, point);
+	t_screen_point difference = end - start;
 
-	m_offset -= (end - start) * m_scale;
+	m_offset -= difference * m_scale;
 	m_army->t_adventure_object::move(point);
 	expend_movement(point.move_cost);
 	mark_eluded_armies();
 	if (m_is_visible && !map.get_map_window()->is_visible(point))
 		map.get_map_window()->center_view(point);
-	if (m_sound == 0 && m_is_visible)
+	if (!m_sound && m_is_visible)
 		play_walking_sound();
-	if (m_sound != 0 && m_is_visible)
+	if (m_sound && m_is_visible)
 	{
-		t_adv_map_point position = m_army->get_creatures().get_position();
+		t_level_map_point_2d const& position = m_army->get_creatures().get_position();
 
-		if (m_sound != 0)
+		if (m_sound)
 			m_sound->set_position(position);
 	}
 

@@ -27,13 +27,13 @@ name	hash	note
 -::t_calculator_base::transition_vectors_differ(const std::vector<t_transition> &, const std::vector<t_transition> &)	8fb55a5bfcb3	read beside 2002, nothing lost
 -::t_calculator_base::write_transitions(std::vector<t_transition> &)	99830d5982d6	read beside 2002, nothing lost
 -::t_road_mask_code_array::clear()	86c56b4992f4	read beside 2002, nothing lost
--::t_road_mask_code_array::operator[](t_road_type)	1b6d293fe7b9	read beside 2002, nothing lost
+-::t_road_mask_code_array::operator[](t_road_type)	1b6d293fe7b9	equal to 2002: its assert stands in front of line 128 there, the one of the shroud behind it, so the three classes lie near the top of the file
 -::t_road_transition_traits::get_evaluation_type_count()	8d523b9e9bda	read beside 2002, nothing lost
 -::t_road_transition_traits::get_type(const t_abstract_tile *)	138af166e0b7	read beside 2002, nothing lost
 -::t_road_transition_traits::get_type(const t_road_transition &)	e656251a9672	read beside 2002, nothing lost
 -::t_road_transition_traits::set_type(t_road_transition &, t_road_type)	b8bdcbf8037e	read beside 2002, nothing lost
 -::t_shroud_mask_code_array::clear()	eeed6112665d	read beside 2002, nothing lost
--::t_shroud_mask_code_array::operator[](t_tile_visibility)	d77ff581b280	read beside 2002, nothing lost
+-::t_shroud_mask_code_array::operator[](t_tile_visibility)	d77ff581b280	equal to 2002, the assert behind line 127
 -::t_shroud_tile::t_shroud_tile()	b4f911769096	read beside 2002, nothing lost
 -::t_shroud_tile::t_shroud_tile(const t_abstract_adventure_tile *, int)	d6f7ff8856ef	read beside 2002, nothing lost
 -::t_shroud_transition_traits::get_evaluation_type(int)	bae4695ca920	read beside 2002, nothing lost

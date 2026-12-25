@@ -1,3 +1,50 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
+-::draw_subimage_helper(const t_abstract_adv_actor &, const t_subimage &, unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int)	efeac7cfa8b7	h4-combatwin	read beside 2002, no difference
+-::draw_subimage_helper(const t_abstract_adv_actor &, const t_subimage &, unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &)	2a950661bb43	h4-combatwin	read beside 2002, no difference
+-::get_base_point(const t_animation &)	5b6033aedddc	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::compute_frame(unsigned long) const	a197f4427519	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	e5773e610e5c	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	62efd1a4ae9d	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::get_depth_offset() const	2ac792c7dce0	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::get_frame_count() const	c9ac57e28a9b	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::get_offset()	df00f597e28f	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::get_rect() const	26346a8bad28	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::get_rect(int) const	e54677bc3a58	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::hit_test(int, const t_screen_point &) const	956059a692a1	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::is_underlay() const	471923a36e09	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::pick_time_offset() const	f3cc6b23c144	h4-combatwin	read beside 2002, no difference
+-::t_highlight_subimage::t_highlight_subimage()	658f47b98adf	h4-combatwin	read beside 2002, no difference
+abstract_adv_actor_details::t_impl::operator=(const t_impl &)	454ad4e591a4	h4-combatwin	read beside 2002, no difference
+abstract_adv_actor_details::t_impl::t_impl()	c7d9bd50dc91	h4-combatwin	read beside 2002, no difference
+abstract_adv_actor_details::t_impl::t_impl(const t_impl &)	8164d8932054	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::accept(t_abstract_adv_object_visitor &)	f0926c090244	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::accept(t_abstract_adv_object_visitor &) const	f0926c090244	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::animates() const	6cd67f77d028	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::do_visible_through_obstacles() const	471923a36e09	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::draw_subimage_to(int, unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	75ceb7ef3536	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::draw_subimage_to(int, unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	d4608dadcc4a	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	4a4a0424cc82	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	8900cc263da4	h4-combatwin	read beside 2002, no difference
 t_abstract_adv_actor::enable_highlight(bool)	a3fdf5a8a092	h4-townwin	get_base_point takes the differences of the sides, not width() and height(), as 2002's calls (5, not 7) show; exact with SP5 and RTM
+t_abstract_adv_actor::get_footprint() const	1932ae1ee8ab	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::get_frame_offset() const	1ec72fe77601	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::get_rect() const	1e6e546b9778	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::get_rect(unsigned long) const	311a71619c32	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::get_subimage_count() const	3bd64dd8d0d2	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::get_subimage_depth_offset(int) const	c12ca90ebf66	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::get_subimage_rect(int) const	4674422a2cf7	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::get_subimage_rect(int, unsigned long) const	1f3969483ee9	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::hit_test(unsigned long, const t_screen_point &) const	cdfb0e5ff7b6	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::is_highlighted() const	3fb8502d7963	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::needs_redrawing(unsigned long, unsigned long) const	5e4a5cb9f696	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::on_model_changed()	9b90b5628057	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::operator=(const t_abstract_adv_actor &)	a6f17ab73283	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::set_flag_color(t_player_color)	fb1f3c32d494	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::subimage_animates(int) const	152bf442c465	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::subimage_is_underlay(int) const	471923a36e09	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::subimage_needs_redrawing(int, unsigned long, unsigned long) const	1d97276ce246	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::t_abstract_adv_actor()	b4f911769096	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::t_abstract_adv_actor(const t_abstract_adv_actor &)	48f00974da3d	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::visible_through_obstacles(int) const	fcd875e12034	h4-combatwin	read beside 2002, no difference
+t_abstract_adv_actor::~t_abstract_adv_actor()	b4f911769096	h4-combatwin	read beside 2002, no difference

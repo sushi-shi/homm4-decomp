@@ -5,7 +5,7 @@
 #include "combat_action_message_displayer.h"
 #include "idle_processor.h"
 
-class t_combat_non_blocking_message_displayer : public t_combat_action_message_displayer, public t_idle_processor
+class t_combat_non_blocking_message_displayer : private t_combat_action_message_displayer, private t_idle_processor
 {
 public:
 	t_combat_non_blocking_message_displayer(t_battlefield& battlefield);

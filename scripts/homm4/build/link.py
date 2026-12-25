@@ -21,6 +21,25 @@ it loads goes to the end of .text, of the import descriptors and of the Rich hea
 KERNEL32 to ole32 stand as in every new project of Visual C++ 6, so that whole line is here. KERNEL32 and USER32 have a second run
 of names behind VERSION's: what only SmartHeap and the runtime need, found when LINK came round again.
 
+LIBCMT stands before LIBCPMT. A C++ object that includes a header of the standard library names LIBCPMT first, a C object only
+LIBCMT and OLDNAMES. The Rich header says that a C object was loaded before all C++ objects. We do not have it, so the options name
+its two libraries.
+
+What the original had and we do not: nine objects of the game's C compiler. LINK dropped all their functions, since nobody calls
+them, and kept their data behind that of windows_game, the last C++ object:
+
+    0xa87938    the words of a query: "", basic, info, rules, players, status, packets, echo, secure
+    0xa87960    a record of 240 bytes that begins with two INVALID_SOCKETs, and at 0xa87a50 the pointer to it
+    0xa87a54    char[64] "master.gamespy.com"              all three: GameSpy's Query & Reporting, a library in C
+    0xa87ac4    80 00 00 ... (64 bytes)                    the padding of MD5
+    0xa87b04    1
+
+What they imported counts, too. LINK sorts the imports by DLL with the qsort of its MSVCRT.DLL, those included that it drops later.
+The order of the original's import tables comes out for few sets of dropped imports, and one of them has the Rich header's sum, if
+one import of DirectX is in the old form: 13 of WSOCK32, 3 of KERNEL32 behind CreateProcessA, one each of USER32, ole32 and mss32,
+and 7 that the libraries need. LIBCMT's strncpy, tolower, strchr and clock stand right in front of the entry point: these
+objects were the first to name them, as the last on the line. clock brings GetSystemTimeAsFileTime into the import table.
+
     cause of an unresolved symbol
     wrong name     we have the function or variable with another type or as a static, and the map of 2002 does not know this name
     no function    nobody has written it; where the original's LINK kept an equal function, the note names it
@@ -46,7 +65,8 @@ FOLDER = ROOT / "build/link"
 IMAGE = FOLDER / "heroes4.exe"
 UNRESOLVED = FOLDER / "unresolved.tsv"
 SCRIPT = ROOT / "src/game/heroes4.rc"
-OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86")
+OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86",
+           "/DEFAULTLIB:LIBCMT", "/DEFAULTLIB:OLDNAMES")
 LIBRARIES = ("wsock32", "kernel32", "user32", "gdi32", "winspool", "comdlg32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
              "odbc32", "odbccp32", "zlib", "ddraw", "winmm", "dsound", "dxguid", "binkw32", "mss32", "version", "haw32m")
 #: `x.obj : error LNK2001: unresolved external symbol "int __cdecl f(void)" (?f@@YAHXZ)`; a C name stands alone.
@@ -138,7 +158,7 @@ def run(force: bool) -> tuple[int, str]:
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
     IMAGE.unlink(missing_ok=True)
     return wine.run([str(find_ci(tree / "bin", "link.exe")), "@heroes4.rsp"], cwd=FOLDER, outputs=[IMAGE],
-                    clock=Pe(VIEW).stamp, LIB=wine.windows(tree / "lib"))
+                    clock=Pe(VIEW).stamp, native=True, LIB=wine.windows(tree / "lib"))
 
 
 def main(argv: list[str] | None = None) -> int:

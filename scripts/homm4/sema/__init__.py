@@ -30,6 +30,8 @@ when only one function has it.
                      with our source lines, and with --verbose all calls. --helpers names, for each unit, the inline
                      functions it used first in 2002 and ours does not call, those only ours calls, and the
                      functions with fewer calls than there: a helper is written out in one of them
+  inlines TARGET...  the inline functions, helpers and macros that may be written out by hand in a unit or a function, and the
+                     ledger of what somebody has read: `homm4 sema inlines --help`
 
 rc: 0 = answered or equal, 1 = differs, 2 = error.
 """
@@ -39,7 +41,7 @@ import argparse
 
 
 def main(argv: list[str] | None = None) -> int:
-    from homm4.sema import brief, diff, read, shape
+    from homm4.sema import brief, diff, inlines, read, shape
     parser = argparse.ArgumentParser(prog="homm4 sema", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -89,6 +91,8 @@ def main(argv: list[str] | None = None) -> int:
     one.add_argument("--verbose", action="store_true")
     one.add_argument("--helpers", action="store_true")
     one.set_defaults(run=shape.run)
+
+    inlines.options(commands.add_parser("inlines", description=inlines.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
 
     args = parser.parse_args(argv)
     return args.run(args)

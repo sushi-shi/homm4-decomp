@@ -353,12 +353,12 @@ bool t_creature_stack::has_ability(t_creature_ability ability) const
 
 bool t_creature_stack::can_add(t_creature_type type) const
 {
-	return false;
+	return true;
 }
 
 bool t_creature_stack::can_add(t_creature_stack const& stack) const
 {
-	return false;
+	return true;
 }
 
 t_creature const* t_creature_stack::get_const_creature() const
@@ -783,7 +783,7 @@ int t_creature_stack::get_wounds() const
 
 bool t_creature_stack::is_active() const
 {
-	return true;
+	return false;
 }
 
 bool t_creature_stack::is_spell_active(t_spell spell) const

@@ -482,7 +482,11 @@ void t_castle_window::recruit_portal(t_button* button)
 		t_creature_type selected_type = dialog->get_creature_type();
 
 		if (check_garrison_space(m_town, selected_type))
-			m_town->use_portal(dialog->get_amount(), ((100 - m_discount) * get_traits(selected_type).cost[k_gold] + 50) / 100);
+		{
+			int cost = ((100 - m_discount) * get_traits(selected_type).cost[k_gold] + 50) / 100;
+
+			m_town->use_portal(dialog->get_amount(), cost);
+		}
 	}
 
 	t_creature_type portal_type = m_town->get_portal_creature();

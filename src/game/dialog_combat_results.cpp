@@ -241,10 +241,15 @@ static t_external_string const k_text_creatures_lost_loser("creatures_lost_loser
 VA(0x006ac080, 0xa18)
 void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_data)
 {
-	std::string               text;
-	std::string               victor_text;
-	t_bitmap_layer*           layer = m_bitmaps->find("cut_scene");
-	t_screen_rect             rect = layer->get_rect();
+	std::string     text;
+	std::string     victor_text;
+	t_screen_point  position(0, 0);
+	t_bitmap_layer* layer = m_bitmaps->find("cut_scene");
+	t_screen_rect   rect = layer->get_rect();
+
+	position.x = rect.left;
+	position.y = rect.top;
+
 	bool                      won = !m_is_defender ? attacker_won(m_result) : defender_won(m_result);
 	std::string               town_name;
 	t_combat_cinematic_result cinematic;
@@ -334,7 +339,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	add_text(k_text_defeated, "defeated", 1, false, false);
 	add_text(k_text_creatures_lost_victor, "victor_losses", 1, false, false);
 	add_text(k_text_creatures_lost_loser, "defeated_losses", 1, false, false);
-	play_combat_results_bink_file(cinematic, this, rect.top_left(), true);
+	play_combat_results_bink_file(cinematic, this, position, true);
 }
 
 VA(0x006acaa0, 0x1ae)

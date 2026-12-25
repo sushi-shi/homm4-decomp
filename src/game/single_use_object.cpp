@@ -47,11 +47,11 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 	bool                 are_dead = true;
 	bool                 are_ineligible = are_all_heroes_ineligible(army);
 	int                  i;
+	t_hero*              hero;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = creatures[i].get_hero();
-
+		hero = creatures[i].get_hero();
 		if (hero == 0)
 			continue;
 		has_heroes = true;

@@ -111,7 +111,7 @@ enum
 DATA(0x00a71514)
 static char const* k_player_name_value = "Multiplayer_Player_Name";
 DATA(0x00a71518)
-static char const* k_gamespy_key = "Software\\GameSpy\\GameSpyArcade";
+static char const* k_gamespy_key = "Software\\GameSpy\\GameSpy Arcade";
 DATA(0x00a7151c)
 static char const* k_intro_names[k_expansion_version_count] = {"intro", "storm_intro", "wow_intro"};
 DATA(0x00a71528)

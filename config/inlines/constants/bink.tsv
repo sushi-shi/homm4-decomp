@@ -1,0 +1,8 @@
+# Named numbers of Bink, with the value that clang finds for them.
+name	value	home
+BINKFILEHANDLE	0x800000	bink.h
+BINKSNDTRACK	0x4000	bink.h
+BINKSURFACE555	9	bink.h
+BINKSURFACE565	10	bink.h
+BINKSURFACE655	11	bink.h
+BINKSURFACE664	12	bink.h

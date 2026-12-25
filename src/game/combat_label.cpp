@@ -203,7 +203,7 @@ void t_combat_label::draw_to(unsigned long time, t_abstract_bitmap<unsigned shor
 
 int t_combat_label::get_footprint_size() const
 {
-	return 1;
+	return 0;
 }
 
 int t_combat_label::get_height() const

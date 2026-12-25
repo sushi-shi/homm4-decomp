@@ -15,7 +15,7 @@
 class t_micro_map_window;
 struct t_map_rect_2d;
 
-class t_micro_map_renderer : public t_counted_object, public t_mini_map_renderer
+class t_micro_map_renderer : public t_counted_object, private t_mini_map_renderer
 {
 public:
 	// The frame is laid around the middle of the cells.

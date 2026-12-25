@@ -1,0 +1,10 @@
+# Macros and inline functions of the Miles Sound System. Collected from the headers.
+name	kind	origin	home	evidence	signature	body	cost	first	uses	note
+AIL_startup	macro	miles	mss.h	ours	long AIL_startup()	return (MSS_auto_cleanup(), AIL_startup());	-	-	-	from the code of the game; in Miles 5.0e it is AIL_startup_reg
+ARY_CNT	macro	miles	mss.h	vendor	unsigned int ARY_CNT(T const& x)	return (sizeof((x)) / sizeof((x)[0]));	-	-	-	header of Miles 5.0e; the game's DLL is later
+AT	macro	miles	mss.h	vendor	void AT(entry_name, ID)	-	-	-	-	an entry of a table: { RIB_ATTRIBUTE, (entry_name), (U32) &(ID), RIB_NONE }
+FN	macro	miles	mss.h	vendor	void FN(entry_name)	-	-	-	-	an entry of a table: { RIB_FUNCTION, #entry_name, (U32) &(entry_name), RIB_NONE }
+PR	macro	miles	mss.h	vendor	void PR(entry_name, ID)	-	-	-	-	an entry of a table: { RIB_PREFERENCE, (entry_name), (U32) &(ID), RIB_NONE }
+RIB_free_libraries	macro	miles	mss.h	vendor	void RIB_free_libraries()	-	-	-	-	header of Miles 5.0e: RIB_free_provider_library(HPROVIDER(NULL)); the game does not import it
+RIB_register	macro	miles	mss.h	vendor	void RIB_register(x, y, z)	-	-	-	-	header of Miles 5.0e: RIB_register_interface(HPROVIDER(x), y, ARY_CNT(z), z); the game does not import it, nor what RIB_unregister and RIB_unregister_all call
+RIB_request	macro	miles	mss.h	vendor	long RIB_request(HPROVIDER x, char const* y, RIB_INTERFACE_ENTRY (&z)[4])	return RIB_request_interface(x, y, (sizeof((z)) / sizeof((z)[0])), z);	-	-	-	header of Miles 5.0e; the array has any length

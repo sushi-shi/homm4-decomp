@@ -17,7 +17,7 @@
 class t_army;
 class t_basic_dialog;
 
-class t_obelisk_reward : public t_counted_object, private t_uncopyable
+class t_obelisk_reward : public t_counted_object, public t_uncopyable
 {
 public:
 	virtual void add_to_basic_dialog(t_basic_dialog& dialog);

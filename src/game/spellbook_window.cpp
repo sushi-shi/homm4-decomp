@@ -332,10 +332,8 @@ void t_spellbook_window::close_click(t_button* button)
 // Folded with t_dialog_choose_lord::close_dialog.
 void t_spellbook_window::close_dialog()
 {
-	if (!is_open())
-		return;
-	m_modal_result = 0;
-	close(true);
+	if (is_open())
+		close_click(0);
 }
 
 VA(0x0086ac40, 0x2a)

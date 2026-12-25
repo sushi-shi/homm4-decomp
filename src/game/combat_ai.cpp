@@ -40,7 +40,7 @@
 namespace
 {
 
-// Waits until the computer player on the other computer of a network game has thought about a retreat.
+// Waits until the player at the other computer of a network game has answered whether to retreat.
 class t_suggest_retreat_done_listener : public t_network_message_processor, public t_combat_termination_listener
 {
 public:

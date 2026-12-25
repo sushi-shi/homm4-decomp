@@ -17,7 +17,7 @@
 #include "va.h"
 
 int const k_step_cost = 100;
-int const k_tower_cost = 400;        // to climb down from a tower
+int const k_tower_cost = 400;        // to climb onto a tower or down from it
 int const k_attack_only_cost = 500;  // of a step that only an attack can make
 int const k_battlefield_edge = 200;
 

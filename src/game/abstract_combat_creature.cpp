@@ -218,7 +218,7 @@ int t_abstract_combat_creature::get_luck() const
 VA(0x0040cac0, 0xd8)
 int t_abstract_combat_creature::get_magic_resistance(t_spell spell) const
 {
-	int chance = 100 - m_magic_resistance; // that a spell works
+	int chance = 100 - m_magic_resistance; // in percent: that a spell works, or the part of its damage that gets through
 
 	if (has_ability(k_ability_spell_vulnerability))
 		return 0;

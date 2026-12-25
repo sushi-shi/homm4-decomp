@@ -42,7 +42,7 @@ public:
 	}
 	int                           get_approximate_first_casualty_time(t_combat_creature const& creature);
 	int                           get_approximate_lifespan(t_combat_creature const& creature);
-	// How many creatures the enemy can kill in a turn.
+	// How many of the creatures die until the end of the predicted combat.
 	int                           get_approximate_losses(t_combat_creature const& creature);
 	t_attack_angle_list const&    get_attack_angles(t_combat_creature const& creature, t_attackable_object const& target,
 	                                                bool ignores_targets);
@@ -149,7 +149,7 @@ private:
 	t_creature_effect_map                   m_unknown_12c;
 	int                                     m_unknown_13c[2];
 	int                                     m_unknown_144[2];
-	int                                     m_losses_without_spells[2]; // of one side if only the other casts spells
+	int                                     m_losses_without_spells[2]; // the dead of both sides if this side casts no spells and the other does
 	t_interference_map                      m_creature_interferes_with;
 	t_isometric_map<double>                 m_influence_map;
 	bool                                    m_influence_map_is_valid;

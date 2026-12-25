@@ -586,7 +586,7 @@ void t_abstract_adv_actor::on_model_changed()
 	t_adv_actor_model const& model = get_model();
 	int                      depth = -model.get_footprint_size();
 
-	m_impl->m_flag.reset(new t_adv_object_flag(impl.m_flag_color, model.get_definition().get_flag_offset(), depth));
+	m_impl->m_flag.reset(new t_adv_object_flag(impl.m_flag_color, model.get_flag_offset(), depth));
 }
 
 VA(0x00403fc0, 0x112)
@@ -602,7 +602,7 @@ void t_abstract_adv_actor::set_flag_color(t_player_color color)
 		t_adv_actor_model const& model = get_model();
 		int                      depth = -model.get_footprint_size();
 
-		flag.reset(new t_adv_object_flag(color, model.get_definition().get_flag_offset(), depth));
+		flag.reset(new t_adv_object_flag(color, model.get_flag_offset(), depth));
 	}
 
 	t_impl& impl = *m_impl;

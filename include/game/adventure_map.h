@@ -580,11 +580,11 @@ public:
 	{
 		int size = get_size();
 
-		if (size <= 76)
+		if (size <= k_small_map_size)
 			return k_map_size_small;
-		if (size <= 152)
+		if (size <= k_medium_map_size)
 			return k_map_size_medium;
-		if (size <= 228)
+		if (size <= k_large_map_size)
 			return k_map_size_large;
 		return k_map_size_extra_large;
 	}

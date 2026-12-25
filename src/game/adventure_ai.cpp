@@ -99,8 +99,6 @@ DATA(0x00a98208)
 double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
 	                                  -k_three_quarters_pi, -k_pi };
 
-int const k_caravan_movement = 3000; // of a caravan in a day
-
 bool is_fixed_army(t_creature_array const& army)
 {
 	return army.get_patrol_radius() != -1 || army.get_importance() != k_ai_importance_normal;
@@ -500,8 +498,8 @@ t_adventure_ai::t_adventure_ai(t_adventure_map& map)
 	m_map_size = m_map.get_size();
 	m_level_count = m_map.get_num_levels();
 	m_cell_count = m_map_size * m_map_size * m_level_count * 2;
-	m_ship_cost[k_gold] = 1000;
-	m_ship_cost[k_wood] = 10;
+	m_ship_cost[k_gold] = k_ship_gold_cost;
+	m_ship_cost[k_wood] = k_ship_wood_cost;
 	m_danger_map = new t_danger_map;
 	if (m_is_logging)
 		m_log.open("ai_log.txt");

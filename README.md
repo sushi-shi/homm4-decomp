@@ -5,7 +5,7 @@ Complete 3.0 from the released Windows program. Each function is compiled with
 the original compiler and compared with the English GOG release, byte for byte.
 
 The reconstruction is not finished, and it does not build a game that runs yet.
-Nearly every function has source: 98.69% of the game's own code, by size, has
+Nearly every function has source: 99.00% of the game's own code, by size, has
 compiled to the original bytes (25 December 2026). Some of these functions
 differ again at the moment, because what this compiler writes also depends on
 the rest of the file. The [scores by file](docs/scores.md) are older than that.

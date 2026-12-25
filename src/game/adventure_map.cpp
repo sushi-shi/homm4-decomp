@@ -637,14 +637,14 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	params.terrain_random_seed = terrain_random_seed;
 	init(params);
 
-	m_tiles.initialize(size, 32, level_count, t_adventure_tile());
+	m_tiles.initialize(size, k_adventure_tile_height, level_count, t_adventure_tile());
 	m_map_window = 0;
 	m_first_object_id = -1;
 	m_last_object_id = -1;
 	m_first_free_node = 0;
 	m_next_single_use_id = 0;
 	m_is_recording_events = false;
-	m_vertices.initialize(size, 32, level_count, t_adventure_tile_vertex());
+	m_vertices.initialize(size, k_adventure_tile_height, level_count, t_adventure_tile_vertex());
 	m_standard_victory_condition = true;
 	m_is_game_over = false;
 	m_next_caravan_id = 1;
@@ -908,7 +908,7 @@ void t_adventure_map::read_heights(std::streambuf& stream, t_progress_handler* h
 {
 	int                         size = m_tiles.get_size();
 	int                         level_count = m_tiles.get_levels();
-	t_isometric_vertex_map<int> heights(size, level_count, 32, 0);
+	t_isometric_vertex_map<int> heights(size, level_count, k_adventure_tile_height, 0);
 	t_level_map_point_2d        point;
 
 	for (point.level = 0; point.level < level_count; point.level++)

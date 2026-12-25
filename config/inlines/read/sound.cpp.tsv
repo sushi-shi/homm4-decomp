@@ -16,7 +16,7 @@ name	hash	note
 -::t_sound_player::set_volume(int, bool)	2f9b71d48a7e	equal to 2002, or differs in one register
 -::t_sound_player::stop(bool)	a3a6d150d2c4	equal to 2002, or differs in one register
 -::t_sound_player::t_sound_player(const t_sound &)	e084ab33020d	equal to 2002, or differs in one register
--::t_sound_player::update()	f170a6e33f88	Complete rewrote it: m_state for the two halves, get_volume to stop the sound; before: 2002 without the states of the halves; 7 bytes in front of elapsed_time not explained
+-::t_sound_player::update()	f170a6e33f88	Complete rewrote it: the states of the two halves and the question whether the sound still plays are new; 2002 has 7 bytes more in front of elapsed_time, as a variable set to a constant, not identified
 -::t_sound_player::~t_sound_player()	dd9d89d7e99f	equal to 2002, or differs in one register
 -::t_sound_thread::run()	db97583b428b	equal to 2002, or differs in one register
 -::t_sync_list::clear()	ce1ed405e115	equal to 2002, or differs in one register

@@ -11,7 +11,6 @@ t_hero::get_biography_id() const	0239a1d32802	read beside 2002, nothing lost
 t_hero::get_class() const	379b4435c41f	read beside 2002, nothing lost
 t_hero::get_diploma(int) const	f89f79590b5c	read beside 2002, nothing lost
 t_hero::get_experience() const	c0371b67074b	read beside 2002, nothing lost
-t_hero::get_known_spells() const	459f15dc53bc	read beside 2002, nothing lost
 t_hero::get_level() const	1543edb17feb	read beside 2002, nothing lost
 t_hero::get_max_experience_flag() const	4d2e936c56c8	read beside 2002, nothing lost
 t_hero::get_nobility_priority() const	f763b51f30ca	read beside 2002, nothing lost

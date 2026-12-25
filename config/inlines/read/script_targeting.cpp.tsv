@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-execute_hero_script(t_hero_scriptable_event, const t_script_context_hero &, const t_creature_array *)	b97036c37daf	open: 2002 had an inner loop over the army with (*army)[j].method() in front of the hero's stack, and did not test the hero for 0; Complete's code has neither
+execute_hero_script(t_hero_scriptable_event, const t_script_context_hero &, const t_creature_array *)	b97036c37daf	open. The calls from losses[0][j] to the end lie as here, but for 2 bytes less behind the second is_game_over(). In front of them 2002 has three places more (0x55, 0x82, 0x8c; the last lies only 5 bytes of code behind the one before, too few for a virtual call) and tests no pointer in front of is_dead() (8 bytes). Which calls these three are is not known; the exact code here has none of them
 post_execute_validate(t_creature_array *)	1254ed1a1eb2	put in: early return; equal to 2002
 select_army_by_target(t_script_army_target, const t_creature_array *, const t_creature_array *, const t_creature_array *)	ab7b0de70eb0	equal to 2002
 select_army_by_target(t_script_army_target, t_creature_array *, t_creature_array *, t_creature_array *)	87bbaafab58c	equal to 2002

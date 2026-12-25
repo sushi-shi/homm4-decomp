@@ -395,7 +395,7 @@ int t_abstract_combat_creature::modify_spell_damage(t_abstract_combat_creature c
 		resistance = get_magic_resistance(spell);
 	if (resistance >= 100)
 		return 0;
-	damage = ((100 - resistance) * damage + 99) / 100;
+	damage = (damage * (100 - resistance) + 99) / 100;
 	if (is_active(k_spell_evil_hour))
 		damage += damage >> 2;
 	return damage;

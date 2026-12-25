@@ -1118,7 +1118,7 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 
 		if (hero == 0 || hero->is_dead())
 			continue;
-		for (artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
+		for (artifact = enum_add(k_artifact_none, 1); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
 			if (is_cut(artifact))
 				continue;
@@ -1164,6 +1164,12 @@ VA(0x007e3960, 0xb)
 int t_player::ai_get_discretionary_amount(int material) const
 {
 	return m_ai_discretionary_funds[material];
+}
+
+// Dead in retail (never called).
+void t_player::set_material_values(t_material_values const& values)
+{
+	m_material_values = values;
 }
 
 VA(0x007e3970, 0x81)

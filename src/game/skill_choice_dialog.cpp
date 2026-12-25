@@ -255,21 +255,21 @@ void t_skill_choice_dialog::set_skill_icons(t_skill_mastery const* skills)
 VA(0x00850f50, 0x60c)
 void t_skill_choice_dialog::set_skill(t_skill const& skill)
 {
-	t_skill_mastery      masteries[k_skill_type_count];
+	t_skill_mastery      current_skills[k_skill_type_count];
 	std::vector<t_skill> skills;
 	t_skill_type         type;
 
 	m_choice = skill;
 	for (type = static_cast<t_skill_type>(0); type < k_skill_type_count; enum_incr(type))
-		masteries[type] = m_hero->get_skill(type);
+		current_skills[type] = m_hero->get_skill(type);
 	if (skill.type == k_skill_none)
 		m_highlight->set_visible(false);
 	else
-		masteries[skill.type] = skill.mastery;
+		current_skills[skill.type] = skill.mastery;
 	for (type = static_cast<t_skill_type>(0); type < k_skill_type_count; enum_incr(type))
 	{
-		if (masteries[type] > k_mastery_none)
-			skills.push_back(t_skill(type, masteries[type]));
+		if (current_skills[type] > k_mastery_none)
+			skills.push_back(t_skill(type, current_skills[type]));
 	}
 
 	t_hero_class hero_class = m_hero->get_class();
@@ -301,6 +301,10 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 	int high = m_hero->get_damage_high(level) + damage;
 
 	text = format_string("%i-%i", low, high);
+	// Evidence: the debug build compares a number with a small one here and sets font_height again.
+	// That it is the high damage is a guess.
+	if (high > 99)
+		font_height = 20; // Dead in retail (redundant)
 	m_damage_window->set_font(get_font(font_height));
 	m_damage_window->set_text(text);
 
@@ -308,7 +312,7 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 
 	text = format_string("%i", hit_points);
 	m_hit_points_window->set_text(text);
-	set_skill_icons(masteries);
+	set_skill_icons(current_skills);
 }
 
 VA(0x00851560, 0x24)

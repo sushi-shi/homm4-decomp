@@ -211,6 +211,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 {
 	std::string       text;
 	t_creature_stack* stack = creature->get_creature_stack();
+	int               i;
 
 	text = capitalize_words(creature->get_name(false));
 
@@ -343,7 +344,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 
 		if (count > k_skill_count)
 			count = k_skill_count;
-		for (int i = 0; i < count; i++)
+		for (i = 0; i < count; i++)
 			m_skill_icons[i]->set_skill(skills[i]);
 	}
 	else
@@ -352,7 +353,7 @@ void t_dialog_combat_creature::create_stats_text(t_combat_creature const* creatu
 		t_creature_traits const&        traits = stack_creature->get_traits();
 		std::vector<t_creature_ability> abilities = traits.ability_list;
 
-		for (int i = 0; i < abilities.size(); i++)
+		for (i = 0; i < abilities.size(); i++)
 			m_skill_icons[i]->set_ability(abilities[i]);
 	}
 }

@@ -73,6 +73,11 @@ class t_abstract_cache;
 template <class t_type>
 class t_cached_ptr : public t_cached_ptr_base
 {
+private:
+	t_cached_ptr(t_type* data, t_abstract_cache_base* cache);
+
+	void assign(t_type* data, t_cached_ptr_base const& other);
+
 public:
 	t_cached_ptr();
 	// It must stand before the copy constructor, or VC6 takes the two for one.
@@ -91,21 +96,16 @@ public:
 	}
 	~t_cached_ptr();
 
-	t_cached_ptr& operator=(t_cached_ptr const& other);
-
 	t_type* get() const;
-	t_type& operator*() const;
 	operator t_type*() const;
 	t_type* operator->() const;
+	t_type& operator*() const;
+	t_cached_ptr& operator=(t_cached_ptr const& other);
 	bool operator==(t_type const* data) const;
 	bool operator!=(t_type const* data) const;
 
 private:
 	friend class t_abstract_cache<t_type>;
-
-	t_cached_ptr(t_type* data, t_abstract_cache_base* cache);
-
-	void assign(t_type* data, t_cached_ptr_base const& other);
 
 	t_type* m_data;
 };

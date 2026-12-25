@@ -108,7 +108,7 @@ VA(0x00844fd0, 0x225)
 void show_popup_text(std::string text, t_window* window, t_screen_point point)
 {
 	t_window* main_window = t_window::get_main_window();
-	
+
 	point = main_window->to_client(point);
 
 	t_popup_window* popup = new t_popup_window(point, main_window);

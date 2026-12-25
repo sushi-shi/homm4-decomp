@@ -3457,7 +3457,7 @@ enumerator	-::t_button_state::k_state_none	src/game/buy_building_window.cpp	-
 enumerator	-::t_button_state::k_state_not_owner	src/game/buy_building_window.cpp	-
 enumerator	-::t_button_state::k_state_not_possible	src/game/buy_building_window.cpp	-
 enumerator	-::t_button_state::k_state_too_expensive	src/game/buy_building_window.cpp	-
-enumerator	-::t_compare::k_equal	src/game/caravan_set.cpp	-
+enumerator	-::t_compare::k_equal	src/game/caravan_set.cpp	text: equal
 enumerator	-::t_compare::k_greater	src/game/caravan_set.cpp	-
 enumerator	-::t_compare::k_less	src/game/caravan_set.cpp	-
 enumerator	-::t_frequency_type::k_frequency_common	src/game/combat_obstacle_placer.cpp	text: common

@@ -22,7 +22,8 @@ t_spellbook_detail_window::scroll_up(t_button *)	3c81fd69aeac	read beside 2002, 
 t_spellbook_detail_window::set_spell(const t_spellbook_window_data &)	ea6336f903fc	2002 passes replace_keywords one argument in another way; the rest are places in the frame
 t_spellbook_detail_window::set_text_windows()	3e1812dd3e4e	read beside 2002, nothing lost
 t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point, const t_abstract_creature *, t_window *, t_spellbook_window *, const t_cached_grail_data_source &, t_window *, t_text_window *)	4e922abf692e	icon_rect is made first and assigned later, as in 2002; there the size of the window is not made with t_screen_point(0, 0)
-t_spellbook_window::add_artifacts(const t_spell_tester &)	515a93d40ea0	read beside 2002, nothing lost
+t_spellbook_window::add_artifact(const t_artifact &, t_artifact_slot, int, const t_spell_tester &)	9086b7e24563	compiled with `if (!is_potion && ...)` in place of the else, and the points of the entry compared with its own maximum: 26 calls each; left: 1 byte between the last two calls of m_spells[j] in front of the constructor, not known; with the `if` alone the game's code falls to 90.38, so the else is Complete's, as in July 2002
+t_spellbook_window::add_artifacts(const t_spell_tester &)	515a93d40ea0	compiled with `if (!is_potion && ...)` in place of the else, and the points of the entry compared with its own maximum: 26 calls each; left: 1 byte between the last two calls of m_spells[j] in front of the constructor, not known; with the `if` alone the game's code falls to 90.38, so the else is Complete's, as in July 2002
 t_spellbook_window::add_spells(const t_spell_tester &)	6aaa60ef7747	read beside 2002, nothing lost
 t_spellbook_window::adventure_spells_click(t_button *)	fce29ff6c5f7	read beside 2002, nothing lost
 t_spellbook_window::all_spells_click(t_button *)	83f19039cf43	2002 has room for three locals more in the frame and no code for them
@@ -33,7 +34,7 @@ t_spellbook_window::close_dialog()	c99ad1c7b014	not in 2002: belongs to the fram
 t_spellbook_window::combat_spells_click(t_button *)	182ae30bbfd0	read beside 2002, nothing lost
 t_spellbook_window::create_buttons(t_screen_point)	038500468e9c	the calls are those of 2002; only the places of the locals in the frame differ
 t_spellbook_window::create_labels(t_screen_point)	e9b6e3b28561	equal to 2002 since the window of the header is kept in a local
-t_spellbook_window::create_spell_icons(t_screen_point)	ab4e63fa9541	2002 has two locals more (see the comment) and no shift of the cost by two pixels; the other pieces are places in the frame
+t_spellbook_window::create_spell_icons(t_screen_point)	ab4e63fa9541	compiled without the shift of the cost by 0, 2 and with one rectangle more behind image_rect: the same 143 calls, no call of ours or of 2002 left over; left are only places in the frame (18 locals at the other side of 0x80, each 3 bytes a use), which follow the names of the locals
 t_spellbook_window::curses_click(t_button *)	b6bdb32acda4	read beside 2002, nothing lost
 t_spellbook_window::cycle_spell_tabs(bool)	7090fb9b551a	read beside 2002, nothing lost
 t_spellbook_window::damage_spells_click(t_button *)	fa87632cfefd	read beside 2002, nothing lost
@@ -43,12 +44,11 @@ t_spellbook_window::key_down(t_key_event)	e6c3f7cf0778	read beside 2002, nothing
 t_spellbook_window::last_spell_click(t_button *)	6a57a091b158	read beside 2002, nothing lost
 t_spellbook_window::next_spell_click(t_button *)	b138041fb0b4	read beside 2002, nothing lost
 t_spellbook_window::school_click(t_button *, t_town_type)	b7114c29e4db	read beside 2002, nothing lost
+t_spellbook_window::scroll_spells(int)	83385e6f105d	compiled with charge_rect.right set to a side of window_rect once more in front of the share of the points: equal; the game cannot show such a statement
 t_spellbook_window::set_spell_type(const char *)	b4ac30fbd83c	read beside 2002, nothing lost
 t_spellbook_window::spell_click(t_button *, int)	21d2c651b241	read beside 2002, nothing lost
 t_spellbook_window::summoning_click(t_button *)	087a418169d7	read beside 2002, nothing lost
-t_spellbook_window::t_spellbook_window(const t_abstract_creature *, t_window *, t_adventure_frame *, const t_cached_grail_data_source &, t_open_mode)	407aa7c668cc	2002 had other parameters
+t_spellbook_window::t_spellbook_window(const t_abstract_creature *, t_window *, t_adventure_frame *, const t_cached_grail_data_source &, t_open_mode)	6e4135ab268e	compiled without the base t_adventure_frame_listener (Complete's, with the parameter for the frame): equal; the origin starts at 0, 0 there, exact here too, it stands so in the source now
 t_spellbook_window_data::t_spellbook_window_data(t_spell)	cbc6f1ed5162	read beside 2002, nothing lost
 t_spellbook_window_data::t_spellbook_window_data(t_spell, int, int, int)	3166c133c81d	read beside 2002, nothing lost
 t_spellbook_window_data::t_spellbook_window_data(t_spell, int, int, t_artifact_slot)	36e22ffb2cb1	read beside 2002, nothing lost
-t_spellbook_window::add_artifact(const t_artifact &, t_artifact_slot, int, const t_spell_tester &)	9086b7e24563	+32 not explained: behind potion_count++ 2002 has 11 bytes more and reads m_spells[j] once more in front of the comparison of the points (13 of them would be `if (!is_potion && ...)`); July 2002, US 2.2 and Complete have neither, and with either of them the game's code falls to 90.38 or less
-t_spellbook_window::scroll_spells(int)	83385e6f105d	+12 not explained: one assignment more behind the sides of the wand's rectangle, 4 bytes from one place far from EBP to another; the game has nothing of it

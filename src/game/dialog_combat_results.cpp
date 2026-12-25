@@ -241,7 +241,7 @@ DATA(0x00ab8f70)
 static t_external_string const k_text_creatures_lost_loser("creatures_lost_loser.combat");
 
 // Retail bug: the text for an enemy who surrenders is that for one who retreats,
-// k_text_enemy_surrenders is never used.
+// and nothing reads k_text_enemy_surrenders.
 VA(0x006ac080, 0xa18)
 void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_data)
 {

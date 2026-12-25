@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_combat_ai_ranged_area_action::t_combat_ai_ranged_area_action(t_battlefield &, const t_counted_ptr<t_area_effect_point> &)	7aec47a84f52	2002's had two parameters more, a bool and a double; two members set
+t_combat_ai_ranged_area_action::t_combat_ai_ranged_area_action(t_battlefield &, const t_counted_ptr<t_area_effect_point> &)	7aec47a84f52	compiled with bool never_use = false, double weight = quiet_NaN() behind target, handed to the base: equal

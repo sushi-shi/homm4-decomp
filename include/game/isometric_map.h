@@ -164,10 +164,10 @@ public:
 	void initialize(t_screen_point const& view_size, int tile_height, t_type const& value);
 
 protected:
-	t_basic_isometric_map();
 	t_basic_isometric_map(int size, int levels, int tile_height, t_type const& value);
 	t_basic_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
 	t_basic_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value);
+	t_basic_isometric_map();
 	~t_basic_isometric_map()
 	{
 	}
@@ -280,9 +280,9 @@ class t_isometric_map : public t_basic_isometric_map<t_isometric_tile_map_base, 
 	typedef t_basic_isometric_map<t_isometric_tile_map_base, t_type> t_base;
 
 public:
-	t_isometric_map();
 	t_isometric_map(int size, int levels, int tile_height, t_type const& value);
 	t_isometric_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
+	t_isometric_map();
 	t_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value);
 };
 
@@ -315,9 +315,9 @@ class t_isometric_vertex_map : public t_basic_isometric_map<t_isometric_vertex_m
 	typedef t_basic_isometric_map<t_isometric_vertex_map_base, t_type> t_base;
 
 public:
-	t_isometric_vertex_map();
 	t_isometric_vertex_map(int size, int levels, int tile_height, t_type const& value);
 	t_isometric_vertex_map(int size, int tile_height, t_screen_point const& view_size, t_type const& value);
+	t_isometric_vertex_map();
 	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value);
 };
 

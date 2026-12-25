@@ -22,7 +22,8 @@ t_battlefield_window::mouse_move(const t_mouse_event &)	80664b4b9bf2	size and ca
 t_battlefield_window::paint(t_paint_surface &)	6d055dad6829	open since before; nothing lost beside 2002
 t_battlefield_window::remove_underlays()	4ea017a2ad54	size and calls equal to 2002
 t_battlefield_window::right_button_up(const t_mouse_event &)	7f5c1df1404e	size and calls equal to 2002
-t_battlefield_window::t_battlefield_window(const t_screen_point &, t_window *, t_counted_ptr<t_battlefield>, const t_battlefield_terrain_map &, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, bool)	b17ec5e5555e	Complete added the shader of the combat area (its counted pointer, its construction and place_object); the rest is equal
+t_battlefield_window::show_combat_grid(bool)	78b65c57508f	2002 lacks it; read beside the Mac (0x1b1c80): the same calls in the same order; the point starts at 0, 0 there, exact here too, it stands so in the source now
+t_battlefield_window::t_battlefield_window(const t_screen_point &, t_window *, t_counted_ptr<t_battlefield>, const t_battlefield_terrain_map &, const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, bool)	b17ec5e5555e	compiled without the shader of the combat area (the member, its construction and place_object): equal, and so is the destructor
 t_battlefield_window::update_cursor()	3b8c2c57ebcf	size and calls equal to 2002
 t_battlefield_window::update_cursor(t_screen_point)	3f1d61cf3a2b	size and calls equal to 2002
 t_battlefield_window::~t_battlefield_window()	38f3e0de9a61	Complete added the counted pointer of the shader; the rest is equal

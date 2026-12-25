@@ -30,10 +30,6 @@ class t_town;
 // Evidence: the constructor and the destructor have the pointers that nothing uses.
 struct t_blacksmith_item_struct
 {
-	t_blacksmith_item_struct()
-	{
-	}
-
 	t_text_window*          m_cost_window;
 	t_counted_ptr<t_window> m_unknown_4; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_button*               m_down_button;

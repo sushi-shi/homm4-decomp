@@ -699,13 +699,12 @@ double t_combat_creature::get_ai_value_per_hit() const
 
 		if (value < ranged_value)
 			value = ranged_value;
-		
+
 		double spellcasting_value = get_ai_spellcasting_value_per_hit();
 
 		if (value < spellcasting_value)
 			value = spellcasting_value;
 
-		
 		double tactics_value = get_ai_tactics_value_per_hit();
 
 		if (value < tactics_value)
@@ -1560,7 +1559,6 @@ std::string t_combat_creature::get_object_name() const
 {
 	return m_creature_stack->get_name(false, m_number);
 }
-
 
 // Every call of the four is expanded, so the program has no copy of its own.
 int t_combat_creature::get_tactics_defense_bonus() const

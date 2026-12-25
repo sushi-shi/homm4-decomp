@@ -741,3 +741,8 @@ bare number	src/game/memory_manager.cpp	char g_unused_buffer[[]4104];	So many by
 placeholder	include/game/hero.h	*k_gender_unknown*	The name in an assert of 2002: a hero of the map has no gender until the map is ready.
 declared in a source	src/game/spellbook_window.cpp	k_script_font	The debug map has the name in mage_guild_window. Declared in the header of that window it asks for the cache of the font before the handlers, and in the program the handlers come first.
 warning of clang:shadow	src/game/abstract_tile.cpp	*k_pi = *	The program has both copies, and the function reads its own.
+call 2002 lacks	src/game/battlefield_window.cpp	t_counted_ptr<t_battlefield>::operator t_battlefield*	The statement is newer than the debug build, which has no t_combat_area_shader.
+call 2002 lacks	src/game/player.cpp	t_counted_ptr<t_sanctuary>::operator->*	The loop that sorts the sanctuaries is newer than the debug build, where the function only calls push_front.
+call 2002 lacks	src/game/script_give_skill.cpp	list<t_skill>::*() const*	The loop over the skills that the hero got is newer than the debug build, which has no context of an execution.
+call 2002 lacks	src/game/dialog_campaign_selection.cpp	t_counted_ptr<t_multi_scenario_campaign_file_header>::operator[*]*	The call of check_carryin_data is newer than the debug build.
+call 2002 lacks	src/game/battlefield.cpp	t_counted_ptr<t_combat_context>::operator->*	The statement is newer than the debug build, whose spellbook window takes no adventure frame. With a local for the context the release code differs.

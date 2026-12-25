@@ -571,9 +571,9 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 		attacker_map = get_battlefield_preset_map_resource_single(attacker_boat_type);
 	else if (attacker_boat_type == k_town_none && defender_boat_type != k_town_none)
 		defender_map = get_battlefield_preset_map_resource_single(defender_boat_type);
-	if (defender_map)
+	if (defender_map.get() != 0)
 		preset_maps.push_back(defender_map);
-	if (attacker_map)
+	if (attacker_map.get() != 0)
 		preset_maps.push_back(attacker_map);
 	if (preset_maps.size() != 0)
 		return;
@@ -583,7 +583,7 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 	if (location.on_bridge)
 	{
 		bridge_map = get_battlefield_preset_map_resource_bridge(k_combat_normal_bridge);
-		if (bridge_map)
+		if (bridge_map.get() != 0)
 			preset_maps.push_back(bridge_map);
 	}
 }

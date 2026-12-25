@@ -274,6 +274,10 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     unclaimed(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
+    # The whole line, so that a row can ask for what the comment says.
+    lines = {ROOT / file: scan.texts()[ROOT / file].splitlines() for _, file, _, _ in sites["placeholder"]}
+    sites["placeholder"] = [(detail, file, number, lines[ROOT / file][number - 1].strip())
+                            for detail, file, number, _ in sites["placeholder"]]
     # A local that nobody reads is counted once, also when a comment says so.
     unread = {site[1:3] for site in sites[scan.DEVICE] if site[0] == "only set"}
     sites["said to be unused"] = [site for site in sites["said to be unused"] if site[1:3] not in unread]

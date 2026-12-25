@@ -64,11 +64,11 @@ protected:
 	void next_frame(); // decodes a picture into the bitmap
 
 	BINK*                                         m_bink;
-	int                                           m_unknown_08;
-	std::string                                   m_unknown_0c;
+	int                                           m_unknown_08; // Dead in retail (never used): neither 2002 nor Complete names it
+	std::string                                   m_unknown_0c; // Dead in retail (never used): the constructor shows it, nothing names it
 	std::string                                   m_resource_name;
 	t_owned_ptr<t_memory_bitmap<unsigned short> > m_bitmap;
-	std::string                                   m_unknown_30;
+	std::string                                   m_unknown_30; // Dead in retail (never used): the constructor shows it, nothing names it
 	t_counted_ptr<t_abstract_file>                m_file;
 	bool                                          m_is_finished;
 	bool                                          m_is_new_frame;

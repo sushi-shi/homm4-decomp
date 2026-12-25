@@ -61,3 +61,4 @@ only set	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.
+only set	src/game/dialog_necromancy.cpp	*	The calls of 2002 show them: open() has a point, two rectangles and button_rect behind them, create_item one more point; with these both have the size and all the calls of 2002.

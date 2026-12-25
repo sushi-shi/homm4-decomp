@@ -504,9 +504,10 @@ void t_simulated_combat::cast_damage(t_simulated_combat_creature& caster, t_spel
 
 // Retail bug: a damage spell that hits all creatures costs its spell points and does nothing. It
 // goes the way of the enchantments, and set_spell() only marks it as active. So a hero who knows
-// Armageddon, Plague or Divine Retribution can waste turns in a quick combat.
+// Armageddon, Plague or Holy Shout can waste turns in a quick combat.
 //
-// Evidence: these three have "Mass Effect" and the type "damage" in table.Spells.
+// Evidence: these three have "Mass Effect" and the type "damage" in table.Spells. Holy Shout is
+// k_spell_divine_retribution.
 VA(0x00846f30, 0x2c8)
 void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature* target,
                                     t_simulated_combat_creature* second_target)
@@ -567,8 +568,8 @@ void t_simulated_combat::cast_summoning(t_simulated_combat_creature& caster, t_s
 	t_creature_type type = get_summoned_creature(spell);
 	int             count = caster.get_spell_power(spell);
 
-	// Animate Dead, Death Call, Illusionary Ally and Clone name no creature. Pikemen stand in, with
-	// as many hit points as the spell has power.
+	// Animate Dead, Death Call, Create Illusion and Phantom Image name no creature. Pikemen stand
+	// in, with as many hit points as the spell has power.
 	if (type == k_creature_none)
 	{
 		type = k_creature_pikeman;

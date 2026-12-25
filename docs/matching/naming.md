@@ -48,8 +48,8 @@ Most names of parameters, locals, members and headers are ours. They follow the 
 
 ## Lookup and compatibility
 
-Names of Windows, DirectX, Miles, Bink and SmartHeap keep the spelling of their documentation, also in the headers of
-`include/` that we wrote. zlib and the standard library stay as they are.
+Names of Windows, DirectX, Miles, Bink and SmartHeap keep the spelling of their documentation, also in
+`include/smrtheap.h`, which we wrote. zlib and the standard library stay as they are.
 
 A function that the linker folded with others has one address and several names. The source has each of them;
 `config/retail/folds.tsv` says why a further name belongs to an address. `homm4 sema find` finds all of them.

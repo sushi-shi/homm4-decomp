@@ -5,7 +5,7 @@
 #include "abstract_bitmap.h"
 #include "constructor_failure.h"
 
-#define NOMINMAX // std::min and std::max are used
+#define NOMINMAX // std::numeric_limits<>::max() is used
 #include <windows.h>
 
 // The handle is null after a failure. The pitch is the number of bytes from one line to the next.

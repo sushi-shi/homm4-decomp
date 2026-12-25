@@ -27,8 +27,8 @@ this project, CC0, covers only what is ours, so not these files.
 
 | Library | How the game uses it | What stands in for it here |
 | --- | --- | --- |
-| DirectPlay 8 | COM | [include/dplay8.h](../include/dplay8.h), written from the calls and the public documentation |
-| DirectDraw, DirectSound, Windows | DLLs | the headers and import libraries of the toolchain |
+| DirectPlay, DirectDraw, DirectSound | COM and DLLs | the DirectX 8.0 SDK, a part of the toolchain ([config/project.toml](../config/project.toml), `[toolchain.directx]`) |
+| Windows | DLLs | the headers and import libraries of the toolchain |
 | SmartHeap 6.01 | linked in | [include/smrtheap.h](../include/smrtheap.h), our own declarations of what the game calls |
 | The C and C++ runtime | linked in | the libraries of the toolchain |
 

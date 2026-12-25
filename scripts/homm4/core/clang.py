@@ -14,7 +14,7 @@ from pathlib import Path
 
 from clang import cindex
 
-from homm4.core.project import ROOT, SPEC, includes, toolchain
+from homm4.core.project import ROOT, SPEC, directx, includes, toolchain
 
 MIRROR = ROOT / "build/gen/clang-include"
 #: Part of the mirror's stamp: raise it when a patch changes.
@@ -84,14 +84,14 @@ PATCHES = {
 
 @cache
 def mirror() -> Path:
-    source = toolchain(SPEC["toolchain"]["default"]) / "include"
-    stamp, wanted = MIRROR / ".stamp", f"{source}\n{VERSION}\n"
+    folders = [directx() / "include", toolchain(SPEC["toolchain"]["default"]) / "include"]        # in the compiler's order
+    stamp, wanted = MIRROR / ".stamp", "\n".join([*map(str, folders), VERSION, ""])
     if stamp.is_file() and stamp.read_text() == wanted:
         return MIRROR
     fresh = MIRROR.with_name(f".{MIRROR.name}.{os.getpid()}")
-    for file in source.rglob("*"):
-        if file.is_file():
-            target = fresh / file.relative_to(source).as_posix().lower()
+    for folder, file in [(folder, file) for folder in folders for file in folder.rglob("*")]:
+        target = fresh / file.relative_to(folder).as_posix().lower()
+        if file.is_file() and not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             if patch := PATCHES.get(target.relative_to(fresh).as_posix()):
                 target.write_text(patch(file.read_text("latin-1").replace("\r\n", "\n")), "latin-1")

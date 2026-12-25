@@ -50,6 +50,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
 - [Vendor dependencies](../vendor/README.md)
 - [The Visual C++ 6 project files](reference/vc6-projects.md)
+- [Bodies of functions that are not in the source](reference/lost-bodies.md): our reconstructions of dead functions of 2002
 
 ## Outstanding work
 

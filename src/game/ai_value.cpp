@@ -1495,8 +1495,9 @@ bool t_artifact_value_visitor::visit_aligned_bonus(t_artifact_prop::t_aligned_bo
 	return false;
 }
 
-// Retail bug: the division by 200 leaves whole numbers only. Every shield and every armor below 200, up
-// to the plate mail with its 100, counts as nothing, and one with 300 counts like one with 200.
+// Retail bug: the division by 200 leaves whole numbers only. Every shield and every armor
+// below 200, up to the plate mail with its 100, counts as nothing, and one with 300
+// counts like one with 200.
 VA(0x0051c270, 0x173)
 bool t_artifact_value_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 {
@@ -1717,9 +1718,9 @@ bool t_artifact_value_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_ba
 	return false;
 }
 
-// Retail bug: the share of the spells that an artifact protects against is a division of whole numbers.
-// No artifact protects against all of them, so the share is always 0, and the computer sees no worth
-// in any protection from spells.
+// Retail bug: the share of the spells that an artifact protects against is a division of whole
+// numbers. No artifact protects against all of them, so the share is always 0, and the computer
+// sees no worth in any protection from spells.
 VA(0x0051ce80, 0x48c)
 bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect& effect)
 {

@@ -28,8 +28,30 @@ include/game/offense_type.h	0	0	-
 include/game/old_terrain_type.h	1	0	-
 include/game/open_gate_animation.h	0	0	-
 include/game/operating_system_interface.h	0	0	-
+include/game/options.h	0	0	-
+include/game/options_dialog.h	2	0	-
+include/game/os_file.h	0	0	-
+include/game/overlay_adv_object_image.h	24	0	-
+include/game/override_input_handler.h	1	0	-
+include/game/ownable_event.h	13	0	-
+include/game/ownable_garrisonable_adv_object.h	4	0	-
+include/game/owned_adv_object.h	3	0	-
+include/game/owned_array.h	6	0	-
+include/game/owned_ptr.h	10	0	-
+include/game/owned_scriptable_adv_object.h	1	0	-
+include/game/paint_surface.h	6	0	-
 include/game/password_challenge_listener.h	0	0	-
 include/game/password_entry_listener.h	0	0	-
+include/game/path_arrow.h	0	0	-
+include/game/path_search_type.h	0	0	two values that nothing sets have a number for a name
+include/game/persistant_grail_data_source.h	1	0	-
+include/game/pixel_24.h	4	0	-
+include/game/pixel_32.h	0	0	-
+include/game/pixel_format.h	0	0	-
+include/game/placed_event_trigger.h	4	0	-
+include/game/play_combat_animation.h	4	0	-
+include/game/play_combat_flight.h	0	0	-
+include/game/play_combat_walk.h	0	0	-
 include/game/puzzle_window.h	0	0	-
 include/game/report_combat_results.h	0	0	-
 src/game/new_map_options_dialog.cpp	22	0	-
@@ -41,8 +63,27 @@ src/game/obelisk_reward_type.cpp	1	1	-
 src/game/object_registration.cpp	19	0	2002 has t_subtype_table::add two bytes shorter
 src/game/obstacle_type.cpp	2	0	-
 src/game/open_gate_animation.cpp	2	0	-
+src/game/options.cpp	37	0	-
+src/game/options_dialog.cpp	13	0	-
+src/game/os_file.cpp	9	0	an error of the original
+src/game/overlay_adv_object_image.cpp	28	0	an error of the original
+src/game/override_input_handler.cpp	16	0	-
+src/game/ownable_event.cpp	20	0	-
+src/game/ownable_garrisonable_adv_object.cpp	39	0	two notes "Folded with" without Evidence
+src/game/owned_adv_object.cpp	11	0	-
+src/game/owned_scriptable_adv_object.cpp	9	0	-
+src/game/paint_surface.cpp	4	0	-
+src/game/palette_creator.cpp	0	0	-
+src/game/panic.cpp	4	0	-
 src/game/password_challenge_listener.cpp	6	4	the loop of is_finished stands twice, as in the original
 src/game/password_entry_listener.cpp	7	2	the loop of is_finished stands twice, as in the original
+src/game/path_arrow.cpp	5	0	-
+src/game/persistant_grail_data_source.cpp	4	1	-
+src/game/pixel_format.cpp	4	0	-
+src/game/placed_event_trigger.cpp	15	0	-
+src/game/play_combat_animation.cpp	4	0	two calls of the constructor in 2002 are not known
+src/game/play_combat_flight.cpp	7	1	2002 has compute_next_waypoint in another form
+src/game/play_combat_walk.cpp	7	0	-
 src/game/puzzle_window.cpp	10	1	two errors of the original
 src/game/report_combat_results.cpp	23	1	-
 

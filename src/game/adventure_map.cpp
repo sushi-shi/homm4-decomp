@@ -2708,6 +2708,7 @@ static void clear_danger(t_adventure_map& map)
 }
 
 // Marks the cells from which the army can attack in its next turn.
+// Evidence: in the build of 2002 the first tile stood in a variable, as the others do; Complete leaves the caller more room.
 static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_path_finder& finder)
 {
 	int                        movement = army.get_max_movement();
@@ -2721,9 +2722,7 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 
 	point = army.get_position();
 
-	t_adventure_tile& first_tile = map.get_adv_tile(point);
-
-	first_tile.set_dangerous(point.on_bridge, true);
+	map.get_adv_tile(point).set_dangerous(point.on_bridge, true);
 	for (; i != end; ++i)
 	{
 		point = *i;

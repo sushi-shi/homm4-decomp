@@ -86,7 +86,7 @@ static t_creature_type choose_creature(t_town_type alignment, bool in_water, int
 			continue;
 		if (traits.level < minimum_level || traits.level > maximum_level)
 			continue;
-		if (alignment != -1 && traits.alignment != alignment)
+		if (alignment != k_town_none && traits.alignment != alignment)
 			continue;
 		if (random(++count) == 0)
 			result = type;

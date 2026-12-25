@@ -952,7 +952,7 @@ void t_town::create_building(t_town_building building)
 	{
 		t_creature_type creature = get_traits(m_type, building).creature;
 
-		if (creature != -1)
+		if (creature != k_creature_none)
 			m_population[dwelling] = (get_traits(creature).growth + 1) * k_population_scale / 2;
 	}
 }

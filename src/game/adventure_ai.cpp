@@ -101,7 +101,7 @@ int const k_caravan_movement = 3000; // of a caravan in a day
 
 bool is_fixed_army(t_creature_array const& army)
 {
-	return army.get_patrol_radius() != -1 || army.get_importance() != 0;
+	return army.get_patrol_radius() != -1 || army.get_importance() != k_ai_importance_normal;
 }
 
 void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_size>& locks)

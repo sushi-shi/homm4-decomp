@@ -83,7 +83,7 @@ bool t_combat_object_model_base::read(std::streambuf& stream)
 			{
 				t_obstacle_type type = get_obstacle_type(keyword);
 
-				if (type != -1)
+				if (type != k_obstacle_none)
 					m_type = type;
 			}
 		}

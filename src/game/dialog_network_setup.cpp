@@ -716,7 +716,7 @@ VA(0x006e1100, 0x187)
 void t_network_setup::decrease_difficulty(t_button* button)
 {
 	m_harder_button->enable(true);
-	if (m_difficulty != 0)
+	if (m_difficulty != k_difficulty_novice)
 		enum_decr(m_difficulty);
 	set_difficulty(m_difficulty);
 
@@ -724,7 +724,7 @@ void t_network_setup::decrease_difficulty(t_button* button)
 
 	put(*message, m_difficulty);
 	get_network_manager()->send(0, message, false, true);
-	if (m_difficulty == 0)
+	if (m_difficulty == k_difficulty_novice)
 		m_easier_button->enable(false);
 }
 

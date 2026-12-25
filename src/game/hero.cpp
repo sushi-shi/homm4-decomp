@@ -1328,7 +1328,7 @@ void t_hero::get_income(int day, t_material_array& result) const
 			int period = 200 / remainder;
 			int shifted_day = day;
 
-			if (i <= 2)
+			if (i <= k_ore)
 				shifted_day += (i - 1) * period / 2;
 			else
 				shifted_day += (i - 3) * period / 4;

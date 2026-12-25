@@ -791,7 +791,7 @@ void t_adv_abandoned_mine::on_end_turn()
 	t_stationary_adventure_object::on_end_turn();
 }
 
-// Folded with t_quest_origin_site::update_state.
+// Evidence: folded with t_quest_origin_site::update_state.
 void t_adv_abandoned_mine::update_state()
 {
 	t_stationary_adventure_object::update_state();
@@ -799,7 +799,7 @@ void t_adv_abandoned_mine::update_state()
 		m_map->record_update_event(this, false);
 }
 
-// Folded with t_creature_bank::on_event_record_start.
+// Evidence: folded with t_creature_bank::on_event_record_start.
 void t_adv_abandoned_mine::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();

@@ -485,6 +485,9 @@ bool t_creature::read_from_map(std::streambuf& stream)
 	return true;
 }
 
+// Retail bug: this does not ask for the pass. A hero without a portrait makes his army wait for the
+// second pass (t_hero::preplacement), and that calls the creatures beside him once more. So their
+// number is adjusted to the difficulty twice: nine times as many for a champion, 44% for a novice.
 VA(0x0063e240, 0x80)
 bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 {

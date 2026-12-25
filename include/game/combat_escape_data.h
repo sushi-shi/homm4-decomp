@@ -1,6 +1,6 @@
 // Which ways out of a combat the two sides have, and to which towns they lead.
 //
-// Evidence: partial, and no name is known; homm4-symbols calls the class t_combat_town_info.
+// Evidence: no name is known; homm4-symbols calls the class t_combat_town_info.
 // t_battlefield holds a pointer to it at 0x470, can_retreat (0x0057a5b0), can_surrender
 // (0x0057b1f0) and the town gate (0x0061e6a0) read it. The constructor 0x007e66d0 and the
 // assignment in t_saved_combat (0x0080d540) give the layout.

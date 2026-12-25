@@ -246,7 +246,6 @@ bare number:in code	*	*[[][3-9][]]*	The place in a list whose places have no nam
 bare number:in code	*	*random(*	The limits of a roll, and the seed that tells it from the others.
 bare number:in code	*	*m_random)(*	The limits of a roll, and the seed that tells it from the others.
 bare number:in code	*	*cmp(*	The length of the text beside it.
-bare number:in code	*	*wrapper(*1000)*	The movement of creatures that stand in no army. Only a caravan has another.
 bare number:in code	*	put<unsigned short>(stream, [0-9]*);	The version of the file that is written.
 bare number:in code	*	case [0-9]*:*	The switch says what is compared.
 bare number:in code	*	return *[0-9]*;*	The name of the function says what the number is.

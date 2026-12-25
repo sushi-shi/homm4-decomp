@@ -582,7 +582,7 @@ void t_adv_dwelling::update_state()
 		m_map->record_update_event(this, false);
 }
 
-// Folded with t_creature_bank::on_event_record_start.
+// Evidence: folded with t_creature_bank::on_event_record_start.
 void t_adv_dwelling::on_event_record_start()
 {
 	t_owned_scriptable_adv_object::on_event_record_start();

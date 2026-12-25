@@ -953,6 +953,11 @@ int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object 
 	return compute_terrain_height(center);
 }
 
+t_point_2d<t_rational<int> > const& t_battlefield::get_view_ratio() const
+{
+	return get_battlefield_view_size(m_view_size).ratio;
+}
+
 VA(0x005634b0, 0x10)
 t_screen_point const& t_battlefield::get_view_size() const
 {
@@ -979,63 +984,68 @@ void t_battlefield::initialize_cell_map(t_battlefield_terrain_map const& map)
 }
 
 // The map of the terrain has a vertex for every other one of the battlefield. Those between get the mean height.
+// Evidence: the variables are those of the 2002 build. With two ints for `position` every register fits, here one does not.
 VA(0x00563580, 0x2f0)
 void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& map)
 {
 	int            size = m_vertices.get_size();
 	t_map_point_2d point;
-	int            row;
-	int            column;
+	t_map_point_2d position;
+	int            height;
 
-	point.row = 0;
-	for (row = 0; row < size; row += 2, point.row++)
+	for (position.row = 0, point.row = 0; position.row < size; position.row += 2, point.row++)
 	{
-		int start = m_vertices.get_row_start(row);
-		int stop = m_vertices.get_row_end(row);
+		int start = m_vertices.get_row_start(position.row);
+		int stop = m_vertices.get_row_end(position.row);
 
-		column = start;
+		position.column = start;
 		if (start & 1)
-			column++;
-		for (point.column = column >> 1; column < stop; column += 2, point.column++)
-			m_vertices.get(t_map_point_2d(row, column)).set_height(map.get_tile_vertex(point).get_height());
-		column = start;
-		if (!(start & 1))
-			column++;
-		for (point.column = column >> 1; column < stop; column += 2, point.column++)
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			m_vertices.get(t_map_point_2d(row, column))
-				.set_height((map.get_tile_vertex(point).get_height()
-			                 + map.get_tile_vertex(t_map_point_2d(point.row, point.column + 1)).get_height() + 1)
-			                / 2);
+			height = map.get_tile_vertex(point).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height(height);
+		}
+		position.column = start;
+		if (!(start & 1))
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
+		{
+			height = map.get_tile_vertex(point).get_height();
+
+			t_map_point_2d next(point.row, point.column + 1);
+
+			height += map.get_tile_vertex(next).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
 		}
 	}
-	point.row = 0;
-	for (row = 1; row < size; row += 2, point.row++)
+	for (position.row = 1, point.row = 0; position.row < size; position.row += 2, point.row++)
 	{
-		int start = m_vertices.get_row_start(row);
-		int stop = m_vertices.get_row_end(row);
+		int start = m_vertices.get_row_start(position.row);
+		int stop = m_vertices.get_row_end(position.row);
 
-		column = start;
+		position.column = start;
 		if (start & 1)
-			column++;
-		for (point.column = column >> 1; column < stop; column += 2, point.column++)
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			m_vertices.get(t_map_point_2d(row, column))
-				.set_height((map.get_tile_vertex(point).get_height()
-			                 + map.get_tile_vertex(t_map_point_2d(point.row + 1, point.column)).get_height() + 1)
-			                / 2);
+			height = map.get_tile_vertex(point).get_height();
+
+			t_map_point_2d next(point.row + 1, point.column);
+
+			height += map.get_tile_vertex(next).get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 1) / 2);
 		}
-		column = start;
+		position.column = start;
 		if (!(start & 1))
-			column++;
-		for (point.column = column >> 1; column < stop; column += 2, point.column++)
+			position.column++;
+		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
 			t_quad<t_battlefield_terrain_tile_vertex const&> vertices = map.get_tile_vertex_quad(point);
 
-			m_vertices.get(t_map_point_2d(row, column))
-				.set_height((vertices.left.get_height() + vertices.bottom.get_height() + vertices.right.get_height()
-			                 + vertices.top.get_height() + 2)
-			                / 4);
+			height = vertices.left.get_height() + vertices.bottom.get_height() + vertices.right.get_height()
+			         + vertices.top.get_height();
+			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 2) / 4);
 		}
 	}
 }
@@ -1734,9 +1744,9 @@ static t_cached_ptr<t_bitmap_group> get_message_icon(double scale)
 VA(0x00566b60, 0x34c)
 void t_battlefield::add_text(t_abstract_combat_object& object, std::string const& text, t_pixel_24 const& color, t_message_icon icon)
 {
-	t_map_point_3d       position = object.get_position();
-	t_screen_point       point;
-	t_cached_ptr<t_font> font;
+	t_map_point_3d               position = object.get_position();
+	t_screen_point               point;
+	t_cached_ptr<t_bitmap_group> bitmaps;
 
 	switch (icon)
 	{
@@ -1830,11 +1840,11 @@ void t_battlefield::remove_creature_label(t_abstract_combat_object* label)
 VA(0x005673c0, 0x263)
 t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object const* label, t_map_point_3d const& position) const
 {
-	t_screen_rect                        rect = label->get_rect();
-	t_screen_rect                        other_rect;
-	t_combat_object_list::const_iterator other = m_creature_labels.begin();
-	t_combat_object_list::const_iterator stop = m_creature_labels.end();
-	t_screen_point                       offset(0, 0);
+	t_screen_rect                                                       rect = label->get_rect();
+	t_screen_rect                                                       other_rect;
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator other = m_creature_labels.begin();
+	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator stop = m_creature_labels.end();
+	t_screen_point                                                      offset(0, 0);
 
 	rect += subcell_to_screen_point(position);
 
@@ -2978,6 +2988,7 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 	int                             size = attacker.get_footprint_size() + range * 2;
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
+	t_attackable_object*            other;
 	t_map_point_2d                  position = angle.position;
 	int                             arc = attacker.get_arc_attack();
 	std::list<t_attackable_object*> result;
@@ -3003,7 +3014,7 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 			if (object == 0)
 				continue;
 
-			t_attackable_object* other = object->get_attackable_object();
+			other = object->get_attackable_object();
 
 			if (!other->is_alive())
 				continue;
@@ -3490,8 +3501,6 @@ void t_battlefield::select_next_creature()
 		}
 	} while (!set_acting(creature));
 }
-
-static double const k_pi = 3.141592653589793;
 
 VA(0x0056f600, 0x1e3)
 bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* target, t_attack_angle& angle) const
@@ -5448,8 +5457,8 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 {
 	t_map_point_2d                                 cell;
 	t_combat_creature_list                         result;
-	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
+	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	unsigned long                                  time = get_time();
 	bool                                           is_on_map = cell_hit_test(point, cell);
 
@@ -5533,7 +5542,6 @@ void t_battlefield::mark_gate(bool is_open)
 	t_map_rect_2d  rect;
 	t_map_point_2d cell;
 
-	assert(m_gate != 0);
 	rect = m_gate->get_open_rect();
 	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
 	{
@@ -5934,8 +5942,11 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<unsigned short>(stream, t_abstract_combat_object::get_version());
 
 	t_combat_object_list::const_iterator object;
-	t_combat_object_list::const_iterator stop = m_objects.end();
-	int                                  count = m_objects.size();
+	t_combat_object_list::const_iterator stop;
+
+	stop = m_objects.end();
+
+	int count = m_objects.size();
 
 	for (object = m_objects.begin(); object != stop; ++object)
 	{

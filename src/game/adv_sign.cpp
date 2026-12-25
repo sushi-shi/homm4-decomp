@@ -56,6 +56,11 @@ void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	play_music(music);
 }
 
+int t_adv_sign::get_version() const
+{
+	return 2;
+}
+
 VA(0x0046ddb0, 0x69)
 bool t_adv_sign::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {

@@ -24,12 +24,12 @@ namespace
 }
 
 DATA(0x00ac7064)
-int g_rects_seached;
+int g_rects_seached = 0;
 // Dead in retail (never read).
 DATA(0x00ac7060)
-int g_node_searched;
+int g_node_searched = 0;
 
-static int calcualte_quadtree_size(int levels)
+int calcualte_quadtree_size(int levels)
 {
 	int size = 0;
 
@@ -376,7 +376,7 @@ void t_sorted_clip_list::remove(t_screen_rect const& rect)
 	}
 }
 
-static bool quadnode_intersect_with_rect(t_quadtree_node& node, t_screen_rect& rect)
+bool quadnode_intersect_with_rect(t_quadtree_node& node, t_screen_rect& rect)
 {
 	if (node.area.left < rect.right && rect.left < node.area.right && node.area.top < rect.bottom
 	    && rect.top < node.area.bottom)

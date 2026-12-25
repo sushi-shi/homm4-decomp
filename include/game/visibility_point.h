@@ -6,6 +6,7 @@
 
 #include "abstract_tile.h"
 #include "map_point_2d.h"
+#include "skill_type.h"
 
 class t_visibility_point : public t_map_point_2d
 {

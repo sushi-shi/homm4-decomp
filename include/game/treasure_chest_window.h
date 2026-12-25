@@ -20,10 +20,7 @@ public:
 	t_treasure_chest_window(t_window* parent, t_adv_treasure_chest* chest);
 
 protected:
-	void close_click(t_button* button)
-	{
-		close(true);
-	}
+	void close_click(t_button* button);
 	void create_buttons(t_screen_point origin);
 	void create_labels(t_screen_point origin);
 	void exp_change(t_button* button);

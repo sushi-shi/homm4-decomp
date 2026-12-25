@@ -77,10 +77,7 @@ public:
 	void set(t_new_map_file_info const& info);
 	void set_columns(int name_width, int size_x, int players_x, int humans_x, int allies_x, int difficulty_x, int map_type_x,
 	                 int column_width);
-	void set_highlighted(bool highlighted)
-	{
-		m_button->set_pressed(highlighted);
-	}
+	void set_highlighted(bool highlighted);
 	void set_visible(bool visible);
 
 protected:
@@ -195,7 +192,7 @@ protected:
 
 inline t_campaign_file_header& t_new_map_dialog::get_file_header()
 {
-	assert(m_files[m_selected]->get_file_header_ptr() != 0);
+	assert(m_folder_entries[m_selected_item]->get_file_header_ptr() != 0);
 	return *m_folder_entries[m_selected_item]->get_file_header_ptr();
 }
 

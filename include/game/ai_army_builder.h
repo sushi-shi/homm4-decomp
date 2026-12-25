@@ -26,10 +26,7 @@ public:
 	{
 		return m_cannot_change;
 	}
-	bool is_target_stronger() const // the first army gets the best creatures
-	{
-		return m_is_target_stronger;
-	}
+	bool is_target_stronger() const; // the first army gets the best creatures
 	float shuffle_armies(); // returns what the stronger army gains
 
 protected:

@@ -40,6 +40,8 @@ namespace mini_map_renderer_details
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
+		// Evidence: 2002 has it as an ordinary function in front of add_renderer. Complete, which added the third member, is
+		// inline here: with the ordinary one the state of the unwinding is stored before the members and not behind them.
 		t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
 		{
 		}
@@ -156,7 +158,7 @@ namespace
 	}
 
 	// Keeps the colors of the terrains in the layout of the screen.
-	class t_terrain_color_table_maintainer : public t_pixel_mask_viewer
+	class t_terrain_color_table_maintainer : private t_pixel_mask_viewer
 	{
 	public:
 		t_terrain_color_table_maintainer(unsigned short* (&color_table)[k_terrain_count]);
@@ -213,7 +215,7 @@ namespace
 	}
 
 	// Keeps the colors of the players in the layout of the screen.
-	class t_player_color_table_maintainer : public t_pixel_mask_viewer
+	class t_player_color_table_maintainer : private t_pixel_mask_viewer
 	{
 	public:
 		t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count]);

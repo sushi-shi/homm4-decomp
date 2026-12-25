@@ -552,8 +552,6 @@ void t_fireball::show_impact(t_map_point_2d position, bool mirrored)
 	place_fireball(position, mirrored);
 }
 
-static double const k_pi = 3.141592653589793;
-
 namespace
 {
 class t_inferno : public t_fireball

@@ -5,6 +5,7 @@
 #include <algorithm>
 
 #include "convert_16_bit.h"
+#include "elements_of.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "va.h"
@@ -76,7 +77,7 @@ bool t_metatile_texture_24::read(std::streambuf& stream)
 	int i;
 	int size;
 
-	for (i = 0; i < sizeof(m_tiles) / sizeof(m_tiles[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(m_tiles); i++)
 	{
 		if (!m_tiles[i].read(stream))
 			return false;
@@ -91,7 +92,7 @@ bool t_metatile_texture_24::read(std::streambuf& stream)
 // Dead in retail (never called):
 bool t_metatile_texture_24::write(std::streambuf& stream) const
 {
-	for (int i = 0; i < sizeof(m_tiles) / sizeof(m_tiles[0]); i++)
+	for (int i = 0; i < ELEMENTS_OF(m_tiles); i++)
 	{
 		if (!m_tiles[i].write(stream))
 			return false;

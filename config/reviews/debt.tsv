@@ -6,7 +6,6 @@ proven name	src/game/script_action_type.cpp	t_script_context	Only available() us
 same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.
 same function twice	src/game/cloud_animation.cpp	*	The type information of the game gives the two animations no common base with this function.
 same function twice	src/game/password_entry_listener.cpp	*	The type information of the game gives the two listeners no common base but t_network_message_processor.
-same function twice	src/game/spellbook_window.cpp	*	Two windows answer the same call of t_adventure_frame_listener, their only common base that has it.
 same class twice	src/game/dialog_file.cpp	t_directory_changer *	The debug build has both: this one takes a bool*, that of directory_changer.h throws.
 same class twice	src/game/script_adjust_luck_or_morale.cpp	*t_adjust_attribute_execution_context *	The type information of the game names the class once in each of the two files.
 same enum twice	include/game/*_actor_model_definition.h	*	The two sets of traits for the template t_actor_model_definition, which reads the same names from each.

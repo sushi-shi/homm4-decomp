@@ -106,12 +106,7 @@ struct t_creature_influence : public t_counted_object, public t_creature_influen
 // (0x0050C450 to 0x0050C4B0), nudge_creatures (0x005E54B0) sets the flag 0x18.
 struct t_combat_creature_ai_data
 {
-	t_combat_creature_ai_data()
-	{
-		is_nudged = false;
-		approximate_lifespan = -1;
-		clear();
-	}
+	t_combat_creature_ai_data();
 
 	void clear();
 
@@ -448,10 +443,7 @@ public:
 		return has_ability(k_ability_flying) || is_active(k_spell_flight);
 	}
 	bool                     is_incapacitated() const;
-	bool                     is_ranged() const
-	{
-		return has_ability(k_ability_ranged) && get_shots() > 0;
-	}
+	bool                     is_ranged() const;
 	bool                     is_selected() const
 	{
 		return m_is_selected;

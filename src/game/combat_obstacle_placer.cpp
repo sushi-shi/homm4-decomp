@@ -50,7 +50,7 @@ t_char_ptr_pair const k_frequency_keywords[] = {
 };
 
 DATA(0x00aaa3c8)
-t_enum_map<t_frequency_type> const k_frequency_keyword_map(
+t_enum_map<t_frequency_type> k_frequency_keyword_map(
 	k_frequency_keywords, k_frequency_keywords + sizeof(k_frequency_keywords) / sizeof(k_frequency_keywords[0]), k_frequency_count,
 	t_frequency_type(-1));
 
@@ -397,11 +397,13 @@ void t_combat_obstacle_placer::cut_path(int width)
 	t_map_point_2d end;
 
 	start.row = k_combat_start_position[0][0][0].row;
-	start.column = m_battlefield.get_random(k_combat_start_position[0][0][0].column, k_combat_start_position[0][0][6].column, 0, 0, 31);
+	start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
+	                                            k_combat_start_position[0][0][6].column, 0, 0, 31);
 	end.row = k_combat_start_position[0][1][0].row;
 	if (m_is_siege)
 		end.row = m_castle_row + 4;
-	end.column = m_battlefield.get_random(k_combat_start_position[0][1][0].column, k_combat_start_position[0][1][6].column, 0, 0, 32);
+	end.column = m_battlefield.get_random()(k_combat_start_position[0][1][0].column,
+	                                            k_combat_start_position[0][1][6].column, 0, 0, 32);
 	cut_path(start, end, width);
 }
 
@@ -416,7 +418,8 @@ void t_combat_obstacle_placer::cut_paths()
 		t_map_point_2d end;
 
 		start.row = k_combat_start_position[0][0][0].row;
-		start.column = m_battlefield.get_random(k_combat_start_position[0][0][0].column, k_combat_start_position[0][0][6].column, 0, 0, 33);
+		start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
+	                                            k_combat_start_position[0][0][6].column, 0, 0, 33);
 		end.row = m_castle_row + 3;
 		end.column = m_battlefield.get_gate_position().column + 3;
 		cut_path(start, end, 7);
@@ -642,7 +645,8 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	place_obstacle(choice.data->name, point);
 }
 
-// Not exact: the 2002 build adds t_map_point_2d(7, 7) to the corner, and calls four more functions after find_obstruction.
+// Not exact: VC6 copies more functions into the last part than in the original. The 2002 build has four more calls here,
+// from the finder on; Complete's code shows nothing of them, not even the zeros that another point would store.
 VA(0x0060A680, 0x469)
 void t_combat_obstacle_placer::execute()
 {
@@ -673,7 +677,12 @@ void t_combat_obstacle_placer::execute()
 		return;
 
 	t_combat_obstruction_finder finder(m_battlefield, m_is_siege);
+	// offset and last_offset are not used; their names and this reading are ours. Evidence: the distances between the calls of
+	// the 2002 build, which makes three points here and, as we read it, also ends the loop when the offset from the last point
+	// is the same as before. The game compares the points only.
+	t_map_point_2d              offset;
 	t_map_point_2d              last_point(-1, -1);
+	t_map_point_2d              last_offset(-1, -1);
 
 	while (finder.find_obstruction(point))
 	{

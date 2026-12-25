@@ -5,6 +5,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "button_cache.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -163,8 +164,7 @@ void t_hire_hero_dialog::create_class_buttons()
 	int                         lowest_cost = 0x7fff;
 	t_hero_class                hero_class;
 
-	for (hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count;
-	     hero_class = static_cast<t_hero_class>(hero_class + 1))
+	for (hero_class = k_hero_class_knight; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 	{
 		t_hero_data& data = m_hero_data[hero_class];
 

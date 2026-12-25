@@ -85,6 +85,20 @@ reason to write what nobody would write.
 | end of a `void` function | 0 | with `return;` | +1 |
 | a pointer as it is | 0 | converted to a base class | +3 |
 
+What a macro leaves costs too, although it makes no code (compiled with SP5's first pass). So "one pair of braces would fit" can
+always be read as "one `assert` would fit", and the assert is the likelier one: the game has hundreds, and `mark_gate` 0x00577b00
+and `create_buttons` 0x0083eeb0 were solved by one. In the debug build an assert is a call of `__assert`, so a function that
+agrees with it there lacks none that was written before October 2002.
+
+| Form | Cost |
+|---|---:|
+| a pair of braces round a statement or as the body of an `if` or a loop | +2 |
+| an `assert`, which is `((void)0);` in the game; `{}` as a statement | +2 |
+| a second semicolon, a local without a value | 0 |
+| `(void)x;` | +5 |
+| `do { ... } while (0)`, `if (true) { ... }` | +9 |
+| `if (0) f(x);` | +14 |
+
 `++i`, `i++` and `i += 1` cost the same, and so do two variables in one declaration or in two, and a value in the
 declaration or in a statement behind it.
 

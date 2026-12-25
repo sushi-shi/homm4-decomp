@@ -738,7 +738,7 @@ t_adventure_path_data const& t_adventure_path_finder::get_data(t_adv_map_point c
 	return m_path_map.get(point, true);
 }
 
-// Not exact: the game keeps data.previous.column in a register and the address of m_path_map in the frame.
+// Not exact: the first get() calls calculate_data_index, which the game expands there too; one tuple is missing for it.
 VA(0x00500160, 0x238)
 bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& path, unsigned int limit)
 {

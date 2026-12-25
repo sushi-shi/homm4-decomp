@@ -694,7 +694,7 @@ void t_adventure_object::on_scouting_range_changed(int new_range, int old_range)
 	}
 }
 
-bool t_adventure_object::process_timed_events(t_adventure_map& map, bool unknown)
+bool t_adventure_object::process_timed_events(t_adventure_map& map, bool new_day)
 {
 	return false;
 }

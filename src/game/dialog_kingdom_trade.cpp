@@ -8,6 +8,7 @@
 #include "bitmap_layer_window.h"
 #include "button.h"
 #include "button_cache.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -141,7 +142,7 @@ void t_dialog_kingdom_trade::init_dialog(std::string const& title, std::string c
 			flag_count++;
 		}
 	}
-	for (; flag_count < sizeof(m_flag_colors) / sizeof(m_flag_colors[0]); flag_count++)
+	for (; flag_count < ELEMENTS_OF(m_flag_colors); flag_count++)
 	{
 		m_flag_colors[flag_count] = k_player_none;
 		m_flag_buttons[flag_count] = 0;

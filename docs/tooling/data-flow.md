@@ -97,6 +97,8 @@ place without a review.
 The inline functions and macros, and where one of them is written out by hand, `homm4 sema inlines` (its `--help` says how to read a
 line). `inlines/game.tsv` is written by `homm4 inlines --write` from our source and the map of 2002; the other tables hold what the libraries give
 and were collected, in the same columns. `inlines/read/FILE.tsv` is the ledger of the functions that somebody has read beside them.
+`homm4 inlines --repeats` looks the other way, for text that stands three times and has no helper. The column `cost` comes from
+`homm4 vc6 costs`.
 
 ```
  src/  include/ ---------- trees, with libclang --> trees/UNIT.json --\

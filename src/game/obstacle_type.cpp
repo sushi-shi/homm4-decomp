@@ -2,6 +2,7 @@
 
 #include "obstacle_type.h"
 
+#include "elements_of.h"
 #include "enum_map.h"
 #include "va.h"
 
@@ -48,7 +49,7 @@ namespace
 		{ k_obstacle_castle_wall, "castle_wall" },
 		{ k_obstacle_special, "special" },
 	};
-	int const k_keyword_count = sizeof(k_keywords) / sizeof(k_keywords[0]);
+	int const k_keyword_count = ELEMENTS_OF(k_keywords);
 
 	t_enum_map<t_obstacle_type> k_keyword_map(k_keywords, k_keywords + k_keyword_count, k_obstacle_type_count,
 	                                          t_obstacle_type(-1));

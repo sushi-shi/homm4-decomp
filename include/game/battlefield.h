@@ -484,23 +484,10 @@ public:
 	{
 		return m_players;
 	}
-	// New functions of the game, the name is a guess. Both players of a network game get the same numbers.
-	long                                get_random_seed() const
-	{
-		return m_random->get_seed();
-	}
 	t_point_2d<t_rational<int> >        get_logical_point(t_screen_point const& point) const;
-	int                                 get_random(int creature_id_1, int creature_id_2, int purpose) const
-	{
-		return (*m_random)(creature_id_1, creature_id_2, purpose);
-	}
 	t_combat_random_number_generator&   get_random() const
 	{
 		return *m_random;
-	}
-	int                                 get_random(int minimum, int maximum, int creature_id_1, int creature_id_2, int purpose) const
-	{
-		return (*m_random)(creature_id_1, creature_id_2, purpose) % (maximum - minimum + 1) + minimum;
 	}
 	int                                 get_range_factor(t_combat_creature const& creature, t_combat_creature const& target) const;
 	// Who is hit if the creature shoots at the target.
@@ -526,10 +513,7 @@ public:
 		return m_map.get_size();
 	}
 	t_stationary_combat_object*         get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const;
-	t_point_2d<t_rational<int> > const& get_view_ratio() const
-	{
-		return get_battlefield_view_size(m_view_size).ratio;
-	}
+	t_point_2d<t_rational<int> > const& get_view_ratio() const;
 	t_screen_point const&               get_view_size() const;
 	t_combat_state                      get_state() const
 	{
@@ -727,7 +711,7 @@ protected:
 	t_isometric_map<t_battlefield_cell>               m_map;
 	t_vertex_map                                      m_vertices;
 	t_counted_ptr<t_combat_window>                    m_combat_window;
-	t_combat_object_list                              m_creature_labels;
+	std::list<t_counted_ptr<t_abstract_combat_object> > m_creature_labels;
 	t_combat_creature_list                            m_creatures;
 	t_combat_cursor_mode                              m_cursor_mode;
 	t_counted_ptr<t_combat_creature>                  m_shading_creature; // whose reach is shown
@@ -765,7 +749,7 @@ protected:
 	long                                              m_next_battlefield_id;
 	long                                              m_next_stationary_object_id;
 	t_bitmap_cursor                                   m_normal_cursor;
-	t_combat_object_list                              m_objects; // those with a smaller depth stand behind
+	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // those with a smaller depth stand behind
 	int                                               m_initial_hits[2];
 	std::list<t_handler>                               m_delayed_actions; // wait until all animations have ended
 	t_player*                                         m_players[2];

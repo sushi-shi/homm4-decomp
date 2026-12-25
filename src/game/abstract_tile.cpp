@@ -18,8 +18,6 @@ namespace
 	int const           k_visibility_bits = 3;
 	unsigned long const k_visibility_mask = 7;
 
-	double const k_pi = 3.14159265358979323846;
-
 	int const k_minimum_light = 0x1555;
 	int const k_maximum_light = 0xeaab;
 

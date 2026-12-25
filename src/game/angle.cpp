@@ -9,9 +9,6 @@
 #include <math.h>
 #include <stdlib.h>
 
-DATA(0x0097a9b0)
-double const k_pi = 3.14159265358979323846;
-
 VA(0x0051ed60, 0x3a)
 int get_angle(t_map_point_2d const& vector)
 {

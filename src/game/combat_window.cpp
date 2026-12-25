@@ -5,7 +5,6 @@
 #include "combat_window.h"
 
 #include <algorithm>
-#include <iostream>
 #include <list>
 #include <string>
 #include <vector>
@@ -76,6 +75,8 @@
 #include "toggle_button.h"
 #include "va.h"
 #include "windows_game.h"
+
+#include <iostream>
 
 // Texts of other files.
 extern t_external_string const k_text_ask_quit;

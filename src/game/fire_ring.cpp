@@ -89,8 +89,6 @@ bool t_fire_ring::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr
 
 static t_combat_actor_model_cache_set s_fire_ring_cache("spells.fire ring");
 
-static double const k_pi = 3.141592653589793;
-
 VA(0x00714dc0, 0x6b5)
 void t_fire_ring::execute(t_combat_creature& target)
 {

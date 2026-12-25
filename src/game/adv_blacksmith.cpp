@@ -41,13 +41,6 @@ namespace
 	t_object_registration<t_adv_random_conservatory> k_random_conservatory_registration(k_adv_object_random_conservatory);
 }
 
-// No evidence names the unit of this function: it stands here because this unit is the first that calls it.
-// Folded with t_adv_blacksmith_base::get_version.
-int get_installed_expansion()
-{
-	return 2;
-}
-
 VA(0x00435760, 0x1da)
 t_adv_blacksmith_base::t_adv_blacksmith_base(std::string const& model_name)
 	: t_single_use_object(model_name)

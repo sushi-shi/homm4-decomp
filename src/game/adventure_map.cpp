@@ -796,8 +796,9 @@ void t_adventure_map::remove_object(t_adventure_object* object)
 
 	unsigned int global_id = object->get_global_id();
 
-	if (global_id != 0)
-		m_global_ids.erase(global_id);
+	assign_global_id(0, global_id);
+	assert(global_id != 0);
+	assert(m_global_ids[global_id].get() != object);
 	on_floating_object(number);
 	t_map_renderer::on_removing_adv_object(*this, number);
 	t_mini_map_renderer::on_removing_adv_object(*this, number);
@@ -2191,14 +2192,14 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 	return true;
 }
 
-// The game has only the copy in place_object.
+// The game has only the copies in place_object and remove_object.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
 		return;
 	if (object != 0)
 	{
-		object->set_global_id_for_memory_cache(global_id);
+		object->set_global_id(global_id);
 		if (object->is_event_recordable())
 			m_global_ids[global_id] = object;
 	}
@@ -2708,6 +2709,7 @@ static void clear_danger(t_adventure_map& map)
 }
 
 // Marks the cells from which the army can attack in its next turn.
+// Evidence: in the build of 2002 the first tile stood in a variable, as the others do; Complete leaves the caller more room.
 static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_path_finder& finder)
 {
 	int                        movement = army.get_max_movement();
@@ -2721,9 +2723,7 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 
 	point = army.get_position();
 
-	t_adventure_tile& first_tile = map.get_adv_tile(point);
-
-	first_tile.set_dangerous(point.on_bridge, true);
+	map.get_adv_tile(point).set_dangerous(point.on_bridge, true);
 	for (; i != end; ++i)
 	{
 		point = *i;

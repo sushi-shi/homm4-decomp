@@ -822,10 +822,8 @@ void t_main_menu::new_game_clicked(t_button* button)
 	button = m_new_game_button;
 	menu->add_item(k_text_scenario, bound_handler(*this, &t_main_menu::start_scenario), "");
 	if (get_installed_expansion() == 0)
-	{
 		menu->add_item(k_text_campaign, add_argument(bound_handler(*this, &t_main_menu::start_campaign), k_original_game),
 		               "");
-	}
 	else
 	{
 		for (int i = get_installed_expansion(); i >= 0; i--)
@@ -833,10 +831,8 @@ void t_main_menu::new_game_clicked(t_button* button)
 			t_expansion_version version = static_cast<t_expansion_version>(i);
 
 			if (are_campaigns_available(version))
-			{
 				menu->add_item(k_text_new_campaigns[i],
 				               add_argument(bound_handler(*this, &t_main_menu::start_campaign), version), "");
-			}
 		}
 	}
 	menu->add_item(k_text_tutorial, bound_handler(*this, &t_main_menu::start_tutorial), "");
@@ -1516,7 +1512,6 @@ void t_main_menu::host_game(bool is_lan)
 	net_host(result == t_host_game::k_result_new_game);
 }
 
-// Not exact: two budgets, and the shared end of the function stands behind the choice of a saved game.
 VA(0x00772a20, 0xb91)
 void t_main_menu::net_host(bool is_new_game)
 {
@@ -1562,12 +1557,12 @@ void t_main_menu::net_host(bool is_new_game)
 
 		if (!dialog->run_modal(false))
 		{
-			get_network_manager()->terminate();
+			terminate_network();
 			return;
 		}
 		if (!check_carryin_data(dialog->get_file_header()))
 		{
-			get_network_manager()->terminate();
+			terminate_network();
 			return;
 		}
 
@@ -1576,7 +1571,7 @@ void t_main_menu::net_host(bool is_new_game)
 		description.set_application_data(header.name, header.description, header.difficulty, has_password, header.expansion);
 		if (!manager->start_host(m_game_info->m_player_name, description, *address))
 		{
-			get_network_manager()->terminate();
+			terminate_network();
 			ok_dialog(k_text_failed_listening, true, "", false);
 			return;
 		}
@@ -1587,7 +1582,7 @@ void t_main_menu::net_host(bool is_new_game)
 		manager->set_accepting_players(true);
 		if (!setup->run_modal(false))
 		{
-			get_network_manager()->terminate();
+			terminate_network();
 			return;
 		}
 		manager->set_accepting_players(false);
@@ -1600,11 +1595,10 @@ void t_main_menu::net_host(bool is_new_game)
 		set_new_game_players(map, setup->get_player_setup());
 		if (setup->is_password_checked() && !request_player_passwords(map.get()))
 		{
-			get_network_manager()->terminate();
+			terminate_network();
 			return;
 		}
 		launch_game(map);
-		return;
 	}
 	else
 	{
@@ -1612,45 +1606,46 @@ void t_main_menu::net_host(bool is_new_game)
 
 		if (!dialog->run_modal(false))
 			return;
-
-		t_saved_game_header const& header = dialog->get_header();
-
-		if (header.version < 49)
-		{
-			ok_dialog(k_text_old_version, true, "", false);
-			return;
-		}
-		description.set_application_data(header.map_name, header.description, header.map_difficulty, has_password,
-		                                 header.expansion);
-		if (!manager->start_host(m_game_info->m_player_name, description, *address))
-		{
-			get_network_manager()->terminate();
-			ok_dialog(k_text_failed_listening, true, "", false);
-			return;
-		}
-
-		t_counted_ptr<t_network_setup> setup =
-			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_is_lan);
-
-		manager->set_accepting_players(true);
-		if (!setup->run_modal(false))
-		{
-			get_network_manager()->terminate();
-			return;
-		}
-		manager->set_accepting_players(false);
-
-		t_player_setup const*          setups = setup->get_player_setup();
-		t_network_player_map           players(setups);
-		t_counted_ptr<t_adventure_map> map = read_saved_game_file(this, header, dialog->get_full_name(), &players);
-
-		if (map == 0)
-			return;
 		else
 		{
-			set_loaded_game_players(map, setups);
-			launch_saved_game(map);
-			return;
+			t_saved_game_header const& header = dialog->get_header();
+
+			if (header.version < 49)
+			{
+				ok_dialog(k_text_old_version, true, "", false);
+				return;
+			}
+			description.set_application_data(header.map_name, header.description, header.map_difficulty, has_password,
+			                                 header.expansion);
+			if (!manager->start_host(m_game_info->m_player_name, description, *address))
+			{
+				terminate_network();
+				ok_dialog(k_text_failed_listening, true, "", false);
+				return;
+			}
+
+			t_counted_ptr<t_network_setup> setup =
+				new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_is_lan);
+
+			manager->set_accepting_players(true);
+			if (!setup->run_modal(false))
+			{
+				terminate_network();
+				return;
+			}
+			manager->set_accepting_players(false);
+
+			t_player_setup const*          setups = setup->get_player_setup();
+			t_network_player_map           players(setups);
+			t_counted_ptr<t_adventure_map> map = read_saved_game_file(this, header, dialog->get_full_name(), &players);
+
+			if (map == 0)
+				return;
+			else
+			{
+				set_loaded_game_players(map, setups);
+				launch_saved_game(map);
+			}
 		}
 	}
 }
@@ -1693,15 +1688,11 @@ void t_main_menu::options_clicked(t_button* button)
 	int expansion = get_installed_expansion();
 
 	if (expansion >= k_gathering_storm && cinematic_exists(k_intro_names[k_gathering_storm]))
-	{
 		menu->add_item(k_text_replay_storm_intro,
 		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_gathering_storm), "");
-	}
 	if (expansion >= k_winds_of_war && cinematic_exists(k_intro_names[k_winds_of_war]))
-	{
 		menu->add_item(k_text_replay_x2_intro,
 		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_winds_of_war), "");
-	}
 	menu->add_item(k_text_credits_item, bound_handler(*this, &t_main_menu::credits_clicked), "");
 
 	t_screen_rect rect = to_client(button->get_screen_rect());
@@ -1826,10 +1817,8 @@ bool t_main_menu::net_async_connected(long result)
 		if (result == 0)
 			m_message_dialog->close_click_result(0, k_result_connected);
 		else
-		{
 			m_message_dialog->close_click_result(
 				0, result == DPNERR_INVALIDPASSWORD ? k_result_invalid_password : k_result_failed);
-		}
 	}
 	return true;
 }

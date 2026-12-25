@@ -61,7 +61,15 @@ bool t_password_challenge_listener::wait_for_passwords()
 	}
 	if (is_canceled())
 		return false;
-	return is_finished();
+
+	t_entry_map::iterator entry;
+
+	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
+	{
+		if (!entry->second.has_answered)
+			return false;
+	}
+	return true;
 }
 
 VA(0x007d8fe0, 0x494)
@@ -71,13 +79,13 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 	{
 		std::string           password;
 		t_player_color        color;
+		unsigned long         player_id;
 		t_entry_map::iterator entry;
 
 		switch (message->get_type())
 		{
 		case k_message_player_left:
-		{
-			unsigned long player_id = get<unsigned long>(*message);
+			player_id = get<unsigned long>(*message);
 
 			for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
 			{
@@ -90,9 +98,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 				}
 			}
 			break;
-		}
 		case k_message_password_entered:
-		{
 			color = t_player_color(get<unsigned char>(*message));
 			if (!read_string16(*message, password))
 				throw t_streambuf_read_failure();
@@ -113,12 +119,10 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 				get_network_manager()->send(entry->second.network_id, answer, false, true);
 			}
 			return true;
-		}
 		case k_message_password_canceled:
 			m_is_canceled = true;
 			if (m_dialog != 0 && m_dialog->is_open())
 				m_dialog->close(true);
-			break;
 		}
 	}
 	catch (...)

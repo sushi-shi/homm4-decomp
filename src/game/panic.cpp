@@ -53,11 +53,12 @@ void t_panic_move::operator()(t_window* window)
 
 // The cell that lies away from the attacker and costs the most to reach, but no more than six straight steps, for every
 // creature. One of several is drawn.
-static bool find_panic_destination(t_battlefield& battlefield, t_combat_path_finder& path_finder, int angle,
-                                   t_map_point_2d const& position, t_map_point_2d& destination, t_combat_creature const& creature,
-                                   t_combat_creature const& attacker)
+static bool find_panic_destination(t_battlefield& battlefield, t_combat_creature const& attacker, t_combat_creature const& creature,
+                                   t_combat_path_finder& path_finder, int angle, t_map_point_2d const& position,
+                                   t_map_point_2d& destination)
 {
 	t_map_point_2d              point;
+	t_map_point_2d              best_point; // Dead in retail (never used): the build of 2002 has it
 	std::vector<t_map_point_2d> points;
 	int                         best_cost;
 
@@ -123,7 +124,7 @@ bool t_combat_creature::begin_panic(t_combat_creature const& attacker)
 	t_map_point_2d       destination;
 	int                  angle = get_angle(attacker.get_footprint_center(), get_footprint_center());
 
-	if (find_panic_destination(get_battlefield(), path_finder, angle, get_cell_position(), destination, *this, attacker) == false)
+	if (find_panic_destination(get_battlefield(), attacker, *this, path_finder, angle, get_cell_position(), destination) == false)
 		return false;
 
 	t_combat_path path;

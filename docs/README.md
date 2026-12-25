@@ -8,22 +8,39 @@ Start with [Getting started](../README.md#getting-started) and
 
 - [Matching one function](matching/README.md)
 - [The second target](matching/second-target.md), the same source from another compiler
+- [Naming conventions](matching/naming.md)
+- [VC6 compiler reference](vc6/README.md): the [inliner](vc6/inliner.md), [control flow](vc6/control-flow.md),
+  [registers](vc6/regalloc.md) and the [state oracle](vc6/state-oracle.md)
 
-## The compiler
+## Formats and oracles
 
-- [Visual C++ 6.0](vc6/README.md)
-- [What it copies into the caller](vc6/inliner.md)
-- [The order of operations and jumps](vc6/control-flow.md)
-- [Registers](vc6/regalloc.md)
-- [What an unchanged function depends on](vc6/state-oracle.md)
+- [File formats](formats/README.md), [maps](formats/maps.md) and [saved games](formats/saved-games.md)
+- [The resource oracle](../tools/README.md) in Rust
 
-## Formats
+## Reconstruction
 
-- [The game's files](formats/README.md)
-- [Maps](formats/maps.md)
-- [Saved games](formats/saved-games.md)
+- [Source cleanup](cleanup/README.md)
 
-## Tools
+## Tooling and reference
 
-- [How data flows through them](tooling/data-flow.md)
+- [Data flow](tooling/data-flow.md) through the tools
 - [The tables in `config`](../config/README.md)
+- [Versions of the game](reference/retail-versions.md)
+- [Vendor dependencies](../vendor/README.md)
+
+## Outstanding work
+
+- [Open functions](todos/open-functions.md)
+- [Reconstruction debt](todos/reconstruction_debt.md)
+- [Unresolved data fields](todos/unresolved-data-fields.md)
+
+## Where things are
+
+| Folder | Contents |
+| --- | --- |
+| [src/game](../src/game), [include/game](../include/game) | The game |
+| [vendor](../vendor/README.md) | zlib 1.1.3, the library that the game contains and that has public source |
+| [config](../config/README.md) | Facts about the program, names, compiler flags and scores |
+| [scripts/homm4](../scripts/homm4) | The tools |
+| [tools](../tools/README.md) | Readers of the game's files in Rust, and the compiler tools |
+| [flake.nix](../flake.nix), [nix](../nix) | The compilers and other programs, with our patches |

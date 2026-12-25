@@ -67,23 +67,12 @@ you have not built it shows the scores of the last full build.
 the full method is in [AGENTS.md](AGENTS.md). The commands are those of
 homm3-decomp wherever both projects have them.
 
-## Where things are
-
-| Folder | Contents |
-| --- | --- |
-| [src/game](src/game), [include/game](include/game) | The game |
-| [vendor](vendor) | zlib 1.1.3, the library that the game contains and that has public source |
-| [config](config/README.md) | Facts about the program, names, compiler flags and scores |
-| [scripts/homm4](scripts/homm4) | The tools |
-| [tools](tools) | Readers of the game's files in Rust, and the compiler tools |
-| [flake.nix](flake.nix), [nix](nix) | The compilers and other programs, with our patches |
-
 ## Documentation
 
 - [All pages](docs/README.md)
 - [Match scores](docs/scores.md)
-- [File formats](docs/formats/README.md)
-- [How data flows through the tools](docs/tooling/data-flow.md)
+- [Functions that are still open](docs/todos/open-functions.md)
+- [Fields whose purpose is unknown](docs/todos/unresolved-data-fields.md#open-fields)
 
 ## Pinned executables
 

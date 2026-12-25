@@ -29,6 +29,8 @@ public:
 		}
 		return false;
 	}
+	// True if there is as little or less of any material. So a > b is true only if a has more of
+	// every one, and two that both lack a material are never larger than each other.
 	bool operator<=(t_material_array const& other) const
 	{
 		int const* ptr = m_data;

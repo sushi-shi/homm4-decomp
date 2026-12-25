@@ -638,6 +638,7 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 	m_map_type_window->move(map_type_point);
 }
 
+// The button calls its handler for this, too: a line that gets highlighted counts as clicked.
 void t_new_map_item::set_highlighted(bool highlighted)
 {
 	m_button->set_pressed(highlighted);

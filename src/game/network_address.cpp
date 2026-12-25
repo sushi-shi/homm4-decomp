@@ -64,8 +64,9 @@ void t_network_address::release()
 	}
 }
 
-// Retail bug: an address that was made here stays marked as owned, so that the new one is released
-// without a reference of its own.
+// Retail bug: m_is_owner stays as it was. So the reference that is added to a found
+// host's address is never given back, and an address in place of one that was made here
+// would be released without one.
 VA(0x007a51d0, 0x38)
 void t_network_address::set(IDirectPlay8Address* address, bool adds_reference)
 {

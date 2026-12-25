@@ -1,7 +1,7 @@
 // The row that shows how much of each material a player owns.
 //
-// Evidence: only the declaration, from the four functions of the unit (0x0078fda0) and the
-// constructor of the window that buys buildings (0x005a5d60).
+// Evidence: the debug map has the names. The constructor stands in that of the window that buys
+// buildings (0x005a5d60).
 #ifndef MATERIAL_DISPLAY_H
 #define MATERIAL_DISPLAY_H
 

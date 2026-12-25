@@ -28,6 +28,8 @@ t_adv_trading_post::t_adv_trading_post(std::string const& model_name)
 DATA(0x00a97f48)
 static t_external_string const k_trading_post_help("trading_post.misc");
 
+// Retail bug: where the marketplace explains how to trade, this window has its own name once more,
+// because the text trading_post.misc is nothing else.
 VA(0x00474110, 0x236)
 void t_adv_trading_post::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                           t_adventure_frame* frame)

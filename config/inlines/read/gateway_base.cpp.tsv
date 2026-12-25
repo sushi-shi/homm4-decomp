@@ -3,13 +3,13 @@ name	hash	note
 -::t_exit_scanner::get_blocking_army(t_adv_map_point &)	3e2f4e8f043c	exact; 2002 gives the unused point four arguments, the game's budget says it has none
 -::t_exit_scanner::scan_callback(const t_adv_map_point &, const t_adv_map_point &, bool &)	2d5537e45f27	form of 2002
 -::t_exit_scanner::t_exit_scanner(t_adventure_map &, t_army *, const t_gateway_base &, bool)	d48dac6b8912	size and calls equal to 2002
+receive_gateway_battle(t_adventure_frame *, t_network_message *)	f3fc6dd18048	network code of Complete, read
 t_gateway_base::get_balloon_help() const	222197f864f0	size and calls equal to 2002
 t_gateway_base::get_name() const	e03d87e5dbb7	size and calls equal to 2002
 t_gateway_base::get_version() const	8b3316bdc822	size and calls equal to 2002
-t_gateway_base::initialize(t_adventure_map &)	34ee264e3c6a	size and calls equal to 2002
+t_gateway_base::initialize(t_adventure_map &)	77705be2fc83	size and calls equal to 2002; the Mac program has two functions with this code and calls the other one here: get_model_type (0x4a2ce0), as in t_abstract_town::initialize; before: size and calls equal to 2002
 t_gateway_base::read(std::streambuf &, const t_qualified_adv_object_type &, int)	838f4bdf6774	size and calls equal to 2002
 t_gateway_base::read_from_map(std::streambuf &, t_progress_handler *)	9f5cbd805d19	size and calls equal to 2002
+t_gateway_base::send_battle_message(const t_army *, const std::string &) const	7f96974bcbd7	network code of Complete, read
 t_gateway_base::teleport_army(const t_gateway_base &, t_army *, t_adventure_frame *, bool, const std::string &, t_handler_1<t_army *>)	c709aa0e9447	compiled without the message to the other player (is_computer, is_local, get_name, send_battle_message) and with get_name() for exit.get_name(), with the assert in front of the first sound (put in): the calls are those of 2002; left: the fourth argument of ok_dialog (-2 five times) and the frame in front of the first assert (-3)
 t_gateway_base::write(std::streambuf &) const	e96dfce63b3d	size and calls equal to 2002
-receive_gateway_battle(t_adventure_frame *, t_network_message *)	f3fc6dd18048	network code of Complete, read
-t_gateway_base::send_battle_message(const t_army *, const std::string &) const	7f96974bcbd7	network code of Complete, read

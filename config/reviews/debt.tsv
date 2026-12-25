@@ -67,7 +67,6 @@ device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*
 device for the inliner	src/game/combat_obstacle_placer.cpp	t_map_point_2d*last_offset(-1,*-1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*saved_combat.get_battlefield();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_caravan_creation.cpp	m_new_army = 0;	Chosen for the match, not proven: the note above the function has the cost.
-device for the inliner	src/game/dialog_caravan_creation.cpp	m_buy_text->set_text(replacer(k_text_buy_*));	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -98,7 +97,7 @@ true or false as number	src/game/adventure_events_mover.cpp	*is_done() == true*	
 true or false as number	src/game/adventure_events_remove.cpp	*m_has_state == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adventure_events_spells_effect.cpp	*m_run_modal == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adventure_frame.cpp	*(m_is_replaying == true*	The game compares with 1 there, and with the plain condition its code would be another.
-true or false as number	src/game/adventure_frame.cpp	*get<bool>(*message) == true*	The game compares with 1 there, and with the plain condition its code would be another.
+true or false as number	src/game/adventure_frame.cpp	*get<unsigned char>(*message) == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adventure_map.cpp	*m_is_replay_map == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adventure_path_finder.cpp	*step.to.is_dangerous == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/bink_window.cpp	*== true*	The game compares with 1 there, and with the plain condition its code would be another.
@@ -107,6 +106,7 @@ true or false as number	src/game/memory_buffer.cpp	*has_put_buffer == true*	The 
 true or false as number	src/game/network_manager.cpp	*position.second == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/dialog_network_setup.cpp	*is_present[[]i] == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/school_of_magic.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
+true or false as number:compared	src/game/clip_list.cpp	*rect_overlap(* == true*	The debug build of 2002 has the comparison: its code is one byte longer than that of the plain condition, and equal to ours.
 true or false as number	src/game/sorted_clip_list.cpp	*== true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/war_institute.cpp	*are_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 bare block	src/game/help_balloon.cpp	{	The balloon gives the bitmap of the surface back there, before the text draws itself.
@@ -244,7 +244,6 @@ bare number:in code	*	*idle_processor([0-9]*	How often on_idle is called: the nu
 bare number:in code	*	*_window(*, 100, *	The delay between two pictures of an animation, in milliseconds.
 bare number:in code	*	*[[][3-9][]]*	The place in a list whose places have no names.
 bare number:in code	*	*random(*	The limits of a roll, and the seed that tells it from the others.
-bare number:in code	*	*m_random)(*	The limits of a roll, and the seed that tells it from the others.
 bare number:in code	*	*cmp(*	The length of the text beside it.
 bare number:in code	*	put<unsigned short>(stream, [0-9]*);	The version of the file that is written.
 bare number:in code	*	case [0-9]*:*	The switch says what is compared.
@@ -267,8 +266,6 @@ warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*towns->
 warning of clang:conditional-uninitialized	src/game/adventure_map.cpp	handler->increment(progress);	Never happens with a good file: only a count below zero gets into the loop without it.
 warning of clang:conditional-uninitialized	src/game/adventure_map.cpp	army->set_global_id(global_id);	Not read before it has a value: the same test stands in front of the place that sets it.
 warning of clang:conditional-uninitialized	src/game/adventure_spell.cpp	*best_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
-warning of clang:conditional-uninitialized	src/game/ai_combat_data_cache.cpp	*best_time)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
-warning of clang:conditional-uninitialized	src/game/ai_combat_data_cache.cpp	*lowest_value)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that. Without any enemy the function returns it as it is, but the caller then has nothing to use it for.
 warning of clang:sometimes-uninitialized	src/game/ai_value.cpp	*at_sea*	Retail bug, with a remark there.
 warning of clang:sometimes-uninitialized	src/game/battlefield.cpp	*m_castle_level*	The type of the town is handed on without a value where there is no castle, and only the castle asks for it.
 warning of clang:conditional-uninitialized	src/game/battlefield.cpp	*best_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
@@ -350,7 +347,6 @@ true or false as number	src/game/adventure_object_memory_cache.cpp	*is_empty(glo
 true or false as number	src/game/campaign_file.cpp	*name.empty() == true*	The debug build of 2002 has its length only with it.
 true or false as number	src/game/cross_campaign_carryover.cpp	*name.empty() == true*	The same function as in campaign_file, where the debug build of 2002 has its length only with it.
 true or false as number	src/game/override_input_handler.cpp	*flags[[]?] != true*	The debug build of 2002 has its length only with it.
-true or false as number	src/game/abstract_adventure_map.cpp	*vertex[[]*	The map has the vector as one of unsigned char, and its elements say yes or no.
 true or false as number	src/game/adventure_map.cpp	*team_is_human[[]*	The map has the vector as one of unsigned char, and its elements say yes or no.
 true or false as number	src/game/battlefield.cpp	*memset(result, *k_direction_count)*	Fills an array of bool.
 true or false as number	include/game/abstract_tile.h	*m_has_rock_terrain_transition(false)*	A field of one bit.
@@ -375,7 +371,6 @@ same constant twice	src/game/*	*k_drop_shadow_size *	The four dialogs share no h
 same constant twice	src/game/*	*k_team_view_nothing *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_view_cell_shift *	The adventure map and the battlefield have cells of their own; the two files of the map share adventure_map_view_cell.h, see docs/cleanup/code-review.md.
 same constant twice	src/game/*	*k_view_cell_size *	As k_view_cell_shift.
-same constant twice	src/game/*	*k_last_backpack_place *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 same function twice	include/game/rational.h	as *	The debug build of 2002 has both names.
 same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_for_answer *	Two classes, each in the unnamed namespace of its file.
 same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
@@ -578,7 +573,7 @@ bare number:in code	src/game/ai_value.cpp	result = skill.mastery * 20;	The formu
 bare number:in code	src/game/ai_value.cpp	float *factor = effect.get_amount() / 200;	A percentage, and the defense counts as half of the value.
 bare number:in code	src/game/ai_value.cpp	while (!artifacts.empty() && count < 4)	So many exchanges are tried at most.
 bare number:in code	src/game/army.cpp	*experience * (hero.get_level() - 1) / 10;	A tenth more for each level.
-bare number:in code	src/game/army.cpp	if (experience < get_experience_value() * 3)	Three times as strong as the other army.
+bare number:in code	src/game/army.cpp	if (experience < own_experience * 3)	Three times as strong as the other army.
 bare number:in code	src/game/army.cpp	set_patrol_radius(3);	In cells; an army that guards has no radius in the file.
 bare number:in code	src/game/random_monster.cpp	m_patrol_radius = 3;	In cells; an army that guards has no radius in the file.
 bare number:in code	src/game/army.cpp	if (move_cost > 500 *	The cost of five steps on ordinary ground.
@@ -685,7 +680,6 @@ bare number:in code	src/game/resource_file_dir.cpp	*data.begin() + data.size() -
 bare number:in code	src/game/respawn_point.cpp	creature_experience = experience * 2 / 3;	On land the army gets two thirds.
 bare number:in code	src/game/score_computer.cpp	*period + 1 > 8)	The table above ends with the eighth period; from there on each takes five percent.
 bare number:in code	src/game/score_computer.cpp	*percent* 30*	A percentage.
-bare number:in code	src/game/script_adjust_population.cpp	*m_dwelling_number > 8)	0 for all, or one of the eight dwellings.
 bare number:in code	src/game/sequence_loader.cpp	if (m_signal.wait(100))	A time in milliseconds.
 bare number:in code	src/game/sound.cpp	Sleep(250);	A time in milliseconds.
 bare number:in code	src/game/sound.cpp	format.nSamplesPerSec = 44100;	The name says what the number is.
@@ -740,7 +734,5 @@ placeholder	include/game/hero.h	*k_gender_unknown*	The name in an assert of 2002
 declared in a source	src/game/spellbook_window.cpp	k_script_font	The debug map has the name in mage_guild_window. Declared in the header of that window it asks for the cache of the font before the handlers, and in the program the handlers come first.
 warning of clang:shadow	src/game/abstract_tile.cpp	*k_pi = *	The program has both copies, and the function reads its own.
 call 2002 lacks	src/game/battlefield_window.cpp	t_counted_ptr<t_battlefield>::operator t_battlefield*	The statement is newer than the debug build, which has no t_combat_area_shader.
-call 2002 lacks	src/game/player.cpp	t_counted_ptr<t_sanctuary>::operator->*	The loop that sorts the sanctuaries is newer than the debug build, where the function only calls push_front.
 call 2002 lacks	src/game/script_give_skill.cpp	list<t_skill>::*() const*	The loop over the skills that the hero got is newer than the debug build, which has no context of an execution.
 call 2002 lacks	src/game/dialog_campaign_selection.cpp	t_counted_ptr<t_multi_scenario_campaign_file_header>::operator[*]*	The call of check_carryin_data is newer than the debug build.
-call 2002 lacks	src/game/battlefield.cpp	t_counted_ptr<t_combat_context>::operator->*	The statement is newer than the debug build, whose spellbook window takes no adventure frame. With a local for the context the release code differs.

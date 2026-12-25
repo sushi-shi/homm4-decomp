@@ -7,23 +7,10 @@
 #include "counted_object.h"
 #include "memory_buffer.h"
 
-class t_network_message : public t_counted_object, public t_memory_buffer
-{
-public:
-	t_network_message(void const* data, int size); // one that has arrived
-	t_network_message(int type);
-
-	int           get_type(); // reads it from the message
-	unsigned long get_sender_id() const; // the number of the computer
-	void          set_sender_id(unsigned long sender_id);
-
-private:
-	unsigned long m_sender_id;
-}; // SIZE(t_network_message, 0x7c)
-
 // The first six come from the connection.
 //
-// Evidence: the names are ours.
+// Evidence: the names are ours. The Mac version has the type: there the constructor of
+// t_network_message writes its parameter with put<t_network_message_type>.
 enum t_network_message_type
 {
 	k_message_connected = 0,              // followed by the result
@@ -95,5 +82,19 @@ enum t_network_message_type
 	k_message_skip_creature_id = 66,
 	k_message_no_retreat = 67             // the game has suggested a retreat to the sender, who fights on
 };
+
+class t_network_message : public t_counted_object, public t_memory_buffer
+{
+public:
+	t_network_message(void const* data, int size); // one that has arrived
+	t_network_message(t_network_message_type type);
+
+	int           get_type(); // reads it from the message
+	unsigned long get_sender_id() const; // the number of the computer
+	void          set_sender_id(unsigned long sender_id);
+
+private:
+	unsigned long m_sender_id;
+}; // SIZE(t_network_message, 0x7c)
 
 #endif

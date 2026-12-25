@@ -95,7 +95,7 @@ void t_combat_random_number_generator::set_seed(long seed)
 VA(0x00603930, 0x29)
 double t_combat_random_number_generator::operator()(double maximum, int id_1, int id_2, int purpose)
 {
-	double div = (*this)(id_1, id_2, purpose) * (1.0 / 0x7fff);
+	double div = (*this)(id_1, id_2, purpose) / 32767.0;
 
 	assert(div >= 0.0);
 	assert(div <= 1.0);

@@ -8,7 +8,7 @@ name	hash	note
 -::get_terrain_texture_info_array()	54f6f05ac63d	enum_incr put back in the two loops
 -::get_terrain_texture_ptr(t_terrain_type, int, int)	ad340109d6f8	enum_incr put back in the two loops
 -::get_terrain_texture_ptr_array()	85f5d9143f6c	enum_incr put back in the two loops
-get_metatile_texture(t_road_type, int)	6c16125c8da8	2 bytes more in the last assertion, whose comparison uses a register more there. Compiled with the sides exchanged, negated, as a difference, unsigned and long: none has both the 2 bytes and the turn of the registers at the end
-get_metatile_texture(t_terrain_type, int, int)	d4a47ff854e5	as the other get_metatile_texture: 2 bytes more in the last assertion; none of nine forms compiled has them together with the turn of the registers at the end
+get_metatile_texture(t_road_type, int)	6c16125c8da8	equal to 2002: the last assertion asks get_road_texture_info(road_type).count, not get_metatile_texture_count()
+get_metatile_texture(t_terrain_type, int, int)	d4a47ff854e5	equal to 2002: the last assertion asks get_terrain_texture_info(terrain, terrain_subtype).count, not get_metatile_texture_count()
 get_metatile_texture_count(t_road_type)	cbc876e1123c	enum_incr put back in the two loops
 get_metatile_texture_count(t_terrain_type, int)	e1c95eea2819	enum_incr put back in the two loops

@@ -98,10 +98,8 @@ t_attackable_object* t_abstract_combat_object::get_attackable_object()
 VA(0x0040f480, 0x33)
 int t_abstract_combat_object::get_depth() const
 {
-	int size = get_footprint_size();
-
-	size <<= 4;
-
+	int            footprint_size = get_footprint_size();
+	int            size = footprint_size << 4;
 	t_map_point_2d position = get_position();
 	int            depth = -(position.row + position.column + size);
 

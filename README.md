@@ -18,7 +18,7 @@ authoritative. Supply your own executables.
 
 **Windows `heroes4.exe`: 99.99% matched (MAX)**
 
-- Functions exact: 23,569 / 23,570 (99.99%), 99.84% of the code by size
+- Functions exact: 23,569 / 23,570 (99.99%), 99.95% of the code by size
 - Not solved: 2 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
 - Linked executable: 11.13% of the file identical to the original at the same offsets (766,752 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
@@ -28,7 +28,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,564 |   99.99% | last measured score                            |
+| CUR   |          23,567 |   99.99% | last measured score                            |
 | MAX   |          23,569 |   99.99% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one

@@ -17,10 +17,10 @@
 #include <map>
 #include <string.h>
 
+#include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
 #include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
-#include "adventure_object.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
@@ -29,6 +29,7 @@
 #include "convert_16_bit.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "isometric_map.h"
 #include "draw_adventure_tile.h"
 #include "draw_terrain.h"
 #include "footprint.h"
@@ -1281,6 +1282,7 @@ namespace
 
 		if (top_right_color == top_left_color && bottom_left_color == top_left_color && bottom_right_color == top_left_color)
 		{
+			assert(top_left_color != k_passability_color_none);
 			shade_adventure_tile(get_passability_color(top_left_color), dest, pos, clip_rect, heights);
 			return;
 		}
@@ -2337,13 +2339,16 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 
 	int source_top = rect.top - view_rect.bottom;
 
-	while (true)
+	// Chosen for the match, not proven: `end`, and `is_last` that is set to false twice. In 2002 this
+	// loop has the size of `for (;;)` and 10 bytes more in front of top_left(), in all four edges.
+	for (;;)
 	{
-		bool is_last;
+		int  end = rect.right;
+		bool is_last = false;
 
-		if (draw_rect.right >= rect.right)
+		if (draw_rect.right >= end)
 		{
-			draw_rect.right = rect.right;
+			draw_rect.right = end;
 			is_last = true;
 		}
 		else
@@ -2609,13 +2614,15 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 
 	int source_left = rect.left - (view_rect.left - width);
 
-	while (true)
+	// Chosen for the match, not proven: `end` and the first `false`, see draw_bottom_edge.
+	for (;;)
 	{
-		bool is_last;
+		int  end = rect.bottom;
+		bool is_last = false;
 
-		if (draw_rect.bottom >= rect.bottom)
+		if (draw_rect.bottom >= end)
 		{
-			draw_rect.bottom = rect.bottom;
+			draw_rect.bottom = end;
 			is_last = true;
 		}
 		else
@@ -2843,13 +2850,15 @@ void t_map_renderer::t_impl::draw_right_edge(t_screen_rect const& original_rect,
 
 	int source_left = rect.left - view_rect.right;
 
-	while (true)
+	// Chosen for the match, not proven: `end` and the first `false`, see draw_bottom_edge.
+	for (;;)
 	{
-		bool is_last;
+		int  end = rect.bottom;
+		bool is_last = false;
 
-		if (draw_rect.bottom >= rect.bottom)
+		if (draw_rect.bottom >= end)
 		{
-			draw_rect.bottom = rect.bottom;
+			draw_rect.bottom = end;
 			is_last = true;
 		}
 		else
@@ -3090,13 +3099,15 @@ void t_map_renderer::t_impl::draw_top_edge(t_screen_rect const& original_rect, t
 
 	int source_top = rect.top - (view_rect.top - height);
 
-	while (true)
+	// Chosen for the match, not proven: `end` and the first `false`, see draw_bottom_edge.
+	for (;;)
 	{
-		bool is_last;
+		int  end = rect.right;
+		bool is_last = false;
 
-		if (draw_rect.right >= rect.right)
+		if (draw_rect.right >= end)
 		{
-			draw_rect.right = rect.right;
+			draw_rect.right = end;
 			is_last = true;
 		}
 		else

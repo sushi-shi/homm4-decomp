@@ -223,6 +223,14 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	t_adv_map_point        position;
 
 	position = point;
+
+	// Retail bug: the direction of this first point is never set, and set_point copies it for the
+	// cell of the enemy itself. t_army_mover::initialize asks get_direction_offset for it when an
+	// army attacks, so that reads outside of its table for most values. The cell that comes out is
+	// only compared with the next one of the way, and an attack ends there.
+	//
+	// Evidence: a debug build fills the variables of a function with 0xcc, which makes 6 of these
+	// five bits, a valid direction. So the assertion there never told the authors.
 	point.move_cost = 0;
 	point.is_reached = true;
 	point.visible_enemy_can_attack = true;

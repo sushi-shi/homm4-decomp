@@ -16,7 +16,7 @@
 #include "alignment_relationship.h"
 // Evidence: in the debug build <iostream> is read here, behind ai_town_data_cache.h and in front
 // of army.h: with it all initializers have their numbers.
-#include <iostream>
+#include "debug_message.h"
 #include "army.h"
 #include "army_array.h"
 #include "army_info_window.h"
@@ -937,6 +937,10 @@ bool t_town::has_built() const
 }
 
 // A new dwelling has half of a week's growth, and half a creature more.
+//
+// Retail bug: nobody asks whether the building stands already. An event that builds it once more
+// sets the creatures that wait in the dwelling, or the portal, back to those of a new one, and
+// lets the heroes use a grove, an arena, an academy or training grounds again.
 VA(0x00894270, 0x130)
 void t_town::create_building(t_town_building building)
 {
@@ -1592,6 +1596,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -1634,6 +1639,7 @@ void receive_town_lost(t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -2025,12 +2031,12 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	t_creature_traits creature_traits = get_traits(creature);
 
 	title = replace_keywords(k_weekly_growth_title, "%Creature", creature_traits.name);
-	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * (1.0 / k_population_scale)));
+	text = replace_keywords(k_base_growth, "%growth", format_string(format, double(base_growth) / k_population_scale));
 	if (nobility_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_nobility_growth, "%growth",
-		                         format_string(format, nobility_growth * (1.0 / k_population_scale)), "%skill_name",
+		                         format_string(format, double(nobility_growth) / k_population_scale), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
 		                         hero->get_name(false));
 	}
@@ -2040,17 +2046,17 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, breeding_growth * (1.0 / k_population_scale)), "%Building",
+		                         format_string(format, double(breeding_growth) / k_population_scale), "%Building",
 		                         building_traits.name);
 	}
 	if (grail_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, grail_growth * (1.0 / k_population_scale)), "%Building", grail_name);
+		                         format_string(format, double(grail_growth) / k_population_scale), "%Building", grail_name);
 	}
 
-	double number = total_growth * (1.0 / k_population_scale);
+	double number = double(total_growth) / k_population_scale;
 
 	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
 	                         number > 1.0 ? creature_traits.plural_name : creature_traits.name);
@@ -3616,6 +3622,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -3675,6 +3682,7 @@ void receive_killed_caravans(t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -3901,9 +3909,10 @@ t_skill_mastery t_town::get_anti_stealth_level() const
 VA(0x008a1260, 0x9f)
 bool t_outpost::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	int const k_outpost_map_version = 1;
+	int       version = get<unsigned short>(stream);
 
-	if (version < 0 || version > 1)
+	if (version < 0 || version > k_outpost_map_version)
 		return false;
 
 	int color;

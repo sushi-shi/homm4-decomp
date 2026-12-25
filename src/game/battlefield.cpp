@@ -4366,8 +4366,8 @@ void t_battlefield::end_combat()
 	t_creature_array**               armies = get_armies();
 	int                              i;
 
-	leaders[0] = &m_armies[0]->get_leader();
-	leaders[1] = &m_armies[1]->get_leader();
+	leaders[0] = &armies[0]->get_leader();
+	leaders[1] = &armies[1]->get_leader();
 	stop_music();
 	reset_wands(m_creatures);
 
@@ -4403,7 +4403,7 @@ void t_battlefield::end_combat()
 	report_combat_results(armies, m_players, losses, m_combat_window->get_result(), m_combat_window, m_is_town_battle, leaders,
 	                      *m_escape_data);
 
-	t_counted_ptr<t_battlefield> self = this;
+	t_counted_ptr<t_battlefield> self(this);
 
 	clear();
 	m_combat_window->close(true);
@@ -4417,7 +4417,7 @@ void t_battlefield::end_combat()
 			}
 			catch (std::exception& error)
 			{
-				std::string text = "send_remote_combat_completed threw exception ";
+				std::string text("send_remote_combat_completed threw exception ");
 
 				text += error.what();
 			}
@@ -4426,7 +4426,7 @@ void t_battlefield::end_combat()
 	else
 	{
 		t_adventure_map* map = context->get_adventure_map();
-		t_adv_map_point  location = context->get_location();
+		t_adv_map_point  location(context->get_location());
 
 		post_process_apply_combat_results(armies, m_players, losses, result, context->get_location(), context->get_adventure_frame(),
 		                                  context->get_town());

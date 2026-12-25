@@ -288,7 +288,7 @@ void t_army::update_state()
 			remove_from_owner_graveyard_list();
 			remove_from_owner_army_list();
 
-			std::string name = "ships.";
+			std::string name("ships.");
 
 			name += k_town_keyword[m_boat_type];
 			model = get_adv_actor_model_cache(name).get();
@@ -309,7 +309,7 @@ void t_army::update_state()
 			add_to_owner_graveyard_list();
 			m_boat_type = k_town_none;
 
-			std::string name = "tombstones.";
+			std::string name("tombstones.");
 
 			name += k_town_keyword[leader.get_alignment()];
 			model = get_adv_actor_model_cache(name).get();
@@ -320,7 +320,7 @@ void t_army::update_state()
 			add_to_owner_army_list();
 			if (is_boat())
 			{
-				std::string name = "ships.";
+				std::string name("ships.");
 
 				name += k_town_keyword[m_boat_type];
 				model = get_adv_actor_model_cache(name).get();

@@ -118,6 +118,22 @@ void t_impl::set_model(t_resource_cache<t_adv_object_model> const& model)
 	m_flag.swap(flag);
 }
 
+// Dead in retail (never called).
+t_impl& t_impl::operator=(t_impl const& other)
+{
+	t_owned_ptr<t_adv_object_flag> flag;
+
+	if (other.m_flag.get() != 0)
+		flag.reset(new t_adv_object_flag(*other.m_flag));
+	m_model = other.m_model;
+	m_flag_subimage = other.m_flag_subimage;
+	m_model_name = other.m_model_name;
+	m_time_offset = other.m_time_offset;
+	m_flag_color = other.m_flag_color;
+	m_flag.swap(flag);
+	return *this;
+}
+
 } // namespace abstract_stationary_adv_object_details
 
 VA(0x00411f00, 0x4b)

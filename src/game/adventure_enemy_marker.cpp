@@ -139,8 +139,8 @@ t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool
 		t_adv_map_point start = point;
 
 		start.row &= ~(t_adv_path_sector::k_size - 1);
-		start.row -= 2;
 		start.column &= ~(t_adv_path_sector::k_size - 1);
+		start.row -= 2;
 		start.column -= 2;
 		sector->set_enemies_marked(true);
 

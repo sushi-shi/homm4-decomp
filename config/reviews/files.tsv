@@ -164,7 +164,7 @@ src/game/adv_whirlpool.cpp	5	0
 include/game/adv_whirlpool.h	0	0	
 src/game/adv_windmill.cpp	15	0	the music that does not come back
 include/game/adv_windmill.h	0	0	
-src/game/adventure_enemy_marker.cpp	17	0	
+src/game/adventure_enemy_marker.cpp	17	1	mark_enemy, mark_enemies and find_blocked_directions differ from the debug build by things not known
 include/game/adventure_enemy_marker.h	16	0	
 src/game/adv_blacksmith.cpp	21	0	the test for "allowed" looks up the item instead of the weapon; the conservatory can divide by 0
 include/game/adv_blacksmith.h	2	0	

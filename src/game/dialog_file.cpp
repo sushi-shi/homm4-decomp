@@ -368,7 +368,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.expansion = get<int>(stream);
 	else
 		header.expansion = 0;
-	header.id = get<int>(stream);
+	header.random_seed = get<int>(stream);
 	if (header.version >= 30)
 	{
 		if (!header.campaign.read(stream))
@@ -478,7 +478,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	write(stream, k_signature, sizeof(k_signature));
 	put(stream, k_current_version);
 	put<int>(stream, header.expansion);
-	put(stream, header.id);
+	put(stream, header.random_seed);
 	if (!header.campaign.write(stream))
 		return false;
 	put<unsigned short>(stream, header.scenario_number);

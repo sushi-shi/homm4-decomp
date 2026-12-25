@@ -43,7 +43,7 @@ t_adventure_object::on_begin_turn()	b4f911769096	equal to 2002
 t_adventure_object::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	b4f911769096	equal to 2002
 t_adventure_object::on_end_turn()	b4f911769096	equal to 2002
 t_adventure_object::on_event_record_start()	b4f911769096	Complete's own, not in 2002; read, nothing written out
-t_adventure_object::on_move_begin()	3605a04b457d	equal to 2002
+t_adventure_object::on_move_begin()	0f7ee1c9aa2c	equal to 2002; the Mac program has two functions with this code and calls the other one here: on_moving_adv_object, which nobody else calls; before: equal to 2002
 t_adventure_object::on_move_end()	945048c3e653	equal to 2002
 t_adventure_object::on_owner_changed(int, int)	ecf10c5fc57c	equal to 2002
 t_adventure_object::on_removed()	6808415bcdd4	equal to 2002
@@ -60,7 +60,7 @@ t_adventure_object::read_from_map(std::streambuf &, t_progress_handler *)	4cf4d0
 t_adventure_object::right_click(const t_mouse_event &, t_adventure_frame *)	b4f911769096	equal to 2002
 t_adventure_object::scan_adjacent_spaces(t_handler_3<const t_adv_map_point &, const t_adv_map_point &, bool &>, t_adv_map_point &) const	a94e9fd2c686	compiled with get_direction_offset(direction) for the table of offsets and with two more points of two numbers that nobody uses, one in front of size and one behind it: equal. Their names are not known, and Complete has the table
 t_adventure_object::set_event_recordable(bool)	357d58371fc4	equal to 2002
-t_adventure_object::sink_object()	f0d043f95d6d	equal to 2002
+t_adventure_object::sink_object()	f0d043f95d6d	equal to 2002; the Mac program's sink_object calls on_object_sunk (0x590fa0) and only place_object calls on_object_placed (0x591150)
 t_adventure_object::t_adventure_object()	6b955e0f3423	equal to 2002
 t_adventure_object::trigger_event(t_army &)	471923a36e09	equal to 2002
 t_adventure_object::update_state()	b4f911769096	equal to 2002

@@ -269,6 +269,9 @@ void t_adv_obelisk::place(t_adventure_map& map, t_adv_map_point const& point)
 	map.add_obelisk(*this);
 }
 
+// Retail bug: it divides by the obelisks that the player has seen, and not by those that are still
+// missing. So each one is worth less than the one before, and the last, which shows the treasure,
+// least of all.
 VA(0x0044a430, 0x91)
 float t_adv_obelisk::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {

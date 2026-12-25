@@ -1028,6 +1028,9 @@ bool t_army::write_object(std::streambuf& stream) const
 	return true;
 }
 
+// Retail bug: m_position is set only by place(), after this. So m_trigger_location is no place of
+// the map, and after loading the army sets off the events of its cell once more, for example when
+// its window is closed.
 VA(0x00523640, 0x373)
 bool t_army::read(std::streambuf& stream, int version)
 {

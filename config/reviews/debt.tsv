@@ -97,7 +97,7 @@ true or false as number	src/game/adventure_events_mover.cpp	*is_done() == true*	
 true or false as number	src/game/adventure_events_remove.cpp	*m_has_state == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adventure_events_spells_effect.cpp	*m_run_modal == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adventure_frame.cpp	*(m_is_replaying == true*	The game compares with 1 there, and with the plain condition its code would be another.
-true or false as number	src/game/adventure_frame.cpp	*get<bool>(*message) == true*	The game compares with 1 there, and with the plain condition its code would be another.
+true or false as number	src/game/adventure_frame.cpp	*get<unsigned char>(*message) == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adventure_map.cpp	*m_is_replay_map == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adventure_path_finder.cpp	*step.to.is_dangerous == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/bink_window.cpp	*== true*	The game compares with 1 there, and with the plain condition its code would be another.

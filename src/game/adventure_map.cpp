@@ -6471,8 +6471,8 @@ int t_adventure_map::get_next_human_player() const
 	return number;
 }
 
-// Evidence: 2002 has neither the two flags nor net_send_hold_updates. The game calls size() in get_next_player, which
-// we copy.
+// Evidence: 2002 has neither the guard nor net_send_hold_updates, but one more call behind decrement_victory_timer that
+// left no code. The game calls size() in get_next_player, which we copy.
 VA(0x004e5b00, 0x188)
 void t_adventure_map::process_day_end(t_adventure_frame* frame)
 {

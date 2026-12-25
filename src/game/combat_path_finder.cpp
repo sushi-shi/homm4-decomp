@@ -90,6 +90,7 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 	}
 }
 
+// Evidence: the places of the two asserts and the lengths of their conditions are those of the debug build, the words are ours.
 VA(0x0060CAE0, 0x120)
 void t_combat_path_finder::tower_initialization()
 {
@@ -354,6 +355,7 @@ void t_combat_path_finder::generate_paths()
 			{
 				if (data.is_reached)
 					continue;
+				// Evidence: place and length are those of the debug build, the words are ours.
 				assert(old_data.is_in_attack_reach);
 
 				int distance = old_data.attack_distance + (direction & 1) + 2;

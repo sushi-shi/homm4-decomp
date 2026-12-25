@@ -5,11 +5,11 @@
 #include <vector>
 
 #include "angle.h"
+#include "attack.h"
 #include "battlefield.h"
 #include "battlefield_metrics.h"
 #include "can_cast.h"
 #include "combat_action_message.h"
-#include "combat_action_text.h"
 #include "combat_path_finder.h"
 #include "handler.h"
 #include "keyword_replacer.h"

@@ -1,0 +1,18 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+build_extended_key_flags()	f05e236def58	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+check_hotkeys(const std::vector<t_key_event> &, const t_key_event &)	9fb0670743f4	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_key_event::check_key_event(char, unsigned int) const	b6e4e9ba1c18	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_key_event::check_key_event(const t_key_event &) const	23c5cd0866b7	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_key_event::check_key_event(t_key_code, unsigned int) const	2d7a936d17eb	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_key_event::t_key_event(char, unsigned int)	692dd1bfc1d7	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_key_event::t_key_event(t_key_code, unsigned int)	692dd1bfc1d7	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_key_event::~t_key_event()	b4f911769096	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_override_input::char_event(char *, bool *)	d903b4b8847b	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_override_input::common_constructor()	4103f5b6c7dc	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_override_input::key_event(t_key_code *, bool *)	d1414a756c0c	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_override_input::mouse_event(t_mouse_event *, bool *)	9278ffc4eb2b	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_override_input::non_handled_mouse_event(t_mouse_event *, bool *)	08b9f6f83139	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_override_input::t_override_input()	13411ea493a1	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_override_input::t_override_input(const std::vector<bool> &)	560ec2803c38	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_override_input::~t_override_input()	251623f45234	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

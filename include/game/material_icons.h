@@ -3,9 +3,10 @@
 #define MATERIAL_ICONS_H
 
 #include "bitmap_group_cache.h"
-#include "bitmap_layer.h"
 #include "cached_ptr.h"
 #include "material.h"
+
+class t_bitmap_layer;
 
 extern t_bitmap_group_cache g_material_icons; // one layer for each material
 

@@ -3,6 +3,7 @@
 #include "dialog_cinematic.h"
 
 #include "adventure_map.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"

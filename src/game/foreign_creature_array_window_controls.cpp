@@ -88,6 +88,6 @@ VA(0x0071cde0, 0x36)
 void clear_foreign_creature_array_window_controls(t_creature_array_window* window)
 {
 	window->set_allow_drags(true);
-	window->set_drag_validate_handler(0);
-	window->set_split_min_max_handler(0);
+	window->set_drag_validate_handler(t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&>());
+	window->set_split_min_max_handler(t_handler_1<t_creature_array_window::t_split_min_max_data&>());
 }

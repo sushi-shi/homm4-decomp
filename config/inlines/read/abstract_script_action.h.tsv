@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_abstract_script_action::t_factory::~t_factory()	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_abstract_script_action::~t_abstract_script_action()	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_script_action_base::clone() const	50b17a4a27ba	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_script_action_base::get_type() const	8ceec97d6519	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_script_action_factory::create() const	062cab71af9b	h4-combatwin	nothing proposed, nothing found; as in 2002
+t_script_action_factory::t_script_action_factory<t_type>()	b4f911769096	h4-combatwin	nothing proposed, nothing found; as in 2002

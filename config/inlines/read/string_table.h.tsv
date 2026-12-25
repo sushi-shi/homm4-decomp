@@ -1,0 +1,13 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+operator!=(const t_string_table_const_iterator &, const t_string_table_const_iterator &)	7f34e43857cc	names3	read beside 2002, nothing lost
+operator==(const t_string_table_const_iterator &, const t_string_table_const_iterator &)	1cda781fbd98	names3	read beside 2002, nothing lost
+read(std::streambuf &, t_string_table &)	d54417d6321c	names3	read beside 2002, nothing lost
+t_string_table::begin() const	40b5931ac802	names3	read beside 2002, nothing lost
+t_string_table::end() const	42920ec11987	names3	read beside 2002, nothing lost
+t_string_table::size() const	40291e8618ca	names3	read beside 2002, nothing lost
+t_string_table::t_string_table()	b4f911769096	names3	read beside 2002, nothing lost
+t_string_table_const_iterator::operator*() const	d4ae0d293bb2	names3	read beside 2002, nothing lost
+t_string_table_const_iterator::operator++()	4bed5e23ff9d	names3	read beside 2002, nothing lost
+t_string_table_const_iterator::operator++(int)	195a14d4b08e	names3	read beside 2002, nothing lost
+t_string_table_const_iterator::t_string_table_const_iterator(const t_string_table &, unsigned int)	020108829387	names3	read beside 2002, nothing lost

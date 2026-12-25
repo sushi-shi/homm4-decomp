@@ -228,7 +228,7 @@ private:
 	std::vector<t_button*>               m_kick_buttons;
 	std::vector<t_text_window*>          m_player_windows; // the names of the other players
 	std::vector<unsigned long>           m_player_ids;
-	std::string                          m_unknown_19c; // is not used
+	std::string                          m_unknown_19c; // Dead in retail (never used)
 	t_player_setup                       m_player_setup[k_max_players];
 	bool                                 m_shows_address;    // of this computer, for those that shall join
 	int                                  m_turn_limit_index; // in the list of the times

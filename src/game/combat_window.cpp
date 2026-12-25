@@ -55,6 +55,7 @@
 #include "main_menu.h"
 #include "map_rect_2d.h"
 #include "memory_window.h"
+#include "menu_commands.h"
 #include "music.h"
 #include "network_manager.h"
 #include "network_message.h"
@@ -86,14 +87,6 @@ extern t_external_string const k_text_shots;
 
 // Of combat_ai.cpp: asks the player whether the other side may surrender.
 bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced);
-
-enum t_menu_item
-{
-	k_menu_quit = 0x69,
-	k_menu_load_game = 0x8060,
-	k_menu_save_game = 0x8061,
-	k_menu_new_game = 0x8081
-};
 
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
@@ -663,12 +656,12 @@ void t_combat_window::initialize()
 	t_player*         attacker = attacking_army->get_owner();
 	t_player*         defender = defending_army->get_owner();
 
-	t_adventure_map*  map = m_context->get_adventure_map(); // not used
+	t_adventure_map*  map = m_context->get_adventure_map(); // Dead in retail (never read)
 
 	t_adventure_frame*    frame = m_context->get_adventure_frame();
 	t_screen_rect         rect = get_parent()->get_client_rect();
 	t_screen_point        point(0, 0);
-	t_cached_ptr<t_sound> sound; // not used
+	t_cached_ptr<t_sound> sound; // Dead in retail (never used): the game builds and destroys it
 
 	m_declined_retreat = false;
 	close_active_sounds();
@@ -857,7 +850,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
 
 			tile.set_terrain(terrain);
-			tile.set_terrain_subtype(texture & 1);
+			tile.set_terrain_subtype(texture);
 		}
 	}
 }
@@ -1429,7 +1422,7 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
 	t_adv_map_point const&     location = m_context->get_location();
 	t_battlefield_terrain_map& map = *m_terrain_map;
-	int                        rows = map.get_size(); // not used
+	int                        rows = map.get_size(); // Dead in retail (never read)
 	int                        size = map.get_size();
 
 	t_combat_random_number_generator                             random(seed, 0);
@@ -2484,8 +2477,11 @@ static void kill_creatures(t_battlefield& battlefield, bool defender)
 
 	for (; it != end; ++it)
 	{
-		if ((*it)->belongs_to_defender() == defender)
-			(*it)->set_number(0);
+		t_combat_creature& creature = **it;
+
+		if (creature.belongs_to_defender() != defender)
+			continue;
+		creature.set_number(0);
 	}
 }
 

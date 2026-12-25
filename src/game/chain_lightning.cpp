@@ -113,19 +113,21 @@ static void get_next_target_list(t_battlefield& battlefield, t_combat_creature c
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	t_map_point_2d                   offset;
 	t_map_point_2d                   center = last_target->get_footprint_center();
 	int                              best_distance;
 
 	targets.clear();
+
+	t_combat_creature_list::const_iterator old_target;
+
 	for (; iterator != end; iterator++)
 	{
-		if (std::find(old_targets.begin(), old_targets.end(), *iterator) != old_targets.end())
+		old_target = std::find(old_targets.begin(), old_targets.end(), *iterator);
+		if (old_target != old_targets.end())
 			continue;
 		if (!can_affect(*caster, k_spell_chain_lightning, **iterator))
 			continue;
-
-		t_map_point_3d offset;
-
 		offset = (*iterator)->get_footprint_center() - center;
 
 		int distance = offset.row * offset.row + offset.column * offset.column;

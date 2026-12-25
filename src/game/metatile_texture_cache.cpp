@@ -2,6 +2,7 @@
 
 #include "metatile_texture_cache.h"
 
+#include <assert.h>
 #include <vector>
 
 #include "abstract_resource_cache.h"
@@ -249,7 +250,7 @@ namespace
 		assert(is_first_terrain_call);
 		if (is_first_terrain_call)
 		{
-			for (t_terrain_type type = t_terrain_type(0); type < k_terrain_count; enum_incr(type))
+			for (t_terrain_type type = k_terrain_water; type < k_terrain_count; enum_incr(type))
 			{
 				int subtype_count = get_terrain_subtype_count(type);
 
@@ -276,7 +277,7 @@ namespace
 		assert(is_first_road_call);
 		if (is_first_road_call)
 		{
-			for (t_road_type type = t_road_type(1); type < k_road_type_count; enum_incr(type))
+			for (t_road_type type = k_road_gravel; type < k_road_type_count; enum_incr(type))
 			{
 				int texture_count = get_road_texture_info(type).count;
 

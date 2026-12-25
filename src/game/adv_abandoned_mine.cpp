@@ -7,6 +7,7 @@
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
+#include "ai_value.h"
 #include "army.h"
 #include "basic_dialog.h"
 #include "combat_context_adv_object.h"

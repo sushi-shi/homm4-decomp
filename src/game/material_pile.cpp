@@ -26,7 +26,7 @@
 namespace
 {
 	DATA(0x00a7309c)
-	char const* k_model_names[k_material_count] =
+	static char const* k_model_names[k_material_count] =
 	{
 		"resources.gold",
 		"resources.wood",

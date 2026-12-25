@@ -1262,6 +1262,8 @@ t_artifact get_default_artifact(t_artifact_type type)
 	return result;
 }
 
+// spell_name comes from a copy of the name that dies in the same line, here and in get_parchment(). It stays good because the
+// copy shares its letters with the string in the table of the spells.
 VA(0x00663d10, 0x472)
 t_artifact get_scroll_artifact(t_spell spell)
 {

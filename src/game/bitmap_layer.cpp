@@ -1491,6 +1491,63 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 	}
 }
 
+// Dead in retail (never called).
+void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect, int alpha_depth,
+                             std::vector<t_pixel_24> const& palette, t_bitmap_row const rows[], unsigned char const data[],
+                             unsigned char const alpha_mask[])
+{
+	m_name = name;
+	m_rect = rect;
+	m_alpha_depth = alpha_depth;
+	m_palette = palette;
+	if (m_rect.height() <= 0)
+	{
+		m_rows = 0;
+		m_data = 0;
+		m_alpha_mask = 0;
+		m_alpha_depth = 0;
+		return;
+	}
+	m_rows = new t_bitmap_row[m_rect.height()];
+	memcpy(m_rows.get(), rows, m_rect.height() * sizeof(t_bitmap_row));
+
+	t_bitmap_row const& row = m_rows[m_rect.height() - 1];
+	int                 size = row.get_width() + row.offset;
+
+	m_data = new unsigned char[size];
+	memcpy(m_data.get(), data, size);
+	if (alpha_depth < 4)
+		m_alpha_mask = 0;
+	else
+	{
+		size = (size + 1) >> 1;
+		m_alpha_mask = new unsigned char[size];
+		memcpy(m_alpha_mask.get(), alpha_mask, size);
+		set_block_alpha();
+	}
+}
+
+// Dead in retail (never called).
+void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect, int alpha_depth,
+                             std::vector<t_pixel_24> const& palette, t_bitmap_row const rows[],
+                             t_shared_array<unsigned char>& data, t_shared_array<unsigned char>& alpha_mask)
+{
+	m_name = name;
+	m_rect = rect;
+	m_alpha_depth = alpha_depth;
+	m_palette = palette;
+	m_data = data;
+	m_alpha_mask = alpha_mask;
+	if (m_rect.height() <= 0)
+	{
+		m_rows = 0;
+		m_alpha_depth = 0;
+		return;
+	}
+	m_rows = new t_bitmap_row[m_rect.height()];
+	memcpy(m_rows.get(), rows, m_rect.height() * sizeof(t_bitmap_row));
+}
+
 VA(0x00595390, 0x15c)
 t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(int brightness) const
 {

@@ -19,6 +19,7 @@ class t_castle_gate;
 class t_combat_creature;
 class t_combat_label;
 class t_compound_object;
+class t_object_segment;
 class t_stationary_combat_object;
 
 class t_combat_reader
@@ -47,6 +48,7 @@ public:
 	t_combat_creature*          read_creature();
 	t_castle_gate*              read_gate();
 	t_combat_label*             read_label();
+	t_object_segment*          read_segment();
 	t_stationary_combat_object* read_stationary_object();
 
 private:

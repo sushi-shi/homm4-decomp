@@ -36,7 +36,7 @@ struct t_artifact_value_query
 };
 
 extern float const k_ai_creature_value_modifier;
-extern int const   k_ai_mine_value_multiplier;
+extern int const   k_ai_mine_value_multiplier; // the days of production that count for the computer player
 
 int  get_player_number(t_creature_array const& army);
 bool player_can_afford(t_creature_array const* army, int gold);

@@ -281,6 +281,7 @@ public:
 	void learn_skill(t_skill const& skill, t_player* player); // tells the player about a new class
 	void learn_skill(t_skill const& skill, t_player* player, bool update);
 	bool mark_eluded(t_army const& army); // false if the hero has eluded the army before
+	bool was_eluded(t_army const& army) const;
 	void lower_nobility_priority();
 	void raise_nobility_priority();
 	t_artifact remove(t_artifact_slot slot)

@@ -90,7 +90,7 @@ bool t_adv_border_gate::write(std::streambuf& stream) const
 
 bool t_adv_border_gate::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
-	int gate_version = get<int>(stream); // not used
+	int gate_version = get<int>(stream); // Dead in retail (never read)
 
 	return true;
 }

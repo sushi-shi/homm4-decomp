@@ -258,6 +258,30 @@ static t_bitmap_group_cache const k_portraits_52("icons.creatures.52");
 DATA(0x00ab1950)
 static t_bitmap_group_cache const k_portraits_82("icons.creatures.82");
 
+// The keywords of the creatures are the names of their portraits.
+VA(0x00656250, 0x209)
+static std::vector<t_string_pair> const& get_definitions()
+{
+	DATA(0x00ab1938)
+	static std::vector<t_string_pair> s_definitions;
+	DATA(0x00ab5ff0)
+	static bool s_definitions_made = false;
+
+	t_string_pair pair;
+
+	if (s_definitions_made)
+		return s_definitions;
+	s_definitions_made = true;
+	pair.value = 0;
+	s_definitions.reserve(k_creature_count);
+	for (int i = 0; i < k_creature_count; i++)
+	{
+		pair.name = get_keyword(t_creature_type(i));
+		s_definitions.push_back(pair);
+	}
+	return s_definitions;
+}
+
 static void read_traits();
 static void set_abilities();
 static void set_creature_dwellings();
@@ -434,30 +458,6 @@ static void set_portraits()
 		k_creature_traits[i].portrait = get_portraits_52().find(get_keyword(t_creature_type(i)));
 }
 
-// The keywords of the creatures are the names of their portraits.
-VA(0x00656250, 0x209)
-static std::vector<t_string_pair> const& get_definitions()
-{
-	DATA(0x00ab1938)
-	static std::vector<t_string_pair> s_definitions;
-	DATA(0x00ab5ff0)
-	static bool s_definitions_made = false;
-
-	t_string_pair pair;
-
-	if (s_definitions_made)
-		return s_definitions;
-	s_definitions_made = true;
-	pair.value = 0;
-	s_definitions.reserve(k_creature_count);
-	for (int i = 0; i < k_creature_count; i++)
-	{
-		pair.name = get_keyword(t_creature_type(i));
-		s_definitions.push_back(pair);
-	}
-	return s_definitions;
-}
-
 static t_bitmap_pool& get_portraits_52()
 {
 	DATA(0x00ab1910)
@@ -577,7 +577,7 @@ t_creature_spell_library::t_creature_spell_library()
 	}
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool is_sea_creature(t_creature_type type)
 {
 	return type == k_creature_mermaid || type == k_creature_sea_monster;

@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 -::t_summon_phantom::ai_weight(const t_combat_creature &) const	44f9cca6c77c	names5	2002 calls get_hero(), not get_const_hero(), and asks the target's side first; both put in, only together exact: 99.95 -> 100. 2002 uses battlefield in the last line, the game m_battlefield
--::t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	398a546e4c3f	names5	2002: get_hero() and an unread caster->get_current_direction(), both put in; only together exact
+-::t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	398a546e4c3f	h4-townwin	2002 asks battlefield.get_player and gives the player to the constructor of t_combat_creature; Complete dropped both. The other 9 bytes are places of the frame
 -::t_summon_phantom::get_cancel_weight(const t_combat_creature &) const	77e4092890cb	names5	equal to 2002
 -::t_summon_phantom::t_summon_phantom(t_battlefield &, t_spell)	b4f911769096	names5	equal to 2002
 get_closest_enemy(const t_combat_creature &, const t_map_point_2d &)	36da2aa6bcb8	names5	2002: if (!is_first && distance >= result) continue; put in
 get_summoning_value(const t_combat_creature &, const t_combat_creature &, t_creature_type, int)	d254ebef0294	names5	as in 2002, but there the creature gets the army and get_player(defender)
-place_summoned_creature(const t_combat_creature &, t_combat_creature *)	b2b3c0020352	names5	form of 2002, put in: 93.67 -> 100. Offset, cell and difference are locals, the iterators are declared behind the test, get_footprint_size() << 3 is written out. 2002's random generator had other arguments
-t_summoning_spell::begin_casting()	5fa9fcb1146d	names5	2002: caster->get_current_direction() into a local that nothing reads, put in; it is the call site that the inliner's budget lacked: 91.40 -> 100. 2002 gave the creature the army and get_player(defender); no text and no network call there
+place_summoned_creature(const t_combat_creature &, t_combat_creature *)	5ecc9b77fbf8	h4-townwin	as in 2002 but for the arguments of the combat's random numbers; before: form of 2002, put in: 93.67 -> 100. Offset, cell and difference are locals, the iterators are declared behind the test, get_footprint_size() << 3 is written out. 2002's random generator had other arguments
+t_summoning_spell::begin_casting()	5fa9fcb1146d	h4-townwin	2002 gives the player to t_combat_creature and holds the new stack in a plain pointer; Complete holds it in a t_counted_ptr, because it names the stack in the message
 t_summoning_spell::begin_remote_casting(const t_combat_target_list &)	696edb3bae56	names5	not in 2002 with this signature; read, no helper is written out
 t_summoning_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	11664b9bcd20	names5	equal to 2002
 t_summoning_spell::execute(t_combat_creature &)	ea2ad14a9b77	names5	equal to 2002

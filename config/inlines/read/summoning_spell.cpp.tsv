@@ -1,0 +1,16 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_summon_phantom::ai_weight(const t_combat_creature &) const	782c2d63405a	leaf5	read with the distances of 2002; begin_casting is another version there
+-::t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	f58b4918e729	leaf5	read with the distances of 2002; begin_casting is another version there
+-::t_summon_phantom::get_cancel_weight(const t_combat_creature &) const	77e4092890cb	leaf5	read with the distances of 2002; begin_casting is another version there
+-::t_summon_phantom::t_summon_phantom(t_battlefield &, t_spell)	b4f911769096	leaf5	read with the distances of 2002; begin_casting is another version there
+get_closest_enemy(const t_combat_creature &, const t_map_point_2d &)	75d14243a547	leaf5	read with the distances of 2002; begin_casting is another version there
+get_summoning_value(const t_combat_creature &, const t_combat_creature &, t_creature_type, int)	d254ebef0294	leaf5	read with the distances of 2002; begin_casting is another version there
+place_summoned_creature(const t_combat_creature &, t_combat_creature *)	ef93ba3c1cf6	leaf5	read with the distances of 2002; begin_casting is another version there
+t_summoning_spell::begin_casting()	646dd1696a50	leaf5	read with the distances of 2002; begin_casting is another version there
+t_summoning_spell::begin_remote_casting(const t_combat_target_list &)	696edb3bae56	leaf5	read with the distances of 2002; begin_casting is another version there
+t_summoning_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	11664b9bcd20	leaf5	read with the distances of 2002; begin_casting is another version there
+t_summoning_spell::execute(t_combat_creature &)	ea2ad14a9b77	leaf5	read with the distances of 2002; begin_casting is another version there
+t_summoning_spell::generate_combat_ai_action_list(t_combat_ai &)	1dc144e2c56a	leaf5	read with the distances of 2002; begin_casting is another version there
+t_summoning_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	leaf5	read with the distances of 2002; begin_casting is another version there
+t_summoning_spell::initiate_remote_casting()	6b4c700ca9a6	leaf5	read with the distances of 2002; begin_casting is another version there

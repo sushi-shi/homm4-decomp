@@ -34,6 +34,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [How the computer plays, and what goes wrong](research/computer-players.md)
 - [Cut features, hidden things and cheats](research/dead-code.md)
 - [What the archives still remember](research/old-members.md): older texts, sounds and pictures between the present ones
+- [How a hero grows](research/heroes.md): experience, new levels, classes, and what is lost
 - [What stays when the turn passes](research/turn-change.md): what the screen keeps from one player to the next
 - [Limits of the engine](engine-limits.md): the most of everything, and what happens above it
 - [What came from Heroes III](research/ancestry.md), and what only looks like it

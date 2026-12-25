@@ -1235,28 +1235,32 @@ void t_adventure_frame::create_buttons()
 	set_help(button, help, "system_menu");
 	button->set_click_handler(bound_handler(*this, &t_adventure_frame::system_menu));
 	button->add_hotkey(t_key_event(k_hotkeys_main_menu.c_str()[0], k_alt_modifier));
-	if (layer = m_bitmaps->find("gold_background"))
+	layer = m_bitmaps->find("gold_background");
+	if (layer != 0)
 	{
 		rect = layer->get_rect();
 		button = new t_button(k_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(button, help, "game_menu");
 		button->set_click_handler(bound_handler(*this, &t_adventure_frame::game_menu));
 	}
-	if (layer = m_bitmaps->find("game_menu_button"))
+	layer = m_bitmaps->find("game_menu_button");
+	if (layer != 0)
 	{
 		rect = layer->get_rect();
 		button = new t_button(k_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(button, help, "game_menu");
 		button->set_click_handler(bound_handler(*this, &t_adventure_frame::game_menu));
 	}
-	if (layer = m_bitmaps->find("move_army_button"))
+	layer = m_bitmaps->find("move_army_button");
+	if (layer != 0)
 	{
 		rect = layer->get_rect();
 		m_move_army_button = new t_button(k_move_army_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(m_move_army_button, help, "move_army");
 		m_move_army_button->set_click_handler(bound_handler(*this, &t_adventure_frame::move_selected_army));
 	}
-	if (layer = m_bitmaps->find("overview_button"))
+	layer = m_bitmaps->find("overview_button");
+	if (layer != 0)
 	{
 		rect = layer->get_rect();
 		m_overview_button = new t_button(k_overview_button.get(), rect.top_left() - origin, m_right_window, "");
@@ -1267,7 +1271,8 @@ void t_adventure_frame::create_buttons()
 
 	t_handler_1<t_button*> handler;
 
-	if (layer = m_bitmaps->find("spell_button"))
+	layer = m_bitmaps->find("spell_button");
+	if (layer != 0)
 	{
 		rect = layer->get_rect();
 		m_spell_button = new t_button(k_spell_button.get(), rect.top_left() - origin, m_right_window, "");
@@ -1283,7 +1288,8 @@ void t_adventure_frame::create_buttons()
 			m_marketplace_button->set_click_handler(
 				discard_argument<t_button*>(bound_handler(*this, &t_adventure_frame::marketplace)));
 	}
-	if (layer = m_bitmaps->find("surface_button"))
+	layer = m_bitmaps->find("surface_button");
+	if (layer != 0)
 	{
 		rect = layer->get_rect();
 		m_surface_button = new t_button(g_surface_button.get(), rect.top_left() - origin, m_right_window, "");
@@ -1292,7 +1298,8 @@ void t_adventure_frame::create_buttons()
 		m_surface_button->set_visible(false);
 		m_surface_button->add_hotkey(t_key_event(k_hotkeys_under_over.c_str()[0]));
 	}
-	if (layer = m_bitmaps->find("underground_button"))
+	layer = m_bitmaps->find("underground_button");
+	if (layer != 0)
 	{
 		rect = layer->get_rect();
 		m_underground_button = new t_button(g_underground_button.get(), rect.top_left() - origin, m_right_window, "");
@@ -1302,7 +1309,8 @@ void t_adventure_frame::create_buttons()
 		if (m_map->get_num_levels() <= 1)
 			m_underground_button->enable(false);
 	}
-	if (layer = m_bitmaps->find("end_turn"))
+	layer = m_bitmaps->find("end_turn");
+	if (layer != 0)
 	{
 		rect = layer->get_rect();
 		m_end_turn_button = new t_button(k_end_turn_button.get(), rect.top_left() - origin, m_right_window, "");
@@ -3543,7 +3551,7 @@ void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		t_creature_type type = (t_creature_type)k_creature_cheats[i][1];
+		t_creature_type type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
 
 		if (get_traits(type).expansion > get_installed_expansion())
 			enable_menu_item(k_creature_cheats[i][0], false);
@@ -3686,7 +3694,7 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	{
 		if (k_creature_cheats[i][0] == command)
 		{
-			t_creature_type type = (t_creature_type)k_creature_cheats[i][1];
+			t_creature_type type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
 
 			if (get_traits(type).expansion <= get_installed_expansion())
 				army.add(type, 20, -1);

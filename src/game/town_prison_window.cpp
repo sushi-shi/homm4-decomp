@@ -128,6 +128,8 @@ VA(0x008a7df0, 0x77a)
 void t_town_prison_window::create_frames(t_screen_point const& point, int count, t_window* parent)
 {
 	t_cached_ptr<t_bitmap_group> ring_bitmaps = g_creature_rings.get(0);
+	t_screen_point               position;
+	t_screen_point               button_position;
 	std::string                  name;
 	t_bitmap_layer*              rings[k_ring_count];
 	t_bitmap_layer*              highlights[k_ring_count];
@@ -141,9 +143,14 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 		highlights[i] = ring_bitmaps->find(name);
 	}
 
-	t_screen_rect  portrait_rect = ring_bitmaps->find("portrait")->get_rect();
-	t_screen_point position = point;
+	t_screen_rect          portrait_rect = ring_bitmaps->find("portrait")->get_rect();
+	t_screen_point         offset;
+	t_button*              button;
+	t_bitmap_layer_window* portrait;
+	t_bitmap_layer_window* frame;
+	t_window*              window;
 
+	position = point;
 	for (i = 0; i < count; i++)
 	{
 		int ring;
@@ -155,22 +162,24 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 		else
 			ring = 1;
 
-		t_screen_point         offset = -rings[ring]->get_rect().top_left();
-		t_screen_point         button_position = position + portrait_rect.top_left() + offset;
-		t_button*              button = new t_button(button_position, this);
-		t_bitmap_layer_window* portrait =
-			new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), button, true);
+		offset = -rings[ring]->get_rect().top_left();
+		button_position = position + portrait_rect.top_left() + offset;
 
+		button = new t_button(button_position, this);
+		portrait = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), button, true);
 		button->set_released_image(portrait);
 		button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_town_prison_window::portrait_clicked), i));
 		button->enable(true);
 		button->update_size();
 		m_portraits.push_back(portrait);
-		m_rings.push_back(new t_bitmap_layer_window(rings[ring], position + offset, this, true));
+
+		frame = new t_bitmap_layer_window(rings[ring], position + offset, this, true);
+		m_rings.push_back(frame);
 
 		t_bitmap_layer* highlight = highlights[ring];
 
-		m_highlights.push_back(new t_bitmap_layer_window(highlight, position + offset, this, true));
+		frame = new t_bitmap_layer_window(highlight, position + offset, this, true);
+		m_highlights.push_back(frame);
 		position.y += highlight->get_height();
 	}
 
@@ -179,7 +188,10 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 
 	for (i = 0; i < m_prisoners.size(); i++)
 	{
-		t_window*       window = new t_window(flag_rect, k_invisible, this);
+		t_hero* hero = m_prisoners[i].hero.get(); // not used
+
+		window = new t_window(flag_rect, k_invisible, this);
+
 		int             player_number = m_prisoners[i].player_number;
 		t_player&       player = map->get_player(player_number);
 		t_player_color  color = player.get_color();

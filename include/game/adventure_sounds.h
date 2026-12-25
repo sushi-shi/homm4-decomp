@@ -14,7 +14,7 @@
 class t_adventure_map;
 class t_adventure_object;
 
-// Evidence: the names are those of the table 0x00A996B0, "dialogue.abandoned_mine" and so on. Two more follow the button.
+// Evidence: the names are those of the table 0x00a996b0, "dialogue.abandoned_mine" and so on. Two more follow the button.
 //
 // Retail bug: the table has the sounds in the order of their names, shipyard, shrine, sign, but the numbers are given as
 // here: a sign (0x14), a shipyard and a ferry (0x15) and a shrine (0x16) each play the sound of another.

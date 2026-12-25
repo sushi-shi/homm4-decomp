@@ -15,7 +15,7 @@ public:
 
 	bool const* operator[](int row) const
 	{
-		return get() + row * m_size;
+		return reinterpret_cast<bool const*>(m_cells.begin()) + row * m_size;
 	}
 	bool const* get() const
 	{

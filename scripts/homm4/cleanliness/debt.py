@@ -32,7 +32,7 @@ KINDS = {
     "0 or 1 as bool": "a number where a bool is wanted",
     "true or false as number": "a bool where a number is wanted",
     "number for an enum": "a case or a comparison with a bare number although the other side is an enum",
-    "enum kept as int": "an int that receives a value of an enum",
+    "enum kept as int": "an int that receives a value of an enum, and no other number",
     "bare number": "3 or more, outside of constants, tables and enums",
     "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
     "reinterpret_cast": "",

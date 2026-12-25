@@ -28,7 +28,7 @@ namespace
 	};
 }
 
-VA(0x0081DAC0, 0xd4)
+VA(0x0081dac0, 0xd4)
 bool t_script_adjust_hero_attribute::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_hero_adjustment_action<unsigned short>::read_from_map(stream, version))
@@ -40,7 +40,7 @@ bool t_script_adjust_hero_attribute::read_from_map(std::streambuf& stream, int v
 
 // Retail bug: a saved game has the adjustment a second time, as one byte, and that one counts. So what is
 // more than 127 or less than -128 comes back wrong.
-VA(0x0081DBA0, 0xe4)
+VA(0x0081dba0, 0xe4)
 bool t_script_adjust_hero_attribute::read(std::streambuf& stream, int version)
 {
 	if (!t_script_hero_adjustment_action<unsigned short>::read(stream, version))
@@ -50,7 +50,7 @@ bool t_script_adjust_hero_attribute::read(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x0081DC90, 0xe2)
+VA(0x0081dc90, 0xe2)
 bool t_script_adjust_hero_attribute::write(std::streambuf& stream) const
 {
 	if (!t_script_hero_adjustment_action<unsigned short>::write(stream))
@@ -60,7 +60,7 @@ bool t_script_adjust_hero_attribute::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x0081DD80, 0x8f)
+VA(0x0081dd80, 0x8f)
 void t_script_adjust_hero_attribute::make_adjustment(t_adventure_map* map, t_hero* hero,
                                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -74,7 +74,7 @@ void t_script_adjust_hero_attribute::make_adjustment(t_adventure_map* map, t_her
 	}
 }
 
-VA(0x0081DE10, 0x84)
+VA(0x0081de10, 0x84)
 void t_script_hero_increase_defense::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
@@ -83,7 +83,7 @@ void t_script_hero_increase_defense::add_icons(t_basic_dialog* dialog, t_counted
 		dialog->add_defense(get_adjustment());
 }
 
-VA(0x0081DEA0, 0x84)
+VA(0x0081dea0, 0x84)
 void t_script_hero_decrease_defense::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
@@ -92,7 +92,7 @@ void t_script_hero_decrease_defense::add_icons(t_basic_dialog* dialog, t_counted
 		dialog->add_defense(get_adjustment());
 }
 
-VA(0x0081DF30, 0x84)
+VA(0x0081df30, 0x84)
 void t_script_hero_increase_speed::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
@@ -101,7 +101,7 @@ void t_script_hero_increase_speed::add_icons(t_basic_dialog* dialog, t_counted_p
 		dialog->add_speed(get_adjustment());
 }
 
-VA(0x0081DFC0, 0x84)
+VA(0x0081dfc0, 0x84)
 void t_script_hero_decrease_speed::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
@@ -110,7 +110,7 @@ void t_script_hero_decrease_speed::add_icons(t_basic_dialog* dialog, t_counted_p
 		dialog->add_speed(get_adjustment());
 }
 
-VA(0x0081E050, 0x84)
+VA(0x0081e050, 0x84)
 void t_script_hero_increase_max_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
@@ -119,7 +119,7 @@ void t_script_hero_increase_max_spell_points::add_icons(t_basic_dialog* dialog, 
 		dialog->add_spell_points(get_adjustment());
 }
 
-VA(0x0081E0E0, 0x84)
+VA(0x0081e0e0, 0x84)
 void t_script_hero_decrease_max_spell_points::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());
@@ -128,7 +128,7 @@ void t_script_hero_decrease_max_spell_points::add_icons(t_basic_dialog* dialog, 
 		dialog->add_spell_points(get_adjustment());
 }
 
-VA(0x0081E170, 0x84)
+VA(0x0081e170, 0x84)
 void t_script_adjust_hero_attack::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_adjust_attribute_execution_context const* context = dynamic_cast<t_adjust_attribute_execution_context const*>(execution.get());

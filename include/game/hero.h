@@ -25,7 +25,8 @@ enum t_hero_scriptable_event
 {
 	k_hero_event_begin_combat,
 	k_hero_event_lose_combat,
-	k_hero_event_win_combat
+	k_hero_event_win_combat,
+	k_hero_scriptable_event_count
 };
 
 class t_abstract_town;
@@ -292,7 +293,7 @@ public:
 		update_artifact_spells();
 		return result;
 	}
-	void set_built_in_events(t_counted_ptr<t_ownable_built_in_event> const (&events)[3]);
+	void set_built_in_events(t_counted_ptr<t_ownable_built_in_event> const (&events)[k_hero_scriptable_event_count]);
 	void set_class(t_hero_class new_class);
 	void set_dead(bool is_dead);
 	void set_imprisoned(bool is_imprisoned)
@@ -345,11 +346,6 @@ protected:
 	void    update_artifact_spells();
 
 private:
-	enum
-	{
-		k_built_in_event_count = 3
-	};
-
 	bool read_ai_importance_from_map(std::streambuf& stream, int version);
 	bool read_artifacts_from_map(std::streambuf& stream, int version);
 	bool read_bonuses_from_map(std::streambuf& stream, int version);
@@ -366,7 +362,7 @@ private:
 	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
-	int                                                     m_unknown_9c;       // only ever set to -1
+	int                                                     m_unknown_9c;       // Dead in retail (never read): always -1, nothing names it
 	int                                                     m_ai_spell_offense; // less than 0 until it is computed
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;
@@ -374,7 +370,7 @@ private:
 	std::string                                             m_biography;
 	int                                                     m_biography_id;
 	std::bitset<k_spell_count>                              m_book_spells; // of the books that the hero wears
-	t_counted_ptr<t_ownable_built_in_event>                 m_built_in_events[k_built_in_event_count];
+	t_counted_ptr<t_ownable_built_in_event>                 m_built_in_events[k_hero_scriptable_event_count];
 	std::vector<t_counted_ptr<t_ownable_continuous_event> > m_continuous_events;
 	std::string                                             m_model_name; // empty for the model of the town
 	std::string                                             m_ranged_model_name;

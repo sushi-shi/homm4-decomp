@@ -76,7 +76,7 @@ private:
 	t_turn_duration_timer_suspender m_timer_suspender;
 	t_counted_ptr<t_basic_dialog>   m_dialog;
 };
-} // namespace
+}
 
 VA(0x00674a00, 0x14d)
 t_booty_answer_listener::t_booty_answer_listener(t_adventure_map* map, t_player* player, t_adventure_frame* frame,
@@ -123,7 +123,7 @@ bool t_booty_answer_listener::process_message(t_counted_ptr<t_network_message> m
 
 // Which places are used for a number of artifacts.
 DATA(0x00985bd0)
-static bool const k_place_used[5][5] = {
+static bool const k_place_used[t_dialog_booty::k_max_display][t_dialog_booty::k_max_display] = {
 	{ false, false, true, false, false }, { false, true, false, true, false }, { false, true, true, true, false },
 	{ false, true, true, true, true },    { true, true, true, true, true }
 };
@@ -323,7 +323,7 @@ void t_dialog_booty::artifact_accepted(t_drag_artifact_source* source, t_window*
 	}
 }
 
-// Folded with t_army_dialog_base::on_close.
+// Evidence: folded with t_army_dialog_base::on_close.
 void t_dialog_booty::on_close()
 {
 	cancel_drag();

@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_adjust_population::get_adjustment() const	bbeb88b109f7	h4-combatwin	no difference to 2002
+t_script_adjust_population::get_dwelling_number() const	252decc62eb4	h4-combatwin	no difference to 2002
+t_script_adjust_population::t_script_adjust_population(int)	f8803fd93c5c	h4-combatwin	no difference to 2002
+t_script_decrease_population::t_script_decrease_population()	b4f911769096	h4-combatwin	no difference to 2002
+t_script_increase_population::t_script_increase_population()	b4f911769096	h4-combatwin	no difference to 2002

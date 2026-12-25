@@ -1,0 +1,18 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_stationary_adventure_object::get_dialog_bottom(const t_level_map_point_2d &) const	eff96d982dc3	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::get_icon_type() const	8ac4d6fb1d0b	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::get_major_subtype() const	99d75c4e1a71	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::get_minor_subtype() const	74e440c0d80e	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::get_model_type() const	f839f36ef5b5	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::get_name() const	7d81204c29fd	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::get_subimage_depth_offset(int) const	e34679e6b591	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::get_text(const std::string &) const	587f783cf5bb	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::get_type() const	f839f36ef5b5	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::is_bridge() const	ebf0592beed9	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::is_deleted_by_deletion_marker() const	11664b9bcd20	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::is_ramp() const	6fb6c284db40	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	11664b9bcd20	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::right_click(const t_mouse_event &, t_adventure_frame *)	315e8e691213	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::write(std::streambuf &) const	11664b9bcd20	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002
+t_stationary_adventure_object::write_object(std::streambuf &) const	fed1f3744b9b	h4-combatwin	text.empty(), result--; get_subimage_depth_offset as long as 2002

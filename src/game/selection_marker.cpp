@@ -22,7 +22,7 @@ std::auto_ptr<t_abstract_adv_object> t_selection_marker::clone() const
 	return std::auto_ptr<t_abstract_adv_object>(new t_selection_marker(*this));
 }
 
-// Folded with the one of t_path_arrow.
+// Evidence: folded with the one of t_path_arrow.
 std::string t_selection_marker::get_name() const
 {
 	return "";

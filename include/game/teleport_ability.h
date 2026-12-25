@@ -1,6 +1,6 @@
 // A creature disappears at one place of the battlefield and appears at another.
 //
-// Evidence: the constructor 0x0087E0C0 gives the layout.
+// Evidence: the constructor 0x0087e0c0 gives the layout.
 #ifndef TELEPORT_ABILITY_H
 #define TELEPORT_ABILITY_H
 

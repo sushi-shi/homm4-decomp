@@ -4,7 +4,6 @@
 
 #include "bitmap_layer_window.h"
 #include "button.h"
-#include "button_bitmaps.h"
 #include "button_cache.h"
 #include "external_string.h"
 #include "font.h"

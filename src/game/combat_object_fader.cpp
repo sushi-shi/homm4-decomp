@@ -1,4 +1,3 @@
-// Shows or hides an object of a combat by steps.
 #include "precompiled.h"
 
 #include "combat_object_fader.h"

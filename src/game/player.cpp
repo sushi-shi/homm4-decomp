@@ -802,7 +802,7 @@ bool t_player::has_lost() const
 
 	for (sanctuary = m_sanctuaries.begin(); sanctuary != m_sanctuaries.end(); sanctuary++)
 	{
-		if ((*sanctuary)->is_alive())
+		if ((**sanctuary).is_alive())
 			return false;
 	}
 

@@ -1,7 +1,7 @@
 // Moves an army over the adventure map, one step whenever the program is idle.
 //
-// Evidence: the function table 0x0097B37C and those of the classes that are derived from it, and the constructor
-// (0x005437D0). The debug map has the names of the functions; the names of the members are ours.
+// Evidence: the function table 0x0097b37c and those of the classes that are derived from it, and the constructor
+// (0x005437d0). The debug map has the names of the functions; the names of the members are ours.
 #ifndef ARMY_MOVER_H
 #define ARMY_MOVER_H
 
@@ -90,7 +90,7 @@ protected:
 	t_screen_point                        m_offset;
 	t_adv_map_point                       m_start;
 	t_adventure_path                      m_path;
-	t_counted_ptr<t_counted_object>       m_unknown_98; // is never set
+	t_counted_ptr<t_counted_object>       m_unknown_98; // Dead in retail (never read): nothing sets it; neither 2002 nor Complete names it
 	std::vector<t_stealth_experience>     m_stealth_experience;
 	int                                   m_path_index;
 	t_adventure_path_point                m_trigger_point;

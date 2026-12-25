@@ -3,7 +3,7 @@
     homm4 data                 one line for each unit that differs, then the sums by cause and by kind
     homm4 data UNIT...         everything that differs, with the address, the cause and both sides
 
-Nothing names most data, so an address comes from what refers to it, and never from the order:
+Nothing names most data, so an address comes from what refers to it:
 
     our function        mov eax, _k_table     push ??_C@_04@gold@      a pair with its relocations at the same offsets
     the executable      mov eax, 0x9a1234     push 0x9b5678            gives both addresses
@@ -16,8 +16,13 @@ Nothing names most data, so an address comes from what refers to it, and never f
     a name of symbol_names.tsv, where nothing refers to it
 
 LINK copies the sections of an object one behind the other. A string, a real number, a virtual table and type information have a
-section of their own, taken from the first object that holds it; the variables of a source share one in each of .rdata, .data and
-.bss.
+section of their own, taken from the first object that holds it and dropped if nothing refers to it; the variables of a source
+share one in each of .rdata, .data and .bss, and LINK keeps it whole. So a variable that nothing refers to, like k_pi in most
+units, lies with the others of its section, and a section of such variables fills the gap between its neighbours, or it has no
+address:
+
+    ours             | table of actor |  k_pi  | table of adv_altar |
+    the executable   | table of actor | 3.1415 | table of adv_altar |      the same length and the same bytes
 
     cause       meaning
     contents    the executable has other bytes there
@@ -233,6 +238,7 @@ class Data:
                     taken.add(piece.name)
         self.rank = {unit: at for at, unit in enumerate(units)}
         self.findings: list[Finding] = []
+        self.place()
         for piece in self.pieces:
             if piece.rva is None:
                 self.note("unplaced", piece, "nothing gives its address")
@@ -242,6 +248,61 @@ class Data:
             placed = [piece for piece in self.pieces if piece.section == section and piece.rva is not None]
             self.order(placed)
             self.missing(placed)
+
+    def place(self) -> None:
+        """Give an address to the variables that nothing refers to."""
+        for name in SECTIONS:
+            sections = defaultdict(list)
+            for at, piece in enumerate(self.pieces):
+                if piece.section == name and (piece.shared or piece.rva is not None):
+                    sections[self.rank[piece.unit], piece.number].append(at)
+            starts = {}
+            for key, members in sections.items():
+                votes = Counter(self.pieces[at].rva - self.pieces[at].offset for at in members if self.pieces[at].rva is not None)
+                if votes:
+                    starts[key] = votes.most_common(1)[0][0]
+                    self.put(members, starts[key])
+            known = sorted(starts)
+            borders = {known[at] for at in in_order([starts[key] for key in known])}     # what stands elsewhere is no neighbour
+            end, open_ = None, []
+            for key, members in sorted(sections.items()):
+                if key in borders:
+                    if end is not None:
+                        self.fill(open_, end, starts[key], self.pieces[members[0]].align)
+                    last = self.pieces[members[-1]]
+                    end, open_ = starts[key] + last.offset + last.size, []
+                elif key not in starts:
+                    open_.append(members)
+
+    def fill(self, sections: list[list[int]], low: int, high: int, align: int) -> None:
+        """Lay sections one behind the other from `low` on, if they reach to `high` and the executable has the same bytes."""
+        starts = []
+        for members in sections:
+            pieces = [self.pieces[at] for at in members]
+            starts.append(low := -(-low // pieces[0].align) * pieces[0].align)
+            if not all(self.agrees(piece, low + piece.offset) for piece in pieces):
+                return
+            low += pieces[-1].offset + pieces[-1].size
+        if 0 <= high - low < align:
+            for members, start in zip(sections, starts):
+                self.put(members, start)
+
+    def put(self, members: list[int], start: int) -> None:
+        for at in members:
+            piece = self.pieces[at]
+            if piece.rva is None:
+                self.pieces[at] = piece._replace(rva=start + piece.offset)
+
+    @staticmethod
+    def agrees(piece: Piece, rva: int) -> bool:
+        """Whether the executable has the bytes of a piece there, but for its pointers."""
+        section = image().section_at(rva)
+        if section is None or rva + piece.size > section.end:
+            return False
+        there, ours = bytearray(image().read(rva, len(piece.data))), bytearray(piece.data)
+        for field in piece.fields:
+            ours[field.offset:field.offset + 4] = there[field.offset:field.offset + 4]
+        return ours == there
 
     def note(self, cause: str, piece: Piece, text: str, size: int | None = None) -> None:
         self.findings.append(Finding(cause, piece, text, piece.size if size is None else size))
@@ -304,8 +365,11 @@ class Data:
         for piece in sorted((piece for piece in pieces if image().section_at(piece.rva).name == home),
                             key=lambda piece: (piece.rva, piece.end)):
             if end is not None and piece.rva - end >= piece.align:
-                self.findings.append(Finding("missing", before._replace(rva=end, name=f"behind {before.name}"), "there " + (
-                    repr(image().cstring(end, 40))[1:] if any(image().read(end, 4)) else "zeros"), piece.rva - end))
+                there = image().read(end, piece.rva - end)
+                at = next((at for at, byte in enumerate(there) if byte), None)
+                self.findings.append(Finding("missing", before._replace(rva=end, name=f"behind {before.name}"), "there zeros"
+                                             if at is None else f"there +{at // 4 * 4:#x} {there[at // 4 * 4:][:16].hex(' ', 4)}",
+                                             piece.rva - end))
             if end is None or piece.end > end:
                 end, before = piece.end, piece
 

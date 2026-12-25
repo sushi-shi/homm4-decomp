@@ -14,6 +14,7 @@
 class t_adventure_frame;
 class t_bitmap_layer_window;
 class t_button;
+class t_external_string;
 class t_scrollbar;
 class t_text_window;
 
@@ -36,7 +37,7 @@ private:
 	int                                 m_highlighted_frame;
 	t_cached_ptr<t_bitmap_group>        m_banners;
 	int                                 m_first_prisoner; // the one in the first frame
-	std::vector<t_bitmap_layer_window*> m_unknown_e4;
+	std::vector<t_bitmap_layer_window*> m_unknown_e4;     // Dead in retail (never used): the constructor shows it, nothing names it
 	t_bitmap_layer_window*              m_banner;
 	t_text_window*                      m_name;
 	t_text_window*                      m_class;
@@ -52,5 +53,7 @@ private:
 	t_scrollbar*                        m_scrollbar;
 	t_counted_ptr<t_town>               m_town;
 };
+
+extern t_external_string const k_text_class_level;
 
 #endif

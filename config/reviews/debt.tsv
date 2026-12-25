@@ -346,7 +346,6 @@ device for the inliner	src/game/adv_temple.cpp	bool*has_unaffected*	Nobody reads
 device for the inliner	src/game/teleport_ability.cpp	t_battlefield&*battlefield*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/seminary_window.cpp	t_skill*skill;	Nobody reads it, but the debug build of 2002 constructs it, and with it the function is exact with both compilers.
 device for the inliner	src/game/army_info_window.cpp	int*bonus*=*0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/mage_guild_window.cpp	t_town_type*town_type*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/new_map_options_dialog.cpp	t_player_setup_controls&*controls*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 enum kept as int	src/game/battlefield.cpp	int*level*=*get_castle_level();	An index of the table; the debug build of 2002 has the variable.
 needless cast:step of an enum	src/game/skill_properties.cpp	*t_skill_mastery(mastery + 1)*	The debug build has no call of enum_add there.
@@ -711,9 +710,9 @@ bare number:in code	src/game/windows_game.cpp	*dwRGBBitCount == 16*	The bits of 
 bare number:in code	src/game/windows_game.cpp	*g_desktop_color_bits <= 8)	The bits of a pixel.
 bare number:in code	src/game/windows_game.cpp	*SetDisplayMode(*	The bits of a pixel.
 same constant twice	src/game/adv_windmill.cpp	*k_days_in_week *	The file does not see adventure_map.h.
-device for the inliner	src/game/combat_creature.cpp	t_battlefield& battlefield = m_battlefield;	Nobody reads it, but the debug build of 2002 has its code, 12 bytes at the head of both functions.
 device for the inliner	src/game/ai_value.cpp	return (speed * 0.01f);	The comment above says what the parentheses do.
 bare number:in code	src/game/adv_move_booster.cpp	days = 28;	A month has four weeks of seven days.
 bare number:in code	src/game/adventure_map.cpp	*day <= 28)	A month has four weeks of seven days.
 bare number:in code	src/game/adventure_map.cpp	day = (day - material + 6) % k_days_in_week;	Keeps the number above 0: no material has a greater number.
 bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind everything that a backpack can hold.
+warning of clang:shadow	src/game/carryover_data.cpp	int count = get<unsigned short>(stream);	Another list with a length of its own; the outer one is not read behind it.

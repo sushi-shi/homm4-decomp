@@ -1809,7 +1809,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 	double                           scale = battlefield.get_model_scale();
 	t_counted_ptr<t_combat_creature> creature;
 	t_map_point_2d                   position;
-	t_map_point_2d                   offset; // never used
+	t_map_point_2d                   offset; // Dead in retail (never used)
 	t_combat_creature*               creatures[t_creature_array::k_size];
 	int                              i;
 

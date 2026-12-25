@@ -3687,7 +3687,7 @@ void get_town_production_options(t_town const* town, std::vector<t_production_op
 		bool has_building = town->has(building);
 		bool must_build = can_build && !has_building && town->can_build(building) && town->is_enabled(building);
 
-		if (must_build || use_dwellings && has_building)
+		if (must_build || (use_dwellings && has_building))
 		{
 			t_building_traits const& traits = get_traits(town->get_type(), building);
 			t_creature_type          type = traits.creature;

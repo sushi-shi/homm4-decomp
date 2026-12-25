@@ -343,6 +343,8 @@ void t_castle_window::update_creature_quantity(t_castle_creature_window& window,
 	window.m_name_text->set_center_vertical();
 }
 
+// Retail bug: the growth of a week is cut off here, while the window of the town rounds it. With a
+// governor of 10 percent it says 9 pikemen, and there it is 10.
 VA(0x005c5c00, 0x772)
 void t_castle_window::update_creature_stats(t_castle_creature_window& window, t_creature_type type, t_town_building building)
 {

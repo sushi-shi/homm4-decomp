@@ -937,6 +937,10 @@ bool t_town::has_built() const
 }
 
 // A new dwelling has half of a week's growth, and half a creature more.
+//
+// Retail bug: nobody asks whether the building stands already. An event that builds it once more
+// sets the creatures that wait in the dwelling, or the portal, back to those of a new one, and
+// lets the heroes use a grove, an arena, an academy or training grounds again.
 VA(0x00894270, 0x130)
 void t_town::create_building(t_town_building building)
 {

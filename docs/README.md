@@ -30,6 +30,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [Errors that one can meet](research/bugs.md), for players: what one sees, when, and how to try it
 - [Quick combat, and what it leaves out](research/quick-combat.md), rule by rule beside a combat by hand
 - [What the texts promise and what the game does](research/texts-and-effects.md): skills, artifacts, spells, creatures, buildings, places
+- [What a town brings, and what it costs](research/towns.md): growth, money, buildings, caravans
 - [How the computer plays, and what goes wrong](research/computer-players.md)
 - [Cut features, hidden things and cheats](research/dead-code.md)
 - [What the archives still remember](research/old-members.md): older texts, sounds and pictures between the present ones

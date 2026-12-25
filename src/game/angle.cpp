@@ -6,11 +6,9 @@
 #include "screen_point.h"
 #include "va.h"
 
+#include <assert.h>
 #include <math.h>
 #include <stdlib.h>
-
-DATA(0x0097a9b0)
-double const k_pi = 3.14159265358979323846;
 
 VA(0x0051ed60, 0x3a)
 int get_angle(t_map_point_2d const& vector)
@@ -34,6 +32,7 @@ int get_difference(int angle_1, int angle_2)
 VA(0x0051edd0, 0x21)
 t_direction get_direction(int angle)
 {
+	assert(angle >= 0);
 	return t_direction((angle * 2 + 45) / 90 & 7);
 }
 

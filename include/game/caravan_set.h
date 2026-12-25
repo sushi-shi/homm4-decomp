@@ -1,4 +1,4 @@
-// The caravans of a player, sorted by where they go to, when they arrive and where they come from.
+// The caravans of a map or of a player, sorted by where they go to, whose they are, when they arrive and where they come from.
 #ifndef CARAVAN_SET_H
 #define CARAVAN_SET_H
 

@@ -63,14 +63,18 @@ bool t_random_town::preplacement(t_adventure_map& map, int pass)
 		else if (get_player_color() == k_player_gray)
 			m_type = random(k_town_type_count);
 		else
-			m_type = map.get_player(map.get_player_number(get_player_color())).get_alignment();
+		{
+			int player_number = map.get_player_number(get_player_color());
+
+			m_type = map.get_player(player_number).get_alignment();
+		}
 
 		t_town_image_level level = get_castle_level();
 		t_two_way_facing   facing = static_cast<t_two_way_facing>(get_major_subtype());
 
 		set_model(get_town_model_name(m_type, level, facing));
 		m_town = new t_town(this);
-		m_town->create_spells(k_no_spells, k_all_spells, map);
+		m_town->create_spells(k_town_default_required_spells, k_town_default_potential_spells, map);
 		if (!m_has_custom_buildings)
 			m_town->set_start_buildings();
 		if (!m_has_custom_garrison)

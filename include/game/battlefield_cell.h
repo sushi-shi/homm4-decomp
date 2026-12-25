@@ -1,8 +1,9 @@
 // A cell of the place where a combat happens.
 //
 // Evidence: the constructor 0x00583880 sets the bits. update_obstacles (0x00583A40) sets has_brush for an object that
-// hinders the movement, is_quicksand and is_obscured, and is_blocked (0x00583D30) asks for is_forbidden first. has_gate is what
-// is left. The names of the functions are those of the debug map. get_cell (0x00562C50) multiplies by the size.
+// hinders the movement, is_quicksand and is_obscured, and is_blocked (0x00583D30) asks for is_forbidden first. The names of the
+// functions are those of the debug map: mark_gate (0x00577B00) has the one call of set_gate. Only has_no_grid is ours: the debug
+// map has no function for the bit that files hold from version 1 on. get_cell (0x00562C50) multiplies by the size.
 #ifndef BATTLEFIELD_CELL_H
 #define BATTLEFIELD_CELL_H
 
@@ -43,43 +44,40 @@ public:
 	}
 	bool has_brush() const
 	{
-		return m_has_brush;
+		return m_has_brush != 0;
 	}
 	bool is_obscured() const
 	{
-		return m_is_obscured;
+		return m_is_obscured != 0;
 	}
+	// The open gate of a castle lies here, as a bridge over the moat: the cell counts as grass. get_terrain_flags (0x006253E0) asks.
 	bool has_gate() const
 	{
-		return m_has_gate;
+		return m_has_gate != 0;
+	}
+	// The cell lies outside of a ship or a bridge, and the battlefield window leaves the grid out. Ours, see above.
+	bool has_no_grid() const
+	{
+		return m_has_no_grid;
 	}
 	bool is_blocked(t_combat_object_base const* object) const;
 	bool is_blocked(t_combat_object_base const* object, t_combat_object_base const* other_object) const;
-	// A bridge over the ditch of a castle, which counts as grass. The meaning comes from get_terrain_flags (0x006253E0).
-	bool is_bridge() const
-	{
-		return m_is_bridge;
-	}
 	bool is_forbidden() const
 	{
-		return m_is_forbidden;
+		return m_is_forbidden != 0;
 	}
 	bool is_obstacle_allowed() const
 	{
-		return m_is_obstacle_allowed;
+		return m_is_obstacle_allowed != 0;
 	}
 	bool is_quicksand() const
 	{
-		return m_is_quicksand;
+		return m_is_quicksand != 0;
 	}
 	static unsigned short get_version(); // of the saved cells
 	bool read(std::streambuf& stream, unsigned short version);
 	void remove(t_abstract_combat_object* object);
 	void remove_threat(t_combat_creature* creature);
-	void set_bridge(bool is_bridge)
-	{
-		m_is_bridge = is_bridge;
-	}
 	void set_forbidden(bool is_forbidden)
 	{
 		m_is_forbidden = is_forbidden;
@@ -87,6 +85,10 @@ public:
 	void set_gate(bool has_gate)
 	{
 		m_has_gate = has_gate;
+	}
+	void set_no_grid(bool has_no_grid)
+	{
+		m_has_no_grid = has_no_grid;
 	}
 	void set_obstacle_allowed(bool is_allowed)
 	{
@@ -107,10 +109,10 @@ private:
 	bool                   m_has_brush           : 1;
 	bool                   m_is_quicksand        : 1;
 	bool                   m_is_forbidden        : 1;
-	bool                   m_has_gate            : 1;
+	bool                   m_has_no_grid         : 1;
 	bool                   m_is_obstacle_allowed : 1;
 	bool                   m_is_obscured         : 1;
-	bool                   m_is_bridge           : 1;
+	bool                   m_has_gate            : 1;
 	t_combat_object_list   m_objects;
 	t_combat_creature_list m_threats; // the creatures that can strike who stands here
 };

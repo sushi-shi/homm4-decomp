@@ -2,6 +2,7 @@
 #include "precompiled.h"
 #include "combat_path_finder.h"
 
+#include <assert.h>
 #include <memory.h>
 
 #include "angle.h"
@@ -17,7 +18,7 @@
 #include "va.h"
 
 int const k_step_cost = 100;
-int const k_tower_cost = 400;        // to climb down from a tower
+int const k_tower_cost = 400;        // to climb onto a tower or down from it
 int const k_attack_only_cost = 500;  // of a step that only an attack can make
 int const k_battlefield_edge = 200;
 
@@ -28,7 +29,7 @@ t_combat_path_finder::t_combat_path_finder(t_combat_creature const& creature, bo
 	m_creature = &creature;
 	m_ignores_targets = ignores_targets;
 	m_is_initialized = false;
-	if (creature.has_ability(k_ability_teleport))
+	if (m_creature->has_ability(k_ability_teleport))
 		m_ignores_obstacles = true;
 	else
 		m_ignores_obstacles = false;
@@ -80,7 +81,7 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 			first.is_obstacle = false;
 			first.is_tower = false;
 			first.is_wall = false;
-			first.is_attack_only = false;
+			first.is_in_attack_reach = false;
 			first.last_point = start;
 			first.direction = get_direction(start, point);
 			m_queue.push(first);
@@ -89,10 +90,12 @@ void t_combat_path_finder::initialize_tower(t_map_rect_2d const& rect, t_map_poi
 	}
 }
 
+// Evidence: the places of the two asserts and the lengths of their conditions are those of the debug build, the words are ours.
 VA(0x0060CAE0, 0x120)
 void t_combat_path_finder::tower_initialization()
 {
 	t_map_point_2d position;
+	t_battlefield& battlefield = m_creature->get_battlefield(); // Dead in retail (never read).
 	int            size = m_creature->get_footprint_size();
 	t_map_rect_2d  rect;
 	t_map_point_2d step;
@@ -102,19 +105,21 @@ void t_combat_path_finder::tower_initialization()
 	t_stationary_combat_object* tower = m_creature->get_tower();
 	int                         tower_size;
 
+	assert(tower != 0);
+	assert(tower->get_obstacle_type() == k_obstacle_castle_tower);
 	position = tower->get_cell_position();
 	tower_size = tower->get_footprint_size();
 
 	rect.top_left.column = position.column - size;
 	rect.top_left.row = position.row;
 	rect.bottom_right.column = position.column + tower_size + 1;
-	rect.bottom_right.row = position.row - size + tower_size + 1;
+	rect.bottom_right.row = position.row + tower_size - size + 1;
 	step.row = 1;
 	step.column = tower_size + size;
 	initialize_tower(rect, step);
 
 	rect.top_left.column = position.column;
-	rect.bottom_right.column = position.column - size + tower_size + 1;
+	rect.bottom_right.column = position.column + tower_size - size + 1;
 	rect.top_left.row = position.row - size;
 	rect.bottom_right.row = position.row + tower_size + 1;
 	step.row = tower_size + size;
@@ -264,30 +269,33 @@ void t_combat_path_finder::initialize()
 		int                 end = m_map.get_row_end(point.row);
 		t_combat_path_data* data = &m_map.get(point);
 
-		for (; point.column < end; data++, point.column++)
+		while (point.column < end)
 		{
 			if (data->is_tower)
-			{
 				data->move_cost = k_tower_cost;
-				continue;
-			}
-			data->move_cost = k_step_cost;
-			if (data->is_obstacle)
-				continue;
-
-			unsigned long bits = terrain_map.get(point);
-
-			if (!(bits & all_bits))
-				continue;
-			i = costs.size();
-			while (i--)
+			else
 			{
-				if (costs[i].bits & bits)
+				data->move_cost = k_step_cost;
+				if (!data->is_obstacle)
 				{
-					data->move_cost = costs[i].cost;
-					break;
+					unsigned long bits = terrain_map.get(point);
+
+					if (bits & all_bits)
+					{
+						i = costs.size();
+						while (i--)
+						{
+							if (costs[i].bits & bits)
+							{
+								data->move_cost = costs[i].cost;
+								break;
+							}
+						}
+					}
 				}
 			}
+			data++;
+			point.column++;
 		}
 	}
 	if (gate_is_marked)
@@ -350,16 +358,18 @@ void t_combat_path_finder::generate_paths()
 			{
 				if (data.is_reached)
 					continue;
+				// Evidence: place and length are those of the debug build, the words are ours.
+				assert(old_data.is_in_attack_reach);
 
 				int distance = old_data.attack_distance + (direction & 1) + 2;
 
 				if (distance > maximum_attack_distance)
 					continue;
-				if (data.is_attack_only && data.attack_distance <= distance)
+				if (data.is_in_attack_reach && data.attack_distance <= distance)
 					continue;
 				data.cost = old_data.cost + k_attack_only_cost;
 				data.last_point = point;
-				data.is_attack_only = true;
+				data.is_in_attack_reach = true;
 				data.direction = direction;
 				data.attack_distance = distance;
 				m_queue.push(t_combat_path_point(position, data));
@@ -371,11 +381,11 @@ void t_combat_path_finder::generate_paths()
 			{
 				if (old_data.cost > movement)
 					continue;
-				if (data.is_attack_only && data.attack_distance <= (direction & 1) + 2)
+				if (data.is_in_attack_reach && data.attack_distance <= (direction & 1) + 2)
 					continue;
 				data.cost = old_data.cost + k_attack_only_cost;
 				data.last_point = point;
-				data.is_attack_only = true;
+				data.is_in_attack_reach = true;
 				data.direction = direction;
 				data.attack_distance = (direction & 1) + 2;
 				m_queue.push(t_combat_path_point(position, data));
@@ -416,7 +426,7 @@ void t_combat_path_finder::generate_paths()
 			if (data.is_reached && cost >= data.cost)
 				continue;
 			data.attack_distance = (direction & 1) + 2;
-			data.is_attack_only = old_data.cost <= movement;
+			data.is_in_attack_reach = old_data.cost <= movement;
 			data.landing_point = position;
 			data.cost = cost;
 			data.blocked_cost = blocked_cost;

@@ -88,7 +88,7 @@ namespace
 
 	typedef std::map<std::string, t_shared_ptr<t_cache>, t_string_insensitive_less> t_cache_ptr_map;
 
-	t_cache_ptr_map& get_cache_ptr_map()
+	inline t_cache_ptr_map& get_cache_ptr_map()
 	{
 		static t_cache_ptr_map cache_ptr_map;
 
@@ -126,6 +126,8 @@ std::string get_adv_model_name(t_creature_type type)
 	return get_keyword(type);
 }
 
+// Evidence: 48 bytes of .bss at 0x00a8dea8, between k_tile_size of the header and the variables of the next function, belong to
+// a variable, or to several, that stood above this place and that nothing left in the game uses.
 VA(0x0042b1e0, 0x11e)
 t_cached_ptr<t_adv_actor_model> get_adv_model(t_creature_type type)
 {

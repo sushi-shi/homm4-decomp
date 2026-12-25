@@ -41,10 +41,9 @@ static t_spell const k_demon_spells[] =
 static void add_spells(std::vector<t_automatic_spell_set>& sets, t_skill_type type, t_spell const* spells, int count)
 {
 	t_automatic_spell_set set;
-	t_skill               skill(type, k_mastery_basic);
 	int                   i;
 
-	set.skills.push_back(skill);
+	set.skills.push_back(t_skill(type, k_mastery_basic));
 	for (i = 0; i < count; i++)
 		set.spells.push_back(spells[i]);
 	sets.push_back(set);

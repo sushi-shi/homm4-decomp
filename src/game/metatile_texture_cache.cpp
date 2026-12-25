@@ -2,9 +2,11 @@
 
 #include "metatile_texture_cache.h"
 
+#include <assert.h>
 #include <vector>
 
 #include "abstract_resource_cache.h"
+#include "enum_operators.h"
 #include "metatile_texture.h"
 #include "va.h"
 
@@ -245,15 +247,16 @@ namespace
 		DATA(0x00a732f4)
 		static bool is_first_terrain_call = true;
 
+		assert(is_first_terrain_call);
 		if (is_first_terrain_call)
 		{
-			for (int type = 0; type < k_terrain_count; type++)
+			for (t_terrain_type type = k_terrain_water; type < k_terrain_count; enum_incr(type))
 			{
-				int subtype_count = get_terrain_subtype_count(static_cast<t_terrain_type>(type));
+				int subtype_count = get_terrain_subtype_count(type);
 
 				for (int subtype = 0; subtype < subtype_count; subtype++)
 				{
-					int texture_count = get_terrain_texture_info(static_cast<t_terrain_type>(type), subtype).count;
+					int texture_count = get_terrain_texture_info(type, subtype).count;
 
 					terrain_textures[type][subtype].resize(texture_count);
 				}
@@ -271,11 +274,12 @@ namespace
 		DATA(0x00a732f5)
 		static bool                 is_first_road_call = true;
 
+		assert(is_first_road_call);
 		if (is_first_road_call)
 		{
-			for (int type = 1; type < k_road_type_count; type++)
+			for (t_road_type type = k_road_gravel; type < k_road_type_count; enum_incr(type))
 			{
-				int texture_count = get_road_texture_info(static_cast<t_road_type>(type)).count;
+				int texture_count = get_road_texture_info(type).count;
 
 				road_textures[type - 1].resize(texture_count);
 			}

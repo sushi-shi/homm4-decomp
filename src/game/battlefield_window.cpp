@@ -322,7 +322,7 @@ void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
 	rect = object.get_shadow_rect(0) + point;
 	invalidate(rect);
 	if (object.get_alpha() == 0 || object.get_list_position() == 0)
-		view_rect = t_screen_rect();
+		view_rect = t_screen_rect(0, 0, 0, 0);
 	else
 		compute_view_rect(rect, view_rect, m_cells.get_size());
 	update_view_rect(*m_battlefield, view_rect, &object, object.get_shadow_view_rect(), m_shadow_cells);
@@ -331,7 +331,7 @@ void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
 	rect = object.get_rect(0) + point;
 	invalidate(rect);
 	if (object.get_alpha() == 0 || object.get_list_position() == 0)
-		view_rect = t_screen_rect();
+		view_rect = t_screen_rect(0, 0, 0, 0);
 	else
 		compute_view_rect(rect, view_rect, m_cells.get_size());
 	update_view_rect(*m_battlefield, view_rect, &object, object.get_view_rect(), m_cells);
@@ -568,7 +568,9 @@ void t_battlefield_window::show_combat_grid(bool show)
 {
 	if (show)
 	{
-		if (m_battlefield == 0 || m_battlefield->get_combat_window() == 0)
+		if (m_battlefield == 0)
+			return;
+		if (m_battlefield->get_combat_window() == 0)
 			return;
 
 		t_counted_ptr<t_combat_context> context = m_battlefield->get_combat_window()->get_context();
@@ -576,8 +578,10 @@ void t_battlefield_window::show_combat_grid(bool show)
 		if (context == 0)
 			return;
 
-		t_adv_map_point const& location = context->get_location();
-		t_terrain_type         terrain = context->get_adventure_map()->get_adv_tile(location).get_terrain();
+		t_adv_map_point const&  location = context->get_location();
+		t_adventure_map*        adventure_map = context->get_adventure_map();
+		t_adventure_tile const& tile = adventure_map->get_adv_tile(location);
+		t_terrain_type          terrain = tile.get_terrain();
 
 		if (m_battlefield->is_sea_battle())
 			terrain = k_terrain_water;
@@ -606,9 +610,12 @@ void t_battlefield_window::show_combat_grid(bool show)
 
 				t_battlefield_cell const& cell = m_battlefield->get_cell(point);
 
-				if (cell.has_gate())
+				if (cell.has_no_grid())
 					continue;
-				map.set(point, color_numbers[(point.row + point.column) & 1]);
+
+				int index = (point.row + point.column) & 1;
+
+				map.set(point, color_numbers[index]);
 			}
 		}
 		m_area_shader->set_alpha(*m_battlefield, colors.alpha);

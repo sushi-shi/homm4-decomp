@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_user_action::get_screen_point() const	bb07105d2755	h4-inline	read beside 2002, nothing lost
+t_combat_user_action::t_combat_user_action(const t_screen_point &)	566dc6f9e68a	h4-inline	read beside 2002, nothing lost

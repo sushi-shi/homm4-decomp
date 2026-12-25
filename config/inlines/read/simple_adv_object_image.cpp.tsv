@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_simple_adv_object_image::draw_shadow_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	2d8fb6167f44	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image::draw_shadow_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	9b40a12ca4fe	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	28b3f854e465	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b3d56bbb41c1	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_24::get_frames(t_bitmap_group_24 &) const	cda1f70d8816	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_24::read(std::streambuf &)	d24d28208cce	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_24::read_version(std::streambuf &, int)	c4211629fbae	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_24::set_frames(const t_bitmap_group_24 &, const t_screen_point &)	fdfa32df3a1f	h4-inline	read beside 2002, nothing lost
+t_simple_adv_object_image_24::write(std::streambuf &) const	121df1fb51ca	h4-inline	read beside 2002, nothing lost

@@ -120,7 +120,7 @@ namespace
 	{
 		bool operator()(t_server_info const& left, t_server_info const& right) const
 		{
-			return left.difficulty < right.difficulty;
+			return left.map_difficulty < right.map_difficulty;
 		}
 	};
 
@@ -199,7 +199,7 @@ inline t_server_info::t_server_info()
 {
 	players = 0;
 	ping = 0;
-	difficulty = 0;
+	map_difficulty = 0;
 	id = g_next_server_id;
 	g_next_server_id++;
 	has_password = false;
@@ -521,7 +521,7 @@ void t_network_join::show_server(t_server_info const& server, int row)
 	if (row <= 0 || row > k_visible_row_count)
 		return;
 	m_server_ids[row] = server.id;
-	m_difficulty_windows[row]->set_frame(k_difficulty_icon_names[server.difficulty]);
+	m_difficulty_windows[row]->set_frame(k_difficulty_icon_names[server.map_difficulty]);
 	m_map_name_windows[row]->set_text(server.map_name);
 	m_ping_windows[row]->set_text(format_string("%i", server.ping));
 	m_player_windows[row]->set_text(format_string("%i", server.players));
@@ -687,7 +687,7 @@ void t_network_join::create_text()
 {
 	t_help_block const&     help = get_help_block("multiplayer_join");
 	t_screen_point          offset = -m_background->get_screen_rect().top_left();
-	t_counted_ptr<t_window> unused; // not used
+	t_counted_ptr<t_window> unused; // Dead in retail (never used): the game sets it to zero
 	t_screen_rect           rect;
 
 	m_text_color = t_pixel_24(0, 0, 0);
@@ -871,7 +871,7 @@ void t_network_join::update_servers()
 			server.players = host->player_count;
 			server.has_password = host->has_password;
 			server.ping = host->ping;
-			server.difficulty = host->difficulty;
+			server.map_difficulty = host->map_difficulty;
 			server.map_name = host->map_name;
 			server.server_name = host->name;
 			server.address = host->address;

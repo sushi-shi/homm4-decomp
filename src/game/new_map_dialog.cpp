@@ -631,7 +631,12 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 	m_map_type_window->move(m_map_type_window->to_parent(map_type_point));
 }
 
-inline void t_new_map_item::set_visible(bool visible)
+void t_new_map_item::set_highlighted(bool highlighted)
+{
+	m_button->set_pressed(highlighted);
+}
+
+void t_new_map_item::set_visible(bool visible)
 {
 	m_button->set_visible(visible);
 	m_difficulty_window->set_visible(visible && m_dialog->showing_difficulty());
@@ -642,7 +647,7 @@ DATA(0x00ac03d8) extern t_external_string const k_text_cancel_button("cancel");
 DATA(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
 DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map");
 DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // not used
-DATA(0x00ac0378) static t_external_string const k_text_cancel("cancel");         // not used
+DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");    // not used
 
 VA(0x007b2b30, 0x91c)
 t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
@@ -681,7 +686,7 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	init(rect);
 }
 
-inline t_bitmap_layer const* t_new_map_dialog::get_difficulty_icon(int difficulty) const
+t_bitmap_layer const* t_new_map_dialog::get_difficulty_icon(int difficulty) const
 {
 	return m_difficulty_icons->find(k_difficulty_icon_names[difficulty]);
 }
@@ -738,7 +743,7 @@ void t_new_map_dialog::create_controls()
 	title->set_center_vertical(true);
 	m_name_button->set_released_image(title);
 
-	t_screen_point title_origin = layer->get_rect().top_left(); // not used, but the debug build of 2002 constructs it here
+	t_screen_point title_origin = layer->get_rect().top_left();
 
 	m_name_button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_new_map_dialog::sort_maps), k_sort_name));
 	m_header_buttons.add(m_name_button.get());
@@ -749,16 +754,15 @@ void t_new_map_dialog::create_controls()
 	m_show_allies = false;
 	m_show_map_type = true;
 
-	t_screen_point grid_origin;
 	int            i = 0;
 	std::string    name;
 
-	grid_origin = layer->get_rect().top_left();
+	title_origin = layer->get_rect().top_left();
 	m_items.reserve(k_line_count);
 	while (i < k_line_count)
 	{
 		name = format_string("map_%d", i + 1);
-		point = m_bitmaps->find(name)->get_rect().top_left() - grid_origin;
+		point = m_bitmaps->find(name)->get_rect().top_left() - title_origin;
 
 		int name_x = point.x - m_line_rect.left;
 

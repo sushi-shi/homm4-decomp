@@ -37,7 +37,7 @@ struct t_server_info
 	bool              has_password;
 	int               ping; // in thousandths of a second
 	std::string       description;
-	int               difficulty;
+	int               map_difficulty;
 	int               id; // a number of the dialog
 	std::string       server_name;
 	std::string       map_name;

@@ -21,7 +21,7 @@ namespace
 	int const k_map_version = 2;
 	int const k_version = 1;
 	int const k_days_in_week = 7;
-	int const k_gold_instead = 500; // in every other week
+	int const k_gold_instead = 500; // in a week that brings gold instead, which has an even chance
 	int const k_daily_income = 75;  // that the materials other than gold count for
 
 	t_register_with_type<t_weekly_generator>         k_registration(k_adv_object_weekly_material_generator);
@@ -31,7 +31,7 @@ namespace
 	int const k_production[k_material_count] = { 1000, 10, 10, 5, 5, 5, 5 };
 
 	DATA(0x00a874fc)
-	char const* k_model_names[k_material_count] =
+	static char const* k_model_names[k_material_count] =
 	{
 		"",
 		"mine.weekly.woodcutters_cottage",
@@ -50,6 +50,11 @@ namespace
 	}
 
 	inline int to_base_class_map_format_version(int version)
+	{
+		return version;
+	}
+
+	inline int random_to_base_class_map_format_version(int version)
 	{
 		return version;
 	}
@@ -138,7 +143,7 @@ void t_weekly_generator::right_click(t_mouse_event const& event, t_adventure_fra
 	std::string text = get_text("help");
 
 	text = replace_keywords(text, "%object_name", get_name());
-	text = replace_keywords(text, get_production(m_production.material), get_material());
+	text = replace_keywords(text, get_production(), get_material());
 	show_popup_text(text, event.screen_point);
 }
 
@@ -213,7 +218,7 @@ bool t_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handle
 }
 
 VA(0x008ccde0, 0x68)
-float t_weekly_generator::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_weekly_generator::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (army.get_living_hero_count() == 0)
 		return 0.0f;
@@ -248,7 +253,7 @@ bool t_random_weekly_generator::read_from_map(std::streambuf& stream, t_progress
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, to_base_class_map_format_version(version)))
+	if (!t_owned_scriptable_adv_object::read_from_map(stream, handler, random_to_base_class_map_format_version(version)))
 		return false;
 	return true;
 }

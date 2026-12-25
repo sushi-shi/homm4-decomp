@@ -9,7 +9,7 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-// The object of the map editor. The game keeps only its cell.
+// The object of the map editor. The game keeps only its cell and its radius.
 class t_adv_obelisk_marker : public t_stationary_adventure_object
 {
 public:

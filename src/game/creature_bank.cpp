@@ -335,22 +335,6 @@ void t_creature_bank::on_combat_end(t_army* army, t_combat_result result, t_crea
 	m_empty_days = k_days_after_defeat;
 }
 
-inline void t_creature_bank::reset()
-{
-	t_bank_traits const& traits = get_traits(m_type);
-	int                  i;
-
-	clear();
-	for (i = 0; i < traits.creatures.size(); i++)
-	{
-		m_growth[i].amount = 0;
-		add(m_growth[i].type, traits.counts[i], -1);
-	}
-	m_value = traits.value;
-	m_visited.clear();
-	set_reward();
-}
-
 VA(0x00649710, 0x12c)
 void t_creature_bank::initialize(t_adventure_map& map)
 {
@@ -370,6 +354,22 @@ VA(0x00649840, 0x10)
 void t_creature_bank::read_postplacement(t_adventure_map& map)
 {
 	t_creature_array::read_postplacement(map);
+}
+
+void t_creature_bank::reset()
+{
+	t_bank_traits const& traits = get_traits(m_type);
+	int                  i;
+
+	clear();
+	for (i = 0; i < traits.creatures.size(); i++)
+	{
+		m_growth[i].amount = 0;
+		add(m_growth[i].type, traits.counts[i], -1);
+	}
+	m_value = traits.value;
+	m_visited.clear();
+	set_reward();
 }
 
 VA(0x00649850, 0x26)
@@ -816,7 +816,7 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 }
 
 VA(0x0064b7e0, 0x1c1)
-float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (empty())
 		return 0;

@@ -11,7 +11,21 @@ namespace
 	int const k_caravan_size = 140; // the smallest row that the larger pictures fit into
 }
 
-// Evidence: the debug build of 2002 has get_town_type_name of the same size after it. Complete never calls that one.
+// Only the editor calls this.
+std::string get_town_type_name(t_town_type type)
+{
+	static std::string const s_town_type_names[k_town_type_count] = {
+		t_external_string("Haven.town").get(),
+		t_external_string("Academy.town").get(),
+		t_external_string("Necropolis.town").get(),
+		t_external_string("Asylum.town").get(),
+		t_external_string("Preserve.town").get(),
+		t_external_string("Stronghold.town").get(),
+	};
+
+	return s_town_type_names[type];
+}
+
 VA(0x008a8e70, 0x417)
 std::string get_alignment_name(t_town_type type)
 {

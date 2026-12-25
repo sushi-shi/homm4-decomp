@@ -22,6 +22,7 @@
 #include "format_string.h"
 #include "interface_help.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_window.h"
@@ -33,15 +34,15 @@
 #include <iostream>
 #include <stdio.h>
 
+// What the blacksmith of a kind of town sells.
+struct t_blacksmith_table
+{
+	t_artifact_type const* potions;
+	t_artifact_type const* arms;
+};
+
 namespace
 {
-	// What the blacksmith of a kind of town sells.
-	struct t_blacksmith_stock
-	{
-		t_artifact_type const* potions;
-		t_artifact_type const* arms;
-	};
-
 	DATA(0x00a5af88)
 	t_artifact_type k_life_potions[] =
 	{
@@ -139,31 +140,31 @@ namespace
 		k_artifact_shield,
 		k_artifact_none
 	};
-
-	DATA(0x00a5b078)
-	t_blacksmith_stock k_stock[] =
-	{
-		{k_life_potions,   k_life_arms},
-		{k_order_potions,  k_order_arms},
-		{k_death_potions,  k_death_arms},
-		{k_chaos_potions,  k_chaos_arms},
-		{k_nature_potions, k_nature_arms},
-		{k_might_potions,  k_might_arms}
-	};
 }
 
+DATA(0x00a5b078)
+t_blacksmith_table g_blacksmith_table[] =
+{
+	{k_life_potions,   k_life_arms},
+	{k_order_potions,  k_order_arms},
+	{k_death_potions,  k_death_arms},
+	{k_chaos_potions,  k_chaos_arms},
+	{k_nature_potions, k_nature_arms},
+	{k_might_potions,  k_might_arms}
+};
+
 DATA(0x00aa14f0)
-extern t_external_string const    k_hotkey_buy("buy.hot_keys");
+extern t_external_string const k_hotkey_buy("buy.hot_keys");
 DATA(0x00aa14e0)
-extern t_button_cache const       k_l_arrow("dialog.blacksmith.l_arrow");
+t_button_cache                 k_l_arrow("dialog.blacksmith.l_arrow");
 DATA(0x00aa14d0)
-extern t_button_cache const       k_r_arrow("dialog.blacksmith.r_arrow");
+t_button_cache                 k_r_arrow("dialog.blacksmith.r_arrow");
 DATA(0x00aa14c8)
-extern t_bitmap_group_cache const k_center_box("dialog.blacksmith.center_box");
+t_bitmap_group_cache           k_center_box("dialog.blacksmith.center_box");
 DATA(0x00aa14c0)
-extern t_bitmap_group_cache const k_layout("dialog.blacksmith.layout");
+t_bitmap_group_cache           k_blacksmith_background_bitmaps("dialog.blacksmith.layout");
 DATA(0x00aa1488)
-extern t_bitmap_group_cache const k_town_bitmaps[] =
+t_bitmap_group_cache k_blacksmith_picture_bitmaps[] =
 {
 	t_bitmap_group_cache("dialog.blacksmith.life"),
 	t_bitmap_group_cache("dialog.blacksmith.order"),
@@ -230,7 +231,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 
 	t_screen_rect parent_rect;
 
-	m_bitmaps = k_layout.get();
+	m_bitmaps = k_blacksmith_background_bitmaps.get();
 	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
@@ -254,7 +255,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 		layer = m_bitmaps->find("border");
 		window = new t_bitmap_layer_window(layer, point, window, true);
 	}
-	m_town_bitmaps = k_town_bitmaps[town->get_type()].get();
+	m_town_bitmaps = k_blacksmith_picture_bitmaps[town->get_type()].get();
 	layer = m_town_bitmaps->find("bg_picture");
 	rect = m_bitmaps->find("picture")->get_rect();
 	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
@@ -265,7 +266,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	                                false);
 	text_window->set_center_horizontal(true);
 
-	t_artifact_type const* artifact = k_stock[m_town->get_type()].arms;
+	t_artifact_type const* artifact = g_blacksmith_table[m_town->get_type()].arms;
 
 	i = 0;
 	while (*artifact != k_artifact_none)
@@ -274,7 +275,7 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 		i++;
 		artifact++;
 	}
-	artifact = k_stock[m_town->get_type()].potions;
+	artifact = g_blacksmith_table[m_town->get_type()].potions;
 	i = 0;
 	while (*artifact != k_artifact_none)
 	{
@@ -545,7 +546,7 @@ void t_blacksmith_window::show_current_creature()
 
 	if (stack == 0 || stack->get_number() == 0)
 		return;
-	m_portrait->set_bitmap(stack->get_portrait(82, false), false);
+	m_portrait->set_bitmap(stack->get_portrait(k_large_portrait_size, false), false);
 	m_portrait->set_help_balloon_text(stack->get_name(false, -1));
 }
 

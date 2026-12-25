@@ -54,7 +54,7 @@ namespace
 		DATA(0x00a8f168)
 		static t_adv_object_type_info table[k_adv_object_type_count];
 		DATA(0x00a8f4b1)
-		static bool is_initialized;
+		static bool is_initialized = false;
 
 		if (!is_initialized)
 		{

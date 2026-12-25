@@ -49,7 +49,7 @@ namespace
 	};
 
 	DATA(0x00a58038)
-	char const* const k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
+	char const* k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
 }
 
 // Artifacts that have a name, but are no part of the finished game.
@@ -118,7 +118,7 @@ static t_artifact_type const k_gathering_storm_artifacts[] =
 	k_artifact_angelfeather_cloak,
 };
 
-// Dead in retail (never used): two texts for the names of scrolls and parchments.
+// The table has the names of a scroll and a parchment with a spell. These two are for the kinds of artifacts.
 DATA(0x00aa0af8)
 static t_external_string const k_scroll_text("scroll.artifact");
 DATA(0x00aa0ae0)
@@ -138,6 +138,8 @@ static t_artifact_file read_file_id(std::string keyword)
 VA(0x005502a0, 0x575)
 static t_artifact_properties const& get_properties(t_artifact_type artifact)
 {
+	assert(artifact >= 0 && artifact < k_artifact_type_count);
+
 	DATA(0x00a9a618)
 	static t_artifact_properties s_properties[k_artifact_type_count];
 	DATA(0x00aa0b0c)
@@ -205,10 +207,10 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 
 			// Any mark in the last column allows it.
 			std::string  text = (*row)[10];
-			unsigned int position = 0;
+			unsigned int position;
 
-			while (position < text.size() && isspace(text[position]))
-				position++;
+			for (position = 0; position < text.size() && isspace(text[position]); position++)
+				;
 			properties.allowed_by_default = position < text.size();
 		}
 	}
@@ -283,6 +285,17 @@ std::string get_name(t_artifact_type artifact, bool with_article)
 	if (with_article)
 		return get_properties(artifact).name_with_article;
 	return get_properties(artifact).name;
+}
+
+// Only the editor calls this.
+std::string get_artifact_type_name(t_artifact_type artifact)
+{
+	assert(!is_cut(artifact));
+	if (artifact == k_artifact_scroll)
+		return k_scroll_text;
+	if (artifact == k_artifact_parchment)
+		return k_parchment_text;
+	return get_name(artifact, false);
 }
 
 VA(0x00550c50, 0x12f)

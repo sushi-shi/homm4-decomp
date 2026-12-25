@@ -26,16 +26,16 @@ public:
 	{
 		return m_dest_count;
 	}
-	void set_unknown_100(bool value)
+	void set_can_be_interrupted(bool value)
 	{
-		m_unknown_100 = value;
+		m_can_be_interrupted = value;
 	}
 
 protected:
 	t_text_window* add_text(std::string const& text, std::string const& layer_name);
 	void           slider_change(t_scrollbar* scrollbar, int position);
 
-	bool                         m_unknown_100; // close_dialog does nothing without it
+	bool                         m_can_be_interrupted; // by a message or the end of the turn: close_dialog does nothing without it
 	t_creature_type              m_type;
 	int                          m_dest_count;
 	int                          m_dest_maximum;

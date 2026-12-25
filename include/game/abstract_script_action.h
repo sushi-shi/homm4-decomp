@@ -13,16 +13,11 @@
 
 #include "counted_ptr.h"
 #include "script_action_type.h"
+#include "script_context.h"
 #include "uncopyable.h"
 
 class t_basic_dialog;
 class t_script_action_execution_context;
-
-struct t_script_context_army;
-struct t_script_context_global;
-struct t_script_context_hero;
-struct t_script_context_object;
-struct t_script_context_town;
 
 class t_abstract_script_action : public t_counted_object
 {

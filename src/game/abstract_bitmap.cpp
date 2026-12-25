@@ -27,7 +27,7 @@ void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, 
 	unsigned short* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
 	int             height = rect.height();
 	int             width = rect.width();
-	int             pitch = bitmap.get_pitch() - width * sizeof(unsigned short);
+	int             skip = bitmap.get_pitch() - width * sizeof(unsigned short);
 
 	while (height--)
 	{
@@ -35,7 +35,7 @@ void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, 
 
 		while (count--)
 			*ptr++ = color;
-		ptr = bitmap.byte_increment(ptr, pitch);
+		ptr = bitmap.byte_increment(ptr, skip);
 	}
 }
 
@@ -45,7 +45,7 @@ void fill(t_abstract_bitmap<t_pixel_24>& bitmap, t_screen_rect const& rect, t_pi
 	t_pixel_24* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
 	int         height = rect.height();
 	int         width = rect.width();
-	int         pitch = bitmap.get_pitch() - width * sizeof(t_pixel_24);
+	int         skip = bitmap.get_pitch() - width * sizeof(t_pixel_24);
 
 	while (height--)
 	{
@@ -53,7 +53,7 @@ void fill(t_abstract_bitmap<t_pixel_24>& bitmap, t_screen_rect const& rect, t_pi
 
 		while (count--)
 			*ptr++ = color;
-		ptr = bitmap.byte_increment(ptr, pitch);
+		ptr = bitmap.byte_increment(ptr, skip);
 	}
 }
 
@@ -63,7 +63,7 @@ void fill(t_abstract_bitmap<t_pixel_32>& bitmap, t_screen_rect const& rect, t_pi
 	t_pixel_32* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
 	int         height = rect.height();
 	int         width = rect.width();
-	int         pitch = bitmap.get_pitch() - width * sizeof(t_pixel_32);
+	int         skip = bitmap.get_pitch() - width * sizeof(t_pixel_32);
 
 	while (height--)
 	{
@@ -71,7 +71,7 @@ void fill(t_abstract_bitmap<t_pixel_32>& bitmap, t_screen_rect const& rect, t_pi
 
 		while (count--)
 			*ptr++ = color;
-		ptr = bitmap.byte_increment(ptr, pitch);
+		ptr = bitmap.byte_increment(ptr, skip);
 	}
 }
 
@@ -81,15 +81,18 @@ void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, 
 	unsigned short* ptr = bitmap.advance_line(bitmap.get_data_ptr(), rect.top) + rect.left;
 	int             height = rect.height();
 	int             width = rect.width();
-	int             pitch = bitmap.get_pitch() - width * sizeof(unsigned short);
+	int             skip = bitmap.get_pitch() - width * sizeof(unsigned short);
 
 	while (height--)
 	{
 		int count = width;
 
 		while (count--)
-			*ptr++ = alpha_blend16(*ptr, color, opacity);
-		ptr = bitmap.byte_increment(ptr, pitch);
+		{
+			*ptr = alpha_blend16(*ptr, color, opacity);
+			ptr++;
+		}
+		ptr = bitmap.byte_increment(ptr, skip);
 	}
 }
 

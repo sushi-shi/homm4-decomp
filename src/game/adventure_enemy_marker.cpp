@@ -88,7 +88,7 @@ namespace
 	// The owner of the army has not seen the tile.
 	bool blocked_by_shroud(t_creature_array const& army, t_adventure_tile const& tile, t_path_search_type type)
 	{
-		if (type != k_path_search_0 && type != k_path_search_2)
+		if (type != k_path_search_visible && type != k_path_search_caravan)
 			return false;
 		if (!get_enable_shroud())
 			return false;
@@ -165,7 +165,7 @@ t_adventure_enemy_marker::t_adventure_enemy_marker(t_adventure_map& map)
 {
 	m_map = &map;
 	m_initialized = false;
-	m_path_type = k_path_search_0;
+	m_path_type = k_path_search_visible;
 	m_path_map.set_parent(this);
 }
 
@@ -227,7 +227,7 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	};
 
 	t_adv_map_point                     points[k_direction_count];
-	t_adv_map_point                     new_position; // not used
+	t_adv_map_point                     new_position; // Dead in retail (never used): the build of 2002 has it
 	bool                                blocked[k_direction_count];
 	bool                                valid[k_direction_count];
 	t_adventure_path_data               data[k_size][k_size];
@@ -339,10 +339,10 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 VA(0x00498460, 0x3a0)
 void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int row_count, int column_count)
 {
-	if (m_path_type == k_path_search_1 || m_path_type == k_path_search_5 || m_path_type == k_path_search_6
-	    || m_path_type == k_path_search_14)
+	if (m_path_type == k_path_search_enemy_attack || m_path_type == k_path_search_open
+	    || m_path_type == k_path_search_shown_danger || m_path_type == k_path_search_14)
 		return;
-	if (m_path_type == k_path_search_8 || m_path_type == k_path_search_9)
+	if (m_path_type == k_path_search_guard_danger || m_path_type == k_path_search_danger)
 	{
 		if (m_army->get_army() != 0)
 		{

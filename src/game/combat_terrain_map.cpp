@@ -133,7 +133,7 @@ static unsigned long get_terrain_flags(t_battlefield& battlefield, t_map_point_2
 			t_battlefield_cell const& cell = battlefield.get_cell(point);
 			t_terrain_type            terrain = cell.get_terrain_type();
 
-			if (cell.is_bridge())
+			if (cell.has_gate())
 				terrain = k_terrain_grass;
 			else if (creature == 0 || cell.get_creature() != creature)
 			{
@@ -181,11 +181,11 @@ void t_combat_terrain_map::set_points(t_map_rect_2d const& rect, t_combat_creatu
 	}
 }
 
-// Retail bug: the size of the creature is asked for, but the area gets the size of the footprints of the map.
+// The map is always one for creatures of this size.
 VA(0x006256e0, 0x63)
 void t_combat_terrain_map::refresh(t_combat_creature const* creature)
 {
-	int            size = creature->get_footprint_size();
+	int            size = creature->get_footprint_size(); // Dead in retail (never read)
 	t_map_point_2d position = creature->get_cell_position();
 	t_map_rect_2d  rect;
 

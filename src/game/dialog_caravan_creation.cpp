@@ -271,7 +271,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	t_micro_map_window* map = new t_micro_map_window(rect.top_left(), background);
 
 	map->set_renderer(&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), rect.size(),
-	                                            g_town_list_marker.get(0)));
+	                                            g_town_marker.get(0)));
 	set_help(map, help, "mini_mini_map");
 	layer = m_bitmaps->find("target_town_frame");
 	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
@@ -650,6 +650,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 			if (m_location_type == type && position > index)
 				position--;
 			m_locations[type].erase(i);
+			// Retail bug: the flag in m_unreachable_origins stays, so that the places behind it get the answer of the one before them.
 			if (type == k_to_town)
 				m_origin_path_finders.erase(m_origin_path_finders.begin() + index);
 			if (m_selection[type] > index || m_selection[type] >= m_locations[type].size())
@@ -1011,7 +1012,7 @@ bool t_dialog_caravan_creation::setup_pathfinder(t_adventure_object* origin, t_a
 
 	t_counted_ptr<t_creature_array_wrapper> army = m_path_armies.back();
 
-	return start_object_adjacent_pathfind(finder, *origin, *army, k_path_search_2,
+	return start_object_adjacent_pathfind(finder, *origin, *army, k_path_search_caravan,
 	                                      bound_handler(*army, &t_creature_array_wrapper::set_position));
 }
 
@@ -1096,7 +1097,7 @@ void t_dialog_caravan_creation::update_location(int index)
 	t_screen_point size = m_bitmaps->find("location_1_map")->get_rect().size();
 
 	m_visible_locations[index].map->set_renderer(
-		&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), size, g_town_list_marker.get(0)));
+		&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), size, g_town_marker.get(0)));
 	m_visible_locations[index].button->set_released_image(m_visible_locations[index].picture);
 	m_visible_locations[index].button->set_visible(true);
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);

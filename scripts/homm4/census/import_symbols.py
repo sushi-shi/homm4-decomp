@@ -7,6 +7,7 @@
                         -->  config/symbols/units.tsv       the debug map's objects in link order
                         -->  config/symbols/shapes.tsv      sizes and calls of the debug build's functions
                         -->  config/symbols/variables.tsv   variables of the debug build, and the texts of its asserts
+                        -->  config/symbols/places.tsv      where everything with a name stands in its .rdata, .data and .bss
 
 DIR is read with `git show`, so uncommitted work there cannot slip in, and no
 other module knows it exists. A wrong name is corrected there and imported
@@ -92,6 +93,12 @@ def variables(symbols: list[dict[str, str]]) -> list[tuple[str, str, str, str]]:
     return found
 
 
+def places(text: str) -> list[tuple[str, str, str, str, str]]:
+    """The rows of places.tsv, by address."""
+    return [(symbol.object, symbol.section, f"{symbol.offset:#x}", f"{size:#x}", symbol.name)
+            for symbol, size in linker_map.data(text) if symbol.library in ("-", *OWN) and symbol.object != "<common>"]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 import-symbols", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -149,12 +156,17 @@ def main(argv: list[str] | None = None) -> int:
     tsv.write(tables.SYMBOLS / "variables.tsv", ["unit", "kind", "size", "name"], data_names,
               banner + "\n\nThe game's variables of the debug build, by address, and the conditions of the asserts in its headers."
               "\nA condition is cut after 32 characters and ends with `...` then. size: up to the next symbol.")
+    data_places = places("\n".join(data[MAP].decode("ascii").splitlines()))
+    tsv.write(tables.SYMBOLS / "places.tsv", ["unit", "section", "at", "size", "name"], data_places,
+              banner + "\n\nThe data with a name in the debug build, by address, without the records of the type information."
+              "\nunit: the first object that holds it. size: up to the next name, so with the statics and texts behind it"
+              "\nthat have no name.")
     for what, table in (("tiers", 0), ("kinds", 1)):
         count = Counter(row[table] for row in found.values())
         print(f"[import-symbols] {len(found):,} functions, {what}: "
               + ", ".join(f"{number:,} {key}" for key, number in sorted(count.items())))
     print(f"[import-symbols] {len(named):,} data names, {len(objects)} objects, {len(debug):,} shapes and "
-          f"{len(data_names):,} variables and asserts of the debug build, "
+          f"{len(data_names):,} variables and asserts and {len(data_places):,} places of the debug build, "
           f"from {commit[:12]}")
     return 0
 

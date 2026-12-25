@@ -53,6 +53,16 @@ class Shape:
     calls: tuple[int, ...]
 
 
+@dataclass(frozen=True, slots=True)
+class Place:
+    """Data with a name in the debug build."""
+    unit: str           # the first object that holds it
+    section: str
+    at: int
+    size: int           # up to the next name
+    name: str
+
+
 @cache
 def functions() -> list[Function]:
     return [Function(int(row["rva"], 16), int(row["size"], 16), int(row["code"], 16)) for row in tsv.read(FUNCTIONS)]
@@ -110,6 +120,13 @@ def shapes() -> list[Shape]:
         found.append(Shape(row["unit"], row["kind"], range(room - 15 if last else room, room + 1), row["name"],
                            tuple(int(at, 16) for at in row["calls"].split() if at != "-")))
     return found
+
+
+@cache
+def places() -> list[Place]:
+    """The data with a name of the debug build, by address."""
+    return [Place(row["unit"], row["section"], int(row["at"], 16), int(row["size"], 16), row["name"])
+            for row in tsv.read(SYMBOLS / "places.tsv")]
 
 
 @cache

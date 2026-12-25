@@ -51,28 +51,10 @@ public:
 	public:
 		t_item();
 
-		void lock(bool is_locked)
-		{
-			m_is_locked = is_locked;
-		}
+		void lock(bool is_locked);
 		void set_selected(bool is_selected);
-		void set_visible(bool is_visible)
-		{
-			if (m_button != 0)
-				m_button->set_visible(is_visible);
-			if (m_unknown_0 != 0)
-				m_unknown_0->set_visible(is_visible);
-			if (m_unknown_c != 0)
-				m_unknown_c->set_visible(is_visible);
-			if (m_text != 0)
-				m_text->set_visible(is_visible);
-		}
-		void set(t_button* button, t_text_window* text)
-		{
-			m_button = button;
-			m_text = text;
-			m_is_locked = false;
-		}
+		void set_visible(bool is_visible);
+		void set(t_button* button, t_text_window* text);
 
 	private:
 		t_window*      m_unknown_0; // not used
@@ -99,11 +81,7 @@ public:
 	virtual bool key_press(char key);
 	void         process_command_line(t_game_application::t_argument_map const& arguments);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
-	void         select(int index) // none with -1
-	{
-		for (int i = 0; i < k_item_count; i++)
-			m_items[i].set_selected(i == index);
-	}
+	void         select(int index); // none with -1
 
 protected:
 	void         create_buttons(int width);
@@ -121,8 +99,8 @@ protected:
 	void         load_game_clicked(t_button* button);
 	virtual bool menu_click(int item);
 	void         multiplayer_clicked(t_button* button);
-	void         net_async_connected(long result);
-	void         net_async_disconnected(long reason);
+	bool         net_async_connected(long result);
+	bool         net_async_disconnected(long reason);
 	void         net_choose_password(t_network_message* message);
 	void         net_enter_password(t_network_message* message);
 	void         net_host(bool is_new_game);
@@ -138,7 +116,7 @@ protected:
 	void         set_resolution(int width);
 	void         settings_clicked();
 	void         start_campaign(t_expansion_version version);
-	void         start_new_game(bool unknown);
+	void         start_new_game(bool);
 	void         start_scenario();
 	void         start_tutorial();
 
@@ -159,12 +137,12 @@ void                           launch_saved_game(t_counted_ptr<t_adventure_map> 
 // Starts the program that finds games on the Internet, and ends this one.
 void launch_gamespy_arcade();
 
+// The result of these is 0 if the game cannot be read, or if the player closes a dialog without a choice.
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
                                               t_player_setup const* setups, int turn_duration,
                                               t_counted_const_ptr<t_carryover_data> carryover, bool guards_can_move,
                                               bool is_password_protected);
-// The result is 0 if the player has changed his mind.
 t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long player_id, std::streambuf& stream,
                                                  t_owned_ptr<t_memory_buffer>& buffer);
 t_counted_ptr<t_adventure_map> read_new_game(t_window* parent);

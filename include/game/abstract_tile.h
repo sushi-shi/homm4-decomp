@@ -1,5 +1,5 @@
 // The ground of a tile of the adventure map: its terrain, the transitions to its neighbors and what
-// each player can see of it. And the corners of the tiles, which have the heights and the light.
+// each team can see of it. And the corners of the tiles, which have the heights and the light.
 //
 // Evidence: the debug map has the names of the functions and classes. The bits of the transitions and of the terrain are
 // those that the drawing functions of map_renderer read.
@@ -116,10 +116,10 @@ public:
 	{
 	}
 
-	t_skill_mastery          get_anti_stealth(int player_number) const;
+	t_skill_mastery          get_anti_stealth(int team_num) const;
 	t_road_transition const& get_road_transition(int transition_num) const
 	{
-		assert(transition_num >= 0 && transition_num < get_road_transition_count());
+		assert(transition_num >= 0 && transition_num < m_transition_info->road_transitions.size());
 		return m_transition_info->road_transitions[transition_num];
 	}
 	int get_road_transition_count() const
@@ -148,7 +148,7 @@ public:
 	}
 	t_terrain_transition const& get_terrain_transition(int transition_num) const
 	{
-		assert(transition_num >= 0 && transition_num < get_terrain_transition_count());
+		assert(transition_num >= 0 && transition_num < m_transition_info->terrain_transitions.size());
 		return m_transition_info->terrain_transitions[transition_num];
 	}
 	int get_terrain_transition_count() const
@@ -159,9 +159,9 @@ public:
 	{
 		return m_transition_info->terrain_transitions;
 	}
-	t_tile_visibility get_visibility(int player_number) const;
+	t_tile_visibility get_visibility(int team_num) const;
 	bool              read(std::streambuf& stream, int version);
-	void              set_anti_stealth(int player_number, t_skill_mastery level);
+	void              set_anti_stealth(int team_num, t_skill_mastery level);
 	void set_road_type(t_road_type new_road_type)
 	{
 		assert(new_road_type >= 0 && new_road_type < k_road_type_count);
@@ -186,7 +186,7 @@ public:
 		assert(new_subtype >= 0 && new_subtype < 2);
 		m_terrain_subtype = new_subtype;
 	}
-	void set_visibility(int player_number, t_tile_visibility visibility, t_skill_mastery anti_stealth);
+	void set_visibility(int team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth);
 	// The vectors get the old transitions, or stay empty.
 	void swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
 	                             std::vector<t_road_transition>&    road_transitions);
@@ -194,7 +194,7 @@ public:
 	// The rock covers only a part of the tile.
 	bool has_rock_terrain_transition() const
 	{
-		return m_has_rock_terrain_transition;
+		return m_has_rock_terrain_transition != 0;
 	}
 
 protected:

@@ -10,8 +10,7 @@ class t_combat_non_blocking_message_displayer : private t_combat_action_message_
 public:
 	t_combat_non_blocking_message_displayer(t_battlefield& battlefield);
 
-	// The duration is that at the normal speed of combat animations. A message of lower priority than the one that is
-	// shown is not displayed.
+	// The duration is that at the normal speed of combat animations.
 	void         display_action_message(t_combat_action_message const& message, unsigned long duration);
 	virtual void erase_action_message();
 

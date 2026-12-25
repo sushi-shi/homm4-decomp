@@ -33,13 +33,13 @@ namespace draw_terrain_details
 	inline bool is_terrain_type_overlapped(t_terrain_type terrain)
 	{
 		DATA(0x0097d224)
-		static bool const k_is_overlapped[k_terrain_count] = {
+		static bool const k_terrain_type_overlapped_array[k_terrain_count] = {
 			true,  true,  true,  true,  true, true, true, true, true, true, true, true,
 			false, false, false, true,  true, true, true
 		};
 
 		assert(terrain >= 0 && terrain < k_terrain_count);
-		return k_is_overlapped[terrain];
+		return k_terrain_type_overlapped_array[terrain];
 	}
 
 	void draw_grid(t_quad<int> const& elevations, t_abstract_bitmap<unsigned short>& dest, t_screen_point const& pos,

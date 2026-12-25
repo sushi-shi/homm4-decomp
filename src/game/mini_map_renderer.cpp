@@ -32,14 +32,19 @@
 #include "shroud_transition_map.h"
 #include "terrain.h"
 #include "tile_color_map.h"
+#include "tile_color_table.h"
 #include "va.h"
 
 namespace mini_map_renderer_details
 {
 	// What all renderers of one map share.
+	//
+	// Evidence: 2002 proves the number and the place of the asserts in add_renderer and remove_renderer, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
+		// Evidence: 2002 has it as an ordinary function in front of add_renderer. Complete, which added the third member, is
+		// inline here: with the ordinary one the state of the unwinding is stored before the members and not behind them.
 		t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
 		{
 		}
@@ -63,11 +68,13 @@ namespace mini_map_renderer_details
 	void t_internal_map_data::add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
 	{
 		tile_color_map = m_tile_color_map;
+		assert(m_renderers.find(renderer) == m_renderers.end());
 		m_renderers.insert(renderer);
 	}
 
 	int t_internal_map_data::remove_renderer(t_mini_map_renderer* renderer)
 	{
+		assert(m_renderers.find(renderer) != m_renderers.end());
 		m_renderers.erase(renderer);
 		return m_renderers.size();
 	}
@@ -156,7 +163,7 @@ namespace
 	}
 
 	// Keeps the colors of the terrains in the layout of the screen.
-	class t_terrain_color_table_maintainer : public t_pixel_mask_viewer
+	class t_terrain_color_table_maintainer : private t_pixel_mask_viewer
 	{
 	public:
 		t_terrain_color_table_maintainer(unsigned short* (&color_table)[k_terrain_count]);
@@ -213,7 +220,7 @@ namespace
 	}
 
 	// Keeps the colors of the players in the layout of the screen.
-	class t_player_color_table_maintainer : public t_pixel_mask_viewer
+	class t_player_color_table_maintainer : private t_pixel_mask_viewer
 	{
 	public:
 		t_player_color_table_maintainer(unsigned short (&color_table)[k_player_color_count]);

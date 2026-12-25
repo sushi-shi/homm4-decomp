@@ -12,11 +12,11 @@ class t_script_targeted_action : public t_abstract_script_action
 public:
 	t_script_targeted_action();
 
+	t_target get_target() const;
+
 	virtual bool read(std::streambuf& stream, int version);
 	virtual bool read_from_map(std::streambuf& stream, int version);
 	virtual bool write(std::streambuf& stream) const;
-
-	t_target get_target() const;
 
 private:
 	t_target m_target;

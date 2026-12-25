@@ -42,7 +42,6 @@
 
 #include "va.h"
 
-
 DATA(0x00aa62d0)
 t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");
 DATA(0x00aa62c8)
@@ -557,7 +556,7 @@ void t_castle_window::purchase_all_click(t_button* button)
 		if (!m_town->get_garrison().can_add(type))
 			continue;
 		has_space = true;
-		
+
 		int cost = traits.cost[k_gold] * (100 - m_discount);
 
 		cost = (cost + 50) / 100;
@@ -583,7 +582,7 @@ void t_castle_window::purchase_all_click(t_button* button)
 			if (m_town->get_garrison().can_add(type))
 			{
 				has_space = true;
-				
+
 				int cost = traits.cost[k_gold] * (100 - m_discount);
 
 				cost = (cost + 50) / 100;

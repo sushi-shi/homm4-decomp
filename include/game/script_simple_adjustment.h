@@ -10,11 +10,11 @@ class t_script_simple_adjustment_action : public t_script_targeted_action<t_targ
 public:
 	t_script_simple_adjustment_action();
 
+	int get_adjustment() const;
+
 	virtual bool read(std::streambuf& stream, int version);
 	virtual bool read_from_map(std::streambuf& stream, int version);
 	virtual bool write(std::streambuf& stream) const;
-
-	int get_adjustment() const;
 
 protected:
 	int m_adjustment;

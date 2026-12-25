@@ -1436,8 +1436,7 @@ void t_player::spend(t_material_array const& materials)
 VA(0x007e3dd0, 0x2f)
 void t_player::gain(t_material material, int amount)
 {
-	m_funds[material] += amount;
-	if (m_funds[material] < 0)
+	if ((m_funds[material] += amount) < 0)
 		m_funds[material] = 0;
 	net_send_funds();
 }
@@ -1449,8 +1448,7 @@ void t_player::gain(t_material_array const& materials)
 
 	for (i = 0; i < k_material_count; i++)
 	{
-		m_funds[i] += materials[i];
-		if (m_funds[i] < 0)
+		if ((m_funds[i] += materials[i]) < 0)
 			m_funds[i] = 0;
 	}
 	net_send_funds();

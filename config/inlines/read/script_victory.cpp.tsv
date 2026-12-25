@@ -2,3 +2,5 @@
 name	hash	note
 t_script_action_disable_std_victory_condition::do_action(t_adventure_map *, t_player *, t_counted_ptr<t_script_action_execution_context> &) const	83665b3fb406	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_script_action_enable_std_victory_condition::do_action(t_adventure_map *, t_player *, t_counted_ptr<t_script_action_execution_context> &) const	9dbb930da200	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_script_lose_game::do_action(t_adventure_map *, t_player *, t_counted_ptr<t_script_action_execution_context> &) const	f5753530ecd2	compiled without halt_movement(): equal, with `if (frame != 0)` as here now
+t_script_win_game::do_action(t_adventure_map *, t_player *, t_counted_ptr<t_script_action_execution_context> &) const	5b66eaedc126	compiled without halt_movement() and the third argument of game_over(): equal, with `if (frame != 0)` as here now

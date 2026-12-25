@@ -23,7 +23,7 @@ t_simulated_combat::initialize()	3b927015e0e9	equal to 2002
 t_simulated_combat::query_combat_value() const	3b24462eda02	as long as in 2002; only the slots of the two counts differ (their names)
 t_simulated_combat::query_value_drop() const	550c30b28809	equal to 2002
 t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	m_keeps_artifacts is Complete's (-c, and -3 for the shorter jump). Not explained: a call 11 bytes behind the begin() of the first loop whose result is assigned (5 bytes) and one behind the loop of consolidate with 22 bytes around it
-t_simulated_combat::report_results(t_adventure_frame *)	de91a56df6fa	Complete's additions (555 bytes); the rest reads as in 2002
+t_simulated_combat::report_results(t_adventure_frame *)	de91a56df6fa	compiled without the tests of the players, the computer's and the remote report: equal; report_combat_results took the town and the place there (its name in the debug build), Complete a bool for the town and the data of the escape
 t_simulated_combat::run()	ae777a188e4e	equal to 2002
 t_simulated_combat::select_next_creature(bool)	96ee97efb0f7	equal to 2002
 t_simulated_combat::set_effectiveness(bool, double)	21caecb69b1a	equal to 2002

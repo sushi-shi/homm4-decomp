@@ -18,13 +18,13 @@ public:
 	{
 		return m_file_line.c_str();
 	}
-	long get_hits() const
-	{
-		return m_hits;
-	}
 	char const* get_label() const
 	{
 		return m_label.c_str();
+	}
+	long get_hits() const
+	{
+		return m_hits;
 	}
 	long get_time_total() const
 	{

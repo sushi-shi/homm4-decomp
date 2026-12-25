@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::t_armageddon::ai_cast_spell()	39d846ec25f9	equal to 2002
--::t_armageddon::begin_casting()	2943e9f47822	Complete: ok_dialog has one parameter more; the rest is equal to 2002
+-::t_armageddon::begin_casting()	2943e9f47822	compiled with ok_dialog without its last parameter, which is of Complete: equal
 -::t_armageddon::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	only in Complete, no helper fits
 -::t_armageddon::execute(t_combat_creature &)	48ba72c49301	equal to 2002
 -::t_armageddon::generate_combat_ai_action_list(t_combat_ai &)	c3ac5c509ef7	equal to 2002
@@ -12,7 +12,7 @@ name	hash	note
 -::t_choking_gas::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	b26413065521	equal to 2002
 -::t_choking_gas::show_impact(t_map_point_2d, bool)	3429bc25379a	equal to 2002
 -::t_choking_gas::t_choking_gas(t_battlefield &, t_spell)	b4f911769096	equal to 2002
--::t_cloud_of_confusion::ai_weight(const t_combat_creature &) const	51d92e3aff4f	the result has one step of 6 bytes more in 2002, as a second constant to multiply with; a local for the value or the chance gives other distances and is not exact
+-::t_cloud_of_confusion::ai_weight(const t_combat_creature &) const	51d92e3aff4f	compiled with a second constant to multiply the result with (* 0.01 * 0.5): equal; Complete has only the one, and the value of the other is not known
 -::t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	30017e2f7690	equal to 2002
 -::t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	dbf4035e1e9a	equal to 2002
 -::t_cloud_of_confusion::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
@@ -22,7 +22,7 @@ name	hash	note
 -::t_cloud_of_despair::show_impact(t_map_point_2d, bool)	fae0772e475a	equal to 2002
 -::t_cloud_of_despair::t_cloud_of_despair(t_battlefield &, t_spell)	b4f911769096	equal to 2002
 -::t_fireball_releaser::add(const t_map_point_2d &)	45835da0e62b	equal to 2002
--::t_fireball_releaser::compute_origin(const t_map_point_3d &, const t_map_point_3d &) const	dbaf96e2e318	t_map_point_3d sum(0, 0, 0) put in; +4 in front of `sum += step` and +3 in front of `cell >> 4` are open: a counter i = 1, one declared outside and a point outside the loop do not fit; before: +13, all calls equal, a larger frame; not found
+-::t_fireball_releaser::compute_origin(const t_map_point_3d &, const t_map_point_3d &) const	dbaf96e2e318	t_map_point_3d sum(0, 0, 0) put in; open are the 3 bytes in front of `cell >> 4`; the 4 in front of `sum += step` follow from them, they make the jump over the loop a long one
 -::t_fireball_releaser::on_idle()	a6786ad9b718	equal to 2002
 -::t_fireball_releaser::set(t_armageddon *)	aa1d8aac2f1d	equal to 2002
 -::t_fireball_releaser::start()	ff60987b22ca	equal to 2002
@@ -35,7 +35,7 @@ get_target_extent(const t_combat_creature &, int)	d55f084ce39e	equal to 2002
 insert_target(t_ai_area_target_list &, const t_ai_area_target &, bool)	a3f91043ef23	equal to 2002
 is_better(const t_ai_area_target &, const t_ai_area_target &, bool)	97a84fc2d24d	equal to 2002
 t_area_spell::ai_cast_spell()	f49a6a91b297	equal to 2002
-t_area_spell::begin_casting()	7d8d29e1195a	Complete: ok_dialog has one parameter more; the rest is equal to 2002
+t_area_spell::begin_casting()	7d8d29e1195a	compiled with ok_dialog without its last parameter, which is of Complete: equal
 t_area_spell::begin_remote_casting(const t_combat_target_list &)	41fd8066bc01	only in Complete, no helper fits
 t_area_spell::can_cast(const t_map_point_2d &) const	e8eaa6629295	equal to 2002
 t_area_spell::can_cast(const t_screen_point &) const	b04214c07f0f	equal to 2002
@@ -50,7 +50,7 @@ t_area_spell::get_radius() const	53db34ef36bc	equal to 2002
 t_area_spell::get_targets(t_counted_ptr<t_combat_creature>, const t_map_point_2d &) const	95d998dfdb8c	equal to 2002
 t_area_spell::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_impact_data)	e20186e78139	equal to 2002
 t_area_spell::initiate_remote_casting()	0e6f6632b6d7	only in Complete, no helper fits
-t_area_spell::launch(t_missile_type, t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	c11c17cc0ffc	Complete: get_ranged_target has one parameter more; the rest is equal to 2002
+t_area_spell::launch(t_missile_type, t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	c11c17cc0ffc	compiled with get_ranged_target without its last parameter, which is of Complete: equal
 t_area_spell::left_click(const t_screen_point &)	605a1e009f5f	equal to 2002
 t_area_spell::mouse_move(const t_screen_point &, std::string &)	f3c71e9c0dab	equal to 2002
 t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model>, t_map_point_2d, bool)	c5732e830943	equal to 2002

@@ -148,7 +148,7 @@ bool check_illusion(t_abstract_combat_creature const& caster, t_spell spell, t_a
 		if (target.get_hero() == 0)
 			*help = format_string("%i ", count) + target.get_name(false, count);
 		else
-			*help = target.get_name(false);
+			*help = target.get_name(false); // Dead in retail (never reached): a hero got the answer above
 		*help = replace_keywords(k_text_create_illusion, "%creatures", *help);
 	}
 	return true;

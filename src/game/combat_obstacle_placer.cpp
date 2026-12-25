@@ -397,11 +397,13 @@ void t_combat_obstacle_placer::cut_path(int width)
 	t_map_point_2d end;
 
 	start.row = k_combat_start_position[0][0][0].row;
-	start.column = m_battlefield.get_random(k_combat_start_position[0][0][0].column, k_combat_start_position[0][0][6].column, 0, 0, 31);
+	start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
+	                                            k_combat_start_position[0][0][6].column, 0, 0, 31);
 	end.row = k_combat_start_position[0][1][0].row;
 	if (m_is_siege)
 		end.row = m_castle_row + 4;
-	end.column = m_battlefield.get_random(k_combat_start_position[0][1][0].column, k_combat_start_position[0][1][6].column, 0, 0, 32);
+	end.column = m_battlefield.get_random()(k_combat_start_position[0][1][0].column,
+	                                            k_combat_start_position[0][1][6].column, 0, 0, 32);
 	cut_path(start, end, width);
 }
 
@@ -416,7 +418,8 @@ void t_combat_obstacle_placer::cut_paths()
 		t_map_point_2d end;
 
 		start.row = k_combat_start_position[0][0][0].row;
-		start.column = m_battlefield.get_random(k_combat_start_position[0][0][0].column, k_combat_start_position[0][0][6].column, 0, 0, 33);
+		start.column = m_battlefield.get_random()(k_combat_start_position[0][0][0].column,
+	                                            k_combat_start_position[0][0][6].column, 0, 0, 33);
 		end.row = m_castle_row + 3;
 		end.column = m_battlefield.get_gate_position().column + 3;
 		cut_path(start, end, 7);

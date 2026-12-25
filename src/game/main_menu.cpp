@@ -534,7 +534,7 @@ t_item_locker::~t_item_locker()
 class t_menu_button : public t_button
 {
 public:
-	t_menu_button(t_screen_point point, t_main_menu* menu, int index)
+	t_menu_button(t_screen_point point, int index, t_main_menu* menu)
 		: t_button(point, menu)
 		, m_menu(menu)
 		, m_index(index)
@@ -560,7 +560,7 @@ t_menu_button* create_menu_button(t_cached_ptr<t_bitmap_group> bitmaps, std::str
 		return 0;
 
 	t_screen_rect  rect = layer->get_rect();
-	t_menu_button* button = new t_menu_button(rect.top_left() - offset, menu, index);
+	t_menu_button* button = new t_menu_button(rect.top_left() - offset, index, menu);
 
 	set_button_layers(button, bitmaps, name);
 	return button;
@@ -1829,7 +1829,7 @@ bool t_main_menu::key_press(char key)
 	return true;
 }
 
-void t_main_menu::net_async_connected(long result)
+bool t_main_menu::net_async_connected(long result)
 {
 	if (m_message_dialog != 0)
 	{
@@ -1842,12 +1842,14 @@ void t_main_menu::net_async_connected(long result)
 				0, result == DPNERR_INVALIDPASSWORD ? k_result_invalid_password : k_result_failed);
 		}
 	}
+	return true;
 }
 
-void t_main_menu::net_async_disconnected(long reason)
+bool t_main_menu::net_async_disconnected(long reason)
 {
 	if (m_message_dialog != 0)
 		m_message_dialog->close_click_result(0, 0);
+	return true;
 }
 
 void t_main_menu::net_wrong_password(t_network_message* message)

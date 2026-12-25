@@ -614,12 +614,13 @@ float t_adventure_map::get_percent_explored(int team) const
 			while (point.column-- > m_tiles.get_row_start(point.row))
 			{
 				tile_count++;
-				if (m_tiles.get(point).get_visibility(team) != 0)
-					explored_count++;
+				if (m_tiles.get(point).get_visibility(team) == 0)
+					continue;
+				explored_count++;
 			}
 		}
 	}
-	return static_cast<float>(explored_count) / tile_count;
+	return static_cast<double>(explored_count) / tile_count;
 }
 
 VA(0x004ce030, 0x435)
@@ -934,6 +935,8 @@ void t_adventure_map::read_heights(std::streambuf& stream, t_progress_handler* h
 
 			for (vertex_point.column = start; vertex_point.column < end; vertex_point.column++)
 			{
+				assert(m_vertices.is_valid(vertex_point));
+
 				t_adventure_tile_vertex& vertex = m_vertices.get(vertex_point);
 
 				vertex.set_bridge_height(vertex.get_height());
@@ -1021,9 +1024,13 @@ void set_alignment(t_player_setup const& setup, t_player& player, t_map_header c
 	player.set_alignment(static_cast<t_town_type>(alignment));
 }
 
+// Evidence: this reader and the next two compare a member of the header with a small number in an assert of 2002; the version and
+// the number are ours, 20 is the oldest map that the game reads.
 VA(0x004cfa90, 0x260)
 bool t_adventure_map::read_timed_events_from_map(std::streambuf& stream, t_map_header const& header)
 {
+	assert(header.version >= 20);
+
 	int                  count = get<unsigned short>(stream);
 	t_timed_event_vector events;
 
@@ -1044,6 +1051,8 @@ bool t_adventure_map::read_timed_events_from_map(std::streambuf& stream, t_map_h
 VA(0x004cfcf0, 0x23d)
 bool t_adventure_map::read_triggerable_events_from_map(std::streambuf& stream, t_map_header const& header)
 {
+	assert(header.version >= 20);
+
 	int                        count = get<unsigned short>(stream);
 	t_triggerable_event_vector events;
 
@@ -1064,6 +1073,8 @@ bool t_adventure_map::read_triggerable_events_from_map(std::streambuf& stream, t
 VA(0x004cff50, 0x23d)
 bool t_adventure_map::read_continuous_events_from_map(std::streambuf& stream, t_map_header const& header)
 {
+	assert(header.version >= 20);
+
 	int                       count = get<unsigned short>(stream);
 	t_continuous_event_vector events;
 
@@ -1114,37 +1125,32 @@ bool t_adventure_map::read_obelisk_data_from_map(std::streambuf& stream, t_map_h
 	return true;
 }
 
-// Not exact: the frame has 12 bytes more, as without the block for max_level. The 2002 build had no such variable.
 VA(0x004d0530, 0x215)
 bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_map_header const& header)
 {
-	if (header.version >= 16)
+	if (header.version < 16)
+		return true;
+
+	int count = header.player_count;
+
+	while (count != 0)
 	{
-		int count = header.player_count;
+		t_player_color color = static_cast<t_player_color>(get<unsigned char>(stream));
+		int            number = 0;
 
-		while (count != 0)
-		{
-			t_player_color color = static_cast<t_player_color>(get<unsigned char>(stream));
-			int            number = 0;
-
-			while (number < m_players.size() && m_players[number]->get_color() != color)
-				number++;
-			if (number >= m_players.size())
-				return false;
-			if (get<bool>(stream))
-			{
-				unsigned short max_level = get<unsigned short>(stream);
-
-				m_players[number]->set_max_level(max_level);
-			}
-			else
-				m_players[number]->clear_max_level();
-			if (header.version < 23)
-				m_players[number]->set_ai_importance(k_ai_importance_normal);
-			else
-				m_players[number]->set_ai_importance(static_cast<t_ai_importance>(get<unsigned char>(stream)));
-			count--;
-		}
+		while (number < m_players.size() && m_players[number]->get_color() != color)
+			number++;
+		if (number >= m_players.size())
+			return false;
+		if (get<bool>(stream))
+			m_players[number]->set_max_level(get<unsigned short>(stream));
+		else
+			m_players[number]->clear_max_level();
+		if (header.version < 23)
+			m_players[number]->set_ai_importance(k_ai_importance_normal);
+		else
+			m_players[number]->set_ai_importance(static_cast<t_ai_importance>(get<unsigned char>(stream)));
+		count--;
 	}
 	return true;
 }
@@ -1708,9 +1714,10 @@ bool t_adventure_map::write_defeated_heroes(std::streambuf& stream) const
 	std::vector<t_counted_ptr<t_hero> >::const_iterator i;
 	std::vector<t_counted_ptr<t_hero> >::const_iterator end = m_defeated_heroes.end();
 
-	for (i = m_defeated_heroes.begin(); i != end; i++)
+	i = m_defeated_heroes.begin();
+	while (i != end)
 	{
-		if (!(*i)->write(stream))
+		if (!(*i++)->write(stream))
 			return false;
 	}
 	return true;
@@ -2201,6 +2208,7 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 }
 
 // The game has only the copies in place_object and remove_object.
+// Not proven: the "else" behind the first return rests on the inliner's budget alone.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -2228,32 +2236,32 @@ t_adventure_object* t_adventure_map::get_adventure_object_with_gid(unsigned int 
 VA(0x004d6200, 0x171)
 int t_adventure_map::compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const
 {
-	if (object.uses_bridge_heights() && get_adv_tile(point).has_bridge())
-	{
-		int                  sum = 0;
-		int                  count = 0;
-		t_level_map_point_2d vertex;
-		t_map_point_2d       size = object.get_footprint().get_size();
-		int                  right = point.column + size.column;
-		int                  bottom = point.row + size.row;
+	if (!object.uses_bridge_heights() || !m_tiles.get(point).has_bridge())
+		return t_abstract_adventure_map::compute_height(object, point);
 
-		vertex.level = point.level;
-		for (vertex.column = point.column; vertex.column <= right; vertex.column++)
+	int                  sum = 0;
+	int                  count = 0;
+	t_level_map_point_2d vertex;
+	t_footprint const&   footprint = object.get_footprint();
+	t_map_point_2d       size = footprint.get_size();
+	int                  right = point.column + size.column;
+	int                  bottom = point.row + size.row;
+
+	vertex.level = point.level;
+	for (vertex.column = point.column; vertex.column <= right; vertex.column++)
+	{
+		for (vertex.row = point.row; vertex.row <= bottom; vertex.row++)
 		{
-			for (vertex.row = point.row; vertex.row <= bottom; vertex.row++)
+			if (is_vertex_valid(vertex))
 			{
-				if (is_vertex_valid(vertex))
-				{
-					count++;
-					sum += m_vertices.get(vertex).get_bridge_height();
-				}
+				count++;
+				sum += m_vertices.get(vertex).get_bridge_height();
 			}
 		}
-		if (count == 0)
-			return 0;
-		return (sum + count / 2) / count;
 	}
-	return t_abstract_adventure_map::compute_height(object, point);
+	if (count == 0)
+		return 0;
+	return (sum + count / 2) / count;
 }
 
 VA(0x004d6380, 0x1ae)
@@ -2279,6 +2287,7 @@ void t_adventure_map::stamp_object_height(t_adventure_object const& object)
 		return;
 
 	t_level_map_point_2d position = object.get_position();
+	t_level_map_point_2d vertex_point;
 	int                  height = t_adventure_map::compute_height(object, position);
 
 	for (point.row = 0; point.row <= size.row; point.row++)
@@ -2287,14 +2296,15 @@ void t_adventure_map::stamp_object_height(t_adventure_object const& object)
 		{
 			int vertex_height = footprint.get_vertex_height(point);
 
-			if (vertex_height != 0)
-			{
-				t_adventure_tile_vertex& vertex = m_vertices.get(point + position);
+			if (vertex_height == 0)
+				continue;
+			vertex_height += height;
+			vertex_point = point + position;
 
-				vertex_height += height;
-				if (vertex.get_bridge_height() < vertex_height)
-					vertex.set_bridge_height(vertex_height);
-			}
+			t_adventure_tile_vertex& vertex = m_vertices.get(vertex_point);
+
+			if (vertex.get_bridge_height() < vertex_height)
+				vertex.set_bridge_height(vertex_height);
 		}
 	}
 }
@@ -2520,12 +2530,14 @@ t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& p
 	t_map_point_2d  offset = offsets[direction];
 	t_adv_map_point new_point = point + offset;
 
+	t_adventure_object* object = 0;
+
 	if (!is_valid(new_point))
 		return 0;
 	if (is_ramp_open(point, direction))
 		new_point.on_bridge = !point.on_bridge;
 
-	t_adventure_object* object = get_trigger_object(new_point, army);
+	object = get_trigger_object(new_point, army);
 
 	if (object == 0)
 		return 0;
@@ -2563,17 +2575,19 @@ t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& p
 	if (!tile.is_trigger(point.on_bridge))
 		return 0;
 
+	int const*          i = tile.triggers_begin(point.on_bridge);
 	t_adventure_object* result = 0;
 
-	for (int const* i = tile.triggers_begin(point.on_bridge); i != tile.triggers_end(point.on_bridge); i++)
+	for (; i != tile.triggers_end(point.on_bridge); i++)
 	{
 		t_adventure_object* object = m_objects[*i].object.get();
 
 		if (army != 0 && !object->is_triggered_by(*army))
 			continue;
 		// An army goes before everything else.
-		if (dynamic_cast<t_army*>(result) == 0 || dynamic_cast<t_army*>(object) != 0)
-			result = object;
+		if (dynamic_cast<t_army*>(result) != 0 && dynamic_cast<t_army*>(object) == 0)
+			continue;
+		result = object;
 	}
 	return result;
 }
@@ -2583,7 +2597,7 @@ bool t_adventure_map::activate_trigger(t_army* army, t_adv_map_point const& poin
                                        t_adventure_frame* frame)
 {
 	t_counted_ptr<t_adventure_object> object = get_trigger_object(point, direction, army);
-	t_counted_ptr<t_adventure_object> army_reference = army; // the object may destroy the army
+	t_counted_ptr<t_army>             army_reference = army; // the object may destroy the army
 
 	if (object == 0)
 		return false;
@@ -2597,23 +2611,24 @@ bool t_adventure_map::activate_trigger(t_army* army, t_adv_map_point const& poin
 VA(0x004d7800, 0x150)
 void t_adventure_map::post_trigger(t_army* army, t_adventure_object* object, t_adventure_frame* frame)
 {
-	if (is_game_over())
-		return;
-	frame->evaluate_victory_condition();
-	if (is_game_over())
-		return;
-	process_continuous_events(frame);
-	if (is_game_over())
-		return;
-	frame->evaluate_victory_condition();
-	if (is_game_over())
-		return;
-	army->update_state();
-	object->update_state();
-	if (army == frame->get_selected_army())
-		set_music(get_tile(army->get_position()).get_terrain());
-	frame->reset_pathfinder();
-	frame->update();
+	if (!is_game_over())
+	{
+		frame->evaluate_victory_condition();
+		if (is_game_over())
+			return;
+		process_continuous_events(frame);
+		if (is_game_over())
+			return;
+		frame->evaluate_victory_condition();
+		if (is_game_over())
+			return;
+		army->update_state();
+		object->update_state();
+		if (army == frame->get_selected_army())
+			set_music(get_tile(army->get_position()).get_terrain());
+		frame->reset_pathfinder();
+		frame->update();
+	}
 }
 
 VA(0x004d7950, 0x7a)
@@ -2810,8 +2825,10 @@ void t_adventure_map::display_path(t_adventure_path const& path, int movement)
 			next_direction = path[count - 1].direction;
 		if (point.move_cost > movement)
 			color = k_path_arrow_red;
+		else if (get_adv_tile(point).is_dangerous(point.on_bridge))
+			color = k_path_arrow_yellow;
 		else
-			color = get_adv_tile(point).is_dangerous(point.on_bridge) ? k_path_arrow_yellow : k_path_arrow_green;
+			color = k_path_arrow_green;
 
 		t_path_arrow* arrow = new t_path_arrow(direction, next_direction, color);
 
@@ -2823,11 +2840,10 @@ void t_adventure_map::display_path(t_adventure_path const& path, int movement)
 VA(0x004d84e0, 0x37)
 void t_adventure_map::clear_selection()
 {
-	if (m_selection_marker != 0)
-	{
-		m_selection_marker->destroy();
-		m_selection_marker = 0;
-	}
+	if (m_selection_marker == 0)
+		return;
+	m_selection_marker->destroy();
+	m_selection_marker = 0;
 }
 
 VA(0x004d8520, 0x12c)
@@ -2878,21 +2894,25 @@ int t_adventure_map::get_next_object_id(int object_id) const
 	return m_objects[object_id].next;
 }
 
+// Evidence: the texts of the asserts here and in the next two are ours; 2002 has three comparisons, one of them with size().
 // Folded with the one below.
 t_abstract_adv_object& t_adventure_map::get_object(int object_id)
 {
+	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
 	return *m_objects[object_id].object;
 }
 
 VA(0x004d8690, 0x24)
 t_abstract_adv_object const& t_adventure_map::get_object(int object_id) const
 {
+	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
 	return *m_objects[object_id].object;
 }
 
 VA(0x004d86c0, 0x49)
 t_level_map_point_2d t_adventure_map::get_object_pos(int object_id) const
 {
+	assert(object_id != -1 && object_id < m_objects.size() && object_id >= 0);
 	return m_objects[object_id].object->get_position();
 }
 
@@ -2961,7 +2981,7 @@ int t_adventure_map::which_team_owns_all_towns() const
 		}
 	}
 	if (only_computers)
-		return -1;
+		team = -1;
 	return team;
 }
 
@@ -2973,15 +2993,16 @@ void t_adventure_map::initialize_players(t_difficulty difficulty)
 	m_current_player = 0;
 }
 
+// Evidence: 2002 has a third test of the player here, which Complete does not have.
 VA(0x004d8880, 0x3f)
 void t_adventure_map::set_current_player(int number)
 {
 	m_current_player = number;
 
-	t_player& player = *m_players[number];
+	t_player& player = *m_players[m_current_player];
 
 	if (player.is_local() && !player.is_computer())
-		m_local_player = number;
+		m_local_player = m_current_player;
 }
 
 VA(0x004d88c0, 0x47)
@@ -2990,8 +3011,8 @@ void t_adventure_map::add_free_materials()
 	t_player& player = get_local_player();
 
 	player.gain(k_gold, 200000);
-	for (int material = k_wood; material < k_material_count; material++)
-		player.gain(static_cast<t_material>(material), 300);
+	for (t_material material = k_wood; material < k_material_count; enum_incr(material))
+		player.gain(material, 300);
 }
 
 // The computer player gets the difference between its income and the normal one, a part of it on each day of the week.
@@ -3080,6 +3101,7 @@ void t_adventure_map::do_new_month()
 	static std::bitset<k_creature_count> const& water_creatures = get_respawn_as_water_creature();
 	static std::bitset<k_creature_count> const& land_creatures = get_respawn_as_land_creature();
 
+	int                      chance = 50;
 	t_creature_traits const& traits = get_traits(m_next_month_creature);
 	bool                     has_respawned = false;
 
@@ -3098,7 +3120,7 @@ void t_adventure_map::do_new_month()
 			can_respawn = false;
 		if (can_respawn && i->get_current_xp(m_day) < traits.experience)
 			can_respawn = false;
-		if (can_respawn && has_respawned && random(1, 100) > 50)
+		if (can_respawn && has_respawned && random(1, 100) > chance)
 			can_respawn = false;
 		if (can_respawn && i->respawn(*this))
 		{
@@ -3479,6 +3501,7 @@ std::string t_adventure_map::get_random_name(t_qualified_adv_object_type const& 
 VA(0x004da1c0, 0x18d)
 t_spell t_adventure_map::get_random_parchment(int level)
 {
+	int                        count = 0;
 	std::bitset<k_spell_count> level_spells;
 	std::bitset<k_spell_count> spells;
 	t_spell                    spell;
@@ -3494,13 +3517,16 @@ t_spell t_adventure_map::get_random_parchment(int level)
 		spells = level_spells;
 	spells = select_spells(spells);
 
-	int count = spells.count();
+	count = spells.count();
 	int index = random(count);
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (spells[spell] && --index < 0)
-			break;
+		if (spells[spell])
+		{
+			if (--index < 0)
+				break;
+		}
 	}
 	increment_spell_count(spell);
 	return spell;
@@ -3539,6 +3565,8 @@ int t_adventure_map::get_player_number(t_player_color color) const
 VA(0x004da4d0, 0x197)
 int t_adventure_map::get_or_add_player_number(t_player_color color)
 {
+	assert(color >= 0 && color < k_player_color_count);
+
 	int last_team = 0;
 	int number = m_players.size();
 
@@ -3555,6 +3583,7 @@ int t_adventure_map::get_or_add_player_number(t_player_color color)
 	player->set_color(color);
 	player->set_name(k_text_computer_player);
 	m_players.push_back(player);
+	assert(m_players.size() <= k_max_players);
 	return m_players.size() - 1;
 }
 
@@ -3650,7 +3679,9 @@ void t_adventure_map::add_ferry(t_counted_const_ptr<t_adv_ferry> const& ferry)
 {
 	t_ferry_group_map::value_type value(ferry, 0);
 
-	m_ferry_group_numbers.insert(value);
+	std::pair<t_ferry_group_map::iterator, bool> result = m_ferry_group_numbers.insert(value);
+
+	assert(result.second);
 	m_ferry_groups.clear();
 	m_ferry_groups_valid = false;
 }
@@ -3949,7 +3980,6 @@ void t_adventure_map::remove_gateway(t_counted_ptr<t_gateway> const& gateway)
 		}
 		assert(false);
 	}
-	assert(false);
 }
 
 VA(0x004dc7f0, 0x9c)
@@ -3988,7 +4018,6 @@ void t_adventure_map::remove_teleporter_exit(t_counted_ptr<t_adv_teleporter_exit
 		}
 		assert(false);
 	}
-	assert(false);
 }
 
 VA(0x004dc940, 0x9c)
@@ -4512,8 +4541,14 @@ bool t_adventure_map::write_deletion_marker_map(std::streambuf& stream) const
 		std::list<t_adv_map_point> const& points = i->second;
 
 		put<unsigned short>(stream, points.size());
-		for (std::list<t_adv_map_point>::const_iterator point = points.begin(); point != points.end(); point++)
+
+		std::list<t_adv_map_point>::const_iterator point = points.begin();
+
+		while (point != points.end())
+		{
 			stream << *point;
+			point++;
+		}
 	}
 	return true;
 }
@@ -4527,9 +4562,10 @@ bool t_adventure_map::read_script_variable_maps(std::streambuf& stream, int vers
 
 		m_numeric_script_variables.clear();
 
-		int number_count = get<unsigned short>(stream);
+		int i;
+		int count = get<unsigned short>(stream);
 
-		for (int i = 0; i < number_count; i++)
+		for (i = 0; i < count; i++)
 		{
 			if (!read_string16(stream, name))
 				return false;
@@ -4539,9 +4575,8 @@ bool t_adventure_map::read_script_variable_maps(std::streambuf& stream, int vers
 			m_numeric_script_variables.insert(t_numeric_variable_map::value_type(name, value));
 		}
 
-		int flag_count = get<unsigned short>(stream);
-
-		for (int j = 0; j < flag_count; j++)
+		count = get<unsigned short>(stream);
+		for (i = 0; i < count; i++)
 		{
 			if (!read_string16(stream, name))
 				return false;
@@ -4804,11 +4839,9 @@ bool t_adventure_map::read_allowed_artifacts(std::streambuf& stream, int version
 VA(0x004dfe70, 0x2f5)
 bool t_adventure_map::read_allowed_heroes(std::streambuf& stream, int version)
 {
-	int i;
-
 	if (version < 13)
 	{
-		for (i = 0; i < get_hero_portrait_count(); i++)
+		for (int i = 0; i < get_hero_portrait_count(); i++)
 			m_allowed_heroes[i] = hero_allowed_by_default(i);
 	}
 	else
@@ -4821,7 +4854,7 @@ bool t_adventure_map::read_allowed_heroes(std::streambuf& stream, int version)
 			int count = m_allowed_heroes.size();
 
 			m_allowed_heroes.resize(get_hero_portrait_count());
-			for (i = count; i < get_hero_portrait_count(); i++)
+			for (int i = count; i < get_hero_portrait_count(); i++)
 				m_allowed_heroes[i] = hero_allowed_by_default(i);
 		}
 		else if (m_allowed_heroes.size() > get_hero_portrait_count())
@@ -4949,7 +4982,7 @@ bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
 VA(0x004e0620, 0x324)
 bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 {
-	if (version >= 32 && get<bool>(stream))
+	if (version >= 32 && get<char>(stream))
 	{
 		t_counted_ptr<t_carryover_data> carry_in_data = new t_carryover_data;
 
@@ -5273,11 +5306,10 @@ bool t_adventure_map::write_shroud_transition_maps(std::streambuf& stream) const
 	put_bitset(stream, is_present);
 	for (team = 0; team < k_max_players; team++)
 	{
-		t_shroud_transition_map const* transition_map = m_shroud_transition_maps[team].get();
-
-		if (transition_map == 0)
+		if (m_shroud_transition_maps[team].get() == 0)
 			continue;
 
+		t_shroud_transition_map const* transition_map = m_shroud_transition_maps[team].get();
 		int size = get_size();
 		int level_count = get_num_levels();
 
@@ -5411,8 +5443,11 @@ bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version
 		{
 			unsigned short respawn_version = get<unsigned short>(stream);
 
-			for (; count > 0; count--)
+			while (count > 0)
+			{
 				m_respawn_points.push_back(t_respawn_point(stream, respawn_version));
+				count--;
+			}
 		}
 	}
 	return true;
@@ -5424,7 +5459,7 @@ bool t_adventure_map::write_monthly_creatures(std::streambuf& stream) const
 	put<unsigned short>(stream, m_month_creature);
 	put<unsigned short>(stream, m_next_month_creature);
 	put<unsigned short>(stream, m_respawn_points.size());
-	if (m_respawn_points.size() != 0)
+	if (!m_respawn_points.empty())
 	{
 		put<unsigned short>(stream, t_respawn_point::get_version());
 
@@ -5625,6 +5660,7 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 }
 
 // The game has only the copies in its callers.
+// Not proven: the "else" behind the return rests on the inliner's budget alone.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)
@@ -6020,7 +6056,7 @@ bool t_adventure_map::write_caravans(std::streambuf& stream) const
 {
 	put(stream, m_next_caravan_id);
 	put<int>(stream, m_caravans.size());
-	if (m_caravans.size() != 0)
+	if (!m_caravans.empty())
 	{
 		put<unsigned short>(stream, t_caravan::get_caravan_version());
 

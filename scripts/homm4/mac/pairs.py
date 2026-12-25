@@ -2,11 +2,12 @@
 
     orig/mac-2.2/Heroes 4.pef --> program --\
     build/debug/UNIT.obj -------> ours -------+--> rounds --> config/retail/mac-pairs.tsv
-    the rows `read` of that table -----------/
+    the rows `read` and `not` of it ---------/
 
 Neither program names the pairs, so each round takes what the pairs so far make certain, and `how` keeps which way it was:
 
     read    somebody read both; no round changes it
+    not     somebody read both, and they are two functions; no round pairs them again
     table   the virtual tables of a type hold the function at slots that correspond
     unit    the files are compiled one by one: a stretch of the program is one of our units, its functions stand there in the opposite
             order of the source, and texts, numbers and calls say which is which
@@ -506,6 +507,8 @@ def table() -> dict[int, tuple[str, str]]:
     """Mac function -> ours and how that is known. A function that changed its name since then is found by its address."""
     functions, names, found = ours.source().functions, {rva: name for name, rva in addresses().items()}, {}
     for row in tsv.read(TABLE):
+        if row["how"] == "not":
+            continue
         name = row["name"]
         if name not in functions and row["rva"] != "-":
             name = names.get(int(row["rva"], 16), name)
@@ -514,9 +517,15 @@ def table() -> dict[int, tuple[str, str]]:
     return found
 
 
+def refused() -> set[tuple[int, str]]:
+    """The pairs that somebody read and found wrong."""
+    return {(int(row["mac"], 16), row["name"]) for row in tsv.read(TABLE) if row["how"] == "not"} if TABLE.is_file() else set()
+
+
 def find() -> Pairing:
     """Every round, from the rows that somebody read and the virtual tables on."""
     pairing = Pairing()
+    pairing.refused |= refused()
     for start, (name, how) in table().items() if TABLE.is_file() else ():
         if how == "read":
             pairing.pair(start, name, how)
@@ -533,8 +542,8 @@ def find() -> Pairing:
 
 def write(pairing: Pairing) -> None:
     here = addresses()
+    rows = [(start, name, pairing.how[start]) for start, name in pairing.known.items()] + [(*pair, "not") for pair in refused()]
     tsv.write(TABLE, ["mac", "rva", "name", "how"],
-              ((f"{start:#x}", hex(here[name]) if name in here else "-", name, pairing.how[start])
-               for start, name in sorted(pairing.known.items())),
-              "Functions of the Mac program of 2.2.2 and ours: `homm4 mac pairs --write`, which keeps the rows `read`.\n"
+              ((f"{start:#x}", hex(here[name]) if name in here and how != "not" else "-", name, how) for start, name, how in sorted(rows)),
+              "Functions of the Mac program of 2.2.2 and ours: `homm4 mac pairs --write`, which keeps the rows `read` and `not`.\n"
               "mac: the offset in its code section; rva: in Complete, or - where Complete has only copies; how: see scripts/homm4/mac/pairs.py.")

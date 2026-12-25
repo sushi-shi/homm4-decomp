@@ -51,7 +51,8 @@ bool write(std::streambuf& stream, t_string_vector const& value)
 
 // Dead in retail (never called): the length in 32 bits, then each character by itself.
 //
-// Evidence: every call stands where the debug build of October 2002 has it. We have no caller, so no header declares the two.
+// Evidence: every call stands where the debug build has it. We have no caller, so no
+// header declares the two.
 bool read(std::streambuf& stream, std::string& result)
 {
 	int length = get<int>(stream);

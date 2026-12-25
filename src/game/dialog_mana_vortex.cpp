@@ -46,12 +46,12 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 
 	m_bitmaps = k_mana_vortex_bitmaps.get();
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	assert(army != 0);
 	if (second_army != 0)
 	{
 		layer = m_bitmaps->find("double_ring_background");
-		new t_bitmap_layer_window(layer, origin, this, true);
+		new t_bitmap_layer_window(layer, origin, this);
 
 		t_screen_point position = m_bitmaps->find("hero_rings_double")->get_rect().top_left() + origin;
 
@@ -59,11 +59,11 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 
 		second_position.y += k_ring_row_height;
 		m_second_army_window = new t_creature_array_window(second_position, second_army, t_creature_array_window::k_layout_lower, 0,
-		                                                   this, m_frame, true, true);
+		                                                   this, m_frame, true);
 		m_second_army_window->set_select_handler(bound_handler(*this, &t_dialog_mana_vortex::hero_selection_change));
 		m_second_army_window->set_allow_drags(false);
 		m_army_window = new t_creature_array_window(position, army, t_creature_array_window::k_layout_upper, 0, this, m_frame,
-		                                            true, true);
+		                                            true);
 		m_army_window->set_select_handler(bound_handler(*this, &t_dialog_mana_vortex::hero_selection_change));
 		m_army_window->set_allow_drags(false);
 		m_second_army_window->link_selection(m_army_window);
@@ -71,24 +71,24 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 	else
 	{
 		layer = m_bitmaps->find("single_ring_background");
-		new t_bitmap_layer_window(layer, origin, this, true);
+		new t_bitmap_layer_window(layer, origin, this);
 
 		t_screen_point position = m_bitmaps->find("hero_rings_single")->get_rect().top_left() + origin;
 
 		m_army_window = new t_creature_array_window(position, army, t_creature_array_window::k_layout_single, 0, this,
-		                                            m_frame, true, true);
+		                                            m_frame, true);
 		m_army_window->set_select_handler(bound_handler(*this, &t_dialog_mana_vortex::hero_selection_change));
 	}
 
 	rect = m_bitmaps->find("title")->get_rect() + origin;
-	text_window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(20), rect, this, title, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	m_text = text;
 	rect = m_bitmaps->find("text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(16), rect, this, m_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(16), rect, this, m_text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_result_text = result_text;
 
@@ -96,10 +96,10 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 
 	rect = m_bitmaps->find("icon")->get_rect() + origin;
 	layer = icons->find("spell_points");
-	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left(), this);
 	rect = m_bitmaps->find("icon_text")->get_rect() + origin;
-	m_gain_window = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_gain_window->set_center_horizontal(true);
+	m_gain_window = new t_text_window(get_font(16), rect, this, "", t_pixel_24(0, 0, 0));
+	m_gain_window->set_center_horizontal();
 	m_gain_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_help_block const& help = get_help_block("shared");
@@ -108,13 +108,13 @@ t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* seco
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_mana_vortex::close_click));
 	set_help(button, help, "accept");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	rect = m_bitmaps->find("cancel_button")->get_rect();
 	button = new t_button(g_cancel_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_mana_vortex::cancel_click));
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -181,7 +181,7 @@ void t_dialog_mana_vortex::close_click(t_button* button)
 	if (hero == 0)
 	{
 		m_modal_result = 0;
-		close(true);
+		close();
 		return;
 	}
 
@@ -193,20 +193,20 @@ void t_dialog_mana_vortex::close_click(t_button* button)
 
 
 	hero->set_spell_points(maximum * 2);
-	dialog->set_text(m_result_text, k_justify_center);
+	dialog->set_text(m_result_text);
 	dialog->add_ok_button();
 	dialog->add_spell_points(gain);
 	dialog->add_creature(*hero, false);
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 void t_dialog_mana_vortex::cancel_click(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 // Folded with t_dialog_choose_lord::close_dialog.

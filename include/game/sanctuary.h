@@ -1,7 +1,8 @@
 // A sanctuary, in which an army is safe. It pays 200 gold when it goes in and for each further
 // day. Who cannot pay is put out.
 //
-// Evidence: every function of the class; read (0x0080ba00) and write show that the bytes of the players are its only data.
+// Evidence: every function of the class; read (0x0080ba00) and write show that the bytes of the
+// players are its only data.
 #ifndef SANCTUARY_H
 #define SANCTUARY_H
 

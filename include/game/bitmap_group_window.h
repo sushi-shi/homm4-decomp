@@ -1,4 +1,5 @@
-// A window that shows one layer of an image, and another one when it is told to. The layers are the frames.
+// A window that shows one layer of an image, and another one when it is told to.
+// The layers are the frames.
 #ifndef BITMAP_GROUP_WINDOW_H
 #define BITMAP_GROUP_WINDOW_H
 

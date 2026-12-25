@@ -79,7 +79,7 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 			else if (i + 1 < artifacts.size())
 				list += " " + k_text_and.get() + " ";
 		}
-		dialog->set_text(replace_keywords(text, "%artifact_list", list), k_justify_center);
+		dialog->set_text(replace_keywords(text, "%artifact_list", list));
 		for (i = 0; i < artifacts.size(); i++)
 		{
 			icon = get_icon(m_potions[i]);
@@ -90,13 +90,13 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 		}
 		dialog->add_ok_button();
 		dialog->set_title(get_name());
-		dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+		dialog->open(get_dialog_bottom(point));
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_treasure)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 }

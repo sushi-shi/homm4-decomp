@@ -46,13 +46,13 @@ void t_adv_sign::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 	dialog->set_text(m_text, k_justify_left);
 	dialog->add_ok_button();
 	dialog->set_default_result(1);
-	dialog->open(false);
+	dialog->open();
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_sign)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_sign)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 

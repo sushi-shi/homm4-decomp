@@ -145,9 +145,10 @@ namespace
 	}
 }
 
-// Evidence: the boat's type goes through the operator, its copy has a place of its own in the frame; the copies that put() gets of
-// the other values lie in the place of a parameter. The inliner asks for 22 to 30 more than a function without the locals for
-// the player, the castle and the town's type. Which of them the original has is not known.
+// Evidence: the boat's type goes through the operator, its copy has a place of its own in the
+// frame; the copies that put() gets of the other values lie in the place of a parameter. The
+// inliner asks for 22 to 30 more than a function without the locals for the player, the castle and
+// the town's type. Which of them the original has is not known.
 VA(0x007a59c0, 0x632)
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, int seed,
                        t_saved_combat const* saved_combat)
@@ -219,7 +220,7 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
 	}
 	else
 		put(*message, false);
-	return get_network_manager()->send(player_id, message, false, true);
+	return get_network_manager()->send(player_id, message);
 }
 
 VA(0x007a6000, 0x749)
@@ -276,9 +277,9 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		castle_level = k_town_image_village;
 		town_type = k_town_none;
 	}
-	// Retail bug: if the saved combat cannot be read below, this stays set until the next combat on this computer.
-	// Until then close_modal_dialog() always fails, and the messages of the other players wait in the queue. Only a
-	// damaged message can do that.
+	// Retail bug: if the saved combat cannot be read below, this stays set until the next combat on
+	// this computer. Until then close_modal_dialog() always fails, and the messages of the other
+	// players wait in the queue. Only a damaged message can do that.
 	frame->set_in_combat(true);
 
 	bool has_saved_combat = get<bool>(stream);
@@ -299,7 +300,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		window = new t_combat_window(context.get(), frame, dampener_bonuses, &escape_data, castle_level, town_type,
 		                             place == k_place_town, place == k_place_garrison, boat_types[0], boat_types[1], seed);
 		window->start();
-		window->run_modal(false);
+		window->run_modal();
 		t_game_application::set_cursor_visible(context->was_cursor_visible());
 	}
 	frame->set_in_combat(false);
@@ -330,7 +331,7 @@ bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_c
 		if (!artifact->write(*message))
 			return false;
 	}
-	return get_network_manager()->send(player_id, message, false, true);
+	return get_network_manager()->send(player_id, message);
 }
 
 VA(0x007a6a70, 0x39a)

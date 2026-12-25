@@ -1,7 +1,7 @@
 // Runs over the cells of a circle, or of a ring, from the inside to the outside.
 //
-// Evidence: get_next_point (0x0050dec0) and the constructor 0x0050e080 of the ring. The debug map has the names of the
-// functions and tables, and the name of this file.
+// Evidence: get_next_point (0x0050dec0) and the constructor 0x0050e080 of the ring. The debug map
+// has the names of the functions and tables, and the name of this file.
 #ifndef CIRCLE_CALCULATOR_H
 #define CIRCLE_CALCULATOR_H
 

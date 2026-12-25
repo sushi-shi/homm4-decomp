@@ -1,7 +1,8 @@
 // The shapes in which one kind of ground runs into another, and those of the roads.
 //
-// A mask covers a tile, a diamond of 64 by 32 pixels. It keeps only the pixels inside of the diamond, column after column,
-// with one bit or four bits for each pixel. Every column starts at a new byte.
+// A mask covers a tile, a diamond of 64 by 32 pixels. It keeps only the pixels inside of
+// the diamond, column after column, with one bit or four bits for each pixel. Every
+// column starts at a new byte.
 #ifndef TRANSITION_MASK_H
 #define TRANSITION_MASK_H
 
@@ -42,7 +43,8 @@ public:
 	{
 		return m_data + k_offsets[m_bits == 4][column];
 	}
-	// The pixels of a column, one bit for each; the lowest is the topmost pixel. Only a mask of one bit has them.
+	// The pixels of a column, one bit for each; the lowest is the topmost pixel. Only a
+	// mask of one bit has them.
 	unsigned long get_column_mask(int column) const
 	{
 		// The last columns have only a byte each, and nothing stands behind them.

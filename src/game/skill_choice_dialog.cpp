@@ -55,71 +55,71 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	int                   i;
 	int                   j;
 
-	get_dialog_sound(k_dialog_sound_level_up)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_level_up)->play(get_sound_volume());
 	m_bitmaps = k_skill_choice_bitmaps.get();
 	m_choices = hero.get_skill_choices(map);
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, offset, this, true);
+	window = new t_bitmap_layer_window(layer, offset, this);
 	// The background holds everything else.
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, offset, this, true);
+	background = new t_bitmap_layer_window(layer, offset, this);
 	offset = -layer->get_rect().top_left();
 
 	layer = m_bitmaps->find("hero_portrait");
 	rect = layer->get_rect() + offset;
 	window =
 		new t_bitmap_layer_cache_window(hero.get_portrait(rect.height(), false), rect.top_left(), background, false);
-	window->set_help_balloon_text(hero.get_name(false, -1));
+	window->set_help_balloon_text(hero.get_name(false));
 	layer = m_bitmaps->find("portrait_frame");
-	window = new t_bitmap_layer_window(layer, offset, background, true);
+	window = new t_bitmap_layer_window(layer, offset, background);
 
 	rect = m_bitmaps->find("hero_name")->get_rect() + offset;
-	text_window = new t_text_window(get_font(rect.height()), rect, background, hero.get_name(false, -1),
-	                                t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(rect.height()), rect, background, hero.get_name(false),
+	                                t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("dialog_text")->get_rect() + offset;
 	text_window = new t_text_window(get_font(rect.height()), rect, background, k_text_choose_skill,
-	                                t_pixel_24(0, 0, 0), false, false);
+	                                t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal(true);
+	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("new_level_text")->get_rect() + offset;
 	m_level_window =
-		new t_text_window(get_font(rect.height() / 2), rect, background, "", t_pixel_24(0, 0, 0), false, false);
+		new t_text_window(get_font(rect.height() / 2), rect, background, "", t_pixel_24(0, 0, 0));
 	m_level_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_level_window->set_center_horizontal(true);
+	m_level_window->set_center_horizontal();
 
 	t_help_block const& help = get_help_block("shared");
 
 	layer = m_bitmaps->find("damage_icon");
-	window = new t_bitmap_layer_window(layer, offset, background, true);
+	window = new t_bitmap_layer_window(layer, offset, background);
 	set_help(window, help, "damage");
 
 	int font_height = 20;
 
 	rect = m_bitmaps->find("damage_text")->get_rect() + offset;
-	m_damage_window = new t_text_window(get_font(font_height), rect, background, "", t_pixel_24(0, 0, 0), false, false);
+	m_damage_window = new t_text_window(get_font(font_height), rect, background, "", t_pixel_24(0, 0, 0));
 	m_damage_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_damage_window->set_center_horizontal(true);
-	m_damage_window->set_center_vertical(true);
+	m_damage_window->set_center_horizontal();
+	m_damage_window->set_center_vertical();
 
 	layer = m_bitmaps->find("hit_point_icon");
-	window = new t_bitmap_layer_window(layer, offset, background, true);
+	window = new t_bitmap_layer_window(layer, offset, background);
 	set_help(window, help, "hit_points");
 	rect = m_bitmaps->find("hit_point_text")->get_rect() + offset;
-	m_hit_points_window = new t_text_window(get_font(font_height), rect, background, "", t_pixel_24(0, 0, 0), false, false);
+	m_hit_points_window = new t_text_window(get_font(font_height), rect, background, "", t_pixel_24(0, 0, 0));
 	m_hit_points_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_hit_points_window->set_center_horizontal(true);
-	m_hit_points_window->set_center_vertical(true);
+	m_hit_points_window->set_center_horizontal();
+	m_hit_points_window->set_center_vertical();
 
 	// The skills that the hero has.
 	int x[k_column_count];
@@ -140,9 +140,9 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 		}
 	}
 	layer = m_bitmaps->find("current_skills_frame");
-	window = new t_bitmap_layer_window(layer, offset, background, true);
+	window = new t_bitmap_layer_window(layer, offset, background);
 	layer = m_bitmaps->find("skill_location_highlight");
-	m_highlight = new t_bitmap_layer_window(layer, offset, background, true);
+	m_highlight = new t_bitmap_layer_window(layer, offset, background);
 
 	// The skills to choose from.
 	std::string            name;
@@ -159,12 +159,12 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	{
 		name = format_string("frame_%i_of_%i", index + 1, m_choices.size());
 		rect = m_bitmaps->find(name)->get_rect() + offset;
-		window = new t_bitmap_layer_window(layer, rect.top_left() + frame_offset, background, true);
+		window = new t_bitmap_layer_window(layer, rect.top_left() + frame_offset, background);
 		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect + rect.top_left(), background,
-		                                get_name(m_choices[index]), t_pixel_24(0, 0, 0), false, false);
+		                                get_name(m_choices[index]), t_pixel_24(0, 0, 0));
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-		text_window->set_center_horizontal(true);
-		text_window->set_center_vertical(true);
+		text_window->set_center_horizontal();
+		text_window->set_center_vertical();
 		button = new t_toggle_button(rect.top_left(), background, true);
 		create_skill_button(button, m_choices[index], m_skill_frames, false);
 		handler = add_2nd_argument(bound_handler(*this, &t_skill_choice_dialog::choose_skill), index);
@@ -181,7 +181,7 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	ok_button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	ok_button->set_click_handler(bound_handler(*this, &t_skill_choice_dialog::close_click));
 	set_help(ok_button, help, "accept");
-	ok_button->add_hotkey(t_key_event(k_key_enter, 0));
+	ok_button->add_hotkey(t_key_event(k_key_enter));
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -192,7 +192,7 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 
 void t_skill_choice_dialog::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Shows the skills in rows, one for each primary skill in the order in which they come.
@@ -288,7 +288,7 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 	int         level = m_hero->get_level() + 1;
 
 	text = k_text_new_class;
-	text = replace_keywords(text, "%hero_name", m_hero->get_name(false, -1), "%level",
+	text = replace_keywords(text, "%hero_name", m_hero->get_name(false), "%level",
 	                        format_string("%i", m_hero->get_level() + 1), "%hero_class", get_class_name(hero_class));
 	m_level_window->set_text(text);
 	text = get_class_description(hero_class);
@@ -329,7 +329,7 @@ void receive_skill_choice(t_network_message* message, t_window* parent, t_advent
 			t_counted_ptr<t_skill_choice_dialog> dialog;
 
 			dialog = new t_skill_choice_dialog(*hero, parent, *map);
-			dialog->run_modal(false);
+			dialog->run_modal();
 			choice = dialog->get_choice();
 		}
 
@@ -337,7 +337,7 @@ void receive_skill_choice(t_network_message* message, t_window* parent, t_advent
 
 		if (!write(*answer, choice))
 			return;
-		if (!get_network_manager()->send(message->get_sender_id(), answer, false, true))
+		if (!get_network_manager()->send(message->get_sender_id(), answer))
 			return;
 	}
 	catch (std::exception& error)

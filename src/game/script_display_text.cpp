@@ -38,8 +38,8 @@ void t_script_display_text::execute_dialog(t_basic_dialog* dialog) const
 		return;
 	dialog->set_text(m_text, k_justify_left);
 	dialog->add_ok_button();
-	dialog->open(false);
-	dialog->run_modal(false);
+	dialog->open();
+	dialog->run_modal();
 }
 
 VA(0x00826a70, 0x30c)

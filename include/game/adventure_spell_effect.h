@@ -1,6 +1,7 @@
 // What a spell of the adventure map shows on it.
 //
-// Evidence: the type information has the bases, and the constructors the sizes. The names of the members are ours.
+// Evidence: the type information has the bases, and the constructors the sizes. The names
+// of the members are ours.
 #ifndef ADVENTURE_SPELL_EFFECT_H
 #define ADVENTURE_SPELL_EFFECT_H
 
@@ -14,7 +15,8 @@
 class t_animation;
 class t_army;
 
-// It stands on the map only while run_modal() runs, at the place of the object that the spell meets.
+// It stands on the map only while run_modal() runs, at the place of the object
+// that the spell meets.
 class t_adventure_spell_effect : public t_adventure_object, private t_footprint
 {
 public:

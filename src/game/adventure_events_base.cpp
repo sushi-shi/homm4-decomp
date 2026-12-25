@@ -67,7 +67,8 @@ namespace t_adventure_event_functions
 		return buffer;
 	}
 
-	// Differs: we keep a zero in a register, so the ends of the two ways are not shared as in the game.
+	// Differs: we keep a zero in a register, so the ends of the two ways are not
+	// shared as in the game.
 	VA(0x00499570, 0x300)
 	void read_object_from_state_cache(t_adventure_object* object, t_counted_ptr<t_memory_buffer_counted> buffer)
 	{

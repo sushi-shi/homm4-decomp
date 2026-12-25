@@ -1,7 +1,8 @@
 // Draws the adventure map into a buffer that its client owns.
 //
-// Evidence: the debug map has the names. The order of the virtual functions is that of the tables in the executable. The two
-// points of on_view_moved are the new position and the size, as move_view and set_view_level pass them.
+// Evidence: the debug map has the names. The order of the virtual functions is that of the tables
+// in the executable. The two points of on_view_moved are the new position and the size, as
+// move_view and set_view_level pass them.
 #ifndef MAP_RENDERER_H
 #define MAP_RENDERER_H
 
@@ -81,7 +82,8 @@ public:
 	                                             t_vector_set<int> const&        object_ids);
 	static void on_rock_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
 	                                    t_vector_set<t_map_point_2d> const& points, t_vector_set<int> const& object_ids);
-	// The points are tiles. height_changes: for each object that stands on them, how much lower it is drawn now.
+	// The points are tiles. height_changes: for each object that stands on them, how
+	// much lower it is drawn now.
 	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
 	                               t_vector_set<t_map_point_2d> const& points);
 	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,

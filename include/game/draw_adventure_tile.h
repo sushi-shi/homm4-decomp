@@ -1,7 +1,8 @@
 // Draws a tile of the ground: a diamond of 64 by 32 pixels.
 //
-// On a flat map every column of the diamond keeps its height. The battlefield and the adventure map have hills: there the
-// four corners stand at different heights and a column is stretched or squeezed between the edges.
+// On a flat map every column of the diamond keeps its height. The battlefield and the adventure map
+// have hills: there the four corners stand at different heights and a column is stretched or
+// squeezed between the edges.
 #ifndef DRAW_ADVENTURE_TILE_H
 #define DRAW_ADVENTURE_TILE_H
 
@@ -49,7 +50,8 @@ private:
 	std::vector<unsigned short> m_data;
 };
 
-// Which pixels of a tile are covered, one bit for each: a column is a number, its lowest bit is the topmost pixel.
+// Which pixels of a tile are covered, one bit for each: a column is a number, its lowest
+// bit is the topmost pixel.
 class t_composite_transition_mask
 {
 public:
@@ -76,12 +78,13 @@ private:
 	unsigned long m_columns[k_adventure_tile_width];
 };
 
-// Makes a color darker or lighter. The light goes from 0, black, over 0x8000, which leaves the color alone, to 0x10000, which
-// doubles it. A light between two of the 32 steps is mixed from both, in turns by row and column.
+// Makes a color darker or lighter. The light goes from 0, black, over 0x8000, which leaves the
+// color alone, to 0x10000, which doubles it. A light between two of the 32 steps is mixed from
+// both, in turns by row and column.
 unsigned short apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column);
 
-// Draws the columns from the first up to the last, which is left out, of a texture into the tile. The variant with a mask
-// draws only the pixels that it covers.
+// Draws the columns from the first up to the last, which is left out, of a texture into the tile.
+// The variant with a mask draws only the pixels that it covers.
 void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
                          t_composite_tile_texture& dest, int start_column, int stop_column);
 void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
@@ -93,7 +96,8 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_composite_til
 void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                          t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light);
-// The same through a mask, and for a tile that is already mixed. A composite mask holds several masks at once.
+// The same through a mask, and for a tile that is already mixed. A composite mask
+// holds several masks at once.
 void draw_adventure_tile(t_adventure_tile_texture const& source, unsigned short const* palette,
                          t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                          t_screen_rect const& clip_rect, t_quad<int> const& heights, t_quad<int> const& light,
@@ -105,8 +109,8 @@ void draw_adventure_tile(t_composite_tile_texture const& source, t_abstract_bitm
                          t_screen_point const& pos, t_screen_rect const& clip_rect, t_quad<int> const& heights,
                          t_quad<int> const& light, t_composite_transition_mask const& mask);
 
-// Lays a color over a tile: mixes it into every pixel, half and half. For the views that show where one can pass, or a color
-// for each tile.
+// Lays a color over a tile: mixes it into every pixel, half and half. For the views that show where
+// one can pass, or a color for each tile.
 void shade_adventure_tile(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
                           t_screen_rect const& clip_rect, t_quad<int> const& heights);
 // The left or the right half of the tile.
@@ -206,7 +210,8 @@ void fill_adventure_tile(t_pixel color, t_abstract_bitmap<t_pixel>& bitmap, t_sc
 	}
 }
 
-// Mixes a mask of 4 bits into the tile: the opacity where the mask is full, the background where it is empty.
+// Mixes a mask of 4 bits into the tile: the opacity where the mask is full, the
+// background where it is empty.
 void fill_adventure_tile_alpha_mask(unsigned char alpha, unsigned char background, t_abstract_bitmap<unsigned char>& bitmap,
                                     t_screen_point const& pos, t_screen_rect const& clip_rect,
                                     t_quad<int> const& heights, t_transition_mask const& mask);

@@ -1,6 +1,8 @@
-// The animation of another cache with another brightness. The copy exists as long as something uses it.
+// The animation of another cache with another brightness. The copy exists as
+// long as something uses it.
 //
-// Evidence: the debug build has the constructor of t_adjusted_animation_cache as an inline function of town_window.
+// Evidence: the debug build has the constructor of t_adjusted_animation_cache as an inline
+// function of town_window.
 #ifndef ADJUSTED_ANIMATION_CACHE_H
 #define ADJUSTED_ANIMATION_CACHE_H
 

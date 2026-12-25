@@ -43,7 +43,8 @@ static void fill_gaps(int* costs)
 	}
 }
 
-// The columns are the artifact, the level and the cost. A level that is missing costs twice as much as the one below it.
+// The columns are the artifact, the level and the cost. A level that is missing costs twice as
+// much as the one below it.
 VA(0x0085f0c0, 0x228)
 void initialize()
 {

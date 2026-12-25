@@ -36,7 +36,8 @@ t_thread::~t_thread()
 		CloseHandle(m_data->m_handle);
 }
 
-// Dead in retail (never called): Retail bug: returns whether the exit code could be read, not the code.
+// Dead in retail (never called): Retail bug: returns whether the exit code could
+// be read, not the code.
 unsigned long t_thread::get_exit_code() const
 {
 	unsigned long exit_code;

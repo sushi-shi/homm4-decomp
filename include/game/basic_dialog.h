@@ -71,8 +71,9 @@ public:
 	void close_click(t_button* button);
 	void close_click_result(t_button* button, int result);
 	void close_with_default_result();
-	void open(bool with_sizes);
-	void open(t_screen_point point, bool center_horizontal, t_vertical_alignment vertical_alignment, bool with_sizes)
+	void open(bool with_sizes = false);
+	void open(t_screen_point point, bool center_horizontal = true, t_vertical_alignment vertical_alignment = k_align_bottom,
+	          bool with_sizes = false)
 	{
 		open(point, get_parent()->get_client_rect(), center_horizontal, vertical_alignment, with_sizes);
 	}
@@ -82,7 +83,7 @@ public:
 	void set_default_result(int result);
 	void set_drop_shadow(bool enabled, t_pixel_24 color);
 	void set_font(t_cached_ptr<t_font> font);
-	void set_text(std::string const& text, t_justification justification);
+	void set_text(std::string const& text, t_justification justification = k_justify_center);
 	void set_title(std::string const& title);
 
 protected:

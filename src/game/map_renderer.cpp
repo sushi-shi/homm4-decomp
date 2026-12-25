@@ -1,7 +1,8 @@
-// Draws the adventure map: the ground, the objects, the darkness over what a team does not see, and the frame around the map.
+// Draws the adventure map: the ground, the objects, the darkness over what a team does not see, and
+// the frame around the map.
 //
-// The map is a square that stands on a corner. So the view, a rectangle, has an upper and a lower margin with a zigzag
-// border to the outermost tiles. The margins show the texture of the darkness.
+// The map is a square that stands on a corner. So the view, a rectangle, has an upper and a lower
+// margin with a zigzag border to the outermost tiles. The margins show the texture of the darkness.
 //
 //      +--------------+  top edge of the view
 //      |  /\  /\  /\  |  the border goes over the corners of the outermost tiles
@@ -112,7 +113,8 @@ namespace
 		return k_map_margin_none;
 	}
 
-	// The margins have two columns for each tile at the border: one for its left half and one for its right half.
+	// The margins have two columns for each tile at the border: one for its left half
+	// and one for its right half.
 	VA(0x0077ad70, 0x25)
 	t_map_point_2d compute_top_margin_column_tile_point(t_abstract_adventure_map const& adventure_map, int column)
 	{
@@ -267,7 +269,8 @@ namespace map_renderer_details
 {
 	// What all renderers of one map share.
 	//
-	// Evidence: 2002 proves the number and the place of the asserts in add_map_renderer and remove_map_renderer, the wording is ours.
+	// Evidence: the debug build proves the number and the place of the asserts in add_map_renderer
+	// and remove_map_renderer, the wording is ours.
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
@@ -384,7 +387,8 @@ namespace map_renderer_details
 		return m_map_renderers.size();
 	}
 
-	// The points with even numbers are corners of the outermost tiles; the others lie in the middle of their edges.
+	// The points with even numbers are corners of the outermost tiles; the others lie in
+	// the middle of their edges.
 	VA(0x0077b5d0, 0x25f)
 	void t_internal_map_data::compute_margin_point_heights()
 	{
@@ -424,11 +428,12 @@ namespace map_renderer_details
 		}
 	}
 
-	// Only the editor calls this. Stores the new heights of the border, and returns for each column of a margin how far its
-	// outermost point moved.
+	// Only the editor calls this. Stores the new heights of the border, and returns for each column
+	// of a margin how far its outermost point moved.
 	//
-	// Evidence: agrees with the editor's 0x5d2400 in every branch and call, and with the debug build of 2002 in its size and in
-	// each distance between its 80 calls. The names are those that fit the places in its frame.
+	// Evidence: agrees with the editor's 0x5d2400 in every branch and call, and with the debug
+	// build in its size and in each distance between its 80 calls. The names are those that fit
+	// the places in its frame.
 	void t_internal_map_data::on_terrain_changed_helper(int level, t_vector_set<t_map_point_2d> const& points,
 	                                                    std::map<int, int>& top_margin_changes,
 	                                                    std::map<int, int>& bottom_margin_changes)
@@ -679,7 +684,8 @@ namespace
 		return instance;
 	}
 
-	// Moves what the rectangle holds by the given distance. What was there before stays where nothing comes in.
+	// Moves what the rectangle holds by the given distance. What was there before
+	// stays where nothing comes in.
 	template <class t_pixel>
 	void scroll(t_abstract_bitmap<t_pixel>& bitmap, t_screen_rect const& rect, t_screen_point const& distance)
 	{
@@ -766,13 +772,14 @@ namespace
 		}
 	}
 
-	// Lays the texture of the darkness over the picture, as densely as the mask says. The texture repeats.
+	// Lays the texture of the darkness over the picture, as densely as the mask
+	// says. The texture repeats.
 	VA(0x0077bc80, 0x250)
 	void bit_blt_shroud_with_mask(t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
 	                              t_abstract_bitmap<unsigned short> const& source, t_screen_point source_point,
 	                              t_abstract_bitmap<unsigned char> const& mask, t_screen_point mask_point, t_screen_point size)
 	{
-		assert(&source != &dest); // the build of 2002 has an assertion here; its condition is ours, after bit_blt()
+		assert(&source != &dest); // the debug build has an assertion here; its condition is ours, after bit_blt()
 		clip_to_dest(t_screen_point(dest.get_width(), dest.get_height()), dest_point, source_point, size);
 
 		int source_width = source.get_width();
@@ -886,9 +893,10 @@ namespace
 		wrap_draw_helper(dest, dest_point, layer, source_point, size, t_bitmap_layer_draw_to_func());
 	}
 
-	// Fills the triangle on one side of a diagonal of the rectangle. The four functions are named after the corner that the
-	// triangle fills. Each fills the quarter in the corner and calls itself for the two smaller triangles beside it. The
-	// coordinates double with each step, so that nothing is lost when an odd size is halved.
+	// Fills the triangle on one side of a diagonal of the rectangle. The four functions are named
+	// after the corner that the triangle fills. Each fills the quarter in the corner and calls
+	// itself for the two smaller triangles beside it. The coordinates double with each step, so
+	// that nothing is lost when an odd size is halved.
 	//
 	//      +-----+----/      A: the quarter that is filled here
 	//      |     |C /        B, C: the triangles for the next steps
@@ -1058,7 +1066,8 @@ namespace
 
 namespace
 {
-	// What the picture of the passable tiles shows. The edges belong to triggers that are only set off from one side.
+	// What the picture of the passable tiles shows. The edges belong to triggers that are
+	// only set off from one side.
 	struct t_tile_passability_info
 	{
 		bool is_water;
@@ -1558,7 +1567,8 @@ namespace
 		return instance;
 	}
 
-	// What the darkness of a tile at the border looks like at its middle, from one side to the other. The margin goes on with it.
+	// What the darkness of a tile at the border looks like at its middle, from one side to the
+	// other. The margin goes on with it.
 	VA(0x0077d780, 0xb9)
 	void draw_tile_half_horizontal_shroud_mask(t_abstract_adventure_map const& adventure_map, int team,
 	                                           t_level_map_point_2d const& point, bool left, t_bitmap_1d<unsigned char>& dest)
@@ -1829,7 +1839,8 @@ t_map_renderer::t_impl::t_impl(t_map_renderer& map_renderer, t_map_renderer_clie
 		t_counted_ptr<t_internal_map_data> new_data(new t_internal_map_data(adventure_map));
 
 		m_internal_map = m_internal_map_list->insert(std::make_pair(&adventure_map, new_data)).first;
-		// Evidence: the build of 2002 has this assert and the one in the destructor, by the number of their calls and the distances.
+		// Evidence: the debug build has this assert and the one in the destructor, by the number of
+		// their calls and the distances.
 		assert(m_internal_map_list->find(&adventure_map) == m_internal_map);
 		try
 		{
@@ -2512,7 +2523,7 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 VA(0x0077fb20, 0x138)
 void t_map_renderer::t_impl::draw_map(t_screen_rect const& original_rect)
 {
-	assert(m_back_buffer.get() != 0); // the build of 2002 has an assertion of a member's pointer here; which one is ours
+	assert(m_back_buffer.get() != 0); // the debug build has an assertion of a member's pointer here; which one is ours
 	assert(is_normalized(original_rect));
 	if (original_rect.width() <= 0 || original_rect.height() <= 0)
 		return;
@@ -2556,7 +2567,8 @@ void t_map_renderer::t_impl::draw_map_margins(t_screen_rect const& rect)
 	}
 }
 
-// What lies on the ground first, then the shadows, then the rest. At last an object that another one hides may show through it.
+// What lies on the ground first, then the shadows, then the rest. At last an object that another
+// one hides may show through it.
 VA(0x0077fd10, 0x96b)
 void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 {
@@ -3197,7 +3209,8 @@ unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id, t_abst
 	return m_last_update_time;
 }
 
-// Only the editor calls this. The objects were drawn at another height, so both places are drawn again.
+// Only the editor calls this. The objects were drawn at another height, so both
+// places are drawn again.
 void t_map_renderer::t_impl::invalidate(std::map<int, int> const& height_changes, t_clip_list& clip_list)
 {
 	if (m_team_view == k_team_view_nothing)
@@ -3353,8 +3366,9 @@ void t_map_renderer::t_impl::on_adv_object_removed(t_abstract_adv_object const& 
 
 // Draws again the objects that move, where they were and where they are now.
 //
-// Evidence: the debug build of 2002 skips an image that need not be drawn with `continue`. How `pos` is initialized is one of
-// several forms that give the function the length (4 to 11 tuples more than with `=`) that the Chinese edition proves.
+// Evidence: the debug build skips an image that need not be drawn with `continue`. How `pos` is
+// initialized is one of several forms that give the function the length (4 to 11 tuples more than
+// with `=`) that the Chinese edition proves.
 VA(0x00782350, 0x4f9)
 void t_map_renderer::t_impl::on_idle()
 {
@@ -3489,8 +3503,9 @@ void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_po
 
 // Only the editor calls this. Where a margin grew, its new part is drawn too.
 //
-// Evidence: the build of 2002 is the only witness. Its offsets prove column_rect in front of the loops and everything in both
-// loops up to the height; behind the height it has one more object without arguments and two more calls, which are not found.
+// Evidence: the debug build is the only witness. Its offsets prove column_rect in front of the
+// loops and everything in both loops up to the height; behind the height it has one more object
+// without arguments and two more calls, which are not found.
 void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_2d> const& points,
                                                        std::map<int, int> const& top_margin_changes,
                                                        std::map<int, int> const& bottom_margin_changes, t_clip_list& clip_list)
@@ -3540,7 +3555,7 @@ VA(0x00782bb0, 0x132)
 void t_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector_set<t_visibility_point> const& visibility_points,
                                                    t_vector_set<t_map_point_2d> const& shroud_points)
 {
-	assert(team >= 0); // the build of 2002 has an assertion here; its condition is ours
+	assert(team >= 0); // the debug build has an assertion here; its condition is ours
 	if (team != m_team_view || level != m_view_level)
 		return;
 
@@ -3682,7 +3697,8 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids()
 
 // Only the editor calls this.
 //
-// Evidence: agrees with the editor's 0x5da540; 2002 has one virtual call less in the condition.
+// Evidence: agrees with the editor's 0x5da540; the debug build has one virtual
+// call less in the condition.
 void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> const& height_changes)
 {
 	t_screen_rect                      view_rect(t_screen_point(0, 0), m_view_size);
@@ -3694,7 +3710,8 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> 
 		int                          object_id = iterator->first;
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
-		// Retail bug (editor only): the first object that does not move, or that the darkness hides, ends the loop.
+		// Retail bug (editor only): the first object that does not move, or that the
+		// darkness hides, ends the loop.
 		if (!object.animates() || is_under_fog_of_war(object_id))
 			return;
 
@@ -4002,7 +4019,8 @@ void t_internal_map_data::refresh()
 		(*iterator)->refresh();
 }
 
-// How far the ground reaches into the lower margin at the given place, between two points of the border.
+// How far the ground reaches into the lower margin at the given place, between
+// two points of the border.
 int t_internal_map_data::get_bottom_margin_height(int level, int x) const
 {
 	assert(level >= 0 && level < m_adventure_map.get_num_levels());
@@ -4202,7 +4220,7 @@ void t_map_renderer::set_team_view(int team)
 			impl.update_shroud_mask(view_rect);
 		}
 		else if (team >= 0)
-			impl.m_shroud_mask.reset(0);
+			impl.m_shroud_mask.reset();
 		impl.record_animating_object_ids_in_rect(view_rect);
 		impl.m_sorted_dirty_list.clear(view_rect);
 
@@ -4503,8 +4521,8 @@ void t_map_renderer::move_view(t_screen_point const& pos)
 	on_rects_dirtied(rects);
 }
 
-// The same for a new size too. What the old buffers hold of the new view is copied. The buffers of the ground and of the
-// darkness wrap around at their origin, so each has up to four parts:
+// The same for a new size too. What the old buffers hold of the new view is copied. The buffers of
+// the ground and of the darkness wrap around at their origin, so each has up to four parts:
 //
 //      +-------+----+
 //      |   4   | 3  |      1: the upper left part of the view, which begins at the origin
@@ -4628,8 +4646,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		else
 			assert(terrain_buffer.get() == 0);
 		back_buffer = 0;
-		terrain_buffer.reset(0);
-		shroud_mask.reset(0);
+		terrain_buffer.reset();
+		shroud_mask.reset();
 		impl.m_origin = t_screen_point(0, 0);
 		impl.reevaluate_animating_object_ids();
 
@@ -4696,8 +4714,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 	else
 	{
 		impl.m_back_buffer = 0;
-		impl.m_terrain_buffer.reset(0);
-		impl.m_shroud_mask.reset(0);
+		impl.m_terrain_buffer.reset();
+		impl.m_shroud_mask.reset();
 		impl.clear_animating_object_ids();
 	}
 }
@@ -4762,15 +4780,17 @@ void t_map_renderer::set_view_passability(bool view_passability)
 
 // Dead in retail (never called): only the editor calls it.
 //
-// Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is looked up on a level tile:
+// Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is
+// looked up on a level tile:
 //
 //        /\            top edge of the tile at the column of the point, where the heights of
 //       /| \           its corners put it
 //       \| /           y, from there to the lower edge
 //        \/
 //
-// Evidence: the distances of the calls in 2002 give the order of the points at the start and the operators at the end. There are also
-// two asserts, one in front of `subtile_pos` and one behind `subtile_point`, whose text is not known.
+// Evidence: the distances of the calls in the debug build give the order of the points at the start
+// and the operators at the end. There are also two asserts, one in front of `subtile_pos` and one
+// behind `subtile_point`, whose text is not known.
 bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const
 {
 	static int const k_subtile_shift = 4;

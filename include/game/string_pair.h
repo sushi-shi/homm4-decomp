@@ -1,4 +1,5 @@
-// A number with its name: the lines of the tables that enumerations and pools of images are made of.
+// A number with its name: the lines of the tables that enumerations and pools of
+// images are made of.
 #ifndef STRING_PAIR_H
 #define STRING_PAIR_H
 

@@ -13,8 +13,8 @@
 
 namespace
 {
-	// How many bits the state of a tile for one team has: a t_tile_visibility, or for a visible tile also the
-	// mastery of the best scout who sees it.
+	// How many bits the state of a tile for one team has: a t_tile_visibility, or for a visible
+	// tile also the mastery of the best scout who sees it.
 	int const           k_visibility_bits = 3;
 	unsigned long const k_visibility_mask = 7;
 

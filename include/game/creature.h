@@ -1,7 +1,7 @@
 // A stack of creatures of one kind.
 //
-// Evidence: the constructors, the copy constructor (inline in clone, 0x0063e3c0) and t_creature::read (0x0063e000) have the
-// members.
+// Evidence: the constructors, the copy constructor (inline in clone, 0x0063e3c0) and
+// t_creature::read (0x0063e000) have the members.
 #ifndef CREATURE_H
 #define CREATURE_H
 
@@ -46,7 +46,7 @@ public:
 	virtual t_missile_type               get_missile_type() const;
 	virtual int                          get_morale(t_creature_array const& army) const;
 	virtual int                          get_move_cost(t_terrain_type terrain) const;
-	virtual std::string                  get_name(bool with_article, int count) const;
+	virtual std::string                  get_name(bool with_article, int count = -1) const;
 	virtual int                          get_number() const;
 	virtual float                        get_offense(bool ranged) const;
 	virtual float                        get_offense(bool ranged, t_creature_array const& army) const;

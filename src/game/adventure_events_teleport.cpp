@@ -64,7 +64,8 @@ bool t_adventure_event_teleport::read(std::streambuf& stream, int version)
 		t_level_map_point_2d point;
 
 		stream >> point;
-		// Retail bug: the cast makes a copy, so an event of an old file does not know where the army came from.
+		// Retail bug: the cast makes a copy, so an event of an old file does not know
+		// where the army came from.
 		static_cast<t_level_map_point_2d>(m_from) = point;
 	}
 	stream >> m_to;

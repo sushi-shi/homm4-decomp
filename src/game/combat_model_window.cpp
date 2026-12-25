@@ -80,7 +80,7 @@ t_backdrop_cache_set::t_backdrop_cache_set(double scale)
 VA(0x006051c0, 0x25)
 inline t_cached_ptr<t_bitmap_group> t_backdrop_cache_set::get(t_town_type town_type) const
 {
-	return m_caches[town_type].get(0);
+	return m_caches[town_type].get();
 }
 
 VA(0x00605070, 0x143)
@@ -109,7 +109,7 @@ t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model
 	set_current_direction(k_direction_southwest);
 	if (has_action(k_combat_actor_action_base_frame))
 		m_sequences[k_combat_actor_action_base_frame]
-			= get_cache(k_combat_actor_action_base_frame, get_current_direction()).get(0);
+			= get_cache(k_combat_actor_action_base_frame, get_current_direction()).get();
 	set_action(k_combat_actor_action_wait);
 }
 
@@ -132,7 +132,7 @@ void t_combat_actor_display::on_idle()
 	    && action != k_combat_actor_action_base_frame && has_action(k_combat_actor_action_base_frame))
 	{
 		invalidate();
-		set_current_action(k_combat_actor_action_base_frame, 0);
+		set_current_action(k_combat_actor_action_base_frame);
 		invalidate();
 		return;
 	}
@@ -140,7 +140,7 @@ void t_combat_actor_display::on_idle()
 	{
 		invalidate();
 		if (get_current_action() == k_combat_actor_action_base_frame && has_action(m_action))
-			set_current_action(m_action, 0);
+			set_current_action(m_action);
 		set_current_frame_num(0);
 		invalidate();
 		return;
@@ -204,11 +204,11 @@ void t_combat_actor_display::set_action(t_combat_actor_action_id action)
 	m_action = action;
 	invalidate();
 	if (!has_action(action))
-		set_current_action(k_combat_actor_action_base_frame, 0);
+		set_current_action(k_combat_actor_action_base_frame);
 	else
 	{
-		set_current_action(action, 0);
-		m_sequences[action] = get_cache(action, get_current_direction()).get(0);
+		set_current_action(action);
+		m_sequences[action] = get_cache(action, get_current_direction()).get();
 	}
 	invalidate();
 	switch (action)
@@ -256,7 +256,7 @@ void t_combat_model_window::initialize()
 {
 	t_screen_rect rect;
 
-	m_layout = layout_cache.get(0);
+	m_layout = layout_cache.get();
 	rect = m_layout->find("1_of_1")->get_rect();
 
 	double scale = double(get_width()) / rect.width();
@@ -308,7 +308,7 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 		action = k_combat_actor_action_wait;
 
 	cache = model->get_sequence_cache(action, k_direction_southwest);
-	sequence = cache.get(0);
+	sequence = cache.get();
 	rect = sequence->get_rect();
 
 	int footprint_height = footprint_size * 16 * m_scale;

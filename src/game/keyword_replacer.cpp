@@ -102,7 +102,8 @@ void t_keyword_replacer::add_hero_to_creature_list(std::string const& name)
 	add_to_list("%the_creatures", m_creature_count, name);
 }
 
-// The new name goes in front, so a list is built from its end: "ore", "wood and ore", "gold, wood and ore".
+// The new name goes in front, so a list is built from its end: "ore", "wood and
+// ore", "gold, wood and ore".
 VA(0x0074f2d0, 0x241)
 void t_keyword_replacer::add_to_list(std::string const& keyword, int count, std::string const& name)
 {

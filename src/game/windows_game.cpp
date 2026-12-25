@@ -388,7 +388,8 @@ static bool process_one_windows_message()
 	return false;
 }
 
-// Evidence: the variable lies in .bss between those of translate_key_code and create_surfaces, so its definition does, too.
+// Evidence: the variable lies in .bss between those of translate_key_code and create_surfaces, so
+// its definition does, too.
 extern bool g_ignore_input;
 
 VA(0x008d0f20, 0xc2)
@@ -563,8 +564,7 @@ static void handle_move(int x, int y)
 	GetClientRect(g_main_window, &client_rect);
 	if (client_rect.left == 0 && client_rect.right == 0 && client_rect.top == 0 && client_rect.bottom == 0)
 		return;
-	main_window->move(
-	    t_screen_rect(origin.x, origin.y, origin.x + client_rect.right, origin.y + client_rect.bottom), true);
+	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + client_rect.right, origin.y + client_rect.bottom));
 }
 
 // Fills the event and returns the window that the mouse is on.
@@ -783,7 +783,7 @@ static void handle_size(int type, int width, int height)
 	origin.x = 0;
 	origin.y = 0;
 	ClientToScreen(g_main_window, &origin);
-	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + width, origin.y + height), true);
+	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + width, origin.y + height));
 }
 
 DATA(0x00a877c8)
@@ -839,8 +839,9 @@ static int g_unread_value = 1;
 
 int const k_windows_key_count = 256;
 
-// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So on the number pad
-// minus counts as the point, the point as the slash, and the slash as a key that does not exist.
+// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is
+// asked. So on the number pad minus counts as the point, the point as the slash, and the slash as
+// a key that does not exist.
 static t_key_code translate_key_code(int windows_key)
 {
 	DATA(0x00ad20ac)
@@ -957,9 +958,9 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			}
 			break;
 
-		// Retail bug: the break is missing, so each released key also counts as a double click of the left button. The place
-		// that the flags of the key give lies below the screen: only a window that holds the mouse, and t_override_input, get
-		// it.
+		// Retail bug: the break is missing, so each released key also counts as a double click of
+		// the left button. The place that the flags of the key give lies below the screen: only a
+		// window that holds the mouse, and t_override_input, get it.
 		case WM_KEYUP:
 		case WM_SYSKEYUP:
 		{
@@ -1397,7 +1398,7 @@ bool changing_resolutions()
 VA(0x008d3710, 0x3d)
 void toggle_fullscreen()
 {
-	set_config_value("full_screen", !g_full_screen, true);
+	set_config_value("full_screen", !g_full_screen);
 	set_resolution(g_resolution.x, g_resolution.y, true, !g_full_screen);
 }
 

@@ -23,7 +23,7 @@ VA(0x00472060, 0x1cc)
 void t_adv_teleporter_exit::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                              t_adventure_frame* frame)
 {
-	ok_dialog(get_text("initial"), true, get_text("name"), false);
+	ok_dialog(get_text("initial"), true, get_text("name"));
 }
 
 VA(0x00472230, 0x75)

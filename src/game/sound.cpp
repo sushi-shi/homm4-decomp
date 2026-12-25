@@ -105,8 +105,8 @@ namespace
 		std::vector<t_handler> m_handlers;
 	};
 
-	// A sound with its buffer of DirectSound. A long sound plays its buffer in a loop: while one half plays, the
-	// thread fills the other.
+	// A sound with its buffer of DirectSound. A long sound plays its buffer in a loop: while one
+	// half plays, the thread fills the other.
 	class t_sound_player : public t_playing_sound
 	{
 	public:
@@ -360,8 +360,9 @@ namespace
 		m_handlers.clear();
 	}
 
-	// Evidence: the debug build has the result of WaitForSingleObject in a variable, the game does not: t_sound_player::update()
-	// takes a copy of remove_reference() behind this function, and the variable would leave too little for that.
+	// Evidence: the debug build has the result of WaitForSingleObject in a variable, the game does
+	// not: t_sound_player::update() takes a copy of remove_reference() behind this function, and
+	// the variable would leave too little for that.
 	void t_sync_list::on_idle()
 	{
 		if (m_events.size() == 0)

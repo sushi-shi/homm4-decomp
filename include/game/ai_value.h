@@ -51,7 +51,8 @@ float ai_bonus_for_morale(int morale);
 // How much more the creatures of an army are worth with its heroes, 0 for as much as without them.
 float ai_bonus_for_generalship_skills(t_creature_array const* army, bool including_dead);
 
-// A bonus from a place that the army may visit; the stacks that still have one from there get nothing.
+// A bonus from a place that the army may visit; the stacks that still have one
+// from there get nothing.
 float ai_value_of_luck_change(t_creature_array const& army, t_qualified_adv_object_type const& source, int change);
 float ai_value_of_morale_change(t_creature_array const& army, t_qualified_adv_object_type const& source, int change);
 
@@ -74,8 +75,8 @@ float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_a
 float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, int cost, t_creature_array const* army,
                                             bool including_related);
 
-// The skills from the first to the last that a place could teach the heroes of an army. The place is not 0 if a hero
-// can visit it only once.
+// The skills from the first to the last that a place could teach the heroes of an army. The place
+// is not 0 if a hero can visit it only once.
 float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_skill_type last, t_creature_array const* army,
                                            t_single_use_object const* object);
 float ai_average_of_upgradable_skill_value(t_hero const* hero, float cost, t_skill_type first, t_skill_type last,
@@ -91,7 +92,8 @@ float ai_value_of_spell(t_hero const* hero, t_spell spell, t_creature_array cons
 float ai_value_of_artifact(t_artifact_value_query& query);
 float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type type);
 
-// Gives the artifact to the hero who gains the most by it, and what that hero takes off to the others.
+// Gives the artifact to the hero who gains the most by it, and what that hero
+// takes off to the others.
 float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifact);
 
 #endif

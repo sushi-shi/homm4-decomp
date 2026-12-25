@@ -1,6 +1,8 @@
-// The dialog that sends a caravan to a town, or from it, and buys the creatures of the dwellings on the map.
+// The dialog that sends a caravan to a town, or from it, and buys the creatures of
+// the dwellings on the map.
 //
-// Evidence: the debug names give the nested types; the constructor (0x00687820) has the order of the members.
+// Evidence: the debug names give the nested types; the constructor (0x00687820) has
+// the order of the members.
 #ifndef DIALOG_CARAVAN_CREATION_H
 #define DIALOG_CARAVAN_CREATION_H
 
@@ -50,8 +52,9 @@ public:
 		}
 
 		operator t_adventure_object*();
-		// Evidence: 2002 returned t_adventure_object*; on_towns_changed (0x68d570, not in 2002) takes the owner through the
-		// virtual base table of t_owned_adv_object (+0x40, not +0x18).
+		// Evidence: the debug build returned t_adventure_object*; on_towns_changed (0x68d570, not
+		// in the debug build) takes the owner through the virtual base table of
+		// t_owned_adv_object (+0x40, not +0x18).
 		t_owned_adv_object* operator->();
 
 		union
@@ -158,7 +161,7 @@ private:
 	t_counted_ptr<t_button>                             m_move_garrison_button;
 	t_counted_ptr<t_button>                             m_move_single_button;
 	t_counted_ptr<t_button>                             m_move_visiting_button;
-	t_counted_ptr<t_button>                             m_unknown_1d8; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_counted_ptr<t_button>                             m_unknown_1d8; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_bool_array                                        m_unreachable_origins;
 	std::deque<t_shared_ptr<t_adventure_path_finder> >  m_origin_path_finders;
 	t_town_window*                                      m_town_window;

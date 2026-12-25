@@ -1,8 +1,8 @@
-// A university sells every hero any number of the four skills that it teaches: secondary skills of magic in the magic
-// university, of might in the war college.
+// A university sells every hero any number of the four skills that it teaches: secondary skills of
+// magic in the magic university, of might in the war college.
 //
-// Evidence: the constructor (0x00765e40), read, write and set_available_skills have the members; the debug map has the names of
-// the classes and functions.
+// Evidence: the constructor (0x00765e40), read, write and set_available_skills have the members;
+// the debug map has the names of the classes and functions.
 #ifndef MAGIC_UNIVERSITY_H
 #define MAGIC_UNIVERSITY_H
 
@@ -38,7 +38,8 @@ protected:
 
 	virtual t_skill_set const& get_default_available_skill_set();
 
-	// The skill that is worth most to the hero, or k_skill_none if the army cannot pay for any that the hero can learn.
+	// The skill that is worth most to the hero, or k_skill_none if the army cannot pay for any
+	// that the hero can learn.
 	t_skill_type get_best_compatible_skill(t_hero const* hero, t_creature_array const* army) const;
 	float        sum_available_skill_values(t_creature_array const& army) const;
 

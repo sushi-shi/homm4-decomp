@@ -52,42 +52,41 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 	m_skill = skill;
 
 	layer = m_bitmaps->find("top");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("left");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("bottom");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("right");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	layer = m_bitmaps->find("background");
-	background = new t_bitmap_layer_window(layer, origin, this, true);
+	background = new t_bitmap_layer_window(layer, origin, this);
 	origin = -layer->get_rect().top_left();
 
 	std::string window_text;
 
 	window_text = object.get_text("name");
 	rect = m_bitmaps->find("title")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, background, window_text, t_pixel_24(0, 0, 0), false,
-	                                false);
+	text_window = new t_text_window(get_font(rect.height()), rect, background, window_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	window_text = replace_keywords(text, skill, k_mastery_basic);
 	rect = m_bitmaps->find("text_dialog")->get_rect() + origin;
-	text_window = new t_text_window(get_font(20), rect, background, window_text, t_pixel_24(0, 0, 0), false, false);
+	text_window = new t_text_window(get_font(20), rect, background, window_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	rect = m_bitmaps->find("skill_icon")->get_rect() + origin;
 	layer = frames->find("released");
 	position = layer->get_rect().top_left();
-	window = new t_bitmap_layer_window(layer, rect.top_left() - position, background, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left() - position, background);
 	position = frames->find("icon")->get_rect().top_left();
 	window = new t_skill_icon(t_skill(skill, k_mastery_basic), rect + position, background);
 
 	rect = m_bitmaps->find("skill_text")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height() / 2), rect, background, get_name(t_skill(skill, k_mastery_basic)),
-	                                t_pixel_24(0, 0, 0), false, false);
+	                                t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
-	text_window->set_center_vertical(true);
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_screen_point point;
@@ -97,7 +96,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 	for (int i = 0; i < heroes.size(); i++)
 	{
 		m_hero_window->add(heroes[i], false, false);
-		m_hero_window->set_help_text(i, heroes[i]->get_name(false, -1));
+		m_hero_window->set_help_text(i, heroes[i]->get_name(false));
 		if (heroes[i]->get_skill(skill) >= k_mastery_basic)
 		{
 			m_hero_window->enable(i, false);
@@ -126,7 +125,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 	button = new t_button(g_ok_button.get(), point, background, "");
 	handler = bound_handler(*this, &t_dialog_beastmaster::close_clicked);
 	button->set_click_handler(handler);
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	set_help(button, help, "ok");
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
@@ -139,7 +138,7 @@ t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t
 void t_dialog_beastmaster::close_clicked(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 // Folded with t_dialog_choose_lord::close_dialog.
@@ -164,7 +163,7 @@ void t_dialog_beastmaster::learn_clicked(t_button* button)
 		hero->learn_skill(t_skill(m_skill, k_mastery_basic));
 	}
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 VA(0x006709f0, 0x7e)

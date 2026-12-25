@@ -1,7 +1,8 @@
 // A cell of the adventure map.
 //
-// Evidence: the debug map has the names of the classes and their constructors. The name of the bool is ours: with it a cell
-// counts as free if it has a bridge, and without it if nothing blocks the ground.
+// Evidence: the debug map has the names of the classes and their constructors. The name of
+// the bool is ours: with it a cell counts as free if it has a bridge, and without it if
+// nothing blocks the ground.
 #ifndef ADV_MAP_POINT_H
 #define ADV_MAP_POINT_H
 

@@ -53,12 +53,12 @@ std::string get_outcome_text(t_creature_array& defender)
 	t_estimated_outcome outcome = estimate_outcome(*attacker, defender);
 	std::string         result = k_text_outcome[outcome];
 
-	result = replace_keywords(result, "%hero_name", attacker->get_leader().get_name(true, -1));
+	result = replace_keywords(result, "%hero_name", attacker->get_leader().get_name(true));
 	return result;
 }
 
-// The outcome tells how strong the attacker would have to be to win: half as strong as it is (easy win), 1 / 1.2 (win), 1.2
-// times (even), twice (loss) or still stronger (severe loss).
+// The outcome tells how strong the attacker would have to be to win: half as strong as it is (easy
+// win), 1 / 1.2 (win), 1.2 times (even), twice (loss) or still stronger (severe loss).
 static t_estimated_outcome estimate_outcome(t_creature_array& attacker, t_creature_array& defender)
 {
 	if (!run_estimate(attacker, defender, 2.0f))
@@ -72,7 +72,8 @@ static t_estimated_outcome estimate_outcome(t_creature_array& attacker, t_creatu
 	return k_outcome_easy_win;
 }
 
-// Whether the attacker would win the combat if its creatures had `effectiveness` times their strength.
+// Whether the attacker would win the combat if its creatures had `effectiveness`
+// times their strength.
 VA(0x00712b60, 0x1d9)
 static bool run_estimate(t_creature_array& attacker, t_creature_array& defender, float effectiveness)
 {

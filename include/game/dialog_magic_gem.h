@@ -46,7 +46,7 @@ protected:
 	t_creature_select_window*    m_hero_window;
 	t_hero*                      m_hero;
 	std::string                  m_text;
-	int                          m_unknown_f0; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                          m_unknown_f0; // Dead in retail (never used): neither the debug build nor Complete names it
 	int                          m_hero_index;
 };
 

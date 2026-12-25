@@ -596,7 +596,7 @@ bool t_abstract_town::read_player_color_from_map(std::streambuf& stream, int ver
 	}
 	else
 		color = k_player_gray;
-	set_initial_color(t_player_color(color));
+	set_player_color(t_player_color(color));
 	return true;
 }
 

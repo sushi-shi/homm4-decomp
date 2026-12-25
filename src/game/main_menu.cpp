@@ -436,7 +436,7 @@ bool check_carryin_data(t_campaign_file_header& header)
 	{
 		t_keyword_replacer replacer;
 
-		replacer.add("%campaign_name", header.get_name());
+		replacer.add_keyword("%campaign_name", header.get_name());
 		for (std::vector<std::string>::iterator it = missing.begin(); it != missing.end(); it++)
 			replacer.add_to_list("%other_campaigns", std::distance(missing.begin(), it) + 1, *it);
 		ok_dialog(replacer(k_text_carryin_data_not_available), true, "", false);
@@ -1048,8 +1048,8 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 	t_game_application::set_cursor_visible(false);
 	try
 	{
-		map = new t_adventure_map(header.size, header.level_count, header.unknown_78, header.difficulty, header.unknown_a8,
-		                          header.guards_can_move, header.unknown_b0);
+		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration_index,
+		                          header.guards_can_move, header.expansion);
 		success = map->read(filter, handler, players);
 	}
 	catch (t_adventure_map::t_read_failure_no_message&)
@@ -1598,8 +1598,8 @@ void t_main_menu::net_host(bool is_new_game)
 			ok_dialog(k_text_old_version, true, "", false);
 			return;
 		}
-		description.set_application_data(header.map_name, header.description, header.player_count, has_password,
-		                                 header.unknown_b0);
+		description.set_application_data(header.map_name, header.description, header.map_difficulty, has_password,
+		                                 header.expansion);
 		if (!manager->start_host(m_game_info->m_player_name, description, *address))
 		{
 			get_network_manager()->terminate();
@@ -1699,15 +1699,15 @@ void t_main_menu::settings_clicked()
 	switch (dialog->get_resolution())
 	{
 	case 800:
-		::set_resolution(800, 600, true, dialog->is_full_screen());
+		::set_resolution(800, 600, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 800, 600), true);
 		break;
 	case 1024:
-		::set_resolution(1024, 768, true, dialog->is_full_screen());
+		::set_resolution(1024, 768, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 1024, 768), true);
 		break;
 	case 1280:
-		::set_resolution(1280, 1024, true, dialog->is_full_screen());
+		::set_resolution(1280, 1024, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 1280, 1024), true);
 		break;
 	}

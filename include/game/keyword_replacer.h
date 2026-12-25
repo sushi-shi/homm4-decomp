@@ -28,7 +28,7 @@ public:
 	// Puts the material in front of the lists: "10 gold, 5 wood and 3 ore".
 	virtual void add_material(int amount, t_material material);
 
-	void add(std::string const& keyword, std::string const& replacement)
+	void add_keyword(std::string const& keyword, std::string const& replacement)
 	{
 		m_replacements[keyword] = replacement;
 	}

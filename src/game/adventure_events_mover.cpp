@@ -34,7 +34,7 @@ t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path 
 		m_direction = army->get_direction();
 		m_last_direction = m_path[m_path.size() - 1].direction;
 	}
-	m_unknown_34 = only_today;
+	m_only_today = only_today;
 }
 
 VA(0x0049ade0, 0x28)
@@ -53,7 +53,7 @@ void t_adventure_event_mover::execute_event(t_adventure_map* map, t_saved_game_h
 	if (army == 0)
 		return;
 	army->set_path(m_path);
-	m_mover = new t_replay_mover(map->get_map_window(), army, m_path, m_unknown_34);
+	m_mover = new t_replay_mover(map->get_map_window(), army, m_path, m_only_today);
 }
 
 VA(0x0049aee0, 0x3b)

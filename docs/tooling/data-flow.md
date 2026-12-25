@@ -53,6 +53,14 @@ The order of the functions is compared without a link, by `homm4 order`:
  objdiff/raw/  link-order.tsv -------------------> order ----> text
 ```
 
+The data, by `homm4 data`: contents and order of .rdata, .data and .bss. The addresses come from the pairs of exact functions
+and from the pointers in the data itself:
+
+```
+ objdiff/base/  gen/symbol_names.tsv ------------+
+ objdiff/raw/  link-order.tsv  link_view.exe ----+--> data ----> text
+```
+
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
 SmartHeap, one object of Miles and the DirectX 8 GUIDs are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
 

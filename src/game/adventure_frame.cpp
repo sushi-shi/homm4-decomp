@@ -1974,7 +1974,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < arrived_occupied_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, arrived_occupied_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", arrived_occupied_count));
+			replacer.add_keyword("%count", format_string("%d", arrived_occupied_count));
 			if (arrived_occupied_count == 1)
 				text += replacer(k_text_arrived_occupied_singular);
 			else if (arrived_occupied_towns.size() == 1)
@@ -1991,7 +1991,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < failed_occupied_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, failed_occupied_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", failed_occupied_count));
+			replacer.add_keyword("%count", format_string("%d", failed_occupied_count));
 			if (failed_occupied_count == 1)
 				text += replacer(k_text_failed_occupied_singular);
 			else if (failed_occupied_towns.size() == 1)
@@ -2005,7 +2005,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < arrived_full_dropped_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, arrived_full_dropped_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", arrived_full_dropped_count));
+			replacer.add_keyword("%count", format_string("%d", arrived_full_dropped_count));
 			if (arrived_full_dropped_count == 1)
 				text += replacer(k_text_arrived_full_dropped_singular);
 			else if (arrived_full_dropped_towns.size() == 1)
@@ -2022,7 +2022,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < arrived_full_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, arrived_full_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", arrived_full_count));
+			replacer.add_keyword("%count", format_string("%d", arrived_full_count));
 			if (arrived_full_count == 1)
 				text += replacer(k_text_arrived_full_singular);
 			else if (arrived_full_towns.size() == 1)
@@ -2039,7 +2039,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 			for (int i = 0; i < arrived_ally_towns.size(); i++)
 				replacer.add_to_list("%town_list", i + 1, arrived_ally_towns[i]->get_name());
-			replacer.add("%count", format_string("%d", arrived_ally_count));
+			replacer.add_keyword("%count", format_string("%d", arrived_ally_count));
 			if (arrived_ally_count == 1)
 				text += replacer(k_text_arrived_occupied_by_ally_singular);
 			else if (arrived_ally_towns.size() == 1)
@@ -2075,7 +2075,7 @@ void t_adventure_frame::force_end_turn()
 
 	if (m_playback != 0)
 	{
-		if (m_playback->unknown_10())
+		if (m_playback->can_be_stopped())
 			replay_turn_finish();
 		else
 		{
@@ -2273,7 +2273,7 @@ void t_adventure_frame::start_human_turn()
 		}
 	}
 
-	int victory_team = m_map->get_victory_team();
+	int victory_team = m_map->get_winning_team();
 
 	if (victory_team == m_map->get_current_player().get_team())
 	{
@@ -2292,7 +2292,7 @@ void t_adventure_frame::start_human_turn()
 		}
 		else
 		{
-			game_over(k_game_over_won, m_map->get_victory_team(), true);
+			game_over(k_game_over_won, m_map->get_winning_team(), true);
 			return;
 		}
 	}
@@ -2497,15 +2497,15 @@ void t_adventure_frame::options()
 	switch (dialog->get_resolution())
 	{
 	case 800:
-		::set_resolution(800, 600, true, dialog->is_full_screen());
+		::set_resolution(800, 600, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 800, 600), true);
 		break;
 	case 1024:
-		::set_resolution(1024, 768, true, dialog->is_full_screen());
+		::set_resolution(1024, 768, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 1024, 768), true);
 		break;
 	case 1280:
-		::set_resolution(1280, 1024, true, dialog->is_full_screen());
+		::set_resolution(1280, 1024, true, dialog->get_screen_mode());
 		move(t_screen_rect(0, 0, 1280, 1024), true);
 		break;
 	}
@@ -2845,7 +2845,7 @@ void t_adventure_frame::update_armies()
 {
 	if (m_army_list != 0)
 		m_army_list->update();
-	call_listeners(&t_adventure_frame_listener::unknown_c);
+	call_listeners(&t_adventure_frame_listener::on_armies_changed);
 }
 
 VA(0x004b6a60, 0x38)
@@ -2853,7 +2853,7 @@ void t_adventure_frame::update_towns()
 {
 	if (m_town_list != 0)
 		m_town_list->update();
-	call_listeners(&t_adventure_frame_listener::unknown_14);
+	call_listeners(&t_adventure_frame_listener::on_towns_changed);
 }
 
 VA(0x004b6aa0, 0x3f)
@@ -2861,7 +2861,7 @@ void t_adventure_frame::update_funds()
 {
 	m_materials.update();
 	m_gold.update();
-	call_listeners(&t_adventure_frame_listener::unknown_10);
+	call_listeners(&t_adventure_frame_listener::on_materials_changed);
 }
 
 DATA(0x00a987d0)
@@ -4065,7 +4065,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 		return true;
 	if (m_is_replaying)
 	{
-		if (m_playback->unknown_18() && event.check_key_event(' ', 0))
+		if (m_playback->can_be_paused() && event.check_key_event(' ', 0))
 		{
 			if (m_unknown_2c8)
 				resume_playback();
@@ -4073,7 +4073,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 				pause_playback();
 			return true;
 		}
-		if (m_playback->unknown_10())
+		if (m_playback->can_be_stopped())
 		{
 			replay_turn_finish();
 			return true;
@@ -5374,24 +5374,24 @@ void t_adventure_frame::evaluate_victory_condition()
 
 					if (owner != -1)
 					{
-						if (m_map->get_victory_team() == -1)
+						if (m_map->get_winning_team() == -1)
 						{
 							ok_dialog(k_text_victory_initiated, false);
 							m_map->set_winning_team(owner);
 						}
 					}
-					else if (m_map->get_victory_team() != -1)
+					else if (m_map->get_winning_team() != -1)
 					{
 						ok_dialog(k_text_victory_terminated, false);
 						m_map->set_winning_team(-1);
 					}
 				}
 			}
-			else if (m_map->get_victory_team() != -1)
+			else if (m_map->get_winning_team() != -1)
 			{
 				if (m_map->which_team_owns_all_towns() == -1)
 				{
-					if (m_map->get_local_player().get_team() == m_map->get_victory_team())
+					if (m_map->get_local_player().get_team() == m_map->get_winning_team())
 						ok_dialog(k_text_victory_terminated, false);
 					m_map->set_winning_team(-1);
 				}

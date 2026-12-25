@@ -203,7 +203,7 @@ static void tally_player_armies(t_player& player, t_final_scores& scores, t_map_
 	for (garrison = garrisons.begin(); garrison != garrisons.end(); garrison++)
 		tally_army(*garrison->get(), player, map_size, scores);
 
-	t_player::t_sanctuary_list const&          sanctuaries = player.get_sanctuaries();
+	t_player::t_sanctuary_list const&          sanctuaries = player.get_sanctuary_list();
 	t_player::t_sanctuary_list::const_iterator sanctuary;
 
 	for (sanctuary = sanctuaries.begin(); sanctuary != sanctuaries.end(); sanctuary++)

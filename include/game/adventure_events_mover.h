@@ -29,7 +29,7 @@ public:
 protected:
 	void preprocess_path(t_adventure_path const& path, t_level_map_point_2d position);
 
-	bool                          m_unknown_34;
+	bool                          m_only_today;
 	t_adventure_path              m_path; // from the start to the destination
 	t_adv_map_point               m_start;
 	t_adv_map_point               m_destination;

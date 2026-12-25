@@ -28,7 +28,8 @@ _GUID const& get_application_guid()
 
 		long minor = strtol(end, &end, 10);
 
-		guid.Data1 += (major << 16) + minor;
+		minor += major << 16;
+		guid.Data1 += minor;
 		is_initialized = true;
 	}
 	return guid;

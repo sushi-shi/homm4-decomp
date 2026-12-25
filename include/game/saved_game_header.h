@@ -18,29 +18,29 @@ class t_progress_handler;
 struct t_saved_game_header
 {
 	t_town_type         alignments[k_max_players];    // from 49, else k_town_none
-	bool                unknown_18[k_max_players];    // from 48
-	std::string         unknown_20;                   // from 49
-	std::string         unknown_30;                   // from 49
-	bool                guards_can_move;              // from 33, else true
+	bool                can_be_human[k_max_players];  // from 48
+	std::string         loss_condition;                      // from 49
+	std::string         victory_condition;                   // from 49
+	bool                guards_can_move;                     // from 33, else true
 	bool                is_eliminated[k_max_players]; // from 48
-	bool                is_network_game;              // from 48
+	bool                is_network_game;                     // from 48
 	int                 level_count;
 	std::string         description;
-	int                 player_count;
+	int                 map_difficulty;
 	t_campaign_file_ref campaign; // from 30: older games have the name of a file
 	std::string         map_name;
 	int                 scenario_number; // from 30: of the campaign
-	int                 unknown_78;
-	bool                unknown_7c;                // from 31
-	bool                unknown_7d;                // from 56
+	int                 terrain_random_seed;
+	bool                is_multi_scenario;                // from 31
+	bool                is_password_protected;            // from 56
 	bool                is_present[k_max_players]; // from 48
-	t_difficulty        difficulty;                // from 29
-	int                 id;                        // a random number
-	int                 size;                      // rows, and columns
+	t_difficulty        difficulty;                       // from 29
+	int                 id;                               // a random number
+	int                 size;                             // rows, and columns
 	int                 teams[k_max_players];      // from 49, else 1
-	unsigned int        unknown_a8;                // from 51
-	int                 version;                   // from 12 to 58
-	unsigned int        unknown_b0;                // from 57
+	unsigned int        turn_duration_index;              // from 51
+	int                 version;                          // from 12 to 58
+	unsigned int        expansion;                        // from 57
 };
 
 int  get_saved_game_version();

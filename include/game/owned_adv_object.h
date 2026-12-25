@@ -37,7 +37,7 @@ public:
 
 protected:
 	virtual int compute_scouting_range() const;
-	void        set_initial_color(t_player_color new_player_color)
+	void        set_player_color(t_player_color new_player_color)
 	{
 		assert(new_player_color >= 0 && new_player_color < k_player_color_count);
 		assert(m_owner < 0);

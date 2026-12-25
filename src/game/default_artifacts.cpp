@@ -1270,7 +1270,7 @@ t_artifact get_scroll_artifact(t_spell spell)
 	int                               level = get_spell_level(spell);
 	t_keyword_replacer                replacer;
 
-	replacer.add("%spell_name", spell_name);
+	replacer.add_keyword("%spell_name", spell_name);
 	result.set_name(replacer(get_name(k_artifact_scroll, false)));
 	result.set_name_with_article(replacer(get_name(k_artifact_scroll, true)));
 	result.set_help_text(replacer(get_help_text(k_artifact_scroll)));
@@ -1290,7 +1290,7 @@ t_artifact get_parchment(t_spell spell)
 	int                               level = get_spell_level(spell);
 	t_keyword_replacer                replacer;
 
-	replacer.add("%spell_name", spell_name);
+	replacer.add_keyword("%spell_name", spell_name);
 	trait << get_parchment_effect(spell);
 	result.set_name(replacer(get_name(k_artifact_parchment, false)));
 	result.set_name_with_article(replacer(get_name(k_artifact_parchment, true)));

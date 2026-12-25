@@ -166,7 +166,7 @@ public:
 	}
 	t_memory_buffer&        get_replay_shroud_buffer();
 	t_memory_buffer&        get_replay_terrain_buffer();
-	t_sanctuary_list const& get_sanctuaries() const;
+	t_sanctuary_list const& get_sanctuary_list() const;
 	int                     get_team() const
 	{
 		return m_team;
@@ -275,13 +275,13 @@ public:
 		m_is_computer = true;
 		m_network_id = 0;
 	}
-	bool get_unknown_e4() const
+	bool can_be_human() const
 	{
-		return m_unknown_e4;
+		return m_can_be_human;
 	}
-	void set_unknown_e4(bool value)
+	void set_can_be_human(bool value)
 	{
-		m_unknown_e4 = value;
+		m_can_be_human = value;
 	}
 	void set_to_player(bool is_computer, bool is_local, unsigned long network_id)
 	{
@@ -329,7 +329,7 @@ private:
 	bool                                                m_force_elimination;
 	t_material_array                                    m_fractional_funds; // in 256ths
 	t_material_array                                    m_funds;
-	bool                                                m_unknown_e4;
+	bool                                                m_can_be_human;
 	bool                                                m_has_max_level;
 	bool                                                m_has_password;
 	t_counted_ptr<t_army_array>                         m_graveyards;

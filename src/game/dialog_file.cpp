@@ -363,9 +363,9 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	if (header.version < k_oldest_version || header.version > k_current_version)
 		return false;
 	if (header.version >= 57)
-		header.unknown_b0 = get<int>(stream);
+		header.expansion = get<int>(stream);
 	else
-		header.unknown_b0 = 0;
+		header.expansion = 0;
 	header.id = get<int>(stream);
 	if (header.version >= 30)
 	{
@@ -383,15 +383,15 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.scenario_number = 0;
 	}
 	if (header.version >= 31)
-		header.unknown_7c = get<unsigned char>(stream) != 0;
+		header.is_multi_scenario = get<unsigned char>(stream) != 0;
 	else
-		header.unknown_7c = false;
+		header.is_multi_scenario = false;
 	if (!read_string16(stream, header.map_name))
 		return false;
 	header.size = get<unsigned short>(stream);
 	header.level_count = get<unsigned char>(stream);
-	header.unknown_78 = get<int>(stream);
-	header.player_count = get<unsigned char>(stream);
+	header.terrain_random_seed = get<int>(stream);
+	header.map_difficulty = get<unsigned char>(stream);
 	if (!read_string16(stream, header.description))
 		return false;
 	if (header.version < 22)
@@ -404,14 +404,14 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	else
 		header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
 	if (header.version < 23)
-		header.unknown_a8 = 0;
+		header.turn_duration_index = 0;
 	else if (header.version < 51)
 	{
-		header.unknown_a8 = get<unsigned char>(stream);
-		header.unknown_a8 = 0;
+		header.turn_duration_index = get<unsigned char>(stream);
+		header.turn_duration_index = 0;
 	}
 	else
-		header.unknown_a8 = get<int>(stream);
+		header.turn_duration_index = get<int>(stream);
 	if (header.version < 33)
 		header.guards_can_move = true;
 	else
@@ -422,7 +422,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.is_present[color] = false;
 		for (color = k_player_red; color < k_max_players; enum_incr(color))
-			header.unknown_18[color] = false;
+			header.can_be_human[color] = false;
 		for (color = k_player_red; color < k_max_players; enum_incr(color))
 			header.is_eliminated[color] = false;
 	}
@@ -433,7 +433,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		for (color = k_player_red; color < count; enum_incr(color))
 			header.is_present[color] = get<bool>(stream);
 		for (color = k_player_red; color < count; enum_incr(color))
-			header.unknown_18[color] = get<bool>(stream);
+			header.can_be_human[color] = get<bool>(stream);
 		for (color = k_player_red; color < count; enum_incr(color))
 			header.is_eliminated[color] = get<bool>(stream);
 	}
@@ -458,13 +458,13 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 			return false;
 		if (!read_string16(stream, unknown_30))
 			return false;
-		header.unknown_20 = unknown_20;
-		header.unknown_30 = unknown_30;
+		header.loss_condition = unknown_20;
+		header.victory_condition = unknown_30;
 	}
 	if (header.version < 56)
-		header.unknown_7d = false;
+		header.is_password_protected = false;
 	else
-		header.unknown_7d = get<bool>(stream);
+		header.is_password_protected = get<bool>(stream);
 	return true;
 }
 
@@ -475,36 +475,36 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 
 	write(stream, k_signature, sizeof(k_signature));
 	put(stream, k_current_version);
-	put<int>(stream, header.unknown_b0);
+	put<int>(stream, header.expansion);
 	put(stream, header.id);
 	if (!header.campaign.write(stream))
 		return false;
 	put<unsigned short>(stream, header.scenario_number);
-	put<char>(stream, header.unknown_7c);
+	put<char>(stream, header.is_multi_scenario);
 	write_string16(stream, header.map_name);
 	put<unsigned short>(stream, header.size);
 	put<unsigned char>(stream, header.level_count);
-	put(stream, header.unknown_78);
-	put<unsigned char>(stream, header.player_count);
+	put(stream, header.terrain_random_seed);
+	put<unsigned char>(stream, header.map_difficulty);
 	write_string16(stream, header.description);
 	put<unsigned char>(stream, header.difficulty);
-	put<int>(stream, header.unknown_a8);
+	put<int>(stream, header.turn_duration_index);
 	put<char>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);
 	put<int>(stream, k_max_players);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.is_present[color]);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))
-		put(stream, header.unknown_18[color]);
+		put(stream, header.can_be_human[color]);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.is_eliminated[color]);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.alignments[color]);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.teams[color]);
-	write_string16(stream, header.unknown_20);
-	write_string16(stream, header.unknown_30);
-	put(stream, header.unknown_7d);
+	write_string16(stream, header.loss_condition);
+	write_string16(stream, header.victory_condition);
+	put(stream, header.is_password_protected);
 	return true;
 }
 

@@ -169,7 +169,7 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 	std::string         text;
 	t_help_block const& help = get_help_block("material_display");
 	t_screen_rect       rect = m_bitmaps->find("resource_1")->get_rect();
-	t_screen_rect       icon_rect = m_material_icons->find(g_material_keywords[0])->get_rect();
+	t_screen_rect       icon_rect = m_material_icons->find(k_material_keyword[0])->get_rect();
 	t_screen_point      offset((rect.width() - icon_rect.width()) / 2, (rect.height() - icon_rect.height()) / 2);
 	int                 number = 1;
 
@@ -181,9 +181,9 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 			t_text_window* text_window;
 
 			rect = m_bitmaps->find(format_string("resource_%i", number))->get_rect();
-			window = new t_bitmap_layer_window(m_material_icons->find(g_material_keywords[i]), rect.top_left() + offset, this,
+			window = new t_bitmap_layer_window(m_material_icons->find(k_material_keyword[i]), rect.top_left() + offset, this,
 			                                   true);
-			set_help(window, help, g_material_keywords[i]);
+			set_help(window, help, k_material_keyword[i]);
 			text = format_string("%i", cost[i]);
 			text_rect = m_bitmaps->find(format_string("resource_%i_text", number))->get_rect();
 			text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0), false,

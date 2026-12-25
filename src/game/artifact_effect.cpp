@@ -428,12 +428,15 @@ bool t_skill_effect::write(std::streambuf& stream) const
 VA(0x00549d20, 0x29)
 int t_spell_charges_base::get_max_spell_points() const
 {
-	int points = m_amount * get_spell_cost(m_spell);
+	int points = get_spell_cost(m_spell) * m_amount;
 	int points_per_round = m_points_per_round;
 
 	if (points_per_round < 1)
 		points_per_round = points;
-	return (points + points_per_round - 1) / points_per_round * points_per_round;
+
+	int rounds = (points + points_per_round - 1) / points_per_round;
+
+	return rounds * points_per_round;
 }
 
 VA(0x00549d50, 0x126)

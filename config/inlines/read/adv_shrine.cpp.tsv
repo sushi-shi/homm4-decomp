@@ -13,7 +13,7 @@ t_adv_shrine::read_from_map(std::streambuf &, t_progress_handler *)	7bdcd25b6c6f
 t_adv_shrine::replace_text(std::string) const	4a3da2376dc1	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::right_click(const t_mouse_event &, t_adventure_frame *)	bd436c389f77	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_adv_shrine::t_adv_shrine(const std::string &, const t_qualified_adv_object_type &)	14ed07022527	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
-t_adv_shrine::t_adv_shrine(t_town_type, int, t_spell)	ed513aa3d851	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
+t_adv_shrine::t_adv_shrine(t_town_type, int, t_spell)	ed513aa3d851	all calls as in 2002; the five asserts are 3 bytes longer there: they stand behind line 127 of the file, with us in front of it. No code
 t_adv_shrine::write(std::streambuf &) const	db23e828cf3e	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_random_adv_shrine::place(t_adventure_map &, const t_adv_map_point &)	28993118964a	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)
 t_random_adv_shrine::preplacement(t_adventure_map &, int)	c123003ab416	as in 2002; preplacement of the random shrine has one store more there (10 bytes, before the assert)

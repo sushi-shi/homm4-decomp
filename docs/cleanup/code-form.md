@@ -92,9 +92,8 @@ Counted on 25 December 2026, in 646 sources and 788 headers. The rows with a sta
 | --- | ---: |
 | lines of code wider than 140 | 107 |
 | `switch` whose `case` stands one step further in | 72 of 243 |
-| `DATA` in the line of a variable that is in no list | 4, all in `draw_adventure_tile` |
 | sources with library headers and ours mixed * | 24 |
 | groups of declarations whose names do not stand in a column * | 108 of 533 |
 
-At zero now: comments wider than 100 columns (but for a condition that is written out), headers without a sentence, capital
-hexadecimal digits, two empty lines.
+At zero now: `DATA` in the line of a variable that is in no list, comments wider than 100 columns (but for a condition that is
+written out), headers without a sentence, capital hexadecimal digits, two empty lines.

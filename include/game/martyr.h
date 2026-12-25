@@ -17,7 +17,7 @@ public:
 	virtual void operator()();
 
 protected:
-	t_counted_ptr<t_combat_creature> m_client;
+	t_counted_ptr<t_combat_creature> m_client; // Dead in retail (never read): the creature that is protected
 	t_counted_ptr<t_combat_creature> m_martyr;
 	int                              m_damage;
 	bool                             m_is_permanent;

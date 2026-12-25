@@ -5792,9 +5792,9 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	m_is_sea_battle = get<char>(stream) != 0;
 	m_is_town_battle = context->get_town() != 0;
 	m_last_side_is_defender = get<char>(stream) != 0;
-	stream.sgetn((char*)m_morale_changes, sizeof(m_morale_changes));
+	::read(stream, m_morale_changes, sizeof(m_morale_changes));
 	if (version >= 1)
-		stream.sgetn((char*)m_retreat_checked, sizeof(m_retreat_checked));
+		::read(stream, m_retreat_checked, sizeof(m_retreat_checked));
 	else
 		memset(m_retreat_checked, 0, sizeof(m_retreat_checked));
 	if (version < 5)
@@ -5832,7 +5832,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		m_attackable_obstacles.push_back(obstacle);
 	}
 	m_gate = reader.read_gate();
-	stream.sgetn((char*)m_initial_hits, sizeof(m_initial_hits));
+	::read(stream, m_initial_hits, sizeof(m_initial_hits));
 	count = get<unsigned int>(stream);
 	while (count-- != 0)
 	{
@@ -5958,8 +5958,8 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<char>(stream, m_cursor_mode);
 	put<char>(stream, m_is_sea_battle);
 	put<char>(stream, m_last_side_is_defender);
-	stream.sputn((char const*)m_morale_changes, sizeof(m_morale_changes));
-	stream.sputn((char const*)m_retreat_checked, sizeof(m_retreat_checked));
+	::write(stream, m_morale_changes, sizeof(m_morale_changes));
+	::write(stream, m_retreat_checked, sizeof(m_retreat_checked));
 	put<long>(stream, m_next_battlefield_id);
 	put<long>(stream, m_next_stationary_object_id);
 	put<unsigned short>(stream, t_abstract_combat_object::get_version());
@@ -5990,7 +5990,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 	for (; obstacle != m_attackable_obstacles.end(); ++obstacle)
 		writer.write(*obstacle);
 	writer.write(m_gate);
-	stream.sputn((char const*)m_initial_hits, sizeof(m_initial_hits));
+	::write(stream, m_initial_hits, sizeof(m_initial_hits));
 
 	t_combat_creature_list::const_iterator creature = m_selected_creatures.begin();
 

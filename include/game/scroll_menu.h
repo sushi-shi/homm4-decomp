@@ -40,7 +40,7 @@ protected:
 	int                                  m_frame;
 	t_counted_ptr<t_bitmap_layer_window> m_top_bar;
 	t_counted_ptr<t_window>              m_item_window; // the parent of the items, which shows a part of them
-	t_counted_ptr<t_window>              m_unknown_f8;
+	t_counted_ptr<t_window>              m_unknown_f8;  // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_bitmap_layer_window> m_roll;
 	t_counted_ptr<t_window>              m_mouse_item; // the one under the mouse
 	t_cached_ptr<t_bitmap_group>         m_bitmaps;

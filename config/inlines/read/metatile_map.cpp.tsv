@@ -1,0 +1,17 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_intersecting_metatile_info::t_intersecting_metatile_info(const t_map_point_2d &, int, bool)	4bd4d612d879	names1	equal to 2002
+-::t_intersecting_metatile_info_ordinal_compare::operator()(const t_intersecting_metatile_info &, const t_intersecting_metatile_info &) const	6e62967ffc8a	names1	equal to 2002
+t_metatile_map::get_metatile_info(const t_level_map_point_2d &) const	80a6fe8e8453	names1	equal to 2002
+t_metatile_map::get_tile_info(const t_level_map_point_2d &) const	311d2112362f	names1	equal to 2002
+t_metatile_map::operator=(const t_metatile_map &)	38093e7cf964	names1	equal to 2002
+t_metatile_map::t_impl::compute_metatile_index(const t_level_map_point_2d &) const	390c7438d874	names1	equal to 2002
+t_metatile_map::t_impl::get_metatile_info(const t_level_map_point_2d &)	011eb3a000f0	names1	equal to 2002
+t_metatile_map::t_impl::get_tile_info(const t_level_map_point_2d &)	6c1b2115bd12	names1	equal to 2002
+t_metatile_map::t_impl::randomize_metatile_data(long)	9d197017c193	names1	same 107 calls as 2002, 21 bytes less there: only other places of the locals
+t_metatile_map::t_impl::t_impl(const t_abstract_tile_map &, long)	624d8676391d	names1	same calls as 2002 with the three asserts (their words are ours); rest is the row loop, 5 bytes: as a while with a named end it fits there but not the game
+t_metatile_map::t_metatile_map(const t_abstract_tile_map &, long)	675b22cc5174	names1	equal to 2002
+t_metatile_map::t_metatile_map(const t_metatile_map &)	1f7083143e90	names1	equal to 2002
+t_metatile_map::t_tile_info::set_intersecting_metatile_points(const std::vector<t_map_point_2d> &)	2e2937f52cdc	names1	equal to 2002
+t_metatile_map::t_tile_info::t_tile_info(const t_tile_info &)	e7e0cb041ff2	names1	equal to 2002
+t_metatile_map::~t_metatile_map()	b4f911769096	names1	equal to 2002

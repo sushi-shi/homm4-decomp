@@ -2,7 +2,8 @@
 //
 // Evidence: the constructor is expanded in generate_base_area_effect_point_set (0x0050D100), generate_ranged (0x005DFF50) sets
 // the range factor. The debug map has the names of the functions; the first number has no name there. The numbers of the shapes
-// come from the radius that 0x0050D100 takes for them, and from the two that generate_ranged asks for.
+// come from the radius that 0x0050D100 takes for them, and from the two that generate_ranged asks for. 0 and 1 have neither: no
+// caller asks for them, and 0x0050D100 asserts that nobody does.
 #ifndef AREA_EFFECT_POINT_H
 #define AREA_EFFECT_POINT_H
 
@@ -62,7 +63,7 @@ public:
 private:
 	t_map_point_2d_list   m_point_list;
 	t_combat_creature_set m_affected_list;
-	int                   m_unknown_24;
+	int                   m_unknown_24; // Dead in retail (never read): always 0; neither 2002 nor Complete names it
 	int                   m_range_factor;
 };
 

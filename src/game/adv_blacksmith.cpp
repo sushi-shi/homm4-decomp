@@ -216,7 +216,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, potion_vector.size() - 1);
-		} while (used[choice] || !allowed[potion_vector[choice]] && count > 0);
+		} while (used[choice] || allowed[potion_vector[choice]] == false && count > 0);
 		m_potions[i] = get_default_artifact(potion_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -233,7 +233,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, item_vector.size() - 1);
-		} while (used[choice] || !allowed[item_vector[choice]] && count > 0);
+		} while (used[choice] || allowed[item_vector[choice]] == false && count > 0);
 		m_items[i] = get_default_artifact(item_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -249,7 +249,7 @@ void t_adv_blacksmith::create_items_list()
 		choice = random(0, weapon_vector.size() - 1);
 		// Retail bug: this looks up the item of that number, not the weapon. So a weapon that the map forbids can be on
 		// sale, and if all the items looked up are forbidden and a weapon is not, the loop never ends.
-	} while (!allowed[item_vector[choice]] && count > 0);
+	} while (allowed[item_vector[choice]] == false && count > 0);
 	m_weapons[0] = get_default_artifact(weapon_vector[choice]);
 }
 
@@ -331,7 +331,7 @@ void t_adv_conservatory::create_items_list()
 		spells[i].reset();
 	for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 	{
-		if (get_spell_alignment(spell) == alignment && spell_is(spell, k_spell_property_teachable, false)
+		if (get_spell_alignment(spell) == alignment && is_teachable(spell)
 		    && m_allowed_spells.test(spell))
 			spells[get_spell_level(spell) - 1].set(spell);
 	}
@@ -341,12 +341,12 @@ void t_adv_conservatory::create_items_list()
 		int                        count = 0;
 		std::bitset<k_spell_count> choices = spells[i] & allowed_spells;
 
-		if (choices.count() < k_spell_counts[i])
+		if (k_spell_counts[i] > choices.count())
 			choices = spells[i];
 
 		std::bitset<k_spell_count> required = spells[i] & m_required_spells;
 
-		if (required.count() > 0)
+		if (required.count() != 0)
 		{
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
@@ -367,8 +367,12 @@ void t_adv_conservatory::create_items_list()
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (choices.test(spell) && number-- == 0)
-					break;
+				if (choices.test(spell))
+				{
+					if (number == 0)
+						break;
+					number--;
+				}
 			}
 			count++;
 			add_item(item, spell);

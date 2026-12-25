@@ -277,7 +277,7 @@ private:
 	typedef std::list<t_counted_ptr<t_bitmap_layer_cache_window> >                        t_layer_window_list;
 
 	t_counted_ptr<t_adventure_map>            m_map;            // the one that is shown
-	t_counted_ptr<t_counted_object>           m_unknown_e8;     // never set
+	t_counted_ptr<t_counted_object>           m_unknown_e8;     // Dead in retail (never read): nothing sets or names it
 	t_counted_ptr<t_adventure_map>            m_normal_map;     // the state of the game while m_map is the one of the replay
 	t_counted_ptr<t_adventure_map>            m_replay_map;     // the state before the turns that are shown again
 	t_counted_ptr<t_adventure_map_window>     m_map_window;
@@ -288,7 +288,7 @@ private:
 	t_counted_ptr<t_chat_processor>           m_chat_processor;
 	t_counted_ptr<t_chat_window>              m_chat_window;
 	t_creature_detail_display                 m_creature_details;
-	int                                       m_unknown_168;    // never used
+	int                                       m_unknown_168; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_day_scroll_window>        m_day_window;
 	int                                       m_border_distance;
 	bool                                      m_shroud_turned_on; // by this object, for a network game
@@ -340,7 +340,7 @@ private:
 	int                                       m_team_view;
 	t_town_list_window*                       m_town_list;
 	t_counted_ptr<t_scrollbar>                m_town_scrollbar;
-	char                                      m_unknown_31c[8];
+	char                                      m_unknown_31c[8]; // Dead in retail (never used): beside the timer that took the place of the clock of 2002
 	t_counted_ptr<t_turn_duration_timer>      m_turn_duration_timer;
 	t_counted_ptr<t_button>                   m_underground_button;
 	t_game_over_result                        m_game_over_result;

@@ -293,6 +293,17 @@ An object that reads the precompiled header with `/Yu` lists its uninitialized v
 Without `/Yu`, also with `/Yc` or `/YX`, the first group has the order of a table with 1,024 places that is sorted by a hash of
 the names. A namespace has a table of its own with 256 places.
 
+## What the section of a constant says
+
+`homm4 data UNIT` names the variables that stand elsewhere in the executable. In `.rdata` and `.data` the cause was one of these:
+
+- **An array in `.data` is not constant**: `char const* k_names[]`, not `char const* const k_names[]`.
+- **A string of a unit in `.rdata`** is an array, `char const k_file_name[] = "entire_map.bmp"`; a literal lies in `.data`.
+- **A real number behind the virtual tables** is a literal of its own: the source has `x * k_scale` with an `int const k_scale`, or
+  the constant is local to the function. A `double const` of the file lies with the other variables of the unit.
+- **The variables of a unit** lie in the order of their definitions, and the compiler puts an array of structures at a multiple of
+  eight, but an array of `int` at a multiple of four.
+
 ## What stands between windows_game and zlib
 
 `windows_game` is the last C++ object, and zlib the first library. The data between them belongs to nine objects of the C compiler

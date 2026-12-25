@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_combat_path_finder::set_teleporting(bool)	97f6783cdb73	names1	read beside 2002; rect.top_left.row is written out there too, no call of top()
+t_combat_path_finder::set_teleporting(bool)	97f6783cdb73	names1	equal to 2002

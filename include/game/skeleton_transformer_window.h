@@ -51,8 +51,8 @@ protected:
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;
 	t_creature_array*                      m_garrison;
 	std::vector<t_transformer_window_item> m_garrison_items;
-	int                                    m_unknown_fc;
-	t_counted_ptr<t_window>                m_unknown_100;
+	int                                    m_unknown_fc;  // Dead in retail (never used): neither 2002 nor Complete names it
+	t_counted_ptr<t_window>                m_unknown_100; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_button*                              m_transform_button;
 };
 

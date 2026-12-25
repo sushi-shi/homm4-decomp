@@ -64,6 +64,7 @@ device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/heroes4.cpp	t_counted_ptr<t_window>*unused_window;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*point(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/new_map_dialog.cpp	t_string_vector*missing_campaigns;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_point*player_box_point;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -112,7 +113,6 @@ true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.
 said to be unused	*/cache_base.*	*unused*	Objects of a cache that nobody holds now.
 said to be unused	src/game/compressed_filter.cpp	*read from the other stream and not used*	What is left over goes back to the stream.
-said to be unused	include/game/ai_combat_data_cache.h	*never read in this unit*	Other units may read them.
 bare number:array size	*	*unknown_*	What the member is for is not known; its size is what the executable leaves room for.
 bare number:array size	src/game/*	char *name?128?;	Room for the text that sprintf puts together there.
 bare number:array size	src/game/campaign_file.cpp	char buffer?4097? = "";	The 4096 of size, and a zero behind them.

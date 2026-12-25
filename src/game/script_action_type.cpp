@@ -120,7 +120,7 @@ t_type_map const& get_type_map()
 	return s_type_map;
 }
 
-} // namespace
+}
 
 VA(0x0081c630, 0x2e)
 std::string const& get_keyword(t_script_action_type type)

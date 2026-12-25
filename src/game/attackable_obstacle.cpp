@@ -107,7 +107,8 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 	center.row = cell.row + (size.row >> 1);
 	for (i = 0; i < m_segments.size(); i++)
 	{
-		if (m_segments[i]->get_cell_position() == center)
+		cell = m_segments[i]->get_cell_position();
+		if (cell == center)
 			break;
 	}
 	assert(i < m_segments.size());

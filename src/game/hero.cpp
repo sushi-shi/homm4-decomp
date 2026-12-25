@@ -1065,7 +1065,8 @@ void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t
 	check_level(map, frame, frame, player);
 }
 
-// The computer wants toughness and magic resistance as the hero grows; anything else is left to chance.
+// Chooses when nobody can be asked: for the computer, for the levels that a map gives any hero, and for a player who does not
+// answer. Combat (toughness here) and Magic Resistance come first as the hero grows; anything else is left to chance.
 static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> const& choices)
 {
 	int i;

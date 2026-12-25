@@ -104,7 +104,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 			entry.set_length(0);
 		}
 		if (m_version > 4)
-			entry.m_compression = get<int>(stream);
+			entry.m_compression = get<unsigned long>(stream);
 		m_entries.push_back(entry);
 	}
 	m_length = tell(stream) - m_offset;
@@ -188,7 +188,7 @@ int t_resource_file_dir::allocate(int length)
 	return -1;
 }
 
-// Gives a range back, and joins it with its neighbours.
+// Gives a range back, and joins it with its neighbors.
 VA(0x00801b00, 0xf9)
 void t_resource_file_dir::dispose(int offset, int length)
 {
@@ -240,11 +240,11 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 
 	t_memory_buffer buffer;
 
-	put<unsigned long>(buffer, m_entries.size());
+	buffer << m_entries.size();
 	for (unsigned int index = 0; index < m_entries.size(); index++)
 	{
-		put(buffer, m_entries[index].m_offset);
-		put<int>(buffer, m_entries[index].get_length());
+		buffer << m_entries[index].m_offset;
+		buffer << m_entries[index].get_length();
 		put<unsigned long>(buffer, m_entries[index].get_uncompressed_size());
 		::write(buffer, &m_entries[index].m_date, sizeof(m_entries[index].m_date));
 		if (!write_string16(buffer, m_entries[index].m_name))
@@ -261,13 +261,13 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 
 	m_length = data.size();
 	m_offset = allocate(m_length);
-	put(stream, m_offset);
+	stream << m_offset;
 	stream.pubseekpos(m_offset);
 	::write(stream, data.begin(), m_length);
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_resource_file_dir::remove(std::string const& name)
 {
 	std::vector<t_resource_dir_entry>::iterator i;
@@ -284,7 +284,7 @@ void t_resource_file_dir::remove(std::string const& name)
 	}
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_resource_file_dir::rename(std::string const& old_name, std::string const& new_name)
 {
 	std::vector<t_resource_dir_entry>::iterator i;

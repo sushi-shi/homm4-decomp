@@ -233,7 +233,7 @@ void t_memory_buffer::reset_for_read()
 		reset_get_stream_ptrs(0);
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_memory_buffer::resize_working_buffer(int size)
 {
 	m_block_size = size;
@@ -333,7 +333,7 @@ bool t_memory_buffer::write(std::streambuf& stream) const
 	return true;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_memory_buffer::dump_memory(std::streambuf& stream) const
 {
 	bool has_put_buffer = false;
@@ -402,7 +402,7 @@ char* t_memory_buffer::get_buffer()
 	return m_blocks.begin()->begin();
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 t_memory_buffer_counted::t_memory_buffer_counted()
 {
 }

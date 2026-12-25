@@ -82,7 +82,7 @@ t_adventure_frame::message_processed()	572b6facafb0	compared with the Mac versio
 t_adventure_frame::mouse_move(const t_mouse_event &)	770eeb3ec0e6	form of 2002: returns early
 t_adventure_frame::move_selected_army(t_button *)	8666831f00ca	compiled without the first test and selection (the army is taken from m_selected_army directly): 10 calls each; left: 8 bytes less in front of get_object_mover: 2002 does not test the result of the first call; keyboard_move_army has the same
 t_adventure_frame::net_adventure_event(t_counted_ptr<t_network_message>)	68dc15686394	compared with the Mac version: same calls
-t_adventure_frame::net_async_disconnected(long)	106c385d3d62	2002 builds a handler and hands it on in place of calling net_drop directly (5 calls, 2 of ours): another design, read by order of the calls only and not accounted for
+t_adventure_frame::net_async_disconnected(long)	106c385d3d62	2002 has the message for the developers in front, as main_menu, and gives net_drop a text: compiled so, equal, 5 calls. The text is gone in Complete (push 0 in process_queued_messages 0x004c0eb0); the message cannot be seen in a release build
 t_adventure_frame::net_async_drop_player(unsigned long)	210ce8121e64	2002 looks for the player through the session and tells the others in a message of its own (34 calls, 7 of ours): another design, read by order of the calls only and not accounted for
 t_adventure_frame::net_connection_lost()	c91d03708590	compared with the Mac version: same calls and conditions
 t_adventure_frame::net_drop(const char *)	1654b5c82b35	12 calls each and the same size; left: eight places between +5 and -16: 2002 calls something else than terminate and remove_message_processor on a manager of another class, and the string of the dialog lies beyond 0x80; the calls are not named
@@ -136,7 +136,7 @@ t_adventure_frame::run_army_dialog(t_army *, t_army *, int, bool, t_handler)	1a6
 t_adventure_frame::save_game()	0cf329bc759d	compiled without the test for can_act and with 0 for the saved combat: equal
 t_adventure_frame::save_handler()	d1470130ae6a	size and calls equal to 2002
 t_adventure_frame::scenario_info()	c551cf9193c3	size and calls equal to 2002
-t_adventure_frame::select_army(t_army *)	62c876d799bd	the point for the sounds is a reference and the map is get_map(), as in 2002; update_buttons is Complete's
+t_adventure_frame::select_army(t_army *)	62c876d799bd	Retail bug: select_army(0) does nothing while a town is selected; the army of the player before stays in a hot seat game
 t_adventure_frame::select_creature(t_creature_array_window *, int)	6e03f09ff4ad	size and calls equal to 2002
 t_adventure_frame::select_first_item()	6a24d4ff471c	the argument of select_town is Complete's; compiled so: equal
 t_adventure_frame::select_town(t_town *, bool)	957a59bc726f	the point for the sounds is a reference and the map is get_map(), as in 2002; the test of the second argument is Complete's; before: compared with 2002 and the Mac version: the point for the sounds has a name in Complete

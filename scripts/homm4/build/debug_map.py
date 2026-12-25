@@ -24,6 +24,8 @@ the link that needs it, and in the order of the first use:
     spelling      the same function with another access, `class` for `struct`, another constness, static or not, or in an unnamed
                   namespace: this makes no code, and 2002 proves the spelling
     types         other parameters or another result: a mistake of ours, or a change of Complete
+    inline        inline there and ordinary with us, or the reverse. Often without a difference in the code: the place in Complete says
+                  whether it still is. A copy of an inline function stands in the first object that calls it, behind its first user
     name          the same code at the same place under another name: the name of 2002 is the original one
     missing       no object of ours has it: a lost helper, one in our headers that nobody calls, or one that Complete dropped
     use           we have it, but only 2002 needs it in this unit: a lost call
@@ -70,7 +72,7 @@ from homm4.core import coff, hold, linker_map, tables, tsv
 from homm4.core.project import ROOT, sources
 from homm4.core.tables import Place, Shape
 
-CAUSES = ("spelling", "types", "name", "missing", "use", "too early", "extra", "calls", "size", "order",
+CAUSES = ("spelling", "types", "inline", "name", "missing", "use", "too early", "extra", "calls", "size", "order",
           "initializers", "variable", "table", "string", "unnamed")
 QUALIFIED = re.compile(r"(?:\?\?_?[0-9A-Z]|\?).*?@@")
 UNNAMED = re.compile(r"\?%c:\\[^@]*@")
@@ -325,7 +327,11 @@ class Maps:
                 self.add("calls" if len(shape.calls) != len(ours.calls) else "size", shape.unit, plain(shape.name),
                          f"{shape.sizes[-1]:#x} bytes and {len(shape.calls)} calls there, {ours.sizes[-1]:#x} and {len(ours.calls)} with us"
                          + self.score(plain(shape.name)))
-            if shape.unit != ours.unit and shape.kind == "inline":
+            if (shape.kind == "inline") != (ours.kind == "inline"):
+                name = plain(shape.name)
+                at = f"; Complete has it at {self.image.base + self.complete[name]:#x}" if name in self.complete else ""
+                self.add("inline", shape.unit, name, f"{shape.kind} there, with us {ours.kind} and first in {ours.unit}{at}{self.score(name)}")
+            elif shape.unit != ours.unit and shape.kind == "inline":
                 self.other_unit(shape, ours)
         names = self.renamed(lost, left)
         for shape in lost:

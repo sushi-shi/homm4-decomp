@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::copy_enemy_data(const t_adventure_path_data &, t_adventure_path_data &)	f0cb2ebcd980	equal to 2002
--::read_path_data(std::streambuf &, t_adventure_path_data &)	c8740d3db110	equal to 2002
+-::read_path_data(std::streambuf &, t_adventure_path_data &)	db2f3f19d17e	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002
 -::t_adjacent_point_pusher::push(t_adventure_path_finder &, const t_adventure_object &, t_creature_array &, t_handler_1<const t_adv_map_point &>)	fcf0ab1ea1c1	equal to 2002
 -::t_adjacent_point_pusher::scanner(const t_adv_map_point &, const t_adv_map_point &, bool &)	9a4648346496	the push stands inside one test of two conditions, as in 2002: equal; before: read beside 2002; only small pieces differ
 -::t_adjacent_point_pusher::t_adjacent_point_pusher()	2d6eb79c1006	equal to 2002
 -::t_adventure_path_data_old::t_adventure_path_data_old()	b4f911769096	read beside 2002; only small pieces differ
 -::t_adventure_path_point_old::t_adventure_path_point_old()	b4f911769096	read beside 2002; only small pieces differ
--::write_path_data(std::streambuf &, const t_adventure_path_data &)	41042e83f020	equal to 2002
+-::write_path_data(std::streambuf &, const t_adventure_path_data &)	b45a594a2408	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002
 find_enemy(t_adventure_map &, const t_adventure_enemy_marker &, t_adv_map_point, const t_creature_array &, t_direction *)	23ec29250042	compiled with get_direction_offset() and assert(army.X() == marker.get_army()->X()), X an unnamed member function without arguments: the assert, the ramp, the step and the four calls at the end are equal, the && from there. Left: 10 bytes of the prologue (more locals), 4 before is_ramp_open, 36 after the step, where 2002 does not ask for the data again, and three calls (15 35 22) between the first and the last iterator; before: 2002 begins with an assert over four calls, get_army() of the marker one of them; not in Complete
 find_restrictive_enemy(t_adventure_map &, const t_adventure_enemy_marker &, t_adv_map_point, const t_creature_array &, t_direction *)	2ce42884fd2f	equal to 2002
 start_object_adjacent_pathfind(t_adventure_path_finder &, const t_adventure_object &, t_creature_array &, t_path_search_type, t_handler_1<const t_adv_map_point &>)	06f9adcf90f3	equal to 2002

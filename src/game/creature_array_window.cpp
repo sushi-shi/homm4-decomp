@@ -134,6 +134,8 @@ void t_drop_target::mouse_move(t_mouse_event const& event)
 		m_window->set_highlight(m_slot, true);
 }
 
+// Retail bug: it darkens the ring that the dragged creature came from, too. If the creature goes
+// back there, it is still selected, but its ring stays dark.
 VA(0x00643460, 0x6f)
 void t_drop_target::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
 {
@@ -233,43 +235,6 @@ void t_creature_array_window::t_linked_windows::unselect_all_linked(t_creature_a
 		if (*i != window)
 			(*i)->select_creature(-1);
 	}
-}
-
-void t_creature_array_window::t_bar_graph::create(t_bitmap_layer const* bar, t_bitmap_layer const* border,
-                                                  t_screen_point const& point, t_window* parent)
-{
-	m_bar = new t_bitmap_layer_window(bar, point, parent);
-	m_bar->set_visible(false);
-	m_border = new t_bitmap_layer_window(border, point, parent);
-	m_border->set_visible(false);
-}
-
-void t_creature_array_window::t_bar_graph::set(int value, int maximum)
-{
-	t_screen_rect rect;
-
-	if (maximum < 1)
-	{
-		maximum = 1;
-		value = 0;
-	}
-	if (value < 0)
-		value = 0;
-	if (value > maximum)
-		value = maximum;
-
-	int width = m_bar->get_bitmap()->get_width();
-
-	width = width * value / maximum;
-	rect = m_bar->get_screen_rect();
-	rect.right = rect.left + width;
-	m_bar->move_screen_rect(rect, true);
-}
-
-void t_creature_array_window::t_bar_graph::set_visible(bool visible)
-{
-	m_bar->set_visible(visible);
-	m_border->set_visible(visible);
 }
 
 DATA(0x00a64428)
@@ -783,6 +748,9 @@ void t_creature_array_window::add(t_counted_ptr<t_creature_stack> stack, int slo
 		}
 		else
 		{
+			// Retail bug: this is the movement of a whole day; what dest has left is meant. So
+			// creatures without movement that a rested one joins get the price of the step for
+			// nothing when they go to the other army.
 			int new_charge = dest.get_raw_adventure_movement() + charge - stack->get_raw_adventure_movement_left();
 
 			if (new_charge < 0)
@@ -855,6 +823,8 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 
 		creatures->set_raw_adventure_movement(dest.get_raw_adventure_movement_left());
 		creatures->copy_bonuses(stack);
+		// The bonuses, too, are those of the stack that they go to, and not their own (dest).
+		//
 		// Retail bug: this is the slot in this window, not the one in the window that they go back
 		// to (source_slot). In the other army they come to the opposite place. If other creatures
 		// stand there, those that go back are lost. Inside of one army nothing changes at all.
@@ -1038,6 +1008,8 @@ void t_creature_array_window::merge(t_creature_array_window* other, bool take_cr
 			cost = -other->m_windows[i].m_transfer_charge;
 		else
 			cost = get_transfer_cost(other_army[i], other_army);
+		// Retail bug: a dead hero without movement stays behind. accept_creature_drag() lets the
+		// dead go for nothing. swap() has the same.
 		if (other_army[i].get_raw_adventure_movement_left() < cost)
 			continue;
 
@@ -1142,6 +1114,43 @@ VA(0x00647ab0, 0x13)
 void t_creature_array_window::link_selection(t_creature_array_window* other)
 {
 	m_linked_windows->merge_window_into_list(other);
+}
+
+void t_creature_array_window::t_bar_graph::create(t_bitmap_layer const* bar, t_bitmap_layer const* border,
+                                                  t_screen_point const& point, t_window* parent)
+{
+	m_bar = new t_bitmap_layer_window(bar, point, parent);
+	m_bar->set_visible(false);
+	m_border = new t_bitmap_layer_window(border, point, parent);
+	m_border->set_visible(false);
+}
+
+void t_creature_array_window::t_bar_graph::set(int value, int maximum)
+{
+	t_screen_rect rect;
+
+	if (maximum < 1)
+	{
+		maximum = 1;
+		value = 0;
+	}
+	if (value < 0)
+		value = 0;
+	if (value > maximum)
+		value = maximum;
+
+	int width = m_bar->get_bitmap()->get_width();
+
+	width = width * value / maximum;
+	rect = m_bar->get_screen_rect();
+	rect.right = rect.left + width;
+	m_bar->move_screen_rect(rect, true);
+}
+
+void t_creature_array_window::t_bar_graph::set_visible(bool visible)
+{
+	m_bar->set_visible(visible);
+	m_border->set_visible(visible);
 }
 
 VA(0x00647ad0, 0xb8)

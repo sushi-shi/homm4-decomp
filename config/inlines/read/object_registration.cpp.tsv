@@ -10,7 +10,7 @@ name	hash	note
 -::t_object_creator::add(t_adv_object_type, int, int, const t_object_factory_base *)	e93848a0fc01	equal to 2002
 -::t_object_creator::create(const std::string &, const t_qualified_adv_object_type &) const	83f47d373677	equal to 2002
 -::t_subtype_table::add(const t_object_factory_base *)	04e8584f78c0	2 bytes less in the number of new entries in 2002, not explained; calls equal
--::t_subtype_table::add(int, const t_object_factory_base *)	5da782c54fb1	left: 2 bytes fewer between size() and end(); the 7 bytes there would fit minor_subtype + 1 alone, not known
+-::t_subtype_table::add(int, const t_object_factory_base *)	7b754bf5c147	equal to 2002 since the count is size - minor + 1; before: left: 2 bytes fewer between size() and end(); the 7 bytes there would fit minor_subtype + 1 alone, not known
 -::t_subtype_table::get(const t_qualified_adv_object_type &) const	8c1fc194cf35	equal to 2002
 -::t_subtype_table::t_subtype_table()	3145fc5ee2b9	read beside 2002
 create_adv_object(const std::string &)	3071ea275bb5	equal to 2002

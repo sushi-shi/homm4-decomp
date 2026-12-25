@@ -191,6 +191,14 @@ Our source with the compiler of the Traditional Chinese edition beside that prog
  gen/symbol_names.tsv  objdiff/raw/  objdiff/report/ -------------------------------------------------/     sema diff --second-target
 ```
 
+Functions that LINK dropped from the game beside the campaign editor, which has them, `homm4 second-target --editor`
+([why](../matching/second-target.md#the-campaign-editor-of-complete)). `[inputs.editor-3_0]` pins the program and names its flags:
+
+```
+ src/  include/ ----------------------------------> second-target/editor/UNIT.obj --\
+ orig/editor-3.0/campaign_editor.exe  retail/editor-pairs.tsv ------------------------+--> second-target --editor ----> text
+```
+
 The calls that the Mac program still makes and our source does not, `homm4 mac` ([what they are worth](../matching/mac-program.md)). Both
 programs are optional inputs in `project.toml`, and nothing else reads them. `homm4 mac pairs --write` is the only writer of the pairs:
 

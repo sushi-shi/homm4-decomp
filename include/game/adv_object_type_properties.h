@@ -67,13 +67,13 @@ private:
 	std::string                                  m_keyword;
 	int                                          m_subtype_count;
 	t_adv_object_subtype_map                     m_subtype_map;
-	t_adv_object_minor_subtype_properties const* m_subtypes;
+	t_adv_object_minor_subtype_properties const* m_subtypes; // a static array of adv_object_type.cpp
 }; // SIZE(t_adv_object_major_subtype_properties, 0x28)
 
 class t_adv_object_type_properties
 {
 public:
-	t_adv_object_type_properties(); // nothing
+	t_adv_object_type_properties(); // k_adv_object_nothing
 	t_adv_object_type_properties(t_adv_object_type type, std::string const& keyword)
 		: m_keyword(keyword), m_subtype_count(0), m_subtypes(0), m_type(type)
 	{
@@ -107,8 +107,8 @@ public:
 private:
 	std::string                                  m_keyword;
 	int                                          m_subtype_count;
-	t_adv_object_subtype_map                     m_subtype_map;
-	t_adv_object_major_subtype_properties const* m_subtypes;
+	t_adv_object_subtype_map                     m_subtype_map; // the numbers of the subtypes by their keywords
+	t_adv_object_major_subtype_properties const* m_subtypes; // a static array of adv_object_type.cpp
 	t_adv_object_type                            m_type;
 }; // SIZE(t_adv_object_type_properties, 0x2c)
 

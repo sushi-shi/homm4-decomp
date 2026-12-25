@@ -3931,7 +3931,7 @@ void t_adventure_frame::on_idle()
 	}
 
 	int         border_distance = m_border_distance;
-	t_direction direction = t_direction(m_key_scroll_direction);
+	t_direction direction = m_key_scroll_direction;
 
 	if (m_mouse_scrolls && !m_keys_scroll)
 	{

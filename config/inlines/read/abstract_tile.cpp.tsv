@@ -10,7 +10,7 @@ t_abstract_tile::compute_default_visibility_data()	1f34846c7afe	h4-townwin	read,
 t_abstract_tile::get_anti_stealth(int) const	d15784cbd09f	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 t_abstract_tile::get_visibility(int) const	2a34ad82246d	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 t_abstract_tile::read(std::streambuf &, int)	a2094a2b01ad	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::set_anti_stealth(int, t_skill_mastery)	7eb9ced4af4c	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::set_visibility(int, t_tile_visibility, t_skill_mastery)	5fb718389c09	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+t_abstract_tile::set_anti_stealth(int, t_skill_mastery)	ac2d4601c861	h4-townwin	2002 has asserts with two calls more; the state is an int in Complete
+t_abstract_tile::set_visibility(int, t_tile_visibility, t_skill_mastery)	08a789022d5e	h4-townwin	2002 has asserts with four calls more; not found
 t_abstract_tile::write(std::streambuf &) const	a3f56c1ea5b1	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
 t_abstract_tile_vertex::compute_default_light()	54b4c640a95e	h4-townwin	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there

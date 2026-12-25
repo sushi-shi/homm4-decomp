@@ -240,7 +240,7 @@ t_hero_carryover_data::t_hero_carryover_data()
 	: m_alignment(k_town_none), m_biography_id(0), m_experience(0), m_class(k_hero_class_none), m_is_male(true),
 	  m_is_named_by_map(false), m_player_color(k_player_gray), m_portrait_id(0)
 {
-	std::fill(m_bonuses, m_bonuses + k_stat_count, 0);
+	std::fill(m_bonuses, m_bonuses + k_stat_type_count, 0);
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
 }
 
@@ -259,7 +259,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 
 	t_artifact_slot slot;
 
-	for (slot = static_cast<t_artifact_slot>(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (slot = static_cast<t_artifact_slot>(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (!m_artifacts[slot].read(stream))
 			return false;
@@ -313,11 +313,11 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 	{
 		t_stat_type stat;
 
-		for (stat = static_cast<t_stat_type>(0); stat < k_stat_count; enum_incr(stat))
+		for (stat = static_cast<t_stat_type>(0); stat < k_stat_type_count; enum_incr(stat))
 			m_bonuses[stat] = get<long>(stream);
 	}
 	else
-		std::fill(m_bonuses, m_bonuses + k_stat_count, 0);
+		std::fill(m_bonuses, m_bonuses + k_stat_type_count, 0);
 	if (version >= 3)
 		m_player_color = static_cast<t_player_color>(get<unsigned char>(stream));
 	else
@@ -336,7 +336,7 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 
 	put<unsigned short>(stream, k_hero_version);
 	put<signed char>(stream, m_alignment);
-	for (slot = static_cast<t_artifact_slot>(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (slot = static_cast<t_artifact_slot>(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (!m_artifacts[slot].write(stream))
 			return false;
@@ -363,7 +363,7 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 		put<signed char>(stream, m_skills[skill]);
 	if (!::write(stream, m_spellbook))
 		return false;
-	for (stat = static_cast<t_stat_type>(0); stat < k_stat_count; enum_incr(stat))
+	for (stat = static_cast<t_stat_type>(0); stat < k_stat_type_count; enum_incr(stat))
 		put<long>(stream, m_bonuses[stat]);
 	put<unsigned char>(stream, m_player_color);
 	return true;
@@ -521,7 +521,7 @@ void t_carryover_data::take_artifacts_from_heroes(t_artifact_set const& artifact
 		t_counted_ptr<t_hero_carryover_data> hero = *i;
 		int                                  slot;
 
-		for (slot = 0; slot < k_artifact_slot_count; enum_incr(slot))
+		for (slot = 0; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact const& artifact = hero->get_artifact(static_cast<t_artifact_slot>(slot));
 			t_artifact_type   type = artifact.get_icon();

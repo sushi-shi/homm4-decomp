@@ -247,7 +247,7 @@ static void strip_of_artifacts(t_creature_stack* stack, t_artifact_list& artifac
 
 	if (hero != 0)
 	{
-		for (slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+		for (slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact artifact = hero->remove(slot);
 

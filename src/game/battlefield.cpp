@@ -4536,7 +4536,7 @@ typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artif
 VA(0x00573580, 0x6f)
 static void reset_wands(t_combat_creature& creature)
 {
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const&                      artifact = creature.get_artifact(slot);
 		t_artifact_effect_list const&          effects = artifact.get_effects();

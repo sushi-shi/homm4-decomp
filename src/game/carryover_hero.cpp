@@ -25,7 +25,7 @@ namespace
 	void strip_invalid_artifacts(t_hero_carryover_data& hero, t_carryover_data& data, t_artifact_set const& allowed,
 	                             t_player_color color)
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact const& artifact = hero.get_artifact(slot);
 

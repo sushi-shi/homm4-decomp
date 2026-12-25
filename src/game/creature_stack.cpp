@@ -71,7 +71,7 @@ t_terrain_type get_terrain_type(t_stat_type stat)
 t_stat_type get_stat_type(t_terrain_type terrain)
 {
 	DATA(0x00ab0cb8)
-	static t_stat_type s_stats[k_stat_count];
+	static t_stat_type s_stats[k_stat_type_count];
 	DATA(0x00ab0d45)
 	static bool        s_stats_initialized = false;
 
@@ -79,8 +79,8 @@ t_stat_type get_stat_type(t_terrain_type terrain)
 	{
 		int i;
 
-		for (i = 0; i < k_stat_count; i++)
-			s_stats[i] = k_stat_count;
+		for (i = 0; i < k_stat_type_count; i++)
+			s_stats[i] = k_stat_type_count;
 		for (i = 0; i < k_terrain_mastery_count; i++)
 			s_stats[k_terrain_masteries[i].terrain] = k_terrain_masteries[i].stat;
 		s_stats_initialized = true;
@@ -156,7 +156,7 @@ bool t_abstract_creature::can_cast_spells() const
 		return true;
 	if (get_hero() == 0)
 		return false;
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (get_artifact(slot).has_effect(k_artifact_effect_spell_charges))
 			return true;
@@ -903,7 +903,7 @@ void t_creature_stack::redistribute_artifacts(t_creature_array& army, t_artifact
 VA(0x00652660, 0x1e1)
 void t_creature_stack::copy_bonuses(t_creature_stack const& other)
 {
-	for (int i = 0; i < k_stat_count; i++)
+	for (int i = 0; i < k_stat_type_count; i++)
 		m_bonuses[i] = other.m_bonuses[i];
 	m_temporary_bonuses = other.m_temporary_bonuses;
 	m_timed_bonuses = other.m_timed_bonuses;
@@ -1079,7 +1079,7 @@ bool t_stack_with_backpack::has_terrain_mastery(t_terrain_type terrain) const
 {
 	t_stat_type stat = get_stat_type(terrain);
 
-	if (stat == k_stat_count)
+	if (stat == k_stat_type_count)
 		return false;
 	return m_bonuses[stat] > 0;
 }

@@ -1105,9 +1105,9 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Open: the original copies the destructor of the last text for several creatures. The function itself costs 17 to 57 tuples
-// more there, by this build and by the Chinese one. Only the argument of m_buy_button->enable is not in 1.x, and it is
-// one expression (its value is an int). Style alone would do it: braces round the single statements of the second half.
+// Evidence: not exact. The original copies the destructor of the last text for several creatures; that needs 152 of the
+// budget and gets 151 here, with both compilers (17 to 57 tuples more in the function would do). All calls stand where
+// they stand in 2002 but for the argument of m_buy_button->enable, so what is missing leaves no trace there.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

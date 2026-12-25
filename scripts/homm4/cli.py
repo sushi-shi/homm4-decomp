@@ -13,6 +13,7 @@ VERBS = (
     ("init",           "init.toolchain",           "stage the executable, make the Wine prefix",     "build/"),
     ("build",          "build.build",              "compile, compare and print scores",              "build/"),
     ("sema",           "sema",                     "read and compare functions: diff, disasm, ...",  "build/"),
+    ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
     ("status",         "match.status",             "scores; `update` banks them",                    "build/; update: config/, docs/"),
     ("configure",      "build.configure",          "write build.ninja from config/units.toml",       "build.ninja"),
     ("link",           "build.link",               "link our objects as the original was linked",    "build/link/"),

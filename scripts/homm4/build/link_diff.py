@@ -176,11 +176,12 @@ class Images:
 def whole(images: Images) -> None:
     """The sections, the functions, the imports and the Rich header."""
     theirs, ours = images.theirs, images.ours
+    original = link_state.original(theirs, ours)
     print(f"{'section':<10}{'there':>22}{'here':>22}{'equal bytes at the same offset':>34}")
     for section in theirs.sections:
         other = ours.section(section.name)
         size = min(section.stored, other.stored)
-        same = sum(map(int.__eq__, theirs.data[section.raw:section.raw + size], ours.data[other.raw:other.raw + size]))
+        same = sum(map(int.__eq__, original[section.raw:section.raw + size], ours.data[other.raw:other.raw + size]))
         print(f"{section.name:<10}{section.rva:>#12x}{section.size:>#10x}{other.rva:>#12x}{other.size:>#10x}"
               f"{same:>18,} of {section.stored:>10,}")
     own = {rva for functions in images.there.values() for rva in functions}

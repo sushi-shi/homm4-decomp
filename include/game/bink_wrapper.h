@@ -63,6 +63,7 @@ public:
 	void set_bink_resource_name(std::string name);
 	// Shows the next picture when its time has come.
 	void step_bink();
+	bool write(std::streambuf& stream) const;
 
 protected:
 	void next_frame(); // decodes a picture into the bitmap

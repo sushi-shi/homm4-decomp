@@ -16,6 +16,7 @@
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
+#include "function_handler.h"
 #include "handler.h"
 #include "hero.h"
 #include "material_names.h"

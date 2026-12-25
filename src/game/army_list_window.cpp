@@ -362,7 +362,8 @@ void t_army_list_window::set_first_visible(int index)
 	update();
 }
 
-// Works only forwards: with a distance below 0 it never ends if all armies sleep.
+// Works only forwards: size() is unsigned, so a distance below 0 ends the loop after one step,
+// whether that army sleeps or not. The only caller moves by 1.
 VA(0x00542c00, 0x15d)
 void t_army_list_window::move_selection_over_sleepers(int distance, bool wrap)
 {

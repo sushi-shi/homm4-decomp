@@ -6,8 +6,8 @@ replace_keywords(const std::string &, const t_artifact &)	2b83a044f28f	equal to 
 replace_keywords(const std::string &, const t_hero *)	08eb6628042b	equal to 2002
 t_hero_keyword_replacer::add_artifact(const t_artifact &)	1cc0c542dfde	equal to 2002
 t_hero_keyword_replacer::add_artifacts(const t_artifact_list &)	46a88d40e815	equal to 2002
-t_hero_keyword_replacer::add_creatures(const t_creature_array &, bool)	5eef3e06d03c	2002: `if (number > 0) { ... }` around the body, put in
-t_hero_keyword_replacer::add_hero(const t_hero *)	e7f71371bcc9	equal to 2002
+t_hero_keyword_replacer::add_creatures(const t_creature_array &, bool)	94f0971f1851	2002: `if (number > 0) { ... }` around the body, put in
+t_hero_keyword_replacer::add_hero(const t_hero *)	de3806d26928	equal to 2002
 t_hero_keyword_replacer::add_heroes(const std::vector<t_hero *> &)	834951abf5d1	equal to 2002
 t_hero_keyword_replacer::add_material(int, t_material)	bca1f0ab8ad1	equal to 2002
 t_hero_keyword_replacer::add_skill(const t_skill &)	0bd0114029f9	equal to 2002

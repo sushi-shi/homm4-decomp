@@ -92,6 +92,8 @@ enum t_increase_visibility_type
 	k_increase_visibility_water // only the water
 };
 
+int const k_days_in_week = 7;
+
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {
 public:

@@ -11,4 +11,4 @@ t_shared_file::~t_shared_file()	1d7d9f2041dd	equal to 2002
 t_shared_file_buffer::seekoff(std::streamoff, std::ios_base::seekdir, std::ios_base::openmode)	93f09015d26b	every distance of 2002 equal; before: +2, all calls equal; not found
 t_shared_file_buffer::seekpos(std::streampos, std::ios_base::openmode)	ac0b75d67f30	equal to 2002
 t_shared_file_buffer::t_shared_file_buffer(t_shared_file *)	9ac02a4b0387	equal to 2002
-t_shared_file_buffer::underflow()	cb4e6611f2e6	every distance of 2002 equal but +3 at the assert: its line is beyond 127 in 2002; the comparison in it is ours. The ?: at the end could also be a local result; before: the assertion is 2002's, its comparison is ours; +15 not found
+t_shared_file_buffer::underflow()	beed306eccc2	every distance of 2002 equal; the comparison in the assertion is ours; before: every distance of 2002 equal but +3 at the assert: its line is beyond 127 in 2002; the comparison in it is ours. The ?: at the end could also be a local result; before: the assertion is 2002's, its comparison is ours; +15 not found

@@ -20,7 +20,6 @@ namespace
 {
 	int const k_map_version = 2;
 	int const k_version = 1;
-	int const k_days_in_week = 7;
 	int const k_gold_instead = 500; // in a week that brings gold instead, which has an even chance
 	int const k_daily_income = 75;  // that the materials other than gold count for
 

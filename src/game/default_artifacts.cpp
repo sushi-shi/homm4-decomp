@@ -928,7 +928,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			<< get_ability(k_ability_ranged)
 			<< get_ability(k_ability_ranged_stun)
 			<< get_weapon(true, true, 50),
-		t_artifact_trait<t_artifact_type>(k_artifact_binding_liquid, get_spell_charges(k_spell_bind_flyer, 1, 0)),
+		t_artifact_trait<t_artifact_type>(k_artifact_binding_liquid, get_potion(k_spell_bind_flyer)),
 		t_artifact_trait<t_artifact_type>(k_artifact_boots_of_levitation,
 			get_spell_effect(k_spell_water_walk, k_artifact_target_owner)),
 		t_artifact_trait<t_artifact_type>(k_artifact_boots_of_speed, get_movement(50, true, false)),
@@ -954,7 +954,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 		t_artifact_trait<t_artifact_type>(k_artifact_circlet_of_wisdom, get_mana(10, 2)),
 		t_artifact_trait<t_artifact_type>(k_artifact_cloak_of_confusion,
 			get_ability(k_ability_ignore_zones_of_control)),
-		t_artifact_trait<t_artifact_type>(k_artifact_cloud_of_despair, get_spell_charges(k_spell_despair, 1, 0)),
+		t_artifact_trait<t_artifact_type>(k_artifact_cloud_of_despair, get_potion(k_spell_despair)),
 		t_artifact_trait<t_artifact_type>(k_artifact_compass, get_movement(50, false, true)),
 		t_artifact_trait<t_artifact_type>(k_artifact_cowl_of_resistance, get_resistance(k_artifact_target_owner, 50)),
 		t_artifact_trait<t_artifact_type>(k_artifact_crest_of_valor, get_morale(1)),

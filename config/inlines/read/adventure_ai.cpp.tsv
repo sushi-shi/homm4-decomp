@@ -9,7 +9,7 @@ get_map_index(t_adventure_map &, const t_adv_map_point &)	55e6647f3844	order as 
 get_production_options(t_player *, std::vector<t_production_option> &, int)	e70cc3072bbe	compiled without the discount: equal; the nested condition is the form of 2002 and stands in the source now
 get_town_production_options(const t_town *, std::vector<t_production_option> &, int, bool, bool)	f8bbd34b8296	compiled without the discount: 16 calls each; the nested condition is the form of 2002 and stands in the source now; left: 22 bytes in front of get_population (where Complete takes half the growth), not known
 reinforce_army(const t_adventure_ai &, t_creature_array &, t_creature_array &)	fa1b55cedec6	2002 does not call swap_artifacts
-request_player(t_adventure_map &, const t_player *, bool)	1ba8f59756f4	2002 has no third argument; its beginning and the part from get_local_player_number to the string are other code, with two calls more: read by order of the calls only and not accounted for; from the string on equal but for 2 bytes in front of get_name, not known
+request_player(t_adventure_map &, const t_player *, bool)	5a3a37723e64	2002 has no third argument; its beginning and the part from get_local_player_number to the string are other code, with two calls more: read by order of the calls only and not accounted for; from the string on equal but for 2 bytes in front of get_name, not known
 set_combat_effectiveness(t_simulated_combat &, const t_creature_array &, const t_creature_array &)	fefb74e5d5a2	only in Complete; read
 shuffle_armies(const t_adventure_ai &, t_creature_array &, t_creature_array &, bool &, bool)	a24c55f78253	2002 does not call swap_artifacts
 survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, float &)	70eefb89aea6	compiled without the escape data, the magic dampeners and the array of the two armies: equal; the local for the enemy is not called enemy there (enemy_army fits the frame and stands in the source now)
@@ -25,11 +25,11 @@ t_adventure_ai::calculate_value_of_location(const t_adv_map_point &)	d7aaf28476d
 t_adventure_ai::choose_alternate_destination(t_adv_map_point &, float &)	da2919ddbd5a	one condition as in 2002
 t_adventure_ai::consider_alternate_destinations(bool)	d634064a3d57	nested as in 2002
 t_adventure_ai::consider_building_options()	07c4b2b04174	only places in the frame
-t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling>, t_town_list &)	1f67b24daa0d	all calls equal; the statements are those of 1.0 of March 2002 (0x7dd10; there the payment of the materials is expanded in place). Left: every difference is a multiple of 3, places in the frame, so names of locals
+t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling>, t_town_list &)	02921840ed68	all calls equal; the statements are those of 1.0 of March 2002 (0x7dd10; there the payment of the materials is expanded in place). Left: every difference is a multiple of 3, places in the frame, so names of locals
 t_adventure_ai::consider_town_caravans(t_town_list &)	ddee560eb2b9	form of 2002, put in: a point behind town that nothing uses (a call of its constructor). town->update_state() at the end is Complete's (2 calls, 46 bytes); all other differences are 3 for places in the frame
 t_adventure_ai::convert_town_values_to_scaling_factors(int, std::vector<float> &)	ff117d588bf1	order as in 2002
 t_adventure_ai::do_neutral_player()	8197af984c06	named patrol type as in 2002
-t_adventure_ai::do_turn(t_adventure_frame *)	b079f1cfa769	read beside 2002 and the Mac 2.2.2: every statement agrees; set_cursor_visible in front of the first return is Complete's. Not explained: four calls behind the first flush and one behind the second (0x12 0x11 0xd 0x2d and 0x12; no arguments to clean up behind the single one), a switched-off block in Complete (docs/vc6/inlining.md)
+t_adventure_ai::do_turn(t_adventure_frame *)	e39e9c5aeb39	read beside 2002 and the Mac 2.2.2: every statement agrees; set_cursor_visible in front of the first return is Complete's. Not explained: four calls behind the first flush and one behind the second (0x12 0x11 0xd 0x2d and 0x12; no arguments to clean up behind the single one), a switched-off block in Complete (docs/vc6/inlining.md)
 t_adventure_ai::get_product_value(t_town *, t_town_building)	c7cb25a15e66	only places in the frame, and the power is computed in another order
 t_adventure_ai::impending_defeat() const	1edb5e7c0ac9	named town as in 2002
 t_adventure_ai::log_path(int)	70b4a493ab67	-1 is a register: equal to 2002

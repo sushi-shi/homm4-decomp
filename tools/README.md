@@ -29,6 +29,9 @@ cd tools
 cargo build --release
 ```
 
+Without Rust, `nix build .#homm4-rust-tools` makes the same program. `nix flake check` runs the tests and the documentation too;
+they need no file of the game.
+
 ## Corpus commands
 
 The repository contains no data of the game. Point the tool at the folder `Data` of an installed game:

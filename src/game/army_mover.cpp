@@ -293,13 +293,13 @@ void t_army_mover::prepare_move(int frame)
 	int walk_count;
 	int walk_distance;
 	int total;
-	int length;
+	int length = 0;
 
 	if (action == k_adv_actor_action_postwalk)
 	{
 		walk_count = 0;
 		walk_distance = 0;
-		total = postwalk_length;
+		total = postwalk_length * (frame_count - frame) / frame_count;
 	}
 	else
 	{

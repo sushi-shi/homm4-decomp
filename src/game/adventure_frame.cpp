@@ -5258,9 +5258,9 @@ static t_external_string const k_text_victory_initiated("victory_initiated.adven
 DATA(0x00a98458)
 static t_external_string const k_text_victory_terminated("victory_terminated.adventure_map");
 
-// Evidence: the order of two reloads at the end of the second loop asks for one i in both loops.
-// The debug build has two variables there, so j is taken to stand beside it; that is chosen, and so
-// is their place among the locals.
+// Evidence: i and j stand at the top because this is the only form found that agrees with the game
+// and with the debug build, which has room for a variable there that its text does not use. Their
+// place among the locals is chosen.
 VA(0x004c4a50, 0xdfc)
 void t_adventure_frame::evaluate_victory_condition()
 {

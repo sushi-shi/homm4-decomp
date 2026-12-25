@@ -42,7 +42,6 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
                                  t_artifact const* special_item, std::string const& title)
 {
 	t_screen_rect         rect;
-	t_screen_rect         parent_rect;
 	t_bitmap_layer const* layer;
 	t_window*             window;
 	t_window*             background;
@@ -66,8 +65,10 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
 	}
 	m_selected_slot = -1;
 	m_army_was_shown = false;
-	m_bitmaps = k_blacksmith_background_bitmaps.get();
 
+	t_screen_rect parent_rect;
+
+	m_bitmaps = k_blacksmith_background_bitmaps.get();
 	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
@@ -94,7 +95,7 @@ t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact cons
 	rect = m_bitmaps->find("picture")->get_rect();
 	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
 	layer = m_bitmaps->find("purchased_item_frame");
-	new t_bitmap_layer_window(layer, point, background, true);
+	background = new t_bitmap_layer_window(layer, point, background, true);
 
 	rect = m_bitmaps->find("title_banner")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, title, t_pixel_24(0, 0, 0), false, false);
@@ -376,12 +377,15 @@ void t_dialog_blacksmith::buy_click(t_button* button)
 VA(0x006740c0, 0xc7)
 bool t_dialog_blacksmith::check_buy_button_disable()
 {
+	t_creature_stack* stack;
+
 	if (m_creature_window->get_selected_slot() < 0)
 	{
 		m_buy_button->enable(false);
 		return true;
 	}
-	if (get_selected_creature() == 0)
+	stack = get_selected_creature();
+	if (stack == 0)
 	{
 		m_buy_button->enable(false);
 		return true;

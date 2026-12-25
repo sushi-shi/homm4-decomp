@@ -69,7 +69,8 @@ pub fn show(kind: &str, bytes: &[u8]) -> Option<Result<String, Failure>> {
             return Some(campaign::member(reader).and_then(|file| campaign::show(&mut Reader::new(&file))));
         }
         "h4c" => return Some(campaign::show(reader)),
-        "saved_game" => return Some(saved::show(bytes)),
+        "cross_campaign_carryover" => return Some(saved::finished_campaign(reader)),
+        "saved_game" => return Some(saved::game(bytes)),
         "palette" => return Some(palette::palette(reader)),
         "brushes" => return Some(palette::brushes(reader)),
         _ => return image::image(out, kind, reader).map(|result| result.map(|()| text)),

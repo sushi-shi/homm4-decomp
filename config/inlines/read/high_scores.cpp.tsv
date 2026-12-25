@@ -2,7 +2,7 @@
 name	hash	note
 -::get_file_name()	1c8854af75ac	equal to 2002
 -::read_score_entry(std::streambuf &, t_high_score_entry *)	12156fe983b5	2002 copies a parameter in front of everything: a local pointer set to entry that nobody reads, put in (exact in Complete too): equal, 17 calls; its name is ours; before: the 6 bytes are no larger frame but a copy of a parameter in front of everything: compiled with a local t_high_score_entry* set to entry that nobody reads: equal, 17 calls
--::write_score_entry(std::streambuf &, const t_high_score_entry *)	df6bedba508e	equal to 2002
+-::write_score_entry(std::streambuf &, const t_high_score_entry *)	b16f27bc9e0a	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002
 read_high_scores_file()	ebc4bb53c8d6	every distance of 2002: success takes the result of open and is tested then
 t_high_score_entry::get_days() const	71f0d263af20	equal to 2002
 t_high_score_entry::get_map_name() const	8b35ba02142b	equal to 2002
@@ -24,5 +24,5 @@ t_high_scores::read(std::streambuf &)	7127750cda61	equal to 2002
 t_high_scores::set_campaign_entry(int, const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	2cc30625c516	equal to 2002
 t_high_scores::set_standard_entry(int, const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	cee2d892227b	equal to 2002
 t_high_scores::t_high_scores()	9663c4b99a42	equal to 2002
-t_high_scores::write(std::streambuf &) const	c87c8de47fe3	equal to 2002
+t_high_scores::write(std::streambuf &) const	7ddd8cdf83f0	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002
 write_high_scores_file(t_counted_ptr<t_high_scores>)	ddb5339882c9	compiled without the last argument of ok_dialog: equal

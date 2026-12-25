@@ -348,6 +348,8 @@ void t_quicksand_spell::eliminate_extra_points()
 DATA(0x00ac1668)
 static t_external_string const k_text_cast_here("cast_here.spells");
 
+// Retail bug: the text says that the size goes by the level of the caster. It is 20 cells at every
+// level; only more Nature Magic makes it larger.
 VA(0x007f27f0, 0x5da)
 t_mouse_window* t_quicksand_spell::mouse_move(t_screen_point const& point, std::string& help_text)
 {

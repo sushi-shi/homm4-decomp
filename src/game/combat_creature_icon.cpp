@@ -20,7 +20,7 @@ void t_combat_creature_icon::right_button_up(t_mouse_event const& event)
 	t_screen_point point;
 
 	point = m_combat_window->to_client(event.screen_point);
-	// Dead in retail (never read):
+	// Dead in retail (never read).
 	t_dialog_combat_creature* dialog
 	    = new t_dialog_combat_creature(m_creature, m_combat_window->get_battlefield(), point, m_combat_window,
 	                                   m_combat_window->get_client_rect());

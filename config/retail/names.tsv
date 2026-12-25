@@ -1008,7 +1008,7 @@ rva	kind	unit	name
 0x576f48	data	-	??_8t_adv_sea_chest@@7Bt_adventure_object@@@
 0x576f54	data	-	??_8t_adv_sea_chest@@7Bt_abstract_stationary_adv_object@@@
 0x576f60	data	-	__real@4@3ffbcccccd0000000000
-0x576f64	data	-	__real@4@4009a8c0000000000000
+0x576f64	data	-	__real@4@4009a8bfffb500000000
 0x577100	data	-	??_8t_adv_shipyard@@7Bt_adventure_object@@@
 0x57710c	data	-	??_8t_adv_shipyard@@7Bt_abstract_stationary_adv_object@@@
 0x5772b0	data	-	??_8t_adv_shrine@@7Bt_adventure_object@@@
@@ -2648,8 +2648,8 @@ rva	kind	unit	name
 0x6c0234	data	network_peer	__Wios_init
 0x6c0235	data	network_peer	__Ios_init
 0x6c0238	data	-	?_Nilrefs@?$_Tree@KU?$pair@$$CBKUt_network_player_info@@@std@@U_Kfn@?$map@KUt_network_player_info@@U?$less@K@std@@V?$allocator@Ut_network_player_info@@@3@@2@U?$less@K@2@V?$allocator@Ut_network_player_info@@@2@@std@@1IA
-0x6c0254	data	network_session	__Wios_init
-0x6c0255	data	network_session	__Ios_init
+0x6c0254	data	new_class_dialog	__Wios_init
+0x6c0255	data	new_class_dialog	__Ios_init
 0x6c036c	data	new_map_dialog	_k_title_height
 0x6c0370	data	new_map_dialog	_k_title_margin
 0x6c0490	data	new_map_dialog	_k_tile_size

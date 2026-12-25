@@ -102,8 +102,6 @@
 #include "visibility_point.h"
 #include "va.h"
 
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
-
 inline int square(int const& value)
 {
 	return value * value;
@@ -170,7 +168,8 @@ namespace
 		return 0;
 	}
 
-	// Of the saved games before the events had a version of their own.
+	// Dead in retail (never reached): the game refuses saved games from before version 12. This is
+	// for those in which the events had no version of their own yet.
 	VA(0x004cab30, 0x19c)
 	bool read_old_timed_event(std::streambuf& stream, int version, t_global_timed_event& event)
 	{
@@ -307,7 +306,7 @@ namespace
 	VA(0x004cb0d0, 0x297)
 	void strip_extra_artifacts(t_hero_carryover_data& hero, t_artifact_set const& allowed)
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact_type artifact = hero.get_artifact(slot).get_icon();
 
@@ -389,7 +388,8 @@ namespace
 	// Gives the artifacts of the map before to the best hero of each player, or
 	// to its best creatures.
 	//
-	// by_color: each player gets those that its color had. Else the first human player gets all.
+	// by_color: each player gets those that its color had. Else the first human player gets all,
+	// and if that one has neither hero nor creature, nobody gets them.
 	VA(0x004cb680, 0x2f6)
 	void distribute_artifacts(t_carryover_data& carryover_data, t_adventure_map& map, bool by_color)
 	{
@@ -561,6 +561,7 @@ t_adventure_map::t_adventure_map()
 	initialize();
 }
 
+// guards_can_move is not used: read_from_map and read set the member.
 VA(0x004ccf40, 0x6c7)
 t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
                                  bool guards_can_move, int expansion)
@@ -609,8 +610,8 @@ void t_adventure_map::initialize()
 	m_is_carry_out_data_stored = false;
 }
 
-// Evidence: the debug build keeps one of the two counts in a float before it
-// divides; Complete does not.
+// Evidence: the debug build puts explored_count into a float of its own before it divides;
+// Complete does not.
 VA(0x004cdf40, 0xe6)
 float t_adventure_map::get_percent_explored(int team) const
 {
@@ -730,7 +731,7 @@ t_abstract_adventure_tile const& t_adventure_map::get_tile(t_level_map_point_2d 
 	return m_tiles.get(point);
 }
 
-// Folded with the one above.
+// Evidence: folded with the one above.
 t_abstract_adventure_tile& t_adventure_map::get_tile(t_level_map_point_2d point)
 {
 	return m_tiles.get(point);
@@ -742,13 +743,13 @@ t_abstract_adventure_tile_vertex const& t_adventure_map::get_tile_vertex(t_level
 	return m_vertices.get(point);
 }
 
-// Folded with the one above.
+// Evidence: folded with the one above.
 t_abstract_adventure_tile_vertex& t_adventure_map::get_tile_vertex(t_level_map_point_2d point)
 {
 	return m_vertices.get(point);
 }
 
-// Folded with the one below.
+// Evidence: folded with the one below.
 t_quad<t_abstract_adventure_tile_vertex const&> t_adventure_map::get_tile_vertex_quad(t_level_map_point_2d point) const
 {
 	t_adventure_tile_vertex const& left = m_vertices.get(t_level_map_point_2d(point.row + 1, point.column, point.level));
@@ -963,6 +964,36 @@ void t_adventure_map::add_player(t_counted_ptr<t_player> player)
 	m_players.push_back(player);
 }
 
+VA(0x004cf9a0, 0xe4)
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
+{
+	if (setup.alignment != k_town_none)
+	{
+		player.set_alignment(setup.alignment);
+		return;
+	}
+
+	t_town_type_set const& alignments = header.alignments[setup.color];
+	int                    count = alignments.count();
+
+	if (count == 0)
+	{
+		player.set_alignment(random(k_town_type_count));
+		return;
+	}
+
+	count = random(count);
+
+	t_town_type alignment;
+
+	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
+	{
+		if (alignments[alignment] && --count < 0)
+			break;
+	}
+	player.set_alignment(alignment);
+}
+
 // Evidence: the debug build neither gives a player the map nor calls set_can_be_human.
 VA(0x004cf440, 0x451)
 bool t_adventure_map::set_players(t_map_header const& header, t_player_setup const* setups)
@@ -1012,36 +1043,6 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 		m_local_player = 0;
 		return true;
 	}
-}
-
-VA(0x004cf9a0, 0xe4)
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
-{
-	if (setup.alignment != k_town_none)
-	{
-		player.set_alignment(setup.alignment);
-		return;
-	}
-
-	t_town_type_set const& alignments = header.alignments[setup.color];
-	int                    count = alignments.count();
-
-	if (count == 0)
-	{
-		player.set_alignment(random(k_town_type_count));
-		return;
-	}
-
-	count = random(count);
-
-	t_town_type alignment;
-
-	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
-	{
-		if (alignments[alignment] && --count < 0)
-			break;
-	}
-	player.set_alignment(alignment);
 }
 
 // Evidence: this reader and the next two compare a member of the header with a small number
@@ -1163,7 +1164,7 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 			number++;
 		if (number >= m_players.size())
 			return false;
-		if (get<bool>(stream))
+		if (get<unsigned char>(stream))
 			m_players[number]->set_max_level(get<unsigned short>(stream));
 		else
 			m_players[number]->clear_max_level();
@@ -1312,18 +1313,6 @@ bool t_adventure_map::read_cut_scene_info_from_map(std::streambuf& stream, t_map
 		m_epilogue = t_scenario_cut_scene_info();
 	}
 	return true;
-}
-
-bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
-{
-	if (header.version < 23)
-	{
-		m_artifact_importance.clear();
-		m_parchment_importance.clear();
-		m_scroll_importance.clear();
-		return true;
-	}
-	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
@@ -1496,6 +1485,8 @@ void t_adventure_map::clear_saved_combat()
 	m_saved_combat = 0;
 }
 
+// Retail bug: m_is_cheater is not saved. After loading, the player has the full points and a name
+// again.
 VA(0x004d2190, 0x11d3)
 void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
                             t_counted_ptr<t_saved_combat> combat)
@@ -1508,7 +1499,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	header.scenario_number = m_map_number;
 	header.is_multi_scenario = m_is_multi_scenario;
 	header.terrain_random_seed = m_terrain_random_seed;
-	header.id = random.get_seed();
+	header.random_seed = random.get_seed();
 	header.size = m_tiles.get_size();
 	header.map_name = get_map_name();
 	header.map_difficulty = get_map_difficulty();
@@ -1726,7 +1717,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put(stream, m_turn_time);
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_defeated_heroes(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, m_defeated_heroes.size());
@@ -1799,7 +1790,7 @@ bool t_adventure_map::write_replay_events(std::streambuf& stream) const
 	return true;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_replay_event_state_cache(std::streambuf& stream) const
 {
 	m_object_caches->write(stream);
@@ -1921,7 +1912,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 
 				if (!dialog->run_modal())
 				{
-					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_canceled);
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_cancelled);
 
 					put<unsigned char>(*message, color);
 					get_network_manager()->send(0, message);
@@ -1957,7 +1948,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_map_number = header.scenario_number;
 	m_is_multi_scenario = header.is_multi_scenario;
 	m_terrain_random_seed = header.terrain_random_seed;
-	random = t_random_number_generator(header.id);
+	random = t_random_number_generator(header.random_seed);
 	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
@@ -2101,6 +2092,10 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		m_saved_combat = 0;
 	if (header.version < 35)
 	{
+		// Retail bug: the wrong way round. A new map has this victory while no team owns all towns.
+		// No released game that we have writes a version so old.
+		//
+		// Evidence: the Russian 1.0 writes 47, 2.2 writes 57.
 		m_standard_victory_condition = which_team_owns_all_towns() != -1;
 		m_victory_timer = -1;
 		m_winning_team = -1;
@@ -2229,7 +2224,7 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 	return true;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 {
 	m_object_caches->read(stream);
@@ -2237,8 +2232,9 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 	return true;
 }
 
-// The game has only the copies in place_object and remove_object. Not proven: the "else" behind the
-// first return. Only the copy in place_object speaks for it; the size of the debug build fits both.
+// Evidence: the game has only the copies in place_object and remove_object. That an "else" stands
+// behind the first return is chosen, not proven: only the copy in place_object speaks for it, and
+// the size of the debug build fits both.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -2440,11 +2436,12 @@ void t_adventure_map::stamp_object(int object_id)
 }
 
 // Retail bug: an object on a bridge does not block the ground when it is stamped, but the count of
-// the ground is taken back here nevertheless. Retail bug: the counts of the open ends of a ramp on
-// the far sides are raised once more here instead of taken back. The edge stays open for ever.
-// Nobody notices it while no ramp is there, because is_ramp_open asks for a ramp on one of the two
-// cells first; but if another ramp comes to the same edge, armies go up and down over it even
-// where that ramp is closed.
+// the ground is taken back here nevertheless.
+//
+// Retail bug: the counts of the open ends of a ramp on the far sides are raised once more here
+// instead of taken back. The edge stays open for ever. Nobody notices it while no ramp is there,
+// because is_ramp_open asks for a ramp on one of the two cells first; but if another ramp comes to
+// the same edge, armies go up and down over it even where that ramp is closed.
 VA(0x004d6c40, 0x6b4)
 void t_adventure_map::unstamp_object(int object_id)
 {
@@ -2948,7 +2945,8 @@ t_level_map_point_2d t_adventure_map::get_object_pos(int object_id) const
 }
 
 // Retail bug: it gives the next object, not the one before. Nobody calls it, so no player sees it.
-// Folded with get_next_object_id.
+//
+// Evidence: folded with get_next_object_id.
 int t_adventure_map::get_prev_object_id(int object_id) const
 {
 	if (object_id == -1)
@@ -2975,7 +2973,7 @@ t_player const& t_adventure_map::get_current_player() const
 	return *m_players[m_current_player];
 }
 
-// Folded with the one above.
+// Evidence: folded with the one above.
 t_player& t_adventure_map::get_current_player()
 {
 	return *m_players[m_current_player];
@@ -3016,7 +3014,7 @@ int t_adventure_map::which_team_owns_all_towns() const
 	return team;
 }
 
-// The game has only the copy in set_players.
+// Evidence: the game has only the copy in set_players.
 void t_adventure_map::initialize_players(t_difficulty difficulty)
 {
 	for (int i = 0; i < m_players.size(); i++)
@@ -4234,6 +4232,8 @@ bool t_adventure_map::write_events(std::streambuf& stream) const
 	return true;
 }
 
+// What it has for versions below 8 is never reached: the game refuses saved games from before
+// version 12.
 VA(0x004dce60, 0xa00)
 bool t_adventure_map::read_events(std::streambuf& stream, int version)
 {
@@ -4418,6 +4418,10 @@ bool t_adventure_map::get_boolean_script_variable(std::string const& name, bool&
 	return true;
 }
 
+// Retail bug: the number of the next object is taken before the script of an object runs. If the
+// script removes just that one, as remove_by_deletion_marker does at once, the loop goes on with an
+// object that is not there. The same in the two functions below.
+//
 // Evidence: the debug build does not keep the map alive, and does not test
 // is_game_over in the second loop.
 VA(0x004ddc20, 0x302)
@@ -4467,6 +4471,9 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 	process_continuous_events(frame);
 }
 
+// The loop over the objects does not ask is_game_over(), as the one above does, so the events of
+// the other objects still run after the end of the game. The same in the function below.
+//
 // Evidence: the debug build differs only in execute, which was virtual.
 VA(0x004ddf30, 0x1a7)
 void t_adventure_map::process_continuous_events(t_adventure_frame* frame)
@@ -4606,8 +4613,10 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 }
 
 // A boat needs land beside it, and a way from there over the water.
-// Retail bug: for a cell beside the edge of the map the tile is read all the same.
 //
+// Retail bug: an "else" is missing behind the test of the edge. For a cell at the edge of the map
+// the game asks for the terrain of tiles that are not there, and what it finds in their place
+// decides whether that side is free.
 VA(0x004de5e0, 0x314)
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {
@@ -4667,6 +4676,8 @@ bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool igno
 	return false;
 }
 
+// Retail bug: the numbers of the scripts lose their upper 16 bits: 100,000 is -31,072 after the
+// game is loaded.
 VA(0x004de900, 0x1e8)
 bool t_adventure_map::write_script_variable_maps(std::streambuf& stream) const
 {
@@ -4860,7 +4871,7 @@ t_hero* t_adventure_map::get_mapped_hero(std::string const& name)
 	return i->second;
 }
 
-// Folded with the one above.
+// Evidence: folded with the one above.
 t_hero const* t_adventure_map::get_mapped_hero(std::string const& name) const
 {
 	t_mapped_hero_map::const_iterator i = m_mapped_heroes.find(name);
@@ -4870,7 +4881,7 @@ t_hero const* t_adventure_map::get_mapped_hero(std::string const& name) const
 	return i->second;
 }
 
-// Folded with the one below.
+// Evidence: folded with the one below.
 t_town* t_adventure_map::get_mapped_town(std::string const& name)
 {
 	t_mapped_town_map::iterator i = m_mapped_towns.find(name);
@@ -4986,7 +4997,7 @@ void t_adventure_map::remove_shipyard(t_adv_shipyard& shipyard)
 	m_shipyards.remove(t_counted_ptr<t_adv_shipyard>(&shipyard));
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_allowed_artifacts(std::streambuf& stream, int version)
 {
 	if (version < 13)
@@ -5027,7 +5038,7 @@ bool t_adventure_map::read_allowed_heroes(std::streambuf& stream, int version)
 	return true;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_allowed_skills(std::streambuf& stream, int version)
 {
 	if (version < 13)
@@ -5066,19 +5077,19 @@ bool t_adventure_map::read_allowed_spells(std::streambuf& stream, int version)
 	return true;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_allowed_artifacts(std::streambuf& stream) const
 {
 	return m_allowed_artifacts.write(stream);
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_allowed_heroes(std::streambuf& stream) const
 {
 	return m_allowed_heroes.write(stream);
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_allowed_skills(std::streambuf& stream) const
 {
 	return m_allowed_skills.write(stream);
@@ -5105,7 +5116,7 @@ bool t_adventure_map::write_allowed_spells(std::streambuf& stream) const
 	return true;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_carryover_artifacts(std::streambuf& stream, int version)
 {
 	if (version >= 32)
@@ -5121,25 +5132,10 @@ bool t_adventure_map::read_carryover_artifacts(std::streambuf& stream, int versi
 	return true;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_carryover_artifacts(std::streambuf& stream) const
 {
 	return m_carry_in_artifacts.write(stream) && m_carry_out_artifacts.write(stream);
-}
-
-// The game has only the copies in its callers.
-bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
-{
-	if (m_carry_in_data.get() != 0)
-	{
-		assert(m_carry_out_data.get() != 0);
-		put<bool>(stream, true);
-		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
-			return false;
-	}
-	else
-		put<bool>(stream, false);
-	return true;
 }
 
 VA(0x004e0620, 0x324)
@@ -5168,6 +5164,21 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 		m_carry_in_data = 0;
 		m_carry_out_data = 0;
 	}
+	return true;
+}
+
+// Evidence: the game has only the copies in its callers.
+bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
+{
+	if (m_carry_in_data.get() != 0)
+	{
+		assert(m_carry_out_data.get() != 0);
+		put<bool>(stream, true);
+		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
+			return false;
+	}
+	else
+		put<bool>(stream, false);
 	return true;
 }
 
@@ -5386,7 +5397,7 @@ void t_adventure_map::on_visibility_changed(int team, int level, t_vector_set<t_
 	t_mini_map_renderer::on_visibility_changed(*this, team, level, points);
 }
 
-// Folded with the one below.
+// Evidence: folded with the one below.
 t_shroud_transition_map* t_adventure_map::get_shroud_transition_map_ptr(int team)
 {
 	assert(team >= 0 && team < k_max_players);
@@ -5434,11 +5445,9 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 	}
 }
 
-// The game has only the copy in read_shroud_transition_maps.
-//
-// Evidence: in the debug build the text of the function above stands in this loop; with it the size
-// (0x155) and all 12 calls agree. The test reads the member itself: a call of
-// get_shroud_transition_map_ptr would be 8 bytes too long.
+// Evidence: the game has only the copy in read_shroud_transition_maps. In the debug build the text
+// of the function above stands in this loop; with it the size (0x155) and all 12 calls agree. The
+// test reads the member itself: a call of get_shroud_transition_map_ptr would be 8 bytes too long.
 void t_adventure_map::rebuild_shroud_transitions()
 {
 	create_shroud_transition_maps();
@@ -5607,7 +5616,7 @@ bool t_adventure_map::read_terrain_map(std::streambuf& stream, int version)
 	return true;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version)
 {
 	if (version < 18)
@@ -5741,10 +5750,11 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	map->use_replay_shroud();
 	map->set_is_replay_map(true);
 
-	std::list<t_counted_ptr<t_army> >::iterator army;
+	// The armies of this map, not those of the copy.
+	std::list<t_counted_ptr<t_army> >::iterator i;
 
-	for (army = m_armies.begin(); army != m_armies.end(); army++)
-		(*army)->update_state();
+	for (i = m_armies.begin(); i != m_armies.end(); i++)
+		(*i)->update_state();
 	return map;
 }
 
@@ -5803,8 +5813,8 @@ void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, 
 
 // The same for the events of the caravans, which are not objects of the map.
 //
-// Evidence: every caller has it inline, so the linker dropped its own copy; the name is
-// that of the function above.
+// Evidence: every caller has it inline, so the linker dropped its own copy; the name is that of the
+// function above. The words of its assertion are ours: add_caravan is only exact with one.
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base* event)
 {
 	assert(event != 0);
@@ -5852,8 +5862,9 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 	return true;
 }
 
-// The game has only the copies in its callers. Not proven: the "else" behind the return. Only the
-// copy in place_object speaks for it; the size of the debug build fits both.
+// Evidence: the game has only the copies in its callers. That an "else" stands behind the return is
+// chosen, not proven: only the copy in place_object speaks for it, and the size of the debug build
+// fits both.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)
@@ -6128,6 +6139,12 @@ void t_adventure_map::stop_event_record()
 	m_is_recording_events = false;
 }
 
+VA(0x004e4ca0, 0x7)
+void t_adventure_map::increment_event_tick()
+{
+	m_event_tick++;
+}
+
 // Takes all recorded events back, the last one first. The number of the player is not used.
 //
 // Evidence: the debug map has the name; the only caller has it inline, so the
@@ -6145,29 +6162,10 @@ void t_adventure_map::rollback_replay_events(int player_number)
 	}
 }
 
-VA(0x004e4ca0, 0x7)
-void t_adventure_map::increment_event_tick()
-{
-	m_event_tick++;
-}
-
 VA(0x004e4cb0, 0x7)
 unsigned int t_adventure_map::get_event_tick() const
 {
 	return m_event_tick;
-}
-
-// The game has only the copies in its callers.
-bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
-{
-	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
-	{
-		if (!write_string16(stream, m_loss_condition_strings[color]))
-			return false;
-		if (!write_string16(stream, m_victory_condition_strings[color]))
-			return false;
-	}
-	return true;
 }
 
 VA(0x004e4cc0, 0xd7)
@@ -6192,6 +6190,19 @@ bool t_adventure_map::write_terrain_map(std::streambuf& stream) const
 				tile++;
 			}
 		}
+	}
+	return true;
+}
+
+// Evidence: the game has only the copies in its callers.
+bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
+{
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+	{
+		if (!write_string16(stream, m_loss_condition_strings[color]))
+			return false;
+		if (!write_string16(stream, m_victory_condition_strings[color]))
+			return false;
 	}
 	return true;
 }
@@ -6338,7 +6349,7 @@ t_ai_importance t_adventure_map::get_ai_importance_for_artifact(t_artifact_type 
 	return i->second;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int version)
 {
 	if (version < 28)
@@ -6351,13 +6362,25 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
-// The game has only the copies in its callers.
+bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
+{
+	if (header.version < 23)
+	{
+		m_artifact_importance.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
+		return true;
+	}
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
+}
+
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
 	return m_artifact_importance.write(stream) && m_parchment_importance.write(stream) && m_scroll_importance.write(stream);
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::read_cut_scene_info(std::streambuf& stream, int version)
 {
 	if (version >= 29)
@@ -6373,7 +6396,7 @@ bool t_adventure_map::read_cut_scene_info(std::streambuf& stream, int version)
 	return true;
 }
 
-// The game has only the copies in its callers.
+// Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_cut_scene_info(std::streambuf& stream) const
 {
 	return m_prologue.write(stream) && m_epilogue.write(stream);
@@ -6426,10 +6449,10 @@ void t_adventure_map::store_carry_out_data()
 				hero_data->set_player_color(player.get_color());
 				hero.store(*hero_data);
 				strip_extra_artifacts(*hero_data, m_carry_out_artifacts);
-				if (!is_first_human && !m_can_choose_position)
-					m_carry_out_data->add(hero_data, player.get_color());
-				else
+				if (is_first_human || m_can_choose_position)
 					m_carry_out_data->add_for_human(hero_data);
+				else
+					m_carry_out_data->add(hero_data, player.get_color());
 			}
 			else if (is_first_human || m_can_choose_position)
 			{
@@ -6589,6 +6612,10 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 	set_current_player(player_number);
 }
 
+// Retail bug: if an army without an owner began the saved combat, the next day begins here, but
+// nobody does for the next player what do_end_turn() does. A human gets no start_human_turn(): the
+// timed events of that day, the caravans, the messages, the limit of the turn and the automatic
+// save are lost. See t_saved_combat::launch.
 VA(0x004e5d80, 0x98)
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {

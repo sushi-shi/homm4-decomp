@@ -82,6 +82,9 @@ t_scaled_adventure_map_drawer::t_impl::t_impl(t_abstract_adventure_map const& ad
 	map_renderer.set_team_view(team);
 }
 
+// Always the same buffer, so t_map_renderer::move_view copies it onto itself if a block
+// overlaps the one drawn before it and has another size. bit_blt cannot do that; the blocks of
+// one picture never overlap.
 VA(0x00810370, 0x2c)
 t_shared_ptr<t_abstract_bitmap<unsigned short> >
 t_scaled_adventure_map_drawer::t_impl::create_back_buffer(t_screen_point const& size)

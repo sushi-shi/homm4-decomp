@@ -17,7 +17,7 @@ t_abstract_town::get_name() const	96d0638a38b7	read beside 2002, nothing lost
 t_abstract_town::get_nobility_bonus() const	9f7d0327a8f6	read beside 2002, nothing lost
 t_abstract_town::get_towndwelling_count() const	b7d3aec93f0d	read beside 2002, nothing lost
 t_abstract_town::gets_global_grail_effects(t_town_type) const	9144dce7febe	read beside 2002, nothing lost
-t_abstract_town::initialize(t_adventure_map &)	8c978a41c6dd	read beside 2002, nothing lost
+t_abstract_town::initialize(t_adventure_map &)	053194fb0dde	read beside 2002, nothing lost; the Mac program has two functions with this code and calls the other one here: get_model_type (0x4a2ce0), which t_gateway_base::initialize calls too; before: read beside 2002, nothing lost
 t_abstract_town::is_deleted_by_deletion_marker() const	471923a36e09	read beside 2002, nothing lost
 t_abstract_town::on_adventure_map_destruction()	4743a5343b9c	2002 calls only clear_nobility_heroes(); the call of the base is new in Complete; compiled so: equal
 t_abstract_town::post_change()	e34f32a3210c	read beside 2002, nothing lost
@@ -27,7 +27,7 @@ t_abstract_town::read_ai_importance_from_map(std::streambuf &, int)	68a488adf9f6
 t_abstract_town::read_buildings_from_map(std::streambuf &, int, bool &)	53d776d78bd6	read beside 2002, nothing lost
 t_abstract_town::read_built_in_events_from_map(std::streambuf &, int)	abe3046738bf	read beside 2002, nothing lost
 t_abstract_town::read_continuous_events_from_map(std::streambuf &, int)	aff048da9ab2	read beside 2002, nothing lost
-t_abstract_town::read_events(std::streambuf &, int)	bd153cfb98ea	equal to 2002 now, with succeeded and the while of t_hero::read_events; before: 2002 has no reading of the old events (version < 9); nothing else lost
+t_abstract_town::read_events(std::streambuf &, int)	bd153cfb98ea	the types of get and put are now those of the Mac's instances; nothing else changed; before: equal to 2002 now, with succeeded and the while of t_hero::read_events; before: 2002 has no reading of the old events (version < 9); nothing else lost
 t_abstract_town::read_garrison_from_map(std::streambuf &, int, bool &)	77d32da4454f	read beside 2002, nothing lost
 t_abstract_town::read_map_data(std::streambuf &, t_progress_handler *, bool &, bool &, bool &, t_skill_set &, t_skill_set &)	fae5401f48fa	read beside 2002, nothing lost
 t_abstract_town::read_map_data(std::streambuf &, t_progress_handler *, bool &, bool &, bool &, t_skill_set &, t_skill_set &, int)	c4660470d089	read beside 2002, nothing lost

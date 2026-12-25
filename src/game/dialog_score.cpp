@@ -40,76 +40,79 @@ char const* const k_difficulty_help_names[k_difficulty_count] =
 DATA(0x00aba020)
 static t_bitmap_group_cache k_bitmaps("dialog.win");
 DATA(0x00aba018)
-static t_bitmap_group_cache k_difficulty_icons("icons.difficulty_60");
+static t_bitmap_group_cache g_difficulty_icons("icons.difficulty_60");
 
+namespace
+{
 DATA(0x00aba000)
-static t_external_string const k_text_easy("easy.score");
+t_external_string const k_easy("easy.score");
 DATA(0x00ab9fe8)
-static t_external_string const k_text_normal("normal.score");
+t_external_string const k_normal("normal.score");
 DATA(0x00ab9fd0)
-static t_external_string const k_text_hard("hard.score");
+t_external_string const k_hard("hard.score");
 DATA(0x00ab9fb8)
-static t_external_string const k_text_expert("expert.score");
+t_external_string const k_expert("expert.score");
 DATA(0x00ab9fa0)
-static t_external_string const k_text_impossible("impossible.score");
+t_external_string const k_impossible("impossible.score");
 DATA(0x00ab9f88)
-static t_external_string const k_text_town_title("town_title.score");
+t_external_string const k_town_title("town_title.score");
 DATA(0x00ab9f70)
-static t_external_string const k_text_hero_title("hero_title.score");
+t_external_string const k_hero_title("hero_title.score");
 DATA(0x00ab9f58)
-static t_external_string const k_text_exploration_title("exploration_title.score");
+t_external_string const k_exploration_title("exploration_title.score");
 DATA(0x00ab9f40)
-static t_external_string const k_text_artifacts_title("artifacts_title.score");
+t_external_string const k_artifacts_title("artifacts_title.score");
 DATA(0x00ab9f28)
-static t_external_string const k_text_quests_title("quests_title.score");
+t_external_string const k_quests_title("quests_title.score");
 DATA(0x00ab9f10)
-static t_external_string const k_text_wealth_title("wealth_title.score");
+t_external_string const k_wealth_title("wealth_title.score");
 DATA(0x00ab9ef8)
-static t_external_string const k_text_army_size_title("army_size_title.score");
+t_external_string const k_army_size_title("army_size_title.score");
 DATA(0x00ab9ee0)
-static t_external_string const k_text_battles_won_title("battles_won_title.score");
+t_external_string const k_battles_won_title("battles_won_title.score");
 DATA(0x00ab9ec8)
-static t_external_string const k_text_time_title("time_title.score");
+t_external_string const k_time_title("time_title.score");
 DATA(0x00ab9eb0)
-static t_external_string const k_text_map_difficulty_title("map_difficulty_title.score");
+t_external_string const k_map_difficulty_title("map_difficulty_title.score");
 DATA(0x00ab9e98)
-static t_external_string const k_text_player_difficulty_title("player_difficulty_title.score");
+t_external_string const k_player_difficulty_title("player_difficulty_title.score");
 DATA(0x00ab9e80)
-static t_external_string const k_text_week("week.score");
+t_external_string const k_week("week.score");
 DATA(0x00ab9e68)
-static t_external_string const k_text_battle_won("battle_won.score");
+t_external_string const k_battles_won("battle_won.score");
 DATA(0x00ab9e50)
-static t_external_string const k_text_gold_value("gold_value.score");
+t_external_string const k_gold_value("gold_value.score");
 DATA(0x00ab9e38)
-static t_external_string const k_text_army_value("army_value.score");
+t_external_string const k_army_value("army_value.score");
 // Dead in retail (never used).
 DATA(0x00ab9e20)
-static t_external_string const k_text_resource_value("resource_value.score");
+t_external_string const k_resource_value("resource_value.score");
 DATA(0x00ab9e08)
-static t_external_string const k_text_quests_completed("quests_completed.score");
+t_external_string const k_quests_completed("quests_completed.score");
 DATA(0x00ab9df0)
-static t_external_string const k_text_artifacts_collected("artifacts_collected.score");
+t_external_string const k_artifacts_collected("artifacts_collected.score");
 DATA(0x00ab9dd8)
-static t_external_string const k_text_explored("explored.score");
+t_external_string const k_explored("explored.score");
 DATA(0x00ab9dc0)
-static t_external_string const k_text_towns_owned("towns_owned.score");
+t_external_string const k_towns_owned("towns_owned.score");
 DATA(0x00ab9da8)
-static t_external_string const k_text_total("total.score");
+t_external_string const k_total("total.score");
 DATA(0x00ab9d90)
-static t_external_string const k_text_rank("rank.score");
+t_external_string const k_rank("rank.score");
 DATA(0x00ab9d78)
-static t_external_string const k_text_name("name.score");
+t_external_string const k_name("name.score");
 DATA(0x00ab9d60)
-static t_external_string const k_text_cheater("cheater.misc");
+t_external_string const k_cheater("cheater.misc");
+}
 
 DATA(0x00ab9cf8)
 static t_external_string const k_text_difficulty[k_difficulty_count] =
 {
-	k_text_easy,
-	k_text_normal,
-	k_text_hard,
-	k_text_expert,
-	k_text_impossible
+	k_easy,
+	k_normal,
+	k_hard,
+	k_expert,
+	k_impossible
 };
 
 VA(0x006f4bf0, 0xea)
@@ -150,7 +153,7 @@ void t_score_dialog::ok_clicked(t_button* button)
 	bool                         is_high_score = false;
 	bool                         is_standard = !m_map->is_multi_scenario();
 	t_counted_ptr<t_high_scores> scores = read_high_scores_file();
-	std::string                  name = k_text_cheater;
+	std::string                  name = k_cheater;
 
 	if (!m_map->is_cheater())
 		name = m_name_window->get_text();
@@ -252,17 +255,17 @@ void t_score_dialog::create_text()
 	t_screen_point origin(0, 0); // Dead in retail (never used): the debug build constructs it
 	t_screen_rect  rect;
 
-	add_text(k_text_town_title, "town_title", 1, false, true);
-	add_text(k_text_hero_title, "hero_title", 1, false, true);
-	add_text(k_text_exploration_title, "exploration_title", 1, false, true);
-	add_text(k_text_artifacts_title, "artifacts_title", 1, false, true);
-	add_text(k_text_quests_title, "quests_title", 1, false, true);
-	add_text(k_text_wealth_title, "wealth_title", 1, false, true);
-	add_text(k_text_army_size_title, "army_size_title", 1, false, true);
-	add_text(k_text_battles_won_title, "battles_won_title", 1, false, true);
-	add_text(k_text_time_title, "time_title", 1, false, true);
-	add_text(k_text_map_difficulty_title, "map_difficulty_title", 1, false, true);
-	add_text(k_text_player_difficulty_title, "player_difficulty_title", 1, false, true);
+	add_text(k_town_title, "town_title", 1, false, true);
+	add_text(k_hero_title, "hero_title", 1, false, true);
+	add_text(k_exploration_title, "exploration_title", 1, false, true);
+	add_text(k_artifacts_title, "artifacts_title", 1, false, true);
+	add_text(k_quests_title, "quests_title", 1, false, true);
+	add_text(k_wealth_title, "wealth_title", 1, false, true);
+	add_text(k_army_size_title, "army_size_title", 1, false, true);
+	add_text(k_battles_won_title, "battles_won_title", 1, false, true);
+	add_text(k_time_title, "time_title", 1, false, true);
+	add_text(k_map_difficulty_title, "map_difficulty_title", 1, false, true);
+	add_text(k_player_difficulty_title, "player_difficulty_title", 1, false, true);
 
 	t_map_size   map_size = m_map->get_map_size_type(); // Dead in retail (never read)
 	t_difficulty map_difficulty = m_map->get_map_difficulty();
@@ -273,37 +276,37 @@ void t_score_dialog::create_text()
 	text = format_string("%s\n%i%%", k_text_difficulty[map_difficulty].c_str(), m_scores.map_difficulty_percent);
 	add_text(text, "map_difficulty_text", 2, false, true);
 
-	text = format_string("%s %i\n%i", k_text_week.c_str(), m_map->get_day() / k_days_in_week + 1, m_scores.time_score);
+	text = format_string("%s %i\n%i", k_week.c_str(), m_map->get_day() / k_days_in_week + 1, m_scores.time_score);
 	add_text(text, "time_text", 2, false, true);
-	text = format_string("%s %i\n%i", k_text_battle_won.c_str(), m_scores.battles_won, m_scores.battle_score);
+	text = format_string("%s %i\n%i", k_battles_won.c_str(), m_scores.battles_won, m_scores.battle_score);
 	add_text(text, "battles_won_text", 2, false, true);
-	text = format_string("%s %i\n%i", k_text_army_value.c_str(), m_scores.total_army_value, m_scores.army_score);
+	text = format_string("%s %i\n%i", k_army_value.c_str(), m_scores.total_army_value, m_scores.army_score);
 	add_text(text, "army_size_text", 2, false, true);
-	text = format_string("%s %i\n%i", k_text_gold_value.c_str(), m_scores.resource_value, m_scores.wealth_score);
+	text = format_string("%s %i\n%i", k_gold_value.c_str(), m_scores.resource_value, m_scores.wealth_score);
 	add_text(text, "wealth_text", 2, false, true);
-	text = format_string("%s %i\n%i", k_text_quests_completed.c_str(), m_scores.quests_completed, m_scores.quest_score);
+	text = format_string("%s %i\n%i", k_quests_completed.c_str(), m_scores.quests_completed, m_scores.quest_score);
 	add_text(text, "quests_text", 2, false, true);
-	text = format_string("%s %i\n%i", k_text_artifacts_collected.c_str(), m_scores.artifact_count, m_scores.artifact_score);
+	text = format_string("%s %i\n%i", k_artifacts_collected.c_str(), m_scores.artifact_count, m_scores.artifact_score);
 	add_text(text, "artifacts_text", 2, false, true);
 
 	int percent = m_scores.explored_fraction * 100.0f;
 
-	text = format_string("%i %s\n%i", percent, k_text_explored.c_str(), m_scores.exploration_score);
+	text = format_string("%i %s\n%i", percent, k_explored.c_str(), m_scores.exploration_score);
 	add_text(text, "exploration_text", 2, false, true);
 	text = format_string("%s\n%i", m_scores.hero_name.c_str(), m_scores.hero_score);
 	add_text(text, "hero_text", 2, false, true);
-	text = format_string("%s %i\n%i", k_text_towns_owned.c_str(), m_scores.town_count, m_scores.town_score);
+	text = format_string("%s %i\n%i", k_towns_owned.c_str(), m_scores.town_count, m_scores.town_score);
 	add_text(text, "town_text", 2, false, true);
-	text = format_string("%s: %i", k_text_total.c_str(), m_scores.total_score);
+	text = format_string("%s: %i", k_total.c_str(), m_scores.total_score);
 	add_text(text, "score", 1, false, false);
 	m_scores.rank_name = get_creature_name(m_scores.rank_creature, 1, false, true);
-	text = format_string("%s: %s", k_text_rank.c_str(), m_scores.rank_name.c_str());
+	text = format_string("%s: %s", k_rank.c_str(), m_scores.rank_name.c_str());
 	add_text(text, "rank", 1, false, false);
-	text = format_string("%s:", k_text_name.c_str());
+	text = format_string("%s:", k_name.c_str());
 	add_text(text, "name", 1, false, false);
 	if (m_map->is_cheater())
 	{
-		text = format_string("%s", k_text_cheater.c_str());
+		text = format_string("%s", k_cheater.c_str());
 		add_text(text, "player", 1, false, false);
 	}
 	else
@@ -335,7 +338,7 @@ void t_score_dialog::initialize()
 {
 	calculate_scores(*m_map, m_team, m_scores);
 	m_bitmaps = k_bitmaps.get();
-	m_difficulty_icons = k_difficulty_icons.get();
+	m_difficulty_icons = g_difficulty_icons.get();
 
 	t_screen_point        origin(0, 0); // Dead in retail (never used): the debug build constructs it
 	t_bitmap_layer const* layer = m_bitmaps->find("background");

@@ -11,6 +11,9 @@ target/release/homm4-oracle test-map --campaign "MAPS/A A Test Campaign.h4c"
 target/release/homm4-oracle test-map --eight-armies "MAPS/A A Eight Armies.h4c"
 ```
 
+The map itself was played. **Not played:** the campaign, the map with eight armies, and any map with `--artifact`. They only
+passed our own reader.
+
 MAPS is the folder `Maps` of an installed game. The names of the maps begin so that they are the first ones in the lists.
 
 What can go wrong in the game stands on one screen, and everything can be reached on the first day. Nothing is random:
@@ -33,11 +36,17 @@ A cell is 64 pixels wide and 32 high. Places are given in pixels from the middle
 | Sign | -192, 48 | A text |
 | Second town of blue, to the right | entered at 704, 16 and 736, 32 | Without it blue would be out of the game with its first town |
 
+To enter something, click the thing itself and not the cell in front of it, or the army only goes there. An army enters from
+the places in the table, and from no other side.
+
 On the first day red gets 200,000 gold and 100 of every other material. At the start red sees
 everything above the ground; where an army goes away, the land stays known, but what moves there is hidden.
 
 With `--eight-armies` red has five more armies, of one peasant each, to the left of the sand. Eight is the most that a player
 can have, so a town cannot make another one for creatures that leave its garrison.
 
+With `--artifact WORD` a random minor artifact lies before the strong army, at 0, -48, and the map allows only the artifact with
+this word of the game, such as `nomad_blackbow`. So the game must choose it, if it is a minor one.
+
 In the first map of the campaign a script lets red win on the first day. In the second one the best hero of the map before
-comes instead of Summoner, at 64, -80.
+comes instead of Summoner, at 64, -80. Who wins it gets the file `Data/carryover.dat` with the heroes for other campaigns.

@@ -7,23 +7,10 @@
 #include "counted_object.h"
 #include "memory_buffer.h"
 
-class t_network_message : public t_counted_object, public t_memory_buffer
-{
-public:
-	t_network_message(void const* data, int size); // one that has arrived
-	t_network_message(int type);
-
-	int           get_type(); // reads it from the message
-	unsigned long get_sender_id() const; // the number of the computer
-	void          set_sender_id(unsigned long sender_id);
-
-private:
-	unsigned long m_sender_id;
-}; // SIZE(t_network_message, 0x7c)
-
 // The first six come from the connection.
 //
-// Evidence: the names are ours.
+// Evidence: the names are ours. The Mac program has the type: there the constructor of
+// t_network_message writes its parameter with put<t_network_message_type>.
 enum t_network_message_type
 {
 	k_message_connected = 0,              // followed by the result
@@ -31,7 +18,7 @@ enum t_network_message_type
 	k_message_player_joined = 2,          // followed by the number of the player
 	k_message_player_left = 3,            // followed by the number of the player and the reason
 	k_message_host_found = 4,
-	k_message_host_search_finished = 5,
+	k_message_host_search_finished = 5,   // nobody reads it
 	k_message_chat = 6,                   // followed by the text and, once the game has begun, a flag for a whisper
 	k_message_map_replaced = 7,           // followed by the size and the map
 	k_message_begin_turn = 8,             // followed by the number of the player and the day
@@ -47,7 +34,7 @@ enum t_network_message_type
 	k_message_difficulty = 18,
 	k_message_position_request = 19,      // followed by the number of the line and a flag
 	k_message_guards_move = 20,           // followed by a flag
-	k_message_password = 21,              // followed by a flag
+	k_message_password_protection = 21,   // followed by a flag
 	k_message_begin_game = 22,
 	k_message_player_name = 23,           // followed by the name
 	k_message_choose_password = 24,       // followed by the color of the player
@@ -55,7 +42,7 @@ enum t_network_message_type
 	k_message_enter_password = 26,        // followed by the color of the player
 	k_message_password_entered = 27,      // followed by the color of the player and the password
 	k_message_wrong_password = 28,        // followed by the color of the player
-	k_message_password_canceled = 29,     // followed by the color of the player
+	k_message_password_cancelled = 29,    // followed by the color of the player
 	k_message_adventure_event = 30,
 	k_message_hold_updates = 31,          // followed by whether the updates are held
 	k_message_choose_skill = 32,
@@ -95,5 +82,19 @@ enum t_network_message_type
 	k_message_skip_creature_id = 66,
 	k_message_no_retreat = 67             // the game has suggested a retreat to the sender, who fights on
 };
+
+class t_network_message : public t_counted_object, public t_memory_buffer
+{
+public:
+	t_network_message(void const* data, int size); // one that has arrived
+	t_network_message(t_network_message_type type);
+
+	int           get_type(); // reads it from the message
+	unsigned long get_sender_id() const; // the number of the computer
+	void          set_sender_id(unsigned long sender_id);
+
+private:
+	unsigned long m_sender_id;
+}; // SIZE(t_network_message, 0x7c)
 
 #endif

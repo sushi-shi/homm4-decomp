@@ -15,7 +15,13 @@ void release_debug_close_log();
 void release_debug_log_out(std::string text);
 void release_debug_open_log();
 
-// The name of the macro is ours.
+// Dead in retail (debug build only): the release drops the message with everything in it.
+//
+// Evidence: all 43 places that catch a std::exception give it a name, for the compiler keeps a
+// place on the stack only for a named one, but only the one in t_battlefield::end_combat reads it.
+// All 18 sources with such a place have the initializers of <iostream>. So the others name it for
+// something that the release dropped. What they said is not known: that we send the text of the
+// exception alone is a guess, and so is the name of the macro.
 #ifdef _DEBUG
 #define DEBUG_MESSAGE(text) do_debug_message(format_string("%s(%d)", __FILE__, __LINE__), text)
 #else

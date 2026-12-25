@@ -57,8 +57,7 @@ t_adv_abandoned_mine::t_adv_abandoned_mine(std::string const& model_name)
 		m_built_in_events[i] = t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event);
 }
 
-// Retail bug: who does not want to fight leaves without music; it is stopped for the sound of the
-// dialog and started again only behind the question.
+// After Cancel this returns without starting the music again; post_trigger of the map does it then.
 VA(0x00423ad0, 0x6d7)
 void t_adv_abandoned_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                             t_adventure_frame* frame)
@@ -616,6 +615,8 @@ void t_adv_abandoned_mine::initialize(t_adventure_map& map)
 	map.cache_adventure_object_state(this);
 }
 
+// Retail bug: nothing takes this away when somebody takes the mine, and the new mine adds itself
+// again. So the bars for the income in the thieves' guild get shorter, until the game is loaded.
 VA(0x00426ce0, 0x38)
 void t_adv_abandoned_mine::place(t_adventure_map& map, t_adv_map_point const& point)
 {
@@ -792,7 +793,7 @@ void t_adv_abandoned_mine::on_end_turn()
 	t_stationary_adventure_object::on_end_turn();
 }
 
-// Folded with t_quest_origin_site::update_state.
+// Evidence: folded with t_quest_origin_site::update_state.
 void t_adv_abandoned_mine::update_state()
 {
 	t_stationary_adventure_object::update_state();
@@ -800,7 +801,7 @@ void t_adv_abandoned_mine::update_state()
 		m_map->record_update_event(this, false);
 }
 
-// Folded with t_creature_bank::on_event_record_start.
+// Evidence: folded with t_creature_bank::on_event_record_start.
 void t_adv_abandoned_mine::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();

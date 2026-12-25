@@ -2,7 +2,7 @@
 // one place, so what one creature does leaves the numbers of the others alone, and a combat that
 // is loaded again goes the same way.
 //
-// Evidence: partial. The constructor 0x006035c0, operator() (0x00603690) and the calls. The debug
+// Evidence: the constructor 0x006035c0, operator() (0x00603690) and the calls. The debug
 // build does not have the class. The operators with a maximum are templates: their copies in
 // combat_window (0x006376a0, 0x006376c0) and in panic (0x007d8950) stand among the instances of
 // templates at the end of the unit, far behind the functions that call them.

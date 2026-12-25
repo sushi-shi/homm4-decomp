@@ -30,7 +30,7 @@ namespace
 {
 bool read_old_built_in_event(std::streambuf& stream, int script_version, t_ownable_built_in_event& event)
 {
-	if (!get<bool>(stream))
+	if (!get<unsigned char>(stream))
 		return true;
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
@@ -740,7 +740,7 @@ void t_abstract_town::initialize(t_adventure_map& map)
 	t_owned_adv_object::initialize(map);
 	t_creature_array::initialize();
 	if (m_name.empty())
-		m_name = map.get_random_name(t_stationary_adventure_object::get_type());
+		m_name = map.get_random_name(get_model_type());
 }
 
 void t_abstract_town::read_postplacement(t_adventure_map& map)

@@ -10,21 +10,6 @@
 #include "streambuf_operators.h"
 #include "va.h"
 
-inline bool t_password_entry_listener::is_finished()
-{
-	if (m_is_cancelled)
-		return true;
-
-	t_entry_map::iterator entry;
-
-	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
-	{
-		if (!entry->second.is_done)
-			return false;
-	}
-	return true;
-}
-
 VA(0x007da1a0, 0x120)
 t_password_entry_listener::t_password_entry_listener()
 {
@@ -52,6 +37,21 @@ VA(0x007da5f0, 0xf3)
 void t_password_entry_listener::remove_player(t_player_color color)
 {
 	m_entries.erase(color);
+}
+
+bool t_password_entry_listener::is_finished()
+{
+	if (m_is_cancelled)
+		return true;
+
+	t_entry_map::iterator entry;
+
+	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
+	{
+		if (!entry->second.is_done)
+			return false;
+	}
+	return true;
 }
 
 VA(0x007da6f0, 0x15d)

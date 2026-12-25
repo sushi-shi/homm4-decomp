@@ -15,7 +15,7 @@ from pathlib import PurePosixPath
 from homm4.core.project import ROOT
 
 ADDRESS = r"(?:from )?`?0x00[0-9A-Fa-f]{6}`?"
-SEVERAL = rf"{ADDRESS}(?:(?:, | and | to |, \n)\s*{ADDRESS})*"
+SEVERAL = rf"{ADDRESS}(?:(?:,\s|\sand\s|\sto\s)\s*{ADDRESS})*"
 #: The places in the executable, with what belongs to them: brackets, a comma in front, the space.
 PLACES = (re.compile(rf"\s*\((?:{SEVERAL})\)"), re.compile(rf"(?:,?\s+|(?<=\| )){SEVERAL}"))
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)")
@@ -36,6 +36,7 @@ class Page:
 
 
 BACK = "[Source guide](README.md)"
+FORMATS = "[File formats](README.md)"       # the same in docs/formats
 PAGES = {
     "docs/engine-limits.md": Page("docs/engine-limits.md", f"""# Limits of the engine
 
@@ -60,14 +61,15 @@ Nearly all of it is later than version 1.1 of July 2002.
                                   "The bodies are our reconstructions", "compile to the machine code", "after that build")),
     "docs/bugs.md": Page("docs/research/bugs.md", f"""# Errors in the original game
 
-{BACK} | [Cheats, hidden things and cut features](cut-features.md) | [What changed since the first release](versions.md)
+{BACK} | [How the computer plays](computer-players.md) | [Cheats, hidden things and cut features](cut-features.md) | [What changed since the first release](versions.md)
 
 What goes wrong in Complete 3.0, in the order in which a player meets it: combat first, the making of maps last. Each entry says what
 one sees, when, and how to try it.
 
 - **[crash]** stands in front of what ends the game, or makes it hang.
-- **(seen)** at the end: somebody has done it in the running original game. **(read)**: it stands in the code and in the data, and
-  nobody has tried it yet. So an entry with "read" can still turn out to be harmless.
+- **(seen)** at the end: somebody has done it in the running original game. **(measured)**: nobody has tried it, but the data show it,
+  too: the 176 maps of the game, its texts, tables and sounds, or saved games. **(read)**: it stands in the code, and nobody has
+  tried it yet. So an entry with "read" can still turn out to be harmless.
 
 The source keeps the errors of the game and marks each with a comment that starts with `Retail bug:`, also those that no player can
 notice:
@@ -75,7 +77,16 @@ notice:
 ```sh
 grep -rn "Retail bug:" src include
 ```
+
+The branch of the decompilation has a program that writes [small maps](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/tooling/error-maps.md)
+on which some of these errors show themselves on the first or second day.
 """, leave=("Where it comes from",)),
+    "docs/computer-players.md": Page("docs/research/computer-players.md", "", drop=("The number at the end is the",)),
+    "docs/quick-combat.md": Page("docs/research/quick-combat.md", "", columns=("Function",),
+                                 drop=("The number at the end is the", "the debug build of 2002", "So\nnothing was lost")),
+    "docs/texts-and-effects.md": Page("docs/research/texts-and-effects.md", "", columns=("Where",),
+                                      drop=("The address is that of", "The masteries for magic stand")),
+    "docs/turn-change.md": Page("docs/research/turn-change.md", ""),
     "docs/cut-features.md": Page("docs/research/dead-code.md", f"""# Cheats, hidden things and cut features
 
 {BACK} | [Errors in the original game](bugs.md) | [What the archives still remember](old-members.md)
@@ -94,7 +105,7 @@ no version of the game shows any more.
 """, leave=("Directories", "How it was read")),
     "docs/formats/README.md": Page("docs/formats/README.md", """# File formats
 
-[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [Scripts](scripts.md) | [Saved games](saved-games.md)
+[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [From one scenario to the next](campaigns.md) | [Scripts](scripts.md) | [Saved games](saved-games.md) | [Network messages](network.md)
 
 Which files the game reads, and the function that reads each. The [archives](archives.md) (`*.h4r`) lie in the folder `Data`:
 
@@ -131,6 +142,7 @@ campaigns are packed in the same way.
 All numbers are little-endian. A text is an `int16` length and its bytes. "From 13" means: only if the version is at least 13,
 that of the map where nothing else is said. "Bits" are packed, the first one in the lowest bit.
 """, drop=("The source is not exact yet",)),
+    "docs/formats/campaigns.md": Page("docs/formats/campaigns.md", "", columns=("Written", "Read")),
     "docs/formats/scripts.md": Page("docs/formats/scripts.md", """# Scripts
 
 [File formats](README.md) | [Maps and campaigns](maps.md) | [Saved games](saved-games.md)
@@ -159,6 +171,7 @@ All numbers are little-endian. A text is an `int16` length and its bytes. The ga
 so one wrong field moves everything behind it.
 """, leave=("What was checked",), columns=("Types",),
         drop=("has what they are made of", "Its reader is", "`show`", "The lists call")),
+    "docs/formats/network.md": Page("docs/formats/network.md", "", columns=("Written by",)),
 }
 
 
@@ -267,7 +280,7 @@ def convert(name: str, page: Page) -> str:
     if (theirs := len(WORD.findall(" ".join(out)))) < page.least * ours:
         raise SystemExit(f"[clean] {name} has {theirs} of the {ours} words of {page.source}: say in PAGES what stays here, or write it anew")
     text = relinked("\n\n".join(part for part in out if part.strip()) + "\n", page, name)
-    return page.beginning + "\n" + text if page.beginning else text.replace("\n\n", f"\n\n{BACK}\n\n", 1)
+    return page.beginning + "\n" + text if page.beginning else text.replace("\n\n", f"\n\n{FORMATS if 'formats/' in name else BACK}\n\n", 1)
 
 
 def pages() -> dict[str, str]:

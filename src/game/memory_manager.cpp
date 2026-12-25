@@ -8,8 +8,9 @@
 #include <windows.h>
 
 #ifndef _DEBUG
-// Folded with t_abstract_combat_object::get_compound_object. LINK merges a static function only
-// with another static one, so this one is not static. Only g_unused_function points to it.
+// Evidence: folded with t_abstract_combat_object::get_compound_object. LINK merges a
+// static function only with another static one, so this one is not static. Only
+// g_unused_function points to it.
 int return_zero()
 {
 	return 0;
@@ -22,8 +23,9 @@ int return_zero()
 // the data of memory_buffer and memory_window, to a function that is only `return 0`. .bss has
 // 4,104 bytes behind g_default_pool_initializer, and VC6 lays the variables of .bss in the
 // reverse order of their declarations. It drops a static that nothing uses, so the buffer is not
-// static here. Version 2.2 has both, with the same size, and the initializer of the pool; the
-// versions before have none of the three, nor has the debug build.
+// static here. A static buffer would stay as well if a function used it that the linker left out.
+// Version 2.2 has both, with the same size, and the initializer of the pool; the versions before
+// have none of the three, nor has the debug build.
 DATA(0x00a73248)
 static int (*g_unused_function)() = return_zero;
 DATA(0x00abe878)
@@ -60,7 +62,8 @@ void discard_free_memory()
 	MemPoolShrink(MemDefaultPool);
 }
 
-// Folded with t_abstract_combat_object::on_moving. In the debug build it was empty as well.
+// Evidence: folded with t_abstract_combat_object::on_moving. In the debug build
+// it was empty as well.
 void set_fast_memory_debug()
 {
 }

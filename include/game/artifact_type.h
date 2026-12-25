@@ -35,8 +35,8 @@ enum t_artifact_slot
 	k_artifact_slot_shoulders,
 	k_artifact_slot_torso,
 	k_artifact_slot_right_hand,
-	k_artifact_slot_count, // the slots of a hero end here
-	k_artifact_slot_invalid = k_artifact_slot_count,
+	k_artifact_slot_hero_count, // the slots of a hero end here
+	k_artifact_slot_invalid = k_artifact_slot_hero_count,
 	k_artifact_slot_both_hands,
 	k_artifact_slot_backpack,
 	k_artifact_slot_potion,

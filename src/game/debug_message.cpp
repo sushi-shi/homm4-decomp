@@ -30,13 +30,13 @@ void release_debug_open_log()
 	debug_logfile.open("debug.log");
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void release_debug_log_out(std::string text)
 {
 	debug_logfile << text;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void release_debug_close_log()
 {
 	debug_logfile.close();

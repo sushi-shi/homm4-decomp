@@ -2,8 +2,8 @@
 name	hash	note
 t_combat_header_table::fill_obstacle_array(std::vector<t_combat_header_obstacle_data> &) const	dc90f959f1b0	no difference to 2002
 t_combat_header_table::insert(const std::string &, const t_combat_object_model_base &)	9f871d668d83	no difference to 2002
-t_combat_header_table::read(std::streambuf &)	ebe2fb02c532	no difference to 2002
-t_combat_header_table::read_string(std::streambuf &, std::string &)	276c31835dd7	no difference to 2002
+t_combat_header_table::read(std::streambuf &)	445a381f0b8f	the types of get and put are now those of the Mac's instances; nothing else changed; before: no difference to 2002
+t_combat_header_table::read_string(std::streambuf &, std::string &)	15ed6ee23df0	the types of get and put are now those of the Mac's instances; nothing else changed; before: no difference to 2002
 t_combat_header_table::set_date(long, long, long, long, long)	cea2965854c3	no difference to 2002
 t_combat_header_table::size() const	bfb134f5a9e7	no difference to 2002
 t_combat_header_table::t_combat_header_table()	b4f911769096	no difference to 2002

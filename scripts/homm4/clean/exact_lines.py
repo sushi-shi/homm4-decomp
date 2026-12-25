@@ -4,7 +4,7 @@ A clean file gives the same code, but Visual C++ 6.0 can write some functions of
 
 - The compiler writes the number of a statement's line into its intermediate code, in one byte up to 127 and in three from 128 on. With
   a precompiled header the place in that code decides which function comes first. A clean file is shorter, so statements that stand behind
-  line 127 with us can stand in front of it there.
+  line 127 with us can stand in front of it there. It seldom shows: of 167 units only compressed_filter needs the empty lines.
 - va.h: a header more and the names of its two macros take memory in the compiler, and it takes some types in the order of their
   addresses. An empty va.h is not enough.
 

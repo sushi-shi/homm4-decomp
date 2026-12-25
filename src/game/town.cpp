@@ -828,10 +828,10 @@ bool is_legal(t_town_type town, t_town_building building)
 
 // Dead in retail (never called), and incomplete: two more calls follow init().
 //
-// Evidence: in the debug build (0x21f bytes) they stand at 0x1df and at 0x1f6. By their distances
-// the first asks a member function without arguments and stores its result in a member of the town,
-// and the second calls a function of another member. Which ones is not known. The name of the model
-// is from the Mac version, which kept the text without the function.
+// Evidence: in the debug build (0x21f bytes) they stand at 0x1df and at 0x1f6. By its distance the
+// first is a member function without arguments of t_town, t_abstract_town or their first base. The
+// 18 bytes behind it fit more than one form, so the second and the two names are not known. The
+// name of the model is from the Mac version, which kept the text without the function.
 t_town::t_town()
 	: t_abstract_town("castle-towns.order fort")
 {
@@ -937,6 +937,10 @@ bool t_town::has_built() const
 }
 
 // A new dwelling has half of a week's growth, and half a creature more.
+//
+// Retail bug: nobody asks whether the building stands already. An event that builds it once more
+// sets the creatures that wait in the dwelling, or the portal, back to those of a new one, and
+// lets the heroes use a grove, an arena, an academy or training grounds again.
 VA(0x00894270, 0x130)
 void t_town::create_building(t_town_building building)
 {
@@ -1557,6 +1561,10 @@ static t_external_string const k_lost_town("town_lost_town.misc");
 DATA(0x00acfb00)
 static t_external_string const k_captured_town("town_captured_town.misc");
 
+// The town changes hands before the script for a lost combat runs, so the owner in it is the new
+// one. In a mine and a garrison the script runs first and sees the old one.
+//
+// Retail bug: in a hot seat game the one who takes the town reads the message for the loser, too.
 VA(0x00896830, 0x735)
 void t_town::captured(t_army* army, t_adventure_frame* frame)
 {
@@ -2717,12 +2725,11 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 
 			for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (required_spells[spell] && get_spell_alignment(spell) == alignment && get_spell_level(spell) == level)
-				{
-					add_spell(spell, spells, chosen_spells, map);
-					if (--count == 0)
-						break;
-				}
+				if (!required_spells[spell] || get_spell_alignment(spell) != alignment || get_spell_level(spell) != level)
+					continue;
+				add_spell(spell, spells, chosen_spells, map);
+				if (--count == 0)
+					break;
 			}
 			assert(count >= 0);
 
@@ -2964,7 +2971,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		m_portal_creature = static_cast<t_creature_type>(get<short>(stream));
-		m_portal_experience = get<long>(stream);
+		m_portal_experience = get<int>(stream);
 	}
 	if (version < 2)
 	{
@@ -3058,9 +3065,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
-			m_single_use_id = get<long>(stream);
+			m_single_use_id = get<int>(stream);
 		if (has(k_building_training_grounds))
-			m_training_grounds_id = get<long>(stream);
+			m_training_grounds_id = get<int>(stream);
 	}
 	if (version == 8 || version == 9)
 	{
@@ -3080,7 +3087,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			t_hero*         hero = new t_hero;
 
 			prisoner.hero = hero;
-			prisoner.player_number = get<long>(stream);
+			prisoner.player_number = get<int>(stream);
 			prisoner.hero->read(stream);
 			m_prisoners.push_back(prisoner);
 		}
@@ -3147,6 +3154,8 @@ void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 	frame->update();
 }
 
+// Retail bug: the owner must be the player whose day begins, so the events for "no player" of a
+// town that nobody owns never run.
 VA(0x0089ce10, 0x396)
 bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 {
@@ -3410,6 +3419,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	}
 }
 
+// Retail bug: the player whose turn it is gets the ship, which can be an ally of the owner.
 VA(0x0089dd60, 0x147)
 bool t_town::build_ship() const
 {
@@ -3862,9 +3872,9 @@ void t_town::on_end_turn()
 VA(0x008a1180, 0x77)
 float t_town::ai_activation_value_drop(t_creature_array const& army) const
 {
-	if (!same_team(get_owner(), army.get_owner()) && !empty())
-		return value_lost_in_combat(&army, this, true);
-	return 0;
+	if (same_team(get_owner(), army.get_owner()) || empty())
+		return 0;
+	return value_lost_in_combat(&army, this, true);
 }
 
 VA(0x008a1200, 0x25)

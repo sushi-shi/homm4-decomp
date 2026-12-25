@@ -120,7 +120,7 @@ enum t_adv_object_type
 class t_qualified_adv_object_type
 {
 public:
-	t_qualified_adv_object_type(); // nothing
+	t_qualified_adv_object_type(); // k_adv_object_nothing
 	t_qualified_adv_object_type(t_adv_object_type type, int major_subtype = 0, int minor_subtype = 0);
 
 	t_adv_object_type get() const

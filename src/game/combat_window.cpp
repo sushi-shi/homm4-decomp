@@ -82,7 +82,7 @@
 #include "toggle_button.h"
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.
@@ -760,6 +760,12 @@ VA(0x0062be20, 0xb)
 void t_combat_window::start()
 {
 	m_battlefield->update_state();
+}
+
+void t_combat_window::quit()
+{
+	if (yes_no_dialog(k_text_do_you_want_to_quit))
+		m_context->get_adventure_frame()->do_quit(0);
 }
 
 VA(0x0062be30, 0x7)
@@ -2327,6 +2333,8 @@ void t_combat_window::new_game()
 	launch_new_game(map);
 }
 
+// Retail bug: in a network game the others get the loaded map in place of theirs. Nobody asks them,
+// or whether it is a game of the same players. The same goes for t_adventure_frame::load_game.
 VA(0x006321f0, 0xf2)
 void t_combat_window::load_game()
 {
@@ -2397,12 +2405,6 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 	}
 	creature->set_cheating(state);
 	battlefield.change_model(*creature, model);
-}
-
-void t_combat_window::quit()
-{
-	if (yes_no_dialog(k_text_do_you_want_to_quit))
-		m_context->get_adventure_frame()->do_quit(0);
 }
 
 VA(0x006326d0, 0x230)
@@ -2481,6 +2483,10 @@ void t_combat_window::options_click(t_button*)
 	}
 }
 
+// Retail bug: options_click asks after its dialog whether the window is still open, this function
+// and surrender_click do not. If the attacker leaves a network game while the defender still has
+// the question before him, net_drop_player closes the window and there is no battlefield any more;
+// "yes" then uses it all the same.
 VA(0x00632cf0, 0x181)
 void t_combat_window::retreat_click(t_button*)
 {
@@ -2826,6 +2832,7 @@ void t_combat_window::process_start_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2912,6 +2919,7 @@ void t_combat_window::process_action_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2950,6 +2958,7 @@ void t_combat_window::process_retreat_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3000,6 +3009,7 @@ void t_combat_window::net_send_action_started(unsigned int action_id)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3033,6 +3043,7 @@ void t_combat_window::net_send_first_action_received()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3059,6 +3070,7 @@ void t_combat_window::net_send_begin_move(t_map_point_2d const& position)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3089,6 +3101,7 @@ void t_combat_window::net_send_begin_ranged_attack(t_combat_target const& target
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3124,6 +3137,7 @@ void t_combat_window::net_send_move_to_attack(t_combat_target const& target, t_m
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3164,6 +3178,7 @@ void t_combat_window::net_send_auto_combat()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3230,6 +3245,7 @@ void t_combat_window::net_send_retreat()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3272,11 +3288,16 @@ bool t_combat_window::net_request_surrender()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 	return true;
 }
 
+// Retail bug: the other player may leave the game while the question stands here. For the defender
+// the window is closed then, as in retreat_click. For the attacker the computer plays on for the
+// one who left, and "yes" means the side whose turn it is by then: that can be the attacker
+// himself, who then surrenders and pays.
 VA(0x00636610, 0x205)
 void t_combat_window::net_surrender_requested(t_network_message* message)
 {
@@ -3311,6 +3332,7 @@ void t_combat_window::net_send_skip_creature_id()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }

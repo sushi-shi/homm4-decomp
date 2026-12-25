@@ -1,4 +1,2 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_spell_sparks::set_destination(const t_map_point_2d &)	074f1195563e	read beside 2002
-t_spell_sparks::set_target(t_counted_ptr<t_combat_creature>)	d07c11016fd0	read beside 2002

@@ -20,7 +20,7 @@ get_portraits_82()	af6fd51c4729	equal to 2002
 get_traits(t_creature_type)	bbea3bc34c8b	equal to 2002
 is_sea_creature(t_creature_type)	a5818e1d1fd1	equal to 2002
 knows_spell(t_creature_type, t_spell)	9402fc836618	equal to 2002
-read_traits()	2eee6e00a96e	compiled without the members enabled and expansion of t_creature_traits, their two assignments and the two loops behind the table: equal; these two members are also the 36 bytes more of operator=. set_creature_dwellings, set_portraits and set_abilities are in 2002, too
+read_traits()	2eee6e00a96e	compiled without the members enabled and expansion of t_creature_traits, their two assignments and the two loops behind the table: equal; these two members are also the 36 bytes more of operator=. set_creature_dwellings, set_portraits and set_abilities are in 2002, too; before: compiled without the members enabled and expansion of t_creature_traits, their two assignments and the two loops behind the table: equal. set_creature_dwellings, set_portraits and set_abilities are in 2002, too
 set_abilities()	80bb85b1f67f	equal to 2002
 set_creature_dwellings()	8388b55dad9a	equal to 2002
 set_portraits()	98aea1becc3d	equal to 2002

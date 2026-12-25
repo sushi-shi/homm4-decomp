@@ -7,7 +7,7 @@ name	hash	note
 -::t_acid::potion_impact(t_counted_ptr<t_combat_creature>, t_map_point_2d, bool)	d47c5b29b598	read with the distances of 2002; what differs and could be read from them is in the source
 -::t_acid::t_acid(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; what differs and could be read from them is in the source
 -::t_animate_dead::ai_weight(const t_combat_creature &) const	03553608456a	read with the distances of 2002; what differs and could be read from them is in the source
--::t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	a085d3140323	equal to 2002; before: read with the distances of 2002; what differs and could be read from them is in the source
+-::t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	64aa04547281	before: equal to 2002; before: read with the distances of 2002; what differs and could be read from them is in the source
 -::t_animate_dead::create_creature(t_counted_ptr<t_combat_creature>, double, bool)	551a97e9139b	compiled with get_player(defender) of the battlefield as a last argument of the creature's constructor: equal, 21 calls; 1.x of July 2002 has it too, US 2.2 no more: changed by the publisher
 -::t_animate_dead::get_bodies_affected(t_combat_creature *) const	925f1e314331	read with the distances of 2002; what differs and could be read from them is in the source
 -::t_animate_dead::get_cancel_weight(const t_combat_creature &) const	2f21250fa69a	read with the distances of 2002; what differs and could be read from them is in the source
@@ -54,8 +54,8 @@ t_resurrection_spell::get_cancel_weight(const t_combat_creature &) const	e0d9742
 t_resurrection_spell::get_health_power(const t_combat_creature &) const	788e81d8e009	read with the distances of 2002; what differs and could be read from them is in the source
 t_resurrection_spell::get_targets(const t_screen_point &) const	6d24d50cbcfa	read with the distances of 2002; what differs and could be read from them is in the source
 t_resurrection_spell::get_text(t_combat_creature *)	f48b200a2641	read with the distances of 2002; what differs and could be read from them is in the source
-t_resurrection_spell::left_click(const t_screen_point &)	e99951be3aa7	number is a local as in 2002; 2002 constructs one thing more in front of the list, 4 bytes in the frame and never used (an iterator fits every distance, all 11 bytes): its class is not known, so it is not written; before: read with the distances of 2002; what differs and could be read from them is in the source
-t_resurrection_spell::mouse_move(const t_screen_point &, std::string &)	b6c2e706e847	every call of 2002 is there, belongs_to_defender() stands where its distance says; +2 not explained: 10 bytes between the caster and get_blocked_cursor (the length of a member set to 0; a local that starts with 0 has 7, Complete takes it, but the frame does not agree) and one place of the frame less
+t_resurrection_spell::left_click(const t_screen_point &)	2e0c9873a35c	in the form of 2002 now: size and calls equal, exact with both compilers; the iterator that nobody uses is the only class that fits (11 bytes, 4 in the frame)
+t_resurrection_spell::mouse_move(const t_screen_point &, std::string &)	e2abed74204a	in the form of 2002 now: size and calls equal, exact with both compilers: one variable for the caster and the target
 t_resurrection_spell::resurrect(t_counted_ptr<t_combat_creature>)	129ab607d01f	read with the distances of 2002; what differs and could be read from them is in the source
 t_resurrection_spell::t_resurrection_spell(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; what differs and could be read from them is in the source
 t_resurrection_spell::~t_resurrection_spell()	0b122d01f773	read with the distances of 2002; what differs and could be read from them is in the source

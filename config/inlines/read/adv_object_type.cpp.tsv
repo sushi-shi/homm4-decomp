@@ -9,7 +9,7 @@ name	hash	note
 -::get_coliseum_properties()	3b9324dd4263	read beside 2002, nothing lost
 -::get_conservatory_properties()	5ec932a500c8	read beside 2002, nothing lost
 -::get_creature_bank_properties()	e59c6b3debd1	read beside 2002, nothing lost
--::get_creature_dwelling_properties()	09c78b4b1370	compiled without the last seven creatures, which came with the additions: equal, 206 calls
+-::get_creature_dwelling_properties()	09c78b4b1370	compiled without the last seven creatures, which came with the additions: equal, 206 calls; before: compiled without seven of the last eight dwellings, which came with the additions: equal but for 1 byte at the end (2002 has one of the eight, which one the lengths do not say)
 -::get_decorative_properties()	324bc620383f	read beside 2002, nothing lost
 -::get_exhausted_mine_properties()	cdd9e381d905	read beside 2002, nothing lost
 -::get_fountain_properties()	6bab2de0e7f7	read beside 2002, nothing lost

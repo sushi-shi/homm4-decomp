@@ -308,7 +308,8 @@ int t_abstract_tile_vertex::compute_default_light()
 //
 // Evidence: Complete and the debug build have two copies of k_pi here, and the code uses the second
 // one, so the function has its own. The debug build has the numbers 3.0, 4.0 and 54614.0; the
-// optimizer makes 0.75 and -54614.0 of them. The debug build is 3 bytes longer in front of sqrt.
+// optimizer makes 0.75 and -54614.0 of them. Its prologue shows that the range is a constant of the
+// function.
 VA(0x00414390, 0xcb)
 int compute_edge_light(int left_height, int right_height)
 {

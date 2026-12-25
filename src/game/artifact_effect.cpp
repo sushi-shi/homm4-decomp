@@ -559,6 +559,15 @@ void t_combined_effect::init(int set, std::vector<t_artifact_type> artifacts, t_
 	m_set = set;
 }
 
+// The set is no effect of its own: t_hero::accept asks accept_effects when the
+// hero wears all of it.
+//
+// Evidence: the Mac program has it at this place.
+bool t_combined_effect::accept(t_artifact_effect_visitor& visitor)
+{
+	return false;
+}
+
 VA(0x0054a9d0, 0x4a)
 bool t_combined_effect::accept_effects(t_artifact_effect_visitor& visitor)
 {
@@ -658,13 +667,6 @@ bool t_combined_effect::write(std::streambuf& stream) const
 	for (i = 0; i < count; i++)
 		put<unsigned char>(stream, m_artifacts[i]);
 	return true;
-}
-
-// The set is no effect of its own: t_hero::accept asks accept_effects when the
-// hero wears all of it.
-bool t_combined_effect::accept(t_artifact_effect_visitor& visitor)
-{
-	return false;
 }
 
 // Evidence: the name of the class is certain, that of the function in the visitor is ours.

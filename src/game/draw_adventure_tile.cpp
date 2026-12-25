@@ -172,22 +172,27 @@ namespace
 		}
 	}
 
-	// What a half, a quarter, an eighth or a sixteenth of the light leaves of a color.
+	// What a half, a quarter, an eighth or a sixteenth of the light leaves of a color. The mask
+	// comes first, as in alpha_8() and alpha_4().
+	//
+	// Evidence: with the shift first, `(color >> 1) & (g_alpha_half_mask >> 1)`, the machine code
+	// of these functions is the same, but 0x707a90 adds the two halves of alpha_blend16 in the
+	// other order where it draws the right half of a tile, and has other registers there.
 	inline unsigned short light_half(unsigned short color)
 	{
-		return (color >> 1) & (g_alpha_half_mask >> 1);
+		return (color & g_alpha_half_mask) >> 1;
 	}
 	inline unsigned short light_4th(unsigned short color)
 	{
-		return (color >> 2) & (g_alpha_4th_mask >> 2);
+		return (color & g_alpha_4th_mask) >> 2;
 	}
 	inline unsigned short light_8th(unsigned short color)
 	{
-		return (color >> 3) & (g_alpha_8th_mask >> 3);
+		return (color & g_alpha_8th_mask) >> 3;
 	}
 	inline unsigned short light_16th(unsigned short color)
 	{
-		return (color >> 4) & (g_alpha_16th_mask >> 4);
+		return (color & g_alpha_16th_mask) >> 4;
 	}
 
 	// Evidence: 28 or 29 tuples are missing here by the RTM code of draw_adventure_tile
@@ -339,10 +344,6 @@ namespace
 	}
 
 	// Draws through a mask of four bits; see draw_adventure_tile for how a column is stretched.
-	//
-	// Evidence: not exact: in the right half the original has nothing in EBX until it loads
-	// g_green_16_bit_mask there, in front of the second switch of do_apply_lighting. Here the
-	// light has EBX. The compiler of the Chinese edition gives the same code as its program.
 	VA(0x00707a90, 0x18e0)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,

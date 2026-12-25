@@ -1,4 +1,3 @@
-// The objects of the battlefield that consist of several segments.
 #include "precompiled.h"
 #include "compound_object.h"
 

@@ -376,7 +376,7 @@ void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_mes
 	try
 	{
 		t_counted_ptr<t_creature_array_wrapper> creatures
-			= new t_creature_array_wrapper(map, map->get_local_player_number(), 1000);
+			= new t_creature_array_wrapper(map, map->get_local_player_number(), k_creature_array_wrapper_movement);
 
 		if (!creatures->read(*message))
 			return;

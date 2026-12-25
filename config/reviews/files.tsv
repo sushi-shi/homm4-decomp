@@ -315,14 +315,122 @@ include/game/combat_context_army.h	0	0	-
 src/game/combat_context_army.cpp	6	0	-
 
 # 4: combat_context_coliseum to default_artifacts
+include/game/combat_context_coliseum.h	0	0	the names of the members are ours
+src/game/combat_context_coliseum.cpp	11	2	-
+include/game/combat_creature_icon.h	0	0	-
+src/game/combat_creature_icon.cpp	4	0	-
+include/game/combat_creature_list.h	0	0	-
+include/game/combat_creature_set.h	0	0	-
+include/game/combat_cursor_mode.h	0	0	the names of the values are ours
 include/game/combat_escape_data.h	3	1	public members, and getters that only report_combat_results uses
 src/game/combat_escape_data.cpp	4	1	-
+include/game/combat_flinch.h	1	0	-
+src/game/combat_flinch.cpp	2	0	-
+include/game/combat_grid_colors.h	0	0	the names are ours, the odd and the even squares those of the table
+src/game/combat_grid_colors.cpp	2	1	-
+include/game/combat_header_table.h	1	0	-
+src/game/combat_header_table.cpp	11	0	get_date_string: how the hour is taken apart is a guess
+include/game/combat_label.h	1	0	-
+src/game/combat_label.cpp	29	2	-
+include/game/combat_model_window.h	0	0	-
+src/game/combat_model_window.cpp	18	1	layout_cache has no prefix, but its address is known by this name
+include/game/combat_non_blocking_message_displayer.h	0	0	-
+src/game/combat_non_blocking_message_displayer.cpp	4	0	-
+include/game/combat_object_fader.h	1	0	-
+src/game/combat_object_fader.cpp	2	0	-
+include/game/combat_object_list.h	1	0	-
+include/game/combat_object_model.h	19	0	-
+src/game/combat_object_model.cpp	5	0	-
+include/game/combat_object_model_cache.h	1	0	-
+src/game/combat_object_model_cache.cpp	6	0	-
+include/game/combat_object_registration.h	2	0	-
+src/game/combat_object_registration.cpp	4	0	-
+include/game/combat_object_type.h	0	0	the names of the values are ours
+include/game/combat_obstacle_placer.h	0	0	unknown_1, which nothing reads
+src/game/combat_obstacle_placer.cpp	20	9	the locals of clear_start_positions are called after what they hold first
+include/game/combat_obstruction_finder.h	0	0	-
+src/game/combat_obstruction_finder.cpp	10	1	-
+include/game/combat_path_finder.h	1	0	two functions of the debug build that Complete does not have
+src/game/combat_path_finder.cpp	6	1	-
+include/game/combat_path_finder_base.h	11	0	the names of the bits are ours
+src/game/combat_path_finder_base.cpp	11	2	an assert in mark_obstacle that nobody can read
 include/game/combat_random_number_generator.h	4	3	the names of the purposes are ours, from the calls
 src/game/combat_random_number_generator.cpp	5	3	-
+include/game/combat_reader.h	7	0	-
+src/game/combat_reader.cpp	11	0	-
+include/game/combat_result.h	4	0	the names of the values are ours
 include/game/combat_results_listener.h	2	0	-
 src/game/combat_results_listener.cpp	7	1	apply_results has a local that only the bytes ask for
+include/game/combat_saveable_object.h	0	0	-
+include/game/combat_side.h	1	0	-
+include/game/combat_sounds.h	0	0	-
+src/game/combat_sounds.cpp	5	0	-
+include/game/combat_spell.h	6	0	-
+src/game/combat_spell.cpp	21	0	-
+include/game/combat_spell_cell_target.h	0	0	-
+src/game/combat_spell_cell_target.cpp	8	0	-
+include/game/combat_spell_registration.h	3	0	-
+src/game/combat_spell_registration.cpp	4	0	-
+include/game/combat_start_position.h	0	0	-
+src/game/combat_start_position.cpp	0	0	-
+include/game/combat_target.h	6	0	-
+src/game/combat_target.cpp	6	0	-
+include/game/combat_termination_listener.h	1	0	-
+include/game/combat_terrain_map.h	3	0	k_terrain_bit_unused, which no cell has
+src/game/combat_terrain_map.cpp	8	0	-
+include/game/combat_user_action.h	2	0	-
+src/game/combat_user_action.cpp	31	1	-
+include/game/compound_object.h	2	0	-
+src/game/compound_object.cpp	13	0	-
+include/game/compound_object_model.h	6	0	-
+src/game/compound_object_model.cpp	5	0	-
+include/game/compressed_buffer.h	3	0	-
+include/game/compressed_filter.h	6	0	two members whose use is not known
+src/game/compressed_filter.cpp	19	0	-
+include/game/compression.h	0	0	-
+include/game/configuration.h	0	0	-
+src/game/configuration.cpp	18	0	-
+include/game/conservatory_spell_counts.h	0	0	-
+include/game/constructor_failure.h	4	0	the two texts are ours
+include/game/continuous_event.h	1	0	-
+src/game/continuous_event.cpp	2	0	-
+include/game/convert_16_bit.h	10	0	one to three functions of the original that nobody calls are lost
+src/game/convert_16_bit.cpp	5	0	-
+include/game/copy_on_write_ptr.h	16	0	-
+include/game/counted_animation.h	0	0	-
+src/game/counted_animation.cpp	3	0	-
+include/game/counted_idle_processor.h	1	0	-
+include/game/counted_object.h	6	0	-
+include/game/counted_ptr.h	33	0	-
+include/game/create_creature_button.h	0	0	-
+src/game/create_creature_button.cpp	1	0	-
+include/game/creature_ability.h	0	0	-
+include/game/creature_ability_properties.h	0	0	-
+src/game/creature_ability_properties.cpp	7	0	-
 include/game/creature_array_window.h	15	0	the names of the layouts and of the kinds of change are ours
 src/game/creature_array_window.cpp	47	0	-
+include/game/creature_array_wrapper.h	0	0	-
+src/game/creature_array_wrapper.cpp	9	0	-
+include/game/creature_bank_type.h	0	0	-
+src/game/creature_bank_type.cpp	2	0	-
+include/game/creature_detail_display.h	1	0	-
+src/game/creature_detail_display.cpp	8	0	-
+include/game/creature_icon_window.h	0	0	-
+src/game/creature_icon_window.cpp	3	0	-
+include/game/creature_purchaser.h	0	0	-
+include/game/creature_rings.h	0	0	-
+include/game/creature_type.h	0	0	-
+src/game/creature_type.cpp	2	0	-
+include/game/cross_campaign_carryover.h	2	0	-
+src/game/cross_campaign_carryover.cpp	6	0	load_carryover_file is ours, only a file stream is known
+include/game/damage_type.h	0	0	two kinds of damage that no artifact has
+include/game/danger_map.h	0	0	-
+include/game/data_lock.h	2	0	-
+src/game/data_lock.cpp	4	0	-
+include/game/day_scroll_window.h	0	0	-
+src/game/day_scroll_window.cpp	5	0	-
+include/game/debug_message.h	0	0	-
+src/game/debug_message.cpp	4	0	the texts of the two functions are ours
 
 # 5: default_heroes to help_balloon
 include/game/default_heroes.h	4	0	-

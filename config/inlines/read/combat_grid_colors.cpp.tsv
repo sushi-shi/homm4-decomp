@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 get_combat_grid_colors(t_terrain_type, bool)	dd33679fe121	only in Complete, no helper fits
-read_combat_grid_colors()	71ba57a4ea4b	only in Complete, no helper fits
+read_combat_grid_colors()	f02cd978367f	only in Complete, no helper fits

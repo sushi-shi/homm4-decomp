@@ -15,8 +15,8 @@ struct t_combat_grid_color
 
 struct t_combat_grid_colors
 {
-	int                 alpha;
-	t_combat_grid_color colors[2]; // the cells take them in turn, like a chessboard
+	int                 alpha; // 0 to 15
+	t_combat_grid_color colors[2]; // of the odd and of the even cells, like a chessboard
 };
 
 t_combat_grid_colors const& get_combat_grid_colors(t_terrain_type terrain, bool on_bridge);

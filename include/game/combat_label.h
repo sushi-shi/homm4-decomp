@@ -1,4 +1,5 @@
-// The little window with the number of a stack, beside the creature.
+// The little window with the number of a stack, beside the creature. A hero has bars for the health
+// and for the mana instead.
 //
 // Evidence: the constructor 0x006003d0 and set_creature (0x00600520) give the layout, the size is
 // that of operator new in 0x005eb4a0; the names of the functions are those of the debug build.

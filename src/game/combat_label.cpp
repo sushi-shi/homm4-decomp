@@ -1,5 +1,3 @@
-// The little window with the number of a stack, beside the creature. A hero has bars for the health
-// and for the mana instead.
 #include "precompiled.h"
 #include "combat_label.h"
 
@@ -17,6 +15,9 @@
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
 #include "va.h"
+
+int const k_label_height = 52;    // above the creature
+int const k_label_depth = 10000;  // in front of all that stands on the battlefield
 
 namespace
 {
@@ -261,7 +262,7 @@ t_map_point_3d t_combat_label::compute_position(bool avoids_others) const
 	t_map_point_3d       result = m_creature->get_footprint_center();
 	t_battlefield const& battlefield = m_creature->get_battlefield();
 
-	result.height += m_creature->get_height() + 52;
+	result.height += m_creature->get_height() + k_label_height;
 	if (avoids_others)
 		result = battlefield.compute_label_position(this, result);
 	return result;
@@ -270,7 +271,7 @@ t_map_point_3d t_combat_label::compute_position(bool avoids_others) const
 VA(0x006018e0, 0xb)
 int t_combat_label::get_depth() const
 {
-	return t_abstract_combat_object::get_depth() - 10000;
+	return t_abstract_combat_object::get_depth() - k_label_depth;
 }
 
 VA(0x006018f0, 0x14)

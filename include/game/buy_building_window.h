@@ -14,7 +14,7 @@ class t_adventure_frame;
 class t_button;
 class t_town;
 
-extern t_bitmap_group_cache const* g_building_icons[]; // for each kind of town, one layer for each building
+extern t_bitmap_group_cache* g_building_thumbnails[]; // for each kind of town, one layer for each building
 
 class t_buy_building_window : public t_window, public t_adventure_frame_listener
 {

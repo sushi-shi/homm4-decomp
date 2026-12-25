@@ -35,7 +35,7 @@ enum t_escape_status
 	k_escape_possible,
 	k_escape_not_available,
 	k_escape_object_prevents, // the object on the adventure map has a text of its own for it
-	k_escape_from_town,       // no retreat from a town, no surrender to neutral creatures
+	k_escape_from_town_or_to_neutral, // no retreat from a town, no surrender to neutral creatures
 	k_escape_town_blocked,
 	k_escape_town_blocked_by_enemy,
 	k_escape_town_too_close,
@@ -60,7 +60,8 @@ struct t_combat_escape_data
 		return town_names[index];
 	}
 
-	t_adv_map_point             positions[6]; // of the towns: for a retreat of each side, for a surrender and for the town gate
+	// Beside the towns, where the army goes: for a retreat of each side, for a surrender and for the town gate.
+	t_adv_map_point             positions[6];
 	t_qualified_adv_object_type object_type;  // of the place of the combat
 	int                         gold[2]; // of the attacker and the defender
 	t_escape_status             retreat_status[2];

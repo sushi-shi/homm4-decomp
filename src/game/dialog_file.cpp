@@ -404,14 +404,14 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	else
 		header.difficulty = static_cast<t_difficulty>(get<unsigned char>(stream));
 	if (header.version < 23)
-		header.turn_duration_index = 0;
+		header.turn_duration = 0;
 	else if (header.version < 51)
 	{
-		header.turn_duration_index = get<unsigned char>(stream);
-		header.turn_duration_index = 0;
+		header.turn_duration = get<unsigned char>(stream);
+		header.turn_duration = 0;
 	}
 	else
-		header.turn_duration_index = get<int>(stream);
+		header.turn_duration = get<int>(stream);
 	if (header.version < 33)
 		header.guards_can_move = true;
 	else
@@ -451,15 +451,15 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		for (color = k_player_red; color < count; enum_incr(color))
 			header.teams[color] = get<int>(stream);
 
-		std::string unknown_20;
-		std::string unknown_30;
+		std::string loss_condition;
+		std::string victory_condition;
 
-		if (!read_string16(stream, unknown_20))
+		if (!read_string16(stream, loss_condition))
 			return false;
-		if (!read_string16(stream, unknown_30))
+		if (!read_string16(stream, victory_condition))
 			return false;
-		header.loss_condition = unknown_20;
-		header.victory_condition = unknown_30;
+		header.loss_condition = loss_condition;
+		header.victory_condition = victory_condition;
 	}
 	if (header.version < 56)
 		header.is_password_protected = false;
@@ -488,7 +488,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	put<unsigned char>(stream, header.map_difficulty);
 	write_string16(stream, header.description);
 	put<unsigned char>(stream, header.difficulty);
-	put<int>(stream, header.turn_duration_index);
+	put<int>(stream, header.turn_duration);
 	put<char>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);
 	put<int>(stream, k_max_players);

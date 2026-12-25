@@ -1,4 +1,4 @@
-// What can be hit in combat: a creature, or a wall or a gate that breaks.
+// What can be hit in combat: a creature, the gate of a castle or a summoned obstacle.
 //
 // Evidence: partial. The virtual functions stand in the order of the table 0x00982450 of t_combat_creature, with the names of
 // the debug map; add_damage (0x00555EF0) shows the last two members.
@@ -27,8 +27,8 @@ public:
 		m_new_damage = 0;
 	}
 
-	// Returns the damage that the object can still take.
-	virtual int                             add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_spell,
+	// Returns the damage that the object really takes: no more than the hit points that are left.
+	virtual int                             add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
 	                                                   t_combat_action_message const& message);
 	virtual void                            add_poison(int damage, t_combat_creature const& attacker);
 	virtual void                            apply_damage(t_battlefield& battlefield, bool show) = 0;
@@ -40,7 +40,7 @@ public:
 	virtual t_abstract_combat_object const* get_const_object() const = 0;
 	virtual std::string                     get_object_name() const = 0;
 	virtual t_combat_object_list            get_objects() const = 0;
-	virtual int                             get_total_hits(bool permanent, t_spell spell) const = 0;
+	virtual int                             get_total_hits(bool permanent, t_spell ignored_spell) const = 0;
 	virtual bool                            has_ability(t_creature_ability ability) const;
 	virtual bool                            is_alive() const = 0;
 	virtual bool                            is_blocking_attack() const;

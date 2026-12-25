@@ -42,11 +42,11 @@ enum t_combat_cinematic_result
 	k_cinematic_count
 };
 
-struct t_combat_cinematic
+struct t_bink_info
 {
-	char const* intro; // shown once
-	char const* loop;  // and then this again and again
-	bool        has_sound;
+	char const* name;      // shown once
+	char const* loop_name; // and then this
+	bool        loops;
 };
 }
 
@@ -55,8 +55,10 @@ static std::string format_hero_list(t_creature_array const& army, std::string co
 DATA(0x00ab9100)
 static t_bitmap_group_cache const k_bitmaps("dialog.combat_results");
 
+namespace
+{
 DATA(0x00a68868)
-static t_combat_cinematic const k_cinematics[k_cinematic_count] = {
+t_bink_info bink_info_array[k_cinematic_count] = {
 	{ "capture_town_intro", "capture_town_loop", true },
 	{ "lose_battle_intro", "lose_battle_loop", true },
 	{ "capture_town_intro", "capture_town_loop", true },
@@ -68,8 +70,6 @@ static t_combat_cinematic const k_cinematics[k_cinematic_count] = {
 	{ "lose_battle_intro", "lose_battle_loop", true },
 };
 
-namespace
-{
 VA(0x006a9b40, 0x1d7)
 void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* window, t_screen_point origin, bool has_intro)
 {
@@ -77,9 +77,9 @@ void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* w
 	std::string loop_name;
 
 	if (has_intro)
-		intro_name = k_cinematics[result].intro;
-	loop_name = k_cinematics[result].loop;
-	new t_bink_window(origin, intro_name, loop_name, window, 100, k_cinematics[result].has_sound, false, 0);
+		intro_name = bink_info_array[result].name;
+	loop_name = bink_info_array[result].loop_name;
+	new t_bink_window(origin, intro_name, loop_name, window, 100, bink_info_array[result].loops, false, 0);
 }
 }
 
@@ -141,11 +141,11 @@ void t_combat_results_dialog::create_buttons()
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 }
 
-static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creature const* creature, int size, bool living)
+static void set_creature(t_bitmap_layer_cache_window* window, t_abstract_creature const* creature, int size, bool as_living)
 {
 	t_cached_ptr<t_bitmap_layer> portrait;
 
-	portrait = creature->get_portrait(size, living);
+	portrait = creature->get_portrait(size, as_living);
 	window->set_bitmap(portrait, false);
 	window->set_help_balloon_text(creature->get_name(false, -1));
 }
@@ -257,8 +257,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	victor_text = k_text_victorious;
 	switch (m_result)
 	{
-		case k_combat_result_1:
-		case k_combat_result_5:
+		case k_combat_result_attacker_retreated:
+		case k_combat_result_defender_retreated:
 			if (won)
 			{
 				text = k_text_enemy_retreats;
@@ -273,8 +273,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			}
 			break;
 
-		case k_combat_result_3:
-		case k_combat_result_7:
+		case k_combat_result_attacker_used_town_gate:
+		case k_combat_result_defender_used_town_gate:
 			if (won)
 			{
 				text = k_text_enemy_heroes_gate;
@@ -289,8 +289,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			}
 			break;
 
-		case k_combat_result_2:
-		case k_combat_result_6:
+		case k_combat_result_attacker_surrendered:
+		case k_combat_result_defender_surrendered:
 			if (won)
 			{
 				text = k_text_enemy_retreats;
@@ -304,8 +304,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			}
 			break;
 
-		case k_combat_result_0:
-		case k_combat_result_4:
+		case k_combat_result_attacker_defeated:
+		case k_combat_result_defender_defeated:
 			if (won)
 			{
 				text = k_text_player_won_battle;

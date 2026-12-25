@@ -10,6 +10,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "map_point_2d_list.h"
+#include "uncopyable.h"
 
 enum t_area_effect_shape
 {
@@ -24,11 +25,8 @@ enum t_area_effect_shape
 	k_num_area_effect_shapes
 };
 
-// Not yet right: in the original it is also a t_uncopyable, privately.
-//
-// Evidence: the type information (0x009A5550) has both bases. With the second one our constructor costs the inliner 129; 0x0050D100 and
-// 0x005DFF50 expand everything only when it costs 119 or less. So another part of it is dearer than in the original.
-class t_area_effect_point : public t_counted_object
+// Evidence: the type information of Complete (0x009A5550) and the debug build have both bases.
+class t_area_effect_point : public t_counted_object, private t_uncopyable
 {
 public:
 	t_area_effect_point()

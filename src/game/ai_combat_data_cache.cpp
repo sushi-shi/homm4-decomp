@@ -49,7 +49,7 @@ t_ai_combat_data_cache::t_ai_combat_data_cache()
 	{
 		m_unknown_144[i] = -1;
 		m_unknown_13c[i] = -1;
-		m_spellcasting_losses[i] = -1;
+		m_losses_without_spells[i] = -1;
 	}
 	m_battlefield = 0;
 }
@@ -92,7 +92,7 @@ void t_ai_combat_data_cache::new_action()
 		m_unknown_13c[i] = -1;
 		m_total_combat_values[i] = -1.0;
 		m_unknown_0f8[i] = -1.0;
-		m_spellcasting_losses[i] = -1;
+		m_losses_without_spells[i] = -1;
 		for (int shape = 0; shape < k_num_area_effect_shapes; shape++)
 			m_area_effect_points[shape][i].clear();
 	}
@@ -100,19 +100,19 @@ void t_ai_combat_data_cache::new_action()
 
 VA(0x0050be10, 0xe6)
 t_attack_angle_list const& t_ai_combat_data_cache::get_attack_angles(t_combat_creature const& creature,
-                                                                     t_attackable_object const& target, bool unknown)
+                                                                     t_attackable_object const& target, bool ignores_targets)
 {
 	t_attacker_defender_key key;
 
 	key.attacker = &creature;
 	key.defender = &target;
-	key.unknown = unknown;
+	key.ignores_targets = ignores_targets;
 
 	t_attack_angle_map::value_type                entry(key, t_attack_angle_list());
 	std::pair<t_attack_angle_map::iterator, bool> insertion = m_attack_angles.insert(entry);
 
 	if (insertion.second)
-		generate_attack_angles(creature, target, creature.get_path_finder(unknown), insertion.first->second);
+		generate_attack_angles(creature, target, creature.get_path_finder(ignores_targets), insertion.first->second);
 	return insertion.first->second;
 }
 
@@ -175,7 +175,7 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 VA(0x0050c310, 0x13a)
 bool t_ai_combat_data_cache::spellcasting_is_worthwhile(bool defender)
 {
-	if (m_spellcasting_losses[defender] < 0)
+	if (m_losses_without_spells[defender] < 0)
 	{
 		t_simulated_creature_list creatures;
 
@@ -184,7 +184,7 @@ bool t_ai_combat_data_cache::spellcasting_is_worthwhile(bool defender)
 		t_simulated_creature_list::iterator iter = creatures.begin();
 		t_simulated_creature_list::iterator end = creatures.end();
 
-		m_spellcasting_losses[defender] = 0;
+		m_losses_without_spells[defender] = 0;
 		for (; iter != end; ++iter)
 		{
 			t_simulated_creature_index&  index = *iter;
@@ -193,10 +193,10 @@ bool t_ai_combat_data_cache::spellcasting_is_worthwhile(bool defender)
 
 			if (creature.is_summoned())
 				continue;
-			m_spellcasting_losses[defender] += simulated_creature.get_original_number() - simulated_creature.get_number();
+			m_losses_without_spells[defender] += simulated_creature.get_original_number() - simulated_creature.get_number();
 		}
 	}
-	return m_spellcasting_losses[defender] > 0;
+	return m_losses_without_spells[defender] > 0;
 }
 
 VA(0x0050c450, 0x2a)
@@ -531,7 +531,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 
 			if (count != 0)
 			{
-				t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
+				t_counted_ptr<t_area_effect_point> area_point(new t_area_effect_point);
 				t_combat_creature_list::iterator   iter;
 
 				for (iter = targets.begin(); iter != targets.end(); iter++)
@@ -558,10 +558,10 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 					    && footprint[offset.row + 1][offset.column - 1] && footprint[offset.row + 1][offset.column]
 					    && footprint[offset.row + 1][offset.column + 1];
 
-					if (is_inside)
+					if (is_inside != 0)
 						continue;
 
-					t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
+					t_counted_ptr<t_area_effect_point> area_point(new t_area_effect_point);
 					t_map_point_2d                     point = origin + offset;
 
 					add_creatures_for_point(*m_battlefield, get_cell_center(point), radius * 8, is_fire, *area_point);
@@ -591,7 +591,7 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 				continue;
 			is_done[index] = true;
 
-			t_counted_ptr<t_area_effect_point> area_point = new t_area_effect_point;
+			t_counted_ptr<t_area_effect_point> area_point(new t_area_effect_point);
 
 			if (shape == k_area_effect_shape_fire_ring)
 			{
@@ -997,7 +997,7 @@ static void mark_melee_ranges(t_battlefield& battlefield, t_isometric_map<double
 
 			while (count--)
 			{
-				if (data->is_attack_only)
+				if (data->is_in_attack_reach)
 					*cell += value;
 				cell++;
 				data++;

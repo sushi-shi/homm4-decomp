@@ -69,9 +69,9 @@ static int const k_last_backpack_place = 32000;
 static int const k_maximum_primary_skills = 5;
 
 DATA(0x00abaeb0)
-static t_level_map_point_2d const k_nowhere(-1, -1, -1);
+t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);
 DATA(0x00abaea0)
-static t_level_map_point_2d const k_not_read(-2, -3, -4); // the town of the hero is known already
+t_level_map_point_2d const t_hero::k_nobility_town_position_not_in_use(-2, -3, -4); // the town of the hero is known already
 
 // For the choice of a skill, while a player at another computer chooses.
 DATA(0x00abae88)
@@ -79,17 +79,17 @@ t_external_string const k_waiting_for_remote_player("waiting_for_remote_player")
 
 // By the mastery of the skill, from none.
 DATA(0x00988f70)
-static int const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
+extern int const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 DATA(0x00988f88)
-static int const k_tactics_offense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
+extern int const k_tactics_offense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
 DATA(0x00988fa0)
-static int const k_tactics_speed_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_tactics_speed[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 DATA(0x00988fb8)
-static int const k_leadership_morale_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_leadership_morale_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 DATA(0x00988fd0)
-static int const k_tactics_move_bonus[k_skill_mastery_count + 1] = {0, 300, 450, 600, 750, 900};
+extern int const k_tactics_move_bonus[k_skill_mastery_count + 1] = {0, 300, 450, 600, 750, 900};
 DATA(0x00988fe8)
-static int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
+extern int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 
 // The skills that give spell points.
 DATA(0x00989000)
@@ -139,9 +139,9 @@ static int const k_pathfinding_cost_reduction[k_skill_mastery_count + 1] = {0, 2
 DATA(0x00989170)
 static float const k_toughness_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 DATA(0x00989188)
-static float const k_combat_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
+static float const k_combat_defense_reduction[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 DATA(0x009891a0)
-static float const k_archery_defense[k_skill_mastery_count + 1] = {1, 1, 1.5, 2, 2, 2};
+static float const k_archery_defense_reduction[k_skill_mastery_count + 1] = {1, 1, 1.5, 2, 2, 2};
 DATA(0x009891b8)
 static float const k_combat_offense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 4};
 DATA(0x009891d0)
@@ -295,7 +295,7 @@ void t_hero::initialize()
 	m_max_experience_flag = false;
 	m_nobility_town = 0;
 	m_nobility_town_id = 0;
-	m_nobility_town_location = k_not_read;
+	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_priority = 0;
 	m_well_recharge_level = 0;
 	m_wounds = 0;
@@ -402,15 +402,15 @@ void t_hero::set_class(t_hero_class new_class)
 }
 
 VA(0x00729970, 0x12e)
-std::string t_hero::get_name(bool capitalize, int count) const
+std::string t_hero::get_name(bool with_article, int count) const
 {
 	return m_name;
 }
 
 VA(0x00729aa0, 0x55)
-t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool living) const
+t_cached_ptr<t_bitmap_layer> t_hero::get_portrait(int size, bool as_living) const
 {
-	if (!living && m_is_dead)
+	if (!as_living && m_is_dead)
 		return get_dead_portrait(size);
 	return get_hero_portrait(m_portrait_id, size);
 }
@@ -1065,7 +1065,8 @@ void t_hero::check_level(t_adventure_map const& map, t_adventure_frame* frame, t
 	check_level(map, frame, frame, player);
 }
 
-// The computer wants toughness and magic resistance as the hero grows; anything else is left to chance.
+// Chooses when nobody can be asked: for the computer, for the levels that a map gives any hero, and for a player who does not
+// answer. Combat (toughness here) and Magic Resistance come first as the hero grows; anything else is left to chance.
 static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> const& choices)
 {
 	int i;
@@ -1299,7 +1300,7 @@ std::string t_hero::get_reflexive_pronoun() const
 }
 
 VA(0x0072d6f0, 0x175)
-void t_hero::get_income(int days, t_material_array& result) const
+void t_hero::get_income(int day, t_material_array& result) const
 {
 	if (is_dead())
 		return;
@@ -1326,13 +1327,13 @@ void t_hero::get_income(int days, t_material_array& result) const
 		{
 			// The rest comes as one piece on some of the days, and not all materials come on the same day.
 			int period = 200 / remainder;
-			int day = days;
+			int shifted_day = day;
 
 			if (i <= 2)
-				day += (i - 1) * period / 2;
+				shifted_day += (i - 1) * period / 2;
 			else
-				day += (i - 3) * period / 4;
-			if (day * remainder / 200 > (day - 1) * remainder / 200)
+				shifted_day += (i - 3) * period / 4;
+			if (shifted_day * remainder / 200 > (shifted_day - 1) * remainder / 200)
 				result[i]++;
 		}
 	}
@@ -1387,9 +1388,9 @@ static t_creature_type choose_summoned_creature(t_creature_array& army, int leve
 }
 
 VA(0x0072da20, 0x114)
-void t_hero::process_new_day(t_player* player, bool in_town, t_creature_array* army, int day)
+void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_array* army, int day)
 {
-	t_creature_stack::process_new_day(player, in_town, army, day);
+	t_creature_stack::process_new_day(player, creatures_grow, army, day);
 	if (m_is_dead)
 		return;
 	get_hit_points();
@@ -1436,7 +1437,7 @@ void t_hero::learn_spells(t_town const* town)
 }
 
 VA(0x0072db90, 0x7e)
-int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int base) const
+int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& grail_data, int number) const
 {
 	t_town_type alignment = get_spell_alignment(spell);
 	int         percentage = 20 * (m_skills[k_spell_power_skills[alignment]] + 1);
@@ -1683,7 +1684,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 9)
 	{
 		m_nobility_town_id = 0;
-		m_nobility_town_location = k_nowhere;
+		m_nobility_town_location = k_nobility_town_position_none;
 	}
 	else if (version < 14)
 	{
@@ -1695,7 +1696,7 @@ bool t_hero::read(std::streambuf& stream)
 	else
 	{
 		m_nobility_town_id = read_adventure_global_id(stream);
-		m_nobility_town_location = k_nowhere;
+		m_nobility_town_location = k_nobility_town_position_none;
 	}
 	if (version < 11)
 		m_nobility_priority = 0;
@@ -2071,7 +2072,7 @@ bool t_hero::write_events(std::streambuf& stream) const
 }
 
 VA(0x00730890, 0x13)
-int t_hero::get_experience_value(int level) const
+int t_hero::get_experience_value(int count) const
 {
 	return (m_level + 1) * 100;
 }
@@ -2412,7 +2413,7 @@ int t_hero::get_tactics_offense_bonus(bool at_sea) const
 VA(0x007319b0, 0x3e)
 int t_hero::get_tactics_speed_bonus(bool at_sea) const
 {
-	return k_tactics_speed_bonus[get_tactics_skill(*this, k_skill_tactics, at_sea) + 1];
+	return k_tactics_speed[get_tactics_skill(*this, k_skill_tactics, at_sea) + 1];
 }
 
 VA(0x007319f0, 0x3e)
@@ -2564,8 +2565,8 @@ VA(0x00732060, 0x2a)
 float t_hero::get_defense_reduction(bool ranged) const
 {
 	if (ranged)
-		return k_archery_defense[get_skill(k_skill_archery) + 1];
-	return k_combat_defense[get_skill(k_skill_combat) + 1];
+		return k_archery_defense_reduction[get_skill(k_skill_archery) + 1];
+	return k_combat_defense_reduction[get_skill(k_skill_combat) + 1];
 }
 
 VA(0x00732090, 0x84)
@@ -2784,7 +2785,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 		if (town != 0)
 			town->add_hero_to_nobility_list(this);
 	}
-	else if (!(m_nobility_town_location == k_nowhere))
+	else if (!(m_nobility_town_location == k_nobility_town_position_none))
 	{
 		// Older games have the place of the town.
 		t_level_map_point_2d location = m_nobility_town_location;
@@ -2807,7 +2808,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 	}
 	else
 		clear_nobility_town();
-	m_nobility_town_location = k_not_read;
+	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_town_id = 0;
 	t_stack_with_backpack::read_postplacement(map);
 }
@@ -2825,7 +2826,7 @@ void t_hero::clear_nobility_town()
 VA(0x00732d70, 0x16b)
 void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
-	if (!(m_nobility_town_location == k_not_read) || m_nobility_town_id != 0)
+	if (!(m_nobility_town_location == k_nobility_town_position_not_in_use) || m_nobility_town_id != 0)
 		return;
 	if (town->get_owner_number() != army.get_owner_number())
 		return;

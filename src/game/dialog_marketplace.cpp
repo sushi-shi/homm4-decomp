@@ -44,7 +44,7 @@ VA(0x006c5880, 0x242)
 static t_button* create_marketplace_player_button(t_screen_point& point, t_window* parent, int material,
                                                   std::string keyword, t_help_block const& help)
 {
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_screen_point               origin(0, 0);
 	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = icons->find(k_material_keyword[material]);
@@ -64,7 +64,7 @@ void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& titl
 	t_screen_point               offset(0, 0);
 	t_screen_point               position(0, 0);
 	t_screen_rect                rect;
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("marketplace");
@@ -247,7 +247,7 @@ void t_dialog_marketplace::market_material_clicked(t_button* button, int materia
 VA(0x006c5cd0, 0x49b)
 void t_dialog_marketplace::show_exchange_items()
 {
-	t_cached_ptr<t_bitmap_group> icons = g_material_icons_64.get(0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_bitmap_layer*              layer;
 	t_screen_rect                rect;
 

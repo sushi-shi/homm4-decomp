@@ -41,8 +41,6 @@ protected:
 	t_counted_ptr<t_combat_creature> m_target;
 };
 
-// How much of the enemy army belongs to the town, from 0 to 1.
-double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment);
 double get_poison_value(t_combat_creature const& target, int poison);
 // The spell points for the dearest spell that the creature can cast, at least 1.
 int    get_spell_cost_per_turn(t_combat_creature const& creature);

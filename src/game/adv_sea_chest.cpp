@@ -27,7 +27,7 @@
 namespace
 {
 	DATA(0x00a97e94)
-	t_object_registration<t_adv_sea_chest> k_registration(k_adv_object_treasure, 3);
+	t_object_registration<t_adv_sea_chest> const k_registration(k_adv_object_treasure, 3);
 }
 
 VA(0x00468be0, 0x118)
@@ -159,7 +159,7 @@ bool t_adv_sea_chest::write(std::streambuf& stream) const
 	return true;
 }
 
-float t_adv_sea_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_sea_chest::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 	float     gold_value = player->get_material_value(k_gold) * 1500.0f * 0.9f;

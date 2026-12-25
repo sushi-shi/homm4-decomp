@@ -119,7 +119,7 @@ namespace
 
 	t_combat_context_type t_combat_context_remote::get_type() const
 	{
-		return k_combat_context_3;
+		return k_combat_context_remote;
 	}
 
 	void t_combat_context_remote::on_combat_end(t_combat_result result)
@@ -275,6 +275,9 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		castle_level = k_town_image_village;
 		town_type = k_town_none;
 	}
+	// Retail bug: if the saved combat cannot be read below, this stays set until the next combat on this computer.
+	// Until then close_modal_dialog() always fails, and the messages of the other players wait in the queue. Only a
+	// damaged message can do that.
 	frame->set_in_combat(true);
 
 	bool has_saved_combat = get<bool>(stream);

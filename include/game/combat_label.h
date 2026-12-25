@@ -49,7 +49,7 @@ public:
 	virtual bool                 read(t_combat_reader& reader);
 	virtual bool                 write(t_combat_writer& writer) const;
 
-	t_map_point_3d compute_position(bool moved) const;
+	t_map_point_3d compute_position(bool avoids_others) const;
 	void           set_selected(bool selected)
 	{
 		m_is_selected = selected;

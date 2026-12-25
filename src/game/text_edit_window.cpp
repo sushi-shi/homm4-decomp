@@ -50,7 +50,8 @@ void t_caret_window::on_idle()
 	invalidate();
 }
 
-// Retail bug: the color is not converted to one of 16 bits, so the caret has another color than the text.
+// Retail bug: the color is not converted to one of 16 bits. The player sees it only where the text is not black, in the window
+// for the cheats: there the caret has another color.
 VA(0x00884c10, 0x1c8)
 void t_caret_window::paint(t_paint_surface& surface)
 {

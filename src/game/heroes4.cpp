@@ -149,7 +149,7 @@ DATA(0x00abd740) static t_external_string const k_text_missing_components("missi
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
 DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // not used
 
-// Not exact: the original costs 91 to 105 tuples more, or has three calls less after the first text cache.
+// Not exact: the original costs 86 to 100 tuples more, or has three calls less after the first text cache.
 VA(0x0073ce40, 0x10ab)
 void t_game::initialize()
 {
@@ -277,13 +277,13 @@ void t_game::initialize()
 	{
 	case 1280:
 		height = 1024;
-		if (g_screen_resolutions[2].is_available)
+		if (g_game_graphics_modes[2].is_available)
 			break;
 	default:
 		width = 1024;
 	case 1024:
 		height = 768;
-		if (g_screen_resolutions[1].is_available)
+		if (g_game_graphics_modes[1].is_available)
 			break;
 		width = 800;
 	case 800:
@@ -328,24 +328,24 @@ void t_game::initialize()
 		was_shown = 1;
 		set_config_value(name, was_shown, true);
 
-		bool has_sound_track = false;
+		bool selects_sound_track = false;
 		int  sound_track = 0;
 
 		if (k_text_cinematic_sound_track.c_str() != 0)
 		{
 			sound_track = atoi(k_text_cinematic_sound_track.c_str());
-			has_sound_track = true;
+			selects_sound_track = true;
 		}
 		window = new t_cinematic_window(t_window::get_main_window());
 		if (is_x2)
 			window->init_bink(window, "wow_intro", std::string(), k_text_wow_intro_movie,
-			                  k_cinematic_frame_gathering_storm, has_sound_track, sound_track);
+			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
 		else if (is_storm)
 			window->init_bink(window, "storm_intro", std::string(), k_text_storm_intro_movie,
-			                  k_cinematic_frame_gathering_storm, has_sound_track, sound_track);
+			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
 		else
 			window->init_bink(window, "intro", std::string(), k_text_intro_movie, k_cinematic_frame_prologue,
-			                  has_sound_track, sound_track);
+			                  selects_sound_track, sound_track);
 		window->run_modal(true);
 	}
 	play_music(music);

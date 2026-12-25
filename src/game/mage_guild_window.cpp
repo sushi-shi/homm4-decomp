@@ -446,7 +446,7 @@ void t_mage_guild_window::last_spell_click(t_button* button)
 }
 
 VA(0x00763890, 0xc1)
-bool t_sort_spells::operator()(t_spell left, t_spell right) const
+inline bool t_sort_spells::operator()(t_spell left, t_spell right) const
 {
 	return string_insensitive_compare(get_spell_name(left), get_spell_name(right)) < 0;
 }

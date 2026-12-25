@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_actor::enable_shadow(bool)	497877101eb6	h4-inline	read beside 2002, nothing lost
+t_combat_actor::get_animation() const	b19ca5758151	h4-inline	read beside 2002, nothing lost
+t_combat_actor::get_brightness() const	24da726e2e0f	h4-inline	read beside 2002, nothing lost
+t_combat_actor::get_current_action() const	5daaabac1494	h4-inline	read beside 2002, nothing lost
+t_combat_actor::get_current_direction() const	d77374ecc99d	h4-inline	read beside 2002, nothing lost
+t_combat_actor::get_current_frame_num() const	9c2e2716b446	h4-inline	read beside 2002, nothing lost
+t_combat_actor::get_hue_delta() const	e7fb877853c5	h4-inline	read beside 2002, nothing lost
+t_combat_actor::get_saturation() const	1bd1c1b9a7c1	h4-inline	read beside 2002, nothing lost
+t_combat_actor::has_action(t_combat_actor_action_id) const	67ef79bf430a	h4-inline	read beside 2002, nothing lost
+t_unsaved_combat_actor::t_unsaved_combat_actor(t_battlefield *, t_cached_ptr<t_combat_actor_model>, t_combat_actor_action_id, t_direction)	b4f911769096	h4-inline	read beside 2002, nothing lost

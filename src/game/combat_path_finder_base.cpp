@@ -133,7 +133,7 @@ void t_combat_path_finder_base::push_first_point(t_map_point_2d const& point)
 	first.last_point.column = -1;
 	first.is_tower = false;
 	first.is_wall = false;
-	first.is_attack_only = false;
+	first.is_in_attack_reach = false;
 	first.attack_distance = 0;
 	m_queue.push(first);
 	m_map.get(first) = first;

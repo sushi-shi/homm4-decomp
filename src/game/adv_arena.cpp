@@ -15,7 +15,7 @@ namespace
 	int const k_bonus = 3;
 
 	DATA(0x00a8df10)
-	t_object_registration<t_adv_arena> k_registration(k_adv_object_arena);
+	t_object_registration<t_adv_arena> const k_registration(k_adv_object_arena);
 }
 
 VA(0x0042ee10, 0x157)
@@ -39,7 +39,7 @@ void t_adv_arena::visit(t_hero* hero)
 }
 
 VA(0x0042f160, 0x5d)
-float t_adv_arena::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_arena::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float result = 0.0f;
 	int   i;

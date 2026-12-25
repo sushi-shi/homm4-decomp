@@ -41,7 +41,7 @@ enum t_network_message_type
 	k_message_player_eliminated = 12,  // followed by the number of the player
 	k_message_setup = 13,            // followed by what the dialog for the setup shows
 	k_message_turn_limit = 14,       // followed by its number in the list
-	k_message_position = 15,         // followed by the number of the line, a flag and the number of the player
+	k_message_position = 15,         // followed by the number of the line, a flag and, only if it is set, the number of the player
 	k_message_ready = 16,            // followed by the number of the line and a flag
 	k_message_alignment = 17,        // followed by the number of the line and that of the alignment
 	k_message_difficulty = 18,
@@ -55,7 +55,7 @@ enum t_network_message_type
 	k_message_enter_password = 26,    // followed by the color of the player
 	k_message_password_entered = 27,  // followed by the color of the player and the password
 	k_message_wrong_password = 28,    // followed by the color of the player
-	k_message_password_canceled = 29,
+	k_message_password_canceled = 29, // followed by the color of the player
 	k_message_adventure_event = 30,
 	k_message_hold_updates = 31, // followed by whether the updates are held
 	k_message_choose_skill = 32,
@@ -79,7 +79,7 @@ enum t_network_message_type
 	k_message_booty_distributed = 50, // followed by the creatures with their artifacts
 	k_message_prisoners = 51,         // followed by the names of the heroes and of the town
 	k_message_gateway_battle = 52, // see gateway_base.h
-	k_message_action_started = 53,        // followed by the number of the action and, except for the first, by the random seed
+	k_message_action_started = 53,        // followed by its number, and by the random seed if it is not the first and the sender's
 	k_message_first_action_received = 54,
 	k_message_begin_move = 55,            // followed by the position
 	k_message_begin_ranged_attack = 56,   // followed by the target
@@ -93,7 +93,7 @@ enum t_network_message_type
 	k_message_request_surrender = 64,
 	k_message_surrender_answer = 65,      // followed by a flag
 	k_message_skip_creature_id = 66,
-	k_message_no_retreat = 67      // the other computer player goes on with the combat
+	k_message_no_retreat = 67      // the game has suggested a retreat to the sender, who fights on
 };
 
 #endif

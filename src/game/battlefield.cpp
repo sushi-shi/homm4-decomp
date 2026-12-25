@@ -285,7 +285,7 @@ static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town
 		std::string name;
 
 		s_is_initialized = true;
-		for (int i = 0; i < k_town_type_count; i++)
+		for (t_town_type i = t_town_type(0); i < k_town_type_count; enum_incr(i))
 		{
 			for (t_town_image_level j = k_town_image_fort; j < k_town_image_level_count; enum_incr(j))
 			{
@@ -2995,6 +2995,8 @@ bool t_battlefield::begin_move(t_map_point_2d const& position, t_handler_1<t_com
 	return true;
 }
 
+// The first point of the path that the creature reaches with the movement. The
+// path begins at its end.
 static int get_next_waypoint_index(t_combat_path const& path, int movement)
 {
 	for (int i = 0; i < path.size(); i++)
@@ -3479,6 +3481,9 @@ void t_battlefield::end_melee_attack(int attacks, bool returns)
 VA(0x0056ef40, 0x34e)
 void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 {
+	assert(m_target->get_attackable_object() != 0);
+	assert(&creature == m_acting_creature);
+
 	t_attackable_object*            target = m_target->get_attackable_object();
 	t_handler_1<t_combat_creature&> handler; // never used
 	int                             attacks = creature.get_attacks(false);
@@ -3514,19 +3519,18 @@ void t_battlefield::begin_attack(t_combat_creature& creature, bool returns)
 		m_target_has_struck = true;
 		begin_melee_attack(creature, target_creature, false, false);
 		begin_melee_attack(target_creature, creature, false, true);
+		return;
 	}
-	else if (strikes_first)
+	if (strikes_first)
 	{
 		add_action(add_argument(bound_handler(*this, &t_battlefield::begin_melee_retaliation), returns), false);
 		begin_melee_attack(creature, target_creature, true, false);
+		return;
 	}
-	else
-	{
-		m_target_has_struck = true;
-		target_creature.set_retaliated(!target_creature.has_ability(k_ability_unlimited_retaliation));
-		add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
-		begin_melee_attack(target_creature, creature, true, true);
-	}
+	m_target_has_struck = true;
+	target_creature.set_retaliated(!target_creature.has_ability(k_ability_unlimited_retaliation));
+	add_action(add_argument(add_2nd_argument(bound_handler(*this, &t_battlefield::end_melee_attack), returns), attacks), false);
+	begin_melee_attack(target_creature, creature, true, true);
 }
 
 VA(0x0056f290, 0xfb)
@@ -4097,23 +4101,11 @@ int t_battlefield::get_area_range_factor(t_combat_creature* creature, t_map_poin
 	return attacker->get_range_factor(target);
 }
 
-// The first step of the path that the creature reaches with the movement. The
-// path begins at its end.
-static int get_reached_step(t_combat_path const& path, unsigned int cost)
-{
-	for (int step = 0; step < path.size(); step++)
-	{
-		if (path[step].cost <= cost && !path[step].is_obstacle)
-			return step;
-	}
-	return 0;
-}
-
 VA(0x005714a0, 0x13a)
 int t_battlefield::get_turns_to_reach(t_combat_creature const* creature, t_map_point_2d const& position) const
 {
 	int           movement = creature->get_combat_movement();
-	unsigned int  cost = 0;
+	int           cost = 0;
 	t_combat_path path;
 	int           turns = 0;
 	int           step;
@@ -4126,7 +4118,7 @@ int t_battlefield::get_turns_to_reach(t_combat_creature const* creature, t_map_p
 	{
 		turns++;
 		cost += movement;
-		step = get_reached_step(path, cost);
+		step = get_next_waypoint_index(path, cost);
 		cost = path[step].cost;
 	} while (step > 0 && turns < 4);
 	return turns;

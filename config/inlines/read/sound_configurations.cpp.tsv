@@ -3,4 +3,4 @@ name	hash	note
 get_bink_volume()	4bd1166d61ca	read beside 2002, no difference
 get_sound_volume()	4719cf69b53d	read beside 2002, no difference
 set_bink_volume(int)	39f02f251056	read beside 2002, no difference
-set_sound_volume(int)	67635172618d	read beside 2002, no difference
+set_sound_volume(int)	c352ca100ff6	read beside 2002, no difference

@@ -4,5 +4,5 @@ t_bitmap_raw_window::is_contained(t_screen_point) const	dd31c1bb3042	no differen
 t_bitmap_raw_window::on_bitmap_changed()	b4f911769096	no difference to 2002
 t_bitmap_raw_window::paint(t_paint_surface &)	8f0e3c429509	no difference to 2002
 t_bitmap_raw_window::set_bitmap(const t_bitmap_raw_16 *, bool)	88ce6ac1d883	no difference to 2002
-t_bitmap_raw_window::set_bitmap(const t_bitmap_raw_16 *, t_screen_point)	0f7a44954c01	no difference to 2002
+t_bitmap_raw_window::set_bitmap(const t_bitmap_raw_16 *, t_screen_point)	1adf2f117aa7	no difference to 2002
 t_bitmap_raw_window::t_bitmap_raw_window(const t_cached_ptr<t_bitmap_raw_16> &, t_screen_point, t_window *, bool)	e6c5b08c9a77	no difference to 2002

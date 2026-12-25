@@ -50,7 +50,7 @@ t_mini_map_renderer::set_view_level(int)	ce6e2190cff5	equal to 2002
 t_mini_map_renderer::set_viewport_rect(const t_screen_rect &)	2c09ca79ace9	equal to 2002
 t_mini_map_renderer::t_impl::dirty(const t_clip_list &)	dcafdc6caf4f	equal to 2002
 t_mini_map_renderer::t_impl::dirty(const t_screen_rect &)	43ba49b87d1e	equal to 2002
-t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	2a2e3282e735	the colors and the view of nothing are Complete's, the rest of the differences is their larger frame
+t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	2a2e3282e735	compiled without the colors of the tiles (tile_colors, m_tile_color_map and their two parameters of get_color): equal; the view of nothing is in 2002 too
 t_mini_map_renderer::t_impl::get_object_extent(int) const	c4a58d23d3fb	18 bytes in front of the call and none more: one of the two axes is multiplied out in 2002, with either axis of the same length
 t_mini_map_renderer::t_impl::invalidate_object(int)	d1f667ebba59	equal to 2002
 t_mini_map_renderer::t_impl::on_adv_object_moved(int)	abbeea185cdb	equal to 2002

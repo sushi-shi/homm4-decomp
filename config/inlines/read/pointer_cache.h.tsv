@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_pointer_cache::t_pointer_cache<t_type>(const std::string &, const t_resource_directory &)	b4f911769096	new in Complete (directory for the carryover between campaigns); calls as in the one without directory
-t_ptr_cache_data::t_ptr_cache_data<t_type>(const std::string &, const t_resource_directory &)	39c3f389a8cd	new in Complete (directory for the carryover between campaigns); calls as in the one without directory
+t_pointer_cache::t_pointer_cache<t_type>(const std::string &, t_resource_directory &)	b4f911769096	2002 lacks it; the Mac has it expanded in has_been_completed (0x1cf260): new of the data with name and directory, handed to the constructor of the base, as here
+t_ptr_cache_data::t_ptr_cache_data<t_type>(const std::string &, t_resource_directory &)	39c3f389a8cd	2002 lacks it; the Mac has it expanded in has_been_completed (0x1cf260): the name goes to the base, the data is set to 0, then find_resource with the address of the directory, as here

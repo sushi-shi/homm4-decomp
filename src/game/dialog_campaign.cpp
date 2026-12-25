@@ -281,7 +281,10 @@ void t_scenario_dialog::create_icons()
 	t_screen_point                origin = -m_background->get_screen_rect().top_left(); // Dead in retail (never read)
 	t_scenario_cut_scene_image_id image_id;
 
-	image_id = m_is_prologue ? map_header.prologue.get_image_id() : map_header.epilogue.get_image_id();
+	if (m_is_prologue)
+		image_id = map_header.prologue.get_image_id();
+	else
+		image_id = map_header.epilogue.get_image_id();
 	if (image_id >= 0 && image_id < k_scenario_cut_scene_image_count && is_available(image_id))
 	{
 		m_picture_bitmaps = get_cache(image_id).get();
@@ -290,19 +293,19 @@ void t_scenario_dialog::create_icons()
 		window = new t_bitmap_layer_window(layer, rect.top_left(), this);
 	}
 	layer = m_bitmaps->find("picture_frame");
-	if (layer != 0)
+	if (layer)
 		window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("title_background");
-	if (layer != 0)
+	if (layer)
 		window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("win_loss_box");
-	if (layer != 0)
+	if (layer)
 		window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("carryover_box");
-	if (layer != 0)
+	if (layer)
 		window = new t_bitmap_layer_window(layer, point, this);
 	layer = m_bitmaps->find("player_difficulty_box");
-	if (layer != 0)
+	if (layer)
 	{
 		m_difficulty_box = new t_bitmap_layer_window(layer, point, m_background.get());
 		point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();

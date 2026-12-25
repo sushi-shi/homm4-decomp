@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-create_effect(t_artifact_effect_type)	f682d5ef72e5	+62 and one call behind the loop: an assert (23 bytes) with a condition of 37 and 2 more at the call through the table; its words are not known, 1.0 has our code
+create_effect(t_artifact_effect_type)	f682d5ef72e5	equal to 2002: a loop of the debug build asserts that the table has a function for each effect (62 bytes); without the guard another function of the unit falls
 t_artifact_effect::accept(t_artifact_effect_visitor &)	c75e1cddcd73	equal to 2002
 t_artifact_effect::get_level() const	44f218f2509f	equal to 2002
 t_artifact_effect::read(std::streambuf &)	0d2975fb468b	equal to 2002

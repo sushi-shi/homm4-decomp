@@ -31,6 +31,8 @@ namespace
 	DATA(0x00a8f018)
 	t_object_registration<t_adv_fountain> const k_registration(k_adv_object_fountain);
 
+	// Retail bug: here, below and in the dialog the two spells count as 20 percent more. They give
+	// 25, see t_hero::get_hit_points and get_damage_low.
 	float ai_additional_hit_point_value(t_hero const* hero)
 	{
 		int amount = hero->get_hit_points() * 0.2f;

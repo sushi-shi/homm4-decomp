@@ -272,7 +272,7 @@ void t_score_dialog::create_text()
 	text = format_string("%s\n%i%%", k_text_difficulty[map_difficulty].c_str(), m_scores.map_difficulty_percent);
 	add_text(text, "map_difficulty_text", 2, false, true);
 
-	text = format_string("%s %i\n%i", k_text_week.c_str(), m_map->get_day() / 7 + 1, m_scores.time_score);
+	text = format_string("%s %i\n%i", k_text_week.c_str(), m_map->get_day() / k_days_in_week + 1, m_scores.time_score);
 	add_text(text, "time_text", 2, false, true);
 	text = format_string("%s %i\n%i", k_text_battle_won.c_str(), m_scores.battles_won, m_scores.battle_score);
 	add_text(text, "battles_won_text", 2, false, true);

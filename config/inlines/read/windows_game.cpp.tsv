@@ -28,8 +28,8 @@ get_mouse_position(const t_window *)	75c6d78cf8eb	read beside 2002, nothing lost
 get_mouse_screen_position()	86b9cdf606b6	read beside 2002, nothing lost
 get_product_version()	b4b46e53f8a2	read beside 2002, nothing lost
 get_right_button_handlers(t_mouse_event_handler &, t_mouse_event_handler &, t_mouse_event_handler &)	666963e8b9e6	read beside 2002, nothing lost
-handle_move(int, int)	a07df0d21a57	2002 begins with three calls more, one an assert; nothing of them is in Complete
-handle_size(int, int, int)	b8fa84d65740	read beside 2002, nothing lost
+handle_move(int, int)	9b0e5f0dcb30	2002 begins with three calls more, one an assert; nothing of them is in Complete
+handle_size(int, int, int)	991123124ffe	read beside 2002, nothing lost
 in_full_screen_mode()	ba6c87e2ffc7	read beside 2002, nothing lost
 initialize_platform()	82fd0b76ff6d	CoInitializeEx is Complete's; rest equal
 is_game_inactive()	b4f995515eea	read beside 2002, nothing lost
@@ -70,6 +70,6 @@ t_operating_system_interface::get_game_windows_instance()	73d13fe594b1	read besi
 t_windows_game::create_window()	7990dbc3296a	read beside 2002, nothing lost
 t_windows_game::load_menu(int)	f85b3cbf0614	read beside 2002, nothing lost
 t_windows_game::t_windows_game(const std::string &, int, int)	7eb9466f43ab	read beside 2002, nothing lost
-toggle_fullscreen()	4c45fcf67a7d	read beside 2002, nothing lost
+toggle_fullscreen()	d63ef5c552f9	read beside 2002, nothing lost
 translate_key_code(int)	06bf061fc8aa	read beside 2002, nothing lost
 window_handler(HWND, UINT, WPARAM, LPARAM)	22d064d79380	2002 still has the break behind the released keys, and gives g_full_screen in place of false to the second and third set_resolution; Complete's code allows one of the two, not both

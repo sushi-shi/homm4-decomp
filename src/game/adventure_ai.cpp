@@ -519,7 +519,9 @@ t_adventure_ai::~t_adventure_ai()
 // Evidence: the function costs 62 to 74 tuples more with both compilers. The marks of do_turn and
 // start_turn lie 71 lines apart in the original and 52 here. The debug build has four more calls
 // behind the first flush and one behind the second. The exception table has no state without an
-// action, so no object with a destructor is built there. What the calls are is not known.
+// action, so no object with a destructor is built there. Functions that are empty in the release
+// are out: beside five copies of them no cost from 0 to 48 tuples gives the calls of the original.
+// What the calls are is not known.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {

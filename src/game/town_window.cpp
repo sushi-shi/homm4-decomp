@@ -2560,6 +2560,8 @@ DATA(0x00ad03f8)
 static t_external_string const k_no_lords("town.no_lords");
 DATA(0x00ad03e0)
 static t_external_string const k_choose_lord_not_owner("town.choose_lord_not_owner");
+// Retail bug: the growth of the creatures can be another one now, but the balloons of the dwellings
+// keep the old number, because nothing calls set_dwelling_icons().
 VA(0x008bbc60, 0x39a)
 void t_town_window::choose_lord()
 {

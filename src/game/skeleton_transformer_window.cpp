@@ -271,6 +271,12 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 	}
 }
 
+// Retail bug: the text of the window says that creatures of level 4 become ghosts, too. They become
+// vampires, and the black dragon and the faerie dragon become bone dragons.
+//
+// Retail bug: the new name goes to the balloon of the button, and so does the reason why too few
+// creatures stay as they are. But the picture covers the button and has a balloon of its own, which
+// keeps the old name.
 VA(0x0084ca70, 0x408)
 void t_skeleton_transformer_window::do_transform(t_creature_array* army, int index,
                                                  std::vector<t_transformer_window_item>& items)

@@ -158,8 +158,8 @@ src/game/ai_town_data_cache.cpp	2	0	-
 include/game/attackable_obstacle.h	1	0	-
 src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
 include/game/adventure_map_view_cell.h	12	0	-
-include/game/adventure_map_window.h	9	0	-
-src/game/adventure_map_window.cpp	36	0	-
+include/game/adventure_map_window.h	9	0	read twice
+src/game/adventure_map_window.cpp	36	0	read twice
 src/game/adventure_map_window_base.cpp	10	0	-
 include/game/adventure_object.h	9	0	-
 src/game/adventure_object.cpp	66	0	-
@@ -195,8 +195,8 @@ include/game/army_dialog.h	0	0	-
 src/game/army_dialog.cpp	18	2	validate_graveyard_drag_drop differs from the debug build; an assert of ours could not hold
 include/game/army_dialog_garrison.h	0	0	-
 src/game/army_dialog_garrison.cpp	3	0	-
-include/game/army_info_window.h	0	0	-
-src/game/army_info_window.cpp	13	0	-
+include/game/army_info_window.h	0	0	read twice
+src/game/army_info_window.cpp	13	0	read twice
 src/game/army_list.cpp	1	0	-
 include/game/army_mover.h	0	0	a member that nothing sets and nothing names
 src/game/army_mover.cpp	38	1	which bool the second assert of finish_path tests; enter_new_square had the sound of the steps written out in 2002
@@ -235,8 +235,8 @@ include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing 
 src/game/army_dialog_base.cpp	54	0	read twice
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
 src/game/army_dialog_base.cpp	54	1	-
-include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
-src/game/army_list_window.cpp	21	0	-
+include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess; read twice
+src/game/army_list_window.cpp	21	0	read twice
 include/game/artifact_props.h	57	0	-
 include/game/attack.h	0	0	-
 src/game/attack.cpp	19	0	resolve names the ids of the creatures in front of three rolls and not of the fourth
@@ -271,8 +271,8 @@ include/game/battlefield_terrain_map.h	1	0	-
 src/game/battlefield_terrain_map.cpp	37	0	comments
 include/game/battlefield_window.h	3	0	comments
 src/game/battlefield_window.cpp	28	0	comments
-include/game/beastmaster_hut.h	0	0	-
-src/game/beastmaster_hut.cpp	14	0	comments
+include/game/beastmaster_hut.h	0	0	read twice
+src/game/beastmaster_hut.cpp	14	0	comments; read twice
 include/game/bink_window.h	2	0	-
 src/game/bink_window.cpp	10	0	-
 include/game/bink_wrapper.h	4	0	-
@@ -530,8 +530,8 @@ include/game/creature_detail_display.h	1	0	-
 src/game/creature_detail_display.cpp	8	0	-
 include/game/creature_icon_window.h	0	0	-
 src/game/creature_icon_window.cpp	3	0	-
-include/game/creature_info_window.h	2	0	-
-src/game/creature_info_window.cpp	16	0	-
+include/game/creature_info_window.h	2	0	read twice
+src/game/creature_info_window.cpp	16	0	read twice
 include/game/creature_purchaser.h	0	0	-
 include/game/creature_rings.h	0	0	-
 include/game/creature_select_window.h	3	0	-
@@ -755,8 +755,8 @@ include/game/hero_scriptable_event.h	0	0
 src/game/heroes4.cpp	9	0	initialize: see the ledger; the brackets at desktop_size are chosen; read twice
 include/game/high_scores.h	3	0	
 src/game/high_scores.cpp	26	2	read twice
-include/game/hire_hero_dialog.h	1	0	
-src/game/hire_hero_dialog.cpp	9	0	sex_selected: 2002 has one statement more, not known
+include/game/hire_hero_dialog.h	1	0	read twice
+src/game/hire_hero_dialog.cpp	9	0	sex_selected: 2002 has one statement more, not known; read twice
 include/game/host_game.h	0	0	
 include/game/hue_pixel.h	1	0	
 src/game/hue_pixel.cpp	6	3	
@@ -973,7 +973,7 @@ include/game/replay_mover.h	0	0	-
 include/game/report_combat_results.h	0	0	-
 include/game/resource_directory.h	0	0	-
 include/game/resource_file.h	0	0	-
-include/game/resource_file_dir.h	8	0	-
+include/game/resource_file_dir.h	8	0	read twice
 include/game/resource_traits.h	0	0	-
 include/game/respawn_point.h	2	0	-
 include/game/resurrect_heroes.h	0	0	-
@@ -1158,7 +1158,7 @@ src/game/scroll_window.cpp	13	0	-
 src/game/scrollbar.cpp	19	0	an error of the original; the name button_released is ours
 src/game/resource_dir.cpp	11	1	braces around the loop of add_resource_folder; add_alias stands in front of its callers
 src/game/resource_file.cpp	4	0	-
-src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say
+src/game/resource_file_dir.cpp	13	2	write has the assert and the pointer of 2002; allocate fills one block for both pieces, as the sizes of 2002 say; read twice
 src/game/respawn_point.cpp	6	0	-
 src/game/resurrect_heroes.cpp	1	0	-
 src/game/resurrection_spell.cpp	59	0	-
@@ -1202,8 +1202,8 @@ include/game/simple_dialog.h	0	0	-
 src/game/simple_dialog.cpp	9	0	-
 include/game/single_use_object.h	2	0	-
 src/game/single_use_object.cpp	11	0	-
-include/game/skeleton_transformer_window.h	0	0	-
-src/game/skeleton_transformer_window.cpp	8	0	-
+include/game/skeleton_transformer_window.h	0	0	read twice
+src/game/skeleton_transformer_window.cpp	8	0	read twice
 include/game/skill.h	4	0	-
 src/game/skill.cpp	2	0	-
 include/game/skill_button.h	0	0	-
@@ -1297,8 +1297,8 @@ include/game/text_edit_window.h	3	0	-
 src/game/text_edit_window.cpp	16	0	-
 include/game/text_window.h	12	0	-
 src/game/text_window.cpp	19	0	-
-include/game/thieves_guild_window.h	0	0	-
-src/game/thieves_guild_window.cpp	12	0	-
+include/game/thieves_guild_window.h	0	0	read twice
+src/game/thieves_guild_window.cpp	12	0	read twice
 include/game/thread.h	0	0	-
 src/game/thread.cpp	9	0	-
 include/game/threat_footprint.h	1	0	-
@@ -1319,8 +1319,8 @@ src/game/town_drawing.cpp	4	0	-
 include/game/town_image_level.h	0	0	-
 include/game/town_list.h	0	0	-
 include/game/town_list_bitmaps.h	0	0	-
-include/game/town_list_window.h	2	0	-
-src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known
+include/game/town_list_window.h	2	0	read twice
+src/game/town_list_window.cpp	19	0	update(): 2002 has 30 bytes more between its calls; not known; read twice
 include/game/town_properties.h	0	0	-
 src/game/town_properties.cpp	3	0	-
 include/game/town_school_skills.h	0	0	-

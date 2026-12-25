@@ -2190,6 +2190,11 @@ void t_combat_window::cancel_spell_click(t_button*)
 	m_battlefield->cancel_spell();
 }
 
+// Dead in retail (never called). 2002 has it empty too.
+void t_combat_window::melee_click(t_button* button)
+{
+}
+
 VA(0x006320f0, 0xf2)
 void t_combat_window::new_game()
 {

@@ -16,11 +16,11 @@
 #include "tile_size.h"
 #include "uncopyable.h"
 
-int const k_metatile_texture_tile_size = 10;
+int const k_metatile_texture_full_size = 10;
 
 // The size of the picture of a metatile in pixels.
-static t_screen_point const k_metatile_size(k_adventure_tile_width * k_metatile_texture_tile_size,
-                                            k_adventure_tile_height * k_metatile_texture_tile_size);
+static t_screen_point const k_metatile_size(k_adventure_tile_width * k_metatile_texture_full_size,
+                                            k_adventure_tile_height * k_metatile_texture_full_size);
 
 class t_adventure_tile_texture
 {
@@ -51,9 +51,9 @@ class t_metatile_texture_base : private t_uncopyable
 public:
 	t_adventure_tile_texture const& get_adventure_tile_texture(t_map_point_2d const& pos) const
 	{
-		assert(pos.row >= 0 && pos.row < k_metatile_texture_tile_size);
-		assert(pos.column >= 0 && pos.column < k_metatile_texture_tile_size);
-		return m_tiles[pos.column * k_metatile_texture_tile_size + pos.row];
+		assert(pos.row >= 0 && pos.row < k_metatile_texture_full_size);
+		assert(pos.column >= 0 && pos.column < k_metatile_texture_full_size);
+		return m_tiles[pos.column * k_metatile_texture_full_size + pos.row];
 	}
 
 protected:
@@ -62,11 +62,11 @@ protected:
 	}
 	void copy_data(t_metatile_texture_base const& other)
 	{
-		for (int i = 0; i < k_metatile_texture_tile_size * k_metatile_texture_tile_size; i++)
+		for (int i = 0; i < k_metatile_texture_full_size * k_metatile_texture_full_size; i++)
 			m_tiles[i] = other.m_tiles[i];
 	}
 
-	t_adventure_tile_texture m_tiles[k_metatile_texture_tile_size * k_metatile_texture_tile_size];
+	t_adventure_tile_texture m_tiles[k_metatile_texture_full_size * k_metatile_texture_full_size];
 };
 
 // A picture as its file has it.

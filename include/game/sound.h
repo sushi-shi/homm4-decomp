@@ -36,7 +36,7 @@ public:
 protected:
 	int m_bits_per_sample;
 	int m_channels;
-	int m_unknown_c;            // the last number of the header, which the game never uses
+	int m_unknown_c;            // Dead in retail (never read): 1 in all sounds of the game but sound.castle.chaos.die, which has 3
 	int m_samples_per_second;
 	int m_size;
 };
@@ -115,7 +115,7 @@ public:
 protected:
 	bool                          m_release;
 	bool                          m_loop;
-	bool                          m_unknown_a;
+	bool                          m_unknown_a; // Dead in retail (never read): always false; neither 2002 nor Complete names it
 	bool                          m_is_playing;
 	t_play_state                  m_state;
 	int                           m_priority;

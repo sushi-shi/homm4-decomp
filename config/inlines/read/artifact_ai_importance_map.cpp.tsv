@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_artifact_ai_importance_map::read(std::streambuf &)	59cac2a6ef5b	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_artifact_ai_importance_map::write(std::streambuf &) const	33c9f7b5d283	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

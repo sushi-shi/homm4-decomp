@@ -26,9 +26,7 @@
 
 namespace
 {
-	int const   k_maximum_primary_skills = 5;
-	int const   k_random_map_version = 1;
-	float const k_base_value = 100.0f;
+	int const k_random_map_version = 1;
 
 	DATA(0x00971d48)
 	char const* const k_model_names[k_primary_skill_count] = {
@@ -42,6 +40,7 @@ namespace
 		"Scholars.Sorcerer",
 		"Scholars.Druid",
 	};
+	float const k_base_value = 100.0f;
 
 	t_register_with_type<t_adv_altar>     k_registration(k_adv_object_teacher);
 	t_object_registration<t_random_altar> k_random_registration(k_adv_object_random_teacher);
@@ -104,7 +103,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	bool                 is_denied = false;
 	bool                 are_dead = true;
 	t_skill_type         skill = m_skill;
-	std::vector<t_hero*> denied_heroes; // not used: retail builds and frees a second vector
+	std::vector<t_hero*> denied_heroes; // Dead in retail (never used): the game builds and frees a second vector
 	int                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -119,7 +118,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 		are_dead = false;
 		if (hero->get_skill(skill) == k_mastery_none)
 		{
-			if (hero->get_primary_skill_count() >= k_maximum_primary_skills)
+			if (hero->get_primary_skill_count() >= k_primary_skill_limit)
 			{
 				is_denied = true;
 				continue;
@@ -188,7 +187,7 @@ void t_adv_altar::select_skill_for_computer(t_army& army)
 
 		if (mastery == k_mastery_none)
 		{
-			if (!ai_wants_primary_skill(hero, m_skill, &army) || hero->get_primary_skill_count() >= k_maximum_primary_skills)
+			if (!ai_wants_primary_skill(hero, m_skill, &army) || hero->get_primary_skill_count() >= k_primary_skill_limit)
 				continue;
 
 			t_skill skill(m_skill, enum_add(mastery, 1));
@@ -258,7 +257,7 @@ float t_adv_altar::ai_value(t_adventure_ai const& ai, t_creature_array const& ar
 
 		if (mastery == k_mastery_none)
 		{
-			if (ai_wants_primary_skill(hero, m_skill, &army) && hero->get_primary_skill_count() < k_maximum_primary_skills)
+			if (ai_wants_primary_skill(hero, m_skill, &army) && hero->get_primary_skill_count() < k_primary_skill_limit)
 			{
 				t_skill skill(m_skill, enum_add(mastery, 1));
 				float   value = ai_value_of_skill_increase(hero, skill, &army, true) + k_base_value;
@@ -305,7 +304,7 @@ bool t_random_altar::read_from_map(std::streambuf& stream, t_progress_handler* h
 	}
 	else
 	{
-		m_skills.set();
+		m_skills = std::bitset<k_primary_skill_count>().set();
 		m_linkage_data.reset();
 	}
 	return true;

@@ -18,7 +18,7 @@ public:
 	                               t_adventure_frame* frame);
 	virtual float ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 
-	int get_gold() const
+	int get_gold()
 	{
 		return m_gold;
 	}

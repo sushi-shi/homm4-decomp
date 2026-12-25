@@ -7,6 +7,7 @@
 #include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "button.h"
 #include "button_cache.h"
 #include "creature_array_window.h"
@@ -29,10 +30,6 @@
 
 #include "va.h"
 
-extern t_external_string const k_hotkey_buy;
-extern t_button_cache const    k_learn_button;
-
-static int const k_maximum_primary_skills = 5;
 static int const k_price = 2000;
 
 DATA(0x00ac3ba8)
@@ -50,8 +47,9 @@ static void copy_heroes(t_creature_array& destination, t_creature_array& source)
 	{
 		t_hero* hero = source[i].get_hero();
 
-		if (hero != 0)
-			destination.add(hero, -1);
+		if (hero == 0)
+			continue;
+		destination.add(hero, -1);
 	}
 }
 
@@ -102,14 +100,19 @@ t_seminary_window::t_seminary_window(t_creature_array* army, t_creature_array* o
 VA(0x0083e140, 0x1ab)
 void t_seminary_window::create_skill_buttons()
 {
-	t_screen_point origin = -to_client(m_background->get_screen_rect().top_left());
+	t_screen_point origin;
+	t_skill        skill;
 
+	origin = m_background->get_screen_rect().top_left();
+	origin = -to_client(origin);
 	m_skill_button_group.clear();
 	for (int i = 0; i < k_skill_count; i++)
 	{
-		t_skill       skill = m_skills[i];
-		t_screen_rect rect = m_bitmaps->find(format_string("icon_%i", i + 1))->get_rect() + origin;
+		skill = m_skills[i];
 
+		t_screen_rect rect;
+
+		rect = m_bitmaps->find(format_string("icon_%i", i + 1))->get_rect() + origin;
 		create_skill_toggle_button(rect, skill, m_background, i);
 	}
 }
@@ -120,7 +123,7 @@ t_skill t_seminary_window::get_learnable_skill(t_hero& hero, t_skill skill)
 	t_skill_type primary_skill = get_primary_skill(skill.type);
 
 	if (hero.get_skill(primary_skill) == k_mastery_none
-	    && hero.get_primary_skill_count() == k_maximum_primary_skills)
+	    && hero.get_primary_skill_count() == k_primary_skill_limit)
 		return skill;
 	while (!hero.can_learn(skill) && hero.get_skill(skill.type) < skill.mastery)
 	{
@@ -158,13 +161,15 @@ void t_seminary_window::select_skills(t_hero& hero)
 {
 	int i;
 
+	assert(m_skill_types.size() == k_skill_count);
 	for (i = 0; i < k_skill_count; i++)
 	{
 		m_skills[i].type = m_skill_types[i];
 		m_skills[i].mastery = k_mastery_basic;
 	}
 
-	t_university_diploma const* diploma = hero.get_diploma(m_object->get_global_id());
+	int                         university = m_object->get_global_id();
+	t_university_diploma const* diploma = hero.get_diploma(university);
 
 	if (diploma != 0)
 	{
@@ -209,16 +214,18 @@ void t_seminary_window::create_rings()
 {
 	t_screen_point        origin;
 	t_bitmap_layer const* layer;
+	t_window*             window;
 
 	origin = -m_background->get_screen_rect().top_left();
 	origin = to_client(origin);
 
-	t_screen_rect rect = m_bitmaps->find("hero_ring_portraits")->get_rect() + origin;
+	t_screen_rect rect;
 
+	rect = m_bitmaps->find("hero_ring_portraits")->get_rect() + origin;
 	if (m_other_heroes.empty())
 	{
 		layer = m_bitmaps->find("single_ring_background");
-		new t_bitmap_layer_window(layer, origin, m_background, true);
+		window = new t_bitmap_layer_window(layer, origin, m_background, true);
 		m_army_window = new t_creature_array_window(layer->get_rect().top_left() + origin, &m_army_heroes,
 		                                            t_creature_array_window::k_layout_single, 0, m_background, m_frame, false,
 		                                            false);
@@ -229,7 +236,7 @@ void t_seminary_window::create_rings()
 		t_screen_point point;
 
 		layer = m_bitmaps->find("double_ring_background");
-		new t_bitmap_layer_window(layer, origin, m_background, true);
+		window = new t_bitmap_layer_window(layer, origin, m_background, true);
 		point = rect.top_left();
 		m_army_window = new t_creature_array_window(point, &m_army_heroes, t_creature_array_window::k_layout_upper, 0,
 		                                            m_background, m_frame, false, false);
@@ -350,7 +357,7 @@ void t_seminary_window::set_text()
 			enable_learn(false);
 		}
 		else if (m_hero->get_skill(get_primary_skill(skill.type)) == k_mastery_none
-		         && m_hero->get_primary_skill_count() == k_maximum_primary_skills)
+		         && m_hero->get_primary_skill_count() == k_primary_skill_limit)
 		{
 			text = m_object->get_text("university_brain_full");
 			enable_learn(false);
@@ -389,7 +396,7 @@ void t_seminary_window::create_skill_toggle_button(t_screen_rect rect, t_skill s
 	create_skill_button(button, skill, m_skill_frames, false);
 	handler = add_2nd_argument(bound_handler(*this, &t_seminary_window::choose_skill), index);
 	button->set_click_handler(handler);
-	if (m_skill_buttons[index] != 0)
+	if (m_skill_buttons[index])
 		m_skill_buttons[index]->close(true);
 	m_skill_buttons[index] = button;
 	m_skill_button_group.add(button);
@@ -400,7 +407,10 @@ void t_seminary_window::hero_selection_change(t_creature_array_window* window, i
 {
 	if (index < 0)
 		return;
-	m_hero = (*window->get_army())[index].get_hero();
+
+	t_creature_array* army = window->get_army();
+
+	m_hero = (*army)[index].get_hero();
 	select_skills(*m_hero);
 	create_skill_buttons();
 	choose_skill(0, m_skill_index);

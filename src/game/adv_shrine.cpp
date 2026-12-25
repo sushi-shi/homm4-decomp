@@ -360,27 +360,30 @@ bool t_random_adv_shrine::preplacement(t_adventure_map& map, int pass)
 		return true;
 	switch (m_linkage_data.get_link_alignment(map, pass))
 	{
-		case t_linkage_data::k_link_life:
-			m_alignment = k_town_life;
-			return false;
-		case t_linkage_data::k_link_order:
-			m_alignment = k_town_order;
-			return false;
-		case t_linkage_data::k_link_death:
-			m_alignment = k_town_death;
-			return false;
-		case t_linkage_data::k_link_chaos:
-			m_alignment = k_town_chaos;
-			return false;
-		case t_linkage_data::k_link_nature:
-			m_alignment = k_town_nature;
-			return false;
-		case t_linkage_data::k_link_unknown:
-			return true;
-		default:
-			assert(false);
-			m_alignment = random(k_town_might);
-			break;
+	case t_linkage_data::k_link_life:
+		m_alignment = k_town_life;
+		return false;
+	case t_linkage_data::k_link_order:
+		m_alignment = k_town_order;
+		return false;
+	case t_linkage_data::k_link_death:
+		m_alignment = k_town_death;
+		return false;
+	case t_linkage_data::k_link_chaos:
+		m_alignment = k_town_chaos;
+		return false;
+	case t_linkage_data::k_link_nature:
+		m_alignment = k_town_nature;
+		return false;
+	case t_linkage_data::k_link_unknown:
+		return true;
+	default:
+		// k_link_random, the answer for every object without a link, comes here too, so a debug build stops at every
+		// ordinary random shrine. That is odd, but the build of 2002 does not decide it: `case k_link_random:` behind
+		// the assertion has the same size and the same calls.
+		assert(false);
+		m_alignment = random(k_town_might);
+		break;
 	}
 	return false;
 }

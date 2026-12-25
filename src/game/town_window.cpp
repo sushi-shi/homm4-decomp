@@ -143,6 +143,7 @@ namespace
 	t_sound_cache g_current_music; // that played before the town was opened
 
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
+	int const    k_opaque_alpha = 15;            // of a t_blended_bitmap_window
 	int const    k_highlight_brightness = 384;   // in parts of 256
 
 	// Remembers the music that plays and begins that of the town.
@@ -203,7 +204,7 @@ namespace
 		{
 			bool operator()(t_layer_origin const& layer, std::string const& name)
 			{
-				return _strcmpi(layer.name.c_str(), name.c_str()) < 0;
+				return stricmp(layer.name.c_str(), name.c_str()) < 0;
 			}
 		};
 
@@ -448,7 +449,7 @@ t_army* t_visiting_army_selector::choose_visiting_army(t_town* town)
 	m_map = town->get_map();
 	m_town = town;
 	m_army = 0;
-	if (!same_team(town->get_owner(), &m_map->get_local_player()))
+	if (!same_team(m_town->get_owner(), &m_map->get_local_player()))
 		return 0;
 
 	t_adv_map_point point;
@@ -776,12 +777,12 @@ void t_town_window::create_building_image(t_town_building building, int height)
 
 	button->set_visible(false);
 	m_building_buttons[building] = button;
-	m_building_images[building] = new t_blended_bitmap_window(layer, -position, button, true, 15);
+	m_building_images[building] = new t_blended_bitmap_window(layer, -position, button, true, k_opaque_alpha);
 	button->set_released_image(m_building_images[building]);
 	button->set_help_balloon_text(traits.name);
 	if (shadow != 0)
 	{
-		m_shadows[building] = new t_blended_bitmap_window(shadow, t_screen_point(0, 0), m_backdrop_window, true, 15);
+		m_shadows[building] = new t_blended_bitmap_window(shadow, t_screen_point(0, 0), m_backdrop_window, true, k_opaque_alpha);
 		m_shadows[building]->set_visible(false);
 		m_shadows[building]->move_to_back();
 	}
@@ -1396,11 +1397,12 @@ VA(0x008b3c40, 0x1b)
 void t_town_window::marketplace()
 {
 	m_frame->marketplace();
-	m_material_display.update();
+	update_materials();
 }
 
 // Shows the animation in the button of a building, instead of old_window if the animation does not lie within it. Returns
 // the window of the building.
+// Evidence: the debug build of 2002 stores the three new windows in one variable; with it Complete's code does not come out.
 VA(0x008b4640, 0x433)
 static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t_button* button,
                                          t_bitmap_layer_window* old_window, t_screen_point origin)
@@ -1513,14 +1515,14 @@ void t_town_window::fade_in(t_town_building building, bool at_once)
 
 	m_visible_buildings.set(building);
 	if (at_once)
-		m_building_images[building]->set_alpha(15);
+		m_building_images[building]->set_alpha(k_opaque_alpha);
 	else
 		m_building_images[building]->set_alpha(0);
 	m_building_buttons[building]->set_visible(true);
 	if (m_shadows[building] != 0)
 	{
 		if (at_once)
-			m_shadows[building]->set_alpha(15);
+			m_shadows[building]->set_alpha(k_opaque_alpha);
 		else
 			m_shadows[building]->set_alpha(0);
 		m_shadows[building]->set_visible(true);
@@ -1634,11 +1636,11 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 		ok_dialog(k_buy_creatures_not_owner, true, "", false);
 		return;
 	}
-	if (!check_garrison_space(m_town, type))
+	if (check_garrison_space(m_town, type) == false)
 		return;
 
 	int discount = get_recruitment_discount();
-	int cost = ((100 - discount) * get_traits(type).cost[k_gold] + 50) / 100;
+	int cost = (get_traits(type).cost[k_gold] * (100 - discount) + 50) / 100;
 
 	dialog = new t_recruit_dialog(this, m_frame, type, available, funds, cost);
 	if (dialog->run_modal(false) == 0)
@@ -2028,7 +2030,11 @@ VA(0x008b7dd0, 0x179)
 void t_town_window::mage_guild(t_button* button)
 {
 	if (m_town->has(k_building_mage_guild_1))
-		(new t_mage_guild_window(m_town, m_army.get(), this, m_frame))->run_modal(false);
+	{
+		t_mage_guild_window* window = new t_mage_guild_window(m_town, m_army.get(), this, m_frame);
+
+		window->run_modal(false);
+	}
 	else
 		ok_dialog(k_no_mage_guild, true, "", true);
 }
@@ -2058,12 +2064,12 @@ static t_external_string const k_castle_no_dwellings("town.castle_no_dwellings")
 VA(0x008b8310, 0x229)
 void t_town_window::castle(t_button* button)
 {
-	bool has_dwelling = m_town->has(k_building_creature_portal);
-	int  i;
+	bool            has_dwelling = m_town->has(k_building_creature_portal);
+	t_town_building building;
 
-	for (i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
+	for (building = k_building_dwelling_1; building <= k_building_dwelling_8; enum_incr(building))
 	{
-		if (m_town->has(t_town_building(i)))
+		if (m_town->has(building))
 		{
 			has_dwelling = true;
 			break;
@@ -2435,16 +2441,17 @@ void t_town_window::check_for_grail()
 					slot = k;
 				}
 			}
-			for (k = 0; artifact == 0 && k < k_artifact_slot_count; k++)
+			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_count;
+			     enum_incr(worn_slot))
 			{
-				t_artifact const& worn_artifact = stack.get_artifact(t_artifact_slot(k));
+				t_artifact const& worn_artifact = stack.get_artifact(worn_slot);
 
 				if (worn_artifact.has_effect(k_artifact_effect_grail))
 				{
 					artifact = &worn_artifact;
 					holder = &stack;
 					in_backpack = false;
-					slot = k;
+					slot = worn_slot;
 				}
 			}
 		}
@@ -2490,6 +2497,7 @@ void t_town_window::check_for_grail()
 			{
 				t_hero* hero = holder->get_hero();
 
+				assert(hero != 0);
 				if (hero != 0)
 					hero->remove(t_artifact_slot(slot));
 			}
@@ -2530,8 +2538,6 @@ DATA(0x00ad03f8)
 static t_external_string const k_no_lords("town.no_lords");
 DATA(0x00ad03e0)
 static t_external_string const k_choose_lord_not_owner("town.choose_lord_not_owner");
-extern t_external_string const k_choose_lord_title;
-
 VA(0x008bbc60, 0x39a)
 void t_town_window::choose_lord()
 {
@@ -2808,7 +2814,10 @@ bool t_town_window::key_down(t_key_event event)
 
 bool t_town_window::local_player_owns_town() const
 {
-	return m_town->get_map()->get_local_player_number() == m_town->get_owner_number();
+	t_adventure_map* map = m_town->get_map();
+	int              player_number = map->get_local_player_number();
+
+	return player_number == m_town->get_owner_number();
 }
 
 VA(0x008bd0f0, 0xba)

@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+#include "army_dialog_base.h"
+#include "army_info_window.h"
 #include "battlefield.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
@@ -32,13 +34,9 @@
 #include "spell_icon_window.h"
 #include "spell_properties.h"
 #include "standard_fonts.h"
+#include "town_prison_window.h"
 #include "town_properties.h"
 #include "va.h"
-
-extern t_external_string const k_text_class_level;
-extern t_external_string const k_text_infinity_abbreviation;
-extern t_external_string const k_text_not_applicable;
-extern t_external_string const k_text_shots;
 
 DATA(0x00ab8e20)
 static t_bitmap_group_cache const k_bitmaps("dialog.combat.creature");

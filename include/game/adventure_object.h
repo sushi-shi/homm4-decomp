@@ -1,7 +1,7 @@
 // The base of everything that stands on the adventure map.
 //
 // Evidence: the type information of the executable has the bases of all these classes and their places. The virtual
-// functions are in the order of the vftables 0x00971054 and 0x00970C88 + 0xC8; the constructor (0x004F93B0) and the short
+// functions are in the order of the vftables 0x00971054 and 0x00970c88 + 0xc8; the constructor (0x004f93b0) and the short
 // functions of the unit adventure_object fix the members.
 #ifndef ADVENTURE_OBJECT_H
 #define ADVENTURE_OBJECT_H

@@ -244,7 +244,7 @@ int t_stationary_combat_object::get_depth() const
 {
 	int depth = t_abstract_combat_object::get_depth();
 
-	if (m_segment->get_type() == k_obstacle_castle_gate && is_underlay())
+	if (get_obstacle_type() == k_obstacle_castle_gate && is_underlay())
 		depth += 20000;
 	return depth;
 }

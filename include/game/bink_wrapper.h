@@ -21,6 +21,7 @@ class t_bink_wrapper
 {
 public:
 	t_bink_wrapper();
+	t_bink_wrapper(std::string name);
 	virtual ~t_bink_wrapper();
 
 	void                                                cleanup();
@@ -34,7 +35,9 @@ public:
 	unsigned int get_total_time(); // in milliseconds
 	bool         is_bink_open()
 	{
-		return m_bink != 0;
+		if (m_bink != 0)
+			return true;
+		return false;
 	}
 	bool is_finished_playing()
 	{
@@ -52,6 +55,7 @@ public:
 	bool open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track);
 	void pause();
 	void reset_vars();
+	void resume();
 	void set_bink_resource_name(std::string name);
 	// Shows the next picture when its time has come.
 	void step_bink();

@@ -2,19 +2,33 @@
 kind	file	text	reason
 proven name	src/game/abstract_town.cpp	invalid bitset<N> position	The text stands in <bitset> of the library.
 proven name	src/game/network_session.cpp	*	Complete has no t_network_session: t_network_manager took its place, and this unit holds other functions.
-proven name	src/game/script_action_type.cpp	t_script_context	Only available() uses it, which says to an editor what a script may contain. The linker left it out.
 same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.
 same function twice	src/game/cloud_animation.cpp	*	The type information of the game gives the two animations no common base with this function.
 same function twice	src/game/password_entry_listener.cpp	*	The type information of the game gives the two listeners no common base but t_network_message_processor.
+same function twice	src/game/army_dialog_base.cpp	t_army_dialog_town::on_towns_changed *	Two events of the listener: each has its own function in the virtual table.
+same function twice	src/game/creature_bank.cpp	*	The type information of the game gives these objects no common base with this function: each has its own body, and LINK folded them.
+same function twice	src/game/quest_site.cpp	*	The type information of the game gives these objects no common base with this function: each has its own body, and LINK folded them.
+same function twice	src/game/sanctuary.cpp	*	The type information of the game gives these objects no common base with this function: each has its own body, and LINK folded them.
 same class twice	src/game/dialog_file.cpp	t_directory_changer *	The debug build has both: this one takes a bool*, that of directory_changer.h throws.
 same class twice	src/game/script_adjust_luck_or_morale.cpp	*t_adjust_attribute_execution_context *	The type information of the game names the class once in each of the two files.
+same class twice	src/game/dialog_combat_results.cpp	-::t_bink_info *	The debug build has both, each in the unnamed namespace of its file: ?bink_info_array@...@@3PAUt_bink_info@1@A.
 same enum twice	include/game/*_actor_model_definition.h	*	The two sets of traits for the template t_actor_model_definition, which reads the same names from each.
 same enum twice	src/game/spell_properties.cpp	*t_spell_column *	The columns of two tables; some have the same title.
+same enum twice	include/game/combat_object_model_base.h	*	The limits of an obstacle. Those in the pictures of the creatures have the same names, but belong to another file format.
+same enum twice	include/game/dialog_blacksmith.h	*	What the dialog shows and what the object of the map has: four items there, three and a weapon here.
+same enum twice	include/game/kingdom_overview_window.h	*	The rows and columns of skills in two windows, which happen to agree.
+same enum twice	src/game/skeleton_transformer_window.cpp	*::t_layout *	The debug build has a t_layout in each of the two classes: W4t_layout@01@ and W4t_layout@0@.
 same constant twice	src/game/*	*k_price *	The prices of different buildings.
 same constant twice	src/game/*	*k_bonus *	What different places of the map give.
 same constant twice	src/game/adventure_events_*	*k_block_size *	Each event has its own buffer.
 same constant twice	src/game/obstacle_type.cpp	*k_keyword_count *	The lengths of two tables, which happen to agree.
 same constant twice	src/game/weekly_generator.cpp	*k_days_in_week *	Two objects of the map count the days of the week for themselves.
+same constant twice	src/game/heroes4.cpp	*k_text_access_cheat_menu *	The game has the object twice: 0x00aa6390 in cheats, 0x00abd7b8 in heroes4.
+same constant twice	src/game/new_map_options_dialog.cpp	*k_text_win_condition *	The game has the object twice: 0x00ab9a00 in dialog_network_setup, 0x00ac0540 here.
+same constant twice	src/game/new_map_options_dialog.cpp	*k_text_name *	The game has the object twice: 0x00ab9958 in dialog_network_setup, 0x00ac0510 here.
+same constant twice	src/game/kingdom_overview_window.cpp	*k_ring_*	The size of a table that each of the two windows has for itself.
+same table twice	src/game/combat_spell_single_target.cpp	-::k_missile_spells *	One table for the test of a creature, in its function, and one that registers the spells.
+same table twice	src/game/script_*_type.cpp	available::*	The game has the table of contexts five times, one for each place.
 bare block	src/game/adventure_events_base.cpp	{	The filter writes its rest when it is destroyed, and that has to come before pubsync and compact of the buffer.
 bare block	src/game/image_sequence.cpp	{	The offsetter moves the frames of the source back when it is destroyed.
 bare block	src/game/network_manager.cpp	{	The lock ends there, before the message goes to the processors.
@@ -26,10 +40,42 @@ compiler expansion	src/game/adjusted_*_cache.cpp	if (m_data != 0)	The count goes
 declared in a source	src/game/dialog_war_institute.cpp	k_hotkey_buy	With blacksmith_window.h the thunks of the object leave the order of the executable, so the original did not include it there.
 device for the inliner	include/game/abstract_script_*.h	k_factory;	The compiler makes a static member of a template only where something names it.
 device for the inliner	src/game/bitmap_layer.cpp	int *pitch = dest.get_pitch();	Nobody reads it, but ten functions of the debug build of 2002 have their size only with it, and two of the game their code.
-device for the inliner	src/game/chat_window.cpp	std::string*line;*	Nobody reads it, but the game constructs it at 0x5cb9bf.
-device for the inliner	src/game/dialog_network_join.cpp	t_counted_ptr<t_window>*unused;*	Nobody reads it, but the game sets it to zero at 0x6d3d38.
-device for the inliner	src/game/dialog_network_setup.cpp	t_counted_ptr<t_window>*unused;*	Nobody reads it, but the game sets it to zero at 0x6e329c and releases it at 0x6e48a8.
-device for the inliner	src/game/main_menu.cpp	t_saved_game_header*header;*	Nobody reads it, but the game constructs it at 0x770921.
+device for the inliner	include/game/adventure_enemy_marker.h	int*index*=*calculate_data_index(point);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adv_keymaster_tent.cpp	t_creature_array&*creatures*=*army->get_creatures();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*option->cost***max_count;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_frame.cpp	bool*has_bitmaps*=*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/adventure_map.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/adventure_path_finder.cpp	bool*is_computer*=*owner*!=*0*?*owner->is_computer()*:*false;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/army_dialog_base.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/army_dialog_base.cpp	int*player_number*=*map->get_local_player_number();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/battlefield.cpp	t_cached_ptr<t_bitmap_group>*bitmaps;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/battlefield.cpp	t_map_point_2d*target_center;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/battlefield.cpp	t_handler_1<t_combat_creature&>*handler;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/battlefield.cpp	t_map_point_2d*other_center;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	std::string*name;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/castle_window.cpp	t_counted_ptr<t_skill_icon>*icon_window;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/castle_window.cpp	std::vector<t_creature_ability>*abilities*=*traits.ability_list;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/combat_ai_melee_action.cpp	t_ai_combat_data_cache&*cache*=*battlefield.get_data_cache();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_ai_melee_action.cpp	t_battlefield&*battlefield*=*creature.get_battlefield();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_ai_ranged_area_action.cpp	t_battlefield&*battlefield*=*m_battlefield;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_obstacle_placer.cpp	t_map_point_2d*last_offset(-1,*-1);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/combat_window.cpp	t_battlefield**battlefield*=*saved_combat.get_battlefield();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/heroes4.cpp	t_counted_ptr<t_window>*unused_window;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*point(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/new_map_dialog.cpp	t_string_vector*missing_campaigns;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
+device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_point*player_box_point;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*get_caster()->belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/resurrection_spell.cpp	std::string*reason;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town.cpp	t_skill_set*required_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town.cpp	t_skill_set*excluded_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town_window.cpp	t_screen_point*position;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town_window.cpp	t_screen_point*offset;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/town_window.cpp	std::string*text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/war_institute.cpp	std::string*name;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 true or false as number	src/game/adv_altar.cpp	*is_denied == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adv_mana_vortex.cpp	*all_dead == true*	The game compares with 1 there, and with the plain condition its code would be another.
 true or false as number	src/game/adv_obelisk.cpp	*m_visited[[]number] != true*	The game compares with 1 there, and with the plain condition its code would be another.
@@ -57,8 +103,43 @@ declared in a source	src/game/dialog_combat_options.cpp	k_text_*	The header of i
 declared in a source	src/game/spellbook_window.cpp	k_arrow_button_bitmaps	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/adv_medicine_wagon.cpp	k_text_and	keyword_replacer has it, but adventure_frame has another text of that name and includes keyword_replacer.h.
 true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.
-only set	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
+device for the inliner	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.
-only set	src/game/dialog_necromancy.cpp	*	The calls of 2002 show them: open() has a point, two rectangles and button_rect behind them, create_item one more point; with these both have the size and all the calls of 2002.
+said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.
+said to be unused	*/cache_base.*	*unused*	Objects of a cache that nobody holds now.
+said to be unused	src/game/compressed_filter.cpp	*read from the other stream and not used*	What is left over goes back to the stream.
+bare number:array size	*	*unknown_*	What the member is for is not known; its size is what the executable leaves room for.
+bare number:array size	src/game/*	char *name?128?;	Room for the text that sprintf puts together there.
+bare number:array size	src/game/campaign_file.cpp	char buffer?4097? = "";	The 4096 of size, and a zero behind them.
+bare number:array size	src/game/compressed_filter.cpp	char header?10?;	The header of a gzip file has ten bytes.
+bare number:array size	src/game/dialog_file.cpp	char buffer?40?;	Room for a date and a time, for strftime.
+bare number:array size	src/game/format_string.cpp	static char g_buffer?1024?;	Room for the longest text that a format may give.
+bare number:array size	src/game/heroes4.cpp	char *path?400?;	Room for the path of the game from the registry.
+bare number:array size	src/game/image_sequence.cpp	char *buffer?20?;	Room for a number, for _itoa.
+bare number:array size	src/game/network_manager.cpp	char *name?256?;	Room for the name of the computer, for gethostname.
+bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The text is read in pieces of this size.
+bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for _getcwd.
+bare number:array size	include/game/circle_calculator.h	t_map_point_2d *m_points?8?;*	One offset of an eighth of the circle stands for up to eight points.
+bare number:array size	include/game/university_diploma.h	t_skill skills?4?;	The four places of a university.
+bare number:array size	src/game/abstract_adventure_map.cpp	static t_map_point_2d const k_tile_offset?4?	The four tiles that meet at a corner, listed right there.
+bare number:loop bound	src/game/abstract_adventure_map.cpp	for (int j = 0; j < 4; j++)	The four tiles that meet at a corner, listed right in front of the loop.
+bare number:array size	src/game/ai_value.cpp	static t_spell const k_generic_spells?5? = {	One for each alignment that has magic: all but might.
+bare number:loop bound	src/game/ai_value.cpp	for (i = 0; i < 4; i++)	The places from k_artifact_slot_misc_1 to k_artifact_slot_misc_4.
+bare number:array size	src/game/combat_start_position.cpp	*k_combat_start_position??????7? =	For the attacker and the defender, the seven places of an army; the header does not know t_creature_array.
+bare number:array size	src/game/mage_guild_window.cpp	static int const k_spell_positions*?3? =	At most three spells of a level and an alignment, listed right there.
+bare number:array size	src/game/player.cpp	static int const k_victory_points*?5? =	The five steps that the function behind the table tells apart.
+bare number:array size	src/game/recruit_dialog.cpp	t_screen_rect *_rects?3?;	The bitmaps have three places for materials, _1 to _3, asked for right there.
+bare number:array size	src/game/skeleton_transformer_window.cpp	static char const* k_ring_names?3??3? = {	The nine pieces of a ring by row and column, listed right there.
+bare number:array size	src/game/spell_properties.cpp	static int const k_counts?2??5? = *	For the own alignment and a neighbour, the five levels that the assert behind it names.
+bare number:array size	src/game/transition_coordinates.cpp	int const k_transition_coordinates???3? = {	Column, row and code of each picture.
+bare number:loop bound	src/game/transition_coordinates.cpp	for (int i = 0; i < 4; i++)	A code is a number of four digits.
+bare number:loop bound	src/game/adventure_ai.cpp	for (int i = 0; i < 5; i++)	So many times the army looks for a destination, farther away each time.
+bare number:loop bound	src/game/*	for (int i = 0; i < 16; i++)	The bits of a mask of 16 bits.
+bare number:loop bound	src/game/convert_16_bit.cpp	for (i = 15; i >= 0; i--)	The bits of a mask of 16 bits, from the highest one.
+bare number:loop bound	src/game/creature_stack.cpp	s_costs?i? = 100;	A step on ordinary ground; the table behind it has the others.
+bare number:loop bound	src/game/fireball.cpp	for (int i = 0; i < 4; i++)	To the north, the east, the south and the west.
+bare number:loop bound	src/game/hero_class_properties.cpp	costs?i? = 2000;	A price in gold; the others stand below it.
+bare number:loop bound	src/game/hero_events.cpp	for (int i = 0; i < 3; i++)	The size of the array that the function gets.
+bare number:loop bound	src/game/new_map_dialog.cpp	for (int column = 0; column < 7; column++)	A line for each column: the name and the six that can be hidden.

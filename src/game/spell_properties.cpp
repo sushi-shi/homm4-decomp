@@ -538,7 +538,7 @@ int get_basic_spell_power(t_spell spell, int level, int percentage)
 	int                       result;
 
 	if (properties.power_increase != 0 && properties.levels_per_increase != 0)
-		result = (properties.base_power * properties.levels_per_increase + properties.power_increase * level)
+		result = (level * properties.power_increase + properties.base_power * properties.levels_per_increase)
 		         * percentage / (properties.levels_per_increase * 100);
 	else
 		result = properties.base_power * percentage / 100;

@@ -354,8 +354,10 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int 
 	int ranged = stack->ai_get_total_offense(true);
 
 	if (ranged > melee)
-		return sqrt(stack->get_offense(true) * (low + high) / ranged) * sqrt((double)(stack->ai_get_total_defense() * ranged));
-	return sqrt(stack->get_offense(false) * (low + high) / melee) * sqrt((double)(stack->ai_get_total_defense() * melee));
+		return sqrt(stack->get_offense(true) * (low + high) / ranged)
+		       * sqrt(static_cast<double>(stack->ai_get_total_defense() * ranged));
+	return sqrt(stack->get_offense(false) * (low + high) / melee)
+	       * sqrt(static_cast<double>(stack->ai_get_total_defense() * melee));
 }
 
 inline float ai_bonus_for_leadership_skill(t_skill_mastery leadership, t_skill_mastery tactics)
@@ -587,7 +589,7 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 		return 0;
 
 	t_adventure_ai const& ai = army->get_map()->get_ai();
-	int                   mastery = hero->get_skill((t_skill_type)(k_skill_life + alignment)) + 1;
+	int                   mastery = hero->get_skill(t_skill_type(k_skill_life + alignment)) + 1;
 	float                 bonus = ai_get_spell_power_bonus(k_generic_spells[alignment], hero);
 	float                 power = (mastery + 3) * (hero->get_level() + 10);
 	int                   defense = hero->ai_get_total_defense();
@@ -864,7 +866,7 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 
 		if (hero == 0)
 			continue;
-		if (hero->get_primary_skill_count() >= 5)
+		if (hero->get_primary_skill_count() >= k_primary_skill_limit)
 			continue;
 		if (object != 0 && hero->has_visited(*object))
 			continue;
@@ -976,7 +978,7 @@ float ai_value_of_drain_life_spell(t_hero const* hero, t_creature_array const* a
 
 	float result = ai_value_of_additional_hit_points(hero, damage * 2);
 	float enemy_value = army_value * 0.2f;
-	float hit_points = (int)ai_extract_hit_points(enemy_value);
+	float hit_points = static_cast<int>(ai_extract_hit_points(enemy_value));
 
 	if (damage > hit_points)
 		return result - loss;
@@ -1001,7 +1003,7 @@ float ai_value_of_vampiric_touch(t_hero const* hero, t_creature_array const* arm
 VA(0x0051a9c0, 0xbb)
 float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army, t_town_type alignment, int level)
 {
-	t_skill_mastery mastery = hero->get_skill((t_skill_type)(k_skill_life + alignment));
+	t_skill_mastery mastery = hero->get_skill(t_skill_type(k_skill_life + alignment));
 
 	if (mastery < level - 1)
 		return 0;
@@ -1506,7 +1508,7 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 VA(0x0051c4b0, 0x50)
 bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& effect)
 {
-	for (int level = 0; level < 4; level++)
+	for (int level = 0; level < t_artifact_prop::t_creature_growth::k_level_count; level++)
 	{
 		int bonus = effect.get_bonus(level);
 
@@ -1777,7 +1779,7 @@ float ai_value_of_artifact(t_artifact_value_query& query)
 			break;
 
 		float           lowest = 0;
-		t_artifact_slot lowest_slot = (t_artifact_slot)-1;
+		t_artifact_slot lowest_slot = k_artifact_slot_none;
 
 		for (t_artifact_slot slot = k_artifact_slot_misc_1; slot <= k_artifact_slot_misc_4; enum_incr(slot))
 		{
@@ -1916,8 +1918,8 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		t_hero* hero = best_stack->get_hero();
 
 		// Retail bug: it is always the first artifact that goes into the backpack.
-		if (hero == 0 || current.get_slot() == -1 || current.get_slot() == k_artifact_slot_potion || best_query.is_rejected
-		    || !hero->equip(current))
+		if (hero == 0 || current.get_slot() == k_artifact_slot_none || current.get_slot() == k_artifact_slot_potion
+		    || best_query.is_rejected || !hero->equip(current))
 			best_stack->add_to_backpack(artifact, 32000);
 		assert(loop_count++ < 100);
 	}

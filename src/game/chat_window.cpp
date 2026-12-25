@@ -367,10 +367,11 @@ void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std
 
 	if (get_network_manager()->get_player_name(player_id, name))
 	{
-		std::string line; // never used
+		std::string line; // Dead in retail (never used): the game constructs it
 
 		if (is_whisper)
-			m_text += format_string("%s %s : %s\n", name.c_str(), ((std::string const&)k_text_whispering).c_str(), text.c_str());
+			m_text += format_string("%s %s : %s\n", name.c_str(), static_cast<std::string const&>(k_text_whispering).c_str(),
+			                        text.c_str());
 		else
 			m_text += format_string("%s : %s\n", name.c_str(), text.c_str());
 

@@ -37,6 +37,7 @@ int t_stationary_adventure_object::get_minor_subtype() const
 	return get_type().minor_subtype();
 }
 
+// Dead in retail (never called).
 t_qualified_adv_object_type const& t_stationary_adventure_object::get_model_type() const
 {
 	return get_model().get_qualified_type();
@@ -53,7 +54,7 @@ void t_stationary_adventure_object::right_click(t_mouse_event const& event, t_ad
 {
 	std::string text = get_string(get_type(), "help");
 
-	if (text.size() == 0)
+	if (text.empty())
 		return;
 	text = replace_keywords(text, "%object_name", get_name());
 	show_popup_text(text, event.screen_point);
@@ -66,7 +67,6 @@ t_screen_point t_stationary_adventure_object::get_dialog_bottom(t_level_map_poin
 	t_adventure_map_window*      window = map->get_map_window();
 	t_level_map_point_2d         position;
 	t_screen_point               result;
-	t_abstract_adv_object const* object; // not used
 
 	position = get_position();
 	result = map->get_screen_point(point) - window->get_view_pos();
@@ -100,7 +100,7 @@ int t_stationary_adventure_object::get_subimage_depth_offset(int subimage) const
 	int result = t_abstract_stationary_adv_object::get_subimage_depth_offset(subimage);
 
 	if (m_position.on_bridge)
-		return result - 1;
+		result--;
 	return result;
 }
 

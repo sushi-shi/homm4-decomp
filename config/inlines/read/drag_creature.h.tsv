@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_drag_creature::get_data() const	cd663a9aa47e	h4-combatwin	offset from top_left(), window assigned twice; as long as 2002
+t_drag_creature::get_slot() const	9f1e23de0469	h4-combatwin	offset from top_left(), window assigned twice; as long as 2002
+t_drag_creature::get_source_window() const	f3ee6786cc0e	h4-combatwin	offset from top_left(), window assigned twice; as long as 2002
+t_drag_creature::get_transfer_charge() const	fe90fc01c1f9	h4-combatwin	offset from top_left(), window assigned twice; as long as 2002
+t_drag_creature::use_split_dialog() const	18d2e3cfa41f	h4-combatwin	offset from top_left(), window assigned twice; as long as 2002

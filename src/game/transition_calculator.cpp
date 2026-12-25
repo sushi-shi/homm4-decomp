@@ -814,7 +814,7 @@ void t_calculator_base<t_traits>::write_transitions(std::vector<t_transition>& t
 	transitions.swap(result);
 }
 
-} // namespace
+}
 
 class t_transition_calculator::t_impl : public t_calculator_base<t_terrain_transition_traits>,
                                         public t_calculator_base<t_road_transition_traits>

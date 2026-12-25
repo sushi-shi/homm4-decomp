@@ -248,6 +248,11 @@ namespace t_artifact_prop
 	class t_creature_growth : public t_base<k_artifact_effect_creature_growth>
 	{
 	public:
+		enum
+		{
+			k_level_count = 4
+		};
+
 		static t_artifact_effect* create();
 
 		virtual bool               accept(t_artifact_effect_visitor& visitor);
@@ -265,11 +270,6 @@ namespace t_artifact_prop
 		}
 
 	protected:
-		enum
-		{
-			k_level_count = 4
-		};
-
 		int m_bonus[k_level_count];
 	};
 
@@ -434,7 +434,7 @@ namespace t_artifact_prop
 		{
 			t_single_spell::init(spell, k_artifact_target_owner, charges);
 			m_points_per_round = points_per_round;
-			m_spell_points = get_max_spell_points();
+			reset_spell_points();
 		}
 		void use_spell_points(int amount)
 		{

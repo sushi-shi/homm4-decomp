@@ -1,6 +1,6 @@
 // The objects that flinch and take their damage when the key frame of an attack is shown.
 //
-// Evidence: add (0x005FC5A0), the call operator (0x005FC6A0) and the destructor (0x0056D540) show all members.
+// Evidence: add (0x005fc5a0), the call operator (0x005fc6a0) and the destructor (0x0056d540) show all members.
 #ifndef COMBAT_FLINCH_H
 #define COMBAT_FLINCH_H
 

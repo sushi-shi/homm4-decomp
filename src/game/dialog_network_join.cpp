@@ -677,7 +677,7 @@ void t_network_join::create_text()
 {
 	t_help_block const&     help = get_help_block("multiplayer_join");
 	t_screen_point          offset = -m_background->get_screen_rect().top_left();
-	t_counted_ptr<t_window> unused; // not used
+	t_counted_ptr<t_window> unused; // Dead in retail (never used): the game sets it to zero
 	t_screen_rect           rect;
 
 	m_text_color = t_pixel_24(0, 0, 0);
@@ -847,9 +847,9 @@ void t_network_join::update_servers()
 
 		for (int i = 0; i < count; i++)
 		{
-			t_server_info const& server = m_servers[i];
+			t_server_info const& listed = m_servers[i];
 
-			if (is_same_session(server.session_id, host->id))
+			if (is_same_session(listed.session_id, host->id))
 			{
 				is_known = true;
 				break;

@@ -18,7 +18,7 @@ bool t_script_delete_adv_objects::read(std::streambuf& stream, int version)
 }
 
 // Retail bug: a failure to write the name is not reported.
-VA(0x008266B0, 0x56)
+VA(0x008266b0, 0x56)
 bool t_script_delete_adv_objects::write(std::streambuf& stream) const
 {
 	if (!t_abstract_script_action::write(stream))

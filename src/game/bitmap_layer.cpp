@@ -421,14 +421,14 @@ bool t_bitmap_layer_16::data_contains(int offset) const
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -467,14 +467,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data, unsigned char const* alpha_mask,
                  unsigned char const* block_alpha)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -588,14 +588,14 @@ void t_bitmap_layer_16::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data, int opacity)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -637,14 +637,14 @@ VA(0x005923e0, 0x4d5)
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned short const* data, unsigned char const* alpha_mask, int opacity)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -1003,14 +1003,14 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -1048,14 +1048,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                              t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -1100,14 +1100,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette,
                  unsigned char const* alpha_mask, unsigned char const* block_alpha)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -1312,14 +1312,14 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette, int opacity)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -1360,14 +1360,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 static void draw_transparent(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                              t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette, int opacity)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -1412,14 +1412,14 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
                  t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, unsigned short const* palette,
                  unsigned char const* alpha_mask, int opacity)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();
@@ -1491,6 +1491,63 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 	}
 }
 
+// Dead in retail (never called).
+void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect, int alpha_depth,
+                             std::vector<t_pixel_24> const& palette, t_bitmap_row const rows[], unsigned char const data[],
+                             unsigned char const alpha_mask[])
+{
+	m_name = name;
+	m_rect = rect;
+	m_alpha_depth = alpha_depth;
+	m_palette = palette;
+	if (m_rect.height() <= 0)
+	{
+		m_rows = 0;
+		m_data = 0;
+		m_alpha_mask = 0;
+		m_alpha_depth = 0;
+		return;
+	}
+	m_rows = new t_bitmap_row[m_rect.height()];
+	memcpy(m_rows.get(), rows, m_rect.height() * sizeof(t_bitmap_row));
+
+	t_bitmap_row const& row = m_rows[m_rect.height() - 1];
+	int                 size = row.get_width() + row.offset;
+
+	m_data = new unsigned char[size];
+	memcpy(m_data.get(), data, size);
+	if (alpha_depth < 4)
+		m_alpha_mask = 0;
+	else
+	{
+		size = (size + 1) >> 1;
+		m_alpha_mask = new unsigned char[size];
+		memcpy(m_alpha_mask.get(), alpha_mask, size);
+		set_block_alpha();
+	}
+}
+
+// Dead in retail (never called).
+void t_bitmap_layer_24::init(std::string const& name, t_screen_rect const& rect, int alpha_depth,
+                             std::vector<t_pixel_24> const& palette, t_bitmap_row const rows[],
+                             t_shared_array<unsigned char>& data, t_shared_array<unsigned char>& alpha_mask)
+{
+	m_name = name;
+	m_rect = rect;
+	m_alpha_depth = alpha_depth;
+	m_palette = palette;
+	m_data = data;
+	m_alpha_mask = alpha_mask;
+	if (m_rect.height() <= 0)
+	{
+		m_rows = 0;
+		m_alpha_depth = 0;
+		return;
+	}
+	m_rows = new t_bitmap_row[m_rect.height()];
+	memcpy(m_rows.get(), rows, m_rect.height() * sizeof(t_bitmap_row));
+}
+
 VA(0x00595390, 0x15c)
 t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(int brightness) const
 {
@@ -1559,7 +1616,7 @@ int read(std::streambuf& stream, void* data, unsigned long size, t_progress_hand
 	if (handler == 0)
 		return read(stream, data, size);
 
-	char* ptr = reinterpret_cast<char*>(data);
+	char* ptr = static_cast<char*>(data);
 	int   result = 0;
 
 	while (size > 0)
@@ -1806,14 +1863,14 @@ template <class t_pixel_draw>
 void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
                 t_screen_rect const& layer_rect, t_bitmap_row const* rows, unsigned char const* data, t_pixel_draw pixel_draw)
 {
-	t_screen_point offset = dest_point - rect.top_left();
+	t_screen_point dest_offset = dest_point - rect.top_left();
 	t_screen_rect  dest_rect;
 
-	dest_rect = intersection(intersection(rect, layer_rect) + offset, dest.get_rect());
+	dest_rect = intersection(intersection(rect, layer_rect) + dest_offset, dest.get_rect());
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 
-	rect = dest_rect - offset - layer_rect.top_left();
+	rect = dest_rect - dest_offset - layer_rect.top_left();
 
 	int                 height = dest_rect.height();
 	int                 pitch = dest.get_pitch();

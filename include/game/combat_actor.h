@@ -1,7 +1,7 @@
 // An object of the battlefield that moves: a creature with the pictures of its model.
 //
 // Evidence: partial. The virtual functions stand in the order of the table 0x00982540 of t_combat_creature, the members come from
-// the constructor 0x005D5060, the setters behind it and the reader 0x005D5C90.
+// the constructor 0x005d5060, the setters behind it and the reader 0x005d5c90.
 #ifndef COMBAT_ACTOR_H
 #define COMBAT_ACTOR_H
 
@@ -137,10 +137,8 @@ public:
 	}
 
 	virtual t_combat_object_type get_object_type() const;
-
-protected:
-	virtual bool read(t_combat_reader& reader);
-	virtual bool write(t_combat_writer& writer) const;
+	virtual bool                 read(t_combat_reader& reader);
+	virtual bool                 write(t_combat_writer& writer) const;
 };
 
 #endif

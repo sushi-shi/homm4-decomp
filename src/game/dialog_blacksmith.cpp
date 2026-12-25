@@ -139,8 +139,8 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 VA(0x006721c0, 0x352)
 void t_dialog_blacksmith::create_creature_windows()
 {
-	t_screen_point point;
 	t_screen_rect  rect = m_bitmaps->find("army_display")->get_rect();
+	t_screen_point point;
 
 	point = rect.top_left();
 	point.y += rect.height() / 2;
@@ -163,7 +163,7 @@ void t_dialog_blacksmith::create_creature_windows()
 }
 
 VA(0x00672520, 0x126a)
-void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char const* kind, t_window* parent,
+void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* kind, t_window* parent,
                                               t_blacksmith_item_struct* item, int index)
 {
 	t_screen_rect         rect;

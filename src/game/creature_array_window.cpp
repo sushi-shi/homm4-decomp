@@ -3,6 +3,7 @@
 #include "abbreviate_number.h"
 #include "adventure_frame.h"
 #include "artifact.h"
+#include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -275,12 +276,6 @@ static char const* k_ring_names[3][3] = {
 	{ "bottom_left", "bottom", "bottom_right" }
 };
 
-struct t_ring_place
-{
-	int row;
-	int column;
-};
-
 DATA(0x00984b50)
 static t_ring_place const k_ring_places[4][t_creature_array::k_size] = {
 	{ { 1, 0 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 2 } },
@@ -403,9 +398,6 @@ int t_creature_array_window::get_frame_height() const
 {
 	return m_windows[0].m_ring->get_height();
 }
-
-extern t_external_string const k_text_hit_points;
-extern t_external_string const k_text_spell_points;
 
 VA(0x00644cd0, 0x9fc)
 void t_creature_array_window::update(bool dragging)
@@ -547,6 +539,17 @@ void t_creature_array_window::toggle_highlight(int slot)
 
 	windows.m_ring->set_visible(highlighted);
 	windows.m_highlight->set_visible(!highlighted);
+}
+
+// Dead in retail (never called).
+bool t_creature_array_window::is_slot_highlighted(int slot)
+{
+	if (slot < 0 || slot > t_creature_array::k_size)
+		return false;
+
+	t_creature_windows& windows = m_windows[slot];
+
+	return windows.m_highlight->is_visible();
 }
 
 VA(0x00645800, 0x160)
@@ -1046,8 +1049,8 @@ int t_creature_array_window::get_transfer_cost(t_creature_stack const& stack, t_
 VA(0x00647660, 0x442)
 void t_creature_array_window::swap(t_creature_array_window* other)
 {
-	t_creature_array& army = *m_army;
 	t_creature_array& other_army = *other->m_army;
+	t_creature_array& army = *m_army;
 	int               i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)

@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_header_table::fill_obstacle_array(std::vector<t_combat_header_obstacle_data> &) const	dc90f959f1b0	h4-combatwin	no difference to 2002
+t_combat_header_table::insert(const std::string &, const t_combat_object_model_base &)	9f871d668d83	h4-combatwin	no difference to 2002
+t_combat_header_table::read(std::streambuf &)	ebe2fb02c532	h4-combatwin	no difference to 2002
+t_combat_header_table::read_string(std::streambuf &, std::string &)	276c31835dd7	h4-combatwin	no difference to 2002
+t_combat_header_table::set_date(long, long, long, long, long)	cea2965854c3	h4-combatwin	no difference to 2002
+t_combat_header_table::size() const	bfb134f5a9e7	h4-combatwin	no difference to 2002
+t_combat_header_table::t_combat_header_table()	b4f911769096	h4-combatwin	no difference to 2002
+t_combat_header_table::write(std::streambuf &) const	89cd4ac5ce99	h4-combatwin	no difference to 2002
+t_combat_header_table::write_string(std::streambuf &, const std::string &) const	86b3914594bc	h4-combatwin	no difference to 2002
+t_combat_header_table::~t_combat_header_table()	b4f911769096	h4-combatwin	no difference to 2002

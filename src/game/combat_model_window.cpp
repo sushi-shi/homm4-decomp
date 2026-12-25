@@ -215,11 +215,11 @@ void t_combat_actor_display::set_action(t_combat_actor_action_id action)
 	invalidate();
 	switch (action)
 	{
-	case k_combat_actor_action_walk: // for six seconds
-		m_repeat_count = (get_frames_per_second() * 6 + get_frame_count() - 1) / get_frame_count();
-		break;
 	case k_combat_actor_action_wait:
 		m_repeat_count = (get_frames_per_second() * 2 + get_frame_count() - 1) / get_frame_count();
+		break;
+	case k_combat_actor_action_walk: // for six seconds
+		m_repeat_count = (get_frames_per_second() * 6 + get_frame_count() - 1) / get_frame_count();
 		break;
 	default:
 		m_repeat_count = 1;
@@ -256,10 +256,9 @@ static t_bitmap_group_cache layout_cache("control.creature_model");
 VA(0x006054d0, 0x18f)
 void t_combat_model_window::initialize()
 {
-	m_layout = layout_cache.get(0);
-
 	t_screen_rect rect;
 
+	m_layout = layout_cache.get(0);
 	rect = m_layout->find("1_of_1")->get_rect();
 	double        scale_x = double(get_width()) / rect.width();
 	double        scale_y = double(get_height()) / rect.height();
@@ -298,34 +297,40 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 	t_screen_rect                      place;
 	t_cached_ptr<t_actor_sequence>     sequence;
 	std::string                        name;
-	t_screen_point                     position(0, 0);
+	t_screen_point                     position;
 	int                                footprint_size = model->get_footprint_size();
 
 	m_actors.clear();
 
-	t_combat_actor_action_id action = model->has_action(k_combat_actor_action_walk, k_direction_southwest)
-	                                      ? k_combat_actor_action_walk
-	                                      : k_combat_actor_action_wait;
+	t_combat_actor_action_id action;
+
+	if (model->has_action(k_combat_actor_action_walk, k_direction_southwest))
+		action = k_combat_actor_action_walk;
+	else
+		action = k_combat_actor_action_wait;
 
 	cache = model->get_sequence_cache(action, k_direction_southwest);
 	sequence = cache.get(0);
 	rect = sequence->get_rect();
 
 	int footprint_height = footprint_size * 16 * m_scale;
+	int actor_count;
 
 	// As many creatures as fit into the window.
-	for (; count > 1; count--)
+	for (actor_count = count; actor_count > 1; actor_count--)
 	{
-		name = format_string("1_of_%i", count);
+		name = format_string("1_of_%i", actor_count);
 
 		place = m_layout->find(name)->get_rect();
 
-		if (!(place.width() * m_scale < rect.width() || place.height() * m_scale < rect.height()))
+		if (place.width() * m_scale < rect.width())
+			continue;
+		if (place.height() * m_scale >= rect.height())
 			break;
 	}
-	for (int i = 1; i <= count; i++)
+	for (int i = 1; i <= actor_count; i++)
 	{
-		name = format_string("%i_of_%i", i, count);
+		name = format_string("%i_of_%i", i, actor_count);
 
 		place = m_layout->find(name)->get_rect();
 

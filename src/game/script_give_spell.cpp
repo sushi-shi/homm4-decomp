@@ -28,7 +28,7 @@ namespace
 	};
 }
 
-VA(0x0082BDA0, 0xbe)
+VA(0x0082bda0, 0xbe)
 bool t_script_give_spell::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_hero_action::read_from_map(stream, version))
@@ -37,7 +37,7 @@ bool t_script_give_spell::read_from_map(std::streambuf& stream, int version)
 	return m_spell >= 0 && m_spell < k_spell_count && is_teachable(m_spell);
 }
 
-VA(0x0082BE60, 0x91)
+VA(0x0082be60, 0x91)
 bool t_script_give_spell::read(std::streambuf& stream, int version)
 {
 	if (!t_script_hero_action::read(stream, version))
@@ -46,7 +46,7 @@ bool t_script_give_spell::read(std::streambuf& stream, int version)
 	return m_spell >= 0 && m_spell < k_spell_count;
 }
 
-VA(0x0082BF00, 0x7d)
+VA(0x0082bf00, 0x7d)
 bool t_script_give_spell::write(std::streambuf& stream) const
 {
 	if (!t_script_hero_action::write(stream))
@@ -55,7 +55,7 @@ bool t_script_give_spell::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x0082BF80, 0x86)
+VA(0x0082bf80, 0x86)
 void t_script_give_spell::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_give_spell_execution_context const* context = dynamic_cast<t_give_spell_execution_context const*>(execution.get());
@@ -64,12 +64,12 @@ void t_script_give_spell::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_scri
 		dialog->add_spell(get_spell(), false);
 }
 
-VA(0x0082C010, 0x110)
+VA(0x0082c010, 0x110)
 void t_script_give_spell::do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	if (hero == 0)
 		return;
-	if (hero->get_known_spells().test(get_spell()))
+	if (hero->in_spellbook(get_spell()))
 		return;
 
 	bool learned = hero->learn_spell(get_spell());

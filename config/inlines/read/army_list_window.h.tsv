@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_army_list_window::get_max_index()	7d95acf28397	names3	read beside 2002, nothing lost
+t_army_list_window::get_num_armies()	1e076fe889ea	names3	read beside 2002, nothing lost
+t_army_list_window::get_num_rings()	82e25d2e9a96	names3	read beside 2002, nothing lost
+t_army_list_window::move_list(int)	ecc9af12f803	names3	read beside 2002, nothing lost
+t_army_list_window::set_double_click_handler(t_handler_1<t_army *>)	da0f054c9333	names3	read beside 2002, nothing lost
+t_army_list_window::set_limit_handler(t_handler_1<int>)	6ea926769977	names3	read beside 2002, nothing lost
+t_army_list_window::set_select_handler(t_handler_1<t_army *>)	b2af74d0c58b	names3	read beside 2002, nothing lost

@@ -137,6 +137,7 @@ public:
 	{
 		m_drag_validate_handler = handler;
 	}
+	bool is_slot_highlighted(int slot);
 	void set_highlight(int slot, bool highlighted);
 	void set_select_handler(t_handler_2<t_creature_array_window*, int> handler)
 	{
@@ -150,9 +151,9 @@ public:
 	void toggle_highlight(int slot);
 	void update(bool dragging);
 
+protected:
 	virtual void on_close();
 
-protected:
 	// A bar with a border.
 	struct t_bar_graph
 	{
@@ -163,7 +164,7 @@ protected:
 
 		t_bitmap_layer_window* m_border;
 		t_bitmap_layer_window* m_bar;
-		char                   m_unknown_8[8];
+		char                   m_unknown_8[8]; // Dead in retail (never used): the size of the class shows them
 	};
 
 	struct t_creature_windows
@@ -211,7 +212,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>                         m_divide_cursor_bitmaps;
 	t_handler_2<t_creature_array_window*, int>           m_double_click_handler;
 	t_handler_2<t_drag_drop_validate_data const&, bool&> m_drag_validate_handler;
-	t_cached_ptr<t_bitmap_group>                         m_unknown_f4;
+	t_cached_ptr<t_bitmap_group>                         m_unknown_f4; // Dead in retail (never used): the constructor shows it, nothing names it
 	bool                                                 m_in_divide_mode;
 	t_counted_ptr<t_linked_windows>                      m_linked_windows;
 	t_cached_ptr<t_bitmap_group>                         m_rings;

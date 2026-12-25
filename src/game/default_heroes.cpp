@@ -53,8 +53,6 @@ namespace
 		int const* m_use_counts;
 	};
 
-	DATA(0x00ab7f70)
-	bool                          g_table_is_read;
 	DATA(0x00ab7f60)
 	std::vector<t_hero_biography> g_default_heroes;
 	DATA(0x00ab7f58)
@@ -79,8 +77,8 @@ namespace
 			biography.keyword = (*row)[0];
 			biography.portrait_id = find_hero_portrait(biography.keyword);
 			biography.name = (*row)[1];
-			biography.is_male = _strcmpi((*row)[2].c_str(), "male") == 0;
-			biography.is_generic = _strcmpi((*row)[3].c_str(), "generic") == 0;
+			biography.is_male = stricmp((*row)[2].c_str(), "male") == 0;
+			biography.is_generic = stricmp((*row)[3].c_str(), "generic") == 0;
 			biography.hero_class = get_hero_class((*row)[3]);
 			biography.text = (*row)[4];
 
@@ -113,10 +111,13 @@ namespace
 
 	inline void read_table()
 	{
-		if (!g_table_is_read)
+		DATA(0x00ab7f70)
+		static bool initialized = false;
+
+		if (!initialized)
 		{
 			read_table_helper();
-			g_table_is_read = true;
+			initialized = true;
 		}
 	}
 }
@@ -131,15 +132,17 @@ t_default_hero_list::t_default_hero_list()
 
 	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		int portrait_id = g_default_heroes[i].portrait_id;
+		t_hero_biography const& biography = g_default_heroes[i];
 
-		if (portrait_id > maximum)
-			maximum = portrait_id;
+		if (biography.portrait_id > maximum)
+			maximum = biography.portrait_id;
 	}
 	m_portrait_use_counts.insert(m_portrait_use_counts.end(), maximum + 1, 0);
 	m_biography_use_counts.insert(m_biography_use_counts.end(), g_default_heroes.size(), 0);
 }
 
+// The least used generic biography of the same sex. The table has 100 for men and 95 for women; none names a portrait, so
+// all are available, and best always gets a value.
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {
@@ -298,7 +301,7 @@ bool t_default_hero_list::read(std::streambuf& stream)
 	return true;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 std::string get_default_biography(int biography_id)
 {
 	read_table();
@@ -334,7 +337,7 @@ t_default_hero get_default_hero(int biography_id)
 	return result;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 t_hero_class get_default_hero_class(int biography_id)
 {
 	read_table();
@@ -342,7 +345,7 @@ t_hero_class get_default_hero_class(int biography_id)
 	return g_default_heroes[biography_id].hero_class;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool get_default_is_male(int biography_id)
 {
 	read_table();
@@ -371,9 +374,9 @@ bool hero_allowed_by_default(int portrait_id)
 {
 	read_table();
 
-	int biography_id = g_portrait_to_biography_id_table[portrait_id];
+	int biography_id = get_default_biography_id_from_portrait_id(portrait_id);
 
-	if (biography_id < 0 || biography_id >= g_default_heroes.size())
-		return false;
-	return g_default_heroes[biography_id].is_allowed;
+	if (biography_id >= 0 && biography_id < g_default_heroes.size())
+		return g_default_heroes[biography_id].is_allowed;
+	return false;
 }

@@ -66,7 +66,6 @@ static int const k_max_level = 70;
 static int const k_oldest_map_version = 8;
 static int const k_archery_shots = 12;
 static int const k_last_backpack_place = 32000;
-static int const k_maximum_primary_skills = 5;
 
 DATA(0x00abaeb0)
 t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);
@@ -305,7 +304,7 @@ void t_hero::initialize()
 	m_uses_spellcaster_model = false;
 	m_ai_importance = 0;
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
-	std::fill(m_built_in_events, m_built_in_events + k_built_in_event_count,
+	std::fill(m_built_in_events, m_built_in_events + k_hero_scriptable_event_count,
 	          t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
 }
 
@@ -442,10 +441,10 @@ std::vector<t_skill> t_hero::get_primary_skills() const
 {
 	std::vector<t_skill> result;
 
-	for (int i = 0; i < k_primary_skill_count; i++)
+	for (t_skill_type skill = t_skill_type(0); skill < k_primary_skill_count; enum_incr(skill))
 	{
-		if (m_skills[i] >= k_mastery_basic)
-			result.push_back(t_skill(t_skill_type(i), m_skills[i]));
+		if (m_skills[skill] >= k_mastery_basic)
+			result.push_back(t_skill(skill, m_skills[skill]));
 	}
 	return result;
 }
@@ -462,7 +461,7 @@ std::vector<t_skill> t_hero::get_upgradable_skills() const
 		get_primary_skill(skill.type);
 		if (skill.mastery < k_mastery_basic || skill.mastery >= k_mastery_grandmaster)
 			continue;
-		skill.mastery = t_skill_mastery(skill.mastery + 1);
+		enum_incr(skill.mastery);
 		if (can_learn(skill))
 			result.push_back(t_skill(skill.type, skill.mastery));
 	}
@@ -844,13 +843,13 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 
 	increase_existing_skills(*this, choices, map, chosen);
 	increase_existing_skills(*this, choices, map, chosen);
-	if (primary_skill_count == k_maximum_primary_skills)
+	if (primary_skill_count == k_primary_skill_limit)
 		increase_existing_skills(*this, choices, map, chosen);
 	if (choices.size() < 3 && !chosen[k_skill_toughness])
 	{
 		// Toughness comes back every third level.
 		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
-		    && (primary_skill_count < k_maximum_primary_skills || get_skill(k_skill_toughness) > k_mastery_none)
+		    && (primary_skill_count < k_primary_skill_limit || get_skill(k_skill_toughness) > k_mastery_none)
 		    && m_level >= m_last_toughness_offer + 3 && allowed_skills.test(k_skill_toughness))
 		{
 			skill.type = k_skill_toughness;
@@ -870,7 +869,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 			total += m_skills[skill.type] + 1;
 		if (total / 6 < primary_skill_count)
 			increase_existing_skills(*this, choices, map, chosen);
-		else if (primary_skill_count < k_maximum_primary_skills)
+		else if (primary_skill_count < k_primary_skill_limit)
 		{
 			add_primary_skill(choices, map, chosen);
 			has_new_skill = true;
@@ -888,7 +887,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 			skill.mastery = t_skill_mastery(m_skills[skill.type] + 1);
 			if (skill.mastery == k_mastery_basic && !map.get_allowed_skills()[skill.type])
 				continue;
-			if (primary_skill_count >= k_maximum_primary_skills && skill.type < k_primary_skill_count
+			if (primary_skill_count >= k_primary_skill_limit && skill.type < k_primary_skill_count
 			    && skill.mastery == k_mastery_basic)
 				continue;
 			if (skill.mastery < k_skill_mastery_count && can_learn(skill))
@@ -910,7 +909,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 			skill.mastery = t_skill_mastery(m_skills[skill.type] + 1);
 			if (skill.mastery == k_mastery_basic && !map.get_allowed_skills()[skill.type])
 				continue;
-			if (primary_skill_count >= k_maximum_primary_skills && skill.type < k_primary_skill_count
+			if (primary_skill_count >= k_primary_skill_limit && skill.type < k_primary_skill_count
 			    && skill.mastery == k_mastery_basic)
 				continue;
 			if (skill.mastery < k_skill_mastery_count && can_learn(skill))
@@ -1329,7 +1328,7 @@ void t_hero::get_income(int day, t_material_array& result) const
 			int period = 200 / remainder;
 			int shifted_day = day;
 
-			if (i <= 2)
+			if (i <= k_ore)
 				shifted_day += (i - 1) * period / 2;
 			else
 				shifted_day += (i - 3) * period / 4;
@@ -1442,7 +1441,7 @@ int t_hero::get_spell_power(t_spell spell, t_abstract_grail_data_source const& g
 	t_town_type alignment = get_spell_alignment(spell);
 	int         percentage = 20 * (m_skills[k_spell_power_skills[alignment]] + 1);
 
-	if (spell_is(spell, 0x2000, false))
+	if (spell_is(spell, k_spell_property_damage, false))
 		percentage += k_sorcery_bonus[m_skills[k_skill_sorcery] + 1];
 	percentage += get_artifact_spell_power_modifier(*this, spell);
 	percentage += grail_data.get_grail_spell_bonus(alignment);
@@ -1491,7 +1490,7 @@ void t_hero::learn_all_spells_cheat()
 {
 	for (t_spell i = t_spell(0); i < k_spell_count; enum_incr(i))
 	{
-		if (spell_is(i, 0x10000000, false))
+		if (spell_is(i, k_spell_property_teachable, false))
 			m_known_spells.set(i);
 	}
 }
@@ -1916,14 +1915,15 @@ bool t_hero::read_triggerable_events_from_map(std::streambuf& stream, int versio
 VA(0x0072fb50, 0xb38)
 bool t_hero::read_events(std::streambuf& stream, int version)
 {
-	int i;
-	int script_version = 0;
+	t_hero_scriptable_event event_type;
+	int                     i;
+	int                     script_version = 0;
 
 	if (version < 4)
 		return true;
 	if (version > 4)
 		script_version = get<unsigned short>(stream);
-	for (i = 0; i < k_built_in_event_count; i++)
+	for (event_type = k_hero_event_begin_combat; event_type < k_hero_scriptable_event_count; enum_incr(event_type))
 	{
 		t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
@@ -1934,7 +1934,7 @@ bool t_hero::read_events(std::streambuf& stream, int version)
 		}
 		else if (!event->read(stream, script_version))
 			return false;
-		m_built_in_events[i] = event;
+		m_built_in_events[event_type] = event;
 	}
 
 	std::vector<t_counted_ptr<t_ownable_timed_event> >       timed_events;
@@ -2038,13 +2038,14 @@ bool t_hero::read_ai_importance_from_map(std::streambuf& stream, int version)
 VA(0x00730690, 0x1f6)
 bool t_hero::write_events(std::streambuf& stream) const
 {
-	int i;
-	int count;
+	t_hero_scriptable_event event_type;
+	int                     i;
+	int                     count;
 
 	put<short>(stream, t_abstract_script_action::get_version());
-	for (i = 0; i < k_built_in_event_count; i++)
+	for (event_type = k_hero_event_begin_combat; event_type < k_hero_scriptable_event_count; enum_incr(event_type))
 	{
-		if (!m_built_in_events[i]->write(stream))
+		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
@@ -2145,7 +2146,7 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 {
 	if (m_skills[skill.type] >= skill.mastery)
 		return;
-	if (m_skills[get_primary_skill(skill.type)] == k_mastery_none && get_primary_skill_count() >= k_maximum_primary_skills)
+	if (m_skills[get_primary_skill(skill.type)] == k_mastery_none && get_primary_skill_count() >= k_primary_skill_limit)
 		return;
 
 	std::vector<t_automatic_spell_set> const& sets = get_automatic_spells();
@@ -2959,9 +2960,9 @@ void t_hero::store(t_hero_carryover_data& data) const
 }
 
 VA(0x00733b80, 0x51)
-void t_hero::set_built_in_events(t_counted_ptr<t_ownable_built_in_event> const (&events)[3])
+void t_hero::set_built_in_events(t_counted_ptr<t_ownable_built_in_event> const (&events)[k_hero_scriptable_event_count])
 {
-	std::copy(events, events + 3, m_built_in_events);
+	std::copy(events, events + k_hero_scriptable_event_count, m_built_in_events);
 }
 
 VA(0x00733be0, 0x13)
@@ -3018,6 +3019,12 @@ bool t_hero::mark_eluded(t_army const& army)
 	if (army.get_owner() != 0)
 		return false;
 	return m_eluded_armies.insert(army.get_global_id()).second;
+}
+
+// Dead in retail (never called): mark_eluded() tells the same.
+bool t_hero::was_eluded(t_army const& army) const
+{
+	return m_eluded_armies.count(army.get_global_id()) > 0;
 }
 
 VA(0x00733f20, 0x1b)

@@ -27,6 +27,7 @@ int t_owned_scriptable_adv_object::get_version() const
 VA(0x007d7130, 0x57)
 bool t_owned_scriptable_adv_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
+	assert(version >= 0 && version <= k_version);
 	if (version < 1)
 		return true;
 	if (!t_owned_adv_object::read(stream, type, version))
@@ -45,6 +46,7 @@ bool t_owned_scriptable_adv_object::read_from_map(std::streambuf& stream, t_prog
 {
 	int color;
 
+	assert(version >= 0 && version <= k_version);
 	if (version >= 1)
 	{
 		color = get<unsigned char>(stream);
@@ -129,23 +131,22 @@ bool t_owned_scriptable_adv_object::process_triggerable_events(t_adventure_map& 
 	{
 		t_counted_ptr<t_ownable_triggerable_event>& event = m_events[i];
 
-		if (string_insensitive_compare(event->get_name(), name) != 0)
-			continue;
-		if (!event->ownership_test(get_owner()))
-			continue;
-		event->execute_effects(map.get_current_player(), get_adventure_frame());
-
-		t_abstract_script_action const& script = event->get_script();
-
-		script.execute(t_script_context_object(&map, this));
-		if (map.is_game_over())
-			return false;
-		if (t_abstract_script_action::pending_removal())
+		if (string_insensitive_compare(event->get_name(), name) == 0 && event->ownership_test(get_owner()))
 		{
-			t_abstract_script_action::clear_removal();
-			event = new t_ownable_triggerable_event;
+			event->execute_effects(map.get_current_player(), get_adventure_frame());
+
+			t_abstract_script_action const& script = event->get_script();
+
+			script.execute(t_script_context_object(&map, this));
+			if (map.is_game_over())
+				return false;
+			if (t_abstract_script_action::pending_removal())
+			{
+				t_abstract_script_action::clear_removal();
+				event = new t_ownable_triggerable_event;
+			}
+			result = true;
 		}
-		result = true;
 	}
 	if (result)
 		get_adventure_frame()->update();

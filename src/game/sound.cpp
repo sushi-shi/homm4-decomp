@@ -5,6 +5,7 @@
 #include <windows.h>
 
 #include <dsound.h>
+#include <assert.h>
 #include <math.h>
 #include <string.h>
 
@@ -139,7 +140,7 @@ namespace
 		IDirectSoundNotify*                  m_notify;       // always 0
 		int                                  m_half_size;
 		bool                                 m_is_streamed;
-		int                                  m_unknown_64;
+		int                                  m_half_size_percent; // Dead in retail (never read)
 		int                                  m_volume;
 		int                                  m_target_volume;
 		t_counted_ptr<t_direct_sound_object> m_direct_sound;
@@ -271,6 +272,7 @@ IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, i
 	DSBUFFERDESC        description;
 	IDirectSoundBuffer* buffer;
 
+	assert(m_direct_sound != 0);
 	memset(&description, 0, sizeof(description));
 	description.dwSize = sizeof(description);
 	description.dwFlags = flags;
@@ -387,6 +389,7 @@ namespace
 		: t_playing_sound(sound)
 	{
 		m_direct_sound = &get_direct_sound();
+		assert(m_direct_sound);
 		m_is_streamed = true;
 		m_is_finished = false;
 		m_buffer_size = m_sound.m_sound->get_samples_per_second() * m_sound.m_sound->get_channels()
@@ -397,7 +400,7 @@ namespace
 			m_buffer_size = m_sound.m_sound->get_size();
 		}
 		m_half_size = m_buffer_size / 2;
-		m_unknown_64 = m_half_size * 0.01;
+		m_half_size_percent = m_half_size * 0.01;
 		m_bytes_left = m_sound.m_sound->get_size();
 		m_volume = m_target_volume = DSBVOLUME_MIN;
 		m_notify = 0;
@@ -527,6 +530,7 @@ namespace
 		if (!fade)
 		{
 			m_volume = volume;
+			assert(volume >= DSBVOLUME_MIN && volume <= DSBVOLUME_MAX);
 			m_buffer->SetVolume(volume);
 		}
 	}
@@ -590,7 +594,8 @@ namespace
 			if (!fade_in)
 			{
 				m_volume = volume;
-				m_buffer->SetVolume(volume);
+				assert(m_volume >= DSBVOLUME_MIN && m_volume <= DSBVOLUME_MAX);
+				m_buffer->SetVolume(m_volume);
 			}
 		}
 		else
@@ -601,6 +606,8 @@ namespace
 				m_volume = volume;
 			if (m_buffer == 0)
 				create_buffer();
+			assert(m_buffer != 0);
+			assert(m_volume >= DSBVOLUME_MIN && m_volume <= DSBVOLUME_MAX);
 			m_buffer->SetVolume(m_volume);
 
 			int flags = DSBPLAY_TERMINATEBY_PRIORITY;
@@ -643,6 +650,8 @@ namespace
 		unsigned long size_2;
 
 		m_buffer->Lock(start, size, &data_1, &size_1, &data_2, &size_2, 0);
+		assert(size_2 == 0);
+		assert(size_1 == size);
 		if (size > m_bytes_left)
 			size = m_bytes_left;
 		m_bytes_left -= size;

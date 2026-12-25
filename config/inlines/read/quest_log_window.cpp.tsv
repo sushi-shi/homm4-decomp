@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_quest_log_window::close_clicked(t_button *)	48e0dd101c95	h4-townwin	read beside 2002, nothing lost
+t_quest_log_window::create_quests_windows()	bf9f07984956	h4-townwin	2002 has two calls more between the text and the button; not found
+t_quest_log_window::gather_data()	5f0b3d44ebed	h4-townwin	2002 has two calls more on the object before the cast; its declarations cost exactness
+t_quest_log_window::mini_map_clicked(t_button *, int)	ff87f73d4a17	h4-townwin	read beside 2002, nothing lost
+t_quest_log_window::scrollbar_move(t_scrollbar *, int)	30d717e94053	h4-townwin	read beside 2002, nothing lost
+t_quest_log_window::show_quests(int)	9fdd932c4b47	h4-townwin	read beside 2002, nothing lost
+t_quest_log_window::t_quest_log_window(t_window *, t_adventure_frame *)	112d2aa51179	h4-townwin	2002 stores the frame where Complete has the listener

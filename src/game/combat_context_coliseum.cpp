@@ -89,8 +89,8 @@ t_combat_context_type t_combat_context_coliseum::get_type() const
 	return k_combat_context_coliseum;
 }
 
-// Evidence: folded with t_combat_object_base::is_permanent.
-// The Mac program has it at this place (0x616760).
+// Evidence: folded with t_combat_object_base::is_permanent. The Mac version has it
+// at this place (0x616760).
 bool t_combat_context_coliseum::keeps_artifacts() const
 {
 	return true;
@@ -205,8 +205,8 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 	return true;
 }
 
-// Evidence: folded with t_combat_object_base::is_permanent.
-// The Mac program has it at this place (0x6159e0).
+// Evidence: folded with t_combat_object_base::is_permanent. The Mac version has it
+// at this place (0x6159e0).
 bool t_combat_context_coliseum::save_allowed() const
 {
 	return true;

@@ -40,7 +40,7 @@ t_battlefield::add(t_combat_creature *)	a88781b45d7b	end_combat: creature outsid
 t_battlefield::add_action(t_handler, bool)	7a28b04bed02	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::add_attack(t_combat_creature *, t_attackable_object *, bool, const t_combat_action_message &)	735b1e8d850e	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::add_creature_label(t_abstract_combat_object *)	097748ad56f4	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::add_damage_text(const t_combat_creature &, int, int)	2860e9413ffa	not compiled again on 25 December 2025; untried: which local is set to 0 behind the first text window (a width or an offset of the second text)
+t_battlefield::add_damage_text(const t_combat_creature &, int, int)	2860e9413ffa	not compiled again on 25 December 2026; untried: which local is set to 0 behind the first text window (a width or an offset of the second text)
 t_battlefield::add_drift_window(t_timed_window *)	56e0c842bbe6	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::add_gate(t_stationary_combat_object *)	281ffea0b926	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::add_prompt(t_combat_creature &, const std::string &)	9027b2dc7864	end_combat: creature outside of the loops, armies and players as locals
@@ -73,13 +73,13 @@ t_battlefield::calculate_surrender_cost(bool) const	70039ca5b767	end_combat: cre
 t_battlefield::can_force_surrender(bool, const t_hero *&, t_skill &)	f7fc73fa77f5	Complete's own: 2002 has get_charm alone, in combat_ai; read whole
 t_battlefield::can_place(const t_combat_object_base &, const t_map_point_2d &) const	40eba69b2d6e	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::can_place(const t_map_point_2d &, int) const	300fa8114dc0	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::can_retreat(bool, std::string *) const	5d1cb2440a66	not looked at on 25 December 2025; untried: the whole body of 2002 with the garrison of the context, the town, the hero and find_nearest_town
+t_battlefield::can_retreat(bool, std::string *) const	5d1cb2440a66	not looked at on 25 December 2026; untried: the whole body of 2002 with the garrison of the context, the town, the hero and find_nearest_town; before: not looked at on 25 December 2025; untried: the whole body of 2002 with the garrison of the context, the town, the hero and find_nearest_town; before: 2002 decides here what Complete reads from t_combat_escape_data: the context's garrison object forbids it, then the town, a hero among the creatures and find_nearest_town; left: not compiled so, the texts and their order are the same
 t_battlefield::can_see(const t_combat_creature &, const t_combat_creature &) const	96a7ae728990	Complete's own test for the same creature; compiled so: equal
 t_battlefield::can_see_cell(const t_combat_creature &, const t_map_point_2d &) const	039390f8b4a6	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::can_see_cell(const t_combat_creature &, const t_map_point_2d &, t_ranged_result &) const	7af175a26213	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::can_see_subcell(const t_combat_creature &, const t_map_point_2d &, t_ranged_result &) const	f12a1e5b9e96	equal but for Complete's extra argument; compiled so: equal
 t_battlefield::can_shoot(const t_combat_creature &) const	ba59eeb9f9aa	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::can_surrender(bool, std::string *) const	ddd0b637114b	not looked at on 25 December 2025; untried: the whole body of 2002, as in can_retreat
+t_battlefield::can_surrender(bool, std::string *) const	ddd0b637114b	not looked at on 25 December 2026; untried: the whole body of 2002, as in can_retreat; before: not looked at on 25 December 2025; untried: the whole body of 2002, as in can_retreat; before: as can_retreat: 2002 decides here what Complete reads from t_combat_escape_data; left: not compiled so
 t_battlefield::cancel_spell()	7374e66ef1cb	Complete's own: m_is_dialog_delay; compiled so: equal
 t_battlefield::cast_default_spell(const t_screen_point &)	948f1f560ec5	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::cast_spell(const t_combat_creature &, t_combat_creature &, t_spell, const t_combat_action_message &, int)	8addb4a87d26	end_combat: creature outside of the loops, armies and players as locals
@@ -108,7 +108,7 @@ t_battlefield::crosses_wall(const t_map_point_2d &, const t_map_point_2d &) cons
 t_battlefield::cursor_mode_menu(t_button *)	7882b43d9e08	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::defend()	6bc593a8bb58	Complete's own: m_action_is_announced = false; compiled so: equal
 t_battlefield::end_animation(t_combat_creature &)	09cf27f68303	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::end_combat()	7d0da6d59f42	tried 25 December 2025: one i for both loops 99.83, one address with its two registers the other way round; a reference to the battlefield, the text or the place outside of the loop do not change it; untried: a name of another length for i or the armies
+t_battlefield::end_combat()	7d0da6d59f42	tried 25 December 2026: one i for both loops 99.83, one address with its two registers the other way round; a reference to the battlefield, the text or the place outside of the loop do not change it; untried: a name of another length for i or the armies
 t_battlefield::end_damage_spell(t_window *, t_end_damage_spell_data)	3ce5867c401f	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::end_dialog_delay()	eccf144efe5e	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::end_melee_attack(int, bool)	62391921c0f4	compiled without `returns`, with has_ability(k_ability_strike_and_return) and a test of an int member behind it (`m_distance > 0` fits, which member is not proven): equal
@@ -134,7 +134,7 @@ t_battlefield::get_attack_angle(t_screen_point, t_attackable_object *, t_attack_
 t_battlefield::get_attack_angles(const t_combat_creature &, const t_attackable_object &, t_attack_angle_list &) const	7fe68d33dbc1	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_berserk_targets(const t_combat_creature &, t_combat_creature_list &) const	3e679e6bbae1	nested if and the int local as in 2002
 t_battlefield::get_blocked_cursor() const	3f142237b3bf	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_breath_targets(const t_combat_creature &, const t_attackable_object &, const t_map_point_2d &, const t_map_point_2d &, bool) const	8b865cfaa255	not looked at on 25 December 2025; untried: names for the point in front of sign_of
+t_battlefield::get_breath_targets(const t_combat_creature &, const t_attackable_object &, const t_map_point_2d &, const t_map_point_2d &, bool) const	8b865cfaa255	not looked at on 25 December 2026; untried: names for the point in front of sign_of; before: not looked at on 25 December 2025; untried: names for the point in front of sign_of; before: the test for sanctuary is Complete's, the one for resistance to fire is not: 2002 has the parameter and the call too; compiled without the sanctuary: 46 calls, left 3 bytes, the place of a temporary point in front of sign_of
 t_battlefield::get_castle_wall_bonus() const	b1d7690ffc81	`int level` as in 2002
 t_battlefield::get_combat_window() const	9749219c3982	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_creature(const t_map_point_2d &) const	1a7259870620	end_combat: creature outside of the loops, armies and players as locals
@@ -150,7 +150,7 @@ t_battlefield::get_impeded_angles(const t_combat_creature &, const t_map_point_2
 t_battlefield::get_info_cursor() const	1311fa2c7174	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_last_battlefield_id() const	f07fbae54610	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_logical_point(const t_screen_point &) const	fef38a058f6a	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_melee_cursor(t_screen_point, t_attackable_object *, std::string &)	e0d30801c99b	not looked at on 25 December 2025; untried: the index of the cursor in a local, or a table with two indices
+t_battlefield::get_melee_cursor(t_screen_point, t_attackable_object *, std::string &)	e0d30801c99b	not looked at on 25 December 2026; untried: the index of the cursor in a local, or a table with two indices; before: not looked at on 25 December 2025; untried: the index of the cursor in a local, or a table with two indices; before: 2002 calls set_cursor_frame with the position and the cursor, and works out the target's position in front of it, which is never used; left: 10 bytes at the index of the cursor, not known
 t_battlefield::get_model_scale() const	848acf6d4237	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_move_cursor(const t_map_point_2d &, std::string &)	20b775c5f897	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_movement_shading_creature() const	e02a95f27aa9	end_combat: creature outside of the loops, armies and players as locals
@@ -200,7 +200,7 @@ t_battlefield::left_click(const t_screen_point &)	b69dbea3fcba	Complete's own: m
 t_battlefield::lost_remote_player(bool)	6a230afcd020	the side and m_lost_remote_player are Complete's, 2002 has no parameter; compiled so: equal
 t_battlefield::mark_gate(bool)	2ca4ad283d9b	costs 174, the game needs 175. Forms that keep the size and the calls of 2002: a closing return or a continue in the outer loop, a cast of is_open or of the rectangle to its own type 175; braces, an empty block, a macro for ((void)0) 176; continue in the inner loop, a t_map_point_3d 177; x = x + 1 for a counter 179; if (0) 185. None leaves a trace
 t_battlefield::missile_impact(t_combat_creature &, t_direction, t_counted_ptr<t_combat_creature>, bool, t_combat_action_message)	ba6bb241f98b	equal to 2002: set_current_direction without a test in front of it, exact; before: 2002 calls set_current_direction without the test before it; test is Complete's; compiled so: equal
-t_battlefield::missile_strike(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_missile_strike_data)	a7802257d848	tried 25 December 2025: target++ 95.54 in Complete; untried: more of 2002's body around the switch that Complete put in, 7 to 24 tuples
+t_battlefield::missile_strike(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_missile_strike_data)	a7802257d848	tried 25 December 2026: target++ 95.54 in Complete; untried: more of 2002's body around the switch that Complete put in, 7 to 24 tuples
 t_battlefield::move_object(t_abstract_combat_object &, const t_map_point_3d &)	9c2c74e55d27	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::move_to_attack(t_abstract_combat_object *, const t_map_point_2d &, bool)	698d586d8751	compiled without `returns`, with a cost of 16 bits read twice through a reference to the path data: equal; the reference is not exact in Complete (97 to 98), where the cost has 32 bits
 t_battlefield::multi_attack(t_combat_creature &, t_attackable_object &, bool, const t_combat_action_message &, bool)	6729fffcfd8a	compiled without the breath, with get_multi_attack_targets of three parameters: equal
@@ -216,7 +216,7 @@ t_battlefield::place_obstacle(const t_combat_object_model_cache &, const t_map_p
 t_battlefield::preload(t_combat_actor &, t_combat_actor_action_id, t_direction)	c5615d83bc06	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::preload_flinch(t_combat_creature &)	55f7487af907	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::preload_flinch(t_combat_creature &, t_direction)	b83eb374229f	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::raw_cell_hit_test(const t_point_2d<t_rational<int> > &, t_map_point_2d &) const	86b0baf49aea	tried 25 December 2025: 26 orders of the last statements; the terrain below and the row first, is_left and the corner behind the distance is one byte from 2002 (97.81 in Complete), no order is equal; untried: other types for the distance and the corner
+t_battlefield::raw_cell_hit_test(const t_point_2d<t_rational<int> > &, t_map_point_2d &) const	86b0baf49aea	tried 25 December 2026: 26 orders of the last statements; the terrain below and the row first, is_left and the corner behind the distance is one byte from 2002 (97.81 in Complete), no order is equal; untried: other types for the distance and the corner
 t_battlefield::read(std::streambuf &, t_combat_context *)	dc04b99194f4	compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here; the types of the numbers are those of the Mac program; before: compiled without the later versions, the test of the object, with the reader made behind the version and one number kept that Complete skips: equal; `count` has no initial value in 2002, with that a call changes here
 t_battlefield::remote_action_started(unsigned long)	4e7b82d986a2	the number of the action is an unsigned long, as in the Mac program; before: end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove(t_combat_creature *)	6b4391736fa3	end_combat: creature outside of the loops, armies and players as locals
@@ -231,14 +231,14 @@ t_battlefield::right_click(const t_screen_point &)	ee1a2a9e73ea	compiled without
 t_battlefield::sanctuary_cast(bool)	640eec8b1eeb	not in 2002; read: two assignments with get_adjusted_speed(), nothing written out
 t_battlefield::sanctuary_ended(bool)	867cf0f6278f	not in 2002; read: get_controller, is_active and get_adjusted_speed are called, nothing written out
 t_battlefield::select(t_combat_creature &, bool)	601ebffde344	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::select_next_creature()	7b6bd6008189	not compiled again on 25 December 2025; untried: names for the two bools from the version of 1.0
+t_battlefield::select_next_creature()	7b6bd6008189	not compiled again on 25 December 2026; untried: names for the two bools from the version of 1.0
 t_battlefield::select_next_creature(bool)	b438d3346935	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::select_target(t_combat_creature *)	857d91d1592d	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::select_targets(const t_combat_creature_list &)	9d4871049684	nested ifs, `current = position; position++` and target++ as in 2002; before: end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::select_targets(const t_map_point_2d &, const t_combat_creature &)	25d040d1273c	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_acting(t_combat_creature *)	4d11457e3bdf	compiled without hide_movement_shading, with the question for a network game in front of m_state and m_sequence_loader.clear() behind choose_action: equal; the empty pointer of set_melee_action is 2002's; before: asserts of 2002; hide_movement_shading and the last loops are Complete's; 2002 has one member call after choose_action
 t_battlefield::set_auto_combat(bool, bool)	acfe5fdbc5a3	compiled with get_player(side) and its is_local() for the window's is_remote(side), and with m_combat_window->process_action_messages() in front of m_state if the player is local: length and calls equal but for one byte that changes sides (55 3a, 2002 56 39); the text of the two assertions is not known; before: another body in 2002 (14 calls against 7: 28 18 d e 7 2c e 7 56 39 1d 7 15 a), not known; the pairs e 7 and d 7 are calls through m_combat_window, the last three are ours
-t_battlefield::set_buttons()	3a2a017a291e	not looked at on 25 December 2025; untried: nothing known, the rest of the note is Complete's own
+t_battlefield::set_buttons()	3a2a017a291e	not looked at on 25 December 2026; untried: nothing known, the rest of the note is Complete's own; before: not looked at on 25 December 2025; untried: nothing known, the rest of the note is Complete's own; before: compiled without the test for the window and the delay of a dialog, and with the automatic combat asked for one side only (`player = get_player(false); is_defender = player != 0 && !player->is_local(); if (m_auto_combat[is_defender])`): equal
 t_battlefield::set_combat_window(t_combat_window *)	6aa24b2bac5b	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_creature_drawing_order(t_combat_creature &)	d5aab3900427	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_current_action(t_combat_actor &, t_combat_actor_action_id, int)	d6fb7bb50d2c	assert(m_animation_count == 0) as in 2002, offset proves the member
@@ -247,7 +247,7 @@ t_battlefield::set_current_direction_and_action(t_combat_actor &, t_direction, t
 t_battlefield::set_current_frame_num(t_combat_actor &, int)	94145154bd07	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_cursor_frame(const t_map_point_2d &, t_bitmap_cursor &) const	a113fe7baa0e	compiled with the lines of get_turns_to_reach in it and a cost of 16 bits: equal
 t_battlefield::set_cursor_mode(t_combat_cursor_mode)	0fb1bb70d688	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::set_drawing_order(t_abstract_combat_object &)	3c3edda42506	tried 25 December 2025: place-- and place++ behind in the two loops 87.58 in Complete, with one int that nobody reads equal to 2002; its own cost moved by -90 to +60 changes no copy, so no missing statement explains it; untried: the postfix steps together with another way to compare the two objects
+t_battlefield::set_drawing_order(t_abstract_combat_object &)	3c3edda42506	tried 25 December 2026: place-- and place++ behind in the two loops 87.58 in Complete, with one int that nobody reads equal to 2002; its own cost moved by -90 to +60 changes no copy, so no missing statement explains it; untried: the postfix steps together with another way to compare the two objects
 t_battlefield::set_forbidden_cells()	0a90e8cbb7eb	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_influences()	06fa6c05c26e	creatures_begin()/creatures_end() and position++ as in 2002
 t_battlefield::set_passability(const t_battlefield_preset_map_in_game *)	b4f911769096	end_combat: creature outside of the loops, armies and players as locals
@@ -259,7 +259,7 @@ t_battlefield::show_breath_targets(t_combat_creature &, t_attackable_object &, c
 t_battlefield::show_good_morale()	90e17e02e562	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::show_movement_shading(t_combat_creature *)	6f04214a5a12	not in 2002; read: is_valid, get_data and get_turns_to_reach are called, nothing written out; the continue in the loop is a choice of ours, both forms are exact
 t_battlefield::show_multi_attack_targets(t_combat_creature &, t_attackable_object &, const t_screen_point &, bool)	d9cd3792c816	compiled without the breath, with get_multi_attack_targets of three parameters: equal
-t_battlefield::stamp(t_abstract_combat_object *, const t_combat_footprint &, const t_map_point_2d &)	c3bc5f496fab	tried 25 December 2025: the store in the loop of the rows only; untried: a flag set in the loop and asked nowhere, by name from a neighbour
+t_battlefield::stamp(t_abstract_combat_object *, const t_combat_footprint &, const t_map_point_2d &)	c3bc5f496fab	tried 25 December 2026: the store in the loop of the rows only; untried: a flag set in the loop and asked nowhere, by name from a neighbour
 t_battlefield::start_animation(t_combat_creature &, t_spell, const t_combat_action_message &)	7defad89847a	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::start_animation(t_combat_creature &, t_spell, t_handler_1<t_window *>, const t_combat_action_message &)	72c9e7a094c1	equal to 2002: the handler is called without a test for 0, exact; before: 2002 calls the handler without the test for 0, which is Complete's; compiled so: equal
 t_battlefield::start_damage_spell(t_counted_ptr<t_combat_creature>, t_combat_creature &, int, t_spell, const t_combat_action_message &)	d6bae5ec323e	compiled with 2002's end: the lightning chooses flinch or death by `target.get_new_damage() < target.get_total_hits(false, k_spell_none)`, one if/else with set_animation each and m_end_animation_handler, no apply_damage: equal
@@ -276,7 +276,7 @@ t_battlefield::t_end_damage_spell_data::t_end_damage_spell_data(t_combat_creatur
 t_battlefield::t_missile_strike_data::get_is_physical_attack() const	db8955396c33	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::t_missile_strike_data::get_message() const	323cf930176c	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::t_missile_strike_data::t_missile_strike_data(bool, const t_combat_action_message &)	5697baabf962	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::unstamp(t_abstract_combat_object *, const t_combat_footprint &, const t_map_point_2d &)	28fbfd49ac62	tried 25 December 2025: as stamp; untried: as stamp
+t_battlefield::unstamp(t_abstract_combat_object *, const t_combat_footprint &, const t_map_point_2d &)	28fbfd49ac62	tried 25 December 2026: as stamp; untried: as stamp
 t_battlefield::update_morale()	7954606ec9cc	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::update_movement_shading()	88a9a0763f73	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::update_retaliation()	fef1fba9db79	end_combat: creature outside of the loops, armies and players as locals

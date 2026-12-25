@@ -293,8 +293,8 @@ void t_dialog_kingdom_trade::close_click(t_button* button)
 	close();
 }
 
-// Evidence: folded with t_dialog_choose_lord::close_dialog.
-// The Mac program has it at this place (0x310e00).
+// Evidence: folded with t_dialog_choose_lord::close_dialog. The Mac version has it
+// at this place (0x310e00).
 void t_dialog_kingdom_trade::close_dialog()
 {
 	if (is_open())

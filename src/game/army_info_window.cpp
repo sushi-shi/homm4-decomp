@@ -521,7 +521,7 @@ void t_army_info_window::show_stats()
 }
 
 // Evidence: folded with the ordinary functions at 0x00840b10, so this one is no inline function.
-// The Mac program has it at this place (0x157e10).
+// The Mac version has it at this place (0x157e10).
 void t_army_info_window::close_dialog()
 {
 	if (is_open())

@@ -34,6 +34,8 @@ PREFIX = ROOT / "build/wineprefix"
 #: headers stood beside the sources (docs/matching/README.md, "The folder of the headers").
 GAME = "Work/game"
 GAME_FOLDERS = (ROOT / "src/game", ROOT / "include/game")
+#: Name of a file of the game -> the one that the compiler sees in its place, for a trial: homm4.sema.forms.
+INSTEAD: dict[str, str] = {}
 #: The C runtime of the 32-bit programs in the prefix.
 RUNTIME = PREFIX / "drive_c/windows/syswow64/msvcrt.dll"
 SILENT = {
@@ -84,6 +86,7 @@ def gather() -> None:
                 if name in wanted and os.path.lexists(wanted[name]):     # not one that moves just now
                     raise SystemExit(f"[wine] C:\\Work\\game can hold only one {name}: {wanted[name]} and {ours / name}")
                 wanted[name] = f"{ours}/{name}"
+        wanted |= INSTEAD
         if folder.is_symlink():     # a prefix from the time when it was a link to src/game
             folder.unlink()
         folder.mkdir(parents=True, exist_ok=True)

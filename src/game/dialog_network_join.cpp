@@ -437,7 +437,7 @@ void t_network_join::refresh_clicked(t_button* button)
 	enumerate_servers();
 }
 
-// Evidence: the Mac program has it at this place (0x6260f0).
+// Evidence: the Mac version has it at this place (0x6260f0).
 void t_network_join::back_clicked(t_button* button)
 {
 	close();

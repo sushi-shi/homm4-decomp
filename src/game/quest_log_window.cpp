@@ -170,10 +170,10 @@ void t_quest_log_window::create_quests_windows()
 		text_window->set_justification(k_justify_center);
 		m_text_windows.push_back(text_window);
 
-		t_screen_point map_position = point + map_offset;
-		t_screen_point frame_position = point + frame_offset;
+		t_screen_point map_point = point + map_offset;
+		t_screen_point frame_point = point + frame_offset;
 
-		t_button* button = new t_button(map_position, this);
+		t_button* button = new t_button(map_point, this);
 
 		rect = m_bitmaps->find("mini_map")->get_rect();
 		rect -= rect.top_left();
@@ -187,7 +187,7 @@ void t_quest_log_window::create_quests_windows()
 		m_maps.push_back(map_window);
 
 		layer = m_bitmaps->find("frame");
-		window = new t_bitmap_layer_window(layer, frame_position - layer->get_rect().top_left(), this);
+		window = new t_bitmap_layer_window(layer, frame_point - layer->get_rect().top_left(), this);
 		window = new t_bitmap_layer_window(marker, t_screen_point(0, 0), map_window);
 		m_markers.push_back(window);
 	}

@@ -9,7 +9,7 @@ t_simulated_combat::add(t_simulated_combat_creature *)	fc04444015e1	equal to 200
 t_simulated_combat::cast_damage(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature &)	f19bebc3ac9e	equal to 2002
 t_simulated_combat::cast_spell(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *, t_simulated_combat_creature *)	38e605efd036	equal to 2002
 t_simulated_combat::cast_summoning(t_simulated_combat_creature &, t_spell)	d53d020e940b	equal to 2002
-t_simulated_combat::choose_action(t_simulated_combat_creature &)	65633b59984c	tried 25 December 2025: nothing compiled, by counting only; untried: can_shoot as an int beside the bool, or a second flag that is cleared with it
+t_simulated_combat::choose_action(t_simulated_combat_creature &)	65633b59984c	tried 25 December 2026: nothing compiled, by counting only; untried: can_shoot as an int beside the bool, or a second flag that is cleared with it
 t_simulated_combat::choose_damage_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&)	d2adccc5162b	equal to 2002
 t_simulated_combat::choose_sacrifice_target(const t_simulated_combat_creature &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	f5835632d42f	equal to 2002
 t_simulated_combat::choose_spell(const t_simulated_combat_creature &, t_spell &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	4b3d3cb06f80	equal to 2002
@@ -22,7 +22,7 @@ t_simulated_combat::get_spell_target_value(const t_simulated_combat_creature &, 
 t_simulated_combat::initialize()	3b927015e0e9	equal to 2002
 t_simulated_combat::query_combat_value() const	01e208c432f6	equal to 2002 with these names for the two indices and the two values of the army; other names would give the same places in the frame; exact; before: compiled with other names for four locals (defender_count and new_defender_value nearer in the frame, attacker_count and old_defender_value farther): equal, 62 calls
 t_simulated_combat::query_value_drop() const	550c30b28809	equal to 2002
-t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	tried 25 December 2025: the parameters of post_process_combat_results as in 1.0, an array of two objects of 12 bytes and attacker_won(m_result) in a local: 25 of 26 places, 14 bytes too few in front of post_process_combat_results; untried: what fills the two objects, and which of the four questions about m_result it was; the release shows neither
+t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	tried 25 December 2026: the parameters of post_process_combat_results as in 1.0, an array of two objects of 12 bytes and attacker_won(m_result) in a local: 25 of 26 places, 14 bytes too few in front of post_process_combat_results; untried: what fills the two objects, and which of the four questions about m_result it was; the release shows neither
 t_simulated_combat::report_results(t_adventure_frame *)	de91a56df6fa	compiled without the tests of the players, the computer's and the remote report: equal; report_combat_results took the town and the place there (its name in the debug build), Complete a bool for the town and the data of the escape
 t_simulated_combat::run()	ae777a188e4e	equal to 2002
 t_simulated_combat::select_next_creature(bool)	96ee97efb0f7	equal to 2002

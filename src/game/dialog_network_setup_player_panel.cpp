@@ -106,7 +106,7 @@ void t_network_setup::t_player_panel::get_setup(t_player_setup& setup) const
 	setup.network_id = m_network_id;
 }
 
-// Evidence: the Mac program has the eight functions from here in this order (0x62e6a0 to 0x62e630).
+// Evidence: the Mac version has the eight functions from here in this order (0x62e6a0 to 0x62e630).
 unsigned long t_network_setup::t_player_panel::get_network_id() const
 {
 	return m_network_id;

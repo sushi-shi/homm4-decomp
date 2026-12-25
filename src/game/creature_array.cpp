@@ -1568,8 +1568,8 @@ void t_creature_array::check_hero_levels(bool show_dialogs)
 	}
 }
 
-// Evidence: newer than the debug map. The Mac program has it at this place (0x26be60). Folded
-// with t_combat_object_base::can_be_attacked.
+// Evidence: newer than the debug map. The Mac version has it at this place (0x26be60). Folded with
+// t_combat_object_base::can_be_attacked.
 bool t_creature_array::select_on_map()
 {
 	return false;

@@ -461,11 +461,12 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 
 	rect = experience_layer->get_rect();
 
-	t_window* experience_window = new t_window(rect, k_transparent, frame);
-	t_window* experience_bar = new t_window(rect - rect.top_left(), k_invisible, experience_window);
+	window = new t_window(rect, k_transparent, frame);
+
+	t_window* experience_bar = new t_window(rect - rect.top_left(), k_invisible, window);
 	t_window* experience_image = new t_bitmap_layer_window(experience_layer, origin, experience_bar, false);
 
-	set_bar_height(value, maximum, experience_bar, experience_image, experience_window);
+	set_bar_height(value, maximum, experience_bar, experience_image, window);
 }
 
 void t_kingdom_overview_window::clear_army_list()
@@ -1277,8 +1278,9 @@ void t_kingdom_overview_window::army_leader_clicked(t_button* button, t_army* ar
 	t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
 	                      - m_army_layout->find("army_1")->get_rect().top_left();
 
-	index -= m_first_visible_army;
-	offset += m_army_layout->find(format_string("army_%d", index + 1))->get_rect().top_left();
+	int row = index - m_first_visible_army;
+
+	offset += m_army_layout->find(format_string("army_%d", row + 1))->get_rect().top_left();
 	m_army_highlight->move(offset);
 }
 

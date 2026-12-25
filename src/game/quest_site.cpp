@@ -208,8 +208,8 @@ void t_quest_origin_site::initialize(t_adventure_map& map)
 	map.cache_adventure_object_state(this);
 }
 
-// Evidence: folded with t_creature_bank::on_event_record_start.
-// The Mac program has it at this place (0x416420).
+// Evidence: folded with t_creature_bank::on_event_record_start. The Mac version has it
+// at this place (0x416420).
 void t_quest_origin_site::on_event_record_start()
 {
 	t_stationary_adventure_object::on_event_record_start();

@@ -512,7 +512,7 @@ void t_network_manager::suspend_messages(bool suspended)
 }
 
 // Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.
-// The Mac program has it at this place (0x6372c0).
+// The Mac version has it at this place (0x6372c0).
 void t_network_message_processor::message_processed()
 {
 }

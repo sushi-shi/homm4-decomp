@@ -98,6 +98,7 @@
 #include "string_insensitive_compare.h"
 #include "string_vector.h"
 #include "tile_visibility_data.h"
+#include "town.h"
 #include "transition_calculator.h"
 #include "visibility_point.h"
 #include "va.h"

@@ -66,7 +66,7 @@ static void give_spell_points(t_creature_array& army, int restored, int maximum)
 static void aid_adjacent_armies(t_town* town, int restored, int maximum);
 
 DATA(0x00ad0008)
-std::bitset<k_spell_count> const k_town_default_required_spells;
+std::bitset<k_spell_count> const k_town_default_required_spells = std::bitset<k_spell_count>();
 DATA(0x00acfff0)
 std::bitset<k_spell_count> const k_town_default_potential_spells = ~std::bitset<k_spell_count>();
 

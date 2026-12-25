@@ -119,8 +119,8 @@ void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_s
 // A computer player does more damage to neutral armies the higher the difficulty is. In all other combats, also in
 // those of two computer players, the defender has the advantage.
 VA(0x00479000, 0x180)
-static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
-                                     t_creature_array const& defender)
+void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const& attacker,
+                              t_creature_array const& defender)
 {
 	t_player* attacking_player = attacker.get_owner();
 	t_player* defending_player = defender.get_owner();
@@ -2082,6 +2082,7 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 }
 
 // Sets the path of the army to an enemy near it, or to a free cell. The new direction is one where it has much space.
+// Evidence: exact in the Chinese edition too with get_direction_offset(i) in place of the table, which came later.
 VA(0x004814b0, 0xe1c)
 t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_army& army, int direction, int movement,
                                                                              bool only_enemies, bool any_direction,
@@ -3438,6 +3439,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 	return result.first->second;
 }
 
+// Evidence: exact in the Chinese edition too with get_direction_offset(direction) in place of the table, which came later.
 VA(0x00485fb0, 0x555)
 std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_adventure_map* map, t_adventure_object const* object,
                                                                         t_player* player)

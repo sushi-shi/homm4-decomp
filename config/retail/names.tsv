@@ -2295,7 +2295,7 @@ rva	kind	unit	name
 0x697fe0	data	adventure_ai	_?profile_marker@?7??attempt_move@t_adventure_ai@@IAEXABUt_adv_map_point@@_N@Z@4Vt_profile_marker@@A
 0x698008	data	adventure_ai	_?profile_marker@?1??attempt_move@t_adventure_ai@@IAEXABUt_adv_map_point@@_N@Z@4Vt_profile_marker@@A
 0x698038	data	adventure_ai	_?profile_marker@?1??build_danger_map@t_adventure_ai@@IAEXXZ@4Vt_profile_marker@@A
-0x698068	data	adventure_ai	_?profile_marker@?4??find_potential_destinations@t_adventure_ai@@IAEXAAV?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@H_N@Z@4Vt_profile_marker@@A
+0x698068	data	adventure_ai	_?post_path_marker@?3??find_potential_destinations@t_adventure_ai@@IAEXAAV?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@H_N@Z@4Vt_profile_marker@@A
 0x698090	data	adventure_ai	_?profile_marker@?1??find_potential_destinations@t_adventure_ai@@IAEXAAV?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@H_N@Z@4Vt_profile_marker@@A
 0x6980b8	data	adventure_ai	_?$S122@?1??find_potential_destinations@t_adventure_ai@@IAEXAAV?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@H_N@Z@4EA
 0x6980c0	data	adventure_ai	_?profile_marker@?1??choose_destination@t_adventure_ai@@IAE_NHAAUt_adv_map_point@@AAM@Z@4Vt_profile_marker@@A

@@ -5,7 +5,7 @@ t_army_mover::activate_trigger()	37cc110cd6cd	2002 begins with an assert of a bo
 t_army_mover::do_hidden_move()	626fdbd62c3a	the same calls as 2002, but one local more is near here
 t_army_mover::do_movement()	372fc1085fce	2002: get_frame came later; the test of the distances is 5 bytes shorter there
 t_army_mover::end_move()	406e5cb641c5	reset_pathfinder and clear_enemy_attack came after 2002
-t_army_mover::enter_new_square()	0c5393375b53	2002 had play_walking_sound written out here, and more
+t_army_mover::enter_new_square()	b13a81790fb8	compiled with play_walking_sound written out, as it was there: that part has its calls; left: three calls in front (0x47, 0x69, 0x8c), three without argument behind m_path[] (0xf8, 0x100, 0x108), and the position, which 2002 asks for in front of the sound and gives to update_active_sounds; before: 2002 had play_walking_sound written out here, and more
 t_army_mover::expend_movement(int)	c9187372596b	read beside 2002, nothing lost
 t_army_mover::finish_path()	c1b5dd8c938a	2002 has eight calls more around the trigger and leave_boat; not found
 t_army_mover::get_actual_destination() const	e778e5641b05	read beside 2002, nothing lost
@@ -13,7 +13,7 @@ t_army_mover::initialize(t_adventure_map_window *, t_army *, bool, const t_adven
 t_army_mover::is_done() const	b67f45241bf8	read beside 2002, nothing lost
 t_army_mover::is_multiple_turn_move() const	6a0a5ef12c1b	read beside 2002, nothing lost
 t_army_mover::mark_eluded_armies()	73b538c8abee	the same calls but one: 2002 has a call on the result of get_stealth_level or the point; not found
-t_army_mover::mark_eluded_army(const t_army &)	84ac33eb2536	the owner and the difficulty of the game came after 2002
+t_army_mover::mark_eluded_army(const t_army &)	a98610d0ceca	compiled without the owner, the difficulty and the question for the dead (experience / 4 there): equal; before: the owner and the difficulty of the game came after 2002
 t_army_mover::on_idle()	23ff548b9e6f	read beside 2002, nothing lost
 t_army_mover::on_starting_new_square()	b4f911769096	read beside 2002, nothing lost
 t_army_mover::pause()	5703bc78f271	read beside 2002, nothing lost

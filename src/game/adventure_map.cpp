@@ -1925,7 +1925,6 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 	return true;
 }
 
-// Evidence: the game has a copy of ~t_saved_game_header where the saved combat cannot be read, we call it: 18 tuples are missing.
 VA(0x004d44a0, 0x1732)
 bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players)
 {
@@ -1949,7 +1948,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
-	set_map_difficulty(static_cast<t_difficulty>(header.map_difficulty));
+	set_map_difficulty(header.map_difficulty);
 	m_difficulty = header.difficulty;
 	set_map_description(header.description);
 	m_is_password_protected = header.is_password_protected;

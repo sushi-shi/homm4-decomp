@@ -2,6 +2,7 @@
 
 #include "town.h"
 
+#include "abstract_adventure_map.h"
 #include "abstract_script_action.h"
 #include "adv_object_model.h"
 #include "adv_object_strings.h"

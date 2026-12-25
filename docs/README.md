@@ -12,10 +12,10 @@ Start with [Getting started](../README.md#getting-started) and
 ## The compiler
 
 - [Visual C++ 6.0](vc6/README.md)
-- [What it copies into the caller](vc6/inlining.md)
-- [The order of operations and jumps](vc6/flow.md)
-- [Registers](vc6/registers.md)
-- [What an unchanged function depends on](vc6/states.md)
+- [What it copies into the caller](vc6/inliner.md)
+- [The order of operations and jumps](vc6/control-flow.md)
+- [Registers](vc6/regalloc.md)
+- [What an unchanged function depends on](vc6/state-oracle.md)
 
 ## Formats
 

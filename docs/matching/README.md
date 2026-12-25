@@ -413,7 +413,7 @@ filled in at all, no function is written for this.
   original have two or more variables that an initializer fills, and 280 of them have this order. In
   `combat_area_shader_map`, `dialog_network_setup` and `transitions` one variable stands apart. `main_menu` and
   `dialog_booty` have the order of an object without `/Yu`.
-- The copy constructor at `0x0063afa0` differs without it ([flow.md](../vc6/flow.md) says why).
+- The copy constructor at `0x0063afa0` differs without it ([control-flow.md](../vc6/control-flow.md) says why).
 
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
@@ -437,7 +437,7 @@ nothing else. So:
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
 **It did not hold the Windows headers, as far as the functions tell.** Which of two calls of equal cost comes first depends on
-the number of symbols in front ([registers.md](../vc6/registers.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
+the number of symbols in front ([regalloc.md](../vc6/regalloc.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
 which numbers each function is the original's. In the units that still have open functions, 15 functions are witnesses. All of them
 hold with 0 to 3,446 symbols more than ours, or with 58,676 to 68,983. `<windows.h>` adds 40,955 to 45,758, and what else the game
 needs (`<dsound.h>` with `<ddraw.h>`, the containers) 8,237: that lies between the two. The function that once asked for these

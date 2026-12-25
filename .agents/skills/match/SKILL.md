@@ -68,7 +68,7 @@ hypothesis with a reason, and build it.
 - `homm4 vc6 cb UNIT FUNCTION --lines` prices each source line for the inliner, and
   `homm4 vc6 predict-inline` says how much the original had left. Two forms with the
   same code can cost different amounts:
-  [examples](../../../docs/vc6/inlining.md#the-same-code-at-another-cost).
+  [examples](../../../docs/vc6/inliner.md#the-same-code-at-another-cost).
 - `homm4 vc6 states` says what kind of thing is missing: one decision, several, the
   functions in front, or a real difference in the source. Its objects are no match.
 - `homm4 second-target` compares our source from the compiler of the Traditional

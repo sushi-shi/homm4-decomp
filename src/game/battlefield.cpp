@@ -1754,15 +1754,15 @@ void t_battlefield::set_cursor_mode(t_combat_cursor_mode mode)
 }
 
 DATA(0x00aa10e8)
-static t_external_string const k_text_mode_melee("melee.combat");
+static t_external_string const k_text_melee("melee.combat");
 DATA(0x00aa10d0)
-static t_external_string const k_text_mode_ranged("ranged.combat");
+static t_external_string const k_text_ranged("ranged.combat");
 DATA(0x00aa10b8)
-static t_external_string const k_text_mode_move("move.combat");
+static t_external_string const k_text_move("move.combat");
 DATA(0x00aa10a0)
 static t_external_string const k_text_mode_cast_spell("cast_spell.combat");
 DATA(0x00aa1088)
-static t_external_string const k_text_mode_strike_and_return("strike_and_return.misc");
+static t_external_string const k_text_strike_and_return("strike_and_return.misc");
 
 VA(0x00565d30, 0x4bf)
 void t_battlefield::cursor_mode_menu(t_button* button)
@@ -1773,12 +1773,12 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 	handler = bound_handler(*this, &t_battlefield::set_cursor_mode);
 	if (m_acting_creature->get_spell_points() > 0)
 		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell));
-	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee));
-	menu->add_item(k_text_mode_move, add_argument(handler, k_combat_cursor_mode_move));
+	menu->add_item(k_text_melee, add_argument(handler, k_combat_cursor_mode_melee));
+	menu->add_item(k_text_move, add_argument(handler, k_combat_cursor_mode_move));
 	if (can_shoot(*m_acting_creature))
-		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged));
+		menu->add_item(k_text_ranged, add_argument(handler, k_combat_cursor_mode_ranged));
 	if (m_acting_creature->has_ability(k_ability_strike_and_return))
-		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return));
+		menu->add_item(k_text_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return));
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
@@ -6413,15 +6413,15 @@ bool t_battlefield::shackles_of_war_present(std::string* text) const
 }
 
 DATA(0x00aa0e90)
-static t_external_string const k_text_no_town_after_retreat("no_town_after_retreat.combat");
+static t_external_string const k_no_town_after_retreat("no_town_after_retreat.combat");
 DATA(0x00aa0e78)
 static t_external_string const k_text_no_retreat_from_town("no_retreat_from_town.combat");
 DATA(0x00aa0e60)
-static t_external_string const k_text_town_blocked_by_enemy_retreat("town_blocked_by_enemy_retreat.combat");
+static t_external_string const k_town_blocked_by_enemy_retreat("town_blocked_by_enemy_retreat.combat");
 DATA(0x00aa0e48)
-static t_external_string const k_text_town_blocked_retreat("town_blocked_retreat.combat");
+static t_external_string const k_town_blocked_retreat("town_blocked_retreat.combat");
 DATA(0x00aa0e30)
-static t_external_string const k_text_wish_to_retreat("wish_to_retreat.combat");
+static t_external_string const k_wish_to_retreat("wish_to_retreat.combat");
 DATA(0x00aa0e18)
 static t_external_string const k_text_concede("concede.combat"); // Dead in retail (never read)
 DATA(0x00aa0e00)
@@ -6460,7 +6460,7 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 			return false;
 		}
 		if (text != 0)
-			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
+			*text = replace_keywords(k_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
 		return true;
 	}
 	if (text != 0)
@@ -6481,16 +6481,16 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 			*text = k_text_no_retreat_from_town;
 			break;
 		case k_escape_town_blocked:
-			*text = k_text_town_blocked_retreat;
+			*text = k_town_blocked_retreat;
 			break;
 		case k_escape_town_blocked_by_enemy:
-			*text = k_text_town_blocked_by_enemy_retreat;
+			*text = k_town_blocked_by_enemy_retreat;
 			break;
 		case k_escape_town_too_close:
 			*text = k_text_town_too_close;
 			break;
 		case k_escape_no_town:
-			*text = k_text_no_town_after_retreat;
+			*text = k_no_town_after_retreat;
 			break;
 		default:
 			*text = "";
@@ -6501,15 +6501,15 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 }
 
 DATA(0x00aa0dd0)
-static t_external_string const k_text_no_surrender_to_neutral("no_surrender_to_neutral.misc");
+static t_external_string const k_no_surrender_to_neutral("no_surrender_to_neutral.misc");
 DATA(0x00aa0db8)
-static t_external_string const k_text_no_town_after_surrender("no_town_after_surrender.combat");
+static t_external_string const k_no_town_after_surrender("no_town_after_surrender.combat");
 DATA(0x00aa0da0)
-static t_external_string const k_text_town_blocked_by_enemy_surrender("town_blocked_by_enemy_surrender.combat");
+static t_external_string const k_town_blocked_by_enemy_surrender("town_blocked_by_enemy_surrender.combat");
 DATA(0x00aa0d88)
-static t_external_string const k_text_town_blocked_surrender("town_blocked_surrender.combat");
+static t_external_string const k_town_blocked_surrender("town_blocked_surrender.combat");
 DATA(0x00aa0d70)
-static t_external_string const k_text_wish_to_surrender("wish_to_surrender.combat");
+static t_external_string const k_wish_to_surrender("wish_to_surrender.combat");
 DATA(0x00aa0d58)
 static t_external_string const k_text_insufficient_gold("insufficient_gold.combat");
 
@@ -6535,7 +6535,7 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 		{
 			std::string cost_text = format_string("%i", cost);
 
-			*text = replace_keywords(k_text_wish_to_surrender, "%surrender_cost", cost_text, "%town_name",
+			*text = replace_keywords(k_wish_to_surrender, "%surrender_cost", cost_text, "%town_name",
 			                         m_escape_data->town_names[defender + k_town_for_surrender]);
 		}
 		return true;
@@ -6555,19 +6555,19 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 			break;
 		}
 		case k_escape_from_town_or_to_neutral:
-			*text = k_text_no_surrender_to_neutral;
+			*text = k_no_surrender_to_neutral;
 			break;
 		case k_escape_town_blocked:
-			*text = k_text_town_blocked_surrender;
+			*text = k_town_blocked_surrender;
 			break;
 		case k_escape_town_blocked_by_enemy:
-			*text = k_text_town_blocked_by_enemy_surrender;
+			*text = k_town_blocked_by_enemy_surrender;
 			break;
 		case k_escape_town_too_close:
 			*text = k_text_town_too_close;
 			break;
 		case k_escape_no_town:
-			*text = k_text_no_town_after_surrender;
+			*text = k_no_town_after_surrender;
 			break;
 		default:
 			*text = "";

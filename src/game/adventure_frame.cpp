@@ -312,11 +312,11 @@ static t_external_string const k_text_army_wake("army_wake.misc");
 DATA(0x00a98c78)
 static t_external_string const k_text_army_sleep("army_sleep.misc");
 
-DATA(0x00a98c70)
-static t_counted_ptr<t_basic_dialog> s_quit_dialog;
-
 namespace
 {
+DATA(0x00a98c70)
+t_counted_ptr<t_basic_dialog> g_quit_dialog;
+
 VA(0x004a31c0, 0xa5)
 void set_visible_materials(t_material_display& display, bool only_gold)
 {
@@ -341,10 +341,10 @@ void set_visible_materials(t_material_display& display, bool only_gold)
 		display.set_material_visible(k_gems, true);
 	}
 }
-}
 
 DATA(0x00a98c6c)
-static t_counted_ptr<t_dialog_cheat> s_cheat_dialog;
+t_counted_ptr<t_dialog_cheat> g_cheats_window;
+}
 
 VA(0x004a32a0, 0xed)
 static int get_local_player_number(t_counted_ptr<t_adventure_map> map)
@@ -416,12 +416,15 @@ private:
 	bool                          m_ended;
 };
 
-struct t_win_lose_movie
+namespace
 {
-	char const* name;
-	char const* sound_name;
-	bool        unknown;
-};
+	struct t_bink_info
+	{
+		char const* name;
+		char const* sound_name;
+		bool        unknown;
+	};
+}
 
 VA(0x004a3450, 0x1ff)
 t_win_lose_window::t_win_lose_window(t_window* parent, t_handler handler)
@@ -472,11 +475,14 @@ void t_win_lose_window::end(t_window* window)
 	}
 }
 
-DATA(0x00a50f70)
-static t_win_lose_movie const k_win_lose_movies[] = {
-	{ "", "lose_game", false },
-	{ "", "win_game", false },
-};
+namespace
+{
+	DATA(0x00a50f70)
+	t_bink_info bink_info_array[] = {
+		{ "", "lose_game", false },
+		{ "", "win_game", false },
+	};
+}
 
 VA(0x004a37c0, 0x58f)
 void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_movie)
@@ -485,9 +491,9 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	std::string sound_name;
 
 	if (with_movie)
-		name = k_win_lose_movies[result].name;
-	sound_name = k_win_lose_movies[result].sound_name;
-	m_bink_window = new t_bink_window(point, name, sound_name, parent, 100, k_win_lose_movies[result].unknown, false, 0);
+		name = bink_info_array[result].name;
+	sound_name = bink_info_array[result].sound_name;
+	m_bink_window = new t_bink_window(point, name, sound_name, parent, 100, bink_info_array[result].unknown, false, 0);
 
 	t_cached_ptr<t_bitmap_group> bitmaps;
 	t_bitmap_layer const*        layer;
@@ -581,11 +587,11 @@ t_adventure_frame::~t_adventure_frame()
 	call_listeners(&t_adventure_frame_listener::on_frame_closed);
 	if (m_map_window != 0)
 		m_map_window->set_frame(0);
-	if (s_cheat_dialog != 0)
+	if (g_cheats_window != 0)
 	{
-		if (s_cheat_dialog->is_open())
-			s_cheat_dialog->close(true);
-		s_cheat_dialog = 0;
+		if (g_cheats_window->is_open())
+			g_cheats_window->close(true);
+		g_cheats_window = 0;
 	}
 	get_network_manager()->remove_message_processor(this);
 	if (m_cheat_menu_removed)
@@ -2895,7 +2901,7 @@ void t_adventure_frame::do_quit(t_button* button)
 VA(0x004b6dc0, 0x32)
 void t_adventure_frame::do_save_and_quit(t_button* button)
 {
-	s_quit_dialog->close(true);
+	g_quit_dialog->close(true);
 	if (save_game())
 	{
 		net_drop(0);
@@ -2912,27 +2918,27 @@ void t_adventure_frame::quit()
 
 	t_help_block const& help = get_help_block("adventure_map");
 
-	s_quit_dialog = new t_basic_dialog(0);
+	g_quit_dialog = new t_basic_dialog(0);
 
-	t_button* quit_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog, k_text_quit);
+	t_button* quit_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_quit);
 
 	quit_button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_quit));
 	set_help(quit_button, help, "quit");
-	s_quit_dialog->add_button(quit_button);
+	g_quit_dialog->add_button(quit_button);
 
-	t_button* save_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog, k_text_save);
+	t_button* save_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_save);
 
 	save_button->set_click_handler(bound_handler(*this, &t_adventure_frame::do_save_and_quit));
 	set_help(save_button, help, "save_on_quit");
-	s_quit_dialog->add_button(save_button);
+	g_quit_dialog->add_button(save_button);
 
-	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), s_quit_dialog, k_text_cancel);
+	t_button* cancel_button = new t_button(g_large_button.get(), t_screen_point(0, 0), g_quit_dialog, k_text_cancel);
 
-	s_quit_dialog->add_close_button(cancel_button, 0);
+	g_quit_dialog->add_close_button(cancel_button, 0);
 	set_help(cancel_button, help, "cancel_quit");
-	s_quit_dialog->set_title(k_text_quit_title);
-	s_quit_dialog->open(false);
-	s_quit_dialog->run_modal(false);
+	g_quit_dialog->set_title(k_text_quit_title);
+	g_quit_dialog->open(false);
+	g_quit_dialog->run_modal(false);
 }
 
 VA(0x004b72b0, 0x78)
@@ -4028,17 +4034,20 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 		m_map_window->halt_movement();
 }
 
-DATA(0x00a992c8)
-static bool s_enter_is_down;
+namespace
+{
+	DATA(0x00a992c8)
+	bool g_enter_down_was_pressed;
+}
 
 VA(0x004be660, 0x149)
 bool t_adventure_frame::key_up(t_key_event event)
 {
 	if (event.check_key_event(k_key_enter, 0))
 	{
-		if (s_enter_is_down)
+		if (g_enter_down_was_pressed)
 			move_selected_army(0);
-		s_enter_is_down = false;
+		g_enter_down_was_pressed = false;
 		return true;
 	}
 	return false;
@@ -4083,7 +4092,7 @@ bool t_adventure_frame::key_down(t_key_event event)
 	if (!t_game_application::is_cursor_visible())
 		return false;
 	if (event.check_key_event(k_key_enter, 0))
-		s_enter_is_down = true;
+		g_enter_down_was_pressed = true;
 	if (event.check_key_event(k_hotkeys_overview.c_str()[0], 0))
 	{
 		kingdom_overview_click(0);
@@ -4251,12 +4260,12 @@ bool t_adventure_frame::key_down(t_key_event event)
 		return true;
 	if (event.check_key_event(k_key_tab, 0))
 	{
-		if (s_cheat_dialog != 0 && s_cheat_dialog->is_open())
-			s_cheat_dialog->close(true);
+		if (g_cheats_window != 0 && g_cheats_window->is_open())
+			g_cheats_window->close(true);
 		if (m_map->is_network())
 			return true;
-		s_cheat_dialog = 0;
-		s_cheat_dialog = new t_dialog_cheat(this, m_map.get());
+		g_cheats_window = 0;
+		g_cheats_window = new t_dialog_cheat(this, m_map.get());
 		return true;
 	}
 	return false;

@@ -6,12 +6,12 @@
 #include <string>
 
 #include "adventure_frame_listener.h"
-#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "cached_ptr.h"
 #include "window.h"
 
 class t_adventure_map;
+class t_bitmap_group;
 class t_button;
 class t_external_string;
 

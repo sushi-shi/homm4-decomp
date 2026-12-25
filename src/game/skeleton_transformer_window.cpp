@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "skeleton_transformer_window.h"
-
 #include "adventure_map.h"
 #include "army.h"
 #include "bitmap_group_cache.h"
@@ -19,13 +17,13 @@
 #include "handler.h"
 #include "key_event.h"
 #include "portrait_size.h"
+#include "skeleton_transformer_window.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "tile_size.h"
 #include "town.h"
 #include "town_window.h"
-
 #include "va.h"
 
 namespace

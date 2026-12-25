@@ -4,7 +4,6 @@
 #define DIALOG_CARAVAN_VIEW_H
 
 #include "adventure_frame_listener.h"
-#include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "window.h"
@@ -12,6 +11,7 @@
 #include <vector>
 
 class t_adventure_map;
+class t_bitmap_group;
 class t_bitmap_layer_window;
 class t_button;
 class t_caravan;

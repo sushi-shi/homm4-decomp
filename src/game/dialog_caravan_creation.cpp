@@ -1124,11 +1124,13 @@ void t_dialog_caravan_creation::update_location(int index)
 }
 
 // Evidence: not exact: the original copies the destructor of the text for one creature that cannot
-// be reached, ours calls it. Without can_act() the text is equal to the debug build in every byte,
-// and it makes the calls of the program 1.0. What is missing is 17 to 57 tuples of cost that leave
-// no code; the program 1.0 allows up to 47 more, so they may be older than can_act(). Spellings
-// that no build shows reach that: get() at the twelve texts, or braces round the twelve single
-// statements. None of them is proven.
+// be reached, ours calls it. What is missing is 17 to 57 tuples of cost that leave no code. Without
+// can_act() the text has the size and the calls of the debug build, and it is the program 1.0 in
+// every instruction but the offsets, once get_local_player takes the pointer as the 1.0 does. The
+// 1.0 bears 47 tuples more, not 48. So get() at the twelve texts (48) is not the answer, although
+// it makes this function exact; seven exact functions elsewhere would lose a call with it as well.
+// The inline functions cannot cost less than here. Of eighteen other spellings of the line with
+// can_act() two give its code, and they do not cost enough.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

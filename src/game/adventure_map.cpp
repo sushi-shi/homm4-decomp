@@ -1542,16 +1542,18 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put<char>(stream, m_can_choose_position);
 	write_terrain_map(stream);
 
-	int level_count = m_tiles.get_levels();
-	int size = m_tiles.get_size();
+	int                  level_count = m_tiles.get_levels();
+	int                  size = m_tiles.get_size();
+	t_level_map_point_2d point;
 
-	for (int level = 0; level < level_count; level++)
+	for (point.level = 0; point.level < level_count; point.level++)
 	{
-		for (int row = 0; row < size + 1; row++)
+		for (point.row = 0; point.row < size + 1; point.row++)
 		{
-			t_adventure_tile_vertex const* vertex
-				= &m_vertices.get(t_level_map_point_2d(row, m_vertices.get_row_start(row), level));
-			int count = m_vertices.get_row_size(row);
+			point.column = m_vertices.get_row_start(point.row);
+
+			t_adventure_tile_vertex const* vertex = &m_vertices.get(point);
+			int                            count = m_vertices.get_row_size(point.row);
 
 			handler->increment(count * 5);
 			while (count--)
@@ -1708,11 +1710,11 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put(stream, m_victory_team);
 	put_bitset(stream, m_obelisk_treasures_placed);
 	put_bitset(stream, m_obelisk_completed);
-	for (i = 0; i < k_obelisk_color_count; i++)
+	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
-		put<int>(stream, m_obelisk_artifact_positions[i].row);
-		put<int>(stream, m_obelisk_artifact_positions[i].column);
-		put<char>(stream, m_obelisk_artifact_positions[i].level);
+		put<int>(stream, m_obelisk_artifact_positions[color].row);
+		put<int>(stream, m_obelisk_artifact_positions[color].column);
+		put<char>(stream, m_obelisk_artifact_positions[color].level);
 	}
 	put(stream, m_turn_duration);
 	put(stream, m_turn_time);

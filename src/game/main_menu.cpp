@@ -23,6 +23,7 @@
 #include "campaign_file_ref.h"
 #include "compressed_filter.h"
 #include "configuration.h"
+#include "debug_message.h"
 #include "dialog_campaign.h"
 #include "dialog_campaign_selection.h"
 #include "dialog_cinematic.h"
@@ -1819,8 +1820,11 @@ bool t_main_menu::key_press(char key)
 	return t_window::key_press(key);
 }
 
+// Evidence: the debug build has a message for the developers in this function, in the next one and
+// in net_start_receive_game; the texts are a guess.
 bool t_main_menu::net_async_connected(long result)
 {
+	DEBUG_MESSAGE("net_async_connected\n");
 	if (m_message_dialog)
 	{
 		get_network_manager()->suspend_messages(true);
@@ -1835,6 +1839,7 @@ bool t_main_menu::net_async_connected(long result)
 
 bool t_main_menu::net_async_disconnected(long reason)
 {
+	DEBUG_MESSAGE("net_async_disconnected\n");
 	if (m_message_dialog)
 		m_message_dialog->close_click_result(0, 0);
 	return true;
@@ -1884,6 +1889,7 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 VA(0x007748b0, 0x2f8)
 void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> message)
 {
+	DEBUG_MESSAGE("net_start_receive_game\n");
 	if (m_message_dialog)
 		m_message_dialog->close_click_result(0, k_result_connected);
 

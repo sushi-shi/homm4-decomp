@@ -1586,7 +1586,7 @@ bool t_battlefield::off_map(t_combat_object_base const& object, t_map_point_2d c
 	return off_map(size, position);
 }
 
-// Dead in retail (never called).
+// Dead in retail (never called). The name `ignored` is a guess.
 bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d const& position,
                               t_abstract_combat_object const* ignored) const
 {

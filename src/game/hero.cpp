@@ -3019,6 +3019,12 @@ bool t_hero::mark_eluded(t_army const& army)
 	return m_eluded_armies.insert(army.get_global_id()).second;
 }
 
+// Dead in retail (never called): mark_eluded() tells the same.
+bool t_hero::was_eluded(t_army const& army) const
+{
+	return m_eluded_armies.count(army.get_global_id()) > 0;
+}
+
 VA(0x00733f20, 0x1b)
 std::string t_hero::get_right_click_text() const
 {

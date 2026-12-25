@@ -397,6 +397,55 @@ void t_window::move_before(t_window_list::iterator position)
 		set_visible(true);
 }
 
+// Dead in retail (never called), like the function below.
+void t_window::remove_regions(t_clip_list& list, t_screen_rect const& rect) const
+{
+	if (!m_is_visible)
+		return;
+
+	t_screen_rect visible_rect = intersection(m_screen_rect, rect);
+
+	if (m_transparency == k_opaque)
+	{
+		list -= visible_rect;
+		return;
+	}
+
+	t_window_list::const_iterator child;
+
+	for (child = m_children.begin(); child != m_children.end(); child++)
+		(*child)->remove_regions(list, visible_rect);
+}
+
+// What set_visible_regions would find, without a change to the window.
+void t_window::get_visible_regions(t_clip_list& list, t_window_clip_list& windows, t_screen_rect const& rect) const
+{
+	if (!m_is_visible)
+		return;
+
+	t_screen_rect visible_rect = intersection(m_screen_rect, rect);
+
+	if (visible_rect.width() <= 0 || visible_rect.height() <= 0)
+		return;
+
+	t_window_list::const_reverse_iterator child;
+
+	for (child = m_children.rbegin(); child != m_children.rend(); child++)
+		(*child)->get_visible_regions(list, windows, visible_rect);
+	if (m_transparency == k_transparent)
+	{
+		t_clip_list region = list;
+
+		region.intersect(visible_rect);
+		windows.add(region, const_cast<t_window*>(this));
+	}
+	else if (m_transparency == k_opaque)
+	{
+		list -= visible_rect;
+		windows -= visible_rect;
+	}
+}
+
 VA(0x0071fa90, 0x1ed)
 void t_window::set_visible_regions(t_clip_list& list, t_window_clip_list& windows, t_screen_rect const& rect)
 {
@@ -438,6 +487,14 @@ void t_window::clear_obscured_regions()
 	m_transparent_regions.clear();
 	for (; child != end; ++child)
 		(*child)->clear_obscured_regions();
+}
+
+// Dead in retail (never called): the part of the window that its parents show.
+t_screen_rect t_window::get_clipped_rect() const
+{
+	if (m_parent == 0)
+		return m_screen_rect;
+	return intersection(m_screen_rect, m_parent->get_clipped_rect());
 }
 
 void t_window::on_size_change(t_screen_rect const& rect)

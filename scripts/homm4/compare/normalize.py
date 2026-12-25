@@ -30,6 +30,7 @@ from typing import NamedTuple
 
 from homm4 import model
 from homm4.census import eh
+from homm4.compile import claims
 from homm4.compile.cc import BASE
 from homm4.core import coff, tables, tsv
 from homm4.core.pe import Pe
@@ -165,10 +166,13 @@ def retail_functions(raw: coff.Coff, sizes: dict[int, int], base: int) -> dict[i
 
 class Comparison:
     def __init__(self, base: coff.Coff, theirs: dict[int, Theirs], names: model.Names, image: Pe,
-                 funclets: dict[int, int], stubs: dict[int, int]):
+                 funclets: dict[int, int], stubs: dict[int, int], initializers: dict[str, int] | None = None):
         self.ours, self.theirs, self.names, self.image = Ourselves(base), theirs, names, image
         self.funclets, self.stubs = funclets, stubs     # funclet -> size, function -> its stub
-        self.learned: dict[str, int] = {}               # private name -> RVA
+        # The number in the name of an initializer changes with every declaration in front of it, and the table of the names may
+        # be older than the object. So its place among the initializers of the unit decides.
+        self.initializers = initializers or {}          # name -> RVA
+        self.learned: dict[str, int] = dict(self.initializers)      # private name -> RVA
         self.constants: dict[int, tuple[str, int]] = {}      # RVA -> our name for it, addend
         self.findings: list[tuple[str, str, str]] = []
         self.pairs: dict[int, Ours] = {}                # RVA -> our function
@@ -181,8 +185,8 @@ class Comparison:
     def address(self, symbol: coff.Symbol) -> int | None:
         """Where the executable has what this symbol of our object names."""
         rva = self.learned.get(symbol.name)
-        if rva is None:
-            rva = self.names.address(symbol.name)
+        if rva is None and (rva := self.names.address(symbol.name)) in self.initializers.values():
+            return None                                 # this number belonged to an initializer once
         if rva is None and symbol.name in self.ours.weak:
             rva = self.names.address(self.ours.weak[symbol.name].name)
         return rva
@@ -408,7 +412,9 @@ def of(unit: str, image: Pe, ours: coff.Coff | None = None) -> Comparison:
             funclets[int(row["rva"], 16)] = int(row["size"], 16)
     sizes = {function.rva: function.size for function in tables.functions()}
     theirs = retail_functions(coff.Coff.read(RAW / f"{unit}.obj"), sizes, image.base)
-    return Comparison(ours or coff.Coff.read(BASE / f"{unit}.obj"), theirs, model.Names(unit, image), image, funclets, stubs)
+    ours = ours or coff.Coff.read(BASE / f"{unit}.obj")
+    initializers = {symbol.name: rva for symbol, rva in claims.initializer_pairs(unit, ours, image)[0]}
+    return Comparison(ours, theirs, model.Names(unit, image), image, funclets, stubs, initializers)
 
 
 def main(argv: list[str] | None = None) -> int:

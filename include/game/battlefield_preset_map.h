@@ -19,6 +19,7 @@ public:
 	// Takes the picture of the whole battlefield.
 	void initialize_backdrop(t_bitmap_layer_24 const& layer);
 	bool read(std::streambuf& stream);
+	bool write(std::streambuf& stream) const;
 
 private:
 	friend class t_battlefield_preset_map_in_game;

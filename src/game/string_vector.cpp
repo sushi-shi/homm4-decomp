@@ -48,3 +48,27 @@ bool write(std::streambuf& stream, t_string_vector const& value)
 	}
 	return true;
 }
+
+// Dead in retail (never called): the length in 32 bits, then each character by itself.
+//
+// Evidence: every call stands where the debug build of October 2002 has it. We have no caller, so no header declares the two.
+bool read(std::streambuf& stream, std::string& result)
+{
+	int length = get<int>(stream);
+
+	result.resize(length);
+	for (std::string::iterator character = result.begin(); character != result.end(); character++)
+		*character = get<char>(stream);
+	return true;
+}
+
+// Dead in retail (never called).
+bool write(std::streambuf& stream, std::string const& value)
+{
+	int length = value.length();
+
+	put(stream, length);
+	for (std::string::const_iterator character = value.begin(); character != value.end(); character++)
+		put(stream, *character);
+	return true;
+}

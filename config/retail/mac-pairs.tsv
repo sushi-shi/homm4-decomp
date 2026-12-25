@@ -296,7 +296,7 @@ mac	rva	name	how
 0x29630	0x36940	?create_items_list@t_adv_blacksmith@@MAEXXZ	unit
 0x2a070	0x36760	??0t_adv_blacksmith@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	calls
 0x2a140	0x37070	?get_potion_vector@@YA?AV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@XZ	unit
-0x2a230	-	?calculate_purchase_options@t_adv_blacksmith_base@@IBEXAAV?$map@MHU?$less@M@std@@V?$allocator@H@2@@std@@ABVt_creature_array@@@Z	unit
+0x2a230	0x36630	??1t_artifact_value_query@@QAE@XZ	read
 0x2a300	0x36180	?right_click@t_adv_blacksmith_base@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z	unit
 0x2a650	0x36100	?write@t_adv_blacksmith_base@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	unit
 0x2a730	0x360d0	?place@t_adv_blacksmith_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z	unit
@@ -2268,7 +2268,7 @@ mac	rva	name	how
 0x1b01f0	0x185da0	?get_tile@t_battlefield_terrain_map@@QAEAAVt_battlefield_terrain_tile@@ABUt_map_point_2d@@@Z	calls
 0x1b0260	0x185d90	?get_size@t_battlefield_terrain_map@@QBEHXZ	calls
 0x1b02c0	0x185c80	?establish_transitions@t_battlefield_terrain_map@@QAEXXZ	unit
-0x1b0420	-	??0t_battlefield_terrain_map@@QAE@ABV0@@Z	unit
+0x1b0420	0x185ba0	??1t_battlefield_terrain_map@@UAE@XZ	read
 0x1b05c0	0x185b00	??0t_battlefield_terrain_map@@QAE@XZ	calls
 0x1b0630	0x185ae0	?get_view_size@t_battlefield_terrain_map@@SA?AUt_screen_point@@XZ	unit
 0x1b0650	0x185ab0	?get_row_bounds@t_impl@t_battlefield_terrain_map@@UBEXHAAH0@Z	table
@@ -2737,7 +2737,7 @@ mac	rva	name	how
 0x207970	0x1f6d40	?get_depth@t_combat_creature@@UBEHXZ	unit
 0x207a20	0x1f6c50	?remove_from_tower@t_combat_creature@@QAEXXZ	calls
 0x207bd0	0x1f6c00	?place_in_tower@t_combat_creature@@QAEXXZ	calls
-0x207c70	-	?place_in_tower@t_combat_creature@@QAEXABUt_map_point_2d@@@Z	unit
+0x207c70	0x1f6ac0	?place_in_tower@t_combat_creature@@AAEXPAVt_stationary_combat_object@@@Z	read
 0x207e20	-	?is_flying@t_combat_creature@@QBE_NXZ	calls
 0x207ed0	0x1f6910	?get_interfered_by_list@t_combat_creature@@QBEXAAVt_combat_creature_list@@ABUt_map_point_2d@@@Z	calls
 0x208050	0x1f67d0	?get_interfere_with_list@t_combat_creature@@QBEXAAVt_combat_creature_list@@ABUt_map_point_2d@@W4t_direction@@@Z	calls

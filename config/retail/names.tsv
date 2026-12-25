@@ -210,11 +210,11 @@ rva	kind	unit	name
 0x155df0	function	attack	??_Et_devour@?%C:\Work\game\attack.cpp230963665@@W7AEPAXI@Z
 0x155e00	function	-	??_E?$t_handler_base_1@PAVt_window@@@@W7AEPAXI@Z
 0x157150	function	automatic_spells	_$E15
-0x164b40	function	battlefield	_$E190
-0x164b50	function	battlefield	_$E189
-0x164b60	function	battlefield	_$E188
-0x164b70	function	battlefield	_$E187
-0x16b250	function	battlefield	_$E236
+0x164b40	function	battlefield	_$E192
+0x164b50	function	battlefield	_$E191
+0x164b60	function	battlefield	_$E190
+0x164b70	function	battlefield	_$E189
+0x16b250	function	battlefield	_$E242
 0x178d10	function	-	??4?$t_isometric_vertex_map@Vt_battlefield_cell_vertex@@@@QAEAAV0@ABV0@@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
 0x17e9f0	function	-	??1?$t_owned_ptr@Vt_combat_random_number_generator@@@@QAE@XZ

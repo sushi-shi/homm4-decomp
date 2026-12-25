@@ -19,9 +19,6 @@ namespace
 {
 	DATA(0x00a97f5c)
 	t_object_registration<t_adv_trading_post> k_registration(k_adv_object_trading_post);
-
-	DATA(0x00a97f48)
-	t_external_string const k_trading_post_help("trading_post.misc");
 }
 
 VA(0x00473e50, 0x111)
@@ -29,6 +26,9 @@ t_adv_trading_post::t_adv_trading_post(std::string const& model_name)
 	: t_stationary_adventure_object(model_name)
 {
 }
+
+DATA(0x00a97f48)
+static t_external_string const k_trading_post_help("trading_post.misc");
 
 VA(0x00474110, 0x236)
 void t_adv_trading_post::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,

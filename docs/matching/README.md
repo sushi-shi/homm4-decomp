@@ -951,6 +951,13 @@ copy, and the function moved to its next user. In the original it is a call, so 
   The pairs of deferred handlers turn in the seven editions as often as the calculated memory says, at every distance: 22 of 426
   signs below 1 KB, where 21 are expected, and 83 of 359 at 2 to 3 KB, where 91 are. So their templates and the order of their first
   uses are right, and what is wrong in those units is only where the memory starts.
+  In a unit with many thunks the place of a class among them is its address in the table, so distances can be read, too. In 26 units
+  885 distances between classes made one after the other differ from the calculated ones by 89 bytes on the average, 104 more or less.
+  So the templates of the handlers take what they took in the original, to about 2%.
+  Rules of style for all headers at once have few witnesses: only 54 pairs in 16 units hold a class that is named first by a forward
+  declaration. Refuted are the order of need, declarations directly in front of their use, and a typedef of `t_pointer_cache<T>` or
+  `t_abstract_cache<T>` in every header of a T. The 24-bit twin of a class comes first. Typedefs of pointers and vectors, friends and
+  the order of includes leave no trace that the editions could show.
   Three places are open. One class of each pair was named much earlier, and it is not known in which header:
   `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
   `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or

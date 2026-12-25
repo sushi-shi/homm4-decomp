@@ -1,6 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::to_base_map_format_version(int)	bae4695ca920	no proposal held; ai_value is older in 2002
+t_lighthouse::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	39e3302d29b3	-2 is the parameter of ok_dialog that came with Complete; every other distance is equal
+t_lighthouse::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	52d45530bf99	all accounted for: in 2002 the coverage comes first, (1.0f - ai.get_land_coverage()) * 0.1333f, then the scale times it, then army.ai_value() (equal to 2002 in a test, 0xd8); 1.0 and Complete have our order
 t_lighthouse::place(t_adventure_map &, const t_adv_map_point &)	c22a72a3e8c9	no proposal held; ai_value is older in 2002
 t_lighthouse::read_from_map(std::streambuf &, t_progress_handler *)	b2f5bc3b2c18	no proposal held; ai_value is older in 2002
 t_lighthouse::set_owner(int)	21afddc4b0b8	no proposal held; ai_value is older in 2002

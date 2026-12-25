@@ -133,7 +133,7 @@ t_combat_creature::get_offense(bool) const	693d0c1a4c0d	equal to 2002
 t_combat_creature::get_path_finder(bool) const	bf690b19727a	equal to 2002
 t_combat_creature::get_position_in_tower(t_stationary_combat_object *) const	4c8b0fd448f3	1 call only in Complete; 1 call only in 2002; 6 places differ
 t_combat_creature::get_ranged_damage(const t_combat_creature &, int, int) const	aa27f0689bf8	equal to 2002
-t_combat_creature::get_remaining_hitpoints() const	cf3dc166fee2	equal to 2002
+t_combat_creature::get_remaining_hitpoints() const	cf3dc166fee2	equal to 2002: get_effect_power() twice and get_wounds(); before: 3 calls only in 2002; 2 places differ
 t_combat_creature::get_speed() const	64e12411a5dd	equal to 2002
 t_combat_creature::get_spell_chance(const t_combat_creature &, t_spell) const	2cb37571993f	compiled without can_resist_if_enemy, the two controllers and the ability to ignore magic resistance, with an early return of 100 where can_resist says no: equal
 t_combat_creature::get_spell_cost(t_spell) const	7fc6ae9313a9	equal to 2002

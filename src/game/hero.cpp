@@ -2807,6 +2807,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 {
 	if (m_was_named_by_map)
 		map.add_mapped_name(get_name(false, -1), this);
+	assert(!(m_nobility_town_location == k_nobility_town_position_not_in_use));
 	if (m_nobility_town_id != 0)
 	{
 		t_adventure_object* object = map.get_object_by_global_id(m_nobility_town_id);
@@ -2839,12 +2840,10 @@ void t_hero::read_postplacement(t_adventure_map& map)
 				break;
 			}
 		}
+		assert(m_nobility_town != 0);
 	}
 	else
-	{
-		assert(m_nobility_town == 0);
 		clear_nobility_town();
-	}
 	m_nobility_town_location = k_nobility_town_position_not_in_use;
 	m_nobility_town_id = 0;
 	t_stack_with_backpack::read_postplacement(map);

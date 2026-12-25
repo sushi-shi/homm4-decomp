@@ -6,6 +6,7 @@ column). Every module has its own `--help`.
 from __future__ import annotations
 
 import importlib
+import os
 import sys
 
 GROUPS = (
@@ -22,6 +23,7 @@ GROUPS = (
         ("status",         "match.status",             "scoreboard and ledger; `update` banks them",      "build/; update: config/, docs/"),
         ("second-target",  "sema.second_target",       "our source with the compiler of the Chinese 3.0", "build/second-target/"),
         ("debug-map",      "build.debug_map",          "the map of our debug build against that of 2002", "-"),
+        ("mac",            "mac",                      "helpers that the Mac program still calls",        "build/mac/; pairs --write: config/"),
     )),
     ("Source review", (
         ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
@@ -77,5 +79,8 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     try:
         return importlib.import_module(f"homm4.{module}").main(argv[1:])
+    except BrokenPipeError:             # `homm4 ... | head` has read enough
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 141
     except FileNotFoundError as error:
         raise SystemExit(f"homm4 {argv[0]}: {error.filename} is missing. `homm4 build` makes what lies in build/.")

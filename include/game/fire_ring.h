@@ -18,7 +18,6 @@ class t_fire_ring : public t_combat_spell
 public:
 	t_fire_ring(t_battlefield& battlefield, t_spell spell);
 
-	virtual double          ai_weight(t_combat_creature const& target) const;
 	virtual bool            begin_casting();
 	virtual void            begin_remote_casting(t_combat_target_list const& targets);
 	virtual bool            can_cast(t_screen_point const& point) const;

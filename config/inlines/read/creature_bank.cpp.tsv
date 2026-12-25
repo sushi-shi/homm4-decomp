@@ -17,7 +17,7 @@ t_creature_bank::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_
 t_creature_bank::on_event_record_start()	d6a91c728d1a	only in Complete, no helper fits
 t_creature_bank::preplacement(t_adventure_map &, int)	471923a36e09	equal to 2002
 t_creature_bank::process_new_day()	ccb478ba0c35	equal to 2002
-t_creature_bank::read(std::streambuf &, const t_qualified_adv_object_type &, int)	131c13961960	-6 at m_artifacts.push_back(t_artifact()); resize or a named local do not give the game's code
+t_creature_bank::read(std::streambuf &, const t_qualified_adv_object_type &, int)	131c13961960	equal to 2002 (0x292) when m_is_combined is taken out of t_artifact for a test: the member of Complete moves the temporary artifact beyond 0x80
 t_creature_bank::read_postplacement(t_adventure_map &)	5460b4c33b26	equal to 2002
 t_creature_bank::reset()	21f300022910	equal to 2002
 t_creature_bank::right_click(const t_mouse_event &, t_adventure_frame *)	db0339f1c0f5	equal to 2002

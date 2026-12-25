@@ -1140,7 +1140,7 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long
 	bool                           shows_error = true;
 	bool                           success;
 	t_counted_ptr<t_adventure_map> map;
-	t_saved_game_header            header; // Dead in retail (never used): the original constructs it
+	t_saved_game_header            header; // Dead in retail (never used): the game constructs it
 
 	t_game_application::set_cursor_visible(false);
 

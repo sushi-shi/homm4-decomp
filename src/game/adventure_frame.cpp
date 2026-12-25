@@ -3695,7 +3695,7 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	return false;
 }
 
-// Not exact: the original costs 1 to 6 tuples more and joins the ends of the last two arms.
+// Evidence: not exact: the original costs 1 to 6 tuples more and joins the ends of the last two arms.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {

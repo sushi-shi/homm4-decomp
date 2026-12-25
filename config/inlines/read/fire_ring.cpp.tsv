@@ -1,6 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_fire_ring::ai_weight(const t_combat_creature &) const	e0d974215032	Complete's own: 2002 has the function without the parameters of Complete's computer player
 t_fire_ring::begin_casting()	11664b9bcd20	equal to 2002
 t_fire_ring::begin_remote_casting(const t_combat_target_list &)	c8af97f92045	Complete's own (fight over the network)
 t_fire_ring::can_cast(const t_screen_point &) const	f4346a452c18	equal to 2002

@@ -31,7 +31,7 @@ public:
 		return m_screen_point;
 	}
 
-private:
+protected:
 	t_screen_point m_screen_point;
 };
 

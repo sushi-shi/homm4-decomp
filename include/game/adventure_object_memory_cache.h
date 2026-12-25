@@ -59,6 +59,7 @@ private:
 };
 
 // The reference of an object to its last recorded state: a base class of t_adventure_object.
+//
 // Evidence: 0x004fbc50 and 0x004fbc90 set the members, 0x004f25e0 copies them.
 class t_adventure_object_memory_cache_refrence
 {

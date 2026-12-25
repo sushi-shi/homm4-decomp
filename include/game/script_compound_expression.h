@@ -11,7 +11,9 @@ template <class t_expression, class t_subexpression>
 class t_script_unary_expression : public t_expression
 {
 public:
-	t_script_unary_expression();
+	t_script_unary_expression()
+	{
+	}
 	// The copy gets a subexpression of its own.
 	t_script_unary_expression(t_script_unary_expression const& other);
 
@@ -24,11 +26,6 @@ public:
 private:
 	t_counted_ptr<t_subexpression> m_subexpression_ptr;
 };
-
-template <class t_expression, class t_subexpression>
-inline t_script_unary_expression<t_expression, t_subexpression>::t_script_unary_expression()
-{
-}
 
 template <class t_expression, class t_subexpression>
 inline t_script_unary_expression<t_expression, t_subexpression>::t_script_unary_expression(
@@ -73,7 +70,9 @@ template <class t_expression, class t_subexpression>
 class t_script_binary_expression : public t_expression
 {
 public:
-	t_script_binary_expression();
+	t_script_binary_expression()
+	{
+	}
 	// The copy gets subexpressions of its own.
 	t_script_binary_expression(t_script_binary_expression const& other);
 
@@ -88,11 +87,6 @@ private:
 	t_counted_ptr<t_subexpression> m_left_subexpression_ptr;
 	t_counted_ptr<t_subexpression> m_right_subexpression_ptr;
 };
-
-template <class t_expression, class t_subexpression>
-inline t_script_binary_expression<t_expression, t_subexpression>::t_script_binary_expression()
-{
-}
 
 template <class t_expression, class t_subexpression>
 inline t_script_binary_expression<t_expression, t_subexpression>::t_script_binary_expression(

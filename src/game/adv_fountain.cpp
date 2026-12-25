@@ -45,10 +45,18 @@ namespace
 	{
 		float ranged = hero->get_damage_low(1) * 0.2;
 		float melee = hero->get_damage_low(0) * 0.2;
+		float low;
+		float high;
 
 		if (ranged > melee)
-			return ai_value_of_additional_damage(hero, true, ranged, hero->get_damage_high(1) * 0.2);
-		return ai_value_of_additional_damage(hero, false, melee, hero->get_damage_high(0) * 0.2);
+		{
+			low = ranged;
+			high = hero->get_damage_high(1) * 0.2;
+			return ai_value_of_additional_damage(hero, true, low, high);
+		}
+		low = melee;
+		high = hero->get_damage_high(0) * 0.2;
+		return ai_value_of_additional_damage(hero, false, low, high);
 	}
 }
 
@@ -154,7 +162,8 @@ float t_adv_fountain::ai_value(t_adventure_ai const& ai, t_creature_array const&
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero const* hero = army[i].get_const_hero();
+		t_creature_stack const& stack = army[i];
+		t_hero const*           hero = stack.get_const_hero();
 
 		if (hero == 0)
 			continue;

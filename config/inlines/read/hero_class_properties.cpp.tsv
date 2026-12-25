@@ -21,4 +21,4 @@ get_skill_weight(t_hero_class, t_skill_type)	4c8f7bb44bad	read beside 2002, no d
 get_starting_skills(t_hero_class)	903f3ee17b1c	read beside 2002, no difference
 get_type_keyword(t_town_type, bool, bool)	6470fb3d000f	read beside 2002, no difference
 is_spellcaster(t_hero_class)	eb151e51c318	read beside 2002, no difference
-set_data()	1e067082e1d0	read beside 2002, no difference
+set_data()	32aa07a4695c	the entry is converted in the assignment: equal to 2002, and the text that get_class_name needs; before: read beside 2002, no difference

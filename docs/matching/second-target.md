@@ -107,6 +107,8 @@ A form is better proven if it gives the code of both programs. What it has decid
 | `t_battlefield::place_castle` 0x562620 | the code of Complete but for one argument | a helper adds the column before the row |
 | `t_battlefield::get_impeded_angles` 0x572370 | the code of Complete | `footprint_size` is shifted in place, there is no variable for the half |
 | `t_battlefield::initialize_cell_vertex_map` 0x563580 | the code of Complete | the parity is asked of `position.column`, not of `start` |
+| `get_class_name` 0x737750, `get_class_description` | the code of Complete | `set_data`, which is copied into both, converts the entry in the assignment |
+| `draw_adventure_tile_4_bit_mask` 0x707a90 | the code of Complete | open; older than the add-ons |
 | `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | open; older than the add-ons |
 | `t_battlefield::open_gate`, `check_gate_close` | the calls of Complete | open; `mark_gate` was too large to be copied then, too |
 | `t_town::read` 0x89bf40 | the same gap in the budget | open; the missing text is older than the add-ons |

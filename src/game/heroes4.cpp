@@ -7,6 +7,7 @@
 #include "animated_window.h"
 #include "animation_cache.h"
 #include "button_cache.h"
+#include "cheat_commands.h"
 #include "configuration.h"
 #include "convert_16_bit.h"
 #include "counted_ptr.h"
@@ -16,6 +17,7 @@
 #include "installed_expansion.h"
 #include "main_menu.h"
 #include "memory_manager.h"
+#include "menu_commands.h"
 #include "mouse_window.h"
 #include "music.h"
 #include "options.h"
@@ -122,7 +124,7 @@ bool t_game::menu_click(int item)
 {
 	switch (item)
 	{
-	case 105:
+	case k_menu_quit:
 		close_game();
 		return true;
 	}
@@ -156,11 +158,11 @@ void t_game::initialize()
 	set_default_configuration_key_name("SOFTWARE\\New World Computing\\Heroes of Might and Magic IV");
 	set_fast_memory_debug();
 	load_options();
-	check_menu_item(0x8077, get_enable_shroud());
-	enable_menu_item(105, false);
-	enable_menu_item(0x8081, false);
-	enable_menu_item(0x8060, false);
-	enable_menu_item(0x8061, false);
+	check_menu_item(k_cheat_shroud_fow, get_enable_shroud());
+	enable_menu_item(k_menu_quit, false);
+	enable_menu_item(k_menu_new_game, false);
+	enable_menu_item(k_menu_load_game, false);
+	enable_menu_item(k_menu_save_game, false);
 	if (_chdir("data") != 0)
 	{
 		HKEY          key;
@@ -250,7 +252,7 @@ void t_game::initialize()
 
 	if (get_command_line_argument(k_text_access_cheat_menu, value))
 	{
-		load_menu(109);
+		load_menu(k_menu_with_cheats);
 		set_show_cheat_menus(true);
 		disable_newer_creature_cheats();
 	}

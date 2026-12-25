@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_discrete_event::get_message() const	b0695a51c023	h4-inline	read beside 2002, nothing lost
+t_discrete_event::~t_discrete_event()	b4f911769096	h4-inline	read beside 2002, nothing lost

@@ -16,7 +16,7 @@ namespace
 	int const k_experience = 1000;
 
 	DATA(0x00a8da38)
-	t_object_registration<t_academy> k_registration(k_adv_object_academy);
+	t_object_registration<t_academy> const k_registration(k_adv_object_academy);
 }
 
 VA(0x0041a0a0, 0x157)

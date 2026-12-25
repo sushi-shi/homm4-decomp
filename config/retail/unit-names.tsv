@@ -1,4 +1,4 @@
-# Names of objects that no symbol gives: 45 objects only Complete has, one with nothing but tables, and five that
+# Names of objects that no symbol gives: 46 objects only Complete has, one with nothing but tables, and five that
 # `homm4 link-order` would give their neighbour's name, because the initializer in them was named by its place in the debug map.
 # The objects were linked in the order of their names, so a name is wrong when the alphabet does not allow it.
 start	unit	why
@@ -20,6 +20,7 @@ start	unit	why
 0x2103d0	combat_results_listener	what it defines; the alphabet allows it
 0x2246e0	combat_start_position	the initializer of its table; the debug build has it here too
 0x224c50	combat_target	t_combat_target; the initializer was named after the object in front of it
+0x23bd80	conservatory_spell_counts	its table, which adv_blacksmith reads; the alphabet allows it
 0x247db0	creature_array_wrapper	what it defines; the alphabet allows it
 0x2585b0	cross_campaign_carryover	what it defines; the alphabet allows it
 0x258900	day_scroll_window	what it defines; the alphabet allows it

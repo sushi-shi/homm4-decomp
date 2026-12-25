@@ -17,12 +17,13 @@
 
 class t_respawn_point;
 
-// What the scripts of an army can react to.
+// The standard events of an army in the campaign editor: Encountered, Defeated, Victorious. The names follow the keywords of its
+// texts (army_event_begin_combat_str).
 enum t_army_scriptable_event
 {
-	k_army_event_0, // both armies, before they fight
-	k_army_event_defeated,
-	k_army_event_victorious,
+	k_army_event_begin_combat, // for both armies, before they fight
+	k_army_event_lose_combat,
+	k_army_event_win_combat,
 
 	k_army_scriptable_event_count
 };
@@ -93,13 +94,13 @@ public:
 	virtual bool                     is_graveyard() const;
 	virtual bool                     is_removable() const;
 	virtual bool                     is_triggered_by(t_creature_array const& army) const;
-	virtual bool                     is_visible_to(int player_number) const;
+	virtual bool                     is_visible_to(int team) const;
 	virtual void                     on_begin_turn();
-	virtual void                     on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
+	virtual void                     on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses,
 	                                               t_adventure_frame* frame);
 	virtual void                     on_end_turn();
 	virtual void                     place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool                     preplacement(t_adventure_map& map, int player_number);
+	virtual bool                     preplacement(t_adventure_map& map, int pass);
 	virtual bool                     process_continuous_events(t_adventure_map& map);
 	virtual void                     process_new_day();
 	virtual bool                     process_timed_events(t_adventure_map& map, bool new_day);
@@ -162,7 +163,7 @@ public:
 		m_sleeping = sleeping;
 	}
 	void take_events(t_events& events);
-	// The origin is where the army came from.
+	// The origin is where this army, not the other one, stood before the combat. It goes back there if it wins.
 	void touch_armies(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame,
 	                  t_adv_map_point const& origin);
 	void trigger_events(); // of the objects on the cell of the army

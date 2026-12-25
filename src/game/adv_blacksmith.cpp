@@ -247,7 +247,8 @@ void t_adv_blacksmith::create_items_list()
 	do
 	{
 		choice = random(0, weapon_vector.size() - 1);
-		// Retail bug: this looks up the item of that number, not the weapon.
+		// Retail bug: this looks up the item of that number, not the weapon. So a weapon that the map forbids can be on
+		// sale, and if all the items looked up are forbidden and a weapon is not, the loop never ends.
 	} while (!allowed[item_vector[choice]] && count > 0);
 	m_weapons[0] = get_default_artifact(weapon_vector[choice]);
 }
@@ -297,7 +298,7 @@ bool t_adv_conservatory::read_from_map(std::streambuf& stream, t_progress_handle
 	return true;
 }
 
-// The first item and the weapon come in front of the other items, so that each row has one of a low level.
+// The first item and the weapon come in front of the other items.
 VA(0x004375f0, 0x23d)
 void t_adv_conservatory::add_item(t_artifact*& item, t_spell spell)
 {

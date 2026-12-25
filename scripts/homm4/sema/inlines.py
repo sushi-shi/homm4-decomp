@@ -22,7 +22,8 @@
 
 A place is a question and not an answer. What decides, in this order: the distances of the calls in 2002 (`2002: +5` is a function
 that was five bytes longer there; `*` marks a line between two calls that are not as far apart there: write the call and ask
-`homm4 sema shape FUNCTION`), then the budget of the inliner (does the function stay as it is with the call?), then code that does a
+`homm4 sema shape FUNCTION`; "one call" is the strongest sign: the calls of a function of this object, in its order, where 2002 has a
+single one), then the budget of the inliner (does the function stay as it is with the call?), then code that does a
 thing twice.
 
 The map of 2002 holds every inline function that the game used then, since nothing was copied into its caller: it has `std::_cpp_min`
@@ -228,6 +229,7 @@ class Debug:
     verdict: str
     more: int                       # bytes, there
     lines: frozenset[int]           # of our source, in stretches that are not as long there
+    one_call: tuple[tuple[int, int, str], ...] = ()     # lines where it has one call and ours what these functions call
 
     def settles(self, line: int, end: int) -> bool:
         """These lines have the length and the calls that they had in 2002: what they write out was written out then."""
@@ -250,11 +252,15 @@ def beside(unit: str) -> dict[tuple[str, int], Debug]:
         return {}
     object_ = shape.object_of(unit)
     where = {symbol.name: (str(path.relative_to(ROOT)), line) for symbol, path, line in claims.functions(object_) if path}
-    found = {}
+    found, helpers = {}, defaultdict(list)
+    for one in shape.compiled(object_):
+        # a virtual function called through a pointer class is no sign of anything
+        if one.name in where and any(not name.startswith(("__chkesp", "??B", "??C", "??D")) for name in shape.within(one)):
+            helpers[shape.within(one)].append(one.name)
     for row in shape.rows(unit):
         if row.ours is None or row.name not in where:
             continue
-        lines, more = set(), 0
+        lines, more, one_call = set(), 0, []
         if stretches := shape.apart(row):
             more = row.debug.sizes[-1] - row.ours.size if row.verdict == shape.SIZE else 0
             source = source_map(object_, row.name)
@@ -262,9 +268,12 @@ def beside(unit: str) -> dict[tuple[str, int], Debug]:
                 if source:
                     lines |= {statement.line for statement in source.active_at(start)}
                     lines |= {statement.line for statement in source.statements if start < statement.offset < end}
+            for start, end, names in shape.written_out(row, helpers):
+                if source and (first := source.active_at(start)) and (last := source.active_at(end)):
+                    one_call.append((first[0].line, last[0].line, " or ".join(brief.undecorated(names).values())))
         old = found.get(where[row.name])
         if old is None or old.verdict != shape.EQUAL:       # one instance of a template that is equal is enough
-            found[where[row.name]] = Debug(row.verdict, more, frozenset(lines))
+            found[where[row.name]] = Debug(row.verdict, more, frozenset(lines), tuple(one_call))
     return found
 
 
@@ -476,6 +485,8 @@ def show(args: argparse.Namespace) -> int:
                       f"{hit.owners[0].title()}{f' and {len(hit.owners) - 1} more' if len(hit.owners) > 1 else ''}"
                       f"{hit.owners[0].near(unit)}")
                 print(f"{'':>12} | {text[hit.line - 1].strip()}{'   also ' + ', '.join(hit.inside) if hit.inside else ''}")
+            for first, last, names in there.one_call if there else ():
+                print(f" *{first:>5}-{last:<5}        one call   in 2002, and ours calls all that this calls: {brief.short(names)}")
             for first, last, others in sorted(repeated().get(one["file"].rpartition("/")[2], [])):
                 if one["line"] <= first and last <= one["end"]:
                     print(f"  {first:>5}-{last:<5}        repeated   the same statements: {others}")

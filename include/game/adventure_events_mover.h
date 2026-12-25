@@ -30,10 +30,10 @@ protected:
 	void preprocess_path(t_adventure_path const& path, t_level_map_point_2d position);
 
 	bool                          m_only_today;
-	t_adventure_path              m_path; // from the start to the destination
+	t_adventure_path              m_path; // from the destination back to the first step
 	t_adv_map_point               m_start;
 	t_adv_map_point               m_destination;
-	int                           m_last_direction; // of the path
+	int                           m_first_direction; // of the path
 	t_direction                   m_direction;      // of the army
 	t_counted_ptr<t_replay_mover> m_mover;
 };

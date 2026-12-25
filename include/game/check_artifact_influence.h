@@ -5,7 +5,8 @@
 class t_combat_creature;
 struct t_creature_influence_bonus;
 
-// Adds to `bonus` what the artifacts of `source` do for `target`, which stands `distance` cells away.
+// Adds to `bonus` what the artifacts of `source` do for `target`, which stands `distance` cells away. The distance is stored,
+// but no effect depends on it.
 void check_artifact_influence(t_combat_creature const& source, t_combat_creature const& target, int distance,
                               t_creature_influence_bonus& bonus);
 // What the artifacts of the creature do for itself.

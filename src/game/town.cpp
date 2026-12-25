@@ -89,7 +89,7 @@ namespace
 int const k_map_version = 4;
 int const k_version = 19;
 int const k_max_spell_level = 5;
-int const k_start_portal_population = 350;
+int const k_start_portal_experience = 350;
 
 DATA(0x00996028)
 double const k_creatures_per_population = 1.0 / k_population_scale;
@@ -840,7 +840,7 @@ void t_town::init()
 {
 	m_terrain = k_terrain_snow;
 	m_portal_creature = k_creature_waspwort;
-	m_portal_population = 0;
+	m_portal_experience = 0;
 	m_tavern_delay = 0;
 	memset(m_population, 0, sizeof(m_population));
 	m_buildings.set(k_building_village_hall);
@@ -941,7 +941,7 @@ void t_town::create_building(t_town_building building)
 			m_training_grounds_id = m_map->get_new_single_use_id();
 		break;
 	case k_building_creature_portal:
-		m_portal_population = k_start_portal_population;
+		m_portal_experience = k_start_portal_experience;
 		m_portal_creature = k_creature_waspwort;
 		break;
 	}
@@ -1041,12 +1041,12 @@ VA(0x008946a0, 0x56)
 int t_town::use_portal(int count, int gold_cost)
 {
 	t_creature_traits const& traits = get_traits(m_portal_creature);
-	int                      available = m_portal_population / traits.experience;
+	int                      available = m_portal_experience / traits.experience;
 
 	if (available < count)
 		count = available;
 	count = create_creatures(m_portal_creature, count, gold_cost);
-	m_portal_population -= count * traits.experience;
+	m_portal_experience -= count * traits.experience;
 	return count;
 }
 
@@ -1477,7 +1477,7 @@ static void gain_spell_points(t_creature_array& army, t_town const& town)
 }
 
 VA(0x00896480, 0x158)
-void t_town::army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& army_point,
+void t_town::army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv_map_point const& town_point,
                                t_adventure_frame* frame, t_combat_result& result)
 {
 	resurrect_heroes(*this, "", 0);
@@ -1494,7 +1494,7 @@ void t_town::army_attacks_town(t_army* army, t_adv_map_point const& point, t_adv
 }
 
 VA(0x008965e0, 0x2f)
-void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	if (attacker_lost(result))
 		execute_script(k_town_event_defended, army);
@@ -1987,7 +1987,7 @@ int t_town::get_portal_population() const
 {
 	if (!has(k_building_creature_portal))
 		return 0;
-	return m_portal_population / get_traits(m_portal_creature).experience;
+	return m_portal_experience / get_traits(m_portal_creature).experience;
 }
 
 VA(0x00899960, 0xf0)
@@ -2020,7 +2020,8 @@ void t_town::preprocess_new_day()
 
 static int get_creature_count(t_creature_array const& army, t_creature_type type);
 
-// A town without an owner hires a part of the creatures in its dwellings itself, up to a third of two weeks' growth.
+// A town without an owner: creatures move from the dwellings to the garrison until it has about twice as many as still wait. The
+// dwellings are not filled while the town has no owner (preprocess_new_day), only the creature portal is.
 VA(0x00899a50, 0x2fc)
 void t_town::neutral_growth()
 {
@@ -2078,11 +2079,11 @@ void t_town::neutral_growth()
 		return;
 
 	t_creature_traits const& traits = get_traits(m_portal_creature);
-	int                      amount = (m_portal_population / traits.experience * 2 - get_creature_count(*this, m_portal_creature)) / 3;
+	int                      amount = (m_portal_experience / traits.experience * 2 - get_creature_count(*this, m_portal_creature)) / 3;
 
 	if (amount > 0)
 	{
-		m_portal_population -= amount * traits.experience;
+		m_portal_experience -= amount * traits.experience;
 		add(m_portal_creature, amount, -1);
 	}
 }
@@ -2150,7 +2151,7 @@ void t_town::process_new_day()
 	give_spell_points(*this, restored, maximum);
 	aid_adjacent_armies(this, restored, maximum);
 	if (has(k_building_creature_portal))
-		m_portal_population += 100;
+		m_portal_experience += 100;
 	if (get_owner_number() < 0)
 	{
 		neutral_growth();
@@ -2161,6 +2162,8 @@ void t_town::process_new_day()
 		get_owner()->fractional_gain(k_gold, m_treasury_income);
 }
 
+// A night in the town: the dead heroes live again, the wounds heal, and the spell points come back. restored and maximum are in
+// percent of the hero's maximum.
 VA(0x0089a1c0, 0xe3)
 static void give_spell_points(t_creature_array& army, int restored, int maximum)
 {
@@ -2341,7 +2344,7 @@ void t_town::set_start_population()
 			m_population[building - k_building_dwelling_1] = get_traits(creature).growth * k_population_scale;
 		}
 	}
-	m_portal_population = 700;
+	m_portal_experience = 700;
 }
 
 VA(0x0089a710, 0x37b)
@@ -2397,11 +2400,11 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 }
 
 VA(0x0089aa90, 0x144)
-bool t_town::preplacement(t_adventure_map& map, int player_number)
+bool t_town::preplacement(t_adventure_map& map, int pass)
 {
 	int i;
 
-	if (player_number == 0)
+	if (pass == 0)
 	{
 		if (m_name_is_custom)
 			map.add_mapped_name(get_name(), this);
@@ -2413,7 +2416,7 @@ bool t_town::preplacement(t_adventure_map& map, int player_number)
 				map.add_mapped_name(hero->get_name(false, -1), hero);
 		}
 	}
-	return t_abstract_town::preplacement(map, player_number);
+	return t_abstract_town::preplacement(map, pass);
 }
 
 VA(0x0089abe0, 0xc5)
@@ -2776,7 +2779,7 @@ bool t_town::write(std::streambuf& stream) const
 	for (i = 0; i < m_spells.size(); i++)
 		::write(stream, &m_spells[i], sizeof(m_spells[i]));
 	put<short>(stream, m_portal_creature);
-	put<int>(stream, m_portal_population);
+	put<int>(stream, m_portal_experience);
 	put<unsigned char>(stream, m_tavern_delay);
 	put<unsigned char>(stream, m_school_skills.size());
 	for (i = 0; i < m_school_skills.size(); i++)
@@ -2835,12 +2838,12 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	{
 		m_portal_creature = k_creature_waspwort;
 		if (has(k_building_creature_portal))
-			m_portal_population = k_start_portal_population;
+			m_portal_experience = k_start_portal_experience;
 	}
 	else
 	{
 		m_portal_creature = static_cast<t_creature_type>(get<short>(stream));
-		m_portal_population = get<int>(stream);
+		m_portal_experience = get<int>(stream);
 	}
 	if (version < 2)
 		m_tavern_delay = 0;
@@ -3190,7 +3193,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 
 	t_path_search_type type = finder.get_path_type();
 
-	if (type == k_path_search_7)
+	if (type == k_path_search_destinations)
 	{
 		if (same_team(get_owner(), finder.get_army()->get_owner()))
 			return;
@@ -3202,9 +3205,9 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		if (!find_new_ship_position(position, false))
 			return;
 		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(),
-		            k_army_path_state_2);
+		            k_army_path_at_sea);
 	}
-	else if (type == k_path_search_2)
+	else if (type == k_path_search_caravan)
 	{
 		if (point.state != 0)
 			return;
@@ -3250,7 +3253,7 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 		for (destination.column = rect.left(); destination.column < rect.right(); destination.column++)
 		{
 			if (map->can_place_new_boat(destination, false))
-				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_state_2);
+				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_at_sea);
 		}
 	}
 }
@@ -3359,17 +3362,17 @@ void t_town::kill_arrived_caravans(t_army* army)
 			for (i = 0; i < t_creature_array::k_size; i++)
 			{
 				t_creature* creature = (*creatures)[i].get_creature();
-				t_hero*     dead_hero = (*creatures)[i].get_hero();
+				t_hero*     captured_hero = (*creatures)[i].get_hero();
 
 				if (creature != 0)
 					killed_creatures = true;
-				else if (dead_hero != 0)
+				else if (captured_hero != 0)
 				{
-					heroes.push_back(t_caravaning_hero(dead_hero, *caravan));
+					heroes.push_back(t_caravaning_hero(captured_hero, *caravan));
 
 					t_town_prisoner prisoner;
 
-					prisoner.hero = dead_hero;
+					prisoner.hero = captured_hero;
 					prisoner.player_number = (*caravan)->get_owner_number();
 					add_prisoner(&prisoner);
 				}
@@ -3465,7 +3468,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 	{
 		t_adv_map_point position = army->get_position();
 
-		hero->hero->execute_script(k_hero_event_killed,
+		hero->hero->execute_script(k_hero_event_lose_combat,
 		                           t_script_context_hero(map.get(), hero->hero, hero->caravan.get(), hero->caravan->get_owner(),
 		                                                 army, get_owner(), &position));
 		if (map->is_game_over())

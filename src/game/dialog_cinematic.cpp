@@ -63,7 +63,7 @@ void t_cinematic_window::end(t_window* window)
 }
 
 VA(0x0069fb50, 0x8d6)
-void t_cinematic_window::init_bink(t_window* parent, std::string name, std::string sound_name, std::string text,
+void t_cinematic_window::init_bink(t_window* parent, std::string name, std::string loop_name, std::string text,
                                    t_cinematic_frame frame, bool selects_sound_track, int sound_track)
 {
 	t_cached_ptr<t_bitmap_group> bitmaps;
@@ -122,7 +122,7 @@ void t_cinematic_window::init_bink(t_window* parent, std::string name, std::stri
 	layer = bitmaps->find("animation");
 	m_bink_origin = layer->get_rect().top_left();
 	m_bink_window
-		= new t_bink_window(m_bink_origin, name, sound_name, parent, 100, !sound_name.empty(), selects_sound_track, sound_track);
+		= new t_bink_window(m_bink_origin, name, loop_name, parent, 100, !loop_name.empty(), selects_sound_track, sound_track);
 
 	t_handler_1<t_window*> handler = bound_handler(*this, &t_cinematic_window::end);
 

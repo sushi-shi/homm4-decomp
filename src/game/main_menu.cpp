@@ -669,7 +669,7 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 		m_game_info->m_max_players = k_max_players;
 		m_game_info->m_session_name = "GameSpy Server";
 		m_game_info->m_player_name = name->second;
-		m_game_info->m_unknown_1c = false;
+		m_game_info->m_is_lan = false;
 		m_game_info->m_port = k_tcp_ip_port;
 
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(0);
@@ -1080,7 +1080,7 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 	t_game_application::set_cursor_visible(false);
 	try
 	{
-		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration_index,
+		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration,
 		                          header.guards_can_move, header.expansion);
 		success = map->read(filter, handler, players);
 	}
@@ -1522,7 +1522,7 @@ void t_main_menu::host_game(bool is_lan)
 	if (result == 0)
 		return;
 	m_game_info = dialog->get_game_info();
-	m_game_info->m_unknown_1c = is_lan;
+	m_game_info->m_is_lan = is_lan;
 	net_host(result == t_host_game::k_result_new_game);
 }
 
@@ -1535,7 +1535,7 @@ void t_main_menu::net_host(bool is_new_game)
 
 	try
 	{
-		if (!game_info->m_unknown_1c)
+		if (!game_info->m_is_lan)
 		{
 			get_network_manager()->set_max_payload(k_tcp_ip_payload);
 			address.reset(new t_network_address(k_network_protocol_tcp_ip));
@@ -1592,7 +1592,7 @@ void t_main_menu::net_host(bool is_new_game)
 		}
 
 		t_counted_ptr<t_network_setup> setup =
-			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_unknown_1c);
+			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_is_lan);
 
 		manager->set_accepting_players(true);
 		if (!setup->run_modal(false))
@@ -1640,7 +1640,7 @@ void t_main_menu::net_host(bool is_new_game)
 		}
 
 		t_counted_ptr<t_network_setup> setup =
-			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_unknown_1c);
+			new t_network_setup(this, header, m_game_info->m_player_name, !game_info->m_is_lan);
 
 		manager->set_accepting_players(true);
 		if (!setup->run_modal(false))

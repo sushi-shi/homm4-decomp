@@ -158,6 +158,7 @@ bool t_script_player_is_color::write(std::streambuf& stream) const
 	return true;
 }
 
+// Only the heroes of the armies count, not those in towns, garrisons and caravans.
 VA(0x008313D0, 0x9e)
 bool t_script_player_owns_hero::do_evaluate(t_adventure_map const* map, t_player const* player) const
 {

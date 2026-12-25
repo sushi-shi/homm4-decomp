@@ -21,7 +21,7 @@ public:
 	t_combat_context_coliseum(t_army* army, t_hero* hero, t_adv_coliseum* coliseum);
 	virtual ~t_combat_context_coliseum();
 
-	virtual bool                  allows_auto_arrange(bool unknown) const;
+	virtual bool                  allows_auto_arrange(bool is_defender) const;
 	virtual bool const*           get_are_real_armies() const;
 	virtual t_combat_context_type get_type() const;
 	virtual bool                  keeps_artifacts() const;

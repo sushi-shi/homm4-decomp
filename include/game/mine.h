@@ -36,7 +36,7 @@ public:
 	virtual int                    get_version() const;
 	virtual void                   initialize(t_adventure_map& map);
 	virtual void                   left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
-	virtual void on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame);
+	virtual void on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame);
 	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
 	virtual void process_new_day();
 	virtual bool read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version);

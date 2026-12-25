@@ -50,13 +50,13 @@ void t_luck_icon_window::set_creature(t_creature_stack const* creature)
 	if (m_creature == creature)
 		return;
 	m_creature = creature;
-	if (m_creature != 0)
-		set_value(m_creature->get_luck());
+	update();
 }
 
 VA(0x0075d750, 0x20)
 void t_luck_icon_window::update()
 {
-	if (m_creature != 0)
-		set_value(m_creature->get_luck());
+	if (m_creature == 0)
+		return;
+	set_value(m_creature->get_luck());
 }

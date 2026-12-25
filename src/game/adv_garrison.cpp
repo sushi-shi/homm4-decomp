@@ -91,7 +91,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 			creatures = 0;
 		}
 
-		execute_hero_script(k_hero_event_battle_won,
+		execute_hero_script(k_hero_event_win_combat,
 		                    t_script_context_hero(map.get(), 0, creatures, army_owner, this, get_owner(), 0), 0);
 		if (map->is_game_over())
 			return;
@@ -102,7 +102,7 @@ void t_adv_garrison::activate_trigger(t_army* army, t_adv_map_point const& point
 }
 
 VA(0x00442710, 0x147)
-void t_adv_garrison::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_adv_garrison::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_adventure_map> map = get_map();
 
@@ -167,8 +167,8 @@ void t_adv_garrison::right_click(t_mouse_event const& event, t_adventure_frame* 
 VA(0x00442a90, 0x9f)
 bool t_adv_garrison::blocks_army(t_creature_array const& army, t_path_search_type search_type) const
 {
-	if (search_type != k_path_search_0 && search_type != k_path_search_5 && search_type != k_path_search_4
-	    && search_type != k_path_search_2)
+	if (search_type != k_path_search_visible && search_type != k_path_search_open && search_type != k_path_search_move
+	    && search_type != k_path_search_caravan)
 		return false;
 	if (empty())
 		return false;

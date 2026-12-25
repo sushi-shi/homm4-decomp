@@ -372,9 +372,9 @@ static t_artifact_effect* get_magic_weapon(int amount, int additional_bonus, int
 }
 
 VA(0x006602d0, 0x73)
-static t_artifact_effect* get_spell_charges(t_spell spell, int charges, int recharge_days)
+static t_artifact_effect* get_spell_charges(t_spell spell, int charges, int points_per_round)
 {
-	return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, recharge_days);
+	return new t_effect<t_spell_charges_base, k_artifact_effect_spell_charges>(spell, charges, points_per_round);
 }
 
 VA(0x00660350, 0x6f)

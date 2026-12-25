@@ -194,7 +194,7 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 					continue;
 			}
 		}
-		else if (event == k_hero_event_killed)
+		else if (event == k_hero_event_lose_combat)
 			continue;
 
 		t_script_context_hero hero_context = context;

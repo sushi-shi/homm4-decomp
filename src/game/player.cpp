@@ -106,7 +106,7 @@ void t_player::common_construct()
 	m_graveyards = new t_army_array;
 	m_towns = new t_town_list;
 	m_alignment = k_town_none;
-	m_color = t_player_color(random(k_max_players));
+	m_color = random(k_max_players);
 	m_has_max_level = false;
 	m_has_password = false;
 	m_max_level = std::numeric_limits<unsigned short>::max();

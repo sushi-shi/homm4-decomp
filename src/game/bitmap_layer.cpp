@@ -1616,7 +1616,7 @@ int read(std::streambuf& stream, void* data, unsigned long size, t_progress_hand
 	if (handler == 0)
 		return read(stream, data, size);
 
-	char* ptr = reinterpret_cast<char*>(data);
+	char* ptr = static_cast<char*>(data);
 	int   result = 0;
 
 	while (size > 0)

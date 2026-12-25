@@ -68,8 +68,9 @@ static t_external_string const k_text_resurrects_heroes("sanctuary_resurrects_he
 VA(0x0080b120, 0x4eb)
 void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
-	t_player*   player = army->get_owner();
-	std::string text; // Dead in retail (never used)
+	t_player*      player = army->get_owner();
+	std::string    text;         // Dead in retail (never used)
+	t_screen_point origin(0, 0); // Dead in retail (never used): the build of 2002 constructs it
 
 	resurrect_heroes(*army, k_text_resurrects_heroes, frame);
 
@@ -165,7 +166,9 @@ void t_sanctuary::process_new_day()
 	{
 		t_hero* hero = (*this)[i].get_hero();
 
-		if (hero != 0 && !hero->is_dead())
+		if (hero == 0)
+			continue;
+		if (!hero->is_dead())
 			hero->set_wounds(0);
 	}
 }

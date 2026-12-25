@@ -24,7 +24,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,540 |   99.96% | last measured score                            |
+| CUR   |          23,542 |   99.96% | last measured score                            |
 | MAX   |          23,543 |   99.96% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
@@ -51,7 +51,7 @@ Libraries (outside the scores):
 | Library            | Functions | Code (B) | Where it comes from                                         |
 | :----------------- | --------: | -------: | :---------------------------------------------------------- |
 | C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB` |
-| SmartHeap 5        |       142 |   23,281 | not on the compiler's disc: cut out of the program          |
+| SmartHeap 6.01     |       142 |   23,281 | not on the compiler's disc: cut out of the program          |
 | Miles Sound System |         6 |       45 | one object, cut out of the program                          |
 | DirectX 8          |         2 |       12 | identifiers, cut out of the program                         |
 

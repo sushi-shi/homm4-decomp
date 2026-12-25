@@ -132,12 +132,31 @@ def needless(cursor) -> str | None:
         return None
     source, target = inner[-1], cursor.type
     a, b = pointee(source.type) or source.type, pointee(target) or target
+    if source.kind == K.CALL_EXPR and source.referenced and source.referenced.kind == K.CONVERSION_FUNCTION:
+        return None                                                             # it asks for the conversion of a class
     if bare(a) == bare(b) and a.is_const_qualified() >= b.is_const_qualified() and (pointee(source.type) is None) == (pointee(target) is None):
         return "same type"
     if is_enum(target) and source.kind == K.BINARY_OPERATOR and source.binary_operator.name in ("Add", "Sub"):
         if any(bare(strip(part).type) == bare(target) for part in source.get_children()):
             return "step of an enum"
     return None
+
+
+def outside(cursor) -> bool:
+    """Declared by Windows or by a library."""
+    named = cursor.referenced if cursor is not None else None
+    return bool(named and named.location.file and Path(named.location.file.name) not in texts())
+
+
+def demanded(cursor, above) -> bool:
+    """A function or a field of Windows or of a library stands on one side of this cast and has the type of its own."""
+    chain = [parent for parent in reversed(above) if parent.kind not in THROUGH]
+    parent, source = chain[0] if chain else None, strip(list(cursor.get_children())[-1])
+    if parent is not None and parent.kind == K.BINARY_OPERATOR and parent.binary_operator.name == "Assign":
+        parent = strip(next(iter(parent.get_children())))
+    while source.kind == K.ARRAY_SUBSCRIPT_EXPR:
+        source = strip(next(iter(source.get_children())))
+    return any(side is not None and side.kind in (K.CALL_EXPR, K.MEMBER_REF_EXPR) and outside(side) for side in (parent, source))
 
 
 class Scan:
@@ -194,8 +213,11 @@ class Scan:
             self.site("needless cast", why, cursor)
 
     def cxx_reinterpret_cast_expr(self, cursor, above):
-        target = bare(cursor.type)
-        self.site("reinterpret_cast", "to char*" if target in ("char *", "unsigned char *") else "other", cursor)
+        source = strip(list(cursor.get_children())[-1])
+        if bare(source.type) == "void *" and pointee(cursor.type):
+            self.site("reinterpret_cast", "from void*", cursor)
+        elif not demanded(cursor, above):
+            self.site("reinterpret_cast", "to char*" if bare(cursor.type) in ("char *", "unsigned char *") else "other", cursor)
 
     def cxx_const_cast_expr(self, cursor, above):
         self.site("const_cast", "", cursor)

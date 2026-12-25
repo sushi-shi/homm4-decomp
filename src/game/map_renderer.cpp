@@ -3463,8 +3463,8 @@ void t_map_renderer::t_impl::on_removing_adv_object(int object_id)
 // Only the editor calls this.
 void t_map_renderer::t_impl::on_removing_multiple_adv_objects(t_vector_set<int> const& object_ids)
 {
-	t_vector_set<int>::const_iterator object_id = object_ids.begin();
 	t_vector_set<int>::const_iterator end_object_id = object_ids.end();
+	t_vector_set<int>::const_iterator object_id = object_ids.begin();
 
 	for (; object_id != end_object_id; ++object_id)
 		on_removing_adv_object(*object_id);
@@ -3475,8 +3475,8 @@ void t_map_renderer::t_impl::on_rock_terrain_changed(int level, t_vector_set<t_m
                                                      t_vector_set<int> const& object_ids)
 {
 	t_clip_list                       clip_list;
-	t_vector_set<int>::const_iterator object_id = object_ids.begin();
 	t_vector_set<int>::const_iterator end_object_id = object_ids.end();
+	t_vector_set<int>::const_iterator object_id = object_ids.begin();
 
 	for (; object_id != end_object_id; ++object_id)
 	{
@@ -3521,9 +3521,8 @@ void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_po
 
 // Only the editor calls this. Where a margin grew, its new part is drawn too.
 //
-// Evidence: the debug build is the only witness. Its offsets prove column_rect in front of the
-// loops and everything in both loops up to the height; behind the height it has one more object
-// without arguments and two more calls, which are not found.
+// Evidence: equal to the editor's 0x5d9b30. The debug build agrees up to `change` in both loops and
+// has three more calls in front of the height, which are not found.
 void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_2d> const& points,
                                                        std::map<int, int> const& top_margin_changes,
                                                        std::map<int, int> const& bottom_margin_changes, t_clip_list& clip_list)
@@ -3537,17 +3536,27 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 	for (std::map<int, int>::const_iterator iterator = top_margin_changes.begin(); iterator != top_margin_changes.end(); ++iterator)
 	{
 		int column = iterator->first;
+
 		column_rect.left = column * (k_adventure_tile_width / 2);
 
 		int change = iterator->second;
+
+		column_rect.left -= m_view_pos.x;
+		if (column_rect.left >= view_rect.right)
+			continue;
+		column_rect.right = column_rect.left + k_adventure_tile_width / 2;
+		if (column_rect.right <= view_rect.left)
+			continue;
+
 		int height = internal_map_data.get_top_margin_column_height(m_view_level, column);
 
-		column_rect.right = column_rect.left + k_adventure_tile_width / 2;
-		column_rect.bottom = -height;
+		column_rect.bottom = -height - m_view_pos.y;
+		if (column_rect.bottom <= view_rect.top)
+			continue;
 		column_rect.top = column_rect.bottom + change;
-		column_rect -= m_view_pos;
-		if (intersect(column_rect, view_rect))
-			clip_list += intersection(column_rect, view_rect);
+		if (column_rect.top >= view_rect.bottom)
+			continue;
+		clip_list += intersection(column_rect, view_rect);
 	}
 
 	int map_height = m_map.get_view_size().y;
@@ -3555,17 +3564,27 @@ void t_map_renderer::t_impl::on_terrain_changed_helper(t_vector_set<t_map_point_
 	for (iterator = bottom_margin_changes.begin(); iterator != bottom_margin_changes.end(); ++iterator)
 	{
 		int column = iterator->first;
+
 		column_rect.left = column * (k_adventure_tile_width / 2);
 
 		int change = iterator->second;
+
+		column_rect.left -= m_view_pos.x;
+		if (column_rect.left >= view_rect.right)
+			continue;
+		column_rect.right = column_rect.left + k_adventure_tile_width / 2;
+		if (column_rect.right <= view_rect.left)
+			continue;
+
 		int height = internal_map_data.get_bottom_margin_column_height(m_view_level, column);
 
-		column_rect.right = column_rect.left + k_adventure_tile_width / 2;
-		column_rect.top = map_height - height;
+		column_rect.top = map_height - height - m_view_pos.y;
+		if (column_rect.top >= view_rect.bottom)
+			continue;
 		column_rect.bottom = column_rect.top + change;
-		column_rect -= m_view_pos;
-		if (intersect(column_rect, view_rect))
-			clip_list += intersection(column_rect, view_rect);
+		if (column_rect.bottom <= view_rect.top)
+			continue;
+		clip_list += intersection(column_rect, view_rect);
 	}
 }
 
@@ -3715,8 +3734,8 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids()
 
 // Only the editor calls this.
 //
-// Evidence: agrees with the editor's 0x5da540; the debug build has one virtual
-// call less in the condition.
+// Evidence: equal to the editor's 0x5da540. Without the test of the level it is equal to the debug
+// build, too: Complete added that test.
 void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> const& height_changes)
 {
 	t_screen_rect                      view_rect(t_screen_point(0, 0), m_view_size);
@@ -3734,9 +3753,22 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> 
 			return;
 
 		t_screen_point pos = get_adv_object_screen_point(object_id);
+		bool           is_inside = false;
 
-		if (m_map.get_object_pos(object_id).level == m_view_level
-		    && (intersect(object.get_rect() + pos, view_rect) || intersect(object.get_shadow_rect() + pos, view_rect)))
+		if (m_map.get_object_pos(object_id).level == m_view_level)
+		{
+			t_screen_rect rect = pos + object.get_rect();
+
+			if (intersect(rect, view_rect))
+				is_inside = true;
+			else
+			{
+				rect = pos + object.get_shadow_rect();
+				if (intersect(rect, view_rect))
+					is_inside = true;
+			}
+		}
+		if (is_inside)
 			add_animating_object_id(object_id);
 		else
 			remove_animating_object_id(object_id);
@@ -4255,9 +4287,8 @@ t_screen_rect t_map_renderer::get_adv_object_extent(int object_id) const
 {
 	t_impl const&                impl = *m_impl;
 	t_abstract_adv_object const& object = impl.m_map.get_object(object_id);
-	t_screen_point               pos = impl.get_adv_object_screen_point(object_id);
 
-	return object.get_rect() + pos;
+	return object.get_rect() + impl.get_adv_object_screen_point(object_id);
 }
 
 // Only the editor calls this.
@@ -4806,9 +4837,9 @@ void t_map_renderer::set_view_passability(bool view_passability)
 //       \| /           y, from there to the lower edge
 //        \/
 //
-// Evidence: the distances of the calls in the debug build give the order of the points at the start
-// and the operators at the end. There are also two asserts, one in front of `subtile_pos` and one
-// behind `subtile_point`, whose text is not known.
+// Evidence: equal to the editor's 0x5deb40, and with the calls and distances of the debug build but
+// for one assert behind `y`: 28 bytes for its condition, as two tests against constants and two
+// against locals take. Its text is not known.
 bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const
 {
 	static int const k_subtile_shift = 4;
@@ -4827,28 +4858,34 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 	int top_y = -vertices.top.get_height();
 	int bottom_y = k_adventure_tile_height - vertices.bottom.get_height();
 	int side_x;
-	int side_y;
+	int side_height;
 
 	if (pos.x >= 0)
 	{
 		side_x = pos.x;
-		side_y = k_adventure_tile_height / 2 - vertices.right.get_height();
+		side_height = vertices.right.get_height();
 	}
 	else
 	{
-		side_x = -1 - pos.x;
-		side_y = k_adventure_tile_height / 2 - vertices.left.get_height();
+		side_x = -pos.x - 1;
+		side_height = vertices.left.get_height();
 	}
 
-	int const half_width = k_adventure_tile_width / 2;
-	int       level_top_y = side_x * (k_adventure_tile_height / 2) / half_width;
-	int       tile_top_y = (side_y - top_y) * side_x / half_width + top_y;
-	int       tile_bottom_y = (bottom_y - side_y) * (half_width - 1 - side_x) / half_width + side_y;
-	int       y = (pos.y - tile_top_y) * (k_adventure_tile_height - 1 - level_top_y * 2) / (tile_bottom_y - tile_top_y);
+	int side_y = k_adventure_tile_height / 2 - side_height;
+	int level_top_y = side_x * (k_adventure_tile_height / 2) / (k_adventure_tile_width / 2);
+	int tile_top_y = (side_y - top_y) * side_x / (k_adventure_tile_width / 2) + top_y;
+	int tile_bottom_y
+		= (bottom_y - side_y) * (k_adventure_tile_width / 2 - 1 - side_x) / (k_adventure_tile_width / 2) + side_y;
+	int y = pos.y - tile_top_y;
 
-	t_screen_point subtile_pos(pos.x + half_width, y + level_top_y);
-	t_map_point_2d subtile_point = convert_screen_point_to_map(subtile_pos, k_adventure_tile_height / k_subtile_count,
-	                                                           k_tile_size, k_subtile_count);
+	pos.y = y * (k_adventure_tile_height - 1 - level_top_y * 2) / (tile_bottom_y - tile_top_y) + level_top_y;
+	pos.x += k_adventure_tile_width / 2;
+
+	t_map_point_2d subtile_point
+		= convert_screen_point_to_map(pos, k_adventure_tile_height / k_subtile_count, k_tile_size, k_subtile_count);
+
+	assert(subtile_point.column >= 0 && subtile_point.column < k_subtile_count);
+	assert(subtile_point.row >= 0 && subtile_point.row < k_subtile_count);
 
 	map_point = (tile_point << k_subtile_shift) | subtile_point;
 	return true;

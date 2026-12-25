@@ -733,7 +733,7 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 	if (second_target == 0 || best == 0)
 		return -1;
 
-	int wounds = best;
+	int missing_hits = best;
 
 	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
 	{
@@ -750,13 +750,13 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 
 		int hits = other->get_total_hits();
 
-		if (hits >= wounds)
+		if (hits >= missing_hits)
 			continue;
 
 		int value = hits * 2;
 
-		if (value > wounds)
-			value = wounds;
+		if (value > missing_hits)
+			value = missing_hits;
 		value -= hits;
 		if (target == 0 || value > best)
 		{

@@ -65,6 +65,8 @@ FOLDER = ROOT / "build/link"
 IMAGE = FOLDER / "heroes4.exe"
 UNRESOLVED = FOLDER / "unresolved.tsv"
 SCRIPT = ROOT / "src/game/heroes4.rc"
+#: Seconds. LINK needs three minutes alone, and the machine is shared.
+LIMIT = 1800
 OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86",
            "/DEFAULTLIB:LIBCMT", "/DEFAULTLIB:OLDNAMES")
 LIBRARIES = ("wsock32", "kernel32", "user32", "gdi32", "winspool", "comdlg32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
@@ -158,7 +160,7 @@ def run(force: bool) -> tuple[int, str]:
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
     IMAGE.unlink(missing_ok=True)
     return wine.run([str(find_ci(tree / "bin", "link.exe")), "@heroes4.rsp"], cwd=FOLDER, outputs=[IMAGE],
-                    clock=Pe(VIEW).stamp, native=True, LIB=wine.windows(tree / "lib"))
+                    clock=Pe(VIEW).stamp, limit=LIMIT, native=True, LIB=wine.windows(tree / "lib"))
 
 
 def main(argv: list[str] | None = None) -> int:

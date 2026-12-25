@@ -373,6 +373,21 @@ def functions_named(target: str) -> list[tuple[str, list[dict]]]:
     return []
 
 
+def make(units: list[str]) -> None:
+    """Make the debug objects. One that cannot be made is named, and the others are made all the same."""
+    while units:
+        try:
+            return shape.make(units)
+        except SystemExit as error:
+            failed = set(re.findall(r"build/debug/(\w+)\.obj", "\n".join(re.findall(r"^FAILED: .*", str(error), re.M))))
+            if not failed & set(units):
+                raise
+            reason = next((line for line in str(error).splitlines() if re.search(r"\berror\b", line)), "the compiler gives no reason")
+            print(f"[{' '.join(sorted(failed))}: no debug object can be made from the source as it is, what follows compares the last one: "
+                  f"{reason.strip()}]")
+            units = [unit for unit in units if unit not in failed]
+
+
 def comparisons(wanted: list[tuple[str, list[dict]]]) -> dict[tuple[str, int], Debug]:
     """What 2002 has of these functions. An inline function has its copy in the units that use it: the one that the last count has found
     is asked, and the first one of 2002. A unit is compiled only if its source or header has changed since its debug object was made."""
@@ -386,10 +401,7 @@ def comparisons(wanted: list[tuple[str, list[dict]]]) -> dict[tuple[str, int], D
                 units |= dict.fromkeys(unit for unit in (first.get(f"{file}:{one['line']}"), counted.get((file, one["title"]))) if unit)
     files = {one["file"] for _, functions in wanted for one in functions}
     old = [unit for unit in units if (nearest := debug_link.nearest(unit)) is None or files & nearest[1]]
-    try:
-        shape.make(old)
-    except SystemExit:
-        print("[a debug object cannot be made from the source as it is: what follows compares the last one]")
+    make(old)
     found = {}
     for unit in units:
         for place, debug in beside(unit, files).items():

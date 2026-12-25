@@ -76,7 +76,7 @@ private:
 	t_turn_duration_timer_suspender m_timer_suspender;
 	t_counted_ptr<t_basic_dialog>   m_dialog;
 };
-} // namespace
+}
 
 VA(0x00674a00, 0x14d)
 t_booty_answer_listener::t_booty_answer_listener(t_adventure_map* map, t_player* player, t_adventure_frame* frame,

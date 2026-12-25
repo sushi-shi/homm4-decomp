@@ -71,6 +71,7 @@
 #include "keyword_replacer.h"
 #include "kingdom_overview_window.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "memory_manager.h"
 #include "memory_window.h"
 #include "menu_commands.h"
@@ -95,6 +96,7 @@
 #include "puzzle_window.h"
 #include "quest_log_window.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "report_combat_results.h"
 #include "run_combat.h"
 #include "saved_combat.h"
@@ -123,12 +125,6 @@
 #include <iostream>
 
 #include "va.h"
-
-struct t_creature_cheat
-{
-	int             menu_item;
-	t_creature_type type;
-};
 
 extern t_animation_cache g_sample_cursor;
 static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
@@ -1312,16 +1308,16 @@ void t_adventure_frame::create_buttons()
 		set_help(m_end_turn_button, help, "end_turn");
 		m_end_turn_button->set_click_handler(bound_handler(*this, &t_adventure_frame::end_turn_click));
 		m_end_turn_button->add_hotkey(t_key_event(k_hotkeys_end_turn.c_str()[0]));
-
-		t_screen_rect  hourglass_rect = m_hourglass->front()->get_rect();
-		t_screen_point position = rect.top_left() - hourglass_rect.top_left() - origin;
-
-		m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
-		m_hourglass_window->set_visible(false);
-		m_hourglass_window->enable_animation(false);
-		m_hourglass_window->set_range(0, m_hourglass->size(), false);
-		m_hourglass_window->set_end_handler(bound_handler(*this, &t_adventure_frame::end_turn_animation_finished));
 	}
+
+	t_screen_rect  hourglass_rect = m_hourglass->front()->get_rect();
+	t_screen_point position = rect.top_left() - hourglass_rect.top_left() - origin;
+
+	m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
+	m_hourglass_window->set_visible(false);
+	m_hourglass_window->enable_animation(false);
+	m_hourglass_window->set_range(0, m_hourglass->size(), false);
+	m_hourglass_window->set_end_handler(bound_handler(*this, &t_adventure_frame::end_turn_animation_finished));
 }
 
 DATA(0x00a98ab0)
@@ -3415,9 +3411,12 @@ void t_adventure_frame::replay_turn()
 	}
 }
 
-// The creatures that the menu of the cheats has.
+DATA(0x009793f8)
+static unsigned long const k_no_sender = 0; // the messages of the connection itself
+
+// The creatures of the cheat menu. Rows of command and t_creature_type: VC6 would put an array of structures at a multiple of 8.
 DATA(0x009793fc)
-static t_creature_cheat const k_creature_cheats[] = {
+static int const k_creature_cheats[][2] = {
 	{ 0x801b, k_creature_peasant },
 	{ 0x801c, k_creature_crossbowman },
 	{ 0x801d, k_creature_squire },
@@ -3543,10 +3542,10 @@ void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		t_creature_type type = k_creature_cheats[i].type;
+		t_creature_type type = (t_creature_type)k_creature_cheats[i][1];
 
 		if (get_traits(type).expansion > get_installed_expansion())
-			enable_menu_item(k_creature_cheats[i].menu_item, false);
+			enable_menu_item(k_creature_cheats[i][0], false);
 	}
 }
 
@@ -3684,9 +3683,9 @@ bool create_creature_cheat(int command, t_creature_array& army)
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		if (k_creature_cheats[i].menu_item == command)
+		if (k_creature_cheats[i][0] == command)
 		{
-			t_creature_type type = k_creature_cheats[i].type;
+			t_creature_type type = (t_creature_type)k_creature_cheats[i][1];
 
 			if (get_traits(type).expansion <= get_installed_expansion())
 				army.add(type, 20, -1);
@@ -4435,9 +4434,6 @@ void t_adventure_frame::view_world()
 
 	dialog->run_modal(false);
 }
-
-DATA(0x009793f8)
-static unsigned long const k_no_sender = 0; // the messages of the connection itself
 
 VA(0x004c0920, 0x524)
 bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message)
@@ -5580,7 +5576,7 @@ struct t_saved_player
 };
 
 DATA(0x00a98420)
-static t_saved_player s_saved_players[k_max_players];
+static t_saved_player s_saved_players[k_player_color_count];
 
 VA(0x004c6500, 0x11c)
 void t_adventure_frame::toggle_players_as_ai(bool enabled)

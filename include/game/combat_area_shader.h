@@ -1,7 +1,8 @@
 // Lays colors over cells of the battlefield: over the ground, and below the creatures.
 //
-// Evidence: a class of Complete, which the debug map does not have; all names are ours. The constructor 0x005e79a0 and the
-// virtual functions at 0x009822ac.
+// Evidence: a class of Complete, which the debug map does not have. The Mac program names the class; the names of its own members
+// are ours. The constructor 0x005e79a0 and the virtual functions at 0x009822ac. The table of the Mac program has functions of
+// this class for on_placed and on_removed too, which Complete folds with those of the base class.
 #ifndef COMBAT_AREA_SHADER_H
 #define COMBAT_AREA_SHADER_H
 
@@ -39,6 +40,8 @@ public:
 	virtual bool                 is_animated() const;
 	virtual bool                 is_underlay() const;
 	virtual bool                 needs_redrawing(unsigned long old_time, unsigned long new_time) const;
+	virtual void                 on_placed();
+	virtual void                 on_removed();
 	virtual void                 place_during_read(t_battlefield& battlefield);
 	virtual bool                 read(t_combat_reader& reader);
 	virtual bool                 write(t_combat_writer& writer) const;

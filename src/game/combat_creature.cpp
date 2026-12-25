@@ -33,10 +33,10 @@
 #include "enum_operators.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
-#include "keyword_replacer.h"
 #include "martyr.h"
 #include "pixel_24.h"
 #include "play_combat_animation.h"
+#include "replace_keywords.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
@@ -352,13 +352,12 @@ double t_combat_creature::get_ai_ranged_reduction() const
 
 		if (ratio > 1.0)
 			reduction *= ratio;
-		if (is_first || reduction < best)
-		{
-			best = reduction;
-			is_first = false;
-			if (best <= 1.0)
-				break;
-		}
+		if (!is_first && reduction >= best)
+			continue;
+		best = reduction;
+		is_first = false;
+		if (best <= 1.0)
+			break;
 	}
 	if (is_first)
 		return 0.0;
@@ -4241,9 +4240,11 @@ double t_combat_creature::get_ai_move_value(int movement) const
 	if (target == 0)
 		return 0.0;
 
-	t_ai_combat_data_cache& cache = m_battlefield.get_data_cache();
-	int distance = cache.get_attack_angles(*this, *target, false).get_closest()->path_cost;
-	int turn_movement = get_combat_movement();
+	t_ai_combat_data_cache&    cache = m_battlefield.get_data_cache();
+	t_attack_angle_list const& angles = cache.get_attack_angles(*this, *target, false);
+	t_attack_angle const*      angle = angles.get_closest();
+	int                        distance = angle->path_cost;
+	int                        turn_movement = get_combat_movement();
 
 	if (distance == 0)
 		return 0.0;
@@ -4336,6 +4337,7 @@ void t_combat_creature::add_creatures(int hits)
 
 	if (number > 0)
 	{
+		assert(is_summoned());
 		creature = new t_creature(get_creature_type(), number);
 
 		t_creature* stack = dynamic_cast<t_creature*>(get_creature_stack());

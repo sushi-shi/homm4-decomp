@@ -15,9 +15,9 @@
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "morale_icon_window.h"
+#include "replace_keywords.h"
 #include "skill_properties.h"
 #include "standard_fonts.h"
 

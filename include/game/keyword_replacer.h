@@ -7,16 +7,10 @@
 
 #include "string_insensitive_compare.h"
 
-struct t_skill;
-class t_external_string;
 class t_material_array;
 
 enum t_creature_type;
 enum t_material;
-enum t_skill_mastery;
-enum t_skill_type;
-
-extern t_external_string const k_text_and;
 
 class t_keyword_replacer
 {
@@ -51,18 +45,5 @@ protected:
 	int            m_creature_count;
 	t_replacements m_replacements;
 };
-
-std::string capitalize_words(std::string const& text); // a capital at each word
-std::string replace_keywords(std::string const& text, std::string const& keyword, std::string const& replacement);
-std::string replace_keywords(std::string const& text, std::string const& keyword_1, std::string const& replacement_1,
-                             std::string const& keyword_2, std::string const& replacement_2);
-std::string replace_keywords(std::string const& text, std::string const& keyword_1, std::string const& replacement_1,
-                             std::string const& keyword_2, std::string const& replacement_2,
-                             std::string const& keyword_3, std::string const& replacement_3);
-std::string replace_keywords(std::string const& text, int amount, t_material material);
-std::string replace_keywords(std::string const& text, t_material_array const& materials);
-std::string replace_keywords(std::string const& text, int count, t_creature_type type, bool approximate);
-std::string replace_keywords(std::string const& text, t_skill_type type, t_skill_mastery mastery);
-std::string replace_keywords(std::string const& text, t_skill const& skill);
 
 #endif

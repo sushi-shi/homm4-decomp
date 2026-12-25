@@ -56,6 +56,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "map_rect_2d.h"
 #include "memory_window.h"
 #include "menu_commands.h"
@@ -78,7 +79,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "va.h"
-#include "windows_game.h"
 
 #include <iostream>
 
@@ -2752,7 +2752,8 @@ void t_combat_window::message_processed()
 		process_action_messages();
 }
 
-
+// Evidence: the compiler of the Chinese edition copies begin() of the second pop_front when net_action_started sets the seed through
+// a function of the battlefield, and calls it with get_random().set_seed(seed). The name set_random_seed is ours.
 VA(0x00633eb0, 0x28f)
 void t_combat_window::process_start_messages()
 {
@@ -2974,7 +2975,7 @@ void t_combat_window::net_action_started(t_network_message* message)
 	{
 		long seed = get<long>(*message);
 
-		m_battlefield->get_random().set_seed(seed);
+		m_battlefield->set_random_seed(seed);
 	}
 	m_battlefield->remote_action_started(action_id);
 }

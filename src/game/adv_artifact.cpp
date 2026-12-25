@@ -362,14 +362,17 @@ VA(0x0042f300, 0x273)
 t_adv_artifact::t_adv_artifact(std::string const& model_name, t_qualified_adv_object_type const& type)
 	: t_stationary_adventure_object(model_name)
 {
-	m_artifact = get_default_artifact(static_cast<t_artifact_type>(type.major_subtype()));
+	t_artifact_type artifact_type = static_cast<t_artifact_type>(type.major_subtype());
+
+	m_artifact = get_default_artifact(artifact_type);
 }
 
 VA(0x0042f6c0, 0x26e)
 t_adv_artifact::t_adv_artifact(t_artifact_type type)
 	: t_stationary_adventure_object(get_artifact_model_name(type))
 {
-	get_model(); // Evidence: 0x0042f7e8 and the debug build call it, nothing uses the result
+	t_adv_object_model const& model = get_model(); // Dead in retail (never read)
+
 	m_artifact = get_default_artifact(type);
 }
 
@@ -388,7 +391,8 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		t_adventure_map_window*       window = frame->get_map_window();
 		t_level_map_point_2d          position = get_position();
 		t_screen_point                screen_point = get_screen_point(map, *this, position) - window->get_view_pos();
-		t_cached_ptr<t_bitmap_layer>  icon = get_icon(m_artifact.get_icon()); // Dead in retail (never read)
+		t_artifact_type               type = m_artifact.get_icon();
+		t_cached_ptr<t_bitmap_layer>  icon = get_icon(type); // Dead in retail (never read)
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
 
 		dialog->add_ok_button();

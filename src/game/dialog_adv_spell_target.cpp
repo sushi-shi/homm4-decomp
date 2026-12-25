@@ -10,7 +10,7 @@
 #include "format_string.h"
 #include "hero.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "standard_fonts.h"
 #include "text_window.h"
@@ -143,15 +143,15 @@ std::string t_dialog_adv_spell_target::get_status_text(t_hero const* hero) const
 VA(0x0066c310, 0x2b7)
 void t_dialog_adv_spell_target::select_hero(t_button* button, t_hero* hero)
 {
-	if (!button->is_pressed())
-		return;
+	if (button->is_pressed())
+	{
+		std::string text;
 
-	std::string text;
-
-	m_hero = hero;
-	text = replace_keywords(k_text_title, "%spell_name", get_spell_name(m_spell), "%hero_name",
-	                        m_hero->get_name(false, -1));
-	m_title_window->set_text(text);
+		m_hero = hero;
+		text = replace_keywords(k_text_title, "%spell_name", get_spell_name(m_spell), "%hero_name",
+		                        m_hero->get_name(false, -1));
+		m_title_window->set_text(text);
+	}
 }
 
 VA(0x0066c5d0, 0x22)

@@ -658,7 +658,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
 		m_obelisk_counts[color] = 0;
-		m_obelisk_artifact_positions[color] = t_level_map_point_2d(-1, -1, 0);
+		set_obelisk_artifact_position(color, t_level_map_point_2d(-1, -1, 0));
 	}
 	m_difficulty = difficulty;
 	m_ai.reset(new t_adventure_ai(*this));
@@ -3785,6 +3785,10 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
+// Evidence: all 91 calls of 2002 stand at their distances. The two loops over the footprint without braces are chosen, not proven: each
+// pair costs the inliner 2 tuples, and with them SP5 copies one call too many. The compiler of the Chinese edition gives 61.54 and
+// wants 5 to 27 tuples fewer still. It is exact without `result` and its assert, or without any three of the four asserts; but 2002 has
+// them all, and nothing says which one Complete lost.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -3808,9 +3812,7 @@ void t_adventure_map::calculate_ferry_groups() const
 		t_level_map_point_2d_list points;
 
 		for (point.row = 0; point.row < size.row; point.row++)
-		{
 			for (point.column = 0; point.column < size.column; point.column++)
-			{
 				if (footprint.is_cell_impassable(point))
 				{
 					t_level_map_point_2d center = position + point;
@@ -3825,8 +3827,6 @@ void t_adventure_map::calculate_ferry_groups() const
 							points.push_back(neighbor);
 					}
 				}
-			}
-		}
 
 		std::pair<t_ferry_point_map::iterator, bool> result
 			= ferry_points.insert(t_ferry_point_map::value_type(ferry->first.get(), points));

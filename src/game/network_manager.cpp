@@ -11,6 +11,7 @@
 #include "flag_guard.h"
 #include "format_string.h"
 #include "game_time.h"
+#include "main_window.h"
 #include "network_message_processor.h"
 #include "owned_array.h"
 #include "streambuf_operators.h"
@@ -19,7 +20,6 @@
 // The library is compiled with /Gr.
 #define ZEXPORT __fastcall
 #include "zlib.h"
-#include "windows_game.h"
 
 // Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.
 void t_network_message_processor::message_processed()

@@ -8,6 +8,10 @@
 
 class t_script_action_execution_context : public t_counted_object, private t_uncopyable
 {
+public:
+	t_script_action_execution_context()
+	{
+	}
 };
 
 #endif

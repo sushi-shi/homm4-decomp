@@ -4,3 +4,4 @@ t_dialog_beastmaster::close_clicked(t_button *)	313bb20a90ea	equal to 2002
 t_dialog_beastmaster::close_dialog()	6808a831a5ff	only in Complete, no helper fits
 t_dialog_beastmaster::learn_clicked(t_button *)	de2ecd0e19b4	+2 at the constructor of t_skill, which has a parameter less now
 t_dialog_beastmaster::selection_change(t_creature_select_window *, t_creature_stack *)	f2848c8c25c4	equal to 2002
+t_dialog_beastmaster::t_dialog_beastmaster(const std::vector<t_hero *> &, t_skill_type, const std::string &, t_adventure_frame *, const t_stationary_adventure_object &)	58fa6e549501	accounted for: position(0, 0) came back from 2002; the listener, the object of the last parameter and the two centred lines of the skill (height / 2 and set_justification: 15 bytes, 1 call) are Complete's; before: only in Complete, no helper fits

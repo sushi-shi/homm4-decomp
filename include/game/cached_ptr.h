@@ -7,6 +7,7 @@
 // Evidence: the assert of get with the path of this header is in the debug map, and get has the size and the calls of the
 // debug build with it. The members of the templates are defined behind their classes: the executable has get and the constructor of
 // t_conversion_cache behind all members that a class has to have, together with the function templates.
+// t_abstract_cache_base has no constructor of its own: adv_actor_model_cache has it behind the class that needs it.
 #ifndef CACHED_PTR_H
 #define CACHED_PTR_H
 
@@ -22,11 +23,6 @@ class t_progress_handler;
 
 class t_abstract_cache_base : public t_counted_object, private t_uncopyable
 {
-public:
-	t_abstract_cache_base()
-	{
-	}
-
 protected:
 	friend class t_cached_ptr_base;
 

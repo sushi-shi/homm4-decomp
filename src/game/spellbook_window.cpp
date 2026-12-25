@@ -17,10 +17,10 @@
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
-#include "hero_keyword_replacer.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "mage_guild_window.h"
+#include "main_window.h"
+#include "replace_keywords.h"
 #include "spell_icon.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"
@@ -28,7 +28,6 @@
 #include "string_insensitive_compare.h"
 #include "text_window.h"
 #include "toggle_button.h"
-#include "windows_game.h"
 
 #include "va.h"
 

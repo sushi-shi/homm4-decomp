@@ -646,7 +646,7 @@ void t_new_map_item::set_visible(bool visible)
 	m_map_type_window->set_visible(visible && m_dialog->showing_map_type());
 }
 
-DATA(0x00ac03d8) extern t_external_string const k_text_cancel_button("cancel");
+DATA(0x00ac03d8) extern t_external_string const k_text_cancel("cancel");
 DATA(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
 DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map");
 DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map"); // Dead in retail (never read)
@@ -676,7 +676,7 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	m_column_width = m_bitmaps->find("column_width")->get_width();
 
 	t_button* button = new t_button(g_large_button.get(), find_location("back_button"), m_background.get(),
-	                                k_text_cancel_button);
+	                                k_text_cancel);
 
 	button->set_click_handler(bound_handler(*this, &t_new_map_dialog::cancel));
 	set_help(button, help_block, "cancel");

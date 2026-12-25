@@ -123,10 +123,6 @@ public:
 	{
 		return m_prisoners;
 	}
-	std::vector<t_town_prisoner> const& get_prisoner_list() const
-	{
-		return m_prisoners;
-	}
 	std::string           get_requirements_text(t_town_building building) const;
 	std::vector<t_skill_type> const& get_school_skills() const
 	{

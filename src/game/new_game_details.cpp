@@ -79,7 +79,7 @@ t_new_game_details_dialog::t_new_game_details_dialog(bool show_size, bool show_d
 	add_close_button(button, 1);
 	set_help(button, help, "ok");
 	rect = bitmaps->find("cancel")->get_rect();
-	button = new t_button(g_large_button.get(), rect.top_left(), this, k_text_cancel_button);
+	button = new t_button(g_large_button.get(), rect.top_left(), this, k_text_cancel);
 	add_close_button(button, 0);
 	set_help(button, help, "cancel");
 	window_rect += t_screen_point((get_parent()->get_width() - window_rect.width()) / 2,

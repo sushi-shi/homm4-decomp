@@ -374,6 +374,15 @@ t_adventure_object* t_adventure_path_finder::check_trigger(t_path_step& step) co
 	return step.trigger;
 }
 
+// Dead in retail (never called). Every step is allowed.
+//
+// Evidence: the debug build has the function here, with a size that leaves room for a constant only.
+// Chosen for the match, not proven: true; false would be as long.
+bool t_adventure_path_finder::validate_water_step(t_path_step const&) const
+{
+	return true;
+}
+
 // Whether the step may lead over water or ashore. It gets the state behind it, and what a ship
 // costs that has to be called or built first.
 VA(0x004fea80, 0x474)

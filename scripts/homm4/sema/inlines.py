@@ -24,6 +24,12 @@ A place is a question and not an answer. What decides, in this order: the distan
 that was five bytes longer there; `*` marks a line between two calls that are not as far apart there: write the call and ask
 `homm4 sema shape FUNCTION`), then the budget of the inliner (does the function stay as it is with the call?), then code that does a
 thing twice.
+
+The map of 2002 holds every inline function that the game used then, since nothing was copied into its caller: it has `std::_cpp_min`
+and `std::_cpp_max`, and neither a clamp nor a lerp nor a rotation. So a helper that it does not have is a macro, or came with
+Complete. Values are held between two bounds in three different ways by functions that are exact, so that was no macro either.
+"repeated" names the other places of the same statements (after `homm4 inlines --repeats`). They may differ from 2002 for
+another reason: a called function that got a parameter, like `ok_dialog`, moves every place that calls it.
 """
 from __future__ import annotations
 
@@ -470,6 +476,9 @@ def show(args: argparse.Namespace) -> int:
                       f"{hit.owners[0].title()}{f' and {len(hit.owners) - 1} more' if len(hit.owners) > 1 else ''}"
                       f"{hit.owners[0].near(unit)}")
                 print(f"{'':>12} | {text[hit.line - 1].strip()}{'   also ' + ', '.join(hit.inside) if hit.inside else ''}")
+            for first, last, others in sorted(repeated().get(one["file"].rpartition("/")[2], [])):
+                if one["line"] <= first and last <= one["end"]:
+                    print(f"  {first:>5}-{last:<5}        repeated   the same statements: {others}")
             for line, member, getter in getters:
                 star = "*" if there and line in there.lines else " "
                 print(f" {star}{line:>5}       {'':4} getter     {getter} reads {patterns.last(member)}")
@@ -583,6 +592,23 @@ def all_places(args: argparse.Namespace) -> int:
     return 0
 
 
+REPEATS = ROOT / "build/inlines-repeats.tsv"
+
+
+@cache
+def repeated() -> dict[str, list[tuple[int, int, str]]]:
+    """Name of a file -> the runs in it that 2002 does not show to be copied text: (first line, last line, where else)."""
+    found = defaultdict(list)
+    for row in tsv.read(REPEATS) if REPEATS.is_file() else []:
+        if row["as in 2002"] == "0":
+            for place in (places := row["where"].split()):
+                file, _, lines = place.partition(":")
+                first, _, last = lines.partition("-")
+                others = [one for one in places if one != place]
+                found[file].append((int(first), int(last), ", ".join(others[:5]) + (f" and {len(others) - 5} more" if len(others) > 5 else "")))
+    return found
+
+
 def repeats(args: argparse.Namespace) -> int:
     """Runs of statements that stand in three or more places of two or more functions, longest and most frequent first."""
     groups, state, seen = defaultdict(list), {}, set()
@@ -611,7 +637,7 @@ def repeats(args: argparse.Namespace) -> int:
         found.append((len(places), len({place[0] for place, _, _ in places}), places[0][2], states["as in 2002"],
                       states["not as long in 2002"], states["not in 2002"], states["unknown"],
                       " ".join(f"{file}:{line}-{end}" for (file, line, end), _, _ in places)))
-    path = ROOT / "build/inlines-repeats.tsv"
+    path = REPEATS
     tsv.write(path, ["places", "files", "weight", "as in 2002", "not as long", "not in 2002", "unknown", "where"], found)
     print(f"[{len(found)} runs; {sum(one[3] == one[0] for one in found)} are as in 2002 everywhere and so copied text or macros; {path.relative_to(ROOT)}]")
     return 0

@@ -25,7 +25,7 @@ enum t_spell
 	k_spell_blind,
 	k_spell_bloodfrenzy,
 	k_spell_bloodlust,
-	k_spell_burning_hands,
+	k_spell_burning_hands, // the game shows it as Sparks
 	k_spell_cancellation,
 	k_spell_celestial_armor,
 	k_spell_chain_lightning,
@@ -45,7 +45,7 @@ enum t_spell
 	k_spell_divine_protection,
 	k_spell_divine_retribution,
 	k_spell_dragon_strength,
-	k_spell_evil_hour,
+	k_spell_evil_hour, // the game shows it as Unholy Song
 	k_spell_exorcism,
 	k_spell_fear,
 	k_spell_fear_effect,

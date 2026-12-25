@@ -2160,7 +2160,6 @@ void t_adventure_frame::set_day(int day)
 	m_day_window->new_day(day);
 }
 
-// Not exact: the original costs 18 to 24 tuples more and has one call more after the second update().
 VA(0x004b2ce0, 0x4cb)
 void t_adventure_frame::do_end_turn(bool is_resumed)
 {
@@ -2204,7 +2203,17 @@ void t_adventure_frame::do_end_turn(bool is_resumed)
 			return;
 		}
 		net_send_begin_turn(m_map->get_current_player_number());
-		if (!player.is_computer())
+		if (player.is_computer())
+		{
+			process_arriving_caravans();
+			m_map->process_timed_events(this);
+			update();
+			if (!m_map->is_game_over())
+				m_map->get_ai().do_turn(this);
+			if (get_enable_auto_play())
+				autosave_game();
+		}
+		else
 		{
 			if (m_map->is_game_over())
 				return;
@@ -2214,13 +2223,6 @@ void t_adventure_frame::do_end_turn(bool is_resumed)
 			autosave_game();
 			return;
 		}
-		process_arriving_caravans();
-		m_map->process_timed_events(this);
-		update();
-		if (!m_map->is_game_over())
-			m_map->get_ai().do_turn(this);
-		if (get_enable_auto_play())
-			autosave_game();
 	}
 }
 

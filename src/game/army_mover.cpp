@@ -138,7 +138,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 			}
 			if (is_boat)
 			{
-				if (map.is_land(point))
+				if (!map.is_ocean(point))
 				{
 					m_leaves_boat = true;
 					m_trigger_point = point;
@@ -457,13 +457,15 @@ void t_army_mover::do_hidden_move()
 {
 	if (m_is_visible)
 		return;
-	if (m_path.empty())
+	if (m_path.size() == 0)
 	{
 		finish_path();
 		return;
 	}
 
-	int team = m_army->get_map()->get_local_player().get_team();
+	t_adventure_map& map = *m_army->get_map();
+	t_player&        player = map.get_local_player();
+	int              team = player.get_team();
 
 	PROFILE_BLOCK("do_hidden_movement", 565);
 
@@ -471,7 +473,7 @@ void t_army_mover::do_hidden_move()
 	{
 		t_adventure_path_point const& point = m_path[m_path_index];
 
-		m_army->teleport(point);
+		m_army->t_adventure_object::move(point);
 		expend_movement(point.move_cost);
 		mark_eluded_armies();
 		if (m_path_index == m_path.size() - 1)
@@ -514,10 +516,8 @@ void t_army_mover::do_movement()
 
 	PROFILE_BLOCK("do_movement", 612);
 
-	while (m_steps_left > 0)
+	while (m_steps_left > 0 && (!m_is_visible || elapsed_time(time, next_time) >= 0))
 	{
-		if (m_is_visible && elapsed_time(time, next_time) < 0)
-			break;
 		m_offset += m_step;
 		m_square_distance -= m_speed;
 		if (m_square_distance <= m_half_distance)
@@ -536,7 +536,7 @@ void t_army_mover::do_movement()
 		set_next_time(next_time);
 	if (m_steps_left == 0)
 	{
-		if ((action == k_adv_actor_action_postwalk || m_path.empty()) && m_distance + m_square_distance == 0)
+		if ((action == k_adv_actor_action_postwalk || m_path.size() == 0) && m_distance + m_square_distance == 0)
 		{
 			finish_path();
 			return;
@@ -597,7 +597,7 @@ void t_army_mover::enter_new_square()
 	t_screen_point end = get_screen_point(map, *m_army, point);
 
 	m_offset -= (end - start) * m_scale;
-	m_army->teleport(point);
+	m_army->t_adventure_object::move(point);
 	expend_movement(point.move_cost);
 	mark_eluded_armies();
 	if (m_is_visible && !map.get_map_window()->is_visible(point))
@@ -677,9 +677,14 @@ void t_army_mover::mark_eluded_armies()
 	if (stealth < 1)
 		return;
 
+	t_map_rect_2d    rect;
 	t_adv_map_point  point = m_army->get_position();
 	t_adventure_map& map = *m_army->get_map();
-	t_map_rect_2d    rect(point.row - 2, point.column - 2, point.row + 2, point.column + 2);
+
+	rect.top_left.row = point.row - 2;
+	rect.top_left.column = point.column - 2;
+	rect.bottom_right.row = point.row + 2;
+	rect.bottom_right.column = point.column + 2;
 
 	for (point.row = rect.top(); point.row < rect.bottom(); point.row++)
 		for (point.column = rect.left(); point.column < rect.right(); point.column++)
@@ -696,7 +701,8 @@ void t_army_mover::mark_eluded_armies()
 
 			for (int const* i = tile.triggers_begin(point.on_bridge); i != end; ++i)
 			{
-				t_army* army = dynamic_cast<t_army*>(&map.get_adv_object(*i));
+				t_adventure_object& object = map.get_adv_object(*i);
+				t_army*             army = dynamic_cast<t_army*>(&object);
 
 				if (army == 0)
 					continue;
@@ -936,11 +942,11 @@ void t_enemy_army_attack::on_end()
 {
 	if (m_army->get_map()->is_game_over())
 		return;
-	if (m_army->empty() || m_army->is_graveyard())
+	if (!m_army->empty() && !m_army->is_graveyard())
 	{
-		m_window->clear_enemy_attack();
-		return;
+		if (m_army->get_position() != m_start)
+			m_window->move_enemy_army(m_army, m_start);
 	}
-	if (m_army->get_position() != m_start)
-		m_window->move_enemy_army(m_army, m_start);
+	else
+		m_window->clear_enemy_attack();
 }

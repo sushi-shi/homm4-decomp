@@ -1756,7 +1756,7 @@ void t_adventure_ai::log_path(int trimmed_step)
 VA(0x00480240, 0x28)
 void t_adventure_ai::halt_movement()
 {
-	if (m_mover)
+	if (m_mover.get() != 0)
 		m_mover->cancel_move();
 }
 

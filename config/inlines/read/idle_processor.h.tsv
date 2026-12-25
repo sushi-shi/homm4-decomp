@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_idle_processor::get_delay() const	e36d9ec6f0af	names2	equal to 2002 in size and calls
+t_idle_processor::get_next_time() const	eaeec5591e9c	names2	equal to 2002 in size and calls
+t_idle_processor::is_active() const	76ac41714703	names2	equal to 2002 in size and calls
+t_idle_processor::set_delay(unsigned long)	ed03b1582ff8	names2	equal to 2002 in size and calls
+t_idle_processor::set_next_time()	3b08fdd07854	names2	equal to 2002 in size and calls

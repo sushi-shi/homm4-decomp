@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+to_radians(double)	c2e41048418c	names2	OURS: stands for a function that names k_pi; nobody calls it

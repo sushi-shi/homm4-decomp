@@ -1,0 +1,16 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_army_dialog::army_down_clicked(t_button *)	8811364bc42b	h4-leaf2	size and calls equal to 2002
+t_army_dialog::army_up_clicked(t_button *)	13681c23a495	h4-leaf2	size and calls equal to 2002
+t_army_dialog::check_for_allied_and_graveyard()	bf6f236accbb	h4-leaf2	form of 2002: the windows are tested as pointers
+t_army_dialog::close_creature_windows()	048720cdd4dc	h4-leaf2	exact; the flag guard and the test for the end of the game are Complete's
+t_army_dialog::enemy_attack_handler()	062108585b87	h4-leaf2	size and calls equal to 2002
+t_army_dialog::get_artifact_pile_position(t_adv_map_point &, t_counted_ptr<t_adv_artifact_pile> &)	de54b73b20c6	h4-leaf2	size and calls equal to 2002
+t_army_dialog::get_transfer_costs(int &, int &) const	e080705d63a0	h4-leaf2	size and calls equal to 2002
+t_army_dialog::select_army(t_army *)	cf53fb72e8ad	h4-leaf2	size and calls equal to 2002
+t_army_dialog::set_enemy_attack_handler(t_handler)	34f19c07308f	h4-leaf2	size and calls equal to 2002
+t_army_dialog::setup_temp_army()	bf2120bb8f85	h4-leaf2	form of 2002: the assert was lost, one condition instead of three
+t_army_dialog::trigger_events()	031de7a85e51	h4-leaf2	form of 2002: the iterator stands before the loop, it++
+t_army_dialog::update_scroll_buttons(int)	c8217da317db	h4-leaf2	form of 2002: the assert of both buttons was lost
+t_army_dialog::validate_allied_graveyard_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &, t_handler_2<const t_creature_array_window::t_drag_drop_validate_data &, bool &>)	4cfdb4169a6c	h4-leaf2	exact; the test of the handler is Complete's
+t_army_dialog::validate_graveyard_drag_drop(const t_creature_array_window::t_drag_drop_validate_data &, bool &)	80e73700169c	h4-leaf2	exact; Complete's change, 2002 keeps the window of the grave too and has no test of data.window

@@ -38,6 +38,8 @@
 
 namespace
 {
+	t_object_registration<t_creature_bank> registration(k_adv_object_creature_bank);
+
 	int const k_version = 4;
 	int const k_days_after_defeat = 28;
 	int const k_maximum_start_days = 35;
@@ -197,8 +199,6 @@ namespace
 			traits.value = value;
 		}
 	}
-
-	t_object_registration<t_creature_bank> registration(k_adv_object_creature_bank);
 }
 
 static inline t_bank_traits const& get_traits(t_creature_bank_type type)
@@ -860,15 +860,15 @@ float t_creature_bank::ai_activation_value_drop(t_creature_array const& army) co
 	return value_lost_in_combat(&army, &ai_army, true);
 }
 
+VA(0x0064bac0, 0x8)
+t_skill_mastery t_creature_bank::get_anti_stealth_level() const
+{
+	return t_creature_array::get_anti_stealth_level();
+}
+
 VA(0x0064bad0, 0x12)
 void t_creature_bank::update_state()
 {
 	if (m_map != 0)
 		m_map->record_update_event(this, false);
-}
-
-VA(0x0064bac0, 0x8)
-t_skill_mastery t_creature_bank::get_anti_stealth_level() const
-{
-	return t_creature_array::get_anti_stealth_level();
 }

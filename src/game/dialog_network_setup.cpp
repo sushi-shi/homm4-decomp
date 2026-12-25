@@ -1048,7 +1048,7 @@ void t_network_setup::create_text()
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
-	switch (get<int>(*message))
+	switch (get<t_network_message_type>(*message))
 	{
 	case k_message_disconnected:
 		ok_dialog(k_text_kicked, true, "", false);
@@ -1057,8 +1057,11 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 
 	case k_message_alignment:
 	{
-		int index = get<int>(*message);
-		int alignment = get<int>(*message);
+		int index;
+		int alignment;
+
+		*message >> index;
+		*message >> alignment;
 
 		t_player_panel& panel = m_panels[index];
 
@@ -1124,16 +1127,31 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		return true;
 
 	case k_message_guards_move:
-		set_guards_move(get<bool>(*message));
+	{
+		bool guards_move;
+
+		*message >> guards_move;
+		set_guards_move(guards_move);
 		return true;
+	}
 
 	case k_message_password:
-		m_password_button->set_pressed(get<bool>(*message));
+	{
+		bool is_pressed;
+
+		*message >> is_pressed;
+		m_password_button->set_pressed(is_pressed);
 		return true;
+	}
 
 	case k_message_turn_limit:
-		set_turn_limit(get<int>(*message));
+	{
+		int turn_limit;
+
+		*message >> turn_limit;
+		set_turn_limit(turn_limit);
 		return true;
+	}
 
 	case k_message_begin_game:
 		begin(0);
@@ -1406,8 +1424,12 @@ void t_network_setup::receive_position(t_counted_ptr<t_network_message> message)
 VA(0x006e6300, 0x173)
 void t_network_setup::receive_ready(t_counted_ptr<t_network_message> message)
 {
-	int             index = get<int>(*message);
-	bool            is_ready = get<bool>(*message);
+	int  index;
+	bool is_ready;
+
+	*message >> index;
+	*message >> is_ready;
+
 	t_player_panel& panel = m_panels[index];
 
 	panel.set_ready(is_ready);

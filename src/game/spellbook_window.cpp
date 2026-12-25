@@ -493,8 +493,9 @@ static bool has_spell_items(t_abstract_creature const* creature)
 
 	while (i--)
 	{
-		if (creature->get_backpack_slot(i).is_potion()
-		    && creature->get_backpack_slot(i).has_effect(k_artifact_effect_spell_charges))
+		if (!creature->get_backpack_slot(i).is_potion())
+			continue;
+		if (creature->get_backpack_slot(i).has_effect(k_artifact_effect_spell_charges))
 			return true;
 	}
 	return false;
@@ -605,9 +606,10 @@ void t_spellbook_window::create_labels(t_screen_point origin)
 	t_screen_rect         rect;
 	t_help_block const&   help = get_help_block("spellbook");
 	t_bitmap_layer const* layer = m_bitmaps->find("header_background");
+	t_window*             window;
 
 	rect = layer->get_rect();
-	new t_bitmap_layer_window(layer, rect.top_left() - origin, m_page, false);
+	window = new t_bitmap_layer_window(layer, rect.top_left() - origin, m_page, false);
 	rect = m_bitmaps->find("header")->get_rect() - origin;
 	m_header = new t_text_window(get_font(rect.height() / 2), rect, m_page, "", t_pixel_24(0, 0, 0), false, false);
 	m_header->set_center_horizontal(true);
@@ -1094,6 +1096,7 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
 	: t_window(t_screen_rect(point, t_screen_point(0, 0)), k_invisible, parent), m_grail_data(grail_data)
 {
 	t_screen_rect rect;
+	t_screen_rect icon_rect;
 
 	m_spellbook = spellbook;
 	m_bitmaps = k_bitmaps.get();
@@ -1102,8 +1105,7 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
 	m_name_background = name_background;
 	m_name = name;
 
-	t_screen_rect icon_rect = m_frames->find("spell_icon")->get_rect();
-
+	icon_rect = m_frames->find("spell_icon")->get_rect();
 	rect = m_bitmaps->find("spell_details")->get_rect();
 	point = rect.top_left();
 

@@ -606,7 +606,7 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 		t_resource_dir_entry  new_entry;
 		t_resource_dir_entry* entry;
 		char                  first_byte;
-		bool                  is_empty = file.sgetn(&first_byte, 1) == 0;
+		bool                  is_empty = !file.sgetn(&first_byte, 1);
 
 		if (!is_empty && !directory.read(file))
 			throw t_streambuf_read_failure();

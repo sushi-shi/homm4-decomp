@@ -171,7 +171,7 @@ void t_hire_hero_dialog::create_class_buttons()
 			continue;
 		men = m_map.get_unused_heroes(hero_class, true);
 		women = m_map.get_unused_heroes(hero_class, false);
-		data.is_male = men.size() > women.size() || (men.size() == women.size() && random(2) == 0);
+		data.is_male = men.size() > women.size() || (men.size() == women.size() && random(0, 1) == 0);
 		if (data.is_male)
 			data.heroes.swap(men);
 		else

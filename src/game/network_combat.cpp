@@ -25,11 +25,7 @@ namespace
 	class t_creature_array_wrapper_with_grail_data : public t_creature_array_wrapper
 	{
 	public:
-		t_creature_array_wrapper_with_grail_data(t_adventure_map* map, int player_number)
-			: t_creature_array_wrapper(map, player_number, 1000)
-		{
-			m_grail_data = 0;
-		}
+		t_creature_array_wrapper_with_grail_data(t_adventure_map* map, int player_number);
 
 		virtual t_abstract_grail_data_source const& get_grail_data() const;
 
@@ -48,14 +44,7 @@ namespace
 	class t_combat_context_remote : public t_combat_context
 	{
 	public:
-		t_combat_context_remote()
-		{
-			m_attacker = 0;
-			m_defender = 0;
-			m_garrison = 0;
-			m_town = 0;
-			m_was_cursor_visible = t_game_application::is_cursor_visible();
-		}
+		t_combat_context_remote();
 
 		virtual t_combat_context_type get_type() const;
 		virtual bool                  keeps_artifacts() const;
@@ -91,12 +80,27 @@ namespace
 		k_place_other
 	};
 
+	t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map* map, int player_number)
+		: t_creature_array_wrapper(map, player_number, 1000)
+	{
+		m_grail_data = 0;
+	}
+
 	VA(0x007a57d0, 0xd)
 	t_abstract_grail_data_source const& t_creature_array_wrapper_with_grail_data::get_grail_data() const
 	{
 		if (m_grail_data != 0)
 			return *m_grail_data;
 		return t_creature_array_wrapper::get_grail_data();
+	}
+
+	t_combat_context_remote::t_combat_context_remote()
+	{
+		m_attacker = 0;
+		m_defender = 0;
+		m_garrison = 0;
+		m_town = 0;
+		m_was_cursor_visible = t_game_application::is_cursor_visible();
 	}
 
 	t_combat_context_type t_combat_context_remote::get_type() const

@@ -104,27 +104,39 @@ private:
 template <class t_image> class t_adv_object_model_base : public t_adv_object_model_base_base
 {
 public:
-	t_adv_object_model_base()
-	{
-	}
-	t_adv_object_model_base(t_shared_ptr<t_image> image, t_adv_object_model_base_base const& other)
-		: t_adv_object_model_base_base(other), m_image_ptr(image)
-	{
-	}
+	t_adv_object_model_base();
+	t_adv_object_model_base(t_shared_ptr<t_image> image, t_adv_object_model_base_base const& other);
 
-	t_image const& get_image() const
-	{
-		assert(m_image_ptr.get() != 0);
-		return *m_image_ptr;
-	}
-	void set_image(t_shared_ptr<t_image> image)
-	{
-		m_image_ptr = image;
-	}
+	t_image const& get_image() const;
+	void set_image(t_shared_ptr<t_image> image);
 
 private:
 	t_shared_ptr<t_image> m_image_ptr;
 };
+
+template <class t_image>
+t_adv_object_model_base<t_image>::t_adv_object_model_base()
+{
+}
+
+template <class t_image>
+t_adv_object_model_base<t_image>::t_adv_object_model_base(t_shared_ptr<t_image> image, t_adv_object_model_base_base const& other)
+	: t_adv_object_model_base_base(other), m_image_ptr(image)
+{
+}
+
+template <class t_image>
+t_image const& t_adv_object_model_base<t_image>::get_image() const
+{
+	assert(m_image_ptr.get() != 0);
+	return *m_image_ptr;
+}
+
+template <class t_image>
+void t_adv_object_model_base<t_image>::set_image(t_shared_ptr<t_image> image)
+{
+	m_image_ptr = image;
+}
 
 // As the files have it.
 class t_adv_object_model_24 : public t_adv_object_model_base<t_adv_object_image_24>

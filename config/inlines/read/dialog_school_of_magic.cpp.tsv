@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_school_of_magic::buy_clicked(t_button *)	36be91076fb5	names2	2002 gave learn_skill a bool where Complete gives the player; the rest follows from the shorter loop
+t_dialog_school_of_magic::choose_skill(t_button *, int)	e12862642ab4	names2	one byte (a register) of 2002
+t_dialog_school_of_magic::close_clicked(t_button *)	313bb20a90ea	names2	read beside 2002, nothing lost
+t_dialog_school_of_magic::close_dialog()	7b70fd3f066f	names2	not in 2002: belongs to the frame listener
+t_dialog_school_of_magic::create_skill_toggle_buttons(t_screen_rect, t_skill, t_window *, int)	7e8dd0bc7e74	names2	read beside 2002, nothing lost
+t_dialog_school_of_magic::hero_selection_change(t_creature_select_window *, t_creature_stack *)	a3058babc117	names2	read beside 2002, nothing lost
+t_dialog_school_of_magic::init_dialog(const std::vector<t_hero *> &, const t_single_use_object &, t_army *, t_skill_type, t_skill_type)	01ffdc78f00b	names2	read beside 2002, nothing lost
+t_dialog_school_of_magic::t_dialog_school_of_magic(t_adventure_frame *)	01c665e59b70	names2	2002 had other parameters; the frame listener is new in Complete

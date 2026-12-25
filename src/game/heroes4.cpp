@@ -157,7 +157,12 @@ DATA(0x00abd740) static t_external_string const k_text_missing_components("missi
 DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
 DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
 
-// Not exact: the original costs 86 to 100 tuples more, or has three calls less after the first text cache.
+// Open: the game keeps 0 in EDI from the null check of the animated window on; ours loads it anew for set_resolution.
+//
+// Evidence, by the length of the code in 2002: key, size, type and result stand near in the frame, which the compiler sorts by
+// name: not with an array `path`, but with `buffer`. A constant stands in a variable before RegOpenKeyEx, and the new animated
+// window in another. At the resolutions 2002 has 49 bytes more: three assignments and two reads of an index far in the frame
+// (`mode` stands near here). With all that the calls agree with the game.
 VA(0x0073ce40, 0x10ab)
 void t_game::initialize()
 {
@@ -174,27 +179,26 @@ void t_game::initialize()
 	if (_chdir("data") != 0)
 	{
 		HKEY          key;
-		char          path[400];
+		char          buffer[400];
 		unsigned long size;
 		unsigned long type;
-
 		long          result;
+		char const*   name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
 
-		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0", 0,
-		                      KEY_READ, &key);
+		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, name, 0, KEY_READ, &key);
 		if (result != ERROR_SUCCESS)
 			exit(1);
 
 		size = 390;
 
-		result = RegQueryValueEx(key, "apppath", 0, &type, reinterpret_cast<unsigned char*>(path), &size);
+		result = RegQueryValueEx(key, "apppath", 0, &type, reinterpret_cast<unsigned char*>(buffer), &size);
 
 		RegCloseKey(key);
 		if (result != ERROR_SUCCESS)
 			exit(1);
 		if (type != REG_SZ)
 			exit(1);
-		if (_chdir(path) != 0)
+		if (_chdir(buffer) != 0)
 			exit(1);
 	}
 	else
@@ -272,11 +276,12 @@ void t_game::initialize()
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
 
-	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
+	t_animated_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
 	m_window->set_cursor(cursor, true);
 
 	int width;
 	int height;
+	int mode;
 	int full_screen;
 
 	if (!get_config_value("resolution", width, true))
@@ -285,17 +290,20 @@ void t_game::initialize()
 	{
 	case 1280:
 		height = 1024;
-		if (g_game_graphics_modes[2].is_available)
+		mode = 2;
+		if (g_game_graphics_modes[mode].is_available)
 			break;
 	default:
 		width = 1024;
 	case 1024:
 		height = 768;
-		if (g_game_graphics_modes[1].is_available)
+		mode = 1;
+		if (g_game_graphics_modes[mode].is_available)
 			break;
 		width = 800;
 	case 800:
 		height = 600;
+		mode = 0;
 		break;
 	}
 	if (!get_config_value("full_screen", full_screen, true))
@@ -346,19 +354,28 @@ void t_game::initialize()
 		}
 		window = new t_cinematic_window(t_window::get_main_window());
 		if (is_x2)
+		{
 			window->init_bink(window, "wow_intro", std::string(), k_text_wow_intro_movie,
 			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
+			window->run_modal(true);
+		}
 		else if (is_storm)
+		{
 			window->init_bink(window, "storm_intro", std::string(), k_text_storm_intro_movie,
 			                  k_cinematic_frame_gathering_storm, selects_sound_track, sound_track);
+			window->run_modal(true);
+		}
 		else
+		{
 			window->init_bink(window, "intro", std::string(), k_text_cinematic_voice_over, k_cinematic_frame_prologue,
 			                  selects_sound_track, sound_track);
-		window->run_modal(true);
+			window->run_modal(true);
+		}
 	}
 	play_music(music);
 
-	t_counted_ptr<t_main_menu> menu = new t_main_menu(m_window);
+	t_main_menu*               menu = new t_main_menu(m_window);
+	t_counted_ptr<t_main_menu> reference = menu;
 
 	menu->process_command_line(t_game_application::get().get_command_line_arguments_map());
 }

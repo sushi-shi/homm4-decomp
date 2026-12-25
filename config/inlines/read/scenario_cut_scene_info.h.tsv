@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_scenario_cut_scene_info::get_image_id() const	093d845177ff	names2	read beside 2002, nothing lost
+t_scenario_cut_scene_info::get_text() const	a3e2cb937f0d	names2	read beside 2002, nothing lost
+t_scenario_cut_scene_info::get_voice_over_id() const	ba419deebfac	names2	read beside 2002, nothing lost
+t_scenario_cut_scene_info::t_scenario_cut_scene_info()	b0a95f2cde2a	names2	read beside 2002, nothing lost

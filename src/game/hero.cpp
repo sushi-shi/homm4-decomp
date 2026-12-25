@@ -1163,16 +1163,19 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 			learn_skill(skill, player, ask);
 		m_wounds = get_hit_points() - get_hit_points() * health / 100;
 	}
-	if (player != 0 && player->has_max_level() && get_experience() > get_experience(player->get_max_level()))
+	if (player != 0 && player->has_max_level() && m_experience > get_experience(player->get_max_level()))
 	{
 		m_experience = get_experience(player->get_max_level());
 		if (ask)
 		{
-			set_max_experience_flag();
 			if (player->is_local())
+			{
+				set_max_experience_flag();
 				show_max_level_reached(*this, window);
+			}
 			else
 			{
+				set_max_experience_flag();
 				try
 				{
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_max_level_reached);

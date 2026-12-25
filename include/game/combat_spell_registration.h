@@ -18,11 +18,14 @@ template <class t_object>
 class t_spell_factory : public t_spell_factory_base
 {
 public:
-	virtual t_combat_spell* create(t_battlefield& battlefield, t_spell spell) const
-	{
-		return new t_object(battlefield, spell);
-	}
+	virtual t_combat_spell* create(t_battlefield& battlefield, t_spell spell) const;
 };
+
+template <class t_object>
+t_combat_spell* t_spell_factory<t_object>::create(t_battlefield& battlefield, t_spell spell) const
+{
+	return new t_object(battlefield, spell);
+}
 
 class t_combat_spell_registration_base
 {

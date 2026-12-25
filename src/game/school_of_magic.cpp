@@ -109,10 +109,13 @@ void t_school_of_magic::activate_trigger(t_army* army, t_adv_map_point const& po
 			continue;
 		are_dead = false;
 		heroes.push_back(hero);
-		if (hero->get_primary_skill_count() < k_primary_skill_limit
-		    && (hero->get_skill(m_first_skill) <= k_mastery_none || hero->get_skill(m_second_skill) <= k_mastery_none)
-		    && !hero->has_visited(*this))
-			can_buy = true;
+		if (hero->get_primary_skill_count() >= k_primary_skill_limit)
+			continue;
+		if (hero->get_skill(m_first_skill) > k_mastery_none && hero->get_skill(m_second_skill) > k_mastery_none)
+			continue;
+		if (hero->has_visited(*this))
+			continue;
+		can_buy = true;
 	}
 
 	t_sound_cache music = get_music_playing();
@@ -201,9 +204,8 @@ bool t_school_of_magic::read_from_map(std::streambuf& stream, t_progress_handler
 	{
 		m_allowed_skills = get_default_available_skill_set();
 		m_preferred_skills.reset();
-		return true;
 	}
-	if (!m_allowed_skills.read(stream) || !m_preferred_skills.read(stream))
+	else if (!m_allowed_skills.read(stream) || !m_preferred_skills.read(stream))
 		return false;
 	return true;
 }

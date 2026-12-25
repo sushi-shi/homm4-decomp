@@ -69,7 +69,7 @@ private:
 
 // Points that affect the same creatures are equal.
 //
-// Evidence: in 2002 different range factors decided first. The game has no code for that, but insert (0x00510A10) wants 20 tuples
+// Evidence: in 2002 different range factors decided first. The game has no code for that, but insert (0x00510A10) wants 61 tuples
 // or more for something here that leaves none.
 class t_area_effect_set_predicate
 {

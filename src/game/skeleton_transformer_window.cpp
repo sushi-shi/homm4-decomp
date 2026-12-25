@@ -157,7 +157,7 @@ t_creature_select_array_window::t_creature_select_array_window(t_screen_rect con
 		item->portrait = portrait_window;
 		create_creature_button(button, point, name, m_rings);
 		item->button = button;
-		if (portrait != 0)
+		if (portrait.get() != 0)
 		{
 			item->inset = new t_bitmap_layer_window(inset, point - ring_point, this, true);
 

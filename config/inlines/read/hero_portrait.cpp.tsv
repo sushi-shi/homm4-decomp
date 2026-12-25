@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+find_hero_portrait(const std::string &)	50460630208d	names1	equal to 2002
+get_dead_portrait(int)	d3a85544c255	names1	equal to 2002
+get_hero_portrait(int, int)	6083ede16f0f	names1	equal to 2002
+get_hero_portrait_count()	7b16178fcd5d	names1	equal to 2002
+initialize_available_portraits()	4d2a6a26ea35	names1	Complete's own, not in 2002; read, nothing written out
+is_hero_portrait_available(int)	b99a76319da4	names1	Complete's own, not in 2002; read, nothing written out

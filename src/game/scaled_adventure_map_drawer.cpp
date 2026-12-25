@@ -39,8 +39,8 @@ public:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
 
-	t_map_renderer                                 map_renderer;
-	t_shared_ptr<t_memory_bitmap<unsigned short> > back_buffer;
+	t_map_renderer                                   map_renderer;
+	t_shared_ptr<t_abstract_bitmap<unsigned short> > back_buffer;
 };
 
 namespace

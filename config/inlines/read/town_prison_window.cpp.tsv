@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_town_prison_window::close_click(t_button *)	48e0dd101c95	names2	read beside 2002, nothing lost
+t_town_prison_window::close_dialog()	f2b70a073259	names2	read beside 2002, nothing lost
+t_town_prison_window::create_frames(const t_screen_point &, int, t_window *)	5eb79e1b76d9	names2	2002 has four plain points or rectangles more (two in front of name, one with (0, 0) and one behind portrait_rect), assigns offset and button_position in the loop, and takes t_hero* hero = m_prisoners[i].hero in the last loop; the names for equal places are not found
+t_town_prison_window::portrait_clicked(t_button *, int)	abcedc18ee25	names2	read beside 2002, nothing lost
+t_town_prison_window::scrollbar_move(t_scrollbar *, int)	d09a24677914	names2	Complete added the line that moves the selection; rest equal
+t_town_prison_window::set_highlight(int)	2fe7ae2582c9	names2	read beside 2002, nothing lost
+t_town_prison_window::t_town_prison_window(t_town *, t_adventure_frame *, t_window *)	f1ddad8f1da3	names2	the listener is Complete's; +7 in front of the test for the scrollbar: 2002 sets a number to 0 there
+t_town_prison_window::update_frames(int)	2f3cf82b5ac7	names2	equal to 2002 now: position declared first, the prisoner in a local

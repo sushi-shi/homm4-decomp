@@ -194,6 +194,9 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"[model] {rva + image.base:#x} is claimed in the source and named in {tables.BY_HAND.name}")
         if unit not in units:
             raise SystemExit(f"[model] {tables.BY_HAND.name}: {name}: no unit {unit}")
+        if (kind == "function") != (rva in functions):
+            raise SystemExit(f"[model] {tables.BY_HAND.name}: {name}: {rva + image.base:#x} is "
+                             + ("no function" if kind == "function" else f"a function, not {kind}"))
         rows.append((rva, kind, unit, "retail", name))
     taken |= {rva for rva, *_ in rows}
     rows += [(rva, "function", tables.unit_of(rva) if rva in statics else "-", "symbols", name)

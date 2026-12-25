@@ -60,25 +60,28 @@ static t_external_string const k_text_no_room("summoning_no_room.spell");
 VA(0x0087bac0, 0x307)
 bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature* creature)
 {
-	t_direction                   direction = caster.get_current_direction();
-	t_battlefield&                battlefield = caster.get_battlefield();
-	t_map_point_2d                center = caster.get_footprint_center();
-	t_map_point_2d                position;
-	t_map_point_2d_list::iterator iterator;
-	t_map_point_2d_list::iterator current;
-	t_map_point_2d_list           points;
-	int                           half_size = creature->get_half_footprint_size();
+	t_battlefield&      battlefield = caster.get_battlefield();
+	t_direction         direction = caster.get_current_direction();
+	t_map_point_2d      center = caster.get_footprint_center();
+	t_map_point_2d      position;
+	t_map_point_2d      offset;
+	t_map_point_2d      cell;
+	t_map_point_2d_list points;
 
+	offset.row = offset.column = creature->get_footprint_size() << 3;
 	points = battlefield.get_placement_points(center, *creature, 64);
 	if (points.empty())
 		return false;
 
-	int best = 7;
+	t_map_point_2d_list::iterator iterator;
+	t_map_point_2d_list::iterator current;
+	int                           best = 7;
 
 	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{
-		position = *iterator << 4;
-		position += t_map_point_2d(half_size, half_size);
+		cell = *iterator;
+		position = cell << 4;
+		position += offset;
 
 		int difference = abs(get_direction(center, position) - direction);
 
@@ -93,8 +96,9 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 	{
 		current = iterator;
 		iterator++;
-		position = *current << 4;
-		position += t_map_point_2d(half_size, half_size);
+		cell = *current;
+		position = cell << 4;
+		position += offset;
 
 		int difference = abs(get_direction(center, position) - direction);
 
@@ -112,14 +116,14 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 			break;
 	}
 
-	t_map_point_2d cell = *iterator;
-	t_map_point_3d destination(cell << 4, 0);
+	t_map_point_2d chosen_cell = *iterator;
+	t_map_point_3d destination(chosen_cell << 4, 0);
 
 	destination.height = battlefield.compute_terrain_height_under_object(*creature, destination);
 	creature->move(battlefield, destination);
 	// Retail bug: the center is in parts of a cell, the other point in cells.
-	direction = get_direction(center, cell);
-	direction = creature->get_wait_direction(direction, cell);
+	direction = get_direction(center, chosen_cell);
+	direction = creature->get_wait_direction(direction, chosen_cell);
 	creature->set_current_direction(direction);
 	creature->set_alpha(battlefield, 0);
 	return true;
@@ -145,6 +149,7 @@ bool t_summoning_spell::begin_casting()
 	}
 	else
 	{
+		t_direction                     direction = caster->get_current_direction(); // Dead in retail (never used)
 		double                          scale = m_battlefield.get_model_scale();
 		bool                            defender = caster->get_controller();
 		// Evidence: the game asks for the army and gives none to the creature.
@@ -247,11 +252,10 @@ static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d c
 
 		int distance = other->get_edge_distance(position);
 
-		if (is_first || distance < result)
-		{
-			is_first = false;
-			result = distance;
-		}
+		if (!is_first && distance >= result)
+			continue;
+		is_first = false;
+		result = distance;
 	}
 	return result;
 }
@@ -276,7 +280,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
 	if (summoned != 0)
-		weight = summoned->get_ai_value_per_hit() * number * summoned->get_hit_points();
+		weight = summoned->get_ai_value_per_hit() * summoned->get_hit_points() * number;
 	else
 		weight = get_summoning_value(*m_caster, *m_caster, type, number);
 	list.push_back(new t_combat_ai_spell_action(m_battlefield, this, weight));
@@ -338,7 +342,7 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 	int                power = caster->get_spell_power(m_spell, -1);
 	t_battlefield&     battlefield = m_battlefield;
 
-	if (target.get_const_hero() != 0)
+	if (target.get_hero() != 0)
 		return 0.0;
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
 		return 0.0;
@@ -350,7 +354,7 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 
 	if (target.get_controller() == m_caster->get_controller())
 		value *= target.get_ai_melee_reduction();
-	if (battlefield.can_shoot(target) && m_caster->get_controller() == target.get_controller())
+	if (battlefield.can_shoot(target) && target.get_controller() == m_caster->get_controller())
 	{
 		double ranged_value = (target.get_attacks(true) + 1) * damage * target.get_offense(true) * 0.5 * target.get_ai_ranged_reduction();
 
@@ -378,6 +382,7 @@ VA(0x0087d050, 0x469)
 void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, int power)
 {
 	t_combat_creature*               caster = get_caster();
+	t_direction                      direction = caster->get_current_direction(); // Dead in retail (never used)
 	double                           scale = m_battlefield.get_model_scale();
 	bool                             defender = caster->get_controller();
 	t_counted_ptr<t_combat_creature> creature;
@@ -400,7 +405,7 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 	{
 		t_creature_stack* stack = target->get_creature_stack();
 
-		if (stack->get_const_hero() == 0)
+		if (stack->get_hero() == 0)
 			stack = new t_creature(stack->get_creature_type(), (power + stack->get_hit_points() - 1) / stack->get_hit_points());
 		creature = new t_combat_creature(m_battlefield, stack, -1, 0, scale, defender);
 		creature->set_current_direction(target->get_current_direction());

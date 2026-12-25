@@ -161,7 +161,7 @@ void t_adv_tree_of_knowledge::initialize(t_adventure_map& map)
 VA(0x00476df0, 0x39)
 void t_adv_tree_of_knowledge::set_cost_type()
 {
-	m_cost_type = random(2);
+	m_cost_type = random(0, 1);
 }
 
 int t_adv_tree_of_knowledge::get_version() const

@@ -42,7 +42,7 @@ void t_combat_actor::initialize()
 {
 	m_brightness = 256;
 	m_hue = 0;
-	m_hue_amount = 0;
+	m_hue_delta = 0;
 	m_saturation = 256;
 	m_is_shadow_enabled = true;
 	m_current_frame = 0;
@@ -260,10 +260,10 @@ t_abstract_cache<t_actor_sequence> t_combat_actor::get_cache(t_combat_actor_acti
 VA(0x005d5860, 0x173)
 void t_combat_actor::set_color(int hue, int hue_amount, int saturation, int brightness)
 {
-	if (hue == m_hue && hue_amount == m_hue_amount && saturation == m_saturation && brightness == m_brightness)
+	if (hue == m_hue && hue_amount == m_hue_delta && saturation == m_saturation && brightness == m_brightness)
 		return;
 	m_hue = hue;
-	m_hue_amount = hue_amount;
+	m_hue_delta = hue_amount;
 	m_brightness = brightness;
 	if (hue_amount == 0 && brightness == 256)
 	{
@@ -291,9 +291,9 @@ void t_combat_actor::set_saturation(int saturation)
 {
 	if (saturation == m_saturation)
 		return;
-	if (m_hue_amount != 0 || m_brightness != 256)
+	if (m_hue_delta != 0 || m_brightness != 256)
 	{
-		set_color(m_hue, m_hue_amount, saturation, m_brightness);
+		set_color(m_hue, m_hue_delta, saturation, m_brightness);
 		return;
 	}
 	m_saturation = saturation;
@@ -355,7 +355,7 @@ bool t_combat_actor::read(t_combat_reader& reader)
 	m_current_direction = t_direction(get<char>(stream));
 	m_current_frame = get<char>(stream);
 	m_adjusted_frame.reset();
-	m_hue_amount = get<short>(stream);
+	m_hue_delta = get<short>(stream);
 	m_hue = get<short>(stream);
 	m_saturation = get<short>(stream);
 	m_is_shadow_enabled = get<unsigned char>(stream) != 0;
@@ -374,7 +374,7 @@ bool t_combat_actor::write(t_combat_writer& writer) const
 	put<char>(stream, m_current_action);
 	put<char>(stream, m_current_direction);
 	put<char>(stream, m_current_frame);
-	put<short>(stream, m_hue_amount);
+	put<short>(stream, m_hue_delta);
 	put<short>(stream, m_hue);
 	put<short>(stream, m_saturation);
 	put<unsigned char>(stream, m_is_shadow_enabled);

@@ -1,0 +1,19 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_simulated_combat::enable_spellcasting(bool, bool)	87d7315b8f74	names1	equal to 2002
+t_simulated_combat::get_result() const	95a7f16c4cb9	names1	equal to 2002
+t_simulated_combat::get_turns() const	e56047a221fd	names1	equal to 2002
+t_simulated_combat_creature::casts_spells() const	0b826853e538	names1	equal to 2002
+t_simulated_combat_creature::get_effectiveness() const	f41323071cff	names1	equal to 2002
+t_simulated_combat_creature::get_first_casualty_time() const	bb4db7b1a43b	names1	equal to 2002
+t_simulated_combat_creature::get_lifespan() const	9b89bbc8ede5	names1	equal to 2002
+t_simulated_combat_creature::get_position() const	438f1620b496	names1	equal to 2002
+t_simulated_combat_creature::get_spell_defense() const	88d8d805e9ed	names1	equal to 2002
+t_simulated_combat_creature::get_spell_offense() const	55038e169b62	names1	equal to 2002
+t_simulated_combat_creature::get_total_hits() const	f42f1704efe2	names1	equal to 2002
+t_simulated_combat_creature::set_defense(double)	dcb1ac5a1c46	names1	equal to 2002
+t_simulated_combat_creature::set_effectiveness(double)	f6e79a48f565	names1	equal to 2002
+t_simulated_combat_creature::set_first_casualty_time(int)	6bbc2fcfcefe	names1	equal to 2002
+t_simulated_combat_creature::set_lifespan(int)	783ab6c2faf1	names1	equal to 2002
+t_simulated_combat_creature::set_offense(double)	559976d5ce0e	names1	equal to 2002
+t_simulated_combat_creature::set_position(int)	41f658c869c5	names1	equal to 2002

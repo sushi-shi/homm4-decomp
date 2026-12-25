@@ -113,6 +113,10 @@ Two spellings can give the same release code, and an inlined function has none o
 the debug build of October 2002: its linker map gives the size of every function and the offsets of its calls. Without
 optimization each statement keeps its own code, so equal sizes and offsets mean, almost always, the same statements.
 
+The build is of October 2002, but its source is that of the 1.x versions: it has every class of theirs, and not the 38 that 2.2
+brought with the add-on, such as the network code, the Coliseum and the passwords. So a function that agrees with it can still have a
+statement of 2.2 or later in Complete. As long as it is not exact, look for that too.
+
 ```sh
 homm4 sema shape abbreviate_number              # every function of a unit, those of its headers included
 homm4 sema shape get_grail_spell_bonus          # one function: where it differs, with our source lines
@@ -218,8 +222,8 @@ line.
 | `open` | not finished |
 
 `not determinable` says nothing about whether Complete's source still had the function. The linker leaves out what nobody calls, so
-the executable looks the same either way. It only says that we cannot write the body without guessing, and a guessed body does not go into
-the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
+the code looks the same either way (only [the choice among equal functions](#what-the-choice-among-equal-functions-says) does not).
+It only says that we cannot write the body without guessing, and a guessed body does not go into the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
 
 ## The flags
 
@@ -356,6 +360,50 @@ round later, among those that only the runtime needs. The map of 2002 has such a
 - `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in 2002 too. Our
   first user is `standard_c_file`. A unit between them had a function that read a file and that LINK dropped.
 
+## What the choice among equal functions says
+
+Of several equal functions LINK keeps one, and the address of that one names its unit. Nothing in the function itself decides which
+it is. The rule was read from this linker in the reconstruction of Heroes III, and it gives our own fourth image exactly, 881 of 881
+groups with every copy in LINK's order:
+
+- LINK writes down all functions that can be merged: object by object as they stand on the command line, then the library members in
+  the order in which they are loaded, and section by section in each object. Of an inline function only the first copy counts. The
+  exception parts of a function are an entry of their own; a static initializer (`_$E`) is none.
+- It sorts this list by size (as the section has it, so usually rounded up to 16) and number of relocations, and by nothing else,
+  neither contents nor name. The `qsort` of MSVCRT does it, which does not keep the order of equal entries.
+- The first copy in the sorted list stays.
+- **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
+  of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
+  number of relocations have part in every choice, though not in a way that names it.
+
+What one change does to the 889 groups of our image, 200 samples of each kind:
+
+| change | groups with another choice, median | no effect in |
+|---|---:|---:|
+| one function more or less | 540 | 0% |
+| a function 16 bytes longer | 63 | 10% |
+| two neighbouring units swapped | 72 | 0% |
+| one relocation more | 0 | 64% |
+| two neighbours in one object swapped | 0 | 72% |
+
+So the choice is right in all groups or, but for chance, in none. In 724 groups the original's copy can be told from the others, and
+chance alone gives 254 of them. Our fifth image has 225, and the calculation 292 with the original's size and relocations for each
+function that is not exact. With all else that the executable shows (the inline functions in the objects where they stand there, the
+order inside the units, the functions that we lack) it gives 262. What is still wrong does not show in the code: functions that LINK
+dropped and that we do not have, or have with another size, or have and the original had not. We know of 126 (`not determinable` in
+`absent.tsv`), and the nine objects of GameSpy had some.
+
+So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of
+`.text`, when all lengths are right.
+
+**What is needed then**, for each function that the original's LINK dropped: its size rounded up to 16, its number of relocations (and
+the same two numbers of its exception part, if it has one), its object, and its place among the functions there. Its body is not
+needed. The best source is the map of 2002: LINK dropped nothing from that build, so it lists the dead functions, too, between the
+neighbours that tell their place, with a size and the calls, a lower bound of the relocations. The functions that Complete added
+and nobody calls are in no list. The calculation tells within milliseconds whether a set of guesses fits, but only the whole set
+shows: with one function missing the choice looks as wrong as with a hundred. Until it is decided whether such functions may be
+filled in at all, no function is written for this.
+
 ## The precompiled header
 
 **That there was one.**
@@ -443,6 +491,35 @@ same, but the initializers of static members of templates tell the two apart. Me
 In all units of the game `ctype` comes first. The factories of the script classes follow it in the same initializer:
 virtual functions of a class template name them. The default bodies of `t_copy_on_write_ptr` stand one round later, and in
 `abstract_adventure_map` in three rounds, one for each class that holds another.
+
+The place of the code tells the same, for each class template on its own. Instances of templates stand near the end of a unit,
+in two rows (measured with small sources):
+
+1. classes whose member functions are all defined in the class, in the order in which the classes are completed;
+2. classes with a member function defined outside of the class, together with function templates and the members of
+   `std::_Tree`, in the order in which they are asked for.
+
+A static data member defined outside does not move a class to the second row. A `typedef`, a reference or a pointer does not
+complete a class; a member access, `sizeof`, a parameter by value in a definition or an inline function that uses it does. So
+when `homm4 order` says `read order` for a member of a template, first ask where its members are defined.
+
+## What the order of code and data says
+
+`homm4 order` and `homm4 data` compare it. What was behind the findings, in the order of their number:
+
+- **Type information** (`??_R0` to `??_R4`). The classes that one function needs are written in the order of a hash of
+  addresses in the compiler's memory. Such a group can turn with any edit above it, so it says nothing about the source. To
+  tell, compile the unit with some unused declarations in front, as an experiment only: pairs that turn are no finding,
+  pairs that never turn are one. Of the 61 units with wrong pairs, 37 had only pairs that turn.
+- **Tables of virtual functions, strings and variables** do not turn. A wrong place there is a wrong place in the source.
+- **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
+  brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
+  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
+- **A static function** is compiled in front of its first user if it is defined there, and the game nearly always does so. Of the 52
+  static functions that have a string of their own, and a caller that has one too, 49 stand above the caller and 3 below it
+  (`army_dialog_base`, `artifact_properties`, `adv_temple`).
+- **A registration** (`_$E...`) stands where its object is defined: mostly behind the last function of its class, not at the
+  end of the unit.
 
 ## What 995 functions of the scripts showed
 

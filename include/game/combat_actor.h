@@ -81,7 +81,7 @@ public:
 	int            get_frames_per_second(t_combat_actor_action_id action) const;
 	int            get_hue_delta() const
 	{
-		return m_hue_amount;
+		return m_hue_delta;
 	}
 	int            get_key_frame(t_combat_actor_action_id action) const;
 	t_map_point_3d get_missile_offset() const; // where the missile starts on the battlefield; the model has the offset alone
@@ -119,7 +119,7 @@ protected:
 	int                                     m_current_frame;
 	t_owned_ptr<t_bitmap_layer>             m_adjusted_frame; // the current one in other colors, 0 for the colors of the model
 	t_screen_point                          m_adjusted_frame_offset;
-	int                                     m_hue_amount; // 0 for the colors of the model
+	int                                     m_hue_delta; // 0 for the colors of the model
 	int                                     m_hue;
 	t_cached_ptr<t_combat_actor_model>      m_model;
 	int                                     m_saturation; // 256 for the colors of the model

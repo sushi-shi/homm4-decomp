@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_frame::get_path_finder() const	da1cc096dcc3	h4-leaf2	size and calls equal to 2002

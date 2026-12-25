@@ -149,7 +149,7 @@ void t_adv_prison::read_postplacement(t_adventure_map& map)
 }
 
 VA(0x00468050, 0xed)
-float t_adv_prison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_prison::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 	float     value = 0.0f;

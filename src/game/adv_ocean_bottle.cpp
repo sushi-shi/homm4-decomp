@@ -8,7 +8,7 @@
 namespace
 {
 	DATA(0x00a97e74)
-	t_object_registration<t_adv_ocean_bottle> k_registration(k_adv_object_ocean_bottle);
+	t_object_registration<t_adv_ocean_bottle> const k_registration(k_adv_object_ocean_bottle);
 }
 
 VA(0x00467650, 0xc0)

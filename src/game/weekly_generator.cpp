@@ -21,7 +21,7 @@ namespace
 	int const k_map_version = 2;
 	int const k_version = 1;
 	int const k_days_in_week = 7;
-	int const k_gold_instead = 500; // in every other week
+	int const k_gold_instead = 500; // in a week that brings gold instead, which has an even chance
 	int const k_daily_income = 75;  // that the materials other than gold count for
 
 	t_register_with_type<t_weekly_generator>         k_registration(k_adv_object_weekly_material_generator);
@@ -213,7 +213,7 @@ bool t_weekly_generator::read_from_map(std::streambuf& stream, t_progress_handle
 }
 
 VA(0x008ccde0, 0x68)
-float t_weekly_generator::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_weekly_generator::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (army.get_living_hero_count() == 0)
 		return 0.0f;

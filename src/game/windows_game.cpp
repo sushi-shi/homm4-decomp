@@ -114,7 +114,7 @@ DATA(0x00a8775c)
 static int g_desktop_color_bits = 16;
 
 DATA(0x00a87760)
-t_screen_resolution g_screen_resolutions[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
+t_graphics_mode g_game_graphics_modes[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
 
 DATA(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
@@ -819,8 +819,8 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
-// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So minus, point and
-// slash of the number pad come out as the codes 109 to 111 of Windows, which are point and slash here.
+// Retail bug: the codes from 32 to 127 are taken for those of characters before the table is asked. So on the number pad
+// minus counts as the point, the point as the slash, and the slash as a key that does not exist.
 static t_key_code translate_key_code(int windows_key)
 {
 	DATA(0x00ad20ac)
@@ -934,8 +934,9 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			}
 			break;
 
-		// Retail bug: the break is missing. Each released key also counts as a double click of the left button, at the
-		// place that the flags of the key give.
+		// Retail bug: the break is missing, so each released key also counts as a double click of the left button. The place
+		// that the flags of the key give lies below the screen: only a window that holds the mouse, and t_override_input, get
+		// it.
 		case WM_KEYUP:
 		case WM_SYSKEYUP:
 		{
@@ -1164,8 +1165,8 @@ static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* contex
 			set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
 			for (i = 0; i < 3; i++)
 			{
-				if (mode->dwWidth == g_screen_resolutions[i].width && mode->dwHeight == g_screen_resolutions[i].height)
-					g_screen_resolutions[i].is_available = true;
+				if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
+					g_game_graphics_modes[i].is_available = true;
 			}
 		}
 	}

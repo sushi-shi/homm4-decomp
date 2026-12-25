@@ -38,7 +38,7 @@ void add_to_spell_points(t_hero* hero, int amount)
 	}
 }
 
-// Retail bug: the dialog shows 3 points of attack, but the hero gets 6.
+// The dialog would say 3 points of attack where the hero gets 6, but the only caller with a dialog never opens it.
 VA(0x006bffe0, 0xc8)
 void give_hero_gem_bonus(t_hero* hero, t_magic_gem_type type, t_basic_dialog* dialog)
 {

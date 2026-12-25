@@ -105,7 +105,7 @@ t_screen_point t_new_map_options_dialog::find_location(std::string const& name) 
 VA(0x007bf5b0, 0x10)
 int t_new_map_options_dialog::get_turn_duration() const
 {
-	return get_turn_time_limit(m_turn_duration);
+	return get_turn_time_limit(m_turn_duration_index);
 }
 
 DATA(0x00ac0640) extern t_external_string const k_text_computer("Computer.new_game");
@@ -405,7 +405,7 @@ void t_new_map_options_dialog::set_controls()
 {
 	std::string text;
 
-	m_name_text->set_text(m_header->description);
+	m_description_text->set_text(m_header->description);
 	text = k_text_loss_condition;
 	text += m_header->loss_condition;
 	text += "\n\n";
@@ -601,8 +601,8 @@ void t_new_map_options_dialog::create_controls()
 	m_difficulty_text->set_center_horizontal(true);
 	m_difficulty_text->set_center_vertical(true);
 	rect = m_bitmaps->find("map_description")->get_rect() + origin;
-	m_name_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
-	m_name_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
+	m_description_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
+	m_description_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	rect = m_bitmaps->find("victory_loss_condition")->get_rect() + origin;
 	m_condition_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
 	m_condition_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -610,7 +610,7 @@ void t_new_map_options_dialog::create_controls()
 	std::string name;
 	std::string text; // not used, but the original constructs it
 
-	m_turn_duration = k_turn_duration_unlimited;
+	m_turn_duration_index = k_turn_duration_unlimited;
 
 	t_screen_point player_box_point;
 

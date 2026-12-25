@@ -13,7 +13,8 @@
 
 enum t_path_search_type;
 
-// An army passes when the condition is true. The script of the gate runs whenever an army goes through.
+// An army passes when the condition is true. The script of the gate runs in both cases, when an army goes
+// through and when it is stopped.
 class t_quest_gate : public t_quest_origin_site
 {
 public:

@@ -51,7 +51,7 @@ inline void t_combat_results_listener::set_default_results()
 {
 	if (m_results_applied)
 		return;
-	m_result = k_combat_result_4;
+	m_result = k_combat_result_defender_defeated;
 
 	t_creature_array& defender = *m_context.get_defender();
 

@@ -54,7 +54,7 @@ public:
 	                            t_screen_point const& point) const = 0;
 	virtual void draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
 	virtual void draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
-	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int unknown) const = 0;
+	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int opacity) const = 0;
 	virtual void draw_subimage_to(int subimage, unsigned long time, t_abstract_bitmap<unsigned short>& destination,
 	                              t_screen_point const& point) const;
 	virtual void draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
@@ -72,7 +72,7 @@ public:
 	virtual t_screen_rect      get_subimage_rect(int subimage, unsigned long time) const = 0;
 	virtual bool               hit_test(unsigned long time, t_screen_point const& point) const = 0;
 	virtual bool               is_decorative() const;
-	virtual bool               is_visible_to(int player_number) const;
+	virtual bool               is_visible_to(int team) const;
 	virtual bool               needs_redrawing(unsigned long old_time, unsigned long new_time) const = 0;
 	virtual bool               subimage_animates(int subimage) const = 0;
 	virtual bool               subimage_is_underlay(int subimage) const = 0;
@@ -81,7 +81,8 @@ public:
 	virtual bool               visible_through_obstacles(int subimage) const;
 };
 
-// What a player remembers of the object: 0x004fbc50 and 0x004fbc90 set the members, 0x004f25e0 copies them.
+// The reference of an object to its last recorded state (adventure_object_memory_cache.h).
+// Evidence: 0x004fbc50 and 0x004fbc90 set the members, 0x004f25e0 copies them.
 class t_adventure_object_memory_cache_refrence
 {
 public:
@@ -119,7 +120,7 @@ public:
 	virtual std::string                get_balloon_help() const;
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
-	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 	{
 		return 0;
 	}
@@ -144,14 +145,14 @@ public:
 	virtual void                   left_double_click(t_mouse_event const& event, t_adventure_frame* frame);
 	virtual void                   on_adventure_map_destruction();
 	virtual void                   on_begin_turn();
-	virtual void                   on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy,
+	virtual void                   on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses,
 	                                             t_adventure_frame* frame);
 	virtual void                   on_end_turn();
 	virtual void                   on_event_record_start();
 	virtual void                   on_removed();
 	virtual void                   pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const;
 	virtual void                   place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool                   preplacement(t_adventure_map& map, int player_number);
+	virtual bool                   preplacement(t_adventure_map& map, int pass);
 	virtual void                   preprocess_new_day();
 	virtual void                   process_new_day();
 	virtual bool                   process_timed_events(t_adventure_map& map, bool new_day);
@@ -175,7 +176,7 @@ public:
 	void set_global_id(unsigned int global_id)
 	{
 		m_global_id = global_id;
-		set_global_id_for_memory_cache(global_id);
+		t_adventure_object_memory_cache_refrence::set_global_id_for_memory_cache(global_id);
 	}
 	int get_map_id() const // less than 0 if the object is not on the map
 	{
@@ -190,8 +191,8 @@ public:
 		return m_map_id >= 0;
 	}
 	t_adventure_map_window* get_map_window() const; // 0 if the object is not on a map or nobody sees it
-	// Whether the player does not see the object now, or never saw it.
-	bool hidden_by_fog_of_war(int player_number) const;
+	// Whether the team does not see the object now, or never saw it.
+	bool hidden_by_fog_of_war(int team) const;
 	bool hidden_by_shroud(int team) const;
 	bool is_under_fog_of_war(int team) const; // the same without regard to the options and to the kind of object
 	bool is_under_shroud(int team) const;
@@ -223,7 +224,7 @@ protected:
 	void on_scouting_range_changed(int new_range, int old_range);
 
 	bool             m_event_recordable;
-	bool             m_is_floating; // is drawn above the ground
+	bool             m_is_floating; // taken off the tiles while it is moved or changed
 	unsigned int     m_global_id;
 	t_adventure_map* m_map;
 	int              m_map_id;

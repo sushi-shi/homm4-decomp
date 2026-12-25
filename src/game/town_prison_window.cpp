@@ -39,7 +39,7 @@ namespace
 }
 
 DATA(0x00a85e3c)
-static char const* const k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };
+static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertical_bottom" };
 
 VA(0x008a68c0, 0x1337)
 t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent)

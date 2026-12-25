@@ -25,7 +25,7 @@ enum t_combat_context_type
 	k_combat_context_adv_object,
 	k_combat_context_army,
 	k_combat_context_2,
-	k_combat_context_3,
+	k_combat_context_remote,
 	k_combat_context_script,
 	k_combat_context_coliseum
 };

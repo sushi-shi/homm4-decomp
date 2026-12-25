@@ -116,7 +116,7 @@ protected:
 	void         set_resolution(int width);
 	void         settings_clicked();
 	void         start_campaign(t_expansion_version version);
-	void         start_new_game(bool unknown);
+	void         start_new_game(bool);
 	void         start_scenario();
 	void         start_tutorial();
 
@@ -137,12 +137,12 @@ void                           launch_saved_game(t_counted_ptr<t_adventure_map> 
 // Starts the program that finds games on the Internet, and ends this one.
 void launch_gamespy_arcade();
 
+// The result of these is 0 if the game cannot be read, or if the player closes a dialog without a choice.
 t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_header& header,
                                               t_campaign_file_ref const& file, int scenario, t_difficulty difficulty,
                                               t_player_setup const* setups, int turn_duration,
                                               t_counted_const_ptr<t_carryover_data> carryover, bool guards_can_move,
                                               bool is_password_protected);
-// The result is 0 if the player has changed his mind.
 t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long player_id, std::streambuf& stream,
                                                  t_owned_ptr<t_memory_buffer>& buffer);
 t_counted_ptr<t_adventure_map> read_new_game(t_window* parent);

@@ -174,12 +174,12 @@ void t_spell_martyr::initiate_remote_casting()
 
 VA(0x0078c1e0, 0xec)
 t_martyr_action::t_martyr_action(t_counted_ptr<t_combat_creature> client, t_counted_ptr<t_combat_creature> martyr, int damage,
-                                 bool is_spell)
+                                 bool is_permanent)
 {
 	m_client = client;
 	m_martyr = martyr;
 	m_damage = damage;
-	m_is_spell = is_spell;
+	m_is_permanent = is_permanent;
 }
 
 DATA(0x00abe670)
@@ -195,7 +195,7 @@ void t_martyr_action::operator()()
 	t_combat_action_message message(*m_martyr, k_text_martyr_protector, k_combat_action_message_priority_2);
 
 	battlefield.start_animation(*m_martyr, k_spell_martyr, message);
-	m_martyr->add_damage(m_damage, 0, false, m_is_spell, message);
+	m_martyr->add_damage(m_damage, 0, false, m_is_permanent, message);
 	m_martyr->check_flinch(message);
 	m_martyr->apply_damage(battlefield, true);
 }

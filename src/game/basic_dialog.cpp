@@ -24,6 +24,7 @@
 #include "material_keywords.h"
 #include "material_names.h"
 #include "morale_icon_window.h"
+#include "portrait_size.h"
 #include "skill_icon.h"
 #include "skill_properties.h"
 #include "spell_icon_window.h"
@@ -619,7 +620,7 @@ void t_basic_dialog::add_experience(int experience, t_hero* hero)
 	t_screen_point               icon_origin;
 	t_window*                    window = new t_window(rect, k_invisible, this);
 
-	portrait = hero->get_portrait(52, false);
+	portrait = hero->get_portrait(k_small_portrait_size, false);
 	portrait_window = new t_bitmap_layer_cache_window(portrait, t_screen_point(0, 0), window, false);
 	rings = g_creature_rings.get();
 
@@ -844,7 +845,8 @@ void t_basic_dialog::add_creature_icon(t_creature_stack const& stack, std::strin
 
 	origin = rings->find("portrait")->get_rect().top_left();
 
-	t_window* portrait_window = new t_bitmap_layer_cache_window(stack.get_portrait(52, false), origin, window, false);
+	t_window* portrait_window
+		= new t_bitmap_layer_cache_window(stack.get_portrait(k_small_portrait_size, false), origin, window, false);
 
 	if (!help_text.empty())
 		portrait_window->set_help_balloon_text(help_text);

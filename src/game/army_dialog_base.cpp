@@ -37,6 +37,7 @@
 #include "luck_icon_window.h"
 #include "morale_icon_window.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "skill_icon.h"
@@ -984,7 +985,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 			m_formation_buttons.select(m_selected_army->get_formation());
 			m_formation_buttons.enable(!is_restricted(m_selected_army));
 			m_formation_buttons.enable(m_selected_army->get_formation(), true);
-			m_portrait_window->set_bitmap(stack.get_portrait(82, false), false);
+			m_portrait_window->set_bitmap(stack.get_portrait(k_large_portrait_size, false), false);
 			m_portrait_window->set_help_balloon_text(stack.get_name(false, -1));
 			set_artifact_icons(stack);
 			update_statistics();

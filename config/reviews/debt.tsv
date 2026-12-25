@@ -163,7 +163,6 @@ bare number:array size	src/game/compressed_filter.cpp	char header?10?;	The heade
 bare number:array size	src/game/dialog_file.cpp	char buffer?40?;	Room for a date and a time, for strftime.
 bare number:array size	src/game/format_string.cpp	static char g_buffer?1024?;	Room for the longest text that a format may give.
 bare number:array size	src/game/heroes4.cpp	char *buffer?400?;	Room for the path of the game from the registry.
-bare number:array size	src/game/image_sequence.cpp	char *buffer?20?;	Room for a number, for _itoa.
 bare number:array size	src/game/network_manager.cpp	char *name?256?;	Room for the name of the computer, for gethostname.
 bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The text is read in pieces of this size.
 bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for _getcwd.

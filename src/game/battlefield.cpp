@@ -2995,7 +2995,8 @@ bool t_battlefield::begin_move(t_map_point_2d const& position, t_handler_1<t_com
 	return true;
 }
 
-// The first point of the path that the creature reaches with the movement. The path begins at its end.
+// The first point of the path that the creature reaches with the movement. The
+// path begins at its end.
 static int get_next_waypoint_index(t_combat_path const& path, int movement)
 {
 	for (int i = 0; i < path.size(); i++)

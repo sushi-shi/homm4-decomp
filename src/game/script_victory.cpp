@@ -49,6 +49,9 @@ void t_script_lose_game::do_action(t_adventure_map* map, t_player* player,
 	}
 }
 
+// Retail bug: the campaign editor says "Disable Standard Victory Condition for %player", but there
+// is one switch for the whole map. If a script names red only, blue does not win either when all
+// others are defeated. The same in 1.0 and 2.2.
 VA(0x00837a70, 0xe)
 void t_script_action_disable_std_victory_condition::do_action(t_adventure_map* map, t_player* player,
                                                               t_counted_ptr<t_script_action_execution_context>& execution) const
@@ -56,6 +59,7 @@ void t_script_action_disable_std_victory_condition::do_action(t_adventure_map* m
 	map->set_standard_victory_condition(false);
 }
 
+// Retail bug: this, too, is for all players, whoever the script names.
 VA(0x00837a80, 0xe)
 void t_script_action_enable_std_victory_condition::do_action(t_adventure_map* map, t_player* player,
                                                              t_counted_ptr<t_script_action_execution_context>& execution) const

@@ -27,6 +27,8 @@ static t_external_string const k_text_health("current_health.misc");
 DATA(0x00ab7f78)
 static t_external_string const k_text_spell_points("current_spell_points.misc");
 
+// The heroes stand in two columns, each with a portrait, the name and what get_status_text() says
+// of the hero. The dialog is as large as its windows need.
 VA(0x0066aee0, 0x13f3)
 void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell spell)
 {
@@ -34,7 +36,7 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	t_screen_rect  rect;
 	t_screen_point origin;
 	t_hero*        hero;
-	t_button*      button;
+	t_button*      dialog_button;
 
 	m_portrait_bitmaps = k_creature_select_bitmaps.get();
 	m_bitmaps = k_bitmaps.get();
@@ -52,7 +54,7 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	m_title_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	int                     bottom = origin.y;
-	t_screen_point          position = origin;
+	t_screen_point          display_origin = origin;
 	t_screen_rect           portrait_rect;
 	t_screen_rect           name_rect;
 	t_screen_rect           status_rect;
@@ -72,7 +74,7 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 	for (int i = 0; i < m_heroes.size(); i++)
 	{
 		hero = m_heroes[i];
-		toggle_button = new t_toggle_button(portrait_rect.top_left() + position, this, true);
+		toggle_button = new t_toggle_button(portrait_rect.top_left() + display_origin, this, true);
 		create_creature_button(toggle_button, m_portrait_bitmaps.get(), hero->get_portrait(portrait_rect.height(), false), "",
 		                       false, 0);
 		if (i == 0)
@@ -81,40 +83,40 @@ void t_dialog_adv_spell_target::init(std::vector<t_hero*> const& heroes, t_spell
 		toggle_button->set_click_handler(handler);
 		m_buttons.add(toggle_button);
 
-		text_window = new t_text_window(get_font(name_rect.height()), name_rect + position, this,
+		text_window = new t_text_window(get_font(name_rect.height()), name_rect + display_origin, this,
 		                                hero->get_name(false), t_pixel_24(0, 0, 0));
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		text = get_status_text(hero);
 		if (!text.empty())
 		{
-			text_window = new t_text_window(get_font(status_rect.height()), status_rect + position, this, text,
+			text_window = new t_text_window(get_font(status_rect.height()), status_rect + display_origin, this, text,
 			                                t_pixel_24(0, 0, 0));
 			text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		}
-		if (position.y > bottom)
-			bottom = position.y;
+		if (display_origin.y > bottom)
+			bottom = display_origin.y;
 		if (column == 0)
-			position.x += column_width;
+			display_origin.x += column_width;
 		else
 		{
-			position.x = origin.x;
-			position.y += line_height;
+			display_origin.x = origin.x;
+			display_origin.y += line_height;
 		}
 		column = 1 - column;
 	}
 
 	t_help_block const& help = get_help_block("shared");
 
-	position.x = origin.x;
-	position.y = bottom;
+	display_origin.x = origin.x;
+	display_origin.y = bottom;
 	rect = m_bitmaps->find("ok_button")->get_rect();
-	button = new t_button(g_ok_button.get(), position + rect.top_left(), this, "");
-	set_help(button, help, "ok");
-	add_close_button(button, 1);
+	dialog_button = new t_button(g_ok_button.get(), display_origin + rect.top_left(), this, "");
+	set_help(dialog_button, help, "ok");
+	add_close_button(dialog_button, 1);
 	rect = m_bitmaps->find("cancel_button")->get_rect();
-	button = new t_button(g_cancel_button.get(), position + rect.top_left(), this, "");
-	set_help(button, help, "cancel");
-	add_close_button(button, 0);
+	dialog_button = new t_button(g_cancel_button.get(), display_origin + rect.top_left(), this, "");
+	set_help(dialog_button, help, "cancel");
+	add_close_button(dialog_button, 0);
 
 	t_window_list::iterator ptr = get_children_begin();
 

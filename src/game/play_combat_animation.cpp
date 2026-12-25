@@ -1,4 +1,3 @@
-// Plays the pictures of one action of a creature.
 #include "precompiled.h"
 
 #include "play_combat_animation.h"

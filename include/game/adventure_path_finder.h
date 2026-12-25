@@ -1,14 +1,14 @@
 // Finds the ways of an army over the adventure map.
 //
-// Evidence: only what the towns and the adventure objects use is described. The debug map has the
-// names of the class and of push. The places of the army and of the kind of search are those that
-// t_town::pathing_destination_query (0x0089d990) reads; the names of the members are ours.
+// Evidence: the debug map has the names of the class and of its functions. The places of the army
+// and of the kind of search are those that t_town::pathing_destination_query (0x0089d990) reads;
+// the names of the members are ours.
 //
-// Something is missing among the includes: the debug build has two more numbers in its counter for
-// initializers here, as one std::map or std::set takes. It cannot be ai_town_data_cache.h, whose
-// map Complete and the debug build have much later in adventure_ai. A guess: a map whose values are
-// std::list<t_creature_array*>, for the debug build completes that list between
-// adventure_enemy_marker.h and danger_map.h.
+// Evidence: something is missing among the includes: the debug build has two more numbers in its
+// counter for initializers here, as one std::map or std::set takes. It cannot be
+// ai_town_data_cache.h, whose map Complete and the debug build have much later in adventure_ai. A
+// guess: a map whose values are std::list<t_creature_array*>, for the debug build completes that
+// list between adventure_enemy_marker.h and danger_map.h.
 #ifndef ADVENTURE_PATH_FINDER_H
 #define ADVENTURE_PATH_FINDER_H
 

@@ -163,6 +163,7 @@ void t_dialog_garrison::create_garrison_window()
 		army_owner = m_army->get_owner_number();
 		assert(army_owner == player_number);
 	}
+	// If one of the two belongs to an ally, the player can only add creatures to it.
 	if (m_garrison->get_owner_number() != player_number || army_owner != player_number || !m_frame->can_act())
 	{
 		setup_foreign_creature_array_window_controls(*map, m_garrison_window);
@@ -243,6 +244,8 @@ void t_dialog_garrison::close_dialog()
 	close_click(0);
 }
 
+// Only for a garrison that has to stay: creatures of the army can join it, heroes cannot, and
+// nothing comes out.
 VA(0x006b8690, 0xdc)
 void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_validate_data const& data, bool& is_valid)
 {
@@ -281,6 +284,7 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 	is_valid = true;
 }
 
+// The stack in a garrison that has to stay does not become smaller.
 VA(0x006b8770, 0xb3)
 void t_dialog_garrison::check_split(t_creature_array_window::t_split_min_max_data& data)
 {

@@ -1,4 +1,3 @@
-// A line of text over a creature in combat.
 #include "precompiled.h"
 #include "combat_action_message.h"
 

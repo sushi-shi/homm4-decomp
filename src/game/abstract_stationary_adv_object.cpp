@@ -25,6 +25,7 @@ unsigned long pick_time_offset(int frames_per_second, int frame_count)
 	return rand() % (1000 / frames_per_second * frame_count);
 }
 
+// The flag gets the depth of the foremost picture that it touches, and so it is drawn over it.
 std::auto_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& model, t_player_color color)
 {
 	if (!model.has_flag() || color == k_player_gray)
@@ -52,7 +53,7 @@ std::auto_ptr<t_adv_object_flag> create_flag_subimage(t_adv_object_model const& 
 			depth_offset = subimage_offset;
 	}
 	if (!is_covered)
-		depth_offset = -(position.y / 16);
+		depth_offset = -(position.y / (k_adventure_tile_height / 2));
 	return std::auto_ptr<t_adv_object_flag>(new t_adv_object_flag(color, position, depth_offset));
 }
 
@@ -226,6 +227,7 @@ void t_abstract_stationary_adv_object::draw_shadow_to(unsigned long time, t_abst
 	impl.m_model->get_image().draw_shadow_to(impl.compute_frame(time), destination, point);
 }
 
+// The opacity is not used: only an actor can be drawn with less.
 VA(0x00412320, 0x87)
 void t_abstract_stationary_adv_object::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
                                                         t_abstract_bitmap<unsigned short>& destination,
@@ -248,6 +250,7 @@ void t_abstract_stationary_adv_object::draw_subimage_to(int subimage, unsigned l
 	image.draw_to(frame, destination, point);
 }
 
+// The flag does not wave here and in the function below: it always has its first frame.
 VA(0x00412430, 0x81)
 void t_abstract_stationary_adv_object::draw_to(unsigned long time, t_screen_rect const& clip,
                                                t_abstract_bitmap<unsigned short>& destination,

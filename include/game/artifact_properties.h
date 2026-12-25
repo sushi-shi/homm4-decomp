@@ -21,7 +21,7 @@ t_artifact_level             get_level(t_artifact_type artifact);
 std::string                  get_name(t_artifact_type artifact, bool with_article);
 std::string                  get_pickup_text(t_artifact_type artifact);
 std::string                  get_history_text(t_artifact_type artifact);
-t_spell                      get_potion_effect(t_artifact_type artifact); // the spell of a potion
+t_spell                      get_potion_effect(t_artifact_type artifact); // whose animation and sound its use has in combat
 t_artifact_slot              get_slot(t_artifact_type artifact);
 bool                         is_cut(t_artifact_type artifact); // no part of the finished game
 

@@ -13,7 +13,6 @@ compiler brings the original, `source` if none does.
 | `0x004a48d0` `t_adventure_frame::~t_adventure_frame` | `adventure_frame` | one | one register: ECX for the address of a member, ours takes EAX |
 | `0x004bd620` `t_adventure_frame::menu_click` | `adventure_frame` | source | the original costs 1 to 6 tuples more and joins the ends of the last two arms |
 | `0x004c4a50` `t_adventure_frame::evaluate_victory_condition` | `adventure_frame` | source | one place in the frame |
-| `0x00562620` `t_battlefield::place_castle` | `battlefield` | source | one distinct expression less in front of `items[i]`; the debug build sets a local to 0 before the test for the gate |
 | `0x00563580` `t_battlefield::initialize_cell_vertex_map` | `battlefield` | | not examined |
 | `0x00572370` `t_battlefield::get_impeded_angles` | `battlefield` | source | registers from line 53 on |
 | `0x00577ba0` `t_battlefield::open_gate` | `battlefield` | one | `mark_gate` stays a call in the original, ours is copied |

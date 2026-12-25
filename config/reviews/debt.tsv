@@ -72,8 +72,6 @@ device for the inliner	src/game/dialog_caravan_creation.cpp	m_buy_text->set_text
 device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/dialog_network_setup.cpp	return;	Chosen for the match, not proven: the note above the function has the cost.
-device for the inliner	src/game/dialog_network_setup.cpp	update_player_list();	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*point(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*get_caster()->belongs_to_defender();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.

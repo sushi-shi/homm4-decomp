@@ -65,9 +65,9 @@ namespace mini_map_renderer_details
 		void set_obstacle_brush_layer_map(t_obstacle_brush_layer_map const& layer_map);
 
 	private:
-		t_abstract_adventure_map const&    m_map;
-		t_vector_set<t_mini_map_renderer*> m_renderers;
-		t_counted_ptr<t_tile_color_map>    m_tile_color_map; // Dead in retail (never used): nothing makes one, it stays 0
+		t_abstract_adventure_map const&           m_map;
+		t_vector_set<t_mini_map_renderer*>        m_renderers;
+		t_counted_ptr<t_obstacle_brush_layer_map> m_obstacle_brush_layer_map; // the game makes none, it stays 0
 	}; // SIZE(t_internal_map_data, 0x20)
 
 	void t_internal_map_data::add_renderer(t_mini_map_renderer*                       renderer,
@@ -436,8 +436,8 @@ namespace
 	                         t_obstacle_brush_layer_map const* layer_map, std::vector<unsigned short> const& tile_colors,
 	                         int team, t_level_map_point_2d const& point, bool is_odd_column, bool is_odd_row)
 	{
-		// Dead in retail (never reached): no map has numbers for its tiles.
-		if (tile_color_map != 0)
+		// Dead in retail (never reached): only the campaign editor shows an obstacle brush.
+		if (layer_map != 0)
 		{
 			int color = layer_map->get_layers().get(point);
 

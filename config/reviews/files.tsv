@@ -1272,7 +1272,6 @@ include/game/window_rect.h	1	0	-
 include/game/windows_rect.h	2	0	-
 include/game/town.h	13	0	-
 src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
-include/game/tile_color_map.h	1	0	nothing sets m_max_color, and nothing makes such a map; the names are ours
 include/game/tile_color_table.h	0	0	-
 src/game/tile_color_table.cpp	3	0	-
 src/game/unit_3c87d0.cpp	0	0	-

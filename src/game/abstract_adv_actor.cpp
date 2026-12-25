@@ -13,11 +13,11 @@
 #include "tile_size.h"
 #include "va.h"
 
+DATA(0x00a8d748)
+static t_animation_cache g_highlight_animation("highlight_ring");
+
 namespace
 {
-
-DATA(0x00a8d748)
-t_animation_cache g_highlight_animation("highlight_ring");
 
 t_screen_point get_base_point(t_animation const& animation)
 {

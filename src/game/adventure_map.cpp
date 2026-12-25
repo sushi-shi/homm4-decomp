@@ -97,7 +97,7 @@
 #include "visibility_point.h"
 #include "va.h"
 
-extern t_external_string const k_text_computer;
+extern t_external_string const k_text_computer_player;
 
 void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 
@@ -3550,7 +3550,7 @@ int t_adventure_map::get_or_add_player_number(t_player_color color)
 	t_counted_ptr<t_player> player = new t_player(this, true, last_team + 1);
 
 	player->set_color(color);
-	player->set_name(k_text_computer);
+	player->set_name(k_text_computer_player);
 	m_players.push_back(player);
 	return m_players.size() - 1;
 }

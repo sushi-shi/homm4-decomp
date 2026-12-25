@@ -35,6 +35,7 @@ and it is the only writer of its output.
                                                       |
  match_baseline.tsv  <------------ status update <----+
  README.md (scores)  <-------------------+--- link_state.tsv <--- link-diff --write
+                                         +--- docs/cleanup/levers.md
 ```
 
 Beside it, and only when `homm4 sema shape` asks for it:
@@ -106,13 +107,13 @@ the link is left out where it no longer fits the program, and more is unknown th
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
-place without a review.
+place without a review, and for a flagged lever without a row.
 
 ```
  src/  include/ ---- scan, with libclang --> shared/debt/UNIT.HASH.json
                                                       |
  symbols/variables.tsv  symbols/shapes.tsv            |
- reviews/debt.tsv -------------------------------> debt ----> text
+ reviews/debt.tsv  cleanup/levers.md ------------> debt ----> text
 ```
 
 `build/shared/` is that of the checkout with the main branch, for all worktrees. The hash is that of everything the record comes from:

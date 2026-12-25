@@ -3,6 +3,7 @@
     config/match_baseline.tsv --+
     config/link_state.tsv ------+--> README.md, "Match status"
     config/retail/*.tsv --------+
+    docs/cleanup/levers.md -----+
 
 It reads committed tables only, so every checkout writes the same block. `homm4 status update` calls it.
 """
@@ -12,6 +13,7 @@ import math
 from collections import defaultdict
 from dataclasses import dataclass
 
+from homm4.cleanliness import levers
 from homm4.core import tables
 from homm4.core.project import ROOT, sources
 from homm4.match import link_state
@@ -121,11 +123,14 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
     for unit in tables.link_order():
         units[unit.lib] += 1
     line, sections = linked(state)
+    flagged = sum(row.exact for row in levers.rows())
     return "\n".join([
         START, "",
         f"**Windows `heroes4.exe`: {percent(whole.weighted['max'])}% matched (MAX)**", "",
         f"- Functions exact: {whole.exact['max']:,} / {whole.count:,} ({percent(100.0 * whole.exact['max'] / whole.count)}%), "
         f"{percent(100.0 * whole.exact_bytes / whole.bytes)}% of the code by size",
+        *([f"- Not solved: {flagged} of them {'is' if flagged == 1 else 'are'} exact only through a "
+           "[flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler"] if flagged else []),
         f"- Linked executable: {line}", "",
         "<details><summary>Details</summary>", "",
         f"Weighted by size over {whole.bytes:,} bytes of code. A function that is not exact counts with the part of it that is equal.", "",

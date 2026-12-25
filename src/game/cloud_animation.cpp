@@ -1,4 +1,3 @@
-// Shows a cloud on the battlefield: it appears, stays for one round of its pictures and goes.
 #include "precompiled.h"
 
 #include "cloud_animation.h"
@@ -54,22 +53,22 @@ void t_cloud_animation::on_idle()
 
 			switch (action)
 			{
-				case k_combat_actor_action_walk:
-					if (!m_actor.has_action(k_combat_actor_action_postwalk, k_direction_northeast))
-					{
-						end_animation();
-						return;
-					}
-					m_battlefield.set_current_action(m_actor, k_combat_actor_action_postwalk);
-					break;
-
-				case k_combat_actor_action_prewalk:
-					m_battlefield.set_current_action(m_actor, k_combat_actor_action_walk);
-					break;
-
-				case k_combat_actor_action_postwalk:
+			case k_combat_actor_action_walk:
+				if (!m_actor.has_action(k_combat_actor_action_postwalk, k_direction_northeast))
+				{
 					end_animation();
 					return;
+				}
+				m_battlefield.set_current_action(m_actor, k_combat_actor_action_postwalk);
+				break;
+
+			case k_combat_actor_action_prewalk:
+				m_battlefield.set_current_action(m_actor, k_combat_actor_action_walk);
+				break;
+
+			case k_combat_actor_action_postwalk:
+				end_animation();
+				return;
 			}
 			set_next_time(time);
 			set_delay(100000 / (m_actor.get_frames_per_second() * get_combat_animation_speed()));
@@ -103,19 +102,19 @@ t_cloud_animation* start_cloud_animation(t_combat_creature* creature, t_battlefi
 
 namespace
 {
-class t_boulder_animation : public t_counted_idle_processor, public t_counted_animation
-{
-public:
-	t_boulder_animation(t_battlefield& battlefield, t_combat_actor& actor);
+	class t_boulder_animation : public t_counted_idle_processor, public t_counted_animation
+	{
+	public:
+		t_boulder_animation(t_battlefield& battlefield, t_combat_actor& actor);
 
-	virtual void on_idle();
+		virtual void on_idle();
 
-protected:
-	void end_animation();
+	protected:
+		void end_animation();
 
-	t_combat_actor& m_actor;
-}; // SIZE(t_boulder_animation, 0x54)
-} // namespace
+		t_combat_actor& m_actor;
+	}; // SIZE(t_boulder_animation, 0x54)
+}
 
 t_boulder_animation::t_boulder_animation(t_battlefield& battlefield, t_combat_actor& actor)
 	: t_counted_idle_processor(50), t_counted_animation(battlefield), m_actor(actor)

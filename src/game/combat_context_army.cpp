@@ -1,4 +1,3 @@
-// A combat of two armies on the adventure map.
 #include "precompiled.h"
 #include "combat_context_army.h"
 

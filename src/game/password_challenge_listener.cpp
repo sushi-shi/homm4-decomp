@@ -11,7 +11,7 @@
 
 inline bool t_password_challenge_listener::is_finished()
 {
-	if (m_is_canceled)
+	if (m_is_cancelled)
 		return true;
 
 	t_entry_map::iterator entry;
@@ -27,7 +27,7 @@ inline bool t_password_challenge_listener::is_finished()
 VA(0x007d89a0, 0x120)
 t_password_challenge_listener::t_password_challenge_listener()
 {
-	m_is_canceled = false;
+	m_is_cancelled = false;
 	get_network_manager()->add_message_processor(this);
 }
 
@@ -59,11 +59,12 @@ bool t_password_challenge_listener::wait_for_passwords()
 		m_dialog->open();
 		m_dialog->run_modal();
 	}
-	if (is_canceled())
+	if (m_is_cancelled)
 		return false;
 
-	// Evidence: no call of is_finished here. The Mac version (0x63be80) does not test m_is_canceled
-	// a second time, as a copy of is_finished would. The debug build does not have this class.
+	// Evidence: no call of is_finished here. The Mac version (0x63be80) does not test
+	// m_is_cancelled a second time, as a copy of is_finished would. The debug build
+	// does not have this class.
 	t_entry_map::iterator entry;
 
 	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
@@ -74,6 +75,8 @@ bool t_password_challenge_listener::wait_for_passwords()
 	return true;
 }
 
+// A wrong password is sent back, and the computer it came from asks for it again. If a player
+// cancels or leaves the game, the host stops waiting; those messages go on to the other listeners.
 VA(0x007d8fe0, 0x494)
 bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_message> message)
 {
@@ -93,7 +96,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 			{
 				if (entry->second.network_id == player_id)
 				{
-					m_is_canceled = true;
+					m_is_cancelled = true;
 					if (m_dialog != 0 && m_dialog->is_open())
 						m_dialog->close();
 					break;
@@ -122,14 +125,14 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 			}
 			return true;
 		case k_message_password_canceled:
-			m_is_canceled = true;
+			m_is_cancelled = true;
 			if (m_dialog != 0 && m_dialog->is_open())
 				m_dialog->close();
 		}
 	}
 	catch (...)
 	{
-		m_is_canceled = true;
+		m_is_cancelled = true;
 		if (m_dialog != 0 && m_dialog->is_open())
 			m_dialog->close();
 		ok_dialog(k_text_communications_failure);

@@ -51,6 +51,9 @@ int t_bitmap_layer::get_data_size() const
 	return row.offset + row.right - row.left;
 }
 
+// Finds for each 32 pixels whether they are all transparent (0), all opaque (1), only these two (2)
+// or also something between (3). A byte holds four such blocks, 128 pixels; the size is a byte too
+// large now and then, but the files store it so.
 VA(0x00590740, 0x157)
 void t_bitmap_layer::set_block_alpha()
 {
@@ -814,6 +817,9 @@ t_bitmap_layer* t_paletted_16_layer::adjust_saturation(int saturation) const
 	return result;
 }
 
+// Retail bug: an opaque layer that is cut to an uneven shape becomes one with a transparent color,
+// so its pixels of color 0 are holes. No combat object of the game has an opaque layer that is not
+// empty.
 VA(0x00593230, 0x843)
 t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
 {
@@ -1652,7 +1658,7 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 	m_alpha_depth = stream.sbumpc();
 	::read(stream, &m_rect, sizeof(m_rect));
 	if (handler != 0)
-		handler->increment(m_name.length() + 0x17);
+		handler->increment(m_name.length() + 0x17); // the bytes read so far besides the colors
 	if (m_rect.height() <= 0)
 	{
 		m_rows = 0;
@@ -1717,6 +1723,7 @@ bool t_bitmap_layer_24::write(std::streambuf& stream) const
 	return true;
 }
 
+// Nothing cuts a layer before it has the colors of the screen.
 t_bitmap_layer* t_bitmap_layer_24::copy(t_screen_point const& origin, std::vector<t_bitmap_line> const& lines) const
 {
 	return 0;

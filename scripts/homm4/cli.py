@@ -28,7 +28,7 @@ GROUPS = (
     )),
     ("Source review", (
         ("inlines",        "sema.inlines",             "the database for `homm4 sema inlines`",           "build/; --write: config/"),
-        ("debt",           "cleanliness.debt",         "reconstruction debt, one row for each kind",      "build/shared/; --write-readme: docs/"),
+        ("debt",           "sema.debt",                "reconstruction debt, one row for each kind",      "build/shared/; --write-readme: docs/"),
         ("name-review",    "cleanliness.names",        "names that are ours and not the original's",      "build/shared/; --write: config/, docs/"),
         ("defaults",       "cleanliness.defaults",     "calls that write out a default argument",         "--fix: src/, include/"),
         ("claim-comments", "compile.claim_comments",   "order of comment, claims and definition",         "--fix: src/, include/"),
@@ -41,6 +41,7 @@ GROUPS = (
         ("link-diff",      "build.link_diff",          "our image against the original",                  "-"),
         ("projects",       "build.projects",           "the game as a workspace of Visual C++ 6",         "--write: src/"),
         ("link-view",      "core.post_link",           "undo the edits made after linking",               "build/gen/"),
+        ("clean",          "clean",                    "the source branch: ordinary C++ with its build",  "build/clean/; --publish: a branch"),
     )),
     ("Steps of a build", (
         ("cc",             "compile.cc",               "compile one unit",                                "build/objdiff/base/"),

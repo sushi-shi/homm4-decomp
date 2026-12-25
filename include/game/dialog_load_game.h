@@ -20,7 +20,7 @@ protected:
 	virtual void select_file(t_file_dialog_data& data);
 
 	t_button* m_load_button;
-	bool      m_is_network_game;
+	bool      m_is_network_game; // Dead in retail (never read)
 }; // SIZE(t_dialog_load_game, 0x130)
 
 #endif

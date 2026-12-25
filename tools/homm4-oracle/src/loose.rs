@@ -25,6 +25,7 @@ impl File {
             ("default", "pbg") => ("brushes", true),
             (_, "aop") => ("palette", false),
             (_, "h4c") => ("h4c", false),
+            (_, "h4s") => ("saved_game", true),
             _ => return None,
         };
         Some(Self { path: path.to_owned(), kind, packed })
@@ -40,10 +41,20 @@ impl File {
         self.path.display().to_string()
     }
 
+    /// Whether the file is one stream of gzip.
+    pub fn is_packed(&self) -> bool {
+        self.packed
+    }
+
+    /// The bytes on the disk.
+    pub fn as_stored(&self) -> Result<Vec<u8>, Failure> {
+        fs::read(&self.path).map_err(|error| format!("{}: {error}", self.name()))
+    }
+
     /// The bytes its reader takes.
     pub fn bytes(&self) -> Result<Vec<u8>, Failure> {
         let fail = |error: std::io::Error| format!("{}: {error}", self.name());
-        let bytes = fs::read(&self.path).map_err(fail)?;
+        let bytes = self.as_stored()?;
         if !self.packed {
             return Ok(bytes);
         }

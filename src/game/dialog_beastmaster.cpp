@@ -31,6 +31,8 @@ static t_bitmap_group_cache const k_bitmaps("dialog.beastmaster");
 t_button_cache const              k_learn_button("button.learn");
 t_button_cache const              k_close_button("button.close");
 
+// All heroes that can learn the skill are selected at first. One that has it already or knows five
+// primary skills cannot be selected, and its help says why.
 VA(0x0066ef60, 0x18bb)
 t_dialog_beastmaster::t_dialog_beastmaster(std::vector<t_hero*> const& heroes, t_skill_type skill, std::string const& text,
                                            t_adventure_frame* frame, t_stationary_adventure_object const& object)
@@ -141,13 +143,16 @@ void t_dialog_beastmaster::close_clicked(t_button* button)
 	close();
 }
 
-// Folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
 void t_dialog_beastmaster::close_dialog()
 {
 	if (is_open())
 		close_clicked(0);
 }
 
+// Retail bug: a hero whose new skill is enough for another class keeps the old one until it learns
+// the next skill, because this learn_skill does not look for a class. At the altar the class comes
+// at once, and at this hut too for a hero of the computer player.
 VA(0x00670940, 0xaf)
 void t_dialog_beastmaster::learn_clicked(t_button* button)
 {

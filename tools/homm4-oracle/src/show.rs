@@ -119,7 +119,7 @@ fn behaves(behaviour: Behaviour<'_>) -> String {
         (behaviour.hinders_movement, "hinders"),
         (behaviour.obscures_vision, "obscures"),
     ];
-    words.extend(flags.iter().filter(|(set, _)| *set).map(|&(_, word)| word.to_owned()));
+    words.extend(flags.iter().filter(|(flag, _)| flag.is_set()).map(|&(_, word)| word.to_owned()));
     words.join(" ")
 }
 

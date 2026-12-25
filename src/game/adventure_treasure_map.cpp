@@ -24,6 +24,7 @@ t_adventure_treasure_map::t_adventure_treasure_map(t_screen_rect const& rect, t_
 	t_adventure_map* map = frame->get_map();
 	t_adv_map_point  position = t_adv_map_point(point, true);
 
+	// the sign at the end of a way
 	m_marker = new t_path_arrow(k_direction_count, k_direction_count, k_path_arrow_green);
 	m_marker->place(*map, position);
 	draw_grayscale();

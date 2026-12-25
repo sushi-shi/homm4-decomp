@@ -303,7 +303,7 @@ bool t_random_altar::read_from_map(std::streambuf& stream, t_progress_handler* h
 	}
 	else
 	{
-		m_skills = std::bitset<k_primary_skill_count>().set();
+		m_skills = ~std::bitset<k_primary_skill_count>();
 		m_linkage_data.reset();
 	}
 	return true;

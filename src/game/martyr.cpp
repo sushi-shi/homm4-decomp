@@ -56,6 +56,7 @@ t_spell_martyr::t_spell_martyr(t_battlefield& battlefield, t_spell spell) : t_co
 	m_client_cursor.create(k_client_cursor.get());
 }
 
+// The computer never casts it: no target is worth anything, and it makes no plan for the spell.
 double t_spell_martyr::ai_weight(t_combat_creature const&) const
 {
 	return 0.0;

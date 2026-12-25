@@ -70,7 +70,7 @@ protected:
 	int                          m_player_amount;
 	t_text_window*               m_player_text;
 	t_player*                    m_player;
-	int                          m_gold;
+	int                          m_gold; // Dead in retail (never read)
 	t_scrollbar*                 m_scrollbar;
 }; // SIZE(t_dialog_marketplace, 0x1b8)
 

@@ -36,8 +36,24 @@ So an object that stands behind those of later calls came in through one functio
 stands before them. That is the only trace of `receive_difficulty`. A second case is the test for the local player: of two equal tests in
 one block the first has its pointer among the objects of the inline functions, the second among the function's own.
 
+The order holds for objects of one size. Larger ones lie above smaller ones, whoever made them: in `t_town::read` first all of 12 bytes,
+then of 8, then of 4, and in `open_gate` the rectangles of the copied `mark_gate` lie above the handler of `open_gate` itself. So compare a
+text with texts, not with a rectangle.
+
 CodeWarrior Pro 6 keeps the same order in a model of these two functions. A helper without an object of its own, and one that only gets or
 returns a reference, leaves nothing there. The frame does not tell the helper's name, and not how it takes its parameters.
+
+In five functions whose form is chosen or flagged each object of the frame has its place in our source, and none is left over:
+
+| Function | Mac | What is there |
+| --- | --- | --- |
+| `t_adventure_ai::do_turn` | `0x6e270` | nothing between the first `flush` and `start_turn` |
+| `t_town::read` | `0x4b9cf0` | the lists, the spell, the three sets of skills, the prisoner, the temporaries of `push_back` |
+| `t_combat_creature::append_handler` | `0x20af20` | `old_handler` and the handlers handed on. The caller destroys the parameter there |
+| `t_battlefield::open_gate`, with `mark_gate` copied | `0x179ed0` | the rectangle and the one that `get_open_rect` returns |
+| `t_dialog_caravan_creation::update_text_and_creators` | `0x2ce3a0` | 48 texts and handlers from `0x130` down to `0x74`, without a gap and in the order of our source |
+
+So what they lack is no helper with an object of its own. One that returns a number or a reference is still possible.
 
 ## The versions differ
 

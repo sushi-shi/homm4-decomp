@@ -1,4 +1,3 @@
-// The gate of a castle and the summoned rocks, which can be broken in a combat.
 #include "precompiled.h"
 #include "attackable_obstacle.h"
 
@@ -87,6 +86,9 @@ bool t_attackable_obstacle::write(t_combat_writer& writer) const
 	return true;
 }
 
+// Also looks for the segment in the middle. With an odd number of segments in a direction one is
+// left out before the half is taken: three of 2 cells are 6 cells long, and the middle one
+// begins at (6 - 2) / 2 = 2.
 VA(0x00556880, 0xc8)
 void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d const& position)
 {

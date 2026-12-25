@@ -153,8 +153,8 @@ VA(0x007a59c0, 0x632)
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, int seed,
                        t_saved_combat const* saved_combat)
 {
-	t_network_message*               message = new t_network_message(k_message_combat_start);
-	t_counted_ptr<t_network_message> message_ptr = message;
+	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_start);
+	t_network_message*               message = message_ptr;
 	t_creature_array*                armies[2] = {context.get_attacker(), context.get_defender()};
 	int                              i;
 
@@ -311,8 +311,8 @@ VA(0x007a6800, 0x270)
 bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_creature_array const* losses, t_combat_result result,
                          t_artifact_list const& artifacts)
 {
-	t_network_message*               message = new t_network_message(k_message_combat_results);
-	t_counted_ptr<t_network_message> message_ptr = message;
+	t_counted_ptr<t_network_message> message_ptr = new t_network_message(k_message_combat_results);
+	t_network_message*               message = message_ptr;
 
 	for (int i = 0; i < 2; i++)
 	{

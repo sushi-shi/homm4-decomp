@@ -1,4 +1,3 @@
-// What can be hit in a combat.
 #include "precompiled.h"
 #include "battlefield.h" // in front: the order of the calls in add_damage depends on the number of functions declared before
 #include "attackable_object.h"

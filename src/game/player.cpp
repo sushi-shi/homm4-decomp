@@ -510,20 +510,12 @@ t_material_array t_player::get_income(int day) const
 	t_garrison_list::const_iterator garrison;
 
 	for (garrison = m_garrisons.begin(); garrison != m_garrisons.end(); garrison++)
-	{
-		t_ownable_garrisonable_adv_object* object = (*garrison).get();
-		t_creature_array const&            creatures = *object;
-
-		add_creature_array_income(creatures, income, day);
-	}
+		add_creature_array_income(**garrison, income, day);
 	return income;
 }
 
 // The text that the kingdom window shows for a material: what mines, towns, creatures and
 // garrisons bring in a day.
-//
-// Evidence: size and calls of the debug build, but for 3 bytes: there the creatures of a garrison
-// lie behind the first 128 bytes.
 VA(0x007e1260, 0x7cc)
 void t_player::get_income_text(int day, int material, std::string& text)
 {
@@ -565,12 +557,7 @@ void t_player::get_income_text(int day, int material, std::string& text)
 	t_garrison_list::const_iterator garrison;
 
 	for (garrison = m_garrisons.begin(); garrison != m_garrisons.end(); garrison++)
-	{
-		t_ownable_garrisonable_adv_object* object = (*garrison).get();
-		t_creature_array const&            creatures = *object;
-
-		add_creature_array_income(creatures, garrison_income, day);
-	}
+		add_creature_array_income(**garrison, garrison_income, day);
 	text = replace_keywords(text.c_str(), "%garrison_income", format_string("%d", garrison_income[material]));
 }
 

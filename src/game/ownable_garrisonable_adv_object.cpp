@@ -243,7 +243,7 @@ bool t_ownable_garrisonable_adv_object::read_events(std::streambuf& stream, int 
 	if (version >= 1)
 	{
 		script_version = get<unsigned short>(stream);
-		for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
+		for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 		{
 			t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
 
@@ -309,7 +309,7 @@ bool t_ownable_garrisonable_adv_object::write_events(std::streambuf& stream) con
 	int                         count;
 
 	put<unsigned short>(stream, t_abstract_script_action::get_version());
-	for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
+	for (event_type = k_garrison_event_begin_combat; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
 		if (!m_built_in_events[event_type]->write(stream))
 			return false;

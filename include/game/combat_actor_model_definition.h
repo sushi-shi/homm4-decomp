@@ -1,4 +1,5 @@
-// The picture of a creature or hero on the battlefield.
+// What the file of a model for the battlefield says: the names of its pictures, its height, the
+// lengths of its walk and where its missiles start.
 #ifndef COMBAT_ACTOR_MODEL_DEFINITION_H
 #define COMBAT_ACTOR_MODEL_DEFINITION_H
 

@@ -1,6 +1,6 @@
 //! Numbers that name a row of one of the game's tables, and sets of them.
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{Error, Why};
 
@@ -24,6 +24,18 @@ macro_rules! numbers {
             #[must_use]
             pub const fn number(self) -> u16 {
                 self.0
+            }
+
+            /// Writes it as one byte.
+            #[allow(dead_code)]
+            pub(crate) fn write8(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+                writer.count8(self.0.into())
+            }
+
+            /// Writes it as two bytes.
+            #[allow(dead_code)]
+            pub(crate) fn write16(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+                writer.u16(self.0)
             }
 
             /// Checks a number that was stored at `at`.
@@ -66,6 +78,10 @@ impl Colour {
     pub(crate) fn owner(reader: &mut Reader<'_>) -> Result<Option<Self>, Error> {
         crate::below(reader, "an owner", 7).map(|number| Self::new(number.into()))
     }
+
+    pub(crate) fn write_owner(owner: Option<Self>, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.count8(owner.map_or(Self::COUNT, Self::number).into())
+    }
 }
 
 impl Skill {
@@ -95,6 +111,11 @@ impl<'a> Bits<'a> {
         Ok(Self { count, bytes: reader.take(usize::from(count).div_ceil(8))? })
     }
 
+    /// The bits alone.
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.put(self.bytes)
+    }
+
     /// How many numbers the set can hold.
     #[must_use]
     pub const fn capacity(&self) -> u16 {
@@ -116,12 +137,22 @@ impl<'a> Bits<'a> {
         }
     }
 
+    pub(crate) fn write_skills(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u8(0)?;
+        self.write(writer)
+    }
+
     /// Artifacts: a version that the game reads and never looks at, the number of bits, and the bits.
     ///
     /// Follows `t_artifact_set::read` at `0x005515c0`.
     pub(crate) fn artifacts(reader: &mut Reader<'a>) -> Result<Self, Error> {
         reader.u16()?;
         Self::sized(reader, "the size of an artifact set", ArtifactKind::COUNT)
+    }
+
+    pub(crate) fn write_artifacts(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(0)?;
+        self.write_sized(writer)
     }
 
     /// A set with its size in front; numbers behind its end are not in it.
@@ -132,6 +163,11 @@ impl<'a> Bits<'a> {
             return Err(Why::Value { at, what, found: count.into() }.into());
         }
         Self::read(reader, count)
+    }
+
+    pub(crate) fn write_sized(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u16(self.count)?;
+        self.write(writer)
     }
 }
 
@@ -159,5 +195,20 @@ impl<'a> SpellSet<'a> {
             1 => Bits::read(reader, 186).map(Self::First),
             2.. => Bits::read(reader, Spell::COUNT).map(Self::All),
         }
+    }
+
+    /// The set without a version.
+    pub(crate) fn write_old(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        let (Self::Old(spells) | Self::First(spells) | Self::All(spells)) = self;
+        spells.write(writer)
+    }
+
+    pub(crate) fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u8(match self {
+            Self::Old(_) => 0,
+            Self::First(_) => 1,
+            Self::All(_) => 2,
+        })?;
+        self.write_old(writer)
     }
 }

@@ -136,8 +136,8 @@
 #include "va.h"
 
 extern t_animation_cache g_sample_cursor;
-static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
-static bool        possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
+static void              execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
+static bool              possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
 
 // Dead in retail (never read):
 DATA(0x00a992a8)
@@ -163,8 +163,8 @@ DATA(0x00a99238)
 static t_button_cache const k_overview_button("button.overview");
 DATA(0x00a99228)
 static t_button_cache const k_spell_button("button.spell");
-t_button_cache g_surface_button("button.surface");
-t_button_cache g_underground_button("button.underground");
+t_button_cache              g_surface_button("button.surface");
+t_button_cache              g_underground_button("button.underground");
 DATA(0x00a991f8)
 static t_button_cache const k_end_turn_button("button.end_turn");
 DATA(0x00a991e8)
@@ -1857,7 +1857,7 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
 	t_player&                     player = map->get_current_player();
 	int                           player_number = map->get_current_player_number();
 	t_caravan_set                 caravans = player.get_caravans();
-	t_caravan_set::const_iterator i;
+	t_caravan_set::iterator       i;
 	t_town*                       town = 0;
 	t_town_list*                  towns;
 	int*                          count;
@@ -3556,14 +3556,17 @@ std::string t_adventure_frame::get_cannot_act_text() const
 	return "";
 }
 
+// Evidence: the registers of the destructor, which has it inline, ask for the reference to the
+// traits.
 VA(0x004bbc10, 0x3d)
 void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		t_creature_type type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+		t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+		t_creature_traits const& traits = get_traits(type);
 
-		if (get_traits(type).expansion > get_installed_expansion())
+		if (traits.expansion > get_installed_expansion())
 			enable_menu_item(k_creature_cheats[i][0], false);
 	}
 }
@@ -3807,7 +3810,7 @@ bool t_adventure_frame::menu_click(int item)
 				          true);
 			}
 			return true;
-		// Dead in retail (never used): the menu of the released game has other texts for these.
+		// Typed as codes, the next three only mark the player as a cheater; they do nothing else.
 		case k_cheat_max_luck:
 			return true;
 		case k_cheat_max_morale:
@@ -4045,7 +4048,7 @@ void t_adventure_frame::keyboard_move_army(t_direction direction)
 
 		if (get_map()->is_valid(point))
 		{
-			t_adventure_path path;
+			t_adventure_path        path;
 			t_adventure_map*        map = get_map();
 			t_adventure_tile const& tile = (*map)[point]; // Dead in retail (never read)
 
@@ -5255,9 +5258,14 @@ static t_external_string const k_text_victory_initiated("victory_initiated.adven
 DATA(0x00a98458)
 static t_external_string const k_text_victory_terminated("victory_terminated.adventure_map");
 
+// Evidence: i and j stand at the top because this is the only form found that agrees with the game
+// and with the debug build, which has room for a variable there that its text does not use. Their
+// place among the locals is chosen.
 VA(0x004c4a50, 0xdfc)
 void t_adventure_frame::evaluate_victory_condition()
 {
+	int         i;
+	int         j;
 	int         live_count = 0;
 	bool        has_text = false;
 	bool        only_computers = true;
@@ -5271,23 +5279,26 @@ void t_adventure_frame::evaluate_victory_condition()
 		int winner = 0;
 		int count = m_map->get_player_count();
 
-		for (int i = 0; i < count; i++)
+		for (i = 0; i < count; i++)
 		{
 			t_player& player = m_map->get_player(i);
 
-			if (player.is_eliminated())
-				continue;
-			if (player.has_lost())
+			bool is_out = player.is_eliminated();
+
+			if (!is_out)
 			{
-				player.eliminate();
-				continue;
+				if (player.has_lost())
+					player.eliminate();
+				else
+				{
+					live_count++;
+					winner = i;
+					if (team == -1)
+						team = player.get_team();
+					else if (team != player.get_team())
+						return;
+				}
 			}
-			live_count++;
-			winner = i;
-			if (team == -1)
-				team = player.get_team();
-			else if (team != player.get_team())
-				return;
 		}
 		if (live_count == 0)
 			game_over(k_game_over_lost, -1, true);
@@ -5305,7 +5316,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		int  team = -1; // of the last player that still plays
 		bool turn_ends = false;
 
-		for (int i = 0; i < count; i++)
+		for (i = 0; i < count; i++)
 		{
 			t_player& player = m_map->get_player(i);
 
@@ -5378,7 +5389,7 @@ void t_adventure_frame::evaluate_victory_condition()
 
 							if (!next_player.is_local())
 							{
-								for (int j = 0; j < m_map->get_player_count(); j++)
+								for (j = 0; j < m_map->get_player_count(); j++)
 								{
 									t_player& other = m_map->get_player(j);
 
@@ -5403,7 +5414,7 @@ void t_adventure_frame::evaluate_victory_condition()
 
 								if (!previous_player.is_eliminated() && !previous_player.is_computer())
 								{
-									for (int j = 0; j < m_map->get_player_count(); j++)
+									for (j = 0; j < m_map->get_player_count(); j++)
 									{
 										t_player& other = m_map->get_player(j);
 
@@ -5442,7 +5453,7 @@ void t_adventure_frame::evaluate_victory_condition()
 				if (live_count == 1)
 				{
 					if (!m_map->is_network())
-						game_over(k_game_over_won, get_map()->get_current_player().get_team(), true);
+						game_over(k_game_over_won, m_map->get_current_player().get_team(), true);
 					else
 						game_over(m_map->get_current_player().get_team() == team ? k_game_over_won : k_game_over_lost, team, true);
 					return;
@@ -5469,7 +5480,9 @@ void t_adventure_frame::evaluate_victory_condition()
 			}
 			else if (m_map->get_winning_team() != -1)
 			{
-				if (m_map->which_team_owns_all_towns() == -1)
+				int owner = m_map->which_team_owns_all_towns();
+
+				if (owner == -1)
 				{
 					if (m_map->get_local_player().get_team() == m_map->get_winning_team())
 						ok_dialog(k_text_victory_terminated, false);

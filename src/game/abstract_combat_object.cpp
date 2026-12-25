@@ -17,7 +17,7 @@ t_abstract_combat_object::t_abstract_combat_object(t_battlefield* battlefield)
 	m_alpha = k_opaque_alpha;
 	m_maximum_alpha = k_opaque_alpha;
 	m_shadow_displacement = 0;
-	m_list_position = t_list::iterator(0);
+	m_list_position = t_combat_object_list::iterator(0);
 	m_is_on_draw_list = false;
 }
 

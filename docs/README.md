@@ -11,7 +11,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [The second target](matching/second-target.md), the same source from another compiler
 - [The Mac program](matching/mac-program.md), helpers that it still calls
 - [Naming conventions](matching/naming.md)
-- [VC6 compiler reference](vc6/README.md): the [inliner](vc6/inliner.md), [control flow](vc6/control-flow.md),
+- [VC6 compiler reference](vc6/README.md): the [inliner](vc6/inliner.md), [source that leaves no code and still costs](vc6/invisible-cost.md), [control flow](vc6/control-flow.md),
   [registers](vc6/regalloc.md) and the [state oracle](vc6/state-oracle.md)
 
 ## Formats and oracles

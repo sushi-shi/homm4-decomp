@@ -482,8 +482,8 @@ loaded a round later, among those that only the runtime needs. The debug map has
   the game calls them. `color_cube` and `color_sum` lie there, whose functions reckon with `__int64` in the debug build and were
   dropped.
 - `fread.obj` and `ftell.obj` stand between `toupper.obj` (`basic_dialog`) and `chkstk.obj` (`campaign_file`), in the debug build
-  too. Our first user is `standard_c_file`. Among the functions that we lack there, only `t_bink_wrapper::write` could read a file:
-  it opens the film with `"rb"`, and LINK dropped it.
+  too. The function that names them there is `t_bink_wrapper::write`: it opens the film with `"rb"`, and LINK dropped it. Its body
+  is not known, so ours is a [placeholder](../cleanup/levers.md).
 
 ## What the imports say
 

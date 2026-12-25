@@ -113,11 +113,6 @@ int get_turn_time_limit(int index)
 	return k_turn_times[index];
 }
 
-static inline bool is_local_player(unsigned long id)
-{
-	return id == get_network_manager()->get_local_player_id();
-}
-
 // Returns the next color that takes part, or -1. Retail bug: it goes up to k_player_gray, for which
 // is_present has no place, and reads the byte behind the array. The callers stop after as many
 // colors as take part, so they never get that far.
@@ -162,6 +157,22 @@ inline void t_network_setup::add_chat_message(std::string const& name, std::stri
 		add_chat_line(format_string("%s : %s\n", name.c_str(), text.c_str()));
 }
 
+// Ours, like set_alignment() below: see the flag above process_message. The
+// sister of drop_player().
+//
+// Chosen for the match, not proven: the braces and the `else`, here and in drop_player().
+inline void t_network_setup::add_player(unsigned long id)
+{
+	if (id == get_network_manager()->get_local_player_id())
+	{
+		return;
+	}
+	else
+	{
+		update_player_list();
+	}
+}
+
 inline void t_network_setup::lock_free_panels(bool locked)
 {
 	for (int i = 1; i <= k_last_panel; i++)
@@ -174,6 +185,15 @@ inline void t_network_setup::lock_free_panels(bool locked)
 			panel.set_name_dimmed(locked);
 		}
 	}
+}
+
+// Ours: see the flag above process_message. The dialog for a new map has a function of this name,
+// which is not inline.
+inline void t_network_setup::set_alignment(int index, int alignment)
+{
+	t_player_panel& panel = m_panels[index];
+
+	panel.select_alignment(alignment);
 }
 
 inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
@@ -927,9 +947,14 @@ void t_network_setup::set_guards_move(bool guards_move)
 void t_network_setup::drop_player(unsigned long id)
 {
 	if (id == get_network_manager()->get_local_player_id())
+	{
 		return;
-	remove_player(id);
-	update_player_list();
+	}
+	else
+	{
+		remove_player(id);
+		update_player_list();
+	}
 }
 
 VA(0x006e2c10, 0x182)
@@ -1038,47 +1063,42 @@ void t_network_setup::create_text()
 	set_help(m_turn_limit_window, help, "turn_time");
 }
 
-// Evidence: not exact, one call is left. With the difficulty our compiler copies the constructor of
-// t_streambuf_read_failure, the original calls it. The ends of the cases are joined otherwise after
-// that, and the score is low. 1101 of the budget are left there, about 130 to 175 too many. With so
-// much taken away for a test, by dead statements in two inline functions, all bytes are equal. So
-// the statements are right, and only something that costs and leaves no code is missing.
+// FLAGGED FOR CLEANUP (accepted for 100%): the inline functions add_player() and set_alignment()
+// are ours. What is known: with the difficulty the original calls the constructor of
+// t_streambuf_read_failure, so in front of it 132 to 176 of the budget are gone that a text without
+// the two leaves. set_alignment() takes 72 and add_player(), in place of a test here, 37. With dead
+// statements in two other inline functions, for a test, all bytes were equal too.
 //
-// The frame proves three of them: the message type and the difficulty are read into locals, and the
-// test for the host is written out here. In the same test each other form gives the same calls and
-// other places. The Mac version has the manager of the test for the host among the unnamed objects
-// of this function too, not among those of its inline functions.
+// Chosen for the match, not proven: the id and the difficulty declared at the top, which bring the
+// rest with the braces and the `else` in add_player() and drop_player().
 //
-// No other version says more: the English 2.2, the Polish and the Chinese 3.0 have the same 552
-// instructions, and the compiler of the Chinese edition counts the same cost. The readers in front
-// of the difficulty are as many as the values that the senders write.
+// Evidence: the frame proves three things: the message type and the difficulty are read into
+// locals, and the test for the host is written out here. The Mac version has the manager of the
+// test for the host among the unnamed objects of this function too, not among those of its inline
+// functions. It reads the turn limit into a local as well.
 //
-// The helpers that other units share do not cost more than here, because exact functions elsewhere
-// would lose or gain a call: the constructor of the failure costs 54, get 52, remove_reference 59
-// and the copy of a counted pointer 98 at most. Nor can get and the failure, or the two
-// constructors of the copy, change together. Only operator>> for an int has room, 5 more with its
-// sisters or 26 alone, and it stands here twice. The campaign editor has the failure and the
-// counted object, and no class for the network.
+// Evidence: no other version says more: the English 2.2, the Polish and the Chinese 3.0 have the
+// same 552 instructions, and the compiler of the Chinese edition counts the same cost. The readers
+// in front of the difficulty are as many as the values that the senders write.
 //
-// Forms of this unit that leave the code alone and only cost more: set_alignment with the panel
-// (72), add_player like drop_player for a player who joins (37), one inline function round close()
-// (16), set_password_protected (14), the id (8) and the difficulty (4) declared at the top. 132 to
-// 176 are needed. Several sums of them are exact, and each has both set_alignment and add_player:
-// without the first all others reach 79, without the second 114. Nothing else speaks for any of
-// these functions. The class of the new map has a set_alignment, but it is another class and no
-// inline function. The Mac version does not tell. CodeWarrior Pro 6 makes the same code of
-// add_player as of is_local_player, and a reference like the panel leaves no place in the frame, as
-// receive_position shows. So none of them is used here.
+// Evidence: the helpers that other units share do not cost more than here, because exact functions
+// elsewhere would lose or gain a call: the constructor of the failure costs 54, get 52,
+// remove_reference 59 and the copy of a counted pointer 98 at most. Nor can get and the failure, or
+// the two constructors of the copy, change together. Only operator>> for an int has room, 5 more
+// with its sisters or 26 alone, and it stands here twice. The campaign editor has the failure and
+// the counted object, and no class for the network.
 //
-// These change the code: the last return behind the switch, a second is_local_player for the test
-// of the host, the type read in the switch itself. These cost nothing more: a constructor or a
-// destructor written out for the failure (it stays 54), a flag for the test of the host, an early
-// return in add_chat_message. The panel has to be a reference of its own, and the messages are
-// handed on as they are: with message.get() or a function that returns the panel the code differs.
+// Evidence: these cost too little by themselves: one inline function round close() (16),
+// set_password_protected (14). These change the code: the index, the alignment or the turn limit
+// declared at the top, the last return behind the switch, a function that shows a text and closes,
+// a second function for the test of the host, the type read in the switch itself, message.get() for
+// the copies, a function that returns the panel. More cases that return false are not joined.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
 	t_network_message_type type = get<t_network_message_type>(*message);
+	unsigned long          id;
+	t_difficulty           difficulty;
 
 	switch (type)
 	{
@@ -1095,9 +1115,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		*message >> index;
 		*message >> alignment;
 
-		t_player_panel& panel = m_panels[index];
-
-		panel.select_alignment(alignment);
+		set_alignment(index, alignment);
 		return true;
 	}
 
@@ -1115,20 +1133,14 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	}
 
 	case k_message_player_joined:
-	{
-		unsigned long id = get<unsigned long>(*message);
-
-		if (!is_local_player(id))
-			update_player_list();
+		id = get<unsigned long>(*message);
+		add_player(id);
 		if (m_is_host && id != get_network_manager()->get_local_player_id())
 			send_setup(id);
 		return true;
-	}
 
 	case k_message_player_left:
-	{
-		unsigned long id = get<unsigned long>(*message);
-
+		id = get<unsigned long>(*message);
 		drop_player(id);
 		if (id == m_host_id)
 		{
@@ -1136,7 +1148,6 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 			close();
 		}
 		return true;
-	}
 
 	case k_message_setup:
 		receive_setup(message);
@@ -1155,12 +1166,9 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		return true;
 
 	case k_message_difficulty:
-	{
-		t_difficulty difficulty = get<t_difficulty>(*message);
-
+		difficulty = get<t_difficulty>(*message);
 		set_difficulty(difficulty);
 		return true;
-	}
 
 	case k_message_guards_move:
 		set_guards_move(get<bool>(*message));

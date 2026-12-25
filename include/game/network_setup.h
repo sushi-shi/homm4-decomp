@@ -158,6 +158,7 @@ private:
 
 	void            add_chat_line(std::string const& line);
 	void            add_chat_message(std::string const& name, std::string const& text);
+	void            add_player(unsigned long id);
 	void            back_clicked(t_button* button);
 	void            begin(t_button* button);
 	void            chat_entered(t_text_edit_window* window);
@@ -189,6 +190,7 @@ private:
 	void            drop_player(unsigned long id);
 	void            remove_player(unsigned long id);
 	bool            send_setup(unsigned long id);
+	void            set_alignment(int index, int alignment);
 	void            set_difficulty(t_difficulty difficulty);
 	void            set_guards_move(bool guards_move);
 	void            set_map_header(t_map_header const& header);

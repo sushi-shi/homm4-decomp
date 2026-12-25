@@ -525,6 +525,13 @@ t_adventure_ai::~t_adventure_ai()
 // the debug build, which fits but proves nothing, the second call may be a function without
 // arguments of m_map, m_player, m_log or m_cache, and the third one of this class with a small
 // constant.
+// Functions that are empty in the release are out: beside five copies of them no cost from 0 to 48
+// tuples gives the calls of the original.
+//
+// Evidence: the block is as old as version 1.0. There, in 1.x and in 2.2 the two marks lie 68 lines
+// apart, and Complete's 71 are the same with three lines more in front of the first return. The
+// constant is probably false in the debug build as well, for only then what stands in front of the
+// first and of the fifth call there is an ordinary call.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {

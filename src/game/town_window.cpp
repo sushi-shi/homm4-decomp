@@ -657,7 +657,7 @@ void t_town_window::create_buttons()
 }
 
 VA(0x008ae890, 0x4be)
-void t_town_window::create_building_image(t_town_building building, int index)
+void t_town_window::create_building_image(t_town_building building, int height)
 {
 	t_town_type              type = m_town->get_type();
 	t_building_traits const& traits = get_traits(type, building);
@@ -2850,14 +2850,14 @@ void t_town_window::on_materials_changed()
 
 // Closes the window with all dialogs over it.
 VA(0x008bd300, 0xaf)
-void t_town_window::update_town_window()
+void t_town_window::close_with_dialogs()
 {
 	t_counted_ptr<t_town_window> reference(this);
 
 	if (!is_open())
 		return;
 	if (!m_frame->close_modal_dialog())
-		m_update_callback.start(0, bound_handler(*this, &t_town_window::update_town_window));
+		m_close_callback.start(0, bound_handler(*this, &t_town_window::close_with_dialogs));
 }
 
 VA(0x008bd3b0, 0x36)
@@ -2867,7 +2867,7 @@ void t_town_window::on_towns_changed()
 	{
 		m_town_list->update();
 		if (m_town != 0 && m_town->get_information_level() < k_mastery_grandmaster)
-			update_town_window();
+			close_with_dialogs();
 	}
 }
 

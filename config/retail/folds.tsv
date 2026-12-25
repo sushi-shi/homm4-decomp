@@ -3279,6 +3279,7 @@ rva	name	reason
 0x43ab70	??1?$t_resource_cache@Vt_scrollbar_bitmaps@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in scrollbar
 0x43ca70	??_E?$t_bound_handler_1@Vt_scrollbar@@PAVt_button@@@@W7AEPAXI@Z	equal bodies and references; the copy that was kept stands here under the name of town_prison_window
 0x440b10	?close_dialog@t_scenario_info_window@@UAEXXZ	equal bodies and references; the copy that was kept stands in seminary_window
+0x440b30	?find@?$map@HUt_university_diploma@@U?$less@H@std@@V?$allocator@Ut_university_diploma@@@3@@std@@QBE?AVconst_iterator@?$_Tree@HU?$pair@$$CBHUt_university_diploma@@@std@@U_Kfn@?$map@HUt_university_diploma@@U?$less@H@std@@V?$allocator@Ut_university_diploma@@@3@@2@U?$less@H@2@V?$allocator@Ut_university_diploma@@@2@@2@ABH@Z	equal bodies: it only passes its argument on to _Tree::find, which is copied into it; the name kept is that of _Tree::find
 0x440cc0	??1?$t_bound_handler_2@Vt_adventure_frame@@PAVt_creature_array_window@@H@@UAE@XZ	equal bodies and references; the copy that was kept stands in seminary_window
 0x440cc0	??1?$t_bound_handler_2@Vt_army_dialog_base@@PAVt_creature_array_window@@H@@UAE@XZ	equal bodies and references; the copy that was kept stands in seminary_window
 0x440cc0	??1?$t_bound_handler_2@Vt_blacksmith_window@@PAVt_creature_array_window@@H@@UAE@XZ	equal bodies and references; the copy that was kept stands in seminary_window

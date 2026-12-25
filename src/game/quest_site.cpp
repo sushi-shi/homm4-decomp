@@ -446,9 +446,9 @@ bool t_quest_gate::write(std::streambuf& stream) const
 VA(0x007eecf0, 0x103)
 bool t_quest_gate::blocks_army(t_creature_array const& army, t_path_search_type search_type) const
 {
-	if (search_type == k_path_search_5)
+	if (search_type == k_path_search_open)
 		return true;
-	if (army.empty() && search_type == k_path_search_0)
+	if (army.empty() && search_type == k_path_search_visible)
 		return true;
 	return !is_completed(army);
 }

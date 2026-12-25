@@ -34,7 +34,7 @@ public:
 	void cancel();
 	void end(t_window* window);
 	void init_bink(t_window* parent, std::string name, std::string loop_name, std::string text, t_cinematic_frame frame,
-	               bool has_sound_track, int sound_track);
+	               bool selects_sound_track, int sound_track);
 	// The time is that of the whole text, in milliseconds.
 	void init_text_only(std::string const& text, t_screen_rect const& rect, int time, t_pixel_24 const& color,
 	                    bool has_drop_shadow, t_pixel_24 const& drop_shadow_color);

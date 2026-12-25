@@ -26,8 +26,7 @@ public:
 	{
 		return m_show_human_players;
 	}
-	// The name is that of an older check box, "Number of Maps". This is the one of the type of the map.
-	bool number_of_maps_checked() const
+	bool number_of_maps_checked() const // in spite of the name: the box for the type of the maps
 	{
 		return m_show_map_type;
 	}

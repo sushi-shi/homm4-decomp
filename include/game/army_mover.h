@@ -64,7 +64,7 @@ protected:
 	virtual void on_end();
 	virtual void on_starting_new_square();
 	void         play_walking_sound();
-	void         prepare_move(int index);
+	void         prepare_move(int frame);
 	void         report_stealth();
 	virtual void start_new_square();
 	virtual void trigger_event();

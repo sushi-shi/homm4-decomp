@@ -168,7 +168,7 @@ void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_dire
 }
 
 VA(0x0079cdf0, 0x133)
-void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_array* enemy, t_adventure_frame* frame)
+void t_mine::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
 	t_counted_ptr<t_adventure_map> map = get_map();
 
@@ -332,7 +332,7 @@ void t_mine::read_postplacement(t_adventure_map& map)
 }
 
 VA(0x0079d930, 0xce)
-float t_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_mine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
 
@@ -465,7 +465,7 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 }
 
 VA(0x0079e5a0, 0xba)
-float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player*               player = army.get_owner();
 	t_material_array const& funds = player->ai_get_discretionary_funds();

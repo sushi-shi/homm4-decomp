@@ -205,7 +205,7 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 					}
 				}
 			}
-			if (map[point].blocks_army(*army, map, point.on_bridge, k_path_search_4))
+			if (map[point].blocks_army(*army, map, point.on_bridge, k_path_search_move))
 				break;
 			if (point.enemy_near && point.enemy_distance == 0)
 				break;
@@ -620,12 +620,12 @@ void t_army_mover::enter_new_square()
 VA(0x00546050, 0x29f)
 void t_army_mover::mark_eluded_army(t_army const& army)
 {
-	double difficulty = 4.0;
+	double divisor = 4.0;
 
 	PROFILE_BLOCK("mark eluded armies", 758);
 
 	if (m_army->get_owner() != 0 && !m_army->get_owner()->is_computer())
-		difficulty = get_monster_difficulty(m_army->get_map()->get_player_difficulty()) * 4.0;
+		divisor = get_monster_difficulty(m_army->get_map()->get_player_difficulty()) * 4.0;
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = (*m_army)[i].get_hero();
@@ -635,7 +635,7 @@ void t_army_mover::mark_eluded_army(t_army const& army)
 		if (!hero->mark_eluded(army))
 			continue;
 
-		int experience = army.get_experience_value() / difficulty + 0.5;
+		int experience = army.get_experience_value() / divisor + 0.5;
 
 		hero->add_experience(experience);
 
@@ -873,7 +873,8 @@ void t_enemy_army_mover::expend_movement(int amount)
 
 // The number of steps of an eighth of a turn between the directions.
 //
-// Retail bug: from half a turn on the result is 4 - n where 8 - n is meant.
+// Retail bug: beyond half a turn the result is 4 - n where 8 - n is meant. It is negative, so an army that looks to the
+// southeast is turned to the southwest.
 static int get_turn(t_direction left, t_direction right)
 {
 	int result = (left - right) & (k_direction_count - 1);

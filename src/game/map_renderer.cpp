@@ -410,6 +410,8 @@ namespace map_renderer_details
 
 	// Only the editor calls this. Stores the new heights of the border, and returns for each column of a margin how far its
 	// outermost point moved.
+	//
+	// Evidence: agrees with the editor's 0x5d2400 in every branch and call; the wording of the two asserts is ours.
 	void t_internal_map_data::on_terrain_changed_helper(int level, t_vector_set<t_map_point_2d> const& points,
 	                                                    std::map<int, int>& top_margin_changes,
 	                                                    std::map<int, int>& bottom_margin_changes)
@@ -3608,6 +3610,8 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids()
 }
 
 // Only the editor calls this.
+//
+// Evidence: agrees with the editor's 0x5da540; 2002 has one virtual call less in the condition.
 void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> const& height_changes)
 {
 	t_screen_rect                      view_rect(t_screen_point(0, 0), m_view_size);
@@ -3619,7 +3623,7 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> 
 		int                          object_id = (*iterator).first;
 		t_abstract_adv_object const& object = m_map.get_object(object_id);
 
-		// Bug of the original: the first object that does not move, or that the darkness hides, ends the loop.
+		// Retail bug (editor only): the first object that does not move, or that the darkness hides, ends the loop.
 		if (!object.animates() || is_under_fog_of_war(object_id))
 			return;
 

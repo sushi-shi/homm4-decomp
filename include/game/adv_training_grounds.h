@@ -10,7 +10,7 @@ public:
 	t_adv_training_grounds(std::string const& model_name);
 
 	virtual std::string add_icons(t_basic_dialog* dialog, std::string const& text, std::vector<t_hero*> const& heroes);
-	virtual float       ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const;
+	virtual float       ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
 	virtual void        visit(t_hero* hero);
 };
 

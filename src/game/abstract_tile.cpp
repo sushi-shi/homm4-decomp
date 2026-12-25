@@ -13,7 +13,7 @@
 
 namespace
 {
-	// How many bits the state of a tile for one player has: a t_tile_visibility, or for a visible tile also the
+	// How many bits the state of a tile for one team has: a t_tile_visibility, or for a visible tile also the
 	// mastery of the best scout who sees it.
 	int const           k_visibility_bits = 3;
 	unsigned long const k_visibility_mask = 7;
@@ -74,14 +74,14 @@ namespace
 	}
 }
 
-// Without a player: the state behind those of the players.
+// Without a team: the state behind those of the teams.
 VA(0x00413640, 0x2b)
-t_skill_mastery t_abstract_tile::get_anti_stealth(int player_number) const
+t_skill_mastery t_abstract_tile::get_anti_stealth(int team_num) const
 {
-	if (player_number < 0)
-		player_number = k_max_players;
+	if (team_num < 0)
+		team_num = k_max_players;
 
-	int state = get_visibility_state(m_visibility_data, player_number);
+	int state = get_visibility_state(m_visibility_data, team_num);
 
 	if (state < k_tile_visible)
 		return k_mastery_none;
@@ -89,12 +89,12 @@ t_skill_mastery t_abstract_tile::get_anti_stealth(int player_number) const
 }
 
 VA(0x00413670, 0x27)
-t_tile_visibility t_abstract_tile::get_visibility(int player_number) const
+t_tile_visibility t_abstract_tile::get_visibility(int team_num) const
 {
-	if (player_number < 0)
-		player_number = k_max_players;
+	if (team_num < 0)
+		team_num = k_max_players;
 
-	int state = get_visibility_state(m_visibility_data, player_number);
+	int state = get_visibility_state(m_visibility_data, team_num);
 
 	if (state >= k_tile_visible)
 		return k_tile_visible;
@@ -102,27 +102,27 @@ t_tile_visibility t_abstract_tile::get_visibility(int player_number) const
 }
 
 VA(0x004136a0, 0x4c)
-void t_abstract_tile::set_anti_stealth(int player_number, t_skill_mastery level)
+void t_abstract_tile::set_anti_stealth(int team_num, t_skill_mastery level)
 {
-	assert(player_number < k_max_players);
-	if (player_number < 0)
-		player_number = k_max_players;
+	assert(team_num < k_max_players);
+	if (team_num < 0)
+		team_num = k_max_players;
 
-	char state = get_visibility_state(m_visibility_data, player_number);
+	char state = get_visibility_state(m_visibility_data, team_num);
 
 	if (state >= k_tile_visible)
 	{
-		player_number *= k_visibility_bits;
-		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << player_number)) | ((level + k_tile_visible + 1) << player_number);
+		team_num *= k_visibility_bits;
+		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << team_num)) | ((level + k_tile_visible + 1) << team_num);
 	}
 }
 
 VA(0x004136f0, 0x4d)
-void t_abstract_tile::set_visibility(int player_number, t_tile_visibility visibility, t_skill_mastery anti_stealth)
+void t_abstract_tile::set_visibility(int team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth)
 {
-	assert(player_number < k_max_players);
-	if (player_number < 0)
-		player_number = k_max_players;
+	assert(team_num < k_max_players);
+	if (team_num < 0)
+		team_num = k_max_players;
 
 	unsigned long data = m_visibility_data;
 	int           state = visibility;
@@ -130,9 +130,9 @@ void t_abstract_tile::set_visibility(int player_number, t_tile_visibility visibi
 	if (visibility >= k_tile_visible)
 		state = anti_stealth + k_tile_visible + 1;
 
-	player_number *= k_visibility_bits;
-	data &= ~(k_visibility_mask << player_number);
-	data |= state << player_number;
+	team_num *= k_visibility_bits;
+	data &= ~(k_visibility_mask << team_num);
+	data |= state << team_num;
 	m_visibility_data = data;
 }
 

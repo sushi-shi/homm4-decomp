@@ -269,7 +269,7 @@ inline void draw_subimage_helper(t_abstract_adv_actor const& actor, t_subimage c
 VA(0x00402f60, 0x175)
 void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
                                             t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,
-                                            int unknown) const
+                                            int opacity) const
 {
 	t_impl const& impl = *m_impl;
 
@@ -277,19 +277,19 @@ void t_abstract_adv_actor::draw_subimage_to(int subimage, unsigned long time, t_
 	{
 		if (subimage == 0)
 		{
-			draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, unknown);
+			draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, opacity);
 			return;
 		}
 		subimage--;
 	}
 	if (subimage == 0)
 	{
-		do_draw_to(time, clip, destination, point, unknown);
+		do_draw_to(time, clip, destination, point, opacity);
 		return;
 	}
 	assert(subimage == 1);
 	assert(impl.m_flag.get() != 0);
-	draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, unknown);
+	draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, opacity);
 }
 
 VA(0x004030e0, 0x104)

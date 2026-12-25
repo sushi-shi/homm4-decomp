@@ -79,7 +79,7 @@ t_obstacle_placer_data::t_obstacle_placer_data()
 {
 	unknown_1 = false;
 	is_queued = false;
-	is_free = true;
+	allows_obstacles = true;
 	chance = 20;
 	memset(adjacent, 0, sizeof(adjacent));
 	memset(overlap, 0, sizeof(overlap));
@@ -269,7 +269,7 @@ void t_combat_obstacle_placer::clear_rect(t_map_rect_2d const& rect)
 
 			t_obstacle_placer_data& data = m_map.get(point);
 
-			data.is_free = false;
+			data.allows_obstacles = false;
 
 			t_battlefield_cell const&            cell = m_battlefield.get_cell(point);
 			t_combat_object_list const&          objects = cell.get_objects();
@@ -490,7 +490,7 @@ int t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model
 
 			t_obstacle_placer_data const& data = m_map.get(point);
 
-			if (model.blocks_movement() && !data.is_free)
+			if (model.blocks_movement() && !data.allows_obstacles)
 				return 0;
 
 			t_battlefield_cell const& cell = m_battlefield.get_cell(point);
@@ -594,7 +594,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	t_obstacle_placer_data& data = m_map.get(point);
 	int                     roll = m_battlefield.get_random()(1000, point.row, point.column, 35);
 
-	if (roll >= data.chance || !data.is_free)
+	if (roll >= data.chance || !data.allows_obstacles)
 	{
 		push_points(point, 1);
 		return;

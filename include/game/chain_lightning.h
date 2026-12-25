@@ -1,4 +1,5 @@
-// The lightning that jumps from one enemy to the next. Each creature takes half of the damage of the one before.
+// The lightning that jumps to the nearest creature it can hit, of either side. Each creature takes half of the damage of the
+// one before.
 #ifndef CHAIN_LIGHTNING_H
 #define CHAIN_LIGHTNING_H
 

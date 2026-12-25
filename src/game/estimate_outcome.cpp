@@ -50,7 +50,8 @@ std::string get_outcome_text(t_creature_array& defender)
 	if (same_team(attacker->get_owner(), defender.get_owner()))
 		return "";
 
-	std::string result = k_text_outcome[estimate_outcome(*attacker, defender)];
+	t_estimated_outcome outcome = estimate_outcome(*attacker, defender);
+	std::string         result = k_text_outcome[outcome];
 
 	result = replace_keywords(result, "%hero_name", attacker->get_leader().get_name(true, -1));
 	return result;

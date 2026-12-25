@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_teleport_spell::ai_weight(const t_combat_creature &) const	e0d974215032	names5	equal to 2002
+t_teleport_spell::begin_remote_casting(const t_combat_target_list &)	85572bd50c5b	names5	not in 2002 with this signature; read, no helper is written out
+t_teleport_spell::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	6f8a030f5ab0	names5	2002 does not ask check_resistance; Complete's
+t_teleport_spell::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	names5	equal to 2002
+t_teleport_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	names5	equal to 2002
+t_teleport_spell::initiate_remote_casting()	ef77c1593b32	names5	not in 2002 with this signature; read, no helper is written out
+t_teleport_spell::left_click(const t_screen_point &)	29a16f5ea804	names5	equal to 2002
+t_teleport_spell::mouse_move(const t_screen_point &, std::string &)	9fa0199ded16	names5	equal to 2002
+t_teleport_spell::move_creature()	3fb8c37caad4	names5	equal to 2002
+t_teleport_spell::t_teleport_spell(t_battlefield &, t_spell)	2b579a25a13c	names5	equal to 2002

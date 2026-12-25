@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_game_application::get_command_line_argument(const std::string &, std::string &) const	50470593994b	names5	equal to 2002
+t_game_application::get_command_line_arguments_map() const	6772b717f5b1	names5	equal to 2002

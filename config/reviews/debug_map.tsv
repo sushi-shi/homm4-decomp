@@ -248,3 +248,17 @@ string	network_session	*	Complete has no t_network_session, and t_counted_thread
 string	combat_window	*	The objects of the battlefield have no numbers in Complete, so there is no get_battlefield_id with its assert.
 string	adventure_map_window	*failed*	The program has none of these texts: t_constructor_failure gives no reason in Complete.
 variable	run_combat	?g_waiting_*_ptr@@*	The .bss of Complete has no place for them between _$S112 and Wios_init.
+inline	*	?spend@t_player@@*	Ordinary in Complete: it stands behind net_send_funds, which it calls, in player, although earlier objects call it.
+inline	*	?gain@t_player@@*	Ordinary in Complete, as spend.
+inline	adventure_ai	?set_funds@t_player@@*	Ordinary in Complete, as spend.
+inline	adventure_frame	?set_to_computer@t_player@@*	Ordinary in Complete: 0x7e4290 stands in player, although adventure_frame, an earlier object, calls it.
+inline	adv_blacksmith	?update_funds@t_adventure_frame@@*	Ordinary in Complete: 0x4b6aa0 stands in adventure_frame, although adv_blacksmith, an earlier object, calls it.
+inline	adventure_frame	??1t_turn_duration_timer@@*	The compiler's own in 2002. Complete's closes the window, and the class has a file of its own.
+inline	default_artifacts	?set_effects@t_artifact@@*	Ordinary in Complete: 0x547eb0 stands in artifact, where nothing calls it.
+inline	dialog_caravan_creation	?set_change_handler@t_creature_array_window@@*	Ordinary in Complete: 0x647ad0 stands in creature_array_window, where nothing calls it.
+inline	campaign_file_header	??0t_multi_scenario_campaign_file_header@@*	Ordinary in Complete: 0x5a9520 stands far in front of its only user, create_and_read.
+inline	combat_creature	?can_use_rebirth@t_combat_creature@@*	Ordinary in Complete: 0x5ebed0 stands in combat_creature, where nothing in front of it calls it.
+inline	combat_spell_single_target	??0t_abstract_combat_ai_spell_action@@*	Ordinary in Complete: 0x5dfe00 stands in combat_ai, where nothing calls it.
+inline	adventure_map	?is_*@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	Inline in Complete: it has no copy, and the other units that ask have the body in them.
+inline	battlefield	?cell_to_screen_point@t_battlefield@@*	Inline in Complete, as is_land of t_adventure_map.
+inline	adventure_events_base	?get_team_turn_on@t_adventure_event_base@@*	Inline in Complete, as is_land of t_adventure_map.

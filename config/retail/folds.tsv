@@ -735,7 +735,6 @@ rva	name	reason
 0x23340	??1t_adjusted_bitmap_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23340	??1t_bitmap_group_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23340	??1t_layout_cache@?%C:\Work\game\town_window.cpp2264030838@@UAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
-0x23500	??1?$t_cached_ptr@Vt_font@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@E@@IAEXPAE@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@G@@IAEXPAG@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache
 0x23580	?construct@?$t_shared_array@Ut_bitmap_row@@@@IAEXPAUt_bitmap_row@@@Z	equal bodies and references; the copy that was kept stands in adjusted_bitmap_cache

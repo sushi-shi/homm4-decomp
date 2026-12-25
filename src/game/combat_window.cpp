@@ -2307,15 +2307,15 @@ bool t_combat_window::menu_click(int item)
 				{
 					case k_cheat_lose_combat:
 						if (is_defender)
-							force_combat_termination(k_combat_result_4);
+							force_combat_termination(k_combat_result_defender_defeated);
 						else
-							force_combat_termination(k_combat_result_0);
+							force_combat_termination(k_combat_result_attacker_defeated);
 						return true;
 					case k_cheat_win_combat:
 						if (is_defender)
-							force_combat_termination(k_combat_result_0);
+							force_combat_termination(k_combat_result_attacker_defeated);
 						else
-							force_combat_termination(k_combat_result_4);
+							force_combat_termination(k_combat_result_defender_defeated);
 						return true;
 					case k_cheat_win_scenario:
 					case k_cheat_lose_scenario:
@@ -2374,9 +2374,9 @@ void t_combat_window::retreat_click(t_button*)
 		{
 			net_send_retreat();
 			if (is_defender)
-				force_combat_termination(k_combat_result_5);
+				force_combat_termination(k_combat_result_defender_retreated);
 			else
-				force_combat_termination(k_combat_result_1);
+				force_combat_termination(k_combat_result_attacker_retreated);
 		}
 	}
 	else
@@ -2482,9 +2482,9 @@ static void kill_creatures(t_battlefield& battlefield, bool defender)
 VA(0x00633390, 0xdb)
 void t_combat_window::force_combat_termination(t_combat_result result)
 {
-	if (result == k_combat_result_0)
+	if (result == k_combat_result_attacker_defeated)
 		kill_creatures(*m_battlefield, false);
-	else if (result == k_combat_result_4)
+	else if (result == k_combat_result_defender_defeated)
 		kill_creatures(*m_battlefield, true);
 	m_result = result;
 	m_battlefield->end_combat();
@@ -3110,9 +3110,9 @@ void t_combat_window::net_retreat(t_network_message* message)
 	bool opponent_is_defender = !m_is_defender;
 
 	if (opponent_is_defender)
-		force_combat_termination(k_combat_result_5);
+		force_combat_termination(k_combat_result_defender_retreated);
 	else
-		force_combat_termination(k_combat_result_1);
+		force_combat_termination(k_combat_result_attacker_retreated);
 }
 
 VA(0x006361d0, 0x432)

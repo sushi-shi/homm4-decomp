@@ -257,8 +257,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	victor_text = k_text_victorious;
 	switch (m_result)
 	{
-		case k_combat_result_1:
-		case k_combat_result_5:
+		case k_combat_result_attacker_retreated:
+		case k_combat_result_defender_retreated:
 			if (won)
 			{
 				text = k_text_enemy_retreats;
@@ -273,8 +273,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			}
 			break;
 
-		case k_combat_result_3:
-		case k_combat_result_7:
+		case k_combat_result_attacker_used_town_gate:
+		case k_combat_result_defender_used_town_gate:
 			if (won)
 			{
 				text = k_text_enemy_heroes_gate;
@@ -289,8 +289,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			}
 			break;
 
-		case k_combat_result_2:
-		case k_combat_result_6:
+		case k_combat_result_attacker_surrendered:
+		case k_combat_result_defender_surrendered:
 			if (won)
 			{
 				text = k_text_enemy_retreats;
@@ -304,8 +304,8 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			}
 			break;
 
-		case k_combat_result_0:
-		case k_combat_result_4:
+		case k_combat_result_attacker_defeated:
+		case k_combat_result_defender_defeated:
 			if (won)
 			{
 				text = k_text_player_won_battle;

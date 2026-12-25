@@ -233,7 +233,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 	if (defender->empty() || defender_gives_up)
 	{
-		result = k_combat_result_4;
+		result = k_combat_result_defender_defeated;
 
 		t_creature_array losses[2];
 

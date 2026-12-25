@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import sys
 from collections import Counter, defaultdict
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -247,17 +248,22 @@ def stays(row: dict[str, str], kind: str, detail: str, file: str, text: str) -> 
     return row["kind"] in (kind, f"{kind}:{detail}") and fnmatchcase(file, row["file"]) and fnmatchcase(text, row["text"])
 
 
-def reviewed(sites: dict[str, list]) -> dict[str, int]:
-    """Take out what config/reviews/debt.tsv keeps; how many of each kind. A row that keeps nothing is an error."""
-    kept = Counter()
+def reviewed(sites: dict[str, list]) -> tuple[dict[str, int], int]:
+    """Take out what config/reviews/debt.tsv keeps; how many of each kind, and how many rows keep nothing: the command then fails."""
+    kept, spent = Counter(), 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
         kind = row["kind"].partition(":")[0]
+        if kind not in KINDS:
+            print(f"[debt] {REVIEWS.relative_to(ROOT)}: no kind {kind!r}: {row['file']} {row['text']}", file=sys.stderr)
+            spent += 1
+            continue
         left = [site for site in sites[kind] if not stays(row, kind, site[0], site[1], site[3])]
         if len(left) == len(sites[kind]):
-            raise SystemExit(f"[debt] {REVIEWS.relative_to(ROOT)} keeps nothing: {row['kind']} {row['file']} {row['text']}")
+            print(f"[debt] {REVIEWS.relative_to(ROOT)} has a spent row: {row['kind']} {row['file']} {row['text']}", file=sys.stderr)
+            spent += 1
         kept[kind] += len(sites[kind]) - len(left)
         sites[kind] = left
-    return kept
+    return kept, spent
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -273,7 +279,7 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"[debt] no source of the game: {', '.join(sorted(strangers))}")
     # What stands in two files shows only when both are read, so every unit is; the named ones choose the files.
     sites, errors = measure(list(scan.units()))
-    kept = reviewed(sites)
+    kept, spent = reviewed(sites)
     if args.unit:
         files = {str(path.relative_to(ROOT)) for name in args.unit for path in (scan.units()[name], ROOT / f"include/game/{name}.h")}
         sites = {kind: [site for site in found if site[1] in files] for kind, found in sites.items()}
@@ -291,7 +297,7 @@ def main(argv: list[str] | None = None) -> int:
         for file, count in Counter(site[1] for found in sites.values() for site in found).most_common(60):
             print(f"  {count:>5}  {file}")
     if args.sites or args.files:
-        return 0
+        return spent > 0
     counts = {kind: len(found) for kind, found in sites.items()}
     before = json.loads(args.against.read_text()) if args.against else {}
     print(f"  {'Kind':<28}{'Places':>7}{'Files':>7}" + (f"{'Before':>8}" if before else "") + f"{'Kept':>6}   Details")
@@ -303,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {'all':<28}{sum(counts.values()):>7}" + " " * 7 + (f"{sum(before.values()):>8}" if before else ""))
     if args.save:
         args.save.write_text(json.dumps(counts, indent=1) + "\n")
-    return 0
+    return spent > 0
 
 
 if __name__ == "__main__":

@@ -76,7 +76,7 @@ private:
 };
 
 DATA(0x00abd828)
-t_gray_window* s_window;
+t_gray_window* s_window = 0;
 
 } // namespace
 

@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adv_object_deletion_marker::place(t_adventure_map &, const t_adv_map_point &)	9a78c933d856	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adv_object_deletion_marker::read_from_map(std::streambuf &, t_progress_handler *)	62b485f4fe85	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits

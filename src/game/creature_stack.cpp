@@ -868,6 +868,12 @@ t_counted_ptr<t_creature_stack> t_creature_stack::clone() const
 	return new t_creature_stack(*this);
 }
 
+// Dead in retail (never called).
+std::vector<t_temporary_bonus> const& t_creature_stack::get_bonus_array() const
+{
+	return m_temporary_bonuses;
+}
+
 VA(0x00652640, 0x5)
 bool t_creature_stack::set_spell(t_spell spell, bool active)
 {
@@ -1143,6 +1149,7 @@ void t_stack_with_backpack::redistribute_artifacts(t_creature_array& army, t_art
 	{
 		t_artifact artifact = remove_backpack(0);
 
+		assert(artifact.get_icon() != k_artifact_none);
 		if (target == 0 || !target->add(artifact, true))
 			artifacts.push_back(artifact);
 	}

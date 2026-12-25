@@ -488,19 +488,19 @@ t_adventure_map* t_adventure_object::get_map() const
 VA(0x004fa720, 0x18)
 void t_adventure_object::float_object()
 {
-	if (is_floating())
+	if (m_is_floating)
 		return;
 	m_is_floating = true;
-	m_map->on_floating_object(get_map_id());
+	m_map->float_object(m_map_id);
 }
 
 VA(0x004fa740, 0x18)
 void t_adventure_object::sink_object()
 {
-	if (!is_floating())
+	if (!m_is_floating)
 		return;
 	m_is_floating = false;
-	m_map->on_object_placed(m_map_id);
+	m_map->sink_object(m_map_id);
 }
 
 VA(0x004fa760, 0x40)

@@ -41,6 +41,7 @@ void t_flotsam::activate_trigger(t_army* army, t_adv_map_point const& point, t_d
 	player->gain(k_wood, m_wood);
 	if (!army->get_owner()->is_computer())
 	{
+		t_screen_point   position; // Dead in retail (never used)
 		std::string      text;
 		t_material_array materials;
 		t_basic_dialog*  dialog = new t_basic_dialog(0);

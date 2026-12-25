@@ -344,6 +344,8 @@ void t_spellbook_window::cast_spell_click(t_button* button, t_spellbook_window_d
 	close(true);
 }
 
+// Retail bug: neither test for k_tab_count is ever true, because the loops leave tab below it; i was probably meant. If no
+// other tab has spells, the handler of the present one runs once more.
 VA(0x0086ac70, 0x294)
 void t_spellbook_window::cycle_spell_tabs(bool backward)
 {

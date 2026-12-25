@@ -176,6 +176,12 @@ combat_header_table. The type is another one, `signed char` here. The same argum
 that, look at Complete's code and at the functions the unit did use. Where the caller is not `equal`, or not in the debug map,
 Complete may really have a new statement there.
 
+Often a sister of the function is what the unit did use: another way out of a counted pointer (`p.get()`, the conversion, `p->`,
+`*p`), or the same function with or without `const`. Both calls are as long, so `equal` does not show it. `homm4 debt --sites
+"call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
+score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
+then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
+
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.
 
@@ -223,6 +229,9 @@ with `this` far from EBP. In `t_stack_with_backpack::read_from_map` these two ga
 class, which only returns true and leaves nothing in the release code but other decisions of the inliner.
 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
+- It still proves the rest of a function that Complete changed. Take Complete's additions out of a copy and compare that one. For
+  `t_adventure_frame::evaluate_victory_condition` the copy has all 126 calls at their places, and it needs `is_out` in the first loop
+  and `owner` in the last branch for it.
 - A call that only the debug build has is not always debug text: `t_abstract_combat_creature::redistribute_artifacts` asks three
   virtual functions there, while the releases of March and July 2002 have Complete's code, which asks one.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.
@@ -359,6 +368,8 @@ What this decided about headers:
 - A function that only calls `replace_keywords` or `get_mouse_position` does not see the classes `t_keyword_replacer` and
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
+- `debug_message.h` reads `<iostream>`: the four sources that send such a message and its own source all have the initializers.
+- `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
 
 **Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
 `homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.

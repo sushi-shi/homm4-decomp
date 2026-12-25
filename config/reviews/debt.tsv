@@ -328,7 +328,6 @@ warning of clang:shadow	src/game/campaign_file_header.cpp	*k_current_version = 3
 warning of clang:shadow	src/game/combat_window.cpp	*t_combat_random_number_generator*random*	Meant so: combat takes the numbers of its own generator and not those of the whole game.
 warning of clang:shadow	src/game/dialog_mana_vortex.cpp	t_hero? hero = *	The hero at the same place of the second army; the outer one is not read behind it.
 warning of clang:shadow	src/game/*	t_hero? hero = (?army)[[]i].get_hero();	A loop for the computer player with its own variable. The outer one gets its value in the loop below.
-warning of clang:shadow	src/game/main_menu.cpp	*map_header = *	The header of the next map, and outside that of the map that is over.
 warning of clang:shadow	src/game/metatile_map.cpp	*metatile_data = *	One element, and outside the iterator of the loop before.
 warning of clang:shadow	src/game/run_combat.cpp	*armies[[]2] = *	The game makes the array twice, as the Chinese edition does. An Evidence paragraph stands there.
 warning of clang:parentheses	src/game/ai_combat_data_cache.cpp	= enemy.get_attack_range() + *	Retail bug, with a remark at the function.
@@ -512,7 +511,7 @@ bare number:in code	src/game/play_combat_flight.cpp	*walk_distance* 80*	The spel
 bare number:in code	src/game/move_missile.cpp	m_rise -= 4;	The path of the missile is a parabola.
 bare number:in code	src/game/network_combat.cpp	*bonus* 100*	A percentage.
 bare number:in code	src/game/quicksand.cpp	m_shader->set_alpha(m_battlefield, 13);	The opacity of the shader.
-bare number:in code	src/game/spell_displacement.cpp	*direction*16*	The cursor has sixteen directions.
+bare number:in code	src/game/spell_displacement.cpp	*+ 180) / 360*	An angle in degrees, rounded to the nearest direction.
 bare number:in code	src/game/spell_sparks.cpp	int *arc = 180;	An angle in degrees.
 bare number:in code	src/game/spell_sparks.cpp	int *range = 3;*	The comment says what it is.
 bare number:in code	src/game/threat_footprint.cpp	if (is_threatened && arc < 360)	An angle in degrees.

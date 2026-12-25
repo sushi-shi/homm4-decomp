@@ -1,5 +1,4 @@
-// A hero has learned spells with a new skill. A player at another computer gets
-// the news as a message.
+// A hero has learned spells with a new skill (hero_messages.h).
 #include "precompiled.h"
 
 #include "hero_messages.h"

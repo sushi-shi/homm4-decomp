@@ -5,6 +5,9 @@
 
 #include "format_string.h"
 
+// Evidence: the four sources that send such a message and debug_message.cpp all have the
+// initializers of <iostream> in the game, of all others only 38 have them.
+#include <iostream>
 #include <string>
 
 void do_debug_message(std::string const& place, char const* text);

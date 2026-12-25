@@ -1,11 +1,12 @@
 #include "precompiled.h"
 
-#include "campaign_file_header.h"
-
+// Evidence: in the debug build <iostream> is read in front of the header of the class.
 #include <fstream>
 #include <iostream>
 #include <string.h>
 #include <time.h>
+
+#include "campaign_file_header.h"
 
 #include "campaign_file.h"
 #include "campaign_file_ref.h"
@@ -34,7 +35,7 @@ namespace
 	// resources of carryover.dat.
 	DATA(0x00aa5ae0)
 	std::string const k_internal_prefix = "internal.";
-	// Dead in retail (never used):
+	// Dead in retail (never used).
 	DATA(0x00aa5ad0)
 	std::string const k_external_prefix = "external.";
 
@@ -209,24 +210,24 @@ namespace
 	}
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_campaign_file_header_visitor::visit(t_multi_scenario_campaign_file_header& header)
 {
 	visit(static_cast<t_multi_scenario_campaign_file_header const&>(header));
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_campaign_file_header_visitor::visit(t_multi_scenario_campaign_file_header const&)
 {
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_campaign_file_header_visitor::visit(t_single_scenario_campaign_file_header& header)
 {
 	visit(static_cast<t_single_scenario_campaign_file_header const&>(header));
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_campaign_file_header_visitor::visit(t_single_scenario_campaign_file_header const&)
 {
 }
@@ -344,7 +345,7 @@ bool t_single_scenario_campaign_file_header::can_choose_position() const
 	return false;
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void t_single_scenario_campaign_file_header::set_map_header(t_map_header const& header)
 {
 	*m_map_header = header;

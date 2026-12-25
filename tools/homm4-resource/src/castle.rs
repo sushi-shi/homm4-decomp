@@ -4,7 +4,7 @@
 //! version(1)  count(2)  item...          item = string16  row(4)  column(4)
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Full, Reader, Writer};
 
 use crate::{Error, Items};
 
@@ -41,6 +41,19 @@ impl<'a> Castle<'a> {
         }
         let count = reader.u16()?;
         Ok(Self { version, items: Items::read(reader, count.into(), version, item)? })
+    }
+
+    /// Writes the castle as it was read.
+    ///
+    /// # Errors
+    /// When there is no room for the bytes.
+    pub fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
+        writer.u8(self.version)?;
+        writer.count16(self.items.len())?;
+        self.items.iter().try_for_each(|CastleItem { object, place }| {
+            writer.string16(object)?;
+            place.into_iter().try_for_each(|number| writer.i32(number))
+        })
     }
 }
 

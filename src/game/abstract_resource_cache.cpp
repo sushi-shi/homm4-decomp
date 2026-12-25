@@ -29,31 +29,31 @@ bool t_abstract_resource_cache_base::find_resource(t_resource_directory* directo
 {
 	if (!m_is_valid)
 		return false;
-	if (m_file.get() != 0)
-		return true;
-
-	std::string name = get_prefix();
-
-	name += '.';
-	name += m_name;
-	name += ".h4d";
-	m_name = name;
-
-	t_resource_entry const* entry;
-
-	if (directory != 0)
-		entry = ::find_resource(name, *directory);
-	else
-		entry = ::find_resource(name);
-	if (entry == 0)
+	if (m_file == 0)
 	{
-		m_is_valid = false;
-		return false;
+		std::string name = get_prefix();
+
+		name += '.';
+		name += m_name;
+		name += ".h4d";
+		m_name = name;
+
+		t_resource_entry const* entry;
+
+		if (directory != 0)
+			entry = ::find_resource(name, *directory);
+		else
+			entry = ::find_resource(name);
+		if (entry == 0)
+		{
+			m_is_valid = false;
+			return false;
+		}
+		m_offset = entry->m_offset;
+		m_file = entry->m_file;
+		m_data_size = entry->m_uncompressed_size;
+		m_name = entry->m_name;
 	}
-	m_offset = entry->m_offset;
-	m_file = entry->m_file;
-	m_data_size = entry->m_uncompressed_size;
-	m_name = entry->m_name;
 	return true;
 }
 

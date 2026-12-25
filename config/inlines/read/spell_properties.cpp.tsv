@@ -7,7 +7,7 @@ get_ai_type(const std::string &)	2d2844886bb3	equal to 2002
 get_basic_spell_power(t_spell, int, int)	425867e1827c	equal to 2002
 get_mage_guild_spell_count(int, bool)	0454a42707b4	equal to 2002
 get_mage_guild_text(t_spell)	1c3bb435369b	equal to 2002
-get_properties(t_spell)	a3b15cc6ba97	compiled with one row less in the local table: equal, 85 calls; which one is not to be seen. Open: the game expands the constructor of t_enum_map in get_ai_type, we call it (inline budget)
+get_properties(t_spell)	a3b15cc6ba97	compiled with one row less in the local table: equal, 85 calls; which one is not to be seen, most likely k_column_resisted_if_enemy: can_resist_if_enemy is the only property function that the debug map lacks. Open: the game expands the constructor of t_enum_map in get_ai_type, we call it (inline budget)
 get_short_spell_name(t_spell)	5b0c50a69dd9	equal to 2002
 get_spell(std::string)	f0f6562af15a	equal to 2002
 get_spell_alignment(t_spell)	c366f323d58a	equal to 2002

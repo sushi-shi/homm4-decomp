@@ -22,6 +22,7 @@ public:
 	{
 		return m_has_data;
 	}
+	void load_carryover_file(std::string& name);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

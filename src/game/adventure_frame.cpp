@@ -117,6 +117,7 @@
 #include "simple_dialog.h"
 #include "skill_choice_dialog.h"
 #include "skill_properties.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "spellbook_window.h"
 #include "standard_fonts.h"

@@ -541,7 +541,8 @@ static void transfer_army_to_nearest_town(t_adventure_map* map, t_creature_array
 
 // Brings the army that got away to its town, takes the prisoners, and shares out the artifacts.
 //
-// Not exact: only the order in which the winner's data is loaded, and one push before the pile is made.
+// Not exact: the empty allocator of the text about the booty is copied through dl, in the game through cl. The turn of the registers is two
+// further there, counted from the load of loser_player.
 VA(0x007fd530, 0x918)
 void post_process_apply_combat_surrender(t_creature_array** armies, t_player** players, t_creature_array* losses,
                                          t_combat_result result, t_adv_map_point const& location, t_window* window, t_town* town,
@@ -818,7 +819,8 @@ static void retreat_army(t_adventure_map* map, t_creature_array& army, t_player*
 // An army that has paid keeps all that it has.
 //
 // Evidence: the executable has no such function; the 2002 build has it, with a bool that nothing in it reads. The four calls above
-// take their arguments as those of an inline function are taken, other than the two calls of retreat_army.
+// take their arguments as those of an inline function are taken, other than the two calls of retreat_army. With the bool it would cost
+// the inliner one more than what is free, and ~t_artifact would be called at the end of the function above, which it is not.
 static void surrender_army(t_adventure_map* map, t_creature_array& army, t_player* player, t_adv_map_point const& point,
                            unsigned int const& town_id, t_counted_ptr<t_army>& new_army)
 {

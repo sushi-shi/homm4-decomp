@@ -300,8 +300,8 @@ void t_scrollbar::init(t_screen_point point, int length, int min_value, int max_
 
 	m_min_value = min_value;
 	m_max_value = max_value;
-	if (m_max_value < min_value)
-		m_max_value = min_value;
+	if (m_max_value < m_min_value)
+		m_max_value = m_min_value;
 	m_position = m_min_value;
 	m_is_vertical = is_vertical;
 	m_page_size = (m_max_value - m_min_value) / 5;

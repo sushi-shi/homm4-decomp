@@ -884,6 +884,11 @@ void t_enemy_army_mover::expend_movement(int amount)
 {
 }
 
+// Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.
+void t_enemy_army_mover::mark_eluded_armies()
+{
+}
+
 // The army turns to the southwest or the southeast, whichever needs fewer steps of an eighth of a turn.
 //
 // Retail bug: beyond half a turn the number is 4 - n where 8 - n is meant. It is negative, so an army that looks to the

@@ -14,8 +14,9 @@
 #include "external_string.h"
 #include "keyword_replacer.h"
 #include "pointer_cache.h"
-#include "resource_directory.h"
+// Evidence: this one is in front of resource_directory.h, because the vector of its entries is compiled first.
 #include "resource_file_dir.h"
+#include "resource_directory.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "va.h"

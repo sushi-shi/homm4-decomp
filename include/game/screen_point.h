@@ -2,6 +2,8 @@
 #ifndef SCREEN_POINT_H
 #define SCREEN_POINT_H
 
+#include "streambuf_operators.h"
+
 static double const k_pi = 3.14159265358979323846;
 
 // Evidence: the original has k_pi in every unit that includes this header, also where no code uses it. VC6 keeps such a constant only
@@ -124,6 +126,24 @@ inline t_screen_point operator>>(t_screen_point const& point, int shift)
 
 	result >>= shift;
 	return result;
+}
+
+// Binary reading and writing: x and y as two integers of 32 bits.
+inline std::streambuf& operator>>(std::streambuf& stream, t_screen_point& point)
+{
+	t_screen_point result;
+
+	result.x = get<long>(stream);
+	result.y = get<long>(stream);
+	point = result;
+	return stream;
+}
+
+inline std::streambuf& operator<<(std::streambuf& stream, t_screen_point const& point)
+{
+	put<long>(stream, point.x);
+	put<long>(stream, point.y);
+	return stream;
 }
 
 #endif

@@ -1770,12 +1770,16 @@ static void tighten_square_formation(t_battlefield& battlefield, t_combat_creatu
 	shift_toward(battlefield, creatures[4], creatures[5], k_any_distance);
 }
 
+// Evidence: 2002 has `position` outside of the loop, one more local with an empty constructor beside it (unknown), and two asserts
+// with the object and `position`. The code compares the hero with zero as a value, so it comes from an inline function. All agrees
+// but one register: the constant 0 has to be coloured before the value of `army[i]` in `if (army[i].get_hero() != 0)`.
 VA(0x0062df10, 0x67e)
 static void place_army(t_battlefield& battlefield, t_creature_array& army, t_formation_type formation, t_player_color,
                        bool defender)
 {
 	double                           scale = battlefield.get_model_scale();
 	t_counted_ptr<t_combat_creature> creature;
+	t_map_point_2d                   position;
 	t_combat_creature*               creatures[t_creature_array::k_size];
 	int                              i;
 
@@ -1789,9 +1793,11 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 		creature = new t_combat_creature(battlefield, &army[i], i, &army, scale, defender);
 		creatures[i] = creature;
 
-		int            size = creature->get_footprint_size() - 1;
-		t_map_point_2d position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size, size) / 2;
+		int size = creature->get_footprint_size() - 1;
 
+		position = k_combat_start_position[formation][defender][i] - t_map_point_2d(size, size) / 2;
+		assert(!battlefield.off_map(*creature, position));
+		assert(battlefield.can_place(*creature, position));
 		battlefield.place_object(creature, position << 4);
 		creature->set_wait_animation();
 
@@ -1810,7 +1816,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 			else
 				move_away_from_wall(battlefield, *creature);
 		}
-		if (army[i].get_const_hero() != 0)
+		if (army[i].get_hero() != 0)
 		{
 			t_cast_once_visitor visitor(creature);
 
@@ -2082,9 +2088,9 @@ void t_combat_window::create_displays(t_window* background)
 VA(0x00631940, 0x123)
 void t_combat_window::update_status_icons()
 {
-	bool shows_icons = m_displayers.size() == 0;
-	bool shows_creature = m_ready_creature != 0 && m_displayers.size() == 0;
-	bool shows_action = m_displayers.size() != 0;
+	bool shows_icons = m_displayers.empty();
+	bool shows_creature = m_ready_creature != 0 && m_displayers.empty();
+	bool shows_action = !m_displayers.empty();
 	int  i;
 
 	if (shows_action)
@@ -2183,7 +2189,7 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 {
 	if (!message.is_displayable())
 		return;
-	if (m_displayers.size() != 0)
+	if (!m_displayers.empty())
 	{
 		if (m_message.get_creature() != message.get_creature() || m_message.get_text() != message.get_text())
 		{
@@ -2201,15 +2207,14 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 VA(0x00631f20, 0x63)
 void t_combat_window::end_displayed_creature_action(t_combat_action_message_displayer& displayer)
 {
-	if (m_displayers.begin() == m_displayers.end())
-		return;
+	t_displayer_list::iterator it;
 
-	t_displayer_list::iterator it = std::find(m_displayers.begin(), m_displayers.end(), &displayer);
-
+	for (it = m_displayers.begin(); it != m_displayers.end() && *it != &displayer; it++)
+		;
 	if (it == m_displayers.end())
 		return;
 	m_displayers.erase(it);
-	if (m_displayers.size() == 0)
+	if (m_displayers.empty())
 	{
 		m_message.clear();
 		update_status_icons();

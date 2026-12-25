@@ -110,8 +110,6 @@ declared in a source	src/game/basic_dialog.cpp	k_text_movement	The header of its
 declared in a source	src/game/dialog_combat_options.cpp	k_text_*	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/spellbook_window.cpp	k_arrow_button_bitmaps	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/adv_medicine_wagon.cpp	k_text_and	keyword_replacer has it, but adventure_frame has another text of that name and includes keyword_replacer.h.
-declared in a source	src/game/adventure_spell.cpp	k_text_spells_*	With combat_spell_single_target.h find_nearest_owned_boat (0x005057a0) gets other code than the game's, so the original did not include it there.
-declared in a source	src/game/*	k_text_resurrect_heroes	With a line in town.h, the header of its owner, the thunks of castle_window leave the order of the executable.
 declared in a source	src/game/*	g_sample_cursor	Its owner heroes4, the start of the program, has no header, and two units use it.
 true or false as number	include/game/image_sequence.h	*(g_disable_* == true*	The game compares with 1 there, and with the plain condition the code of simple_adv_object_image and stationary_combat_object would be another.
 device for the inliner	src/game/creature_array_window.cpp	*source_slot*	The calls of 2002 show it in is_valid_drag_drop: one more call of 11 bytes before that of get_data, and one more local in the frame.
@@ -122,13 +120,11 @@ true or false as number	src/game/town_window.cpp	*check_garrison_space(m_town, t
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.
 said to be unused	*/cache_base.*	*unused*	Objects of a cache that nobody holds now.
 said to be unused	src/game/compressed_filter.cpp	*read from the other stream and not used*	What is left over goes back to the stream.
-declared in a source	src/game/*	g_sample_cursor	heroes4.cpp has no header.
 declared in a source	src/game/main_menu.cpp	k_text_*_movie	heroes4.cpp has no header.
-declared in a source	src/game/main_menu.cpp	k_text_cinematic_sound_track	heroes4.cpp has no header.
+declared in a source	src/game/main_menu.cpp	k_text_cinematic_*	heroes4.cpp has no header.
 declared in a source	src/game/main_menu.cpp	k_text_password_incorrect	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/adventure_map_window.cpp	k_spell_cursor	battlefield.h would bring the whole battle into a window of the map for one cursor.
 declared in a source	src/game/adventure_spell.cpp	k_text_spells_*	With combat_spell_single_target.h the object has 16 initializers and not the 11 of the executable, so the original did not include it there.
-declared in a source	src/game/*	k_text_resurrect_heroes	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/town_window.cpp	k_text_marketplace	The header of its owner has over a hundred users, and one more name there moves the thunks of objects that agree with the executable.
 declared in a source	src/game/hero_portrait.cpp	initialize_available_portraits	The function stands behind its first caller in the executable, and no other unit calls it.
 declared in a source	src/game/windows_game.cpp	g_ignore_input	The variable itself is defined further down: .bss has it there.
@@ -180,7 +176,7 @@ bare number:array size	src/game/campaign_file.cpp	char buffer?4097? = "";	The 40
 bare number:array size	src/game/compressed_filter.cpp	char header?10?;	The header of a gzip file has ten bytes.
 bare number:array size	src/game/dialog_file.cpp	char buffer?40?;	Room for a date and a time, for strftime.
 bare number:array size	src/game/format_string.cpp	static char g_buffer?1024?;	Room for the longest text that a format may give.
-bare number:array size	src/game/heroes4.cpp	char *path?400?;	Room for the path of the game from the registry.
+bare number:array size	src/game/heroes4.cpp	char *buffer?400?;	Room for the path of the game from the registry.
 bare number:array size	src/game/image_sequence.cpp	char *buffer?20?;	Room for a number, for _itoa.
 bare number:array size	src/game/network_manager.cpp	char *name?256?;	Room for the name of the computer, for gethostname.
 bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The text is read in pieces of this size.

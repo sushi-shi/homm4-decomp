@@ -14,7 +14,7 @@ t_adv_blacksmith_base::t_adv_blacksmith_base(const std::string &)	b4f911769096	c
 t_adv_blacksmith_base::visit(t_hero *)	b4f911769096	codecs2	only in Complete, no helper fits
 t_adv_blacksmith_base::write(std::streambuf &) const	67ba82d60af7	codecs2	equal to 2002's t_adv_blacksmith::write but for the arrays
 t_adv_conservatory::add_item(t_artifact *&, t_spell)	ae9e6d056276	codecs2	only in Complete, no helper fits
-t_adv_conservatory::create_items_list()	b4ca7c71f699	codecs2	only in Complete; is_teachable is 2002's helper for spell_is(..., k_spell_property_teachable, false)
+t_adv_conservatory::create_items_list()	73f08886847c	h4-townwin	m_allowed_spells[spell] and required[spell], three continue; the Mac names test, set and reset for the other three; exact with SP5 and RTM
 t_adv_conservatory::read_from_map(std::streambuf &, t_progress_handler *)	7e75c960ca28	codecs2	only in Complete, no helper fits
 t_adv_conservatory::t_adv_conservatory(const std::string &)	91b027b97faf	codecs2	only in Complete, no helper fits
 t_adv_random_conservatory::place(t_adventure_map &, const t_adv_map_point &)	c7d449614500	codecs2	only in Complete, no helper fits

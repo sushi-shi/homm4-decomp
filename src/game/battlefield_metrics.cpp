@@ -17,9 +17,9 @@ t_battlefield_view_size const& get_battlefield_view_size(t_battlefield_view_size
 {
 	assert(id >= 0 && id < k_battlefield_view_size_count);
 	static t_battlefield_view_size sizes[k_battlefield_view_size_count] = {
-		t_battlefield_view_size(t_screen_point(691, 600)),
-		t_battlefield_view_size(t_screen_point(885, 768)),
-		t_battlefield_view_size(t_screen_point(1180, 1024))
+		t_screen_point(691, 600),
+		t_screen_point(885, 768),
+		t_screen_point(1180, 1024)
 	};
 
 	return sizes[id];

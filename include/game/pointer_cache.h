@@ -14,7 +14,7 @@ class t_ptr_cache_data : public t_abstract_resource_cache_data<t_type>
 {
 public:
 	t_ptr_cache_data(std::string const& name);
-	t_ptr_cache_data(std::string const& name, t_resource_directory const& directory);
+	t_ptr_cache_data(std::string const& name, t_resource_directory& directory);
 
 private:
 	virtual char const* get_prefix() const;
@@ -28,7 +28,7 @@ t_ptr_cache_data<t_type>::t_ptr_cache_data(std::string const& name)
 }
 
 template <class t_type>
-t_ptr_cache_data<t_type>::t_ptr_cache_data(std::string const& name, t_resource_directory const& directory)
+t_ptr_cache_data<t_type>::t_ptr_cache_data(std::string const& name, t_resource_directory& directory)
 	: t_abstract_resource_cache_data<t_type>(name)
 {
 	find_resource(&directory);
@@ -56,7 +56,7 @@ class t_pointer_cache : public t_abstract_cache<t_type>
 public:
 	t_pointer_cache();
 	t_pointer_cache(std::string const& name);
-	t_pointer_cache(std::string const& name, t_resource_directory const& directory);
+	t_pointer_cache(std::string const& name, t_resource_directory& directory);
 };
 
 template <class t_type>
@@ -72,7 +72,7 @@ t_pointer_cache<t_type>::t_pointer_cache(std::string const& name)
 }
 
 template <class t_type>
-t_pointer_cache<t_type>::t_pointer_cache(std::string const& name, t_resource_directory const& directory)
+t_pointer_cache<t_type>::t_pointer_cache(std::string const& name, t_resource_directory& directory)
 	: t_abstract_cache<t_type>(new t_ptr_cache_data<t_type>(name, directory))
 {
 }

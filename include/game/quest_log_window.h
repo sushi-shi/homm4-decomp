@@ -24,11 +24,7 @@ class t_quest_log_window : public t_window, public t_adventure_frame_listener
 public:
 	t_quest_log_window(t_window* parent, t_adventure_frame* frame);
 
-	virtual void close_dialog()
-	{
-		if (is_open())
-			close(true);
-	}
+	virtual void close_dialog();
 
 protected:
 	struct t_quest_entry

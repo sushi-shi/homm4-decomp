@@ -14,8 +14,9 @@
 #include "abstract_grail_data_source.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
-#include "ownable_event.h"
 #include "owned_adv_object.h"
+// Evidence: behind owned_adv_object.h, because abstract_town.cpp has the table of t_discrete_event behind those of the objects.
+#include "ownable_event.h"
 #include "town_building.h"
 #include "town_image_level.h"
 #include "town_type.h"
@@ -38,8 +39,6 @@ class t_external_string;
 class t_hero;
 class t_progress_handler;
 class t_skill_set;
-
-bool is_legal(t_town_type town, t_town_building building); // whether such a town can have the building
 
 extern t_external_string const k_named_object_balloon_help; // "%name" and "%type" of a town
 
@@ -79,7 +78,7 @@ public:
 	}
 	bool has(t_town_building building) const
 	{
-		return m_buildings.test(building);
+		return m_buildings[building];
 	}
 	bool is_legal(t_town_building building) const
 	{

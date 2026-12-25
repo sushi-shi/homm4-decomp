@@ -1209,7 +1209,7 @@ int t_adv_object_major_subtype_properties::get_subtype_value(std::string const& 
 
 	if (entry == m_subtype_map.end())
 		return -1;
-	return (*entry).second;
+	return entry->second;
 }
 
 VA(0x00465aa0, 0x5c)
@@ -1219,7 +1219,7 @@ int t_adv_object_type_properties::get_subtype_value(std::string const& keyword) 
 
 	if (entry == m_subtype_map.end())
 		return -1;
-	return (*entry).second;
+	return entry->second;
 }
 
 VA(0x00465b00, 0x5e)
@@ -1261,7 +1261,7 @@ t_adv_object_type get_adv_object_type(std::string const& keyword)
 
 	if (entry == map.end())
 		return k_adv_object_nothing;
-	return (*entry).second;
+	return entry->second;
 }
 
 VA(0x00465e10, 0x11)

@@ -25,7 +25,7 @@ std::string t_abstract_resource_cache_base::get_name()
 }
 
 VA(0x00410340, 0x1f2)
-bool t_abstract_resource_cache_base::find_resource(t_resource_directory const* directory)
+bool t_abstract_resource_cache_base::find_resource(t_resource_directory* directory)
 {
 	if (!m_is_valid)
 		return false;

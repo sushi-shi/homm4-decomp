@@ -34,6 +34,12 @@
         pins = project.toolchain;
       };
 
+      # The compiler of the second target. No shell depends on it: only who runs `homm4 second-target` builds it.
+      second-toolchain = import ./scripts/create-second-toolchain.nix {
+        inherit pkgs toolchains;
+        pins = project.second_toolchain;
+      };
+
       rust = pkgs.rust-bin.nightly.latest.default.override {
         extensions = [ "rust-src" "rustfmt" "clippy" ];
       };
@@ -146,7 +152,7 @@
       '';
     in {
       packages.${system} = {
-        inherit toolchains vostok-delinker objdiff objdiff-cli;
+        inherit toolchains second-toolchain vostok-delinker objdiff objdiff-cli;
         default = toolchains;
       };
 

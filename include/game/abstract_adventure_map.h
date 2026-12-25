@@ -15,6 +15,7 @@
 #include "quad.h"
 #include "screen_point.h"
 #include "screen_rect.h"
+#include "tile_size.h"
 #include "vector_set.h"
 
 class t_abstract_adv_object;

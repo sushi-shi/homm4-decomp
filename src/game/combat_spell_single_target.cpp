@@ -378,10 +378,12 @@ double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 			spells.push_back(*spell);
 	}
 	// Retail bug: the spells that end are in the list `spells`, but the value of all active ones is taken.
+	// Evidence: 2002 has one return expression and m_battlefield in both calls; the game (SP5 and RTM) asks for the factor first.
 	t_battlefield& spell_battlefield = m_battlefield;
+	double         factor = get_friendly_weighing_factor(spell_battlefield, m_caster->get_controller());
+	double         value = get_cancel_value(m_battlefield, target, active_spells);
 
-	return get_cancel_value(m_battlefield, target, active_spells)
-	       + get_spell_protection(target) * get_friendly_weighing_factor(spell_battlefield, m_caster->get_controller());
+	return value + get_spell_protection(target) * factor;
 }
 
 double t_spell_anti_magic::get_cancel_weight(t_combat_creature const& target) const

@@ -67,6 +67,7 @@
 #include "network_message.h"
 #include "network_message_processor.h"
 #include "network_player_map.h"
+#include "new_map_options_dialog.h"
 #include "object_registration.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "owned_adv_object.h"
@@ -96,8 +97,6 @@
 #include "transition_calculator.h"
 #include "visibility_point.h"
 #include "va.h"
-
-extern t_external_string const k_text_computer_player;
 
 static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 

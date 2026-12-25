@@ -120,6 +120,8 @@ device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds
 device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 bare number:file version	*	*	What a version of a file brought stands in the code behind the comparison; a name could only repeat the number.
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
+bare number:font size	*	*get_font(*	The name of the function says what the number is. Equal sizes had no common name: the Chinese edition changed single ones, 16 to 18 in dialog_booty, mage_guild_window and new_map_dialog, 16 to 14 in dialog_marketplace. A size that stands in a file for three places of one kind has a name there.
+bare number:color	*	*t_pixel_24*(*	The three numbers are the color, and what it is for stands beside them, most often set_drop_shadow. The code makes it at each place, so there was no object with a name: with one the constructor of dialog_password falls to 93.05.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.
 true or false as number	src/game/town_window.cpp	*check_garrison_space(m_town, type) == false*	Complete's code needs this form; 2002 cannot tell the two apart.
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.

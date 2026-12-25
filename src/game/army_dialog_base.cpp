@@ -656,6 +656,8 @@ void t_army_dialog_base::create_skill_icons()
 	m_hero_windows.push_back(window);
 }
 
+static int const k_statistic_font_size = 14; // of the spell points and all that follows them
+
 VA(0x005319f0, 0x2128)
 void t_army_dialog_base::create_text_boxes()
 {
@@ -671,33 +673,33 @@ void t_army_dialog_base::create_text_boxes()
 	m_class_text->set_drop_shadow(true, shadow_color);
 	m_hero_windows.push_back(m_class_text.get());
 	rect = m_bitmaps->find("spell_points_text")->get_rect();
-	m_spell_points_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_spell_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_spell_points_text->set_drop_shadow(true, shadow_color);
 	m_spell_points_text->set_center_horizontal(true);
 	m_spell_points_text->set_center_vertical(true);
 	m_hero_windows.push_back(m_spell_points_text.get());
 	rect = m_bitmaps->find("damage_text")->get_rect();
-	m_damage_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_damage_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_damage_text->set_center_horizontal(true);
 	m_damage_text->set_center_vertical(true);
 	m_damage_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("hit_points_text")->get_rect();
-	m_hit_points_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_hit_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_hit_points_text->set_center_horizontal(true);
 	m_hit_points_text->set_center_vertical(true);
 	m_hit_points_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("move_text")->get_rect();
-	m_move_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_move_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_move_text->set_center_horizontal(true);
 	m_move_text->set_center_vertical(true);
 	m_move_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("speed_text")->get_rect();
-	m_speed_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_speed_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_speed_text->set_center_horizontal(true);
 	m_speed_text->set_center_vertical(true);
 	m_speed_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("shots_text")->get_rect();
-	m_shots_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_shots_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_shots_text->set_center_horizontal(true);
 	m_shots_text->set_center_vertical(true);
 	m_shots_text->set_drop_shadow(true, shadow_color);
@@ -708,22 +710,22 @@ void t_army_dialog_base::create_text_boxes()
 	m_experience_text->set_drop_shadow(true, shadow_color);
 	m_hero_windows.push_back(m_experience_text.get());
 	rect = m_bitmaps->find("melee_attack_text")->get_rect();
-	m_melee_attack_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_melee_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_melee_attack_text->set_center_horizontal(true);
 	m_melee_attack_text->set_center_vertical(true);
 	m_melee_attack_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("melee_defense_text")->get_rect();
-	m_melee_defense_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_melee_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_melee_defense_text->set_center_horizontal(true);
 	m_melee_defense_text->set_center_vertical(true);
 	m_melee_defense_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("ranged_attack_text")->get_rect();
-	m_ranged_attack_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_ranged_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_ranged_attack_text->set_center_horizontal(true);
 	m_ranged_attack_text->set_center_vertical(true);
 	m_ranged_attack_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("ranged_defense_text")->get_rect();
-	m_ranged_defense_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_ranged_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_ranged_defense_text->set_center_horizontal(true);
 	m_ranged_defense_text->set_center_vertical(true);
 	m_ranged_defense_text->set_drop_shadow(true, shadow_color);

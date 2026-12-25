@@ -23,16 +23,20 @@ struct t_abstract_adventure_map::t_apply_height_map_result
 	std::map<int, int>           height_changes; // of the objects, by their number
 };
 
-// The objects are found by the part of the view that they are drawn in: the view is divided into
-// cells, and each cell has a list of the images in it, from the farthest to the nearest.
-
 DATA(0x00a8d7b0)
 static t_external_string const k_default_map_name("default_map_name.misc");
 
 namespace
 {
 	int const k_max_tile_height = 255;
-	int const k_view_cell_size = 32; // in pixels, both ways
+
+	// The objects are found by the part of the view that they are drawn in: the view is
+	// divided into square cells, and each cell has a list of the images in it, from the
+	// farthest to the nearest.
+	int const k_view_cell_shift = 5; // the size as a power of 2
+	int const k_view_cell_size = 1 << k_view_cell_shift; // in pixels
+	// The first row of cells lies above the view, because high ground lifts an
+	// object over its edge.
 	int const k_view_cell_top = -k_max_tile_height / k_view_cell_size - 1;
 
 	struct t_object_info
@@ -101,7 +105,7 @@ namespace
 
 	t_object_info& t_object_info_array::get(int index)
 	{
-			t_obj_info_vector_ptr_vector_ptr& level_1 = (*m_infos)[index >> k_level_1_shift];
+		t_obj_info_vector_ptr_vector_ptr& level_1 = (*m_infos)[index >> k_level_1_shift];
 
 		index &= k_level_1_mask;
 
@@ -114,7 +118,7 @@ namespace
 	VA(0x00404dc0, 0x30)
 	t_object_info const& t_object_info_array::get(int index) const
 	{
-			t_obj_info_vector_ptr_vector_ptr const& level_1 = (*m_infos)[index >> k_level_1_shift];
+		t_obj_info_vector_ptr_vector_ptr const& level_1 = (*m_infos)[index >> k_level_1_shift];
 
 		index &= k_level_1_mask;
 
@@ -243,8 +247,9 @@ namespace
 
 	inline t_screen_rect to_view_cell_coordinates(t_screen_rect const& rect)
 	{
-		return t_screen_rect(rect.left >> 5, rect.top >> 5, (rect.right + k_view_cell_size - 1) >> 5,
-		                     (rect.bottom + k_view_cell_size - 1) >> 5);
+		return t_screen_rect(rect.left >> k_view_cell_shift, rect.top >> k_view_cell_shift,
+		                     (rect.right + k_view_cell_size - 1) >> k_view_cell_shift,
+		                     (rect.bottom + k_view_cell_size - 1) >> k_view_cell_shift);
 	}
 
 	struct t_test_visible
@@ -488,25 +493,25 @@ void t_abstract_adventure_map::init(t_params const& params)
 	impl.m_next_placement_num = 0;
 
 	{
-		t_isometric_map<unsigned char> map(properties.m_size, 1, k_adventure_tile_height, 0);
+		t_isometric_map<unsigned char> tile_map(properties.m_size, 1, k_adventure_tile_height, 0);
 		int                            row;
 
 		properties.m_rows.resize(properties.m_size);
 		for (row = 0; row < properties.m_size; row++)
 		{
-			properties.m_rows[row].start = map.get_row_start(row);
-			properties.m_rows[row].end = map.get_row_end(row);
+			properties.m_rows[row].start = tile_map.get_row_start(row);
+			properties.m_rows[row].end = tile_map.get_row_end(row);
 		}
 	}
 	{
-		t_isometric_vertex_map<unsigned char> vertex_map(properties.m_size, 1, k_adventure_tile_height, 0);
+		t_isometric_vertex_map<unsigned char> tile_vertex_map(properties.m_size, 1, k_adventure_tile_height, 0);
 		int                                   row;
 
 		properties.m_vertex_rows.resize(properties.m_size + 1);
 		for (row = 0; row <= properties.m_size; row++)
 		{
-			properties.m_vertex_rows[row].start = vertex_map.get_row_start(row);
-			properties.m_vertex_rows[row].end = vertex_map.get_row_end(row);
+			properties.m_vertex_rows[row].start = tile_vertex_map.get_row_start(row);
+			properties.m_vertex_rows[row].end = tile_vertex_map.get_row_end(row);
 		}
 	}
 
@@ -1031,6 +1036,14 @@ void t_abstract_adventure_map::set_map_name(std::string const& name)
 	m_impl->m_properties->m_map_name = name;
 }
 
+// Enters the object into every cell of the view that its shadow or one of its images reaches into.
+//
+// The images of a cell are kept from the farthest to the nearest, as they are drawn: first what
+// lies on the ground, in the order of placing, then what stands, the greater depth first. The depth
+// is -(row + column), and the object can add something for each of its images. So an object in row
+// 10 and column 12, at -22, is drawn before one in row 11 and column 12, at -23, which covers it.
+// At the same depth the object that was placed later is nearer. The images of one object go in from
+// the last to the first, so there the first is the farthest.
 VA(0x00406f00, 0x5a8)
 void t_abstract_adventure_map::stamp_object_image(int object_id)
 {
@@ -1086,11 +1099,13 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 				}
 				else
 				{
-					// Evidence: this constructor fits the calls that the release code copies, and
-					// nothing else speaks for it. The debug build declares the variable with its
-					// value in the loop; then the function has its size and all its calls, and in
-					// Complete get_screen_point() would have to cost 1 to 46 tuples more. The names
-					// are those of the places in its frame.
+					// Chosen for the match, not proven: the variable stands in front of the loop.
+					//
+					// Evidence: the debug build declares it in the loop, with its value. Written
+					// so, the function has the size and all calls of that build, but costs 9 to 23
+					// tuples too many: compute_object_shadow_extent gets a copy of
+					// get_screen_point() where the game calls it. The names of the locals are those
+					// that give the places in the frame of the debug build.
 					t_map_point_2d other_object_pos;
 
 					while (position != view_cell.object_subimage_begin())
@@ -1188,12 +1203,17 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 		vertex_is_used.resize((size.row + 1) * (size.column + 1));
 		std::fill(vertex_is_used.begin(), vertex_is_used.end(), static_cast<unsigned char>(0));
 
-		std::vector<unsigned char>::iterator row_vertex = vertex_is_used.begin();
+		std::vector<unsigned char>::iterator column_vertex = vertex_is_used.begin();
 		t_map_point_2d                       cell;
 
+		// The corners stand column by column, size.row + 1 in each. A cell has four of them:
+		//
+		//     0 ---- size.row + 1
+		//     |           |
+		//     1 ---- size.row + 2
 		for (cell.column = 0; cell.column < size.column; cell.column++)
 		{
-			std::vector<unsigned char>::iterator vertex = row_vertex;
+			std::vector<unsigned char>::iterator vertex = column_vertex;
 
 			for (cell.row = 0; cell.row < size.row; cell.row++)
 			{
@@ -1206,7 +1226,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 				}
 				vertex++;
 			}
-			row_vertex += size.row + 1;
+			column_vertex += size.row + 1;
 		}
 
 		std::vector<unsigned char>::iterator vertex = vertex_is_used.begin();

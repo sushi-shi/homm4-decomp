@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_random_number::get_max_value() const	4855c7972274	names2	equal to 2002 in size and calls
+t_script_random_number::get_min_value() const	c297076f2410	names2	equal to 2002 in size and calls
+t_script_random_number::t_script_random_number()	d03c133bb5b2	names2	equal to 2002 in size and calls

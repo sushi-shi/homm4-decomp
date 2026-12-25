@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_material_array::operator>=(const t_material_array &) const	6fe7dda0cc28	names2	equal to 2002
+t_material_array::t_material_array()	b4f911769096	names2	equal to 2002

@@ -16,7 +16,7 @@ public:
 
 	void set_teleporting(bool value)
 	{
-		m_ignores_obstacles = value;
+		m_is_teleporting = value;
 	}
 
 protected:
@@ -29,7 +29,7 @@ protected:
 	void tower_initialization(); // for a creature on a tower
 
 	t_combat_creature const* m_creature;
-	bool                     m_ignores_obstacles;
+	bool                     m_is_teleporting;
 	bool                     m_ignores_targets; // as if those who can be attacked were dead already
 };
 

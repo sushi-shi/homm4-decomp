@@ -100,7 +100,8 @@ class Function:
 
 
 class Replay:
-    """Works out each decision from what the compiler compared, and notes where it did something else."""
+    """Works out each decision from what the compiler compared, and notes where it did something else (`VC6_FORCE` can
+    make it do so). It goes on from what the compiler did."""
 
     def __init__(self, text: str):
         self.rows = [line.split("\t") for line in text.splitlines()]
@@ -202,16 +203,17 @@ class Replay:
                 goes = "joined"
             elif inner != "0":
                 goes, start = "joined", inner
-            if goes:
+            if self.rows[self.at][0] == "joined":
                 own[b] = tuple(max(limit, size + mine) & CARRIED for size, mine in zip(decision.bytes, own[b]))
+        done = self.take("joined")
         if equal:
-            decision.outcome = "joined" if goes else "too small"
+            decision.outcome = "joined" if done else "too small"
         self.note(decision)
-        if done := self.take("joined"):
+        if done:
             self.gone = set(done.pop().split())
         due = None if goes is None else [b, a, start] if goes == "exchanged" else [a, b, start]
         self.expect(done == due, f"the ends of lines {line} and {other}: {done or 'nothing'} instead of {due or 'nothing'}")
-        return goes or decision.outcome
+        return (goes or "joined") if done else decision.outcome
 
     def front(self, label: str) -> None:
         """When no code falls into the label, an equal end of any size can stand in front of it, for no jump."""
@@ -258,9 +260,10 @@ class Replay:
             decision.bytes = (sum(sizes.now), sum(sizes.ebp), sum(sizes.esp))
             if decision.bytes[0] <= limit:
                 decision.outcome = "copied"
-        self.note(decision)
         done = "moved" if self.take("moved") is not None else "copied" if self.take("copied") is not None else "left"
         self.expect(done == decision.outcome, f"the exit behind line {line} is {done}, not {decision.outcome}")
+        decision.outcome = done
+        self.note(decision)
 
 
 def _until(sizes: tuple[int, ...], enough: int) -> int:

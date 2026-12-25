@@ -375,25 +375,31 @@ void t_dialog_combat_creature::close_click(t_button* button)
 VA(0x006a6770, 0x98)
 void t_dialog_combat_creature::show_cursed_spells(t_scrollbar* scrollbar, int row)
 {
-	int first = row * k_spell_icon_count;
 	int i;
 
-	for (i = 0; i < k_spell_icon_count && i + first < m_cursed_spells.size(); i++)
-		m_cursed_icons[i]->set_spell(m_cursed_spells[i + first]);
-	for (; i < k_spell_icon_count; i++)
+	row *= k_spell_icon_count;
+	for (i = 0; i < k_spell_icon_count && i + row < m_cursed_spells.size(); i++)
+		m_cursed_icons[i]->set_spell(m_cursed_spells[i + row]);
+	while (i < k_spell_icon_count)
+	{
 		m_cursed_icons[i]->set_spell(k_spell_none);
+		i++;
+	}
 }
 
 VA(0x006a6810, 0x98)
 void t_dialog_combat_creature::show_blessed_spells(t_scrollbar* scrollbar, int row)
 {
-	int first = row * k_spell_icon_count;
 	int i;
 
-	for (i = 0; i < k_spell_icon_count && i + first < m_blessed_spells.size(); i++)
-		m_blessed_icons[i]->set_spell(m_blessed_spells[i + first]);
-	for (; i < k_spell_icon_count; i++)
+	row *= k_spell_icon_count;
+	for (i = 0; i < k_spell_icon_count && i + row < m_blessed_spells.size(); i++)
+		m_blessed_icons[i]->set_spell(m_blessed_spells[i + row]);
+	while (i < k_spell_icon_count)
+	{
 		m_blessed_icons[i]->set_spell(k_spell_none);
+		i++;
+	}
 }
 
 VA(0x006a68b0, 0x762)

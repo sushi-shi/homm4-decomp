@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+has_ability(t_creature_type, t_creature_ability)	a192cd8eb674	codecs2	0x655f90: int counter against sizeof
+t_creature_traits::has_ability(t_creature_ability) const	05170442cf11	codecs2	0x655f90: int counter against sizeof
+has_ability(t_creature_type, t_creature_ability)	a192cd8eb674	names5	equal to 2002
+t_creature_traits::has_ability(t_creature_ability) const	05170442cf11	names5	equal to 2002

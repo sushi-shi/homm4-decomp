@@ -284,17 +284,20 @@ void t_dialog_booty::accept_artifact_drag(t_drag_artifact* drag, t_drag_artifact
 VA(0x00676450, 0xca)
 void t_dialog_booty::begin_artifact_drag(t_drag_artifact_source* source)
 {
-	int i;
+	int i = 0;
 
-	for (i = 0; i < k_max_display; i++)
-	{
-		if (source == m_displays[i].m_source)
-			break;
-	}
+	while (i < k_max_display && source != m_displays[i].m_source)
+		i++;
 	if (i == k_max_display)
+	{
+		assert(false);
 		return;
+	}
 	m_dragged = m_displays[i].m_index;
-	begin_drag(new t_holding_drag_artifact((*m_artifacts)[m_dragged], source, this));
+
+	t_drag_artifact* drag = new t_holding_drag_artifact((*m_artifacts)[m_dragged], source, this);
+
+	begin_drag(drag);
 	update_booty_display();
 }
 

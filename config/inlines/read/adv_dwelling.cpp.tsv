@@ -1,0 +1,38 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::create_model_name(t_creature_type)	59685b0dcf57	names1	the assert of the type is 2002's; there an empty name is an assert too, Complete returns an empty string
+-::get_dwelling_expansion(t_creature_type)	3f79fad34f1d	names1	Complete's own, not in 2002; read, nothing written out
+-::pick_creature_type(int)	ffad7549f8d3	names1	three asserts of 2002; the tests of the expansions are Complete's; 3 bytes open
+-::random_to_base_class_map_format_version(int)	85a42f5bec5e	names1	equal to 2002
+-::to_base_class_map_format_version(int)	bae4695ca920	names1	equal to 2002
+-::to_base_class_save_format_version(int)	85a42f5bec5e	names1	equal to 2002
+t_adv_dwelling::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	abc3970106da	names1	ok_dialog's fourth argument and set_default_result are Complete's, else equal to 2002
+t_adv_dwelling::ai_activation_value_drop(const t_creature_array &) const	6053fe4e0420	names1	equal to 2002
+t_adv_dwelling::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	e0833fe87b55	names1	equal to 2002
+t_adv_dwelling::destroy()	7c18b370be55	names1	equal to 2002
+t_adv_dwelling::get_anti_stealth_level() const	37937863151d	names1	equal to 2002
+t_adv_dwelling::get_version() const	e8bbd2f875d0	names1	equal to 2002
+t_adv_dwelling::grow(int)	640c3b27226e	names1	equal to 2002
+t_adv_dwelling::initialize(t_adventure_map &)	f59cc5730deb	names1	cache_adventure_object_state is Complete's, else equal to 2002
+t_adv_dwelling::is_triggered_by(const t_creature_array &) const	da47873d1667	names1	equal to 2002
+t_adv_dwelling::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	fb57e39fdf49	names1	equal to 2002
+t_adv_dwelling::on_event_record_start()	d6a91c728d1a	names1	Complete's own, not in 2002; read, nothing written out
+t_adv_dwelling::place(t_adventure_map &, const t_adv_map_point &)	03544ac17dfb	names1	equal to 2002
+t_adv_dwelling::preplacement(t_adventure_map &, int)	b4a4c9350760	names1	equal to 2002
+t_adv_dwelling::process_new_day()	651fc4e0fc8b	names1	equal to 2002
+t_adv_dwelling::read(std::streambuf &, const t_qualified_adv_object_type &, int)	b5912ce3cbe6	names1	equal to 2002
+t_adv_dwelling::read_from_map(std::streambuf &, t_progress_handler *)	d345f214a627	names1	equal to 2002
+t_adv_dwelling::read_postplacement(t_adventure_map &)	28e65bf6d295	names1	Complete's own, not in 2002; read, nothing written out
+t_adv_dwelling::right_click(const t_mouse_event &, t_adventure_frame *)	190f53de9569	names1	equal to 2002
+t_adv_dwelling::run_recruit_dialog(t_window *, t_adventure_frame *, t_creature_array &)	c76e7f0b1ba8	names1	other arguments in Complete
+t_adv_dwelling::set_initial_values(t_creature_type)	aa2ff3fdd304	names1	equal to 2002
+t_adv_dwelling::set_owner(int)	94ef8d135aec	names1	equal to 2002
+t_adv_dwelling::t_adv_dwelling(const std::string &, const t_qualified_adv_object_type &)	f21494e95859	names1	the test of the expansion and the dialog are Complete's
+t_adv_dwelling::t_adv_dwelling(t_creature_type, t_player_color)	b653579baa72	names1	equal to 2002; the test of the expansion and the dialog are Complete's
+t_adv_dwelling::update_state()	9d7c26c9c3f0	names1	Complete's own, not in 2002; read, nothing written out
+t_adv_dwelling::visit(t_army *, t_adventure_frame *)	1f7f27e0c6d6	names1	ok_dialog's and run_recruit_dialog's further arguments are Complete's
+t_adv_dwelling::write(std::streambuf &) const	bd81126416b6	names1	equal to 2002
+t_random_adv_dwelling::place(t_adventure_map &, const t_adv_map_point &)	54d3c8d3c5b6	names1	equal to 2002
+t_random_adv_dwelling::preplacement(t_adventure_map &, int)	3587a2ce11a5	names1	statements of 2002; the test of the expansion is Complete's
+t_random_adv_dwelling::read_from_map(std::streambuf &, t_progress_handler *)	5f6916ee0495	names1	equal to 2002
+t_random_adv_dwelling::t_random_adv_dwelling(const std::string &)	919a9ebbd033	names1	equal to 2002

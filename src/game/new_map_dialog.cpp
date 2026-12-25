@@ -754,15 +754,16 @@ void t_new_map_dialog::create_controls()
 	m_show_allies = false;
 	m_show_map_type = true;
 
+	t_screen_point grid_origin;
 	int            i = 0;
 	std::string    name;
 
-	title_origin = layer->get_rect().top_left();
+	grid_origin = layer->get_rect().top_left();
 	m_items.reserve(k_line_count);
 	while (i < k_line_count)
 	{
 		name = format_string("map_%d", i + 1);
-		point = m_bitmaps->find(name)->get_rect().top_left() - title_origin;
+		point = m_bitmaps->find(name)->get_rect().top_left() - grid_origin;
 
 		int name_x = point.x - m_line_rect.left;
 
@@ -843,21 +844,21 @@ void t_new_map_dialog::read_directory(std::string const& path)
 			{
 				if (data.attrib & _A_SUBDIR)
 				{
-					if (strcmp(data.name, ".") != 0)
-						files.push_back(new t_subfolder_info(data.name));
+					if (strcmp(data.name, ".") == 0)
+						continue;
+					files.push_back(new t_subfolder_info(data.name));
 				}
 				else
 				{
 					char const* extension = strrchr(data.name, '.');
 
-					if (extension != 0 && stricmp(extension, ".h4c") == 0)
-					{
-						t_counted_ptr<t_campaign_file_header> header
-							= create_campaign_file_header(std::string(data.name), 0);
+					if (extension == 0 || stricmp(extension, ".h4c") != 0)
+						continue;
 
-						if (header.get() != 0)
-							files.push_back(new t_campaign_file_info(data.name, header));
-					}
+					t_counted_ptr<t_campaign_file_header> header = create_campaign_file_header(std::string(data.name), 0);
+
+					if (header.get() != 0)
+						files.push_back(new t_campaign_file_info(data.name, header));
 				}
 			} while (_findnext(handle, &data) == 0);
 		}
@@ -873,18 +874,19 @@ void t_new_map_dialog::read_directory(std::string const& path)
 	sort_maps(0, m_sort_order);
 	for (int i = 0; i < m_folder_entries.size(); i++)
 	{
-		if (m_folder_entries[i]->is_folder())
-			continue;
-		if (i >= m_items.size())
+		if (!m_folder_entries[i]->is_folder())
 		{
-			set_top_line(i - m_items.size() + 1);
-			m_scrollbar->set_position(m_top_line);
-			m_items[m_items.size() - 1].set_highlighted(true);
+			if (i >= m_items.size())
+			{
+				set_top_line(i - m_items.size() + 1);
+				m_scrollbar->set_position(m_top_line);
+				m_items[m_items.size() - 1].set_highlighted(true);
+			}
+			else
+				m_items[i].set_highlighted(true);
+			m_selected_item = i;
+			break;
 		}
-		else
-			m_items[i].set_highlighted(true);
-		m_selected_item = i;
-		break;
 	}
 }
 
@@ -943,18 +945,25 @@ void t_new_map_dialog::set_columns()
 	m_name_button->move(rect, true);
 	for (int i = 0; i < m_items.size(); i++)
 		m_items[i].set_columns(x, size_x, players_x, humans_x, allies_x, difficulty_x, map_type_x, m_column_width);
-	for (t_window_list::iterator line = m_vertical_lines.begin(); line != m_vertical_lines.end(); ++line)
-		(*line)->set_visible(x - line_width <= m_grid->to_client((*line)->get_screen_rect()).left);
+
+	t_window_list::iterator line;
+
+	for (line = m_vertical_lines.begin(); line != m_vertical_lines.end(); line++)
+	{
+		t_window* window = line->get();
+		int       left = m_grid->to_client(window->get_screen_rect()).left;
+
+		(*line)->set_visible(x - line_width <= left);
+	}
 }
 
 VA(0x007b6590, 0x1fb)
 void t_new_map_dialog::set_top_line(int line)
 {
-	int highlighted = m_selected_item - m_top_line;
-	int i;
+	int i = m_selected_item - m_top_line;
 
-	if (highlighted >= 0 && highlighted < m_items.size())
-		m_items[highlighted].set_highlighted(false);
+	if (i >= 0 && i < m_items.size())
+		m_items[i].set_highlighted(false);
 	m_top_line = line;
 	i = 0;
 	for (int index = line; index < m_folder_entries.size() && i < m_items.size(); index++, i++)
@@ -967,9 +976,9 @@ void t_new_map_dialog::set_top_line(int line)
 		m_items[i].set_visible(false);
 		i++;
 	}
-	highlighted = m_selected_item - m_top_line;
-	if (highlighted >= 0 && highlighted < m_items.size())
-		m_items[highlighted].set_highlighted(true);
+	i = m_selected_item - m_top_line;
+	if (i >= 0 && i < m_items.size())
+		m_items[i].set_highlighted(true);
 }
 
 void t_new_map_dialog::file_scroll(t_scrollbar* scrollbar, int position)
@@ -985,18 +994,19 @@ void t_new_map_dialog::set_highlight(int line)
 	m_selected_item = m_top_line + line;
 	if (m_selected_item == old_selected)
 		return;
-	if (m_selected_item >= 0 && m_selected_item < m_folder_entries.size())
+	if (m_selected_item < 0 || m_selected_item >= m_folder_entries.size())
 	{
-		if (m_folder_entries[m_selected_item]->is_folder())
-			m_begin_button->enable(false);
-		else
-		{
-			get_map_header(*m_folder_entries[m_selected_item]);
-			m_begin_button->enable(true);
-		}
-	}
-	else
 		m_begin_button->enable(false);
+		return;
+	}
+	if (m_folder_entries[m_selected_item]->is_folder())
+		m_begin_button->enable(false);
+	else
+	{
+		t_map_header const& header = get_map_header(*m_folder_entries[m_selected_item]); // Dead in retail (never used)
+
+		m_begin_button->enable(true);
+	}
 }
 
 VA(0x007b6870, 0x1b1)

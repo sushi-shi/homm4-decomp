@@ -15,6 +15,9 @@
 #include "string_insensitive_compare.h"
 #include "va.h"
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 namespace
 {
 	class t_cache_data : public t_abstract_cache_data<t_adv_actor_model>, public t_cache_base
@@ -157,6 +160,7 @@ std::string map_adv_actor_model_name(std::string const& name)
 VA(0x0042b1b0, 0x21)
 std::string get_adv_model_name(t_creature_type type)
 {
+	assert(type >= 0 && type < k_creature_count);
 	return get_keyword(type);
 }
 
@@ -165,6 +169,8 @@ std::string get_adv_model_name(t_creature_type type)
 VA(0x0042b1e0, 0x11e)
 t_cached_ptr<t_adv_actor_model> get_adv_model(t_creature_type type)
 {
+	assert(type >= 0 && type < k_creature_count);
+
 	static t_abstract_cache<t_adv_actor_model> caches[k_creature_count];
 	static bool                                is_initialized = false;
 

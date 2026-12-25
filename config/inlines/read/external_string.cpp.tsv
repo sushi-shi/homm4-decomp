@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::get_string_vector()	9ad9cb809ed6	names2	read beside 2002, nothing lost
+-::t_compare_keys::operator()(const t_key_and_text &, const std::string &) const	fb8e4caf4d6d	names2	read beside 2002, nothing lost
+-::t_compare_keys::operator()(const t_key_and_text &, const t_key_and_text &) const	93f3a13c4f01	names2	read beside 2002, nothing lost
+t_external_string::add_table(const t_string_table &)	defe8d7c39b6	names2	read beside 2002, nothing lost
+t_external_string::load_string()	daee26a7d02f	names2	read beside 2002, nothing lost
+t_external_string::t_external_string(const std::string &)	3d7fbb1a79d6	names2	2002 also enters the text in a shared list for load_all; Complete dropped it

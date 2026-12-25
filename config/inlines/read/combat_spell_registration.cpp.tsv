@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+create_combat_spell(t_battlefield &, t_spell)	bc2259f3fab1	names2	equal to 2002 in size and calls
+get_create_functions()	d772db0e3060	names2	equal to 2002 in size and calls
+t_combat_spell_registration_base::register_spell(t_spell, t_spell_factory_base *)	ccf52dc7ed8d	names2	equal to 2002 in size and calls
+t_combat_spell_registration_base::register_spells(const t_spell *, int, t_spell_factory_base *)	2083b49b366e	names2	equal to 2002 in size and calls

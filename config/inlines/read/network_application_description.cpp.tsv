@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_network_application_description::get_application_data() const	164361c480f3	names2	Complete's own, read: no helper is written out
+t_network_application_description::get_description() const	a91ac739098d	names2	Complete's own, read: no helper is written out
+t_network_application_description::initialize(bool)	bc6db0fcdbb9	names2	Complete's own, read: no helper is written out
+t_network_application_description::set_application_data(const std::string &, const std::string &, int, bool, int)	50b1d207a1ed	names2	Complete's own, read: no helper is written out
+t_network_application_description::set_max_players(int)	62bdb655d316	names2	Complete's own, read: no helper is written out
+t_network_application_description::set_password(const std::string &)	ee7665a1c437	names2	Complete's own, read: no helper is written out
+t_network_application_description::t_network_application_description(bool)	14f86ecb34f7	names2	Complete's own, read: no helper is written out
+t_network_application_description::t_network_application_description(const std::string &, bool)	52aa317a2085	names2	Complete's own, read: no helper is written out
+t_network_application_description::t_network_application_description(unsigned long)	0aa5c7a325f2	names2	Complete's own, read: no helper is written out

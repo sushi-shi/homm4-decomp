@@ -1,0 +1,20 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+capitalize_words(const std::string &)	fcdbfd06463f	names2	read beside 2002, nothing lost
+is_character_part_of_word(char)	dc316fc8bb2f	names2	read beside 2002, nothing lost
+replace_keywords(const std::string &, const std::string &, const std::string &)	817659fca22f	names2	read beside 2002, nothing lost
+replace_keywords(const std::string &, const std::string &, const std::string &, const std::string &, const std::string &)	2b1a32401b0f	names2	read beside 2002, nothing lost
+replace_keywords(const std::string &, const std::string &, const std::string &, const std::string &, const std::string &, const std::string &, const std::string &)	1d8038a2460e	names2	read beside 2002, nothing lost
+replace_keywords(const std::string &, const t_material_array &)	6c6d4b5d5f67	names2	read beside 2002, nothing lost
+replace_keywords(const std::string &, const t_skill &)	63437dea4231	names2	read beside 2002, nothing lost
+replace_keywords(const std::string &, int, t_creature_type, bool)	cbe248887bd5	names2	read beside 2002, nothing lost
+replace_keywords(const std::string &, int, t_material)	e2982f9f515b	names2	read beside 2002, nothing lost
+replace_keywords(const std::string &, t_skill_type, t_skill_mastery)	4b84b3ce241d	names2	read beside 2002, nothing lost
+t_keyword_replacer::add_creature(int, t_creature_type, bool)	8c44f0c8b5b5	names2	read beside 2002, nothing lost
+t_keyword_replacer::add_hero_to_creature_list(const std::string &)	21b23731265f	names2	read beside 2002, nothing lost
+t_keyword_replacer::add_material(int, t_material)	dae7b530a309	names2	read beside 2002, nothing lost
+t_keyword_replacer::add_materials(const t_material_array &)	e9e8d201832c	names2	read beside 2002, nothing lost
+t_keyword_replacer::add_to_list(const std::string &, int, const std::string &)	bae6019334d9	names2	read beside 2002, nothing lost
+t_keyword_replacer::operator()(const std::string &) const	0273634daa55	names2	2002 has four calls more in front of the result, probably an assert on a bool of a free function; not found
+t_keyword_replacer::replace_word(const std::string &) const	607d8774d6f4	names2	read beside 2002, nothing lost
+t_keyword_replacer::~t_keyword_replacer()	b4f911769096	names2	read beside 2002, nothing lost

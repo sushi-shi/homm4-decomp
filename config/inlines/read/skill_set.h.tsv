@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_skill_set::t_skill_set()	b4f911769096	names2	equal to 2002 in size and calls
+t_skill_set::t_skill_set(const std::bitset<k_skill_type_count> &)	b4f911769096	names2	equal to 2002 in size and calls

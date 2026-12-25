@@ -33,10 +33,8 @@ bool t_caravan::add_caravan_to_army(t_creature_array& army)
 {
 	t_creature_array* source = this;
 
-	for (int pass = 0; pass < 2; pass++)
+	for (int pass = 0; pass < 2 && !source->empty(); pass++)
 	{
-		if (source->empty())
-			break;
 		for (int i = 0; i < k_size; i++)
 		{
 			if ((*source)[i].get_number() == 0)
@@ -44,18 +42,16 @@ bool t_caravan::add_caravan_to_army(t_creature_array& army)
 
 			int slot;
 
-			if (!army[i].can_add((*source)[i]))
+			if (army[i].can_add((*source)[i]))
+				slot = i;
+			else
 			{
-				for (slot = 0; slot < k_size; slot++)
-				{
-					if (army[slot].can_add((*source)[i]))
-						break;
-				}
+				slot = 0;
+				while (slot < k_size && !army[slot].can_add((*source)[i]))
+					slot++;
 				if (slot == k_size)
 					continue;
 			}
-			else
-				slot = i;
 
 			t_counted_ptr<t_creature_stack> stack = new t_creature_stack;
 
@@ -137,11 +133,10 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 		map_point.column = get<int>(stream);
 		map_point.level = get<unsigned char>(stream);
 
-		t_level_map_point_2d    point = map_point;
-		t_adventure_tile const* tile = &m_map->get_adv_tile(point);
+		t_adventure_tile const* tile = &m_map->get_adv_tile(t_level_map_point_2d(map_point));
 		int const*              trigger;
 
-		for (trigger = tile->triggers_begin(false); m_destination == 0 && trigger != tile->triggers_end(false); ++trigger)
+		for (trigger = tile->triggers_begin(false); m_destination.get() == 0 && trigger != tile->triggers_end(false); ++trigger)
 		{
 			t_abstract_adv_object* object = &m_map->get_object(*trigger);
 			t_town*                town = dynamic_cast<t_town*>(object);
@@ -149,7 +144,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 			if (town != 0)
 				m_destination = town;
 		}
-		if (m_destination == 0)
+		if (m_destination.get() == 0)
 			return false;
 
 		t_adventure_object* origin = 0;
@@ -158,9 +153,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 		map_point.column = get<int>(stream);
 		map_point.level = get<unsigned char>(stream);
 
-		t_level_map_point_2d origin_point = map_point;
-
-		tile = &m_map->get_adv_tile(origin_point);
+		tile = &m_map->get_adv_tile(t_level_map_point_2d(map_point));
 
 		bool is_town = false;
 		bool is_owned = false;
@@ -199,7 +192,7 @@ bool t_caravan::read(std::streambuf& stream, unsigned short version)
 		unsigned int id = read_adventure_global_id(stream);
 
 		m_destination = dynamic_cast<t_town*>(m_map->get_object_by_global_id(id));
-		if (m_destination == 0)
+		if (m_destination.get() == 0)
 			return false;
 		if (!read_string16(stream, m_origin_name))
 			return false;

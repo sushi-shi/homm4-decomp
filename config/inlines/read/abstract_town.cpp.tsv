@@ -1,0 +1,46 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::read_old_built_in_event(std::streambuf &, int, t_ownable_built_in_event &)	7df13484f6fe	names2	read beside 2002, nothing lost
+-::read_old_timed_event(std::streambuf &, int, t_ownable_timed_event &)	9af66575cc16	names2	read beside 2002, nothing lost
+t_abstract_town::add_hero_to_nobility_list(t_hero *)	2918d9884a1b	names2	read beside 2002, nothing lost
+t_abstract_town::clear_nobility_heroes()	57e6a16fa4f5	names2	read beside 2002, nothing lost
+t_abstract_town::compute_scouting_range() const	0f51054b179e	names2	read beside 2002, nothing lost
+t_abstract_town::destroy()	d86579f10a91	names2	read beside 2002, nothing lost
+t_abstract_town::get_balloon_help() const	932fe9af931c	names2	read beside 2002, nothing lost
+t_abstract_town::get_best_nobility_hero() const	115ba61ec956	names2	read beside 2002, nothing lost
+t_abstract_town::get_castle_level() const	2f6b8a0533b1	names2	read beside 2002, nothing lost
+t_abstract_town::get_grail_data() const	080f7fa6370c	names2	read beside 2002, nothing lost
+t_abstract_town::get_highest_nobility_priority() const	1e0ee21039f2	names2	read beside 2002, nothing lost
+t_abstract_town::get_lowest_nobility_priority() const	9281fac4b7a0	names2	read beside 2002, nothing lost
+t_abstract_town::get_magic_dampener_bonus() const	3be76e951c91	names2	not in 2002
+t_abstract_town::get_name() const	96d0638a38b7	names2	read beside 2002, nothing lost
+t_abstract_town::get_nobility_bonus() const	9f7d0327a8f6	names2	read beside 2002, nothing lost
+t_abstract_town::get_towndwelling_count() const	b7d3aec93f0d	names2	read beside 2002, nothing lost
+t_abstract_town::gets_global_grail_effects(t_town_type) const	9144dce7febe	names2	read beside 2002, nothing lost
+t_abstract_town::initialize(t_adventure_map &)	8c978a41c6dd	names2	read beside 2002, nothing lost
+t_abstract_town::is_deleted_by_deletion_marker() const	471923a36e09	names2	read beside 2002, nothing lost
+t_abstract_town::on_adventure_map_destruction()	4743a5343b9c	names2	2002 two bytes more in front of the call of the base, unknown
+t_abstract_town::post_change()	e34f32a3210c	names2	read beside 2002, nothing lost
+t_abstract_town::preplacement(t_adventure_map &, int)	3b03dde43b62	names2	read beside 2002, nothing lost
+t_abstract_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	1a22e211f1b2	names2	read beside 2002, nothing lost
+t_abstract_town::read_ai_importance_from_map(std::streambuf &, int)	68a488adf9f6	names2	read beside 2002, nothing lost
+t_abstract_town::read_buildings_from_map(std::streambuf &, int, bool &)	53d776d78bd6	names2	read beside 2002, nothing lost
+t_abstract_town::read_built_in_events_from_map(std::streambuf &, int)	abe3046738bf	names2	read beside 2002, nothing lost
+t_abstract_town::read_continuous_events_from_map(std::streambuf &, int)	aff048da9ab2	names2	read beside 2002, nothing lost
+t_abstract_town::read_events(std::streambuf &, int)	83d45c1507c1	names2	2002 has no reading of the old events (version < 9); nothing else lost
+t_abstract_town::read_garrison_from_map(std::streambuf &, int, bool &)	77d32da4454f	names2	read beside 2002, nothing lost
+t_abstract_town::read_map_data(std::streambuf &, t_progress_handler *, bool &, bool &, bool &, t_skill_set &, t_skill_set &)	fae5401f48fa	names2	read beside 2002, nothing lost
+t_abstract_town::read_map_data(std::streambuf &, t_progress_handler *, bool &, bool &, bool &, t_skill_set &, t_skill_set &, int)	c4660470d089	names2	read beside 2002, nothing lost
+t_abstract_town::read_name_from_map(std::streambuf &, int)	a8c54551d3c4	names2	read beside 2002, nothing lost
+t_abstract_town::read_player_color_from_map(std::streambuf &, int)	1998e0242300	names2	read beside 2002, nothing lost
+t_abstract_town::read_postplacement(t_adventure_map &)	5460b4c33b26	names2	read beside 2002, nothing lost
+t_abstract_town::read_school_skills_from_map(std::streambuf &, int, bool &, t_skill_set &, t_skill_set &)	b34a1546dab7	names2	read beside 2002, nothing lost
+t_abstract_town::read_timed_events_from_map(std::streambuf &, int)	d4f520d0a61c	names2	read beside 2002, nothing lost
+t_abstract_town::read_triggerable_events_from_map(std::streambuf &, int)	6a4430480bb4	names2	read beside 2002, nothing lost
+t_abstract_town::remove_hero_from_nobility_list(t_hero *)	7637c3be7a59	names2	read beside 2002, nothing lost
+t_abstract_town::set_owner(int)	15d73f6f8590	names2	read beside 2002, nothing lost
+t_abstract_town::t_abstract_town(const std::string &)	0cfaa4954568	names2	2002 set one member more to 0 in front of the events
+t_abstract_town::t_abstract_town(t_abstract_town *)	7af81115047c	names2	read beside 2002, nothing lost
+t_abstract_town::write(std::streambuf &) const	87f6c5fc49b9	names2	read beside 2002, nothing lost
+t_abstract_town::write_events(std::streambuf &) const	55f633bfff23	names2	read beside 2002, nothing lost
+t_abstract_town::~t_abstract_town()	705fb1d95b06	names2	read beside 2002, nothing lost

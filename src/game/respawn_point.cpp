@@ -10,6 +10,7 @@
 #include "creature_traits.h"
 #include "player.h"
 #include "random_monster.h"
+#include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "va.h"
 
@@ -39,7 +40,7 @@ t_respawn_point::t_respawn_point(t_town_type alignment, int creature_experience,
 		m_hero_experience = 0;
 	}
 	else if (m_creature_experience + m_hero_experience > k_maximum_experience)
-		m_hero_experience = k_maximum_experience - m_creature_experience;
+		m_hero_experience = k_maximum_experience - creature_experience;
 }
 
 VA(0x00802d70, 0x280)
@@ -54,17 +55,16 @@ t_respawn_point::t_respawn_point(std::streambuf& stream, unsigned short version)
 	m_on_water = get<unsigned char>(stream) != 0;
 	m_patrol_radius = get<unsigned char>(stream);
 	m_patrol_type = static_cast<t_patrol_type>(get<unsigned char>(stream));
-	m_location.row = get<unsigned int>(stream);
-	m_location.column = get<unsigned int>(stream);
-	m_location.level = get<unsigned int>(stream);
-	m_location.on_bridge = get<bool>(stream);
+	stream >> m_location;
 }
 
 // The day does not matter any more, the experience does not grow.
 VA(0x00803030, 0x1a)
 int t_respawn_point::get_current_xp(int day) const
 {
-	return static_cast<int>(m_creature_experience + 0.5) + m_hero_experience;
+	double experience = m_creature_experience + 0.5;
+
+	return static_cast<int>(experience) + m_hero_experience;
 }
 
 VA(0x00803050, 0x4)
@@ -136,9 +136,6 @@ bool t_respawn_point::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_on_water);
 	put<unsigned char>(stream, m_patrol_radius);
 	put<unsigned char>(stream, m_patrol_type);
-	put<unsigned int>(stream, m_location.row);
-	put<unsigned int>(stream, m_location.column);
-	put<unsigned int>(stream, m_location.level);
-	put<bool>(stream, m_location.on_bridge);
+	stream << m_location;
 	return true;
 }

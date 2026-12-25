@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_campaign_position_choice::clear()	63e42797bd8a	names2	new in Complete, read without 2002
+t_campaign_position_choice::clear_custom_text(t_player_color)	3c2dd20d2952	names2	new in Complete, read without 2002
+t_campaign_position_choice::read(std::streambuf &)	538010a21079	names2	new in Complete, read without 2002
+t_campaign_position_choice::t_campaign_position_choice()	da51565b7ac7	names2	new in Complete, read without 2002

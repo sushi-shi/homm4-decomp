@@ -1,0 +1,17 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+allowed_by_default(t_artifact_type)	89fe0df44818	names5	equal to 2002
+get_artifact_type_name(t_artifact_type)	75a6b1801cc8	names5	equal to 2002
+get_cost(t_artifact_type)	f0d89e6bd32b	names5	equal to 2002
+get_expansion_version(t_artifact_type)	c82b004f1e97	names5	not in 2002 with this signature; read, no helper is written out
+get_help_text(t_artifact_type)	f091f3fff662	names5	equal to 2002
+get_history_text(t_artifact_type)	067d5d2a960f	names5	equal to 2002
+get_icon(t_artifact_type)	be23c0b7592e	names5	2002 has a named local more (+6)
+get_level(t_artifact_type)	122594f40ee0	names5	equal to 2002
+get_name(t_artifact_type, bool)	ab854d7e5c83	names5	equal to 2002
+get_pickup_text(t_artifact_type)	930cf66a983e	names5	equal to 2002
+get_potion_effect(t_artifact_type)	564083611fba	names5	2002 had one potion more in the table (+20)
+get_properties(t_artifact_type)	25770b605375	names5	the part with the expansion is of Complete; the rest agrees with 2002
+get_slot(t_artifact_type)	d8c2dfa97433	names5	equal to 2002
+is_cut(t_artifact_type)	ec253594d1ac	names5	equal to 2002
+read_file_id(std::string)	19be6c600be7	names5	equal to 2002

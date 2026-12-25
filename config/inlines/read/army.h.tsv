@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_army::ai_value() const	3f055bfb0a23	names3	2002 copies the point twice; the form with the copy is not that of the game
-t_army::get_boat_type() const	6eea61311dbc	names3	read beside 2002, nothing lost
-t_army::get_creatures()	080f7fa6370c	names3	read beside 2002, nothing lost
-t_army::get_creatures() const	080f7fa6370c	names3	read beside 2002, nothing lost
-t_army::get_destination() const	96c1f434f6e4	names3	read beside 2002, nothing lost
-t_army::get_path() const	6ea9654d47fd	names3	read beside 2002, nothing lost
-t_army::get_sleeping() const	1675135cbfcc	names3	read beside 2002, nothing lost
-t_army::set_boat_type(t_town_type)	3c9e910cecf9	names3	read beside 2002, nothing lost
-t_army::set_sleeping(bool)	648e08df8666	names3	read beside 2002, nothing lost
-t_army::teleport(const t_adv_map_point &)	b3061f25cd1a	names3	read beside 2002, nothing lost
+t_army::ai_value() const	3f055bfb0a23	codecs2	0x520b30: the names are built in place
+t_army::get_boat_type() const	6eea61311dbc	codecs2	0x520b30: the names are built in place
+t_army::get_creatures()	080f7fa6370c	codecs2	0x520b30: the names are built in place
+t_army::get_creatures() const	080f7fa6370c	codecs2	0x520b30: the names are built in place
+t_army::get_destination() const	96c1f434f6e4	codecs2	0x520b30: the names are built in place
+t_army::get_path() const	6ea9654d47fd	codecs2	0x520b30: the names are built in place
+t_army::get_sleeping() const	1675135cbfcc	codecs2	0x520b30: the names are built in place
+t_army::set_boat_type(t_town_type)	3c9e910cecf9	codecs2	0x520b30: the names are built in place
+t_army::set_sleeping(bool)	648e08df8666	codecs2	0x520b30: the names are built in place
+t_army::teleport(const t_adv_map_point &)	b3061f25cd1a	codecs2	0x520b30: the names are built in place

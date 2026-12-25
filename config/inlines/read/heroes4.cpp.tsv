@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_game::free_materials()	b4f911769096	h4-leaf2	size and calls equal to 2002
+-::t_game::get_main_window_caption() const	92af5e6361e7	h4-leaf2	size and calls equal to 2002
+-::t_game::idle()	6708fa89d597	h4-leaf2	form of 2002: if and two returns
+-::t_game::initialize()	f01e20ce978f	h4-leaf2	open: 86 to 100 tuples too cheap; 2002 is longer without a call at three places both have: 12 bytes behind _chdir("data"), 16 at the animated cursor, 49 in the switch over the resolution
+-::t_game::menu_click(int)	d5aa0f6369a1	h4-leaf2	size and calls equal to 2002
+-::t_game::t_game()	b4f911769096	h4-leaf2	size and calls equal to 2002
+-::t_game::~t_game()	b4f911769096	h4-leaf2	size and calls equal to 2002
+-::t_gray_window::paint(t_paint_surface &)	9bd635b119cb	h4-leaf2	form of 2002 up to get_data_ptr: a black pixel of its own; behind it 2002 has another loop, not found
+-::t_gray_window::t_gray_window(const t_screen_rect &, t_window *)	7433cfc8b0ac	h4-leaf2	size and calls equal to 2002

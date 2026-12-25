@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_random_number_generator::get_seed() const	a570039aa109	codecs2	0x603690: the count is raised through the pair of insert
+t_combat_random_number_generator::operator()(int, int, int, int)	19f679674616	codecs2	0x603690: the count is raised through the pair of insert
+t_combat_random_number_generator::operator()(int, int, int, int, int)	47c66c57b2f8	codecs2	0x603690: the count is raised through the pair of insert
+t_combat_random_number_generator::operator()(unsigned int, int, int, int)	19f679674616	codecs2	0x603690: the count is raised through the pair of insert
+t_combat_random_number_generator::t_key::t_key(unsigned int, unsigned int, int)	2b3bedc6e4c0	codecs2	0x603690: the count is raised through the pair of insert
+t_combat_random_number_generator::get_seed() const	a570039aa109	names1	Complete's own, not in 2002; read, nothing written out
+t_combat_random_number_generator::operator()(int, int, int, int)	19f679674616	names1	Complete's own, not in 2002; read, nothing written out
+t_combat_random_number_generator::operator()(int, int, int, int, int)	47c66c57b2f8	names1	Complete's own, not in 2002; read, nothing written out
+t_combat_random_number_generator::operator()(unsigned int, int, int, int)	19f679674616	names1	Complete's own, not in 2002; read, nothing written out
+t_combat_random_number_generator::t_key::t_key(unsigned int, unsigned int, int)	2b3bedc6e4c0	names1	Complete's own, not in 2002; read, nothing written out

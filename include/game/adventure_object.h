@@ -120,14 +120,8 @@ public:
 	virtual std::string                get_balloon_help() const;
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
-	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
-	{
-		return 0;
-	}
-	virtual float                      ai_activation_value_drop(t_creature_array const& army) const
-	{
-		return 0;
-	}
+	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const;
+	virtual float                      ai_activation_value_drop(t_creature_array const& army) const;
 	virtual bool                   blocks_army(t_creature_array const& army, t_path_search_type search_type) const;
 	virtual void                   destroy();
 	virtual t_bitmap_cursor const&     get_cursor(t_adventure_map_window const& window, t_army const* army) const;
@@ -231,5 +225,16 @@ protected:
 	t_adv_map_point  m_position;
 	int              m_move_count;
 };
+
+// Evidence: the copies in abstract_town.cpp stand behind that of read_postplacement, so they are defined behind the class.
+inline float t_adventure_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
+{
+	return 0;
+}
+
+inline float t_adventure_object::ai_activation_value_drop(t_creature_array const& army) const
+{
+	return 0;
+}
 
 #endif

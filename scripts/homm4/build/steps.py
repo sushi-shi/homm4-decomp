@@ -12,7 +12,7 @@ is too long, missing or in another place moves everything behind it:
     filler      the same function and length, but not the same distance to the next one
     order       a function stands at another place of its unit (`homm4 order`)
     thunk       the same for an adjustor of a virtual function
-    fold        LINK kept another of several equal functions
+    fold        LINK kept another of several equal functions, or did not merge their adjustors for that reason
     object      an inline function stands in another object, because an earlier one needed it there or here
     missing     we have no function of its names
     ours only   the executable has none of its names
@@ -24,6 +24,7 @@ choice among equal functions, so `fold` also holds what follows from other cause
 """
 from __future__ import annotations
 
+import struct
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Container, Iterator
@@ -171,9 +172,20 @@ class Walk:
     def our_cause(self, item: Item, there: int | None) -> str:
         back = self.images.back.get(item.function) or [rva for rva in [there] if rva is not None]
         if not back:
-            return "library" if item.function >= self.library else "ours only"
+            return "library" if item.function >= self.library else "fold" if self.jumps_to_merged(item) else "ours only"
         return self.cause(item._replace(function=min(back)), item.rva)
 
+
+    def jumps_to_merged(self, item: Item) -> bool:
+        """Whether it is an adjustor of a function that LINK merged there. Two adjustors are equal for LINK only if their functions are
+        one already, so it merges them only when it has kept the right copy of the function."""
+        if not THUNK.search(self.images.titles.get(item.function, "")):
+            return False
+        ours = self.beside.ours
+        code = ours.read(item.rva, item.size)
+        jump = code.rfind(b"\xe9", 0, len(code) - 4)
+        target = item.rva + jump + 5 + struct.unpack_from("<i", code, jump + 1)[0] if jump >= 0 else 0
+        return any(len(self.images.names[rva]) > 1 for rva in self.images.back.get(target, ()))
 
     def in_place(self, gone: Container[str]) -> int:
         """How many bytes of the original would stand at their address if the steps of these causes were gone."""

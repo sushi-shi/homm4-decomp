@@ -2,5 +2,5 @@
 name	hash	note
 t_play_combat_animation::on_idle()	47a939a4127b	compiled without the one `self` for the whole function, with one in each of the four blocks that end the animation or call the handler: equal but for 3 bytes at the assert, what a line number below 128 would give
 t_play_combat_animation::set_reverse(bool)	57dece472943	equal to 2002
-t_play_combat_animation::t_play_combat_animation(t_combat_creature &, t_direction, t_combat_actor_action_id, bool)	e694283d9ce3	compiled without clear_spell and the branch for the dead, with two calls of the creature in their place, each behind a comparison of the action: equal; which two functions without arguments they are is not known
+t_play_combat_animation::t_play_combat_animation(t_combat_creature &, t_direction, t_combat_actor_action_id, bool)	e694283d9ce3	only listed on 25 December, nothing compiled; untried: the names of the two functions out of the creature's functions without arguments that 2002 has and Complete lacks; before: compiled without clear_spell and the branch for the dead, with two calls of the creature in their place, each behind a comparison of the action: equal; which two functions without arguments they are is not known
 t_play_combat_animation::~t_play_combat_animation()	b4f911769096	equal to 2002

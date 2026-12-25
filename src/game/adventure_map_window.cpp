@@ -775,8 +775,10 @@ void t_adventure_map_window::check_enemy_attack(t_army* army, t_handler handler)
 	t_level_map_point_2d enemy_position = enemy->get_position(); // Dead in retail (never read)
 
 	// In the debug build the enemy could retreat here:
-	//     if ((abs(enemy_position.row - position.row) > 1 || abs(enemy_position.column - position.column) > 1)
-	//         && enemy->ai_value() * 5.0 <= army->ai_value() && attempt_retreat(enemy, direction, this))
+	//     if ((abs(enemy_position.row - position.row) > 1
+	//          || abs(enemy_position.column - position.column) > 1)
+	//         && enemy->ai_value() * 5.0 <= army->ai_value()
+	//         && attempt_retreat(enemy, direction, this))
 	//         return;
 	//
 	// Evidence: with these lines all calls and the size equal those of the debug build. The Mac

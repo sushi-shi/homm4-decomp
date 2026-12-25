@@ -90,26 +90,29 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         f"**Linked executable and the original** (linked {state.date}): each section byte for byte at the same file offset, so one",
         "function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The",
         "original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was",
-        "changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot become equal.", "",
+        "changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.", "",
         *table("lrrrr", ("Section", "Identical bytes", "Identical", "Size in the file (original / ours)", "Size in memory (original / ours)"),
                *((f"`{p.name}`" if p.name.startswith(".") else p.name, f"{p.same:,} / {p.bytes:,}", share(p), pair(p.size, p.our_size),
                   pair(p.memory, p.our_memory) if p.memory else "") for p in state.parts)), "",
         "The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it",
         "is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address",
         "counts as different with all its bytes. Unknown is what refers to something that has no name in the original, mostly in the",
-        "libraries. What nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
+        "libraries. Type information without a name there is equal if all that it holds is, down to the names of the classes. What",
+        "nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
         "Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts",
-        "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). One more object holds no code and no data. It",
-        "only names four functions of the C runtime that missing C files of GameSpy called.", "",
+        "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). Seven small C files stand for GameSpy's library,",
+        "whose functions LINK dropped: its data, 2,876 bytes of `.bss`, and the names of what its functions called. Which of these names",
+        "are proven, which only GameSpy's own kit shows and which are chosen stands in",
+        "[docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).", "",
         *table("lrrrr", ("Section", "Equal", "Unknown", "Different", "Stand-ins"),
                *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)"
                                          for count in (p.beside, p.unknown, size - p.beside - p.unknown - p.cut, p.cut)))
                  for p in state.parts if p.beside for size in [min(p.size, p.memory)])), "",
-        "Known gaps: data of the original for which we have no variable, listed in",
-        "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
-        *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),
-               *((f"`{gap.start + 0x400000:#x}`", f"`{gap.section}`", f"{gap.end - gap.start:,}", f"`{gap.before}`, `{gap.after}`",
-                  gap.conclusion) for gap in tables.gaps())), ""]
+        *(("Known gaps: data of the original for which we have no variable, listed in",
+           "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
+           *table("llrll", ("Address", "Section", "Bytes", "Between", "What it seems to be"),
+                  *((f"`{gap.start + 0x400000:#x}`", f"`{gap.section}`", f"{gap.end - gap.start:,}", f"`{gap.before}`, `{gap.after}`",
+                     gap.conclusion) for gap in gaps)), "") if (gaps := tables.gaps()) else ())]
 
 
 def block(rows: dict[int, Row], state: link_state.State | None) -> str:

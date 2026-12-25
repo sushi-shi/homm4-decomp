@@ -50,7 +50,7 @@ from typing import NamedTuple
 from homm4 import model
 from homm4.build import vendor
 from homm4.build.beside import EQUAL, UNKNOWN, Beside
-from homm4.build.link import CALLED, IMAGE
+from homm4.build.link import IMAGE
 from homm4.census.link_order import in_order
 from homm4.core import linker_map, tables, tsv
 from homm4.core.pe import Pe
@@ -174,11 +174,12 @@ class Images:
 def whole(images: Images) -> None:
     """The sections, the functions, the imports and the Rich header."""
     theirs, ours = images.theirs, images.ours
+    original = link_state.original(theirs, ours)
     print(f"{'section':<10}{'there':>22}{'here':>22}{'equal bytes at the same offset':>34}")
     for section in theirs.sections:
         other = ours.section(section.name)
         size = min(section.stored, other.stored)
-        same = sum(map(int.__eq__, theirs.data[section.raw:section.raw + size], ours.data[other.raw:other.raw + size]))
+        same = sum(map(int.__eq__, original[section.raw:section.raw + size], ours.data[other.raw:other.raw + size]))
         print(f"{section.name:<10}{section.rva:>#12x}{section.size:>#10x}{other.rva:>#12x}{other.size:>#10x}"
               f"{same:>18,} of {section.stored:>10,}")
     own = {rva for functions in images.there.values() for rva in functions}
@@ -207,8 +208,7 @@ def whole(images: Images) -> None:
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
     cut = sum(end - start for rows in vendor.cut_out().values() for start, end in rows)
     print(f"[link-diff] stand-ins, not recovered: {cut:,} bytes "
-          f"cut out of the original ({vendor.STAND_INS.name}); 1 object without code or data that names {', '.join(CALLED)}, for C files "
-          "of GameSpy that we do not have")
+          f"cut out of the original ({vendor.STAND_INS.name}); C files stand for GameSpy's library (docs/cleanup/levers.md)")
     for gap in tables.gaps():
         print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
               f"{gap.before} and {gap.after}: {gap.conclusion}")

@@ -15,7 +15,8 @@ from homm4.sema.function import selects
 def chosen(target: str, reader: leads.Leads) -> list[str]:
     source = ours.source()
     if target in source.order:
-        some = [name for name, start in reader.pairing.taken.items() if source.functions[name].unit == target and not tree.library(name)]
+        some = [name for name in reader.pairing.taken
+                if name in source.functions and source.functions[name].unit == target and not tree.library(name)]
         return sorted(some, key=lambda name: source.functions[name].place)
     if target.lower().startswith("0x"):
         place = int(target, 16)

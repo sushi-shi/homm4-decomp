@@ -52,5 +52,9 @@ Nothing of it is here. The files have a copyright line of GameSpy Industries and
 with the source release of Aliens versus Predator 2 by Monolith Productions (July 2002), whose agreement forbids passing it
 on.
 
-For `homm4 link`, `config/retail/vendor-imports.tsv` and `config/retail/stand-ins.tsv` say what the missing libraries supply
-and which ranges of the executable stand for them. Nothing of that counts as reconstructed.
+The import libraries of Bink and Miles are not here either. `homm4 link` makes them as their maker did: LINK 6.00.8447 writes one
+beside a DLL. `config/retail/imports/` has such a DLL for each, with the vendor's exports and empty functions. The same was done
+for Bink 1.0p, whose own library came with the source of Jedi Outcast, and the result is that library, byte for byte.
+
+For what else `homm4 link` misses, `config/retail/stand-ins.tsv` says which ranges of the executable stand for it. Nothing of that
+counts as reconstructed.

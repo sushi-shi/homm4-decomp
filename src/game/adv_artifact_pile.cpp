@@ -7,6 +7,7 @@
 #include "army.h"
 #include "creature_array.h"
 #include "dialog_booty.h"
+#include "function_handler.h"
 #include "handler.h"
 #include "object_registration.h"
 #include "options.h"

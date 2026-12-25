@@ -3046,10 +3046,9 @@ void t_sequence_actions::operator()(t_combat_creature& creature)
 
 // The handler is called at the end of the animation, after the handler that is already there.
 //
-// FLAGGED FOR CLEANUP (accepted for 100%): the closing `return;`. It leaves a second destructor of
-// the parameter `handler` at the end, which nothing reaches. What is known: the original has this
-// destructor, in version 1.0 too, as a second exit from the function would leave it. The debug
-// build would be the same with the `return;` and without.
+// Chosen for the match, not proven: the closing `return;`. At the end of the original stands a
+// second destructor of the parameter `handler` that nothing reaches, in version 1.0 too, as a
+// second exit from the function leaves it. The debug build would be the same without the `return;`.
 VA(0x005f4660, 0x186)
 void t_combat_creature::append_handler(t_handler_1<t_combat_creature&> handler)
 {

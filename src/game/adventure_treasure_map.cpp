@@ -22,7 +22,7 @@ t_adventure_treasure_map::t_adventure_treasure_map(t_screen_rect const& rect, t_
 	t_map_renderer::move_view(t_screen_point(0, 0), t_screen_point(get_width(), get_height()));
 
 	t_adventure_map* map = frame->get_map();
-	t_adv_map_point  position(point, true);
+	t_adv_map_point  position = t_adv_map_point(point, true);
 
 	m_marker = new t_path_arrow(k_direction_count, k_direction_count, k_path_arrow_green);
 	m_marker->place(*map, position);

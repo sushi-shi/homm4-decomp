@@ -40,8 +40,6 @@ class t_hero;
 class t_progress_handler;
 class t_skill_set;
 
-bool is_legal(t_town_type town, t_town_building building); // whether such a town can have the building
-
 extern t_external_string const k_named_object_balloon_help; // "%name" and "%type" of a town
 
 bool is_legal(t_town_type town, t_town_building building); // whether such a town can have the building

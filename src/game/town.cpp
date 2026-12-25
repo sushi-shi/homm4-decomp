@@ -1871,6 +1871,23 @@ int t_town::get_growth(t_town_building building) const
 	return growth;
 }
 
+// Dead in retail (never called).
+int t_town::get_growth(t_creature_type creature) const
+{
+	t_creature_traits const& traits = get_traits(creature);
+
+	if (traits.alignment != m_type)
+		return 0;
+
+	t_town_building building = traits.dwelling;
+	int             dwelling = building - k_building_dwelling_1;
+
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
+	if (!has(building))
+		return 0;
+	return get_growth(building);
+}
+
 DATA(0x00acfaa0)
 static t_external_string const k_weekly_growth_title("town_weekly_growth_title.misc");
 DATA(0x00acfa88)
@@ -2015,6 +2032,21 @@ static bool number_needs_decimal(int population)
 	if (fraction < k_population_scale / 20 || fraction > k_population_scale - k_population_scale / 20)
 		return false;
 	return true;
+}
+
+// Dead in retail (never called).
+void t_town::display_growth_breakdown_window(t_creature_type type, t_window* window)
+{
+	t_creature_traits const& traits = get_traits(type);
+
+	if (traits.alignment != m_type)
+		return;
+
+	t_town_building building = traits.dwelling;
+	int             dwelling = building - k_building_dwelling_1;
+
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
+	display_growth_breakdown_window(building, window);
 }
 
 VA(0x00899930, 0x2d)
@@ -2234,6 +2266,7 @@ static void aid_adjacent_armies(t_town* town, int restored, int maximum)
 	t_level_map_point_2d position = town->get_position();
 	t_level_map_point_2d point;
 	t_map_point_2d       cell;
+	t_map_point_2d       corner; // Dead in retail (never used)
 	t_map_point_2d       size = footprint.get_size();
 	t_map_point_2d       offset;
 	t_player*            owner = town->get_owner();
@@ -2261,10 +2294,13 @@ static void aid_adjacent_armies(t_town* town, int restored, int maximum)
 				{
 					t_army* army = dynamic_cast<t_army*>(&map->get_adv_object(*trigger));
 
-					if (army == 0 || army->is_boat())
+					if (army == 0)
 						continue;
-					if (same_team(owner, army->get_owner()))
-						give_spell_points(*army, restored, maximum);
+					if (army->is_boat())
+						continue;
+					if (!same_team(owner, army->get_owner()))
+						continue;
+					give_spell_points(*army, restored, maximum);
 				}
 			}
 		}
@@ -2543,6 +2579,8 @@ void add_spell(t_spell spell, std::vector<t_guild_spell>& spells, std::bitset<k_
 {
 	t_guild_spell guild_spell;
 
+	assert(spell >= 0 && spell < k_spell_count);
+	assert(is_teachable(spell));
 	assert(!chosen_spells[spell]);
 	guild_spell.spell = spell;
 	guild_spell.is_available = false;
@@ -2638,8 +2676,8 @@ VA(0x0089b490, 0xfd)
 inline void add_random_spell(std::vector<t_guild_spell>& spells, std::bitset<k_spell_count>& possible_spells,
                              std::bitset<k_spell_count>& chosen_spells, t_adventure_map& map)
 {
-	unsigned int number = random(possible_spells.count());
-	t_spell      spell;
+	int     number = random(possible_spells.count());
+	t_spell spell;
 
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
@@ -3435,7 +3473,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 				loser_is_local = true;
 		}
 	}
-	if (killed_creatures || heroes.size() != 0)
+	if (killed_creatures || !heroes.empty())
 	{
 		if (victor_is_local || loser_is_local)
 		{
@@ -3443,7 +3481,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			t_hero_keyword_replacer replacer;
 
 			replacer.add_keyword("%town", get_name());
-			if (heroes.size() != 0)
+			if (!heroes.empty())
 			{
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)
 					replacer.add_hero(hero->hero);

@@ -749,10 +749,14 @@ void t_calculator_base<t_traits>::left_is_same()
 		return;
 	if (m_right_priority > m_edge_priority)
 		add_transition(m_right_type, k_edge_right);
-	if (m_corner_type == m_right_type)
-		return;
-	if (m_corner_priority > m_right_priority && m_corner_priority > m_edge_priority)
-		add_transition(m_corner_type, k_edge_corner);
+	if (m_corner_type != m_right_type)
+	{
+		if (m_corner_priority > m_right_priority)
+		{
+			if (m_corner_priority > m_edge_priority)
+				add_transition(m_corner_type, k_edge_corner);
+		}
+	}
 }
 
 template <class t_traits>
@@ -782,10 +786,14 @@ void t_calculator_base<t_traits>::right_is_same()
 		return;
 	if (m_left_priority > m_edge_priority)
 		add_transition(m_left_type, k_edge_left);
-	if (m_corner_type == m_left_type)
-		return;
-	if (m_corner_priority > m_left_priority && m_corner_priority > m_edge_priority)
-		add_transition(m_corner_type, k_edge_corner);
+	if (m_corner_type != m_left_type)
+	{
+		if (m_corner_priority > m_left_priority)
+		{
+			if (m_corner_priority > m_edge_priority)
+				add_transition(m_corner_type, k_edge_corner);
+		}
+	}
 }
 
 template <class t_traits>

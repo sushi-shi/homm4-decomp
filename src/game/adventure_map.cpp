@@ -110,6 +110,7 @@ extern t_external_string const k_text_password_incorrect("password_incorrect_mes
 
 namespace
 {
+	DATA(0x00979ac8)
 	unsigned int const k_first_global_id = 1;
 
 	int const k_gateway_type_count = 6;
@@ -1323,10 +1324,6 @@ void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, 
 	tile.read(stream, get_tile_version_from_map_version(header.version));
 }
 
-// Evidence: in both builds the list "waiting" is destroyed before the objects are placed. A block that ends there, or a
-// function of its own, would explain it. The debug map has no such function, so the list stands here in the plain form
-// and is destroyed at the end. The debug build also has nine more bytes, the length of one x++, before the first ++object of
-// the loop that places the objects. With a block all statements agree (98.24%).
 VA(0x004d12d0, 0xca8)
 bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref const& campaign, int map_number,
                                     bool is_multi_scenario, bool can_choose_position, t_progress_handler* handler,
@@ -1405,7 +1402,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	t_object_position_list::iterator end = objects.end();
 	t_object_position_list::iterator object;
 
-	// Evidence: the list of 2002 is destroyed here, before the objects are placed, and that build expands no helper.
+	// Evidence: both builds destroy the list before the objects are placed; 2002 expands no helper and has no call here.
 	{
 		std::list<t_adventure_object*> waiting;
 
@@ -1435,7 +1432,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 		}
 	}
 
-	for (object = objects.begin(); object != end; ++object)
+	for (object = objects.begin(); object != end; object++)
 		object->object->place(*this, t_adv_map_point(object->position, false));
 
 	int id;
@@ -1476,7 +1473,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 	choose_next_month_creature();
 	start_event_record();
 	t_adv_subterranean_gate::calculate_pairs(this);
-	if (m_carry_out_data != 0)
+	if (m_carry_out_data.get() != 0)
 		distribute_artifacts(*m_carry_out_data, *this, is_multi_scenario && can_choose_position);
 	m_is_carry_out_data_stored = false;
 	return true;

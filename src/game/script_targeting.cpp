@@ -171,7 +171,7 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 	bool executed = false;
 	int  i;
 
-	// Evidence: the debug build of 2002 has an assert here. Its length is that of two tests for 0, its
+	// Evidence: the debug build has an assert here. Its length is that of two tests for 0, its
 	// words are ours. A second one stands behind the test of the hero and asks a function that
 	// returns a bool; which one is not known.
 	assert(context.army != 0 && context.adventure_map != 0);

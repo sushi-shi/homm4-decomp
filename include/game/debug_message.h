@@ -10,7 +10,6 @@
 #include <iostream>
 #include <string>
 
-void do_debug_message(std::string const& place, char const* text);
 void release_debug_close_log();
 void release_debug_log_out(std::string text);
 void release_debug_open_log();
@@ -23,6 +22,8 @@ void release_debug_open_log();
 // used it in a message that the release dropped. What it said is not known: that we send the text
 // of the exception alone is a guess, and so is the name of the macro.
 #ifdef _DEBUG
+void do_debug_message(std::string const& place, char const* text);
+
 #define DEBUG_MESSAGE(text) do_debug_message(format_string("%s(%d)", __FILE__, __LINE__), text)
 #else
 #define DEBUG_MESSAGE(text)

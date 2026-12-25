@@ -4,7 +4,7 @@ t_combat_path_blockage_map::can_place(const t_map_point_2d &, const t_combat_foo
 t_combat_path_blockage_map::mark(const t_map_point_2d &, const t_combat_footprint &, t_combat_path_blockage)	4a54e84f27f7	equal to 2002
 t_combat_path_blockage_map::mark_obstacles(t_battlefield &)	b217b15c2f78	equal to 2002
 t_combat_path_finder_base::get_path(t_map_point_2d, t_combat_path &)	2dbe0956a687	compiled without the 32 bits of the cost: equal
-t_combat_path_finder_base::mark_reachable_points(const t_combat_footprint &)	15665841b5b5	compiled without the 32 bits of the cost: +7 left behind footprint.get(), which has the length of a local set to a constant; not known
+t_combat_path_finder_base::mark_reachable_points(const t_combat_footprint &)	ea4a01c33899	equal to 2002 but for the 32 bits of the cost, which are Complete's: the column is set to 0 once more in front of its loop, as in t_quicksand::on_placed (7 bytes; that it is the column is inferred); before: compiled without the 32 bits of the cost: +7 left behind footprint.get(), which has the length of a local set to a constant; not known
 t_combat_path_finder_base::push(const t_combat_path_point &)	118a735d6ef9	compiled with a cost of 16 bits, which Complete made 32: equal
 t_combat_path_finder_base::push_first_point(const t_map_point_2d &)	481856227089	compiled with a cost of 16 bits, which Complete made 32: equal
 t_combat_path_finder_base::t_combat_path_finder_base(int)	ae5fb3412d2f	equal to 2002

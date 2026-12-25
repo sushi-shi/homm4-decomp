@@ -990,6 +990,7 @@ include/game/owned_array.h	6	0	-
 include/game/owned_ptr.h	10	0	-
 include/game/owned_scriptable_adv_object.h	1	0	-
 include/game/paint_surface.h	6	0	-
+include/game/palette_creator.h	0	0	-
 include/game/password_challenge_listener.h	0	0	-
 include/game/password_entry_listener.h	0	0	-
 include/game/path_arrow.h	0	0	-

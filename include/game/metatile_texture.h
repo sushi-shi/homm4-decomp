@@ -13,6 +13,7 @@
 
 #include "map_point_2d.h"
 #include "pixel_24.h"
+#include "resource_traits.h"
 #include "tile_size.h"
 #include "uncopyable.h"
 
@@ -82,6 +83,14 @@ public:
 
 protected:
 	std::vector<t_pixel_24> m_palette;
+};
+
+template <>
+class t_resource_traits<t_metatile_texture_24>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 // A picture in the colors of the screen.

@@ -1723,11 +1723,11 @@ double t_spell_fortune::ai_weight(t_combat_creature const& target) const
 
 	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
 
-	if (luck < -10)
-		luck = -10;
-	else if (luck > 10)
-		luck = 10;
-	return (10 - luck) * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) * value * 0.1;
+	if (luck < -k_max_luck)
+		luck = -k_max_luck;
+	else if (luck > k_max_luck)
+		luck = k_max_luck;
+	return (k_max_luck - luck) * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller()) * value * 0.1;
 }
 
 VA(0x006192b0, 0x1d0)
@@ -1742,11 +1742,11 @@ double t_spell_fortune::get_cancel_weight(t_combat_creature const& target) const
 
 	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
 
-	if (luck < -10)
-		luck = -10;
-	else if (luck > 10)
-		luck = 10;
-	value = (10 - luck) * value * 0.1;
+	if (luck < -k_max_luck)
+		luck = -k_max_luck;
+	else if (luck > k_max_luck)
+		luck = k_max_luck;
+	value = (k_max_luck - luck) * value * 0.1;
 	if (target.belongs_to_defender() == m_caster->get_controller())
 		return -value * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
 	return value;
@@ -1764,14 +1764,14 @@ double t_spell_misfortune::ai_weight(t_combat_creature const& target) const
 
 	double value = target.get_defense_decrease_ai_value(0.5, true) + target.get_defense_decrease_ai_value(0.5, false);
 
-	if (luck < -10)
-		luck = -10;
-	else if (luck > 10)
-		luck = 10;
+	if (luck < -k_max_luck)
+		luck = -k_max_luck;
+	else if (luck > k_max_luck)
+		luck = k_max_luck;
 
 	double chance = m_caster->get_spell_chance(target, m_spell);
 
-	return (luck + 10) * chance * value * 0.001;
+	return (luck + k_max_luck) * chance * value * 0.001;
 }
 
 VA(0x00619580, 0xf8)
@@ -1786,11 +1786,11 @@ double t_spell_misfortune::get_cancel_weight(t_combat_creature const& target) co
 
 	double value = target.get_defense_decrease_ai_value(0.5, true) + target.get_defense_decrease_ai_value(0.5, false);
 
-	if (luck < -10)
-		luck = -10;
-	else if (luck > 10)
-		luck = 10;
-	value = (luck + 10) * value * 0.1;
+	if (luck < -k_max_luck)
+		luck = -k_max_luck;
+	else if (luck > k_max_luck)
+		luck = k_max_luck;
+	value = (luck + k_max_luck) * value * 0.1;
 	if (target.belongs_to_defender() != m_caster->get_controller())
 		value = -value;
 	return value;
@@ -1838,11 +1838,11 @@ double t_spell_mirth::ai_weight(t_combat_creature const& target) const
 
 	double value = target.get_damage_decrease_ai_value(decrease);
 
-	if (morale < -10)
-		morale = -10;
-	else if (morale > 10)
-		morale = 10;
-	return (10 - morale) * value * 0.1 + target.get_ai_speed_value(0, 10 - morale);
+	if (morale < -k_max_morale)
+		morale = -k_max_morale;
+	else if (morale > k_max_morale)
+		morale = k_max_morale;
+	return (k_max_morale - morale) * value * 0.1 + target.get_ai_speed_value(0, k_max_morale - morale);
 }
 
 VA(0x006197d0, 0x130)
@@ -1858,11 +1858,11 @@ double t_spell_mirth::get_cancel_weight(t_combat_creature const& target) const
 	double decrease = (target.get_damage_low() + target.get_damage_high()) * 0.1;
 	double value = target.get_damage_decrease_ai_value(decrease);
 
-	if (morale < -10)
-		morale = -10;
-	else if (morale > 10)
-		morale = 10;
-	value = (10 - morale) * value * 0.1 - target.get_ai_speed_value(0, morale - 10);
+	if (morale < -k_max_morale)
+		morale = -k_max_morale;
+	else if (morale > k_max_morale)
+		morale = k_max_morale;
+	value = (k_max_morale - morale) * value * 0.1 - target.get_ai_speed_value(0, morale - k_max_morale);
 	if (target.belongs_to_defender() == m_caster->get_controller())
 		value = -value;
 	return value;
@@ -1882,11 +1882,11 @@ double t_spell_sorrow::ai_weight(t_combat_creature const& target) const
 	double decrease = (target.get_damage_low() + target.get_damage_high()) * 0.1;
 	double value = target.get_damage_decrease_ai_value(decrease);
 
-	if (morale < -10)
-		morale = -10;
-	else if (morale > 10)
-		morale = 10;
-	value = (morale + 10) * value * 0.1 - target.get_ai_speed_value(0, -10 - morale);
+	if (morale < -k_max_morale)
+		morale = -k_max_morale;
+	else if (morale > k_max_morale)
+		morale = k_max_morale;
+	value = (morale + k_max_morale) * value * 0.1 - target.get_ai_speed_value(0, -k_max_morale - morale);
 	return m_caster->get_spell_chance(target, m_spell) * value * 0.01;
 }
 
@@ -1903,11 +1903,11 @@ double t_spell_sorrow::get_cancel_weight(t_combat_creature const& target) const
 	double increase = (target.get_damage_low() + target.get_damage_high()) * 0.125;
 	double value = target.get_damage_increase_ai_value(increase);
 
-	if (morale < -10)
-		morale = -10;
-	else if (morale > 10)
-		morale = 10;
-	value = (morale + 10) * value * 0.1 + target.get_ai_speed_value(0, morale + 10);
+	if (morale < -k_max_morale)
+		morale = -k_max_morale;
+	else if (morale > k_max_morale)
+		morale = k_max_morale;
+	value = (morale + k_max_morale) * value * 0.1 + target.get_ai_speed_value(0, morale + k_max_morale);
 	if (target.belongs_to_defender() != m_caster->get_controller())
 		value = -value;
 	return value;

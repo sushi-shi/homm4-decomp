@@ -32,10 +32,7 @@ namespace
 	class t_devour_end : public t_handler_base_1<t_window*>
 	{
 	public:
-		t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count, t_combat_action_message const& message)
-			: m_battlefield(battlefield), m_creature(creature), m_message(message), m_count(count)
-		{
-		}
+		t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count, t_combat_action_message const& message);
 
 		virtual void operator()(t_window* window);
 
@@ -45,6 +42,12 @@ namespace
 		t_combat_action_message m_message;
 		int                     m_count;
 	};
+
+	t_devour_end::t_devour_end(t_battlefield& battlefield, t_combat_creature& creature, int count,
+	                           t_combat_action_message const& message)
+		: m_battlefield(battlefield), m_creature(creature), m_message(message), m_count(count)
+	{
+	}
 
 	VA(0x00552430, 0x54)
 	void t_devour_end::operator()(t_window* window)
@@ -58,10 +61,7 @@ namespace
 	class t_devour : public t_handler_base
 	{
 	public:
-		t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count)
-			: m_attacker(attacker), m_battlefield(battlefield), m_target(target), m_count(count)
-		{
-		}
+		t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count);
 
 		virtual void operator()();
 
@@ -71,6 +71,11 @@ namespace
 		t_combat_creature& m_target;
 		int                m_count;
 	};
+
+	t_devour::t_devour(t_battlefield& battlefield, t_combat_creature& attacker, t_combat_creature& target, int count)
+		: m_attacker(attacker), m_battlefield(battlefield), m_target(target), m_count(count)
+	{
+	}
 
 	VA(0x00552490, 0x170)
 	void t_devour::operator()()

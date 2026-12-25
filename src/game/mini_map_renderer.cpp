@@ -40,6 +40,8 @@ namespace mini_map_renderer_details
 	class t_internal_map_data : public t_counted_object
 	{
 	public:
+		// Evidence: 2002 has it as an ordinary function in front of add_renderer. Complete, which added the third member, is
+		// inline here: with the ordinary one the state of the unwinding is stored before the members and not behind them.
 		t_internal_map_data(t_abstract_adventure_map const& adventure_map) : m_map(adventure_map)
 		{
 		}

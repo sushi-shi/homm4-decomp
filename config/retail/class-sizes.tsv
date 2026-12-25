@@ -208,8 +208,6 @@ t_abstract_script_numeric_expression	-	0x8	place	function	0x00830689	2
 t_abstract_sound	-	0x20	place	function	0x0085d532	2
 t_abstract_tile	-	0x8	place	function	0x004cc82f	1
 t_academy	-	0x5c	new	function	0x0041a5b8	1
-t_actor_model<t_adv_actor_model_definition>	-	0x24c	place	function	0x00428bb5	1
-t_actor_model<t_combat_actor_model_definition>	-	0x40c	place	function	0x005d66e7	1
 t_actor_sequence	-	0x68	new	types	0x0041ec32	3
 t_adjusted_animation_cache	-	0x8	array	function	0x008ab85a	3
 t_adjusted_animation_cache_data	-	0x20	new	function	0x008ab9e5	1

@@ -278,6 +278,8 @@ def classes() -> dict[tuple[str, str], Ours]:
     _, records, _ = scan.gather(list(scan.units()))
     found = {}
     for name, value, file, line in records["size"]:
+        if "<" in name:                 # `template class t_actor_model<...>;`: a template has no size of its own
+            continue
         size, end, places = json.loads(value)
         source = Path(file).name.lower() if "-" in name.split("::") else "-"
         found[name, source] = Ours(name, file, line, end, size, [tuple(place) for place in places])

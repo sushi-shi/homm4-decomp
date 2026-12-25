@@ -385,8 +385,8 @@ t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font>& font, t_s
 {
 	m_end_handler = 0;
 	m_elapsed_time = 0;
-	m_pixel_time = m_time / m_scroll_range;
 	m_pixel_elapsed_time = 0;
+	m_pixel_time = m_time / m_scroll_range;
 	if (m_pixel_time > k_minimum_delay)
 		m_delay = m_pixel_time;
 	else

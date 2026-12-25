@@ -37,7 +37,7 @@ DATA(0x00aa6f5e)
 static bool g_colors_read = false;
 
 VA(0x005fee40, 0x2dd)
-static void read_combat_grid_colors()
+void read_combat_grid_colors()
 {
 	g_colors_read = true;
 	memset(&g_bridge_colors, 0, sizeof(g_bridge_colors));

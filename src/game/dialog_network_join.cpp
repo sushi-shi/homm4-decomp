@@ -223,9 +223,8 @@ static inline bool is_same_session(GUID const& left, GUID const& right)
 	       && left.Data4[6] == right.Data4[6] && left.Data4[7] == right.Data4[7];
 }
 
-// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
-//
-// Evidence: only the inliner speaks for t_screen_point() instead of t_screen_point(0, 0).
+// Evidence: the code of t_screen_point(0, 0) would be the same here. The code of the Chinese edition shows t_screen_point() at the
+// window for the password, and the size of 2002 shows it in create_icons of dialog_view_world.
 VA(0x006cf720, 0x6cd)
 t_network_join::t_network_join(t_window* parent)
 	: t_window(k_invisible, parent)

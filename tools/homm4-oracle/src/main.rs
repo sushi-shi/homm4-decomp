@@ -32,6 +32,7 @@ mod palette;
 mod read;
 mod rebuild;
 mod repack;
+mod saved;
 mod scripts;
 mod show;
 

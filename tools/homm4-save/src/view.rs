@@ -4,6 +4,8 @@ use core::fmt::{self, Display};
 
 use homm4_map::Quoted;
 
+use crate::Package;
+
 /// The name of a part inside the part around it.
 #[derive(Clone, Copy)]
 pub enum Name<'n> {
@@ -33,6 +35,9 @@ pub trait View {
 
     /// The value of the part that was opened last.
     fn value(&mut self, sort: Sort, value: &dyn Display);
+
+    /// Bytes that hold a whole part, for the part that was opened last.
+    fn package(&mut self, package: &dyn Package);
 
     /// The part that was opened last ends.
     fn close(&mut self);

@@ -171,7 +171,7 @@ void t_adv_prison::right_click(t_mouse_event const& event, t_adventure_frame* fr
 {
 	t_skill_mastery level = get_information_level();
 
-	if (level < 0)
+	if (level < k_mastery_basic)
 	{
 		t_stationary_adventure_object::right_click(event, frame);
 		return;

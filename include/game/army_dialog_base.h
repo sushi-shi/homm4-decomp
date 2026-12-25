@@ -53,7 +53,7 @@ public:
 	virtual void close_dialog();
 	virtual bool menu_click(int command);
 	virtual void restore(t_drag_artifact_source* window);
-	virtual void unknown_c();
+	virtual void on_armies_changed();
 	virtual void update_artifacts();
 	void         update_statistics();
 

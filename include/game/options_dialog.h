@@ -16,7 +16,7 @@ public:
 	{
 		return m_resolution;
 	}
-	bool is_full_screen() const
+	bool get_screen_mode() const
 	{
 		return m_full_screen;
 	}

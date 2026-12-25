@@ -165,7 +165,7 @@ void t_recruit_dialog::add_cost_icons(std::string const& name, t_window_list& ic
 	{
 		if (cost[i] == 0 && i != 0)
 			continue;
-		layer = m_material_icons->find(g_material_keywords[i]);
+		layer = m_material_icons->find(k_material_keyword[i]);
 		point.x = (icon_rects[place].width() - layer->get_width()) / 2 + icon_rects[place].left;
 		point.y = (icon_rects[place].height() - layer->get_height()) / 2 + icon_rects[place].top;
 
@@ -479,7 +479,7 @@ void t_recruit_dialog::slider_change(t_scrollbar* scrollbar, int position)
 	t_material_array total_cost = m_cost;
 
 	m_count = position;
-	total_cost *= position;
+	total_cost *= m_count;
 	set_cost_windows(m_total_cost_texts, total_cost);
 	m_purchase_button->enable(m_available > 0 && m_count > 0);
 }

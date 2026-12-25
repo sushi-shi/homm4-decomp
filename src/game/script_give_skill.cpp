@@ -16,8 +16,6 @@
 
 namespace
 {
-	int const k_most_primary_skills = 5; // of one hero
-
 	// The skills that the hero got.
 	class t_skill_execution_context : public t_script_action_execution_context
 	{
@@ -98,7 +96,7 @@ void t_script_give_skill::do_action(t_hero* hero, t_counted_ptr<t_script_action_
 
 	t_skill_type primary_skill = get_primary_skill(get_skill().type);
 
-	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_most_primary_skills)
+	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
 		return;
 
 	t_counted_ptr<t_skill_execution_context> context = new t_skill_execution_context;
@@ -251,7 +249,7 @@ void t_script_increase_skill::make_adjustment(t_adventure_map* map, t_hero* hero
 
 	t_skill_type primary_skill = get_primary_skill(get_skill_type());
 
-	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_most_primary_skills)
+	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
 		return;
 
 	t_counted_ptr<t_skill_execution_context> context = new t_skill_execution_context;

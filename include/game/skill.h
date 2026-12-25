@@ -6,6 +6,8 @@
 
 #include <streambuf>
 
+int const k_primary_skill_limit = 5; // that one hero can have
+
 struct t_skill
 {
 	t_skill()

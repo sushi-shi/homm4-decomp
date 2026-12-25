@@ -13,12 +13,12 @@ class t_table_row : public t_string_vector
 {
 public:
 	// A row can be shorter than its table; the rest is empty.
-	std::string operator[](int index) const
+	std::string operator[](int arg) const
 	{
-		assert(index >= 0);
-		if (index >= size())
+		assert(arg >= 0);
+		if (arg >= size())
 			return std::string();
-		return begin()[index];
+		return begin()[arg];
 	}
 };
 

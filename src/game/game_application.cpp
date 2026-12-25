@@ -166,6 +166,7 @@ int t_game_application::run()
 	initialize();
 	while (true)
 		process_message();
+	return 0;
 }
 
 VA(0x0071dc60, 0x65)

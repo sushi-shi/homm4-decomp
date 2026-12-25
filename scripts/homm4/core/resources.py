@@ -27,9 +27,9 @@ class Resource:
 
 
 def of_image(image: Pe) -> list[Resource]:
-    """The resources by address."""
+    """The resources by address. The section is read as far as the file holds it: GOG's is longer than LINK's."""
     section, found = image.section(".rsrc"), []
-    tree = image.read(section.rva, section.size)
+    tree = image.data[section.raw:section.raw + section.raw_size]
 
     def text(value: int) -> int | str:
         if not value >> 31:
@@ -44,7 +44,7 @@ def of_image(image: Pe) -> list[Resource]:
                 walk(to & 0x7FFFFFFF, (*path, text(key)))
             else:
                 rva, size = struct.unpack_from("<II", tree, to)
-                found.append((rva, Resource(*path, key, image.read(rva, size))))
+                found.append((rva, Resource(*path, key, tree[rva - section.rva:rva - section.rva + size])))
 
     walk(0, ())
     return [resource for _, resource in sorted(found, key=lambda item: item[0])]

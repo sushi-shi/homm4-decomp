@@ -116,7 +116,8 @@ int translate_transition_code(int code)
 
 		if (digit == 4)
 			return k_transition_code_count - 1 - i;
-		result = result << 2 | digit;
+		result <<= 2;
+		result |= digit;
 		divisor *= 10;
 	}
 	return result;

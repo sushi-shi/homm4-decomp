@@ -245,6 +245,7 @@ void t_creature_info_window::update()
 			}
 			else
 			{
+				// The font stays: a number that comes later is written in it too.
 				name = stack.get_name(false, 2);
 				portrait.m_number_text->set_font(get_font(12));
 				portrait.m_number_text->set_text(get_army_size_name(stack.get_number(), k_article_none));

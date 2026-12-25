@@ -3,9 +3,10 @@
     build/orig/heroes4.exe + config/retail/post-link-edits.tsv --> build/gen/link_view.exe
 
 SafeDisc put decoy calls into the padding between functions and a string
-routine behind .text; GOG patched five places in the code, and the header.
-The view undoes both. Every later stage reads the view and none the retail
-file. An edit whose retail bytes are not in the executable stops the stage.
+routine behind .text; GOG patched five places in the code and the header, and
+wrote the resources anew. The view undoes both, except for the contents of
+.rsrc. Every later stage reads the view and none the retail file. An edit whose
+retail bytes are not in the executable stops the stage.
 """
 from __future__ import annotations
 

@@ -328,7 +328,7 @@ bool t_spell_attack_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_at
 	if (!effect.affects(m_ranged))
 		return false;
 
-	t_battlefield& battlefield = m_attacker.get_battlefield(); // not used
+	t_battlefield& battlefield = m_attacker.get_battlefield(); // Dead in retail (never used)
 	std::string    text;
 
 	text = replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(effect.get_spell()));

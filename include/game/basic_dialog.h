@@ -20,8 +20,10 @@
 #include <string>
 
 class t_artifact;
+class t_bitmap_group_cache;
 class t_creature_array;
 class t_creature_stack;
+class t_external_string;
 class t_hero;
 class t_material_array;
 struct t_skill;
@@ -70,13 +72,13 @@ public:
 	void close_click(t_button* button);
 	void close_click_result(t_button* button, int result);
 	void close_with_default_result();
-	void open(bool unknown);
-	void open(t_screen_point point, bool center_horizontal, t_vertical_alignment vertical_alignment, bool unknown)
+	void open(bool with_sizes);
+	void open(t_screen_point point, bool center_horizontal, t_vertical_alignment vertical_alignment, bool with_sizes)
 	{
-		open(point, get_parent()->get_client_rect(), center_horizontal, vertical_alignment, unknown);
+		open(point, get_parent()->get_client_rect(), center_horizontal, vertical_alignment, with_sizes);
 	}
 	void open(t_screen_point point, t_screen_rect const& limits, bool center_horizontal,
-	          t_vertical_alignment vertical_alignment, bool unknown);
+	          t_vertical_alignment vertical_alignment, bool with_sizes);
 	void set_color(t_pixel_24 color);
 	void set_default_result(int result);
 	void set_drop_shadow(bool enabled, t_pixel_24 color);
@@ -104,5 +106,10 @@ protected:
 	t_counted_ptr<t_window_background>        m_text_background;
 	t_counted_ptr<t_text_window>              m_text;
 };
+
+extern t_bitmap_group_cache    k_stat_icons_82;
+extern t_external_string const k_text_damage;
+extern t_external_string const k_text_hit_points;
+extern t_external_string const k_text_spell_points;
 
 #endif

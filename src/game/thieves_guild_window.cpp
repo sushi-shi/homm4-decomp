@@ -321,7 +321,7 @@ static void close_bars(t_window_list& bars)
 }
 
 VA(0x0088aa80, 0xf8)
-void t_thieves_guild_window::unknown_c()
+void t_thieves_guild_window::on_armies_changed()
 {
 	if (!is_open() || m_frame == 0)
 		return;
@@ -332,7 +332,7 @@ void t_thieves_guild_window::unknown_c()
 }
 
 VA(0x0088ab80, 0xf8)
-void t_thieves_guild_window::unknown_14()
+void t_thieves_guild_window::on_towns_changed()
 {
 	if (!is_open() || m_frame == 0)
 		return;

@@ -14,7 +14,7 @@ enum t_old_terrain_type
 	k_old_terrain_count = 19
 };
 
-inline t_terrain_type translate(t_old_terrain_type terrain)
+inline t_terrain_type translate(t_old_terrain_type old_type)
 {
 	DATA(0x00970a24)
 	static t_terrain_type const k_terrain_type_table[k_old_terrain_count] = {
@@ -39,8 +39,8 @@ inline t_terrain_type translate(t_old_terrain_type terrain)
 		k_terrain_special_combat,
 	};
 
-	assert(terrain >= 0 && terrain < k_old_terrain_count);
-	return k_terrain_type_table[terrain];
+	assert(old_type >= 0 && old_type < k_old_terrain_count);
+	return k_terrain_type_table[old_type];
 }
 
 #endif

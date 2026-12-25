@@ -138,7 +138,7 @@ bool t_script_player_is_color::read_from_map(std::streambuf& stream, int version
 	if (!t_script_player_boolean_expression::read_from_map(stream, version))
 		return false;
 	m_color = static_cast<t_player_color>(get<unsigned char>(stream));
-	return m_color >= 0 && m_color < k_player_color_count + 1;
+	return m_color >= 0 && m_color < k_player_color_count;
 }
 
 VA(0x00831340, 0x8f)
@@ -147,7 +147,7 @@ bool t_script_player_is_color::read(std::streambuf& stream, int version)
 	if (!t_script_player_boolean_expression::read(stream, version))
 		return false;
 	m_color = get<t_player_color>(stream);
-	return m_color >= 0 && m_color < k_player_color_count + 1;
+	return m_color >= 0 && m_color < k_player_color_count;
 }
 
 bool t_script_player_is_color::write(std::streambuf& stream) const

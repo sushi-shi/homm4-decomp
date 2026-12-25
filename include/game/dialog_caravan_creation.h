@@ -50,7 +50,7 @@ public:
 		}
 
 		operator t_adventure_object*();
-		t_adventure_object* operator->();
+		t_owned_adv_object* operator->();
 
 		union
 		{
@@ -65,7 +65,7 @@ public:
 	bool init_dialog(); // false, after a message, if there is nothing to send or no place to send it to
 
 	virtual void close_dialog();
-	virtual void unknown_14(); // the towns have changed
+	virtual void on_towns_changed(); // the towns have changed
 
 protected:
 	virtual bool key_down(t_key_event event);

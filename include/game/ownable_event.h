@@ -34,9 +34,9 @@ protected:
 	bool write(std::streambuf& stream) const;
 
 private:
-	std::bitset<k_player_color_count + 1> m_players; // by color, and the neutral one
-	bool                                  m_human_players;
-	bool                                  m_computer_players;
+	std::bitset<k_player_color_count> m_players; // by color, and the neutral one
+	bool                              m_human_players;
+	bool                              m_computer_players;
 };
 
 // What the game itself calls, such as a siege or the capture of a mine.

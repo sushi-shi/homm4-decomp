@@ -869,6 +869,12 @@ void t_combat_creature::set_label(t_combat_label* label)
 	m_label = label;
 }
 
+// Folded with on_moving.
+void t_combat_creature::on_turning()
+{
+	m_battlefield.remove_threat(this);
+}
+
 VA(0x005edbb0, 0xd)
 void t_combat_creature::on_turned()
 {
@@ -3239,6 +3245,12 @@ void t_combat_creature::set_wait_animation()
 		set_animation(k_combat_actor_action_wait, get_wait_direction(m_current_direction), t_handler_1<t_combat_creature&>());
 }
 
+// Folded with t_combat_object_base::is_permanent.
+bool t_combat_creature::is_creature() const
+{
+	return true;
+}
+
 VA(0x005f6250, 0x38)
 bool t_combat_creature::is_native_terrain(t_terrain_type terrain) const
 {
@@ -3610,7 +3622,7 @@ void t_combat_creature::change_active_spell_effect()
 VA(0x005f7420, 0xce)
 t_pixel_24 const& t_combat_creature::get_message_color() const
 {
-	static t_pixel_24 const colors[k_player_color_count + 1] =
+	static t_pixel_24 const colors[k_player_color_count] =
 	{
 		t_pixel_24(255, 0, 0),
 		t_pixel_24(32, 62, 255),
@@ -4231,6 +4243,12 @@ void t_combat_creature::on_battlefield_destruction()
 	set_martyr_protector(0);
 	m_new_poison_attacker = 0;
 	t_abstract_combat_object::on_battlefield_destruction();
+}
+
+// Folded with t_adv_blacksmith_base::get_version.
+t_combat_object_type t_combat_creature::get_object_type() const
+{
+	return k_combat_object_creature;
 }
 
 static int const k_version = 3;

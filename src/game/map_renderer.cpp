@@ -696,9 +696,9 @@ namespace
 			if (height > source_size.y - source_point.y)
 				height = source_size.y - source_point.y;
 
+			int source_x = source_point.x;
 			int dest_x = dest_point.x;
 			int width_left = size.x;
-			int source_x = source_point.x;
 
 			while (true)
 			{
@@ -3927,6 +3927,8 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 				}
 			}
 		}
+		else
+			assert(terrain_buffer.get() == 0);
 		back_buffer = 0;
 		terrain_buffer.reset(0);
 		shroud_mask.reset(0);

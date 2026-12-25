@@ -28,7 +28,7 @@ public:
 	                                          t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
 	virtual void               draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
 	                                            t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point,
-	                                            int unknown) const;
+	                                            int opacity) const;
 	virtual void               draw_to(unsigned long time, t_screen_rect const& clip,
 	                                   t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const = 0;
 	virtual t_footprint const& get_footprint() const;

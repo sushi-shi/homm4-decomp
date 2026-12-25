@@ -35,9 +35,9 @@ protected:
 	bool write(std::streambuf& stream) const;
 
 private:
-	std::bitset<k_player_color_count> m_players; // by color
-	bool                              m_human_players;
-	bool                              m_computer_players;
+	std::bitset<k_max_players> m_players; // by color
+	bool                       m_human_players;
+	bool                       m_computer_players;
 };
 
 class t_global_timed_event : public t_timed_event, public t_global_player_filtered_event

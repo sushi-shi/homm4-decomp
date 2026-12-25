@@ -74,7 +74,7 @@ void t_combat_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 }
 
 VA(0x00611d90, 0x66)
-bool t_combat_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool unknown)
+bool t_combat_spell::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_ptr<t_combat_creature> target, int power, bool mirrored)
 {
 	return false;
 }

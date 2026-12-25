@@ -64,6 +64,7 @@ device for the inliner	src/game/dialog_combat_results.cpp	t_screen_point*origin(
 device for the inliner	src/game/dialog_combat_results.cpp	std::string*text;	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/dialog_magic_gem.cpp	std::string*text*=*m_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/heroes4.cpp	t_counted_ptr<t_window>*unused_window;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/kingdom_overview_window.cpp	t_screen_point*point(0,*0);	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mine.cpp	std::string*unused_text;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/new_map_dialog.cpp	t_string_vector*missing_campaigns;*	Nobody reads it, but the game builds and destroys it: without it our function has other code than the game.
 device for the inliner	src/game/new_map_options_dialog.cpp	t_screen_point*player_box_point;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.

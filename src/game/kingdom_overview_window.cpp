@@ -328,10 +328,15 @@ void t_kingdom_overview_window::create_army_list_screen()
 	m_first_visible_army = 0;
 	m_selected_army = 0;
 
-	t_army_array& armies = *m_player->get_armies();
+	t_army_array&  armies = *m_player->get_armies();
+	t_screen_point point(0, 0);
 
 	for (i = 0; i < armies.size(); i++)
-		create_army_frame(armies[i], i);
+	{
+		t_army* army = armies[i];
+
+		create_army_frame(army, i);
+	}
 	layer = m_army_layout->find("army_frame_highlight");
 	m_army_highlight = new t_bitmap_layer_window(layer, t_screen_point(0, 0),
 	                                             m_army_list_window, true);
@@ -583,11 +588,12 @@ void t_kingdom_overview_window::create_hero_list_screen()
 	button->set_click_handler(bound_handler(*this, &t_kingdom_overview_window::hero_spellbook_clicked));
 	set_help(button, help, "spellbook");
 
-	t_army_array& armies = *m_player->get_armies();
-	int           index = 0;
-	int           i;
-	int           slot;
-	t_hero*       hero;
+	t_army_array&  armies = *m_player->get_armies();
+	t_screen_point point(0, 0);
+	int            index = 0;
+	int            i;
+	int            slot;
+	t_hero*        hero;
 
 	for (i = 0; i < armies.size(); i++)
 	{
@@ -973,8 +979,9 @@ void t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar* scrollbar,
 VA(0x00758be0, 0x1c9)
 void t_kingdom_overview_window::create_town_list_screen()
 {
-	t_screen_rect rect = m_layout->find("views")->get_rect();
-	int           i;
+	t_screen_rect  rect = m_layout->find("views")->get_rect();
+	t_screen_point point(0, 0);
+	int            i;
 
 	m_town_layout = k_town_list_bitmaps.get();
 	m_town_list_window = new t_window(rect, k_invisible, this);
@@ -984,7 +991,11 @@ void t_kingdom_overview_window::create_town_list_screen()
 	t_town_list& towns = *m_player->get_towns();
 
 	for (i = 0; i < towns.size(); i++)
-		create_town_frame(towns[i]);
+	{
+		t_town* town = towns[i];
+
+		create_town_frame(town);
+	}
 }
 
 VA(0x00758db0, 0x1431)
@@ -1185,9 +1196,7 @@ void t_kingdom_overview_window::hero_spellbook_clicked(t_button* button)
 {
 	t_hero* hero = m_heroes[m_selected_hero];
 
-	if (hero == 0)
-		return;
-	if (!hero->can_cast_spells())
+	if (hero == 0 || !hero->can_cast_spells())
 		return;
 
 	t_counted_ptr<t_spellbook_window> window;

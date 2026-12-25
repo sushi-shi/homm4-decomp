@@ -434,7 +434,7 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	t_hero*           hero = leader.get_hero();
 	t_screen_rect     rect;
 	t_screen_point    origin(0, 0);
-	t_screen_point    position; // never used
+	t_screen_point    position; // Dead in retail (never used): the build of 2002 has it
 	int               value = army->get_movement();
 
 	if (value < army->get_next_step_cost())
@@ -1075,7 +1075,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	layer = m_town_layout->find("ring_background");
 	window = new t_bitmap_layer_window(layer, origin, frame, true);
 
-	t_creature_array& garrison = town->get_garrison(); // never used
+	t_creature_array& garrison = town->get_garrison(); // Dead in retail (never read): the build of 2002 has it
 
 	rect = m_town_layout->find("garrison_rings")->get_rect();
 

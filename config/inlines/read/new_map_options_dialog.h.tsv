@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_new_map_options_dialog::get_guards_move() const	802cf880627f	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::get_player_difficulty() const	4f581ad223d0	leaf5	read with the distances of 2002; what differs and could be read from them is in the source
+t_new_map_options_dialog::get_player_setup()	efa4a7df5ac6	leaf5	read with the distances of 2002; what differs and could be read from them is in the source

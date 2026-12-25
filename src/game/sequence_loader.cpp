@@ -2,7 +2,6 @@
 
 #include "sequence_loader.h"
 
-#include "actor_sequence.h"
 #include "va.h"
 
 VA(0x00840db0, 0x101)

@@ -1813,6 +1813,25 @@ void t_combat_creature::clear_all_spells(t_combat_action_message const& message)
 	}
 }
 
+// Dead in retail (never called): clear_all_spells() for the spells of one alignment.
+//
+// Evidence: equal to the debug build in size and in all 18 calls.
+void t_combat_creature::clear_spells(t_town_type alignment, t_combat_action_message const& message)
+{
+	t_spell_list::iterator it;
+	t_spell_list::iterator current;
+
+	it = m_active_spells.begin();
+	while (it != m_active_spells.end())
+	{
+		current = it;
+		it++;
+		assert(is_active(*current));
+		if (!is_physical(*current) && get_spell_alignment(*current) == alignment && can_remove(*current))
+			clear_spell(*current, message);
+	}
+}
+
 static void cast_cancellation(t_combat_creature* creature, t_combat_action_message const& message)
 {
 	t_spell_list const&          spells = creature->get_active_spells();

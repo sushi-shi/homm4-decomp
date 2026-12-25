@@ -1437,6 +1437,7 @@ rva	name	reason
 0x95170	??_G?$pair@QBVt_adventure_object@@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@@std@@QAEPAXI@Z	equal bodies and references; the copy that was kept stands in adventure_ai
 0x95a00	??1?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x95a00	??1codecvt_base@std@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x96420	??_G?$codecvt@DDH@std@@UAEPAXI@Z	equal bodies and references; both copies are in this unit, and the one that was kept has the place of this one
 0x96a30	??1?$t_bound_handler_3@Vt_adjacent_point_pusher@?%C:\Work\game\adventure_path_finder.cpp1694922963@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x96a30	??1?$t_bound_handler_3@Vt_exit_scanner@?%C:\Work\game\gateway_base.cpp1441912425@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x96a30	??1?$t_bound_handler_3@Vt_visiting_army_selector@?%C:\Work\game\town_window.cpp2264030838@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai

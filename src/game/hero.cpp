@@ -461,7 +461,7 @@ std::vector<t_skill> t_hero::get_upgradable_skills() const
 		get_primary_skill(skill.type);
 		if (skill.mastery < k_mastery_basic || skill.mastery >= k_mastery_grandmaster)
 			continue;
-		skill.mastery = t_skill_mastery(skill.mastery + 1);
+		enum_incr(skill.mastery);
 		if (can_learn(skill))
 			result.push_back(t_skill(skill.type, skill.mastery));
 	}
@@ -1328,7 +1328,7 @@ void t_hero::get_income(int day, t_material_array& result) const
 			int period = 200 / remainder;
 			int shifted_day = day;
 
-			if (i <= 2)
+			if (i <= k_ore)
 				shifted_day += (i - 1) * period / 2;
 			else
 				shifted_day += (i - 3) * period / 4;

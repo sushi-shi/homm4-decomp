@@ -106,7 +106,7 @@ void t_player::common_construct()
 	m_graveyards = new t_army_array;
 	m_towns = new t_town_list;
 	m_alignment = k_town_none;
-	m_color = (t_player_color)random(k_max_players);
+	m_color = random(k_max_players);
 	m_has_max_level = false;
 	m_has_password = false;
 	m_max_level = std::numeric_limits<unsigned short>::max();
@@ -689,8 +689,8 @@ bool t_player::read(std::streambuf& stream, int map_version)
 		version = 0;
 	if (version > 0)
 	{
-		m_color = (t_player_color)get<unsigned char>(stream);
-		m_alignment = (t_town_type)get<unsigned char>(stream);
+		m_color = t_player_color(get<unsigned char>(stream));
+		m_alignment = t_town_type(get<unsigned char>(stream));
 	}
 	else
 		m_alignment = get<t_town_type>(stream);
@@ -735,7 +735,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 	if (version < 7)
 		m_ai_importance = k_ai_importance_normal;
 	else
-		m_ai_importance = (t_ai_importance)get<unsigned char>(stream);
+		m_ai_importance = t_ai_importance(get<unsigned char>(stream));
 	if (version < 8)
 	{
 		m_is_eliminated = false;

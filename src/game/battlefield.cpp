@@ -991,7 +991,6 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 	int            size = m_vertices.get_size();
 	t_map_point_2d point;
 	t_map_point_2d position;
-	int            height;
 
 	for (position.row = 0, point.row = 0; position.row < size; position.row += 2, point.row++)
 	{
@@ -1003,7 +1002,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			height = map.get_tile_vertex(point).get_height();
+			int height = map.get_tile_vertex(point).get_height();
 			m_vertices.get(t_level_map_point_2d(position, 0)).set_height(height);
 		}
 		position.column = start;
@@ -1011,7 +1010,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			height = map.get_tile_vertex(point).get_height();
+			int height = map.get_tile_vertex(point).get_height();
 
 			t_map_point_2d next(point.row, point.column + 1);
 
@@ -1029,7 +1028,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			height = map.get_tile_vertex(point).get_height();
+			int height = map.get_tile_vertex(point).get_height();
 
 			t_map_point_2d next(point.row + 1, point.column);
 
@@ -1043,8 +1042,8 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 		{
 			t_quad<t_battlefield_terrain_tile_vertex const&> vertices = map.get_tile_vertex_quad(point);
 
-			height = vertices.left.get_height() + vertices.bottom.get_height() + vertices.right.get_height()
-			         + vertices.top.get_height();
+			int height = vertices.top.get_height() + vertices.left.get_height() + vertices.bottom.get_height()
+			             + vertices.right.get_height();
 			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 2) / 4);
 		}
 	}
@@ -6443,14 +6442,14 @@ void t_battlefield::show_movement_shading(t_combat_creature* creature)
 
 			t_combat_path_data const& data = path_finder.get_data(position);
 
-			if (!data.can_land)
-				continue;
+			if (data.can_land)
+			{
+				t_map_point_2d            landing_point = data.landing_point;
+				t_combat_path_data const& landing_data = path_finder.get_data(landing_point);
 
-			t_map_point_2d            landing_point = data.landing_point;
-			t_combat_path_data const& landing_data = path_finder.get_data(landing_point);
-
-			if (landing_data.cost > 0 && get_turns_to_reach(creature, landing_point) == 1)
-				map.set(position, color);
+				if (landing_data.cost > 0 && get_turns_to_reach(creature, landing_point) == 1)
+					map.set(position, color);
+			}
 		}
 	}
 	m_area_shader->set_area(map, *this);

@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_transition_mask::get_bits() const	60bc92a93125	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_transition_mask::get_code() const	37952b8f6c68	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_transition_mask::get_column(int) const	60bc8c29ede4	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_transition_mask::get_column_mask(int) const	b2cdd94fb7e2	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_transition_mask::get_data_size() const	123b39bbb6ef	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_transition_set::get_name() const	d050e7ace78e	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_transition_set::set_name(const std::string &)	ab0b5247829b	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+t_transition_mask::get_bits() const	60bc92a93125	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_transition_mask::get_code() const	37952b8f6c68	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_transition_mask::get_column(int) const	60bc8c29ede4	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_transition_mask::get_column_mask(int) const	b2cdd94fb7e2	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_transition_mask::get_data_size() const	123b39bbb6ef	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_transition_set::get_name() const	d050e7ace78e	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_transition_set::set_name(const std::string &)	ab0b5247829b	read whole; the calls lie where 2002 has them, nothing of the database fits

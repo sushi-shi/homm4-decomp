@@ -6,7 +6,7 @@
 
 #include "alignment_relationship.h"
 #include "artifact.h"
-#include "artifact_effect.h"
+#include "artifact_prop.h"
 #include "artifact_prop_ability.h"
 #include "artifact_properties.h"
 #include "artifact_type.h"

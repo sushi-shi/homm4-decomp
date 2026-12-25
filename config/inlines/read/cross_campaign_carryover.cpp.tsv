@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_cross_campaign_carryover::get_data_buffer()	d05c985b8cc4	codecs2	only in Complete, no helper fits
-t_cross_campaign_carryover::load_carryover_file(std::string &)	1f3492d60d10	h4-combatwin	only in Complete, name and body are ours
-t_cross_campaign_carryover::read(std::streambuf &)	3b497555fe9e	codecs2	only in Complete, no helper fits
-t_cross_campaign_carryover::t_cross_campaign_carryover(bool)	931c7e551183	codecs2	only in Complete, no helper fits
-t_cross_campaign_carryover::write(std::streambuf &) const	327114a08d96	codecs2	only in Complete, no helper fits
-t_cross_campaign_carryover::~t_cross_campaign_carryover()	b4f911769096	codecs2	only in Complete, no helper fits
+name	hash	note
+t_cross_campaign_carryover::get_data_buffer()	d05c985b8cc4	only in Complete, no helper fits
+t_cross_campaign_carryover::load_carryover_file(std::string &)	1f3492d60d10	only in Complete, name and body are ours
+t_cross_campaign_carryover::read(std::streambuf &)	3b497555fe9e	only in Complete, no helper fits
+t_cross_campaign_carryover::t_cross_campaign_carryover(bool)	931c7e551183	only in Complete, no helper fits
+t_cross_campaign_carryover::write(std::streambuf &) const	327114a08d96	only in Complete, no helper fits
+t_cross_campaign_carryover::~t_cross_campaign_carryover()	b4f911769096	only in Complete, no helper fits

@@ -39,7 +39,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import build, configure
+from homm4.build import build
 from homm4.census import second_program
 from homm4.compare import normalize, report
 from homm4.compile import cc
@@ -294,7 +294,7 @@ def main(argv: list[str] | None = None) -> int:
     if len(units) > hold.MANY:
         raise SystemExit(f"[second-target] {len(units)} units: name at most {hold.MANY}")
     second_program.refresh()
-    build.ninja(configure.configure(units), units)
+    build.make(units)
     for unit in units:
         show(unit)
     return 0

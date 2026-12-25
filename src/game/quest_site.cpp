@@ -311,12 +311,12 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 	t_player_color       color = player->get_color();
 	bool                 is_visited = get_visited(color);
 	bool                 is_complete = get_completed(color);
-	t_script_context_army context(frame->get_map(), army, army->get_owner(), 0, 0, &point, 0);
+	t_script_context_army context(frame->get_map(), &army->get_creatures(), army->get_owner(), 0, 0, &point, 0);
 
-	get_triggered_script().execute(context);
-	if (t_abstract_script_action::pending_removal())
+	m_triggered_script->execute(context);
+	if (m_triggered_script->pending_removal())
 	{
-		t_abstract_script_action::clear_removal();
+		m_triggered_script->clear_removal();
 		m_triggered_script = new t_script_action<k_script_sequence>;
 	}
 	if (frame->get_map()->is_game_over())
@@ -471,11 +471,14 @@ bool t_quest_gate::trigger_event(t_army& army)
 
 	if (owner == 0)
 		return false;
-	get_triggered_script().execute(
-		t_script_context_army(army.get_map(), &army, army.get_owner(), 0, 0, &army.get_position(), 0));
-	if (t_abstract_script_action::pending_removal())
+
+	t_script_context_army context(army.get_map(), &army.get_creatures(), army.get_owner(), 0, 0,
+	                              &army.get_position(), 0);
+
+	m_triggered_script->execute(context);
+	if (m_triggered_script->pending_removal())
 	{
-		t_abstract_script_action::clear_removal();
+		m_triggered_script->clear_removal();
 		m_triggered_script = new t_script_action<k_script_sequence>;
 	}
 	return true;
@@ -578,9 +581,10 @@ void t_quest_site::on_complete(t_army* army, t_level_map_point_2d point, t_direc
 			return;
 	}
 	get_completion_script().execute(
-		t_script_context_army(army->get_map(), army, army->get_owner(), 0, 0, &army->get_position(), 0));
-	if (t_abstract_script_action::pending_removal())
-		t_abstract_script_action::clear_removal();
+		t_script_context_army(army->get_map(), &army->get_creatures(), army->get_owner(), 0, 0,
+		                      &army->get_position(), 0));
+	if (get_completion_script().pending_removal())
+		get_completion_script().clear_removal();
 	if (army->get_map()->is_game_over())
 		return;
 	t_quest_origin_site::on_complete(army, point, direction, frame);

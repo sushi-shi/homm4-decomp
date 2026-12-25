@@ -5,6 +5,7 @@
 #include "abstract_creature.h"
 #include "artifact.h"
 #include "artifact_icon.h"
+#include "artifact_prop.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "blended_bitmap_window.h"

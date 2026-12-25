@@ -146,7 +146,6 @@ combat_object_visitor	?visit@t_combat_object_visitor@@UAEXABVt_stationary_combat
 combat_path_finder	?contains_quicksand@t_combat_path_finder@@IBE_NABUt_map_point_2d@@@Z	not determinable		Known: false for no creature, for a point outside of the battlefield and for one that flies, then every cell of its footprint; which three questions a cell is asked is not.
 combat_path_finder	?contains_water@t_combat_path_finder@@IBE_NABUt_map_point_2d@@@Z	not determinable		Known: false for no creature, for a point outside of the battlefield and for one that flies, then every cell of its footprint; which three questions a cell is asked is not.
 combat_window	?net_callback@t_combat_window@@KA_NPAXPAUt_network_event@@@Z	dropped	network_manager.h	The class went with CommSession and CommMsgBuffer.
-combat_window	?get_alternate_texture@@YAHW4t_terrain_type@@@Z	not determinable		Size and calls do not settle the body.
 combat_window	?is_all_snow@@YA_NAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@H@Z	not determinable		Size and calls do not settle the body.
 combat_window	?quit@t_combat_window@@QAEXXZ	not determinable		It ends as the menu does, yes_no_dialog and then do_quit(0) of the frame; the test in front of that, five calls, is not known.
 combat_window	?find_nearest_town@t_combat_window@@QBEPAVt_town@@_NAA_N1PAUt_adv_map_point@@@Z	reworked	t_combat_escape_data::find_towns	Complete's t_combat_escape_data looks for the towns.

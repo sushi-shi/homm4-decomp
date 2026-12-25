@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-read(std::streambuf &, t_map_header &, t_progress_handler *)	2abd06ac9ae4	names2	Complete added the expansion, is_multiplayer and the counts of human players and teams; 2002 has another loop over the teams (-11, one call more), not found
+name	hash	note
+read(std::streambuf &, t_map_header &, t_progress_handler *)	2abd06ac9ae4	Complete added the expansion, is_multiplayer and the counts of human players and teams; 2002 has another loop over the teams (-11, one call more), not found

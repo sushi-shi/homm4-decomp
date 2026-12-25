@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_action_message_displayer::display_action_message(const t_combat_action_message &)	9b25fccdf821	h4-combatwin	read beside 2002, no difference
-t_combat_action_message_displayer::erase_action_message()	96aa654e9284	h4-combatwin	read beside 2002, no difference
-t_combat_action_message_displayer::t_combat_action_message_displayer(t_battlefield &)	5b6a329505dd	h4-combatwin	read beside 2002, no difference
-t_combat_action_message_displayer::~t_combat_action_message_displayer()	4c194dce83d9	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_combat_action_message_displayer::display_action_message(const t_combat_action_message &)	9b25fccdf821	read beside 2002, no difference
+t_combat_action_message_displayer::erase_action_message()	96aa654e9284	read beside 2002, no difference
+t_combat_action_message_displayer::t_combat_action_message_displayer(t_battlefield &)	5b6a329505dd	read beside 2002, no difference
+t_combat_action_message_displayer::~t_combat_action_message_displayer()	4c194dce83d9	read beside 2002, no difference

@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_path_map::calculate_data_index(const t_adv_map_point &) const	b4f738b969f9	codecs2	equal to 2002
-t_adv_path_map::get(const t_adv_map_point &, bool)	5b2681d6af0b	codecs2	equal to 2002
-t_adv_path_map::get(const t_adv_map_point &, bool) const	5b2681d6af0b	codecs2	equal to 2002
-t_adv_path_map::point_exists(const t_adv_map_point &) const	5afa8c00744b	codecs2	equal to 2002
-t_adv_path_map::set_parent(t_adventure_enemy_marker *)	8b1d4ae51de6	codecs2	equal to 2002
-t_adv_path_sector::enemies_are_marked() const	0a36ca29477d	codecs2	equal to 2002
-t_adv_path_sector::get(int, int)	759237cdaec2	codecs2	equal to 2002
-t_adv_path_sector::set_enemies_marked(bool)	1b66ac01d219	codecs2	equal to 2002
-t_adventure_enemy_marker::clear()	5f5f608e1bfd	codecs2	equal to 2002
-t_adventure_enemy_marker::get_army()	6e840611f0c6	codecs2	equal to 2002
-t_adventure_enemy_marker::get_army() const	6e840611f0c6	codecs2	equal to 2002
-t_adventure_enemy_marker::get_existing_data(const t_adv_map_point &)	43f5df1530bb	codecs2	equal to 2002
-t_adventure_enemy_marker::get_existing_data(const t_adv_map_point &) const	43f5df1530bb	codecs2	equal to 2002
-t_adventure_enemy_marker::get_map() const	9b7a51c944d9	codecs2	equal to 2002
-t_adventure_enemy_marker::get_path_type() const	1506be06b9a6	codecs2	equal to 2002
-t_adventure_path_finder_enemy_data_view::~t_adventure_path_finder_enemy_data_view()	b4f911769096	codecs2	equal to 2002
+name	hash	note
+t_adv_path_map::calculate_data_index(const t_adv_map_point &) const	b4f738b969f9	equal to 2002
+t_adv_path_map::get(const t_adv_map_point &, bool)	5b2681d6af0b	equal to 2002
+t_adv_path_map::get(const t_adv_map_point &, bool) const	5b2681d6af0b	equal to 2002
+t_adv_path_map::point_exists(const t_adv_map_point &) const	5afa8c00744b	equal to 2002
+t_adv_path_map::set_parent(t_adventure_enemy_marker *)	8b1d4ae51de6	equal to 2002
+t_adv_path_sector::enemies_are_marked() const	0a36ca29477d	equal to 2002
+t_adv_path_sector::get(int, int)	759237cdaec2	equal to 2002
+t_adv_path_sector::set_enemies_marked(bool)	1b66ac01d219	equal to 2002
+t_adventure_enemy_marker::clear()	5f5f608e1bfd	equal to 2002
+t_adventure_enemy_marker::get_army()	6e840611f0c6	equal to 2002
+t_adventure_enemy_marker::get_army() const	6e840611f0c6	equal to 2002
+t_adventure_enemy_marker::get_existing_data(const t_adv_map_point &)	43f5df1530bb	equal to 2002
+t_adventure_enemy_marker::get_existing_data(const t_adv_map_point &) const	43f5df1530bb	equal to 2002
+t_adventure_enemy_marker::get_map() const	9b7a51c944d9	equal to 2002
+t_adventure_enemy_marker::get_path_type() const	1506be06b9a6	equal to 2002
+t_adventure_path_finder_enemy_data_view::~t_adventure_path_finder_enemy_data_view()	b4f911769096	equal to 2002

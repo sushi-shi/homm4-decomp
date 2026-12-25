@@ -1,27 +1,26 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_combat_actor_model_cache_data::add_reference()	addb381abb3a	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_combat_actor_model_cache_data::do_get(t_progress_handler *)	b683b9de1dc8	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_combat_actor_model_cache_data::get_size()	a29e70f80580	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_combat_actor_model_cache_data::release_memory()	d53b0618c8e7	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_combat_actor_model_cache_data::remove_reference()	e10fdd53ad4f	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_combat_actor_model_cache_data::t_combat_actor_model_cache_data(const std::string &, double)	63aebc605e17	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_creature_caches::get(t_creature_type) const	b0dea3221075	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_creature_caches::t_creature_caches(double)	857f92717258	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_hero_caches::get(t_town_type, bool, t_hero_combat_model_type) const	c247d6b4894e	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_hero_caches::t_hero_caches(double)	3c633ceaa47d	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_missile_caches::get(t_missile_type) const	b814b6fc8c16	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_missile_caches::get_scale() const	b80de3a837b1	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_missile_caches::t_missile_caches(double)	e2a6a3d60dfd	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_named_caches::get(const std::string &)	5a9ef1dbe5ce	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
--::t_named_caches::t_named_caches(double)	decaf400170c	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-get_adam_model(double)	02321054ff26	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-get_combat_actor_model(const std::string &, double)	b0db4a1478f6	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-get_combat_actor_model(t_creature_type, double)	21b878cca12b	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-get_combat_actor_model(t_missile_type, double)	450f3fb75592	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-get_combat_actor_model(t_town_type, bool, bool, bool, double)	d992ab841179	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-get_jack_model(double)	4938b1fa0475	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-t_combat_actor_model_cache::t_combat_actor_model_cache()	b4f911769096	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-t_combat_actor_model_cache::t_combat_actor_model_cache(const std::string &, double)	b4f911769096	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-t_combat_actor_model_cache_set::get(double)	96db84ce872e	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
-t_combat_actor_model_cache_set::t_combat_actor_model_cache_set(const std::string &)	587c508b7661	h4-combatwin	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+name	hash	note
+-::t_combat_actor_model_cache_data::add_reference()	addb381abb3a	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_combat_actor_model_cache_data::do_get(t_progress_handler *)	b683b9de1dc8	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_combat_actor_model_cache_data::get_size()	a29e70f80580	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_combat_actor_model_cache_data::release_memory()	d53b0618c8e7	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_combat_actor_model_cache_data::remove_reference()	e10fdd53ad4f	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_combat_actor_model_cache_data::t_combat_actor_model_cache_data(const std::string &, double)	63aebc605e17	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_creature_caches::get(t_creature_type) const	b0dea3221075	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_creature_caches::t_creature_caches(double)	857f92717258	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_hero_caches::get(t_town_type, bool, t_hero_combat_model_type) const	c247d6b4894e	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_hero_caches::t_hero_caches(double)	3c633ceaa47d	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_missile_caches::get(t_missile_type) const	b814b6fc8c16	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_missile_caches::get_scale() const	b80de3a837b1	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_missile_caches::t_missile_caches(double)	e2a6a3d60dfd	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_named_caches::get(const std::string &)	5a9ef1dbe5ce	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+-::t_named_caches::t_named_caches(double)	decaf400170c	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+get_adam_model(double)	02321054ff26	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+get_combat_actor_model(const std::string &, double)	b0db4a1478f6	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+get_combat_actor_model(t_creature_type, double)	21b878cca12b	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+get_combat_actor_model(t_missile_type, double)	450f3fb75592	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+get_jack_model(double)	4938b1fa0475	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+t_combat_actor_model_cache::t_combat_actor_model_cache()	b4f911769096	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+t_combat_actor_model_cache::t_combat_actor_model_cache(const std::string &, double)	b4f911769096	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+t_combat_actor_model_cache_set::get(double)	96db84ce872e	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided
+t_combat_actor_model_cache_set::t_combat_actor_model_cache_set(const std::string &)	587c508b7661	the choice of the type in get_combat_actor_model(town) is 11 bytes longer in 2002, undecided

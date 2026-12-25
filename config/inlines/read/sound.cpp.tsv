@@ -1,47 +1,46 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_sound_player::close_buffer()	75206b7eeabe	names2	equal to 2002, or differs in one register
--::t_sound_player::create_buffer()	b707b1a2694b	names2	2002 without m_buffer = 0, with create_events() and verify_fill_first_half(); 5 bytes in front of get_direct_sound not explained
--::t_sound_player::fade_out(bool)	6f86fd7da0ad	names2	equal to 2002, or differs in one register
--::t_sound_player::fill_buffer(int, int)	f9bae7ea0228	names2	2002 has an assert more in front of the read for the rest of a loop; its text is not known
--::t_sound_player::fill_first_half()	e21e775ad183	names2	2002 asked verify_fill_first_half() first, which is gone with the events; the test for the last position is new
--::t_sound_player::fill_second_half()	1f4d312b37c8	names2	2002 asked verify_fill_second_half() first, which is gone with the events; the test for the last position is new
--::t_sound_player::get_balance() const	fbf0451f9b2b	names2	equal to 2002, or differs in one register
--::t_sound_player::get_type() const	a4c18f7d6601	names2	equal to 2002, or differs in one register
--::t_sound_player::get_volume() const	9b0205f34b5a	names2	2002 asked DirectSound for the volume, the game has its own
--::t_sound_player::is_fading_out() const	049b17760ce1	names2	equal to 2002, or differs in one register
--::t_sound_player::on_stop()	1c8e4c33c2d0	names2	equal to 2002, or differs in one register
--::t_sound_player::play(int, bool, bool)	ebd55c31c8f4	names2	2002 has a call more behind create_buffer (the events)
--::t_sound_player::set_balance(int)	c576bed8a427	names2	equal to 2002, or differs in one register
--::t_sound_player::set_volume(int, bool)	2f9b71d48a7e	names2	equal to 2002, or differs in one register
--::t_sound_player::stop(bool)	a3a6d150d2c4	names2	equal to 2002, or differs in one register
--::t_sound_player::t_sound_player(const t_sound &)	e084ab33020d	names2	equal to 2002, or differs in one register
--::t_sound_player::update()	6f52d6b18a05	names2	2002 without the states of the halves; 7 bytes in front of elapsed_time not explained
--::t_sound_player::~t_sound_player()	dd9d89d7e99f	names2	equal to 2002, or differs in one register
--::t_sound_thread::run()	db97583b428b	names2	equal to 2002, or differs in one register
--::t_sync_list::clear()	ce1ed405e115	names2	equal to 2002, or differs in one register
--::t_sync_list::on_idle()	b64c659db32d	names2	2002 has the result of WaitForSingleObject in a variable; update() proves that the game has not
--::t_sync_list::~t_sync_list()	c7dd13f26c1c	names2	equal to 2002, or differs in one register
-get_direct_sound()	c446b2a08548	names2	equal to 2002, or differs in one register
-get_directsound_wrapper()	2ecbf9aa0a19	names2	equal to 2002, or differs in one register
-get_linear_volume(int)	8f8c5191be21	names2	equal to 2002, or differs in one register
-get_millibel_volume(int)	104a4771b580	names2	equal to 2002, or differs in one register
-stop_all_sounds()	bbf3de504448	names2	equal to 2002, or differs in one register
-t_direct_sound_object::add(t_sound_player *)	d5a79de80acd	names2	equal to 2002, or differs in one register
-t_direct_sound_object::create_buffer(WAVEFORMATEX *, int, int)	8a1d657ccc29	names2	equal to 2002, or differs in one register
-t_direct_sound_object::get_data_lock()	4ad62668608f	names2	equal to 2002, or differs in one register
-t_direct_sound_object::get_directsound_ptr()	96612ef3cf30	names2	equal to 2002, or differs in one register
-t_direct_sound_object::get_miles_digitial_driver()	554550e2e81c	names2	equal to 2002, or differs in one register
-t_direct_sound_object::is_shut_down() const	9d7b4691cc0d	names2	equal to 2002, or differs in one register
-t_direct_sound_object::remove(t_sound_player *)	d751a0194a92	names2	equal to 2002, or differs in one register
-t_direct_sound_object::service_sounds()	5c68c1d985d6	names2	equal to 2002, or differs in one register
-t_direct_sound_object::stop_sounds()	1a1fcae305d1	names2	equal to 2002, or differs in one register
-t_direct_sound_object::t_direct_sound_object()	57cd0e089779	names2	2002 sets m_miles_driver too (10 bytes); the result of DirectSoundCreate is a variable there and here
-t_direct_sound_object::~t_direct_sound_object()	d92bcfbfa426	names2	equal to 2002, or differs in one register
-t_direct_sound_wrapper_base::get_directsound_ptr()	44f218f2509f	names2	equal to 2002, or differs in one register
-t_direct_sound_wrapper_base::get_miles_digitial_driver()	44f218f2509f	names2	equal to 2002, or differs in one register
-t_direct_sound_wrapper_base::~t_direct_sound_wrapper_base()	b4f911769096	names2	equal to 2002, or differs in one register
-t_playing_sound::t_playing_sound(const t_sound &)	fe5132099ab8	names2	equal to 2002, or differs in one register
-t_sound::play(int, bool, bool) const	80d6f85efcfe	names2	equal to 2002, or differs in one register
-t_sound_header::read(std::streambuf &)	25402bee083a	names2	equal to 2002, or differs in one register
-t_sound_header::t_sound_header()	2287c80f7917	names2	equal to 2002, or differs in one register
+name	hash	note
+-::t_sound_player::close_buffer()	75206b7eeabe	equal to 2002, or differs in one register
+-::t_sound_player::create_buffer()	b707b1a2694b	2002 without m_buffer = 0, with create_events() and verify_fill_first_half(); 5 bytes in front of get_direct_sound not explained
+-::t_sound_player::fade_out(bool)	6f86fd7da0ad	equal to 2002, or differs in one register
+-::t_sound_player::fill_buffer(int, int)	f9bae7ea0228	2002 has an assert more in front of the read for the rest of a loop; its text is not known
+-::t_sound_player::fill_first_half()	e21e775ad183	2002 asked verify_fill_first_half() first, which is gone with the events; the test for the last position is new
+-::t_sound_player::fill_second_half()	1f4d312b37c8	2002 asked verify_fill_second_half() first, which is gone with the events; the test for the last position is new
+-::t_sound_player::get_balance() const	fbf0451f9b2b	equal to 2002, or differs in one register
+-::t_sound_player::get_type() const	a4c18f7d6601	equal to 2002, or differs in one register
+-::t_sound_player::get_volume() const	9b0205f34b5a	2002 asked DirectSound for the volume, the game has its own
+-::t_sound_player::is_fading_out() const	049b17760ce1	equal to 2002, or differs in one register
+-::t_sound_player::on_stop()	1c8e4c33c2d0	equal to 2002, or differs in one register
+-::t_sound_player::play(int, bool, bool)	ebd55c31c8f4	2002 has a call more behind create_buffer (the events)
+-::t_sound_player::set_balance(int)	c576bed8a427	equal to 2002, or differs in one register
+-::t_sound_player::set_volume(int, bool)	2f9b71d48a7e	equal to 2002, or differs in one register
+-::t_sound_player::stop(bool)	a3a6d150d2c4	equal to 2002, or differs in one register
+-::t_sound_player::t_sound_player(const t_sound &)	e084ab33020d	equal to 2002, or differs in one register
+-::t_sound_player::update()	6f52d6b18a05	2002 without the states of the halves; 7 bytes in front of elapsed_time not explained
+-::t_sound_player::~t_sound_player()	dd9d89d7e99f	equal to 2002, or differs in one register
+-::t_sound_thread::run()	db97583b428b	equal to 2002, or differs in one register
+-::t_sync_list::clear()	ce1ed405e115	equal to 2002, or differs in one register
+-::t_sync_list::on_idle()	b64c659db32d	2002 has the result of WaitForSingleObject in a variable; update() proves that the game has not
+-::t_sync_list::~t_sync_list()	c7dd13f26c1c	equal to 2002, or differs in one register
+get_direct_sound()	c446b2a08548	equal to 2002, or differs in one register
+get_directsound_wrapper()	2ecbf9aa0a19	equal to 2002, or differs in one register
+get_linear_volume(int)	8f8c5191be21	equal to 2002, or differs in one register
+get_millibel_volume(int)	104a4771b580	equal to 2002, or differs in one register
+stop_all_sounds()	bbf3de504448	equal to 2002, or differs in one register
+t_direct_sound_object::add(t_sound_player *)	d5a79de80acd	equal to 2002, or differs in one register
+t_direct_sound_object::get_data_lock()	4ad62668608f	equal to 2002, or differs in one register
+t_direct_sound_object::get_directsound_ptr()	96612ef3cf30	equal to 2002, or differs in one register
+t_direct_sound_object::get_miles_digitial_driver()	554550e2e81c	equal to 2002, or differs in one register
+t_direct_sound_object::is_shut_down() const	9d7b4691cc0d	equal to 2002, or differs in one register
+t_direct_sound_object::remove(t_sound_player *)	d751a0194a92	equal to 2002, or differs in one register
+t_direct_sound_object::service_sounds()	5c68c1d985d6	equal to 2002, or differs in one register
+t_direct_sound_object::stop_sounds()	1a1fcae305d1	equal to 2002, or differs in one register
+t_direct_sound_object::t_direct_sound_object()	57cd0e089779	2002 sets m_miles_driver too (10 bytes); the result of DirectSoundCreate is a variable there and here
+t_direct_sound_object::~t_direct_sound_object()	d92bcfbfa426	equal to 2002, or differs in one register
+t_direct_sound_wrapper_base::get_directsound_ptr()	44f218f2509f	equal to 2002, or differs in one register
+t_direct_sound_wrapper_base::get_miles_digitial_driver()	44f218f2509f	equal to 2002, or differs in one register
+t_direct_sound_wrapper_base::~t_direct_sound_wrapper_base()	b4f911769096	equal to 2002, or differs in one register
+t_playing_sound::t_playing_sound(const t_sound &)	fe5132099ab8	equal to 2002, or differs in one register
+t_sound::play(int, bool, bool) const	80d6f85efcfe	equal to 2002, or differs in one register
+t_sound_header::read(std::streambuf &)	25402bee083a	equal to 2002, or differs in one register
+t_sound_header::t_sound_header()	2287c80f7917	equal to 2002, or differs in one register

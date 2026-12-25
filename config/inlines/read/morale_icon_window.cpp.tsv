@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_icons(int)	f8a50ffa8f0b	h4-inline	set_creature calls update
-t_morale_icon_display::set_value(int)	e326a7bc840e	h4-inline	set_creature calls update
-t_morale_icon_display::t_morale_icon_display(const t_screen_rect &, t_window *, int)	d6276397399a	h4-inline	set_creature calls update
-t_morale_icon_window::set_creature(const t_creature_stack *, const t_creature_array *)	b91042235354	h4-inline	set_creature calls update
-t_morale_icon_window::t_morale_icon_window(const t_screen_rect &, t_window *)	199416e0e4ff	h4-inline	set_creature calls update
-t_morale_icon_window::update()	957987b17ca8	h4-inline	set_creature calls update
+name	hash	note
+get_icons(int)	f8a50ffa8f0b	set_creature calls update
+t_morale_icon_display::set_value(int)	e326a7bc840e	set_creature calls update
+t_morale_icon_display::t_morale_icon_display(const t_screen_rect &, t_window *, int)	d6276397399a	set_creature calls update
+t_morale_icon_window::set_creature(const t_creature_stack *, const t_creature_array *)	b91042235354	set_creature calls update
+t_morale_icon_window::t_morale_icon_window(const t_screen_rect &, t_window *)	199416e0e4ff	set_creature calls update
+t_morale_icon_window::update()	957987b17ca8	set_creature calls update

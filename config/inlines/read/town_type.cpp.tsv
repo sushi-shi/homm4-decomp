@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_town_type(const std::string &)	e23f42405b11	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+get_town_type(const std::string &)	e23f42405b11	read whole; the calls lie where 2002 has them, nothing of the database fits

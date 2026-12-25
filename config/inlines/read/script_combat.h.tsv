@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_combat::get_opponents() const	8aa0d81a79e9	names2	read beside 2002, nothing lost
-t_script_combat::get_target() const	74e27ba3996f	names2	read beside 2002, nothing lost
+name	hash	note
+t_script_combat::get_opponents() const	8aa0d81a79e9	read beside 2002, nothing lost
+t_script_combat::get_target() const	74e27ba3996f	read beside 2002, nothing lost

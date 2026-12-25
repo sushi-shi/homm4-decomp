@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-receive_learned_spells(t_window *, std::streambuf &)	54cab0e2c07b	h4-inline	read beside 2002, nothing lost
-send_learned_spells(t_player *, t_hero *, const t_skill &, const std::vector<t_spell> &)	78339d357d2d	h4-inline	read beside 2002, nothing lost
-show_learned_spells(t_window *, t_hero *, const t_skill &, const std::vector<t_spell> &)	b4b04e277a0f	h4-inline	read beside 2002, nothing lost
+name	hash	note
+receive_learned_spells(t_window *, std::streambuf &)	54cab0e2c07b	read beside 2002, nothing lost
+send_learned_spells(t_player *, t_hero *, const t_skill &, const std::vector<t_spell> &)	78339d357d2d	read beside 2002, nothing lost
+show_learned_spells(t_window *, t_hero *, const t_skill &, const std::vector<t_spell> &)	b4b04e277a0f	read beside 2002, nothing lost

@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_town_type_set::read(std::streambuf &)	f2a69470e168	codecs2	equal to 2002
-t_town_type_set::write(std::streambuf &) const	be86e9d112f5	codecs2	equal to 2002
+name	hash	note
+t_town_type_set::read(std::streambuf &)	f2a69470e168	equal to 2002
+t_town_type_set::write(std::streambuf &) const	be86e9d112f5	equal to 2002

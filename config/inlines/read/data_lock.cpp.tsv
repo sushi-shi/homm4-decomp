@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_data_lock::lock()	3258e81b8c17	names1	size and calls equal 2002, or came with Complete
-t_data_lock::t_data_lock()	928c2e0c8430	names1	size and calls equal 2002, or came with Complete
-t_data_lock::unlock()	94347f2af646	names1	size and calls equal 2002, or came with Complete
-t_data_lock::~t_data_lock()	7c831275c8e3	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_data_lock::lock()	3258e81b8c17	size and calls equal 2002, or came with Complete
+t_data_lock::t_data_lock()	928c2e0c8430	size and calls equal 2002, or came with Complete
+t_data_lock::unlock()	94347f2af646	size and calls equal 2002, or came with Complete
+t_data_lock::~t_data_lock()	7c831275c8e3	size and calls equal 2002, or came with Complete

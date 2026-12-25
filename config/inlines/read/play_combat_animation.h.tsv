@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_play_combat_animation::get_action() const	6caa316dc01d	tidy1	equal to 2002
-t_play_combat_animation::get_end_handler() const	aeb2d18434a8	tidy1	equal to 2002
-t_play_combat_animation::set_end_handler(t_handler_1<t_combat_creature &>)	7b03b3bc9b76	tidy1	equal to 2002
-t_play_combat_animation::set_key_frame_handler(t_handler_1<t_combat_creature &>)	cc1284931e57	tidy1	equal to 2002
+name	hash	note
+t_play_combat_animation::get_action() const	6caa316dc01d	equal to 2002
+t_play_combat_animation::get_end_handler() const	aeb2d18434a8	equal to 2002
+t_play_combat_animation::set_end_handler(t_handler_1<t_combat_creature &>)	7b03b3bc9b76	equal to 2002
+t_play_combat_animation::set_key_frame_handler(t_handler_1<t_combat_creature &>)	cc1284931e57	equal to 2002

@@ -130,6 +130,9 @@ struct t_combat_creature_ai_data
 	double                            value_per_hit;
 };
 
+int const k_haste_speed = 3; // what haste adds
+int const k_haste_movement = 900;
+
 class t_combat_creature : public t_combat_actor,
 						  public t_abstract_combat_creature,
 						  public t_attackable_object,

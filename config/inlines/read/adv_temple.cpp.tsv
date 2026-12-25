@@ -1,13 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_result(const t_army *, t_town_type, const t_qualified_adv_object_type &)	2f2ea5dd3e15	h4-inline	read beside 2002, nothing lost
-show_bonus(t_creature_stack &, int, const t_qualified_adv_object_type &, t_basic_dialog *)	50aa28cc20ce	leaf5	equal to 2002 now and exact with both: get_client_rect() of the portrait was written out, the point is a local, width and height of the text are constants; before: read beside 2002, nothing lost
-t_adv_temple::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	178b89700255	h4-inline	read beside 2002, nothing lost
-t_adv_temple::get_balloon_help() const	dba35f99a1a4	h4-inline	read beside 2002, nothing lost
-t_adv_temple::right_click(const t_mouse_event &, t_adventure_frame *)	8a41fe97ecfa	h4-inline	read beside 2002, nothing lost
-t_adv_temple::t_adv_temple(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_adv_temple::t_adv_temple(t_town_type)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_random_temple::place(t_adventure_map &, const t_adv_map_point &)	7181b602062f	h4-inline	read beside 2002, nothing lost
-t_random_temple::preplacement(t_adventure_map &, int)	369329ccf9ce	h4-inline	read beside 2002, nothing lost
-t_random_temple::read_from_map(std::streambuf &, t_progress_handler *)	6c7a39a7c1ab	h4-inline	read beside 2002, nothing lost
-t_random_temple::t_random_temple(const std::string &)	8d9009752790	h4-inline	read beside 2002, nothing lost
+name	hash	note
+show_bonus(t_creature_stack &, int, const t_qualified_adv_object_type &, t_basic_dialog *)	50aa28cc20ce	equal to 2002 now and exact with both: get_client_rect() of the portrait was written out, the point is a local, width and height of the text are constants; before: read beside 2002, nothing lost
+t_adv_temple::t_adv_temple(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_adv_temple::t_adv_temple(t_town_type)	b4f911769096	read beside 2002, nothing lost
+t_random_temple::place(t_adventure_map &, const t_adv_map_point &)	7181b602062f	read beside 2002, nothing lost
+t_random_temple::preplacement(t_adventure_map &, int)	369329ccf9ce	read beside 2002, nothing lost
+t_random_temple::read_from_map(std::streambuf &, t_progress_handler *)	6c7a39a7c1ab	read beside 2002, nothing lost
+t_random_temple::t_random_temple(const std::string &)	8d9009752790	read beside 2002, nothing lost

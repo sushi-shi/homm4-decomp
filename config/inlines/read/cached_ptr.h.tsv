@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_abstract_cache_base::t_abstract_cache_base()	b4f911769096	names2	equal to 2002
-t_cached_ptr::t_cached_ptr<t_type>(const t_cached_ptr<t_other> &)	3520572d0b8b	names2	equal to 2002
+name	hash	note
+t_abstract_cache_base::t_abstract_cache_base()	b4f911769096	equal to 2002
+t_cached_ptr::t_cached_ptr<t_type>(const t_cached_ptr<t_other> &)	3520572d0b8b	equal to 2002

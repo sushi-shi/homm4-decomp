@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_variable_expression::get_name() const	f4bc5bd82753	names5	equal to 2002
-t_script_variable_expression::read(std::streambuf &, int)	b5e54989bc50	names5	equal to 2002
-t_script_variable_expression::read_from_map(std::streambuf &, int)	b5e54989bc50	names5	equal to 2002
-t_script_variable_expression::write(std::streambuf &) const	1313ccf3b92a	names5	equal to 2002
+name	hash	note
+t_script_variable_expression::get_name() const	f4bc5bd82753	equal to 2002
+t_script_variable_expression::read(std::streambuf &, int)	b5e54989bc50	equal to 2002
+t_script_variable_expression::read_from_map(std::streambuf &, int)	b5e54989bc50	equal to 2002
+t_script_variable_expression::write(std::streambuf &) const	1313ccf3b92a	equal to 2002

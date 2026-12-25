@@ -219,7 +219,8 @@ static void read_weights(t_obstacle_weighting* weights)
 			columns[type] = i;
 	}
 	section = k_section_terrain;
-	for (row++; row != table->end(); row++)
+	row++;
+	while (row != table->end())
 	{
 		if (!(*row)[0].empty())
 		{
@@ -244,6 +245,7 @@ static void read_weights(t_obstacle_weighting* weights)
 				read_overlap_weights(*row, weights, columns);
 				break;
 		}
+		row++;
 	}
 }
 
@@ -512,7 +514,11 @@ int t_combat_obstacle_placer::get_weight(t_combat_object_model_base const& model
 				return 0;
 			if (weight < terrain_weight)
 				terrain_weight = weight;
-			result += data.adjacent[type] + data.overlap[type];
+
+			int adjacent = data.adjacent[type];
+			int overlap = data.overlap[type];
+
+			result += adjacent + overlap;
 			if (result <= k_never)
 				return 0;
 		}

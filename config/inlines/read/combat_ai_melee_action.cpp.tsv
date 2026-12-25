@@ -1,28 +1,28 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-attack(t_battlefield &, t_abstract_combat_object *, t_attack_angle)	bac18cb8d834	h4-townwin	2002 gives the angle by reference, Complete by value
-attack_gate(const t_combat_creature &, const t_combat_creature &, const t_attack_angle &, double)	500276d7d36b	h4-townwin	read beside 2002, nothing lost
-attack_obstacle(const t_combat_creature &, t_abstract_combat_object &)	be6eefee68a3	h4-townwin	as in 2002 but for the angle by value
-contains_other_members(const t_combat_creature_list &, const t_combat_creature *)	fb8fca378713	h4-townwin	the comparison of 2002 put back, now equal
-contains_path(t_isometric_map<bool> &, const t_combat_creature &, const t_map_point_2d &)	bc602aa1f618	h4-townwin	read beside 2002, nothing lost
-gate_destruction_value(t_battlefield &, bool)	3295d1c11d2e	h4-townwin	two bytes
-generate_best_melee_action(t_combat_ai &)	ed85503d280a	h4-townwin	the order of the locals of 2002 put back, now equal
-generate_melee_action(t_combat_creature *, const t_combat_ai &, bool)	19223cb4728e	h4-townwin	read beside 2002, nothing lost
-get_alternate_move_time(const t_combat_creature &, const t_map_point_2d &, t_counted_ptr<t_abstract_combat_object> &, t_map_point_2d &)	6ec75ea1e68e	h4-townwin	2002 has three calls more, one an assert at the damage; not found
-get_attackable_obstacle(const t_combat_creature &, const t_map_point_2d &)	f57cd218e9d4	h4-townwin	read beside 2002, nothing lost
-get_move_time(int, const t_combat_creature &)	9ea26a88109d	h4-townwin	read beside 2002, nothing lost
-get_zoc_add_value(t_battlefield &, const t_combat_creature_list &, const t_combat_creature *)	d3eb05c51dd1	h4-townwin	the named list of 2002 put back, now equal
-get_zoc_change(const t_combat_creature &, const t_combat_creature &, const t_attack_angle &, t_combat_creature::t_effect_map &, bool)	9499c564419a	h4-townwin	same calls, 20 bytes; not found
-get_zoc_removal_value(const t_combat_creature &)	6d3a45555422	h4-townwin	assert and the named list of 2002 put back, now equal
-has_creatures_outside_castle(t_battlefield &, bool)	8095cd0a3860	h4-townwin	read beside 2002, nothing lost
-less_than(t_combat_ai_melee_action &, t_combat_ai_melee_action &, const t_combat_ai &)	39a175a8952d	h4-townwin	read beside 2002, nothing lost
-mark_all_paths(t_isometric_map<bool> &, const t_combat_creature &)	a3a2b086c240	h4-townwin	read beside 2002, nothing lost
-mark_path_area(t_isometric_map<bool> &, const t_combat_creature &, const t_map_point_2d &)	00144eca58eb	h4-townwin	read beside 2002, nothing lost
-mark_path_cell(t_isometric_map<bool> &, const t_combat_creature &, const t_map_point_2d &)	69a23b05f88a	h4-townwin	read beside 2002, nothing lost
-nudge_creatures(const t_combat_creature &, const t_map_point_2d &)	bb1ddadc9283	h4-townwin	five bytes; not found
-nudge_creatures_on_path(const t_combat_creature &, const t_map_point_2d &)	c07e08ce0ec8	h4-townwin	read beside 2002, nothing lost
-t_combat_ai_melee_action::get_action_weight(const t_combat_ai &, bool)	28cc76ab3b65	h4-townwin	ten bytes shorter in 2002; not found
-t_combat_ai_melee_action::perform_action()	9eafbfc651e5	h4-leaf5	2002 calls get_data_cache and hands the cache to one call more (a member of the action as its argument); both are gone in Complete: with the unused cache no form is exact with RTM. attack took a const& in 2002; before: one call more in 2002 after get_data_cache; not found
-t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield &, t_counted_ptr<t_combat_creature>, const t_attack_angle &, bool)	9e5e565f0b19	h4-townwin	one call more in 2002 for the angle; not found
-t_combat_ai_melee_action::weigh_action(const t_combat_ai &)	716db7605a46	h4-townwin	the random number by creature is Complete's
-unblock_paths(t_combat_creature &)	0ff4cfadd4f1	h4-townwin	read beside 2002, nothing lost
+name	hash	note
+attack(t_battlefield &, t_abstract_combat_object *, t_attack_angle)	bac18cb8d834	in 2002 the angle comes by reference and move_to_attack has no argument for strike and return
+attack_gate(const t_combat_creature &, const t_combat_creature &, const t_attack_angle &, double)	500276d7d36b	equal to 2002
+attack_obstacle(const t_combat_creature &, t_abstract_combat_object &)	be6eefee68a3	in 2002 attack() takes the angle by reference (-b, and edi is not saved)
+contains_other_members(const t_combat_creature_list &, const t_combat_creature *)	fb8fca378713	equal to 2002
+contains_path(t_isometric_map<bool> &, const t_combat_creature &, const t_map_point_2d &)	bc602aa1f618	equal to 2002
+gate_destruction_value(t_battlefield &, bool)	3295d1c11d2e	+2 in the argument of get_damage_decrease_ai_value: damage * (wall_bonus - 1) / wall_bonus has that length, Complete computes damage - damage / wall_bonus
+generate_best_melee_action(t_combat_ai &)	ed85503d280a	equal to 2002
+generate_melee_action(t_combat_creature *, const t_combat_ai &, bool)	19223cb4728e	equal to 2002
+get_alternate_move_time(const t_combat_creature &, const t_map_point_2d &, t_counted_ptr<t_abstract_combat_object> &, t_map_point_2d &)	4c5a94b96484	two asserts of 2002 back; there the cost of the path data has 16 bits (+3 in the condition), and one more call stands between path.size() and the comparison with it (+b, not explained)
+get_attackable_obstacle(const t_combat_creature &, const t_map_point_2d &)	f57cd218e9d4	equal to 2002
+get_move_time(int, const t_combat_creature &)	9ea26a88109d	equal to 2002
+get_zoc_add_value(t_battlefield &, const t_combat_creature_list &, const t_combat_creature *)	d3eb05c51dd1	equal to 2002
+get_zoc_change(const t_combat_creature &, const t_combat_creature &, const t_attack_angle &, t_combat_creature::t_effect_map &, bool)	c0e0facf6e18	equal to 2002
+get_zoc_removal_value(const t_combat_creature &)	6d3a45555422	equal to 2002
+has_creatures_outside_castle(t_battlefield &, bool)	8095cd0a3860	equal to 2002
+less_than(t_combat_ai_melee_action &, t_combat_ai_melee_action &, const t_combat_ai &)	39a175a8952d	equal to 2002
+mark_all_paths(t_isometric_map<bool> &, const t_combat_creature &)	a3a2b086c240	equal to 2002
+mark_path_area(t_isometric_map<bool> &, const t_combat_creature &, const t_map_point_2d &)	00144eca58eb	equal to 2002
+mark_path_cell(t_isometric_map<bool> &, const t_combat_creature &, const t_map_point_2d &)	69a23b05f88a	equal to 2002
+nudge_creatures(const t_combat_creature &, const t_map_point_2d &)	1e3133ee6e3c	equal to 2002
+nudge_creatures_on_path(const t_combat_creature &, const t_map_point_2d &)	c07e08ce0ec8	equal to 2002
+t_combat_ai_melee_action::get_action_weight(const t_combat_ai &, bool)	107b8299c99b	equal to 2002
+t_combat_ai_melee_action::perform_action()	9eafbfc651e5	2002 has get_data_cache() and one more call with the actor and m_attack_angle.position in front, both without use in Complete; attack() takes the angle by reference there (-b)
+t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield &, t_counted_ptr<t_combat_creature>, const t_attack_angle &, bool)	9e5e565f0b19	in 2002 the base constructor has never_use and weight with defaults, so that quiet_NaN() is called here (-7 +14); Complete's takes the battlefield alone (0x5e0790 pops 4 bytes)
+t_combat_ai_melee_action::weigh_action(const t_combat_ai &)	716db7605a46	the two numbers of creatures and the purpose handed to set_weight are Complete's
+unblock_paths(t_combat_creature &)	0ff4cfadd4f1	equal to 2002

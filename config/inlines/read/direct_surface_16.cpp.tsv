@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_direct_draw(IDirectDrawSurface7 *)	78db5930f9ba	codecs2	equal to 2002
-t_direct_surface_16::t_direct_surface_16(int, int, IDirectDraw7 *, int, int, int)	51d5e05ed425	codecs2	equal to 2002
-t_direct_surface_16::~t_direct_surface_16()	ae3ec816b11a	codecs2	equal to 2002
-t_surface_adaptor_16::t_surface_adaptor_16(IDirectDrawSurface7 *, t_screen_point)	9d9fcac5f65f	codecs2	equal to 2002
-t_surface_adaptor_16::~t_surface_adaptor_16()	9921c7770086	codecs2	equal to 2002
+name	hash	note
+get_direct_draw(IDirectDrawSurface7 *)	78db5930f9ba	equal to 2002
+t_direct_surface_16::t_direct_surface_16(int, int, IDirectDraw7 *, int, int, int)	51d5e05ed425	equal to 2002
+t_direct_surface_16::~t_direct_surface_16()	ae3ec816b11a	equal to 2002
+t_surface_adaptor_16::t_surface_adaptor_16(IDirectDrawSurface7 *, t_screen_point)	9d9fcac5f65f	equal to 2002
+t_surface_adaptor_16::~t_surface_adaptor_16()	9921c7770086	equal to 2002

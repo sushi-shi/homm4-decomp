@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-read(std::streambuf &, t_skill &)	91d358b3adf2	names1	Complete's own, not in 2002; read, nothing written out
-write(std::streambuf &, const t_skill &)	546c1f076ccc	names1	Complete's own, not in 2002; read, nothing written out
+name	hash	note
+read(std::streambuf &, t_skill &)	91d358b3adf2	Complete's own, not in 2002; read, nothing written out
+write(std::streambuf &, const t_skill &)	546c1f076ccc	Complete's own, not in 2002; read, nothing written out

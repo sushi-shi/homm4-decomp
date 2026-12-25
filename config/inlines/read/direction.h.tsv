@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-clockwise(t_direction, int)	cc249575b656	codecs2	equal to 2002
-counter_clockwise(t_direction, int)	51817c33f941	codecs2	equal to 2002
-opposite(t_direction)	b9088fa76bb1	codecs2	equal to 2002
+name	hash	note
+clockwise(t_direction, int)	cc249575b656	equal to 2002
+counter_clockwise(t_direction, int)	51817c33f941	equal to 2002
+opposite(t_direction)	b9088fa76bb1	equal to 2002

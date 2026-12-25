@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_toggle_button::set_locked(bool)	82f261fbec06	names5	read beside 2002
+name	hash	note
+t_toggle_button::set_locked(bool)	82f261fbec06	read beside 2002

@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_material_quantity::get_material() const	6fa0aeb4ef37	h4-combatwin	no difference to 2002
-t_script_material_quantity::t_script_material_quantity()	22c96cac0fcf	h4-combatwin	no difference to 2002
+name	hash	note
+t_script_material_quantity::get_material() const	6fa0aeb4ef37	no difference to 2002
+t_script_material_quantity::t_script_material_quantity()	22c96cac0fcf	no difference to 2002

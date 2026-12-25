@@ -8,9 +8,9 @@
 #include <list>
 #include <map>
 
-#include "adventure_object.h"
 #include "counted_ptr.h"
 
+class t_adventure_object;
 class t_creature_array;
 class t_town;
 

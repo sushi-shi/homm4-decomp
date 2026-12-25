@@ -1,12 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::play_combat_results_bink_file(t_combat_cinematic_result, t_window *, t_screen_point, bool)	5381c0fc788c	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-format_hero_list(const t_creature_array &, const std::string &, const std::string &)	9ec5764c66e8	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-set_creature(t_bitmap_layer_cache_window *, const t_abstract_creature *, int, bool)	6ec79aa9d484	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-t_combat_results_dialog::add_text(const std::string &, const std::string &, int, bool, bool)	9dec0352d0bb	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-t_combat_results_dialog::create_buttons()	1dc383c077f6	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-t_combat_results_dialog::create_icons()	9371f94456de	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-t_combat_results_dialog::create_text(const t_combat_escape_data &)	5009e4b12fe3	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-t_combat_results_dialog::initialize(const t_combat_escape_data &)	a3851fe85239	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-t_combat_results_dialog::ok_clicked(t_button *)	48e0dd101c95	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
-t_combat_results_dialog::t_combat_results_dialog(t_window *, t_creature_array **, bool, t_creature_array *, t_combat_result, bool, t_counted_ptr<t_creature_stack> (&)[2], const t_combat_escape_data &)	eae3fcb9c788	h4-spells	read whole; get_town_name is ours and most callers read the field, no proof for it here
+name	hash	note
+-::play_combat_results_bink_file(t_combat_cinematic_result, t_window *, t_screen_point, bool)	5381c0fc788c	read whole; get_town_name is ours and most callers read the field, no proof for it here
+format_hero_list(const t_creature_array &, const std::string &, const std::string &)	9ec5764c66e8	read whole; get_town_name is ours and most callers read the field, no proof for it here
+set_creature(t_bitmap_layer_cache_window *, const t_abstract_creature *, int, bool)	6ec79aa9d484	read whole; get_town_name is ours and most callers read the field, no proof for it here
+t_combat_results_dialog::add_text(const std::string &, const std::string &, int, bool, bool)	9dec0352d0bb	read whole; get_town_name is ours and most callers read the field, no proof for it here
+t_combat_results_dialog::create_buttons()	1dc383c077f6	read whole; get_town_name is ours and most callers read the field, no proof for it here
+t_combat_results_dialog::create_icons()	9371f94456de	read whole; get_town_name is ours and most callers read the field, no proof for it here
+t_combat_results_dialog::ok_clicked(t_button *)	48e0dd101c95	read whole; get_town_name is ours and most callers read the field, no proof for it here

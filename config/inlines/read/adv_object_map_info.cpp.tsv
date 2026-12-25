@@ -1,19 +1,19 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_object_map_info::get_adventure_frame() const	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_adventure_object()	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_ai() const	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_army()	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_army() const	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_castle_level() const	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_creature_array()	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_map() const	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_ownable_garrison()	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_owner() const	446d80381d71	codecs2	equal to 2002
-t_adv_object_map_info::get_owner_number() const	2ac792c7dce0	codecs2	equal to 2002
-t_adv_object_map_info::get_position() const	5c46feea4389	codecs2	equal to 2002
-t_adv_object_map_info::get_town()	44f218f2509f	codecs2	equal to 2002
-t_adv_object_map_info::get_virtual_position(t_adv_map_point &) const	7fe40cc1e330	codecs2	equal to 2002
-t_adv_object_map_info::is_actor() const	471923a36e09	codecs2	equal to 2002
-t_adv_object_map_info::is_boat() const	471923a36e09	codecs2	equal to 2002
-t_adv_object_map_info::is_local_human() const	ec0737b81823	codecs2	equal to 2002
+name	hash	note
+t_adv_object_map_info::get_adventure_frame() const	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_adventure_object()	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_ai() const	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_army()	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_army() const	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_castle_level() const	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_creature_array()	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_map() const	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_ownable_garrison()	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_owner() const	446d80381d71	equal to 2002
+t_adv_object_map_info::get_owner_number() const	2ac792c7dce0	equal to 2002
+t_adv_object_map_info::get_position() const	5c46feea4389	equal to 2002
+t_adv_object_map_info::get_town()	44f218f2509f	equal to 2002
+t_adv_object_map_info::get_virtual_position(t_adv_map_point &) const	7fe40cc1e330	equal to 2002
+t_adv_object_map_info::is_actor() const	471923a36e09	equal to 2002
+t_adv_object_map_info::is_boat() const	471923a36e09	equal to 2002
+t_adv_object_map_info::is_local_human() const	ec0737b81823	equal to 2002

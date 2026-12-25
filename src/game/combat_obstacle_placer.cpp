@@ -81,8 +81,6 @@ enum t_weight_section
 	k_section_count
 };
 
-static void read_weights(t_obstacle_weighting* weights);
-
 t_obstacle_placer_data::t_obstacle_placer_data()
 {
 	unknown_1 = false;
@@ -118,33 +116,11 @@ std::vector<t_combat_header_obstacle_data> const& get_obstacle_data()
 	return s_obstacles;
 }
 
-VA(0x00608d60, 0x43)
-t_obstacle_weighting const& get_weighting(t_obstacle_type type)
-{
-	DATA(0x00aa7110)
-	static t_obstacle_weighting s_weights[k_obstacle_type_count];
-	DATA(0x00aaa421)
-	static bool                 s_weights_read = false;
-
-	if (!s_weights_read)
-	{
-		memset(s_weights, 0, sizeof(s_weights));
-		read_weights(s_weights);
-		s_weights_read = true;
-	}
-	return s_weights[type];
-}
-
-namespace
-{
-
 VA(0x006090b0, 0x13a)
 inline t_frequency_type get_frequency(std::string const& keyword)
 {
 	return k_frequency_keyword_map[keyword];
 }
-
-} // namespace
 
 static void read_terrain_weights(t_string_vector const& row, t_obstacle_weighting* weights, int const* columns)
 {
@@ -257,6 +233,28 @@ static void read_weights(t_obstacle_weighting* weights)
 		row++;
 	}
 }
+
+VA(0x00608d60, 0x43)
+t_obstacle_weighting const& get_weighting(t_obstacle_type type)
+{
+	DATA(0x00aa7110)
+	static t_obstacle_weighting s_weights[k_obstacle_type_count];
+	DATA(0x00aaa421)
+	static bool                 s_weights_read = false;
+
+	if (!s_weights_read)
+	{
+		memset(s_weights, 0, sizeof(s_weights));
+		read_weights(s_weights);
+		s_weights_read = true;
+	}
+	return s_weights[type];
+}
+
+namespace
+{
+
+} // namespace
 
 VA(0x006092d0, 0x17b)
 t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield& battlefield, bool is_siege, int castle_row)

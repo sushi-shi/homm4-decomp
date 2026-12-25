@@ -123,7 +123,7 @@ bool t_adventure_event_mover::read(std::streambuf& stream, int version)
 		stream >> start;
 		stream >> destination;
 	}
-	m_first_direction = get<int>(stream);
+	m_first_direction = get<t_direction>(stream);
 	m_direction = get<t_direction>(stream);
 	if (version >= 42)
 		m_path.read(stream);

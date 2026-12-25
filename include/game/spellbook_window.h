@@ -159,7 +159,7 @@ protected:
 	t_bitmap_layer_window*               m_name_backgrounds[k_spells_per_page];
 	t_bitmap_layer_window*               m_detail_backgrounds[2];
 	t_text_window*                       m_detail_names[2];
-	int                                  m_tab;
+	t_tab                                m_tab;
 	bool                                 m_has_tab[k_tab_count];
 };
 

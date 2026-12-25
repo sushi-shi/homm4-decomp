@@ -400,8 +400,6 @@ void t_combat_ai_melee_action::perform_action()
 {
 	t_battlefield&     battlefield = m_battlefield;
 	t_combat_creature& actor = *battlefield.get_acting_creature();
-	// Retail never uses it.
-	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 
 	if (!actor.is_waiting() && !actor.get_ai_data().is_nudged && !actor.has_ability(k_ability_berserk)
 	    && battlefield.get_difficulty() >= k_difficulty_advanced
@@ -415,26 +413,33 @@ void t_combat_ai_melee_action::perform_action()
 		battlefield.wait_action();
 		return;
 	}
-	if ((m_unreachable || m_is_obstructed) && unblock_paths(actor))
-		return;
+	if (m_unreachable || m_is_obstructed)
+	{
+		if (unblock_paths(actor))
+			return;
+	}
 	if (!m_unreachable)
 	{
 		if (m_is_obstructed)
 		{
-			if (m_obstacle != 0 && attack_obstacle(actor, *m_obstacle))
-				return;
+			if (m_obstacle != 0)
+			{
+				if (attack_obstacle(actor, *m_obstacle))
+					return;
+			}
 			if (m_move_target == actor.get_cell_position())
 			{
 				actor.set_melee_action(this);
 				nudge_creatures_on_path(actor, m_attack_angle.position);
 				battlefield.defend();
+				return;
 			}
-			else
-				t_combat_ai_move_action::perform_move(battlefield, m_move_target);
+			t_combat_ai_move_action::perform_move(battlefield, m_move_target);
 			return;
 		}
-		if (!attack_gate(actor, *m_target, m_attack_angle, m_weight))
-			attack(battlefield, m_target, m_attack_angle);
+		if (attack_gate(actor, *m_target, m_attack_angle, m_weight))
+			return;
+		attack(battlefield, m_target, m_attack_angle);
 		return;
 	}
 

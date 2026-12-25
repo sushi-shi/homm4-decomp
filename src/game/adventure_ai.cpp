@@ -2,7 +2,6 @@
 
 #include "adventure_ai.h"
 #include "ai_army_builder.h"
-#include "creature_purchaser.h"
 
 #include <algorithm>
 #include <bitset>
@@ -29,6 +28,7 @@
 #include "combat_escape_data.h"
 #include "creature_array_wrapper.h"
 #include "creature.h"
+#include "creature_purchaser.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "external_string.h"

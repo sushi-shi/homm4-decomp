@@ -106,7 +106,7 @@ inline int square(int const& value)
 }
 
 DATA(0x00a99350)
-extern t_external_string const k_text_password_incorrect("password_incorrect_message");
+t_external_string const k_text_password_incorrect("password_incorrect_message");
 
 namespace
 {

@@ -25,6 +25,7 @@
 #include "combat_action_message.h"
 #include "combat_actor.h"
 #include "combat_actor_action.h"
+#include "combat_creature.h"
 #include "combat_creature_list.h"
 #include "combat_cursor_mode.h"
 #include "combat_object_list.h"
@@ -68,7 +69,6 @@ class t_combat_actor_model;
 class t_combat_area_shader;
 class t_combat_castle;
 class t_combat_context;
-class t_combat_creature;
 class t_combat_flinch;
 class t_combat_footprint;
 class t_combat_non_blocking_message_displayer;

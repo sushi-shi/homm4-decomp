@@ -12,7 +12,7 @@ t_teleport_ability::t_teleport_ability(t_combat_creature& creature, t_map_point_
                                        t_handler_1<t_combat_creature&> handler)
 	: t_counted_idle_processor(20), t_counted_animation(creature.get_battlefield()), m_creature(creature)
 {
-	t_battlefield& battlefield = m_battlefield;
+	t_battlefield& battlefield = m_battlefield; // Dead in retail (never read)
 
 	m_destination = destination;
 	m_handler = handler;

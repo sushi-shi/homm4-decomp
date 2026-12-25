@@ -521,7 +521,7 @@ void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creatu
 
 	if (growth > maximum)
 		growth = maximum;
-	m_fraction += growth / 7;
+	m_fraction += growth / k_days_in_week;
 	m_number += m_fraction >> 8;
 	m_fraction &= 0xff;
 }

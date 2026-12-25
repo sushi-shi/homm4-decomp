@@ -2,7 +2,7 @@
 name	hash	note
 t_teleport_spell::ai_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 t_teleport_spell::begin_remote_casting(const t_combat_target_list &)	85572bd50c5b	not in 2002 with this signature; read, no helper is written out
-t_teleport_spell::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	6f8a030f5ab0	2002 does not ask check_resistance; Complete's
+t_teleport_spell::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	6f8a030f5ab0	compiled without check_resistance: equal
 t_teleport_spell::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
 t_teleport_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 t_teleport_spell::initiate_remote_casting()	ef77c1593b32	not in 2002 with this signature; read, no helper is written out

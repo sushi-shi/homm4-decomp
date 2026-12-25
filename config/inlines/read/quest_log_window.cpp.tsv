@@ -6,4 +6,4 @@ t_quest_log_window::gather_data()	5f0b3d44ebed	2002 has two calls more on the ob
 t_quest_log_window::mini_map_clicked(t_button *, int)	ff87f73d4a17	read beside 2002, nothing lost
 t_quest_log_window::scrollbar_move(t_scrollbar *, int)	30d717e94053	read beside 2002, nothing lost
 t_quest_log_window::show_quests(int)	9fdd932c4b47	read beside 2002, nothing lost
-t_quest_log_window::t_quest_log_window(t_window *, t_adventure_frame *)	112d2aa51179	2002 stores the frame where Complete has the listener
+t_quest_log_window::t_quest_log_window(t_window *, t_adventure_frame *)	784218ac2149	2002 stores the frame where Complete has the listener

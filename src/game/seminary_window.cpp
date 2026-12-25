@@ -190,7 +190,7 @@ void t_seminary_window::create_background()
 {
 	t_screen_point        origin(0, 0);
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 
 	m_bitmaps = k_magic_university_bitmaps.get();
 	m_skill_frames = k_skill_frames.get();
@@ -213,7 +213,7 @@ void t_seminary_window::create_rings()
 {
 	t_screen_point        origin;
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps each of them
 
 	origin = -m_background->get_screen_rect().top_left();
 	origin = to_client(origin);
@@ -440,10 +440,6 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 // Evidence: the debug build has two calls there. The first one returns 16 bytes, the second one
 // takes them, and its result is thrown away. Of the inline functions of that build only
 // get_client_rect with width or height does this; width is chosen.
-//
-// Evidence: not exact: the empty title in the check has another place in the frame. It gets the
-// right one when choose_skill has one more temporary of eight bytes or more, also in the branch
-// that is dead here; the debug build has a call at +22 there that is not known.
 VA(0x00840770, 0x385)
 void t_seminary_window::buy_clicked(t_button* button)
 {

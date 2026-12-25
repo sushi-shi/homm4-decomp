@@ -436,7 +436,7 @@ void t_castle_window::recruit_creatures(t_button* button, int index)
 	if (!check_garrison_space(m_town, type))
 		return;
 
-	int cost = ((100 - m_discount) * get_traits(type).cost[k_gold] + 50) / 100;
+	int cost = (get_traits(type).cost[k_gold] * (100 - m_discount) + 50) / 100;
 
 	dialog = new t_recruit_dialog(this, m_frame, type, population, funds, cost);
 
@@ -483,7 +483,7 @@ void t_castle_window::recruit_portal(t_button* button)
 
 		if (check_garrison_space(m_town, selected_type))
 		{
-			int cost = ((100 - m_discount) * get_traits(selected_type).cost[k_gold] + 50) / 100;
+			int cost = (get_traits(selected_type).cost[k_gold] * (100 - m_discount) + 50) / 100;
 
 			m_town->use_portal(dialog->get_amount(), cost);
 		}
@@ -497,11 +497,16 @@ void t_castle_window::recruit_portal(t_button* button)
 	material_update();
 }
 
+// Evidence: 2002 reads the funds twice in front of the first vector and sets one more number to 0; nothing uses them. The names are ours.
+// The price in two steps is of Complete alone: with one step the return of `can_act` calls _Destroy of the numbers.
 VA(0x005c6d00, 0x9f1)
 void t_castle_window::purchase_all_click(t_button* button)
 {
-	bool                         has_bought = false;
+	t_material_array const&      funds = m_player->get_funds();
+	int                          gold = m_player->get_funds()[k_gold];
+	int                          total_cost = 0;
 	int                          count = 0;
+	bool                         has_bought = false;
 	bool                         has_creatures = false;
 	bool                         has_space = false;
 	std::vector<t_creature_type> types;
@@ -538,8 +543,9 @@ void t_castle_window::purchase_all_click(t_button* button)
 			continue;
 		has_space = true;
 		
-		int cost = ((100 - m_discount) * traits.cost[k_gold] + 50) / 100;
+		int cost = traits.cost[k_gold] * (100 - m_discount);
 
+		cost = (cost + 50) / 100;
 		count = m_town->hire_creatures(type, count, cost);
 		if (count > 0)
 		{
@@ -563,8 +569,9 @@ void t_castle_window::purchase_all_click(t_button* button)
 			{
 				has_space = true;
 				
-				int cost = ((100 - m_discount) * traits.cost[k_gold] + 50) / 100;
+				int cost = traits.cost[k_gold] * (100 - m_discount);
 
+				cost = (cost + 50) / 100;
 				count = m_town->use_portal(count, cost);
 				if (count > 0)
 				{

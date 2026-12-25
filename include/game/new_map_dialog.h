@@ -77,10 +77,7 @@ public:
 	void set(t_new_map_file_info const& info);
 	void set_columns(int name_width, int size_x, int players_x, int humans_x, int allies_x, int difficulty_x, int map_type_x,
 	                 int column_width);
-	void set_highlighted(bool highlighted)
-	{
-		m_button->set_pressed(highlighted);
-	}
+	void set_highlighted(bool highlighted);
 	void set_visible(bool visible);
 
 protected:

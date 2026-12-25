@@ -51,28 +51,10 @@ public:
 	public:
 		t_item();
 
-		void lock(bool is_locked)
-		{
-			m_is_locked = is_locked;
-		}
+		void lock(bool is_locked);
 		void set_selected(bool is_selected);
-		void set_visible(bool is_visible)
-		{
-			if (m_button != 0)
-				m_button->set_visible(is_visible);
-			if (m_unknown_0 != 0)
-				m_unknown_0->set_visible(is_visible);
-			if (m_unknown_c != 0)
-				m_unknown_c->set_visible(is_visible);
-			if (m_text != 0)
-				m_text->set_visible(is_visible);
-		}
-		void set(t_button* button, t_text_window* text)
-		{
-			m_button = button;
-			m_text = text;
-			m_is_locked = false;
-		}
+		void set_visible(bool is_visible);
+		void set(t_button* button, t_text_window* text);
 
 	private:
 		t_window*      m_unknown_0; // not used
@@ -99,11 +81,7 @@ public:
 	virtual bool key_press(char key);
 	void         process_command_line(t_game_application::t_argument_map const& arguments);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
-	void         select(int index) // none with -1
-	{
-		for (int i = 0; i < k_item_count; i++)
-			m_items[i].set_selected(i == index);
-	}
+	void         select(int index); // none with -1
 
 protected:
 	void         create_buttons(int width);

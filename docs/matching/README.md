@@ -711,13 +711,22 @@ by value in a definition or an inline function that uses it does. So when `homm4
 of a template, first ask where its members are defined.
 
 **A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
-first round, what only other members ask for in the second. When a member stands in the first round of the original and in our
-second, some function there called it, and none of ours does. The functions of the executable show it if it is one of them. If not,
-LINK dropped it, and only this place is left of it. `adventure_map` has `_Init` of the set of caravans in the first round. No
-function of the unit in the executable calls it, apart from a constructor of the set, which asks a round later. By trial the lost
-function copied a `t_caravan_set`: with a copy `_Init` comes to its place, while an empty set of its own, an assignment or a
-function without a set leave it. The debug build of 2002 has no such function, so its name and the rest of it are not
-known, and it is not in the source.
+first round, what only a function template or a member of the second row asks for comes a round later. When a member stands in the
+first round of the original and in our second, something there asked for it that we lack. This need not be a function that LINK dropped.
+The compiler's first pass reads the body of every function, and decides the rounds by it. So an inline or static function that
+nobody calls is enough: it makes no code, but the members it names are compiled in the first round. A declaration alone is not.
+No executable and no map can show such a function, not even that of a debug build.
+
+Before you conclude this, look at two simpler reasons. LINK may have kept another copy of the same bytes (`config/retail/folds.tsv`;
+the virtual tables of both classes show it). Or a copy that LINK dropped here, because an earlier unit has it, expanded less than ours.
+
+Three members stand elsewhere for this reason. The functions are not in the source, because only one thing about each is known:
+
+| unit | member | what the function does |
+|---|---|---|
+| `adventure_map` | `_Init` of the set of caravans, 0x4e7d20 | copies a `t_caravan_set`. An assignment or an empty set is not enough |
+| `adv_blacksmith` | `bitset<188>::set`, 0x4381e0, behind `operator&=` | has `&=` between two sets of spells. `&` is not enough |
+| `combat_ai` | `t_combat_spell::get_caster`, 0x5dfde0 | needs the destructor of `t_abstract_combat_ai_spell_action` |
 
 ## What the order of code and data says
 

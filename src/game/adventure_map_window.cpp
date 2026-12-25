@@ -22,6 +22,7 @@
 #include "override_input_handler.h"
 #include "owned_ptr.h"
 #include "paint_surface.h"
+#include "player.h"
 #include "simple_dialog.h"
 #include "terrain.h"
 

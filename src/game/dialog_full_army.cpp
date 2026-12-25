@@ -43,16 +43,17 @@ namespace
 class t_dialog_full_army : public t_window
 {
 public:
-	t_dialog_full_army(t_adventure_frame* frame, t_creature_array& army, t_creature_array& creatures)
-		: t_window(k_invisible, frame), m_frame(frame), m_army(&army), m_is_remote(false), m_creatures(&creatures)
+	t_dialog_full_army(t_window* parent, t_adventure_frame* frame, t_creature_array& army, t_creature_array& creatures)
+		: t_window(k_invisible, parent), m_frame(frame), m_army(&army), m_is_remote(false), m_creatures(&creatures)
 	{
 		t_adv_map_point position;
 
 		m_can_create_army = can_create_army(army, position);
 	}
 	// For the army of a player at another computer.
-	t_dialog_full_army(t_adventure_frame* frame, bool can_create, t_creature_array* army, t_creature_array* creatures)
-		: t_window(k_invisible, frame), m_frame(frame), m_can_create_army(can_create), m_army(army), m_is_remote(true),
+	t_dialog_full_army(t_window* parent, t_adventure_frame* frame, bool can_create, t_creature_array* army,
+	                   t_creature_array* creatures)
+		: t_window(k_invisible, parent), m_frame(frame), m_can_create_army(can_create), m_army(army), m_is_remote(true),
 		  m_creatures(creatures)
 	{
 	}
@@ -302,11 +303,11 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 		create_army(army, creatures);
 		return;
 	}
-	if (player->is_local())
+	else if (player->is_local())
 	{
 		t_counted_ptr<t_dialog_full_army> dialog;
 
-		dialog = new t_dialog_full_army(frame, army, creatures);
+		dialog = new t_dialog_full_army(frame, frame, army, creatures);
 		dialog->init_dialog();
 		dialog->run_modal(false);
 		return;
@@ -368,7 +369,7 @@ void receive_full_army(t_adventure_frame* frame, t_adventure_map* map, t_network
 
 		t_counted_ptr<t_dialog_full_army> dialog;
 
-		dialog = new t_dialog_full_army(frame, can_create, army.get(), creatures.get());
+		dialog = new t_dialog_full_army(frame, frame, can_create, army.get(), creatures.get());
 		dialog->init_dialog();
 		dialog->run_modal(false);
 

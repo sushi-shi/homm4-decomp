@@ -98,7 +98,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 
-	t_screen_point point = t_screen_point(0, 0);
+	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("background");
 	window = new t_bitmap_layer_window(layer, point, this, true);
@@ -106,7 +106,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 	text_window->set_text(k_text_title);
-	text_window->set_justification(k_justify_center);
+	text_window->set_center_horizontal(true);
 
 	t_help_block const& shared_help = get_help_block("shared");
 
@@ -116,10 +116,10 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	set_help(button, shared_help, "ok");
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 
-	bool            has_obelisks = false;
-	t_obelisk_color button_color;
+	bool has_obelisks = false;
 
-	for (button_color = static_cast<t_obelisk_color>(0); button_color < k_obelisk_color_count; enum_incr(button_color))
+	for (t_obelisk_color button_color = static_cast<t_obelisk_color>(0); button_color < k_obelisk_color_count;
+	     enum_incr(button_color))
 	{
 		if (m_map->get_required_obelisks(button_color) > 0)
 		{

@@ -680,12 +680,12 @@ void t_combat_window::initialize()
 	{
 		m_is_message_processor = true;
 		get_network_manager()->add_message_processor(this);
-		if (defender != 0 && !defender->is_local())
+		if (defender && !defender->is_local())
 		{
 			m_remote_opponent_player_id = defender->get_network_id();
 			m_is_network_game = !defender->is_computer();
 		}
-		else if (attacker != 0 && !attacker->is_local())
+		else if (attacker && !attacker->is_local())
 		{
 			m_remote_opponent_player_id = attacker->get_network_id();
 			m_is_network_game = !attacker->is_computer();
@@ -721,11 +721,12 @@ void t_combat_window::initialize()
 	m_ready_creature = 0;
 
 	t_window*             background;
+	t_window*             border; // Dead in retail (never read)
 	t_bitmap_layer const* layer = m_layout->find("background");
 
 	background = new t_bitmap_layer_window(layer, point, this, true);
 	layer = m_layout->find("border");
-	new t_bitmap_layer_window(layer, point, this, true);
+	border = new t_bitmap_layer_window(layer, point, this, true);
 	create_buttons(background);
 	create_displays(background);
 	init(rect);
@@ -2554,15 +2555,14 @@ void t_combat_window::force_combat_termination(t_combat_result result)
 	m_result = result;
 	m_battlefield->end_combat();
 
-	t_termination_listener_list::iterator it = m_termination_listeners.begin();
+	t_termination_listener_list::iterator it;
 	t_termination_listener_list::iterator next;
 
-	while (it != m_termination_listeners.end())
+	for (it = m_termination_listeners.begin(); it != m_termination_listeners.end(); it = next)
 	{
 		next = it;
 		++next;
 		(*it)->on_combat_terminated();
-		it = next;
 	}
 }
 
@@ -2947,11 +2947,11 @@ void t_combat_window::net_send_action_started(unsigned int action_id)
 
 void t_combat_window::net_action_started(t_network_message* message)
 {
-	int action_id = get<int>(*message);
+	unsigned int action_id = get<unsigned int>(*message);
 
 	if (action_id == 1)
 		net_send_first_action_received();
-	else if (is_remote(m_battlefield->get_acting_creature()->get_controller()))
+	else if (!is_local(m_battlefield->get_acting_creature()->get_controller()))
 	{
 		long seed = get<long>(*message);
 

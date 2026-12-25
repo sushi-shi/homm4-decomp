@@ -13,7 +13,6 @@
 #include <vector>
 
 class t_adventure_map;
-class t_bitmap_layer_window;
 class t_button;
 class t_center_map_window;
 class t_scrollbar;

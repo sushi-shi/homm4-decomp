@@ -54,6 +54,7 @@ class t_abstract_stationary_adv_object : virtual public t_abstract_adv_object
 {
 public:
 	t_abstract_stationary_adv_object(std::string const& model_name);
+	t_abstract_stationary_adv_object(t_resource_cache<t_adv_object_model> const& model);
 	t_abstract_stationary_adv_object(t_abstract_stationary_adv_object const& other);
 	virtual ~t_abstract_stationary_adv_object();
 

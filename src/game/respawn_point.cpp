@@ -23,7 +23,7 @@ namespace
 	DATA(0x00ac1a40)
 	double const k_daily_growth = pow(1.1, 1.0 / 7);
 	DATA(0x00ac1a38)
-	double const k_growth_rate = k_daily_growth - 1.0; // not used
+	double const k_growth_rate = k_daily_growth - 1.0; // Dead in retail (never used)
 }
 
 VA(0x00802ce0, 0x87)

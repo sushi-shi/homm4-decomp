@@ -622,7 +622,7 @@ void post_process_apply_combat_surrender(t_creature_array** armies, t_player** p
 
 	t_creature_array* winner_army;
 	t_player*         winner_player;
-	t_creature_array* loser_army; // not used
+	t_creature_array* loser_army; // Dead in retail (never read): distribute_booty takes it and does not look at it
 	t_player*         loser_player;
 	bool              is_real_army;
 

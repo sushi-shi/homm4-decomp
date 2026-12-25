@@ -11,6 +11,7 @@
 #include "adventure_map_window.h"
 #include "adventure_path_finder.h"
 #include "adventure_sounds.h"
+#include "ai_town_data_cache.h"
 #include "alignment_relationship.h"
 #include "army.h"
 #include "army_array.h"
@@ -66,7 +67,7 @@ static void give_spell_points(t_creature_array& army, int restored, int maximum)
 static void aid_adjacent_armies(t_town* town, int restored, int maximum);
 
 DATA(0x00ad0008)
-std::bitset<k_spell_count> const k_town_default_required_spells;
+std::bitset<k_spell_count> const k_town_default_required_spells = std::bitset<k_spell_count>();
 DATA(0x00acfff0)
 std::bitset<k_spell_count> const k_town_default_potential_spells = ~std::bitset<k_spell_count>();
 
@@ -2104,7 +2105,7 @@ void t_town::neutral_growth()
 		if (!can_add(creature))
 			continue;
 
-		int& population = m_population[building - k_building_dwelling_1];
+		long& population = m_population[building - k_building_dwelling_1];
 		int  amount = (population * 2 / k_population_scale - get_creature_count(*this, creature)) / 3;
 
 		if (amount > 0)
@@ -2853,7 +2854,7 @@ bool t_town::write(std::streambuf& stream) const
 	for (i = 0; i < m_spells.size(); i++)
 		::write(stream, &m_spells[i], sizeof(m_spells[i]));
 	put<short>(stream, m_portal_creature);
-	put<int>(stream, m_portal_experience);
+	put(stream, m_portal_experience);
 	put<unsigned char>(stream, m_tavern_delay);
 	put<unsigned char>(stream, m_school_skills.size());
 	for (i = 0; i < m_school_skills.size(); i++)
@@ -2862,13 +2863,13 @@ bool t_town::write(std::streambuf& stream) const
 	assert(!has(k_building_grove) || !has(k_building_academy));
 	assert(!has(k_building_arena) || !has(k_building_academy));
 	if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
-		put<int>(stream, m_single_use_id);
+		put(stream, m_single_use_id);
 	if (has(k_building_training_grounds))
-		put<int>(stream, m_training_grounds_id);
+		put(stream, m_training_grounds_id);
 	put<unsigned char>(stream, m_prisoners.size());
 	for (i = 0; i < m_prisoners.size(); i++)
 	{
-		put<int>(stream, m_prisoners[i].player_number);
+		put(stream, m_prisoners[i].player_number);
 		m_prisoners[i].hero->write(stream);
 	}
 	put(stream, m_treasury_income);
@@ -2920,7 +2921,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		m_portal_creature = static_cast<t_creature_type>(get<short>(stream));
-		m_portal_experience = get<int>(stream);
+		m_portal_experience = get<long>(stream);
 	}
 	if (version < 2)
 		m_tavern_delay = 0;
@@ -2998,13 +2999,13 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
-			m_single_use_id = get<int>(stream);
+			m_single_use_id = get<long>(stream);
 		if (has(k_building_training_grounds))
-			m_training_grounds_id = get<int>(stream);
+			m_training_grounds_id = get<long>(stream);
 	}
 	if (version == 8 || version == 9)
 	{
-		unsigned char unused = get<unsigned char>(stream);
+		bool unused = get<bool>(stream);
 	}
 	if (version < 12)
 		m_prisoners.clear();
@@ -3018,7 +3019,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			t_hero*         hero = new t_hero;
 
 			prisoner.hero = hero;
-			prisoner.player_number = get<int>(stream);
+			prisoner.player_number = get<long>(stream);
 			prisoner.hero->read(stream);
 			m_prisoners.push_back(prisoner);
 		}
@@ -3026,7 +3027,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	if (version < 13)
 		m_treasury_income = 0;
 	else
-		m_treasury_income = get<int>(stream);
+		m_treasury_income = get<unsigned long>(stream);
 	if (version < 14)
 		m_mana_vortex_delay = 0;
 	else

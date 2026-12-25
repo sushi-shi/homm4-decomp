@@ -100,5 +100,5 @@ int t_network_event_playback::get_player_number() const
 {
 	if (m_events.empty())
 		return m_map->get_current_player_number();
-	return m_events.front()->get_player_number();
+	return m_events.front()->get_team_turn_on();
 }

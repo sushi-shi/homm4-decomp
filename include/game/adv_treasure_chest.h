@@ -9,6 +9,8 @@
 
 class t_player;
 
+int const k_gold_minus_experience = 500; // a hero gets so much less experience than the chest has gold
+
 class t_adv_treasure_chest : public t_stationary_adventure_object
 {
 public:

@@ -115,7 +115,7 @@ include/game/adv_actor_model.h	2	0
 src/game/adv_actor_model_cache.cpp	15	0	
 include/game/adv_actor_model_cache.h	0	0	
 include/game/adventure_ai.h	4	0	read twice
-src/game/adventure_ai.cpp	162	14	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
+src/game/adventure_ai.cpp	162	17	read twice; do_turn has a flagged block. Small differences from the debug build stay in get_product_value, consider_town_caravans, process_guarding_army, execute_best_purchase and calculate_threat
 src/game/adv_object_model.cpp	33	4	the two functions for the flags of the footprint stand in front of their callers, as the executable has them; the versions have names
 include/game/adv_object_model.h	11	0	
 src/game/adv_object_model_cache.cpp	2	0	
@@ -163,7 +163,7 @@ src/game/adv_whirlpool.cpp	5	0
 include/game/adv_whirlpool.h	0	0	
 src/game/adv_windmill.cpp	15	0	
 include/game/adv_windmill.h	0	0	
-src/game/adventure_enemy_marker.cpp	17	0	read twice
+src/game/adventure_enemy_marker.cpp	17	1	read twice
 include/game/adventure_enemy_marker.h	16	0	read twice
 src/game/adv_blacksmith.cpp	21	0	the test for "allowed" looks up the item instead of the weapon; the conservatory can divide by 0
 include/game/adv_blacksmith.h	2	0	
@@ -1259,7 +1259,7 @@ include/game/shared_file.h	5	0	-
 src/game/shared_file.cpp	12	0	t_resource_shared_file::open, not in Complete, differs from the debug build by one byte
 include/game/shared_ptr.h	18	0	-
 include/game/shroud_removers.h	3	0	-
-src/game/shroud_removers.cpp	22	1	both do_logic and visit_next_eye: what one local or condition of the debug build was is not known; the name of one constant changed
+src/game/shroud_removers.cpp	22	3	visit_next_eye: what one local or condition of the debug build was is not known; the name of one constant changed
 include/game/shroud_transition_map.h	9	0	-
 include/game/signal.h	0	0	-
 src/game/signal.cpp	6	0	-

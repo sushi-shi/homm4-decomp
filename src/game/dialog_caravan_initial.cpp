@@ -15,12 +15,16 @@
 
 #include "va.h"
 
-DATA(0x00ab8a48)
-static t_external_string const k_hotkey_create("create.hot_keys");
-DATA(0x00ab8a30)
-static t_external_string const k_hotkey_view("view.hot_keys");
-DATA(0x00ab8a18)
-static t_external_string const k_hotkey_arrived("arrived.hot_keys");
+namespace
+{
+	DATA(0x00ab8a48)
+	t_external_string const k_hot_key_create("create.hot_keys");
+	DATA(0x00ab8a30)
+	t_external_string const k_hot_key_view("view.hot_keys");
+	DATA(0x00ab8a18)
+	t_external_string const k_hot_key_arrived("arrived.hot_keys");
+}
+
 DATA(0x00ab8a00)
 static t_external_string const k_text_title("caravan_initial.title");
 DATA(0x00ab89e8)
@@ -75,16 +79,16 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 	button->set_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_dialog_caravan_initial::on_button), k_result_create));
 	set_help(button, help, "create");
-	button->add_hotkey(t_key_event(k_hotkey_create.c_str()[0]));
+	button->add_hotkey(t_key_event(k_hot_key_create.c_str()[0]));
 	button = create_button(m_bitmaps, "view", background, t_screen_point(0, 0));
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_dialog_caravan_initial::on_button), k_result_view));
 	set_help(button, help, "view");
-	button->add_hotkey(t_key_event(k_hotkey_view.c_str()[0]));
+	button->add_hotkey(t_key_event(k_hot_key_view.c_str()[0]));
 	button = create_button(m_bitmaps, "arrived", background, t_screen_point(0, 0));
 	button->set_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_dialog_caravan_initial::on_button), k_result_arrived));
 	set_help(button, help, "arrived");
-	button->add_hotkey(t_key_event(k_hotkey_arrived.c_str()[0]));
+	button->add_hotkey(t_key_event(k_hot_key_arrived.c_str()[0]));
 	layer = m_bitmaps->find("close_button");
 	button = new t_button(k_close_button.get(), layer->get_rect().top_left(), background, "");
 	button->set_click_handler(

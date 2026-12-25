@@ -374,22 +374,23 @@ void t_dialog_marketplace::max_clicked(t_button* button)
 	m_scrollbar->set_position(m_maximum);
 }
 
-VA(0x006c6760, 0x3c)
-void t_dialog_marketplace::on_materials_changed()
-{
-	if (is_open())
-		show_player_material_amount();
-}
-
 void t_dialog_marketplace::close_click(t_button* button)
 {
 	m_modal_result = 0;
 	close();
 }
 
-// Evidence: folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog. The Mac version has it
+// at this place (0x318ef0).
 void t_dialog_marketplace::close_dialog()
 {
 	if (is_open())
 		close_click(0);
+}
+
+VA(0x006c6760, 0x3c)
+void t_dialog_marketplace::on_materials_changed()
+{
+	if (is_open())
+		show_player_material_amount();
 }

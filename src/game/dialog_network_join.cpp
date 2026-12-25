@@ -307,11 +307,6 @@ void t_network_join::server_name_clicked(int id)
 	m_scrollbar->set_position(1);
 }
 
-void t_network_join::back_clicked(t_button* button)
-{
-	close();
-}
-
 VA(0x006d0260, 0x8)
 void t_network_join::internet_clicked(t_button* button)
 {
@@ -440,6 +435,12 @@ void t_network_join::refresh_clicked(t_button* button)
 {
 	m_scrollbar->set_limits(1, m_servers.size());
 	enumerate_servers();
+}
+
+// Evidence: the Mac version has it at this place (0x6260f0).
+void t_network_join::back_clicked(t_button* button)
+{
+	close();
 }
 
 // The field for the password belongs to the game that is selected.

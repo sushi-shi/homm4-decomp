@@ -20,7 +20,7 @@ authoritative. Supply your own executables.
 
 - Functions exact: 23,570 / 23,570 (100.00%), 100.00% of the code by size
 - Not solved: 2 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 15.64% of the file identical to the original at the same offsets (1,077,459 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-25
+- Linked executable: 15.61% of the file identical to the original at the same offsets (1,075,395 / 6,885,376 bytes; sizes differ: `.text`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -28,7 +28,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,569 |   99.99% | last measured score                            |
+| CUR   |          23,568 |   99.99% | last measured score                            |
 | MAX   |          23,570 |  100.00% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
@@ -38,12 +38,12 @@ changed in the file later. GOG also wrote `.rsrc` anew; there the section of the
 
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
-| headers    |         4,092 / 4,096 |    99.90% |                      4,096 / 4,096 |                                  |
-| `.text`    |   256,364 / 5,697,536 |     4.49% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,242 (differs) |
-| `.rdata`   |     758,002 / 876,544 |    86.47% |                  876,544 / 876,544 |                873,690 / 873,690 |
-| `.data`    |      46,713 / 294,912 |    15.83% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
+| headers    |         4,093 / 4,096 |    99.92% |                      4,096 / 4,096 |                                  |
+| `.text`    |   244,795 / 5,697,536 |     4.29% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,242 (differs) |
+| `.rdata`   |     757,687 / 876,544 |    86.44% |                  876,544 / 876,544 |                873,690 / 873,690 |
+| `.data`    |      56,532 / 294,912 |    19.16% |                  294,912 / 294,912 |                587,557 / 587,557 |
 | `.rsrc`    |       12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 1,077,459 / 6,885,376 |    15.64% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 1,075,395 / 6,885,376 |    15.61% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -57,11 +57,11 @@ whose functions LINK dropped: its data, 2,876 bytes of `.bss`, and the names of 
 are proven, which only GameSpy's own kit shows and which are chosen stands in
 [docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).
 
-| Section  |              Equal |         Unknown |      Different |      Stand-ins |
-| :------- | -----------------: | --------------: | -------------: | -------------: |
-| `.text`  | 5,539,968 (97.29%) | 106,314 (1.86%) | 23,544 (0.41%) | 24,368 (0.42%) |
-| `.rdata` |   862,768 (98.74%) |   8,563 (0.98%) |  2,211 (0.25%) |    148 (0.01%) |
-| `.data`  |   277,634 (94.14%) |  15,264 (5.17%) |    898 (0.30%) |  1,116 (0.37%) |
+| Section  |              Equal |         Unknown |     Different |      Stand-ins |
+| :------- | -----------------: | --------------: | ------------: | -------------: |
+| `.text`  | 5,554,430 (97.54%) | 106,314 (1.86%) | 9,082 (0.15%) | 24,368 (0.42%) |
+| `.rdata` |   863,780 (98.86%) |   8,563 (0.98%) | 1,199 (0.13%) |    148 (0.01%) |
+| `.data`  |   277,778 (94.19%) |  15,264 (5.17%) |   754 (0.25%) |  1,116 (0.37%) |
 
 | Module       | Units |       Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | ------------------------: | --------: |

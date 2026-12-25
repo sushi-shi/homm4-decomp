@@ -145,6 +145,10 @@ name; what that object needs goes to the end of the list. That gives the same or
   names that they are known to refer to, without code. LINK drops them again, but they stand in the list from which it chooses
   among equal functions. 38 have their lengths from two builds of version 6.0, operator delete from the Polish 3.0, and five are
   estimated; [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) says which.
+- **GameSpy and SmartHeap together lack about 222 functions**, 15 more or fewer. LINK looks for equal functions along a list, and its
+  [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show how long the list was: behind the middle the original has one block that is longer than ours by that number, with
+  SmartHeap's 142 functions of the program already in place. The block holds GameSpy's functions and the ones that LINK dropped from
+  SmartHeap, and nothing in it separates the two. If GameSpy's seven files have 47 to 110 functions, SmartHeap lost 175 to 112.
 
 ## The header
 

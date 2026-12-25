@@ -87,25 +87,25 @@
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.
 
-DATA(0x00aaeff8)
-static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
-DATA(0x00aaefe0)
-static t_external_string const k_defend_hot_keys("defend.hot_keys");
-DATA(0x00aaefc8)
-static t_external_string const k_wait_hot_keys("wait.hot_keys");
-DATA(0x00aaefb0)
-static t_external_string const k_auto_combat_hot_keys("auto_combat.hot_keys");
-DATA(0x00aaef98)
-static t_external_string const k_options_hot_keys("combat_options.hot_keys");
-DATA(0x00aaef80)
-static t_external_string const k_retreat_hot_keys("retreat.hot_keys");
-DATA(0x00aaef68)
-static t_external_string const k_surrender_hot_keys("surrender.hot_keys");
-DATA(0x00aaef50)
-static t_external_string const k_grid_hot_keys("combat_grid_toggle.hot_keys");
-
 namespace
 {
+	DATA(0x00aaeff8)
+	t_external_string const k_hot_key_cast_spell_combat("cast_spell_combat.hot_keys");
+	DATA(0x00aaefe0)
+	t_external_string const k_hot_key_defend("defend.hot_keys");
+	DATA(0x00aaefc8)
+	t_external_string const k_hot_key_wait("wait.hot_keys");
+	DATA(0x00aaefb0)
+	t_external_string const k_hot_key_auto_combat("auto_combat.hot_keys");
+	DATA(0x00aaef98)
+	t_external_string const k_hot_key_combat_options("combat_options.hot_keys");
+	DATA(0x00aaef80)
+	t_external_string const k_hot_key_retreat("retreat.hot_keys");
+	DATA(0x00aaef68)
+	t_external_string const k_hot_key_surrender("surrender.hot_keys");
+	DATA(0x00aaef50)
+	t_external_string const k_hot_key_combat_grid_toggle("combat_grid_toggle.hot_keys");
+
 	DATA(0x00aaef48)
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
 }
@@ -1975,49 +1975,49 @@ void t_combat_window::create_buttons(t_window* background)
 	m_auto_combat_button = new t_toggle_button(k_auto_combat_button.get(), point, background, false, "");
 	m_auto_combat_button->set_click_handler(bound_handler(*this, &t_combat_window::auto_combat_click));
 	set_help(m_auto_combat_button, help, "auto_combat");
-	m_auto_combat_button->add_hotkey(t_key_event(k_auto_combat_hot_keys.c_str()[0]));
+	m_auto_combat_button->add_hotkey(t_key_event(k_hot_key_auto_combat.c_str()[0]));
 
 	point = m_layout->find("cast_spell")->get_rect().top_left() - origin;
 	m_cast_spell_button = new t_button(k_cast_spell_button.get(), point, background, "");
 	m_cast_spell_button->set_click_handler(bound_handler(*this, &t_combat_window::cast_spell_click));
 	set_help(m_cast_spell_button, help, "cast_spell");
-	m_cast_spell_button->add_hotkey(t_key_event(k_cast_spell_hot_keys.c_str()[0]));
+	m_cast_spell_button->add_hotkey(t_key_event(k_hot_key_cast_spell_combat.c_str()[0]));
 
 	m_cancel_spell_button = new t_button(k_cancel_spell_button.get(), point, background, "");
 	m_cancel_spell_button->set_click_handler(bound_handler(*this, &t_combat_window::cancel_spell_click));
 	set_help(m_cancel_spell_button, help, "cancel_spell");
 	m_cancel_spell_button->set_visible(false);
-	m_cancel_spell_button->add_hotkey(t_key_event(k_cast_spell_hot_keys.c_str()[0]));
+	m_cancel_spell_button->add_hotkey(t_key_event(k_hot_key_cast_spell_combat.c_str()[0]));
 
 	point = m_layout->find("defend")->get_rect().top_left() - origin;
 	m_defend_button = new t_button(k_defend_button.get(), point, background, "");
 	m_defend_button->set_click_handler(bound_handler(*this, &t_combat_window::defend_click));
 	set_help(m_defend_button, help, "defend");
-	m_defend_button->add_hotkey(t_key_event(k_defend_hot_keys.c_str()[0]));
+	m_defend_button->add_hotkey(t_key_event(k_hot_key_defend.c_str()[0]));
 
 	point = m_layout->find("combat_options")->get_rect().top_left() - origin;
 	m_options_button = new t_button(k_options_button.get(), point, background, "");
 	m_options_button->set_click_handler(bound_handler(*this, &t_combat_window::options_click));
 	set_help(m_options_button, help, "options");
-	m_options_button->add_hotkey(t_key_event(k_options_hot_keys.c_str()[0]));
+	m_options_button->add_hotkey(t_key_event(k_hot_key_combat_options.c_str()[0]));
 
 	point = m_layout->find("retreat")->get_rect().top_left() - origin;
 	m_retreat_button = new t_button(k_retreat_button.get(), point, background, "");
 	m_retreat_button->set_click_handler(bound_handler(*this, &t_combat_window::retreat_click));
 	set_help(m_retreat_button, help, "retreat");
-	m_retreat_button->add_hotkey(t_key_event(k_retreat_hot_keys.c_str()[0]));
+	m_retreat_button->add_hotkey(t_key_event(k_hot_key_retreat.c_str()[0]));
 
 	point = m_layout->find("surrender")->get_rect().top_left() - origin;
 	m_surrender_button = new t_button(k_surrender_button.get(), point, background, "");
 	m_surrender_button->set_click_handler(bound_handler(*this, &t_combat_window::surrender_click));
 	set_help(m_surrender_button, help, "surrender");
-	m_surrender_button->add_hotkey(t_key_event(k_surrender_hot_keys.c_str()[0]));
+	m_surrender_button->add_hotkey(t_key_event(k_hot_key_surrender.c_str()[0]));
 
 	point = m_layout->find("wait")->get_rect().top_left() - origin;
 	m_wait_button = new t_button(k_wait_button.get(), point, background, "");
 	m_wait_button->set_click_handler(bound_handler(*this, &t_combat_window::wait_click));
 	set_help(m_wait_button, help, "wait");
-	m_wait_button->add_hotkey(t_key_event(k_wait_hot_keys.c_str()[0]));
+	m_wait_button->add_hotkey(t_key_event(k_hot_key_wait.c_str()[0]));
 
 	point = m_layout->find("melee")->get_rect().top_left() - origin;
 	m_cursor_mode_buttons[k_combat_cursor_mode_melee] = new t_button(k_melee_button.get(), point, background, "");
@@ -2730,7 +2730,7 @@ bool t_combat_window::key_down(t_key_event event)
 	}
 	else if (event.code == k_key_up || event.code == k_key_down || event.code == k_keypad_8 || event.code == k_keypad_2)
 		return true;
-	else if (event.code == k_grid_hot_keys.c_str()[0])
+	else if (event.code == k_hot_key_combat_grid_toggle.c_str()[0])
 	{
 		set_show_combat_grid(!get_show_combat_grid());
 		m_battlefield_window->show_combat_grid(get_show_combat_grid());

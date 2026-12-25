@@ -51,12 +51,6 @@ bool t_area_spell::begin_casting()
 	return true;
 }
 
-void t_area_spell::begin_remote_casting(t_combat_target_list const& targets)
-{
-	m_target = *targets.front().get_position();
-	m_battlefield.begin_spell(m_target);
-}
-
 VA(0x00716410, 0x10b)
 void t_area_spell::initiate_remote_casting()
 {
@@ -64,6 +58,13 @@ void t_area_spell::initiate_remote_casting()
 
 	targets.push_back(t_combat_target(m_target));
 	net_send_spell(targets);
+}
+
+// Evidence: the Mac version has it at this place (0x347010).
+void t_area_spell::begin_remote_casting(t_combat_target_list const& targets)
+{
+	m_target = *targets.front().get_position();
+	m_battlefield.begin_spell(m_target);
 }
 
 // Whether every creature of the side that stands on the second list stands on the first one too.

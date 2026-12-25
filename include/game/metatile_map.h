@@ -16,7 +16,8 @@
 //
 // Evidence: the debug build completes t_owned_ptr<t_impl> before the array of points in
 // t_tile_info. So that class is not defined in front of m_impl. That both nested classes stand
-// behind t_metatile_map is chosen, not proven.
+// behind t_metatile_map is chosen, not proven. The constructor of
+// t_metatile_info is that of the compiler: t_metatile_data needs it behind its own destructor.
 #ifndef METATILE_MAP_H
 #define METATILE_MAP_H
 
@@ -68,10 +69,6 @@ private:
 class t_metatile_map::t_metatile_info
 {
 public:
-	t_metatile_info()
-	{
-	}
-
 	int get_texture_num(t_road_type road_type) const
 	{
 		assert(road_type >= 0 && road_type < k_road_type_count);

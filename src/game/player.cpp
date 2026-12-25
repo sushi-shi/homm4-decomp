@@ -1619,11 +1619,11 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 		if (!same_team(owner, player))
 			continue;
 
-		t_town_list&    towns = *owner->get_towns();
-		t_adv_map_point town_point;
-		t_adv_map_point space;
-		t_adv_map_point delta;
-		int             j;
+		t_town_list&         towns = *owner->get_towns();
+		t_adv_map_point      town_point;
+		t_adv_map_point      space;
+		t_level_map_point_2d delta;
+		int                  j;
 
 		for (j = 0; j < towns.size(); j++)
 		{
@@ -1664,8 +1664,8 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 					continue;
 				}
 			}
-			best_distance = distance;
 			best_town = towns[j].get();
+			best_distance = distance;
 			destination = space;
 		}
 	}

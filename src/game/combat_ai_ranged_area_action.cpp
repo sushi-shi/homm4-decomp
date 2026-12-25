@@ -12,6 +12,9 @@
 
 // Retail bug: it counts one shot, also for a creature that shoots twice (the gargantuan), where
 // project_ranged_damage, which weighs the shot at a single target, counts all.
+//
+// Evidence: up to the debug build the harm to a friend was multiplied by itself, value *= -value,
+// so it grew with its square.
 VA(0x005e7050, 0x12e)
 void t_combat_ai_ranged_area_action::weigh_action(t_combat_ai const& ai)
 {

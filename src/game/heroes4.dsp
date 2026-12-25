@@ -2933,6 +2933,10 @@ SOURCE=..\..\include\game\adv_obelisk.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\adv_obelisk_marker.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\adv_object_deletion_marker.h
 # End Source File
 # Begin Source File
@@ -5058,6 +5062,10 @@ SOURCE=..\..\include\game\random_monster_experience.h
 # Begin Source File
 
 SOURCE=..\..\include\game\random_names.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\random_number_generator.h
 # End Source File
 # Begin Source File
 

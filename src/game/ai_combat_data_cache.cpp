@@ -1183,14 +1183,14 @@ static void mark_all_multi_headed_attacks(t_battlefield& battlefield, t_isometri
 			continue;
 		if (enemy->is_active(k_spell_song_of_peace))
 			continue;
-		if (enemy->has_ability(k_ability_hydra_strike) || enemy->has_ability(k_ability_3_headed_attack)
-		    || enemy->has_ability(k_ability_arc_breath_attack))
-		{
-			int    damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
-			double value = -creature.get_ai_value(damage);
+		if (!enemy->has_ability(k_ability_hydra_strike) && !enemy->has_ability(k_ability_3_headed_attack)
+		    && !enemy->has_ability(k_ability_arc_breath_attack))
+			continue;
 
-			mark_multi_headed_attacks(battlefield, map, creature, *enemy, value, cache);
-		}
+		int    damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
+		double value = -creature.get_ai_value(damage);
+
+		mark_multi_headed_attacks(battlefield, map, creature, *enemy, value, cache);
 	}
 }
 

@@ -215,6 +215,12 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 	update_booty_display();
 }
 
+// Evidence: folded with t_army_dialog_base::on_close.
+void t_dialog_booty::on_close()
+{
+	cancel_drag();
+}
+
 VA(0x006760d0, 0x47)
 void t_dialog_booty::ok_clicked()
 {
@@ -334,12 +340,6 @@ void t_dialog_booty::artifact_accepted(t_drag_artifact_source* source, t_window*
 		m_dragged = -1;
 		update_booty_display();
 	}
-}
-
-// Evidence: folded with t_army_dialog_base::on_close.
-void t_dialog_booty::on_close()
-{
-	cancel_drag();
 }
 
 VA(0x00676660, 0x3bf)

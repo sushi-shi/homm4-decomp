@@ -3240,32 +3240,6 @@ t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array 
 	build_initial_armies(army, other);
 }
 
-// Finds out which of the two armies gets the best creatures.
-void t_ai_army_builder::init(t_creature_array const& army, t_creature_array const& other)
-{
-	if (m_prefers_first)
-	{
-		m_old_value = army.ai_value();
-		m_is_target_stronger = true;
-	}
-	else
-	{
-		float value = army.ai_value_including_dead();
-		float other_value = other.ai_value_including_dead();
-
-		if (value > other_value)
-		{
-			m_is_target_stronger = true;
-			m_old_value = value;
-		}
-		else
-		{
-			m_old_value = other_value;
-			m_is_target_stronger = false;
-		}
-	}
-}
-
 VA(0x00484da0, 0x239)
 void t_ai_army_builder::build_initial_armies(t_creature_array const& army, t_creature_array const& other)
 {
@@ -3359,6 +3333,32 @@ void t_ai_army_builder::transfer_armies(t_creature_array const& army, t_creature
 		}
 		m_strong_army.consolidate();
 		m_weak_army.consolidate();
+	}
+}
+
+// Finds out which of the two armies gets the best creatures.
+void t_ai_army_builder::init(t_creature_array const& army, t_creature_array const& other)
+{
+	if (m_prefers_first)
+	{
+		m_old_value = army.ai_value();
+		m_is_target_stronger = true;
+	}
+	else
+	{
+		float value = army.ai_value_including_dead();
+		float other_value = other.ai_value_including_dead();
+
+		if (value > other_value)
+		{
+			m_is_target_stronger = true;
+			m_old_value = value;
+		}
+		else
+		{
+			m_old_value = other_value;
+			m_is_target_stronger = false;
+		}
 	}
 }
 
@@ -4196,14 +4196,6 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	}
 }
 
-void t_creature_purchaser::save_cost()
-{
-	if (m_uses_discretionary_funds)
-		m_cost = m_player->ai_get_discretionary_funds() - m_funds;
-	else
-		m_cost = m_player->get_funds() - m_funds;
-}
-
 // Retail bug: apply_charges pays before save_cost knows the cost. So what the computer buys at once
 // in a town is free: for a garrison, for an army that is there and for a town's caravan. What it
 // buys with pay_later and in dwellings is paid.
@@ -4227,6 +4219,14 @@ void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_c
 		army.get_adventure_object()->update_state();
 	if (other != 0 && other->get_adventure_object() != 0)
 		other->get_adventure_object()->update_state();
+}
+
+void t_creature_purchaser::save_cost()
+{
+	if (m_uses_discretionary_funds)
+		m_cost = m_player->ai_get_discretionary_funds() - m_funds;
+	else
+		m_cost = m_player->get_funds() - m_funds;
 }
 
 VA(0x004887c0, 0x10f)

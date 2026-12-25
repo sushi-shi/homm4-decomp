@@ -237,43 +237,6 @@ void t_creature_array_window::t_linked_windows::unselect_all_linked(t_creature_a
 	}
 }
 
-void t_creature_array_window::t_bar_graph::create(t_bitmap_layer const* bar, t_bitmap_layer const* border,
-                                                  t_screen_point const& point, t_window* parent)
-{
-	m_bar = new t_bitmap_layer_window(bar, point, parent);
-	m_bar->set_visible(false);
-	m_border = new t_bitmap_layer_window(border, point, parent);
-	m_border->set_visible(false);
-}
-
-void t_creature_array_window::t_bar_graph::set(int value, int maximum)
-{
-	t_screen_rect rect;
-
-	if (maximum < 1)
-	{
-		maximum = 1;
-		value = 0;
-	}
-	if (value < 0)
-		value = 0;
-	if (value > maximum)
-		value = maximum;
-
-	int width = m_bar->get_bitmap()->get_width();
-
-	width = width * value / maximum;
-	rect = m_bar->get_screen_rect();
-	rect.right = rect.left + width;
-	m_bar->move_screen_rect(rect, true);
-}
-
-void t_creature_array_window::t_bar_graph::set_visible(bool visible)
-{
-	m_bar->set_visible(visible);
-	m_border->set_visible(visible);
-}
-
 DATA(0x00a64428)
 static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 	{ "top_left", "top", "top_right" },
@@ -1151,6 +1114,43 @@ VA(0x00647ab0, 0x13)
 void t_creature_array_window::link_selection(t_creature_array_window* other)
 {
 	m_linked_windows->merge_window_into_list(other);
+}
+
+void t_creature_array_window::t_bar_graph::create(t_bitmap_layer const* bar, t_bitmap_layer const* border,
+                                                  t_screen_point const& point, t_window* parent)
+{
+	m_bar = new t_bitmap_layer_window(bar, point, parent);
+	m_bar->set_visible(false);
+	m_border = new t_bitmap_layer_window(border, point, parent);
+	m_border->set_visible(false);
+}
+
+void t_creature_array_window::t_bar_graph::set(int value, int maximum)
+{
+	t_screen_rect rect;
+
+	if (maximum < 1)
+	{
+		maximum = 1;
+		value = 0;
+	}
+	if (value < 0)
+		value = 0;
+	if (value > maximum)
+		value = maximum;
+
+	int width = m_bar->get_bitmap()->get_width();
+
+	width = width * value / maximum;
+	rect = m_bar->get_screen_rect();
+	rect.right = rect.left + width;
+	m_bar->move_screen_rect(rect, true);
+}
+
+void t_creature_array_window::t_bar_graph::set_visible(bool visible)
+{
+	m_bar->set_visible(visible);
+	m_border->set_visible(visible);
 }
 
 VA(0x00647ad0, 0xb8)

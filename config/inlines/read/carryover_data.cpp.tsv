@@ -22,7 +22,7 @@ t_carryover_data::add(t_counted_ptr<t_hero_carryover_data>, t_player_color)	0f1d
 t_carryover_data::add_for_human(t_counted_ptr<t_hero_carryover_data>)	baccc1f215f3	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::append(std::streambuf &)	f2f1cb600fbf	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::distribute_human_heroes()	2e619ca279c9	codecs2	0x5bcb20: reference to the element of m_artifacts
-t_carryover_data::read(std::streambuf &)	c429f5480743	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::read(std::streambuf &)	0e94f52bc44f	leaf5	read of 2002 is the reader that Complete calls append (get<ushort> at 0x3e and 0x27, the loop over the artifacts); clearing first is Complete's; nothing lost; before: 0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::retrieve_artifacts(const t_artifact_set &)	f3aad08c2dfb	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::retrieve_most_powerful_hero(t_player_color)	f6cbef29e3e5	codecs2	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::retrieve_most_powerful_hero_for_human()	66dcd8270fd3	codecs2	0x5bcb20: reference to the element of m_artifacts

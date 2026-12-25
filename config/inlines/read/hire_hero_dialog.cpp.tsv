@@ -8,4 +8,4 @@ t_hire_hero_dialog::name_change(t_text_edit_window *)	1448651214ce	h4-inline	rea
 t_hire_hero_dialog::on_close()	714d69761de4	h4-inline	read beside 2002, nothing lost
 t_hire_hero_dialog::portrait_change(t_scrollbar *, int)	6662157126a3	h4-inline	read beside 2002, nothing lost
 t_hire_hero_dialog::sex_selected(t_button *, bool)	b7b934ece8d4	h4-inline	read beside 2002, nothing lost
-t_hire_hero_dialog::t_hire_hero_dialog(const int *, int, const t_adventure_map &, t_window *, t_adventure_frame *)	6b5684c2cac6	h4-inline	read beside 2002, nothing lost
+t_hire_hero_dialog::t_hire_hero_dialog(const int *, int, const t_adventure_map &, t_window *, t_adventure_frame *)	3a3532ca9d52	leaf5	2002 calls one free function with arguments (0xb 0xb) between get_rect() and parent->get_height(); not get_parent() (the distances then differ); Complete does not call it; the rest equal; before: read beside 2002, nothing lost

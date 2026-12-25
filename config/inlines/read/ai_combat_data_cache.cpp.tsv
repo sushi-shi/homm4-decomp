@@ -34,7 +34,7 @@ t_ai_combat_data_cache::get_obstacle_map(int)	f8d242015944	h4-spells	read whole;
 t_ai_combat_data_cache::get_retaliation_weight_reduction(const t_combat_creature &, bool)	aeeb6a71e7ab	h4-spells	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
 t_ai_combat_data_cache::get_terrain_map(int)	2e33dfd1b604	h4-spells	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
 t_ai_combat_data_cache::initialize(t_battlefield &)	e4c4b6f045fd	h4-spells	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
-t_ai_combat_data_cache::new_action()	db5bda6c3849	h4-spells	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
+t_ai_combat_data_cache::new_action()	7b26edf02871	leaf5	2002 clears one set behind m_interferes_with_creature, not one for each shape and side in the loop: the array is Complete's; nothing lost; before: read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
 t_ai_combat_data_cache::spellcasting_is_worthwhile(bool)	c6ab9f5b990e	h4-spells	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
 t_ai_combat_data_cache::t_ai_combat_data_cache()	ce245b63acd8	h4-spells	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles
 trim(t_attack_angle_list &, int)	5ec8c2de8852	h4-spells	read whole; 2002 calls operator>> where get_cell is proposed, and no distance function in generate_attack_angles

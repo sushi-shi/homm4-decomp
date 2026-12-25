@@ -24,5 +24,5 @@ compiler brings the original, `source` if none does.
 ## How a row is closed
 
 The row goes away with the next banked scores once the function is exact. A function that fell because something proven came into
-its text gets a row again: the proven part stays, and what else is missing has to be found. Do not close a row with a form that
-is there only for the bytes.
+its text gets a row again: the proven part stays, and what else is missing has to be found. A form that is there only for the
+bytes closes a row only as a [flagged lever](../cleanup/levers.md), and the search goes on there.

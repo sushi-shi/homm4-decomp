@@ -10,7 +10,7 @@
 
 A count is a list to read, not a number of errors: a cast can be right, and a constant can stand in two files because the original
 had it so. What was read and stays has a row in config/reviews/debt.tsv with the reason, and is not counted. Its kind can name a
-detail as well, as in --sites.
+detail as well, as in --sites. What moves the inliner inside of a flagged function is kept by its flag.
 
     build/shared/debt/ (scan.py), the texts, config/retail  -->  this table, docs/todos/reconstruction_debt.md
 """
@@ -26,7 +26,7 @@ from fnmatch import fnmatchcase
 from functools import cache
 from pathlib import Path
 
-from homm4.cleanliness import scan
+from homm4.cleanliness import levers, scan
 from homm4.core import tables, tsv
 from homm4.core.project import ROOT
 
@@ -34,6 +34,7 @@ REVIEWS = ROOT / "config/reviews/debt.tsv"
 PAGE = ROOT / "docs/todos/reconstruction_debt.md"
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
+    "flagged": "a lever that makes its function exact and that nobody has recovered; each has a row in docs/cleanup/levers.md",
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
     "0 or 1 as bool": "a number where a bool is wanted",
     "true or false as number": "a bool where a number is wanted",
@@ -90,7 +91,7 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
             for number, line in enumerate(block, start + 1):
                 if ADDRESS.search(line) and not evidence:
                     sites["address in a comment"].append(("", name, number, line))
-                if SCORE.search(line):
+                if SCORE.search(line) and not levers.FLAG.search(line):
                     sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
         at = max(at, start + 1)
     for number, line in enumerate(lines, 1):
@@ -275,9 +276,10 @@ def proven(sites: dict[str, list]) -> None:
 
 
 def devices(names: list[str]) -> list[str]:
-    """One line for each of these units that has a place of WATCHED which nobody has reviewed. `homm4 build --fast` prints it."""
+    """What `homm4 build --fast` prints about these units: levers without a flag or a row, and one line for each unit that has a place of
+    WATCHED which nobody has reviewed."""
     headers = {path: unit for unit, paths in scan.owners().items() for path in paths}
-    rows, lines = tsv.read(REVIEWS), []
+    rows, lines = tsv.read(REVIEWS), levers.unpaired(names)
     for name in names:
         if name not in scan.units():
             continue
@@ -286,7 +288,7 @@ def devices(names: list[str]) -> list[str]:
         own = {str(path.relative_to(ROOT)) for path in (scan.units()[name], header)}
         found = [site for unit in sorted(read) for site in scan.read(unit)["sites"]
                  if site[2] in own and site[1] != scan.SAID and (site[1] in WATCHED.get(site[0], ()) or WATCHED.get(site[0]) == ())
-                 and not any(stays(row, *site[:3], site[4]) for row in rows)]
+                 and not levers.inside(site[2], site[3]) and not any(stays(row, *site[:3], site[4]) for row in rows)]
         if found:
             groups = defaultdict(list)
             for kind, detail, file, line, _ in found:
@@ -305,6 +307,7 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     unclaimed(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
+    sites["flagged"] = [("", flag.file, flag.line, flag.text) for flag in levers.flags()]
     # The whole line, so that a row can ask for what the comment says.
     lines = {ROOT / file: scan.texts()[ROOT / file].splitlines() for _, file, _, _ in sites["placeholder"]}
     sites["placeholder"] = [(detail, file, number, lines[ROOT / file][number - 1].strip())
@@ -320,7 +323,8 @@ def stays(row: dict[str, str], kind: str, detail: str, file: str, text: str) -> 
 
 
 def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
-    """Take out what config/reviews/debt.tsv keeps, and how many rows keep nothing: the command then fails."""
+    """Take out what config/reviews/debt.tsv and the flags keep, and how many rows keep nothing or levers lack a flag or a row: the
+    command then fails."""
     kept, spent = {kind: [] for kind in KINDS}, 0
     for row in tsv.read(REVIEWS) if REVIEWS.is_file() else []:
         kind = row["kind"].partition(":")[0]
@@ -337,7 +341,13 @@ def reviewed(sites: dict[str, list]) -> tuple[dict[str, list], int]:
     said = [site for site in sites[scan.DEVICE] if site[0] == scan.SAID]
     kept[scan.DEVICE] += [(*site, "The source says that nobody reads it.") for site in said]
     sites[scan.DEVICE] = [site for site in sites[scan.DEVICE] if site[0] != scan.SAID]
-    return kept, spent
+    for kind in WATCHED:
+        flagged = [site for site in sites[kind] if levers.inside(*site[1:3])]
+        kept[kind] += [(*site, "A flagged lever: docs/cleanup/levers.md.") for site in flagged]
+        sites[kind] = [site for site in sites[kind] if site not in flagged]
+    for line in (wrong := levers.unpaired()):
+        print(f"[debt] {line}", file=sys.stderr)
+    return kept, spent + len(wrong)
 
 
 def page(sites: dict[str, list], kept: dict[str, list]) -> str:

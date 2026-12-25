@@ -1828,7 +1828,7 @@ rva	kind	unit	name
 0x6982ac	data	-	?_Facsav@?$_Tidyfac@V?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@@std@@0PAV?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@2@A
 0x6982b0	data	-	?_Facsav@?$_Tidyfac@V?$numpunct@D@std@@@std@@0PAV?$numpunct@D@2@A
 0x6982b4	data	-	?_Facsav@?$_Tidyfac@V?$codecvt@DDH@std@@@std@@0PAV?$codecvt@DDH@2@A
-0x6982c0	data	adventure_enemy_marker	_?profile_marker@?9??mark_enemies@t_adventure_enemy_marker@@IAEXABUt_adv_map_point@@HH@Z@4Vt_profile_marker@@A
+0x6982c0	data	adventure_enemy_marker	_?profile_marker@?8??mark_enemies@t_adventure_enemy_marker@@IAEXABUt_adv_map_point@@HH@Z@4Vt_profile_marker@@A
 0x6982ec	data	adventure_enemy_marker	_?offsets@?1??find_blocked_directions@t_adventure_enemy_marker@@IAEXABUt_adventure_path_point@@ABVt_creature_array@@_NPAUt_adv_map_point@@PA_N4@Z@4PBUt_map_point_2d@@B
 0x6982f8	data	adventure_enemy_marker	_k_tile_size
 0x698308	data	adventure_event_playback_base	_k_tile_size

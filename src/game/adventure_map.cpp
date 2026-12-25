@@ -3496,7 +3496,9 @@ t_artifact_type t_adventure_map::get_random_potion()
 		}
 	}
 
-	int index = random(count);
+	int index = count;
+
+	index = random(index);
 
 	for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 	{

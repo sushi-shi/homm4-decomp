@@ -48,4 +48,4 @@ what is left to judge is names, constants and comments. The others get the full 
 ## Errors of the original
 
 They stay in the code under a comment that starts `Retail bug:`. Only what a player can notice goes on
-[the page for players](../research/dead-code.md) too.
+[the page for players](../research/bugs.md) too.

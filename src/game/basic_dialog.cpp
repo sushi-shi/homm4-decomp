@@ -10,6 +10,7 @@
 #include "button_cache.h"
 #include "creature.h"
 #include "creature_array.h"
+#include "creature_detail_display.h"
 #include "creature_rings.h"
 #include "creature_traits.h"
 #include "dialog_box_cache.h"
@@ -18,6 +19,7 @@
 #include "hero.h"
 #include "interface_help.h"
 #include "key_event.h"
+#include "kingdom_overview_window.h"
 #include "luck_icon_window.h"
 #include "material_array.h"
 #include "material_icons.h"
@@ -35,9 +37,6 @@
 
 #include <algorithm>
 #include <vector>
-
-extern t_external_string const k_text_day;
-extern t_external_string const k_text_movement;
 
 DATA(0x00aa0d40)
 static t_dialog_box_cache small_text_background("text_background.small");

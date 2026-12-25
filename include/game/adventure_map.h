@@ -66,6 +66,7 @@ class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_adventure_path;
+class t_external_string;
 class t_army;
 class t_ownable_garrisonable_adv_object;
 class t_path_arrow;
@@ -82,6 +83,8 @@ struct t_player_setup;
 enum k_spell_effects_event_id;
 
 // Which of the points increase_visibility() shows.
+extern t_external_string const k_text_password_incorrect;
+
 enum t_increase_visibility_type
 {
 	k_increase_visibility_all,  // land and water

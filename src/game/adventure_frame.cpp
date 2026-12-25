@@ -189,11 +189,11 @@ static t_button_cache const k_view_world_button("button.view_world");
 DATA(0x00a99128)
 static t_button_cache const k_thieves_guild_button("button.thieves_guild");
 DATA(0x00a99110)
-extern t_external_string const k_text_save("save.dialog");
+t_external_string const k_text_save("save.dialog");
 DATA(0x00a990f8)
-extern t_external_string const k_text_cancel_quit("cancel");
+t_external_string const k_text_cancel_quit("cancel");
 DATA(0x00a990e0)
-extern t_external_string const k_text_quit("quit");
+t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu");
 DATA(0x00a990b0)
@@ -603,7 +603,7 @@ static t_external_string const k_text_main_menu("main_menu");
 DATA(0x00a98bb0)
 static t_external_string const k_text_options("options");
 DATA(0x00a98b98)
-extern t_external_string const k_text_quit_title("quit");
+t_external_string const k_text_quit_title("quit");
 
 // Dead in retail (never called).
 void t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window> window)
@@ -3182,7 +3182,7 @@ static t_external_string const k_text_find_hero("find_hero");
 DATA(0x00a98770)
 static t_external_string const k_text_quests("quests");
 DATA(0x00a98758)
-extern t_external_string const k_text_marketplace("marketplace");
+t_external_string const k_text_marketplace("marketplace");
 DATA(0x00a98740)
 static t_external_string const k_text_thieves_guild("thieves_guild");
 DATA(0x00a98728)
@@ -5207,7 +5207,7 @@ static t_external_string const k_text_teal("teal.adventure_map");
 DATA(0x00a984a0)
 static t_external_string const k_text_gray("gray.adventure_map");
 DATA(0x00a98488)
-static t_external_string const k_text_and("and.combat");
+static t_external_string const k_text_combat_and("and.combat");
 DATA(0x00a98470)
 static t_external_string const k_text_victory_initiated("victory_initiated.adventure_map");
 DATA(0x00a98458)
@@ -5311,7 +5311,7 @@ void t_adventure_frame::evaluate_victory_condition()
 				message = replace_keywords(message, "%name", name, "%color", color);
 				if (text_count++ > 0)
 				{
-					text += k_text_and;
+					text += k_text_combat_and;
 					text += '\n';
 				}
 				text += message;

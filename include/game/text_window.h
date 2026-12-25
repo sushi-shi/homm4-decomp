@@ -13,8 +13,11 @@
 
 #include <string>
 
+class t_bitmap_group_cache;
 class t_button;
 class t_scrollbar;
+
+extern t_bitmap_group_cache const k_arrow_button_bitmaps; // up and down, beside a scroll bar
 
 enum t_justification
 {

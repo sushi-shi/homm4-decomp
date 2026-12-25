@@ -13,7 +13,7 @@
 
 #include "va.h"
 
-extern t_bitmap_group_cache const k_arrow_button_bitmaps("control.button_scroll");
+t_bitmap_group_cache const k_arrow_button_bitmaps("control.button_scroll");
 
 VA(0x008859f0, 0x264)
 t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,

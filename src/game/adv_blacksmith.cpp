@@ -10,6 +10,7 @@
 #include "adventure_sounds.h"
 #include "ai_value.h"
 #include "army.h"
+#include "artifact_cost.h"
 #include "artifact_properties.h"
 #include "conservatory_spell_counts.h"
 #include "default_artifacts.h"
@@ -175,16 +176,19 @@ void t_adv_blacksmith_base::visit(t_hero* hero)
 {
 }
 
-// Dead in retail (never called): the numbers of the artifacts, ordered by what they are
-// worth to a hero of the army.
+// Dead in retail (never called): the numbers of the artifacts, ordered by what a hero of the
+// army gets for the price.
 //
-// Evidence: the debug build has the function with these 15 calls, and in the game the destructor
-// of t_artifact_value_query stands behind right_click, though nothing else in this file needs it.
-// The conditions are guessed.
+// Evidence: in the debug build t_adv_blacksmith has the function, and keeps plain numbers of
+// artifacts. With those this body has its size and all 15 calls at their places; that the price
+// divides the value is our reading. In the game the destructor of t_artifact_value_query stands
+// behind right_click, though nothing else in this file needs it, and on the Mac, too.
 void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, int>& options, t_creature_array const& army) const
 {
-	int i;
-	int j;
+	float value;
+	int   index;
+	int   i;
+	int   j;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -194,21 +198,22 @@ void t_adv_blacksmith_base::calculate_purchase_options(std::map<float, int>& opt
 			continue;
 		for (j = 0; j < k_potion_count; j++)
 		{
-			t_artifact const&      artifact = m_potions[j];
-			t_artifact_value_query query(&army, hero, artifact.get_icon());
-			float                  value = ai_value_of_artifact(query);
+			t_artifact_value_query query(&army, hero, m_potions[j].get_icon());
+			int                    cost = get_artifact_cost(m_potions[j]);
 
-			if (value > 0.0f)
+			if ((value = ai_value_of_artifact(query) / cost) > 0.0f)
 				options.insert(std::map<float, int>::value_type(value, j));
 		}
 		for (j = 0; j < k_item_count; j++)
 		{
-			t_artifact const&      artifact = m_items[j];
-			t_artifact_value_query query(&army, hero, artifact.get_icon());
-			float                  value = ai_value_of_artifact(query);
+			t_artifact_value_query query(&army, hero, m_items[j].get_icon());
+			int                    cost = get_artifact_cost(m_items[j]);
 
-			if (value > 0.0f)
-				options.insert(std::map<float, int>::value_type(value, j + k_potion_count));
+			if ((value = ai_value_of_artifact(query) / cost) > 0.0f)
+			{
+				index = j + k_potion_count;
+				options.insert(std::map<float, int>::value_type(value, index));
+			}
 		}
 	}
 }

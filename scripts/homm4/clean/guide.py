@@ -15,7 +15,7 @@ from pathlib import PurePosixPath
 from homm4.core.project import ROOT
 
 ADDRESS = r"(?:from )?`?0x00[0-9A-Fa-f]{6}`?"
-SEVERAL = rf"{ADDRESS}(?:(?:, | and | to |, \n)\s*{ADDRESS})*"
+SEVERAL = rf"{ADDRESS}(?:(?:,\s|\sand\s|\sto\s)\s*{ADDRESS})*"
 #: The places in the executable, with what belongs to them: brackets, a comma in front, the space.
 PLACES = (re.compile(rf"\s*\((?:{SEVERAL})\)"), re.compile(rf"(?:,?\s+|(?<=\| )){SEVERAL}"))
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)")
@@ -61,7 +61,7 @@ Nearly all of it is later than version 1.1 of July 2002.
                                   "The bodies are our reconstructions", "compile to the machine code", "after that build")),
     "docs/bugs.md": Page("docs/research/bugs.md", f"""# Errors in the original game
 
-{BACK} | [Cheats, hidden things and cut features](cut-features.md) | [What changed since the first release](versions.md)
+{BACK} | [How the computer plays](computer-players.md) | [Cheats, hidden things and cut features](cut-features.md) | [What changed since the first release](versions.md)
 
 What goes wrong in Complete 3.0, in the order in which a player meets it: combat first, the making of maps last. Each entry says what
 one sees, when, and how to try it.
@@ -78,6 +78,9 @@ notice:
 grep -rn "Retail bug:" src include
 ```
 """, leave=("Where it comes from",)),
+    "docs/computer-players.md": Page("docs/research/computer-players.md", "", drop=("The number at the end is the",)),
+    "docs/quick-combat.md": Page("docs/research/quick-combat.md", "", columns=("Function",),
+                                 drop=("The number at the end is the", "the debug build of 2002", "So\nnothing was lost")),
     "docs/texts-and-effects.md": Page("docs/research/texts-and-effects.md", "", columns=("Where",),
                                       drop=("The address is that of", "The masteries for magic stand")),
     "docs/turn-change.md": Page("docs/research/turn-change.md", ""),
@@ -99,7 +102,7 @@ no version of the game shows any more.
 """, leave=("Directories", "How it was read")),
     "docs/formats/README.md": Page("docs/formats/README.md", """# File formats
 
-[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [From one scenario to the next](campaigns.md) | [Scripts](scripts.md) | [Saved games](saved-games.md)
+[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [From one scenario to the next](campaigns.md) | [Scripts](scripts.md) | [Saved games](saved-games.md) | [Network messages](network.md)
 
 Which files the game reads, and the function that reads each. The [archives](archives.md) (`*.h4r`) lie in the folder `Data`:
 
@@ -165,6 +168,7 @@ All numbers are little-endian. A text is an `int16` length and its bytes. The ga
 so one wrong field moves everything behind it.
 """, leave=("What was checked",), columns=("Types",),
         drop=("has what they are made of", "Its reader is", "`show`", "The lists call")),
+    "docs/formats/network.md": Page("docs/formats/network.md", "", columns=("Written by",)),
 }
 
 

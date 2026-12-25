@@ -21,6 +21,8 @@ This branch is generated. To change something, see
 | [vendor](vendor) | zlib and the headers of Bink and Miles |
 
 - [Errors in the original game](docs/bugs.md)
+- [How the computer plays, and what goes wrong](docs/computer-players.md)
+- [Quick combat, and what it leaves out](docs/quick-combat.md)
 - [What the texts promise and what the game does](docs/texts-and-effects.md)
 - [What stays when the turn passes](docs/turn-change.md)
 - [Cheats, hidden things and cut features](docs/cut-features.md)
@@ -28,7 +30,7 @@ This branch is generated. To change something, see
 - [What came from Heroes III](docs/heroes3.md)
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
-- [File formats](docs/formats/README.md) and [what goes along in a campaign](docs/formats/campaigns.md)
+- [File formats](docs/formats/README.md), [what goes along in a campaign](docs/formats/campaigns.md) and the [messages of the network game](docs/formats/network.md)
 - [How to build the closest version to the original](docs/exact-build.md)
 
 The names of classes, functions and global variables are nearly all the

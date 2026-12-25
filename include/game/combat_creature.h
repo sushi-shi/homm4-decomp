@@ -143,7 +143,7 @@ public:
 	virtual float get_defense_bonus(bool ranged) const;
 
 	// of t_attackable_object
-	virtual int                             add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_spell,
+	virtual int                             add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
 	                                                   t_combat_action_message const& message);
 	virtual void                            add_poison(int damage, t_combat_creature const& attacker);
 	virtual void                            apply_damage(t_battlefield& battlefield, bool show);
@@ -661,7 +661,7 @@ private:
 	int                                     m_morale_roll; // 0 to 9: good morale if the morale is higher
 	bool                                    m_morale_shown;
 	int                                     m_movement_bonus;
-	bool                                    m_new_damage_is_spell;
+	bool                                    m_new_damage_is_permanent;
 	int                                     m_new_poison;
 	t_counted_ptr<t_combat_creature>        m_new_poison_attacker;
 	int                                     m_normal_alpha;

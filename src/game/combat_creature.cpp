@@ -222,7 +222,7 @@ void t_combat_creature::initialize()
 	m_morale_shown = false;
 	m_movement_bonus = 0;
 	m_new_damage = 0;
-	m_new_damage_is_spell = false;
+	m_new_damage_is_permanent = false;
 	m_new_poison = 0;
 	m_normal_alpha = 15;
 	m_offense_bonus = 0;
@@ -1447,7 +1447,7 @@ void t_combat_creature::resolve_damage()
 		clear_spell(k_spell_blind, message);
 	if (losses == 0)
 	{
-		m_new_damage_is_spell = false;
+		m_new_damage_is_permanent = false;
 		return;
 	}
 	if (losses > m_number)
@@ -1455,9 +1455,9 @@ void t_combat_creature::resolve_damage()
 	m_wounds -= get_hit_points() * losses;
 	m_number -= losses;
 	m_last_losses = losses;
-	if (m_new_damage_is_spell)
+	if (m_new_damage_is_permanent)
 		m_permanent_deaths += losses;
-	m_new_damage_is_spell = false;
+	m_new_damage_is_permanent = false;
 	if (m_number <= 0)
 	{
 		m_number = 0;
@@ -2481,7 +2481,7 @@ namespace
 	{
 	public:
 		t_pain_mirror_action(t_counted_ptr<t_combat_creature> creature, t_counted_ptr<t_combat_creature> attacker, int damage,
-		                     bool is_spell);
+		                     bool is_permanent);
 
 		virtual void execute(t_window* window);
 		virtual void operator()();
@@ -2491,12 +2491,12 @@ namespace
 		t_counted_ptr<t_combat_creature> m_creature;
 		t_counted_ptr<t_combat_creature> m_attacker;
 		int                              m_damage;
-		bool                             m_is_spell;
+		bool                             m_is_permanent;
 	};
 }
 
 VA(0x005f2c50, 0x42a)
-int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_spell,
+int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
                                   t_combat_action_message const& message)
 {
 	if (damage < 1)
@@ -2507,7 +2507,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 		m_robe_blocked_damage = true;
 		return 0;
 	}
-	m_new_damage_is_spell = is_spell;
+	m_new_damage_is_permanent = is_permanent;
 	if (luck_applies)
 	{
 		int luck_roll = get_battlefield().get_random()(10, m_creature_id, attacker->get_creature_id(), k_combat_random_luck);
@@ -2545,10 +2545,10 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 			t_combat_action_message martyr_message(*this, k_combat_action_martyr_protected, k_combat_action_message_priority_2);
 
 			m_battlefield.start_animation(*this, k_spell_martyr_client, martyr_message);
-			martyr_action = new t_martyr_action(this, m_martyr_protector, martyr_damage, is_spell);
+			martyr_action = new t_martyr_action(this, m_martyr_protector, martyr_damage, is_permanent);
 		}
 		if (damage == 0)
-			m_new_damage_is_spell = false;
+			m_new_damage_is_permanent = false;
 	}
 
 	int total_hits = get_total_hits(false, k_spell_none);
@@ -2562,7 +2562,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 		m_damage_message = message;
 	damage += martyr_damage;
 	if (is_active(k_spell_pain_mirror) && attacker != 0 && can_affect(k_spell_pain_mirror, *attacker))
-		m_battlefield.add_action(new t_pain_mirror_action(this, attacker, damage, is_spell), true);
+		m_battlefield.add_action(new t_pain_mirror_action(this, attacker, damage, is_permanent), true);
 	if (martyr_action != 0)
 		m_battlefield.add_action(martyr_action, true);
 	return damage;
@@ -4357,7 +4357,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_morale_roll = get<unsigned char>(stream);
 	m_morale_shown = get<unsigned char>(stream) != 0;
 	m_movement_bonus = get<short>(stream);
-	m_new_damage_is_spell = false;
+	m_new_damage_is_permanent = false;
 	m_new_poison = 0;
 	m_normal_alpha = get<unsigned char>(stream);
 	read_abilities(stream, m_own_abilities);
@@ -4533,13 +4533,13 @@ static t_external_string const k_combat_action_pain_mirror_effect("combat_action
 
 VA(0x005fafc0, 0x117)
 t_pain_mirror_action::t_pain_mirror_action(t_counted_ptr<t_combat_creature> creature, t_counted_ptr<t_combat_creature> attacker,
-                                           int damage, bool is_spell)
+                                           int damage, bool is_permanent)
 	: m_battlefield(creature->get_battlefield())
 {
 	m_creature = creature;
 	m_attacker = attacker;
 	m_damage = (attacker->modify_spell_damage(0, damage, k_spell_pain_mirror) + 1) / 2;
-	m_is_spell = is_spell;
+	m_is_permanent = is_permanent;
 }
 
 VA(0x005fb190, 0x134)
@@ -4547,7 +4547,7 @@ void t_pain_mirror_action::execute(t_window* window)
 {
 	t_combat_action_message message(*m_creature, k_combat_action_pain_mirror_effect, k_combat_action_message_priority_2);
 
-	m_attacker->add_damage(m_damage, 0, false, m_is_spell, message);
+	m_attacker->add_damage(m_damage, 0, false, m_is_permanent, message);
 	m_attacker->check_flinch(message);
 	m_attacker->apply_damage(m_battlefield, true);
 	m_battlefield.update_state();

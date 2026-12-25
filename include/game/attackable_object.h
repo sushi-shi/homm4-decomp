@@ -28,7 +28,7 @@ public:
 	}
 
 	// Returns the damage that the object can still take.
-	virtual int                             add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_spell,
+	virtual int                             add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
 	                                                   t_combat_action_message const& message);
 	virtual void                            add_poison(int damage, t_combat_creature const& attacker);
 	virtual void                            apply_damage(t_battlefield& battlefield, bool show) = 0;

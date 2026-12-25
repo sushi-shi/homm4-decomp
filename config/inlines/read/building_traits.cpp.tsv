@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+find_traits(t_town_type, const std::string &)	460e30cb49f1	h4-leaf2	size and calls equal to 2002
+get_portal_creature_types()	41f039e20f0b	h4-leaf2	size and calls equal to 2002
+get_town_image_keyword(t_town_image_level)	b8112f544508	h4-leaf2	size and calls equal to 2002
+get_town_model_name(t_town_type, t_town_image_level, t_two_way_facing)	ff4ea9f78578	h4-leaf2	size and calls equal to 2002
+get_traits(t_town_type, t_town_building)	8a21bb057808	h4-leaf2	size and calls equal to 2002
+init_layer_names()	7496897f56d8	h4-leaf2	size and calls equal to 2002
+init_layer_names(t_town_type, const t_layout_layer_name *, int)	ec09f7a02e38	h4-leaf2	size and calls equal to 2002
+read_traits()	158511ad66ba	h4-leaf2	size and calls equal to 2002
+set_creature_dwellings()	0b91203b8810	h4-leaf2	size and calls equal to 2002

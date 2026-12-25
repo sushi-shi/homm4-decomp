@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_random_number::evaluate(const t_expression_context_global &) const	58d2544cab06	names2	equal to 2002 in size and calls
+t_script_random_number::read(std::streambuf &, int)	3656de35be25	names2	equal to 2002 in size and calls
+t_script_random_number::read_from_map(std::streambuf &, int)	3656de35be25	names2	equal to 2002 in size and calls
+t_script_random_number::read_values(std::streambuf &)	cc209b620f01	names2	equal to 2002 in size and calls
+t_script_random_number::write(std::streambuf &) const	2ee602276f9d	names2	equal to 2002 in size and calls

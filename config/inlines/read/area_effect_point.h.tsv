@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_area_effect_set_predicate::operator()(const t_counted_ptr<t_area_effect_point> &, const t_counted_ptr<t_area_effect_point> &) const	f50625baa438	names2	2002 compares get_range_factor() first (four calls more, distances 13 7 a 7 c 7 a 7 14); Complete's own copy 0x510c80 compares the sets alone

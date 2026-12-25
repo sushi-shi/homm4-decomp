@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_bink_wrapper::get_bink_bitmap() const	c3f76c395564	h4-leaf2	size and calls equal to 2002
+t_bink_wrapper::is_bink_open()	d04794f72ee3	h4-leaf2	size and calls equal to 2002
+t_bink_wrapper::is_finished_playing()	a5ec258498d9	h4-leaf2	size and calls equal to 2002
+t_bink_wrapper::is_new_frame()	d78dd1ce6c35	h4-leaf2	size and calls equal to 2002

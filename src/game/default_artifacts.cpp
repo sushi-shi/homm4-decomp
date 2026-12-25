@@ -296,13 +296,12 @@ static t_trait_base get_supreme_artifact(t_town_type alignment, t_spell spell_1,
 
 	for (t_spell spell = t_spell(0); spell != k_spell_count; enum_incr(spell))
 	{
-		if (get_spell_alignment(spell) == alignment)
-		{
-			if (has_strength(spell))
-				power->add(spell);
-			else
-				cost->add(spell);
-		}
+		if (get_spell_alignment(spell) != alignment)
+			continue;
+		if (has_strength(spell))
+			power->add(spell);
+		else
+			cost->add(spell);
 	}
 	return result << power << cost;
 }

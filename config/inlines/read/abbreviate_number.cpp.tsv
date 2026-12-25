@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+abbreviate_number(int, const t_font &, int)	55c09c9b4173	names2	equal to 2002 in size and calls
+abbreviate_number(int, int)	a1ee926eee0c	names2	equal to 2002 in size and calls
+insert_commas(int)	c2a86653b836	names2	equal to 2002 in size and calls

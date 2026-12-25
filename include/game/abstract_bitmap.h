@@ -18,83 +18,27 @@ public:
 	virtual ~t_abstract_bitmap() = 0;
 
 	// The pixel one line, or a number of lines, below the given one.
-	t_pixel* advance_line(t_pixel* ptr) const
-	{
-		return byte_increment(ptr, m_pitch);
-	}
-	t_pixel const* advance_line(t_pixel const* ptr) const
-	{
-		return byte_increment(ptr, m_pitch);
-	}
-	t_pixel* advance_line(t_pixel* ptr, int count) const
-	{
-		return byte_increment(ptr, m_pitch * count);
-	}
-	t_pixel const* advance_line(t_pixel const* ptr, int count) const
-	{
-		return byte_increment(ptr, m_pitch * count);
-	}
+	t_pixel* advance_line(t_pixel* ptr) const;
+	t_pixel const* advance_line(t_pixel const* ptr) const;
+	t_pixel* advance_line(t_pixel* ptr, int count) const;
+	t_pixel const* advance_line(t_pixel const* ptr, int count) const;
 
-	static t_pixel* byte_increment(t_pixel* ptr, int bytes)
-	{
-		return reinterpret_cast<t_pixel*>(reinterpret_cast<char*>(ptr) + bytes);
-	}
-	static t_pixel const* byte_increment(t_pixel const* ptr, int bytes)
-	{
-		return reinterpret_cast<t_pixel const*>(reinterpret_cast<char const*>(ptr) + bytes);
-	}
+	static t_pixel* byte_increment(t_pixel* ptr, int bytes);
+	static t_pixel const* byte_increment(t_pixel const* ptr, int bytes);
 
-	t_pixel* get_data_ptr()
-	{
-		return m_data_ptr;
-	}
-	t_pixel const* get_data_ptr() const
-	{
-		return m_data_ptr;
-	}
-	int get_height() const
-	{
-		return m_height;
-	}
+	t_pixel* get_data_ptr();
+	t_pixel const* get_data_ptr() const;
+	int get_height() const;
 	// The bytes from one line to the next.
-	int get_pitch() const
-	{
-		return m_pitch;
-	}
-	t_screen_rect get_rect() const
-	{
-		return t_screen_rect(0, 0, m_width, m_height);
-	}
-	int get_width() const
-	{
-		return m_width;
-	}
+	int get_pitch() const;
+	t_screen_rect get_rect() const;
+	int get_width() const;
 
 protected:
-	t_abstract_bitmap()
-		: m_width(0), m_height(0), m_pitch(0), m_data_ptr(0)
-	{
-	}
-	t_abstract_bitmap(int width, int height, int pitch, t_pixel* data_ptr)
-		: m_width(width), m_height(height), m_pitch(pitch), m_data_ptr(data_ptr)
-	{
-		assert(width > 0);
-		assert(height > 0);
-		assert(pitch >= width * sizeof(t_pixel));
-		assert(data_ptr != 0);
-	}
+	t_abstract_bitmap();
+	t_abstract_bitmap(int width, int height, int pitch, t_pixel* data_ptr);
 
-	void init(int width, int height, int pitch, t_pixel* data_ptr)
-	{
-		assert(width > 0);
-		assert(height > 0);
-		assert(static_cast<unsigned int>(pitch) >= width * sizeof(t_pixel));
-		assert(data_ptr != 0);
-		m_width = width;
-		m_height = height;
-		m_pitch = pitch;
-		m_data_ptr = data_ptr;
-	}
+	void init(int width, int height, int pitch, t_pixel* data_ptr);
 
 private:
 	int      m_width;
@@ -102,6 +46,107 @@ private:
 	int      m_pitch;
 	t_pixel* m_data_ptr;
 };
+
+template <class t_pixel>
+t_pixel* t_abstract_bitmap<t_pixel>::advance_line(t_pixel* ptr) const
+{
+	return byte_increment(ptr, m_pitch);
+}
+
+template <class t_pixel>
+t_pixel const* t_abstract_bitmap<t_pixel>::advance_line(t_pixel const* ptr) const
+{
+	return byte_increment(ptr, m_pitch);
+}
+
+template <class t_pixel>
+t_pixel* t_abstract_bitmap<t_pixel>::advance_line(t_pixel* ptr, int count) const
+{
+	return byte_increment(ptr, m_pitch * count);
+}
+
+template <class t_pixel>
+t_pixel const* t_abstract_bitmap<t_pixel>::advance_line(t_pixel const* ptr, int count) const
+{
+	return byte_increment(ptr, m_pitch * count);
+}
+
+template <class t_pixel>
+t_pixel* t_abstract_bitmap<t_pixel>::byte_increment(t_pixel* ptr, int bytes)
+{
+	return reinterpret_cast<t_pixel*>(reinterpret_cast<char*>(ptr) + bytes);
+}
+
+template <class t_pixel>
+t_pixel const* t_abstract_bitmap<t_pixel>::byte_increment(t_pixel const* ptr, int bytes)
+{
+	return reinterpret_cast<t_pixel const*>(reinterpret_cast<char const*>(ptr) + bytes);
+}
+
+template <class t_pixel>
+t_pixel* t_abstract_bitmap<t_pixel>::get_data_ptr()
+{
+	return m_data_ptr;
+}
+
+template <class t_pixel>
+t_pixel const* t_abstract_bitmap<t_pixel>::get_data_ptr() const
+{
+	return m_data_ptr;
+}
+
+template <class t_pixel>
+int t_abstract_bitmap<t_pixel>::get_height() const
+{
+	return m_height;
+}
+
+template <class t_pixel>
+int t_abstract_bitmap<t_pixel>::get_pitch() const
+{
+	return m_pitch;
+}
+
+template <class t_pixel>
+t_screen_rect t_abstract_bitmap<t_pixel>::get_rect() const
+{
+	return t_screen_rect(0, 0, m_width, m_height);
+}
+
+template <class t_pixel>
+int t_abstract_bitmap<t_pixel>::get_width() const
+{
+	return m_width;
+}
+
+template <class t_pixel>
+t_abstract_bitmap<t_pixel>::t_abstract_bitmap()
+	: m_width(0), m_height(0), m_pitch(0), m_data_ptr(0)
+{
+}
+
+template <class t_pixel>
+t_abstract_bitmap<t_pixel>::t_abstract_bitmap(int width, int height, int pitch, t_pixel* data_ptr)
+	: m_width(width), m_height(height), m_pitch(pitch), m_data_ptr(data_ptr)
+{
+	assert(width > 0);
+	assert(height > 0);
+	assert(pitch >= width * sizeof(t_pixel));
+	assert(data_ptr != 0);
+}
+
+template <class t_pixel>
+void t_abstract_bitmap<t_pixel>::init(int width, int height, int pitch, t_pixel* data_ptr)
+{
+	assert(width > 0);
+	assert(height > 0);
+	assert(static_cast<unsigned int>(pitch) >= width * sizeof(t_pixel));
+	assert(data_ptr != 0);
+	m_width = width;
+	m_height = height;
+	m_pitch = pitch;
+	m_data_ptr = data_ptr;
+}
 
 template <class t_pixel>
 inline t_abstract_bitmap<t_pixel>::~t_abstract_bitmap()
@@ -113,27 +158,39 @@ template <class t_pixel>
 class t_memory_bitmap : public t_abstract_bitmap<t_pixel>
 {
 public:
-	t_memory_bitmap()
-	{
-	}
-	t_memory_bitmap(int width, int height)
-	{
-		init(width, height);
-	}
-	~t_memory_bitmap()
-	{
-		delete[] get_data_ptr();
-	}
+	t_memory_bitmap();
+	t_memory_bitmap(int width, int height);
+	~t_memory_bitmap();
 
-	void init(int width, int height)
-	{
-		t_pixel* data = get_data_ptr();
-
-		delete[] data;
-		data = new t_pixel[width * height];
-		t_abstract_bitmap<t_pixel>::init(width, height, width * sizeof(t_pixel), data);
-	}
+	void init(int width, int height);
 };
+
+template <class t_pixel>
+t_memory_bitmap<t_pixel>::t_memory_bitmap()
+{
+}
+
+template <class t_pixel>
+t_memory_bitmap<t_pixel>::t_memory_bitmap(int width, int height)
+{
+	init(width, height);
+}
+
+template <class t_pixel>
+t_memory_bitmap<t_pixel>::~t_memory_bitmap()
+{
+	delete[] get_data_ptr();
+}
+
+template <class t_pixel>
+void t_memory_bitmap<t_pixel>::init(int width, int height)
+{
+	t_pixel* data = get_data_ptr();
+
+	delete[] data;
+	data = new t_pixel[width * height];
+	t_abstract_bitmap<t_pixel>::init(width, height, width * sizeof(t_pixel), data);
+}
 
 void fill(t_abstract_bitmap<unsigned char>& bitmap, t_screen_rect const& rect, unsigned char value);
 void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, unsigned short color);

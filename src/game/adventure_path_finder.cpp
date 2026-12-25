@@ -739,11 +739,12 @@ bool t_adventure_path_finder::validate_point(t_adventure_path_point const& point
 VA(0x00500100, 0x53)
 t_adventure_path_data const& t_adventure_path_finder::get_data(t_adv_map_point const& point)
 {
-	search_to(&point, std::numeric_limits<unsigned int>::max(), 0);
+	search_to(&point, std::numeric_limits<unsigned int>::max());
 	return m_path_map.get(point, true);
 }
 
-// Not exact: the first get() calls calculate_data_index, which the game expands there too; one tuple is missing for it.
+// Not exact, only registers: the game keeps data.previous.column in EBP through the whole loop, ours has the address of m_path_map
+// there. The debug build of 2002 has one call fewer at the end, 0x22 bytes behind the second get() and 0x20 before size().
 VA(0x00500160, 0x238)
 bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& path, unsigned int limit)
 {

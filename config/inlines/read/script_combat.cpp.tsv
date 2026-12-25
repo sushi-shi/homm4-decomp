@@ -1,0 +1,22 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_context_script::get_are_real_armies() const	55881b8a3b87	names2	read beside 2002, nothing lost
+t_combat_context_script::get_result() const	21504c21348c	names2	read beside 2002, nothing lost
+t_combat_context_script::get_type() const	8d523b9e9bda	names2	read beside 2002, nothing lost
+t_combat_context_script::on_combat_end(t_combat_result)	7d8e0afbfa4b	names2	read beside 2002, nothing lost
+t_combat_context_script::read(std::streambuf &, t_adventure_map &, t_saved_combat &)	471923a36e09	names2	read beside 2002, nothing lost
+t_combat_context_script::t_combat_context_script(t_creature_array *, t_creature_array *, const t_adv_map_point &, t_town *, const t_ownable_garrisonable_adv_object *)	b4f911769096	names2	read beside 2002, nothing lost
+t_combat_context_script::write(std::streambuf &) const	471923a36e09	names2	read beside 2002, nothing lost
+t_script_combat::choose_branch(const t_script_context_army &) const	fe28b9cc881f	names2	not in 2002: the context is new in Complete
+t_script_combat::choose_branch(const t_script_context_global &) const	471923a36e09	names2	not in 2002: the context is new in Complete
+t_script_combat::choose_branch(const t_script_context_hero &) const	83a5a8e3ec7e	names2	not in 2002: the context is new in Complete
+t_script_combat::choose_branch(const t_script_context_object &) const	471923a36e09	names2	not in 2002: the context is new in Complete
+t_script_combat::choose_branch(const t_script_context_town &) const	5c385afecbe7	names2	not in 2002: the context is new in Complete
+t_script_combat::do_action(t_adventure_map *, t_creature_array *, t_player *, const t_adv_map_point &) const	71901f686544	names2	2002 does not ask whether there is a map window, and calls one function more in front of is_game_over (0x1c bytes, not an assert); the rest is places in the frame
+t_script_combat::operator=(const t_script_combat &)	d1b48de71264	names2	read beside 2002, nothing lost
+t_script_combat::read(std::streambuf &, int)	c3cea1683ba7	names2	read beside 2002, nothing lost
+t_script_combat::read_from_map(std::streambuf &, int)	e033233ccb26	names2	read beside 2002, nothing lost
+t_script_combat::t_script_combat()	333a7fcc204c	names2	read beside 2002, nothing lost
+t_script_combat::t_script_combat(const t_script_combat &)	cdc2a8c95b12	names2	read beside 2002, nothing lost
+t_script_combat::write(std::streambuf &) const	8ca48921df19	names2	read beside 2002, nothing lost
+t_script_combat::~t_script_combat()	b4f911769096	names2	read beside 2002, nothing lost

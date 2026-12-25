@@ -99,7 +99,7 @@ static t_external_string const k_text_gold("kingdom_overview_gold.misc");
 namespace
 {
 	DATA(0x00a702f8)
-	char const* g_ring_names[k_ring_rows][k_ring_columns] = {
+	static char const* g_ring_names[k_ring_rows][k_ring_columns] = {
 		{"top_left", "top", "top_right"},
 		{"left", "middle", "right"},
 		{"bottom_left", "bottom", "bottom_right"},

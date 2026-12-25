@@ -50,7 +50,9 @@ public:
 		}
 
 		operator t_adventure_object*();
-		t_adventure_object* operator->();
+		// Evidence: 2002 returned t_adventure_object*; on_towns_changed (0x68d570, not in 2002) takes the owner through the
+		// virtual base table of t_owned_adv_object (+0x40, not +0x18).
+		t_owned_adv_object* operator->();
 
 		union
 		{

@@ -1,0 +1,37 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::add_hero_to_pool(std::vector<t_counted_ptr<t_hero_carryover_data> > &, t_counted_ptr<t_hero_carryover_data>)	034a26a60779	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::adjust_heap(t_iterator, t_iterator, t_iterator, t_predicate)	8c33b555bb4c	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::compute_child_index(unsigned int)	babbf5c829ba	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::compute_parent_index(unsigned int)	bb2b7f7f64f1	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::copy(const std::vector<t_counted_ptr<t_hero_carryover_data> > &)	27c5b55977f9	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::down_heap(t_iterator, t_iterator, t_iterator, t_predicate)	af5f8073306a	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::get_power(const t_hero_carryover_data &)	e91e8ad406b2	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::pop_heap_element(t_iterator, t_iterator, t_iterator, t_predicate)	069242a74335	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::read_hero_pool(std::streambuf &, std::vector<t_counted_ptr<t_hero_carryover_data> > &, int)	160ddc9a35d8	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::retrieve_most_powerful_hero_from_pool(std::vector<t_counted_ptr<t_hero_carryover_data> > &)	530b0cf22739	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::retrieve_named_hero_from_pool(const std::string &, std::vector<t_counted_ptr<t_hero_carryover_data> > &)	576fc59d1e5d	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::t_sort_by_power::operator()(const t_counted_ptr<t_hero_carryover_data> &, const t_counted_ptr<t_hero_carryover_data> &)	51a21cffc9bb	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::up_heap(t_iterator, t_iterator, t_predicate)	a9c0f01b76b9	codecs2	0x5bcb20: reference to the element of m_artifacts
+-::write_hero_pool(std::streambuf &, const std::vector<t_counted_ptr<t_hero_carryover_data> > &)	0da2193eae22	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_artifact::get_player_color() const	25e93d79c7b4	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_artifact::read(std::streambuf &)	90f2c7bad9ab	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_artifact::write(std::streambuf &) const	a470e8d96cf8	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::add(const t_artifact &, t_player_color)	fa86541fc4cc	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::add(t_counted_ptr<t_hero_carryover_data>, t_player_color)	0f1db4097114	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::add_for_human(t_counted_ptr<t_hero_carryover_data>)	baccc1f215f3	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::append(std::streambuf &)	f2f1cb600fbf	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::distribute_human_heroes()	2e619ca279c9	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::read(std::streambuf &)	c429f5480743	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::retrieve_artifacts(const t_artifact_set &)	f3aad08c2dfb	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::retrieve_most_powerful_hero(t_player_color)	f6cbef29e3e5	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::retrieve_most_powerful_hero_for_human()	66dcd8270fd3	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::retrieve_named_hero(const std::string &)	4311eaa3ef75	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::t_carryover_data(const t_carryover_data &)	fbbe89e433ff	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::take_artifacts_from_heroes(const t_artifact_set &)	798f1a93bb86	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::write(std::streambuf &) const	0c7491a71e29	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::write(std::streambuf &, bool) const	61e363a194de	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_carryover_data::write_without_scores(std::streambuf &) const	a9dabcde504a	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_hero_carryover_data::read(std::streambuf &, int)	41b1afc0f698	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_hero_carryover_data::t_hero_carryover_data()	56e55f60edfa	codecs2	0x5bcb20: reference to the element of m_artifacts
+t_hero_carryover_data::write(std::streambuf &) const	15e142f9e010	codecs2	0x5bcb20: reference to the element of m_artifacts

@@ -149,26 +149,27 @@ float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero)
 	switch (get_spell_alignment(spell))
 	{
 	case k_town_life:
-		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_spirit)
-		        + hero->get_skill(k_skill_healing) + 2)
+		return (hero->get_skill(k_skill_spirit) + hero->get_skill(k_skill_healing) + 2
+		        + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	case k_town_order:
-		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_mind)
-		        + hero->get_skill(k_skill_enchantment) + 2)
+		return (hero->get_skill(k_skill_mind) + hero->get_skill(k_skill_enchantment) + 2
+		        + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	case k_town_death:
-		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_demonology)
-		        + hero->get_skill(k_skill_black) + 2)
+		return (hero->get_skill(k_skill_demonology) + hero->get_skill(k_skill_black) + 2
+		        + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	case k_town_chaos:
-		return (hero->get_skill(k_skill_sorcery) * 2 + get_artifact_spell_power_modifier(*hero, spell) + 4
-		        + hero->get_skill(k_skill_pyromancy) + hero->get_skill(k_skill_conjuration))
+		return (hero->get_skill(k_skill_pyromancy) + hero->get_skill(k_skill_conjuration)
+		        + (hero->get_skill(k_skill_sorcery) + 1) * 2 + 2 + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	case k_town_nature:
-		return (get_artifact_spell_power_modifier(*hero, spell) + hero->get_skill(k_skill_meditation)
-		        + hero->get_skill(k_skill_herbalism) + 2)
+		return (hero->get_skill(k_skill_meditation) + hero->get_skill(k_skill_herbalism) + 2
+		        + get_artifact_spell_power_modifier(*hero, spell))
 		     / 10.0f;
 	default:
+		assert(false);
 		return 0;
 	}
 }
@@ -233,14 +234,12 @@ float ai_value_of_luck_change(t_creature_array const& army, t_qualified_adv_obje
 	{
 		t_creature_stack const& stack = army[i];
 
-		if (stack.get_number() == 0)
-			continue;
-		if (stack.has_temporary_bonus(source))
+		if (stack.get_number() == 0 || stack.has_temporary_bonus(source))
 			continue;
 
 		int luck = stack.get_luck();
 
-		result += ai_bonus_for_luck_change(luck, luck + change) * stack.ai_value();
+		result += stack.ai_value() * ai_bonus_for_luck_change(luck, luck + change);
 	}
 	return result;
 }
@@ -254,14 +253,12 @@ float ai_value_of_morale_change(t_creature_array const& army, t_qualified_adv_ob
 	{
 		t_creature_stack const& stack = army[i];
 
-		if (stack.get_number() == 0)
-			continue;
-		if (stack.has_temporary_bonus(source))
+		if (stack.get_number() == 0 || stack.has_temporary_bonus(source))
 			continue;
 
 		int morale = stack.get_morale();
 
-		result += ai_bonus_for_morale_change(morale, morale + change) * stack.ai_value();
+		result += stack.ai_value() * ai_bonus_for_morale_change(morale, morale + change);
 	}
 	return result;
 }
@@ -307,10 +304,9 @@ VA(0x005195d0, 0x4c)
 float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_points)
 {
 	float defense = stack->ai_get_total_defense();
-	float additional_defense = stack->ai_get_average_defense() * hit_points;
-	float offense = stack->ai_get_total_offense();
+	float additional_defense = hit_points * stack->ai_get_average_defense();
 
-	return sqrt(offense * defense) * sqrt(additional_defense / defense);
+	return sqrt(additional_defense / defense) * sqrt(stack->ai_get_total_offense() * defense);
 }
 
 float ai_value_of_additional_damage(t_hero const* hero, int damage, t_offense_type type)
@@ -320,31 +316,24 @@ float ai_value_of_additional_damage(t_hero const* hero, int damage, t_offense_ty
 
 	if (type != k_offense_spell)
 		additional_offense *= hero->get_offense(type == k_offense_ranged);
-
-	float defense = hero->ai_get_total_defense();
-
-	return sqrt(defense * offense) * sqrt(additional_offense / offense);
+	return sqrt(additional_offense / offense) * sqrt(hero->ai_get_total_defense() * offense);
 }
 
 VA(0x00519620, 0x62)
 float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int low, int high)
 {
 	float offense = stack->ai_get_total_offense(ranged);
-	float additional_offense = stack->get_offense(ranged) * (low + high);
-	float defense = stack->ai_get_total_defense();
+	float additional_offense = (low + high) * stack->get_offense(ranged);
 
-	return sqrt(defense * offense) * sqrt(additional_offense / offense);
+	return sqrt(additional_offense / offense) * sqrt(stack->ai_get_total_defense() * offense);
 }
 
 VA(0x00519690, 0x65)
 float ai_value_of_additional_damage(t_creature_stack const* stack, int damage)
 {
 	float offense = maximum(stack->ai_get_total_offense(true), stack->ai_get_total_offense(false));
-	float defense = stack->ai_get_total_defense();
-	float value = sqrt(defense * offense);
 
-	value *= sqrt(damage * 2 / offense);
-	return value;
+	return sqrt(damage * 2 / offense) * sqrt(stack->ai_get_total_defense() * offense);
 }
 
 VA(0x00519700, 0xb3)
@@ -354,10 +343,10 @@ float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int 
 	int ranged = stack->ai_get_total_offense(true);
 
 	if (ranged > melee)
-		return sqrt(stack->get_offense(true) * (low + high) / ranged)
-		       * sqrt(static_cast<double>(stack->ai_get_total_defense() * ranged));
-	return sqrt(stack->get_offense(false) * (low + high) / melee)
-	       * sqrt(static_cast<double>(stack->ai_get_total_defense() * melee));
+		return sqrt((low + high) * stack->get_offense(true) / ranged)
+		       * sqrt(static_cast<double>(ranged * stack->ai_get_total_defense()));
+	return sqrt((low + high) * stack->get_offense(false) / melee)
+	       * sqrt(static_cast<double>(melee * stack->ai_get_total_defense()));
 }
 
 inline float ai_bonus_for_leadership_skill(t_skill_mastery leadership, t_skill_mastery tactics)
@@ -374,11 +363,16 @@ inline float ai_bonus_for_tactics_skill(t_skill_mastery tactics)
 
 // Retail bug: a leader counts only with a mastery above the best defense, not above the best leadership so far, and the
 // divisions by 20 leave nothing of offense and defense.
+// Dead in retail (never read): offense_tactics and defense_tactics.
 VA(0x005197c0, 0x18c)
 float ai_bonus_for_generalship_skills(t_creature_array const* army, bool including_dead)
 {
+	assert(army != 0);
+
 	t_skill_mastery best_offense = k_mastery_none;
+	t_skill_mastery offense_tactics = k_mastery_none;
 	t_skill_mastery best_defense = k_mastery_none;
+	t_skill_mastery defense_tactics = k_mastery_none;
 	t_skill_mastery best_leadership = k_mastery_none;
 	t_skill_mastery leader_tactics = k_mastery_none;
 	t_skill_mastery best_tactics = k_mastery_none;
@@ -387,21 +381,25 @@ float ai_bonus_for_generalship_skills(t_creature_array const* army, bool includi
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0)
-			continue;
-		if (hero->is_dead() && !including_dead)
+		if (hero == 0 || hero->is_dead() && !including_dead)
 			continue;
 
 		t_skill_mastery offense = hero->get_skill(k_skill_offense);
 		t_skill_mastery tactics = hero->get_skill(k_skill_tactics);
 
 		if (offense > best_offense)
+		{
 			best_offense = offense;
+			offense_tactics = tactics;
+		}
 
 		t_skill_mastery defense = hero->get_skill(k_skill_defense);
 
 		if (defense > best_defense)
+		{
 			best_defense = defense;
+			defense_tactics = tactics;
+		}
 
 		t_skill_mastery leadership = hero->get_skill(k_skill_leadership);
 
@@ -512,37 +510,30 @@ float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery,
 
 float ai_value_of_leadership_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	float bonus = ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1);
-
-	return army->ai_value_creatures(true) * k_tactics_values[mastery] * bonus;
+	return ai_bonus_for_morale(hero->get_skill(k_skill_leadership) + 1) * k_tactics_values[mastery]
+	       * army->ai_value_creatures(true);
 }
 
 float ai_value_of_pathfinding_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	float coverage = army->get_map()->get_ai().get_rough_coverage();
+	t_adventure_ai const& ai = army->get_map()->get_ai();
 
-	float value = army->ai_value() * coverage;
-
-	return value * k_pathfinding_values[mastery];
+	return ai.get_rough_coverage() * k_pathfinding_values[mastery] * army->ai_value();
 }
 
 float ai_value_of_seamanship_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	float coverage = 1.0f - army->get_map()->get_ai().get_land_coverage();
-
-	float value = army->ai_value() * coverage;
-
-	return value * k_seamanship_values[mastery];
+	return (1.0f - army->get_map()->get_ai().get_land_coverage()) * k_seamanship_values[mastery] * army->ai_value();
 }
 
 float ai_value_of_stealth_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	return army->get_map()->get_day() * k_stealth_values[mastery] / 7 + k_stealth_values[mastery];
+	return k_stealth_values[mastery] + k_stealth_values[mastery] * army->get_map()->get_day() / 7;
 }
 
 float ai_value_of_estates_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	return army->get_owner()->get_material_value(k_gold) * k_estates_values[mastery];
+	return k_estates_values[mastery] * army->get_owner()->get_material_value(k_gold);
 }
 
 // Retail bug: the wood and the ore are multiplied from the second mastery on, and crystal counts twice.
@@ -591,8 +582,8 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 	t_adventure_ai const& ai = army->get_map()->get_ai();
 	int                   mastery = hero->get_skill(t_skill_type(k_skill_life + alignment)) + 1;
 	float                 bonus = ai_get_spell_power_bonus(k_generic_spells[alignment], hero);
-	float                 power = (mastery + 3) * (hero->get_level() + 10);
-	int                   defense = hero->ai_get_total_defense();
+	float                 power = mastery * 10 + 30 + (mastery + 3) * hero->get_level();
+	float                 defense = hero->ai_get_total_defense();
 
 	if (is_primary_skill(skill.type))
 	{
@@ -601,7 +592,8 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 		if (skill.type != k_skill_sorcery)
 			additional_bonus = 0.1f;
 
-		float value = ai_value_of_generic_damage_spell_amount(hero, (hero->get_level() + 10 + power) * (additional_bonus + bonus));
+		float value = ai_value_of_generic_damage_spell_amount(hero,
+		                                                       (hero->get_level() + 10 + power) * (additional_bonus + bonus));
 
 		return maximum(army->ai_value() * k_maximum_magic_value, value);
 	}
@@ -616,124 +608,124 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 VA(0x00519d80, 0x644)
 float ai_value_of_skill_increase(t_hero const* hero, t_skill skill, t_creature_array const* army, bool including_related)
 {
-	if (hero->can_learn(skill) && skill.mastery > hero->get_skill(skill.type))
+	assert(hero != 0);
+	if (!hero->can_learn(skill) || skill.mastery <= hero->get_skill(skill.type))
+		return 0;
+
+	float result = 0;
+
+	switch (skill.type)
 	{
-		float result = 0;
+	case k_skill_tactics:
+		result = ai_value_of_tactics_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_offense:
+	case k_skill_defense:
+	{
+		// Retail bug: the table is read with the skill instead of the mastery.
+		float bonus = k_tactics_values[skill.type];
 
-		switch (skill.type)
-		{
-		case k_skill_tactics:
-			result = ai_value_of_tactics_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_offense:
-		case k_skill_defense:
-		{
-			// Retail bug: the table is read with the skill instead of the mastery.
-			float bonus = k_tactics_values[skill.type];
-
-			if (skill.mastery > k_mastery_basic)
-				bonus -= k_tactics_values[skill.mastery - 1];
-			result = army->ai_value_creatures(false) * bonus * 0.05f;
-			break;
-		}
-		case k_skill_leadership:
-			result = ai_value_of_leadership_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_combat:
-			result = ai_value_of_combat_increase(hero, skill.mastery);
-			break;
-		case k_skill_toughness:
-			result = ai_value_of_toughness_increase(hero, skill.mastery);
-			break;
-		case k_skill_archery:
-			result = ai_value_of_archery_increase(hero, skill.mastery);
-			break;
-		case k_skill_resistance:
-			result = ai_value_of_resistance_increase(hero, skill.mastery);
-			break;
-		case k_skill_scouting:
-			result = ai_value_of_scouting_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_pathfinding:
-			result = ai_value_of_pathfinding_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_seamanship:
-			result = ai_value_of_seamanship_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_stealth:
-			result = ai_value_of_stealth_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_nobility:
-			result = ai_value_of_nobility_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_estates:
-			result = ai_value_of_estates_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_mining:
-			result = ai_value_of_mining_increase(hero, skill.mastery, army);
-			break;
-		case k_skill_diplomacy:
-			result = 0;
-			break;
-		case k_skill_life:
-		case k_skill_healing:
-		case k_skill_spirit:
-			result = ai_value_of_magic_skill_increase(k_town_life, hero, skill, army);
-			break;
-		case k_skill_resurrection:
-			result = army->ai_value() * k_resurrection_values[skill.mastery];
-			break;
-		case k_skill_order:
-		case k_skill_enchantment:
-		case k_skill_mind:
-			result = ai_value_of_magic_skill_increase(k_town_order, hero, skill, army);
-			break;
-		case k_skill_charm:
-		{
-			result = army->ai_value() * k_charm_values[skill.mastery];
-
-			float maximum = (hero->get_level() * 0.1 + 1.0) * k_charm_maximums[skill.mastery];
-
-			if (result > maximum)
-				result = maximum;
-			break;
-		}
-		case k_skill_death:
-		case k_skill_black:
-		case k_skill_demonology:
-			result = ai_value_of_magic_skill_increase(k_town_death, hero, skill, army);
-			break;
-		case k_skill_necromancy:
-		{
-			result = army->ai_value() * k_necromancy_values[skill.mastery];
-
-			float maximum = (hero->get_level() * 0.1 + 1.0) * k_necromancy_maximums[skill.mastery];
-
-			if (result > maximum)
-				result = maximum;
-			break;
-		}
-		case k_skill_chaos:
-		case k_skill_conjuration:
-		case k_skill_pyromancy:
-		case k_skill_sorcery:
-			result = ai_value_of_magic_skill_increase(k_town_chaos, hero, skill, army);
-			break;
-		case k_skill_nature:
-		case k_skill_herbalism:
-		case k_skill_meditation:
-			result = ai_value_of_magic_skill_increase(k_town_nature, hero, skill, army);
-			break;
-		case k_skill_summoning:
-			result = skill.mastery * 20;
-			result += hero->get_level() * result * 0.1;
-			break;
-		}
-		if (including_related)
-			result += ai_value_of_related_skills(skill, hero, army);
-		return result;
+		if (skill.mastery > k_mastery_basic)
+			bonus -= k_tactics_values[skill.mastery - 1];
+		result = army->ai_value_creatures(false) * bonus * 0.05f;
+		break;
 	}
-	return 0;
+	case k_skill_leadership:
+		result = ai_value_of_leadership_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_combat:
+		result = ai_value_of_combat_increase(hero, skill.mastery);
+		break;
+	case k_skill_toughness:
+		result = ai_value_of_toughness_increase(hero, skill.mastery);
+		break;
+	case k_skill_archery:
+		result = ai_value_of_archery_increase(hero, skill.mastery);
+		break;
+	case k_skill_resistance:
+		result = ai_value_of_resistance_increase(hero, skill.mastery);
+		break;
+	case k_skill_scouting:
+		result = ai_value_of_scouting_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_pathfinding:
+		result = ai_value_of_pathfinding_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_seamanship:
+		result = ai_value_of_seamanship_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_stealth:
+		result = ai_value_of_stealth_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_nobility:
+		result = ai_value_of_nobility_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_estates:
+		result = ai_value_of_estates_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_mining:
+		result = ai_value_of_mining_increase(hero, skill.mastery, army);
+		break;
+	case k_skill_diplomacy:
+		result = 0;
+		break;
+	case k_skill_life:
+	case k_skill_healing:
+	case k_skill_spirit:
+		result = ai_value_of_magic_skill_increase(k_town_life, hero, skill, army);
+		break;
+	case k_skill_resurrection:
+		result = army->ai_value() * k_resurrection_values[skill.mastery];
+		break;
+	case k_skill_order:
+	case k_skill_enchantment:
+	case k_skill_mind:
+		result = ai_value_of_magic_skill_increase(k_town_order, hero, skill, army);
+		break;
+	case k_skill_charm:
+	{
+		result = k_charm_values[skill.mastery] * army->ai_value();
+
+		float maximum = (hero->get_level() * 0.1 + 1.0) * k_charm_maximums[skill.mastery];
+
+		if (result > maximum)
+			result = maximum;
+		break;
+	}
+	case k_skill_death:
+	case k_skill_black:
+	case k_skill_demonology:
+		result = ai_value_of_magic_skill_increase(k_town_death, hero, skill, army);
+		break;
+	case k_skill_necromancy:
+	{
+		result = k_necromancy_values[skill.mastery] * army->ai_value();
+
+		float maximum = (hero->get_level() * 0.1 + 1.0) * k_necromancy_maximums[skill.mastery];
+
+		if (result > maximum)
+			result = maximum;
+		break;
+	}
+	case k_skill_chaos:
+	case k_skill_conjuration:
+	case k_skill_pyromancy:
+	case k_skill_sorcery:
+		result = ai_value_of_magic_skill_increase(k_town_chaos, hero, skill, army);
+		break;
+	case k_skill_nature:
+	case k_skill_herbalism:
+	case k_skill_meditation:
+		result = ai_value_of_magic_skill_increase(k_town_nature, hero, skill, army);
+		break;
+	case k_skill_summoning:
+		result = skill.mastery * 20;
+		result += hero->get_level() * result * 0.1;
+		break;
+	}
+	if (including_related)
+		result += ai_value_of_related_skills(skill, hero, army);
+	return result;
 }
 
 VA(0x0051a3d0, 0x48)
@@ -742,7 +734,8 @@ float ai_value_of_skill_increase_minus_cost(t_hero const* hero, t_skill skill, i
 {
 	float value = ai_value_of_skill_increase(hero, skill, army, including_related);
 
-	return value - army->get_owner()->get_material_value(k_gold) * cost;
+	value -= cost * army->get_owner()->get_material_value(k_gold);
+	return value;
 }
 
 // Retail bug: here and below the value is that of the basic mastery, which a hero who knows the skill already has, and
@@ -757,15 +750,13 @@ float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_ski
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0)
-			continue;
-		if (object != 0 && hero->has_visited(*object))
+		if (hero == 0 || object != 0 && hero->has_visited(*object))
 			continue;
 
 		float sum = 0;
 		int   count = 0;
 
-		for (t_skill_type type = first; type <= last; enum_incr(type))
+		for (t_skill_type type = first; type <= last; enum_incr(type, 1))
 		{
 			t_skill_mastery mastery = hero->get_skill(type);
 
@@ -792,10 +783,12 @@ VA(0x0051a530, 0xb4)
 float ai_average_of_upgradable_skill_value(t_hero const* hero, float cost, t_skill_type first, t_skill_type last,
                                            t_creature_array const* army, t_single_use_object const* object)
 {
+	assert(hero != 0);
+
 	float sum = 0;
 	int   count = 0;
 
-	for (t_skill_type type = first; type <= last; enum_incr(type))
+	for (t_skill_type type = first; type <= last; enum_incr(type, 1))
 	{
 		t_skill_mastery mastery = hero->get_skill(type);
 
@@ -825,16 +818,17 @@ float ai_summed_skill_value(float cost, t_skill_type first, t_skill_type last, t
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0)
-			continue;
-		for (t_skill_type type = first; type <= last; enum_incr(type))
+		if (hero != 0)
 		{
-			if (hero->get_skill(type) == k_mastery_none && hero->can_learn(t_skill(type, k_mastery_basic)))
+			for (t_skill_type type = first; type <= last; enum_incr(type))
 			{
-				float value = ai_value_of_skill_increase(hero, t_skill(type, k_mastery_basic), army, true) - cost;
+				if (hero->get_skill(type) == k_mastery_none && hero->can_learn(t_skill(type, k_mastery_basic)))
+				{
+					float value = ai_value_of_skill_increase(hero, t_skill(type, k_mastery_basic), army, true) - cost;
 
-				if (value > 0)
-					result += value;
+					if (value > 0)
+						result += value;
+				}
 			}
 		}
 	}
@@ -864,27 +858,24 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 	{
 		t_hero const* hero = (*army)[i].get_const_hero();
 
-		if (hero == 0)
-			continue;
-		if (hero->get_primary_skill_count() >= k_primary_skill_limit)
-			continue;
-		if (object != 0 && hero->has_visited(*object))
+		if (hero == 0 || hero->get_primary_skill_count() >= k_primary_skill_limit
+		    || object != 0 && hero->has_visited(*object))
 			continue;
 
 		int   count = 0;
 		float sum = 0;
 
-		for (t_skill_type type = first; type <= last; enum_incr(type))
+		for (t_skill_type type = first; type <= last; enum_incr(type, 1))
 		{
-			if (hero->get_skill(type) <= k_mastery_none)
-			{
-				float value = ai_value_of_skill_increase_minus_cost(hero, t_skill(type, k_mastery_basic), cost, army, true);
+			if (hero->get_skill(type) > k_mastery_none || !ai_wants_primary_skill(hero, type, army))
+				continue;
 
-				if (value > 0)
-				{
-					sum += value;
-					count++;
-				}
+			float value = ai_value_of_skill_increase_minus_cost(hero, t_skill(type, k_mastery_basic), cost, army, true);
+
+			if (value > 0)
+			{
+				sum += value;
+				count++;
 			}
 		}
 		result += sum / count;
@@ -935,16 +926,18 @@ float ai_value_of_prayer_spell(t_hero const* hero, t_creature_array const* army)
 	float result = 0;
 	float modifier = ai_bonus_for_generalship_skills(army, false);
 
+	float factor = 0.25f;
+
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_creature_stack const& stack = (*army)[i];
 		t_town_type             alignment = stack.get_alignment();
 		float                   value = stack.ai_value();
 
-		if (stack.get_creature() != 0)
+		if (stack.get_const_creature() != 0)
 			value *= modifier + 1.0f;
 		if (stack.get_alignment() == k_town_life)
-			result += value * 0.25f;
+			result += value * factor;
 	}
 	return result;
 }
@@ -962,7 +955,7 @@ float ai_value_of_drain_life_spell(t_hero const* hero, t_creature_array const* a
 		t_town_type             alignment = stack.get_alignment();
 		float                   value = stack.ai_value();
 
-		if (stack.get_creature() != 0)
+		if (stack.get_const_creature() != 0)
 			value *= modifier + 1.0f;
 		if (alignment == k_town_life || alignment == k_town_nature)
 		{
@@ -978,7 +971,7 @@ float ai_value_of_drain_life_spell(t_hero const* hero, t_creature_array const* a
 
 	float result = ai_value_of_additional_hit_points(hero, damage * 2);
 	float enemy_value = army_value * 0.2f;
-	float hit_points = static_cast<int>(ai_extract_hit_points(enemy_value));
+	int   hit_points = ai_extract_hit_points(enemy_value);
 
 	if (damage > hit_points)
 		return result - loss;
@@ -987,7 +980,9 @@ float ai_value_of_drain_life_spell(t_hero const* hero, t_creature_array const* a
 
 float ai_value_of_celestial_armor_spell(t_hero const* hero, t_creature_array const* army, float value)
 {
-	return ai_value_of_additional_hit_points(hero, ai_get_spell_damage(k_spell_celestial_armor, hero));
+	float amount = ai_get_spell_damage(k_spell_celestial_armor, hero);
+
+	return ai_value_of_additional_hit_points(hero, amount);
 }
 
 float ai_value_of_vampiric_touch(t_hero const* hero, t_creature_array const* army)
@@ -1009,7 +1004,8 @@ float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army
 		return 0;
 
 	float bonus = ai_get_spell_power_bonus(k_generic_spells[alignment], hero);
-	float value = ai_value_of_generic_damage_spell_amount(hero, (hero->get_level() + 10) * (mastery + 3) * bonus);
+	float power = mastery * 10 + (mastery + 3) * hero->get_level() + 30;
+	float value = ai_value_of_generic_damage_spell_amount(hero, power * bonus);
 
 	return maximum(army->ai_value() * k_maximum_magic_value, value);
 }
@@ -1017,7 +1013,7 @@ float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army
 VA(0x0051aa80, 0x2e)
 float ai_value_of_generic_damage_spell_amount(t_hero const* hero, int amount)
 {
-	float value = sqrt(float(hero->ai_get_total_defense() * amount * 2));
+	float value = sqrt(float(amount * 2 * hero->ai_get_total_defense()));
 
 	return value - hero->ai_value();
 }
@@ -1073,6 +1069,7 @@ float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_cre
 	return value - best->ai_value();
 }
 
+// Dead in retail (never read): hit_points. In 2002 the amount of healing was at most this.
 VA(0x0051ab70, 0xb4)
 float ai_value_of_generic_mass_healing_spell(t_hero const* hero, t_spell spell, t_creature_array const* army)
 {
@@ -1105,11 +1102,11 @@ float ai_value_of_healing_spell(t_hero const* hero, t_spell spell, t_creature_ar
 {
 	switch (spell)
 	{
+	case k_spell_regeneration:
+		return ai_value_of_generic_healing_spell(hero, spell, army) * 3.0f;
 	case k_spell_divine_intervention:
 	case k_spell_mass_healing:
 		return ai_value_of_generic_mass_healing_spell(hero, spell, army);
-	case k_spell_regeneration:
-		return ai_value_of_generic_healing_spell(hero, k_spell_regeneration, army) * 3.0f;
 	}
 	return ai_value_of_generic_healing_spell(hero, spell, army);
 }
@@ -1276,9 +1273,7 @@ float ai_value_of_bless_spell(t_hero const* hero, t_spell spell, t_creature_arra
 		return best * 0.3f;
 	case k_spell_health_boost:
 	{
-		int hit_points = stack->get_hit_points() * 0.25f;
-
-		return ai_value_of_additional_hit_points(stack, hit_points);
+		return ai_value_of_additional_hit_points(stack, stack->get_hit_points() * 0.25f);
 	}
 	case k_spell_giant_strength:
 		return best * 0.2f;
@@ -1345,7 +1340,7 @@ float get_generic_hero_artifact_effect_value(t_artifact const& artifact)
 	float result = 0.1f;
 
 	if (get_level(artifact.get_icon()) == k_artifact_major)
-		result = 0.2f;
+		result *= 2;
 	return result;
 }
 
@@ -1388,7 +1383,8 @@ protected:
 t_artifact_value_visitor::t_artifact_value_visitor(t_creature_stack const* stack, t_creature_array const* army)
 	: m_army(army), m_stack(stack), m_player(0), m_value(0)
 {
-	m_player = army->get_owner();
+	assert(m_army != 0 && m_stack != 0);
+	m_player = m_army->get_owner();
 	assert(m_player != 0);
 }
 
@@ -1416,26 +1412,24 @@ bool t_artifact_value_visitor::visit_ability(t_artifact_prop::t_give_ability& ef
 		break;
 	case k_ability_area_effect:
 	{
-		int damage = hero->ai_get_total_offense(k_offense_ranged) * 0.3;
-
-		m_value += ai_value_of_additional_damage(hero, damage, k_offense_ranged);
+		m_value += ai_value_of_additional_damage(hero, hero->ai_get_total_offense(k_offense_ranged) * 0.3, k_offense_ranged);
 		break;
 	}
 	// Retail bug: here and below the whole product is the condition, so the value is always 0.5 or 1.
 	case k_ability_extra_melee_attack:
-		m_value += m_stack->ai_value() * ai_is_hero_ranged(hero) * k_value_of_ranged_attack ? 0.5f : 1.0f;
+		m_value += m_stack->ai_value() * k_value_of_ranged_attack * ai_is_hero_ranged(hero) ? 0.5f : 1.0f;
 		break;
 	case k_ability_extra_ranged_attack:
-		m_value += m_stack->ai_value() * ai_is_hero_ranged(hero) * k_value_of_ranged_attack ? 1.0f : 0.5f;
+		m_value += m_stack->ai_value() * k_value_of_ranged_attack * ai_is_hero_ranged(hero) ? 1.0f : 0.5f;
 		break;
 	case k_ability_melee_giantslayer:
-		m_value += m_stack->ai_value() * ai_is_hero_ranged(hero) * 0.0625f ? 0.5f : 1.0f;
+		m_value += m_stack->ai_value() * 0.0625f * ai_is_hero_ranged(hero) ? 0.5f : 1.0f;
 		break;
 	case k_ability_normal_melee:
 		m_value += m_army->ai_value_creatures(true) * k_value_of_normal_melee;
 		break;
 	case k_ability_ranged_giantslayer:
-		m_value += m_stack->ai_value() * ai_is_hero_ranged(hero) * 0.0625f ? 1.0f : 0.5f;
+		m_value += m_stack->ai_value() * 0.0625f * ai_is_hero_ranged(hero) ? 1.0f : 0.5f;
 		break;
 	}
 	return false;
@@ -1470,15 +1464,17 @@ bool t_artifact_value_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 	}
 	case k_artifact_effect_creature_defense:
 	{
-		float value = hero->ai_value() * 0.3f;
+		float hero_value = hero->ai_value() * 0.3f;
+		float army_value = m_army->ai_value_creatures(true) * 0.2247f;
 
-		m_value += m_army->ai_value_creatures(true) * 0.2247f + value;
+		m_value += hero_value + army_value;
 		break;
 	}
 	case k_artifact_effect_weapon:
 	{
-		bool ranged = effect.affects_ranged();
+		bool ranged = false;
 
+		ranged = effect.affects_ranged();
 		if (ranged && effect.affects_melee())
 			ranged = ai_is_hero_ranged(hero);
 		m_value += ai_value_of_additional_damage(hero, effect.get_amount(), ranged ? k_offense_ranged : k_offense_melee);
@@ -1496,9 +1492,11 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 	if (hero == 0)
 		return false;
 
-	int  damage = hero->get_level() / effect.get_levels_per_bonus() * effect.get_additional_bonus() + effect.get_amount();
-	bool ranged = effect.affects_ranged();
+	int  bonuses = hero->get_level() / effect.get_levels_per_bonus();
+	int  damage = effect.get_amount() + effect.get_additional_bonus() * bonuses;
+	bool ranged = false;
 
+	ranged = effect.affects_ranged();
 	if (ranged && effect.affects_melee())
 		ranged = ai_is_hero_ranged(hero);
 	m_value += ai_value_of_additional_damage(hero, damage);
@@ -1522,8 +1520,9 @@ bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& 
 VA(0x0051c500, 0x48)
 bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 {
-	// Retail bug: this is the worth of all that the player has, not of the income.
-	t_material_array funds = m_player->get_valued_funds(m_player->get_funds());
+	// Dead in retail (never read): bonus.
+	t_material_array const& bonus = effect.get_bonus();
+	t_material_array        funds = m_player->get_valued_funds(m_player->get_funds());
 
 	m_value += funds.get_sum();
 	return false;
@@ -1563,28 +1562,19 @@ bool t_artifact_value_visitor::visit_skill(t_artifact_prop::t_skill_effect& effe
 			{
 			case k_skill_resurrection:
 				if (hero->get_skill(k_skill_life) != k_mastery_none)
-				{
-					int amount = effect.get_amount();
-
-					m_value += m_army->ai_value() * k_resurrection_values[hero->get_skill(k_skill_life) + 1] * (amount * 0.01f);
-				}
+					m_value += k_resurrection_values[hero->get_skill(k_skill_life) + 1] * (effect.get_amount() * 0.01f)
+					         * m_army->ai_value();
 				break;
 			case k_skill_charm:
+				// Retail bug: these are the values of Resurrection and not k_charm_values.
 				if (hero->get_skill(k_skill_nature) != k_mastery_none)
-				{
-					int amount = effect.get_amount();
-
-					// Retail bug: these are the values of Resurrection and not k_charm_values.
-					m_value += m_army->ai_value() * k_resurrection_values[hero->get_skill(k_skill_nature) + 1] * (amount * 0.01f);
-				}
+					m_value += k_resurrection_values[hero->get_skill(k_skill_nature) + 1] * (effect.get_amount() * 0.01f)
+					         * m_army->ai_value();
 				break;
 			case k_skill_necromancy:
 				if (hero->get_skill(k_skill_death) != k_mastery_none)
-				{
-					int amount = effect.get_amount();
-
-					m_value += m_army->ai_value() * k_necromancy_values[hero->get_skill(k_skill_death) + 1] * (amount * 0.01f);
-				}
+					m_value += k_necromancy_values[hero->get_skill(k_skill_death) + 1] * (effect.get_amount() * 0.01f)
+					         * m_army->ai_value();
 				break;
 			}
 			break;
@@ -1593,8 +1583,12 @@ bool t_artifact_value_visitor::visit_skill(t_artifact_prop::t_skill_effect& effe
 		{
 			t_skill_mastery mastery = hero->get_skill(effect.get_skill());
 
-			if (mastery != k_mastery_grandmaster)
-				m_value += ai_value_of_skill_increase(hero, t_skill(effect.get_skill(), enum_add(mastery, 1)), m_army, true);
+			if (mastery == k_mastery_grandmaster)
+				return false;
+
+			t_skill skill(effect.get_skill(), enum_add(mastery, 1));
+
+			m_value += ai_value_of_skill_increase(hero, skill, m_army, true);
 			break;
 		}
 		}
@@ -1629,7 +1623,7 @@ bool t_artifact_value_visitor::visit_spell_attack(t_artifact_prop::t_spell_with_
 	float damage = ai_get_spell_damage(effect.get_spell(), hero);
 	bool  ranged = effect.affects_ranged();
 
-	if (effect.affects_melee() && effect.affects_ranged())
+	if (effect.affects_melee() && ranged)
 		ranged = ai_is_hero_ranged(hero);
 	m_value += ai_value_of_additional_damage(hero, damage);
 	return false;
@@ -1742,7 +1736,9 @@ float ai_value_of_artifact(t_artifact_value_query& query)
 
 	float replaced_value = 0;
 
-	switch (query.artifact.get_slot())
+	t_artifact_slot slot = query.artifact.get_slot();
+
+	switch (slot)
 	{
 	case k_artifact_slot_both_hands:
 	{
@@ -1781,13 +1777,18 @@ float ai_value_of_artifact(t_artifact_value_query& query)
 		float           lowest = 0;
 		t_artifact_slot lowest_slot = k_artifact_slot_none;
 
-		for (t_artifact_slot slot = k_artifact_slot_misc_1; slot <= k_artifact_slot_misc_4; enum_incr(slot))
+		for (slot = k_artifact_slot_misc_1; slot <= k_artifact_slot_misc_4; enum_incr(slot))
 		{
-			query.stack->get_artifact(slot).accept(visitor);
-			if (slot == k_artifact_slot_misc_1 || lowest > visitor.get_value())
+			t_artifact const& artifact = query.stack->get_artifact(slot);
+
+			artifact.accept(visitor);
+
+			float current = visitor.get_value();
+
+			if (slot == k_artifact_slot_misc_1 || lowest > current)
 			{
+				lowest = current;
 				lowest_slot = slot;
-				lowest = visitor.get_value();
 			}
 			visitor.clear_value();
 		}

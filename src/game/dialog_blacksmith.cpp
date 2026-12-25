@@ -409,7 +409,7 @@ void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window,
 	if (m_selected_slot == -1)
 		return;
 
-	t_counted_ptr<t_dialog_blacksmith> reference(this);
+	t_counted_ptr<t_window> reference(this);
 
 	m_frame->run_army_dialog(m_army, 0, slot, false, bound_handler(*this, &t_dialog_blacksmith::enemy_attack_handler));
 	if (!is_open())

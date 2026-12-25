@@ -433,7 +433,8 @@ static t_spell get_last_spell(t_spell spell, std::vector<t_spell> const& spells)
 
 	if (position == spells.begin())
 		return k_spell_none;
-	return *(position - 1);
+	position--;
+	return *position;
 }
 
 VA(0x00763800, 0x89)

@@ -439,6 +439,13 @@ void t_win_lose_window::end(t_window* window)
 	cancel();
 }
 
+// Dead in retail (never used): nothing names it, and what it was for is not known. The name is ours.
+//
+// Evidence: it stands in .data directly in front of bink_info_array. It came with the first add-on;
+// the debug build and version 1 do not have it, and no version reads it.
+DATA(0x00a50f68)
+int g_unused_two = 2;
+
 namespace
 {
 	DATA(0x00a50f70)

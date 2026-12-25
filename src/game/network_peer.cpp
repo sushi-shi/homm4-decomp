@@ -342,6 +342,8 @@ bool t_network_peer::enumerate_hosts(t_network_address const& address, unsigned 
 	return result == DPNSUCCESS_PENDING || result == DPN_OK;
 }
 
+// Retail bug: the name is that of the moment of joining. Nobody handles DPN_MSGID_PEER_INFO, so who
+// takes another name in the setup keeps the old one in the list for kicking and in the chat menu.
 VA(0x007abbf0, 0x194)
 t_network_player_info t_network_peer::add_player(unsigned long player_id)
 {

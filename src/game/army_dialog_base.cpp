@@ -185,7 +185,7 @@ t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army
 	m_creature_windows.push_back(m_creature_background.get());
 	rect = m_bitmaps->find("creature_box")->get_rect() - position;
 	m_model_window = new t_combat_model_window(rect, m_creature_background);
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		m_artifact_windows[slot] = 0;
 }
 
@@ -599,7 +599,7 @@ void t_army_dialog_base::create_hero_artifact_icons()
 
 	highlight_offset = highlight->get_rect().top_left() - m_inventory_bitmaps->find("head")->get_rect().top_left();
 	offset = to_client(m_hero_inventory->get_screen_rect().top_left());
-	for (slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_screen_rect rect;
 		std::string   name = get_keyword(slot);
@@ -1167,7 +1167,7 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 	}
 	if (hero != 0)
 	{
-		for (slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 			m_artifact_windows[slot]->set(hero->get_artifact(slot), hero, -1);
 	}
 	highlight_artifact_slots();
@@ -1340,12 +1340,12 @@ void t_army_dialog_base::highlight_artifact_slots()
 		hero = stack->get_hero();
 	if (drag != 0 && hero != 0)
 	{
-		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 			m_slot_highlights[slot]->set_visible(can_accept(drag, m_artifact_windows[slot]));
 	}
 	else
 	{
-		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			if (m_slot_highlights[slot].get() != 0)
 				m_slot_highlights[slot]->set_visible(false);
@@ -1391,7 +1391,7 @@ bool t_army_dialog_base::can_accept(t_drag_artifact* drag, t_drag_artifact_sourc
 				return false;
 		}
 	}
-	if (artifact_slot < k_artifact_slot_count)
+	if (artifact_slot < k_artifact_slot_hero_count)
 		return artifact_slot == slot;
 	switch (artifact_slot)
 	{

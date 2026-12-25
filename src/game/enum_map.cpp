@@ -6,8 +6,8 @@
 
 #include "va.h"
 
-VA(0x00712220, 0x1df)
-t_enum_map_base::t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, int size)
+// Dead in retail (never called).
+t_enum_map_base::t_enum_map_base(t_string_pair const* begin, t_string_pair const* end, int size)
 {
 	m_names.resize(size);
 	while (begin != end)
@@ -23,8 +23,8 @@ t_enum_map_base::t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair c
 		assert(!m_names[i].empty());
 }
 
-// Dead in retail (never called).
-t_enum_map_base::t_enum_map_base(t_string_pair const* begin, t_string_pair const* end, int size)
+VA(0x00712220, 0x1df)
+t_enum_map_base::t_enum_map_base(t_char_ptr_pair const* begin, t_char_ptr_pair const* end, int size)
 {
 	m_names.resize(size);
 	while (begin != end)

@@ -485,7 +485,7 @@ static bool has_spell_items(t_abstract_creature const* creature)
 	if (creature->get_hero() == 0)
 		return false;
 
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (creature->get_artifact(slot).has_effect(k_artifact_effect_spell_charges))
 			return true;
@@ -810,14 +810,14 @@ void t_spellbook_window::add_artifacts(t_spell_tester const& tester)
 	if (m_creature->get_hero() == 0)
 		return;
 
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		add_artifact(m_creature->get_artifact(slot), slot, -1, tester);
 
 	int i = m_creature->get_backpack_count();
 
 	while (i--)
 		if (m_creature->get_backpack_slot(i).is_potion())
-			add_artifact(m_creature->get_backpack_slot(i), t_artifact_slot(-1), i, tester);
+			add_artifact(m_creature->get_backpack_slot(i), k_artifact_slot_none, i, tester);
 }
 
 VA(0x0086df70, 0x6d)
@@ -1102,7 +1102,7 @@ t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point point, t_abs
                                                      t_window* parent, t_spellbook_window* spellbook,
                                                      t_cached_grail_data_source const& grail_data,
                                                      t_window* name_background, t_text_window* name)
-	: t_window(t_screen_rect(point, t_screen_point(0, 0)), k_invisible, parent), m_grail_data(grail_data)
+	: t_window(t_screen_rect(point.x, point.y, point.x, point.y), k_invisible, parent), m_grail_data(grail_data)
 {
 	t_screen_rect rect;
 	t_screen_rect icon_rect;

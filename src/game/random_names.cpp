@@ -4,6 +4,7 @@
 
 #include "adv_object_type.h"
 #include "cached_ptr.h"
+#include "elements_of.h"
 #include "pointer_cache.h"
 #include "string_insensitive_compare.h"
 #include "string_vector.h"
@@ -48,7 +49,7 @@ static t_type_string const k_type_strings[] =
 	t_type_string(k_adv_object_ferry, -1, "Ferry"),
 	t_type_string(k_adv_object_gateway, -1, "Gateway"),
 };
-static int const k_type_string_count = sizeof(k_type_strings) / sizeof(k_type_strings[0]);
+static int const k_type_string_count = ELEMENTS_OF(k_type_strings);
 
 VA(0x007f4de0, 0x37)
 int get_random_name_list_index(t_qualified_adv_object_type const& type)

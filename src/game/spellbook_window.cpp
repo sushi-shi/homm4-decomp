@@ -11,6 +11,7 @@
 #include "button.h"
 #include "button_cache.h"
 #include "cached_grail_data_source.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"
@@ -537,7 +538,7 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 	int              i;
 
 	memset(m_has_tab, 0, sizeof(m_has_tab));
-	for (i = 0; i < sizeof(tabs) / sizeof(tabs[0]); i++)
+	for (i = 0; i < ELEMENTS_OF(tabs); i++)
 	{
 		t_tab_button const& data = tabs[i];
 

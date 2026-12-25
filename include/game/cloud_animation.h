@@ -1,7 +1,7 @@
 // Shows a cloud on the battlefield: it appears, stays for one round of its pictures and goes. The puff of a boulder has one
 // row of pictures only.
 //
-// Evidence: 0x005D3A30 to 0x005D4230.
+// Evidence: 0x005d3a30 to 0x005d4230.
 #ifndef CLOUD_ANIMATION_H
 #define CLOUD_ANIMATION_H
 

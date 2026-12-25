@@ -57,10 +57,10 @@ public:
 		void set(t_button* button, t_text_window* text);
 
 	private:
-		t_window*      m_unknown_0; // not used
+		t_window*      m_unknown_0; // Dead in retail (never used)
 		t_button*      m_button;
 		bool           m_is_locked; // the button stays as it is when the line is selected
-		t_window*      m_unknown_c; // not used
+		t_window*      m_unknown_c; // Dead in retail (never used)
 		t_text_window* m_text;
 	};
 
@@ -154,5 +154,6 @@ bool                           start_new_campaign(t_counted_ptr<t_adventure_map>
 void                           verify_external_strings();
 
 extern t_external_string const k_text_human;
+extern t_external_string const k_text_do_you_want_to_quit;
 
 #endif

@@ -64,7 +64,7 @@ bool t_artifact_set::write(std::streambuf& stream) const
 VA(0x00551980, 0x207)
 bool t_artifact_set::read_impl(std::streambuf& stream, int& count)
 {
-	short version = get<short>(stream); // not used
+	short version = get<short>(stream); // Dead in retail (never read)
 
 	unsigned short bit_count = get<unsigned short>(stream);
 

@@ -288,12 +288,12 @@ void t_sorted_clip_list::insert(t_screen_rect const& rect, bool)
 }
 
 // Dead in retail (never called).
-void t_sorted_clip_list::insert(std::list<t_screen_rect> const& rects, bool unknown)
+void t_sorted_clip_list::insert(std::list<t_screen_rect> const& rects, bool unused)
 {
 	std::list<t_screen_rect>::const_iterator position = rects.begin();
 
 	while (position != rects.end())
-		insert(*position++, unknown);
+		insert(*position++, unused);
 }
 
 // Retail bug: rectangles that lie outside only in part are clipped if the tree is used, and stay as they are if not.

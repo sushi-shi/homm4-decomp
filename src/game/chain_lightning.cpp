@@ -201,8 +201,11 @@ static double ai_weight_recurse(t_battlefield& battlefield, t_combat_creature co
 	t_combat_creature_list::iterator iterator = targets.begin();
 	t_combat_creature_list::iterator end = targets.end();
 
-	for (; iterator != end; iterator++)
+	while (iterator != end)
+	{
 		weight += ai_weight_recurse(battlefield, caster, *iterator, power, old_targets) / targets.size();
+		iterator++;
+	}
 	return weight;
 }
 

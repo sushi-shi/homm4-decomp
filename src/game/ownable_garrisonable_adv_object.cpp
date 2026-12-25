@@ -303,13 +303,14 @@ bool t_ownable_garrisonable_adv_object::write(std::streambuf& stream) const
 VA(0x007d4fd0, 0x1f7)
 bool t_ownable_garrisonable_adv_object::write_events(std::streambuf& stream) const
 {
-	int i;
-	int count;
+	t_garrison_scriptable_event event_type;
+	int                         i;
+	int                         count;
 
 	put<short>(stream, t_abstract_script_action::get_version());
-	for (i = 0; i < k_garrison_scriptable_event_count; i++)
+	for (event_type = k_garrison_event_attacked; event_type < k_garrison_scriptable_event_count; enum_incr(event_type))
 	{
-		if (!m_built_in_events[i]->write(stream))
+		if (!m_built_in_events[event_type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
@@ -412,18 +413,22 @@ int t_ownable_garrisonable_adv_object::compute_scouting_range() const
 VA(0x007d5400, 0x342)
 void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event event, t_army* army)
 {
-	if (!m_built_in_events[event]->ownership_test(get_owner()))
+	assert(event >= 0 && event < k_garrison_scriptable_event_count && m_built_in_events[event] != 0);
+
+	t_counted_ptr<t_ownable_built_in_event>& trigger = m_built_in_events[event];
+
+	if (!trigger->ownership_test(get_owner()))
 		return;
 
 	t_counted_ptr<t_adventure_map> map = get_map();
 	t_adventure_frame*             frame = get_adventure_frame();
 
-	m_built_in_events[event]->execute_effects(map->get_current_player(), frame);
+	trigger->execute_effects(map->get_current_player(), frame);
 	if (map->is_game_over())
 		return;
 	frame->update();
 
-	t_abstract_script_action const& script = m_built_in_events[event]->get_script();
+	t_abstract_script_action const& script = trigger->get_script();
 
 	script.execute(t_script_context_town(map.get(), this, this, army, army->get_owner(), &army->get_position(), 0));
 	if (map->is_game_over())
@@ -434,7 +439,7 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 	if (t_abstract_script_action::pending_removal())
 	{
 		t_abstract_script_action::clear_removal();
-		m_built_in_events[event] = new t_ownable_built_in_event;
+		trigger = new t_ownable_built_in_event;
 	}
 	map->process_continuous_events(frame);
 	if (map->is_game_over())

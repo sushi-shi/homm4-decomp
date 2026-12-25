@@ -103,7 +103,7 @@ void t_adv_altar::activate_trigger(t_army* army, t_adv_map_point const& point, t
 	bool                 is_denied = false;
 	bool                 are_dead = true;
 	t_skill_type         skill = m_skill;
-	std::vector<t_hero*> denied_heroes; // not used: retail builds and frees a second vector
+	std::vector<t_hero*> denied_heroes; // Dead in retail (never used): the game builds and frees a second vector
 	int                  i;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -304,7 +304,7 @@ bool t_random_altar::read_from_map(std::streambuf& stream, t_progress_handler* h
 	}
 	else
 	{
-		m_skills.set();
+		m_skills = std::bitset<k_primary_skill_count>().set();
 		m_linkage_data.reset();
 	}
 	return true;

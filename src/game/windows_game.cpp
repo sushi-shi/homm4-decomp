@@ -129,6 +129,7 @@ HWND t_operating_system_interface::get_game_windows_handle()
 	return g_main_window;
 }
 
+// Dead in retail (never called).
 HINSTANCE t_operating_system_interface::get_game_windows_instance()
 {
 	return g_instance;
@@ -255,6 +256,7 @@ t_char_pressed_handler get_char_pressed_handler()
 	return g_char_pressed_handler;
 }
 
+// Dead in retail (never called).
 HWND get_main_window_handle()
 {
 	return g_main_window;
@@ -262,10 +264,10 @@ HWND get_main_window_handle()
 
 // What the windows are painted on: the back buffer if there is one.
 DATA(0x00ad24b8)
-IDirectDrawSurface7* g_paint_surface;
+static IDirectDrawSurface7* g_paint_surface;
 
 DATA(0x00ad24b0)
-t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
+static t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
 
 VA(0x008d0c70, 0x1fe)
 void paint_windows()
@@ -469,7 +471,7 @@ void process_message()
 	unsigned long time = g_windows_game->idle();
 
 	if (!processed)
-		DWORD result = MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS); // not used
+		DWORD result = MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS); // Dead in retail (never read)
 }
 
 VA(0x008d1440, 0x23)
@@ -1366,6 +1368,7 @@ bool in_full_screen_mode()
 	return g_full_screen;
 }
 
+// Dead in retail (never called).
 bool changing_resolutions()
 {
 	return g_changing_resolutions;

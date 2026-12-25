@@ -687,7 +687,7 @@ void t_network_join::create_text()
 {
 	t_help_block const&     help = get_help_block("multiplayer_join");
 	t_screen_point          offset = -m_background->get_screen_rect().top_left();
-	t_counted_ptr<t_window> unused; // not used
+	t_counted_ptr<t_window> unused; // Dead in retail (never used): the game sets it to zero
 	t_screen_rect           rect;
 
 	m_text_color = t_pixel_24(0, 0, 0);
@@ -833,7 +833,6 @@ std::string const& t_network_join::get_password() const
 }
 
 // Adds the games that are not in the list yet.
-// Not exact: the original keeps the address of the listed session id on the stack.
 VA(0x006d5d80, 0x37e)
 void t_network_join::update_servers()
 {
@@ -858,7 +857,9 @@ void t_network_join::update_servers()
 
 		for (int i = 0; i < count; i++)
 		{
-			if (is_same_session(m_servers[i].session_id, host->id))
+			t_server_info const& listed = m_servers[i];
+
+			if (is_same_session(listed.session_id, host->id))
 			{
 				is_known = true;
 				break;

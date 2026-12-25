@@ -98,8 +98,8 @@ t_thieves_guild_window::t_thieves_guild_window(t_adventure_frame* frame, t_adven
 	show_income_bars(map);
 }
 
-// Shows the part of a bar that the value makes of the maximum. The border is what the part shows above the colored one. The
-// image is not used.
+// Shows the part of a bar that the value makes of the maximum. The border is what the part shows above the colored one.
+// The image is not used.
 static void set_bar_height(int value, int maximum, int bar_height, t_window* bar, t_window* image, int minimum, int border)
 {
 	int           limit = bar_height;
@@ -347,7 +347,7 @@ void t_thieves_guild_window::ok_clicked(t_button* button)
 	close(true);
 }
 
-// Folded with t_scenario_info_window::close_dialog.
+// Evidence: folded with t_scenario_info_window::close_dialog.
 void t_thieves_guild_window::close_dialog()
 {
 	if (is_open())

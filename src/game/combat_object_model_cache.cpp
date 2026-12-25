@@ -76,8 +76,8 @@ t_combat_object_model_cache get_combat_object_model_cache(std::string const& nam
 {
 	static t_cache_map caches;
 
-	t_key                 key;
 	t_cache_map::iterator position;
+	t_key                 key;
 
 	key.name = name;
 	key.scale = scale;

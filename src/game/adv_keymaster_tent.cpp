@@ -9,7 +9,6 @@
 #include "basic_dialog.h"
 #include "creature_array.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"

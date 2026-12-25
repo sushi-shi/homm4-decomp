@@ -56,7 +56,7 @@ protected:
 	void split_rect(t_quadtree_node& node, t_screen_rect& hole, std::list<t_screen_rect>& pieces);
 	void split_tree_against_rect(t_quadtree_node& node, t_screen_rect& hole, std::list<t_screen_rect>& pieces, int level);
 
-	t_screen_rect                    m_unknown_0;
+	t_screen_rect                    m_unknown_0; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_rect_list_cache> m_free_rects;
 	unsigned int                     m_intersect_limit; // a larger area is not searched with the tree
 	unsigned int                     m_insert_limit;

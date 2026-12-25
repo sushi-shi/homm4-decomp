@@ -1,7 +1,6 @@
 // The part of the adventure map that only knows tiles and the places and images of objects.
 //
-// Evidence: only what the units matched so far need is described. The debug map has the names. The order of the virtual
-// functions is that of the tables 0x009705dc and 0x00979aec.
+// Evidence: the debug map has the names. The order of the virtual functions is that of the tables 0x009705dc and 0x00979aec.
 #ifndef ABSTRACT_ADVENTURE_MAP_H
 #define ABSTRACT_ADVENTURE_MAP_H
 

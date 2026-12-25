@@ -1,4 +1,3 @@
-// Something in a combat that shows a message in the combat window as long as it goes on.
 #include "precompiled.h"
 #include "combat_action_message_displayer.h"
 

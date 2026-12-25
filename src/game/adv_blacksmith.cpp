@@ -135,7 +135,7 @@ void t_adv_blacksmith_base::right_click(t_mouse_event const& event, t_adventure_
 {
 	std::string             text;
 	t_hero_keyword_replacer replacer;
-	t_artifact              artifact; // unused; Evidence: 0x004361ca constructs it
+	t_artifact              artifact; // Dead in retail (never used): the game constructs it
 	int                     player_number = get_map()->get_local_player_number();
 	int                     i;
 	t_skill_mastery         information_level = get_information_level();
@@ -216,7 +216,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, potion_vector.size() - 1);
-		} while (used[choice] || !allowed[potion_vector[choice]] && count > 0);
+		} while (used[choice] || allowed[potion_vector[choice]] == false && count > 0);
 		m_potions[i] = get_default_artifact(potion_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -233,7 +233,7 @@ void t_adv_blacksmith::create_items_list()
 		do
 		{
 			choice = random(0, item_vector.size() - 1);
-		} while (used[choice] || !allowed[item_vector[choice]] && count > 0);
+		} while (used[choice] || allowed[item_vector[choice]] == false && count > 0);
 		m_items[i] = get_default_artifact(item_vector[choice]);
 		used[choice] = true;
 		count--;
@@ -249,7 +249,7 @@ void t_adv_blacksmith::create_items_list()
 		choice = random(0, weapon_vector.size() - 1);
 		// Retail bug: this looks up the item of that number, not the weapon. So a weapon that the map forbids can be on
 		// sale, and if all the items looked up are forbidden and a weapon is not, the loop never ends.
-	} while (!allowed[item_vector[choice]] && count > 0);
+	} while (allowed[item_vector[choice]] == false && count > 0);
 	m_weapons[0] = get_default_artifact(weapon_vector[choice]);
 }
 

@@ -99,7 +99,7 @@ public:
 		bool                   m_is_local; // the player sits at this computer
 		bool                   m_is_ready;
 		bool                   m_is_visible;
-		int                    m_unknown_34; // is neither set nor used
+		int                    m_unknown_34; // Dead in retail (never used): only its place is known
 		unsigned long          m_network_id;
 		t_text_edit_window*    m_name_window;
 		t_bitmap_layer_window* m_name_background;
@@ -223,12 +223,12 @@ private:
 	t_counted_ptr<t_toggle_button>       m_password_button;
 	std::vector<t_player_panel>          m_panels;
 	int                                  m_player_count; // of the map
-	std::vector<t_unknown_item>          m_unknown_14c;  // nothing uses these two
-	std::map<unsigned long, std::string> m_unknown_15c;
+	std::vector<t_unknown_item>          m_unknown_14c; // Dead in retail (never used): the constructor and the destructor show these two
+	std::map<unsigned long, std::string> m_unknown_15c; // Dead in retail (never used)
 	std::vector<t_button*>               m_kick_buttons;
 	std::vector<t_text_window*>          m_player_windows; // the names of the other players
 	std::vector<unsigned long>           m_player_ids;
-	std::string                          m_unknown_19c; // is not used
+	std::string                          m_unknown_19c; // Dead in retail (never used)
 	t_player_setup                       m_player_setup[k_max_players];
 	bool                                 m_shows_address;    // of this computer, for those that shall join
 	int                                  m_turn_limit_index; // in the list of the times

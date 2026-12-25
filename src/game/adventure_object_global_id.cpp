@@ -2,6 +2,7 @@
 
 #include "adventure_object_global_id.h"
 
+#include "screen_point.h" // Evidence: the game has a copy of k_pi here. Another header may have brought it.
 #include "streambuf_operators.h"
 #include "va.h"
 

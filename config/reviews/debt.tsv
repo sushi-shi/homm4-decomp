@@ -1,5 +1,15 @@
 # Places that `homm4 debt` finds and that stay as they are. file and text are patterns (fnmatch) over the file and the shown text.
 kind	file	text	reason
+placeholder	include/game/adv_object_type.h	*k_adv_object_clover_field*	A field where clover grows.
+placeholder	src/game/compressed_filter.cpp	*k_extra_field*	A part of the header of a gzip file has this name.
+placeholder	include/game/network_lobby.h	*IUnknown*	The interface of every object of COM.
+placeholder	*	*unknown*// Dead in retail (never *	The comment says that nothing uses it and what was tried to find a name.
+placeholder	include/game/artifact_effect_type.h	*k_artifact_effect_unknown_*	No artifact has it; the head of the file says what was tried.
+placeholder	include/game/damage_type.h	*k_damage_unknown_*	No artifact has it; the comment above says what was tried.
+placeholder	include/game/stat_type.h	*k_stat_unknown_*	Nothing gives such a bonus; the head of the file says what was tried.
+placeholder	include/game/area_effect_point.h	*k_area_effect_shape_unknown_*	Nobody asks for it; the head of the file says what was tried.
+placeholder:parm	*	*unknown*	For a member of the class whose comment says what was tried.
+placeholder	include/game/network_setup.h	*t_unknown_item*	The element of a list that nothing uses.
 proven name	src/game/abstract_town.cpp	invalid bitset<N> position	The text stands in <bitset> of the library.
 proven name	src/game/network_session.cpp	*	Complete has no t_network_session: t_network_manager took its place, and this unit holds other functions.
 same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.

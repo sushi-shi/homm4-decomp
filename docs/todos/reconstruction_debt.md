@@ -9,8 +9,8 @@ the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and count
 
 |  | Kind | Open | Kept | What it is |
 | --- | --- | ---: | ---: | --- |
-| [ ] | flagged | 1 | 0 | a lever that makes its function exact and that nobody has recovered; each has a row in docs/cleanup/levers.md |
-| [ ] | chosen form | 22 | 0 | a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals |
+| [ ] | flagged | 3 | 0 | a lever that makes its function exact, or a body of ours for a lost one; each has a row in docs/cleanup/levers.md |
+| [ ] | chosen form | 24 | 0 | a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals |
 | [ ] | proven name | 1 | 6 | a variable, class or assert of the debug build that no source has under this name |
 | [x] | 0 or 1 as bool | 0 | 0 | a number where a bool is wanted |
 | [x] | true or false as number | 0 | 89 | a bool where a number is wanted |
@@ -30,7 +30,7 @@ the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and count
 | [x] | declared in a source | 0 | 12 | a function or variable of another file, declared outside of its header |
 | [x] | goto | 0 | 4 | a jump to a label |
 | [x] | bare block | 0 | 24 | braces that belong to no statement |
-| [x] | device for the inliner | 0 | 225 | a form that costs units of its budget and that nobody writes for its own sake |
+| [ ] | device for the inliner | 1 | 227 | a form that costs units of its budget and that nobody writes for its own sake |
 | [x] | argument like the default | 0 | 0 | a call that writes out what the parameter has as its default; `homm4 defaults --fix` leaves it out |
 | [x] | assignment in a condition | 0 | 4 | `if (x = f())` |
 | [x] | comma operator | 0 | 4 | outside of the head of a for |
@@ -38,7 +38,7 @@ the reason in [config/reviews/debt.tsv](../../config/reviews/debt.tsv) and count
 | [x] | compiler expansion | 0 | 9 | written out although the compiler writes it |
 | [ ] | evidence | 1 | 0 | an Evidence paragraph longer than six lines |
 | [x] | address in a comment | 0 | 2 | outside of an Evidence paragraph |
-| [ ] | score in a comment | 4 | 0 | a percentage, or what makes a function exact |
+| [ ] | score in a comment | 2 | 0 | a percentage, or what makes a function exact |
 | [ ] | warning of clang | 1 | 128 | a value that may be missing, a name that hides another, a case that falls through, and more of this sort |
 | [ ] | said to be unused | 1 | 13 | a comment that calls something unused, without the heading Dead in retail |
 | [x] | dead code | 0 | 0 | a function without a claim and without that heading whose name stands nowhere else, or a heading in other words |

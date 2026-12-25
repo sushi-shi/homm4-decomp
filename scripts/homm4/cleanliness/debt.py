@@ -36,7 +36,7 @@ READ = ROOT / "config/reviews/files.tsv"
 PAGE = ROOT / "docs/todos/reconstruction_debt.md"
 #: Kind -> what it means. The order is that of the table.
 KINDS = {
-    "flagged": "a lever that makes its function exact and that nobody has recovered; each has a row in docs/cleanup/levers.md",
+    "flagged": "a lever that makes its function exact, or a body of ours for a lost one; each has a row in docs/cleanup/levers.md",
     "chosen form": "a comment that says that one of several ordinary forms is chosen and not proven, for the match or among equals",
     "proven name": "a variable, class or assert of the debug build that no source has under this name",
     "0 or 1 as bool": "a number where a bool is wanted",
@@ -95,7 +95,7 @@ def comments(name: str, text: str, sites: dict[str, list]) -> None:
             for number, line in enumerate(block, start + 1):
                 if ADDRESS.search(line) and not evidence:
                     sites["address in a comment"].append(("", name, number, line))
-                if SCORE.search(levers.FLAG.sub("", line)):
+                if SCORE.search(line.replace("(accepted for 100%)", "")):
                     sites["score in a comment"].append(("in evidence" if evidence else "", name, number, line))
         at = max(at, start + 1)
     for number, line in enumerate(lines, 1):

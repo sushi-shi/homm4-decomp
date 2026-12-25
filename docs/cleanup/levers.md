@@ -10,8 +10,9 @@ that says what it does and what is really known:
     static std::string insert_commas(int n)
 
 The row begins with the address and the name of the function under the flag, and then its unit: `0x00401450` `insert_commas`.
-If the lever makes other functions exact than the one it stands in, the third column names them with their addresses, and
-README counts those. What has no claim, such as an inline function in a header, has a row with its name alone.
+If the lever makes other functions exact as well, the third column names them with their addresses, and README counts them too.
+What has no claim, such as an inline function in a header, has a row with its name alone. The flag of a function that LINK dropped
+says `(a placeholder)`, and its row begins with `none in Complete:`.
 `homm4 debt` counts the flags as `flagged` and `homm4 debt --sites flagged` lists them; it and `homm4 build --fast` name a flag
 without a row and a row without a flag.
 

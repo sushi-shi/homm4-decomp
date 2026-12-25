@@ -2668,8 +2668,13 @@ int t_hero::get_skill_power(t_skill const& skill) const
 	case k_skill_nobility:
 		result = k_nobility_power[mastery];
 		break;
+	default:
+		// Evidence: place and length of the assertion are those of the debug build, the words
+		// are ours.
+		assert(mastery >= 0 && mastery < 6);
 	}
-	return result + get_artifact_skill_modifier(*this, skill.type);
+	result += get_artifact_skill_modifier(*this, skill.type);
+	return result;
 }
 
 VA(0x00732250, 0x26)

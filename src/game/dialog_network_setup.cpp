@@ -188,15 +188,6 @@ inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned lon
 	return 0;
 }
 
-// The host sends its setup to every player who joins, but not to itself.
-//
-// Evidence: the name is ours. Both compilers give the calls of the original with this function, not
-// with the test in its place.
-inline bool t_network_setup::needs_setup(unsigned long id) const
-{
-	return m_is_host && id != get_network_manager()->get_local_player_id();
-}
-
 VA(0x006dcbc0, 0x1de)
 t_network_setup::t_network_setup(t_window* parent)
 	: t_window(k_invisible, parent), m_is_host(false), m_is_saved_game(false), m_shows_address(false)
@@ -901,7 +892,7 @@ VA(0x006e25f0, 0x288)
 void t_network_setup::set_difficulty(t_difficulty difficulty)
 {
 	m_difficulty = difficulty;
-	m_difficulty_icon->set_frame(k_difficulty_icon_names[difficulty]);
+	m_difficulty_icon->set_frame(k_difficulty_icon_names[m_difficulty]);
 	m_difficulty_text->set_text(k_difficult_balloon_help[m_difficulty]);
 	m_difficulty_icon->set_help_balloon_text(k_difficult_balloon_help[difficulty]);
 	m_difficulty_icon->set_right_click_text(k_difficulty_help[difficulty]);
@@ -1047,13 +1038,28 @@ void t_network_setup::create_text()
 	set_help(m_turn_limit_window, help, "turn_time");
 }
 
-// Evidence: not exact, three places in the frame differ (6 bytes): those of the manager in
-// needs_setup, of the failure with the difficulty and of the turn limit. The Chinese edition
-// differs from its original in the same three.
+// Evidence: not exact, one call is left. With the difficulty our compiler copies the constructor of
+// t_streambuf_read_failure, the original calls it. The ends of the cases are joined otherwise after
+// that, and the score is low. 1101 of the budget are left there, about 130 to 175 too many. With so
+// much taken away for a test, by dead statements in two inline functions, all bytes are equal. So
+// the statements are right, and only something that costs and leaves no code is missing.
+//
+// The frame proves three of them: the message type and the difficulty are read into locals, and the
+// test for the host is written out here. In the same test each other form gives the same calls and
+// other places. The Mac version has the manager of the test for the host among the unnamed objects
+// of this function too, not among those of its inline functions.
+//
+// No other version says more: the English 2.2, the Polish and the Chinese 3.0 have the same 552
+// instructions. Tried in vain: a constructor or a destructor written out for the failure
+// (the cost stays 54), the turn limit read with get, other forms of add_chat_message and
+// drop_player, the last return behind the switch. Inline functions for the alignment, the password
+// and a player who joins take 123 together, and nothing else speaks for them.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
-	switch (get<t_network_message_type>(*message))
+	t_network_message_type type = get<t_network_message_type>(*message);
+
+	switch (type)
 	{
 	case k_message_disconnected:
 		ok_dialog(k_text_kicked);
@@ -1093,7 +1099,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 
 		if (!is_local_player(id))
 			update_player_list();
-		if (needs_setup(id))
+		if (m_is_host && id != get_network_manager()->get_local_player_id())
 			send_setup(id);
 		return true;
 	}
@@ -1128,8 +1134,12 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		return true;
 
 	case k_message_difficulty:
-		set_difficulty(get<t_difficulty>(*message));
+	{
+		t_difficulty difficulty = get<t_difficulty>(*message);
+
+		set_difficulty(difficulty);
 		return true;
+	}
 
 	case k_message_guards_move:
 		set_guards_move(get<bool>(*message));

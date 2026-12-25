@@ -177,7 +177,6 @@ private:
 	void           kick_player(int index);
 	void           lock_free_panels(bool locked);
 	void           name_edited(int index, t_text_edit_window* window);
-	bool           needs_setup(unsigned long id) const;
 	void           next_alignment_clicked(int index, t_button* button);
 	void           password_clicked(t_button* button);
 	void           previous_alignment_clicked(int index, t_button* button);

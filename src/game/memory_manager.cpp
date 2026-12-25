@@ -17,10 +17,12 @@ static int return_zero()
 // Dead in retail (never used): nothing names these two. What they were for is not known, and the
 // names and types are ours.
 //
-// Evidence: .data has one pointer between the data of memory_buffer and memory_window, to a
-// function that is only `return 0`. .bss has 4,104 bytes behind g_default_pool_initializer, and VC6
-// lays the variables of .bss in the reverse order of their declarations. Version 2.2 has both, with
-// the same size. The debug build has neither.
+// Evidence: only their place says that they belong to this file. .data has one pointer between
+// the data of memory_buffer and memory_window, to a function that is only `return 0`. .bss has
+// 4,104 bytes behind g_default_pool_initializer, and VC6 lays the variables of .bss in the
+// reverse order of their declarations. It drops a static that nothing uses, so the buffer is not
+// static here. Version 2.2 has both, with the same size, and the initializer of the pool; the
+// versions before have none of the three, nor has the debug build.
 DATA(0x00a73248)
 static int (*g_unused_function)() = return_zero;
 DATA(0x00abe878)

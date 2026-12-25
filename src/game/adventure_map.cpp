@@ -43,6 +43,7 @@
 #include "artifact_props.h"
 #include "caravan.h"
 #include "caravan_memory_cache.h"
+#include "carryover_data.h"
 #include "compressed_filter.h"
 #include "creature.h"
 #include "creature_traits.h"
@@ -54,6 +55,7 @@
 #include "flag_guard.h"
 #include "footprint.h"
 #include "gateway.h"
+#include "global_event.h"
 #include "hero.h"
 #include "hero_carryover_data.h"
 #include "hero_portrait.h"
@@ -75,6 +77,7 @@
 #include "owned_array.h"
 #include "password_challenge_listener.h"
 #include "path_arrow.h"
+#include "player.h"
 #include "player_setup.h"
 #include "progress_handler.h"
 #include "random.h"
@@ -565,18 +568,25 @@ t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_s
 	initialize(size, level_count, terrain_random_seed, difficulty, turn_duration, expansion);
 }
 
-// Evidence: the debug build has fewer members to destroy.
+// Evidence: the debug build has no loop over the players, and other members; it takes the next
+// number at the end of the body.
 VA(0x004cd610, 0x7f6)
 t_adventure_map::~t_adventure_map()
 {
-	for (int id = m_first_object_id; id != -1; id = m_objects[id].next)
+	int id = m_first_object_id;
+
+	while (id != -1)
+	{
 		m_objects[id].object->on_adventure_map_destruction();
+		id = m_objects[id].next;
+	}
 
 	for (std::vector<t_counted_ptr<t_player> >::iterator i = m_players.begin(); i != m_players.end(); i++)
 		(*i)->clear_map();
 }
 
-// Evidence: the debug build sets fewer members.
+// Evidence: the debug build does not have the caches of the caravans and the members behind the
+// counts of the spells; it sets one more in front of them.
 VA(0x004cde10, 0x12f)
 void t_adventure_map::initialize()
 {
@@ -845,7 +855,7 @@ namespace
 	VA(0x004ced20, 0x46f)
 	bool read_objects(std::streambuf& stream, t_object_position_list& objects, t_progress_handler* handler, int version)
 	{
-		int                  count = get<int>(stream);
+		int                  count = get<unsigned long>(stream);
 		t_level_map_point_2d position;
 		std::string          name;
 		int                  progress;
@@ -857,9 +867,9 @@ namespace
 		{
 			t_counted_ptr<t_adventure_object> object;
 
-			position.row = get<int>(stream);
-			position.column = get<int>(stream);
-			position.level = get<int>(stream);
+			position.row = get<unsigned long>(stream);
+			position.column = get<unsigned long>(stream);
+			position.level = get<unsigned long>(stream);
 
 			bool is_army = get<unsigned char>(stream) != 0;
 
@@ -890,7 +900,7 @@ namespace
 					if (!read_string16(stream, name))
 						return false;
 					if (version >= 4)
-						get<short>(stream);
+						get<unsigned short>(stream);
 					continue;
 				}
 				object = new t_army;
@@ -1532,12 +1542,12 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 
 	handler->set_maximum((vertex_count + m_objects.size()) * k_progress_per_object);
 	::write(stream, header);
-	put<char>(stream, m_current_player);
-	put<char>(stream, m_local_player);
-	put<char>(stream, m_is_neutral_turn);
-	put<long>(stream, m_next_single_use_id);
+	put<signed char>(stream, m_current_player);
+	put<signed char>(stream, m_local_player);
+	put<unsigned char>(stream, m_is_neutral_turn);
+	put<unsigned long>(stream, m_next_single_use_id);
 	put<unsigned short>(stream, m_day);
-	put<char>(stream, m_can_choose_position);
+	put<unsigned char>(stream, m_can_choose_position);
 	write_terrain_map(stream);
 
 	t_adv_map_point                point;
@@ -1571,7 +1581,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 		assert(false);
 		return;
 	}
-	put<char>(stream, 0);
+	put<unsigned char>(stream, 0);
 	if (!write_events(stream))
 	{
 		assert(false);
@@ -1662,7 +1672,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 			object_count++;
 	}
 	handler->increment((m_objects.size() - object_count) * k_progress_per_object);
-	put<long>(stream, object_count);
+	put<unsigned long>(stream, object_count);
 	for (node = m_objects.begin(); node != m_objects.end(); node++)
 	{
 		if (node->object != 0)
@@ -1693,10 +1703,10 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	m_global_id_factory.write(stream);
 	put(stream, m_event_tick);
 	if (combat == 0)
-		put<char>(stream, 0);
+		put<signed char>(stream, 0);
 	else
 	{
-		put<char>(stream, 1);
+		put<signed char>(stream, 1);
 		if (!combat->write(stream))
 			return;
 	}
@@ -1709,7 +1719,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	{
 		put<long>(stream, m_obelisk_artifact_positions[color].row);
 		put<long>(stream, m_obelisk_artifact_positions[color].column);
-		put<char>(stream, m_obelisk_artifact_positions[color].level);
+		put<signed char>(stream, m_obelisk_artifact_positions[color].level);
 	}
 	put(stream, m_turn_duration);
 	put(stream, m_turn_time);
@@ -1718,7 +1728,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 // The game has only the copies in its callers.
 bool t_adventure_map::write_defeated_heroes(std::streambuf& stream) const
 {
-	put<short>(stream, m_defeated_heroes.size());
+	put<unsigned short>(stream, m_defeated_heroes.size());
 
 	std::vector<t_counted_ptr<t_hero> >::const_iterator i = m_defeated_heroes.begin();
 	std::vector<t_counted_ptr<t_hero> >::const_iterator end = m_defeated_heroes.end();
@@ -1760,9 +1770,9 @@ bool t_adventure_map::write_adventure_object(std::streambuf& stream, t_saved_gam
 	t_adv_map_point position;
 
 	position = object->get_position();
-	put<long>(stream, position.row);
-	put<long>(stream, position.column);
-	put<long>(stream, position.level);
+	put<unsigned long>(stream, position.row);
+	put<unsigned long>(stream, position.column);
+	put<unsigned long>(stream, position.level);
 	put<bool>(stream, position.on_bridge);
 	put<unsigned short>(stream, object->get_version());
 	write_adventure_global_id(stream, object->get_global_id());
@@ -1775,13 +1785,13 @@ bool t_adventure_map::write_replay_events(std::streambuf& stream) const
 {
 	unsigned int count = m_events.size();
 
-	put<int>(stream, count);
+	put<unsigned long>(stream, count);
 
 	std::list<t_counted_ptr<t_adventure_event_base> >::const_iterator event;
 
 	for (event = m_events.begin(); event != m_events.end(); event++)
 	{
-		put<int>(stream, (*event)->get_event_type());
+		put<unsigned long>(stream, (*event)->get_event_type());
 		if (!(*event)->write(stream))
 			return false;
 	}
@@ -1807,9 +1817,9 @@ bool t_adventure_map::read_and_place_adventure_object(std::streambuf& stream, t_
 	std::string     name;
 	unsigned int    global_id;
 
-	position.row = get<int>(stream);
-	position.column = get<int>(stream);
-	position.level = get<int>(stream);
+	position.row = get<unsigned long>(stream);
+	position.column = get<unsigned long>(stream);
+	position.level = get<unsigned long>(stream);
 	if (header.version >= 5)
 		position.on_bridge = get<bool>(stream);
 	else
@@ -1887,7 +1897,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_enter_password);
 
-			put<char>(*message, color);
+			put<unsigned char>(*message, color);
 			if (!get_network_manager()->send(players->get_network_id(color), message))
 			{
 				ok_dialog(k_text_communications_failure);
@@ -1912,7 +1922,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 				{
 					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_canceled);
 
-					put<char>(*message, color);
+					put<unsigned char>(*message, color);
 					get_network_manager()->send(0, message);
 					throw t_read_failure_no_message();
 				}
@@ -1946,7 +1956,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_map_number = header.scenario_number;
 	m_is_multi_scenario = header.is_multi_scenario;
 	m_terrain_random_seed = header.terrain_random_seed;
-	random.set_seed(header.id);
+	random = t_random_number_generator(header.id);
 	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
@@ -1954,16 +1964,16 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_difficulty = header.difficulty;
 	set_map_description(header.description);
 	m_is_password_protected = header.is_password_protected;
-	m_current_player = get<char>(stream);
-	m_local_player = get<char>(stream);
+	m_current_player = get<signed char>(stream);
+	m_local_player = get<signed char>(stream);
 	if (header.version < 37)
 		m_is_neutral_turn = false;
 	else
-		m_is_neutral_turn = get<char>(stream) != 0;
-	m_next_single_use_id = get<long>(stream);
+		m_is_neutral_turn = get<signed char>(stream) != 0;
+	m_next_single_use_id = get<unsigned long>(stream);
 	m_day = get<unsigned short>(stream);
 	if (header.version >= 58)
-		m_can_choose_position = get<char>(stream) != 0;
+		m_can_choose_position = get<signed char>(stream) != 0;
 	else
 		m_can_choose_position = false;
 	if (header.version == 50 || header.version == 51)
@@ -1993,7 +2003,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	if (!read_shroud_transition_maps(stream, header.version))
 		return false;
 	if (header.version > 3)
-		get<char>(stream);
+		get<unsigned char>(stream);
 	if (!read_events(stream, header.version))
 		return false;
 	if (!read_script_variable_maps(stream, header.version))
@@ -2029,7 +2039,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 
 	// Evidence: the game builds and destroys an empty string here and never uses it.
 	std::string name;
-	int         object_count = get<long>(stream);
+	int         object_count = get<unsigned long>(stream);
 	int         progress;
 
 	if (object_count > 0)
@@ -2080,7 +2090,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		m_event_tick = 0;
 	if (header.version < 25)
 		t_adv_subterranean_gate::calculate_pairs(this);
-	if (header.version >= 34 && get<bool>(stream))
+	if (header.version >= 34 && get<unsigned char>(stream))
 	{
 		m_saved_combat = new t_saved_combat;
 		if (!m_saved_combat->read(stream, this))
@@ -2128,13 +2138,13 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		{
 			m_obelisk_artifact_positions[color].row = get<long>(stream);
 			m_obelisk_artifact_positions[color].column = get<long>(stream);
-			m_obelisk_artifact_positions[color].level = get<char>(stream);
+			m_obelisk_artifact_positions[color].level = get<signed char>(stream);
 		}
 	}
 	if (header.version >= 53)
 	{
-		m_turn_duration = get<int>(stream);
-		m_turn_time = get<int>(stream);
+		m_turn_duration = get<unsigned long>(stream);
+		m_turn_time = get<unsigned long>(stream);
 	}
 	else
 	{
@@ -2157,12 +2167,12 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream)
 VA(0x004d5d60, 0x424)
 bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 {
-	int                                   count = get<int>(stream);
+	int                                   count = get<unsigned long>(stream);
 	t_counted_ptr<t_adventure_event_base> event;
 
 	for (int i = 0; i < count; i++)
 	{
-		int type = get<int>(stream);
+		int type = get<unsigned long>(stream);
 
 		switch (type)
 		{
@@ -3668,8 +3678,7 @@ bool t_adventure_map::is_hotseat() const
 	return false;
 }
 
-// Evidence: the debug build has as many calls, but other statements between them;
-// Complete's code shows only these.
+// Evidence: the debug build has no network manager; it looks for a player who is not local.
 VA(0x004da730, 0x77)
 bool t_adventure_map::is_network() const
 {
@@ -5146,7 +5155,7 @@ bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
 VA(0x004e0620, 0x324)
 bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 {
-	if (version >= 32 && get<char>(stream))
+	if (version >= 32 && get<signed char>(stream))
 	{
 		t_counted_ptr<t_carryover_data> carry_in_data = new t_carryover_data;
 
@@ -5680,7 +5689,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	return true;
 }
 
-// Evidence: the debug build does not test the sizes of the two buffers.
+// Evidence: in the debug build the two buffers belong to the map.
 VA(0x004e2690, 0x117)
 bool t_adventure_map::use_replay_shroud()
 {
@@ -5779,8 +5788,8 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_adventure_event);
 
-		put<int>(*message, 1);
-		put<int>(*message, event->get_event_type());
+		put<unsigned long>(*message, 1);
+		put<unsigned long>(*message, event->get_event_type());
 		if (!event->write(*message))
 			return;
 		get_network_manager()->send(0, message);
@@ -6243,9 +6252,9 @@ bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 	if (version < 54)
 		m_next_caravan_id = 1;
 	else
-		m_next_caravan_id = get<int>(stream);
+		m_next_caravan_id = get<unsigned long>(stream);
 
-	unsigned int count = get<unsigned int>(stream);
+	unsigned int count = get<unsigned long>(stream);
 
 	if (count > 0)
 	{
@@ -6278,7 +6287,7 @@ VA(0x004e5300, 0x127)
 bool t_adventure_map::write_caravans(std::streambuf& stream) const
 {
 	put(stream, m_next_caravan_id);
-	put<int>(stream, m_caravans.size());
+	put<unsigned long>(stream, m_caravans.size());
 	if (!m_caravans.empty())
 	{
 		put<unsigned short>(stream, t_caravan::get_caravan_version());

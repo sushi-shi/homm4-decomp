@@ -23,12 +23,12 @@
 #include "spell.h"
 #include "terrain_type.h"
 #include "town_building.h"
+#include "window.h"
 
 class t_ai_town_data_cache;
 class t_network_message;
 class t_army;
 class t_army_array;
-class t_window;
 enum t_combat_result;
 
 extern t_external_string const        k_text_resurrect_heroes;

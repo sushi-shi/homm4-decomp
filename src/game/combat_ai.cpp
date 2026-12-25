@@ -628,6 +628,12 @@ bool ai_check_retreat(t_battlefield& battlefield)
 	return true;
 }
 
+// Evidence: the random number comes from a copy of the operator that is not the one for `int`.
+// Complete keeps the copy of combat_window (0x006376a0) for both units although combat_ai is linked
+// first, and the Chinese edition keeps that of combat_ai: LINK had two equal functions with
+// different names. `long` is the only type of a number with the same code. That both numbers are
+// written as `long` is chosen, not proven: with a plain 50 the function costs one tuple more, and
+// wait_for_answer() is no longer copied into ai_check_retreat.
 static bool should_retreat(t_battlefield& battlefield, bool defender)
 {
 	t_player* player = battlefield.get_player(defender);
@@ -646,7 +652,7 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 			return false;
 
 		case k_difficulty_intermediate:
-			if (battlefield.get_random()(100, 0, defender, k_combat_random_ai_retreat) >= 50)
+			if (battlefield.get_random()(100L, 0, defender, k_combat_random_ai_retreat) >= 50L)
 				return false;
 			break;
 		}

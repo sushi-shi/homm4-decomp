@@ -4505,6 +4505,10 @@ SOURCE=..\..\include\game\library.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\level_map_point_2d_list.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\lighthouse.h
 # End Source File
 # Begin Source File

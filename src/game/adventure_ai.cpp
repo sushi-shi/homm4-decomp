@@ -2,6 +2,7 @@
 
 #include "adventure_ai.h"
 #include "ai_army_builder.h"
+#include "creature_purchaser.h"
 
 #include <algorithm>
 #include <bitset>
@@ -30,7 +31,6 @@
 #include "combat_escape_data.h"
 #include "creature_array_wrapper.h"
 #include "creature.h"
-#include "creature_purchaser.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -943,9 +943,9 @@ void t_adventure_ai::calculate_threat()
 		}
 	}
 
-	t_caravan_set const&          caravans = m_map.get_caravans();
-	t_caravan_set::const_iterator caravan_iter(caravans.begin());
-	t_caravan_set::const_iterator caravan_end(caravans.end());
+	t_caravan_set&          caravans = m_map.get_caravans();
+	t_caravan_set::iterator caravan_iter(caravans.begin());
+	t_caravan_set::iterator caravan_end(caravans.end());
 
 	while (caravan_iter != caravan_end)
 	{
@@ -2956,7 +2956,7 @@ bool t_adventure_ai::impending_defeat() const
 		}
 		else
 		{
-			t_town*               town = m_player->get_towns()->front();
+			t_town*               town = *m_player->get_towns()->begin();
 			t_ai_town_data_cache* town_data = town->get_ai_town_data_cache();
 
 			if (town_data->is_threatened() && town_data->get_value_drop() >= 1.0f)

@@ -5,14 +5,13 @@
 #ifndef DIALOG_TELEPORTER_ENTRANCE_H
 #define DIALOG_TELEPORTER_ENTRANCE_H
 
-#include <list>
 #include <string>
 #include <vector>
 
-#include "adv_map_point.h"
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
+#include "level_map_point_2d_list.h"
 #include "window.h"
 
 class t_adventure_frame;
@@ -21,10 +20,6 @@ class t_button;
 class t_mini_map_marker_window;
 class t_scrollbar;
 class t_text_window;
-
-class t_level_map_point_2d_list : public std::list<t_level_map_point_2d>
-{
-};
 
 class t_dialog_teleporter_entrance : public t_window, public t_adventure_frame_listener
 {

@@ -365,6 +365,10 @@ What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`
 `adventure_map_view_cell.h` behind all others, 1 each. With both, 299 units have all numbers of 2002, with one of them 257 at
 most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
 
+Two differences can cancel each other. Six units had all numbers of 2002 without `ai_town_data_cache.h` in `adventure_path_finder.h`,
+but they also read `adventure_frame.h`, whose map only Complete has: the 2 numbers of the path finder are still missing there. The
+place of the map in Complete's `adventure_ai` had shown that it is not that header.
+
 A header can also reach a unit in two ways, and then taking away one of them shows nothing. `town.h` came with `player.h` through
 `caravan_set.h` and through `town_list.h`; both only name `t_town`. Taking away one gave no unit its numbers, taking away both gave them to 12.
 By the include lists 320 of 539 units have all numbers of 2002 now. Most of what is left are differences of single units, for which
@@ -428,8 +432,9 @@ the names. A namespace has a table of its own with 256 places.
 
 ## What stands between windows_game and zlib
 
-`windows_game` is the last C++ object, and zlib the first library. The data between them belongs to nine objects of the C compiler
-of Visual C++ 6 with a service pack (build 8966). LINK dropped all their functions, since nobody calls them, but data that is no
+`windows_game` is the last C++ object, and zlib the first library. The data between them belongs to objects of the C compiler of
+Visual C++ 6 with a service pack (build 8966), probably seven of the nine that Complete has
+([linked-objects.md](../reference/linked-objects.md)). LINK dropped all their functions, since nobody calls them, but data that is no
 COMDAT stays when its object was loaded. So we have no code to match here. The initialized data is written from the program's bytes, in
 `src/game/gamespy_query.c`, `gamespy_md5.c` and `gamespy_platform.c`; only `homm4 link` compiles them. The `.bss` is a gap in our image:
 
@@ -445,7 +450,7 @@ COMDAT stays when its object was loaded. So we have no code to match here. The i
 | `0x00ad2559` | up to 2,879 | `.bss` up to `0x00ad3098`, where the next library begins |
 
 The words, the server and the default structure with a pointer to it are those of GameSpy's Query & Reporting, a library that games
-of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What the nine
+of that time got as C source. Its terms forbid a copy of it. `launch_gamespy_arcade` at `0x0076be30` is all that the game itself has of GameSpy. What these
 objects needed of Windows and of the runtime still shows in the import tables and in the order of LIBCMT's objects
 (`scripts/homm4/build/link.py`).
 
@@ -516,7 +521,7 @@ chance alone gives 254 of them. Our fifth image has 225, and the calculation 292
 function that is not exact. With all else that the executable shows (the inline functions in the objects where they stand there, the
 order inside the units, the functions that we lack) it gives 262. What is still wrong does not show in the code: functions that LINK
 dropped and that we do not have, or have with another size, or have and the original had not. We know of 126 (`not determinable` in
-`absent.tsv`), and the nine objects of GameSpy had some.
+`absent.tsv`), and the objects of GameSpy had some.
 
 So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of
 `.text`, when all lengths are right.
@@ -579,6 +584,9 @@ as the second witness.
 - One witness is no evidence: first try other forms of its source, and the order of the unit's own includes.
 - The standard headers at the front of `image_sequence.h` are not explained: with the headers of the game in front,
   `copy_backward` holds from 1,434 symbols on, but `fill` asks for 55,178 or more.
+- `C1001` (internal compiler error) at the first `template <class ..., int N>` behind a function of the file whose last parameter is a
+  `std::string` or `std::vector`. With `size_t N` the compiler takes it, so `static_vector.h` has that. An error of this kind is a
+  hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
 Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
@@ -699,6 +707,15 @@ of a template, first ask where its members are defined.
   `t_abstract_combat_ai_spell_action`; there an inline function of the class needs the destructor.
 - **`N/N at MAX 100` is not the current score.** A function that falls through a header keeps its MAX. After a change of a header read
   `matched_functions` of the units in `build/objdiff/report/`, or `homm4 status functions --unit UNIT --below 100 --cur`.
+- **The classes of templates show the order of the includes.** In the debug build the members of `std::list<X>` stand in front of those
+  of `std::vector<Y>` when the list was completed first. A member of that type, a base class, `::iterator` in a declaration or an
+  inline function completes it. So the first of two lists that stand the wrong way round belongs to a header that is read earlier,
+  or the header of the second one is not read there at all, and a name is enough. Inside of a class the same order gives that of its
+  members and nested classes (`t_adventure_map::t_town_list`, `t_metatile_map::t_tile_info`).
+- **`too early` in `homm4 order`**, a function that the executable keeps in a later unit than ours: of an inline function LINK takes the
+  copy of the first object. If it stands in a later one, two functions with equal code and different names were merged, so the
+  earlier unit asked for another type. The Chinese edition can keep the other copy, which proves it. `should_retreat` in `combat_ai`
+  asks for a random number of type `long`.
 - **A constructor of its own in the debug map** proves no constructor in the source where the class derives from a `std::list` or a
   `std::set`: the compiler makes one with the same calls. Its place tells which it is (the lists of `combat_creature_list.h`).
 - **A template that comes too late with us** can be asked for by a header that our unit reads too late. An inline function of an ordinary
@@ -714,6 +731,21 @@ of a template, first ask where its members are defined.
   110 pairs that seemed to stand the wrong way round, 58 were right already.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
 - **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
+  In the same way `any` a round too early means that the source asks `none()` (`town`).
+- **`_Inc` of a `const_iterator`** of `std::set` or `std::map` a round too early means `++it` where the original has `it++`. An
+  `iterator::operator++(int)` behind it, and none of ours, means that the loop has the other of the two iterators.
+- **`_Tree::_Init`** stands a round behind the constructor that it belongs to. Beside it, some ordinary code or an inline function of
+  a header copies such a set or map: the copy constructor is asked for a round earlier than the usual one.
+- **The instances of a unit, class by class,** read like the list of its includes, since a header completes its classes in turn.
+  Write down the classes of `homm4 debug-map` in their order, for 2002 and for ours: the first one that stands elsewhere names the
+  header that is included too early or too late. Most of the time a header of ours includes what it only has to name:
+  `adventure_map.h` did so with `player.h`, `carryover_data.h` and `global_event.h`. The inline functions of ordinary classes that
+  one function needs tell the same (`dialog_caravan_creation`: window, player, the class itself, text window, frame, button).
+- **A static function in front of its first user** is not static: one in an unnamed namespace is compiled where it stands.
+- **The members of a constructor's initializer list** are made in the order of the class, but their template instances stand in the order in
+  which the list is written (`t_quest_origin_site`).
+- **Two functions with equal bytes in one unit**: LINK may keep either. If the place of the second one fits, it was that one: give
+  it a row in `config/retail/folds.tsv`, and `homm4 order` takes its place (`??_G` of `num_put` and of `codecvt` in `adventure_ai`).
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In
   `adventure_frame` `function_2_handler` in front of `function_3_handler` showed that the helpers of the skill cheat are defined
   above `learn_skill_cheat`, although their code stands behind it.

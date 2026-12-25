@@ -20,6 +20,7 @@
 #include "counted_ptr.h"
 #include "creature_array.h"
 #include "creature_array_wrapper.h"
+#include "player.h"
 #include "shared_ptr.h"
 #include "window.h"
 

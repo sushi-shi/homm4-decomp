@@ -572,6 +572,8 @@ of a template, first ask where its members are defined.
   addresses in the compiler's memory. Such a group can turn with any edit above it, so it says nothing about the source. To
   tell, compile the unit with some unused declarations in front, as an experiment only: pairs that turn are no finding,
   pairs that never turn are one. Of the 61 units with wrong pairs, 37 had only pairs that turn.
+- **The destructors seen from a second base** (`??_E...@@W7AEPAXI@Z`, "thunk" in the output) turn in the same way: with 1, 7 and
+  40 unused declarations in front others were out of order each time, in all four units that were tried.
 - **Tables of virtual functions, strings and variables** do not turn. A wrong place there is a wrong place in the source.
 - **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
@@ -602,6 +604,9 @@ of a template, first ask where its members are defined.
   reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
 - **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same
   decorated name.
+- **An inline function of an ordinary class** is written in the round of its first user, and only inside of one round in the order of
+  the header. So compare the debug build with our debug object (`homm4 cc --debug UNIT`), not with the lines of our header: of
+  110 pairs that seemed to stand the wrong way round, 58 were right already.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
 - **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In

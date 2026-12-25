@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_combat_creature_icon::clear_creature()	a6dec0714e88	equal to 2002
-t_combat_creature_icon::right_button_up(const t_mouse_event &)	11f348bcdf92	the dialog gets the battlefield only in Complete; the rest is equal to 2002
+t_combat_creature_icon::right_button_up(const t_mouse_event &)	6c8033915e9d	compiled without the battlefield as an argument of the dialog, which only Complete has: equal; the dialog goes into a local that nothing reads; before: the dialog gets the battlefield only in Complete; the rest is equal to 2002
 t_combat_creature_icon::set_creature(const t_combat_creature *, bool)	d648a0912a8e	equal to 2002
 t_combat_creature_icon::t_combat_creature_icon(const t_screen_rect &, t_window *, t_combat_window *)	d16d4ccad21c	equal to 2002

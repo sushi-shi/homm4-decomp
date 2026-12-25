@@ -160,6 +160,7 @@ public:
 	{
 		m_obelisk_markers[color].push_back(marker);
 	}
+	void            add_player(t_counted_ptr<t_player> player);
 	void            add_respawn_point(t_respawn_point const& point);
 	void            cache_adventure_object_state(t_adventure_object* object);
 	void            add_mapped_name(std::string const& name, t_hero* hero);
@@ -213,9 +214,9 @@ public:
 	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
-	t_creature_type get_previous_month_creature() // the one that came with the present month
+	int get_victory_timer() const // in days
 	{
-		return m_previous_month_creature;
+		return m_victory_timer;
 	}
 	t_creature_type get_next_month_creature()
 	{
@@ -250,7 +251,7 @@ public:
 	bool            is_multiplayer() const;
 	bool            is_network() const;
 	void            clear_saved_combat();
-	t_counted_ptr<t_saved_combat> get_saved_combat() const
+	t_counted_ptr<t_saved_combat> get_saved_combat()
 	{
 		return m_saved_combat;
 	}
@@ -319,9 +320,9 @@ public:
 	{
 		m_turn_time = time;
 	}
-	int get_victory_timer() const // in days
+	t_creature_type get_previous_month_creature() // the one that came with the present month
 	{
-		return m_victory_timer;
+		return m_previous_month_creature;
 	}
 	int get_winning_team() const
 	{
@@ -775,7 +776,6 @@ protected:
 	void read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
 	               t_map_header const& header);
 	void mark_danger(); // for the selected army
-	void add_player(t_counted_ptr<t_player> player);
 	bool set_players(t_map_header const& header, t_player_setup const* setups);
 	virtual void stamp_object(int object_id);
 	void stamp_object_height(t_adventure_object const& object);

@@ -38,11 +38,9 @@ public:
 	{
 		return m_icon >= k_artifact_wand_of_animate_dead && m_icon <= k_artifact_wand_of_weakness;
 	}
-	std::string     get_name(bool with_article) const
+	t_artifact_type get_icon() const
 	{
-		if (with_article)
-			return m_name_with_article;
-		return m_name;
+		return m_icon;
 	}
 	t_artifact_slot get_slot() const; // k_artifact_slot_none for no artifact
 
@@ -53,19 +51,6 @@ public:
 
 	// Evidence: inline in the debug build, which has no m_is_combined.
 	void set_effects(t_artifact_effect_list const& effects);
-	void set_help_text(std::string text)
-	{
-		m_help_text = text;
-	}
-	void set_name(std::string name)
-	{
-		m_name = name;
-	}
-	void set_name_with_article(std::string name)
-	{
-		m_name_with_article = name;
-	}
-
 	void set_icon(t_artifact_type icon)
 	{
 		m_icon = icon;
@@ -73,6 +58,19 @@ public:
 	void set_level(t_artifact_level level)
 	{
 		m_level = level;
+	}
+	void set_help_text(std::string text)
+	{
+		m_help_text = text;
+	}
+
+	void set_name(std::string name)
+	{
+		m_name = name;
+	}
+	void set_name_with_article(std::string name)
+	{
+		m_name_with_article = name;
 	}
 	void set_pickup_text(std::string const& text)
 	{
@@ -83,17 +81,19 @@ public:
 	{
 		return m_help_text;
 	}
-	std::string get_pickup_text() const
+	std::string     get_name(bool with_article) const
 	{
-		return m_pickup_text;
+		if (with_article)
+			return m_name_with_article;
+		return m_name;
 	}
 	t_artifact_level get_level() const
 	{
 		return m_level;
 	}
-	t_artifact_type get_icon() const
+	std::string get_pickup_text() const
 	{
-		return m_icon;
+		return m_pickup_text;
 	}
 
 private:

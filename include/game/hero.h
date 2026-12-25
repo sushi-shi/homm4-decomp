@@ -180,9 +180,9 @@ public:
 	{
 		return m_biography;
 	}
-	int get_biography_id() const
+	int get_portrait_id() const
 	{
-		return m_biography_id;
+		return m_portrait_id;
 	}
 	t_hero_class get_class() const
 	{
@@ -230,9 +230,9 @@ public:
 	{
 		return m_nobility_town;
 	}
-	int get_portrait_id() const
+	int get_biography_id() const
 	{
-		return m_portrait_id;
+		return m_biography_id;
 	}
 	std::string          get_possessive_pronoun() const;
 	int                  get_primary_skill_count() const;

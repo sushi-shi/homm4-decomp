@@ -244,9 +244,9 @@ public:
 		m_is_computer = is_computer;
 	}
 	void set_key(int color, bool value);
-	void set_local_flag(bool is_local)
+	void set_network_player_id(unsigned long id)
 	{
-		m_is_local = is_local;
+		m_network_id = id;
 	}
 	void set_material_values(t_material_values const& values);
 	void set_max_level(unsigned short level)
@@ -258,9 +258,9 @@ public:
 	{
 		m_name = name;
 	}
-	void set_network_player_id(unsigned long id)
+	void set_local_flag(bool is_local)
 	{
-		m_network_id = id;
+		m_is_local = is_local;
 	}
 	void set_password(std::string const& password);
 	void set_seen_town_booster(t_town_building building)

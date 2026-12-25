@@ -5258,9 +5258,14 @@ static t_external_string const k_text_victory_initiated("victory_initiated.adven
 DATA(0x00a98458)
 static t_external_string const k_text_victory_terminated("victory_terminated.adventure_map");
 
+// Evidence: the order of two reloads at the end of the second loop asks for one i in both loops.
+// The debug build has two variables there, so j is taken to stand beside it; that is chosen, and so
+// is their place among the locals.
 VA(0x004c4a50, 0xdfc)
 void t_adventure_frame::evaluate_victory_condition()
 {
+	int         i;
+	int         j;
 	int         live_count = 0;
 	bool        has_text = false;
 	bool        only_computers = true;
@@ -5274,7 +5279,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		int winner = 0;
 		int count = m_map->get_player_count();
 
-		for (int i = 0; i < count; i++)
+		for (i = 0; i < count; i++)
 		{
 			t_player& player = m_map->get_player(i);
 
@@ -5311,7 +5316,7 @@ void t_adventure_frame::evaluate_victory_condition()
 		int  team = -1; // of the last player that still plays
 		bool turn_ends = false;
 
-		for (int i = 0; i < count; i++)
+		for (i = 0; i < count; i++)
 		{
 			t_player& player = m_map->get_player(i);
 
@@ -5384,7 +5389,7 @@ void t_adventure_frame::evaluate_victory_condition()
 
 							if (!next_player.is_local())
 							{
-								for (int j = 0; j < m_map->get_player_count(); j++)
+								for (j = 0; j < m_map->get_player_count(); j++)
 								{
 									t_player& other = m_map->get_player(j);
 
@@ -5409,7 +5414,7 @@ void t_adventure_frame::evaluate_victory_condition()
 
 								if (!previous_player.is_eliminated() && !previous_player.is_computer())
 								{
-									for (int j = 0; j < m_map->get_player_count(); j++)
+									for (j = 0; j < m_map->get_player_count(); j++)
 									{
 										t_player& other = m_map->get_player(j);
 

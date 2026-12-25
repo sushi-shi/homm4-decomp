@@ -451,6 +451,9 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 	frame->update();
 }
 
+// Retail bug: here and in the next two the heroes of the garrison are forgotten. An army and a town
+// ask each of their heroes for events, too. So the timed, continuous and triggerable events of a
+// hero do not happen while he or she stands in a mine or a garrison.
 VA(0x007d5750, 0x2be)
 bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& map, bool new_day)
 {

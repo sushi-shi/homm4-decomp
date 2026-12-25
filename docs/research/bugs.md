@@ -274,7 +274,8 @@ All of it is read in the code; the tables agree with it.
   (read, `0x006A5060`)
 - **The bars for the income at the thieves' guild show hardly more than the gold.** Wood, ore and the others are divided by their worth
   in gold where they should be multiplied, so 4 wood a day count 0 and not 500. The whole of the map, which the bars are measured by,
-  counts a town that can still get a city hall as a village. (read, `0x0088A0D0`, `0x0089A340`)
+  counts a town that can still get a city hall as a village, and an abandoned mine that somebody has taken twice, until the game
+  is loaded. (read, `0x0088A0D0`, `0x0089A340`, `0x00426CE0`)
 - **Swapping two armies** swaps the creatures and not the formations. (read, `0x00641AB0`)
 - **Caravans.** If you lose a town while the dialog for a new caravan is open, the places behind it in the list keep the answer of the
   one before them, whether they can be reached. (read, `0x0068D570`) When several messages about caravans arrive together,
@@ -386,6 +387,11 @@ How they think, what they count and what they forget is told on [a page of its o
 - **Their heroes can learn both skills of a School of Magic or a School of War**, and yours only one. (read, `0x00819560`)
 - **An army that has nothing better to do goes to the nearest place within three steps**, not to the most useful one. (read,
   `0x004835A0`)
+- **Most places that help a hero are worth nothing to them**, and they only go where they see a value: the Temples, the Tree of
+  Knowledge, the Magic Well and all others that give spell points, the Sacred Fountain, the Coliseums, the Blacksmith, the Conservatories,
+  the Tavern, the Trading Post and the Sanctuaries on the map, the Eye of the Magi, Pandora's Boxes, Seer's Huts, and artifacts
+  that somebody left on the ground. The Temple, the wells, the Coliseum and the quests even have a part for the visit of a computer
+  player. (read, `0x00415270`, `0x00436750`, `0x0047E3E0`)
 - **A shrine that they have seen has no value for them**, though a hero may still learn the spell there. (read, `0x0046CC50`) A
   hero's first Dream Teacher is worth nothing either. (read, `0x0046E4A0`)
 - **They rate many skills and artifacts wrongly.** The first level of Offense, Defense, Leadership and Summoning counts for nothing,
@@ -640,6 +646,12 @@ the makers gave to their events; the player does not see them. How to read the s
   armies and mines do it right. 13 heroes on 11 maps have such an event. Seven of these end the map, and then it does no harm. But
   if Gurt or Joklut Jawbreaker in "At the Crossroads" of the Order campaign loses again, the same page about the victory comes
   again. (measured, `0x00732280`)
+- **Desette and Sir Kentaine may fall.** In "Seeking the Steel" and "The Rightful Heir", the last two maps of the Life campaign, you are
+  said to lose with Lysander, Proetho or Desette, and then with Sir Kentaine. For most of them the event belongs to the hero, but in the
+  first map that of Desette and in the second that of Sir Kentaine belongs to the army in which he or she stands on the first day.
+  Put the hero into Lysander's army, and the event is gone: nothing happens when the hero falls. The other way round, leave
+  creatures in that first army without the hero: when they are beaten, you read "Without Desette we were unable to convince the
+  populace" and have lost, though she is safe. (measured in both versions of the campaign, `0x005239C0`)
 - **Pages of the story that nobody sees.** The event has its text, and no place on the map has the name of the event: (measured)
 
   | Campaign | Map | Event |
@@ -666,6 +678,17 @@ the makers gave to their events; the player does not see them. How to read the s
 
 - **The attack on an army** (`combat`) always goes on with "If Defeated", also after a victory. What a victory should bring has
   to stand there; a player who loses the fight then gets it, too. (read, `0x00824330`)
+- **Who the owner is** depends on the event: in "Captured" of a town it is the new one, in that of a mine or a garrison the old
+  one, and an event of a dwelling, a shipyard or an abandoned mine knows none, though the editor offers it. There is a
+  [table of all events](../formats/scripts.md#what-an-event-knows). (read, `0x00896830`, `0x0079CDF0`, `0x0082FF50`)
+- **What the map forbids comes back where too little is left.** A Blacksmith needs 5 potions and 3 of Axe, Chain Mail, Crossbow,
+  Leather, Plate Mail, Shield and Telescope; a Conservatory 2 spells of its alignment for each of the levels 1 to 4 and one of level
+  5; a Shrine one of its alignment and level. If the map allows fewer, they take forbidden ones. (read, `0x00436940`,
+  `0x00437830`, `0x0046B310`)
+- **An event of an army belongs to the army**, and is gone when its creatures and heroes go elsewhere. What a hero is to
+  bring about, above all "Defeated", has to be an event of the hero. (read, `0x005239C0`)
+- **A hero in a mine, a garrison or a sanctuary** has no timed, continuous and triggerable events until he or she comes out.
+  In a town they go on. (read, `0x007D5750`, `0x007D5A10`, `0x007D5C50`)
 - **`player(...)`** is 0 for every player. To find out who did something, ask with `is_color` and set a variable for each
   color. (read, `0x00826190`)
 - **`disable_vc` and `enable_vc`** switch the usual victory, that of the last player left or of the owner of all towns, for all

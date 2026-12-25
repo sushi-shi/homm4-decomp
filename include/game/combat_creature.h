@@ -18,7 +18,6 @@
 #include "artifact_spell_immunity.h"
 #include "attackable_object.h"
 #include "cached_ptr.h"
-#include "can_cast.h"
 #include "combat_actor.h"
 #include "combat_creature_list.h"
 #include "counted_object.h"
@@ -609,6 +608,7 @@ private:
 
 	void add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus);
 	void begin_rebirth();
+	// Not in Complete, no source yet.
 	void clear_spells(t_town_type alignment, t_combat_action_message const& message);
 	// Whether the spell would be active with one spell more and one less.
 	bool consider_active(t_spell spell, t_spell added, t_spell removed) const

@@ -8,7 +8,6 @@
 #include "adventure_frame_listener.h"
 #include "bitmap_group.h"
 #include "cached_ptr.h"
-#include "counted_ptr.h"
 #include "player_color.h"
 #include "screen_point.h"
 #include "window.h"

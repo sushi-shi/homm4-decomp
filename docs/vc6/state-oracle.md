@@ -80,21 +80,23 @@ homm4 vc6 symbols --table adventure_ai adventure_map combat_creature combat_spel
 | `combat_spell_single_target` | `0x0061fb80` | `t_spell_ward::get_cancel_weight` | 99.984% | 0 to 33,953, 33,962 to 99,488, 99,490 and 2 more ranges |
 | `combat_window` | `0x00631d80` | `t_combat_window::display_creature_action` | 27.844% | 0 to 7,877, 53,448 to 73,412, 73,414 |
 | `dialog_caravan_creation` | `0x00688220` | `t_dialog_caravan_creation::init_dialog` | 98.293% | 0 to 17,082, 17,510 to 38,928, 39,354 and 4 more ranges |
-| `dialog_view_world` | `0x00702520` | `_Sort_0` | 99.125% | 106, 108 to 31,379, 31,381 and 8 more ranges |
-| `dialog_view_world` | `0x007029d0` | `_Sort` | 97.696% | 0 to 30,343, 30,345, 31,240 and 10 more ranges |
+| `dialog_view_world` | `0x00702520` | `_Sort_0` | 99.232% | 0 to 30,423, 30,425, 30,680 and 7 more ranges |
+| `dialog_view_world` | `0x007029d0` | `_Sort` | 97.696% | 0 to 29,387, 29,389, 30,284 and 10 more ranges |
 | `player` | `0x007e4940` | `calculate_battle_victory_points` | 99.808% | 0 to 49,855, 50,048 to 100,000 |
 | `seminary_window` | `0x0083d7f0` | `t_seminary_window::t_seminary_window` | 56.069% | 0 to 13,557, 36,582 to 79,092, 79,094 |
 
-**Together they hold for 0 to 3,190 symbols more, but for `_Sort_0`.** So nothing asks for a further header in all units. The same
+**Together they hold for 0 to 3,190 symbols more.** So nothing asks for a further header in all units. The same
 range comes again 65,536 further, since a hash has 16 bits.
 
 - **First the unit's own includes, then the common header.** `t_spell_anti_magic::ai_weight` asked for 2,368 or more until
   `combat_spell_single_target` included `army.h`; with the upper end from another unit that looked like a narrow range. Two ends from
   two units make a range only if the same header is missing in both.
-- `_Sort_0` of `dialog_view_world` asks for 106, or for 108 or more. What turns is the number of the unit's own
-  `t_compare_depth::get_depth`, so everything in front of it counts. `adventure_map_window.h` makes it the original's and changes
-  no other function, but so does every header with that many symbols: the unit uses nothing of it, and the numbers of 2002 name
-  none that is missing. It stays open until something else asks for the same header.
+- `_Sort_0` of `dialog_view_world` asked for 106, or for 108 or more, until `dialog_view_world.h` included `adventure_map_window.h`.
+  What turns is the number of the unit's own `t_compare_depth::get_depth`, so everything in front of it counts and many headers would
+  do. The numbers of 2002 choose: the two constants of `tile_size.h` stand at 15 and 16 there, ours stood at 21 and 22. Only two
+  headers of the game, included by `dialog_view_world.h` in alphabetical order, give 15 and 16: `adventure_map_window.h`, and
+  `adventure_treasure_map.h`, which includes it. In the source file the same include changes nothing in the numbers, since
+  `tile_size.h` comes in earlier.
 - The upper end rests on `t_adventure_tile::operator=` alone.
 - `<windows.h>` adds 40,955 to 45,758. `adventure_map`, `combat_window`, `dialog_caravan_creation`, `dialog_view_world` and `player`
   include it themselves and say nothing about it. `combat_creature` does not: its `add_damage` rules it out, and

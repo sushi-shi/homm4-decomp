@@ -1,12 +1,14 @@
 #include "precompiled.h"
 
+// The lists of the tiles and of the view cells come in front of that of the map in the executable.
+#include "abstract_adventure_tile.h"
+#include "adventure_map_view_cell.h"
+
 #include "abstract_adventure_map.h"
 
 #include <algorithm>
 #include <assert.h>
 
-#include "abstract_adventure_tile.h"
-#include "adventure_map_view_cell.h"
 #include "adventure_object.h"
 #include "external_string.h"
 #include "adv_object_model.h"

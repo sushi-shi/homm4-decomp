@@ -7,7 +7,6 @@
 #include "bitmap_group_cache.h"
 #include "cached_ptr.h"
 #include "material_display.h"
-#include "town_type.h"
 #include "window.h"
 
 class t_adventure_frame;

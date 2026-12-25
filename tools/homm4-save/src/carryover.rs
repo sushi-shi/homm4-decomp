@@ -1,7 +1,7 @@
 //! What a campaign keeps from one of its maps for the next: artifacts, heroes and scores.
 //!
-//! Tried on a `carryover.dat` of a game of version 2, with version 4 of the lists and version 2 of the heroes. The
-//! newer versions follow the game's `read` and `write` alone.
+//! Tried on a `carryover.dat` of a game of version 2, with version 4 of the lists and version 2 of the heroes. The newer
+//! versions follow the game's `read` and `write` alone.
 
 use homm4_map::{Colour, Mastery, Skill};
 use homm4_read::Reader;

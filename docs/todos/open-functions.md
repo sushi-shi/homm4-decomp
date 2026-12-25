@@ -18,7 +18,6 @@ compiler brings the original, `source` if none does.
 | `0x00577c30` `t_battlefield::check_gate_close` | `battlefield` | one | the same call |
 | `0x005e7ad0` `t_combat_area_shader::set_area` | `combat_area_shader` | source | one exchange of registers behind the array of the data |
 | `0x005f4660` `t_combat_creature::append_handler` | `combat_creature` | source | a destructor that nothing reaches at the end, as if the function had a second exit |
-| `0x006439c0` `t_creature_array_window::t_creature_array_window` | `creature_array_window` | | not examined |
 | `0x0068d570` `t_dialog_caravan_creation::on_towns_changed` | `dialog_caravan_creation` | | our loop keeps a second pointer for the target of `erase` |
 | `0x0068f1f0` `t_dialog_caravan_creation::update_text_and_creators` | `dialog_caravan_creation` | one | the original costs 17 to 57 tuples more |
 | `0x006e48e0` `t_network_setup::process_message` | `dialog_network_setup` | source | three places in the frame |

@@ -26,7 +26,7 @@ t_adventure_frame::creature_double_click(t_creature_array_window *, int)	a940558
 t_adventure_frame::destroy_army(t_counted_ptr<t_army>)	01d1d53fc1bb	size and calls equal to 2002
 t_adventure_frame::do_end_turn(bool)	3d116adbdfb7	compiled as one loop for all players: end of the turn, both selections cleared, update, next player; a computer plays and saves, a human gets the view, the turn and the saved game: all 43 calls at the same places, the function 2 bytes longer behind the last one; network, replay, timer and the test for retiring are Complete's
 t_adventure_frame::do_quit(t_button *)	fc411f9166f0	size and calls equal to 2002
-t_adventure_frame::do_town_dialog(t_town *, t_army *)	b42d08c0fbbd	30 calls each; left: 6 bytes in front of the selected army and 16 less in front of update_active_sounds (passing the position directly is not the reason, compiled), not known
+t_adventure_frame::do_town_dialog(t_town *, t_army *)	7983f498db9f	30 calls each; left: 6 bytes in front of the selected army and 16 less in front of update_active_sounds (passing the position directly is not the reason, compiled), not known
 t_adventure_frame::end_turn_animation_finished(t_window *)	e53c22d61926	form of 2002: the button is tested as a pointer
 t_adventure_frame::end_turn_click(t_button *)	835583cb457b	compiled with clear_path and clear_selection in front, where Complete tests the player, the player taken inside the reminder for the armies, and one argument less for yes_no_dialog and do_end_turn: equal (the names of the two calls in front are by fit)
 t_adventure_frame::force_end_turn()	47dc0469287c	compiled without the guard, the replay and the modal dialog: 11 calls each; left: 1 byte at the virtual expend_all_movement in the loop
@@ -134,7 +134,7 @@ t_win_lose_window::end(t_window *)	8581e53119fe	form of 2002: one call, cancel()
 t_win_lose_window::get_bink_pos()	e2f504317785	size and calls equal to 2002
 t_win_lose_window::get_bink_window() const	6455785e7ab2	size and calls equal to 2002
 t_win_lose_window::t_win_lose_window(t_window *, t_handler)	555aaff35578	compared with the Mac version: same statements; 2002 has another member
-write_saved_game(t_window *, t_adventure_map *, t_saved_combat *)	9474cfa1aecb	compiled with a plain pointer to the saved combat for write and ok_dialog without its fourth argument: 51 calls each; what is left is the frame alone: file_name and text lie beyond 0x80 in 2002 (3 bytes at each use, eleven places)
+write_saved_game(t_window *, t_adventure_map *, t_saved_combat *)	17014e179774	compiled with a plain pointer to the saved combat for write and ok_dialog without its fourth argument: 51 calls each; what is left is the frame alone: file_name and text lie beyond 0x80 in 2002 (3 bytes at each use, eleven places)
 choose_skill_level_cheat(std::pair<t_army *, t_hero *>, t_skill_type, t_window *)	dc23fa38f545	size and calls equal to 2002
 choose_skill_type_cheat(std::pair<t_army *, t_hero *>, t_skill_type, t_window *)	bf019b2f2f66	form of 2002: one condition around the menu line
 create_creature_cheat(int, t_creature_array &)	817ad2b08c05	compiled without the test for the expansion (the type is passed directly): equal

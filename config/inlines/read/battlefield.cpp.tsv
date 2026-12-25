@@ -227,14 +227,14 @@ t_battlefield::choose_berserk_ranged_action()	e5232c70a3fe	order of the locals, 
 t_battlefield::clear()	4759bfac879c	Complete's own: m_shading_creature = 0 before the loop over the animations
 t_battlefield::creature_hit_test(const t_screen_point &) const	e930de6a611c	equal to 2002; the creature is declared with 0 and set after it (the 7 bytes and their place are those of 2002)
 t_battlefield::defend()	6bc593a8bb58	Complete's own: m_action_is_announced = false
-t_battlefield::end_combat()	a623a9572a5b	compiled without the network, escape data and keeps_artifacts, with m_armies for the local and one i for both loops: equal; the one i is not exact here
+t_battlefield::end_combat()	7cf27d316419	compiled without the network, escape data and keeps_artifacts, with m_armies for the local and one i for both loops: equal; the one i is not exact here
 t_battlefield::end_strike_and_return(t_combat_creature &, t_direction)	7bea03073433	2002 has 4 calls (get_current_direction, one setter, update_state); Complete's body turns the creature itself
 t_battlefield::find_summoned_creature(t_spell, t_creature_type, bool)	87d470c6aa1d	2002 has one call less at the end and 34 bytes less in the loop: another version, not explained place by place
 t_battlefield::get_berserk_targets(const t_combat_creature &, t_combat_creature_list &) const	3e679e6bbae1	nested if and the int local as in 2002
 t_battlefield::get_breath_targets(const t_combat_creature &, const t_attackable_object &, const t_map_point_2d &, const t_map_point_2d &, bool) const	f17bf92c7ee1	limit as (… + 18) * 8 like 2002; the inner tests for fire resistance and sanctuary are Complete's
 t_battlefield::get_castle_wall_bonus() const	b1d7690ffc81	`int level` as in 2002
 t_battlefield::get_melee_cursor(t_screen_point, t_attackable_object *, std::string &)	e0d30801c99b	assert(angle.angle >= 0) as in 2002; `% k_melee_cursor_count` of 2002 is not exact here; open: one cdecl call
-t_battlefield::get_new_cursor(t_screen_point)	a54b60b2ac65	2002 has 5 calls fewer (no is_network_game, no select_target); the rest equal but for 1 byte twice
+t_battlefield::get_new_cursor(t_screen_point)	344fb7fbcf04	2002 has 5 calls fewer (no is_network_game, no select_target); the rest equal but for 1 byte twice
 t_battlefield::get_placement_points(const t_map_point_2d &, t_combat_creature &, int)	12f32d152ff1	equal but for 1 byte at the destructor of the point list
 t_battlefield::get_range_factor(const t_combat_creature &, const t_combat_creature &) const	09092dd7e062	`int factor` as in 2002; the extra argument is Complete's
 t_battlefield::get_ranged_target(const t_combat_creature &, const t_combat_creature &) const	289215b53daa	equal but for Complete's extra argument
@@ -245,11 +245,11 @@ t_battlefield::is_remote_controlled(const t_combat_creature &) const	b27ac933aa1
 t_battlefield::left_button_down(const t_screen_point &)	1feb03bdc0a3	Complete's own: m_is_dialog_delay
 t_battlefield::left_click(const t_screen_point &)	b69dbea3fcba	Complete's own: m_is_dialog_delay; the rest equal
 t_battlefield::lost_remote_player(bool)	6a230afcd020	Complete's own: m_lost_remote_player
-t_battlefield::missile_impact(t_combat_creature &, t_direction, t_counted_ptr<t_combat_creature>, bool, t_combat_action_message)	b903651af17e	2002 calls set_current_direction without the test before it; test is Complete's
+t_battlefield::missile_impact(t_combat_creature &, t_direction, t_counted_ptr<t_combat_creature>, bool, t_combat_action_message)	628c7ed0b4a7	2002 calls set_current_direction without the test before it; test is Complete's
 t_battlefield::missile_strike(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_missile_strike_data)	a7802257d848	compiled without the switch, with the radius 1, has_ability(k_ability_area_effect) and target++: equal; target++ is not exact here, the switch would have to cost 7 to 24 tuples more
 t_battlefield::move_to_attack(t_abstract_combat_object *, const t_map_point_2d &, bool)	698d586d8751	`returns` parameter is Complete's; the rest equal
 t_battlefield::multi_attack(t_combat_creature &, t_attackable_object &, bool, const t_combat_action_message &, bool)	cbf6bf65af0d	2002 has 4 calls fewer (no get_attack_range, no second get_multi_attack_targets): another version, not explained place by place
-t_battlefield::open_spellbook(t_window *)	bb9aa5e86a2f	2002 has 6 calls fewer (no get_context, get_adventure_frame, hide_movement_shading); frame below 128 bytes there; the rest equal
+t_battlefield::open_spellbook(t_window *)	40c883a397f4	2002 has 6 calls fewer (no get_context, get_adventure_frame, hide_movement_shading); frame below 128 bytes there; the rest equal
 t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object>, const t_map_point_3d &)	5fa4ed0de19d	asserts get_position() == position and get_list_position() == 0 as in 2002 (operator== of t_map_point_3d is first emitted here)
 t_battlefield::place_obstacle(const t_combat_object_model_cache &, const t_map_point_2d &)	d4367d0e83a0	equal but for Complete's extra constructor argument
 t_battlefield::raw_cell_hit_test(const t_point_2d<t_rational<int> > &, t_map_point_2d &) const	4420c5726e3c	2002 flips is_left behind the distance; not exact here, stays
@@ -257,7 +257,7 @@ t_battlefield::read(std::streambuf &, t_combat_context *)	5c1d9c7bc888	compiled 
 t_battlefield::right_click(const t_screen_point &)	ee1a2a9e73ea	2002 has 6 calls fewer (no is_network_game, no shading test): another version of the body, not explained place by place
 t_battlefield::select_next_creature()	7b6bd6008189	creature = 0 and the asserts on m_delayed_actions/m_attacks.empty() as in 2002; open: 8 bytes before the first
 t_battlefield::select_targets(const t_combat_creature_list &)	9d4871049684	nested ifs, `current = position; position++` and target++ as in 2002; before: end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::set_acting(t_combat_creature *)	1f7b2e8ec854	asserts of 2002; hide_movement_shading and the last loops are Complete's; 2002 has one member call after choose_action
+t_battlefield::set_acting(t_combat_creature *)	ff8265a48dd1	asserts of 2002; hide_movement_shading and the last loops are Complete's; 2002 has one member call after choose_action
 t_battlefield::set_auto_combat(bool, bool)	dd5dc0e2b50e	another body in 2002 (14 calls against 7), not explained place by place
 t_battlefield::set_buttons()	3a2a017a291e	four places with other calls in 2002 (is_local, is_open); another version of the body, not explained place by place
 t_battlefield::set_current_action(t_combat_actor &, t_combat_actor_action_id, int)	d6fb7bb50d2c	assert(m_animation_count == 0) as in 2002, offset proves the member
@@ -269,8 +269,8 @@ t_battlefield::set_influences()	06fa6c05c26e	creatures_begin()/creatures_end() a
 t_battlefield::set_preset_passability_maps(const std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &)	5b2db3cc9e36	locals and asserts read; 2002 has an older switch and t_combat_window* as a local, whole arms differ
 t_battlefield::show_multi_attack_targets(t_combat_creature &, t_attackable_object &, const t_screen_point &, bool)	df9d0d6eee05	order of the locals as in 2002; the range arguments are Complete's
 t_battlefield::stamp(t_abstract_combat_object *, const t_combat_footprint &, const t_map_point_2d &)	c3bc5f496fab	compiled with one more assignment of a constant to a local inside the loop of the rows: equal; which local it is is not known, a dead store that the release build does not show
-t_battlefield::start_animation(t_combat_creature &, t_spell, t_handler_1<t_window *>, const t_combat_action_message &)	c37028f696ce	Complete copies the handler before calling it; the rest equal
-t_battlefield::start_damage_spell(t_counted_ptr<t_combat_creature>, t_combat_creature &, int, t_spell, const t_combat_action_message &)	6fee8d12908e	2002 has one member call with an argument in front of apply_damage and a larger frame; unknown which
+t_battlefield::start_animation(t_combat_creature &, t_spell, t_handler_1<t_window *>, const t_combat_action_message &)	644e0768c01a	Complete copies the handler before calling it; the rest equal
+t_battlefield::start_damage_spell(t_counted_ptr<t_combat_creature>, t_combat_creature &, int, t_spell, const t_combat_action_message &)	d6bae5ec323e	2002 has one member call with an argument in front of apply_damage and a larger frame; unknown which
 t_battlefield::start_pre_action_animation(t_combat_creature &, t_spell, const t_combat_action_message &)	c938b06abf6a	assert and message as in 2002
 t_battlefield::unstamp(t_abstract_combat_object *, const t_combat_footprint &, const t_map_point_2d &)	28fbfd49ac62	compiled with one more assignment of a constant to a local inside the loop of the rows: equal; which local it is is not known, a dead store that the release build does not show
 t_battlefield::update_state()	99cd9f569821	switch arms and nested tests as in 2002; 4 bytes left at the end

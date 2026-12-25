@@ -222,9 +222,14 @@ void t_adventure_map_window::left_double_click(t_mouse_event const& event)
 		if (tile_hit_test(event.point, point))
 		{
 			point.level = get_view_level();
-			if (!army->get_path().empty() && army->get_destination() == point
-			    && army->get_movement() >= army->get_next_step_cost())
-				return;
+			if (!army->get_path().empty() && army->get_destination() == point)
+			{
+				// Evidence: place and length of the assertion are those of the debug build, the words
+				// are ours; it asks the army for a number.
+				assert(army->get_next_step_cost() > 0);
+				if (army->get_movement() >= army->get_next_step_cost())
+					return;
+			}
 		}
 	}
 	if (object != 0 && object->is_visible_to(get_team_view()))
@@ -846,6 +851,9 @@ void t_adventure_map_window::clear_spell_targeter()
 VA(0x004f8a90, 0xe4)
 void t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter> targeter)
 {
+	// Evidence: the debug build has a second assertion here, about a counted pointer among the
+	// members; which one is not known.
+	assert(targeter);
 	m_spell_targeter = targeter;
 	update_cursor();
 }

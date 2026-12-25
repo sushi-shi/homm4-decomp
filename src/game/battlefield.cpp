@@ -2366,11 +2366,11 @@ void t_battlefield::preload_flinch(t_combat_creature& creature)
 VA(0x00568ee0, 0x2fb)
 void t_battlefield::check_ranged_retaliation(t_combat_creature* creature, t_combat_creature* target)
 {
+	t_combat_creature* victim = 0;
+
 	if (creature->has_retaliated() || !can_shoot(*creature) || !creature->is_awake())
 		return;
-
-	t_combat_creature* victim = get_ranged_target(*creature, *target);
-
+	victim = get_ranged_target(*creature, *target);
 	assert(victim != 0);
 	if (victim == 0)
 		return;
@@ -3028,8 +3028,9 @@ t_combat_creature* t_battlefield::creature_hit_test(t_screen_point const& point)
 
 	if (cell_hit_test(point, cell))
 	{
-		t_combat_creature* creature = m_map.get(cell).get_creature();
+		t_combat_creature* creature = 0;
 
+		creature = m_map.get(cell).get_creature();
 		if (creature != 0)
 			return creature;
 	}

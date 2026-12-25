@@ -14,7 +14,7 @@ t_quicksand_spell::begin_remote_casting(const t_combat_target_list &)	f3201315b7
 t_quicksand_spell::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand_spell::get_cancel_weight(const t_combat_creature &) const	e0d974215032	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
 t_quicksand_spell::initiate_remote_casting()	2e1cb2ba190d	locals, early ways out and the loops as in 2002; the shader is Complete's; on_placed has 12 bytes more there without a call
-t_quicksand::on_placed()	daa113bad70b	+12 not explained: the loop has 9 bytes more in 2002, in front of position + offset, and its last jump is a far one for that (3); neither a named bool, an index, an int nor `continue` gives the 9
+t_quicksand::on_placed()	daa113bad70b	compiled with `continue` for the squares that are not covered and one more assignment of a constant to a local inside the loop of the rows: equal; the same dead store as in t_battlefield::stamp, which local it is is not known
 t_quicksand_spell::can_cast(const t_map_point_2d &) const	3c1584573198	only the places of the members, 3 bytes at each use: the shader and its map in front of them are Complete's
 t_quicksand_spell::can_cast(const t_screen_point &) const	8fa98392333b	only the places of the members, 3 bytes at each use: the shader and its map in front of them are Complete's
 t_quicksand_spell::count_squares(const t_map_point_2d &) const	b66c2e9e67d6	only the places of the members, 3 bytes at each use: the shader and its map in front of them are Complete's

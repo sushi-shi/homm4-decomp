@@ -5,7 +5,6 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
-#include "button_bitmaps.h"
 #include "button_cache.h"
 #include "combat_model_window.h"
 #include "creature_traits.h"

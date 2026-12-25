@@ -85,9 +85,12 @@ of the addresses or a copy in another unit can tell where a helper stood.
   call with field access for a better score.
 - A helper that the release build expanded everywhere still belongs in the source.
 - Write `inline` only where the map or the emission order shows it. Do not add it to force an expansion.
-- Find the natural source first: no inline pragmas, dummy statements, unused declarations, extra braces, `volatile` or
-  self-assignments to steer the compiler. When none is found, such a lever is accepted only if it makes the function exactly
-  100%, and then it is flagged: `// FLAGGED FOR CLEANUP (accepted for 100%): ...` above the function, plus a row in
+- What a developer could simply have written is source, no trick: braces round a single statement, a closing `return;`,
+  parentheses in a `return`. If the code asks for such a form and nothing proven speaks against it, it goes in, with a word
+  beside it that it is chosen and not proven.
+- Find the natural source first: no inline pragmas, dummy statements, unused declarations, invented blocks or helpers,
+  `volatile` or self-assignments to steer the compiler. When none is found, such a lever is accepted only if it makes the
+  function exactly 100%, and then it is flagged: `// FLAGGED FOR CLEANUP (accepted for 100%): ...` above the function, plus a row in
   [docs/cleanup/levers.md](docs/cleanup/levers.md). A lever never replaces something proven, and no other function may fall
   for it. The search for the real source goes on once the whole executable matches.
 - Do not split, reorder or rename headers only to change a score.

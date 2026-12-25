@@ -1,20 +1,19 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-t_adventure_map::add_turn_time(int)	8b6d674f6250	leaf5	read with its callers, nothing written out
-t_adventure_map::can_choose_position() const	ceb6b69e7183	leaf5	read with its callers, nothing written out
-t_adventure_map::decrement_victory_timer()	61a4381bd104	h4-codecs	exact with SP5 and with RTM; get_winning_team was lost, 2002 has it
-t_adventure_map::get_caravans()	e7acab2f18a9	leaf5	read with its callers, nothing written out
-t_adventure_map::get_caravans() const	e7acab2f18a9	leaf5	read with its callers, nothing written out
-t_adventure_map::get_expansion() const	4e65a875c786	leaf5	a second getter is proven: with m_expansion choose_next_month_creature falls to 92.59 (SP5) and from exact to 92.63 (RTM)
-t_adventure_map::get_new_caravan_id()	95e2ee780a34	leaf5	read with its callers, nothing written out
-t_adventure_map::get_players() const	779704e8671c	leaf5	read with its callers, nothing written out
-t_adventure_map::get_saved_combat() const	7735104da422	leaf5	2002 returned a plain t_saved_combat* and was not const; Complete keeps a copy at 0x4a8ef0 that returns the counted pointer
-t_adventure_map::get_saved_game_version() const	2d5db7d53fb0	leaf5	read with its callers, nothing written out
-t_adventure_map::get_turn_time() const	dda89e8bde56	leaf5	read with its callers, nothing written out
-t_adventure_map::has_standard_victory_condition() const	c7216dd36830	leaf5	a double of ours: 2002 has only get_standard_victory_condition; see for-owners.md
-t_adventure_map::is_blocked(const t_adv_map_point &) const	b19182e2e945	h4-codecs	exact; the static pointer to the offsets is this edition's, 2002 and the Chinese edition call get_direction_offset
-t_adventure_map::is_land(const t_level_map_point_2d &) const	7ab05ac15d1d	leaf5	the body moved to t_abstract_adventure_tile::is_land in Complete
-t_adventure_map::is_ocean(const t_level_map_point_2d &) const	313e2fdbd05d	leaf5	2002: !is_land(point); see the note at the function
-t_adventure_map::is_replay_map() const	b6f57be58223	leaf5	read with its callers, nothing written out
-t_adventure_map::set_day(int)	97c5d79fcd96	leaf5	read with its callers, nothing written out
-t_adventure_map::set_turn_time(int)	fc75c7983c08	leaf5	read with its callers, nothing written out
+t_adventure_map::add_turn_time(int)	8b6d674f6250	h4-codecs	not in 2002
+t_adventure_map::can_choose_position() const	ceb6b69e7183	h4-codecs	a getter, no body in 2002
+t_adventure_map::decrement_victory_timer()	61a4381bd104	h4-codecs	only counts down, as in 2002; the caller asks get_winning_team
+t_adventure_map::get_caravans()	e7acab2f18a9	h4-codecs	a getter; 2002 has the one without const
+t_adventure_map::get_caravans() const	e7acab2f18a9	h4-codecs	a getter; 2002 has the one without const
+t_adventure_map::get_expansion() const	4e65a875c786	h4-codecs	a getter, not in 2002; the name is ours. A second getter is proven: with m_expansion choose_next_month_creature falls to 92.59 (SP5) and from exact to 92.63 (RTM)
+t_adventure_map::get_new_caravan_id()	95e2ee780a34	h4-codecs	not in 2002
+t_adventure_map::get_players() const	779704e8671c	h4-codecs	the getter of 2002, there with t_shared_ptr
+t_adventure_map::get_saved_combat() const	7735104da422	h4-codecs	2002 returns the plain pointer; Complete keeps a copy at 0x4a8ef0 that returns the counted one
+t_adventure_map::get_saved_game_version() const	2d5db7d53fb0	h4-codecs	a getter, not in 2002
+t_adventure_map::get_turn_time() const	dda89e8bde56	h4-codecs	a getter, not in 2002
+t_adventure_map::has_standard_victory_condition() const	c7216dd36830	h4-codecs	the same as get_standard_victory_condition, which is the name of 2002: to be replaced in adventure_frame.cpp and removed
+t_adventure_map::is_land(const t_level_map_point_2d &) const	7ab05ac15d1d	h4-codecs	2002 asserts something first and has one call more; its callers are exact with this body
+t_adventure_map::is_ocean(const t_level_map_point_2d &) const	313e2fdbd05d	h4-codecs	decided: the comment in the header says what follows from each body
+t_adventure_map::is_replay_map() const	b6f57be58223	h4-codecs	a getter, not in 2002, where set_is_replay_map is
+t_adventure_map::set_day(int)	97c5d79fcd96	h4-codecs	not in 2002
+t_adventure_map::set_turn_time(int)	fc75c7983c08	h4-codecs	not in 2002

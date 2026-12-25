@@ -1,4 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
+show_upgraded_hero_skill(t_hero *, t_skill, t_basic_dialog *)	039baa378b19	h4-combatwin	read beside 2002, no difference
 t_war_institute::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	34cd4835fdf8	tidy0	from 2002 (its size is the same): (*army)[i], the counter of the first loop, player. learn_skill, update_class, ok_dialog and select_heroes_dialog have other parameters there
+t_war_institute::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	c9b64b720c34	h4-combatwin	read beside 2002, no difference
+t_war_institute::ai_value_to_hero(const t_hero *, const t_creature_array *) const	2458ee1665ea	h4-combatwin	read beside 2002, no difference
+t_war_institute::get_upgradable_skills(t_hero *) const	685df3483c32	h4-combatwin	read beside 2002, no difference
+t_war_institute::get_version() const	e8bbd2f875d0	h4-combatwin	read beside 2002, no difference
+t_war_institute::has_upgradable_skills(t_hero *) const	acfce7098f2d	h4-combatwin	read beside 2002, no difference
+t_war_institute::read(std::streambuf &, const t_qualified_adv_object_type &, int)	0b6464d956b4	h4-combatwin	read beside 2002, no difference
+t_war_institute::read_from_map(std::streambuf &, t_progress_handler *)	c7d6978008f2	h4-combatwin	read beside 2002, no difference
+t_war_institute::right_click(const t_mouse_event &, t_adventure_frame *)	e30705b07518	h4-combatwin	read beside 2002, no difference
 t_war_institute::select_heroes_dialog(const std::vector<t_hero *> &, const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	ea631a55e611	tidy0	2002 takes a t_window, as the dialog does; the rest agrees with it
+t_war_institute::t_war_institute(const std::string &)	0b68be81f4f5	h4-combatwin	read beside 2002, no difference
+t_war_institute::t_war_institute(const t_skill_set &, const std::string &)	9589e3039108	h4-combatwin	read beside 2002, no difference
+t_war_institute::visit(t_hero *)	b4f911769096	h4-combatwin	read beside 2002, no difference
+t_war_institute::write(std::streambuf &) const	4de804c08453	h4-combatwin	read beside 2002, no difference

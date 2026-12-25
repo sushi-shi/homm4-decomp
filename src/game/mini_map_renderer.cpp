@@ -604,6 +604,10 @@ void t_mini_map_renderer::t_impl::on_visibility_changed(int team, int level, t_v
 		on_terrain_changed(points);
 }
 
+// Draws the tiles inside of the rectangle, and over them the frame of the part that the adventure window shows.
+//
+// Evidence: the local pointer to the tile color map. The number of variables in front decides the order of a product in view_to_mini,
+// which is copied here; with the pointer it is the game's with both compilers. The game of 2002 had no tile colors yet.
 VA(0x007a0470, 0x382)
 void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 {
@@ -619,9 +623,10 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 			shroud_transition_map = 0;
 
 		std::vector<unsigned short> tile_colors;
+		t_tile_color_map const*     tile_color_map = m_tile_color_map.get();
 
-		if (m_tile_color_map.get() != 0)
-			build_tile_color_table(m_tile_color_map->get_max_color() + 1, tile_colors);
+		if (tile_color_map != 0)
+			build_tile_color_table(tile_color_map->get_max_color() + 1, tile_colors);
 
 		int                  map_size = m_map.get_size();
 		int                  view_area = m_view_size.x * m_view_size.y;

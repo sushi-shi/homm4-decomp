@@ -58,7 +58,7 @@ void set_music_volume(int volume)
 		if (g_playing_music.sound->is_playing())
 		{
 			g_playing_music.sound->set_volume(volume, false);
-			if (volume <= -10000)
+			if (volume <= k_silent)
 				g_playing_music.sound->stop(true);
 		}
 		else

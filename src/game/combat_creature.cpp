@@ -1410,7 +1410,7 @@ int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell
 	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
 }
 
-// Folded with change_spell_points.
+// Dead in retail (never called): does the same as change_spell_points.
 void t_combat_creature::increase_spell_points(int amount)
 {
 	m_spell_points += amount;

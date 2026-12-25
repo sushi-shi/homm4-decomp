@@ -1400,6 +1400,15 @@ void t_army_dialog_base::restore(t_drag_artifact_source* window)
 		stack->add_to_backpack(artifact, window->get_backpack_slot());
 }
 
+t_stack_with_backpack* t_army_dialog_base::get_selected_stack()
+{
+	if (m_selected_army == 0)
+		return 0;
+	if (m_selected_slot < 0)
+		return 0;
+	return dynamic_cast<t_stack_with_backpack*>(&(*m_selected_army)[m_selected_slot]);
+}
+
 VA(0x00537e50, 0x56)
 void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, int position)
 {
@@ -1606,6 +1615,11 @@ bool t_army_dialog_base::is_restricted(bool army) const
 	if (army)
 		return m_army != 0 && m_army->get_owner_number() != player_number;
 	return m_creatures != 0 && m_creatures->get_owner_number() != player_number;
+}
+
+bool t_army_dialog_base::is_restricted(t_creature_array const* creatures) const
+{
+	return is_restricted(creatures == m_army);
 }
 
 VA(0x00538910, 0x24)

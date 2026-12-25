@@ -35,10 +35,7 @@ public:
 	virtual ~t_creature_purchaser();
 
 	void                    apply_charges(t_town& town);
-	t_material_array const& get_cost() const
-	{
-		return m_cost;
-	}
+	t_material_array const& get_cost() const;
 	void  go_shopping(t_town& town, t_creature_array& army, t_creature_array* other, bool pay_later);
 	void  go_shopping(t_adv_dwelling& dwelling, t_creature_array& army);
 	float query_shopping_value(); // what the best purchases are worth

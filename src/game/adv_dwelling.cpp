@@ -176,12 +176,12 @@ namespace
 		return choices[random(choices.size())];
 	}
 
-	int to_base_class_map_format_version(int version)
+	inline int to_base_class_map_format_version(int version)
 	{
 		return version;
 	}
 
-	int to_base_class_save_format_version(int version)
+	inline int to_base_class_save_format_version(int version)
 	{
 		if (version == 0)
 			return 0;
@@ -190,7 +190,7 @@ namespace
 		return 2;
 	}
 
-	int random_to_base_class_map_format_version(int version)
+	inline int random_to_base_class_map_format_version(int version)
 	{
 		if (version == 0)
 			return 0;
@@ -280,7 +280,7 @@ bool t_adv_dwelling::write(std::streambuf& stream) const
 	return true;
 }
 
-inline void t_adv_dwelling::set_initial_values(t_creature_type type)
+void t_adv_dwelling::set_initial_values(t_creature_type type)
 {
 	t_creature_traits const& traits = get_traits(type);
 	int                      experience = g_guard_experience[traits.level - 1];
@@ -291,7 +291,7 @@ inline void t_adv_dwelling::set_initial_values(t_creature_type type)
 	m_population = traits.growth * k_population_unit;
 }
 
-inline void t_adv_dwelling::grow(int population)
+void t_adv_dwelling::grow(int population)
 {
 	m_population += population;
 }

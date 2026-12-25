@@ -147,11 +147,11 @@ extern t_animation_cache    g_sample_cursor;
 extern t_key_code           g_chat_key;
 
 void        disable_newer_creature_cheats();
-void        choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window);
-void        choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window);
-void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
-std::string get_skill_name(t_skill_type skill);
-bool        possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
+static void        choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window);
+static void        choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window);
+static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
+static std::string get_skill_name(t_skill_type skill);
+static bool        possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
 
 // Dead in retail (never read):
 DATA(0x00a992a8)
@@ -402,10 +402,7 @@ public:
 	{
 		return m_origin;
 	}
-	t_bink_window& get_bink_window() const
-	{
-		return *m_bink_window;
-	}
+	t_bink_window& get_bink_window() const;
 	void init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_movie);
 
 private:
@@ -422,6 +419,11 @@ struct t_win_lose_movie
 	char const* sound_name;
 	bool        unknown;
 };
+
+t_bink_window& t_win_lose_window::get_bink_window() const
+{
+	return *m_bink_window;
+}
 
 VA(0x004a3450, 0x1ff)
 t_win_lose_window::t_win_lose_window(t_window* parent, t_handler handler)
@@ -3041,7 +3043,7 @@ void learn_skill_cheat(t_army* army, int slot, t_window* window)
 }
 
 VA(0x004b8430, 0x2b4)
-void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window)
+static void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type primary_skill, t_window* window)
 {
 	t_hero*                      hero = army_and_hero.second;
 	t_handler_1<t_skill_type>    type_handler;
@@ -3068,7 +3070,7 @@ void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_
 }
 
 VA(0x004b86f0, 0xa7)
-std::string get_skill_name(t_skill_type skill)
+static std::string get_skill_name(t_skill_type skill)
 {
 	std::string name = get_name(t_skill(skill, k_mastery_basic));
 
@@ -3076,7 +3078,7 @@ std::string get_skill_name(t_skill_type skill)
 }
 
 VA(0x004b87a0, 0x280)
-void choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window)
+static void choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window)
 {
 	t_hero*                      hero = army_and_hero.second;
 	t_handler_1<t_skill>         level_handler;
@@ -3094,7 +3096,7 @@ void choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill
 }
 
 VA(0x004b8a20, 0x3cd)
-void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill)
+static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill)
 {
 	t_army*            army = army_and_hero.first;
 	t_hero*            hero = army_and_hero.second;
@@ -3131,7 +3133,7 @@ void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skil
 }
 
 // Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
-bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
+static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
 {
 	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= 5)
 		return false;

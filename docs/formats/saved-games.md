@@ -364,7 +364,7 @@ The heroes of a list are a heap with the strongest first. A hero:
 
 ## A combat that goes on
 
-`t_saved_combat::write` 0x0080DEA0, `read` 0x0080DAF0. Followed from the code alone; no saved game with it was at hand.
+`t_saved_combat::write` 0x0080DEA0, `read` 0x0080DAF0.
 
 | Type | Meaning |
 |---|---|

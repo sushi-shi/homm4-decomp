@@ -473,10 +473,9 @@ void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 VA(0x0079e5a0, 0xba)
 float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
-	t_player*               player = army.get_owner();
-	t_material_array const& funds = player->ai_get_discretionary_funds();
+	t_player* player = army.get_owner();
 
-	if (funds < m_cost)
+	if (player->ai_get_discretionary_funds() < m_cost)
 		return 0.0f;
 
 	t_material_array cost = player->get_material_values() * m_cost;

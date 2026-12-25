@@ -410,7 +410,7 @@ t_bitmap_group* t_layout_cache_data::do_read(std::streambuf& stream, t_progress_
 	if (group.read(stream, handler))
 	{
 		// Evidence: the function calls get_main_window_rect and does nothing with the result.
-		t_screen_rect window_rect = get_main_window_rect();
+		t_screen_rect window_rect = get_main_window_rect(); // Dead in retail (never read)
 
 		if (m_origins.size() == 0)
 		{
@@ -777,7 +777,7 @@ void t_town_window::create_building_image(t_town_building building, int height)
 
 	t_screen_point position = rect.top_left();
 	// Evidence: the function computes this point and does nothing with it.
-	t_screen_point origin = to_client(m_backdrop_window->get_screen_rect().top_left());
+	t_screen_point origin = to_client(m_backdrop_window->get_screen_rect().top_left()); // Dead in retail (never read)
 	t_button*      button = new t_button(position, m_backdrop_window);
 
 	button->set_visible(false);
@@ -1426,7 +1426,7 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 	t_bitmap_layer const&     first_layer = (*animation)[0];
 	t_screen_rect             animation_rect = animation->get_rect();
 	t_window*                 window = old_window;
-	t_bitmap_layer_window*    layer_window;
+	t_bitmap_layer_window*    layer_window; // the parent keeps each of them
 	t_screen_rect             rect;
 
 	rect = animation_rect - first_layer.get_rect().top_left();
@@ -1457,7 +1457,7 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 		}
 	}
 
-	t_animated_window* animated_window = new t_animated_window(animation, origin, 100, window);
+	t_animated_window* animated_window = new t_animated_window(animation, origin, 100, window); // the parent keeps it
 
 	return window;
 }
@@ -1952,6 +1952,7 @@ void t_town_window::create_dwelling_icons()
 	{
 		// Evidence: the debug build keeps the new window in a variable, 9 bytes,
 		// and nothing reads it.
+		// the parent keeps it
 		t_bitmap_layer_window* rings = new t_bitmap_layer_window(layer, -origin, m_background);
 	}
 	for (i = 0; i < k_dwelling_icon_count; i++)

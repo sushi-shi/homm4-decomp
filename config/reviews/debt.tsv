@@ -193,11 +193,6 @@ bare block	src/game/abstract_adventure_map.cpp	{	init destroys each of its two r
 bare block	src/game/town_window.cpp	{	The first dialog of the caravans is destroyed before the dialog that the player chose opens.
 bare block	src/game/campaign_file_header.cpp	{	The filter writes its rest into the buffer when it is destroyed, and that has to come before copy_buffer.
 bare block	src/game/adventure_map.cpp	{	The filters write their rest, and the list of waiting objects ends, before the next statement: 2002 has the destructors at the same places and no helper.
-device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 bare number:font size	*	*get_font(*	The name of the function says what the number is. Equal sizes had no common name: the Chinese edition changed single ones, 16 to 18 in dialog_booty, mage_guild_window and new_map_dialog, 16 to 14 in dialog_marketplace. A size that stands in a file for three places of one kind has a name there.
 bare number:color	*	*t_pixel_24*(*	The three numbers are the color, and what it is for stands beside them, most often set_drop_shadow. The code makes it at each place, so there was no object with a name.
 bare number:screen size	*	*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
@@ -368,5 +363,17 @@ same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_fo
 same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
-device for the inliner	src/game/window_background.cpp	t_screen_rect*layer_rect;	The debug build of 2002 constructs it: without it one call is missing there.
 said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.
+device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+warning of clang:integer-division	src/game/ai_value.cpp	*	Retail bug, with a remark there.
+warning of clang:integer-division	src/game/player.cpp	*get_nobility_bonus() / 100;	Retail bug, with a remark there.
+warning of clang:integer-division	src/game/angle.cpp	*distance.y / 2*	Half a pixel is lost, which no player can see.
+warning of clang:integer-division	src/game/combat_model_window.cpp	position.y = *	Half a pixel is lost, which no player can see.
+warning of clang:integer-division	src/game/dialog_campaign.cpp	/ (data->*	The bits of a second make whole bytes.
+device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*caster.belongs_to_defender();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/window_background.cpp	t_screen_rect*layer_rect;*	The debug build of 2002 constructs it: without it one call is missing there.
+assignment in a condition	src/game/ai_value.cpp	*(at_sea = effect.affects_sea())*	So it stays without a value where affects_land() is false. That is what the game does, and the remark there says what comes of it.

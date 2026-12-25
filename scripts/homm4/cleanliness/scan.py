@@ -12,6 +12,7 @@ import re
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
+from itertools import takewhile
 from pathlib import Path
 
 from clang import cindex
@@ -47,6 +48,9 @@ WARNINGS = ("uninitialized", "sometimes-uninitialized", "conditional-uninitializ
             "constant-conversion", "string-compare", "string-plus-int", "sizeof-pointer-memaccess", "memset-transposed-args",
             "unreachable-code", "delete-non-virtual-dtor", "array-bounds", "division-by-zero", "shift-count-overflow",
             "for-loop-analysis", "infinite-recursion")
+#: One more that clang does not know: a division of whole numbers whose result becomes a float, when the fraction is gone.
+REAL = (T.FLOAT, T.DOUBLE)
+CASTS = (K.CXX_STATIC_CAST_EXPR, K.CSTYLE_CAST_EXPR, K.CXX_FUNCTIONAL_CAST_EXPR)
 #: The statements that have others inside, and expressions whose result is what they do.
 NESTED = {K.IF_STMT, K.FOR_STMT, K.WHILE_STMT, K.DO_STMT, K.SWITCH_STMT, K.COMPOUND_STMT, K.CXX_TRY_STMT, K.CASE_STMT, K.DEFAULT_STMT,
           K.LABEL_STMT}
@@ -303,6 +307,10 @@ class Scan:
 
     def binary_operator(self, cursor, above):
         name, sides = cursor.binary_operator.name, [strip(child) for child in cursor.get_children()]
+        if name == "Div" and cursor.type.get_canonical().kind not in REAL:
+            around = list(takewhile(lambda parent: parent.kind in (*THROUGH, *CASTS), reversed(above)))
+            if any(parent.type.get_canonical().kind in REAL for parent in around):
+                self.site(WARNING, "integer-division", cursor)
         if name == "Assign":
             self.number(sides[0].referenced, sides[1])
         if name == "Assign" and sides[0].kind == K.MEMBER_REF_EXPR and self.text(sides[0]) == self.text(sides[1]):

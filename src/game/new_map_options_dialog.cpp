@@ -162,7 +162,7 @@ void t_new_map_options_dialog::human_checkbox_click(t_button* button, int player
 		return;
 
 	// Evidence: the debug build computes the place and does not use it.
-	t_player_setup_controls& controls = m_controls[player];
+	t_player_setup_controls& controls = m_controls[player]; // Dead in retail (never read)
 
 	set_human(player, button->is_pressed());
 

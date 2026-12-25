@@ -1,17 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::t_summon_smoke::can_cast_here(const t_map_point_2d &, std::string *) const	3b7dafcdf12d	equal to 2002
+-::t_summon_smoke::execute(t_combat_creature &)	25215e5ec6a2	equal to 2002: the unknown function is start >> 4, the caster's cell, which nothing uses; before: open: 2002 calls one function more that gives a 3D point of the caster into a further local; its name is not known
 -::t_summon_smoke::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
 -::t_summon_smoke::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 -::t_summon_smoke::get_footprint_size() const	6605b31d9ee5	equal to 2002
+-::t_summon_smoke::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d)	fef9dfe9d16f	two times 3 bytes, both one local that lies at 0x80 here and one word farther in 2002: the frame; the rest is equal
 -::t_summon_smoke::place_smoke()	a478c1fa86c9	equal to 2002
 -::t_summon_smoke::t_summon_smoke(t_battlefield &, t_spell)	421a6d7ef8df	equal to 2002
 get_nearby_terrain(t_battlefield &, t_map_point_2d, int)	bf1cdc3249b8	equal to 2002
 t_summon_obstacle::can_cast_here(const t_map_point_2d &, std::string *) const	9d9a116682b4	equal to 2002
+t_summon_obstacle::execute(t_combat_creature &)	aa055f6ca798	compiled with random(total) for the generator of the battlefield and with the type in a local on top: equal. With that local RTM stays exact and SP5 falls to 91.37, so it is not written; before: 2002 draws with one call, Complete with the battlefield's generator and its ids, and leaves with a total of 0 (-2 calls, +2 calls and their bytes); 2002 keeps the type in a local (+6), with that RTM stays exact and SP5 falls to 91.37, so it is not written; the other 3 + 3 are the name of hit_points or of name, whose places are farther from EBP there; before: the return for a total of 0 is Complete's (two destructor calls less in 2002); 2002 fits a type declared on top (-9), but the game's code wants it unnamed; rest is the frame
 t_summon_obstacle::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
 t_summon_obstacle::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 t_summon_obstacle::get_footprint_size() const	3611020e0285	equal to 2002
 t_summon_obstacle::t_summon_obstacle(t_battlefield &, t_spell)	b4f911769096	equal to 2002
--::t_summon_smoke::execute(t_combat_creature &)	25215e5ec6a2	equal to 2002: the unknown function is start >> 4, the caster's cell, which nothing uses; before: open: 2002 calls one function more that gives a 3D point of the caster into a further local; its name is not known
--::t_summon_smoke::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d)	fef9dfe9d16f	two times 3 bytes: the temporaries lie 4 bytes farther from EBP in 2002, one local more that no call shows
-t_summon_obstacle::execute(t_combat_creature &)	4e0852efa90a	2002 draws with one call, Complete with the battlefield's generator and its ids, and leaves with a total of 0 (-2 calls, +2 calls and their bytes); 2002 keeps the type in a local (+6), with that RTM stays exact and SP5 falls to 91.37, so it is not written; the other 3 + 3 are the name of hit_points or of name, whose places are farther from EBP there; before: the return for a total of 0 is Complete's (two destructor calls less in 2002); 2002 fits a type declared on top (-9), but the game's code wants it unnamed; rest is the frame

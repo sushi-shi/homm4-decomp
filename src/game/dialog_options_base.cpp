@@ -142,7 +142,8 @@ void t_dialog_options_base::create_scrollbars()
 	m_combat_speed = get_combat_animation_speed();
 	m_combat_speed_text = create_text_with_value("combat_speed_text", k_text_combat, m_combat_speed);
 	rect = m_bitmaps->find("combat_animation_speed")->get_rect();
-	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, -2, 6, false);
+	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, k_min_speed_position,
+	                            k_max_speed_position, false);
 	position = convert_speed_from_linear(m_combat_speed);
 	scrollbar->set_position(position);
 	handler = bound_handler(*this, &t_dialog_options_base::combat_speed_change);

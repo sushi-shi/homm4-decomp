@@ -3,8 +3,8 @@
 // Pointers that nobody gave a value share one object of the default value, which is made for the
 // first of them and deleted when the program ends.
 //
-// Evidence: the debug build of 2002 uses get() const, get_const, operator* and operator-> at once and
-// the other members in a later round, so only the first ones stood in the class.
+// Evidence: the debug build uses get() const, get_const, operator* and operator-> at once and the
+// other members in a later round, so only the first ones stood in the class.
 #ifndef COPY_ON_WRITE_PTR_H
 #define COPY_ON_WRITE_PTR_H
 

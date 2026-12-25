@@ -1,7 +1,7 @@
 // A shrine teaches a spell to the heroes that have the skill for it.
 //
-// Evidence: the debug map has the classes and get_alignment, get_spell_level, get_skill_type and get_skill_level; the
-// constructor, read and read_from_map have the members.
+// Evidence: the debug map has the classes and get_alignment, get_spell_level, get_skill_type and
+// get_skill_level; the constructor, read and read_from_map have the members.
 #ifndef ADV_SHRINE_H
 #define ADV_SHRINE_H
 

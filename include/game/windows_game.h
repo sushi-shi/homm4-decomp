@@ -1,4 +1,5 @@
-// The program as Windows sees it, the handlers of the mouse and the keys, and what the game asks of Windows.
+// The program as Windows sees it, the handlers of the mouse and the keys, and what
+// the game asks of Windows.
 #ifndef WINDOWS_GAME_H
 #define WINDOWS_GAME_H
 

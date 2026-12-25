@@ -1,8 +1,9 @@
 // Caches of data that come from the resource files.
 //
-// t_abstract_resource_cache_base finds a resource by its name and opens it. t_abstract_resource_cache_data adds the object that
-// is made of it. t_conversion_cache_data reads one type and makes another of it, for example the images as they are on the
-// disk and the layers of a scrollbar.
+// t_abstract_resource_cache_base finds a resource by its name and opens it.
+// t_abstract_resource_cache_data adds the object that is made of it. t_conversion_cache_data
+// reads one type and makes another of it, for example the images as they are on the disk and
+// the layers of a scrollbar.
 #ifndef ABSTRACT_RESOURCE_CACHE_H
 #define ABSTRACT_RESOURCE_CACHE_H
 

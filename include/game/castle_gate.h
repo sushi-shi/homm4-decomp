@@ -1,6 +1,7 @@
 // The gate of a castle: it opens for the defenders and can be broken.
 //
-// Evidence: the constructor 0x005bf820 gives the layout, the function tables at 0x0097ec44 the virtual functions.
+// Evidence: the constructor 0x005bf820 gives the layout, the function tables at
+// 0x0097ec44 the virtual functions.
 #ifndef CASTLE_GATE_H
 #define CASTLE_GATE_H
 

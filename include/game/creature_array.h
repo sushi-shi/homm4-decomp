@@ -1,7 +1,8 @@
 // The seven stacks of an army or a garrison.
 //
-// Evidence: the type information of the executable has the bases, and the order of the virtual functions is that of
-// their table. The constructors, read_version (0x00640680) and write (0x006403b0) have the members.
+// Evidence: the type information of the executable has the bases, and the order of the virtual
+// functions is that of their table. The constructors, read_version (0x00640680) and write
+// (0x006403b0) have the members.
 #ifndef CREATURE_ARRAY_H
 #define CREATURE_ARRAY_H
 
@@ -19,7 +20,8 @@
 class t_abstract_town;
 class t_ai_army_data_cache;
 
-// How the army stands at the begin of a battle. The names are those of the buttons in the dialog of the army.
+// How the army stands at the begin of a battle. The names are those of the buttons
+// in the dialog of the army.
 enum t_formation_type
 {
 	k_formation_loose,
@@ -71,7 +73,7 @@ public:
 
 	bool add(t_artifact const& artifact); // gives it to the leader
 	bool add(t_counted_ptr<t_creature_stack> stack, int index); // to any place if index is negative
-	bool add(t_creature_type type, int count, int index);
+	bool add(t_creature_type type, int count, int index = -1);
 	void add_bonus(t_stat_type stat, int amount);
 	void add_experience(int experience, t_adventure_frame* frame, bool equally);
 	bool add_move_bonus(int amount, t_qualified_adv_object_type const& source, int time);

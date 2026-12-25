@@ -129,10 +129,11 @@ namespace
 		t_ability_property m_properties[k_ability_count];
 	};
 
-	// Each row has a keyword, a name and a help text. The row with the headings has no known keyword.
+	// Each row has a keyword, a name and a help text. The row with the headings
+	// has no known keyword.
 	//
-	// Evidence: the debug build of 2002 has the same calls at the same places with the first two statements about the
-	// row, which the second begin() makes useless.
+	// Evidence: the debug build has the same calls at the same places with the first two statements
+	// about the row, which the second begin() makes useless.
 	VA(0x0063ec70, 0x213)
 	t_property_table::t_property_table()
 	{

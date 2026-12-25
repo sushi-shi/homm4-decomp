@@ -1,4 +1,5 @@
-// The dialog that shows which creatures the heroes raised after a combat with necromancy and resurrection.
+// The dialog that shows which creatures the heroes raised after a combat with
+// necromancy and resurrection.
 #ifndef DIALOG_NECROMANCY_H
 #define DIALOG_NECROMANCY_H
 

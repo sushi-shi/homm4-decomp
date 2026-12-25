@@ -1,5 +1,5 @@
-// The dialog with the caravans to one town, or with all of the player and all that others send to the player's towns; also those
-// that have arrived.
+// The dialog with the caravans to one town, or with all of the player and all that others send to
+// the player's towns; also those that have arrived.
 #ifndef DIALOG_CARAVAN_VIEW_H
 #define DIALOG_CARAVAN_VIEW_H
 

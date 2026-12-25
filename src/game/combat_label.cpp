@@ -1,4 +1,5 @@
-// The little window with the number of a stack, beside the creature. A hero has bars for the health and for the mana instead.
+// The little window with the number of a stack, beside the creature. A hero has bars for the health
+// and for the mana instead.
 #include "precompiled.h"
 #include "combat_label.h"
 

@@ -1,5 +1,5 @@
-// What an attack or a spell is aimed at: a creature, an object of the battlefield or a cell. The players of a network game
-// send each other lists of them.
+// What an attack or a spell is aimed at: a creature, an object of the battlefield or a cell. The
+// players of a network game send each other lists of them.
 #ifndef COMBAT_TARGET_H
 #define COMBAT_TARGET_H
 

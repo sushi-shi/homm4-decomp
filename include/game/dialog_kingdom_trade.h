@@ -62,7 +62,7 @@ protected:
 	int                          m_gold;
 	int                          m_selected_flag;
 	t_player*                    m_receiver;
-	int                          m_unknown_188; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                          m_unknown_188; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_scrollbar*                 m_scrollbar;
 };
 

@@ -4,8 +4,8 @@
 
 #include <string>
 
-// Evidence: the names and the order are those of the keywords (0x00a73cb8). The last one has the keyword of
-// k_missile_fireball a second time.
+// Evidence: the names and the order are those of the keywords (0x00a73cb8). The last one has the
+// keyword of k_missile_fireball a second time.
 enum t_missile_type
 {
 	k_missile_none = -1,

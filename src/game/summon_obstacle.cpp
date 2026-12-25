@@ -105,9 +105,10 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	if (total == 0)
 		return;
 
-	// Retail bug: the roll begins at 0, and an obstacle is taken at 0 too. So the first one of the list comes one time
-	// in `total` too often and the last one too seldom: 6 and 4 times in 15 on grass, where each of the three should
-	// have 5. (A last one of weight 1 would never come, but no table has it: the weights are 5, 10, 20 and 30.)
+	// Retail bug: the roll begins at 0, and an obstacle is taken at 0 too. So the first one of the
+	// list comes one time in `total` too often and the last one too seldom: 6 and 4 times in 15 on
+	// grass, where each of the three should have 5. (A last one of weight 1 would never come, but
+	// no table has it: the weights are 5, 10, 20 and 30.)
 	int roll = m_battlefield.get_random()(total, 0, caster.get_creature_id(), 15);
 
 	for (std::list<t_obstacle_weight>::iterator iterator = choices.begin(); iterator != choices.end(); iterator++)
@@ -121,7 +122,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	std::string                 name = choice.data->name;
 	double                      scale = m_battlefield.get_model_scale();
 	t_combat_object_model_cache model = get_combat_object_model_cache(name, scale);
-	int                         hit_points = m_caster->get_spell_power(m_spell, -1);
+	int                         hit_points = m_caster->get_spell_power(m_spell);
 	t_attackable_obstacle*      obstacle = new t_attackable_obstacle(model, hit_points);
 
 	obstacle->place(m_battlefield, position << 4);
@@ -130,7 +131,8 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	play_sound();
 }
 
-// The most frequent terrain of a square of cells. The square grows until there is an ordinary terrain in it.
+// The most frequent terrain of a square of cells. The square grows until there is
+// an ordinary terrain in it.
 static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
 {
 	int            total = 0;
@@ -242,7 +244,7 @@ void t_summon_smoke::execute(t_combat_creature& caster)
 	t_combat_action_message message(caster, get_action_text(false), k_combat_action_message_priority_2);
 
 	start = caster.get_spell_origin();
-	cell = start >> 4; // Dead in retail (never used): the build of 2002 has it
+	cell = start >> 4; // Dead in retail (never used): the debug build has it
 	end = m_battlefield.get_cell_center(m_target_cell);
 	handler = bound_handler(*this, &t_summon_smoke::impact);
 	m_battlefield.launch_missile(k_missile_potion, caster, start, end, handler, message);

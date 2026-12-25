@@ -1,7 +1,8 @@
 // What a creature of a certain size would stand on, for every cell of the battlefield.
 //
-// Evidence: the constructor 0x006252d0 and t_terrain_bit_cost_array::compute (0x006257a0) give the layouts; the names of the
-// classes and functions are those of the debug build, the names of the bits are ours.
+// Evidence: the constructor 0x006252d0 and t_terrain_bit_cost_array::compute (0x006257a0)
+// give the layouts; the names of the classes and functions are those of the debug build, the
+// names of the bits are ours.
 #ifndef COMBAT_TERRAIN_MAP_H
 #define COMBAT_TERRAIN_MAP_H
 
@@ -13,7 +14,8 @@
 class t_battlefield;
 class t_combat_creature;
 
-// The kinds of terrain under a creature follow each other, first the bare ones, then those with brush.
+// The kinds of terrain under a creature follow each other, first the bare ones,
+// then those with brush.
 enum t_terrain_bit
 {
 	k_terrain_bit_water          = 0x1,

@@ -1,4 +1,5 @@
-// The action that asks the player a question and executes one action for yes and another one for no.
+// The action that asks the player a question and executes one action for yes and
+// another one for no.
 #ifndef SCRIPT_QUESTION_H
 #define SCRIPT_QUESTION_H
 

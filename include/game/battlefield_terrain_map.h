@@ -1,4 +1,5 @@
-// The ground of a battlefield: its tiles, and the corners of the tiles with their heights and their light.
+// The ground of a battlefield: its tiles, and the corners of the tiles with their
+// heights and their light.
 #ifndef BATTLEFIELD_TERRAIN_MAP_H
 #define BATTLEFIELD_TERRAIN_MAP_H
 

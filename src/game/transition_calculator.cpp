@@ -493,7 +493,8 @@ inline int get_edge_priority(t_tile_visibility visibility)
 	return visibility;
 }
 
-// The one with the higher number is not cut in two where the tiles of a square belong to two terrains crosswise.
+// The one with the higher number is not cut in two where the tiles of a square belong
+// to two terrains crosswise.
 VA(0x008c2320, 0x16)
 inline int get_diagonal_priority(t_full_terrain_type type)
 {
@@ -582,9 +583,9 @@ protected:
 	t_tile m_tile;
 };
 
-// Goes around the four corners of a tile. The tile across the corner and the two beside it decide what reaches into the
-// tile there. The code of a transition has two bits for each corner: from the left, from the right or from both sides. What
-// only touches the corner is a transition of its own.
+// Goes around the four corners of a tile. The tile across the corner and the two beside it decide
+// what reaches into the tile there. The code of a transition has two bits for each corner: from the
+// left, from the right or from both sides. What only touches the corner is a transition of its own.
 template <class t_traits>
 class t_calculator_base : public virtual t_calculator_base_base<typename t_traits::t_tile>
 {

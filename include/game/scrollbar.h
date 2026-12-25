@@ -1,4 +1,5 @@
-// A scrollbar: a button at each end, and between them a thumb that shows the position and can be dragged.
+// A scrollbar: a button at each end, and between them a thumb that shows the
+// position and can be dragged.
 #ifndef SCROLLBAR_H
 #define SCROLLBAR_H
 

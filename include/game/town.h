@@ -1,7 +1,8 @@
 // A town on the adventure map.
 //
-// Evidence: the constructors (0x00893980 and 0x00893ba0), write (0x0089bb60) and read (0x0089bf40) have the members. The
-// debug map has the names of the functions; the names of the members are ours.
+// Evidence: the constructors (0x00893980 and 0x00893ba0), write (0x0089bb60) and read
+// (0x0089bf40) have the members. The debug map has the names of the functions; the names
+// of the members are ours.
 #ifndef TOWN_H
 #define TOWN_H
 
@@ -36,7 +37,8 @@ extern std::bitset<k_spell_count> const k_town_default_potential_spells;
 
 int const k_dwelling_count = 8; // of a town, two for each level of creatures
 
-// The population of a dwelling is counted in parts of a creature: seven days of growth, each in percent.
+// The population of a dwelling is counted in parts of a creature: seven days of
+// growth, each in percent.
 int const k_population_scale = 700;
 
 // A spell of a mage guild.
@@ -46,7 +48,8 @@ struct t_guild_spell
 	bool    is_available; // the guild has the level for it
 };
 
-// A hero of another player who lost a battle. The members have the order in which write (0x0089bb60) finds them.
+// A hero of another player who lost a battle. The members have the order in which write
+// (0x0089bb60) finds them.
 struct t_town_prisoner
 {
 	t_counted_ptr<t_hero> hero;
@@ -135,7 +138,8 @@ public:
 	}
 	bool has_built() const; // on this day
 	void init();
-	// Whether the town can ever have the building, or with the requirements, whether it can come to it by building.
+	// Whether the town can ever have the building, or with the requirements, whether it
+	// can come to it by building.
 	bool is_enabled(t_town_building building, bool check_requirements = true) const;
 	void set_start_buildings();
 	void set_start_creatures();

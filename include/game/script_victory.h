@@ -1,4 +1,5 @@
-// The actions that end the game for a player, and those that switch the usual way to win off and on.
+// The actions that end the game for a player, and those that switch the usual
+// way to win off and on.
 #ifndef SCRIPT_VICTORY_H
 #define SCRIPT_VICTORY_H
 

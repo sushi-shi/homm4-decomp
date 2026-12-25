@@ -33,6 +33,7 @@ with `true` or `false`. For what no scan sees there is the [era-review](../../.a
 | compiler expansion | the constructor, destructor, `new` or conversion that it came from |
 | evidence, address or score in a comment | short, and in the paragraph `Evidence:` |
 | said to be unused, dead code | the heading `Dead in retail (...)`, or no code |
+| argument like the default | `homm4 defaults --fix`: [default arguments](default-arguments.md) |
 | warning of clang | a verdict: our mistake, one of the game, or why it is right: [compiler warnings](compiler-warnings.md) |
 | placeholder | a proven meaning: [unresolved data fields](../todos/unresolved-data-fields.md) |
 

@@ -1,7 +1,7 @@
 // Shows recorded events of the adventure map, one after the other.
 //
-// Evidence: the class is not in the debug map. The type information has its name, the vftables 0x00978ff8 and 0x009791c0
-// have the functions; most of their names are ours.
+// Evidence: the class is not in the debug map. The type information has its name, the vftables
+// 0x00978ff8 and 0x009791c0 have the functions; most of their names are ours.
 #ifndef ADVENTURE_EVENT_PLAYBACK_BASE_H
 #define ADVENTURE_EVENT_PLAYBACK_BASE_H
 

@@ -132,8 +132,8 @@ def needless(cursor) -> str | None:
         return None
     source, target = inner[-1], cursor.type
     a, b = pointee(source.type) or source.type, pointee(target) or target
-    if source.kind == K.CALL_EXPR and source.referenced and source.referenced.kind == K.CONVERSION_FUNCTION:
-        return None                                                             # it asks for the conversion of a class
+    if source.kind == K.CALL_EXPR and source.referenced and source.referenced.kind in (K.CONVERSION_FUNCTION, K.CONSTRUCTOR):
+        return None                                               # it asks for the conversion of a class, or for its base
     if bare(a) == bare(b) and a.is_const_qualified() >= b.is_const_qualified() and (pointee(source.type) is None) == (pointee(target) is None):
         return "same type"
     if is_enum(target) and source.kind == K.BINARY_OPERATOR and source.binary_operator.name in ("Add", "Sub"):

@@ -4,7 +4,6 @@ proven name	src/game/abstract_town.cpp	invalid bitset<N> position	The text stand
 proven name	src/game/network_session.cpp	*	Complete has no t_network_session: t_network_manager took its place, and this unit holds other functions.
 same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.
 same function twice	src/game/cloud_animation.cpp	*	The type information of the game gives the two animations no common base with this function.
-same function twice	src/game/password_entry_listener.cpp	*	The type information of the game gives the two listeners no common base but t_network_message_processor.
 same function twice	src/game/army_dialog_base.cpp	t_army_dialog_town::on_towns_changed *	Two events of the listener: each has its own function in the virtual table.
 same function twice	src/game/creature_bank.cpp	*	The type information of the game gives these objects no common base with this function: each has its own body, and LINK folded them.
 same function twice	src/game/quest_site.cpp	*	The type information of the game gives these objects no common base with this function: each has its own body, and LINK folded them.
@@ -193,5 +192,5 @@ bare number:loop bound	src/game/convert_16_bit.cpp	for (i = 15; i >= 0; i--)	The
 bare number:loop bound	src/game/creature_stack.cpp	s_costs?i? = 100;	A step on ordinary ground; the table behind it has the others.
 bare number:loop bound	src/game/fireball.cpp	for (int i = 0; i < 4; i++)	To the north, the east, the south and the west.
 bare number:loop bound	src/game/hero_class_properties.cpp	costs?i? = 2000;	A price in gold; the others stand below it.
-bare number:loop bound	src/game/hero_events.cpp	for (int i = 0; i < 3; i++)	The size of the array that the function gets.
 bare number:loop bound	src/game/new_map_dialog.cpp	for (int column = 0; column < 7; column++)	A line for each column: the name and the six that can be hidden.
+enum kept as int	src/game/network_combat.cpp	int * = *->get_*	With the enums as types the function is not exact: 95.41.

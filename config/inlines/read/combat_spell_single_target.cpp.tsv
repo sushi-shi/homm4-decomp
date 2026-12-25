@@ -197,7 +197,7 @@ name	hash	by	note
 -::t_town_gate::ai_weight(const t_combat_creature &) const	e0d974215032	leaf5	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::begin_casting()	0ad05d811433	leaf5	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::begin_remote_casting(const std::list<t_combat_target> &)	39d846ec25f9	leaf5	read with the distances of 2002; conditions that end the function are returns of their own
--::t_town_gate::execute(t_combat_creature &)	5fb026741860	leaf5	read with the distances of 2002; conditions that end the function are returns of their own
+-::t_town_gate::execute(t_combat_creature &)	28ace13ca101	h4-townwin	one condition with && and ++iterator as 2002's distances want; exact with SP5 and RTM
 -::t_town_gate::get_cancel_weight(const t_combat_creature &) const	e0d974215032	leaf5	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::initiate_remote_casting()	6b4c700ca9a6	leaf5	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_town_gate::t_town_gate(t_battlefield &, t_spell)	b4f911769096	leaf5	read with the distances of 2002; conditions that end the function are returns of their own

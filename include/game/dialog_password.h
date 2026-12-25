@@ -27,10 +27,7 @@ public:
 	void close_with_result(int result);
 
 private:
-	void cancel_clicked()
-	{
-		close_with_result(0);
-	}
+	void cancel_clicked();
 	void ok_clicked();
 
 	t_cached_ptr<t_bitmap_group>      m_bitmaps;

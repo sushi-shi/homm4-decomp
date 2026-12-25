@@ -8,6 +8,7 @@
 #include <list>
 #include <map>
 #include <memory>
+#include <ostream>
 #include <string>
 
 #include "counted_ptr.h"
@@ -20,6 +21,12 @@
 
 struct _DPNMSG_ENUM_HOSTS_RESPONSE;
 struct IDirectPlay8Peer;
+
+// For the texts of the logs.
+inline std::ostream& operator<<(std::ostream& stream, std::string const& text)
+{
+	return stream << text.c_str();
+}
 
 extern bool          g_network_log_enabled;
 extern std::ofstream g_network_send_log;

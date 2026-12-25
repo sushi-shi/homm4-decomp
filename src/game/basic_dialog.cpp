@@ -795,7 +795,7 @@ void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool sh
 
 	window->set_size_from_children();
 
-	t_screen_point origin((icon_rect.width() - width) / 2, (icon_rect.height() - height) / 2);
+	t_screen_point origin = t_screen_point((icon_rect.width() - width) / 2, (icon_rect.height() - height) / 2);
 
 	origin += icon_rect.top_left();
 	icon->move(origin);

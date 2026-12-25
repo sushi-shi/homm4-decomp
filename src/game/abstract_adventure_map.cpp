@@ -468,9 +468,10 @@ void t_abstract_adventure_map::init(t_params const& params)
 
 	{
 		t_isometric_map<unsigned char> map(properties.m_size, 1, k_adventure_tile_height, 0);
+		int                            row;
 
 		properties.m_rows.resize(properties.m_size);
-		for (int row = 0; row < properties.m_size; row++)
+		for (row = 0; row < properties.m_size; row++)
 		{
 			properties.m_rows[row].start = map.get_row_start(row);
 			properties.m_rows[row].end = map.get_row_end(row);
@@ -478,9 +479,10 @@ void t_abstract_adventure_map::init(t_params const& params)
 	}
 	{
 		t_isometric_vertex_map<unsigned char> vertex_map(properties.m_size, 1, k_adventure_tile_height, 0);
+		int                                   row;
 
 		properties.m_vertex_rows.resize(properties.m_size + 1);
-		for (int row = 0; row <= properties.m_size; row++)
+		for (row = 0; row <= properties.m_size; row++)
 		{
 			properties.m_vertex_rows[row].start = vertex_map.get_row_start(row);
 			properties.m_vertex_rows[row].end = vertex_map.get_row_end(row);

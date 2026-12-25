@@ -114,8 +114,9 @@ have. `homm4 inlines --progress` counts both kinds and what is left to read. A f
 
 `inlines/game.tsv` is written by `homm4 inlines --write` from our source and the map of 2002, its column `cost` by `homm4 vc6 costs`; the
 other tables hold what the libraries give and were collected, in the same columns. `inlines/lost.tsv` says what became of the inline
-functions that 2002 has first in a unit and ours lacked, `inlines/read/FILE.tsv` which functions somebody has read. `homm4 inlines --repeats`
-looks for text that stands three times and has no helper.
+functions that 2002 has first in a unit and ours lacked, `inlines/read/FILE.tsv` which functions somebody has read. `sema inlines UNIT --read`
+leaves a function alone that somebody has read and that is still the same; the function itself as the target, or `--again`, enters it
+anew. `homm4 inlines --repeats` looks for text that stands three times and has no helper.
 
 ```
  src/  include/ ---------- trees, with libclang --> trees/UNIT.json --\

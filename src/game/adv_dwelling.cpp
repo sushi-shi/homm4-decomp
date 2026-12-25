@@ -250,13 +250,18 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	}
 	if (version < 4)
 	{
-		get<short>(stream);
-		get<int>(stream);
+		int creature_type = get<short>(stream);
+		int creature_count = get<int>(stream);
+
 		if (get_owner_number() < 0)
 			set_initial_values(static_cast<t_creature_type>(type.major_subtype()));
 	}
 	else if (version < 6)
-		t_creature_array::read_version(stream, get<char>(stream));
+	{
+		int army_version = get<char>(stream);
+
+		t_creature_array::read_version(stream, army_version);
+	}
 	else
 		t_creature_array::read(stream);
 	m_population = get<int>(stream);
@@ -302,7 +307,11 @@ void t_adv_dwelling::process_new_day()
 	if (get_owner_number() < 0)
 		t_creature_array::process_new_day(true);
 	else
-		grow(get_traits(get_creature_type()).growth);
+	{
+		int growth = get_traits(get_creature_type()).growth;
+
+		grow(growth);
+	}
 }
 
 namespace
@@ -577,7 +586,9 @@ void t_adv_dwelling::destroy()
 VA(0x0043ecd0, 0x61)
 bool t_adv_dwelling::preplacement(t_adventure_map& map, int pass)
 {
-	return t_creature_array::preplacement(map, pass, map.get_player(get_player_color()));
+	t_player* player = map.get_player(get_player_color());
+
+	return t_creature_array::preplacement(map, pass, player);
 }
 
 VA(0x0043ed40, 0x44)

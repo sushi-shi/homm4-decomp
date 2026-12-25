@@ -94,10 +94,11 @@ public:
 	}
 	t_counted_ptr(t_counted_ptr const& other);
 
+	t_type* get() const;
+
 	t_counted_ptr& operator=(t_type* object);
 	t_counted_ptr& operator=(t_counted_ptr const& other);
 
-	t_type* get() const;
 	operator t_type*() const;
 	t_type* operator->() const;
 	t_type& operator*() const;
@@ -171,14 +172,15 @@ public:
 	t_counted_const_ptr(t_counted_ptr<t_type> const& other);
 	t_counted_const_ptr(t_counted_const_ptr const& other);
 
+	t_type const* get() const;
+
 	t_counted_const_ptr& operator=(t_type const* object);
 	t_counted_const_ptr& operator=(t_counted_ptr<t_type> const& other);
 	t_counted_const_ptr& operator=(t_counted_const_ptr const& other);
 
-	t_type const* get() const;
-	t_type const& operator*() const;
-	t_type const* operator->() const;
 	operator t_type const*() const;
+	t_type const* operator->() const;
+	t_type const& operator*() const;
 };
 
 template <class t_type>

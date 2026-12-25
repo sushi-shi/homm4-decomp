@@ -285,9 +285,10 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{ { 0, 0 }, { 2, 0 }, { 0, 1 }, { 2, 1 }, { 0, 1 }, { 2, 2 }, { 1, 2 } }
 };
 
-// Evidence: not exact. With m_ring->get_screen_rect().width() at the end, and offset, row and
-// column declared in the loops, SP5 makes the exact code; but the debug build calls get_width() and
-// has the other three as they stand here.
+// Evidence: `position` stands in front of the rectangle. Only then is the first operator+ the one
+// that calls the other, so that its operator+= stays a call while that of `offset` is copied, as in
+// the game and in the program 1.0, where this function has 15 tuples less. In the debug build the
+// last loop has a counter of its own.
 VA(0x006439c0, 0xf78)
 t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_creature_array* army, t_layout layout,
                                                  int transfer_cost, t_window* parent, t_adventure_frame* frame,
@@ -340,6 +341,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 	t_screen_rect         text_rect = inset_text->get_rect() - inset_origin;
 	t_cached_ptr<t_font>  font = get_font(text_rect.height());
 	int                   i;
+	int                   j;
 
 	position.x = 0;
 	position.y = 0;
@@ -353,7 +355,7 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 		t_window*             target;
 
 		offset = -ring->get_rect().top_left();
-		target = new t_drop_target(portrait_rect + position + offset, this, i);
+		target = new t_drop_target(position + portrait_rect + offset, this, i);
 
 		window.m_portrait =
 			new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), t_screen_point(0, 0), target, true);
@@ -383,8 +385,8 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 			position.y -= rings[0][0]->get_rect().height();
 		}
 	}
-	for (i = 0; i < t_creature_array::k_size; i++)
-		m_windows[i].m_inset->move_to_front();
+	for (j = 0; j < t_creature_array::k_size; j++)
+		m_windows[j].m_inset->move_to_front();
 	set_size_from_children();
 	update();
 }

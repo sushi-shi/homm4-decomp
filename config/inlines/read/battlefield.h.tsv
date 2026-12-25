@@ -47,5 +47,6 @@ t_battlefield::objects_end() const	dc98480bd9dd	end_combat: creature outside of 
 t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object>, const t_map_point_2d &)	e72c0f4af146	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::raw_cell_hit_test(const t_screen_point &, t_map_point_2d &) const	8465f1a93fe3	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::remove_viewer(t_battlefield_window *)	e0cb4aac81ec	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::set_random_seed(long)	48a36cd5e53f	one call of set_seed; not in 2002
 t_battlefield::set_retreat_checked(bool, bool)	491291c82884	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_spell(t_counted_ptr<t_combat_spell>)	46bbbb090a6d	end_combat: creature outside of the loops, armies and players as locals

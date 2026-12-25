@@ -54,13 +54,13 @@ public:
 		assert(stat_type >= 0 && stat_type < k_stat_count);
 		return m_bonuses[stat_type];
 	}
-	t_hero_class get_class() const
-	{
-		return m_class;
-	}
 	int get_experience() const
 	{
 		return m_experience;
+	}
+	t_hero_class get_class() const
+	{
+		return m_class;
 	}
 	t_skill_mastery get_mastery(t_skill_type skill) const
 	{
@@ -117,40 +117,40 @@ public:
 	{
 		std::copy(bonuses, bonuses + k_stat_count, m_bonuses);
 	}
+	void set_experience(int experience)
+	{
+		m_experience = experience;
+	}
 	void set_class(t_hero_class new_class)
 	{
 		assert(new_class >= 0 && new_class < k_hero_class_count);
 		m_class = new_class;
 	}
-	void set_experience(int experience)
-	{
-		m_experience = experience;
-	}
 	void set_is_male(bool is_male)
 	{
 		m_is_male = is_male;
 	}
+	void set_name(std::string const& name)
+	{
+		m_name = name;
+	}
 	void set_is_named_by_map(bool is_named_by_map)
 	{
 		m_is_named_by_map = is_named_by_map;
+	}
+	void set_portrait_id(int portrait_id)
+	{
+		m_portrait_id = portrait_id;
+	}
+	void set_player_color(t_player_color player_color)
+	{
+		m_player_color = player_color;
 	}
 	void set_mastery(t_skill_type skill, t_skill_mastery new_mastery)
 	{
 		assert(skill >= 0 && skill < k_skill_type_count);
 		assert(new_mastery >= k_mastery_none && new_mastery < k_skill_mastery_count);
 		m_skills[skill] = new_mastery;
-	}
-	void set_name(std::string const& name)
-	{
-		m_name = name;
-	}
-	void set_player_color(t_player_color player_color)
-	{
-		m_player_color = player_color;
-	}
-	void set_portrait_id(int portrait_id)
-	{
-		m_portrait_id = portrait_id;
 	}
 	void set_spellbook(std::bitset<k_spell_count> const& spellbook)
 	{

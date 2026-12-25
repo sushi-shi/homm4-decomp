@@ -30,6 +30,8 @@ OWN = {"__chkesp", "__except_list", "__EH_prolog", "__assert"}
 NUMBER = re.compile(r"(?<![\w.])(-?)(0x[0-9a-f]+|\d+)\b")
 FIELD = re.compile(r"\[e(?!bp|sp)\w\w(?: \+ (0x[0-9a-f]+|\d+))?\]")
 SLOT = re.compile(r"dword ptr \[e\w\w(?: \+ (0x[0-9a-f]+|\d+))?\]$")
+#: access and cv of a thunk with a fixed offset (W7AE), or of one with the offset of a virtual base ($4...)
+THUNK = re.compile(r"@@(?:[GOW](?:[0-9]|[A-P]+@)|\$[0-5][A-P0-9]+@?[A-P0-9]+@)[AB]E")
 
 
 @dataclass
@@ -126,6 +128,16 @@ def read(unit: str, path: str) -> tuple[list[Function], dict[str, tuple[int, lis
     return found, virtual
 
 
+def without_thunks(result: Source) -> None:
+    """A table of a second base holds thunks, which move `this` and jump to the function. They are no functions of the source."""
+    thunks = {name: function.events[0].what for name, function in result.functions.items()
+              if THUNK.search(name) and [event.kind for event in function.events] == ["call"]}
+    for name in thunks:
+        del result.functions[name]
+    for _, names in result.tables.values():
+        names[:] = [thunks.get(name, name) for name in names]
+
+
 @cache
 def source() -> Source:
     chosen = {choice.unit: choice for choice in debug_link.choose()}
@@ -144,6 +156,7 @@ def source() -> Source:
                 result.functions.setdefault(function.name if function.kind != "init" else f"{function.unit}:{function.name}", function)
             for name, table in virtual.items():
                 result.tables.setdefault(name, table)
+    without_thunks(result)
     names = result.functions.keys() | {event.what for function in result.functions.values() for event in function.events if event.kind == "call"}
     text = brief.undecorated(sorted(name for name in names if name.startswith("?")))
     result.library = frozenset(name for name, spelled in text.items() if spelled.startswith("std::"))

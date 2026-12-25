@@ -90,10 +90,6 @@ public:
 	{
 		return m_right_trigger_counts[on_bridge] > 0;
 	}
-	void add_trigger(int object_id, bool on_bridge)
-	{
-		m_triggers[on_bridge].push_back(object_id);
-	}
 	void change_bridge_count(int change)
 	{
 		m_bridge_count += change;
@@ -106,25 +102,13 @@ public:
 	{
 		m_ramp_open_counts[is_second_edge] += change;
 	}
+	void add_trigger(int object_id, bool on_bridge)
+	{
+		m_triggers[on_bridge].push_back(object_id);
+	}
 	void change_edge_block_count(bool is_second_edge, bool on_bridge, int change)
 	{
 		m_edge_block_counts[is_second_edge][on_bridge] += change;
-	}
-	void decrement_block()
-	{
-		m_block_count--;
-	}
-	void decrement_left_trigger(bool on_bridge)
-	{
-		m_left_trigger_counts[on_bridge]--;
-	}
-	void decrement_right_trigger(bool on_bridge)
-	{
-		m_right_trigger_counts[on_bridge]--;
-	}
-	void increment_block()
-	{
-		m_block_count++;
 	}
 	void increment_left_trigger(bool on_bridge)
 	{
@@ -139,6 +123,22 @@ public:
 		std::vector<int>::iterator i = std::find(m_triggers[on_bridge].begin(), m_triggers[on_bridge].end(), object_id);
 
 		m_triggers[on_bridge].erase(i);
+	}
+	void increment_block()
+	{
+		m_block_count++;
+	}
+	void decrement_block()
+	{
+		m_block_count--;
+	}
+	void decrement_left_trigger(bool on_bridge)
+	{
+		m_left_trigger_counts[on_bridge]--;
+	}
+	void decrement_right_trigger(bool on_bridge)
+	{
+		m_right_trigger_counts[on_bridge]--;
 	}
 	void set_dangerous(bool on_bridge, bool is_dangerous)
 	{

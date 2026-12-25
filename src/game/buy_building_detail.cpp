@@ -162,7 +162,7 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 	if (count == 0)
 		return;
 
-	int                 number;
+	int                 number = 0;
 	t_screen_rect       rect;
 	t_screen_rect       icon_rect;
 	t_screen_rect       text_rect;
@@ -173,22 +173,21 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 	rect = m_bitmaps->find("resource_1")->get_rect();
 	icon_rect = m_material_icons->find(k_material_keyword[0])->get_rect();
 	offset = t_screen_point((rect.width() - icon_rect.width()) / 2, (rect.height() - icon_rect.height()) / 2);
-	number = 1;
 	for (i = 0; i < k_material_count; i++)
 	{
-		if (cost[i] > 0)
-		{
-			t_window*      window;
-			t_text_window* text_window;
+		if (cost[i] <= 0)
+			continue;
 
-			rect = m_bitmaps->find(format_string("resource_%i", number))->get_rect();
-			window = new t_bitmap_layer_window(m_material_icons->find(k_material_keyword[i]), rect.top_left() + offset, this);
-			set_help(window, help, k_material_keyword[i]);
-			text = format_string("%i", cost[i]);
-			text_rect = m_bitmaps->find(format_string("resource_%i_text", number))->get_rect();
-			text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0));
-			text_window->set_center_horizontal();
-			number++;
-		}
+		t_window*      window;
+		t_text_window* text_window;
+
+		rect = m_bitmaps->find(format_string("resource_%i", number + 1))->get_rect();
+		window = new t_bitmap_layer_window(m_material_icons->find(k_material_keyword[i]), rect.top_left() + offset, this);
+		set_help(window, help, k_material_keyword[i]);
+		text = format_string("%i", cost[i]);
+		text_rect = m_bitmaps->find(format_string("resource_%i_text", number + 1))->get_rect();
+		text_window = new t_text_window(get_font(text_rect.height()), text_rect, this, text, t_pixel_24(0, 0, 0));
+		text_window->set_center_horizontal();
+		number++;
 	}
 }

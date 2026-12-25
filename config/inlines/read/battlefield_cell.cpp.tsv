@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_battlefield_cell::add(t_abstract_combat_object *)	86fba8c08d3b	read beside 2002, no difference
-t_battlefield_cell::add_threat(t_combat_creature *)	048aad0360a8	2002 only appends; the search in front of it is Complete's
+t_battlefield_cell::add_threat(t_combat_creature *)	048aad0360a8	compiled without the search in front of push_back, which is Complete's: equal
 t_battlefield_cell::get_attackable_object() const	c8adbcca365e	read beside 2002, no difference
 t_battlefield_cell::get_creature() const	ac5111843164	read beside 2002, no difference
 t_battlefield_cell::get_obstacle() const	322510e3b83b	read beside 2002, no difference
@@ -9,7 +9,7 @@ t_battlefield_cell::get_obstacle(t_obstacle_type) const	2b4c6d1fb25d	read beside
 t_battlefield_cell::get_version()	8b3316bdc822	came with the version, which 2002 does not have
 t_battlefield_cell::is_blocked(const t_combat_object_base *) const	839aaa6ab7a0	test
 t_battlefield_cell::is_blocked(const t_combat_object_base *, const t_combat_object_base *) const	5abc87de4951	test
-t_battlefield_cell::read(std::streambuf &, unsigned short)	8ded4c94bbcb	2002 without the version is equal: three get and five asserts; the bits of the third and fourth assert are our reading
+t_battlefield_cell::read(std::streambuf &, unsigned short)	8ded4c94bbcb	compiled without the version, whose tests are Complete's: equal
 t_battlefield_cell::remove(t_abstract_combat_object *)	8a3656e27c03	read beside 2002, no difference
 t_battlefield_cell::remove_threat(t_combat_creature *)	2e99533ab202	read beside 2002, no difference
 t_battlefield_cell::set_terrain_type(t_terrain_type, int)	be0238c9cd32	read beside 2002, no difference

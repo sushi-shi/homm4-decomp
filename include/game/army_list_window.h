@@ -28,15 +28,15 @@ public:
 
 	void         attach(t_scrollbar* scrollbar);
 	virtual void detach();
+	int get_num_rings()
+	{
+		return m_items.size();
+	}
 	int          get_num_armies()
 	{
 		if (m_armies)
 			return m_armies->size();
 		return 0;
-	}
-	int get_num_rings()
-	{
-		return m_items.size();
 	}
 	virtual void inserted(int index);
 	virtual bool key_down(t_key_event event);

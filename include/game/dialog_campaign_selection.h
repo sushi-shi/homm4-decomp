@@ -21,10 +21,6 @@ class t_campaign_selection_dialog : public t_bitmap_layer_window
 public:
 	t_campaign_selection_dialog(t_window* parent, t_expansion_version version);
 
-	bool guards_can_move() const
-	{
-		return m_guards_can_move;
-	}
 	t_standard_campaign_id get_campaign_id() const
 	{
 		return m_campaign_id;
@@ -33,11 +29,15 @@ public:
 	{
 		return m_difficulty;
 	}
+	bool guards_can_move() const
+	{
+		return m_guards_can_move;
+	}
 	t_counted_ptr<t_multi_scenario_campaign_file_header> get_file_header_ptr() const
 	{
 		return m_file_header;
 	}
-	std::vector<t_player_setup> const& get_player_setups() const
+	std::vector<t_player_setup>& get_player_setups()
 	{
 		return m_player_setups;
 	}

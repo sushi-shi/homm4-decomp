@@ -4122,7 +4122,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 	timed_events.reserve(count);
 	while (count > 0)
 	{
-		t_counted_ptr<t_global_timed_event> event = new t_global_timed_event;
+		t_counted_ptr<t_global_timed_event> event(new t_global_timed_event);
 
 		bool success;
 
@@ -4160,14 +4160,14 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 				return false;
 			if (is_continuous)
 			{
-				t_counted_ptr<t_global_continuous_event> event = new t_global_continuous_event;
+				t_counted_ptr<t_global_continuous_event> event(new t_global_continuous_event);
 
 				event->set_script(script);
 				continuous_events.push_back(event);
 			}
 			else
 			{
-				t_counted_ptr<t_global_triggerable_event> event = new t_global_triggerable_event;
+				t_counted_ptr<t_global_triggerable_event> event(new t_global_triggerable_event);
 
 				event->set_name(name);
 				event->set_script(script);
@@ -4182,7 +4182,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 		m_triggerable_events.reserve(count);
 		while (count > 0)
 		{
-			t_counted_ptr<t_global_triggerable_event> event = new t_global_triggerable_event;
+			t_counted_ptr<t_global_triggerable_event> event(new t_global_triggerable_event);
 
 			if (!event->read(stream, script_version))
 				return false;
@@ -4193,7 +4193,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 		m_continuous_events.reserve(count);
 		while (count > 0)
 		{
-			t_counted_ptr<t_global_continuous_event> event = new t_global_continuous_event;
+			t_counted_ptr<t_global_continuous_event> event(new t_global_continuous_event);
 
 			if (!event->read(stream, script_version))
 				return false;
@@ -4206,7 +4206,7 @@ bool t_adventure_map::read_events(std::streambuf& stream, int version)
 			m_placed_events.reserve(count);
 			while (count > 0)
 			{
-				t_counted_ptr<t_global_placed_event> event = new t_global_placed_event;
+				t_counted_ptr<t_global_placed_event> event(new t_global_placed_event);
 
 				if (!event->read(stream, script_version))
 					return false;

@@ -1023,14 +1023,19 @@ bool t_town::adjust_population(int dwelling, int amount)
 
 // Returns how many creatures have been bought. A gold_cost of less than 0 stands
 // for the usual cost.
+// Evidence: the debug build has traits.dwelling in a local of its own and the assertion behind
+// the test of the alignment. Its place and length are proven, its words and the name of the
+// local are ours.
 VA(0x00894470, 0x8a)
 int t_town::hire_creatures(t_creature_type type, int count, int gold_cost)
 {
 	t_creature_traits const& traits = get_traits(type);
-	int                      dwelling = traits.dwelling - k_building_dwelling_1;
+	t_town_building          building = traits.dwelling;
+	int                      dwelling = building - k_building_dwelling_1;
 
 	if (traits.alignment != m_type)
 		return 0;
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
 
 	int available = m_population[dwelling] / k_population_scale;
 
@@ -1083,6 +1088,9 @@ int t_town::use_portal(int count, int gold_cost)
 		count = available;
 	count = create_creatures(m_portal_creature, count, gold_cost);
 	m_portal_experience -= count * traits.experience;
+	// Evidence: place and length of the assertion are those of the debug build, the words
+	// are ours, as in create_creatures.
+	assert(count >= 0);
 	return count;
 }
 

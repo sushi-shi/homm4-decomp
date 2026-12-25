@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_translation_animation::on_idle()	16e95956bbe4	equal to 2002; equal to 2002; its assert, whose place and length fit is_in_tower, stood behind line 127 there (+3)
-t_translation_animation::t_translation_animation(t_combat_creature &, const t_map_point_3d &)	4a78715ef547	no larger base class: 2002 has m_distance = m_end - m_start (3 bytes) where our source has end - m_start. Compiled so: equal, 14 calls, and Complete's function stays exact with it
+t_translation_animation::t_translation_animation(t_combat_creature &, const t_map_point_3d &)	73f2d5ec37ed	equal to 2002, 14 calls: m_distance = m_end - m_start, no larger base class

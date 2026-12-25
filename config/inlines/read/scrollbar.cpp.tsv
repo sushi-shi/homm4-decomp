@@ -12,7 +12,7 @@ t_scrollbar::left_button_down(const t_mouse_event &)	cae66076e430	equal to 2002
 t_scrollbar::left_button_up(const t_mouse_event &)	00f9e1fa585d	equal to 2002
 t_scrollbar::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	842e81bca57c	equal to 2002
 t_scrollbar::mouse_move(const t_mouse_event &)	1f0d4f601005	equal to 2002
-t_scrollbar::on_idle()	5a7aa939d567	is_open and its test are Complete's, one short jump is longer for it (1): every distance has its reason
+t_scrollbar::on_idle()	5a7aa939d567	compiled without is_open() and its test, which are Complete's: equal, 4 calls
 t_scrollbar::set_limits(int, int)	42d10bf4372a	equal to 2002
 t_scrollbar::set_position(int)	a3d788adef21	equal to 2002
 t_scrollbar::t_scrollbar(t_screen_point, int, t_window *, int, int, bool)	7574c2a61710	equal to 2002

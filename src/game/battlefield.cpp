@@ -953,6 +953,11 @@ int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object 
 	return compute_terrain_height(center);
 }
 
+t_point_2d<t_rational<int> > const& t_battlefield::get_view_ratio() const
+{
+	return get_battlefield_view_size(m_view_size).ratio;
+}
+
 VA(0x005634b0, 0x10)
 t_screen_point const& t_battlefield::get_view_size() const
 {
@@ -2978,6 +2983,7 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 	int                             size = attacker.get_footprint_size() + range * 2;
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
+	t_attackable_object*            other;
 	t_map_point_2d                  position = angle.position;
 	int                             arc = attacker.get_arc_attack();
 	std::list<t_attackable_object*> result;
@@ -3003,7 +3009,7 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 			if (object == 0)
 				continue;
 
-			t_attackable_object* other = object->get_attackable_object();
+			other = object->get_attackable_object();
 
 			if (!other->is_alive())
 				continue;
@@ -5448,8 +5454,8 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 {
 	t_map_point_2d                                 cell;
 	t_combat_creature_list                         result;
-	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
+	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
 	unsigned long                                  time = get_time();
 	bool                                           is_on_map = cell_hit_test(point, cell);
 

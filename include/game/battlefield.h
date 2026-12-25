@@ -484,11 +484,6 @@ public:
 	{
 		return m_players;
 	}
-	// New functions of the game, the name is a guess. Both players of a network game get the same numbers.
-	long                                get_random_seed() const
-	{
-		return m_random->get_seed();
-	}
 	t_point_2d<t_rational<int> >        get_logical_point(t_screen_point const& point) const;
 	int                                 get_random(int creature_id_1, int creature_id_2, int purpose) const
 	{
@@ -526,10 +521,7 @@ public:
 		return m_map.get_size();
 	}
 	t_stationary_combat_object*         get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const;
-	t_point_2d<t_rational<int> > const& get_view_ratio() const
-	{
-		return get_battlefield_view_size(m_view_size).ratio;
-	}
+	t_point_2d<t_rational<int> > const& get_view_ratio() const;
 	t_screen_point const&               get_view_size() const;
 	t_combat_state                      get_state() const
 	{

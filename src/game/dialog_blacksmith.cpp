@@ -163,7 +163,7 @@ void t_dialog_blacksmith::create_creature_windows()
 }
 
 VA(0x00672520, 0x126a)
-void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char const* kind, t_window* parent,
+void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* kind, t_window* parent,
                                               t_blacksmith_item_struct* item, int index)
 {
 	t_screen_rect         rect;

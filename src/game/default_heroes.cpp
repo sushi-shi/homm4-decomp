@@ -53,8 +53,6 @@ namespace
 		int const* m_use_counts;
 	};
 
-	DATA(0x00ab7f70)
-	bool                          g_table_is_read;
 	DATA(0x00ab7f60)
 	std::vector<t_hero_biography> g_default_heroes;
 	DATA(0x00ab7f58)
@@ -113,10 +111,13 @@ namespace
 
 	inline void read_table()
 	{
-		if (!g_table_is_read)
+		DATA(0x00ab7f70)
+		static bool initialized = false;
+
+		if (!initialized)
 		{
 			read_table_helper();
-			g_table_is_read = true;
+			initialized = true;
 		}
 	}
 }

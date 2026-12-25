@@ -1,0 +1,9 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_property_table::operator[](t_creature_ability) const	64f654d3e507	h4-combatwin	nothing proposed, nothing found; as in 2002
+-::t_property_table::t_property_table()	670c60f04fae	h4-combatwin	get_ability_keyword and the operator[] proposed: wrong, the constructor has the length and the calls of 2002 as it is
+get_ability_help(t_creature_ability)	c47bd5aca2bf	h4-combatwin	nothing proposed, nothing found; as in 2002
+get_ability_icons(int)	e802836f807d	h4-combatwin	nothing proposed, nothing found; as in 2002
+get_ability_keyword(t_creature_ability)	9b7145486c6b	h4-combatwin	nothing proposed, nothing found; as in 2002
+get_ability_name(t_creature_ability)	f06399e94f77	h4-combatwin	nothing proposed, nothing found; as in 2002
+get_properties(t_creature_ability)	42297a36a78b	h4-combatwin	nothing proposed, nothing found; as in 2002

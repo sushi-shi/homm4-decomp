@@ -952,7 +952,7 @@ namespace
 	}
 
 	DATA(0x00aba3b8)
-	bool g_texts_are_loaded = false;
+	static bool g_texts_are_loaded = false;
 
 	VA(0x006ffff0, 0x24c)
 	std::string const& get_text(t_adv_object_icon_type type)

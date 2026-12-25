@@ -236,7 +236,7 @@ namespace
 	};
 
 	DATA(0x00a4b0e0)
-	t_char_ptr_pair g_tome_names[] = {
+	static t_char_ptr_pair g_tome_names[] = {
 		{k_artifact_apprentices_handbook, "apprentices handbook"},
 		{k_artifact_archmages_spellbook, "archmages codex"},
 		{k_artifact_demonary, "demonary"},
@@ -254,7 +254,7 @@ namespace
 	};
 
 	DATA(0x00a4b150)
-	t_char_ptr_pair g_wand_names[] = {
+	static t_char_ptr_pair g_wand_names[] = {
 		{k_artifact_wand_of_animate_dead, "wand of animatedead"},
 		{k_artifact_wand_of_bless, "wand of bless"},
 		{k_artifact_wand_of_curse, "wand of curse"},
@@ -268,7 +268,7 @@ namespace
 	};
 
 	DATA(0x00a4b1a0)
-	t_char_ptr_pair g_weapon_names[] = {
+	static t_char_ptr_pair g_weapon_names[] = {
 		{k_artifact_axe, "axe"},
 		{k_artifact_axe_of_legends, "axe of legends"},
 		{k_artifact_barbarian_throwing_club, "barbarian throwing club"},

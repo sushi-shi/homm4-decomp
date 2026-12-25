@@ -183,8 +183,6 @@ bare number:array size	src/game/streambuf_operators.cpp	char *chunk?512?;	The te
 bare number:array size	src/game/windows_game.cpp	char buffer?512?;	Room for a path, for _getcwd.
 bare number:array size	include/game/circle_calculator.h	t_map_point_2d *m_points?8?;*	One offset of an eighth of the circle stands for up to eight points.
 bare number:array size	include/game/university_diploma.h	t_skill skills?4?;	The four places of a university.
-bare number:array size	src/game/abstract_adventure_map.cpp	static t_map_point_2d const k_tile_offset?4?	The four tiles that meet at a corner, listed right there.
-bare number:loop bound	src/game/abstract_adventure_map.cpp	for (int j = 0; j < 4; j++)	The four tiles that meet at a corner, listed right in front of the loop.
 bare number:array size	src/game/ai_value.cpp	static t_spell const k_generic_spells?5? = {	One for each alignment that has magic: all but might.
 bare number:loop bound	src/game/ai_value.cpp	for (i = 0; i < 4; i++)	The places from k_artifact_slot_misc_1 to k_artifact_slot_misc_4.
 bare number:array size	src/game/combat_start_position.cpp	*k_combat_start_position??????7? =	For the attacker and the defender, the seven places of an army; the header does not know t_creature_array.

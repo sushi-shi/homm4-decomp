@@ -37,7 +37,7 @@ protected:
 
 	t_counted_ptr<t_abstract_resource_file> m_file; // 0 until the resource is looked for
 	int                                     m_offset;
-	std::string                             m_name;
+	std::string                             m_name; // with prefix and extension once the resource was looked for
 	int                                     m_data_size;
 	bool                                    m_is_valid; // false once the resource was missing or could not be read
 };

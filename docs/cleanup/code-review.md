@@ -9,7 +9,8 @@ says more than the code does, or a comment that the code contradicts.
 homm4 debt --unread        # the files that nobody has read whole yet, and how many are done
 ```
 
-**The review has not begun.** Until 25 December 2026 all but 20 files were read for their names and comments alone, 180 sources
+**The review has begun.** The first files were read whole on 25 December 2026; `homm4 debt --unread` ends with the number that is done
+today. Before that, all but 20 files were read for their names and comments alone, 180 sources
 for their style, and nearly all functions that differ from the debug build beside the inline functions of the game. None of these
 gave a verdict on the function as source.
 
@@ -31,6 +32,7 @@ what is left to judge is names, constants and comments. The others get the full 
 | --- | --- | --- |
 | `t_mini_map_renderer::t_impl::draw` | The local pointer `tile_color_map` is tested and used once, and the loop reads the member again. Nobody would take the trouble | Without it, or with it in the loop too, the function is not exact |
 | `k_team_view_nothing` in `map_renderer.cpp` and `mini_map_renderer.cpp` | The number is `k_max_players`: only `t_adventure_frame` gives it, under that name. Exact so in both | The two change in one commit, when `map_renderer.cpp` is free |
+| `0x00406f00` `t_abstract_adventure_map::stamp_object_image` | `other_object_pos` stands in front of the loop; the debug build declares it inside, with its value | so the function agrees with the debug build in every call, but in the game it costs 9 to 23 tuples too many and falls to 91.87. Without the braces round its nested loops one tuple is still too many. What makes the difference is not found |
 
 ## Errors of the original
 

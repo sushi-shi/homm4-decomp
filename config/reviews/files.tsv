@@ -3,6 +3,62 @@
 file	functions	changed	left
 
 # 1: abbreviate_number to adventure_events_visiblity
+src/game/abbreviate_number.cpp	3	0	
+include/game/abbreviate_number.h	0	0	
+src/game/abstract_adv_object.cpp	10	0	
+include/game/abstract_adv_object.h	0	0	
+src/game/abstract_adventure_map.cpp	83	5	stamp_object_image: other_object_pos stands in front of the loop, against the debug build
+include/game/abstract_adventure_map.h	5	0	
+src/game/abstract_bitmap.cpp	6	0	
+include/game/abstract_bitmap.h	20	0	
+src/game/abstract_adv_actor.cpp	48	1	
+include/game/abstract_adv_object_visitor.h	1	0	
+include/game/abstract_adventure_tile.h	3	0	
+include/game/abstract_combat_ai_action.h	5	0	
+src/game/abstract_combat_ai_spell_action.cpp	4	0	
+include/game/abstract_combat_ai_spell_action.h	6	0	
+src/game/abstract_combat_object.cpp	37	0	
+include/game/abstract_combat_object.h	18	0	
+include/game/abstract_creature.h	3	0	
+src/game/abstract_file.cpp	0	0	
+include/game/abstract_file.h	3	0	
+src/game/abstract_grail_data_source.cpp	1	0	
+include/game/abstract_grail_data_source.h	1	0	
+src/game/abstract_resource_cache.cpp	6	0	
+include/game/abstract_resource_cache.h	16	0	
+include/game/abstract_resource_file.h	1	0	
+src/game/abstract_script_action.cpp	25	0	
+include/game/abstract_script_action.h	6	0	
+src/game/abstract_script_expression.cpp	14	0	
+include/game/abstract_script_expression.h	16	0	
+src/game/abstract_stationary_adv_object.cpp	44	1	
+include/game/abstract_stationary_adv_object.h	0	0	
+include/game/abstract_target.h	2	0	
+src/game/abstract_tile.cpp	14	0	
+include/game/abstract_tile.h	39	0	
+src/game/abstract_town.cpp	44	0	
+include/game/abstract_town.h	7	0	
+src/game/academy.cpp	5	0	
+include/game/academy.h	0	0	
+src/game/actor.cpp	25	0	
+include/game/actor.h	5	0	
+include/game/actor_model.h	0	0	
+include/game/actor_model_definition.h	23	0	
+include/game/actor_model_impl.h	24	0	
+src/game/actor_sequence.cpp	12	0	
+include/game/actor_sequence.h	3	0	
+src/game/actor_sequence_cache.cpp	17	0	
+include/game/actor_sequence_cache.h	0	0	
+src/game/adjusted_animation_cache.cpp	5	0	
+include/game/adjusted_animation_cache.h	2	0	
+src/game/adjusted_bitmap_cache.cpp	5	0	
+include/game/adjusted_bitmap_cache.h	2	0	
+src/game/adv_actor_action.cpp	4	0	
+include/game/adv_actor_action.h	0	0	
+src/game/adv_actor_model.cpp	15	0	
+include/game/adv_actor_model.h	2	0	
+src/game/adv_actor_model_cache.cpp	15	0	
+include/game/adv_actor_model_cache.h	0	0	
 
 # 2: adventure_frame to attackable_obstacle
 

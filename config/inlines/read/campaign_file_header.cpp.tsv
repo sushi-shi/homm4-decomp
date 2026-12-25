@@ -23,7 +23,7 @@ t_multi_scenario_campaign_file_header::get_name() const	fa5836e6c58f	read whole;
 t_multi_scenario_campaign_file_header::has_been_completed() const	42c00e14d85b	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_multi_scenario_campaign_file_header::has_required_campaigns(t_string_vector &) const	e23f7b244d42	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_multi_scenario_campaign_file_header::is_multi_scenario() const	11664b9bcd20	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data>) const	80236aab695b	not in 2002; the results of the calls have names, which ones is ours
+t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data>) const	8a084d6003ce	not in 2002; read beside the Mac: the same calls in the same order; which results have names there cannot be told; before: not in 2002; the results of the calls have names, which ones is ours
 t_single_scenario_campaign_file_header::accept(t_campaign_file_header_visitor &)	450686d624d0	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_single_scenario_campaign_file_header::accept(t_campaign_file_header_visitor &) const	450686d624d0	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
 t_single_scenario_campaign_file_header::can_choose_position() const	49fa47ec8961	read beside 2002, no difference

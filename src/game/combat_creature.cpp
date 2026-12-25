@@ -4196,7 +4196,9 @@ double t_combat_creature::get_defense_increase_ai_value(double factor, bool rang
 VA(0x005f8c10, 0x1ba)
 double t_combat_creature::get_defense_decrease_ai_value(double factor, bool ranged) const
 {
-	int losses = m_battlefield.get_data_cache().get_approximate_losses(*this);
+	t_battlefield&          battlefield = m_battlefield;
+	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
+	int                     losses = cache.get_approximate_losses(*this);
 
 	if (losses <= 0)
 		return 0.0;
@@ -4215,9 +4217,10 @@ double t_combat_creature::get_defense_decrease_ai_value(double factor, bool rang
 		factor = new_damage / old_damage - 1.0;
 	}
 
-	double result = get_ai_value_per_hit() * get_hit_points() * losses * factor;
+	double result = get_ai_value_per_hit() * losses * get_hit_points() * factor;
 
-	return result * get_threat_type_weight(ranged);
+	result *= get_threat_type_weight(ranged);
+	return result;
 }
 
 VA(0x005f8dd0, 0xd1)
@@ -4284,7 +4287,8 @@ double t_combat_creature::get_ai_move_value(int movement) const
 	if (target == 0)
 		return 0.0;
 
-	t_ai_combat_data_cache&    cache = m_battlefield.get_data_cache();
+	t_battlefield&             battlefield = m_battlefield;
+	t_ai_combat_data_cache&    cache = battlefield.get_data_cache();
 	t_attack_angle_list const& angles = cache.get_attack_angles(*this, *target, false);
 	t_attack_angle const*      angle = angles.get_closest();
 	int                        distance = angle->path_cost;
@@ -4395,7 +4399,7 @@ void t_combat_creature::on_battlefield_destruction()
 {
 	clear_influence();
 	t_combat_actor::set_animation(0);
-	set_melee_action(0);
+	set_melee_action(t_counted_ptr<t_combat_ai_melee_action>());
 	set_spell_animation(0);
 	set_magic_leech_client(0);
 	set_martyr_protector(0);

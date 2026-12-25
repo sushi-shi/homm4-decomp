@@ -85,7 +85,7 @@ src/game/adv_mages_chest.cpp	12	0
 include/game/adv_mages_chest.h	3	0	
 src/game/adv_magi_eye.cpp	1	0	
 include/game/adv_magi_eye.h	1	0	
-src/game/adv_magic_gem.cpp	6	0	
+src/game/adv_magic_gem.cpp	6	1	
 include/game/adv_magic_gem.h	0	0	
 src/game/adv_mana_vortex.cpp	6	0	
 include/game/adv_mana_vortex.h	0	0	
@@ -1289,7 +1289,7 @@ include/game/skill_type.h	0	0	-
 include/game/sorted_clip_list.h	0	0	-
 src/game/sorted_clip_list.cpp	30	0	read twice
 include/game/sound.h	6	0	-
-src/game/sound.cpp	45	0	create_buffer, play and update: a few bytes or a call of the debug build are not explained
+src/game/sound.cpp	45	1	create_buffer, play and update: a few bytes or a call of the debug build are not explained
 include/game/sound_cache.h	1	0	-
 src/game/sound_cache.cpp	18	0	-
 include/game/sound_configurations.h	0	0	-

@@ -1019,10 +1019,15 @@ double t_spell_curse::get_cancel_weight(t_combat_creature const& target) const
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
+	// Retail bug: the creature is under the curse already, so that its average is the low damage
+	// itself and nothing is left of the difference, as in Bless. The computer player sees no value
+	// in the end of the spell.
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
 	double loss = average - stack->get_damage_low();
 	double value = target.get_damage_increase_ai_value(loss);
 
+	// Retail bug: the wrong way round, copied from Bless: for a curse the end is good on a friend.
+	// It shows only if a spell like Strength leaves a difference.
 	if (target.get_controller() == m_caster->get_controller())
 		value = -value;
 	return value;

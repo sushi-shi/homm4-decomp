@@ -64,7 +64,7 @@ their strength, from Novice to Champion. (`0x00479000`) Against you there is no 
 - **They forget that a bank grows** and count the reward of the first day.
 - **Walls, Tactics and spells for the defense are worth nothing** in quick combat, [and more](bugs.md#quick-combat). They attack a
   castle as readily as a village.
-- **Some things have no effect in quick combat:** the further attack of the Sword of Swiftness and Hawkins' Bow of Speed
+- **Some things have no effect in quick combat:** the further attack of the Sword of Swiftness and the Bow of the Elf King
   (`0x00847410`), and Mass Curse and Defender, which lack a mark in the table of the spells (`0x00848090`).
 
 ## What a place is worth

@@ -2722,7 +2722,6 @@ rva	kind	unit	name
 0x6ba7a8	data	fireball	_k_cloud_of_despair_registration
 0x6ba7b0	data	fireball	_?cache@?1??show_impact@t_choking_gas@?%C:\Work\game\fireball.cpp2576817718@@MAEXUt_map_point_2d@@_N@Z@4Vt_combat_actor_model_cache_set@@A
 0x6ba7e4	data	fireball	_k_choking_gas_registration
-0x6ba7e8	data	-	?s_cloud_cache@?%C:\Work\game\fireball.cpp2576817718@@3Vt_combat_actor_model_cache_set@@A
 0x6ba818	data	fireball	_k_cloud_of_confusion_registration
 0x6ba81c	data	fireball	_k_armageddon_registration
 0x6ba820	data	fireball	_k_inferno_registration

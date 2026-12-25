@@ -1,0 +1,105 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::read_events(std::streambuf &, int, int, std::vector<t_counted_ptr<t_event> > &)	dd955ef73753	names3	read beside 2002, nothing lost
+-::read_events_from_map(std::streambuf &, int, std::vector<t_counted_ptr<t_event> > &)	afc367267010	names3	read beside 2002, nothing lost
+-::t_graveyard_footprint::are_any_cells_flat() const	471923a36e09	names3	read beside 2002, nothing lost
+-::t_graveyard_footprint::are_any_cells_impassable() const	471923a36e09	names3	read beside 2002, nothing lost
+-::t_graveyard_footprint::get_size() const	df6a2b19e0c2	names3	read beside 2002, nothing lost
+-::t_graveyard_footprint::is_cell_flat(const t_map_point_2d &) const	471923a36e09	names3	read beside 2002, nothing lost
+-::t_graveyard_footprint::is_cell_impassable(const t_map_point_2d &) const	471923a36e09	names3	read beside 2002, nothing lost
+-::t_graveyard_footprint::is_left_edge_trigger(const t_map_point_2d &) const	11664b9bcd20	names3	read beside 2002, nothing lost
+-::t_graveyard_footprint::is_right_edge_trigger(const t_map_point_2d &) const	11664b9bcd20	names3	read beside 2002, nothing lost
+-::t_graveyard_footprint::is_trigger_cell(const t_map_point_2d &) const	11664b9bcd20	names3	read beside 2002, nothing lost
+-::write_events(std::streambuf &, const std::vector<t_counted_ptr<t_event> > &)	b176d5547c96	names3	read beside 2002, nothing lost
+get_charm_skill_level(const t_hero *, t_skill_type)	65fea23b1575	names3	read beside 2002, nothing lost
+get_charmed_creatures(t_creature_array &, const t_creature_array &, int, const t_hero &)	43fa4d2953ce	names3	2002 has one local more, unused; a slot of the table of functions lies below 0x80 there
+get_diplomacy_creatures(t_creature_array &, const t_creature_array &, const t_creature_array &, int, const t_hero &)	93a8b8ab9483	names3	2002 has one local more, unused; a slot of the table of functions lies below 0x80 there
+get_skill_power(const t_hero *, t_skill_type)	11df6605c7e0	names3	read beside 2002, nothing lost
+merge(t_creature_array &, t_creature_array &)	0b88797401de	names3	read beside 2002, nothing lost
+remove(t_creature_array &, const t_creature_array &)	b86d320b869c	names3	read beside 2002, nothing lost
+t_army::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	153888d72510	names3	read beside 2002, nothing lost
+t_army::add_to_owner_army_list()	f7d1e0a128cd	names3	read beside 2002, nothing lost
+t_army::add_to_owner_graveyard_list()	c8b7cbdbbbc9	names3	read beside 2002, nothing lost
+t_army::add_to_owner_lists()	11339ae13dbe	names3	read beside 2002, nothing lost
+t_army::add_to_owner_object_list()	3d464952a363	names3	read beside 2002, nothing lost
+t_army::ai_get_wander_direction() const	ea7c318c7efa	names3	read beside 2002, nothing lost
+t_army::ai_set_wander_direction(int)	e1fe1f9b0c63	names3	read beside 2002, nothing lost
+t_army::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	67f9b6589b03	names3	2002 copies the point twice; the form with the copy is not that of the game
+t_army::blocks_army(const t_creature_array &, t_path_search_type) const	e1c8a57a0853	names3	2002 has one local more at the owner of the army, not found
+t_army::can_be_hidden() const	11664b9bcd20	names3	read beside 2002, nothing lost
+t_army::change_movement(int)	94a3fb799d84	names3	read beside 2002, nothing lost
+t_army::compute_initial_alignment_and_xp()	2f8b2ff1c305	names3	read beside 2002, nothing lost
+t_army::compute_scouting_range() const	24ffed26e685	names3	read beside 2002, nothing lost
+t_army::destroy()	98e190ee0a4b	names3	read beside 2002, nothing lost
+t_army::do_charm(t_army *, t_adventure_frame *)	abf2c6adf279	names3	Complete has the messages for network play; 2002 has other places for the two ends
+t_army::execute_script(t_army_scriptable_event, t_army *)	d50ac8922ebd	names3	execute was virtual in 2002; two assertions of the range
+t_army::expend_all_movement()	684a862594b6	names3	read beside 2002, nothing lost
+t_army::expend_embarkation_movement()	119186ca8ef7	names3	read beside 2002, nothing lost
+t_army::expend_most_movement(int)	576be0cb86e9	names3	read beside 2002, nothing lost
+t_army::get_anti_stealth_level() const	37937863151d	names3	read beside 2002, nothing lost
+t_army::get_army()	53dedd0ef0a7	names3	read beside 2002, nothing lost
+t_army::get_army() const	53dedd0ef0a7	names3	read beside 2002, nothing lost
+t_army::get_attack_range() const	a2b55715b357	names3	read beside 2002, nothing lost
+t_army::get_cursor(const t_adventure_map_window &, const t_army *) const	2eb4c3142ad7	names3	read beside 2002, nothing lost
+t_army::get_footprint() const	8261c686fbf9	names3	read beside 2002, nothing lost
+t_army::get_icon_type() const	9c4cae334739	names3	read beside 2002, nothing lost
+t_army::get_model() const	4ad5e291b6ae	names3	read beside 2002, nothing lost
+t_army::get_name() const	4dcc09690d8d	names3	read beside 2002, nothing lost
+t_army::get_next_step_cost() const	8be1221959a2	names3	read beside 2002, nothing lost
+t_army::get_owner_color() const	e168367e5e01	names3	read beside 2002, nothing lost
+t_army::get_owner_number() const	1f667e41304c	names3	read beside 2002, nothing lost
+t_army::get_player_color() const	e168367e5e01	names3	Complete has a second way when the owner is not known
+t_army::get_respawn_data() const	5c04f696c509	names3	read beside 2002, nothing lost
+t_army::get_scouting_range() const	755c5a6d01a1	names3	read beside 2002, nothing lost
+t_army::get_subimage_depth_offset(int) const	293a84fd343e	names3	read beside 2002, nothing lost
+t_army::get_version() const	21669551f51c	names3	read beside 2002, nothing lost
+t_army::init()	9a1a2ab31b5f	names3	as 2002 but for the registers of two calls; std::fill gets an explicit t_counted_ptr
+t_army::initialize(t_adventure_map &)	63378a358772	names3	2002 copies the point twice; the form with the copy is not that of the game
+t_army::is_boat() const	65e4aa68bcd8	names3	read beside 2002, nothing lost
+t_army::is_graveyard() const	d67b9055bab6	names3	read beside 2002, nothing lost
+t_army::is_removable() const	11664b9bcd20	names3	read beside 2002, nothing lost
+t_army::is_triggered_by(const t_creature_array &) const	9560b24499e5	names3	read beside 2002, nothing lost
+t_army::is_visible_to(int) const	dad90f9d09e7	names3	2002 copies the point twice; the form with the copy is not that of the game
+t_army::leave_boat(const t_level_map_point_2d &)	f878734b7f22	names3	Complete has the teleport and its message
+t_army::move(const t_level_map_point_2d &)	52943fa6ffe5	names3	read beside 2002, nothing lost
+t_army::on_begin_turn()	d274928887f6	names3	read beside 2002, nothing lost
+t_army::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure_frame *)	1f8b625097b2	names3	open; size and calls are those of 2002
+t_army::on_end_turn()	0478783be694	names3	read beside 2002, nothing lost
+t_army::place(t_adventure_map &, const t_adv_map_point &)	62423e4337ab	names3	read beside 2002, nothing lost
+t_army::preplacement(t_adventure_map &, int)	bdc4810ef3be	names3	read beside 2002, nothing lost
+t_army::process_continuous_events(t_adventure_map &)	76b774e3f326	names3	execute was virtual in 2002
+t_army::process_new_day()	37e66dc6f431	names3	read beside 2002, nothing lost
+t_army::process_timed_events(t_adventure_map &, bool)	d6bf72e0de32	names3	execute was virtual in 2002; Complete asks after each hero whether the game is over
+t_army::process_triggerable_events(t_adventure_map &, const std::string &)	877056f93a0f	names3	execute was virtual in 2002
+t_army::read(std::streambuf &, int)	1e2f22ab3c74	names3	read beside 2002, nothing lost
+t_army::read_built_in_events(std::streambuf &, int, int)	6ad1941662be	names3	read beside 2002, nothing lost
+t_army::read_from_map(std::streambuf &, t_progress_handler *)	a6664b63ba45	names3	as 2002 but for a register
+t_army::read_postplacement(t_adventure_map &)	5460b4c33b26	names3	read beside 2002, nothing lost
+t_army::remove_from_owner_army_list()	9f4ee58d769b	names3	read beside 2002, nothing lost
+t_army::remove_from_owner_graveyard_list()	472084035c07	names3	read beside 2002, nothing lost
+t_army::remove_from_owner_lists()	94e8bf64cb93	names3	read beside 2002, nothing lost
+t_army::remove_from_owner_object_list()	0ff4d8bb06c1	names3	read beside 2002, nothing lost
+t_army::right_click(const t_mouse_event &, t_adventure_frame *)	689917d71ec7	names3	Complete also asks for the map
+t_army::select_on_map()	3592aa33d7f5	names3	read beside 2002, nothing lost
+t_army::set_in_combat(bool)	7677fd9c10fb	names3	read beside 2002, nothing lost
+t_army::set_owner(int)	aa20f8bb945a	names3	a slot of the table of functions lies below 0x80 in 2002
+t_army::set_path(const t_adventure_path &)	09dceb236bde	names3	read beside 2002, nothing lost
+t_army::subimage_is_underlay(int) const	ac1212019465	names3	read beside 2002, nothing lost
+t_army::t_army()	fba4fbabe73e	names3	read beside 2002, nothing lost
+t_army::t_army(t_army *)	03bcaff57d22	names3	read beside 2002, nothing lost
+t_army::t_army(t_creature_array *)	fba4fbabe73e	names3	read beside 2002, nothing lost
+t_army::t_army(t_creature_type, int, int, int, int, t_patrol_type, unsigned char, t_adv_map_point)	2e81cf75c444	names3	read beside 2002, nothing lost
+t_army::t_army(t_town_type)	f1623ec3063c	names3	read beside 2002, nothing lost
+t_army::t_events::read_built_in_events_from_map(std::streambuf &, int)	65492025cbb5	names3	read beside 2002, nothing lost
+t_army::t_events::read_from_map(std::streambuf &, int)	11da065a8af8	names3	read beside 2002, nothing lost
+t_army::t_events::t_events()	fb3b0e40311a	names3	2002 has one constructor call more
+t_army::take_events(t_events &)	4395e7862de6	names3	read beside 2002, nothing lost
+t_army::touch_armies(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *, const t_adv_map_point &)	8e25a5b85d03	names3	Complete has the messages for network play; the proposed calls are no calls in 2002
+t_army::trigger_event(t_army &)	112530839e3e	names3	2002 has a local more, unused; get_footprint is not called there
+t_army::trigger_events()	89ad4b88b9bc	names3	read beside 2002, nothing lost
+t_army::update_frame()	638177daa1b2	names3	read beside 2002, nothing lost
+t_army::update_scouting_range()	17333cb064e1	names3	read beside 2002, nothing lost
+t_army::update_state()	3edf7191b14c	names3	open; 2002 records the event inside the scope of the strength and leaves early, the model comes from hero or creature
+t_army::write_built_in_events(std::streambuf &) const	1168a4f22db5	names3	read beside 2002, nothing lost
+t_army::write_object(std::streambuf &) const	0e1acf222928	names3	read beside 2002, nothing lost
+t_army::~t_army()	b4f911769096	names3	read beside 2002, nothing lost

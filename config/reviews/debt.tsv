@@ -205,3 +205,6 @@ bare number:loop bound	src/game/fireball.cpp	for (int i = 0; i < 4; i++)	To the 
 bare number:loop bound	src/game/hero_class_properties.cpp	costs?i? = 2000;	A price in gold; the others stand below it.
 bare number:loop bound	src/game/new_map_dialog.cpp	for (int column = 0; column < 7; column++)	A line for each column: the name and the six that can be hidden.
 enum kept as int	src/game/network_combat.cpp	int * = *->get_*	With the enums as types the function is not exact: 95.41.
+bare block	src/game/hero.cpp	{	derandomize destroys the list of unused heroes there, before initialize: 2002 has the call at the same place and no helper.
+bare block	src/game/army.cpp	{	set_owner takes the floating object back there, before on_owner_changed: 2002 has the call at the same place and no helper.
+bare block	src/game/abstract_adventure_map.cpp	{	init destroys each of its two row maps before it goes on: 2002 has the calls in the same order and no helper.

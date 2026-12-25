@@ -30,13 +30,13 @@
 
 #include <iostream>
 
-DATA(0x00ab8060)
-static t_button_cache k_frame("button.frame_44");
-DATA(0x00ab8070)
-static t_bitmap_group_cache k_bitmaps("dialog.booty");
-
 namespace
 {
+DATA(0x00ab8060)
+t_button_cache k_frame("button.frame_44");
+DATA(0x00ab8070)
+t_bitmap_group_cache k_bitmaps("dialog.booty");
+
 // Keeps the dialog as long as an artifact hangs on the mouse.
 class t_holding_drag_artifact : public t_drag_artifact
 {

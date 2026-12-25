@@ -2637,7 +2637,7 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 			break;
 		case k_building_city_hall:
 			result = m_player->get_material_value(k_gold) * 3500;
-			// no break
+			// no break: the City Hall gets the value of the walls, too
 		case k_building_fort:
 		case k_building_citadel:
 		case k_building_castle:

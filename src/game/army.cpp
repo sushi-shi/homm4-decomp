@@ -1006,6 +1006,7 @@ int t_army::get_version() const
 	return k_version;
 }
 
+// Retail bug: that the army sleeps is not saved, so it is awake after a game is loaded.
 VA(0x005232e0, 0x32a)
 bool t_army::write_object(std::streambuf& stream) const
 {

@@ -1,5 +1,6 @@
 #include "precompiled.h"
 
+#include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "external_string.h"
 

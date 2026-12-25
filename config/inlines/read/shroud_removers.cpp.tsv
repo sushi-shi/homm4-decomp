@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_cartographer::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	e2ebbdf3b12a	read beside 2002, nothing lost
-t_cartographer::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	794c51246055	+6 behind owner != 0 is a second test there (cmp and je); 1.0 and Complete have nothing of it, which one is open
+t_cartographer::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	794c51246055	equal to 2002 with a second test beside owner != 0; map, frame and army give the same bytes there and the same code in the game, so which one is open
 t_cartographer::show_dialog(bool, const t_adv_map_point &)	b8c786c4e971	read beside 2002, nothing lost
 t_cartographer::t_cartographer(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
 t_magi_hut::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	1e9f2a1b9d0a	2002 asserts that the idle processor is not active and that no eye is visible; equal now
@@ -19,6 +19,6 @@ t_shroud_remover::show_dialog(bool, const t_adv_map_point &)	b4f911769096	read b
 t_shroud_remover::t_shroud_remover(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
 t_shroud_remover::write(std::streambuf &) const	c751323cf8d0	read beside 2002, nothing lost
 t_tower::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	301330bd063d	read beside 2002, nothing lost
-t_tower::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	449368b850d1	+6 behind owner != 0 is a second test there (cmp and je); 1.0 and Complete have nothing of it, which one is open
+t_tower::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	449368b850d1	equal to 2002 with a second test beside owner != 0; map, frame and army give the same bytes there and the same code in the game, so which one is open
 t_tower::show_dialog(bool, const t_adv_map_point &)	b8c786c4e971	read beside 2002, nothing lost
 t_tower::t_tower(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost

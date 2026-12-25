@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_battle_view_cells::get(const t_screen_point &)	e8e0d55347ad	h4-leaf2	size and calls equal to 2002
+t_battle_view_cells::get(const t_screen_point &) const	e8e0d55347ad	h4-leaf2	size and calls equal to 2002
+t_battle_view_cells::get_size() const	8c8450b12f95	h4-leaf2	size and calls equal to 2002

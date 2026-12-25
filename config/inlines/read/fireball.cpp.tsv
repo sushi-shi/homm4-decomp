@@ -53,7 +53,7 @@ t_area_spell::initiate_remote_casting()	0e6f6632b6d7	only in Complete, no helper
 t_area_spell::launch(t_missile_type, t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	c11c17cc0ffc	compiled with get_ranged_target without its last parameter, which is of Complete: equal
 t_area_spell::left_click(const t_screen_point &)	605a1e009f5f	equal to 2002
 t_area_spell::mouse_move(const t_screen_point &, std::string &)	f3c71e9c0dab	equal to 2002
-t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model>, t_map_point_2d, bool)	c5732e830943	equal to 2002
+t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model>, t_map_point_2d, bool)	c5732e830943	equal to 2002; compiled with k_combat_actor_action_walk = 13, behind wait: equal to 1.0 and 1.1 of 2002; Complete has 10
 t_area_spell::t_area_spell(t_battlefield &, t_spell)	b4f911769096	equal to 2002
 t_fireball::ai_weight(const t_combat_creature &) const	9844223c0c68	equal to 2002
 t_fireball::cast(t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	68bf5244df0a	equal to 2002

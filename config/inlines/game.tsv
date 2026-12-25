@@ -6220,8 +6220,6 @@ t_full_terrain_type::t_full_terrain_type	member	game	src/game/transition_calcula
 t_full_terrain_type::t_full_terrain_type	member	game	src/game/transition_calculator.cpp:34	2002	t_full_terrain_type(t_terrain_type type, int subtype) : m_type(type), m_subtype(subtype)	-	-	transition_calculator	-	-
 t_function_handler::operator()	template	game	handler.h:321	2002	virtual void operator()()	m_function();	27	adventure_frame	-	-
 t_function_handler::t_function_handler<t_function>	template	game	handler.h:316	2002	t_function_handler(t_function function) : m_function(function)	-	70	adventure_frame	-	-
-t_function_handler_1::operator()	template	game	handler.h:344	ours	virtual void operator()(t_arg_1 arg_1)	m_function(arg_1);	-	-	-	-
-t_function_handler_1::t_function_handler_1<t_function, t_arg_1>	template	game	handler.h:339	ours	t_function_handler_1(t_function function) : m_function(function)	-	-	-	-	-
 t_function_handler_2::operator()	template	game	handler.h:368	2002	virtual void operator()(t_arg_1 arg_1, t_arg_2 arg_2)	m_function(arg_1, arg_2);	35	adventure_map	-	-
 t_function_handler_2::t_function_handler_2<t_function, t_arg_1, t_arg_2>	template	game	handler.h:363	2002	t_function_handler_2(t_function function) : m_function(function)	-	70	adventure_map	-	-
 t_function_handler_3::operator()	template	game	handler.h:392	2002	virtual void operator()(t_arg_1 arg_1, t_arg_2 arg_2, t_arg_3 arg_3)	m_function(arg_1, arg_2, arg_3);	39	player	-	-
@@ -6268,7 +6266,6 @@ t_global_timed_event::write	ordinary	game	src/game/global_event.cpp:153	2002	boo
 t_global_triggerable_event::read	member	game	global_event.h:54	2002	bool read(std::streambuf& stream, int version)	return t_triggerable_event::read(stream, version);	37	adventure_map	-	-
 t_global_triggerable_event::read_from_map	ordinary	game	src/game/global_event.cpp:159	2002	bool t_global_triggerable_event::read_from_map(std::streambuf& stream)	using namespace triggerable_event_details; int version = get<unsigned short>(stream); if (version < 0 || version > k_map_format_version) return false; return t_triggerable_event::read_from_map(stream, to_base_map_format_version(version));	-	global_event	-	-
 t_global_triggerable_event::write	member	game	global_event.h:59	2002	bool write(std::streambuf& stream) const	return t_triggerable_event::write(stream);	33	adventure_map	-	-
-t_handler::get	member	game	handler.h:100	ours	t_handler_base* get() const	return m_handler;	27	-	-	no caller and no address; after t_handler_1::get, which the debug build has
 t_handler::operator t_handler_base *	member	game	handler.h:96	2002	operator t_handler_base*() const	return m_handler;	27	adventure_frame	-	-
 t_handler::operator()	member	game	handler.h:91	2002	void operator()() const	if (m_handler != 0) (*m_handler)();	54	adventure_frame	-	-
 t_handler::t_handler	member	game	handler.h:82	ours	t_handler()	-	-	-	-	-
@@ -6278,12 +6275,10 @@ t_handler_1::operator t_handler_base_1<type-parameter-0-0> *	template	game	handl
 t_handler_1::operator()	template	game	handler.h:122	2002	void operator()(t_arg_1 arg_1) const	if (m_handler != 0) (*m_handler)(arg_1);	58-59	animated_window	-	-
 t_handler_1::t_handler_1<t_arg_1>	template	game	handler.h:113	ours	t_handler_1()	-	-	-	-	-
 t_handler_1::t_handler_1<t_arg_1>	template	game	handler.h:116	2002	t_handler_1(t_handler_base_1<t_arg_1>* handler) : m_handler(handler)	-	51	adventure_frame	-	-
-t_handler_2::get	template	game	handler.h:162	ours	t_handler_base_2<t_arg_1, t_arg_2>* get() const	return m_handler;	-	-	-	-
 t_handler_2::operator t_handler_base_2<type-parameter-0-0, type-parameter-0-1> *	template	game	handler.h:158	2002	operator t_handler_base_2<t_arg_1, t_arg_2>*() const	return m_handler;	27	button_group	-	-
 t_handler_2::operator()	template	game	handler.h:153	2002	void operator()(t_arg_1 arg_1, t_arg_2 arg_2) const	if (m_handler != 0) (*m_handler)(arg_1, arg_2);	62-114	button_group	-	-
 t_handler_2::t_handler_2<t_arg_1, t_arg_2>	template	game	handler.h:144	ours	t_handler_2()	-	-	-	-	-
 t_handler_2::t_handler_2<t_arg_1, t_arg_2>	template	game	handler.h:147	2002	t_handler_2(t_handler_base_2<t_arg_1, t_arg_2>* handler) : m_handler(handler)	-	51	game_window	-	-
-t_handler_3::get	template	game	handler.h:193	ours	t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>* get() const	return m_handler;	-	-	-	-
 t_handler_3::operator t_handler_base_3<type-parameter-0-0, type-parameter-0-1, type-parameter-0-2> *	template	game	handler.h:189	2002	operator t_handler_base_3<t_arg_1, t_arg_2, t_arg_3>*() const	return m_handler;	27	player	-	-
 t_handler_3::operator()	template	game	handler.h:184	2002	void operator()(t_arg_1 arg_1, t_arg_2 arg_2, t_arg_3 arg_3) const	if (m_handler != 0) (*m_handler)(arg_1, arg_2, arg_3);	66-164	player	-	-
 t_handler_3::t_handler_3<t_arg_1, t_arg_2, t_arg_3>	template	game	handler.h:175	ours	t_handler_3()	-	-	-	-	-

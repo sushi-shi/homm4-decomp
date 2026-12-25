@@ -3141,7 +3141,7 @@ static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero,
 // Evidence: the debug map has the name; every caller has it inline, so the linker dropped its own copy.
 static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
 {
-	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= 5)
+	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
 		return false;
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 	{

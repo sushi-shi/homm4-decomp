@@ -54,7 +54,7 @@ public:
 	                            t_screen_point const& point) const = 0;
 	virtual void draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
 	virtual void draw_subimage_to(int subimage, unsigned long time, t_screen_rect const& clip,
-	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int unknown) const = 0;
+	                              t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point, int opacity) const = 0;
 	virtual void draw_subimage_to(int subimage, unsigned long time, t_abstract_bitmap<unsigned short>& destination,
 	                              t_screen_point const& point) const;
 	virtual void draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
@@ -119,7 +119,7 @@ public:
 	virtual std::string                get_balloon_help() const;
 	virtual void                   activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
 	                                                t_adventure_frame* frame);
-	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int unknown) const
+	virtual float                      ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
 	{
 		return 0;
 	}

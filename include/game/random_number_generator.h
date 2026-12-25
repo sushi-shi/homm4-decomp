@@ -1,5 +1,5 @@
-// The generator of the random numbers: that of the runtime library's rand, with a seed that the game
-// can save and set.
+// The generator of the random numbers: that of the runtime library's rand, with a seed that
+// the game can save and set.
 //
 // Evidence: the debug map has the class. The assert of its operator for real numbers, which nothing
 // calls here, names this header. The operators with a count or with two limits are templates: all

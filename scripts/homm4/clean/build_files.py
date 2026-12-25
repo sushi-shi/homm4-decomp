@@ -223,23 +223,25 @@ def imported() -> dict[str, str]:
 def stand_ins() -> dict[str, bytes]:
     """How to cut SmartHeap and one object of Miles out of an executable: the objects of vendor.py without their bytes."""
     sections, symbols, fixups, names = [], [], [], imported()
-    made = [(library, f"{library}_{number}", [part for part in parts if part.section != "common"], data)
-            for library, all_parts in vendor.stand_ins().items()
-            for number, ((_, parts), data) in enumerate(zip([(key, list(group)) for key, group in groupby(all_parts, key=lambda part: part.object)],
-                                                            vendor.stand_in(library, names), strict=True), 1)]
-    for library, name, parts, data in made:
-        object_ = coff.Coff.parse(data, name)
-        number = {symbol: at for at, symbol in enumerate(object_.symbols)}
-        symbols += [(name, symbol.name, symbol.value, symbol.section, symbol.type, symbol.storage, symbol.aux.hex() or "-")
-                    for symbol in object_.symbols]
-        for at, (section, part) in enumerate(zip(object_.sections, parts, strict=True), 1):
-            sections.append((library, name, section.name, f"{section.flags:#x}", f"{part.start:#x}", section.size))
-            fixups += [(name, at, fixup.offset, number[fixup.symbol], fixup.kind, struct.unpack_from("<I", section.data, fixup.offset)[0])
-                       for fixup in section.relocations]
+    for library in vendor.stand_ins():
+        objects = [list(group) for _, group in groupby(vendor.pieces(library), key=lambda piece: piece.object)]
+        for count, (pieces, data) in enumerate(zip(objects, vendor.stand_in(library, names), strict=True), 1):
+            name = f"{library}_{count}"
+            object_ = coff.Coff.parse(data, name)
+            number = {symbol: at for at, symbol in enumerate(object_.symbols)}
+            symbols += [(name, symbol.name, symbol.value, symbol.section, symbol.type, symbol.storage, symbol.aux.hex() or "-")
+                        for symbol in object_.symbols]
+            held = [piece for piece in pieces if piece.section != "common"]
+            for at, (section, piece) in enumerate(zip(object_.sections, held, strict=True), 1):
+                start = "-" if isinstance(piece, vendor.Placeholder) else f"{piece.start:#x}"
+                sections.append((library, name, section.name, f"{section.flags:#x}", start, section.size))
+                fixups += [(name, at, fixup.offset, number[fixup.symbol], fixup.kind, struct.unpack_from("<I", section.data, fixup.offset)[0])
+                           for fixup in section.relocations]
     return {
         "cmake/stand-ins/sections.tsv": table(["library", "object", "name", "flags", "start", "size"], sections,
             "The parts of heroes4.exe that the exact build cuts out, since neither their source nor their library is free: SmartHeap\n"
-            "(haw32m) and one function of Miles (mss32). tools/retail_inputs.py makes the objects. start: relative to the image."),
+            "(haw32m) and one function of Miles (mss32). tools/retail_inputs.py makes the objects. start: relative to the image, or `-`: a\n"
+            "function of SmartHeap that LINK dropped. It stands there without code, since its size has a part in which functions LINK merges."),
         "cmake/stand-ins/symbols.tsv": table(["object", "name", "value", "section", "type", "storage", "aux"], symbols,
             "The names in these objects, as the COFF format has them."),
         "cmake/stand-ins/fixups.tsv": table(["object", "section", "offset", "symbol", "kind", "value"], fixups,

@@ -3,4 +3,4 @@ name	hash	note
 t_artifact_icon::create_image()	03250a0facd2	equal to 2002
 t_artifact_icon::set_artifact(const t_artifact &)	5e800e825b3f	equal to 2002
 t_artifact_icon::t_artifact_icon(const t_artifact &, const t_screen_point &, t_window *)	9c2eb2da5bc7	all calls equal; -9 at places of the frame, where the t_artifact lies
-t_artifact_icon::t_artifact_icon(const t_screen_point &, t_window *)	3137981019eb	all calls equal; -9 at places of the frame, where the t_artifact lies; compiled: the 8 calls agree, left 2 differences, all multiples of 3, places in the frame
+t_artifact_icon::t_artifact_icon(const t_screen_point &, t_window *)	3137981019eb	compiled without m_is_combined, which is Complete's: equal

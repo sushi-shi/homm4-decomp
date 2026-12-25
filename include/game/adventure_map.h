@@ -1,6 +1,9 @@
 // The adventure map with everything on it, and the state of the game.
 //
 // Evidence: the debug map has the names of the functions.
+//
+// Evidence: this header reads hero.h and adv_obelisk.h, and not town.h: the numbers of the
+// initializers in 43 units, and std::vector<bool> stands in front of the list of the events there.
 #ifndef ADVENTURE_MAP_H
 #define ADVENTURE_MAP_H
 
@@ -15,6 +18,7 @@
 #include <vector>
 
 #include "abstract_adventure_map.h"
+#include "adv_obelisk.h"
 #include "adventure_events_playback.h"
 #include "adventure_object_global_id.h"
 #include "adventure_tile.h"
@@ -27,6 +31,7 @@
 #include "counted_ptr.h"
 #include "default_heroes.h"
 #include "difficulty.h"
+#include "hero.h"
 #include "isometric_map.h"
 #include "level_map_point_2d_list.h"
 #include "map_size.h"
@@ -43,7 +48,6 @@
 #include "spell.h"
 #include "spell_ai_importance_map.h"
 #include "string_insensitive_compare.h"
-#include "town.h"
 #include "uncopyable.h"
 #include "vector_set.h"
 

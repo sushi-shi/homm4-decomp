@@ -174,7 +174,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 }
 
 // Evidence: folded with the ordinary functions at 0x0040f610, so this one is no inline function.
-// The Mac program has an empty function at this place (0x60c380).
+// The Mac version has an empty function at this place (0x60c380).
 void t_adv_coliseum::visit(t_hero* hero)
 {
 }

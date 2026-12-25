@@ -238,11 +238,24 @@ after July 2002, and with the old form our text gives both old games:
 | `t_area_spell::place_spell` 0x717e70, `t_battlefield::launch_missile` 0x56a190 | `k_combat_actor_action_walk` is 13, not 10 |
 
 One thing is open: in `activate_trigger` 1.1 calls `size()` twice in the other order than 1.0 and ours. That is in the library's
-`vector::operator=`, not in a text of ours, and up to 63 declarations in front do not turn it.
+`vector::operator=`, not in a text of ours, and up to 63 declarations in front do not turn it. The constructor of `t_skill_choice_dialog`
+0x84e780 has the same place: 1.1 and the Chinese edition ask for the other order there, 1.0 and Complete for ours. In front of it up to
+40,000 declarations turn nothing in the first two.
 
 The other two, `get_flag_animation` 0x44aa80 and `get_alignment_name` 0x8a8e70, are a tie between two places of the frame that only
 `/Gr` needs. The number of declarations in front of the function decides it: 32 of 64 numbers give the order of the old games for the
 first, 28 for the second. Complete's code is the same with all 64.
+
+The campaign editor has both functions and settles them, since it has `/Gr` too and was made from Complete's own source. Our
+`get_flag_animation` is equal there as it stands; the old games ask for 22 to 53 declarations more in front, the editor for 0 to 21 or
+54 to 63. So the text is right, and the headers in front of it changed. `get_town_type_name`, which has the text of `get_alignment_name`, asks
+for 16 to 51 in the editor, and `get_alignment_name` for 13 to 40 in the old games: here `town_properties` lacks some declarations of
+the original's.
+
+`set_requirements` 0x853f00 and `set_properties` 0x853850 have our code in Complete, in 1.0, in 1.1 and in the editor. Only the Chinese
+edition asks for more names in front, 7, 8 or 32, and it takes the same number for both. One form gives 7: `external_string.h` with
+`load_all`, `t_list` and `get_list` of the debug build declared in the release too. It is not in the source. No other unit speaks
+for it, and `t_adventure_frame::dig` 0x4ac160, which turns with every such number, is not exact with it now.
 
 So look in this order:
 

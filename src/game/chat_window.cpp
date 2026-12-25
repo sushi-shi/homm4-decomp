@@ -297,7 +297,7 @@ void t_chat_window::set_target(unsigned long player_id)
 	m_target_text->set_text(replace_keywords(k_text_send_to, "%target%", name));
 }
 
-// Evidence: the Mac program has it at this place (0x612c10).
+// Evidence: the Mac version has it at this place (0x612c10).
 void t_chat_window::drag(t_screen_point point)
 {
 	t_screen_point offset = point - m_drag_point;

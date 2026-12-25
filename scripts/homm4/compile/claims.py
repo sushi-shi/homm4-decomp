@@ -127,16 +127,27 @@ def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
             waiting = symbol
         elif symbol.name == ".bf" and waiting is not None:
             number = int.from_bytes(symbol.aux[4:6], "little")
-            line = opening(file, number) if file else None
+            line = opening(file, number, waiting.name) if file else None
             found.append((waiting, file if line else None, line or number))
             waiting = None
     return found
 
 
-def opening(path: Path, number: int) -> int | None:
-    """The line of the opening brace to which the compiler gives this number, if a function begins there."""
+def opening(path: Path, number: int, symbol: str) -> int | None:
+    """The line of the opening brace to which the compiler gives this number, if a function begins there. Behind a `#line` that goes back,
+    two functions can have the same number: then the one that SYMBOL names."""
     lines = line_numbers.lines(path, number)
-    return lines[0] if len(lines) == 1 else next((line for line in lines if tokens(path).definition(line)), None)
+    if len(lines) == 1:
+        return lines[0]
+    text = tokens(path)
+    begins = {line: found for line in lines if (found := text.definition(line))}
+    if len(begins) > 1:
+        name = symbol.lstrip("?").partition("@")[0]
+        at = {line: bisect_right(text.lines, line) for line in begins}
+        head = {line: [token.text for token, place in zip(text.items[max(0, at[line] - 400):at[line]], text.lines[max(0, at[line] - 400):at[line]])
+                       if place >= begins[line].line] for line in begins}
+        begins = {line: found for line, found in begins.items() if name in head[line]} or begins
+    return next(iter(begins), None)
 
 
 def brace(path: Path, line: int) -> int:

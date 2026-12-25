@@ -186,8 +186,8 @@ std::vector<t_hero*> t_dialog_war_institute::get_selected_heroes()
 	return m_selected_heroes;
 }
 
-// Evidence: folded with t_dialog_choose_lord::close_dialog.
-// The Mac program has it at this place (0x339620).
+// Evidence: folded with t_dialog_choose_lord::close_dialog. The Mac version has it
+// at this place (0x339620).
 void t_dialog_war_institute::close_dialog()
 {
 	if (is_open())

@@ -355,8 +355,8 @@ void t_ownable_garrisonable_adv_object::read_postplacement(t_adventure_map& map)
 	t_creature_array::read_postplacement(map);
 }
 
-// Evidence: folded with t_creature_bank::on_event_record_start.
-// The Mac program has it at this place (0x3fa2c0).
+// Evidence: folded with t_creature_bank::on_event_record_start. The Mac version has it
+// at this place (0x3fa2c0).
 void t_ownable_garrisonable_adv_object::on_event_record_start()
 {
 	t_owned_adv_object::on_event_record_start();
@@ -718,8 +718,8 @@ bool t_ownable_garrisonable_adv_object::select_on_map()
 	return true;
 }
 
-// Evidence: folded with t_adv_dwelling::update_state.
-// The Mac program has it at this place (0x3f88f0).
+// Evidence: folded with t_adv_dwelling::update_state. The Mac version has it at
+// this place (0x3f88f0).
 void t_ownable_garrisonable_adv_object::update_state()
 {
 	t_owned_adv_object::update_state();

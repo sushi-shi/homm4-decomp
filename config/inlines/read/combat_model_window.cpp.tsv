@@ -1,20 +1,20 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+-::t_backdrop_cache_set::get(t_town_type) const	a6eaa8fed260	every distance of 2002 equal
 -::t_backdrop_cache_set::get_scale() const	1ef83ca3b470	every distance of 2002 equal
 -::t_backdrop_cache_set::t_backdrop_cache_set(double)	e1cf79478474	every distance of 2002 equal
 get_backdrop(t_town_type, double)	780b6dbabb1d	every distance of 2002 equal
 t_combat_actor_display::get_screen_point() const	09d7975628d9	every distance of 2002 equal
 t_combat_actor_display::invalidate()	9b7989ac2d89	every distance of 2002 equal
-t_combat_actor_display::on_idle()	3dcdb94a8825	+3 in front of the first call: one local of 4 bytes more in 2002 that nothing reads, which one cannot be told (int roll = random(1, 10) gives these 3 but 6 too many at the switch); the other 21 distances equal with random(1, 10) and the cases 1 to 7, as on the Mac
+t_combat_actor_display::on_idle()	d9f74dcd8816	put in: next_action, a variable of its own for what comes after the switch (4 bytes more of the frame): equal, 22 calls; the same code with both compilers; before: +3 in front of the first call: one local of 4 bytes more in 2002 that nothing reads, which one cannot be told (int roll = random(1, 10) gives these 3 but 6 too many at the switch); the other 21 distances equal with random(1, 10) and the cases 1 to 7, as on the Mac
+t_combat_actor_display::set_action(t_combat_actor_action_id)	9a2a093a30bf	every distance of 2002 equal
+t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model>, t_screen_point, t_window *)	e502637ebe6b	every distance of 2002 equal
+t_combat_model_window::initialize()	76197e71e540	every distance of 2002 equal: only the first scale is a variable, the second goes into m_scale
 t_combat_model_window::paint(t_paint_surface &)	986c77adae30	every distance of 2002 equal
 t_combat_model_window::set(const t_hero &)	efdb589d8bbf	Complete: the hero in place of a town type and three bools; compiled without it: equal
+t_combat_model_window::set(t_cached_ptr<t_combat_actor_model>, int)	15f597da30b3	every distance of 2002 equal: get_client_rect(), as on the Mac
 t_combat_model_window::set(t_creature_type)	a7716cbf002c	every distance of 2002 equal
 t_combat_model_window::set(t_town_type)	25db482dea46	every distance of 2002 equal
 t_combat_model_window::t_combat_model_window(const t_screen_rect &, t_window *)	b5f5bd0197f2	every distance of 2002 equal
 t_combat_model_window::t_combat_model_window(const t_screen_rect &, t_window *, const t_hero &)	fccc7d0f407a	Complete: the hero in place of a town type and three bools; compiled without it: equal
 t_combat_model_window::t_combat_model_window(const t_screen_rect &, t_window *, t_creature_type)	fccc7d0f407a	every distance of 2002 equal
--::t_backdrop_cache_set::get(t_town_type) const	a6eaa8fed260	every distance of 2002 equal
-t_combat_actor_display::set_action(t_combat_actor_action_id)	9a2a093a30bf	every distance of 2002 equal
-t_combat_actor_display::t_combat_actor_display(t_cached_ptr<t_combat_actor_model>, t_screen_point, t_window *)	e502637ebe6b	every distance of 2002 equal
-t_combat_model_window::initialize()	76197e71e540	every distance of 2002 equal: only the first scale is a variable, the second goes into m_scale
-t_combat_model_window::set(t_cached_ptr<t_combat_actor_model>, int)	15f597da30b3	every distance of 2002 equal: get_client_rect(), as on the Mac

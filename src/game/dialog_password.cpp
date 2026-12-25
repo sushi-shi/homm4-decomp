@@ -84,9 +84,8 @@ void t_dialog_password::ok_clicked()
 	close();
 }
 
-// Evidence: folded with t_dialog_coliseum::cancel_clicked, an ordinary function, so this
-// one is no inline function.
-// The Mac program has it at this place (0x62f580).
+// Evidence: folded with t_dialog_coliseum::cancel_clicked, an ordinary function, so this one is no
+// inline function. The Mac version has it at this place (0x62f580).
 void t_dialog_password::cancel_clicked()
 {
 	m_modal_result = 0;

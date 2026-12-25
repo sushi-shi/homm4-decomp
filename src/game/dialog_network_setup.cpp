@@ -244,7 +244,7 @@ void t_network_setup::begin(t_button* button)
 	close();
 }
 
-// Evidence: the Mac program has it at this place (0x6058d0).
+// Evidence: the Mac version has it at this place (0x6058d0).
 void t_network_setup::back_clicked(t_button* button)
 {
 	close();

@@ -2,7 +2,7 @@
 name	hash	note
 -::t_sparks_damage::operator()()	30e64b7cb96b	equal to 2002
 -::t_sparks_damage::t_sparks_damage(t_counted_ptr<t_combat_creature>, const t_combat_creature_list &, int, const t_combat_action_message &)	7f09e262c691	equal to 2002
-get_sparks_targets(t_combat_creature *, t_direction)	d8044f64a7ef	same calls and size as 2002; two temporaries have other places of the frame (3 bytes each); compiled: the 31 calls agree, left 2 differences, all multiples of 3, places in the frame
+get_sparks_targets(t_combat_creature *, t_direction)	f6ab3e03076c	in the form of 2002 now: size and calls equal, exact with both compilers: a constant of the function in place of a variable, and the difference used for both angles
 t_spell_sparks::begin_attack(t_combat_creature &)	888a607346bb	equal to 2002
 t_spell_sparks::begin_casting()	f02c6f0c6d52	equal to 2002
 t_spell_sparks::begin_remote_casting(const t_combat_target_list &)	1498068dfa10	not in 2002 with this signature; read, no helper is written out

@@ -562,9 +562,9 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 	t_screen_point      map_type_point;
 
 	difficulty_point = m_difficulty_window->get_screen_rect().top_left();
-	difficulty_point.x += m_difficulty_window->get_width() / 2;
+	difficulty_point.x += m_difficulty_window->get_screen_rect().width() / 2;
 	map_type_point = m_map_type_window->get_screen_rect().top_left();
-	map_type_point.x += m_map_type_window->get_width() / 2;
+	map_type_point.x += m_map_type_window->get_screen_rect().width() / 2;
 
 	if (info.is_folder())
 	{
@@ -625,10 +625,12 @@ void t_new_map_item::set(t_new_map_file_info const& info)
 	}
 
 	// The new pictures have the same middle.
-	difficulty_point.x += -(m_difficulty_window->get_width() / 2);
-	m_difficulty_window->move(m_difficulty_window->to_parent(difficulty_point));
-	map_type_point.x += -(m_map_type_window->get_width() / 2);
-	m_map_type_window->move(m_map_type_window->to_parent(map_type_point));
+	difficulty_point.x -= m_difficulty_window->get_screen_rect().width() / 2;
+	difficulty_point = m_difficulty_window->to_parent(difficulty_point);
+	m_difficulty_window->move(difficulty_point);
+	map_type_point.x -= m_map_type_window->get_screen_rect().width() / 2;
+	map_type_point = m_map_type_window->to_parent(map_type_point);
+	m_map_type_window->move(map_type_point);
 }
 
 void t_new_map_item::set_highlighted(bool highlighted)

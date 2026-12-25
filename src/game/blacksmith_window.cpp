@@ -489,6 +489,8 @@ void t_blacksmith_window::buy_click(t_button* button)
 {
 	if (m_total_cost > m_gold)
 		return;
+	if (m_selected_window->get_selected_slot() < 0)
+		return;
 
 	t_creature_stack* stack = get_selected_creature();
 

@@ -141,6 +141,7 @@ private:
 	void generate_base_area_effect_point_set(t_area_effect_shape shape, bool is_fire, t_area_effect_point_set& result);
 	void generate_total_combat_values();
 
+	// Evidence: that it is a long is a guess. As an int the getter costs the inliner 2 to 11 too little in one caller.
 	long                                    m_approximate_battle_length; // -1 if it is not known
 	t_area_effect_point_set                 m_area_effect_points[k_num_area_effect_shapes][2];
 	t_attack_angle_map                      m_attack_angles;

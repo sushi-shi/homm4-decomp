@@ -932,8 +932,8 @@ void t_adventure_ai::calculate_threat()
 	}
 
 	t_caravan_set const&          caravans = m_map.get_caravans();
-	t_caravan_set::const_iterator caravan_iter = caravans.begin();
-	t_caravan_set::const_iterator caravan_end = caravans.end();
+	t_caravan_set::const_iterator caravan_iter(caravans.begin());
+	t_caravan_set::const_iterator caravan_end(caravans.end());
 
 	while (caravan_iter != caravan_end)
 	{

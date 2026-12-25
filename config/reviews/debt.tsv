@@ -702,7 +702,7 @@ bare number:in code	src/game/sound.cpp	*get_bits_per_sample() / 4 * 2;	The bytes
 bare number:in code	src/game/spell_artifact_cost.cpp	costs?i? = 500;	The price in gold for the first level; each other costs twice the one before it.
 bare number:in code	src/game/thieves_guild_window.cpp	set_bar_height(*, 1, [68]);	In pixels: the borders of the bar.
 bare number:in code	src/game/thieves_guild_window.cpp	int maximum = 6000;	The bar of a weaker army is not full.
-bare number:in code	src/game/tile_color_table.cpp	*value* 255*	The greatest value of a color.
+bare number:in code	src/game/obstacle_brush_layer_colors.cpp	*value* 255*	The greatest value of a color.
 bare number:in code	src/game/town.cpp	*add_to_spell_points(hero, 3);	What the building gives; the texts of the dialog below have the numbers too.
 bare number:in code	src/game/town.cpp	hero->add_*(*	What the building gives; the texts of the dialog below have the numbers too.
 bare number:in code	src/game/town.cpp	dialog->add_*(*	What the building gives; the text in the case has the number too.
@@ -740,7 +740,7 @@ bare number:in code	src/game/adventure_map.cpp	day = (day - material + 6) % k_da
 bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind everything that a backpack can hold.
 same enum twice:same words	include/game/combat_escape_data.h	t_escape_status *	The game has other numbers for the two: a town that is blocked is 3 for the gate and 4 for a retreat.
 same enum twice:same words	src/game/score_computer.cpp	t_artifact_points_column *	The columns of a table that has none for items and fragments, so the numbers are others.
-same enum twice:same words	src/game/tile_color_table.cpp	t_color_channel *	The three parts of a color; the pictures of a color on the map of the world only have the same words.
+same enum twice:same words	src/game/obstacle_brush_layer_colors.cpp	t_color_channel *	The three parts of a color; the pictures of a color on the map of the world only have the same words.
 bare number:in code	src/game/battlefield.cpp	mouse_angle += 45;	An angle in degrees.
 bare number:in code	src/game/adventure_map.cpp	if (creature_counts* 4 < group_counts*	A quarter of the places, as the comment above the loop says.
 address in a comment	include/game/va.h	*A(0x*	An example of a claim.

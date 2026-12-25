@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-build_tile_color_table(int, std::vector<unsigned short> &)	f3022d773540	not in 2002; three small functions in the loop (interpolate, clamp, enum_incr), nothing else is written out; before: Complete's own, not in 2002; read, nothing written out
+build_obstacle_brush_layer_colors(int, std::vector<unsigned short> &)	f3022d773540	not in 2002; three small functions in the loop (interpolate, clamp, enum_incr), nothing else is written out; before: Complete's own, not in 2002; read, nothing written out
 clamp(int &)	061b2501b095	not in 2002; the calls that Complete keeps need a function here
 interpolate(const int *, const int *, t_color_channel, int, int)	12b7f5166012	not in 2002; the one helper of this kind in the game, called once

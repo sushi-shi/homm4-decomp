@@ -1,7 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::draw_rect(const t_screen_rect &, t_abstract_bitmap<unsigned short> &, unsigned short, const t_screen_rect &)	51e65825325a	equal to 2002
--::get_color(const t_abstract_adventure_map &, const t_shroud_transition_map *, const t_tile_color_map *, const std::vector<unsigned short> &, int, const t_level_map_point_2d &, bool, bool)	4631b461448e	compiled without the tile colors, which are Complete's: equal, 10 calls
 -::get_lit_terrain_color(const t_abstract_adventure_map &, const t_level_map_point_2d &, const t_abstract_adventure_tile &, int, bool, bool)	0bd556a11460	equal to 2002
 -::get_map_data_map_ptr()	d1222caade44	equal to 2002
 -::get_map_data_ptr(const t_abstract_adventure_map &)	5df1f5f9b5f1	equal to 2002
@@ -18,7 +17,6 @@ name	hash	note
 -::t_terrain_color_table_maintainer::on_pixel_masks_changed()	c7863a8ffd46	equal to 2002
 -::t_terrain_color_table_maintainer::t_terrain_color_table_maintainer(unsigned short *(&)[19])	99a860ce81d1	equal to 2002
 -::transitions_to_unexplored(const t_shroud_transition_map &, const t_level_map_point_2d &)	9a4a8229ac53	equal to 2002
-mini_map_renderer_details::t_internal_map_data::add_renderer(t_mini_map_renderer *, t_counted_ptr<t_tile_color_map> &)	c7d52edecd98	the color map is Complete's, else equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_adv_object_moved(int)	0e4b0d356d33	equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_adv_object_placed(int)	c6ce7da8a0a0	equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_moving_adv_object(int)	32c36952b1af	equal to 2002
@@ -50,7 +48,7 @@ t_mini_map_renderer::set_view_level(int)	ce6e2190cff5	equal to 2002
 t_mini_map_renderer::set_viewport_rect(const t_screen_rect &)	2c09ca79ace9	equal to 2002
 t_mini_map_renderer::t_impl::dirty(const t_clip_list &)	dcafdc6caf4f	equal to 2002
 t_mini_map_renderer::t_impl::dirty(const t_screen_rect &)	43ba49b87d1e	equal to 2002
-t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	2a2e3282e735	suspicious: the local pointer tile_color_map is chosen, and the loop reads the member all the same. Tried: the pointer in the loop too 94.71; no local, a count in its place, black and white at the top, or a local for the color in the loop 99.58 each. Compiled without the colors of the tiles (tile_colors, m_tile_color_map and their two parameters of get_color): equal to 2002; the view of nothing is in 2002 too
+t_mini_map_renderer::t_impl::draw(const t_screen_rect &)	2a2e3282e735	compiled without the colors of the tiles (tile_colors, m_obstacle_brush_layer_map and their two parameters of get_color): equal; the view of nothing is in 2002 too
 t_mini_map_renderer::t_impl::get_object_extent(int) const	4b5e1aa4cfd3	equal to 2002, 10 calls: the y axis is multiplied out, exact in Complete too; before: compiled with the y axis multiplied out ((row + column) * 2 * m_view_size.y - map_size * m_view_size.y, above and below): equal, 10 calls; the x axis multiplied out gives 2 bytes less, so it is y
 t_mini_map_renderer::t_impl::invalidate_object(int)	d1f667ebba59	equal to 2002
 t_mini_map_renderer::t_impl::on_adv_object_moved(int)	abbeea185cdb	equal to 2002
@@ -71,3 +69,5 @@ t_mini_map_renderer::~t_mini_map_renderer()	b4f911769096	equal to 2002
 t_mini_map_renderer_client::on_rect_dirtied(const t_screen_rect &)	b4f911769096	equal to 2002
 t_mini_map_renderer_client::on_view_level_changed(int)	b4f911769096	equal to 2002
 t_mini_map_renderer_client::on_view_resized(const t_screen_point &)	b4f911769096	equal to 2002
+-::get_color(const t_abstract_adventure_map &, const t_shroud_transition_map *, const t_obstacle_brush_layer_map *, const std::vector<unsigned short> &, int, const t_level_map_point_2d &, bool, bool)	4631b461448e	compiled without the tile colors, which are Complete's: equal, 10 calls
+mini_map_renderer_details::t_internal_map_data::add_renderer(t_mini_map_renderer *, t_counted_ptr<t_obstacle_brush_layer_map> &)	c7d52edecd98	the color map is Complete's, else equal to 2002

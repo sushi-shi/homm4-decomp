@@ -469,7 +469,7 @@ rva	name	reason
 0xfbd0	??D?$t_counted_ptr@Vt_gateway@@@@QBEAAVt_gateway@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@Vt_multi_scenario_campaign_file_header@@@@QBEAAVt_multi_scenario_campaign_file_header@@XZ	equal bodies and references; the copy that was kept stands in -
 0xfbd0	??D?$t_counted_ptr@Vt_single_scenario_campaign_file_header@@@@QBEAAVt_single_scenario_campaign_file_header@@XZ	equal bodies and references; the copy that was kept stands in -
-0xfbd0	??D?$t_counted_ptr@Vt_tile_color_map@@@@QBEAAVt_tile_color_map@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
+0xfbd0	??D?$t_counted_ptr@Vt_obstacle_brush_layer_map@@@@QBEAAVt_obstacle_brush_layer_map@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@Vt_town@@@@QBEAAVt_town@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_owned_ptr@Vt_memory_buffer@@@@QBEAAVt_memory_buffer@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?_Mynode@const_iterator@?$list@Ut_level_map_point_2d@@V?$allocator@Ut_level_map_point_2d@@@std@@@std@@QBEPAU_Node@23@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
@@ -683,7 +683,7 @@ rva	name	reason
 0x198f0	??0?$t_counted_ptr@Vt_skill_icon@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_stationary_combat_object@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_text_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
-0x198f0	??0?$t_counted_ptr@Vt_tile_color_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
+0x198f0	??0?$t_counted_ptr@Vt_obstacle_brush_layer_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_toggle_button@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_counted_ptr@Vt_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in abstract_town
 0x198f0	??0?$t_handler_1@H@@QAE@XZ	equal bodies and references; the copy that was kept stands in -
@@ -1305,7 +1305,7 @@ rva	name	reason
 0x7a010	??1?$t_counted_ptr@Vt_text_edit_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_text_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_thieves_guild_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
-0x7a010	??1?$t_counted_ptr@Vt_tile_color_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in town_prison_window
+0x7a010	??1?$t_counted_ptr@Vt_obstacle_brush_layer_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in town_prison_window
 0x7a010	??1?$t_counted_ptr@Vt_timed_window@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_toggle_button@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_town@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai

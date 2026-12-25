@@ -439,8 +439,8 @@ obelisk_marker	0x3c6800	-	name
 obelisk_reward	0x3c6e40	-	name
 obelisk_reward_type	0x3c7770	-	name
 object_registration	0x3c7880	-	name
-tile_color_table	0x3c8510	-	hand
-unit_3c87d0	0x3c87d0	-	-
+obstacle_brush_layer_colors	0x3c8510	-	hand
+obstacle_brush_layer_map	0x3c87d0	-	-
 obstacle_type	0x3c87f0	-	name
 open_gate_animation	0x3c8b70	-	name
 options	0x3c8e90	-	name
@@ -634,7 +634,7 @@ treasure_chest_window	0x4c7040	-	name
 triggerable_event	0x4c8d70	-	name
 turn_duration_timer	0x4c8e80	-	hand
 underlay_adv_object_image	0x4c9550	-	name
-unit_4c9ac0	0x4c9ac0	-	-
+version	0x4c9ac0	-	-
 war_institute	0x4c9ae0	-	name
 wave_stream	0x4cbb80	-	name
 weekly_generator	0x4cbcb0	-	name

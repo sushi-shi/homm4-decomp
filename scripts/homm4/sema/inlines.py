@@ -12,7 +12,8 @@
                                      is still the same keeps its note, unless the target is the function itself; one that has changed
                                      since is entered anew, with the old note behind "before:". Of several functions with one name each
                                      is named by its signature
-      --read --again                 these too, with the new note
+      --read --again                 these too, with the new note; the old one stays behind it: "...; before: ..."
+      --read --replace --note TEXT   for functions by name: the new note only, when the old one is settled or was wrong
   homm4 inlines --progress           how many functions 2002 settles, how many differ from it or are Complete's alone, how many of them
                                      are still to be read; the table is build/inlines-state.tsv. It also counts the distances that
                                      `sema inlines` proposes by, so run it after a merge
@@ -667,6 +668,8 @@ def render(node: list) -> str:
 
 
 def enter(args: argparse.Namespace) -> int:
+    if args.replace and (not args.note or any(files_of(target) for target in args.target)):
+        die("--replace drops the note that stands there: name the function and give the new one with --note")
     wanted, named, count = defaultdict(dict), set(), Counter()
     for target in args.target:
         found = chosen([target])
@@ -687,7 +690,7 @@ def enter(args: argparse.Namespace) -> int:
                     continue
             if old and note == "-" and old["hash"] == mark(one):
                 note = old["note"]
-            elif old:
+            elif old and not args.replace:
                 note = with_former(note, old["note"])
             count["renewed" if old else "new"] += 1
             have[title] = dict(zip(READ, [title, mark(one), note]))
@@ -914,7 +917,7 @@ def options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--least", type=float, default=LEAST)
     parser.add_argument("--by", help=argparse.SUPPRESS)      # the ledger once had a column for the reader; the option is ignored
     parser.add_argument("--note")
-    for name in ("--equal", "--todo", "--row", "--read", "--again"):
+    for name in ("--equal", "--todo", "--row", "--read", "--again", "--replace"):
         parser.add_argument(name, action="store_true")
     parser.set_defaults(run=lambda args: show_rows(args.target) if args.row else enter(args) if args.read else show(args))
 

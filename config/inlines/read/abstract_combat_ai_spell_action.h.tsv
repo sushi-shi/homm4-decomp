@@ -6,4 +6,4 @@ get_approximate_losses(t_battlefield &, const t_combat_creature &)	987082b34503	
 get_friendly_weighing_factor(double, double)	f6d7f8eeeec6	read beside 2002, no difference
 get_friendly_weighing_factor(t_battlefield &, bool)	5c52bfc900d6	read beside 2002, no difference
 spellcasting_is_worthwhile(t_battlefield &, bool)	869f96a6a834	read beside 2002, no difference
-t_combat_ai_spell_action::t_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, double)	b4f911769096	2002 has one constructor of the base with five arguments and gives it quiet_NaN() here (call, sub esp 8, fstp: the 11 bytes); Complete has a second constructor that sets it
+t_combat_ai_spell_action::t_combat_ai_spell_action(t_battlefield &, t_counted_ptr<t_combat_spell>, double)	b4f911769096	2002 has one constructor of the base with five arguments and gives it quiet_NaN() here (call, sub esp 8, fstp: the 11 bytes); Complete has a second constructor that sets it; compiled so: equal

@@ -6,7 +6,7 @@ t_combat_reader::read_compound_object()	1f535cdeb7bb	equal to 2002
 t_combat_reader::read_creature()	1f535cdeb7bb	equal to 2002
 t_combat_reader::read_gate()	1f535cdeb7bb	equal to 2002
 t_combat_reader::read_label()	1f535cdeb7bb	equal to 2002
-t_combat_reader::read_object()	66f00f200f48	equal to 2002, where m_battlefield is the first member (-1): m_version in front of it is Complete's
+t_combat_reader::read_object()	66f00f200f48	equal to 2002, where m_battlefield is the first member (-1): m_version in front of it is Complete's; compiled so: equal
 t_combat_reader::read_segment()	1f535cdeb7bb	equal to 2002
 t_combat_reader::read_stationary_object()	1f535cdeb7bb	equal to 2002
 t_combat_saveable_object::~t_combat_saveable_object()	b4f911769096	equal to 2002

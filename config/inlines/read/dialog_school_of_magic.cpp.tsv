@@ -7,4 +7,4 @@ t_dialog_school_of_magic::close_dialog()	7b70fd3f066f	not in 2002: belongs to th
 t_dialog_school_of_magic::create_skill_toggle_buttons(t_screen_rect, t_skill, t_window *, int)	7e8dd0bc7e74	read beside 2002, nothing lost
 t_dialog_school_of_magic::hero_selection_change(t_creature_select_window *, t_creature_stack *)	a3058babc117	read beside 2002, nothing lost
 t_dialog_school_of_magic::init_dialog(const std::vector<t_hero *> &, const t_single_use_object &, t_army *, t_skill_type, t_skill_type)	cf8d370e3330	no result type (2002: int, and no code for a value): exact with SP5 and RTM
-t_dialog_school_of_magic::t_dialog_school_of_magic(t_adventure_frame *)	01c665e59b70	2002 had other parameters; the frame listener is new in Complete
+t_dialog_school_of_magic::t_dialog_school_of_magic(t_adventure_frame *)	01c665e59b70	compiled with a window for the frame and without the listener, which is Complete's: equal

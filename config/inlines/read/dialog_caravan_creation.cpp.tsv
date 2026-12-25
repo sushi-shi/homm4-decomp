@@ -22,17 +22,17 @@ t_dialog_caravan_creation::remerge_caravan()	a87854471fd0	compiled without the l
 t_dialog_caravan_creation::scroll(t_scrollbar *, int)	921644005c35	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::send_caravan(t_counted_ptr<t_caravan>)	1e3d0d0bc7a0	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::send_clicked(t_button *)	3a9f74a9580a	compiled without can_act() and its message: equal
-t_dialog_caravan_creation::send_current_caravan()	b5991e8593d8	read against 2002 and the Mac: both update_state() are new in Complete, they also save a register at the start and the end
 t_dialog_caravan_creation::set_location_type(t_location_type)	81d3534fe6fc	compiled without show_location, its body in the loop (break at the first place without a button, then a bool for i < count): equal
 t_dialog_caravan_creation::set_selection(int)	a552a38608e0	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::setup_pathfinder(t_adventure_object *, t_adventure_path_finder &)	f07c9921f14d	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::show_location(int, bool)	0854fd33f8c4	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::split_clicked(t_button *)	fd4779de09e4	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map *, t_town_window *, t_adventure_frame *, t_town *)	09ac91210d52	read against 2002: the frame as an argument and t_adventure_frame_listener as a second base are new in Complete
 t_dialog_caravan_creation::t_location_ptr::operator t_adventure_object *()	3db990006227	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::t_location_ptr::operator->()	3db990006227	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::to_town_clicked(t_button *)	e4e570fb4d59	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::unselect()	f0184cc73ca5	compiled without the last argument of yes_no_dialog: equal
 t_dialog_caravan_creation::update_location(int)	cd0a3f9597b1	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
-t_dialog_caravan_creation::on_towns_changed()	4973e0184ae2	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40); tried: a result for each arm (next = i or next = i - 1) and i = next + 1 as the step, 16 instructions differ, because the result has a register of its own; no form with one iterator comes near
-t_dialog_caravan_creation::update_text_and_creators()	93471429b1d1	read against 2002: all 323 calls stand at the same distances; the one difference is the argument of m_buy_button->enable, where Complete adds can_act(); the copied destructor needs 152 of the budget and gets 151, with both compilers, 17 to 57 tuples more in the function would do; without can_act() our text makes the calls of 1.0 too; tried: an if and an else that set a variable, all calls are right, but the value is made in al and not in eax
+t_dialog_caravan_creation::on_towns_changed()	3bdb73a056a3	exact: the place in front of i is taken before erase and goes back into i at the end of the body; the Mac takes nothing from erase; before: 0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40); tried: a result for each arm (next = i or next = i - 1) and i = next + 1 as the step, 16 instructions differ, because the result has a register of its own; no form with one iterator comes near
+t_dialog_caravan_creation::update_text_and_creators()	93471429b1d1	compiled without can_act() in the argument of enable, which is Complete's: equal
+t_dialog_caravan_creation::send_current_caravan()	b5991e8593d8	compiled without the two update_state(), which are Complete's: equal
+t_dialog_caravan_creation::t_dialog_caravan_creation(t_adventure_map *, t_town_window *, t_adventure_frame *, t_town *)	09ac91210d52	compiled without the frame as an argument and without the listener base: equal

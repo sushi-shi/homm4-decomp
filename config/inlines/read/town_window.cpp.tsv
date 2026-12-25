@@ -38,7 +38,7 @@ t_town_window::add_animation(t_town_building)	b45367e935d7	read beside 2002, not
 t_town_window::blacksmith(t_button *)	939a76159001	compiled without the last argument of ok_dialog: equal
 t_town_window::build_all()	f4989079aa97	2002 has another loop: compiled without Complete's test, with while (i < count) { if (can_build(i)) create_building(i); i++ } and if (m_town_list != 0) in front of its update: all distances equal but two (-1 in front, +4 at the end). Left, unexplained: the names of its last two calls (0x14 and 0xe behind update_nobility_display; the first fits a virtual call without arguments)
 t_town_window::build_ship(t_button *)	b4c17e0cc0bd	compiled without Complete's two tests in front, set_default_result() and the fourth argument of ok_dialog, and with *m_town->get_owner() as the player: equal; can_buy stands in front of the point, put in; before: the checks for the network and the frame argument of the dialogs are Complete's
-t_town_window::buy_building(t_button *)	ddcf092946e2	2002 lacks Complete's check of the player or an argument, else the same
+t_town_window::buy_building(t_button *)	ddcf092946e2	compiled without the frame as an argument of the window, which is Complete's: equal, 31 calls; there is no question of the player
 t_town_window::buy_creatures(t_button *, t_creature_type)	88d6c74edc19	compiled without Complete's test of can_act(), frame argument, cost of hire_creatures() and arguments of ok_dialog: all distances equal but one, +7 behind get_population: an int set to a constant there and set again later (int cost = 0 and int discount = 0 both give 2002 and both are exact in the game; which one is not known, so neither is in the source)
 t_town_window::cancel_divide_mode()	5e22a16cae05	read beside 2002, nothing lost
 t_town_window::caravan_create()	bd851f8ad1dd	compiled without Complete's frame argument of the dialog: equal; before: 11 bytes; not found
@@ -76,7 +76,7 @@ t_town_window::get_trading_army(t_town *)	a6dec6e61761	read beside 2002, nothing
 t_town_window::hire_hero(t_button *)	95741dcc5872	compiled without Complete's test of can_act(), arguments of the dialog and of ok_dialog and the two model names of t_default_hero (2002's is 0x20 bytes smaller): equal
 t_town_window::key_down(t_key_event)	197a6f949608	compiled without Complete's chat, network test and can_act(): equal. assert of a pointer member in front (that it is m_town is a guess), menu_buy_building(), a local for the map and pointers as conditions, put in; the two arrows stood in either order; before: 2002 has fewer keys and no check of the player
 t_town_window::local_player_owns_town() const	527dddbd64f6	the two locals of 2002 put back, now equal
-t_town_window::mage_guild(t_button *)	18b3f4d1cc6b	the window has a name again; the frame argument is Complete's
+t_town_window::mage_guild(t_button *)	18b3f4d1cc6b	compiled without the frame as an argument of the window, which is Complete's: equal, 10 calls
 t_town_window::mana_vortex(t_button *)	bdba61b827f4	compiled without Complete's test of can_act(), the frame argument of the dialog and the fourth argument of ok_dialog, and with the owner's test in front of the delay: equal in all 107 distances. continue for a stack without a hero, put in. The frame of 2002 refutes the names garrison, army, has_garrison and dialog (one creature array near, the other and one bool far, the dialog near); the new names fit it, they are ours; before: the checks for the network and the frame argument of the dialogs are Complete's
 t_town_window::marketplace()	f08a4d4be4f1	update_materials() of 2002 put back, now equal
 t_town_window::menu_buy_building()	83632edcb90d	read beside 2002, nothing lost
@@ -86,7 +86,7 @@ t_town_window::move_up_click(t_button *)	b7e219b55289	compiled without Complete'
 t_town_window::on_close()	cf8a409b14d3	compiled without Complete's stop_listening(): equal; before: 7 bytes; not found
 t_town_window::on_materials_changed()	dee4c6799215	Complete's listener, not in 2002
 t_town_window::on_towns_changed()	5882e2618c16	Complete's listener, not in 2002
-t_town_window::prison(t_button *)	a29b4fa71de2	2002 lacks Complete's check of the player or an argument, else the same
+t_town_window::prison(t_button *)	a29b4fa71de2	compiled without m_frame->can_act(), which is Complete's; the question same_team is in 2002 too: equal, 12 calls
 t_town_window::process_message(t_counted_ptr<t_network_message>)	03c9d74133aa	Complete's listener, not in 2002
 t_town_window::seminary(t_button *)	42ead333b0e9	compiled without Complete's frame argument and learn_spells(): equal; m_town, m_army are handed over as pointers, put in; before: compiled without Complete's frame argument and learn_spells(), and with m_town, m_army handed over as pointers: equal
 t_town_window::set_detail_mode(bool)	5f361c044778	read beside 2002, nothing lost

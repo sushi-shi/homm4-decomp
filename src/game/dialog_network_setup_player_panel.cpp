@@ -1,3 +1,4 @@
+// The line of one player in the dialog before a network game (network_setup.h).
 #include "precompiled.h"
 
 #include "network_setup.h"

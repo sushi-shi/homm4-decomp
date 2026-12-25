@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 -::get_adjacent_space(t_adventure_map &, const t_adventure_object *, t_adv_map_point &)	4f66e42eb515	compiled with get_direction_offset(direction) in place of the static table: equal
--::should_neutral_army_attack(const t_creature_array &, const t_creature_array &)	4a492d4667cf	2002 multiplies by a double that is not 2; Complete adds the value to itself
+-::should_neutral_army_attack(const t_creature_array &, const t_creature_array &)	4a492d4667cf	2002 multiplies by a double, which one is not known; Complete adds the value to itself; compiled with 1.5: equal, 3 calls
 -::t_recruitment_discount_scanner::get_discount() const	f51981ae0eb8	only in Complete; read
 -::t_recruitment_discount_scanner::scan(const t_adv_map_point &, const t_adv_map_point &, bool &)	77517dfd0de6	only in Complete; read
 -::t_recruitment_discount_scanner::t_recruitment_discount_scanner(const t_town &)	a10beb19a903	only in Complete; read
@@ -19,7 +19,7 @@ t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	00
 t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	3b5df11b4aa2	compiled with get_direction_offset(direction) instead of the static table: equal, 45 calls; is_ocean and not is_land is what the debug build and the Mac program of 2.2 call; before: compiled with get_direction_offset(direction) instead of the static table: 45 calls each; left: -2 where the state for push is chosen
 t_adv_ai_data_cache::value_lost_in_combat(const t_creature_array &, const t_creature_array &, bool)	b552f3e81ef6	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adv_ai_data_cache::value_of_combat(const t_creature_array &, const t_creature_array &)	d661b64859fa	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
-t_adventure_ai::apply_value_of_building_prerequisites(t_town *, float *)	664da76ecd4a	only places in the frame
+t_adventure_ai::apply_value_of_building_prerequisites(t_town *, float *)	664da76ecd4a	compiled: all 3 calls, left 18 bytes in front of enum_incr, 3 for each use of a place in the frame, where 2002's array is smaller or stands farther
 t_adventure_ai::calculate_threat()	ce04deba7455	the local is called finder, by its place in 2002; left: two calls at the start of 2002, a member below 0x80 and one of what it points to, the result kept; neither Complete nor the Mac has them; before: 2002 calls two members more at the start; neither Complete nor the Mac
 t_adventure_ai::calculate_value_of_location(const t_adv_map_point &)	d7aaf28476d2	2002 returns the product at once; Complete stores the value twice
 t_adventure_ai::choose_alternate_destination(t_adv_map_point &, float &)	da2919ddbd5a	one condition as in 2002

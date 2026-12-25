@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-get_combat_sound(const t_creature_stack &, t_adv_actor_action_id)	1a1cc17dcf94	only the table of the switch differs: 6 places in 2002, 9 in Complete, which has three more actions between wait and attack
+get_combat_sound(const t_creature_stack &, t_adv_actor_action_id)	1a1cc17dcf94	only the table of the switch differs: 6 places in 2002, 9 in Complete, which has three more actions between wait and attack; compiled so: equal
 get_combat_sound(const t_creature_stack &, t_combat_actor_action_id)	2726e00ea451	equal to 2002
 get_combat_sound(t_spell)	c5f908c18bfe	equal to 2002
 get_sound(t_creature_type, t_combat_actor_action_id)	f42c06383ae7	equal to 2002
-get_sound(t_town_type, bool, bool, bool, t_combat_actor_action_id)	28b7ce8b624f	equal to 2002 when the array is [town][2][model][action] (its stride is no power of 2 then, +3 at both uses); Complete has the model first
+get_sound(t_town_type, bool, bool, bool, t_combat_actor_action_id)	28b7ce8b624f	equal to 2002 when the array is [town][2][model][action] (its stride is no power of 2 then, +3 at both uses); Complete has the model first; compiled so: equal

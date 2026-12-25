@@ -2,11 +2,16 @@
 #ifndef COLOR_SUM_H
 #define COLOR_SUM_H
 
+class t_color_cube;
 struct t_color_count;
 struct t_pixel_24;
 
 class t_color_sum
 {
+	// Evidence: t_color_cube::cut subtracts one sum from the other without a call
+	// in the debug build.
+	friend class t_color_cube;
+
 public:
 	t_color_sum();
 

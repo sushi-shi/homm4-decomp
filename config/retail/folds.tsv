@@ -3314,6 +3314,7 @@ rva	name	reason
 0x441a00	??1?$t_owned_array@D@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1?$t_owned_array@E@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x441a00	??1?$t_owned_array@G@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
+0x441a00	??1?$t_owned_array@Ut_bitmap_row@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1?$t_owned_array@Ut_point@t_tile_info@t_metatile_map@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in shared_file
 0x441a00	??1?$t_owned_ptr@Ut_temp_read_from_map_data@t_town@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map
 0x441a00	??1t_tile_info@t_metatile_map@@QAE@XZ	equal bodies and references; the copy that was kept stands in metatile_map

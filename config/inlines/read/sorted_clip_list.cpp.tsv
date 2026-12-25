@@ -9,7 +9,7 @@ t_sorted_clip_list::check_m_rects()	b4f911769096	read beside 2002, nothing lost
 t_sorted_clip_list::clear(const t_screen_rect &)	38aaa481b1a6	read beside 2002, nothing lost
 t_sorted_clip_list::find_insert_node(t_quadtree_node &, t_screen_rect &, int)	7c611515086f	read beside 2002, nothing lost
 t_sorted_clip_list::insert(const std::list<t_screen_rect> &, bool)	2ecd1dbd2e3e	as 2002 but for the tests of width and height, which came later; "one call" is wrong
-t_sorted_clip_list::insert(const t_screen_rect &, bool)	2e41c6000ca3	as 2002 but for the tests of width and height, which came later; "one call" is wrong
+t_sorted_clip_list::insert(const t_screen_rect &, bool)	2e41c6000ca3	compiled without the tests of width and height, which are Complete's: equal, 47 calls
 t_sorted_clip_list::insert_rect(t_quadtree_node &, t_screen_rect &, std::list<t_screen_rect> &, bool &)	3a76cdec88f3	read beside 2002, nothing lost
 t_sorted_clip_list::insert_rect_into_tree(t_quadtree_node &, t_screen_rect &, std::list<t_screen_rect> &, int, bool &)	d668f1461621	read beside 2002, nothing lost
 t_sorted_clip_list::intersect(const t_screen_rect &)	d976ed937cc1	read beside 2002, nothing lost

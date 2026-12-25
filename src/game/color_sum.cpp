@@ -9,6 +9,7 @@
 #include <memory.h>
 
 #include "color_count.h"
+#include "elements_of.h"
 #include "pixel_24.h"
 
 // Dead in retail (never called).
@@ -25,7 +26,7 @@ __int64 t_color_sum::get_delta() const
 {
 	__int64 total = 0;
 
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < ELEMENTS_OF(m_sum); i++)
 	{
 		__int64 value = m_sum[i];
 
@@ -52,7 +53,7 @@ t_pixel_24 t_color_sum::get_average() const
 t_color_sum& t_color_sum::operator+=(t_color_count const& right)
 {
 	m_count += right.m_count;
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < ELEMENTS_OF(m_sum); i++)
 		m_sum[i] += right.m_color[i] * right.m_count;
 	m_variance = 0;
 	return *this;
@@ -65,7 +66,7 @@ t_color_sum& t_color_sum::operator+=(t_color_count const& right)
 t_color_sum& t_color_sum::operator-=(t_color_count const& right)
 {
 	m_count -= right.m_count;
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < ELEMENTS_OF(m_sum); i++)
 	{
 		int value = right.m_color[i];
 

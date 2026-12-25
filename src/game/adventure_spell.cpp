@@ -1,3 +1,4 @@
+// What the spells of the adventure map do, and what the player reads if one cannot be cast.
 #include "precompiled.h"
 
 #include "adventure_frame.h"

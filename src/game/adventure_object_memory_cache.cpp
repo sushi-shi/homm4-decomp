@@ -66,7 +66,7 @@ bool t_adventure_object_memory_cache::read(std::streambuf& stream)
 VA(0x004fb990, 0xcb)
 bool t_adventure_object_memory_cache::write(std::streambuf& stream)
 {
-	if (m_data)
+	if (m_data.get() != 0)
 	{
 		put<unsigned long>(stream, 1);
 		m_data->write(stream);

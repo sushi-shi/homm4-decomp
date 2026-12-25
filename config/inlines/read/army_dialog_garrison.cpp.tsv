@@ -2,4 +2,4 @@
 name	hash	note
 t_army_dialog_garrison::get_artifact_pile_position(t_adv_map_point &, t_counted_ptr<t_adv_artifact_pile> &)	a46eed1f97eb	2002 has one question more about the army (28 bytes, one call), not identified
 t_army_dialog_garrison::is_restricted(bool) const	2220a9a42a19	equal to 2002
-t_army_dialog_garrison::t_army_dialog_garrison(t_ownable_garrisonable_adv_object *, t_army *, t_adventure_frame *, t_creature_array *, int)	f78a1caf8bc8	put in: if (m_army_window); -13 is the listener that Complete added as a base
+t_army_dialog_garrison::t_army_dialog_garrison(t_ownable_garrisonable_adv_object *, t_army *, t_adventure_frame *, t_creature_array *, int)	f78a1caf8bc8	put in: if (m_army_window); -13 is the listener that Complete added as a base; compiled so: equal

@@ -49,7 +49,7 @@ t_artifact_prop::t_skill_effect::accept(t_artifact_effect_visitor &)	7162d63acfc
 t_artifact_prop::t_skill_effect::read(std::streambuf &)	d30676f1adb7	equal to 2002
 t_artifact_prop::t_skill_effect::write(std::streambuf &) const	f7770971c6bd	equal to 2002
 t_artifact_prop::t_spell_charges_base::accept(t_artifact_effect_visitor &)	3abf227205c1	equal to 2002
-t_artifact_prop::t_spell_charges_base::get_max_spell_points() const	eee2bf10da9d	2002 kept the cost in a local of its own (then equal to it); with that the game's code differs by 31 bytes, so Complete's form is the one here
+t_artifact_prop::t_spell_charges_base::get_max_spell_points() const	9f6c4605b626	before: 2002 kept the cost in a local of its own (then equal to it); with that the game's code differs by 31 bytes, so Complete's form is the one here
 t_artifact_prop::t_spell_charges_base::read(std::streambuf &)	4f287f7804c9	equal to 2002
 t_artifact_prop::t_spell_charges_base::write(std::streambuf &) const	5456f9c0bb6c	equal to 2002
 t_artifact_prop::t_spell_cost_base::accept(t_artifact_effect_visitor &)	95437c53d84b	equal to 2002

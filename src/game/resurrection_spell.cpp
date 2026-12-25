@@ -64,7 +64,7 @@ VA(0x00803bd0, 0x1fc)
 t_combat_creature_list t_resurrection_spell::get_targets(t_screen_point const& point) const
 {
 	t_combat_creature_list targets;
-	bool                   defender = get_caster()->belongs_to_defender();
+	bool                             defender = get_caster()->belongs_to_defender();
 	t_battlefield&         battlefield = m_battlefield;
 
 	targets = battlefield.get_resurrection_targets(point, defender, m_spell);
@@ -153,23 +153,22 @@ t_mouse_window* t_resurrection_spell::mouse_move(t_screen_point const& point, st
 {
 	t_map_point_2d         position;
 	t_combat_creature_list targets;
-	t_combat_creature&     caster = *get_caster();
+	t_combat_creature*     creature = get_caster();
 	t_battlefield&         battlefield = m_battlefield;
-	t_mouse_window*        cursor = battlefield.get_blocked_cursor();
+	int                    number = 0;
+	t_mouse_window*        cursor = m_battlefield.get_blocked_cursor();
 
 	if (!battlefield.cell_hit_test(point, position))
 		return cursor;
 	targets = get_targets(point);
-
-	int number = targets.size();
+	number = targets.size();
 
 	if (number == 0)
 	{
-		t_combat_creature*  creature;
 		// Evidence: the game looks the cell up and does not use it. The debug build has a call of
 		// the length of the last line behind it, and none beside get_caster() above.
 		t_battlefield_cell& cell = battlefield.get_cell(position);
-		bool                defender = caster.belongs_to_defender(); // Dead in retail (never read)
+		bool                defender = creature->belongs_to_defender(); // Dead in retail (never read)
 
 		battlefield.select_target(0);
 		targets = battlefield.get_creatures_with_casualties(point, true, true);
@@ -185,8 +184,7 @@ t_mouse_window* t_resurrection_spell::mouse_move(t_screen_point const& point, st
 		return cursor;
 	}
 
-	t_combat_creature* creature = targets.front();
-
+	creature = targets.front();
 	m_battlefield.select_target(creature);
 	help_text = get_text(creature);
 	return get_spell_cursor();
@@ -230,9 +228,12 @@ static void eliminate_duplicates(t_combat_creature_list& creatures)
 VA(0x00804990, 0x46d)
 bool t_resurrection_spell::left_click(t_screen_point const& point)
 {
-	t_combat_creature_list targets;
+	// Evidence: the debug build constructs a thing of four bytes in front of the list and never
+	// uses it. That it is an iterator is a guess from its size.
+	t_combat_creature_list::iterator current; // Dead in retail (never used)
+	t_combat_creature_list           targets;
 	// Evidence: the game calls get_caster() here and does not use the result; for what is a guess.
-	bool                   defender = get_caster()->belongs_to_defender(); // Dead in retail (never read)
+	bool                             defender = get_caster()->belongs_to_defender(); // Dead in retail (never read)
 
 	targets = get_targets(point);
 

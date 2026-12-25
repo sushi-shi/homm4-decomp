@@ -3,7 +3,8 @@
 // The names are ours and say who searches. Where no armies are named, only those of the own team block.
 //
 // Evidence: the values are those that t_army::blocks_army (0x00524850) and the calls of it use, the names come from the places
-// that set them. 10 is never set, and 14 only for a path finder that searches nothing (0x0047cbd0).
+// that set them. 10 is never set; the path finder keeps it near an army that patrols, like 7 and 12. 14 is set only for a path
+// finder that searches nothing (0x0047cbd0).
 #ifndef PATH_SEARCH_TYPE_H
 #define PATH_SEARCH_TYPE_H
 

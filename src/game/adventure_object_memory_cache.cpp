@@ -14,7 +14,7 @@
 t_adventure_object_memory_cache::t_adventure_object_memory_cache()
 {
 	m_data = 0;
-	m_unknown_c = false;
+	m_unused_flag = false;
 	m_use_count = 0;
 }
 
@@ -59,7 +59,7 @@ bool t_adventure_object_memory_cache::read(std::streambuf& stream)
 			m_data = new t_memory_buffer_counted(200);
 		m_data->read(stream);
 	}
-	m_unknown_c = get<bool>(stream);
+	m_unused_flag = get<bool>(stream);
 	return true;
 }
 
@@ -73,7 +73,7 @@ bool t_adventure_object_memory_cache::write(std::streambuf& stream)
 	}
 	else
 		put<int>(stream, 0);
-	put<bool>(stream, m_unknown_c);
+	put<bool>(stream, m_unused_flag);
 	return true;
 }
 

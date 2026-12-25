@@ -108,8 +108,8 @@ private:
 	std::streambuf&     m_stream;
 	z_stream            m_zlib;
 	t_owned_array<char> m_buffer;
-	int                 m_unknown_78;                // neither of the two is ever used
-	int                 m_unknown_7c;
+	int                 m_unknown_78; // Dead in retail (never used): only the places of these two are known
+	int                 m_unknown_7c; // Dead in retail (never used)
 	unsigned long       m_crc;
 	long                m_compression;
 	bool                m_is_compressed;

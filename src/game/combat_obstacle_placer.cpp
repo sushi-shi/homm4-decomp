@@ -162,7 +162,7 @@ static void read_adjacent_weights(t_string_vector const& row, t_obstacle_weighti
 {
 	t_obstacle_type type = get_obstacle_type(row[1]);
 
-	if (type == t_obstacle_type(-1))
+	if (type == k_obstacle_none)
 		return;
 	for (int i = 0; i < k_obstacle_type_count; i++)
 	{
@@ -182,7 +182,7 @@ static void read_overlap_weights(t_string_vector const& row, t_obstacle_weightin
 {
 	t_obstacle_type type = get_obstacle_type(row[1]);
 
-	if (type == t_obstacle_type(-1))
+	if (type == k_obstacle_none)
 		return;
 	for (int i = 0; i < k_obstacle_type_count; i++)
 	{
@@ -215,7 +215,7 @@ static void read_weights(t_obstacle_weighting* weights)
 	{
 		keyword = (*row)[i];
 		type = get_obstacle_type(keyword);
-		if (type != t_obstacle_type(-1))
+		if (type != k_obstacle_none)
 			columns[type] = i;
 	}
 	section = k_section_terrain;

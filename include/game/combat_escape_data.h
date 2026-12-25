@@ -55,6 +55,10 @@ struct t_combat_escape_data
 	{
 		return positions[index];
 	}
+	unsigned int const& get_town_id(int index) const
+	{
+		return town_ids[index];
+	}
 	std::string const& get_town_name(int index) const
 	{
 		return town_names[index];

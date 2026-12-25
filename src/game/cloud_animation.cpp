@@ -90,7 +90,7 @@ t_cloud_animation* start_cloud_animation(t_combat_creature* creature, t_battlefi
 	int half_size = actor->get_half_footprint_size();
 
 	position -= t_map_point_2d(half_size, half_size);
-	if (battlefield.off_map(*actor, position >> 4))
+	if (battlefield.off_map(*actor, get_cell(position)))
 		return 0;
 	battlefield.place_object(actor, position);
 
@@ -168,7 +168,7 @@ void start_boulder_animation(t_combat_creature* creature, t_battlefield& battlef
 
 	position.row -= half_size;
 	position.column -= half_size;
-	if (battlefield.off_map(*actor, position >> 4))
+	if (battlefield.off_map(*actor, get_cell(position)))
 		return;
 	battlefield.place_object(actor, position);
 	actor->set_animation(new t_boulder_animation(battlefield, *actor));

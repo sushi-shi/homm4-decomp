@@ -1,7 +1,9 @@
 // Sizes on the battlefield.
 //
 // Evidence: 84 units of the battlefield store these five pairs one after the other, behind k_tile_size. The
-// names are ours. get_edge_distance (0x005f44a0) shows the half cell; what the other three measure is not known yet.
+// names are ours. get_edge_distance (0x005f44a0) shows the half cell. Nothing reads the other three. They are named after what
+// has these measures: the ground has tiles of 64 to 32 (the constructor of t_battlefield_terrain_map), each of them two cells
+// long and wide; raw_cell_hit_test takes 32 to 16 for a cell, and subcell_to_screen_point a height of 1 for its sixteenth.
 #ifndef BATTLEFIELD_SIZE_H
 #define BATTLEFIELD_SIZE_H
 
@@ -14,10 +16,10 @@ int const k_battlefield_height = 1024;
 int const k_combat_tile_height = 16;
 
 static t_screen_point const k_battlefield_size(k_battlefield_width, k_battlefield_height);
-static t_screen_point const k_unknown_battlefield_size_1(64, 32);
-static t_screen_point const k_unknown_battlefield_size_2(32, 16);
+static t_screen_point const k_battlefield_tile_size(64, 32);
+static t_screen_point const k_battlefield_cell_size(32, 16);
 static t_map_point_2d const k_half_battlefield_cell(8, 8); // in parts of a cell, 16 for each
-static t_screen_point const k_unknown_battlefield_size_4(2, 1);
+static t_screen_point const k_battlefield_subcell_size(2, 1);
 
 inline t_map_point_2d get_cell_center(t_map_point_2d const& position)
 {

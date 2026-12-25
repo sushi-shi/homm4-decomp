@@ -40,7 +40,7 @@ struct t_obstacle_placer_data
 	t_obstacle_placer_data();
 
 	bool           allows_obstacles; // nothing must stay free here
-	bool           unknown_1;
+	bool           unknown_1;        // Dead in retail (never read): always false; neither 2002 nor Complete names it
 	bool           is_queued;
 	unsigned short chance; // of an obstacle, in thousandths
 	int            adjacent[k_obstacle_type_count]; // what the obstacles nearby add to the weight of each kind

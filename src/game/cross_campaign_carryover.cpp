@@ -8,6 +8,7 @@
 
 #include "va.h"
 
+#include <fstream>
 #include <iostream>
 
 DATA(0x009857c0)
@@ -59,8 +60,29 @@ bool t_cross_campaign_carryover::write(std::streambuf& stream) const
 	return true;
 }
 
-// Evidence: folded with t_campaign_file::get_data_buffer, an ordinary function, so this one is no inline function.
+// Evidence: folded with t_campaign_file::get_data_buffer, an ordinary function, so this one is no inline function. US 2.2 has
+// it here, behind write, and no copy among the functions of t_campaign_file.
 t_counted_ptr<t_memory_buffer_counted> t_cross_campaign_carryover::get_data_buffer()
 {
 	return m_data_buffer;
+}
+
+// Dead in retail (never called): the twin of t_campaign_file::load_campaign_file. Its name and its body are ours.
+//
+// Evidence: the initializer 0x00658840 constructs codecvt<char, char, int>::id behind ctype<wchar_t>::id. Only a file stream
+// names it, as in the 13 other units with this initializer: so a function of this unit used one, and LINK dropped it. The
+// build of 2002 does not have the unit, and the Mac's linker drops such functions, too. US 2.2, the first program with the class,
+// has the same functions and the same initializer, with no room for another function; no editor has the class, and the Mac has no
+// constant of the unit that we lack. So nothing shows more of it than the file stream.
+void t_cross_campaign_carryover::load_carryover_file(std::string& name)
+{
+	if (name.empty() == true)
+		return;
+
+	std::filebuf file;
+
+	if (file.open(name.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
+		return;
+	read(file);
+	file.close();
 }

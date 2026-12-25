@@ -33,10 +33,12 @@
 #include "hero_class_properties.h"
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
+#include "main_window.h"
 #include "morale_icon_window.h"
 #include "player.h"
+#include "portrait_size.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "skill_icon.h"
@@ -46,7 +48,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "town.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -151,6 +152,7 @@ VA(0x0052c5d0, 0x873)
 t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), frame, true), t_adventure_frame_listener(frame)
 {
+	assert(creatures != 0);
 	m_bitmaps = g_army_layout.get();
 	m_creatures = creatures;
 	m_army = army;
@@ -656,6 +658,8 @@ void t_army_dialog_base::create_skill_icons()
 	m_hero_windows.push_back(window);
 }
 
+static int const k_statistic_font_size = 14; // of the spell points and all that follows them
+
 VA(0x005319f0, 0x2128)
 void t_army_dialog_base::create_text_boxes()
 {
@@ -671,33 +675,33 @@ void t_army_dialog_base::create_text_boxes()
 	m_class_text->set_drop_shadow(true, shadow_color);
 	m_hero_windows.push_back(m_class_text.get());
 	rect = m_bitmaps->find("spell_points_text")->get_rect();
-	m_spell_points_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_spell_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_spell_points_text->set_drop_shadow(true, shadow_color);
 	m_spell_points_text->set_center_horizontal(true);
 	m_spell_points_text->set_center_vertical(true);
 	m_hero_windows.push_back(m_spell_points_text.get());
 	rect = m_bitmaps->find("damage_text")->get_rect();
-	m_damage_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_damage_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_damage_text->set_center_horizontal(true);
 	m_damage_text->set_center_vertical(true);
 	m_damage_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("hit_points_text")->get_rect();
-	m_hit_points_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_hit_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_hit_points_text->set_center_horizontal(true);
 	m_hit_points_text->set_center_vertical(true);
 	m_hit_points_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("move_text")->get_rect();
-	m_move_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_move_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_move_text->set_center_horizontal(true);
 	m_move_text->set_center_vertical(true);
 	m_move_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("speed_text")->get_rect();
-	m_speed_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_speed_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_speed_text->set_center_horizontal(true);
 	m_speed_text->set_center_vertical(true);
 	m_speed_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("shots_text")->get_rect();
-	m_shots_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_shots_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_shots_text->set_center_horizontal(true);
 	m_shots_text->set_center_vertical(true);
 	m_shots_text->set_drop_shadow(true, shadow_color);
@@ -708,22 +712,22 @@ void t_army_dialog_base::create_text_boxes()
 	m_experience_text->set_drop_shadow(true, shadow_color);
 	m_hero_windows.push_back(m_experience_text.get());
 	rect = m_bitmaps->find("melee_attack_text")->get_rect();
-	m_melee_attack_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_melee_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_melee_attack_text->set_center_horizontal(true);
 	m_melee_attack_text->set_center_vertical(true);
 	m_melee_attack_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("melee_defense_text")->get_rect();
-	m_melee_defense_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_melee_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_melee_defense_text->set_center_horizontal(true);
 	m_melee_defense_text->set_center_vertical(true);
 	m_melee_defense_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("ranged_attack_text")->get_rect();
-	m_ranged_attack_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_ranged_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_ranged_attack_text->set_center_horizontal(true);
 	m_ranged_attack_text->set_center_vertical(true);
 	m_ranged_attack_text->set_drop_shadow(true, shadow_color);
 	rect = m_bitmaps->find("ranged_defense_text")->get_rect();
-	m_ranged_defense_text = new t_text_window(get_font(14), rect, this, "", color, false, false);
+	m_ranged_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", color, false, false);
 	m_ranged_defense_text->set_center_horizontal(true);
 	m_ranged_defense_text->set_center_vertical(true);
 	m_ranged_defense_text->set_drop_shadow(true, shadow_color);
@@ -982,7 +986,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 			m_formation_buttons.select(m_selected_army->get_formation());
 			m_formation_buttons.enable(!is_restricted(m_selected_army));
 			m_formation_buttons.enable(m_selected_army->get_formation(), true);
-			m_portrait_window->set_bitmap(stack.get_portrait(82, false), false);
+			m_portrait_window->set_bitmap(stack.get_portrait(k_large_portrait_size, false), false);
 			m_portrait_window->set_help_balloon_text(stack.get_name(false, -1));
 			set_artifact_icons(stack);
 			update_statistics();
@@ -1226,7 +1230,9 @@ void t_army_dialog_base::biography_click(t_button* button)
 VA(0x00536ed0, 0x212)
 bool t_army_dialog_base::menu_click(int command)
 {
-	if (m_selected_army == 0 || m_selected_slot < 0)
+	if (m_selected_army == 0)
+		return false;
+	if (m_selected_slot < 0)
 		return false;
 	if (m_frame->get_map()->is_network())
 		return false;
@@ -1550,7 +1556,6 @@ void t_army_dialog_base::hide_potions(t_button* button)
 DATA(0x00a99bb8)
 static t_external_string const k_text_dismiss_creature("dismiss_creature.misc");
 
-// Open: exact with one more call without code behind is_ocean. The 2002 build does not show it.
 VA(0x005382e0, 0x282)
 void t_army_dialog_base::dismiss_creature(t_button* button)
 {
@@ -1641,7 +1646,8 @@ bool t_army_dialog_base::is_restricted(bool army) const
 	if (!m_frame->can_act())
 		return true;
 
-	int player_number = m_frame->get_map()->get_local_player_number();
+	t_adventure_map* map = m_frame->get_map();
+	int              player_number = map->get_local_player_number();
 
 	if (army)
 		return m_army != 0 && m_army->get_owner_number() != player_number;
@@ -1664,44 +1670,45 @@ VA(0x00538940, 0x1f2)
 bool t_army_dialog_base::check_for_allied()
 {
 	t_adventure_map* map = m_frame->get_map();
+	int              player_number = map->get_local_player_number(); // Dead in retail (never used)
 
-	if (!is_restricted(true) && !is_restricted(false))
+	if (is_restricted(true) || is_restricted(false))
 	{
-		if (m_army_window != 0)
-			clear_foreign_creature_array_window_controls(m_army_window);
-		if (m_creature_window != 0)
-			clear_foreign_creature_array_window_controls(m_creature_window);
+		if (m_army_window)
+			setup_foreign_creature_array_window_controls(*map, m_army_window);
+		if (m_creature_window)
+			setup_foreign_creature_array_window_controls(*map, m_creature_window);
+
+		bool enabled = !is_restricted(true);
+
 		if (m_move_up_button != 0)
-			m_move_up_button->enable(true);
+			m_move_up_button->enable(enabled);
 		if (m_move_tombstone_up_button != 0)
-			m_move_tombstone_up_button->enable(true);
+			m_move_tombstone_up_button->enable(enabled);
+		enabled = !is_restricted(false);
 		if (m_move_down_button != 0)
-			m_move_down_button->enable(true);
+			m_move_down_button->enable(enabled);
 		if (m_move_tombstone_down_button != 0)
-			m_move_tombstone_down_button->enable(true);
+			m_move_tombstone_down_button->enable(enabled);
 		if (m_move_garrison_down_button != 0)
-			m_move_garrison_down_button->enable(true);
-		return false;
+			m_move_garrison_down_button->enable(enabled);
+		return true;
 	}
-	if (m_army_window != 0)
-		setup_foreign_creature_array_window_controls(*map, m_army_window);
-	if (m_creature_window != 0)
-		setup_foreign_creature_array_window_controls(*map, m_creature_window);
-
-	bool enabled = !is_restricted(true);
-
+	if (m_army_window)
+		clear_foreign_creature_array_window_controls(m_army_window);
+	if (m_creature_window)
+		clear_foreign_creature_array_window_controls(m_creature_window);
 	if (m_move_up_button != 0)
-		m_move_up_button->enable(enabled);
+		m_move_up_button->enable(true);
 	if (m_move_tombstone_up_button != 0)
-		m_move_tombstone_up_button->enable(enabled);
-	enabled = !is_restricted(false);
+		m_move_tombstone_up_button->enable(true);
 	if (m_move_down_button != 0)
-		m_move_down_button->enable(enabled);
+		m_move_down_button->enable(true);
 	if (m_move_tombstone_down_button != 0)
-		m_move_tombstone_down_button->enable(enabled);
+		m_move_tombstone_down_button->enable(true);
 	if (m_move_garrison_down_button != 0)
-		m_move_garrison_down_button->enable(enabled);
-	return true;
+		m_move_garrison_down_button->enable(true);
+	return false;
 }
 
 VA(0x00538b40, 0x29)

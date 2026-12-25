@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "combat_object_model.h"
+#include "resource_traits.h"
 
 struct t_combat_header_obstacle_data
 {
@@ -25,6 +26,7 @@ public:
 	~t_combat_header_table();
 
 	void fill_obstacle_array(std::vector<t_combat_header_obstacle_data>& obstacles) const;
+	void get_date_string(std::string& text) const;
 	void insert(std::string const& name, t_combat_object_model_base const& model);
 	bool read(std::streambuf& stream);
 	// The length takes 32 bits here.
@@ -42,6 +44,14 @@ private:
 	int m_year;
 	int m_hour;
 	int m_minute;
+};
+
+template <>
+class t_resource_traits<t_combat_header_table>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_combat_header_table& table)

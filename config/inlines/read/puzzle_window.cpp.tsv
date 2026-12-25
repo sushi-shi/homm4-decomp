@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_fader::on_idle()	450c19179e90	h4-townwin	read beside 2002, nothing lost
--::t_fader::t_fader(t_puzzle_window *)	c1ba466bbfc3	h4-townwin	read beside 2002, nothing lost
-t_puzzle_window::close_click(t_button *)	1254eb3c0ddd	h4-townwin	read beside 2002, nothing lost
-t_puzzle_window::close_dialog()	d3520e71bb66	h4-townwin	Complete's listener, not in 2002
-t_puzzle_window::display_artifact_location()	1b7a3ed1dddc	h4-townwin	read beside 2002, nothing lost
-t_puzzle_window::obelisk_clicked(t_button *, t_obelisk_color)	0cbf8f714dd5	h4-townwin	read beside 2002, nothing lost
-t_puzzle_window::on_idle()	b3d0f3bc65c5	h4-townwin	read beside 2002, nothing lost
-t_puzzle_window::reveal_picture(int, int *)	7ddeced895fb	h4-townwin	read beside 2002, nothing lost
-t_puzzle_window::t_puzzle_window(t_window *, t_adventure_frame *, t_player *, int)	058fe57c4a72	h4-names2	2002 stores the frame where Complete has the listener: 1 call and all bytes but two times 3, the places of locals; with set_center_horizontal(true) exact with RTM, 98.54 with SP5 whose inliner decides otherwise about two calls; before: 2002 stores the frame where Complete has the listener; 95.95, wants 15 to 17 tuples fewer
-t_puzzle_window::~t_puzzle_window()	3cb4a3adbef1	h4-townwin	the listener is Complete's
+name	hash	note
+-::t_fader::on_idle()	450c19179e90	read beside 2002, nothing lost
+-::t_fader::t_fader(t_puzzle_window *)	c1ba466bbfc3	read beside 2002, nothing lost
+t_puzzle_window::close_click(t_button *)	1254eb3c0ddd	read beside 2002, nothing lost
+t_puzzle_window::close_dialog()	d3520e71bb66	Complete's listener, not in 2002
+t_puzzle_window::display_artifact_location()	1b7a3ed1dddc	read beside 2002, nothing lost
+t_puzzle_window::obelisk_clicked(t_button *, t_obelisk_color)	0cbf8f714dd5	read beside 2002, nothing lost
+t_puzzle_window::on_idle()	b3d0f3bc65c5	read beside 2002, nothing lost
+t_puzzle_window::reveal_picture(int, int *)	7ddeced895fb	read beside 2002, nothing lost
+t_puzzle_window::~t_puzzle_window()	3cb4a3adbef1	the listener is Complete's
+t_puzzle_window::t_puzzle_window(t_window *, t_adventure_frame *, t_player *, int)	058fe57c4a72	2002 stores the frame where Complete has the listener: 1 call and all bytes but two times 3, the places of locals; with set_center_horizontal(true) exact with RTM, 98.54 with SP5 whose inliner decides otherwise about two calls; before: 2002 stores the frame where Complete has the listener; 95.95, wants 15 to 17 tuples fewer

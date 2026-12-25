@@ -1,19 +1,35 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::read_path_data(std::streambuf &, t_adventure_path_data &)	fd494e8134e1	names2	2002 keeps the version in a local that nobody reads (patch handed to the owner)
--::t_adjacent_point_pusher::scanner(const t_adv_map_point &, const t_adv_map_point &, bool &)	0d8ed3c172d8	names2	read beside 2002; only small pieces differ
--::t_adventure_path_data_old::t_adventure_path_data_old()	b4f911769096	names2	read beside 2002; only small pieces differ
--::t_adventure_path_point_old::t_adventure_path_point_old()	b4f911769096	names2	read beside 2002; only small pieces differ
-find_enemy(t_adventure_map &, const t_adventure_enemy_marker &, t_adv_map_point, const t_creature_array &, t_direction *)	859eb4e99090	names2	2002 has three calls more in front of get_direction_offsets and three more behind the tile, unknown which
-t_adventure_path::read(std::streambuf &, int)	0617aad1c178	names2	read beside 2002; only small pieces differ
-t_adventure_path_finder::check_water(t_path_step &)	8e81947b7f5d	names2	2002 calls get_direction_offsets() in both sums instead of keeping it
-t_adventure_path_finder::get_data(const t_adv_map_point &)	d94a29d678ca	names2	2002 gives a handler made without arguments (patch handed to the owner)
-t_adventure_path_finder::get_path(t_adv_map_point, t_adventure_path &, unsigned int)	f07060d3953c	names2	open; with a handler made without arguments it falls to 0x237 of 0x238 bytes (patch handed to the owner)
-t_adventure_path_finder::initialize()	d2e951064352	names2	2002 sets one member more to 0
-t_adventure_path_finder::push(t_path_step &)	b23c0db2ee06	names2	read beside 2002; only small pieces differ
-t_adventure_path_finder::search_to(const t_adv_map_point *, unsigned int, t_handler_2<const t_adventure_path_point &, bool &>)	45aa27728a47	names2	read beside 2002; only small pieces differ
-t_adventure_path_finder::seed_position(std::list<t_adv_map_point> &, unsigned int)	925241d01014	names2	2002 begins with assert(m_seeds == 0) (patch handed to the owner)
-t_adventure_path_finder::validate_danger(const t_adventure_path_point &)	e5f97a7da69d	names2	read beside 2002; only small pieces differ
-t_adventure_path_finder::validate_point(const t_adventure_path_point &)	023db6049a83	names2	read beside 2002; only small pieces differ
-t_adventure_path_point::read(std::streambuf &)	64e95ad15ada	names2	read beside 2002; only small pieces differ
-t_path_step::t_path_step()	b4f911769096	names2	equal to 2002
+name	hash	note
+-::copy_enemy_data(const t_adventure_path_data &, t_adventure_path_data &)	f0cb2ebcd980	equal to 2002
+-::read_path_data(std::streambuf &, t_adventure_path_data &)	c8740d3db110	equal to 2002
+-::t_adjacent_point_pusher::push(t_adventure_path_finder &, const t_adventure_object &, t_creature_array &, t_handler_1<const t_adv_map_point &>)	fcf0ab1ea1c1	equal to 2002
+-::t_adjacent_point_pusher::scanner(const t_adv_map_point &, const t_adv_map_point &, bool &)	0d8ed3c172d8	read beside 2002; only small pieces differ
+-::t_adjacent_point_pusher::t_adjacent_point_pusher()	2d6eb79c1006	equal to 2002
+-::t_adventure_path_data_old::t_adventure_path_data_old()	b4f911769096	read beside 2002; only small pieces differ
+-::t_adventure_path_point_old::t_adventure_path_point_old()	b4f911769096	read beside 2002; only small pieces differ
+-::write_path_data(std::streambuf &, const t_adventure_path_data &)	41042e83f020	equal to 2002
+find_restrictive_enemy(t_adventure_map &, const t_adventure_enemy_marker &, t_adv_map_point, const t_creature_array &, t_direction *)	2ce42884fd2f	equal to 2002
+start_object_adjacent_pathfind(t_adventure_path_finder &, const t_adventure_object &, t_creature_array &, t_path_search_type, t_handler_1<const t_adv_map_point &>)	06f9adcf90f3	equal to 2002
+t_adventure_path::read(std::streambuf &)	0bdeb7aa2536	equal to 2002
+t_adventure_path::read(std::streambuf &, int)	2d96513e273c	equal to 2002: the asserted pointer, if and else with one return
+t_adventure_path::write(std::streambuf &) const	7a938a2ff96b	equal to 2002
+t_adventure_path_finder::can_summon_boat()	584da0cefe7e	equal to 2002
+t_adventure_path_finder::check_danger(t_path_step &) const	73cdc1700efa	equal to 2002
+t_adventure_path_finder::check_trigger(t_path_step &) const	1de257b63d0f	equal to 2002
+t_adventure_path_finder::check_water(t_path_step &)	8e81947b7f5d	2002 calls get_direction_offsets() in both sums instead of keeping it
+t_adventure_path_finder::enter_blocked_tile(t_path_step &)	1cedc4197888	equal to 2002
+t_adventure_path_finder::get_data(const t_adv_map_point &)	03643c5b5c9d	equal to 2002
+t_adventure_path_finder::handler_based_search(t_handler_2<const t_adventure_path_point &, bool &>)	32875ee10ad3	equal to 2002
+t_adventure_path_finder::initialize()	d2e951064352	2002 stores one dword more, 7 bytes, before find_enemy: point.value = 0 has the length; the code of Complete is exact without it
+t_adventure_path_finder::push(const t_adv_map_point &, const t_adventure_path_point &, unsigned int, unsigned int, float, t_army_path_state)	d1218d6abf25	equal to 2002
+t_adventure_path_finder::seed_position(std::list<t_adv_map_point> &, unsigned int)	e64266e37d8b	equal to 2002
+t_adventure_path_finder::t_adventure_path_finder(t_adventure_map &)	c5f534f4323a	equal to 2002
+t_adventure_path_finder::validate_danger(const t_adventure_path_point &)	6e0c573c2389	equal to 2002: two ifs, no else
+t_adventure_path_finder::validate_point(const t_adventure_path_point &)	c4923aa48a6f	equal to 2002: return true in each case
+t_adventure_path_point::read(std::streambuf &)	87acd894237b	equal to 2002: the asserted pointer; the version is only read
+t_adventure_path_point::write(std::streambuf &) const	a9ccbc25864b	equal to 2002
+t_path_step::t_path_step()	b4f911769096	equal to 2002
+find_enemy(t_adventure_map &, const t_adventure_enemy_marker &, t_adv_map_point, const t_creature_array &, t_direction *)	859eb4e99090	2002 begins with an assert over four calls, get_army() of the marker one of them; not in Complete
+t_adventure_path_finder::get_path(t_adv_map_point, t_adventure_path &, unsigned int)	d21483ba0166	equal to 2002: the data of the next cell is a reference, with an assert that compares a member of both (which one is ours); the handler is 0
+t_adventure_path_finder::push(t_path_step &)	b23c0db2ee06	+2: the second assert of 2002 calls a member function with step.to and 10 bytes more of arguments and compares its result with a member of step beyond 0x80; which one is open, our text is a guess
+t_adventure_path_finder::search_to(const t_adv_map_point *, unsigned int, t_handler_2<const t_adventure_path_point &, bool &>)	4f23b4058569	all calls equal; in 2002 beyond_limit lies beyond 0x80 and destination_data within it (other names or order of the locals); +2 and -2 around push() and three times -1 are open

@@ -93,6 +93,25 @@ namespace
 		m_model.reset();
 	}
 
+	// Evidence: the debug build does not have this class, so its name is ours. It stands in front of the others, because the
+	// executable has the members of its map in front of those of the maps for creatures and heroes.
+	class t_named_caches
+	{
+	public:
+		t_named_caches(double scale)
+			: m_scale(scale)
+		{
+		}
+
+		t_cached_ptr<t_combat_actor_model> get(std::string const& name);
+
+	private:
+		typedef std::map<std::string, t_combat_actor_model_cache, t_string_insensitive_less> t_cache_map;
+
+		t_cache_map m_caches;
+		double      m_scale;
+	};
+
 	class t_creature_caches
 	{
 	public:
@@ -188,8 +207,10 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_town_type alignment,
 	// The heroes of might have no mages.
 	if (is_spellcaster && alignment != k_town_might)
 		type = k_hero_model_mage;
+	else if (is_ranged)
+		type = k_hero_model_archer;
 	else
-		type = is_ranged ? k_hero_model_archer : k_hero_model_fighter;
+		type = k_hero_model_fighter;
 	position = caches.find(scale);
 	if (position == caches.end())
 		position = caches.insert(t_cache_map::value_type(scale, t_hero_caches(scale))).first;
@@ -204,24 +225,6 @@ t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_town_type alignment,
 
 namespace
 {
-	// Evidence: the debug build does not have this class, so its name is ours.
-	class t_named_caches
-	{
-	public:
-		t_named_caches(double scale)
-			: m_scale(scale)
-		{
-		}
-
-		t_cached_ptr<t_combat_actor_model> get(std::string const& name);
-
-	private:
-		typedef std::map<std::string, t_combat_actor_model_cache, t_string_insensitive_less> t_cache_map;
-
-		t_cache_map m_caches;
-		double      m_scale;
-	};
-
 	VA(0x005d8f50, 0x162)
 	t_cached_ptr<t_combat_actor_model> t_named_caches::get(std::string const& name)
 	{

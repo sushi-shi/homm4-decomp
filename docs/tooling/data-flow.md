@@ -34,7 +34,7 @@ and it is the only writer of its output.
                                    report -----> objdiff/report/UNIT.json
                                                       |
  match_baseline.tsv  <------------ status update <----+
- docs/scores.md      <-------------------+
+ README.md (scores)  <-------------------+--- link_state.tsv <--- link-diff --write
 ```
 
 Beside it, and only when `homm4 sema shape` asks for it:
@@ -83,6 +83,9 @@ length is another one, with the cause:
  gen/link_view.exe  link-order.tsv --------------+
  gen/symbol_names.tsv  functions.tsv ------------+--> link-diff ----> text
 ```
+
+`homm4 link-diff --shifts N` lists the first N places in .text where the distance to the original changes, with the functions that
+stand there in only one of the images.
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
@@ -192,6 +195,10 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 `homm4 build` uses `build.ninja` with every unit. `homm4 build --fast UNIT` uses `build/fast.ninja`, where only
 the named units have rules; the claims of the others are files as the last build left them. An edited header
 therefore compiles the named units only.
+
+A new checkout has no such files. There `--fast` cuts the executable first, reads in the original's object which addresses the
+unit refers to, and also compiles the units that claim one of them. The names of all others come from `symbols/` until they are
+compiled. `homm4 order`, `data`, `link` and `parity` need the objects of all units, so a whole `homm4 build` once.
 
 ## Outside the graph
 

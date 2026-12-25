@@ -15,10 +15,10 @@
 #include "handler.h"
 #include "hero.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "player.h"
 #include "player_color.h"
 #include "portrait_size.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -188,7 +188,7 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 
 	for (i = 0; i < m_prisoners.size(); i++)
 	{
-		t_hero* hero = m_prisoners[i].hero.get(); // not used
+		t_hero* hero = m_prisoners[i].hero.get(); // Dead in retail (never used)
 
 		window = new t_window(flag_rect, k_invisible, this);
 

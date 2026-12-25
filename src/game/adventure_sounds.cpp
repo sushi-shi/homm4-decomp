@@ -9,17 +9,16 @@
 #include "adventure_map.h"
 #include "adventure_object.h"
 #include "enum_operators.h"
+#include "main_window.h"
 #include "music.h"
 #include "sound_cache.h"
 #include "sound_configurations.h"
 #include "stationary_adventure_object.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {
 	int const k_sound_range = 12; // in cells
-	int const k_silent = -10000;  // hundredths of a decibel
 	int const k_minimized_volume = -9990;
 
 	// The sounds of a major subtype: its own and those of its minor subtypes.

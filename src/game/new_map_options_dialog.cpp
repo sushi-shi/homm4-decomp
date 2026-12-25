@@ -565,18 +565,21 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 	return button;
 }
 
+// Evidence: with the rectangles and points that the frame of 2002 has room for, this build and the Chinese edition both need
+// two texts with set_justification, four with set_center_horizontal, and m_background as a t_window. Chosen, not proven:
+// which two texts, and that player_box and background are both t_window (one of them would do).
 VA(0x007c1e20, 0x3160)
 void t_new_map_options_dialog::create_controls()
 {
 	t_screen_point          origin = -m_background->get_screen_rect().top_left();
 	t_help_block const&     shared_help_block = get_help_block("shared");
 	t_help_block const&     help_block = get_help_block("file_open");
-	t_counted_ptr<t_window> window; // Dead in retail (never used): the original constructs it
+	t_counted_ptr<t_window> window; // Dead in retail (never used): the game constructs it
 	t_screen_rect           rect;
 	t_screen_point          point;
 	t_text_window*          text_window;
 	t_bitmap_layer const*   layer;
-	t_bitmap_layer_window*  player_box;
+	t_window*               player_box;
 	t_toggle_button*        guard_button;
 
 	rect = m_bitmaps->find("name_title")->get_rect() + origin;
@@ -603,7 +606,7 @@ void t_new_map_options_dialog::create_controls()
 	m_difficulty_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), k_text_difficulty,
 	                                      t_pixel_24(0, 0, 0), false, false);
 	m_difficulty_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_difficulty_text->set_center_horizontal(true);
+	m_difficulty_text->set_justification(k_justify_center);
 	m_difficulty_text->set_center_vertical(true);
 	rect = m_bitmaps->find("map_description")->get_rect() + origin;
 	m_description_text = new t_text_window(get_font(18), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false, false);
@@ -613,7 +616,7 @@ void t_new_map_options_dialog::create_controls()
 	m_condition_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	std::string name;
-	std::string text; // Dead in retail (never used): the original constructs it
+	std::string text; // Dead in retail (never used): the game constructs it
 
 	m_turn_duration_index = k_turn_duration_unlimited;
 
@@ -623,11 +626,11 @@ void t_new_map_options_dialog::create_controls()
 	player_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
 	layer = m_bitmaps->find("player_difficulty_box");
 	m_difficulty_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
-	point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
+	player_box_point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
 
 	t_cached_ptr<t_bitmap_group> difficulty_icons = g_difficulty_60_icons.get();
 
-	m_difficulty_icon = new t_bitmap_group_window(difficulty_icons, point, 0, m_difficulty_box.get());
+	m_difficulty_icon = new t_bitmap_group_window(difficulty_icons, player_box_point, 0, m_difficulty_box.get());
 	set_help(m_difficulty_icon, help_block, "player_difficulty");
 
 	t_handler_1<t_button*> handler;
@@ -647,7 +650,7 @@ void t_new_map_options_dialog::create_controls()
 	m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "", t_pixel_24(0, 0, 0), false,
 	                                 false);
 	m_guard_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-	m_guard_text->set_center_horizontal(true);
+	m_guard_text->set_justification(k_justify_center);
 	if (m_guards_move)
 		m_guard_text->set_text(k_text_guards_move);
 	else
@@ -655,30 +658,31 @@ void t_new_map_options_dialog::create_controls()
 
 	t_help_block const& campaign_help_block = get_help_block("campaign");
 
-	m_difficulty_left_button = create_button(m_bitmaps, "left", m_background.get(), t_screen_point(0, 0));
+	m_difficulty_left_button = create_button(m_bitmaps, "left", m_background.get(), -point);
 	m_difficulty_left_button->set_click_handler(
 		bound_handler(*this, &t_new_map_options_dialog::options_decrease_difficulty));
 	set_help(m_difficulty_left_button.get(), campaign_help_block, "player_difficulty_left");
-	m_difficulty_right_button = create_button(m_bitmaps, "right", m_background.get(), t_screen_point(0, 0));
+	m_difficulty_right_button = create_button(m_bitmaps, "right", m_background.get(), -point);
 	m_difficulty_right_button->set_click_handler(
 		bound_handler(*this, &t_new_map_options_dialog::options_increase_difficulty));
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
-	// The debug build of 2002 constructs fourteen rectangles and points here; the five without a use have our names.
+	// The debug build of 2002 constructs fourteen rectangles and points here. Its frame has room near the front for the two
+	// unused ones only as points; the names of the five unused ones are ours.
 	t_screen_rect                name_rect;
-	t_screen_rect                name_text_rect; // Dead in retail (never used)
+	t_screen_rect                name_text_rect;        // Dead in retail (never used)
+	t_screen_rect                color_rect;
 	t_screen_rect                checkbox_rect;
-	t_screen_rect                difficulty_rect; // Dead in retail (never used)
-	t_screen_rect                guard_rect;      // Dead in retail (never used)
 	t_screen_point               background_point;
 	t_screen_rect                banner_rect;
-	t_screen_rect                color_rect;
 	t_screen_rect                alignment_rect;
 	t_screen_rect                alignment_banner_rect; // Dead in retail (never used)
 	t_screen_rect                team_rect;
-	t_screen_rect                team_number_rect; // Dead in retail (never used)
+	t_screen_rect                team_number_rect;      // Dead in retail (never used)
 	t_screen_rect                window_rect;
+	t_screen_point               name_point;            // Dead in retail (never used)
 	t_screen_point               player_point;
+	t_screen_point               team_point;            // Dead in retail (never used)
 	t_cached_ptr<t_bitmap_group> small_banners;
 	t_cached_ptr<t_bitmap_group> large_banners;
 
@@ -745,7 +749,7 @@ void t_new_map_options_dialog::create_controls()
 			= new t_toggle_button(g_checkbox.get(), checkbox_rect.top_left(), controls.window, false, "");
 		handler = add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::human_checkbox_click), i);
 		controls.human_checkbox->set_click_handler(handler);
-		point.y += window_rect.height();
+		player_box_point.y += window_rect.height();
 	}
 	set_difficulty(m_difficulty);
 }

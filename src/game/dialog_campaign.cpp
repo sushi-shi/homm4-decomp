@@ -58,9 +58,6 @@ extern t_external_string const k_text_guards_move("guards_move.shared");
 DATA(0x00ab8290)
 extern t_external_string const k_text_guards_dont_move("guards_dont_move.shared");
 
-static int const k_small_map_size = 76; // the most for each size
-static int const k_medium_map_size = 152;
-static int const k_large_map_size = 228;
 static int const k_label_font_size = 16;
 static int const k_voice_text_font_size = 28;
 
@@ -271,7 +268,6 @@ void t_scenario_dialog::create_buttons()
 	set_help(pause_button, help, "pause_button");
 }
 
-// Evidence: not exact, the inliner has 1 to 32 units more for the strings here than in the original.
 VA(0x00679e60, 0xcbd)
 void t_scenario_dialog::create_icons()
 {
@@ -428,11 +424,13 @@ void t_scenario_dialog::initialize()
 
 	int volume = get_sound_volume() - 700;
 
-	if (volume < -10000)
-		volume = -10000;
+	if (volume < k_silent)
+		volume = k_silent;
 	set_music_volume(minimum(volume, g_old_music_volume));
 	play_music(k_main_menu_music);
+	// October 2002 called init_voice_over() here, which did nothing but call one method of the dialog.
 	play_voice_over_sound();
+	assert(m_header != 0);
 	if (m_is_prologue)
 		m_bitmaps = k_campaign_bitmaps.get();
 	else

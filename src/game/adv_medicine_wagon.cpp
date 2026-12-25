@@ -13,12 +13,12 @@
 #include "creature_array.h"
 #include "default_artifacts.h"
 #include "external_string.h"
-#include "hero_keyword_replacer.h"
 #include "minimum_maximum.h"
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
@@ -37,8 +37,6 @@ t_adv_medicine_wagon::t_adv_medicine_wagon(std::string const& model_name)
 	: t_stationary_adventure_object(model_name)
 {
 }
-
-extern t_external_string const k_text_and;
 
 VA(0x00446b30, 0x9a6)
 void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,

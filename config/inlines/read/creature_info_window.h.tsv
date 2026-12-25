@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_creature_info_window::get_army()	1fae40828be8	read beside 2002, no difference
+t_creature_info_window::set_select_handler(t_handler_2<t_creature_info_window *, int>)	fed9569f2e56	read beside 2002, no difference

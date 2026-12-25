@@ -7,8 +7,9 @@
 #include <streambuf>
 
 #include "battlefield_passablity_map.h"
-#include "bitmap_group_24.h"
+#include "bitmap_group.h"
 #include "counted_ptr.h"
+#include "resource_traits.h"
 
 class t_battlefield_preset_map
 {
@@ -26,6 +27,14 @@ private:
 
 	t_counted_ptr<t_battlefield_passablity_map> m_passability_map;
 	t_bitmap_group_24                           m_bitmap_group;
+};
+
+template <>
+class t_resource_traits<t_battlefield_preset_map>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 #endif

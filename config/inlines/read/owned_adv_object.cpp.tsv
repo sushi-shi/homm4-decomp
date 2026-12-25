@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_owned_adv_object::compute_scouting_range() const	857e3fe1b1a0	names1	2002 is 19 longer with the same calls; eight forms tried, none has its length and the game's code
-t_owned_adv_object::destroy()	21ecc6539258	names1	equal to 2002
-t_owned_adv_object::get_player_color() const	e4246ae1d871	names1	equal to 2002
-t_owned_adv_object::get_scouting_range() const	7e98eaff327b	names1	equal to 2002
-t_owned_adv_object::initialize(t_adventure_map &)	3bca2e3ae88d	names1	equal to 2002
-t_owned_adv_object::place(t_adventure_map &, const t_adv_map_point &)	2e3236f1e4f5	names1	equal to 2002
-t_owned_adv_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	9357ff9557b7	names1	equal to 2002
-t_owned_adv_object::set_owner(int)	9d5775520e98	names1	equal to 2002
-t_owned_adv_object::setup_flag_color()	c59b504f4d5e	names1	equal to 2002
-t_owned_adv_object::update_state()	2447638be4a0	names1	equal to 2002
-t_owned_adv_object::write(std::streambuf &) const	892063042a73	names1	equal to 2002
+name	hash	note
+t_owned_adv_object::compute_scouting_range() const	857e3fe1b1a0	+3 is one local more, +16 stands behind get_size; int range = 3; range += the half is exact and one byte short of 2002, not put in
+t_owned_adv_object::destroy()	21ecc6539258	equal to 2002
+t_owned_adv_object::get_player_color() const	e4246ae1d871	equal to 2002
+t_owned_adv_object::get_scouting_range() const	7e98eaff327b	equal to 2002
+t_owned_adv_object::initialize(t_adventure_map &)	3bca2e3ae88d	equal to 2002
+t_owned_adv_object::place(t_adventure_map &, const t_adv_map_point &)	2e3236f1e4f5	equal to 2002
+t_owned_adv_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	9357ff9557b7	equal to 2002
+t_owned_adv_object::set_owner(int)	9d5775520e98	equal to 2002
+t_owned_adv_object::setup_flag_color()	c59b504f4d5e	equal to 2002
+t_owned_adv_object::update_state()	2447638be4a0	equal to 2002
+t_owned_adv_object::write(std::streambuf &) const	892063042a73	equal to 2002

@@ -234,8 +234,8 @@ void t_campaign_selection_dialog::create_icons()
 DATA(0x00ab8358)
 static t_external_string const k_text_title("title.campaign_selection");
 
-// Evidence: the build of October 2002 calls create_text at the end, which was empty (0x12 bytes). Complete has no such call:
-// with it the inline budget would leave ~t_cached_ptr<t_font> 57 for remove_reference (cost 59), which the original copies.
+// Evidence: the build of October 2002 calls create_text at the end, which was empty (0x12 bytes). The code of Complete
+// and of the Chinese edition shows that they have no such call.
 VA(0x00681b20, 0x37c)
 void t_campaign_selection_dialog::initialize()
 {

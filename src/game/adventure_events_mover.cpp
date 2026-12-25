@@ -90,16 +90,19 @@ void t_adventure_event_mover::preprocess_path(t_adventure_path const& path, t_le
 	}
 }
 
+void t_adventure_event_mover::mover_finish()
+{
+	m_mover = 0;
+	m_end_time = get_time();
+}
+
 VA(0x0049af20, 0x64)
 void t_adventure_event_mover::update()
 {
 	if (m_is_finished)
 		return;
 	if (m_mover != 0 && m_mover->is_done() == true)
-	{
-		m_mover = 0;
-		m_end_time = get_time();
-	}
+		mover_finish();
 	if (m_end_time < get_time() && m_mover == 0)
 		finished();
 }

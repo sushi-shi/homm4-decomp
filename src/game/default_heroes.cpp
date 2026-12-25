@@ -85,11 +85,8 @@ namespace
 			std::string allowed = (*row)[5];
 			int         i;
 
-			for (i = 0; i < allowed.size(); i++)
-			{
-				if (!isspace(allowed[i]))
-					break;
-			}
+			for (i = 0; i < allowed.size() && isspace(allowed[i]); i++)
+				;
 			biography.is_allowed = i < allowed.size();
 			if (row->size() > 7)
 			{
@@ -98,6 +95,8 @@ namespace
 			}
 			if (biography.portrait_id >= 0)
 			{
+				assert(biography.portrait_id < portrait_biographies.size());
+				assert(portrait_biographies[biography.portrait_id] == -1);
 				portrait_biographies[biography.portrait_id] = biographies.size();
 				biography.is_available = is_hero_portrait_available(biography.portrait_id);
 			}
@@ -161,23 +160,25 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 	{
 		t_hero_biography const& candidate = g_default_heroes[i];
 
-		if (candidate.is_male != is_male)
-			continue;
-		if (!candidate.is_generic)
+		if (candidate.is_male != is_male || !candidate.is_generic)
 			continue;
 		if (!candidate.is_available)
 			continue;
 
 		int use_count = m_biography_count[i];
 
-		if (use_count >= minimum)
-			continue;
-		minimum = use_count;
-		best = i;
+		if (use_count < minimum)
+		{
+			minimum = use_count;
+			best = i;
+		}
 	}
 
 	t_hero_biography const& biography = g_default_heroes[best];
-	t_default_hero          result;
+
+	assert(biography.is_male == is_male && biography.is_generic);
+
+	t_default_hero result;
 
 	result.biography = biography.text;
 	result.hero_class = hero_class;
@@ -190,7 +191,9 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 	return result;
 }
 
-// Differs in one address, [ecx+eax] for our [eax+ecx], in the third loop.
+// Evidence: differs in one address, [ecx+eax] for our [eax+ecx], in the third loop. The original has 56 to 819 numbered expressions
+// fewer in the whole function (one statement of the last loop is worth 64) or 205 to 968 more; the debug build of 2002 has all
+// of our statements, without the two names of models and is_available.
 VA(0x006681e0, 0x6d9)
 std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_class, bool is_male) const
 {
@@ -240,7 +243,10 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 		result.push_back(hero);
 	}
 	if (minimum == 0)
+	{
+		assert(!result.empty());
 		return result;
+	}
 
 	// All of them have been used: other names for the same faces.
 	std::vector<int> generic;
@@ -259,7 +265,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 			continue;
 		generic.push_back(i);
 	}
-	std::sort(generic.begin(), generic.end(), t_sort_biography(m_biography_count.begin()));
+	std::sort(generic.begin(), generic.end(), t_sort_biography(&m_biography_count[0]));
 	next = 0;
 	for (i = 0; i < result.size(); i++)
 	{
@@ -274,6 +280,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 		if (next == generic.size())
 			next = 0;
 	}
+	assert(!result.empty());
 	return result;
 }
 

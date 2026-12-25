@@ -15,9 +15,9 @@
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "morale_icon_window.h"
+#include "replace_keywords.h"
 #include "skill_properties.h"
 #include "standard_fonts.h"
 
@@ -29,7 +29,7 @@
 DATA(0x00ab0bf0)
 extern t_external_string const k_text_hero_level("hero_level.dialog");
 DATA(0x00ab0bd8)
-extern t_external_string const k_text_movement("movement.dialog");
+t_external_string const k_text_movement("movement.dialog");
 
 namespace
 {

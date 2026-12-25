@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::to_base_map_format_version(int)	44f218f2509f	names1	size and calls equal 2002, or came with Complete
-t_continuous_event::read_from_map(std::streambuf &, int)	894cf06cea8f	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+-::to_base_map_format_version(int)	44f218f2509f	size and calls equal 2002, or came with Complete
+t_continuous_event::read_from_map(std::streambuf &, int)	894cf06cea8f	size and calls equal 2002, or came with Complete

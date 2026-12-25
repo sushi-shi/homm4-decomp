@@ -37,7 +37,6 @@
 #include "handler.h"
 #include "hero.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "material_array.h"
 #include "material_keywords.h"
@@ -48,6 +47,7 @@
 #include "ownable_garrisonable_adv_object.h"
 #include "paint_surface.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -60,6 +60,7 @@
 #include "town_list.h"
 #include "town_list_bitmaps.h"
 #include "adv_object_list_image.h"
+#include "portrait_size.h"
 #include "town_window.h"
 
 #include "va.h"
@@ -69,7 +70,7 @@
 #include <vector>
 
 DATA(0x00abde10)
-extern t_external_string const k_text_day("day.text");
+t_external_string const k_text_day("day.text");
 namespace
 {
 	DATA(0x00abde08)
@@ -147,7 +148,7 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 	}
 
 	t_screen_rect  portrait_rect = rings->find("portrait")->get_rect();
-	t_screen_point portrait_point = portrait_rect.top_left(); // never read
+	t_screen_point portrait_point = portrait_rect.top_left(); // Dead in retail (never read)
 	t_screen_point origin;
 
 	origin.x = 0;
@@ -165,7 +166,7 @@ t_town_creature_window::t_town_creature_window(t_screen_point const& point, std:
 		window = new t_bitmap_layer_window(t_cached_ptr<t_bitmap_layer>(), position, this, true);
 		if (i < creatures.size())
 		{
-			window->set_bitmap(get_creature_portrait(creatures[i], 52), false);
+			window->set_bitmap(get_creature_portrait(creatures[i], k_small_portrait_size), false);
 			window->set_help_balloon_text(get_creature_name(creatures[i], -1, false, false));
 		}
 		window = new t_bitmap_layer_window(layer, origin + offset, this, true);
@@ -249,7 +250,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 
 	t_screen_point         origin(0, 0);
 	t_bitmap_layer const*  layer;
-	t_bitmap_layer_window* window;
+	t_window*              window;
 	t_text_window*         text_window;
 
 	layer = m_layout->find("background");
@@ -264,10 +265,12 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	int                     day = map->get_day();
 	std::string             name;
 	t_material_array const& funds = player->get_funds();
-	t_material_array const  income = player->get_income(day);
+	t_material_array const& income = player->get_income(day);
 	t_help_block const&     material_help = get_help_block("material_display");
 
-	for (int i = 0; i < k_material_count; i++)
+	int i;
+
+	for (i = 0; i < k_material_count; i++)
 	{
 		std::string income_text;
 
@@ -366,7 +369,7 @@ void t_kingdom_overview_window::create_army_frame(t_army* army, int index)
 	t_window*             image = new t_bitmap_layer_window(layer, origin, frame, true);
 	t_button*             button = new t_button(portrait_rect.top_left(), frame);
 
-	layer = leader.get_portrait(52, false);
+	layer = leader.get_portrait(k_small_portrait_size, false);
 	image = new t_bitmap_layer_window(layer, origin, button, true);
 	image->set_help_balloon_text(leader.get_name(false, -1));
 	button->set_released_image(image);
@@ -713,7 +716,7 @@ void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_poin
 	button->set_double_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::hero_portrait_double_clicked), index));
 	button->set_right_click_text(hero->get_biography());
-	layer = hero->get_portrait(52, false);
+	layer = hero->get_portrait(k_small_portrait_size, false);
 	image = new t_bitmap_layer_window(layer, origin, button, true);
 	button->set_released_image(image);
 	button->enable(true);
@@ -1022,6 +1025,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	t_button*                    button;
 	t_text_window*               text_window;
 	t_town_building              building;
+	t_level_map_point_2d         position;
 
 	image.set_town(town);
 
@@ -1040,8 +1044,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	button->update_size();
 
 	// Dead in retail (never read): the call is there.
-	t_level_map_point_2d position = town->get_position();
-
+	position = town->get_position();
 	rect = bitmaps->find("map")->get_rect();
 	point = rect.top_left();
 	button = new t_button(origin + point, frame);
@@ -1066,7 +1069,9 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 
 	std::string text;
 
-	text = format_string("%d", town->get_gold_production());
+	int gold = town->get_gold_production();
+
+	text = format_string("%d", gold);
 	rect = m_town_layout->find("gold_text")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, frame, text, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_center_horizontal(true);

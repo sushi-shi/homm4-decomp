@@ -1,0 +1,22 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+-::random_to_base_class_map_format_version(int)	bae4695ca920	read beside 2002, no difference
+-::to_base_class_map_format_version(int)	bae4695ca920	read beside 2002, no difference
+-::to_base_class_save_format_version(int)	5207d918e791	read beside 2002, no difference
+t_random_weekly_generator::place(t_adventure_map &, const t_adv_map_point &)	0f06d672cf17	read beside 2002, no difference
+t_random_weekly_generator::read_from_map(std::streambuf &, t_progress_handler *)	7f2542f26ec2	read beside 2002, no difference
+t_random_weekly_generator::t_random_weekly_generator(const std::string &)	b4f911769096	read beside 2002, no difference
+t_weekly_generator::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	87a6cc8ff639	2002: -2 = ok_dialog has one parameter less there
+t_weekly_generator::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	d33e5761f66b	read beside 2002, no difference
+t_weekly_generator::get_production(t_material)	7df28e133861	read beside 2002, no difference
+t_weekly_generator::get_version() const	e8bbd2f875d0	read beside 2002, no difference
+t_weekly_generator::place(t_adventure_map &, const t_adv_map_point &)	d98a08a60b37	read beside 2002, no difference
+t_weekly_generator::process_new_day()	8effa74ef265	read beside 2002, no difference
+t_weekly_generator::read(std::streambuf &, const t_qualified_adv_object_type &, int)	17fd88681c82	read beside 2002, no difference
+t_weekly_generator::read_from_map(std::streambuf &, t_progress_handler *)	8a88008ac557	read beside 2002, no difference
+t_weekly_generator::reset(t_material)	678d4cbf63d8	read beside 2002, no difference
+t_weekly_generator::right_click(const t_mouse_event &, t_adventure_frame *)	d6eae3ea046d	read beside 2002, no difference
+t_weekly_generator::set_owner(int)	1d1362481fbc	read beside 2002, no difference
+t_weekly_generator::t_weekly_generator(const std::string &, const t_qualified_adv_object_type &)	3890ae8ab67a	read beside 2002, no difference
+t_weekly_generator::t_weekly_generator(t_material, t_player_color)	1466a398b86e	read beside 2002, no difference
+t_weekly_generator::write(std::streambuf &) const	3c54c1e566ac	read beside 2002, no difference

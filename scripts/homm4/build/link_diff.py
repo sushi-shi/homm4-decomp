@@ -2,6 +2,8 @@
 
     homm4 link-diff            the two images as a whole, then one line for each unit of another length
     homm4 link-diff UNIT...    the functions that make its length
+    homm4 link-diff --write    config/link_state.tsv: how much of each section is the original, for README.md
+    homm4 link-diff --shifts N the first N places in .text where the distance to the original changes, and what stands there
 
 LINK copies the units one behind the other, so a unit that is too long or too short moves everything behind it, and a comparison
 byte by byte says little. The length of a unit is the sum of its functions, each up to the start of the next:
@@ -9,6 +11,10 @@ byte by byte says little. The length of a unit is the sum of its functions, each
     there   | f 0x40 | g 0x20 | h 0x10 |                 f  +0x10   length
     here    | f 0x50 | h 0x10 | k 0x30 |                 g  -0x20   object: ours stands in another unit
                                                          k  +0x30   ours only
+
+A shift lies between two functions that stand in order in both images. What stands between them has no partner in order: above, h is
+0x10 nearer to f than in the original, `+0x10 length f` and `-0x20 object g`. A function that only stands at another place makes two
+shifts, one where it is missing and one where it is, and together they are nothing.
 
     cause       meaning
     length      the function has another length: it is not exact
@@ -31,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from typing import NamedTuple
@@ -42,6 +49,7 @@ from homm4.core import linker_map, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
+from homm4.match import link_state
 
 CAUSES = ("length", "fold", "object", "missing", "ours only")
 #: What the compiler numbers in our objects: a static initializer, and there also what destroys a static variable of a function,
@@ -183,15 +191,59 @@ def whole(images: Images) -> None:
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
 
 
+def shifts(images: Images, count: int) -> None:
+    """The first places where the distance between the images changes: two neighbours among the functions in order, and all between."""
+    there, here = images.both_lengths()
+    theirs, ours = sorted(there), sorted(here)
+    pairs, seen = [], set()
+    for rva in theirs:                          # equal functions have one place in ours: the first of them has it
+        if (place := images.place.get(rva)) in here and place not in seen:
+            pairs.append((rva, place))
+            seen.add(place)
+    steady = [pairs[index] for index in sorted(in_order([place for _, place in pairs]))]
+    moved = printed = 0
+    print(f"\n{'address':>10}{'change':>10}{'moved':>10}  what stands between the two functions in order")
+    for (rva, place), (after, after_place) in zip(steady, steady[1:]):
+        change = (after_place - place) - (after - rva)
+        moved += change
+        if not change:
+            continue
+        if printed == count:
+            print(f"[link-diff] more places follow behind {after + images.theirs.base:#x}")
+            return
+        printed += 1
+        print(f"{after + images.theirs.base:>#10x}{change:>+#10x}{moved:>+#10x}  {tables.unit_of(rva)}")
+        if there[rva] != here[place]:
+            print(f"  {'length':<10}{here[place] - there[rva]:>+#8x}  {rva + images.theirs.base:#x} {images.names[rva][0][1]}")
+        for other in theirs[bisect_right(theirs, rva):bisect_left(theirs, after)]:
+            name = images.names[other][0][1] if images.names[other] else "?"
+            at = images.place.get(other)
+            print(f"  {'only there':<10}{-there[other]:>+#8x}  {other + images.theirs.base:#x} {name}"
+                  + (": we have none" if at is None else f": ours stands in {images.home[at]}"))
+        for other in ours[bisect_right(ours, place):bisect_left(ours, after_place)]:
+            homes = [home for home, at in images.place.items() if at == other]
+            print(f"  {'only here':<10}{here[other]:>+#8x}  {images.titles[other]}"
+                  + (f": there in {tables.unit_of(homes[0])}, {homes[0] + images.theirs.base:#x}" if homes else ""))
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 link-diff", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="show its functions")
-    named = parser.parse_args(argv).unit
+    parser.add_argument("--shifts", type=int, metavar="N", help="the first N places where the image shifts")
+    parser.add_argument("--write", action="store_true", help="write config/link_state.tsv")
+    options = parser.parse_args(argv)
+    named = options.unit
     if strangers := [unit for unit in named if unit not in sources()]:
         raise SystemExit(f"[link-diff] config/units.toml has no unit {', '.join(strangers)}")
     if not IMAGE.is_file():
         raise SystemExit(f"[link-diff] {IMAGE.relative_to(ROOT)} does not exist: run `homm4 link`")
+    if options.write:
+        state = link_state.measure(Pe(VIEW), Pe(IMAGE))
+        link_state.write(state)
+        for part in state.parts:
+            print(f"[link-diff] {part.name:<10} {part.same:>9,} of {part.bytes:>9,} bytes are the original's")
+        return 0
     images = Images()
     found = images.findings()
     if named:
@@ -203,6 +255,9 @@ def main(argv: list[str] | None = None) -> int:
                       + (f"\n  {'':<20} {row.text}" if row.text else ""))
         return 0
     whole(images)
+    if options.shifts:
+        shifts(images, options.shifts)
+        return 0
     print(f"\n{'unit':<34}{'address':>10}{'moved':>10}{'length':>10}  " + "".join(f"{cause:>12}" for cause in CAUSES))
     total, moved = Counter(), 0
     for unit in images.units:

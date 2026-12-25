@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+-::compare_arrivals(const t_counted_ptr<t_caravan> &, const t_counted_ptr<t_caravan> &)	2e6c7de6aae6	read beside 2002, no difference
+-::compare_destinations(const t_counted_ptr<t_caravan> &, const t_counted_ptr<t_caravan> &)	b0f2a631eca4	read beside 2002, no difference
+-::compare_objects(const t_adventure_object *, const t_adventure_object *)	f5ff4031ce13	read beside 2002, no difference
+-::compare_origins(const t_counted_ptr<t_caravan> &, const t_counted_ptr<t_caravan> &)	7d4ef2fa9f7e	read beside 2002, no difference
+-::compare_players(const t_counted_ptr<t_caravan> &, const t_counted_ptr<t_caravan> &)	f97197cdca25	read beside 2002, no difference
+t_caravan_set::get_lower_bound_of_destination(t_town *)	2a7297f8f101	read beside 2002, no difference
+t_caravan_set::get_lower_bound_of_destination(t_town *) const	2a7297f8f101	read beside 2002, no difference
+t_caravan_sorting_predicate::operator()(const t_counted_ptr<t_caravan> &, const t_counted_ptr<t_caravan> &) const	f5f9c27f44ad	read beside 2002, no difference

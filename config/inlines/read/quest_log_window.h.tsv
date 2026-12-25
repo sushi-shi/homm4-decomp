@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_quest_log_window::close_dialog()	2075ced95115	h4-townwin	Complete's listener, not in 2002
+name	hash	note
+t_quest_log_window::close_dialog()	2075ced95115	Complete's listener, not in 2002

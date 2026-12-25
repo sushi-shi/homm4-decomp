@@ -10,8 +10,8 @@
 #include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "material.h"
+#include "replace_keywords.h"
 #include "skill_button.h"
 #include "standard_fonts.h"
 #include "text_window.h"
@@ -22,8 +22,6 @@ DATA(0x00ad2048)
 t_external_string                 k_text_gold("gold");
 DATA(0x00ad2040)
 static t_bitmap_group_cache const k_treasure_chest_bitmaps("dialog.treasure_chest");
-
-static int const k_gold_minus_experience = 500; // the experience is so much less than the gold
 
 VA(0x008c7260, 0x8d6)
 t_treasure_chest_window::t_treasure_chest_window(t_window* parent, t_adv_treasure_chest* chest)

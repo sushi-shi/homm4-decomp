@@ -114,7 +114,6 @@ t_high_score_dialog::t_impl::t_impl(t_high_score_dialog& dialog, t_high_scores& 
 	m_dialog->move(t_screen_rect((parent_rect.size() - rect.size()) / 2, rect.size()), true);
 }
 
-// Not exact: the game copies string::_Eos once where ours calls it; the inliner lacks 2 to 11 tuples.
 VA(0x006b9b00, 0x1785)
 void t_high_score_dialog::t_impl::initialize()
 {

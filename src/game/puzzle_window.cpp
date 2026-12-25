@@ -16,8 +16,8 @@
 #include "format_string.h"
 #include "idle_processor.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "tile_size.h"
@@ -39,7 +39,6 @@ DATA(0x00ac15a8)
 static t_external_string const k_text_obelisk("puzzle_obelisk.misc");
 
 static int const k_piece_count = 30;
-static int const k_opaque_alpha = 15;
 
 namespace
 {
@@ -98,7 +97,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	rect += (parent_rect.size() - rect.size()) / 2;
 	init(rect);
 
-	t_screen_point point = t_screen_point(0, 0);
+	t_screen_point point(0, 0);
 
 	layer = m_bitmaps->find("background");
 	window = new t_bitmap_layer_window(layer, point, this, true);
@@ -116,10 +115,10 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	set_help(button, shared_help, "ok");
 	button->add_hotkey(t_key_event(k_key_enter, 0));
 
-	bool            has_obelisks = false;
-	t_obelisk_color button_color;
+	bool has_obelisks = false;
 
-	for (button_color = static_cast<t_obelisk_color>(0); button_color < k_obelisk_color_count; enum_incr(button_color))
+	for (t_obelisk_color button_color = static_cast<t_obelisk_color>(0); button_color < k_obelisk_color_count;
+	     enum_incr(button_color))
 	{
 		if (m_map->get_required_obelisks(button_color) > 0)
 		{

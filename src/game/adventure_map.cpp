@@ -40,6 +40,7 @@
 #include "adventure_path_finder.h"
 #include "army.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "caravan.h"
 #include "caravan_memory_cache.h"
 #include "compressed_filter.h"
@@ -106,7 +107,7 @@ inline int square(int const& value)
 }
 
 DATA(0x00a99350)
-extern t_external_string const k_text_password_incorrect("password_incorrect_message");
+t_external_string const k_text_password_incorrect("password_incorrect_message");
 
 namespace
 {
@@ -219,9 +220,8 @@ namespace
 			assert(map.is_valid(*i));
 
 			t_adventure_tile const& tile = map.get_adv_tile(t_level_map_point_2d(*i, level));
-			t_tile_visibility       old_visibility = tile.get_visibility(team);
 
-			if (i->get_visibility() != old_visibility)
+			if (i->get_visibility() != tile.get_visibility(team))
 				result.insert(*i);
 		}
 		return result;
@@ -637,14 +637,14 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	params.terrain_random_seed = terrain_random_seed;
 	init(params);
 
-	m_tiles.initialize(size, 32, level_count, t_adventure_tile());
+	m_tiles.initialize(size, k_adventure_tile_height, level_count, t_adventure_tile());
 	m_map_window = 0;
 	m_first_object_id = -1;
 	m_last_object_id = -1;
 	m_first_free_node = 0;
 	m_next_single_use_id = 0;
 	m_is_recording_events = false;
-	m_vertices.initialize(size, 32, level_count, t_adventure_tile_vertex());
+	m_vertices.initialize(size, k_adventure_tile_height, level_count, t_adventure_tile_vertex());
 	m_standard_victory_condition = true;
 	m_is_game_over = false;
 	m_next_caravan_id = 1;
@@ -658,7 +658,7 @@ void t_adventure_map::initialize(int size, int level_count, int terrain_random_s
 	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 	{
 		m_obelisk_counts[color] = 0;
-		m_obelisk_artifact_positions[color] = t_level_map_point_2d(-1, -1, 0);
+		set_obelisk_artifact_position(color, t_level_map_point_2d(-1, -1, 0));
 	}
 	m_difficulty = difficulty;
 	m_ai.reset(new t_adventure_ai(*this));
@@ -908,7 +908,7 @@ void t_adventure_map::read_heights(std::streambuf& stream, t_progress_handler* h
 {
 	int                         size = m_tiles.get_size();
 	int                         level_count = m_tiles.get_levels();
-	t_isometric_vertex_map<int> heights(size, level_count, 32, 0);
+	t_isometric_vertex_map<int> heights(size, level_count, k_adventure_tile_height, 0);
 	t_level_map_point_2d        point;
 
 	for (point.level = 0; point.level < level_count; point.level++)
@@ -2160,7 +2160,9 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 
 	for (int i = 0; i < count; i++)
 	{
-		switch (get<int>(stream))
+		int type = get<int>(stream);
+
+		switch (type)
 		{
 		case k_adventure_event_mover:
 			event = new t_adventure_event_mover;
@@ -2223,7 +2225,7 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 }
 
 // The game has only the copies in place_object and remove_object.
-// Not proven: the "else" behind the first return rests on the inliner's budget alone.
+// Not proven: the "else" behind the first return. Only the copy in place_object speaks for it; the size of 2002 fits both.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -2538,7 +2540,8 @@ void t_adventure_map::unstamp_object(int object_id)
 	}
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d7300, 0x278)
 t_adventure_object* t_adventure_map::get_trigger_object(t_adv_map_point const& point, t_direction direction,
                                                         t_creature_array const* army) const
@@ -2660,7 +2663,8 @@ bool t_adventure_map::corners_block(t_adv_map_point const& from, t_adv_map_point
 	return false;
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d79d0, 0x1fb)
 bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2684,7 +2688,8 @@ bool t_adventure_map::is_blocked(t_adv_map_point const& point, t_direction direc
 	return m_tiles.get(new_point).is_edge_blocked(direction == k_direction_southwest, new_point.on_bridge);
 }
 
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004d7bd0, 0x218)
 bool t_adventure_map::is_ramp_open(t_adv_map_point const& point, t_direction direction) const
 {
@@ -2748,7 +2753,6 @@ static void clear_danger(t_adventure_map& map)
 }
 
 // Marks the cells from which the army can attack in its next turn.
-// Evidence: in 2002 one pointer to a tile serves both places; Complete leaves the caller more room.
 static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_path_finder& finder)
 {
 	int                        movement = army.get_max_movement();
@@ -2762,17 +2766,19 @@ static void mark_attack_area(t_army& army, t_adventure_map& map, t_adventure_pat
 
 	point = army.get_position();
 
-	map.get_adv_tile(point).set_dangerous(point.on_bridge, true);
+	t_adventure_tile* tile = &map.get_adv_tile(point);
+
+	tile->set_dangerous(point.on_bridge, true);
 	for (; i != end; ++i)
 	{
 		point = *i;
 
-		t_adventure_tile& tile = map.get_adv_tile(point);
-
-		tile.set_dangerous(point.on_bridge, true);
+		tile = &map.get_adv_tile(point);
+		tile->set_dangerous(point.on_bridge, true);
 	}
 }
 
+// Evidence: 2002 has i++ in the loop. Complete copies more of the destructor of the path finder than i++ leaves room for.
 VA(0x004d7e90, 0x3b7)
 void t_adventure_map::mark_danger()
 {
@@ -2798,7 +2804,7 @@ void t_adventure_map::mark_danger()
 	t_adventure_path_finder                     finder(*this);
 
 	finder.set_path_type(k_path_search_shown_danger);
-	for (i = m_armies.begin(); i != end; i++)
+	for (i = m_armies.begin(); i != end; ++i)
 	{
 		t_army& army = **i;
 
@@ -2875,7 +2881,7 @@ void t_adventure_map::display_selection(t_adventure_object* object)
 
 	if (m_map_window != 0)
 		frame = m_map_window->get_frame();
-	if (frame != 0 && frame->get_replay_map() != 0)
+	if (frame != 0 && !frame->can_act())
 		return;
 
 	t_adv_map_point position = object->get_position();
@@ -3779,6 +3785,11 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
+// Evidence: 2002 has a variable `neighbor` in the last loop too. With it all 91 distances agree and SP5 is exact, but the compiler of the
+// Chinese edition gives 61.54 in every form measured that keeps the calls of 2002, so Complete's text is another one here. Without the
+// variable both are exact. That it was this one is chosen, not proven: without `result` and its assert, or without three of the four
+// asserts, both are exact too. The loops without braces are chosen as well: with braces round the two over the footprint no form measured
+// is exact with both.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -3795,32 +3806,28 @@ void t_adventure_map::calculate_ferry_groups() const
 	{
 		ferry->second = -1;
 
-		t_level_map_point_2d      position(ferry->first->get_position());
+		t_level_map_point_2d      position = ferry->first->get_position();
 		t_footprint const&        footprint = ferry->first->get_footprint();
 		t_map_point_2d            point;
-		t_map_point_2d            size(footprint.get_size());
+		t_map_point_2d            size = footprint.get_size();
 		t_level_map_point_2d_list points;
 
 		for (point.row = 0; point.row < size.row; point.row++)
-		{
 			for (point.column = 0; point.column < size.column; point.column++)
-			{
 				if (footprint.is_cell_impassable(point))
 				{
-					t_level_map_point_2d center(position + point);
+					t_level_map_point_2d center = position + point;
 
 					if (is_valid(center) && is_ocean(center))
 						points.push_back(center);
 					for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 					{
-						t_level_map_point_2d neighbor(center + get_direction_offset(direction));
+						t_level_map_point_2d neighbor = center + get_direction_offset(direction);
 
 						if (is_valid(neighbor) && is_ocean(neighbor))
 							points.push_back(neighbor);
 					}
 				}
-			}
-		}
 
 		std::pair<t_ferry_point_map::iterator, bool> result
 			= ferry_points.insert(t_ferry_point_map::value_type(ferry->first.get(), points));
@@ -3851,7 +3858,7 @@ void t_adventure_map::calculate_ferry_groups() const
 		calculate_ferry_groups_add_ferry(ferry->first.get(), points, tested, group_number, group, ferry_points);
 		while (!points.empty())
 		{
-			t_level_map_point_2d point(points.front());
+			t_level_map_point_2d point = points.front();
 
 			points.pop_front();
 			assert(is_valid(point) && is_ocean(point));
@@ -3866,11 +3873,7 @@ void t_adventure_map::calculate_ferry_groups() const
 				i++;
 			}
 			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
-			{
-				t_level_map_point_2d neighbor(point + get_direction_offset(direction));
-
-				calculate_ferry_groups_push(neighbor, points, tested);
-			}
+				calculate_ferry_groups_push(point + get_direction_offset(direction), points, tested);
 		}
 		assert(!group.empty());
 		m_ferry_groups.push_back(group);
@@ -4405,7 +4408,7 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 	{
 		t_counted_ptr<t_global_timed_event>& event = m_timed_events[i];
 
-		if (event->is_active_on_day(m_day) && event->ownership_test(&get_current_player()))
+		if (event->is_active_on_day(get_day()) && event->ownership_test(&get_current_player()))
 		{
 			event->execute_effects(get_current_player(), frame);
 			frame->update();
@@ -4582,7 +4585,8 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 // A boat needs land beside it, and a way from there over the water.
 // Retail bug: for a cell beside the edge of the map the tile is read all the same.
 //
-// Evidence: 2002 calls get_direction_offset where Complete keeps the table in a static variable.
+// Evidence: 2002 and the Chinese edition call get_direction_offset(direction); with that call the function is exact there. The
+// table in a static variable came later.
 VA(0x004de5e0, 0x314)
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {
@@ -5404,6 +5408,7 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 }
 
 // The game has only the copy in read_shroud_transition_maps.
+//
 // Evidence: the function of this name in the 2002 build has these calls and this loop, with the other function in it.
 //
 // Evidence: in 2002 the loop over the cells of a team stands here.
@@ -5651,7 +5656,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 VA(0x004e2690, 0x117)
 bool t_adventure_map::use_replay_shroud()
 {
-	t_player&        player = *m_players[m_current_player];
+	t_player&        player = get_current_player();
 	t_memory_buffer& terrain = player.get_replay_terrain_buffer();
 	t_memory_buffer& shroud = player.get_replay_shroud_buffer();
 
@@ -5819,7 +5824,7 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 }
 
 // The game has only the copies in its callers.
-// Not proven: the "else" behind the return rests on the inliner's budget alone.
+// Not proven: the "else" behind the return. Only the copy in place_object speaks for it; the size of 2002 fits both.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)
@@ -5892,6 +5897,18 @@ bool t_adventure_map::record_set_owner_event(t_owned_adv_object* object, int pla
 	t_counted_ptr<t_adventure_event_base> event = new t_adventure_event_set_owner(object, player_number);
 
 	attach_event_to_adventure_map(object, event.get());
+	return true;
+}
+
+// Dead in retail (never called).
+bool t_adventure_map::record_set_owner_event(t_army* army, int player_number)
+{
+	if (!army->is_event_recordable() || !m_is_recording_events)
+		return false;
+
+	t_counted_ptr<t_adventure_event_base> event = new t_adventure_event_set_owner(army, player_number);
+
+	attach_event_to_adventure_map(army, event.get());
 	return true;
 }
 
@@ -6087,12 +6104,13 @@ void t_adventure_map::stop_event_record()
 // Evidence: the debug map has the name; the only caller has it inline, so the linker dropped its own copy.
 void t_adventure_map::rollback_replay_events(int player_number)
 {
-	int                                                               count = m_events.size();
 	std::list<t_counted_ptr<t_adventure_event_base> >::const_iterator event = m_events.end();
+	int                                                               count = m_events.size();
 
-	for (; count > 0; count--)
+	while (count > 0)
 	{
 		event--;
+		count--;
 		(*event)->undo_event(this, m_event_header);
 	}
 }

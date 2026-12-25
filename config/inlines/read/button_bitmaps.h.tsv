@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_button_bitmaps::get_disabled_bitmap() const	f71d4bcfaa6e	unknown in 2002, nothing lost
+t_button_bitmaps::get_disabled_rect() const	c33f1dd05d2f	unknown in 2002, nothing lost
+t_button_bitmaps::get_down_bitmap() const	573d5e86835b	unknown in 2002, nothing lost
+t_button_bitmaps::get_down_rect() const	81c542eb4248	unknown in 2002, nothing lost
+t_button_bitmaps::get_highlighted_bitmap() const	666ac84e818b	unknown in 2002, nothing lost
+t_button_bitmaps::get_highlighted_pressed_bitmap() const	e002be165b3d	unknown in 2002, nothing lost
+t_button_bitmaps::get_highlighted_pressed_rect() const	ee383f8300ac	unknown in 2002, nothing lost
+t_button_bitmaps::get_highlighted_rect() const	c3243315e46d	unknown in 2002, nothing lost
+t_button_bitmaps::get_up_bitmap() const	70ab13fcabcd	unknown in 2002, nothing lost
+t_button_bitmaps::get_up_rect() const	4b3f8b1c73ec	unknown in 2002, nothing lost

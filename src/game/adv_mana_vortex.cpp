@@ -41,7 +41,7 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
                                          t_adventure_frame* frame)
 {
 	t_creature_array& creatures = army->get_creatures();
-	t_creature_array  heroes; // that can get spell points
+	t_creature_array  hero_array; // those that can get spell points
 	bool              has_hero = false;
 	bool              can_gain = false;
 	bool              all_dead = true;
@@ -77,7 +77,7 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 
 		t_counted_ptr<t_creature_stack> stack = hero;
 
-		heroes.swap(stack, i);
+		hero_array.swap(stack, i);
 	}
 
 	std::string text;
@@ -109,7 +109,7 @@ void t_adv_mana_vortex::activate_trigger(t_army* army, t_adv_map_point const& po
 	t_counted_ptr<t_dialog_mana_vortex> dialog;
 
 	dialog = new t_dialog_mana_vortex(frame, frame);
-	dialog->init_dialog(&heroes, 0, get_text("Name"), get_text("Initial"), get_text("Accepted"));
+	dialog->init_dialog(&hero_array, 0, get_text("Name"), get_text("Initial"), get_text("Accepted"));
 	if (dialog->run_modal(false))
 	{
 		m_days_left = k_days_until_full;

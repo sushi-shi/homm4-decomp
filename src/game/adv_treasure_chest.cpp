@@ -2,6 +2,7 @@
 
 #include "adv_treasure_chest.h"
 
+#include "adv_object_model.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -11,12 +12,12 @@
 #include "basic_dialog.h"
 #include "default_artifacts.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "music.h"
 #include "material.h"
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
@@ -138,14 +139,14 @@ void t_adv_treasure_chest::activate_trigger(t_army* army, t_adv_map_point const&
 				player->gain(k_gold, m_gold);
 			else
 			{
-				int experience = m_gold - 500;
+				int experience = m_gold - k_gold_minus_experience;
 
 				army->get_creatures().add_experience(experience, frame, true);
 			}
 		}
 		else
 		{
-			int   experience = m_gold - 500;
+			int   experience = m_gold - k_gold_minus_experience;
 			float gold_value = player->get_material_value(k_gold) * m_gold;
 
 			float experience_value = ai_value_of_xp(army, experience);

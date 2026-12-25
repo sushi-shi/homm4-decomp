@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_weekly_generator::get_material() const	88fa370c4d67	read beside 2002, no difference
+t_weekly_generator::get_production() const	d49efcf6dc13	read beside 2002, no difference

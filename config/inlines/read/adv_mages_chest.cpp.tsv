@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_mages_chest::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	daa873aba42e	h4-inline	read beside 2002, nothing lost
-t_adv_mages_chest::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	ca877ee98864	h4-inline	read beside 2002, nothing lost
-t_adv_mages_chest::initialize(t_adventure_map &)	0e96bcaeb4f1	h4-inline	read beside 2002, nothing lost
-t_adv_mages_chest::read(std::streambuf &, const t_qualified_adv_object_type &, int)	8ff036938e48	h4-inline	read beside 2002, nothing lost
-t_adv_mages_chest::right_click(const t_mouse_event &, t_adventure_frame *)	e7d88ab1bb0e	h4-inline	read beside 2002, nothing lost
-t_adv_mages_chest::t_adv_mages_chest(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_adv_mages_chest::write(std::streambuf &) const	1265168e7a0b	h4-inline	read beside 2002, nothing lost
-t_adv_shipwreck_survivor::get_version() const	8b3316bdc822	h4-inline	read beside 2002, nothing lost
-t_adv_shipwreck_survivor::initialize(t_adventure_map &)	886dfbfed537	h4-inline	read beside 2002, nothing lost
-t_adv_shipwreck_survivor::read(std::streambuf &, const t_qualified_adv_object_type &, int)	d18a45ff216c	h4-inline	read beside 2002, nothing lost
-t_adv_skeleton::initialize(t_adventure_map &)	886dfbfed537	h4-inline	read beside 2002, nothing lost
-t_adv_travelers_backpack::initialize(t_adventure_map &)	a09c5af4dd40	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_adv_mages_chest::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	ca877ee98864	read beside 2002, nothing lost
+t_adv_mages_chest::initialize(t_adventure_map &)	0e96bcaeb4f1	read beside 2002, nothing lost
+t_adv_mages_chest::read(std::streambuf &, const t_qualified_adv_object_type &, int)	8ff036938e48	read beside 2002, nothing lost
+t_adv_mages_chest::right_click(const t_mouse_event &, t_adventure_frame *)	e7d88ab1bb0e	read beside 2002, nothing lost
+t_adv_mages_chest::t_adv_mages_chest(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_adv_mages_chest::write(std::streambuf &) const	1265168e7a0b	read beside 2002, nothing lost
+t_adv_shipwreck_survivor::get_version() const	8b3316bdc822	read beside 2002, nothing lost
+t_adv_shipwreck_survivor::initialize(t_adventure_map &)	886dfbfed537	read beside 2002, nothing lost
+t_adv_shipwreck_survivor::read(std::streambuf &, const t_qualified_adv_object_type &, int)	d18a45ff216c	read beside 2002, nothing lost
+t_adv_skeleton::initialize(t_adventure_map &)	886dfbfed537	read beside 2002, nothing lost
+t_adv_travelers_backpack::initialize(t_adventure_map &)	a09c5af4dd40	read beside 2002, nothing lost
+t_adv_mages_chest::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	8b5c269c2e28	exact with both; the unread window is icon_window (beyond the text in the frame). Equal to 2002 (0x55e) when m_is_combined is taken out of t_artifact for a test; before: read beside 2002, nothing lost

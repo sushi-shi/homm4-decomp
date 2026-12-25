@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_abstract_script_expression_base::evaluate(const t_expression_context_army &) const	5523fda926d6	names5	equal to 2002
-t_abstract_script_expression_base::evaluate(const t_expression_context_hero &) const	6df07eb4463b	names5	equal to 2002
-t_abstract_script_expression_base::evaluate(const t_expression_context_object &) const	e191b900bc3c	names5	equal to 2002
-t_abstract_script_expression_base::evaluate(const t_expression_context_town &) const	690792faa821	names5	equal to 2002
-t_abstract_script_expression_base::read(std::streambuf &, int)	11664b9bcd20	names5	equal to 2002
-t_abstract_script_expression_base::write(std::streambuf &) const	46534fc403ee	names5	equal to 2002
-t_abstract_script_expression_base::~t_abstract_script_expression_base<t_expression, t_type, t_result>()	b4f911769096	names5	equal to 2002
-t_abstract_script_expression_factory::~t_abstract_script_expression_factory<t_expression>()	b4f911769096	names5	equal to 2002
-t_script_boolean_expression_base::clone() const	50b17a4a27ba	names5	equal to 2002
-t_script_boolean_expression_base::get_type() const	b1ec5b4b1cf8	names5	equal to 2002
-t_script_boolean_expression_factory::create() const	f16c497df5ac	names5	equal to 2002
-t_script_boolean_expression_factory::t_script_boolean_expression_factory<t_type>()	f9a8dfaa3c48	names5	read beside 2002
-t_script_numeric_expression_base::clone() const	50b17a4a27ba	names5	equal to 2002
-t_script_numeric_expression_base::get_type() const	79c600785f16	names5	equal to 2002
-t_script_numeric_expression_factory::create() const	d79a391ec052	names5	equal to 2002
-t_script_numeric_expression_factory::t_script_numeric_expression_factory<t_type>()	b3927db53dc5	names5	read beside 2002
+name	hash	note
+t_abstract_script_expression_base::evaluate(const t_expression_context_army &) const	5523fda926d6	equal to 2002
+t_abstract_script_expression_base::evaluate(const t_expression_context_hero &) const	6df07eb4463b	equal to 2002
+t_abstract_script_expression_base::evaluate(const t_expression_context_object &) const	e191b900bc3c	equal to 2002
+t_abstract_script_expression_base::evaluate(const t_expression_context_town &) const	690792faa821	equal to 2002
+t_abstract_script_expression_base::read(std::streambuf &, int)	11664b9bcd20	equal to 2002
+t_abstract_script_expression_base::write(std::streambuf &) const	46534fc403ee	equal to 2002
+t_abstract_script_expression_base::~t_abstract_script_expression_base<t_expression, t_type, t_result>()	b4f911769096	equal to 2002
+t_abstract_script_expression_factory::~t_abstract_script_expression_factory<t_expression>()	b4f911769096	equal to 2002
+t_script_boolean_expression_base::clone() const	50b17a4a27ba	equal to 2002
+t_script_boolean_expression_base::get_type() const	b1ec5b4b1cf8	equal to 2002
+t_script_boolean_expression_factory::create() const	f16c497df5ac	equal to 2002
+t_script_boolean_expression_factory::t_script_boolean_expression_factory<t_type>()	f9a8dfaa3c48	read beside 2002
+t_script_numeric_expression_base::clone() const	50b17a4a27ba	equal to 2002
+t_script_numeric_expression_base::get_type() const	79c600785f16	equal to 2002
+t_script_numeric_expression_factory::create() const	d79a391ec052	equal to 2002
+t_script_numeric_expression_factory::t_script_numeric_expression_factory<t_type>()	b3927db53dc5	read beside 2002

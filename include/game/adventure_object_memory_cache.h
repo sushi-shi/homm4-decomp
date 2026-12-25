@@ -1,6 +1,7 @@
 // Keeps for each adventure object the state in which it was last written, for the record of the events.
 //
-// Evidence: the debug map has the names, spelled as here. The reference that each object has is in adventure_object.h.
+// Evidence: the debug map has the names, spelled as here. That adventure_object.h includes this
+// header is what the numbers of the initializers say: every unit with an object of the map has the map of the caches.
 #ifndef ADVENTURE_OBJECT_MEMORY_CACHE_H
 #define ADVENTURE_OBJECT_MEMORY_CACHE_H
 
@@ -55,6 +56,25 @@ private:
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object_memory_cache> > t_cache_map;
 
 	t_cache_map m_caches; // by the global number of the object
+};
+
+// The reference of an object to its last recorded state: a base class of t_adventure_object.
+//
+// Evidence: 0x004fbc50 and 0x004fbc90 set the members, 0x004f25e0 copies them.
+class t_adventure_object_memory_cache_refrence
+{
+public:
+	t_adventure_object_memory_cache_refrence();
+	virtual ~t_adventure_object_memory_cache_refrence();
+
+	void set_adventure_manager_for_memory_cache(t_adventure_map* map);
+	void set_cache_for_memory_cache(t_adventure_object_memory_cache* cache);
+	void set_global_id_for_memory_cache(unsigned int global_id);
+
+private:
+	t_counted_ptr<t_adventure_object_memory_cache>  m_cache;
+	t_counted_ptr<t_adventure_object_cache_manager> m_cache_manager;
+	unsigned int                                    m_global_id_for_cache;
 };
 
 #endif

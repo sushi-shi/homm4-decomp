@@ -15,13 +15,13 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "map_header.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "network_peer.h"
 #include "network_player_info.h"
 #include "new_map_options_dialog.h"
+#include "replace_keywords.h"
 #include "saved_game_header.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
@@ -187,6 +187,14 @@ inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned lon
 	return 0;
 }
 
+// The host sends its setup to every player who joins, but not to itself.
+//
+// Evidence: the name is ours. Both compilers give the calls of the original with this function, not with the test in its place.
+inline bool t_network_setup::needs_setup(unsigned long id) const
+{
+	return m_is_host && id != get_network_manager()->get_local_player_id();
+}
+
 VA(0x006dcbc0, 0x1de)
 t_network_setup::t_network_setup(t_window* parent)
 	: t_window(k_invisible, parent), m_is_host(false), m_is_saved_game(false), m_shows_address(false)
@@ -217,7 +225,6 @@ t_network_setup::~t_network_setup()
 {
 }
 
-// Retail bug: `limits` points to a temporary that ends with its line. Nothing takes the place before the last read.
 VA(0x006dd4c0, 0x2f0)
 void t_network_setup::initialize(t_window* parent)
 {
@@ -233,12 +240,13 @@ void t_network_setup::initialize(t_window* parent)
 	m_game_type_icon = 0;
 	m_guards_button = 0;
 
-	t_screen_rect        rect;
-	t_screen_rect const* limits = &parent->get_client_rect();
+	t_screen_rect rect;
+	t_screen_rect parent_rect;
 
+	parent_rect = parent->get_client_rect();
 	m_bitmaps = k_bitmaps.get();
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point((limits->width() - rect.width()) / 2, (limits->height() - rect.height()) / 2);
+	rect += t_screen_point((parent_rect.width() - rect.width()) / 2, (parent_rect.height() - rect.height()) / 2);
 	rect.right += 5;
 	rect.bottom += 5;
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this, true);
@@ -924,11 +932,10 @@ void t_network_setup::set_guards_move(bool guards_move)
 
 void t_network_setup::drop_player(unsigned long id)
 {
-	if (!is_local_player(id))
-	{
-		remove_player(id);
-		update_player_list();
-	}
+	if (id == get_network_manager()->get_local_player_id())
+		return;
+	remove_player(id);
+	update_player_list();
 }
 
 VA(0x006e2c10, 0x182)
@@ -1043,8 +1050,8 @@ void t_network_setup::create_text()
 	set_help(m_turn_limit_window, help, "turn_time");
 }
 
-// Evidence: not exact. With the difficulty the original calls the constructor of the failure and the release, ours has copies; behind
-// it both have copies. The inliner does that when it spends 124 to 172 more at one of the four messages that are passed on in front.
+// Evidence: not exact, three places in the frame differ (6 bytes): those of the manager in needs_setup, of the failure with the
+// difficulty and of the turn limit. The Chinese version differs from its original in the same three.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {
@@ -1088,7 +1095,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 
 		if (!is_local_player(id))
 			update_player_list();
-		if (m_is_host && id != get_network_manager()->get_local_player_id())
+		if (needs_setup(id))
 			send_setup(id);
 		return true;
 	}
@@ -1127,22 +1134,12 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		return true;
 
 	case k_message_guards_move:
-	{
-		bool guards_move;
-
-		*message >> guards_move;
-		set_guards_move(guards_move);
+		set_guards_move(get<bool>(*message));
 		return true;
-	}
 
 	case k_message_password:
-	{
-		bool is_pressed;
-
-		*message >> is_pressed;
-		m_password_button->set_pressed(is_pressed);
+		m_password_button->set_pressed(get<bool>(*message));
 		return true;
-	}
 
 	case k_message_turn_limit:
 	{
@@ -1160,8 +1157,10 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	case k_message_player_name:
 		receive_name(message);
 		return true;
+
+	default:
+		return false;
 	}
-	return false;
 }
 
 VA(0x006e5050, 0x163)

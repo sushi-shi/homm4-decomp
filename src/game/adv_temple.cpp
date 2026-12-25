@@ -77,6 +77,7 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 {
 	bool              has_effect = false;
 	bool              is_refused = true;
+	bool              has_unaffected = false;
 	t_creature_array& creatures = army->get_creatures();
 	std::string       text;
 	t_basic_dialog*   dialog = new t_basic_dialog(0); // Retail bug: for an army of the computer it is never deleted
@@ -84,7 +85,9 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (creatures[i].get_number() == 0 || creatures[i].is_dead())
+		if (creatures[i].get_number() == 0)
+			continue;
+		if (creatures[i].is_dead())
 			continue;
 
 		t_alignment_relationship relationship = get_alignment_relationship(creatures[i].get_alignment(), get_alignment());
@@ -132,7 +135,8 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 VA(0x00472d70, 0x3f2)
 static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_object_type const& type, t_basic_dialog* dialog)
 {
-	t_screen_rect rect;
+	t_screen_rect  rect;
+	t_screen_point center;
 
 	stack.add_bonus(k_stat_morale, amount, type);
 
@@ -141,10 +145,15 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 
 	icon->set_value(amount);
 
-	int           center = icon->get_width() / 2;
-	int           top = icon->get_height() + 5;
+	center.x = icon->get_width() / 2;
+	center.y = icon->get_height() + 5;
+
+	int const     k_text_width = 34;
+	int const     k_text_height = 18;
 	std::string   text;
-	t_screen_rect text_rect(center - 17, top, center + 17, top + 18);
+	t_screen_rect text_rect(-k_text_width / 2, 0, k_text_width / 2, k_text_height);
+
+	text_rect += center;
 
 	text = format_string("+%i", amount);
 
@@ -153,15 +162,15 @@ static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_obje
 
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_center_horizontal(true);
-	top = text_rect.bottom + 5;
+	center.y = text_rect.bottom + 5;
 
 	rect = t_screen_rect(0, 0, 52, 52);
 
 	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, &stack, false);
 
-	rect = t_screen_rect(0, 0, portrait->get_width(), portrait->get_height());
-	rect -= t_screen_point(rect.right / 2, 0);
-	rect += t_screen_point(center, top);
+	rect = portrait->get_client_rect();
+	rect -= t_screen_point(rect.width() / 2, 0);
+	rect += center;
 	portrait->move(rect, true);
 	window->set_size_from_children();
 	dialog->add_display_window(window, stack.get_name(false, -1));
@@ -177,7 +186,9 @@ void t_adv_temple::right_click(t_mouse_event const& event, t_adventure_frame* fr
 		text = get_text("help.pray.some");
 	else
 	{
-		switch (get_result(army, get_alignment(), get_type()))
+		t_temple_result result = get_result(army, get_alignment(), get_type());
+
+		switch (result)
 		{
 		case k_temple_negative:
 			text = get_text("help.pray.negative");
@@ -209,7 +220,10 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 	{
 		if (creatures[i].get_number() == 0)
 			continue;
-		if (get_alignment_relationship(creatures[i].get_alignment(), alignment) < k_alignment_might)
+
+		t_alignment_relationship relationship = get_alignment_relationship(creatures[i].get_alignment(), alignment);
+
+		if (relationship < k_alignment_might)
 		{
 			is_refused = false;
 			if (!creatures[i].has_temporary_bonus(type) && !creatures[i].has_ability(k_ability_mechanical)
@@ -223,14 +237,17 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 		return k_temple_negative;
 	if (!has_effect)
 		return k_temple_empty;
-	return has_unaffected ? k_temple_some : k_temple_positive;
+	if (has_unaffected)
+		return k_temple_some;
+	return k_temple_positive;
 }
 
 VA(0x00473670, 0x23d)
 std::string t_adv_temple::get_balloon_help() const
 {
-	t_army*     army = get_adventure_frame()->get_selected_army();
-	std::string text;
+	t_adventure_frame* frame = get_adventure_frame();
+	t_army*            army = frame->get_selected_army();
+	std::string        text;
 
 	text = get_name();
 	if (army == 0)

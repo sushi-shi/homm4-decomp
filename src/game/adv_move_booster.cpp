@@ -69,7 +69,7 @@ void t_adv_move_booster::activate_trigger(t_army* army, t_adv_map_point const& p
 	int amount;
 	int days;
 
-	get_bonus(army->get_creatures(), amount, days);
+	get_bonus(*army, amount, days);
 
 	t_player* player = army->get_owner();
 
@@ -116,6 +116,8 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, in
 			amount = 100;
 			days = 28;
 			break;
+		default:
+			assert(false);
 	}
 }
 
@@ -185,8 +187,9 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 	{
 		t_creature_stack& stack = creatures[i];
 
-		if (stack.get_number() != 0)
-			stack.add_timed_bonus(stat, 1, get_type(), 7);
+		if (stack.get_number() == 0)
+			continue;
+		stack.add_timed_bonus(stat, 1, get_type(), 7);
 	}
 
 	t_player* player = army->get_owner();
@@ -222,8 +225,8 @@ void t_adv_pathfinder::get_bonus(t_creature_array const& army, int& amount, int&
 			break;
 	}
 
-	int movement = army.get_max_movement();
-	int steps = army.get_map()->get_ai().get_rough_coverage() * (movement / cost); // on such terrain in a day
+	float steps_in_a_day = army.get_max_movement() / cost;
+	int   steps = army.get_map()->get_ai().get_rough_coverage() * steps_in_a_day; // on such terrain
 
 	if (steps < 2)
 		steps = 2;

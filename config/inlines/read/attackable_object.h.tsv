@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_attackable_object::get_new_damage() const	202d5f83c1e0	names1	equal to 2002
-t_attackable_object::get_object()	04df29db7c7d	names1	equal to 2002
-t_attackable_object::get_object() const	04df29db7c7d	names1	equal to 2002
-t_attackable_object::is_in_tower() const	64e23c144bb2	names1	equal to 2002
-t_attackable_object::is_living_creature() const	32c6decde581	names1	equal to 2002
-t_attackable_object::t_attackable_object()	df46eaecd3b4	names1	2002 has no body for it (expanded or never needed there); read, trivial
+name	hash	note
+t_attackable_object::get_new_damage() const	202d5f83c1e0	equal to 2002
+t_attackable_object::get_object()	04df29db7c7d	equal to 2002
+t_attackable_object::get_object() const	04df29db7c7d	equal to 2002
+t_attackable_object::is_in_tower() const	64e23c144bb2	equal to 2002
+t_attackable_object::is_living_creature() const	32c6decde581	equal to 2002
+t_attackable_object::t_attackable_object()	df46eaecd3b4	2002 has no body for it (expanded or never needed there); read, trivial

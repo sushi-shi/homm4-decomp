@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-ai_select_gateway_exit(const t_adventure_path &, std::vector<t_exit_pointer> &, const t_gateway_base *, t_creature_array *, t_adv_map_point)	df2814f79881	h4-leaf2	size and calls equal to 2002
-t_gateway_base::get_identifier() const	ecd9625db299	h4-leaf2	size and calls equal to 2002
-t_gateway_base::t_gateway_base(const std::string &)	b4f911769096	h4-leaf2	size and calls equal to 2002
+name	hash	note
+ai_select_gateway_exit(const t_adventure_path &, std::vector<t_exit_pointer> &, const t_gateway_base *, t_creature_array *, t_adv_map_point)	9140aafe0857	an unsigned index and if (exit): only the budget shows them, all three callers of ai_select_gateway_exit agree
+t_gateway_base::get_identifier() const	ecd9625db299	size and calls equal to 2002
+t_gateway_base::t_gateway_base(const std::string &)	b4f911769096	size and calls equal to 2002

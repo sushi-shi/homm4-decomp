@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "resource_traits.h"
+#include "tile_size.h"
 
 class t_transition_mask
 {
@@ -54,11 +55,11 @@ protected:
 	void copy(t_transition_mask const& other);
 	int  get_data_size() const
 	{
-		return k_offsets[m_bits == 4][63] + 1;
+		return k_offsets[m_bits == 4][k_adventure_tile_width - 1] + 1;
 	}
 
 	// Where each column starts in the data, for one bit and for four bits.
-	static int const k_offsets[][64];
+	static int const k_offsets[][k_adventure_tile_width];
 
 	int            m_code;
 	unsigned char  m_bits;
@@ -86,6 +87,14 @@ protected:
 
 class t_transition_set_array : public std::vector<t_transition_set>
 {
+};
+
+template <>
+class t_resource_traits<t_transition_set_array>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 bool read(std::streambuf& stream, t_transition_set_array& array);

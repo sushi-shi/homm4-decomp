@@ -43,8 +43,8 @@ VA(0x006c5880, 0x242)
 static t_button* create_marketplace_player_button(t_screen_point& point, t_window* parent, int material,
                                                   std::string keyword, t_help_block const& help)
 {
-	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_screen_point               origin(0, 0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = icons->find(k_material_keyword[material]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);
@@ -200,13 +200,6 @@ void t_dialog_marketplace::show_player_material_amount()
 
 	for (int i = 0; i < k_material_count; i++)
 		set_text(m_player_texts[i], funds[i]);
-}
-
-VA(0x006c6760, 0x3c)
-void t_dialog_marketplace::on_materials_changed()
-{
-	if (is_open())
-		show_player_material_amount();
 }
 
 VA(0x006c5b70, 0xa5)
@@ -379,6 +372,13 @@ VA(0x006c6740, 0x15)
 void t_dialog_marketplace::max_clicked(t_button* button)
 {
 	m_scrollbar->set_position(m_maximum);
+}
+
+VA(0x006c6760, 0x3c)
+void t_dialog_marketplace::on_materials_changed()
+{
+	if (is_open())
+		show_player_material_amount();
 }
 
 void t_dialog_marketplace::close_click(t_button* button)

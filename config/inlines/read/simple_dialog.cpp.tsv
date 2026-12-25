@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-ok_dialog(const std::string &, bool, const std::string &, bool)	78334cddc626	codecs2	only in Complete, no helper fits
-ok_dialog(const std::string &, t_screen_point, const std::string &, bool)	96ee322a9b61	codecs2	only in Complete, no helper fits
-show_popup_text(std::string, const t_window *)	9303530e6bab	codecs2	equal to 2002
-show_popup_text(std::string, t_screen_point)	51255b3e4a96	codecs2	equal to 2002
-show_popup_text(std::string, t_window *, t_screen_point)	c78d7374f9a6	codecs2	2002 has one call more in front of text[0] (0x1a and 0xd bytes); not found
-yes_no_dialog(const std::string &, bool)	20c3aac47e3b	codecs2	Complete: two parameters more are handed on
-yes_no_dialog(const std::string &, bool, bool)	07e7a306ca37	codecs2	only in Complete, no helper fits
-yes_no_dialog(const std::string &, t_screen_point, bool)	9cc51d07b7ac	codecs2	only in Complete, no helper fits
-yes_no_dialog(const std::string &, t_screen_point, bool, bool)	60e1f3d7f43c	codecs2	only in Complete, no helper fits
+name	hash	note
+ok_dialog(const std::string &, bool, const std::string &, bool)	78334cddc626	only in Complete, no helper fits
+ok_dialog(const std::string &, t_screen_point, const std::string &, bool)	96ee322a9b61	only in Complete, no helper fits
+show_popup_text(std::string, const t_window *)	9303530e6bab	equal to 2002
+show_popup_text(std::string, t_screen_point)	51255b3e4a96	equal to 2002
+show_popup_text(std::string, t_window *, t_screen_point)	c78d7374f9a6	2002 has assert(!text.empty()) where Complete has the question
+yes_no_dialog(const std::string &, bool)	20c3aac47e3b	Complete: two parameters more are handed on
+yes_no_dialog(const std::string &, bool, bool)	07e7a306ca37	only in Complete, no helper fits
+yes_no_dialog(const std::string &, t_screen_point, bool)	9cc51d07b7ac	only in Complete, no helper fits
+yes_no_dialog(const std::string &, t_screen_point, bool, bool)	60e1f3d7f43c	only in Complete, no helper fits

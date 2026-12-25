@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_bitmap_layer_window::get_bitmap() const	4cabe034b749	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_bitmap_layer_window::get_bitmap() const	4cabe034b749	read beside 2002, no difference

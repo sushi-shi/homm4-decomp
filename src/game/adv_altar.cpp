@@ -46,7 +46,6 @@ namespace
 	t_object_registration<t_random_altar> k_random_registration(k_adv_object_random_teacher);
 }
 
-// The first skill that the hero can learn next out of those that belong to a primary skill.
 VA(0x0042d470, 0x5e)
 t_skill_type hero_can_learn_more_skill(t_skill_type primary_skill, t_hero const* hero)
 {

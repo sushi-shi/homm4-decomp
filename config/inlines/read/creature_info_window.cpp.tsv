@@ -1,4 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_creature_info_window::t_creature_info_window(const t_screen_point &, const t_creature_array *, t_skill_mastery, t_layout, t_window *)	0ffaca3271ee	tidy0	2002 has three objects more that Complete does not: position(0, 0) behind portrait_rect (99.1 in the game), a second point before the names, one in the loop
-t_creature_info_window::update()	0b822456458e	tidy0	equal; only get_right_click_text has another place in the table of virtual functions
+name	hash	note
+-::t_portrait_window::left_button_down(const t_mouse_event &)	6e731539b587	read beside 2002, no difference
+-::t_portrait_window::left_button_up(const t_mouse_event &)	6e731539b587	read beside 2002, no difference
+-::t_portrait_window::left_double_click(const t_mouse_event &)	b4f911769096	read beside 2002, no difference
+-::t_portrait_window::mouse_leaving(t_window *, t_window *, const t_mouse_event &)	b4f911769096	read beside 2002, no difference
+-::t_portrait_window::mouse_move(const t_mouse_event &)	b4f911769096	read beside 2002, no difference
+-::t_portrait_window::select()	e88c7de09c4c	read beside 2002, no difference
+-::t_portrait_window::t_portrait_window(const t_screen_rect &, t_creature_info_window *, int)	795ff7ca07d1	read beside 2002, no difference
+t_creature_info_window::get_frame_height() const	1acdec09387c	read beside 2002, no difference
+t_creature_info_window::get_selected_army()	9e4e44a1889c	read beside 2002, no difference
+t_creature_info_window::select_creature(int)	2e44c567a9e4	read beside 2002, no difference
+t_creature_info_window::select_first()	49e396c71f8a	read beside 2002, no difference
+t_creature_info_window::set_army(const t_creature_array *)	3f5ef4625a43	read beside 2002, no difference
+t_creature_info_window::set_highlight(int, bool)	5429a6967508	read beside 2002, no difference
+t_creature_info_window::set_scouting_level(t_skill_mastery)	0d36d19ccc8f	read beside 2002, no difference
+t_creature_info_window::t_creature_info_window(const t_screen_point &, const t_creature_array *, t_skill_mastery, t_layout, t_window *)	0ffaca3271ee	2002 has three objects more that Complete does not: position(0, 0) behind portrait_rect (99.1 in the game), a second point before the names, one in the loop
+t_creature_info_window::update()	0b822456458e	equal; only get_right_click_text has another place in the table of virtual functions

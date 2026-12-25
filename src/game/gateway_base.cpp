@@ -13,16 +13,16 @@
 #include "angle.h"
 #include "army.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "va.h"
-#include "windows_game.h"
 
 #include <iostream>
 
@@ -137,10 +137,15 @@ t_exit_scanner::t_exit_scanner(t_adventure_map& map, t_army* army, t_gateway_bas
 
 t_army* t_exit_scanner::get_blocking_army(t_adv_map_point& point)
 {
-	t_adv_map_point unused;
+	// Evidence: 2002 has the 8 bytes of this test in front of `unused`, the Mac compares the 0 of the constructor with 0 and
+	// jumps behind the scan. `== 0` for the first and `!= 0` for the second exchange two operands in teleport_army.
+	if (!m_blocking_army)
+	{
+		t_adv_map_point unused;
 
-	m_exit.scan_adjacent_spaces(bound_handler(*this, &t_exit_scanner::scan_callback), unused);
-	if (m_blocking_army != 0)
+		m_exit.scan_adjacent_spaces(bound_handler(*this, &t_exit_scanner::scan_callback), unused);
+	}
+	if (m_blocking_army)
 		point = m_point;
 	return m_blocking_army;
 }
@@ -250,10 +255,6 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 
 					std::string denied;
 
-					// Evidence for the order of the two: 1.x compares ESI with EAX here, and army is asked first.
-					// Open: exact with one more null test of blocking_army in front, which leaves no code: `if (blocking_army != 0)`
-					// for the else above, or `blocking_army != 0 &&` in front of is_visible_to or same_team. 1.x has none, US 2.2
-					// has it. Which one it is does not show.
 					if (army->get_owner_number() == blocking_army->get_owner_number())
 						denied = get_text("denied_own_army");
 					else
@@ -294,7 +295,9 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 			ok_dialog(text, true, get_name(), false);
 		get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume(), false, false);
 	}
-	army->get_map()->record_teleport_event(army, army->get_position(), point);
+
+	bool recorded = army->get_map()->record_teleport_event(army, army->get_position(), point); // Dead in retail (never used)
+
 	army->teleport(point);
 	handler(army);
 	army->update_state();

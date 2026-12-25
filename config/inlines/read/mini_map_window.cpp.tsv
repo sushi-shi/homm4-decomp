@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_mini_map_window::center_view(t_screen_point)	9fcd2bb5c112	names1	equal to 2002
-t_mini_map_window::create_back_buffer(const t_screen_point &)	482f77aacb04	names1	equal to 2002
-t_mini_map_window::left_button_down(const t_mouse_event &)	6389798897bc	names1	equal to 2002
-t_mini_map_window::left_button_up(const t_mouse_event &)	83dad49b37d7	names1	equal to 2002
-t_mini_map_window::mouse_move(const t_mouse_event &)	5555effb1257	names1	equal to 2002
-t_mini_map_window::on_rect_dirtied(const t_screen_rect &)	602095182adb	names1	equal to 2002
-t_mini_map_window::on_size_change(const t_screen_rect &)	055c6f681389	names1	equal to 2002
-t_mini_map_window::on_view_level_changed(int)	b4f911769096	names1	equal to 2002
-t_mini_map_window::on_view_resized(const t_screen_point &)	b4f911769096	names1	equal to 2002
-t_mini_map_window::paint(t_paint_surface &)	1006f85c53fd	names1	equal to 2002
-t_mini_map_window::resize_view(const t_screen_rect &)	e0e119e2279f	names1	equal to 2002
-t_mini_map_window::t_mini_map_window(const t_abstract_adventure_map &, const t_screen_rect &, t_adventure_map_window *, t_window *)	8835af7b705d	names1	equal to 2002
-t_mini_map_window::t_mini_map_window(const t_abstract_adventure_map &, const t_screen_rect &, t_adventure_map_window *, t_window *, int)	8835af7b705d	names1	equal to 2002
+name	hash	note
+t_mini_map_window::center_view(t_screen_point)	9fcd2bb5c112	equal to 2002
+t_mini_map_window::create_back_buffer(const t_screen_point &)	482f77aacb04	equal to 2002
+t_mini_map_window::left_button_down(const t_mouse_event &)	6389798897bc	equal to 2002
+t_mini_map_window::left_button_up(const t_mouse_event &)	83dad49b37d7	equal to 2002
+t_mini_map_window::mouse_move(const t_mouse_event &)	5555effb1257	equal to 2002
+t_mini_map_window::on_rect_dirtied(const t_screen_rect &)	602095182adb	equal to 2002
+t_mini_map_window::on_size_change(const t_screen_rect &)	055c6f681389	equal to 2002
+t_mini_map_window::on_view_level_changed(int)	b4f911769096	equal to 2002
+t_mini_map_window::on_view_resized(const t_screen_point &)	b4f911769096	equal to 2002
+t_mini_map_window::paint(t_paint_surface &)	1006f85c53fd	equal to 2002
+t_mini_map_window::resize_view(const t_screen_rect &)	e0e119e2279f	equal to 2002
+t_mini_map_window::t_mini_map_window(const t_abstract_adventure_map &, const t_screen_rect &, t_adventure_map_window *, t_window *)	8835af7b705d	equal to 2002
+t_mini_map_window::t_mini_map_window(const t_abstract_adventure_map &, const t_screen_rect &, t_adventure_map_window *, t_window *, int)	8835af7b705d	equal to 2002

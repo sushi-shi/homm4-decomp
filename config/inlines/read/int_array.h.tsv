@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_int_array::t_int_array<t_size>()	c536bcd8ebdf	names2	equal to 2002
+name	hash	note
+t_int_array::t_int_array<t_size>()	c536bcd8ebdf	equal to 2002

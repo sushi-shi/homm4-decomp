@@ -66,6 +66,7 @@ class t_adventure_frame;
 class t_adventure_map_window;
 class t_adventure_object;
 class t_adventure_path;
+class t_external_string;
 class t_army;
 class t_ownable_garrisonable_adv_object;
 class t_path_arrow;
@@ -82,6 +83,8 @@ struct t_player_setup;
 enum k_spell_effects_event_id;
 
 // Which of the points increase_visibility() shows.
+extern t_external_string const k_text_password_incorrect;
+
 enum t_increase_visibility_type
 {
 	k_increase_visibility_all,  // land and water
@@ -258,6 +261,7 @@ public:
 	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
 	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
+	bool            record_set_owner_event(t_army* army, int player_number);
 	bool            record_placement_event(t_adventure_object* object, t_level_map_point_2d position);
 	bool            record_update_event(t_adventure_object* object, bool has_new_model);
 	bool            record_update_event(t_caravan* caravan);
@@ -443,10 +447,6 @@ public:
 		m_loss_condition_strings[color] = text;
 	}
 	void            set_numeric_script_variable(std::string const& name, int value);
-	bool            has_standard_victory_condition() const
-	{
-		return m_standard_victory_condition;
-	}
 	void            set_standard_victory_condition(bool value)
 	{
 		m_standard_victory_condition = value;
@@ -513,6 +513,10 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
+	bool is_river(t_level_map_point_2d const& point) const
+	{
+		return get_adv_tile(point).is_river();
+	}
 	// Evidence: in 2002 it was !is_land(point). With this body the callers are exact but calculate_ferry_groups and, for a budget,
 	// t_army_mover::initialize. A named tile makes the first exact (not in the Chinese build) and loses four others.
 	bool is_ocean(t_level_map_point_2d const& point) const
@@ -576,11 +580,11 @@ public:
 	{
 		int size = get_size();
 
-		if (size <= 76)
+		if (size <= k_small_map_size)
 			return k_map_size_small;
-		if (size <= 152)
+		if (size <= k_medium_map_size)
 			return k_map_size_medium;
-		if (size <= 228)
+		if (size <= k_large_map_size)
 			return k_map_size_large;
 		return k_map_size_extra_large;
 	}

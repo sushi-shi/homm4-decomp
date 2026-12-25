@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::pick_material_amount(t_material)	38e58d31e25a	h4-combatwin	read beside 2002, no difference
-t_material_pile::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	3b8d64464c1e	h4-combatwin	read beside 2002, no difference
-t_material_pile::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	036377cc582a	h4-combatwin	the result in a local; as long as 2002
-t_material_pile::read(std::streambuf &, const t_qualified_adv_object_type &, int)	58105a47cc91	h4-combatwin	read beside 2002, no difference
-t_material_pile::right_click(const t_mouse_event &, t_adventure_frame *)	860723577692	h4-combatwin	read beside 2002, no difference
-t_material_pile::t_material_pile(const t_stationary_adventure_object &)	db06634190f9	h4-combatwin	read beside 2002, no difference
-t_material_pile::t_material_pile(t_material)	4aff529905d6	h4-combatwin	the amount for m_contents.material; as long as 2002
-t_material_pile::write(std::streambuf &) const	294800c41cb5	h4-combatwin	read beside 2002, no difference
-t_random_material_pile::place(t_adventure_map &, const t_adv_map_point &)	6a45764c8453	h4-combatwin	read beside 2002, no difference
-t_random_material_pile::t_random_material_pile(const std::string &)	b4f911769096	h4-combatwin	read beside 2002, no difference
+name	hash	note
+-::pick_material_amount(t_material)	05a4d2f93067	equal to 2002: both assertions put in; before: read beside 2002, no difference
+t_material_pile::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	3b8d64464c1e	read beside 2002, no difference
+t_material_pile::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	036377cc582a	the result in a local; as long as 2002
+t_material_pile::read(std::streambuf &, const t_qualified_adv_object_type &, int)	58105a47cc91	read beside 2002, no difference
+t_material_pile::right_click(const t_mouse_event &, t_adventure_frame *)	860723577692	read beside 2002, no difference
+t_material_pile::t_material_pile(const t_stationary_adventure_object &)	db06634190f9	read beside 2002, no difference
+t_material_pile::t_material_pile(t_material)	4aff529905d6	the amount for m_contents.material; as long as 2002
+t_material_pile::write(std::streambuf &) const	294800c41cb5	read beside 2002, no difference
+t_random_material_pile::place(t_adventure_map &, const t_adv_map_point &)	6a45764c8453	read beside 2002, no difference
+t_random_material_pile::t_random_material_pile(const std::string &)	b4f911769096	read beside 2002, no difference

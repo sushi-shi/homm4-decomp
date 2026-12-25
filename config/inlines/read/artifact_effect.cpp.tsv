@@ -1,63 +1,63 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-create_effect(t_artifact_effect_type)	f682d5ef72e5	names1	2002 is 62 longer with one call more right before the return, probably an assert whose words the length does not decide; left out
-t_artifact_effect::accept(t_artifact_effect_visitor &)	c75e1cddcd73	names1	equal to 2002
-t_artifact_effect::get_level() const	44f218f2509f	names1	equal to 2002
-t_artifact_effect::read(std::streambuf &)	0d2975fb468b	names1	equal to 2002
-t_artifact_effect::write(std::streambuf &) const	f361df7da966	names1	equal to 2002
-t_artifact_effect::~t_artifact_effect()	b4f911769096	names1	equal to 2002
-t_artifact_prop::t_aligned_bonus_base::accept(t_artifact_effect_visitor &)	9c5df459a829	names1	equal to 2002
-t_artifact_prop::t_aligned_bonus_base::read(std::streambuf &)	487f4ec26397	names1	equal to 2002
-t_artifact_prop::t_aligned_bonus_base::write(std::streambuf &) const	1350f8b3d0dc	names1	equal to 2002
-t_artifact_prop::t_attack::read(std::streambuf &)	1b85bdaf1c9a	names1	equal to 2002
-t_artifact_prop::t_attack::write(std::streambuf &) const	e82ed52bdba7	names1	equal to 2002
-t_artifact_prop::t_cast_once_in_combat_base::accept(t_artifact_effect_visitor &)	c7426c4ef393	names1	Complete's own, not in 2002; read, nothing written out
-t_artifact_prop::t_combat::accept(t_artifact_effect_visitor &)	bdf5d09673ee	names1	equal to 2002
-t_artifact_prop::t_combat::read(std::streambuf &)	02a69c95999b	names1	equal to 2002
-t_artifact_prop::t_combat::write(std::streambuf &) const	9771372dc0ba	names1	equal to 2002
-t_artifact_prop::t_combined_effect::accept(t_artifact_effect_visitor &)	471923a36e09	names1	Complete's own, not in 2002; read, nothing written out
-t_artifact_prop::t_combined_effect::accept_effects(t_artifact_effect_visitor &)	5d1b69e16c75	names1	Complete's own, not in 2002; read, nothing written out
-t_artifact_prop::t_combined_effect::init(int, std::vector<t_artifact_type>, t_artifact_effect_list)	eab8400034f6	names1	Complete's own, not in 2002; read, nothing written out
-t_artifact_prop::t_combined_effect::read(std::streambuf &)	dbdf601236a4	names1	Complete's own, not in 2002; read, nothing written out
-t_artifact_prop::t_combined_effect::write(std::streambuf &) const	dd437f1ae303	names1	Complete's own, not in 2002; read, nothing written out
-t_artifact_prop::t_creature_growth::accept(t_artifact_effect_visitor &)	f4e14b15e73c	names1	equal to 2002
-t_artifact_prop::t_creature_growth::clone() const	307ae27cbc28	names1	equal to 2002
-t_artifact_prop::t_creature_growth::create()	68e25f8d4d0d	names1	equal to 2002
-t_artifact_prop::t_creature_growth::read(std::streambuf &)	5e8228c5870b	names1	equal to 2002
-t_artifact_prop::t_creature_growth::write(std::streambuf &) const	e746afaa97fa	names1	equal to 2002
-t_artifact_prop::t_damage_bonus_base::accept(t_artifact_effect_visitor &)	506c07752702	names1	equal to 2002
-t_artifact_prop::t_damage_bonus_base::read(std::streambuf &)	185ab94f04e7	names1	equal to 2002
-t_artifact_prop::t_damage_bonus_base::write(std::streambuf &) const	82f5e85fc1ca	names1	equal to 2002
-t_artifact_prop::t_fragment::accept(t_artifact_effect_visitor &)	471923a36e09	names1	equal to 2002
-t_artifact_prop::t_fragment::clone() const	38fc895d60c1	names1	equal to 2002
-t_artifact_prop::t_fragment::create()	847e605dc02f	names1	equal to 2002
-t_artifact_prop::t_fragment::read(std::streambuf &)	1af925d1aaf5	names1	equal to 2002
-t_artifact_prop::t_fragment::write(std::streambuf &) const	343a08f7adc2	names1	equal to 2002
-t_artifact_prop::t_income::accept(t_artifact_effect_visitor &)	e4a85eeab0d9	names1	equal to 2002
-t_artifact_prop::t_income::clone() const	553e262fd1a7	names1	equal to 2002
-t_artifact_prop::t_income::create()	a658779d9b2a	names1	equal to 2002
-t_artifact_prop::t_income::read(std::streambuf &)	abb3b17f3c62	names1	equal to 2002
-t_artifact_prop::t_income::write(std::streambuf &) const	e163f37d5f4b	names1	equal to 2002
-t_artifact_prop::t_movement::accept(t_artifact_effect_visitor &)	d88b9b4ef46f	names1	equal to 2002
-t_artifact_prop::t_movement::read(std::streambuf &)	7cde86c0e012	names1	equal to 2002
-t_artifact_prop::t_movement::write(std::streambuf &) const	c107a321013b	names1	equal to 2002
-t_artifact_prop::t_single_spell::accept(t_artifact_effect_visitor &)	243eeda6395c	names1	equal to 2002
-t_artifact_prop::t_single_spell::get_level() const	5bd7cb3c316b	names1	equal to 2002
-t_artifact_prop::t_single_spell::read(std::streambuf &)	5d8c7adc2e56	names1	equal to 2002
-t_artifact_prop::t_single_spell::write(std::streambuf &) const	ac2cf857d429	names1	equal to 2002
-t_artifact_prop::t_skill_effect::accept(t_artifact_effect_visitor &)	7162d63acfcc	names1	equal to 2002
-t_artifact_prop::t_skill_effect::read(std::streambuf &)	d30676f1adb7	names1	equal to 2002
-t_artifact_prop::t_skill_effect::write(std::streambuf &) const	f7770971c6bd	names1	equal to 2002
-t_artifact_prop::t_spell_charges_base::accept(t_artifact_effect_visitor &)	3abf227205c1	names1	equal to 2002
-t_artifact_prop::t_spell_charges_base::get_max_spell_points() const	eee2bf10da9d	names1	2002 kept the cost in a local of its own (then equal to it); with that the game's code differs by 31 bytes, so Complete's form is the one here
-t_artifact_prop::t_spell_charges_base::read(std::streambuf &)	4f287f7804c9	names1	equal to 2002
-t_artifact_prop::t_spell_charges_base::write(std::streambuf &) const	5456f9c0bb6c	names1	equal to 2002
-t_artifact_prop::t_spell_cost_base::accept(t_artifact_effect_visitor &)	95437c53d84b	names1	equal to 2002
-t_artifact_prop::t_spell_cost_base::read(std::streambuf &)	6ac54a8cc5d0	names1	equal to 2002
-t_artifact_prop::t_spell_cost_base::write(std::streambuf &) const	0e493a11df35	names1	equal to 2002
-t_artifact_prop::t_spell_list_effect::accept(t_artifact_effect_visitor &)	a3bb7d165711	names1	equal to 2002
-t_artifact_prop::t_spell_list_effect::read(std::streambuf &)	38d01287e360	names1	equal to 2002
-t_artifact_prop::t_spell_list_effect::write(std::streambuf &) const	27ed779813f7	names1	equal to 2002
-t_artifact_prop::t_spell_with_attack_base::accept(t_artifact_effect_visitor &)	3acea3911be0	names1	equal to 2002
-t_artifact_prop::t_spell_with_attack_base::read(std::streambuf &)	14a0c3626b99	names1	equal to 2002
-t_artifact_prop::t_spell_with_attack_base::write(std::streambuf &) const	505e26f6674e	names1	equal to 2002
+name	hash	note
+create_effect(t_artifact_effect_type)	f682d5ef72e5	+62 and one call behind the loop: an assert (23 bytes) with a condition of 37 and 2 more at the call through the table; its words are not known, 1.0 has our code
+t_artifact_effect::accept(t_artifact_effect_visitor &)	c75e1cddcd73	equal to 2002
+t_artifact_effect::get_level() const	44f218f2509f	equal to 2002
+t_artifact_effect::read(std::streambuf &)	0d2975fb468b	equal to 2002
+t_artifact_effect::write(std::streambuf &) const	f361df7da966	equal to 2002
+t_artifact_effect::~t_artifact_effect()	b4f911769096	equal to 2002
+t_artifact_prop::t_aligned_bonus_base::accept(t_artifact_effect_visitor &)	9c5df459a829	equal to 2002
+t_artifact_prop::t_aligned_bonus_base::read(std::streambuf &)	487f4ec26397	equal to 2002
+t_artifact_prop::t_aligned_bonus_base::write(std::streambuf &) const	1350f8b3d0dc	equal to 2002
+t_artifact_prop::t_attack::read(std::streambuf &)	1b85bdaf1c9a	equal to 2002
+t_artifact_prop::t_attack::write(std::streambuf &) const	e82ed52bdba7	equal to 2002
+t_artifact_prop::t_cast_once_in_combat_base::accept(t_artifact_effect_visitor &)	c7426c4ef393	Complete's own, not in 2002; read, nothing written out
+t_artifact_prop::t_combat::accept(t_artifact_effect_visitor &)	bdf5d09673ee	equal to 2002
+t_artifact_prop::t_combat::read(std::streambuf &)	02a69c95999b	equal to 2002
+t_artifact_prop::t_combat::write(std::streambuf &) const	9771372dc0ba	equal to 2002
+t_artifact_prop::t_combined_effect::accept(t_artifact_effect_visitor &)	471923a36e09	Complete's own, not in 2002; read, nothing written out
+t_artifact_prop::t_combined_effect::accept_effects(t_artifact_effect_visitor &)	5d1b69e16c75	Complete's own, not in 2002; read, nothing written out
+t_artifact_prop::t_combined_effect::init(int, std::vector<t_artifact_type>, t_artifact_effect_list)	eab8400034f6	Complete's own, not in 2002; read, nothing written out
+t_artifact_prop::t_combined_effect::read(std::streambuf &)	dbdf601236a4	Complete's own, not in 2002; read, nothing written out
+t_artifact_prop::t_combined_effect::write(std::streambuf &) const	dd437f1ae303	Complete's own, not in 2002; read, nothing written out
+t_artifact_prop::t_creature_growth::accept(t_artifact_effect_visitor &)	f4e14b15e73c	equal to 2002
+t_artifact_prop::t_creature_growth::clone() const	307ae27cbc28	equal to 2002
+t_artifact_prop::t_creature_growth::create()	68e25f8d4d0d	equal to 2002
+t_artifact_prop::t_creature_growth::read(std::streambuf &)	5e8228c5870b	equal to 2002
+t_artifact_prop::t_creature_growth::write(std::streambuf &) const	e746afaa97fa	equal to 2002
+t_artifact_prop::t_damage_bonus_base::accept(t_artifact_effect_visitor &)	506c07752702	equal to 2002
+t_artifact_prop::t_damage_bonus_base::read(std::streambuf &)	185ab94f04e7	equal to 2002
+t_artifact_prop::t_damage_bonus_base::write(std::streambuf &) const	82f5e85fc1ca	equal to 2002
+t_artifact_prop::t_fragment::accept(t_artifact_effect_visitor &)	471923a36e09	equal to 2002
+t_artifact_prop::t_fragment::clone() const	38fc895d60c1	equal to 2002
+t_artifact_prop::t_fragment::create()	847e605dc02f	equal to 2002
+t_artifact_prop::t_fragment::read(std::streambuf &)	1af925d1aaf5	equal to 2002
+t_artifact_prop::t_fragment::write(std::streambuf &) const	343a08f7adc2	equal to 2002
+t_artifact_prop::t_income::accept(t_artifact_effect_visitor &)	e4a85eeab0d9	equal to 2002
+t_artifact_prop::t_income::clone() const	553e262fd1a7	equal to 2002
+t_artifact_prop::t_income::create()	a658779d9b2a	equal to 2002
+t_artifact_prop::t_income::read(std::streambuf &)	abb3b17f3c62	equal to 2002
+t_artifact_prop::t_income::write(std::streambuf &) const	e163f37d5f4b	equal to 2002
+t_artifact_prop::t_movement::accept(t_artifact_effect_visitor &)	d88b9b4ef46f	equal to 2002
+t_artifact_prop::t_movement::read(std::streambuf &)	7cde86c0e012	equal to 2002
+t_artifact_prop::t_movement::write(std::streambuf &) const	c107a321013b	equal to 2002
+t_artifact_prop::t_single_spell::accept(t_artifact_effect_visitor &)	243eeda6395c	equal to 2002
+t_artifact_prop::t_single_spell::get_level() const	5bd7cb3c316b	equal to 2002
+t_artifact_prop::t_single_spell::read(std::streambuf &)	5d8c7adc2e56	equal to 2002
+t_artifact_prop::t_single_spell::write(std::streambuf &) const	ac2cf857d429	equal to 2002
+t_artifact_prop::t_skill_effect::accept(t_artifact_effect_visitor &)	7162d63acfcc	equal to 2002
+t_artifact_prop::t_skill_effect::read(std::streambuf &)	d30676f1adb7	equal to 2002
+t_artifact_prop::t_skill_effect::write(std::streambuf &) const	f7770971c6bd	equal to 2002
+t_artifact_prop::t_spell_charges_base::accept(t_artifact_effect_visitor &)	3abf227205c1	equal to 2002
+t_artifact_prop::t_spell_charges_base::get_max_spell_points() const	eee2bf10da9d	2002 kept the cost in a local of its own (then equal to it); with that the game's code differs by 31 bytes, so Complete's form is the one here
+t_artifact_prop::t_spell_charges_base::read(std::streambuf &)	4f287f7804c9	equal to 2002
+t_artifact_prop::t_spell_charges_base::write(std::streambuf &) const	5456f9c0bb6c	equal to 2002
+t_artifact_prop::t_spell_cost_base::accept(t_artifact_effect_visitor &)	95437c53d84b	equal to 2002
+t_artifact_prop::t_spell_cost_base::read(std::streambuf &)	6ac54a8cc5d0	equal to 2002
+t_artifact_prop::t_spell_cost_base::write(std::streambuf &) const	0e493a11df35	equal to 2002
+t_artifact_prop::t_spell_list_effect::accept(t_artifact_effect_visitor &)	a3bb7d165711	equal to 2002
+t_artifact_prop::t_spell_list_effect::read(std::streambuf &)	38d01287e360	equal to 2002
+t_artifact_prop::t_spell_list_effect::write(std::streambuf &) const	27ed779813f7	equal to 2002
+t_artifact_prop::t_spell_with_attack_base::accept(t_artifact_effect_visitor &)	3acea3911be0	equal to 2002
+t_artifact_prop::t_spell_with_attack_base::read(std::streambuf &)	14a0c3626b99	equal to 2002
+t_artifact_prop::t_spell_with_attack_base::write(std::streambuf &) const	505e26f6674e	equal to 2002

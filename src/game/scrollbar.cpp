@@ -4,14 +4,14 @@
 
 #include "abstract_resource_cache.h"
 #include "adventure_sounds.h"
-#include "bitmap_group_24.h"
+#include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
+#include "main_window.h"
 #include "mouse_event.h"
 #include "scrollbar_bitmaps.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -71,6 +71,14 @@ t_scrollbar::t_scrollbar(t_screen_point point, int length, t_window* parent, int
 		init(point, length, min_value, max_value, is_vertical, g_vertical_scroll.get());
 	else
 		init(point, length, min_value, max_value, is_vertical, g_horizontal_scroll.get());
+}
+
+// Dead in retail (never called).
+t_scrollbar::t_scrollbar(t_screen_point point, int length, t_window* parent, int min_value, int max_value, bool is_vertical,
+                         t_cached_ptr<t_scrollbar_bitmaps>& bitmaps)
+	: t_window(k_opaque, parent), t_idle_processor(1, k_first_delay), m_pressed_button(k_no_button)
+{
+	init(point, length, min_value, max_value, is_vertical, bitmaps);
 }
 
 VA(0x0083aed0, 0x129)

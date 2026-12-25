@@ -70,40 +70,55 @@ private:
 template <class t_base, class t_image> class t_overlay_adv_object_subimage_base : public t_base
 {
 public:
-	t_overlay_adv_object_subimage_base(t_image const& image, int column)
-		: m_image(&image), m_column(column)
-	{
-	}
+	t_overlay_adv_object_subimage_base(t_image const& image, int column);
 
 	int get_column() const
 	{
 		return m_column;
 	}
-	virtual int get_depth_offset() const
-	{
-		return m_image->get_column_depth_offset(m_column);
-	}
+	virtual int    get_depth_offset() const;
 	t_image const& get_image() const
 	{
 		return *m_image;
 	}
-	virtual t_screen_rect get_rect() const
-	{
-		return m_image->get_column_rect(m_column);
-	}
-	virtual t_screen_rect get_rect(int frame_num) const
-	{
-		return m_image->get_column_rect(m_column);
-	}
-	virtual bool is_underlay() const
-	{
-		return false;
-	}
+	virtual t_screen_rect get_rect() const;
+	virtual t_screen_rect get_rect(int frame_num) const;
+	virtual bool          is_underlay() const;
 
 private:
 	t_image const* m_image;
 	int            m_column;
 };
+
+template <class t_base, class t_image>
+t_overlay_adv_object_subimage_base<t_base, t_image>::t_overlay_adv_object_subimage_base(t_image const& image, int column)
+	: m_image(&image), m_column(column)
+{
+}
+
+template <class t_base, class t_image>
+int t_overlay_adv_object_subimage_base<t_base, t_image>::get_depth_offset() const
+{
+	return m_image->get_column_depth_offset(m_column);
+}
+
+template <class t_base, class t_image>
+t_screen_rect t_overlay_adv_object_subimage_base<t_base, t_image>::get_rect() const
+{
+	return m_image->get_column_rect(m_column);
+}
+
+template <class t_base, class t_image>
+t_screen_rect t_overlay_adv_object_subimage_base<t_base, t_image>::get_rect(int frame_num) const
+{
+	return m_image->get_column_rect(m_column);
+}
+
+template <class t_base, class t_image>
+bool t_overlay_adv_object_subimage_base<t_base, t_image>::is_underlay() const
+{
+	return false;
+}
 
 class t_overlay_adv_object_image;
 class t_overlay_adv_object_image_24;
@@ -139,6 +154,9 @@ template <class t_base, class t_image, class t_subimage> class t_overlay_adv_obj
 	                                             t_overlay_adv_object_subimage>;
 
 public:
+	// This compiler takes no type of the base in the result of a function that is defined outside of the class.
+	typedef typename t_base::t_abstract_subimage t_abstract_subimage;
+
 	t_overlay_adv_object_image_base(t_image const& image);
 	// From an image with other colors. Before the copying constructor, as in the base.
 	template <class t_other_base, class t_other_image, class t_other_subimage>
@@ -151,12 +169,8 @@ public:
 	t_overlay_adv_object_image_base(t_overlay_adv_object_image_base const& other, t_image const& image);
 	t_overlay_adv_object_image_base(t_base const& other, t_image const& image);
 
-	virtual typename t_base::t_abstract_subimage const& get_subimage(int subimage_num) const
-	{
-		assert(subimage_num >= 0 && subimage_num < m_subimage_vector.size());
-		return m_subimage_vector[subimage_num];
-	}
-	virtual int get_subimage_count() const;
+	virtual t_abstract_subimage const& get_subimage(int subimage_num) const;
+	virtual int                        get_subimage_count() const;
 
 protected:
 	virtual void on_rect_changed(t_screen_rect const& old_rect, t_screen_rect const& new_rect);
@@ -193,6 +207,14 @@ t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::t_overlay_adv_obje
 	: t_base(other), t_overlay_adv_object_image_base_base(other.get_rect()), m_image(image)
 {
 	build_subimage_vector(get_left_column(), get_right_column());
+}
+
+template <class t_base, class t_image, class t_subimage>
+typename t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::t_abstract_subimage const&
+t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::get_subimage(int subimage_num) const
+{
+	assert(subimage_num >= 0 && subimage_num < m_subimage_vector.size());
+	return m_subimage_vector[subimage_num];
 }
 
 template <class t_base, class t_image, class t_subimage>

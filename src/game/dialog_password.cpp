@@ -9,7 +9,7 @@
 #include "external_string.h"
 #include "handler.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "va.h"
@@ -21,7 +21,6 @@ static t_external_string const k_text_enter_password("enter_password_instruction
 DATA(0x00ab9c00)
 static t_bitmap_group_cache const k_bitmaps("dialog.password");
 
-// Evidence: not exact, the function needs 14 tuples more, so that the text "cancel_existing" is copied and not assigned.
 VA(0x006ed2f0, 0xd22)
 t_dialog_password::t_dialog_password(bool is_new, t_player_color color, t_window* parent)
 	: t_window(k_invisible, parent)

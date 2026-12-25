@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_player_action::do_action(t_adventure_map *, t_player *, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	h4-combatwin	no difference to 2002
-t_script_player_action::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	31b3a33c72e3	h4-combatwin	no difference to 2002
-t_script_player_action::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	278f15d5d567	h4-combatwin	no difference to 2002
-t_script_player_action::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	69219c6493cb	h4-combatwin	no difference to 2002
-t_script_player_action::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	512f033577cf	h4-combatwin	no difference to 2002
-t_script_player_action::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	b223c6338f96	h4-combatwin	no difference to 2002
+name	hash	note
+t_script_player_action::do_action(t_adventure_map *, t_player *, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	no difference to 2002
+t_script_player_action::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	31b3a33c72e3	no difference to 2002
+t_script_player_action::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	278f15d5d567	no difference to 2002
+t_script_player_action::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	69219c6493cb	no difference to 2002
+t_script_player_action::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	512f033577cf	no difference to 2002
+t_script_player_action::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	b223c6338f96	no difference to 2002

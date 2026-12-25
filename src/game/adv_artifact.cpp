@@ -2,6 +2,8 @@
 
 #include "adv_artifact.h"
 
+#include <assert.h>
+
 #include "adv_object_model.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -360,14 +362,17 @@ VA(0x0042f300, 0x273)
 t_adv_artifact::t_adv_artifact(std::string const& model_name, t_qualified_adv_object_type const& type)
 	: t_stationary_adventure_object(model_name)
 {
-	m_artifact = get_default_artifact(static_cast<t_artifact_type>(type.major_subtype()));
+	t_artifact_type artifact_type = static_cast<t_artifact_type>(type.major_subtype());
+
+	m_artifact = get_default_artifact(artifact_type);
 }
 
 VA(0x0042f6c0, 0x26e)
 t_adv_artifact::t_adv_artifact(t_artifact_type type)
 	: t_stationary_adventure_object(get_artifact_model_name(type))
 {
-	get_model(); // Evidence: 0x0042f7e8 and the debug build call it, nothing uses the result
+	t_adv_object_model const& model = get_model(); // Dead in retail (never read)
+
 	m_artifact = get_default_artifact(type);
 }
 
@@ -386,7 +391,8 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		t_adventure_map_window*       window = frame->get_map_window();
 		t_level_map_point_2d          position = get_position();
 		t_screen_point                screen_point = get_screen_point(map, *this, position) - window->get_view_pos();
-		t_cached_ptr<t_bitmap_layer>  icon = get_icon(m_artifact.get_icon()); // Dead in retail (never read)
+		t_artifact_type               type = m_artifact.get_icon();
+		t_cached_ptr<t_bitmap_layer>  icon = get_icon(type); // Dead in retail (never read)
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
 
 		dialog->add_ok_button();
@@ -455,7 +461,23 @@ t_adv_spell_artifact::t_adv_spell_artifact(std::string const& model_name, t_qual
 	if (type.major_subtype() == k_artifact_scroll)
 		m_artifact = get_scroll_artifact(k_spell_bless);
 	else
+	{
+		assert(type.major_subtype() == k_artifact_parchment);
 		m_artifact = get_parchment(k_spell_bless);
+	}
+}
+
+// Dead in retail (never called).
+t_adv_spell_artifact::t_adv_spell_artifact(t_artifact_type type, t_spell spell)
+	: t_adv_artifact(type)
+{
+	if (type == k_artifact_scroll)
+		m_artifact = get_scroll_artifact(spell);
+	else
+	{
+		assert(type == k_artifact_parchment);
+		m_artifact = get_parchment(spell);
+	}
 }
 
 VA(0x00430e10, 0x2fb)
@@ -465,14 +487,17 @@ bool t_adv_spell_artifact::read_from_map(std::streambuf& stream, t_progress_hand
 
 	if (version > 1)
 		return false;
-	if (version != 0)
-	{
-		t_spell spell = static_cast<t_spell>(get<int>(stream));
+	if (version == 0)
+		return true;
 
-		if (get_type().major_subtype() == k_artifact_scroll)
-			m_artifact = get_scroll_artifact(spell);
-		else
-			m_artifact = get_parchment(spell);
+	t_spell spell = static_cast<t_spell>(get<int>(stream));
+
+	if (get_type().major_subtype() == k_artifact_scroll)
+		m_artifact = get_scroll_artifact(spell);
+	else
+	{
+		assert(get_type().major_subtype() == k_artifact_parchment);
+		m_artifact = get_parchment(spell);
 	}
 	return true;
 }

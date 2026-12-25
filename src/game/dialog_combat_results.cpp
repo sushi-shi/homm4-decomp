@@ -20,7 +20,8 @@
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
 #include "key_code.h"
-#include "keyword_replacer.h"
+#include "portrait_size.h"
+#include "replace_keywords.h"
 #include "sound_cache.h"
 #include "standard_fonts.h"
 #include "text_window.h"
@@ -168,11 +169,11 @@ void t_combat_results_dialog::create_icons()
 	layer = m_bitmaps->find("winner_portrait");
 	portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
 	if (m_leaders[winner] != 0)
-		set_creature(portrait, m_leaders[winner], 82, true);
+		set_creature(portrait, m_leaders[winner], k_large_portrait_size, true);
 	layer = m_bitmaps->find("loser_portrait");
 	portrait = new t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), layer->get_rect().top_left(), this, false);
 	if (m_leaders[!winner] != 0)
-		set_creature(portrait, m_leaders[!winner], 82, true);
+		set_creature(portrait, m_leaders[!winner], k_large_portrait_size, true);
 	layer = m_bitmaps->find("winner_frame");
 	window = new t_bitmap_layer_window(layer, origin, this, true);
 	layer = m_bitmaps->find("loser_frame");
@@ -326,6 +327,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			break;
 
 		default:
+			assert(false);
 			return;
 	}
 	if (m_in_town)

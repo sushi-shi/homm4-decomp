@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_single_use_object::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	56ac7fcaa911	h4-combatwin	creatures as a reference in visited
-t_single_use_object::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	388cbe229955	h4-combatwin	creatures as a reference in visited
-t_single_use_object::are_all_heroes_ineligible(t_army *) const	471923a36e09	h4-combatwin	creatures as a reference in visited
-t_single_use_object::get_balloon_help() const	ba49e878160a	h4-combatwin	creatures as a reference in visited
-t_single_use_object::initialize(t_adventure_map &)	4de7b331994e	h4-combatwin	creatures as a reference in visited
-t_single_use_object::place(t_adventure_map &, const t_adv_map_point &)	9eea084d8e45	h4-combatwin	creatures as a reference in visited
-t_single_use_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	09f5af7b8581	h4-combatwin	creatures as a reference in visited
-t_single_use_object::right_click(const t_mouse_event &, t_adventure_frame *)	bb7d8a804de7	h4-combatwin	creatures as a reference in visited
-t_single_use_object::set_use_id(t_adventure_map &)	3a3148fb4b2c	h4-combatwin	creatures as a reference in visited
-t_single_use_object::visited() const	0b60b1b70871	h4-combatwin	creatures as a reference in visited
-t_single_use_object::write(std::streambuf &) const	54a2bb09ee81	h4-combatwin	creatures as a reference in visited
+name	hash	note
+t_single_use_object::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	056b041abe15	heroes.front() at the one hero (2 bytes; the first vector of heroes in the map has it) and are_ineligible set to false before the call (4 bytes; that one bool is set there is proven, that it is this one is our choice); exact with both. Left: ok_dialog has one parameter more in Complete (4 times 2)
+t_single_use_object::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	388cbe229955	creatures as a reference in visited
+t_single_use_object::are_all_heroes_ineligible(t_army *) const	471923a36e09	creatures as a reference in visited
+t_single_use_object::get_balloon_help() const	ba49e878160a	creatures as a reference in visited
+t_single_use_object::initialize(t_adventure_map &)	4de7b331994e	creatures as a reference in visited
+t_single_use_object::place(t_adventure_map &, const t_adv_map_point &)	9eea084d8e45	creatures as a reference in visited
+t_single_use_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	09f5af7b8581	creatures as a reference in visited
+t_single_use_object::right_click(const t_mouse_event &, t_adventure_frame *)	bb7d8a804de7	creatures as a reference in visited
+t_single_use_object::set_use_id(t_adventure_map &)	3a3148fb4b2c	creatures as a reference in visited
+t_single_use_object::visited() const	0b60b1b70871	Complete: 2002 has one bool less and its loop ends at the first hero that has not been there (29 bytes behind has_visited, ours 76); has_visitor and has_all are in the code of the game
+t_single_use_object::write(std::streambuf &) const	54a2bb09ee81	creatures as a reference in visited

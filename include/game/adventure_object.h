@@ -12,7 +12,9 @@
 
 #include "adv_map_point.h"
 #include "adv_object_map_info.h"
+#include "adventure_object_memory_cache.h"
 #include "counted_object.h"
+#include "creature_array.h"
 #include "handler.h"
 #include "player_color.h"
 #include "screen_point.h"
@@ -22,8 +24,6 @@ class t_abstract_adv_object_visitor;
 class t_adventure_path_finder;
 struct t_adventure_path_point;
 class t_adventure_map_window;
-class t_adventure_object_cache_manager;
-class t_adventure_object_memory_cache;
 struct t_bitmap_cursor;
 class t_footprint;
 struct t_mouse_event;
@@ -79,24 +79,6 @@ public:
 	virtual bool               subimage_needs_redrawing(int subimage, unsigned long old_time, unsigned long new_time) const = 0;
 	virtual bool               uses_bridge_heights() const;
 	virtual bool               visible_through_obstacles(int subimage) const;
-};
-
-// The reference of an object to its last recorded state (adventure_object_memory_cache.h).
-// Evidence: 0x004fbc50 and 0x004fbc90 set the members, 0x004f25e0 copies them.
-class t_adventure_object_memory_cache_refrence
-{
-public:
-	t_adventure_object_memory_cache_refrence();
-	virtual ~t_adventure_object_memory_cache_refrence();
-
-	void set_adventure_manager_for_memory_cache(t_adventure_map* map);
-	void set_cache_for_memory_cache(t_adventure_object_memory_cache* cache);
-	void set_global_id_for_memory_cache(unsigned int global_id);
-
-private:
-	t_counted_ptr<t_adventure_object_memory_cache>  m_cache;
-	t_counted_ptr<t_adventure_object_cache_manager> m_cache_manager;
-	unsigned int                                    m_global_id_for_cache;
 };
 
 class t_adventure_object : virtual public t_abstract_adv_object, virtual public t_adv_object_map_info,

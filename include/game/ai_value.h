@@ -59,10 +59,14 @@ float ai_value_of_xp(t_creature_array const* army, int experience);
 float ai_value_of_xp_for_army(t_creature_array const* army, int experience);
 
 float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int low, int high);
+float ai_value_of_additional_damage(t_creature_stack const* stack, bool ranged, int damage);
 float ai_value_of_additional_damage(t_creature_stack const* stack, int damage);
 float ai_value_of_additional_damage(t_creature_stack const* stack, int low, int high);
 float ai_value_of_additional_hit_points(t_creature_stack const* stack, int hit_points);
+float ai_value_of_additional_move_speed(t_creature_stack const* stack, int speed);
 float ai_value_of_additional_speed(t_creature_stack const* stack, int speed);
+float ai_value_of_additional_speed(t_creature_array const* army, int speed);
+float ai_value_of_additional_move_speed(t_creature_array const* army, int speed);
 float ai_value_of_additional_spell_points(t_hero const* hero, int spell_points);
 
 bool  ai_wants_primary_skill(t_hero const* hero, t_skill_type skill, t_creature_array const* army);

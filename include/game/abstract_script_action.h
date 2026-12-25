@@ -116,11 +116,14 @@ public:
 	{
 	}
 
-	virtual t_counted_ptr<t_abstract_script_action> create() const
-	{
-		return new t_script_action<t_type>;
-	}
+	virtual t_counted_ptr<t_abstract_script_action> create() const;
 };
+
+template <t_script_action_type t_type>
+inline t_counted_ptr<t_abstract_script_action> t_script_action_factory<t_type>::create() const
+{
+	return new t_script_action<t_type>;
+}
 
 template <t_script_action_type t_type, class t_base>
 class t_script_action_base : public t_base
@@ -134,7 +137,7 @@ private:
 };
 
 template <t_script_action_type t_type, class t_base>
-t_counted_ptr<t_abstract_script_action> t_script_action_base<t_type, t_base>::clone() const
+inline t_counted_ptr<t_abstract_script_action> t_script_action_base<t_type, t_base>::clone() const
 {
 	typedef t_script_action<t_type> t_actual;
 

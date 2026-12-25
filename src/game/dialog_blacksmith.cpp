@@ -38,11 +38,10 @@ t_dialog_blacksmith::t_dialog_blacksmith(t_adventure_frame* frame)
 }
 
 VA(0x00670d90, 0x1429)
-void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
-                                      t_artifact const* special_item, std::string const& title)
+t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
+                                 t_artifact const* special_item, std::string const& title)
 {
 	t_screen_rect         rect;
-	t_screen_rect         parent_rect;
 	t_bitmap_layer const* layer;
 	t_window*             window;
 	t_window*             background;
@@ -66,8 +65,10 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	}
 	m_selected_slot = -1;
 	m_army_was_shown = false;
-	m_bitmaps = k_blacksmith_background_bitmaps.get();
 
+	t_screen_rect parent_rect;
+
+	m_bitmaps = k_blacksmith_background_bitmaps.get();
 	parent_rect = get_parent()->get_client_rect();
 	rect = m_bitmaps->get_rect();
 	rect += (parent_rect.size() - rect.size()) / 2;
@@ -94,7 +95,7 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 	rect = m_bitmaps->find("picture")->get_rect();
 	window = new t_bitmap_layer_window(layer, rect.top_left(), this, true);
 	layer = m_bitmaps->find("purchased_item_frame");
-	new t_bitmap_layer_window(layer, point, background, true);
+	background = new t_bitmap_layer_window(layer, point, background, true);
 
 	rect = m_bitmaps->find("title_banner")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, title, t_pixel_24(0, 0, 0), false, false);
@@ -139,16 +140,19 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 VA(0x006721c0, 0x352)
 void t_dialog_blacksmith::create_creature_windows()
 {
-	t_screen_rect  rect = m_bitmaps->find("army_display")->get_rect();
-	t_screen_point point;
+	t_creature_array_window::t_layout layout = t_creature_array_window::k_layout_single;
+	t_window*                         window;
+	t_screen_rect                     rect = m_bitmaps->find("army_display")->get_rect();
+	t_screen_point                    point;
 
 	point = rect.top_left();
 	point.y += rect.height() / 2;
-	m_creature_window = new t_creature_array_window(rect.top_left(), m_army, t_creature_array_window::k_layout_single, 0,
-	                                                this, m_frame, true, true);
+	assert(m_army != 0);
+	m_creature_window = new t_creature_array_window(rect.top_left(), &m_army->get_creatures(), layout, 0, this, m_frame,
+	                                                true, true);
 	m_creature_window->set_select_handler(bound_handler(*this, &t_dialog_blacksmith::hero_select));
 	m_creature_window->set_double_click_handler(bound_handler(*this, &t_dialog_blacksmith::creature_double_click));
-	point.y += -(m_creature_window->get_height() / 2);
+	point.y -= m_creature_window->get_height() / 2;
 	m_creature_window->move(point);
 
 	m_portrait = 0;
@@ -157,7 +161,7 @@ void t_dialog_blacksmith::create_creature_windows()
 
 	t_bitmap_layer const* layer = m_bitmaps->find("large_portrait_frame");
 
-	new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
+	window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this, true);
 	m_creature_window->select_first();
 	m_selected_slot = m_creature_window->get_selected_slot();
 }
@@ -172,9 +176,9 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 	char                  file_name[128];
 	char                  icon_name[128];
 	t_bitmap_layer const* layer;
-	int                   number = index + 1;
+	t_window*             window;
 
-	sprintf(item_name, "%s_%d", kind, number);
+	sprintf(item_name, "%s_%d", kind, index + 1);
 	rect = m_item_bitmaps->find(item_name)->get_rect();
 
 	t_cached_ptr<t_button_bitmaps> bitmaps;
@@ -197,7 +201,7 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 	item->m_button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_dialog_blacksmith::item_clicked_up), item));
 	item->m_button->update_size();
 
-	sprintf(icon_name, "icon_%s_%d", kind, number);
+	sprintf(icon_name, "icon_%s_%d", kind, index + 1);
 
 	t_screen_rect                icon_rect = m_item_bitmaps->find(icon_name)->get_rect();
 	t_cached_ptr<t_bitmap_layer> icon = get_artifact_spell_icon(artifact, icon_rect.height());
@@ -239,7 +243,7 @@ void t_dialog_blacksmith::create_item_display(t_artifact const& artifact, char* 
 
 	rect = center_box->find("box")->get_rect();
 	rect += point;
-	new t_bitmap_layer_window(layer, rect.top_left(), parent, true);
+	window = new t_bitmap_layer_window(layer, rect.top_left(), parent, true);
 	item->m_count_window = new t_text_window(get_font(rect.height() * 2 / 3), rect, parent,
 	                                         format_string("%i", item->m_count), t_pixel_24(0, 0, 0), false, false);
 	item->m_count_window->set_center_horizontal(true);
@@ -373,12 +377,15 @@ void t_dialog_blacksmith::buy_click(t_button* button)
 VA(0x006740c0, 0xc7)
 bool t_dialog_blacksmith::check_buy_button_disable()
 {
+	t_creature_stack* stack;
+
 	if (m_creature_window->get_selected_slot() < 0)
 	{
 		m_buy_button->enable(false);
 		return true;
 	}
-	if (get_selected_creature() == 0)
+	stack = get_selected_creature();
+	if (stack == 0)
 	{
 		m_buy_button->enable(false);
 		return true;

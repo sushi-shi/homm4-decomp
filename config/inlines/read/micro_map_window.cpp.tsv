@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_micro_map_renderer::create_back_buffer(const t_screen_point &)	1966d4e38066	tidy1	equal to 2002
-t_micro_map_renderer::on_rect_dirtied(const t_screen_rect &)	700dea2f639e	tidy1	equal to 2002
-t_micro_map_renderer::on_view_level_changed(int)	b4f911769096	tidy1	equal to 2002
-t_micro_map_renderer::on_view_resized(const t_screen_point &)	b4f911769096	tidy1	equal to 2002
-t_micro_map_renderer::t_micro_map_renderer(const t_abstract_adventure_map &, int, int, const t_screen_point &, t_cached_ptr<t_bitmap_layer>, const t_map_rect_2d &)	fe54547da009	tidy1	put in: the frame's rectangle is a reference and the position one expression; equal to 2002
-t_micro_map_renderer::update(const t_screen_rect &)	b47de0d5719e	tidy1	equal to 2002
-t_micro_map_renderer::~t_micro_map_renderer()	d6e07ab7f02a	tidy1	equal to 2002
-t_micro_map_window::on_rect_dirtied(const t_screen_rect &)	602095182adb	tidy1	equal to 2002
-t_micro_map_window::paint(t_paint_surface &)	8182276129e3	tidy1	equal to 2002
-t_micro_map_window::set_renderer(t_micro_map_renderer *)	a3e8e6829234	tidy1	put in: assert that the old renderer's window shows it (words ours); equal to 2002
-t_micro_map_window::t_micro_map_window(const t_screen_point &, t_window *)	b4f911769096	tidy1	equal to 2002
-t_micro_map_window::~t_micro_map_window()	13cc398f109b	tidy1	equal to 2002
+name	hash	note
+t_micro_map_renderer::create_back_buffer(const t_screen_point &)	1966d4e38066	equal to 2002
+t_micro_map_renderer::on_rect_dirtied(const t_screen_rect &)	700dea2f639e	equal to 2002
+t_micro_map_renderer::on_view_level_changed(int)	b4f911769096	equal to 2002
+t_micro_map_renderer::on_view_resized(const t_screen_point &)	b4f911769096	equal to 2002
+t_micro_map_renderer::t_micro_map_renderer(const t_abstract_adventure_map &, int, int, const t_screen_point &, t_cached_ptr<t_bitmap_layer>, const t_map_rect_2d &)	fe54547da009	put in: the frame's rectangle is a reference and the position one expression; equal to 2002
+t_micro_map_renderer::update(const t_screen_rect &)	b47de0d5719e	equal to 2002
+t_micro_map_renderer::~t_micro_map_renderer()	d6e07ab7f02a	equal to 2002
+t_micro_map_window::on_rect_dirtied(const t_screen_rect &)	602095182adb	equal to 2002
+t_micro_map_window::paint(t_paint_surface &)	8182276129e3	equal to 2002
+t_micro_map_window::set_renderer(t_micro_map_renderer *)	a3e8e6829234	put in: assert that the old renderer's window shows it (words ours); equal to 2002
+t_micro_map_window::t_micro_map_window(const t_screen_point &, t_window *)	b4f911769096	equal to 2002
+t_micro_map_window::~t_micro_map_window()	13cc398f109b	equal to 2002

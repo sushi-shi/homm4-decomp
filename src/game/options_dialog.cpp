@@ -8,13 +8,13 @@
 #include "external_string.h"
 #include "font.h"
 #include "interface_help.h"
+#include "main_window.h"
 #include "options.h"
 #include "screen_resolution.h"
 #include "scrollbar.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "toggle_button.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -40,6 +40,8 @@ DATA(0x00ac11e0)
 static t_external_string const k_text_right_options("options_right_options.misc");
 DATA(0x00ac11c8)
 static t_external_string const k_text_adventure_animations("options_adventure_animations.misc");
+
+static int const k_enemy_speed_off = 800; // the end of the scroll bar: the moves of others are not shown
 
 VA(0x007ca0d0, 0x539)
 t_options_dialog::t_options_dialog(t_window* parent)
@@ -145,7 +147,8 @@ void t_options_dialog::create_scrollbars()
 	m_army_speed = get_army_animation_speed();
 	m_army_speed_text = create_text_with_value("army_speed_text", k_text_your_armies, m_army_speed);
 	rect = m_bitmaps->find("army_animation_speed")->get_rect();
-	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, -2, 6, false);
+	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, k_min_speed_position,
+	                            k_max_speed_position, false);
 	scrollbar->set_position(convert_speed_from_linear(m_army_speed));
 	handler = bound_handler(*this, &t_options_dialog::army_speed_change);
 	scrollbar->set_handler(handler);
@@ -153,10 +156,11 @@ void t_options_dialog::create_scrollbars()
 
 	m_enemy_speed = get_enemy_animation_speed();
 	m_enemy_speed_text = create_text_with_value("enemy_speed_text", k_text_other_armies, m_enemy_speed);
-	if (m_enemy_speed == 800)
+	if (m_enemy_speed == k_enemy_speed_off)
 		m_enemy_speed_text->set_text(k_text_speed_off);
 	rect = m_bitmaps->find("enemy_animation_speed")->get_rect();
-	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, -2, 6, false);
+	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, k_min_speed_position,
+	                            k_max_speed_position, false);
 	scrollbar->set_position(convert_speed_from_linear(m_enemy_speed));
 	handler = bound_handler(*this, &t_options_dialog::enemy_speed_change);
 	scrollbar->set_handler(handler);
@@ -227,7 +231,7 @@ void t_options_dialog::ok_clicked(t_button* button)
 {
 	set_army_animation_speed(m_army_speed);
 	set_enemy_animation_speed(m_enemy_speed);
-	set_show_enemy_moves(m_enemy_speed < 800);
+	set_show_enemy_moves(m_enemy_speed < k_enemy_speed_off);
 	set_quick_combat(m_quick_combat);
 	set_config_value("resolution", m_resolution, true);
 	set_config_value("full_screen", m_full_screen, true);

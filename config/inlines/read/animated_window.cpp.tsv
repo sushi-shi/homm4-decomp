@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_animated_window::on_animation_end()	b4f911769096	names1	size and calls equal 2002, or came with Complete
-t_animated_window::on_idle()	24a1bff1f84a	names1	size and calls equal 2002, or came with Complete
-t_animated_window::t_animated_window(const t_cached_ptr<t_animation> &, t_screen_point, int, t_window *)	d7ae87ec827a	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_animated_window::on_animation_end()	b4f911769096	size and calls equal 2002, or came with Complete
+t_animated_window::on_idle()	24a1bff1f84a	size and calls equal 2002, or came with Complete
+t_animated_window::t_animated_window(const t_cached_ptr<t_animation> &, t_screen_point, int, t_window *)	d7ae87ec827a	size and calls equal 2002, or came with Complete

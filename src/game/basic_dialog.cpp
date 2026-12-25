@@ -10,20 +10,24 @@
 #include "button_cache.h"
 #include "creature.h"
 #include "creature_array.h"
+#include "creature_detail_display.h"
 #include "creature_rings.h"
 #include "creature_traits.h"
 #include "dialog_box_cache.h"
 #include "external_string.h"
+#include "font.h"
 #include "format_string.h"
 #include "hero.h"
 #include "interface_help.h"
 #include "key_event.h"
+#include "kingdom_overview_window.h"
 #include "luck_icon_window.h"
 #include "material_array.h"
 #include "material_icons.h"
 #include "material_keywords.h"
 #include "material_names.h"
 #include "morale_icon_window.h"
+#include "portrait_size.h"
 #include "skill_icon.h"
 #include "skill_properties.h"
 #include "spell_icon_window.h"
@@ -34,9 +38,6 @@
 
 #include <algorithm>
 #include <vector>
-
-extern t_external_string const k_text_day;
-extern t_external_string const k_text_movement;
 
 DATA(0x00aa0d40)
 static t_dialog_box_cache small_text_background("text_background.small");
@@ -206,7 +207,7 @@ static void arrange_display_windows(t_window_list::iterator begin, t_window_list
 					if (caption != captions_begin)
 						--caption;
 					line_rect = rect;
-					arrange_display_window_line(begin, line_end, captions_begin, caption, line_rect, with_sizes);
+					width = arrange_display_window_line(begin, line_end, captions_begin, caption, line_rect, with_sizes);
 				}
 			}
 			break;
@@ -619,7 +620,7 @@ void t_basic_dialog::add_experience(int experience, t_hero* hero)
 	t_screen_point               icon_origin;
 	t_window*                    window = new t_window(rect, k_invisible, this);
 
-	portrait = hero->get_portrait(52, false);
+	portrait = hero->get_portrait(k_small_portrait_size, false);
 	portrait_window = new t_bitmap_layer_cache_window(portrait, t_screen_point(0, 0), window, false);
 	rings = g_creature_rings.get();
 
@@ -844,7 +845,8 @@ void t_basic_dialog::add_creature_icon(t_creature_stack const& stack, std::strin
 
 	origin = rings->find("portrait")->get_rect().top_left();
 
-	t_window* portrait_window = new t_bitmap_layer_cache_window(stack.get_portrait(52, false), origin, window, false);
+	t_window* portrait_window
+		= new t_bitmap_layer_cache_window(stack.get_portrait(k_small_portrait_size, false), origin, window, false);
 
 	if (!help_text.empty())
 		portrait_window->set_help_balloon_text(help_text);

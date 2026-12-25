@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+get_cancel_value(t_battlefield &, const t_combat_creature &, const t_spell_list &)	bb700fba3082	read beside 2002, no difference
+get_damage_spell_weight(const t_combat_creature &, const t_combat_creature &, t_spell)	e4aeeab288bc	read beside 2002, no difference
+t_combat_ai_spell_action::perform_action()	b75ccdce318b	read beside 2002, no difference
+t_combat_ai_spell_action::weigh_action(const t_combat_ai &)	b4f911769096	read beside 2002, no difference

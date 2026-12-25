@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_bitmap_layer_cache_data::add_reference()	5be727c2d939	h4-combatwin	read beside 2002, no difference
-t_bitmap_layer_cache_data::do_get(t_progress_handler *)	f8dfc215c6b1	h4-combatwin	read beside 2002, no difference
-t_bitmap_layer_cache_data::remove_reference()	1227d4fea706	h4-combatwin	read beside 2002, no difference
-t_bitmap_layer_cache_data::t_bitmap_layer_cache_data(const t_abstract_cache<t_bitmap_group> &, const std::string &)	d7f11b92dbb8	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_bitmap_layer_cache_data::add_reference()	5be727c2d939	read beside 2002, no difference
+t_bitmap_layer_cache_data::do_get(t_progress_handler *)	f8dfc215c6b1	read beside 2002, no difference
+t_bitmap_layer_cache_data::remove_reference()	1227d4fea706	read beside 2002, no difference
+t_bitmap_layer_cache_data::t_bitmap_layer_cache_data(const t_abstract_cache<t_bitmap_group> &, const std::string &)	d7f11b92dbb8	read beside 2002, no difference

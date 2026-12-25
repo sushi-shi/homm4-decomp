@@ -16,8 +16,8 @@
 #include "creature.h"
 #include "creature_traits.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
 #include "map_point_2d_list.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "translation_animation.h"
@@ -280,7 +280,7 @@ t_combat_spell::t_action_list t_summoning_spell::generate_combat_ai_action_list(
 	t_combat_creature* summoned = battlefield.find_summoned_creature(m_spell, type, caster->get_controller());
 
 	if (summoned != 0)
-		weight = summoned->get_ai_value_per_hit() * summoned->get_hit_points() * number;
+		weight = summoned->get_ai_value_per_hit() * number * summoned->get_hit_points();
 	else
 		weight = get_summoning_value(*m_caster, *m_caster, type, number);
 	list.push_back(new t_combat_ai_spell_action(m_battlefield, this, weight));
@@ -330,6 +330,8 @@ t_combat_spell_registration<t_summon_phantom> const k_phantom_registration(k_spe
 DATA(0x00acef00)
 t_combat_spell_registration<t_summon_phantom> const k_clone_registration(k_spell_clone);
 }
+
+static int const k_phantom_alpha = 10; // one can see through it a little
 
 t_summon_phantom::t_summon_phantom(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
 {
@@ -416,9 +418,9 @@ void t_summon_phantom::cast_and_mirror(t_counted_ptr<t_combat_creature> target, 
 
 		t_map_point_3d position = creature->get_position();
 
-		creature->set_alpha(m_battlefield, 10);
-		creature->set_normal_alpha(10);
-		creature->set_maximum_alpha(10);
+		creature->set_alpha(m_battlefield, k_phantom_alpha);
+		creature->set_normal_alpha(k_phantom_alpha);
+		creature->set_maximum_alpha(k_phantom_alpha);
 		m_battlefield.place_object(creature, target->get_position());
 		creature->resurrect(power, false);
 		animation = new t_translation_animation(*creature, position);

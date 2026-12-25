@@ -28,14 +28,15 @@
 #include "format_string.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
+#include "main_window.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "network_message_processor.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {
@@ -208,27 +209,27 @@ void t_combat_ai::generate_ranged()
 				t_map_point_2d const& point = *point_iter;
 				t_ranged_result       result;
 
-				if (!battlefield.can_see_cell(m_actor, point, result))
-					continue;
-
-				int range_factor = m_actor.get_range_factor(point);
-
-				if (result == k_ranged_result_obscured)
-					range_factor *= 2;
-
-				t_range_map::value_type                entry(range_factor, 0);
-				std::pair<t_range_map::iterator, bool> insertion = points_by_range.insert(entry);
-				t_counted_ptr<t_area_effect_point>&    new_point = insertion.first->second;
-
-				if (new_point == 0)
+				if (battlefield.can_see_cell(m_actor, point, result))
 				{
-					new_point = new t_area_effect_point;
-					new_point->set_range_factor(range_factor);
+					int range_factor = m_actor.get_range_factor(point);
+
+					if (result == k_ranged_result_obscured)
+						range_factor *= 2;
+
+					t_range_map::value_type                entry(range_factor, 0);
+					std::pair<t_range_map::iterator, bool> insertion(points_by_range.insert(entry));
+					t_counted_ptr<t_area_effect_point>&    new_point = insertion.first->second;
+
+					if (new_point == 0)
+					{
+						new_point = new t_area_effect_point;
+						new_point->set_range_factor(range_factor);
+					}
+					new_point->add_point(point);
 				}
-				new_point->add_point(point);
 			}
 
-			t_range_map::iterator range_iter = points_by_range.begin();
+			t_range_map::iterator range_iter(points_by_range.begin());
 
 			for (; range_iter != points_by_range.end(); range_iter++)
 			{

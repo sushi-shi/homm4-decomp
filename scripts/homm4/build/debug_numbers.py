@@ -32,14 +32,16 @@ TYPE = "struct t_header_probe { t_header_probe(int); };"
 def initializers(data: bytes, unit: str) -> dict[int, tuple[str, tuple[int, ...]]]:
     """Number -> the variable that the initializer fills, empty where it has no name of its own, and the places of its calls."""
     parsed, found = coff.Coff.parse(data, unit), {}
-    starts = defaultdict(list)                  # section -> where its initializers begin
+    starts = defaultdict(set)                   # section -> where its functions begin, and the numbers of its initializers
     for one in parsed.symbols:
-        if one and one.section > 0 and (match := NUMBER.match(one.name)):
-            starts[one.section].append((one.value, int(match[1])))
+        if one and one.section > 0 and one.type == coff.FUNCTION_TYPE:
+            match = NUMBER.match(one.name)
+            starts[one.section].add((one.value, int(match[1]) if match else 0))
     for at, functions in starts.items():
-        section = parsed.sections[at - 1]
-        functions.sort()
+        section, functions = parsed.sections[at - 1], sorted(functions)
         for (start, number), (end, _) in zip(functions, [*functions[1:], (section.size, 0)]):
+            if not number:
+                continue
             fixups = [one for one in section.relocations if start <= one.offset < end]
             names = [one.symbol.name for one in fixups if one.symbol.section and "$S" not in one.symbol.name
                      and not parsed.sections[one.symbol.section - 1].code]
@@ -97,14 +99,16 @@ def show(unit: str) -> list[str]:
         return ", ".join(f"{header} {number}" for header, number in count.items() if number) or f"the text of {path.name}"
 
     def title(number: int, name: str) -> str:
-        where = [header for header, start in zip(headers, begin) if start <= number][-1] if number <= begin[-1] else path.name
+        front = [header for header, start in zip(headers, begin) if start <= number]
+        where = path.name if number > begin[-1] else front[-1] if front else "the library"
         return f"{name.lstrip('_') or 'an initializer'} in {where}"
 
     lines, distance, last = [], 0, 0
     for what, i1, i2, j1, j2 in SequenceMatcher(None, [one[2] for one in ours], [one[1] for one in theirs], autojunk=False).get_opcodes():
         if what != "equal":
             names = dict.fromkeys(title(number, name) for number, name, _ in ours[i1:i2] if name)
-            lines += [f"    only with us: {', '.join(names)} (from {ours[i1][0]} on)"] * bool(names)
+            if names:
+                lines.append(f"    only with us: {', '.join(names)} (from {ours[i1][0]} on)")
             lines += [f"    only in 2002: {', '.join(str(number) for number, _ in theirs[j1:j2])}"] * (j2 > j1)
             if i1 < len(ours) and ours[i1][0] > begin[-1]:
                 lines.append(f"    What follows is the text of {path.name} itself, which has other variables than in 2002.")

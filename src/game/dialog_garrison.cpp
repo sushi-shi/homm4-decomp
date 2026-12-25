@@ -121,8 +121,8 @@ void t_dialog_garrison::create_garrison_window()
 	}
 	if (m_army.get())
 	{
-		m_army_window = new t_creature_array_window(position, m_army, t_creature_array_window::k_layout_lower, 0, this,
-		                                            m_frame, true, true);
+		m_army_window = new t_creature_array_window(position, &m_army->get_creatures(), t_creature_array_window::k_layout_lower, 0,
+		                                            this, m_frame, true, true);
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_dialog_garrison::creature_double_click));
 		layout = t_creature_array_window::k_layout_upper;
 
@@ -266,7 +266,7 @@ void t_dialog_garrison::check_drag_drop(t_creature_array_window::t_drag_drop_val
 			return;
 		}
 
-		t_creature_stack& stack = (*data.window->get_army())[data.slot];
+		t_creature_stack const& stack = (*data.window->get_army())[data.slot];
 
 		if (stack.get_number() > 0 && stack.get_creature_type() != drag->get_data()->get_creature_type())
 		{

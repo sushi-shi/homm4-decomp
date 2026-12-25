@@ -16,13 +16,13 @@
 #include "format_string.h"
 #include "game_time.h"
 #include "hero.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "missile_type.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "summoning_spell.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {
@@ -417,7 +417,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 				t_direction direction = target->get_current_direction();
 
 				creature->set_current_direction(direction);
-				creature->set_alpha(m_battlefield, 15);
+				creature->set_alpha(m_battlefield, k_opaque_alpha);
 			}
 			target->set_normal_alpha(0);
 		}
@@ -429,7 +429,7 @@ void t_animate_dead::cast_and_mirror(t_counted_ptr<t_combat_creature> target, in
 	target->remove_bodies(bodies);
 	creature->resurrect(hits, true);
 	play_sound();
-	if (creature->get_alpha() < 15)
+	if (creature->get_alpha() < k_opaque_alpha)
 		creature->fade_in(message);
 	battlefield.set_spell(0);
 }

@@ -6,9 +6,9 @@
 
 #include "alignment_relationship.h"
 #include "artifact.h"
-#include "artifact_effect.h"
 #include "artifact_prop_ability.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "artifact_type.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
@@ -69,40 +69,20 @@ namespace
 	};
 
 	// The effects that belong to an artifact or to a class of heroes.
+	//
+	// Evidence: the executable has these members in the round of templates that are defined outside of their class, and the
+	// operator for a base in front of the one for an effect.
 	template <class t_type>
 	class t_artifact_trait : public t_trait_base
 	{
 	public:
-		t_artifact_trait()
-		{
-			m_type = t_type(-1);
-		}
-		t_artifact_trait(t_type type)
-		{
-			m_type = type;
-		}
-		t_artifact_trait(t_type type, t_artifact_effect* effect)
-			: t_trait_base(effect)
-		{
-			m_type = type;
-			m_definition = new t_artifact_definition(effect);
-		}
-		t_artifact_trait(t_type type, t_trait_base base)
-			: t_trait_base(base)
-		{
-			m_type = type;
-		}
+		t_artifact_trait();
+		t_artifact_trait(t_type type);
+		t_artifact_trait(t_type type, t_artifact_effect* effect);
+		t_artifact_trait(t_type type, t_trait_base base);
 
-		t_artifact_trait operator<<(t_trait_base const& other)
-		{
-			t_trait_base::operator<<(other);
-			return *this;
-		}
-		t_artifact_trait operator<<(t_artifact_effect* effect)
-		{
-			t_trait_base::operator<<(effect);
-			return *this;
-		}
+		t_artifact_trait operator<<(t_artifact_effect* effect);
+		t_artifact_trait operator<<(t_trait_base const& other);
 
 		t_type get_type() const
 		{
@@ -112,6 +92,47 @@ namespace
 	protected:
 		t_type m_type;
 	};
+
+	template <class t_type>
+	t_artifact_trait<t_type>::t_artifact_trait()
+	{
+		m_type = t_type(-1);
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type>::t_artifact_trait(t_type type)
+	{
+		m_type = type;
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type>::t_artifact_trait(t_type type, t_artifact_effect* effect)
+		: t_trait_base(effect)
+	{
+		m_type = type;
+		m_definition = new t_artifact_definition(effect);
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type>::t_artifact_trait(t_type type, t_trait_base base)
+		: t_trait_base(base)
+	{
+		m_type = type;
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type> t_artifact_trait<t_type>::operator<<(t_artifact_effect* effect)
+	{
+		t_trait_base::operator<<(effect);
+		return *this;
+	}
+
+	template <class t_type>
+	t_artifact_trait<t_type> t_artifact_trait<t_type>::operator<<(t_trait_base const& other)
+	{
+		t_trait_base::operator<<(other);
+		return *this;
+	}
 }
 
 VA(0x00659230, 0x54)

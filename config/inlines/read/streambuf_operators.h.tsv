@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get(std::streambuf &)	96ec73597847	tidy1	equal to 2002
-operator<<(std::streambuf &, const int &)	834d44c9d3ba	tidy1	equal to 2002
-operator<<(std::streambuf &, const std::string &)	60d517c6c4ff	tidy1	equal to 2002
-operator<<(std::streambuf &, const unsigned char &)	d913b25ccc6f	tidy1	equal to 2002
-operator<<(std::streambuf &, const unsigned int &)	834d44c9d3ba	tidy1	equal to 2002
-operator<<(std::streambuf &, const unsigned short &)	73822506d2cf	tidy1	equal to 2002
-operator>>(std::streambuf &, bool &)	b60a5b991877	tidy1	read beside the others of its kind: same form
-operator>>(std::streambuf &, int &)	37be100869de	tidy1	equal to 2002
-operator>>(std::streambuf &, std::string &)	ee14a7ad9871	tidy1	equal to 2002
-operator>>(std::streambuf &, unsigned char &)	b60a5b991877	tidy1	equal to 2002
-operator>>(std::streambuf &, unsigned long &)	37be100869de	tidy1	read beside the others of its kind: same form
-operator>>(std::streambuf &, unsigned short &)	dec7dd536fb9	tidy1	equal to 2002
-put(std::streambuf &, const t_type &)	4dcc8bdc72d5	tidy1	equal to 2002
-read(std::streambuf &, void *, int)	feaa1d6adab8	tidy1	equal to 2002
-write(std::streambuf &, const void *, int)	0c84de4f0a90	tidy1	equal to 2002
-write_string16(std::streambuf &, const std::string &)	d1a5d8d59e2f	tidy1	equal to 2002
+name	hash	note
+get(std::streambuf &)	96ec73597847	equal to 2002
+operator<<(std::streambuf &, const int &)	834d44c9d3ba	equal to 2002
+operator<<(std::streambuf &, const std::string &)	60d517c6c4ff	equal to 2002
+operator<<(std::streambuf &, const unsigned char &)	d913b25ccc6f	equal to 2002
+operator<<(std::streambuf &, const unsigned int &)	834d44c9d3ba	equal to 2002
+operator<<(std::streambuf &, const unsigned short &)	73822506d2cf	equal to 2002
+operator>>(std::streambuf &, bool &)	b60a5b991877	read beside the others of its kind: same form
+operator>>(std::streambuf &, int &)	37be100869de	equal to 2002
+operator>>(std::streambuf &, std::string &)	ee14a7ad9871	equal to 2002
+operator>>(std::streambuf &, unsigned char &)	b60a5b991877	equal to 2002
+operator>>(std::streambuf &, unsigned long &)	37be100869de	read beside the others of its kind: same form
+operator>>(std::streambuf &, unsigned short &)	dec7dd536fb9	equal to 2002
+put(std::streambuf &, const t_type &)	4dcc8bdc72d5	equal to 2002
+read(std::streambuf &, void *, int)	feaa1d6adab8	equal to 2002
+write(std::streambuf &, const void *, int)	0c84de4f0a90	equal to 2002
+write_string16(std::streambuf &, const std::string &)	d1a5d8d59e2f	equal to 2002

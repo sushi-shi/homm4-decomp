@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_scenario_info_window::back_click(t_button *)	48e0dd101c95	tidy1	equal to 2002
-t_scenario_info_window::close_dialog()	2075ced95115	tidy1	Complete's own, not in 2002: of the frame's listener
-t_scenario_info_window::set_text(const char *, std::string, int, bool)	209be55640f3	tidy1	equal to 2002
-t_scenario_info_window::show_team_flags(t_adventure_map *)	bc53d673edea	tidy1	equal to 2002
-t_scenario_info_window::t_scenario_info_window(t_adventure_frame *, t_adventure_map *)	78ee63e7736d	tidy1	2002 has it without the listener: all other calls and distances agree
+name	hash	note
+t_scenario_info_window::back_click(t_button *)	48e0dd101c95	equal to 2002
+t_scenario_info_window::close_dialog()	2075ced95115	Complete's own, not in 2002: of the frame's listener
+t_scenario_info_window::set_text(const char *, std::string, int, bool)	209be55640f3	equal to 2002
+t_scenario_info_window::show_team_flags(t_adventure_map *)	bc53d673edea	equal to 2002
+t_scenario_info_window::t_scenario_info_window(t_adventure_frame *, t_adventure_map *)	78ee63e7736d	2002 has it without the listener: all other calls and distances agree

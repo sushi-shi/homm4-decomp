@@ -17,6 +17,7 @@
 #include "game_time.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
+#include "main_window.h"
 #include "map_rect_2d.h"
 #include "options.h"
 #include "player.h"
@@ -25,12 +26,11 @@
 #include "sound_cache.h"
 #include "sound_configurations.h"
 #include "town.h"
-#include "windows_game.h"
 
 #include "va.h"
 
-int const k_step_distance = 0x20;          // from a square to the next one
-int const k_diagonal_step_distance = 0x30; // the same if the direction has an odd number
+int const k_step_distance = 32;          // from a square to the next one
+int const k_diagonal_step_distance = 48; // the same if the direction has an odd number
 
 VA(0x005437d0, 0x118)
 t_army_mover::t_army_mover(t_adventure_map_window* window, t_army* army, bool only_today,
@@ -672,9 +672,9 @@ void t_army_mover::mark_eluded_armies()
 	if (m_army->get_living_hero_count() == 0)
 		return;
 
-	int stealth = m_army->get_stealth_level();
+	t_skill_mastery stealth = m_army->get_stealth_level();
 
-	if (stealth < 1)
+	if (stealth < k_mastery_advanced)
 		return;
 
 	t_map_rect_2d    rect;

@@ -7,6 +7,7 @@
 #include <functional>
 #include <limits>
 #include <math.h>
+#include <strstream> // Evidence: its inline constructors ask for members of basic_ostream and basic_streambuf that stand early here
 
 #include "adv_dwelling.h"
 #include "adv_shipyard.h"

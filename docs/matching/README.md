@@ -537,6 +537,9 @@ of a template, first ask where its members are defined.
   `draw_moat`.
 - **An inline function among the instances at the end of a unit**, far behind its first user, is a template: VC6 does not show the
   arguments of a function template in the name. `greatest_common_divisor` is one.
+- **A member of a class template that stands a round or two too late with us** was asked for by ordinary code in the original, and
+  with us only by other templates. Look for a class that is no template and uses it inline. In `adventure_ai` the constructor of
+  `basic_ostream`, `_Init` and `setg` of `basic_streambuf` stand early because the unit includes `<strstream>`.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
 - **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
 - **An instance of a function template** stands in the order in which the source asks for it, also when a static function asks. In

@@ -6,8 +6,9 @@
 #include <assert.h>
 #include <fstream>
 #include <stdio.h>
-// The network messages of the debug build are written through a strstreambuf. The game does not use it
-// any more, but the place of the constructor of streambuf shows that it still reads the header.
+// The network messages of the debug build are written through a strstreambuf. The game does not
+// use it any more, but the place of the constructor of streambuf shows that it still reads the
+// header.
 #include <strstream>
 
 #include "adventure_ai.h"
@@ -111,8 +112,8 @@
 #include "scrollbar.h"
 // Nothing here names a shroud remover.
 //
-// Evidence: bitset::set and test of the players stand where a function that is no template calls them
-// directly, as this header does; here every use goes through operator[].
+// Evidence: bitset::set and test of the players stand where a function that is no template calls
+// them directly, as this header does; here every use goes through operator[].
 #include "shroud_removers.h"
 #include "simple_dialog.h"
 #include "skill_choice_dialog.h"
@@ -439,7 +440,8 @@ void t_win_lose_window::end(t_window* window)
 	cancel();
 }
 
-// Dead in retail (never used): nothing names it, and what it was for is not known. The name is ours.
+// Dead in retail (never used): nothing names it, and what it was for is not known. The name is
+// ours.
 //
 // Evidence: it stands in .data directly in front of bink_info_array. It came with the first add-on;
 // the debug build and version 1 do not have it, and no version reads it.
@@ -1665,10 +1667,9 @@ void t_adventure_frame::creature_double_click(t_creature_array_window* window, i
 {
 	if (m_selected_army != 0)
 	{
-		t_creature_array* army = window->get_army();
-
-		if (army == m_selected_army.get())
-			run_army_dialog(m_selected_army, 0, index, true, 0);
+		if (window->get_army() != &m_selected_army->get_creatures())
+			return;
+		run_army_dialog(m_selected_army, 0, index, true, t_handler());
 	}
 }
 
@@ -1748,9 +1749,12 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 			result = true;
 		}
 		else
+		{
 			cannot_make_army = true;
+			return false;
+		}
 	}
-	else if (can_combine(*caravan, *army))
+	if (!result && can_combine(*caravan, *army))
 	{
 		result = caravan->add_caravan_to_army(*army);
 		assert(result);
@@ -2358,6 +2362,12 @@ void t_adventure_frame::on_size_change(t_screen_rect const& rect)
 	set_resolution(rect.width());
 }
 
+// Dead in retail (never read).
+//
+// Evidence: the debug build has it at this place, without a value. The executable only has room
+// for it, so it does not tell whether Complete still had it.
+t_text_window* g_text;
+
 DATA(0x00a98860)
 t_external_string const k_text_open_failure("open_failure.dialog");
 DATA(0x00a98848)
@@ -2682,9 +2692,9 @@ void t_adventure_frame::select_army(t_army* army)
 		set_music(m_map->get_tile(position).get_terrain());
 		set_army_mode(true);
 
-		t_adv_map_point army_position = m_selected_army->get_creatures().get_position();
+		t_level_map_point_2d const& army_position = m_selected_army->get_creatures().get_position();
 
-		update_active_sounds(army_position, *m_map);
+		update_active_sounds(army_position, *get_map());
 		update_buttons();
 	}
 	else
@@ -2724,9 +2734,9 @@ void t_adventure_frame::select_town(t_town* town, bool with_music)
 			set_music(town->get_terrain());
 		set_army_mode(false);
 
-		t_adv_map_point town_position = town->get_position();
+		t_level_map_point_2d const& town_position = town->get_position();
 
-		update_active_sounds(town_position, *m_map);
+		update_active_sounds(town_position, *get_map());
 	}
 	else if (m_army_window != 0)
 		m_army_window->set_army(0);
@@ -2751,7 +2761,7 @@ void t_adventure_frame::show_army_dialog(t_army* army)
 	if (m_map_window->get_object_mover() != 0)
 		return;
 	m_map_window->clear_spell_targeter();
-	run_army_dialog(army, 0, -1, true, 0);
+	run_army_dialog(army, 0, -1, true, t_handler());
 }
 
 VA(0x004b63e0, 0x21e)
@@ -2818,9 +2828,9 @@ void t_adventure_frame::do_town_dialog(t_town* town, t_army* army)
 	}
 	if (m_selected_army.get() != 0 && !is_computer)
 	{
-		t_adv_map_point position = m_selected_army->get_creatures().get_position();
+		t_level_map_point_2d const& position = m_selected_army->get_creatures().get_position();
 
-		update_active_sounds(position, *m_map);
+		update_active_sounds(position, *get_map());
 	}
 	window->trigger_temporary_army_events();
 }
@@ -3101,7 +3111,6 @@ void learn_skill_cheat(t_army* army, int slot, t_window* window)
 VA(0x004b8a20, 0x3cd)
 static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill)
 {
-	t_army*            army = army_and_hero.first;
 	t_hero*            hero = army_and_hero.second;
 	std::string        text;
 	std::list<t_skill> skills; // that the hero has still to learn, the last one first
@@ -3117,7 +3126,7 @@ static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero,
 
 		std::vector<t_skill> const& requirements = get_requirements(skill);
 
-		hero->learn_skill(skill, army->get_owner());
+		hero->learn_skill(skill, army_and_hero.first->get_owner());
 		for (std::vector<t_skill>::const_iterator i = requirements.begin(); i != requirements.end(); i++)
 		{
 			if (hero->get_skill(i->type) < i->mastery)
@@ -3131,8 +3140,8 @@ static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero,
 	text = " learned " + text;
 	text = hero->get_name(false) + text;
 	ok_dialog(text);
-	hero->update_class(army->get_owner());
-	army->update_state();
+	hero->update_class(army_and_hero.first->get_owner());
+	army_and_hero.first->update_state();
 }
 
 // Evidence: the debug map has the name; every caller has it inline, so the
@@ -3894,14 +3903,14 @@ t_direction t_adventure_frame::get_scroll_direction(t_screen_point const& point,
 				border_distance = point.y;
 			return k_direction_northwest;
 		}
-		distance = get_height() - point.y;
+		distance = get_client_rect().bottom - point.y;
 		if (border_distance > distance)
 			border_distance = distance;
 		if (distance <= k_scroll_border)
 			return k_direction_southwest;
 		return k_direction_west;
 	}
-	border_distance = get_width() - point.x;
+	border_distance = get_client_rect().right - point.x;
 	if (border_distance <= k_scroll_border)
 	{
 		if (point.y <= k_scroll_border)
@@ -3910,7 +3919,7 @@ t_direction t_adventure_frame::get_scroll_direction(t_screen_point const& point,
 				border_distance = point.y;
 			return k_direction_northeast;
 		}
-		distance = get_height() - point.y;
+		distance = get_client_rect().bottom - point.y;
 		if (border_distance > distance)
 			border_distance = distance;
 		if (distance <= k_scroll_border)
@@ -3920,7 +3929,7 @@ t_direction t_adventure_frame::get_scroll_direction(t_screen_point const& point,
 	border_distance = point.y;
 	if (border_distance <= k_scroll_border)
 		return k_direction_north;
-	border_distance = get_height() - point.y;
+	border_distance = get_client_rect().bottom - point.y;
 	if (border_distance <= k_scroll_border)
 		return k_direction_south;
 	return k_direction_count;
@@ -4319,19 +4328,27 @@ void t_adventure_frame::kingdom_trade()
 		ok_dialog(get_cannot_act_text(), true, "", true);
 		return;
 	}
+
+	bool found = false;
+
 	for (int i = 0; i < m_map->get_player_count(); i++)
 	{
 		t_player& player = m_map->get_player(i);
 
 		if (is_ally(&m_map->get_local_player(), &player))
 		{
-			t_counted_ptr<t_dialog_kingdom_trade> dialog = new t_dialog_kingdom_trade(this);
-
-			dialog->init_dialog(k_text_kingdom_trade_title, k_text_kingdom_trade_description);
-			dialog->run_modal();
-			update_funds();
-			return;
+			found = true;
+			break;
 		}
+	}
+	if (found)
+	{
+		t_counted_ptr<t_dialog_kingdom_trade> dialog = new t_dialog_kingdom_trade(this);
+
+		dialog->init_dialog(k_text_kingdom_trade_title, k_text_kingdom_trade_description);
+		dialog->run_modal();
+		update_funds();
+		return;
 	}
 	ok_dialog(k_text_kingdom_trade_no_allies);
 }
@@ -4437,7 +4454,7 @@ void t_adventure_frame::puzzle_window()
 VA(0x004c0730, 0xb9)
 void t_adventure_frame::view_caravan()
 {
-	t_counted_ptr<t_dialog_caravan_view> dialog = new t_dialog_caravan_view(this, this, m_map.get());
+	t_counted_ptr<t_dialog_caravan_view> dialog = new t_dialog_caravan_view(this, this, *m_map);
 
 	if (dialog->init_dialog(0))
 		dialog->run_modal();
@@ -4884,9 +4901,8 @@ void t_adventure_frame::net_connection_lost()
 	}
 }
 
-// Evidence: the search tests in two steps. With `&&` the function is exact as well, but the
-// compiler of the Chinese edition gives 94.89; with two ifs, or with `continue` for the
-// computer, it is exact with both.
+// Evidence: the search tests in two steps. With `&&` only SP5 gives the code of the game; with
+// two ifs, or with `continue` for the computer, the compiler of the Chinese edition does, too.
 VA(0x004c23e0, 0x6a8)
 void t_adventure_frame::net_drop_player(unsigned long player_id)
 {

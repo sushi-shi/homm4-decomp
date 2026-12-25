@@ -26,7 +26,7 @@ DATA(0x0097EC30)
 static int const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
 
 DATA(0x00A5D880)
-static char const* const k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
+static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
 
 VA(0x005BF820, 0x17D)
 t_castle_gate::t_castle_gate(t_battlefield& battlefield)

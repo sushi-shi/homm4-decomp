@@ -269,7 +269,7 @@ void t_creature_array_window::t_bar_graph::set_visible(bool visible)
 }
 
 DATA(0x00a64428)
-static char const* const k_ring_names[3][3] = {
+static char const* k_ring_names[3][3] = {
 	{ "top_left", "top", "top_right" },
 	{ "left", "middle", "right" },
 	{ "bottom_left", "bottom", "bottom_right" }

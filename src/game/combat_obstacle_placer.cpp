@@ -26,7 +26,6 @@
 #include "terrain.h"
 #include "va.h"
 
-int const k_tile_height = 16;
 int const k_start_distance = 3;    // around the places where the armies stand
 int const k_obstacle_distance = 3; // how far an obstacle reaches to change the weights of others
 int const k_never = -5000;        // so low that all the others together do not make up for it
@@ -258,7 +257,7 @@ t_obstacle_weighting const& get_weighting(t_obstacle_type type)
 
 VA(0x006092d0, 0x17b)
 t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield& battlefield, bool is_siege, int castle_row)
-	: m_battlefield(battlefield), m_map(battlefield.get_size(), k_tile_height, k_battlefield_size, t_obstacle_placer_data())
+	: m_battlefield(battlefield), m_map(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, t_obstacle_placer_data())
 {
 	m_is_siege = is_siege;
 	m_castle_row = castle_row;

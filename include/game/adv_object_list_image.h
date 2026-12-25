@@ -8,6 +8,7 @@
 #include <bitset>
 #include <string>
 
+#include "abstract_town.h"
 #include "adventure_map.h"
 #include "bitmap_group.h"
 #include "buffer_window.h"

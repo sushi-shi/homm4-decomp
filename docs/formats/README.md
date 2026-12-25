@@ -14,6 +14,8 @@ translating the other: a mistake would then be in both and never show.
 - `homm4-map` has campaigns and the maps in them, from the header to the last height. It gives the packed maps as
   bytes, and `homm4-oracle` unpacks them. It also has the two files of the campaign editor, whose objects are stored
   as on a map. It writes [scripts](scripts.md) as text, too, and turns the text into their bytes again.
+- `homm4-save` has [saved games](saved-games.md). `homm4-oracle` opens the parts that lie packed in them, and compares two
+  of them by names.
 - C++: the usual matching loop. A decoder that is byte-exact is the retail decoder, so agreement with it is agreement
   with the game.
 
@@ -29,6 +31,8 @@ translating the other: a mistake would then be in both and never show.
     target/release/homm4-oracle scripts --check DATA MAPS    every script of every map as text and back
     target/release/homm4-oracle rebuild DATA MAPS            every member and file taken apart and put together again
     target/release/homm4-oracle rebuild --kind font DATA     one kind
+    target/release/homm4-oracle rebuild GAMES                the same for saved games and what lies packed in them
+    target/release/homm4-oracle compare ONE.h4s OTHER.h4s    what is different in two saved games
     target/release/homm4-oracle repack DATA MAPS             every packed stream and directory, there and back
 
 A reader passes when it accepts every member and stops at its last byte. That shows the layout is right, not that
@@ -100,7 +104,7 @@ Outside the archives:
 | `high_scores.dat` | `read_high_scores_file` 0x007433a0 | `homm4-resource` | yes | yes |
 | `*.aop` | the campaign editor, `campaign_editor.exe` 0x0042d5e0 | `homm4-map` | | yes |
 | `default.pbg` | the campaign editor, 0x0060d8d0 | `homm4-map` | | yes |
-| saved games | the `read` functions of the objects; [the first classes](saved-games.md) | | | no: only these classes are described, and Rust has no reader |
+| `*.h4s`, [saved games](saved-games.md) | `t_adventure_map::read` 0x004d44a0 | `homm4-save` | | yes, for version 58; no file of an older one was there to try |
 
 heroes4.exe does not name the files of the editor.
 

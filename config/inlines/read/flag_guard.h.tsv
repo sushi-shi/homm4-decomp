@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_flag_guard::release()	600146ab506b	names2	new in Complete, name is ours; 7 places use it
+t_flag_guard::t_flag_guard(bool &)	7a5596217d28	names2	new in Complete, name is ours; 7 places use it
+t_flag_guard::~t_flag_guard()	f8b26f054fff	names2	new in Complete, name is ours; 7 places use it

@@ -1,0 +1,16 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::get_road_type_properties(t_road_type)	b17a1cdf97a0	names2	equal to 2002 in size and calls
+-::get_rock_terrain_type_properties(t_rock_terrain_type)	3e323ffcb3ca	names2	equal to 2002 in size and calls
+-::get_terrain_type_properties(t_terrain_type)	59540ffb7a2a	names2	equal to 2002 in size and calls
+-::get_terrain_type_properties_array()	481def14e41d	names2	equal to 2002 in size and calls
+-::t_terrain_type_properties::t_terrain_type_properties(t_terrain_type, const t_terrain_type_properties_base *)	86b5c3e00ce3	names2	equal to 2002 in size and calls
+-::t_terrain_type_properties_base::t_terrain_type_properties_base(const t_external_string &, const t_external_string &)	0c105ab7b725	names2	equal to 2002 in size and calls
+get_basic_terrain(t_terrain_type)	75614afeb909	names2	equal to 2002 in size and calls
+get_road_type_description(t_road_type)	6c6945be9bc8	names2	equal to 2002 in size and calls
+get_road_type_name(t_road_type)	f0064bbed2fa	names2	equal to 2002 in size and calls
+get_rock_terrain_type_description(t_rock_terrain_type)	cd1fb09050af	names2	equal to 2002 in size and calls
+get_rock_terrain_type_name(t_rock_terrain_type)	5a95997351aa	names2	equal to 2002 in size and calls
+get_terrain_type(const std::string &)	c6f93ce21cb5	names2	equal to 2002 in size and calls
+get_terrain_type_description(t_terrain_type, int)	0b8743f8acd6	names2	equal to 2002 in size and calls
+get_terrain_type_name(t_terrain_type, int)	52917ade4d6f	names2	equal to 2002 in size and calls

@@ -331,7 +331,7 @@ void t_town_list_window::move_selection_and_select(int distance, bool wrap)
 VA(0x008a5450, 0xb9)
 t_town* t_town_list_window::move_selection(int distance, bool wrap)
 {
-	if (m_towns == 0 || m_towns->empty())
+	if (!m_towns || m_towns->empty())
 		return 0;
 
 	int index = m_selected + distance;

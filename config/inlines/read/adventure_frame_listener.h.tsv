@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_adventure_frame_listener::close_dialog()	b4f911769096	names2	Complete's own, read: no helper is written out
+t_adventure_frame_listener::get_frame() const	894c3268282c	names2	Complete's own, read: no helper is written out
+t_adventure_frame_listener::on_armies_changed()	b4f911769096	names2	Complete's own, read: no helper is written out
+t_adventure_frame_listener::on_materials_changed()	b4f911769096	names2	Complete's own, read: no helper is written out
+t_adventure_frame_listener::on_towns_changed()	b4f911769096	names2	Complete's own, read: no helper is written out

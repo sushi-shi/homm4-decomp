@@ -172,7 +172,10 @@ t_direct_sound_object::t_direct_sound_object()
 	m_primary_buffer = 0;
 	m_is_shut_down = false;
 	m_direct_sound = 0;
-	if (DirectSoundCreate(0, &m_direct_sound, 0) != DS_OK || m_direct_sound == 0)
+
+	HRESULT result = DirectSoundCreate(0, &m_direct_sound, 0);
+
+	if (result != DS_OK || m_direct_sound == 0)
 	{
 		m_direct_sound = 0;
 		return;
@@ -392,7 +395,7 @@ namespace
 		: t_playing_sound(sound)
 	{
 		m_direct_sound = &get_direct_sound();
-		assert(m_direct_sound);
+		assert(m_direct_sound.get() != 0);
 		m_is_streamed = true;
 		m_is_finished = false;
 		m_buffer_size = m_sound.m_sound->get_samples_per_second() * m_sound.m_sound->get_channels()

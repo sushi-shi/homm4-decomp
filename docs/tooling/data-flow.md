@@ -69,11 +69,10 @@ SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`
 
 ```
  objdiff/base/  link-order.tsv --------------------------+
- gen/link_view.exe  relocs.tsv  stand-ins.tsv            |
- vendor-imports.tsv ------------------------> link/*.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
+ gen/link_view.exe  relocs.tsv  stand-ins.tsv -+         |
+ retail/imports/*.c --> CL --> LINK /IMPLIB ---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
- src/game/gamespy_*.c --> link/gamespy_*.obj ------------+                  |
- five names in link.py --> link/called.obj --------------+                  |
+ src/game/gamespy_*.c, smart_heap*.c --> link/*.obj -----+                  |
  src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
  the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```

@@ -839,6 +839,13 @@ rva	kind	unit	name
 0x4d988c	function	-	_GetFileVersionInfoA@16
 0x4d9892	function	-	_GetFileVersionInfoSizeA@8
 0x4d98c0	function	-	_MemInitDefaultPool@0
+0x4dbda0	function	-	__expand
+0x4dbdd0	function	-	__heapadd
+0x4dbde0	function	-	__heapwalk
+0x4dbe70	function	-	__heapused
+0x4dbea0	function	-	__heapmin
+0x4dbed0	function	-	__heapchk
+0x4dbef0	function	-	__heapset
 0x4e3bd5	function	-	?_query_new_mode@@YAHXZ
 0x4f1a44	function	-	??1_Winit@std@@QAE@XZ
 0x5702c4	data	network_manager	__imp__closesocket@4
@@ -1692,6 +1699,7 @@ rva	kind	unit	name
 0x687d10	data	inftrees	_fixed_tl
 0x688d10	data	inftrees	_fixed_td
 0x688f00	data	-	_inflate_mask
+0x688f44	data	-	_SmartHeap_malloc
 0x68d738	data	-	??_C@_00A@?$AA@
 0x68d758	data	abstract_adv_actor	_k_tile_size
 0x68d7c8	data	abstract_adventure_map	_k_tile_size

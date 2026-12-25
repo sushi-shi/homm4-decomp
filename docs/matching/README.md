@@ -251,7 +251,7 @@ It only says that we cannot write the body without guessing, and a guessed body 
 
 ## How far the reading beside the debug build has come
 
-1,353 functions of the source do not have the size and the call distances that the debug build has. All that the debug build has too
+1,355 functions of the source do not have the size and the call distances that the debug build has. All that the debug build has too
 have been read, and the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the
 frame, or a difference that nobody could explain. At the end of 25 December 2026:
 
@@ -263,7 +263,7 @@ frame, or a difference that nobody could explain. At the end of 25 December 2026
 | one local more that nothing reads, not compiled | 14 |
 | Complete wrote the part anew, only the cause is known | 18 |
 | the difference is not explained | 173 |
-| the debug build does not have the function | 30 |
+| the debug build does not have the function | 32 |
 
 "By trial" means: a copy of the source without what the note names was compiled without optimization. Then either the size and all
 distances agreed with the debug build, or the note says how many bytes were left and where. The debug build gives sizes and distances,

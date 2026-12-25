@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_teleport_ability::on_idle()	b49d433aa6ca	rewritten by Complete: 2002 has two asserts and another order
-t_teleport_ability::t_teleport_ability(t_combat_creature &, const t_map_point_3d &, t_handler_1<t_combat_creature &>)	9ccd7e3b9b0e	-6 and +9 not explained
+t_teleport_ability::on_idle()	4cdb35b6acba	every distance of 2002 equal: the end of the way stands first, as on the Mac, frame and frame_count are two variables; before: rewritten by Complete: 2002 has two asserts and another order
+t_teleport_ability::t_teleport_ability(t_combat_creature &, const t_map_point_3d &, t_handler_1<t_combat_creature &>)	95e8e1dfdee8	every distance of 2002 equal: battlefield is a local that nothing reads, t_counted_idle_processor takes one number; before: -6 and +9 not explained

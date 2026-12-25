@@ -388,8 +388,8 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	t_screen_point single_point(layer->get_rect().top_left());
 
-	single_point.y += (m_garrison_window->get_frame_height() - m_single_window->get_frame_height()
-	                   + m_visiting_window->get_frame_height()) / 2;
+	single_point.y += (m_garrison_window->get_frame_height() + m_visiting_window->get_frame_height()
+	                   - m_single_window->get_frame_height()) / 2;
 	m_single_window->move(single_point);
 	m_single_window->set_allow_drags(m_frame->can_act());
 	m_visiting_window->set_allow_drags(m_frame->can_act());
@@ -747,6 +747,7 @@ void t_dialog_caravan_creation::send_clicked(t_button* button)
 		ok_dialog(m_frame->get_cannot_act_text(), true, "", true);
 		return;
 	}
+	assert(!m_caravan.empty());
 	if (!m_caravan.empty())
 		send_current_caravan();
 	m_transport_button->enable(false);

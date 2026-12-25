@@ -490,9 +490,8 @@ void t_creature_array_window::update(bool dragging)
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
 			t_creature_windows& window = m_windows[i];
-			t_creature_stack&   stack = (*m_army)[i];
 
-			if (stack.get_number() > 1)
+			if ((*m_army)[i].get_number() > 1)
 				window.m_portrait->set_cursor(m_divide_cursor, true);
 		}
 	}
@@ -855,7 +854,9 @@ void t_creature_array_window::clear_slot(int slot)
 
 bool t_creature_array_window::is_valid_drag_drop(t_drag_artifact* drag, int slot)
 {
-	if ((*m_army)[slot].get_number() == 0)
+	t_creature_stack& stack = (*m_army)[slot];
+
+	if (stack.get_number() == 0)
 		return false;
 
 	bool                      valid = true;
@@ -918,7 +919,7 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 	t_creature_array*               source_army = source->get_army();
 
 	if (drag->use_split_dialog())
-		stack = &(*source_army)[source_slot];
+		stack = &(*source->m_army)[source_slot];
 	else
 		stack = drag->get_data();
 	if (source != this && !stack->is_dead())
@@ -927,8 +928,8 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 			cost = -drag->get_transfer_charge();
 		else
 			cost = get_transfer_cost(*stack, *source_army);
-		if (get_transfer_charge(slot) > 0)
-			other_cost = -get_transfer_charge(slot);
+		if (m_windows[slot].m_transfer_charge > 0)
+			other_cost = -m_windows[slot].m_transfer_charge;
 		else
 			other_cost = source->get_transfer_cost(dest, *m_army);
 	}
@@ -1044,7 +1045,7 @@ int t_creature_array_window::get_transfer_cost(t_creature_stack const& stack, t_
 {
 	int cost = m_transfer_cost;
 
-	if (get_army()->is_boat() == other_army.is_boat())
+	if (m_army->is_boat() == other_army.is_boat())
 		return cost;
 
 	int movement = stack.get_raw_adventure_movement_left();

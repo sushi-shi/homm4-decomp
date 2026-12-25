@@ -123,12 +123,6 @@ namespace
 	DATA(0x00a99340)
 	t_map_point_2d const k_edge_offset[2] = { t_map_point_2d(0, 1), t_map_point_2d(1, 0) };
 
-	// How many heights a map has.
-	inline int get_vertex_count(int size, int level_count)
-	{
-		return ((size + 4) * size - 3) * level_count / 2;
-	}
-
 	struct t_object_position
 	{
 		t_object_position(t_adventure_object* new_object, t_level_map_point_2d const& new_position)
@@ -1485,6 +1479,7 @@ void t_adventure_map::clear_saved_combat()
 	m_saved_combat = 0;
 }
 
+// Evidence: every instruction is that of the game; only its frame has one place of 4 bytes more.
 VA(0x004d2190, 0x11d3)
 void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
                             t_counted_ptr<t_saved_combat> combat)
@@ -1527,7 +1522,8 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 		header.alignments[(*player)->get_color()] = (*player)->get_alignment();
 		header.teams[(*player)->get_color()] = (*player)->get_team();
 	}
-	int vertex_count = get_vertex_count(header.size, header.level_count);
+
+	int vertex_count = (header.size * (header.size + 4) - 3) * header.level_count / 2;
 
 	handler->set_maximum((vertex_count + m_objects.size()) * k_progress_per_object);
 	::write(stream, header);
@@ -1929,6 +1925,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 	return true;
 }
 
+// Evidence: the game has a copy of ~t_saved_game_header where the saved combat cannot be read, we call it: 18 tuples are missing.
 VA(0x004d44a0, 0x1732)
 bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players)
 {
@@ -1940,7 +1937,8 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_victory_condition = header.victory_condition;
 	m_loss_condition = header.loss_condition;
 	m_guards_can_move = header.guards_can_move;
-	int vertex_count = get_vertex_count(header.size, header.level_count);
+
+	int vertex_count = (header.size * (header.size + 4) - 3) * header.level_count / 2;
 
 	handler->set_maximum(vertex_count * k_progress_per_object + k_object_progress);
 	m_campaign = header.campaign;
@@ -2126,8 +2124,8 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	{
 		for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
 		{
-			m_obelisk_artifact_positions[color].row = get<int>(stream);
-			m_obelisk_artifact_positions[color].column = get<int>(stream);
+			m_obelisk_artifact_positions[color].row = get<long>(stream);
+			m_obelisk_artifact_positions[color].column = get<long>(stream);
 			m_obelisk_artifact_positions[color].level = get<char>(stream);
 		}
 	}

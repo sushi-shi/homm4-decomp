@@ -607,8 +607,8 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	}
 	if (version >= 1)
 	{
-		m_initial_location.row = get<int>(stream);
-		m_initial_location.column = get<int>(stream);
+		m_initial_location.row = get<long>(stream);
+		m_initial_location.column = get<long>(stream);
 		m_initial_location.level = get<signed char>(stream);
 		m_initial_location.on_bridge = get<unsigned char>(stream) != 0;
 		m_patrol_type = t_patrol_type(get<unsigned char>(stream));

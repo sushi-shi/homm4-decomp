@@ -158,7 +158,7 @@ namespace
 	VA(0x00741770, 0x181)
 	bool write_score_entry(std::streambuf& stream, t_high_score_entry const* entry)
 	{
-		put<int>(stream, entry->get_portrait_type());
+		put(stream, entry->get_portrait_type());
 		if (!write_string16(stream, entry->get_days()))
 			return false;
 		if (!write_string16(stream, entry->get_score()))
@@ -396,7 +396,7 @@ bool t_high_scores::write(std::streambuf& stream) const
 {
 	int i;
 
-	put<short>(stream, 0);
+	put<unsigned short>(stream, 0);
 	for (i = 0; i < ELEMENTS_OF(m_standard_entries); i++)
 	{
 		if (!write_score_entry(stream, &m_standard_entries[i]))

@@ -64,9 +64,9 @@ namespace
 	bool write_path_data(std::streambuf& stream, t_adventure_path_data const& data)
 	{
 		put<unsigned short>(stream, k_path_data_version);
-		put<int>(stream, data.direction);
-		put<int>(stream, data.enemy_direction);
-		put<int>(stream, data.visible_enemy_direction);
+		put<t_direction>(stream, data.direction);
+		put<t_direction>(stream, data.enemy_direction);
+		put<t_direction>(stream, data.visible_enemy_direction);
 		put(stream, data.previous);
 		put(stream, data.state);
 		put(stream, data.barrier);
@@ -93,9 +93,9 @@ namespace
 	{
 		unsigned short version = get<unsigned short>(stream); // nobody looks at the version
 
-		data.direction = t_direction(get<int>(stream));
-		data.enemy_direction = t_direction(get<int>(stream));
-		data.visible_enemy_direction = t_direction(get<int>(stream));
+		data.direction = get<t_direction>(stream);
+		data.enemy_direction = get<t_direction>(stream);
+		data.visible_enemy_direction = get<t_direction>(stream);
 		data.previous = get<t_adv_map_point>(stream);
 		data.state = get<t_army_path_state>(stream);
 		data.barrier = get<float>(stream);

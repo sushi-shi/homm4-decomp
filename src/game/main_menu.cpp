@@ -1884,7 +1884,7 @@ void t_main_menu::net_wrong_password(t_network_message* message)
 VA(0x00774560, 0x346)
 bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 {
-	switch (get<int>(*message))
+	switch (get<t_network_message_type>(*message))
 	{
 	case k_message_connected:
 		net_async_connected(get<int>(*message));

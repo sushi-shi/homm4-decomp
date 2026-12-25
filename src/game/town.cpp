@@ -2959,7 +2959,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		m_portal_creature = static_cast<t_creature_type>(get<short>(stream));
-		m_portal_experience = get<long>(stream);
+		m_portal_experience = get<int>(stream);
 	}
 	if (version < 2)
 	{
@@ -3053,9 +3053,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
-			m_single_use_id = get<long>(stream);
+			m_single_use_id = get<int>(stream);
 		if (has(k_building_training_grounds))
-			m_training_grounds_id = get<long>(stream);
+			m_training_grounds_id = get<int>(stream);
 	}
 	if (version == 8 || version == 9)
 	{
@@ -3075,7 +3075,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			t_hero*         hero = new t_hero;
 
 			prisoner.hero = hero;
-			prisoner.player_number = get<long>(stream);
+			prisoner.player_number = get<int>(stream);
 			prisoner.hero->read(stream);
 			m_prisoners.push_back(prisoner);
 		}

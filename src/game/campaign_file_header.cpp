@@ -195,7 +195,7 @@ namespace
 		if (::read(stream, signature, sizeof(signature)) != sizeof(signature)
 		    || memcmp(signature, k_signature, sizeof(signature)) != 0)
 			return false;
-		version = get<int>(stream);
+		version = get<long>(stream);
 		return version >= k_minimum_version && version <= k_current_version;
 	}
 

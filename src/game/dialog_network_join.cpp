@@ -820,7 +820,7 @@ void t_network_join::create_server_rows()
 VA(0x006d5be0, 0xa8)
 bool t_network_join::process_message(t_counted_ptr<t_network_message> message)
 {
-	if (get<int>(*message) == k_message_host_found)
+	if (get<t_network_message_type>(*message) == k_message_host_found)
 		update_servers();
 	return false;
 }

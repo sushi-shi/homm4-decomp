@@ -74,10 +74,10 @@ protected:
 
 private:
 	// From the place of the actor to that of its pictures, and back.
-	t_screen_rect  adjust_incoming(t_screen_rect const& rect) const;
 	t_screen_point adjust_incoming(t_screen_point const& point) const;
-	t_screen_rect  adjust_outgoing(t_screen_rect const& rect) const;
+	t_screen_rect  adjust_incoming(t_screen_rect const& rect) const;
 	t_screen_point adjust_outgoing(t_screen_point const& point) const;
+	t_screen_rect  adjust_outgoing(t_screen_rect const& rect) const;
 
 	mutable t_abstract_cache<t_actor_sequence> m_sequences[k_action_count][k_direction_count];
 	t_cached_ptr<t_definition>                 m_definition;

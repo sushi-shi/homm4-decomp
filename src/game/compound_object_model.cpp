@@ -92,7 +92,6 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 	int                        upper_height;
 	int                        lower_height;
 	int                        distance;
-	int                        y;
 	int                        i;
 
 	point.height = model.get_height();
@@ -114,7 +113,7 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 				origin.y = rect.top;
 				line.left = 0;
 				line.right = width;
-				for (y = rect.top; y < top_point.y; y++)
+				for (i = rect.top; i < top_point.y; i++)
 					lines.push_back(line);
 			}
 			else
@@ -167,7 +166,7 @@ t_compound_object_model::t_compound_object_model(t_combat_object_model_24 const&
 					line.right = width;
 				else
 					line.right = right_point.x;
-				for (y = top_point.y + lower_height + upper_height; y < rect.bottom; y++)
+				for (i = top_point.y + lower_height + upper_height; i < rect.bottom; i++)
 					lines.push_back(line);
 			}
 

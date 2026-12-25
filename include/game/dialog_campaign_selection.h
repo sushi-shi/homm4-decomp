@@ -37,7 +37,7 @@ public:
 	{
 		return m_file_header;
 	}
-	std::vector<t_player_setup> const& get_player_setups() const
+	std::vector<t_player_setup>& get_player_setups()
 	{
 		return m_player_setups;
 	}

@@ -636,7 +636,6 @@ bool t_hero::equip(t_artifact const& artifact, t_artifact_slot slot)
 	return true;
 }
 
-
 VA(0x0072a4f0, 0x1f7)
 bool t_hero::equip(t_artifact const& artifact)
 {

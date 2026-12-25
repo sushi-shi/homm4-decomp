@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_map_segment_overlay::compute_index(t_map_point_2d) const	49a92b4a69da	outside of the class, as the map of 2002 has all four members (they stand among the function templates); left: 3 bytes at each assert, which stands behind line 127 of its file there; what stood in front of it is not known
+t_map_segment_overlay::get_extent() const	4dd345a614a2	equal to 2002
+t_map_segment_overlay::operator[](const t_map_point_2d &)	2bf787a4259f	equal to 2002
+t_map_segment_overlay::t_map_segment_overlay<t_type>(const t_map_rect_2d &, const t_type &)	510a417ef7b6	equal to 2002

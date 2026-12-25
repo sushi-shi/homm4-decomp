@@ -1,4 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_combat_label::compute_position(bool) const	821428346969	every difference is a multiple of 3: m_creature lies beyond 0x80 in 2002, a base class is larger there
 t_combat_label::draw_to(unsigned long, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	9f2e77d2998c	equal but for the place of m_creature, beyond 0x80 in 2002: a base class is larger there
+t_combat_label::on_placed()	01cace34a71a	every difference is a multiple of 3: m_creature lies beyond 0x80 in 2002, a base class is larger there
+t_combat_label::on_removed()	98797d3415e8	every difference is a multiple of 3: m_creature lies beyond 0x80 in 2002, a base class is larger there
 t_combat_label::read(t_combat_reader &)	9f5b2076d6d0	read_data gets no version in 2002; the rest agrees but for the place of m_creature
+t_combat_label::set_creature(const t_combat_creature *, t_player_color, double)	e7d49dca7479	every difference is a multiple of 3: m_creature lies beyond 0x80 in 2002, a base class is larger there
+t_combat_label::write(t_combat_writer &) const	831f02bf6c9b	every difference is a multiple of 3: m_creature lies beyond 0x80 in 2002, a base class is larger there

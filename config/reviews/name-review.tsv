@@ -1446,9 +1446,9 @@ enumerator	t_artifact_effect_type::k_artifact_effect_cast_once_in_combat	include
 enumerator	t_artifact_effect_type::k_artifact_effect_combat_movement	include/game/artifact_effect_type.h	-
 enumerator	t_artifact_effect_type::k_artifact_effect_combined	include/game/artifact_effect_type.h	-
 enumerator	t_artifact_effect_type::k_artifact_effect_creature_attack	include/game/artifact_effect_type.h	-
-enumerator	t_artifact_effect_type::k_artifact_effect_creature_defense	include/game/artifact_effect_type.h	-
 enumerator	t_artifact_effect_type::k_artifact_effect_creature_growth	include/game/artifact_effect_type.h	text: creature_growth
 enumerator	t_artifact_effect_type::k_artifact_effect_defense	include/game/artifact_effect_type.h	text: defense
+enumerator	t_artifact_effect_type::k_artifact_effect_demon_slayer	include/game/artifact_effect_type.h	-
 enumerator	t_artifact_effect_type::k_artifact_effect_fragment	include/game/artifact_effect_type.h	text: fragment
 enumerator	t_artifact_effect_type::k_artifact_effect_grail	include/game/artifact_effect_type.h	text: grail
 enumerator	t_artifact_effect_type::k_artifact_effect_guardian_robe	include/game/artifact_effect_type.h	-

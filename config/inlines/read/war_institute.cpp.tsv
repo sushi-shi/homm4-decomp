@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 show_upgraded_hero_skill(t_hero *, t_skill, t_basic_dialog *)	039baa378b19	read beside 2002, no difference
-t_war_institute::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	34cd4835fdf8	from 2002 (its size is the same): (*army)[i], the counter of the first loop, player. learn_skill, update_class, ok_dialog and select_heroes_dialog have other parameters there
+t_war_institute::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	33490ffcecfb	compiled with the parameters of 2002 (a bool for learn_skill and update_class, no fourth one for ok_dialog, select_heroes_dialog virtual): equal; before: from 2002 (its size is the same): (*army)[i], the counter of the first loop, player. learn_skill, update_class, ok_dialog and select_heroes_dialog have other parameters there
 t_war_institute::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	c9b64b720c34	read beside 2002, no difference
 t_war_institute::ai_value_to_hero(const t_hero *, const t_creature_array *) const	2458ee1665ea	read beside 2002, no difference
 t_war_institute::get_upgradable_skills(t_hero *) const	685df3483c32	read beside 2002, no difference

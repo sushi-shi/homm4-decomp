@@ -299,7 +299,8 @@ line.
 
 `not determinable` says nothing about whether Complete's source still had the function. The linker leaves out what nobody calls, so
 the code looks the same either way (only [the choice among equal functions](#what-the-choice-among-equal-functions-says) does not).
-It only says that we cannot write the body without guessing, and a guessed body does not go into the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
+It only says that we cannot write the body without guessing, and a guessed body does not go into the source. A dead function whose body the size and calls do settle is in the source, under
+`Dead in retail (never called).` Bodies that fit but cannot stand there yet are in [lost-bodies.md](../reference/lost-bodies.md).
 
 ## Forms of 2002
 

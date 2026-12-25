@@ -663,12 +663,12 @@ void t_combat_window::initialize()
 	t_player*         attacker = attacking_army->get_owner();
 	t_player*         defender = defending_army->get_owner();
 
-	t_adventure_map*  map = m_context->get_adventure_map(); // not used
+	t_adventure_map*  map = m_context->get_adventure_map(); // Dead in retail (never read)
 
 	t_adventure_frame*    frame = m_context->get_adventure_frame();
 	t_screen_rect         rect = get_parent()->get_client_rect();
 	t_screen_point        point(0, 0);
-	t_cached_ptr<t_sound> sound; // not used
+	t_cached_ptr<t_sound> sound; // Dead in retail (never used): the game builds and destroys it
 
 	m_declined_retreat = false;
 	close_active_sounds();
@@ -1429,7 +1429,7 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 	t_adventure_map*           adventure_map = m_context->get_adventure_map();
 	t_adv_map_point const&     location = m_context->get_location();
 	t_battlefield_terrain_map& map = *m_terrain_map;
-	int                        rows = map.get_size(); // not used
+	int                        rows = map.get_size(); // Dead in retail (never read)
 	int                        size = map.get_size();
 
 	t_combat_random_number_generator                             random(seed, 0);

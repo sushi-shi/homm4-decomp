@@ -37,14 +37,14 @@ DATA(0x00ac07a8) static t_external_string const k_text_turn_length_9("new_map_tu
 DATA(0x00ac0790) static t_external_string const k_text_turn_length_10("new_map_turn_length_10.misc");
 DATA(0x00ac0778) static t_external_string const k_text_turn_length_11("new_map_turn_length_11.misc");
 
-// Not used: its constructor shows it, as those of the next constants show them.
+// Dead in retail (never used): its constructor shows it, as those of the next constants show them.
 DATA(0x00ac0698) static t_external_string const k_text_turn_lengths[] = {
 	k_text_turn_length_1, k_text_turn_length_2, k_text_turn_length_3,  k_text_turn_length_4,
 	k_text_turn_length_5, k_text_turn_length_6, k_text_turn_length_7,  k_text_turn_length_8,
 	k_text_turn_length_9, k_text_turn_length_10, k_text_turn_length_11,
 };
 
-DATA(0x00ac0690) static t_bitmap_group_cache const k_banners_16("icons.flags.16"); // not used
+DATA(0x00ac0690) static t_bitmap_group_cache const k_banners_16("icons.flags.16"); // Dead in retail (never used)
 DATA(0x00ac0688) static t_bitmap_group_cache const k_options_bitmaps("dialog.new_game_options");
 DATA(0x00ac0670) extern t_external_string const k_text_player("Player.new_game");
 DATA(0x00ac0658) extern t_external_string const k_text_begin("begin");
@@ -526,7 +526,7 @@ void t_new_map_options_dialog::guard_clicked(t_button* button)
 }
 
 DATA(0x00ac0510) static t_external_string const k_text_name("Name.new_game");
-DATA(0x00ac04f8) static t_external_string const k_text_human("Human.new_game"); // not used
+DATA(0x00ac04f8) static t_external_string const k_text_human("Human.new_game"); // Dead in retail (never used)
 DATA(0x00ac04e0) static t_external_string const k_text_color("Color.new_game");
 DATA(0x00ac04c8) static t_external_string const k_text_team("new_map_team.misc");
 DATA(0x00ac04b0) static t_external_string const k_text_difficulty("new_map_difficulty.misc");
@@ -538,7 +538,7 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 {
 	t_screen_point        point;
 	t_screen_point        image_origin;
-	t_screen_point        offset; // not used, but the debug build of 2002 constructs a third variable here
+	t_screen_point        offset; // Dead in retail (never used): the debug build of 2002 constructs a third variable here
 	t_bitmap_layer const* released = bitmaps->find(name + "_released");
 	t_bitmap_layer const* pressed = bitmaps->find(name + "_pressed");
 	t_bitmap_layer const* highlighted = bitmaps->find(name + "_highlighted");
@@ -566,7 +566,7 @@ void t_new_map_options_dialog::create_controls()
 	t_screen_point          origin = -m_background->get_screen_rect().top_left();
 	t_help_block const&     shared_help_block = get_help_block("shared");
 	t_help_block const&     help_block = get_help_block("file_open");
-	t_counted_ptr<t_window> window; // not used, but the original constructs it
+	t_counted_ptr<t_window> window; // Dead in retail (never used): the original constructs it
 	t_screen_rect           rect;
 	t_screen_point          point;
 	t_text_window*          text_window;
@@ -608,7 +608,7 @@ void t_new_map_options_dialog::create_controls()
 	m_condition_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 
 	std::string name;
-	std::string text; // not used, but the original constructs it
+	std::string text; // Dead in retail (never used): the original constructs it
 
 	m_turn_duration_index = k_turn_duration_unlimited;
 
@@ -661,17 +661,17 @@ void t_new_map_options_dialog::create_controls()
 
 	// The debug build of 2002 constructs fourteen rectangles and points here; the five without a use have our names.
 	t_screen_rect                name_rect;
-	t_screen_rect                name_text_rect; // not used
+	t_screen_rect                name_text_rect; // Dead in retail (never used)
 	t_screen_rect                checkbox_rect;
-	t_screen_rect                difficulty_rect; // not used
-	t_screen_rect                guard_rect;      // not used
+	t_screen_rect                difficulty_rect; // Dead in retail (never used)
+	t_screen_rect                guard_rect;      // Dead in retail (never used)
 	t_screen_point               background_point;
 	t_screen_rect                banner_rect;
 	t_screen_rect                color_rect;
 	t_screen_rect                alignment_rect;
-	t_screen_rect                alignment_banner_rect; // not used
+	t_screen_rect                alignment_banner_rect; // Dead in retail (never used)
 	t_screen_rect                team_rect;
-	t_screen_rect                team_number_rect; // not used
+	t_screen_rect                team_number_rect; // Dead in retail (never used)
 	t_screen_rect                window_rect;
 	t_screen_point               player_point;
 	t_cached_ptr<t_bitmap_group> small_banners;

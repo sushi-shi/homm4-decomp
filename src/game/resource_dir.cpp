@@ -211,12 +211,13 @@ t_resource_entry const* find_resource(std::string name, t_resource_directory con
 	return &directory.m_entries[index->second];
 }
 
-// Only the editor calls this and the next.
+// Dead in retail (never called): only the editor calls it.
 t_resource_entry const* get_resource(int index)
 {
 	return &g_directory.m_entries[index];
 }
 
+// Dead in retail (never called): only the editor calls it.
 int get_resource_count()
 {
 	return g_directory.m_entries.size();

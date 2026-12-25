@@ -32,7 +32,7 @@ IMPORTS = {str(path.relative_to(ROOT)): f"src/libraries/{path.name}" for path in
 LEFT_OUT = {"include/game/va.h", "src/heroes4.dsw", "src/game/heroes4.dsp", "vendor/README.md"}
 CODE = (".cpp", ".c", ".h", ".rc")
 #: Nothing of it may be left in the text of a file.
-RESIDUE = re.compile(r"\b(?:VA|DATA|SIZE)\(|\bva\.h\b|\bEvidence\b|\bhomm4 |(?<!4\.0/)\bdocs/|FLAGGED|\bDead in retail\b|\b0x00[4-9a]\w{5}\b"
+RESIDUE = re.compile(r"\b(?:VA|DATA|SIZE)\(|\bva\.h\b|\bEvidence\b|\bhomm4 |(?<!complete-[34]\.0/)\bdocs/|FLAGGED|\bDead in retail\b|\b0x00[4-9a]\w{5}\b"
                      r"|/home/|/tmp/|\b[Tt]he debug (?:build|map)\b|\btuples?\b")
 
 

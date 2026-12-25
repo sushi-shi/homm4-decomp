@@ -365,7 +365,6 @@ t_adventure_object* t_adventure_path_finder::check_trigger(t_path_step& step) co
 	return step.trigger;
 }
 
-
 VA(0x004fea80, 0x474)
 bool t_adventure_path_finder::check_water(t_path_step& step)
 {

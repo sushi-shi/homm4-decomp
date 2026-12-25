@@ -20,11 +20,10 @@ public:
 	virtual bool read_from_map(std::streambuf& stream, int version);
 	virtual bool write(std::streambuf& stream) const;
 
-protected:
+private:
 	virtual void make_adjustment(t_adventure_map* map, t_hero* hero,
 	                             t_counted_ptr<t_script_action_execution_context>& execution) const;
 
-private:
 	bool        m_permanent;
 	t_stat_type m_attribute;
 	int         m_sign;
@@ -38,7 +37,7 @@ public:
 	{
 	}
 
-protected:
+private:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;
 };
 

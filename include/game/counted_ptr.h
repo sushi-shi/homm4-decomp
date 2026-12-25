@@ -84,9 +84,7 @@ template <class t_type>
 class t_counted_ptr : public t_counted_ptr_base
 {
 public:
-	t_counted_ptr()
-	{
-	}
+	t_counted_ptr();
 	t_counted_ptr(t_type* object);
 	// This compiler takes the template only in front of the copy constructor.
 	template <class t_other_type>
@@ -100,10 +98,15 @@ public:
 	t_counted_ptr& operator=(t_counted_ptr const& other);
 
 	t_type* get() const;
-	t_type& operator*() const;
-	t_type* operator->() const;
 	operator t_type*() const;
+	t_type* operator->() const;
+	t_type& operator*() const;
 };
+
+template <class t_type>
+t_counted_ptr<t_type>::t_counted_ptr()
+{
+}
 
 template <class t_type>
 t_counted_ptr<t_type>::t_counted_ptr(t_type* object)
@@ -136,9 +139,9 @@ t_type* t_counted_ptr<t_type>::get() const
 }
 
 template <class t_type>
-t_type& t_counted_ptr<t_type>::operator*() const
+t_counted_ptr<t_type>::operator t_type*() const
 {
-	return *(t_type*)m_object;
+	return (t_type*)m_object;
 }
 
 template <class t_type>
@@ -148,9 +151,9 @@ t_type* t_counted_ptr<t_type>::operator->() const
 }
 
 template <class t_type>
-t_counted_ptr<t_type>::operator t_type*() const
+t_type& t_counted_ptr<t_type>::operator*() const
 {
-	return (t_type*)m_object;
+	return *(t_type*)m_object;
 }
 
 // The same for an object that is not to be changed.

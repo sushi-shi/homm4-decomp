@@ -13,9 +13,9 @@ authoritative. Supply your own executables.
 
 <!-- match-score:start -->
 
-**Windows `heroes4.exe`: 99.96% matched (MAX)**
+**Windows `heroes4.exe`: 99.97% matched (MAX)**
 
-- Functions exact: 23,551 / 23,570 (99.91%), 99.24% of the code by size
+- Functions exact: 23,553 / 23,570 (99.92%), 99.34% of the code by size
 - Linked executable: 9.49% of the file identical to the original at the same offsets (653,680 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
@@ -24,8 +24,8 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,549 |   99.96% | last measured score                            |
-| MAX   |          23,551 |   99.96% | best result for each function's current source |
+| CUR   |          23,550 |   99.97% | last measured score                            |
+| MAX   |          23,553 |   99.97% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
@@ -51,7 +51,7 @@ Known gaps: data of the original for which we have no variable, listed in
 
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,493 / 23,512 (99.91%) |    99.96% |
+| `game`       |   643 | 23,495 / 23,512 (99.92%) |    99.97% |
 | `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):

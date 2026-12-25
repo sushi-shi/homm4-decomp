@@ -57,8 +57,6 @@ public:
 	t_copy_on_write_ptr(t_copy_on_write_ptr const& other);
 	~t_copy_on_write_ptr();
 
-	t_copy_on_write_ptr& operator=(t_copy_on_write_ptr const& other);
-
 	t_type const* get() const
 	{
 		return &m_body->value;
@@ -69,6 +67,7 @@ public:
 	}
 	// The members that are not constant give this pointer a value of its own first.
 	t_type* get();
+	t_copy_on_write_ptr& operator=(t_copy_on_write_ptr const& other);
 	t_type& operator*()
 	{
 		return *get();

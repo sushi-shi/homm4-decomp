@@ -65,13 +65,12 @@ void t_script_adjust_hero_attribute::make_adjustment(t_adventure_map* map, t_her
                                                      t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	execution = new t_adjust_attribute_execution_context(hero != 0);
-	if (hero != 0)
-	{
-		if (m_permanent)
-			hero->add_bonus(m_attribute, get_adjustment());
-		else
-			hero->add_temp_bonus(m_attribute, get_adjustment());
-	}
+	if (hero == 0)
+		return;
+	if (m_permanent)
+		hero->add_bonus(m_attribute, get_adjustment());
+	else
+		hero->add_temp_bonus(m_attribute, get_adjustment());
 }
 
 VA(0x0081de10, 0x84)

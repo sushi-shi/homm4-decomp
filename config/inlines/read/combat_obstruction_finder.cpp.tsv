@@ -4,7 +4,7 @@ name	hash	note
 -::t_potential_creature::is_creature() const	11664b9bcd20	equal to 2002
 -::t_potential_creature::t_potential_creature(int)	ec1b6c44f4d1	a constructor for the size of the footprint; expanded in 2002's map under no name
 t_combat_obstruction_finder::find_closest_point(const t_map_point_2d &) const	5f2bedddf6ef	equal to 2002 when cost has 16 bits; Complete compares 32; compiled so: equal
-t_combat_obstruction_finder::find_obstruction(t_map_point_2d &)	943cbe6aed78	equal to 2002 when cost has 16 bits; Complete compares 32; compiled so: equal
+t_combat_obstruction_finder::find_obstruction(t_map_point_2d &)	541d6bd3e62b	equal to 2002 when cost has 16 bits; Complete compares 32; compiled so: equal
 t_combat_obstruction_finder::generate_paths()	6dbe1a44c503	put in: two separate continue lines; equal to 2002 when cost has 16 bits, Complete compares 32; compiled so: equal
 t_combat_obstruction_finder::get_path(const t_map_point_2d &, t_combat_path &)	d3a561780fe6	put in: last_point begins as the point; equal to 2002 when cost has 16 bits, Complete compares 32; compiled so: equal
 t_combat_obstruction_finder::initialize()	2170a4983ec1	equal to 2002

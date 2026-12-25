@@ -198,7 +198,7 @@ void t_army_dialog::select_army(t_army* army)
 	close_creature_windows();
 	if (!is_open())
 		return;
-	if (new_army->t_creature_array::empty())
+	if (new_army->empty())
 	{
 		new_army = m_main_army;
 		if (new_army == 0)

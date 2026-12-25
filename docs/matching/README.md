@@ -181,6 +181,7 @@ Often a sister of the function is what the unit did use: another way out of a co
 "call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
 score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
 then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
+A file that has changed since its debug object was made is not in the list; `homm4 cc --debug UNIT` renews the object.
 
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.
@@ -529,6 +530,21 @@ groups with every copy in LINK's order:
   did. The two static `get_icons` of `luck_icon_window` and `morale_icon_window` are one in Complete and in ours. So a function whose
   address in the executable is that of an ordinary one was ordinary, too. At the 547 addresses of Complete where several functions of
   ours belong, they are of one kind.
+- **What must agree**: the length, the number of relocations, the flags of the section, the kind (1 ordinary, 2 inline, and 0 for a
+  static function, which is why those merge only with their like), the checksum that the compiler wrote, each relocation, the bytes.
+  Two relocations agree if both name functions that are one by now. A label in the function itself agrees with nothing, so a function
+  with a jump table is never merged. LINK goes through the list twice, the second time only if the first merged something: a
+  function whose targets are merged behind it in the list follows then.
+- **The checksum can keep equal functions apart** (LINK.EXE `0x0043427c` compares it before the bytes). It is the CheckSum of the
+  section's symbol, a CRC-32 that starts at 0 and is not inverted at the end. The compiler sums up all that it writes while the
+  section is open, and that can be more than the section:
+
+      bytes of f                              the usual sum
+      bytes of f, "?next_target@@UBEXXZ\0"    the function behind f mentions a name that the object did not have yet
+
+  A name of more than 8 characters goes into the table of long names, and f is still open then. This gives 2,511 of the 2,513
+  functions of ours whose sum is not that of their bytes; nearly all of them are adjustors. With all these conditions the calculation
+  gives every group of our thirteenth image, 852 of 852. In the eleventh it gives 853 of 853, and 779 without kind and checksum.
 - **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
   of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
   number of relocations have part in every choice, though not in a way that names it.
@@ -711,6 +727,11 @@ known, and it is not in the source.
   of a unit the compiler walks the classes with virtual functions by `(address >> 2) & 0xfff`, upwards. The thunks stand in this order.
   The symbols of the type information are created in it, too, and what one function needs is written with the last created first. This
   held for all 1,155 neighbours in the type information of 369 units and for 1,030 neighbours among the thunks.
+  The first block of thunks that jumps to a function of a base brings its name into the object, and gets
+  [the sums](#what-the-choice-among-equal-functions-says) that keep it apart from equal thunks elsewhere; the later blocks do not. So a
+  group of merged thunks tells the order of the blocks, also of those that LINK took from an earlier object and that do not show in
+  this unit. In the original `castle_gate` the block of `t_attackable_obstacle` stood in front of that of `t_castle_gate`, and in
+  `adv_artifact_pile` and `placed_event_trigger` that of `t_stationary_adventure_object` in front of those of the unit's own classes.
   A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
   derived class. Everything stored before moves it: each name and its length, each path of a header, also those that INCLUDE makes the
   compiler try in vain. The table has 16 KB, so two classes that are made more than some KB apart stand in either order. They say

@@ -196,6 +196,7 @@ bool t_weekly_generator::read(std::streambuf& stream, t_qualified_adv_object_typ
 	return true;
 }
 
+// Retail bug: what the place gives next is not saved. A loaded game draws it again.
 VA(0x008ccd20, 0x4d)
 bool t_weekly_generator::write(std::streambuf& stream) const
 {

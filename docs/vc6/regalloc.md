@@ -97,9 +97,10 @@ precompiled header stands in [the matching guide](../matching/README.md#the-prec
 - The address of a static has such a number, too, and the compiler meets it through a table of 64 lists. A local static takes its
   number where its function is defined. `t_adventure_map::choose_next_month_creature` has `get_respawn_as_land_creature`
   copied into it and turns with the number of the two statics there: two loads change places. What stands between the two functions
-  does nothing, and in front of them any declaration counts, an inline function twice. It is the original's with 1 to 4, 20 to 22, 25 to
-  33, 38 or 46 to 56 more. `t_adventure_frame::dig` is with 11, 18 to 21, 31 to 35 or 37 to 63 more. With so many numbers that fit, such
-  a function does not say what is missing. It only confirms what something else shows.
+  does nothing, and in front of them any declaration counts, an inline function twice. 28 of the 64 numbers give the original's
+  code there, 27 in `t_new_map_item::set` of `new_map_dialog`. When `adventure_frame.h` got the form of 2002, the first moved by 33
+  numbers and the second by 3, and both turned over. So such a function does not say what is missing. It only confirms what something
+  else shows, and it is worth a look when the headers no longer change.
 
 ## Groups
 
@@ -114,6 +115,16 @@ in which scope it is declared, but not its name.
 
 The blocks are those that jumps and labels make, and a call that was replaced by a copy brings its own. A short life with many
 references comes first; a long one through large blocks that do not use it comes late.
+
+So the same machine code can come from two texts with other priorities. The end that two branches share is one piece in the
+code, but it counts where the text has it:
+
+    if (a) x = p; else x = q;               x and x / 2 are two values of the block behind the branches
+    x /= 2;
+    if (a) x = p / 2; else x = q / 2;       that block has only x; the compiler joins the two divisions later
+
+Each group in that block has a smaller F in the second text. In `draw_adventure_tile` 0x0070a280 this puts `column_mask` in front of
+`height`. Complete's code is the same for both texts; with `/Gr`, as in the campaign editor and the old games, it is not.
 
 **Order** (`nextGroup`). The largest priority first. Equal: the group whose last definition stands in a later block. Still equal:
 the one with the higher number, the one that the compiler met later.

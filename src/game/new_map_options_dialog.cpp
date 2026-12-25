@@ -311,6 +311,12 @@ void t_new_map_options_dialog::change_alignment(t_button* button, int player, in
 	set_alignment(player, alignment);
 }
 
+// The two players exchange their colors, and with them the alignments.
+//
+// Retail bug: the arrows for the alignment do not go along. set_controls() makes them gray
+// in the line of a color that has only one alignment, and there they stay gray, also when
+// the player now has a color with a choice. The line that gets the color with one
+// alignment keeps arrows that work.
 VA(0x007c0a60, 0xa1)
 void t_new_map_options_dialog::change_color(t_button* button, int player, int change)
 {
@@ -330,7 +336,6 @@ void t_new_map_options_dialog::change_color(t_button* button, int player, int ch
 			break;
 	}
 
-	// The other player gets what this one had.
 	t_town_type alignment = m_setups[i].alignment;
 
 	set_color(i, setup.color);
@@ -718,7 +723,7 @@ void t_new_map_options_dialog::create_controls()
 		t_player_setup_controls& controls = m_controls[i];
 
 		name = format_string("player_%d", i + 1);
-		rect = m_bitmaps->find(name)->get_rect();
+		rect = m_bitmaps->find(name)->get_rect(); // Dead in retail (never read)
 		window_rect = m_bitmaps->find(name)->get_rect() + origin;
 		controls.window = new t_window(window_rect, k_invisible, m_background.get());
 		controls.window->set_visible(false);

@@ -131,8 +131,9 @@ def references(image: Pe, parts: list[Range]) -> dict[Range, list[list[tuple[int
     found = defaultdict(list)
     for part in parts:
         if part.section == ".text":
-            for rva in sorted(functions.keys() & range(part.start, part.end)):
-                code, end = image.read(rva, functions[rva].code), rva + functions[rva].code
+            starts = sorted(functions.keys() & range(part.start, part.end))
+            for rva, end in zip(starts, [*starts[1:], part.end]):       # up to the next one: its switch tables hold addresses, too
+                code = image.read(rva, functions[rva].code)
                 sites = [(site, coff.DIR32, image.dword(site) - image.base)
                          for site in fields[bisect_left(fields, rva):bisect_left(fields, end)]]
                 for at in range(len(code) - 4):

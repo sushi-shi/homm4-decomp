@@ -212,9 +212,7 @@ void t_adventure_object::on_move_end()
 {
 	if (!is_on_map())
 		return;
-	if (m_move_count == 0)
-		return;
-	if (--m_move_count > 0)
+	if (m_move_count == 0 || --m_move_count > 0)
 		return;
 	sink_object();
 	t_map_renderer::on_adv_object_moved(*m_map, m_map_id);
@@ -320,7 +318,8 @@ bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&
 	t_adv_map_point    adjacent_position;
 	t_map_point_2d     point;
 	t_map_point_2d     size = footprint.get_size();
-	int                direction;
+	t_map_point_2d     offset;
+	t_direction        direction;
 
 	for (point.row = 0; point.row < size.row; point.row++)
 	{
@@ -329,12 +328,13 @@ bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&
 			if (!footprint.is_trigger_cell(point))
 				continue;
 			position = m_position + point;
-			for (direction = 0; direction < k_direction_count; direction++)
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
-				adjacent_position = position + offsets[direction];
+				offset = offsets[direction];
+				adjacent_position = position + offset;
 				if (!m_map->is_valid(adjacent_position))
 					continue;
-				if (m_map->is_ramp_open(m_position + point, static_cast<t_direction>(direction)))
+				if (m_map->is_ramp_open(m_position + point, direction))
 					adjacent_position.on_bridge = !adjacent_position.on_bridge;
 				if (m_map->get_trigger_object(adjacent_position, static_cast<t_direction>((direction - 4) & 7), 0) == 0)
 					continue;
@@ -373,8 +373,9 @@ static void find_adjacent_space_helper(t_adv_map_point const& point, bool& found
 	bool is_excluded = false;
 
 	data.filter(point, is_excluded);
-	if (!is_excluded)
-		found = true;
+	if (is_excluded)
+		return;
+	found = true;
 }
 
 VA(0x004f9f40, 0x1db)
@@ -420,12 +421,13 @@ void t_find_nearby_space_scanner::pathfinder_callback(t_adventure_path_point con
 	if (m_map->get_adv_tile(point).has_ramp() && !point.on_bridge)
 		return;
 	// A cell where the army can be attacked is taken only if there is no other.
-	if (point.enemy_near && m_found)
-		return;
-	m_found = true;
-	*m_result = point;
-	if (!point.enemy_near)
-		done = true;
+	if (!point.enemy_near || !m_found)
+	{
+		m_found = true;
+		*m_result = point;
+		if (!point.enemy_near)
+			done = true;
+	}
 }
 
 VA(0x004fa3e0, 0x2cd)
@@ -506,7 +508,9 @@ void t_adventure_object::sink_object()
 VA(0x004fa760, 0x40)
 bool t_adventure_object::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	return get<short>(stream) == 0;
+	unsigned short version = get<unsigned short>(stream);
+
+	return version == 0;
 }
 
 bool t_adventure_object::is_removable() const
@@ -535,7 +539,8 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 	t_skill_mastery anti_stealth = get_anti_stealth_level();
 	int             range_squared = scouting_range * scouting_range * 4;
 	t_map_point_2d  size = get_footprint().get_size();
-	t_map_point_2d  center = m_position * 2 + size;
+	t_map_point_2d  position = m_position;
+	t_map_point_2d  center = position * 2 + size;
 	t_map_rect_2d   rect = get_visibility_rect(center, scouting_range, m_map->get_size());
 
 	t_map_rect_2d const& extent = overlay.get_extent();
@@ -560,14 +565,15 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 			{
 				int row_distance = point.row * 2 - center.row + 1;
 				int column_distance = point.column * 2 - center.column + 1;
+				int distance_squared = row_distance * row_distance + column_distance * column_distance;
 
-				if (row_distance * row_distance + column_distance * column_distance > range_squared)
-					continue;
+				if (distance_squared <= range_squared)
+				{
+					t_tile_visibility_data& data = overlay[point];
 
-				t_tile_visibility_data& data = overlay[point];
-
-				if (!data.is_visible() || data.get_anti_stealth() < anti_stealth)
-					data = t_tile_visibility_data(anti_stealth);
+					if (!data.is_visible() || data.get_anti_stealth() < anti_stealth)
+						data = t_tile_visibility_data(anti_stealth);
+				}
 			}
 		}
 	}
@@ -620,7 +626,7 @@ void t_adventure_object::mark_visibility(int level, t_map_segment_overlay<t_tile
 VA(0x004fab70, 0x1ee)
 void t_adventure_object::on_owner_changed(int new_player_number, int old_player_number)
 {
-	assert(m_map != 0);
+	assert(new_player_number != old_player_number);
 	if (is_on_map())
 	{
 		t_adventure_map* map = get_map();
@@ -668,7 +674,7 @@ void t_adventure_object::on_owner_changed(int new_player_number, int old_player_
 VA(0x004fad60, 0x12e)
 void t_adventure_object::on_scouting_range_changed(int new_range, int old_range)
 {
-	assert(m_map != 0);
+	assert(new_range != old_range);
 	if (is_on_map())
 	{
 		t_player* owner = get_owner();

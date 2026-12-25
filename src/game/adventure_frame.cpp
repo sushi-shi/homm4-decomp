@@ -6,6 +6,9 @@
 #include <assert.h>
 #include <fstream>
 #include <stdio.h>
+// The network messages of the debug build are written through a strstreambuf. The game does not use it
+// any more, but the place of the constructor of streambuf shows that it still reads the header.
+#include <strstream>
 
 #include "adventure_ai.h"
 #include "adventure_event_playback_base.h"
@@ -62,6 +65,7 @@
 #include "external_string.h"
 #include "flag_guard.h"
 #include "format_string.h"
+#include "function_handler.h"
 #include "game_application.h"
 #include "gateway_base.h"
 #include "hero.h"
@@ -86,7 +90,6 @@
 #include "obelisk_reward.h"
 #include "options.h"
 #include "options_dialog.h"
-#include "override_input_handler.h"
 #include "pixel_24.h"
 #include "player.h"
 #include "player_color.h"
@@ -106,6 +109,11 @@
 #include "score_computer.h"
 #include "scroll_menu.h"
 #include "scrollbar.h"
+// Nothing here names a shroud remover.
+//
+// Evidence: bitset::set and test of the players stand where a function that is no template calls them
+// directly, as this header does; here every use goes through operator[].
+#include "shroud_removers.h"
 #include "simple_dialog.h"
 #include "skill_choice_dialog.h"
 #include "skill_properties.h"
@@ -326,10 +334,9 @@ t_counted_ptr<t_dialog_cheat> g_cheats_window;
 // Evidence: its place in .bss, in front of the flags of force_end_turn and process_messages.
 DATA(0x00a992c8)
 bool g_enter_down_was_pressed = false;
-}
 
 VA(0x004a32a0, 0xed)
-static int get_local_player_number(t_counted_ptr<t_adventure_map> map)
+int get_local_player_number(t_counted_ptr<t_adventure_map> map)
 {
 	unsigned long player_id = get_network_manager()->get_local_player_id();
 	int           count = map->get_player_count();
@@ -347,7 +354,7 @@ static int get_local_player_number(t_counted_ptr<t_adventure_map> map)
 }
 
 VA(0x004a3390, 0xbe)
-static int get_next_human_player(t_counted_ptr<t_adventure_map> map, int player_number)
+int get_next_human_player(t_counted_ptr<t_adventure_map> map, int player_number)
 {
 	int result = player_number;
 	int count = map->get_player_count();
@@ -368,32 +375,10 @@ static int get_next_human_player(t_counted_ptr<t_adventure_map> map, int player_
 	}
 	return result;
 }
+}
 
 // The mouse scrolls the map when it is as near to the border of the window.
 int const k_scroll_border = 20;
-
-// What the game shows when it is won or lost.
-class t_win_lose_window : public t_window
-{
-public:
-	t_win_lose_window(t_window* parent, t_handler handler);
-
-	void cancel(); // by a key or by the mouse
-	void end(t_window* window);
-	t_screen_point const& get_bink_pos()
-	{
-		return m_origin;
-	}
-	t_bink_window& get_bink_window() const;
-	void init_bink(t_game_over_result result, t_window* parent, t_screen_point point, bool with_first_movie);
-
-private:
-	t_owned_ptr<t_override_input> m_input_handler;
-	t_counted_ptr<t_bink_window>  m_bink_window;
-	t_screen_point                m_origin; // of the movie
-	t_handler                     m_handler;
-	bool                          m_ended;
-};
 
 namespace
 {

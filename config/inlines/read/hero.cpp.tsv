@@ -90,7 +90,7 @@ t_hero::get_resurrection_cost() const	c77a6ede5691	read beside 2002, nothing los
 t_hero::get_right_click_text() const	40e3e32df665	read beside 2002, nothing lost
 t_hero::get_shots() const	5ab9b8c9d5e5	read beside 2002, nothing lost
 t_hero::get_skill(t_skill_type) const	05eea9ddbc1a	read beside 2002, nothing lost
-t_hero::get_skill_choices(const t_adventure_map &)	6f5e34f8a337	2002 sets one variable more to 0 in front of get_allowed_skills; `int total = 0` at the top costs the match (62.03) and does not fit the loop; before: 2002 sets one more variable before the allowed skills, not found
+t_hero::get_skill_choices(const t_adventure_map &)	dec9fd6e8ab4	in the form of 2002 now: size and calls equal; before: 2002 sets one variable more to 0 in front of get_allowed_skills; `int total = 0` at the top costs the match (62.03) and does not fit the loop; before: 2002 sets one more variable before the allowed skills, not found
 t_hero::get_skill_power(const t_skill &) const	616fa6c0b156	equal to 2002, 4 calls: the assertion at default, whose place and length (a condition of 12 bytes) are proven and whose words are ours, and result += ...; return result; at the end. 2002 has the same skills in the switch
 t_hero::get_skill_power(t_skill_type) const	a5ad49021517	read beside 2002, nothing lost
 t_hero::get_skills() const	c80b06e9ac08	read beside 2002, nothing lost

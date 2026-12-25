@@ -69,7 +69,7 @@ t_outpost::t_outpost(const std::string &)	b4f911769096	read beside 2002, nothing
 t_town::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6959fb44f8a5	read beside 2002, nothing lost
 t_town::add_prisoner(t_town_prisoner *)	bfdb3cc27aa2	read beside 2002, nothing lost
 t_town::adjust_population(int, int)	ad40641f78b5	read beside 2002, nothing lost
-t_town::ai_activation_value_drop(const t_creature_array &) const	91c835b00420	compiled with if (same_team(...) || empty()) return 0; in front of the return of the value: equal, 6 calls
+t_town::ai_activation_value_drop(const t_creature_array &) const	55cd771bec48	in the form of 2002 now: size and calls equal; before: compiled with if (same_team(...) || empty()) return 0; in front of the return of the value: equal, 6 calls
 t_town::ai_value(bool) const	3344f330d731	read beside 2002, nothing lost
 t_town::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	72a64fdf048a	read beside 2002, nothing lost
 t_town::apply_building_delay()	4d6de73a43a4	read beside 2002, nothing lost
@@ -84,7 +84,7 @@ t_town::captured(t_army *, t_adventure_frame *)	b85c42c94e44	compiled without th
 t_town::check_bonus_buildings(t_army *, t_window *, bool)	ecb51450dbaf	compiled without the test for can_act at the beginning: equal
 t_town::create_building(t_town_building)	b9da3145489b	compiled with a direct call of update_state, which is virtual in Complete: equal, 12 calls
 t_town::create_creatures(t_creature_type, int, int)	bfecdaf6d57c	compiled without the price in gold (the traits' cost is used directly): equal, with the assertion at the end, put in; its words are ours, it compares one local with 0
-t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	773b095ab875	compiled with the three questions the other way round and continue (if (!required_spells[spell] || ... != ... || ... != ...) continue;): equal, 28 calls; the two bytes are this jump, no place of a local
+t_town::create_spells(const std::bitset<k_spell_count> &, const std::bitset<k_spell_count> &, t_adventure_map &)	dad89a0e9ec6	in the form of 2002 now: size and calls equal; before: compiled with the three questions the other way round and continue (if (!required_spells[spell] || ... != ... || ... != ...) continue;): equal, 28 calls; the two bytes are this jump, no place of a local
 t_town::destroy()	0f4924fbf888	read beside 2002, nothing lost
 t_town::display_growth_breakdown_window(t_creature_type, t_window *)	2ffe01802404	equal to 2002
 t_town::display_growth_breakdown_window(t_town_building, t_window *)	2bdc12ff11ca	compiled without the plural name of the creature and without set_default_result: 113 calls each; what is left is the frame alone: nine places of 3 or 6 bytes, locals on the other side of 0x80

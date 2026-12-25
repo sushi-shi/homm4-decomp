@@ -134,7 +134,9 @@ functions with 65,880 calls:
 The rules of the Mac's page hold here, too. The type counts only where the function lives on unchanged: of 86 functions
 whose types differed 26 are the Mac's own code, which writes an array or a point value by value. The type must also be
 exact: a value of another type than the member makes a copy, so `put<int>` on an `unsigned long` member cannot stand, and
-then the member is the `int`. That gave 7 members their types. `config/reviews/mac.tsv` has a row for each function.
+then the member is the `int`. That gave 7 members their types. Build the users of the header, too: `get<int>` goes into a
+`long` member at `t_saved_game_header::version`, and with an `int` there `t_adventure_map::read` copies other helpers.
+`config/reviews/mac.tsv` has a row for each function.
 
 ## Statements that the release code cannot show
 

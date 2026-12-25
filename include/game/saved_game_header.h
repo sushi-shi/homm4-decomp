@@ -43,7 +43,9 @@ struct t_saved_game_header
 	int                 size;                         // rows, and columns
 	int                 teams[k_max_players];         // from 49, else 1
 	int                 turn_duration;                // from 51: in milliseconds, 0 without a limit
-	int                 version;                      // from 12 to 58
+	// Evidence: long, although read() takes an int from the stream: with an int member the compiler
+	// copies other helpers into t_adventure_map::read.
+	long                version;                      // from 12 to 58
 	// Chosen for the match, not proven: long, of which put<int> makes a copy.
 	long                expansion;                    // from 57
 }; // SIZE(t_saved_game_header, 0xb4)

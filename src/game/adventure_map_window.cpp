@@ -907,7 +907,7 @@ void t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_
 {
 	// Evidence: the second assertion of the debug build is about a counted pointer among the
 	// members; that it is the map is a guess, m_spell_cursor would fit too.
-	assert(targeter);
+	assert(targeter.get());
 	assert(m_adventure_map);
 	m_spell_targeter = targeter;
 	update_cursor();

@@ -96,9 +96,10 @@ def show(function: Function, args: argparse.Namespace) -> bool:
 
 
 def run(args: argparse.Namespace) -> int:
-    index, agree = Index(), True
+    from homm4.sema.second_target import SecondFunction
+    index, agree, kind = Index(), True, SecondFunction if args.second_target else Function
     for selector in args.target:
         if len(args.target) > 1:
             print(f"[selector: {selector}]")
-        agree &= show(Function(index, selector, not args.no_build), args)
+        agree &= show(kind(index, selector, not args.no_build), args)
     return 0 if agree else 1

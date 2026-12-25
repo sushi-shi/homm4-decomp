@@ -541,11 +541,11 @@ t_cached_ptr<t_battlefield_preset_map_in_game> get_battlefield_preset_map_resour
 }
 
 DATA(0x00aaee70)
-static t_bitmap_group_cache const k_layout_800("combat.0800");
+static t_bitmap_group_cache const k_bitmaps_800("combat.0800");
 DATA(0x00aaee68)
-static t_bitmap_group_cache const k_layout_1024("combat.1024");
+static t_bitmap_group_cache const k_bitmaps_1024("combat.1024");
 DATA(0x00aaee60)
-static t_bitmap_group_cache const k_layout_1280("combat.1280");
+static t_bitmap_group_cache const k_bitmaps_1280("combat.1280");
 
 // Dead in retail (never used)
 DATA(0x00aaee58)
@@ -718,13 +718,13 @@ void t_combat_window::initialize()
 	switch (rect.width())
 	{
 		case 800:
-			m_layout = k_layout_800.get();
+			m_layout = k_bitmaps_800.get();
 			break;
 		case 1024:
-			m_layout = k_layout_1024.get();
+			m_layout = k_bitmaps_1024.get();
 			break;
 		case 1280:
-			m_layout = k_layout_1280.get();
+			m_layout = k_bitmaps_1280.get();
 			break;
 	}
 	m_ready_creature = 0;

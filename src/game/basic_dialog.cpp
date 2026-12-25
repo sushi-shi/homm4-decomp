@@ -165,63 +165,6 @@ static t_screen_point const k_button_spacing(10, 0);
 
 int const k_text_spacing = 10;
 
-static t_screen_point find_extent(t_window_list::const_iterator begin, t_window_list::const_iterator end);
-static int            arrange(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
-                              t_screen_point spacing, t_screen_rect& rect, t_vertical_alignment alignment);
-static void           arrange_display_windows(t_window_list::iterator begin, t_window_list::iterator end,
-                                              t_window_list::iterator captions_begin, t_window_list::iterator captions_end,
-                                              t_screen_rect& rect, bool with_sizes, int max_width);
-
-// Puts everything into its place, each part below the one before. With an empty size only the
-// heights are right, since the width in which the parts are centered is not known yet.
-VA(0x00558b90, 0x4af)
-void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_screen_rect const& limits)
-{
-	t_screen_rect window_rect;
-	t_screen_rect rect(get_left_border(), get_top_border(), 0, 0);
-
-	if (size.right > 0)
-	{
-		rect.right = size.right - get_right_border();
-		rect.bottom = size.bottom - get_bottom_border();
-	}
-	if (m_title_window != 0)
-	{
-		window_rect = m_title_window->get_client_rect();
-		if (size.right > 0)
-			window_rect += t_screen_point((size.width() - window_rect.width()) / 2, 0);
-		m_title_window->move(window_rect);
-
-		int bottom = window_rect.bottom;
-
-		if (bottom > rect.top)
-			rect.top = bottom;
-	}
-	if (m_text != 0)
-	{
-		window_rect = m_text_background->get_client_rect();
-		if (rect.right > 0)
-			window_rect += t_screen_point((rect.width() - window_rect.width()) / 2 + rect.left, rect.top);
-		m_text_background->move(window_rect);
-		window_rect = m_text->get_client_rect() + t_screen_point(0, window_rect.top);
-		window_rect += t_screen_point(0, m_text_background->get_top_border());
-		if (rect.right > 0)
-			window_rect += t_screen_point((rect.width() - window_rect.width()) / 2 + rect.left, 0);
-		m_text->move(window_rect);
-		rect.top += m_text_background->get_height() + k_text_spacing;
-	}
-	int max_width = limits.width() - get_left_border() - get_right_border();
-
-	arrange_display_windows(m_display_windows.begin(), m_display_windows.end(), m_captions.begin(), m_captions.end(),
-	                        rect, with_sizes, max_width);
-
-	t_screen_point extent;
-	t_screen_point position; // Dead in retail (never used)
-
-	extent = find_extent(m_buttons.begin(), m_buttons.end());
-	arrange(m_buttons.begin(), m_buttons.end(), extent, k_button_spacing, rect, k_align_bottom);
-}
-
 // The width of the widest window and the height of the highest one.
 VA(0x00559040, 0x51)
 static t_screen_point find_extent(t_window_list::const_iterator begin, t_window_list::const_iterator end)
@@ -286,9 +229,104 @@ static int arrange(t_window_list::iterator begin, t_window_list::iterator end, t
 	return window_rect.right - left;
 }
 
+// As above, but each cell has a width of its own.
+VA(0x00559410, 0x1b6)
+static int arrange_with_size(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
+                             std::vector<int> const& widths, t_screen_point spacing, t_screen_rect& rect,
+                             t_vertical_alignment alignment)
+{
+	if (begin == end)
+		return 0;
+
+	t_screen_point          line_size = size;
+	int                     count = get_size(begin, end);
+	t_window_list::iterator window;
+	t_screen_point          point = rect.top_left();
+	t_screen_rect           window_rect;
+	int                     i;
+
+	line_size.x = 0;
+	for (i = 0; i < count; i++)
+		line_size.x += widths[i];
+	line_size.x += (count - 1) * spacing.x;
+	if (rect.right > 0)
+		point.x += (rect.width() - line_size.x) / 2;
+	if (alignment == k_align_bottom)
+		point.y += line_size.y;
+
+	int left = point.x;
+
+	i = 0;
+	for (window = begin; window != end; window++)
+	{
+		window_rect = (*window)->get_client_rect();
+		window_rect += point;
+		switch (alignment)
+		{
+		case k_align_center:
+			window_rect += t_screen_point(0, (size.y - window_rect.height()) / 2);
+			break;
+		case k_align_bottom:
+			window_rect += t_screen_point(0, -window_rect.height());
+			break;
+		}
+		window_rect += t_screen_point((widths[i] - window_rect.width()) / 2, 0);
+		(*window)->move(window_rect);
+		point.x += widths[i] + spacing.x;
+		i++;
+	}
+	rect.top += line_size.y + spacing.y;
+	return window_rect.right - left;
+}
+
+// Puts the windows side by side and their captions below them.
+VA(0x00559210, 0x1fe)
 static int arrange_display_window_line(t_window_list::iterator begin, t_window_list::iterator end,
                                        t_window_list::iterator captions_begin, t_window_list::iterator captions_end,
-                                       t_screen_rect& rect, bool with_sizes);
+                                       t_screen_rect& rect, bool with_sizes)
+{
+	t_screen_point extent;
+	t_screen_point caption_extent;
+	int            result = 0;
+	int            width;
+
+	extent = find_extent(begin, end);
+	caption_extent = find_extent(captions_begin, captions_end);
+	if (extent.x < caption_extent.x)
+		extent.x = caption_extent.x;
+	caption_extent.x = extent.x;
+	if (with_sizes && captions_begin != captions_end)
+	{
+		std::vector<int>        widths;
+		t_window_list::iterator window;
+		t_window_list::iterator caption;
+
+		caption = captions_begin;
+		for (window = begin; window != end; window++)
+		{
+			int size = (*window)->get_width();
+
+			if (caption != captions_end)
+			{
+				if (size < (*caption)->get_width())
+					size = (*caption)->get_width();
+				caption++;
+			}
+			widths.push_back(size);
+		}
+		result = arrange_with_size(begin, end, extent, widths, k_window_spacing, rect, k_align_bottom);
+		width = arrange_with_size(captions_begin, captions_end, caption_extent, widths, k_caption_spacing, rect,
+		                          k_align_top);
+	}
+	else
+	{
+		result = arrange(begin, end, extent, k_window_spacing, rect, k_align_bottom);
+		width = arrange(captions_begin, captions_end, caption_extent, k_caption_spacing, rect, k_align_top);
+	}
+	if (result < width)
+		result = width;
+	return result;
+}
 
 // Divides the windows into lines that are not wider than max_width. The whole width tells how many
 // lines there must be, and each takes windows until it is as wide as its share of it. If the last
@@ -348,107 +386,54 @@ static void arrange_display_windows(t_window_list::iterator begin, t_window_list
 	}
 }
 
-static int arrange_with_size(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
-                             std::vector<int> const& widths, t_screen_point spacing, t_screen_rect& rect,
-                             t_vertical_alignment alignment);
-
-// Puts the windows side by side and their captions below them.
-VA(0x00559210, 0x1fe)
-static int arrange_display_window_line(t_window_list::iterator begin, t_window_list::iterator end,
-                                       t_window_list::iterator captions_begin, t_window_list::iterator captions_end,
-                                       t_screen_rect& rect, bool with_sizes)
+// Puts everything into its place, each part below the one before. With an empty size only the
+// heights are right, since the width in which the parts are centered is not known yet.
+VA(0x00558b90, 0x4af)
+void t_basic_dialog::arrange_all(t_screen_rect const& size, bool with_sizes, t_screen_rect const& limits)
 {
+	t_screen_rect window_rect;
+	t_screen_rect rect(get_left_border(), get_top_border(), 0, 0);
+
+	if (size.right > 0)
+	{
+		rect.right = size.right - get_right_border();
+		rect.bottom = size.bottom - get_bottom_border();
+	}
+	if (m_title_window != 0)
+	{
+		window_rect = m_title_window->get_client_rect();
+		if (size.right > 0)
+			window_rect += t_screen_point((size.width() - window_rect.width()) / 2, 0);
+		m_title_window->move(window_rect);
+
+		int bottom = window_rect.bottom;
+
+		if (bottom > rect.top)
+			rect.top = bottom;
+	}
+	if (m_text != 0)
+	{
+		window_rect = m_text_background->get_client_rect();
+		if (rect.right > 0)
+			window_rect += t_screen_point((rect.width() - window_rect.width()) / 2 + rect.left, rect.top);
+		m_text_background->move(window_rect);
+		window_rect = m_text->get_client_rect() + t_screen_point(0, window_rect.top);
+		window_rect += t_screen_point(0, m_text_background->get_top_border());
+		if (rect.right > 0)
+			window_rect += t_screen_point((rect.width() - window_rect.width()) / 2 + rect.left, 0);
+		m_text->move(window_rect);
+		rect.top += m_text_background->get_height() + k_text_spacing;
+	}
+	int max_width = limits.width() - get_left_border() - get_right_border();
+
+	arrange_display_windows(m_display_windows.begin(), m_display_windows.end(), m_captions.begin(), m_captions.end(),
+	                        rect, with_sizes, max_width);
+
 	t_screen_point extent;
-	t_screen_point caption_extent;
-	int            result = 0;
-	int            width;
+	t_screen_point position; // Dead in retail (never used)
 
-	extent = find_extent(begin, end);
-	caption_extent = find_extent(captions_begin, captions_end);
-	if (extent.x < caption_extent.x)
-		extent.x = caption_extent.x;
-	caption_extent.x = extent.x;
-	if (with_sizes && captions_begin != captions_end)
-	{
-		std::vector<int>        widths;
-		t_window_list::iterator window;
-		t_window_list::iterator caption;
-
-		caption = captions_begin;
-		for (window = begin; window != end; window++)
-		{
-			int size = (*window)->get_width();
-
-			if (caption != captions_end)
-			{
-				if (size < (*caption)->get_width())
-					size = (*caption)->get_width();
-				caption++;
-			}
-			widths.push_back(size);
-		}
-		result = arrange_with_size(begin, end, extent, widths, k_window_spacing, rect, k_align_bottom);
-		width = arrange_with_size(captions_begin, captions_end, caption_extent, widths, k_caption_spacing, rect,
-		                          k_align_top);
-	}
-	else
-	{
-		result = arrange(begin, end, extent, k_window_spacing, rect, k_align_bottom);
-		width = arrange(captions_begin, captions_end, caption_extent, k_caption_spacing, rect, k_align_top);
-	}
-	if (result < width)
-		result = width;
-	return result;
-}
-
-// As above, but each cell has a width of its own.
-VA(0x00559410, 0x1b6)
-static int arrange_with_size(t_window_list::iterator begin, t_window_list::iterator end, t_screen_point size,
-                             std::vector<int> const& widths, t_screen_point spacing, t_screen_rect& rect,
-                             t_vertical_alignment alignment)
-{
-	if (begin == end)
-		return 0;
-
-	t_screen_point          line_size = size;
-	int                     count = get_size(begin, end);
-	t_window_list::iterator window;
-	t_screen_point          point = rect.top_left();
-	t_screen_rect           window_rect;
-	int                     i;
-
-	line_size.x = 0;
-	for (i = 0; i < count; i++)
-		line_size.x += widths[i];
-	line_size.x += (count - 1) * spacing.x;
-	if (rect.right > 0)
-		point.x += (rect.width() - line_size.x) / 2;
-	if (alignment == k_align_bottom)
-		point.y += line_size.y;
-
-	int left = point.x;
-
-	i = 0;
-	for (window = begin; window != end; window++)
-	{
-		window_rect = (*window)->get_client_rect();
-		window_rect += point;
-		switch (alignment)
-		{
-		case k_align_center:
-			window_rect += t_screen_point(0, (size.y - window_rect.height()) / 2);
-			break;
-		case k_align_bottom:
-			window_rect += t_screen_point(0, -window_rect.height());
-			break;
-		}
-		window_rect += t_screen_point((widths[i] - window_rect.width()) / 2, 0);
-		(*window)->move(window_rect);
-		point.x += widths[i] + spacing.x;
-		i++;
-	}
-	rect.top += line_size.y + spacing.y;
-	return window_rect.right - left;
+	extent = find_extent(m_buttons.begin(), m_buttons.end());
+	arrange(m_buttons.begin(), m_buttons.end(), extent, k_button_spacing, rect, k_align_bottom);
 }
 
 VA(0x005595d0, 0x11f)

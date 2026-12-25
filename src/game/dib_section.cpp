@@ -36,7 +36,7 @@ void construct_dib_section16(int width, int height, int red_mask, int green_mask
 
 	handle = CreateDIBSection(dc, reinterpret_cast<BITMAPINFO*>(&header), DIB_RGB_COLORS, &data_ptr, 0, 0);
 
-	unsigned int size = width * sizeof(unsigned short) + 3;
+	int bytes_per_line = width * sizeof(unsigned short) + 3;
 
-	pitch = size - size % 4;
+	pitch = bytes_per_line - (bytes_per_line & 3);
 }

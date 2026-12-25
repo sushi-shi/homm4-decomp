@@ -130,12 +130,32 @@ void t_player::common_construct()
 VA(0x007e00d0, 0x15f)
 void t_player::add(t_caravan* caravan)
 {
+#ifndef NDEBUG
+	t_caravan_set::iterator i;
+
+	for (i = m_caravans.begin(); i != m_caravans.end(); i++)
+	{
+		assert(caravan != *i);
+		assert((*i)->get_owner() == this);
+	}
+	assert(caravan->get_owner() == this);
+#endif
 	m_caravans.insert(caravan);
 }
 
 VA(0x007e0230, 0x158)
 void t_player::add(t_adv_dwelling* dwelling)
 {
+#ifndef NDEBUG
+	std::list<t_counted_ptr<t_adv_dwelling> >::iterator j;
+
+	for (j = m_dwellings.begin(); j != m_dwellings.end(); j++)
+	{
+		assert(dwelling != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(dwelling->get_owner() == this);
+#endif
 	std::list<t_counted_ptr<t_adv_dwelling> >::reverse_iterator i;
 
 	for (i = m_dwellings.rbegin(); i != m_dwellings.rend(); i++)
@@ -152,6 +172,17 @@ void t_player::add(t_adv_dwelling* dwelling)
 VA(0x007e0390, 0x163)
 void t_player::add_army(t_army* army)
 {
+#ifndef NDEBUG
+	t_army_array::iterator j;
+
+	assert(!army->is_graveyard());
+	for (j = m_armies->begin(); j != m_armies->end(); j++)
+	{
+		assert(army != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(army->get_owner() == this);
+#endif
 	t_army_array::reverse_iterator i;
 
 	for (i = m_armies->rbegin(); i != m_armies->rend(); i++)
@@ -168,6 +199,17 @@ void t_player::add_army(t_army* army)
 VA(0x007e0500, 0x16c)
 void t_player::add_graveyard(t_army* graveyard)
 {
+#ifndef NDEBUG
+	t_army_array::iterator j;
+
+	assert(graveyard->is_graveyard());
+	for (j = m_graveyards->begin(); j != m_graveyards->end(); j++)
+	{
+		assert(graveyard != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(graveyard->get_owner() == this);
+#endif
 	t_army_array::reverse_iterator i;
 
 	for (i = m_graveyards->rbegin(); i != m_graveyards->rend(); i++)
@@ -200,6 +242,16 @@ void t_player::add(t_sanctuary* sanctuary)
 VA(0x007e07d0, 0x158)
 void t_player::add_garrison(t_ownable_garrisonable_adv_object* garrison)
 {
+#ifndef NDEBUG
+	t_garrison_list::iterator j;
+
+	for (j = m_garrisons.begin(); j != m_garrisons.end(); j++)
+	{
+		assert(garrison != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(garrison->get_owner() == this);
+#endif
 	t_garrison_list::reverse_iterator i;
 
 	for (i = m_garrisons.rbegin(); i != m_garrisons.rend(); i++)
@@ -232,6 +284,16 @@ void t_player::add(t_quest_origin_site* site)
 VA(0x007e0a20, 0xef)
 void t_player::add_object(t_adventure_object* object)
 {
+#ifndef NDEBUG
+	std::vector<t_counted_ptr<t_adventure_object> >::iterator j;
+
+	for (j = m_objects.begin(); j != m_objects.end(); j++)
+	{
+		assert(object != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(object->get_owner() == this);
+#endif
 	std::vector<t_counted_ptr<t_adventure_object> >::reverse_iterator i;
 
 	for (i = m_objects.rbegin(); i != m_objects.rend(); i++)
@@ -248,6 +310,16 @@ void t_player::add_object(t_adventure_object* object)
 VA(0x007e0b10, 0x14b)
 void t_player::add_town(t_town* town)
 {
+#ifndef NDEBUG
+	t_town_list::iterator j;
+
+	for (j = m_towns->begin(); j != m_towns->end(); j++)
+	{
+		assert(town != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(town->get_owner() == this);
+#endif
 	t_town_list::reverse_iterator i;
 
 	for (i = m_towns->rbegin(); i != m_towns->rend(); i++)
@@ -264,6 +336,16 @@ void t_player::add_town(t_town* town)
 VA(0x007e0c60, 0xef)
 void t_player::add(t_mine* mine)
 {
+#ifndef NDEBUG
+	std::vector<t_counted_ptr<t_mine> >::iterator j;
+
+	for (j = m_mines.begin(); j != m_mines.end(); j++)
+	{
+		assert(mine != *j);
+		assert((*j)->get_owner() == this);
+	}
+	assert(mine->get_owner() == this);
+#endif
 	std::vector<t_counted_ptr<t_mine> >::reverse_iterator i;
 
 	for (i = m_mines.rbegin(); i != m_mines.rend(); i++)
@@ -1435,11 +1517,13 @@ void t_player::set_password(std::string const& password)
 	m_has_password = true;
 }
 
+// Evidence: 2002 sets the flag without a call and has no clear_password here. In Complete the call is needed: with a plain
+// assignment the compiler copies _Tidy into clear_password, and the original calls it.
 VA(0x007e4290, 0xe2)
 void t_player::set_to_computer()
 {
 	clear_password();
-	m_is_local = true;
+	set_local_flag(true);
 	m_is_computer = true;
 }
 

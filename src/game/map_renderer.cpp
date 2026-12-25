@@ -4764,8 +4764,8 @@ void t_map_renderer::set_view_passability(bool view_passability)
 //
 // Each tile has 16 by 16 subtiles, and the low bits of the result tell the subtile. The point is looked up on a level tile:
 //
-//        /\            top edge of the tile at the column of the point, where the heights of its corners put it
-//       /| \
+//        /\            top edge of the tile at the column of the point, where the heights of
+//       /| \           its corners put it
 //       \| /           y, from there to the lower edge
 //        \/
 //

@@ -354,8 +354,6 @@ double t_spell_anti_magic::get_spell_protection(t_combat_creature const& target)
 	return result;
 }
 
-// Evidence: the debug build of 2002 has every call of this text at the same byte. The code is the game's as soon as 2,368 more
-// symbols stand in front of the unit (`homm4 vc6 symbols`); with ours the compiler takes two operands in the other order.
 VA(0x006156e0, 0x34a)
 double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 {
@@ -1574,6 +1572,7 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 		t_combat_creature::t_effect_map effects;
 		t_attack_angle const&           angle = *angles.get_closest();
 
+		assert(angle.position != creature->get_cell_position());
 		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
 		                                 false, strikes_first);
 
@@ -1583,7 +1582,9 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 		target.get_melee_exchange_effect(*creature, target.get_combat_movement(), effects, angle, creature->get_cell_position(), true,
 		                                 true, strikes_first);
 
-		double value = creature->get_ai_value(effects[creature]) - target.get_ai_value(effects[&target]) - normal_value;
+		double value = creature->get_ai_value(effects[creature]) - target.get_ai_value(effects[&target]);
+
+		value -= normal_value;
 
 		if (best_value < value)
 			best_value = value;

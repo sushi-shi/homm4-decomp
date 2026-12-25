@@ -72,6 +72,28 @@ t_string_table::t_string_table(t_string_table const& other)
 {
 }
 
+// Dead in retail (never called): the same texts with a dot and the suffix behind each key, as in "no_room.dwelling".
+//
+// Evidence: the debug build of 2002 has it; all calls stand at its places.
+t_string_table::t_string_table(t_string_table const& other, std::string const& suffix)
+	: m_table(other.m_table)
+{
+	t_table::iterator row = m_table.begin();
+	t_table::iterator last = m_table.end();
+
+	for (; row != last; row++)
+	{
+		if (is_table_entry(*row))
+		{
+			std::string& key = row->front();
+
+			key += '.';
+			key += suffix;
+		}
+	}
+	create_index_vector(m_table).swap(m_index);
+}
+
 // Dead in retail (never called):
 unsigned int const* t_string_table::do_find(std::string const& key) const
 {
@@ -86,10 +108,9 @@ unsigned int const* t_string_table::do_find(std::string const& key) const
 // Dead in retail (never called):
 void t_string_table::import(t_table const& table)
 {
-	std::vector<unsigned int> new_index = create_index_vector(table);
-	t_table                   new_table = table;
+	t_table new_table = table;
 
-	new_index.swap(m_index);
+	create_index_vector(table).swap(m_index);
 	new_table.swap(m_table);
 }
 

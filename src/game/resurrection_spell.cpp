@@ -166,7 +166,7 @@ t_mouse_window* t_resurrection_spell::mouse_move(t_screen_point const& point, st
 		// Evidence: the game looks the cell up and does not use it. The debug build of 2002 has a call
 		// of the length of the last line behind it, and none beside get_caster() above.
 		t_battlefield_cell& cell = battlefield.get_cell(position);
-		bool                defender = caster.belongs_to_defender();
+		bool                defender = caster.belongs_to_defender(); // Dead in retail (never read)
 
 		battlefield.select_target(0);
 		targets = battlefield.get_creatures_with_casualties(point, true, true);
@@ -229,7 +229,7 @@ bool t_resurrection_spell::left_click(t_screen_point const& point)
 {
 	t_combat_creature_list targets;
 	// Evidence: the game calls get_caster() here and does not use the result; for what is a guess.
-	bool                   defender = get_caster()->belongs_to_defender();
+	bool                   defender = get_caster()->belongs_to_defender(); // Dead in retail (never read)
 
 	targets = get_targets(point);
 

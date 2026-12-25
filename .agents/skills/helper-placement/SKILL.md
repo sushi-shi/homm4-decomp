@@ -17,10 +17,11 @@ from the first object that needed it, in the order of its first use there.
 
 - An inline function in another unit's object than its own stood in a header.
 - `homm4 sema shape --helpers UNIT` names the inline functions that this unit needed
-  first in 2002 and ours does not call. `config/inlines/lost.tsv` has the open ones.
+  first in the debug build and ours does not call. `config/inlines/lost.tsv` has the
+  open ones.
 - `homm4 sema inlines FUNCTION` lists the helpers whose text or distance fits a
   place in a function. That code looks alike is a weak witness; that the size and
-  the calls of 2002 come out is a strong one.
+  the calls of the debug build come out is a strong one.
 - The texts of asserts in inline functions name their headers.
 
 ## Route 2: copies across units

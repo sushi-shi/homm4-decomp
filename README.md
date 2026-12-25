@@ -132,6 +132,7 @@ commands are those of homm3-decomp wherever both projects have them.
 
 ## License
 
-Project-authored source and tooling use [CC0 1.0](LICENSE). Files with their
-own notices, notably everything under `vendor/`, keep their terms; retail
-inputs, compiler binaries and game assets are excluded.
+The project's own source and tools are [CC0 1.0](LICENSE). Files with their
+own notices, such as those in `vendor/`, keep their terms;
+[vendor/README.md](vendor/README.md) says where each comes from. The original
+programs, the compilers and the game's data are not covered.

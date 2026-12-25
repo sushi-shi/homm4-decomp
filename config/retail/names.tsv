@@ -1952,7 +1952,7 @@ rva	kind	unit	name
 0x699f98	data	army_mover	_?profile_marker@?1??do_movement@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x699fc8	data	army_mover	_?profile_marker@?BA@??do_hidden_move@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x699ff0	data	army_mover	_?profile_marker@?6??do_hidden_move@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
-0x69a020	data	army_mover	_?profile_marker@?9??finish_path@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
+0x69a020	data	army_mover	_?profile_marker@?L@??finish_path@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x69a048	data	army_mover	_?profile_marker@?1??finish_path@t_army_mover@@IAEXXZ@4Vt_profile_marker@@A
 0x69a078	data	army_mover	_k_tile_size
 0x6a0b88	data	attack	_k_battlefield_subcell_size

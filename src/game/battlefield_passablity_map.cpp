@@ -34,7 +34,7 @@ t_battlefield_passablity_map::~t_battlefield_passablity_map()
 VA(0x00584400, 0x170)
 void t_battlefield_passablity_map::read(std::streambuf& stream, int version)
 {
-	int            map_version = ::get<int>(stream);
+	int            map_version = ::get<int>(stream); // nobody looks at the version
 	int            size = ::get<int>(stream);
 	int            tile_height = ::get<int>(stream);
 	t_screen_point view_size;

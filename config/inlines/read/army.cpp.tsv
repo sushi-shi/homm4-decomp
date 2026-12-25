@@ -12,8 +12,8 @@ name	hash	note
 -::t_graveyard_footprint::is_trigger_cell(const t_map_point_2d &) const	11664b9bcd20	0x520b30: the names are built in place
 -::write_events(std::streambuf &, const std::vector<t_counted_ptr<t_event> > &)	b176d5547c96	0x520b30: the names are built in place
 get_charm_skill_level(const t_hero *, t_skill_type)	65fea23b1575	0x520b30: the names are built in place
-get_charmed_creatures(t_creature_array &, const t_creature_array &, int, const t_hero &)	60fa2817373e	compiled with mastery + 1 in the index (3 bytes; breaks do_charm, 99.50), two int locals more that no code uses (3 bytes each in this small frame) and get_skill beyond 0x80 in the table of virtual functions, has_ability not (3 bytes): equal, 15 calls
-get_diplomacy_creatures(t_creature_array &, const t_creature_array &, const t_creature_array &, int, const t_hero &)	963a541e19c1	compiled with mastery + 1 in the index (3 bytes), a copy of a parameter in a local (int x = power, 6 bytes in front of the first call; which parameter is not known) and get_skill beyond 0x80 in the table of virtual functions (3 bytes): equal, 20 calls. Locals that no code uses cost nothing in this function
+get_charmed_creatures(t_creature_array &, const t_creature_array &, int, const t_hero &)	60fa2817373e	compiled with mastery + 1 in the index (3 bytes), two int locals more that no code uses (3 bytes each in this small frame) and get_skill beyond 0x80 in the table of virtual functions, has_ability not (3 bytes): equal, 15 calls. In Complete the local itself holds mastery + 1: its copy in do_charm has an inc behind the look into the table that nothing uses
+get_diplomacy_creatures(t_creature_array &, const t_creature_array &, const t_creature_array &, int, const t_hero &)	963a541e19c1	compiled with mastery + 1 in the index (3 bytes), a copy of a parameter in a local (int x = power, 6 bytes in front of the first call; which parameter is not known) and get_skill beyond 0x80 in the table of virtual functions (3 bytes): equal, 20 calls. Locals that no code uses cost nothing in this function. In Complete the local itself holds mastery + 1: its copy in do_charm has an inc behind the look into the table that nothing uses
 get_skill_power(const t_hero *, t_skill_type)	11df6605c7e0	0x520b30: the names are built in place
 merge(t_creature_array &, t_creature_array &)	74cccfcdb8a7	0x520b30: the names are built in place
 remove(t_creature_array &, const t_creature_array &)	b86d320b869c	0x520b30: the names are built in place
@@ -24,14 +24,14 @@ t_army::add_to_owner_lists()	11339ae13dbe	0x520b30: the names are built in place
 t_army::add_to_owner_object_list()	3d464952a363	0x520b30: the names are built in place
 t_army::ai_get_wander_direction() const	ea7c318c7efa	0x520b30: the names are built in place
 t_army::ai_set_wander_direction(int)	e1fe1f9b0c63	0x520b30: the names are built in place
-t_army::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	67f9b6589b03	see the comment: 2002 returns 0 at once and copies the point twice; all calls equal
+t_army::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	b26c8dc7281c	2002 returns 0 at once where the first two zeros go into the value here (see the comment); compiled so: equal, with t_adventure_map::operator[] for the tile; exact with SP5 and RTM; before: see the comment: 2002 returns 0 at once and copies the point twice; all calls equal
 t_army::blocks_army(const t_creature_array &, t_path_search_type) const	c1c2aafbade1	the owner's number is a local, as in 2002: equal now
 t_army::can_be_hidden() const	11664b9bcd20	0x520b30: the names are built in place
 t_army::change_movement(int)	94a3fb799d84	0x520b30: the names are built in place
 t_army::compute_initial_alignment_and_xp()	2f8b2ff1c305	0x520b30: the names are built in place
 t_army::compute_scouting_range() const	24ffed26e685	0x520b30: the names are built in place
 t_army::destroy()	98e190ee0a4b	0x520b30: the names are built in place
-t_army::do_charm(t_army *, t_adventure_frame *)	8a55ea4a7c47	compiled without Complete's messages for the other player, with the case ok in front of buy, the full army dialog made here, `continue` in the loop of the costs, the result of the dialog and own_experience as locals, charm_value = gain without the experience: all distances equal but two; left: 1 byte in the lines on charm_resistance and diplomacy_resistance, and a call without argument on a far object where Complete has empty() and create_army for the diplomacy creatures
+t_army::do_charm(t_army *, t_adventure_frame *)	df5048292762	compiled without Complete's messages for the other player, the full army dialog made here, continue in the loop of the costs and the result of the dialog as a local: all distances equal but two; left: 1 byte in the lines on charm_resistance and diplomacy_resistance, and a call without argument on a far object where Complete has empty() and create_army for the diplomacy creatures. From 2002 are the case ok in front of buy, gain and own_experience as locals (exact with SP5 and RTM). 2002 asks for its own experience first, Complete for that of the army: its code has the two calls in this order; before: compiled without Complete's messages for the other player, with the case ok in front of buy, the full army dialog made here, `continue` in the loop of the costs, the result of the dialog and own_experience as locals, charm_value = gain without the experience: all distances equal but two; left: 1 byte in the lines on charm_resistance and diplomacy_resistance, and a call without argument on a far object where Complete has empty() and create_army for the diplomacy creatures
 t_army::execute_script(t_army_scriptable_event, t_army *)	d50ac8922ebd	equal but for execute, which was virtual in 2002 (+12), and two locals more there; compiled: the 43 calls agree, left one difference of 6 bytes, a place in the frame
 t_army::expend_all_movement()	684a862594b6	0x520b30: the names are built in place
 t_army::expend_embarkation_movement()	119186ca8ef7	0x520b30: the names are built in place
@@ -54,12 +54,12 @@ t_army::get_scouting_range() const	755c5a6d01a1	0x520b30: the names are built in
 t_army::get_subimage_depth_offset(int) const	293a84fd343e	0x520b30: the names are built in place
 t_army::get_version() const	21669551f51c	0x520b30: the names are built in place
 t_army::init()	9a1a2ab31b5f	m_initial_growth has 16 bits in 2002 (or another of the members set to -1); compiled so: all 15 calls, left 3 bytes: m_model lies farther than 0x80 there
-t_army::initialize(t_adventure_map &)	63378a358772	the point is copied twice in 2002, into a local; the reference is what the game's code needs; compiled so: equal
+t_army::initialize(t_adventure_map &)	af2166e76b3a	equal to 2002: the tile comes from t_adventure_map::operator[], which takes the point by value; exact with SP5 and RTM; before: the point is copied twice in 2002, into a local; the reference is what the game's code needs; compiled so: equal
 t_army::is_boat() const	65e4aa68bcd8	0x520b30: the names are built in place
 t_army::is_graveyard() const	d67b9055bab6	0x520b30: the names are built in place
 t_army::is_removable() const	11664b9bcd20	0x520b30: the names are built in place
 t_army::is_triggered_by(const t_creature_array &) const	9560b24499e5	0x520b30: the names are built in place
-t_army::is_visible_to(int) const	dad90f9d09e7	the point is copied twice in 2002, t_level_map_point_2d of a t_level_map_point_2d; a local breaks the game's code; compiled so: equal
+t_army::is_visible_to(int) const	e27884216c63	equal to 2002: the tile comes from t_adventure_map::operator[], which takes the point by value; exact with SP5 and RTM; before: the point is copied twice in 2002, t_level_map_point_2d of a t_level_map_point_2d; a local breaks the game's code; compiled so: equal
 t_army::leave_boat(const t_level_map_point_2d &)	f878734b7f22	compiled without the event for the playback and its local for the old position: equal
 t_army::move(const t_level_map_point_2d &)	52943fa6ffe5	0x520b30: the names are built in place
 t_army::on_begin_turn()	d274928887f6	0x520b30: the names are built in place

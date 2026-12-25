@@ -60,7 +60,7 @@ static t_spell const k_generic_spells[5] = {
 };
 
 DATA(0x0097a7e0)
-static float const k_maximum_magic_value = 0.05f; // the part of the army's value that magic can add
+static float const k_minimum_magic_value = 0.05f; // magic counts at least this part of the army
 
 DATA(0x0097a7e4)
 static float const k_necromancy_values[k_skill_mastery_count] = { 0.1f, 0.04545f, 0.04347f, 0.04166f, 0.04f };
@@ -98,7 +98,8 @@ static int const   k_estates_values[k_skill_mastery_count] = { 700, 1050, 1400, 
 DATA(0x0097a8c0)
 static float const k_charm_maximums[k_skill_mastery_count] = { 60, 120, 180, 240, 300 };
 
-// The combat itself has 80 for basic.
+// Retail bug: Advanced has the number of Basic. The game raises undead for 80 there, see
+// k_necromancy_limits.
 DATA(0x0097a8d4)
 static float const k_necromancy_maximums[k_skill_mastery_count] = { 40, 40, 120, 160, 200 };
 
@@ -143,6 +144,8 @@ float ai_extract_damage(float value)
 	return value * 0.6f;
 }
 
+// Retail bug: the artifacts give percent and the skills levels, and both are divided by 10. So an
+// artifact that makes a spell stronger by 25 percent counts as 250.
 VA(0x00519070, 0x178)
 float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero)
 {
@@ -536,6 +539,7 @@ float ai_value_of_resistance_increase(t_hero const* hero, t_skill_mastery master
 	return hero->ai_value() * k_resistance_values[mastery];
 }
 
+// Retail bug: the growth is looked up and not used, so of each dwelling only one creature counts.
 VA(0x00519950, 0x194)
 float ai_value_of_nobility_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
@@ -596,8 +600,8 @@ float ai_value_of_estates_increase(t_hero const* hero, t_skill_mastery mastery, 
 	return k_estates_values[mastery] * army->get_owner()->get_material_value(k_gold);
 }
 
-// Retail bug: the wood and the ore are multiplied from the second mastery on,
-// and crystal counts twice.
+// Retail bug: the wood and the ore are multiplied from the second mastery on, and crystal counts
+// twice, the gems not at all.
 VA(0x00519b10, 0xdc)
 float ai_value_of_mining(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
@@ -652,7 +656,7 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 		float value = ai_value_of_generic_damage_spell_amount(hero,
 		                                                       (hero->get_level() + 10 + power) * (additional_bonus + bonus));
 
-		return maximum(army->ai_value() * k_maximum_magic_value, value);
+		return maximum(army->ai_value() * k_minimum_magic_value, value);
 	}
 
 	float value = ai_value_of_generic_damage_spell_amount(hero, power * bonus);
@@ -832,8 +836,10 @@ float ai_average_skill_value(float cost, t_skill_type first, t_skill_type last, 
 	return result;
 }
 
-// Retail bug: here and below the value is that of the basic mastery, which a hero who knows the
-// skill already has, and without any skill 0 is divided by 0.
+// Retail bug: here and below the value is asked for the basic mastery, which the hero has already.
+// It is 0, less than the price, so no skill is ever counted, and 0 is divided by 0 for every hero.
+// The result is no number and never above 0: the computer does not go to a War Institute or a
+// library, and its heroes learn nothing there.
 VA(0x0051a420, 0x10d)
 float ai_average_of_upgradable_skill_value(float cost, t_skill_type first, t_skill_type last, t_creature_array const* army,
                                            t_single_use_object const* object)
@@ -1104,7 +1110,7 @@ float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army
 	float power = mastery * 10 + (mastery + 3) * hero->get_level() + 30;
 	float value = ai_value_of_generic_damage_spell_amount(hero, power * bonus);
 
-	return maximum(army->ai_value() * k_maximum_magic_value, value);
+	return maximum(army->ai_value() * k_minimum_magic_value, value);
 }
 
 VA(0x0051aa80, 0x2e)
@@ -1194,6 +1200,8 @@ float ai_value_of_generic_mass_healing_spell(t_hero const* hero, t_spell spell, 
 	return result;
 }
 
+// Retail bug: where a spell has a creature of its own, its power is the number of creatures that
+// come, not what they are worth. So the computer sees next to nothing in these spells.
 float ai_value_of_summoning_spell(t_hero const* hero, t_spell spell)
 {
 	return ai_get_spell_damage(spell, hero);
@@ -1233,6 +1241,7 @@ float ai_value_of_generic_spell(t_hero const* hero, t_spell spell, t_creature_ar
 	case k_spell_sanctuary:
 		return value * 0.005;
 	case k_spell_summon_boat:
+		// Retail bug: the boat is worth the more, the less water the map has.
 		return army->get_map()->get_ai().get_land_coverage() * value;
 	}
 	return ai_value_of_multiplicative_spell(value, spell);
@@ -1588,7 +1597,7 @@ bool t_artifact_value_visitor::visit_combat(t_artifact_prop::t_combat& effect)
 			m_value += m_army->ai_value_creatures(true) * factor;
 		break;
 	}
-	case k_artifact_effect_creature_defense:
+	case k_artifact_effect_demon_slayer:
 	{
 		float hero_value = hero->ai_value() * 0.3f;
 		float army_value = m_army->ai_value_creatures(true) * 0.2247f;
@@ -1659,6 +1668,9 @@ bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 	return false;
 }
 
+// Retail bug: the share is not multiplied by what the army is worth, as it is for Pathfinding. So
+// the Boots of Speed count at most 0.25.
+//
 // Retail bug: nothing sets at_sea if the artifact helps at sea only, as the compass and the logbook
 // do. It is false then, so the computer weighs them by how much land the map has, and not by how
 // much water.

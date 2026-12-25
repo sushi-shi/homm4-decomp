@@ -258,6 +258,9 @@ bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_i
 
 // Retail bug: an answer from a game that has started removes the first game of
 // the list, not that game.
+//
+// Retail bug: each answer adds two references to the address of its sender, one in
+// t_network_address::set and one here, and nobody gives them back.
 VA(0x007ab6a0, 0x409)
 void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 {

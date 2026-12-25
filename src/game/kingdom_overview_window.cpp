@@ -520,6 +520,8 @@ void t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar* scrollbar,
 	show_army_list_screen(position);
 }
 
+// Retail bug: the click on the first hero at the end also moves the map to that hero. So the map
+// stands elsewhere after the window has been opened and closed.
 VA(0x00754ee0, 0x1fe0)
 void t_kingdom_overview_window::create_hero_list_screen()
 {
@@ -1164,6 +1166,9 @@ void t_kingdom_overview_window::hide_town_list_screen()
 	m_town_list_window->set_visible(false);
 }
 
+// Retail bug: a list that needs no scrollbar leaves the handler of the list before in it. If that
+// one was scrolled down, set_position(0) calls the handler, which shows the old list again, over
+// the new one. The same in the two functions below.
 VA(0x0075a400, 0x37)
 void t_kingdom_overview_window::hero_list_click(t_button* button)
 {

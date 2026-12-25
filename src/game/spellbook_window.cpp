@@ -345,6 +345,9 @@ void t_spellbook_window::cast_spell_click(t_button* button, t_spellbook_window_d
 
 // Retail bug: neither test for k_tab_count is ever true, because the loops leave tab below it; i
 // was probably meant. If no other tab has spells, the handler of the present one runs once more.
+//
+// Retail bug: the buttons of the tabs do not change. The one that was clicked last stays pressed,
+// and a pressed one takes no click: the way back to its page is over another tab.
 VA(0x0086ac70, 0x294)
 void t_spellbook_window::cycle_spell_tabs(bool backward)
 {
@@ -924,6 +927,11 @@ static std::string get_cost_string(t_spellbook_window_data const& data, int cost
 	return format_string("%i ", data.potion_count) + k_text_potions.get();
 }
 
+// Retail bug: the bar of a wand is measured with the width that it had before, and nothing gives it
+// its full width again. So a wand with half of its points shows a half, then a quarter, then an
+// eighth, each time that a page is shown. Another wand that comes to the same place starts with
+// what is left of the bar.
+//
 // Evidence: the sides of the wand's rectangle. The debug build has the calls of width() and
 // height() in front of the one in the last line, each followed by the 14 bytes of `x = y + result`,
 // and between those two and the last line one more assignment of 4 bytes, of which the game has

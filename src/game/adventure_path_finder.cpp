@@ -258,12 +258,15 @@ void t_adventure_path_finder::initialize()
 	point.barrier = 0;
 	point.blocked_by_enemy = false;
 	point.step_count = 0;
+
+	float value = 0;
+
 	if (m_path_type == k_path_search_destinations)
 	{
 		point.enemy = find_enemy(*m_map, *this, m_start, *m_army, 0);
 		if (point.enemy != 0)
 		{
-			float value = m_map->get_ai().get_cache().value_lost_in_combat(*m_army, *point.enemy, false);
+			value = m_map->get_ai().get_cache().value_lost_in_combat(*m_army, *point.enemy, false);
 
 			if (value > 0)
 				point.danger = value;
@@ -485,6 +488,7 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 	float danger = (*m_danger_map)[get_map_index(*m_map, step.to)];
 
 	step.to.is_dangerous = danger > 0;
+	// Dead in retail (redundant): both branches below set it again.
 	if (step.from.is_dangerous == false && step.to.is_dangerous == true)
 		step.to.movement_left = m_max_movement[step.to.state == k_army_path_at_sea];
 	if (check_trigger(step) != 0)
@@ -802,6 +806,8 @@ void t_adventure_path_finder::handler_based_search(t_handler_2<t_adventure_path_
 	search_to(0, std::numeric_limits<unsigned int>::max(), handler);
 }
 
+// Retail bug: an enemy at the place adds to the danger, but unlike check_danger() this does not
+// make the way longer and does not forbid it, and the danger of the cell itself is not asked.
 VA(0x00500450, 0x399)
 bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_path_point const& point, unsigned int move_cost,
                                    unsigned int penalty, float barrier, t_army_path_state state)

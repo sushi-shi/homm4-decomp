@@ -348,7 +348,6 @@ static int arrange_display_window_line(t_window_list::iterator begin, t_window_l
                                        t_screen_rect& rect, bool with_sizes)
 {
 	t_screen_point extent;
-	t_screen_point position; // Dead in retail (never used)
 	t_screen_point caption_extent;
 	int            result = 0;
 	int            width;

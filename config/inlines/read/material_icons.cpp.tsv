@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_material_cache::operator[](t_material) const	425a4c732bc3	h4-inline	read beside 2002, nothing lost
+-::t_material_cache::t_material_cache()	af510db43b74	h4-inline	read beside 2002, nothing lost
+get_material_icon(t_material)	362ad45e3a8c	h4-inline	read beside 2002, nothing lost

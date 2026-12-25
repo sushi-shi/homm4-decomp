@@ -155,9 +155,9 @@ static bool is_location_before(t_dialog_caravan_creation::t_location_ptr const& 
 	return left_type < right_type;
 }
 
-// Open: exact with the compiler of the Chinese build. This build stops copying one call earlier, at the find behind the last
-// text window: the calls copied in front of it are 19 to 25 tuples larger in the original. The order of the calls and the
-// statements agree with 2002 and with US 2.2. Two set_center_horizontal or an unread t_pixel_24 suit this build alone.
+// Chosen, not proven: `location` declared in its loop, and set_center_horizontal at one of the first seven texts. Only the sum
+// of what they cost is known, from the calls that this build and the Chinese one still copy. A t_window for one of the
+// pictures of a visible location fits as well as the loop, and any other of the seven texts as well as m_garrison_text.
 VA(0x00688220, 0x40e7)
 bool t_dialog_caravan_creation::init_dialog()
 {
@@ -211,9 +211,8 @@ bool t_dialog_caravan_creation::init_dialog()
 	std::stable_sort(m_locations[k_to_town].begin(), m_locations[k_to_town].end(), is_location_before);
 	std::stable_sort(m_locations[k_from_town].begin(), m_locations[k_from_town].end(), is_location_before);
 
-	std::vector<t_location_ptr>::iterator location;
-
-	for (location = m_locations[k_to_town].begin(); location != m_locations[k_to_town].end(); location++)
+	for (std::vector<t_location_ptr>::iterator location = m_locations[k_to_town].begin();
+	     location != m_locations[k_to_town].end(); location++)
 	{
 		t_shared_ptr<t_adventure_path_finder> finder(new t_adventure_path_finder(*m_map));
 
@@ -285,7 +284,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_garrison_text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_garrison_title,
 	                                    t_pixel_24(0, 0, 0), false, false);
 	m_garrison_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	m_garrison_text->set_justification(k_justify_center);
+	m_garrison_text->set_center_horizontal(true);
 	layer = m_bitmaps->find("caravan_text_background");
 	m_caravan_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
 	layer = m_bitmaps->find("caravan_text");

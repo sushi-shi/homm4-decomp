@@ -218,7 +218,7 @@ void t_combat_ai::generate_ranged()
 				if (result == k_ranged_result_obscured)
 					range_factor *= 2;
 
-				t_range_map::value_type                entry(range_factor, t_counted_ptr<t_area_effect_point>());
+				t_range_map::value_type                entry(range_factor, 0);
 				std::pair<t_range_map::iterator, bool> insertion = points_by_range.insert(entry);
 				t_counted_ptr<t_area_effect_point>&    new_point = insertion.first->second;
 

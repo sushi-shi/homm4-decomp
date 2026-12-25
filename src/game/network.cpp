@@ -1,3 +1,4 @@
+// The one network manager of the program: makes it, gives it out and ends it.
 #include "precompiled.h"
 
 #include "network_manager.h"

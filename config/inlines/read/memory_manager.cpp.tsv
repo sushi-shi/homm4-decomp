@@ -5,4 +5,4 @@ get_allocated_memory()	fed05e78f852	beside 2002; discard_free_memory left there 
 get_total_physical_memory()	2a5a8fea2524	beside 2002; discard_free_memory left there without a pool
 initialize_default_pool()	4848d8e5430d	beside 2002; discard_free_memory left there without a pool
 set_fast_memory_debug()	b4f911769096	beside 2002; discard_free_memory left there without a pool
-t_default_pool_closer::~t_default_pool_closer()	b4f911769096	beside 2002; discard_free_memory left there without a pool
+t_default_pool_closer::~t_default_pool_closer()	b4f911769096	Complete's own: 2002 has no such class, and its name is ours; empty

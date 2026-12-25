@@ -253,9 +253,9 @@ DATA(0x00abe280)
 t_external_string const k_text_invalid_password("multiplayer_invalid_password");
 DATA(0x00abe200)
 t_external_string const k_text_old_version("multiplayer_load_old_version");
-}
 DATA(0x00abe0b0)
-static t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
+t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
+}
 
 VA(0x0076b570, 0xb6)
 t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups,

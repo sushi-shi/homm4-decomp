@@ -9,12 +9,12 @@ t_battlefield_cell::get_obstacle(t_obstacle_type) const	2b4c6d1fb25d	h4-combatwi
 t_battlefield_cell::get_version()	8b3316bdc822	tidy0	came with the version, which 2002 does not have
 t_battlefield_cell::is_blocked(const t_combat_object_base *) const	839aaa6ab7a0	tidy0	test
 t_battlefield_cell::is_blocked(const t_combat_object_base *, const t_combat_object_base *) const	5abc87de4951	tidy0	test
-t_battlefield_cell::read(std::streambuf &, unsigned short)	562d561f8ba7	tidy0	2002 has no version and reads four more values and an assert: another format
+t_battlefield_cell::read(std::streambuf &, unsigned short)	8ded4c94bbcb	names5	2002 without the version is equal: three get and five asserts; the bits of the third and fourth assert are our reading
 t_battlefield_cell::remove(t_abstract_combat_object *)	8a3656e27c03	h4-combatwin	read beside 2002, no difference
 t_battlefield_cell::remove_threat(t_combat_creature *)	2e99533ab202	h4-combatwin	read beside 2002, no difference
 t_battlefield_cell::set_terrain_type(t_terrain_type, int)	be0238c9cd32	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::t_battlefield_cell()	d12110762ec6	tidy0	equal but for one bit, m_has_gate, which came with Complete
+t_battlefield_cell::t_battlefield_cell()	d12110762ec6	names5	equal but for one bit, m_has_no_grid, which came with Complete; 2002 has set_gate and has_gate
 t_battlefield_cell::update_obstacles()	0191e8dae535	h4-combatwin	read beside 2002, no difference
-t_battlefield_cell::write(std::streambuf &) const	af21abcb93f9	tidy0	2002 writes one value less: another format
+t_battlefield_cell::write(std::streambuf &) const	af21abcb93f9	names5	2002 is equal without m_has_no_grid
 t_battlefield_cell_vertex::set_height(int)	e42a1fdc0a2d	h4-combatwin	read beside 2002, no difference
 t_battlefield_cell_vertex::t_battlefield_cell_vertex()	d1df5923b34e	h4-combatwin	read beside 2002, no difference

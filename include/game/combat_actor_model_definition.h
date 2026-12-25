@@ -8,6 +8,7 @@
 #include "actor_model_definition.h"
 #include "combat_actor_action.h"
 #include "map_point_3d.h"
+#include "resource_traits.h"
 
 // Evidence: the largest footprint is not known; the debug build has a limit from 0 to 127.
 struct t_combat_actor_model_definition_traits
@@ -81,6 +82,14 @@ private:
 	int            m_height;
 	int            m_key_frames[k_combat_actor_action_count]; // the frame in which a blow or shot takes effect
 	t_map_point_3d m_missile_origins[k_direction_count];
+};
+
+template <>
+class t_resource_traits<t_combat_actor_model_definition>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 bool read(std::streambuf& stream, t_combat_actor_model_definition& definition);

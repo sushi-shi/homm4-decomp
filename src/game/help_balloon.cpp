@@ -4,6 +4,7 @@
 
 #include "abstract_bitmap.h"
 #include "convert_16_bit.h"
+#include "font.h"
 #include "paint_surface.h"
 #include "shared_ptr.h"
 #include "standard_fonts.h"

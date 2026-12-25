@@ -1965,7 +1965,7 @@ t_map_point_3d t_battlefield::compute_label_position(t_abstract_combat_object co
 
 	int moved = top - rect.top;
 
-	moved = round_toward_zero(moved / get_view_ratio().y);
+	moved = as(moved / get_view_ratio().y);
 
 	t_map_point_3d result = position;
 

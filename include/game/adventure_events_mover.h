@@ -27,6 +27,7 @@ public:
 	virtual void update();
 
 protected:
+	void mover_finish();
 	void preprocess_path(t_adventure_path const& path, t_level_map_point_2d position);
 
 	bool                          m_only_today;

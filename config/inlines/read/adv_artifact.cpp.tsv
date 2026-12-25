@@ -11,8 +11,9 @@ t_adv_artifact::right_click(const t_mouse_event &, t_adventure_frame *)	594b2d0b
 t_adv_artifact::t_adv_artifact(const std::string &, const t_qualified_adv_object_type &)	f2559d74d1b4	h4-inline	read beside 2002, nothing lost
 t_adv_artifact::t_adv_artifact(t_artifact_type)	68794d5fdb10	h4-inline	read beside 2002, nothing lost
 t_adv_artifact::write(std::streambuf &) const	9d6eae113fa2	h4-inline	read beside 2002, nothing lost
-t_adv_spell_artifact::read_from_map(std::streambuf &, t_progress_handler *)	0b71b0eda1a9	h4-inline	read beside 2002, nothing lost
+t_adv_spell_artifact::read_from_map(std::streambuf &, t_progress_handler *)	5902c5fe2bfc	names5	equal to 2002, with its assert on the parchment
 t_adv_spell_artifact::t_adv_spell_artifact(const std::string &, const t_qualified_adv_object_type &)	873aa48a8ad3	h4-inline	read beside 2002, nothing lost
+t_adv_spell_artifact::t_adv_spell_artifact(t_artifact_type, t_spell)	ce5ab31f0e40	names5	equal to 2002, with its assert on the parchment
 t_random_artifact::place(t_adventure_map &, const t_adv_map_point &)	7e30cccfd6b9	h4-inline	read beside 2002, nothing lost
 t_random_artifact::t_random_artifact(const std::string &)	b4f911769096	h4-inline	read beside 2002, nothing lost
 t_random_potion::place(t_adventure_map &, const t_adv_map_point &)	b4044e90d7e5	h4-inline	read beside 2002, nothing lost

@@ -70,7 +70,7 @@
 #include <vector>
 
 DATA(0x00abde10)
-extern t_external_string const k_text_day("day.text");
+t_external_string const k_text_day("day.text");
 namespace
 {
 	DATA(0x00abde08)

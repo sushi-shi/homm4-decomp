@@ -574,8 +574,9 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 // Writes what this campaign leaves for others into the archive data/carryover.dat, in the place of an older entry. The
 // entry of a campaign that leaves nothing says only that it has been won.
 //
-// Evidence: the frame has two bytes for `bytes`. The function is 41 to 51 tuples longer than with the results of the calls used
-// at once: that there are named values is sure, which ones is ours.
+// Evidence: the frame has two bytes for `bytes`. The function is a little longer than with every result used at once. `mode`,
+// `count` and the one `entry` for both cases together give its code, and no two of them do. That there are named values is sure,
+// which ones is ours.
 VA(0x005aa960, 0x89e)
 void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data> data) const
 {
@@ -650,28 +651,21 @@ void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_
 			if (m_can_carry_out)
 			{
 				t_counted_ptr<t_memory_buffer_counted> data_buffer = carryover.get_data_buffer();
-				t_memory_buffer_counted&               target = *data_buffer;
-				bool                                   is_written = data->write_without_scores(target);
 
-				if (!is_written)
+				if (!data->write_without_scores(*data_buffer))
 					throw t_streambuf_read_failure();
 			}
 
-			bool is_written = carryover.write(filter);
-
-			if (!is_written)
+			if (!carryover.write(filter))
 				throw t_streambuf_read_failure();
 		}
 
 		std::string contents = buffer.copy_buffer();
-		bool        is_written = directory.write(file, *entry, contents);
 
-		if (!is_written)
+		if (!directory.write(file, *entry, contents))
 			throw t_streambuf_read_failure();
 
-		bool is_directory_written = directory.write(file);
-
-		if (!is_directory_written)
+		if (!directory.write(file))
 			throw t_streambuf_read_failure();
 	}
 	catch (...)

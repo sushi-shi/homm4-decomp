@@ -201,6 +201,11 @@ void t_mage_guild_window::create_buttons(t_screen_point origin)
 	set_help(button, help, "back_to_index");
 	button->add_hotkey(t_key_event(k_key_enter));
 }
+// Evidence: it is empty in the debug build, too.
+void t_mage_guild_window::create_detail_page()
+{
+}
+
 
 DATA(0x00abdf38)
 extern t_external_string       k_text_hero_list("hero_list.mage_guild");
@@ -264,11 +269,6 @@ void t_mage_guild_window::create_labels()
 	text_window->set_center_horizontal();
 	text_window->set_center_vertical();
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-}
-
-// Evidence: it is empty in the debug build, too.
-void t_mage_guild_window::create_detail_page()
-{
 }
 
 VA(0x00762350, 0x559)

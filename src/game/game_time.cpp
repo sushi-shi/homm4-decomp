@@ -14,7 +14,7 @@ unsigned long get_time()
 	return timeGetTime();
 }
 
-// Dead in retail (never called):
+// Dead in retail (never called).
 void sleep_for(unsigned long milliseconds)
 {
 	static t_signal s_signal;

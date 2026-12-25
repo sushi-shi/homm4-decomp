@@ -10,7 +10,7 @@ public:
 	t_drag_object(t_screen_point hot_spot);
 
 	virtual void      accepted(t_window* window);
-	// Evidence: the name is ours
+	// Evidence: the name is ours.
 	virtual t_window* get_drag_source() const = 0;
 }; // SIZE(t_drag_object, 0xcc)
 

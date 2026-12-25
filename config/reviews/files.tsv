@@ -405,6 +405,7 @@ src/game/dialog_network_direct_connect.cpp	6	0	-
 src/game/dialog_network_host_game.cpp	10	0	-
 include/game/dialog_network_join.h	0	0	three members that nothing uses have no name
 src/game/dialog_network_join.cpp	47	0	-
+src/game/dialog_network_setup.cpp	60	0	-
 src/game/dialog_network_setup_player_panel.cpp	38	0	-
 include/game/dialog_options_base.h	1	0	-
 src/game/dialog_options_base.cpp	13	0	-
@@ -426,10 +427,82 @@ include/game/dialog_view_world.h	0	0	-
 src/game/dialog_view_world.cpp	68	1	-
 include/game/dialog_war_institute.h	0	0	-
 src/game/dialog_war_institute.cpp	7	0	-
+include/game/dib_section.h	3	0	-
+src/game/dib_section.cpp	1	0	-
+include/game/diff.h	0	0	-
+src/game/diff.cpp	5	0	-
+include/game/difficulty.h	0	0	-
+include/game/direct_device_context.h	3	0	-
+include/game/direct_paint_surface.h	0	0	-
+src/game/direct_paint_surface.cpp	5	0	-
+include/game/direct_sound_wrapper.h	0	0	-
+include/game/direct_surface_16.h	3	0	-
+src/game/direct_surface_16.cpp	5	0	-
+include/game/direction.h	3	0	-
+src/game/direction.cpp	5	0	-
+include/game/directory_changer.h	2	0	-
+include/game/discrete_event.h	2	0	-
+src/game/discrete_event.cpp	6	0	-
+include/game/drag_artifact.h	7	0	-
+src/game/drag_artifact.cpp	11	0	-
+include/game/drag_creature.h	5	0	-
+src/game/drag_creature.cpp	5	0	-
+include/game/drag_object.h	0	0	-
+src/game/drag_object.cpp	2	0	-
 include/game/draw_adventure_tile.h	7	0	-
 src/game/draw_adventure_tile.cpp	34	0	do_apply_lighting: the breaks and defaults are chosen for the match
+include/game/draw_terrain.h	13	0	enumerate_tile_points_within_screen_rect: a test of the debug build for a negative y, Complete does it otherwise
+src/game/draw_terrain.cpp	1	0	-
+include/game/dump_entire_map_image.h	0	0	-
+src/game/dump_entire_map_image.cpp	6	0	-
+include/game/elements_of.h	0	0	-
+include/game/enemy_charm_result.h	0	0	-
+src/game/enemy_charm_result.cpp	3	0	-
+include/game/enum_map.h	4	0	-
+src/game/enum_map.cpp	3	0	-
+include/game/enum_operators.h	6	0	-
+include/game/estimate_outcome.h	0	0	-
+src/game/estimate_outcome.cpp	3	0	-
+include/game/expansion_version.h	0	0	-
+include/game/external_resource.h	0	0	-
+src/game/external_resource.cpp	4	0	-
+include/game/external_string.h	4	0	-
+src/game/external_string.cpp	6	0	-
+include/game/fire_ring.h	0	0	-
+src/game/fire_ring.cpp	19	0	execute: the debug build has two ints fewer, and nothing shows which
 include/game/fireball.h	0	0	-
 src/game/fireball.cpp	63	0	3 bytes of t_fireball_releaser::compute_origin in the debug build have no explanation
+include/game/flag_guard.h	3	0	-
+include/game/float_object.h	2	0	-
+include/game/flotsam.h	0	0	-
+src/game/flotsam.cpp	5	0	-
+include/game/font.h	6	0	a member that nothing reads has no name
+src/game/font.cpp	18	0	the condition of the two asserts is ours
+include/game/footprint.h	1	0	-
+src/game/footprint.cpp	6	0	-
+include/game/foreign_creature_array_window_controls.h	0	0	-
+src/game/foreign_creature_array_window_controls.cpp	4	0	-
+include/game/format_string.h	0	0	-
+src/game/format_string.cpp	3	0	-
+include/game/game_application.h	2	0	-
+src/game/game_application.cpp	15	0	update_cursor: a global pointer of the debug build is not known, Complete has none
+include/game/game_time.h	2	0	-
+src/game/game_time.cpp	2	0	-
+src/game/game_window.cpp	81	0	t_window::open: an assert of the debug build and 4 bytes of locals are not explained
+include/game/gateway.h	1	0	-
+src/game/gateway.cpp	5	0	-
+include/game/gateway_base.h	3	0	-
+src/game/gateway_base.cpp	13	0	teleport_army: 3 bytes in front of the first assert differ in the debug build, a place in the frame
+include/game/get_application_guid.h	0	0	-
+src/game/get_application_guid.cpp	2	0	-
+include/game/get_artifact_damage_modifier.h	0	0	-
+src/game/get_artifact_damage_modifier.cpp	73	0	get_artifact_damage: 7 bytes of the debug build, a constant in a local, are not explained
+include/game/global_event.h	7	0	-
+src/game/global_event.cpp	18	0	-
+include/game/greatest_common_divisor.h	2	0	-
+include/game/handler.h	59	0	-
+include/game/help_balloon.h	0	0	-
+src/game/help_balloon.cpp	4	0	-
 
 # 6: hero to new_map_dialog
 include/game/hero.h	30	0	m_unknown_9c: no name for it

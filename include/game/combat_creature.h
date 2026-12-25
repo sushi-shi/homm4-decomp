@@ -46,8 +46,10 @@ struct t_pixel_24;
 enum t_combat_cursor_mode;
 enum t_wall_bonus;
 
-// The names are guesses. get_combat_movement (0x005EFBA0) adds 15000 for 1 and allows at most 1200 for 2,
-// get_missile_type (0x005EFA50) knows only 2, and both give abilities.
+// The two models that a hero gets by a cheat. The first moves 15000 farther, the second at most 1200, and both have abilities.
+//
+// Evidence: hero_model_cheat (0x00632900) sets the state with get_adam_model and get_jack_model. get_combat_movement (0x005EFBA0)
+// has the numbers, and get_missile_type (0x005EFA50) knows only the second.
 enum t_cheating_state
 {
 	k_cheating_none,
@@ -75,10 +77,10 @@ struct t_creature_influence_bonus
 	std::vector<t_spell>                   spells;
 	std::vector<t_artifact_spell_immunity> immunities;
 	bool                                   is_binding; // the target is held as long as the source stays: set_binding gives it
-	int                                    tactics_defense; // the numbers from here come from skills of the hero
+	int                                    tactics_defense; // the numbers from here come from skills of the hero, but for one
 	int                                    leadership_luck;
 	int                                    leadership_morale;
-	int                                    magic_resistance;
+	int                                    magic_resistance; // from artifacts
 	int                                    tactics_offense;
 	int                                    tactics_move;
 	int                                    tactics_speed;
@@ -635,7 +637,7 @@ private:
 	t_spell                                 m_default_spell;
 	bool                                    m_is_defending;
 	int                                     m_defense_bonus;
-	float                                   m_defense_factors[2]; // of the hero, for melee and for ranged attacks
+	float                                   m_defense_factors[2]; // of the stack when it came, for melee and for ranged attacks
 	bool                                    m_got_bad_luck;
 	bool                                    m_got_bad_morale;
 	bool                                    m_got_good_luck;
@@ -646,9 +648,9 @@ private:
 	bool                                    m_influence_set;
 	t_influence_list                        m_influences_given;
 	t_influence_list                        m_influences_received;
-	int                                     m_last_losses; // of resolve_damage
+	int                                     m_last_losses; // of the last damage: the guardian angel brings them back
 	int                                     m_guardian_robe;
-	bool                                    m_abilities[k_ability_count]; // of artifacts, its own and those of others
+	bool                                    m_abilities[k_ability_count]; // with those that the influence of others gives
 	bool                                    m_is_underlay;
 	t_counted_ptr<t_combat_label>           m_label;
 	int                                     m_luck_bonus;
@@ -656,7 +658,7 @@ private:
 	int                                     m_magic_resistance_bonus;
 	t_combat_creature_list                  m_martyr_clients;
 	t_counted_ptr<t_combat_creature>        m_martyr_protector;
-	int                                     m_morale; // that of the army
+	int                                     m_morale; // of the stack and its army when the creature came
 	int                                     m_morale_bonus;
 	int                                     m_morale_roll; // 0 to 9: good morale if the morale is higher
 	bool                                    m_morale_shown;
@@ -665,7 +667,7 @@ private:
 	int                                     m_new_poison;
 	t_counted_ptr<t_combat_creature>        m_new_poison_attacker;
 	int                                     m_normal_alpha;
-	bool                                    m_own_abilities[k_ability_count]; // of the artifacts of the hero
+	bool                                    m_own_abilities[k_ability_count]; // without the influence of others
 	int                                     m_offense_bonus;
 	bool                                    m_plague_checked;
 	bool                                    m_poison_checked;
@@ -677,7 +679,7 @@ private:
 	t_cached_ptr<t_sound>                   m_sounds[k_combat_actor_action_count];
 	t_counted_ptr<t_spell_effect_window>    m_spell_animation;
 	int                                     m_speed_bonus;
-	int                                     m_terrain_bonus; // of the defense, 25 on the native terrain
+	int                                     m_terrain_bonus; // of the defense, 25 in the brush of the native terrain
 	bool                                    m_waiting;
 };
 

@@ -419,7 +419,8 @@ double t_combat_creature::get_ai_ranged_value_per_hit() const
 	return m_ai_data->ranged_value_per_hit;
 }
 
-// `full` counts only the wounds and the losses of the present stack, not the dead creatures that could come back.
+// What it is worth to heal the friends or, without `living_only`, to bring their dead back. With it only the wounds count. A stack
+// that is dead as a whole counts in neither case.
 VA(0x005ec5c0, 0x1bd)
 double get_estimated_healing_value(t_combat_creature const& caster, t_spell spell, bool living_only)
 {
@@ -1281,7 +1282,7 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 	return damage;
 }
 
-// Adds what the first attack does to one creature.
+// Adds what one more attack or a retaliation does to one creature.
 VA(0x005eeaf0, 0xf1)
 void t_combat_creature::get_melee_effect(t_combat_creature const& target, int distance, t_effect_map& result) const
 {
@@ -1382,7 +1383,6 @@ int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell
 	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
 }
 
-// Takes off the damage and the poison that the actions of the turn collected.
 VA(0x005ef1a0, 0xe2)
 bool t_combat_creature::is_incapacitated() const
 {
@@ -1390,6 +1390,7 @@ bool t_combat_creature::is_incapacitated() const
 	       || is_active(k_spell_confusion) || is_active(k_spell_summon_stinkbug);
 }
 
+// Takes off the damage and the poison that the actions of the turn collected.
 VA(0x005ef290, 0x484)
 void t_combat_creature::resolve_damage()
 {
@@ -2414,11 +2415,14 @@ void t_combat_creature::decrement_durations()
 	}
 }
 
+// The time counts the turns, 1 for the present one.
 VA(0x005f2810, 0x2cc)
 bool t_combat_creature::can_retaliate(t_combat_creature const& attacker, bool ranged, int time) const
 {
 	if (has_retaliated() && time < 2)
 		return false;
+	// Retail bug: the turns that are left stand in the duration, and the power of these two is always 0. So the computer player
+	// believes that a frozen or stunned creature strikes back. The combat itself asks is_awake too.
 	if (is_active(k_spell_frozen) && get_effect_power(k_spell_frozen) >= time)
 		return false;
 	if (is_active(k_spell_stun) && get_effect_power(k_spell_stun) >= time)
@@ -3112,7 +3116,7 @@ void t_combat_creature::animate_death(bool show, t_combat_action_message const& 
 	change_active_spell_effect();
 }
 
-// Whether a creature with cowardice dares to attack.
+// Whether cowardice keeps the creature from attacking the target, because that has at least as many hit points.
 VA(0x005f5740, 0x60)
 bool t_combat_creature::check_cowardice(t_combat_creature const& target) const
 {
@@ -3121,7 +3125,8 @@ bool t_combat_creature::check_cowardice(t_combat_creature const& target) const
 	return target.get_total_hits(false, k_spell_none) >= get_total_hits(false, k_spell_none);
 }
 
-// How many hit points it takes to kill the whole group. The spell counts as if it were not active.
+// How many hit points it takes to kill the whole group, with `permanent` also those that the guardian angel brings back. The
+// spell counts as if it were not active.
 VA(0x005f57a0, 0x223)
 int t_combat_creature::get_total_hits(bool permanent, t_spell ignored_spell) const
 {
@@ -4023,7 +4028,7 @@ double t_combat_creature::get_damage_increase_ai_value(double amount) const
 	return result;
 }
 
-// What it gains the owner if the defense goes up by this factor.
+// What it gains the owner if the defense goes up by this part of it: 0.25 for a quarter.
 VA(0x005f8a50, 0x1ba)
 double t_combat_creature::get_defense_increase_ai_value(double factor, bool ranged) const
 {
@@ -4051,7 +4056,7 @@ double t_combat_creature::get_defense_increase_ai_value(double factor, bool rang
 	return result * get_threat_type_weight(ranged);
 }
 
-// What it costs the owner if the defense goes down by this factor.
+// What it costs the owner if the damage that gets through goes up by this part of it: 0.25 for a quarter.
 VA(0x005f8c10, 0x1ba)
 double t_combat_creature::get_defense_decrease_ai_value(double factor, bool ranged) const
 {
@@ -4224,7 +4229,8 @@ double t_combat_creature::get_ai_speed_value(int speed, int morale) const
 	return get_ai_value_per_action() * difference * 0.5 / total;
 }
 
-// Joins as many creatures as these hits are, together with the hits of the wounded one.
+// Joins as many creatures as these hits are, together with the hits of the wounded one. They stand on the battlefield only after
+// resurrect.
 VA(0x005f9580, 0x108)
 void t_combat_creature::add_creatures(int hits)
 {

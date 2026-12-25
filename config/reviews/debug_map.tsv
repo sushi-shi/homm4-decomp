@@ -28,13 +28,13 @@ types	adventure_map	?distribute_artifacts@?%c:\work\game\adventure_map.cpp@*	0x4
 types	adventure_map	??0t_adventure_map@*	0x4ccf40 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?initialize@t_adventure_map@*	0x4ce030 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?read_tile@t_adventure_map@*	Inline in Complete; the code around it agrees with ours.
-types	adventure_map	?read_from_map@t_adventure_map@*	0x4d12d0 takes as many bytes of arguments as ours, by its ret.
+types	adventure_map	?read_from_map@t_adventure_map@*	0x4d12d0 takes as many bytes of arguments as ours, by its ret. The data carried in is const, as for read_game_file.
 types	adventure_map	?write@t_adventure_map@*	0x4d2190 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?read@t_adventure_map@*	0x4d44a0 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?record_replay_shroud@t_adventure_map@*	0x4e2590 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?record_update_event@t_adventure_map@*	0x4e3fd0 takes as many bytes of arguments as ours, by its ret.
 types	adventure_map	?update_event_buffer@t_adventure_map@*	0x4e4b70 takes as many bytes of arguments as ours, by its ret.
-types	adventure_map	?get_carry_in_data@t_adventure_map@*	0x4e5990 writes a counted pointer through a hidden argument.
+types	adventure_map	?get_carry_in_data@t_adventure_map@*	0x4e5990 writes a counted pointer through a hidden argument, and read_game_file takes it without a second one: so it is const.
 types	adventure_spell	??0t_dialog_healing_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
 types	adventure_spell	??0t_dialog_adv_spell_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
 types	adventure_spell	??0t_dialog_mana_target@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
@@ -149,7 +149,7 @@ types	main_menu	??0t_main_menu@*	Complete has one t_network_manager instead of a
 types	main_menu	?start_campaign@t_main_menu@*	Complete tells the expansions apart.
 types	main_menu	?start_new_campaign@*	Complete tells the expansions apart.
 types	main_menu	?launch_new_game@*	Complete has one t_network_manager instead of a session that is passed along.
-types	main_menu	?read_game_file@*	0x76f950 reads these arguments.
+types	main_menu	?read_game_file@*	0x76f950 reads these arguments. Its callers turn a t_counted_ptr<t_carryover_data> into a t_counted_const_ptr, one unwind state more.
 types	main_menu	?read_new_game@*	0x76fed0 reads these arguments.
 types	main_menu	?read_saved_game@*	0x770540 reads these arguments.
 types	main_menu	?read_network_game@*	0x7708e0 reads these arguments.

@@ -43,4 +43,4 @@ With `--artifact WORD` a random minor artifact lies before the strong army, at 0
 this word of the game, such as `nomad_blackbow`. So the game must choose it, if it is a minor one.
 
 In the first map of the campaign a script lets red win on the first day. In the second one the best hero of the map before
-comes instead of Summoner, at 64, -80.
+comes instead of Summoner, at 64, -80. Who wins it gets the file `Data/carryover.dat` with the heroes for other campaigns.

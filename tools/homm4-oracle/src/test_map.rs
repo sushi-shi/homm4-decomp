@@ -101,8 +101,8 @@ fn file(parts: &[Part]) -> Result<Vec<u8>, Failure> {
             writer.u16(3)?;
             writer.string16(b"A A Test Campaign")?;
             writer.string16(b"Two small maps for tests.")?;
-            // No campaign has to be won before, none takes the heroes over, and there is no choice of a hero.
-            writer.put(&[0, 0])?;
+            // No campaign has to be won before, others may take the heroes over, and there is no choice of a hero.
+            writer.put(&[0, 1])?;
             writer.u16(1)?;
             writer.u8(0)?;
             writer.count16(maps.len())?;

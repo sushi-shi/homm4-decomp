@@ -10,7 +10,8 @@ A checkout compiles debug objects only for the units that it works on:
     build/debug/UNIT.obj of this checkout, if every file it was made from is unchanged since --yes--> that one
                                                                                              --no---> the one of FOLDER
 
-FOLDER is build/debug of the checkout that has the main branch, where `homm4 debug-map --renew` brings all of them up to date.
+FOLDER is build/debug of the checkout that has the main branch, where `homm4 debug-map --renew` brings all of them up to date. If no
+checkout beside this one has it, this one stands alone and has only its own objects.
 
 Only the map counts: `homm4 debug-map` compares it with the original one. The program does not run. SmartHeap, Bink and Miles are those
 of Complete, and LINK leaves out what nobody has written (/FORCE).
@@ -58,13 +59,13 @@ class Choice(NamedTuple):
 
 @cache
 def main_checkout() -> Path:
-    """The checkout that has the main branch."""
+    """The checkout that has the main branch, or this one."""
     text = subprocess.run(["git", "-C", str(ROOT), "worktree", "list", "--porcelain"], capture_output=True, text=True, check=True).stdout
     for block in text.split("\n\n"):
         lines = block.splitlines()
         if f"branch {MAIN}" in lines:
             return Path(lines[0].removeprefix("worktree "))
-    raise SystemExit(f"[link] no checkout has {MAIN}: name the folder of the common debug objects")
+    return ROOT
 
 
 def common_folder() -> Path:

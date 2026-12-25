@@ -9,6 +9,7 @@
 #include "abstract_resource_cache.h"
 #include "adjusted_animation_cache.h"
 #include "adjusted_bitmap_cache.h"
+#include "adv_shipyard.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -57,8 +58,8 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "mage_guild_window.h"
+#include "main_window.h"
 #include "material_array.h"
 #include "music.h"
 #include "network_manager.h"
@@ -69,6 +70,7 @@
 #include "progress_bar_dialog.h"
 #include "progress_handler.h"
 #include "recruit_dialog.h"
+#include "replace_keywords.h"
 #include "scale_bitmap.h"
 #include "scaled_animation_cache.h"
 #include "scroll_menu.h"
@@ -1572,7 +1574,7 @@ void t_town_window::do_fade()
 
 		t_blended_bitmap_window* image = m_building_images[building];
 
-		if (image->get_alpha() < 15)
+		if (image->get_alpha() < k_opaque_alpha)
 		{
 			t_blended_bitmap_window* shadow;
 
@@ -1581,7 +1583,7 @@ void t_town_window::do_fade()
 			if (shadow != 0)
 				shadow->set_alpha(shadow->get_alpha() + 1);
 		}
-		if (image->get_alpha() == 15 && !animation_added)
+		if (image->get_alpha() == k_opaque_alpha && !animation_added)
 		{
 			animation_added = add_animation(building);
 			m_appearing_buildings.erase(building);
@@ -2184,8 +2186,8 @@ void t_town_window::build_ship(t_button* button)
 	t_player&                     player = m_town->get_map()->get_current_player();
 
 	dialog = new t_basic_dialog(0);
-	cost[k_gold] = 1000;
-	cost[k_wood] = 10;
+	cost[k_gold] = k_ship_gold_cost;
+	cost[k_wood] = k_ship_wood_cost;
 	if (!m_frame->can_act())
 		text = m_frame->get_cannot_act_text();
 	else if (!same_team(m_town->get_owner(), &player))

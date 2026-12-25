@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_compound_object::enable_animation(bool)	bcede10c53b9	names2	2002 has one byte more in front of is_active; other orders of the comparisons are shorter, no lost helper
-t_compound_object::get_cell_rect() const	862ecfd9a689	names2	read beside 2002, nothing lost
-t_compound_object::get_object_type() const	8b3316bdc822	names2	read beside 2002, nothing lost
-t_compound_object::on_idle()	74e476b01f27	names2	read beside 2002, nothing lost
-t_compound_object::place(t_battlefield &, const t_map_point_2d &)	eee10a8342c8	names2	equal to 2002 now: m_model asked twice, the new object in a local
-t_compound_object::place_segment(t_battlefield &, t_stationary_combat_object *)	afcd9bcf6f26	names2	read beside 2002, nothing lost
-t_compound_object::read(t_combat_reader &)	e000845cdab8	names2	equal to 2002 now: an assert on a bool member behind the position; m_is_removed is our choice of the three
-t_compound_object::remove(t_battlefield &)	8f18ec970091	names2	read beside 2002, nothing lost
-t_compound_object::set_underlay(t_battlefield &, bool)	842be2b0608e	names2	read beside 2002, nothing lost
-t_compound_object::t_compound_object()	881d9497ca37	names2	read beside 2002, nothing lost
-t_compound_object::t_compound_object(const t_combat_object_model_cache &)	9947d0aa3e20	names2	read beside 2002, nothing lost
-t_compound_object::t_compound_object(t_battlefield &)	881d9497ca37	names2	read beside 2002, nothing lost
-t_compound_object::write(t_combat_writer &) const	cc8a1c9c5bec	names2	read beside 2002, nothing lost
+name	hash	note
+t_compound_object::enable_animation(bool)	bcede10c53b9	2002 has one byte more in front of is_active; other orders of the comparisons are shorter, no lost helper
+t_compound_object::get_cell_rect() const	862ecfd9a689	read beside 2002, nothing lost
+t_compound_object::get_object_type() const	8b3316bdc822	read beside 2002, nothing lost
+t_compound_object::on_idle()	74e476b01f27	read beside 2002, nothing lost
+t_compound_object::place(t_battlefield &, const t_map_point_2d &)	eee10a8342c8	equal to 2002 now: m_model asked twice, the new object in a local
+t_compound_object::place_segment(t_battlefield &, t_stationary_combat_object *)	afcd9bcf6f26	read beside 2002, nothing lost
+t_compound_object::read(t_combat_reader &)	e000845cdab8	equal to 2002 now: an assert on a bool member behind the position; m_is_removed is our choice of the three
+t_compound_object::remove(t_battlefield &)	8f18ec970091	read beside 2002, nothing lost
+t_compound_object::set_underlay(t_battlefield &, bool)	842be2b0608e	read beside 2002, nothing lost
+t_compound_object::t_compound_object()	881d9497ca37	read beside 2002, nothing lost
+t_compound_object::t_compound_object(const t_combat_object_model_cache &)	9947d0aa3e20	read beside 2002, nothing lost
+t_compound_object::t_compound_object(t_battlefield &)	881d9497ca37	read beside 2002, nothing lost
+t_compound_object::write(t_combat_writer &) const	cc8a1c9c5bec	read beside 2002, nothing lost

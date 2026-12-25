@@ -23,13 +23,14 @@
 #include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "material_icons.h"
 #include "material_keywords.h"
 #include "music.h"
 #include "owned_ptr.h"
 #include "player.h"
 #include "recruit_dialog.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
@@ -38,7 +39,6 @@
 #include "tile_size.h"
 #include "town.h"
 #include "town_window.h"
-#include "windows_game.h"
 
 #include "va.h"
 

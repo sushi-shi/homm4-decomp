@@ -5,7 +5,7 @@
 #include <iostream>
 
 #include "artifact.h"
-#include "artifact_prop.h"
+#include "artifact_props.h"
 #include "battlefield.h"
 #include "can_cast.h"
 #include "combat_action_message.h"
@@ -15,9 +15,9 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
-#include "keyword_replacer.h"
 #include "network_manager.h"
 #include "network_message.h"
+#include "replace_keywords.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "spell_properties.h"

@@ -18,7 +18,6 @@
 #include "format_string.h"
 #include "handler.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "material_names.h"
 #include "mine.h"
 #include "network_manager.h"
@@ -26,6 +25,7 @@
 #include "production_option.h"
 #include "quest_origin_site.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "sanctuary.h"
 #include "streambuf_bitset.h"
 #include "streambuf_operators.h"
@@ -40,6 +40,9 @@
 
 DATA(0x00ac1400)
 extern t_external_string const k_player_income_text("player_income.text");
+
+static int const k_replay_shroud_block_size = 2000;
+static int const k_replay_terrain_block_size = 8000;
 
 // What a player starts with: the first table for the players, the second for the computer.
 DATA(0x0098e9e8)
@@ -76,8 +79,8 @@ VA(0x007df650, 0x22d)
 t_player::t_player(t_adventure_map* map)
 	: m_map(map),
 	  m_is_computer(false),
-	  m_replay_shroud(2000),
-	  m_replay_terrain(8000),
+	  m_replay_shroud(k_replay_shroud_block_size),
+	  m_replay_terrain(k_replay_terrain_block_size),
 	  m_team(0)
 {
 	common_construct();
@@ -87,8 +90,8 @@ VA(0x007dfb10, 0x235)
 t_player::t_player(t_adventure_map* map, bool is_computer, int team)
 	: m_map(map),
 	  m_is_computer(is_computer),
-	  m_replay_shroud(2000),
-	  m_replay_terrain(8000),
+	  m_replay_shroud(k_replay_shroud_block_size),
+	  m_replay_terrain(k_replay_terrain_block_size),
 	  m_team(team)
 {
 	common_construct();

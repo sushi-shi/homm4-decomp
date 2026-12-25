@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+struct t_skill;
 class t_abstract_creature;
 class t_abstract_grail_data_source;
 class t_artifact;
@@ -45,11 +46,5 @@ private:
 	int m_skill_count;
 	int m_spell_count;
 };
-
-std::string replace_keywords(std::string const& text, t_artifact const& artifact);
-std::string replace_keywords(std::string const& text, t_hero const* hero);
-std::string replace_keywords(std::string const& text, std::vector<t_hero*> const& heroes);
-std::string replace_keywords(std::string const& text, t_abstract_creature const* caster, t_spell spell,
-                             t_abstract_grail_data_source const& grail_data, t_artifact const* artifact);
 
 #endif

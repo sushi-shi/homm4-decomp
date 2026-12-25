@@ -1,28 +1,28 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::get_file_name()	1c8854af75ac	names1	equal to 2002
--::read_score_entry(std::streambuf &, t_high_score_entry *)	2dba66570e48	names1	same calls as 2002; 6 longer there, which fits a bigger frame
--::write_score_entry(std::streambuf &, const t_high_score_entry *)	df6bedba508e	names1	equal to 2002
-read_high_scores_file()	1e46e993bc9f	names1	same calls as 2002; 6 less, two places of locals
-t_high_score_entry::get_days() const	71f0d263af20	names1	equal to 2002
-t_high_score_entry::get_map_name() const	8b35ba02142b	names1	equal to 2002
-t_high_score_entry::get_player_name() const	0abb848e613b	names1	equal to 2002
-t_high_score_entry::get_portrait_type() const	18a40c5bf831	names1	equal to 2002
-t_high_score_entry::get_score() const	c03b69f6766b	names1	equal to 2002
-t_high_score_entry::set(const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	749cd754faab	names1	equal to 2002
-t_high_score_entry::set_days(const std::string &)	f6fb69fbe2ef	names1	equal to 2002
-t_high_score_entry::set_map_name(const std::string &)	0798e820f37b	names1	equal to 2002
-t_high_score_entry::set_player_name(const std::string &)	54c98664c569	names1	equal to 2002
-t_high_score_entry::set_portrait_type(t_creature_type)	03f1b9c53634	names1	equal to 2002
-t_high_score_entry::set_score(const std::string &)	15fa3b1c2ae7	names1	equal to 2002
-t_high_score_entry::t_high_score_entry(const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	01900437ee10	names1	equal to 2002
-t_high_scores::build_default_scores_table()	ddb4e518919d	names1	equal to 2002
-t_high_scores::check_high_scores(const std::string &, int, int, const std::string &, bool, t_creature_type)	8e4ab2e2c1d5	names1	2002 wrote over the entry without moving the others down and without set_highlighted; Complete's change
-t_high_scores::get_campaign_entry(int)	535b3e743824	names1	equal to 2002
-t_high_scores::get_standard_entry(int)	dc17a109c845	names1	equal to 2002
-t_high_scores::read(std::streambuf &)	7127750cda61	names1	equal to 2002
-t_high_scores::set_campaign_entry(int, const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	2cc30625c516	names1	equal to 2002
-t_high_scores::set_standard_entry(int, const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	cee2d892227b	names1	equal to 2002
-t_high_scores::t_high_scores()	9663c4b99a42	names1	equal to 2002
-t_high_scores::write(std::streambuf &) const	c87c8de47fe3	names1	equal to 2002
-write_high_scores_file(t_counted_ptr<t_high_scores>)	ddb5339882c9	names1	2002 is 2 shorter: ok_dialog has one parameter more in Complete
+name	hash	note
+-::get_file_name()	1c8854af75ac	equal to 2002
+-::read_score_entry(std::streambuf &, t_high_score_entry *)	2dba66570e48	same calls as 2002; 6 longer there, which fits a bigger frame
+-::write_score_entry(std::streambuf &, const t_high_score_entry *)	df6bedba508e	equal to 2002
+read_high_scores_file()	1e46e993bc9f	same calls as 2002; 6 less, two places of locals
+t_high_score_entry::get_days() const	71f0d263af20	equal to 2002
+t_high_score_entry::get_map_name() const	8b35ba02142b	equal to 2002
+t_high_score_entry::get_player_name() const	0abb848e613b	equal to 2002
+t_high_score_entry::get_portrait_type() const	18a40c5bf831	equal to 2002
+t_high_score_entry::get_score() const	c03b69f6766b	equal to 2002
+t_high_score_entry::set(const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	749cd754faab	equal to 2002
+t_high_score_entry::set_days(const std::string &)	f6fb69fbe2ef	equal to 2002
+t_high_score_entry::set_map_name(const std::string &)	0798e820f37b	equal to 2002
+t_high_score_entry::set_player_name(const std::string &)	54c98664c569	equal to 2002
+t_high_score_entry::set_portrait_type(t_creature_type)	03f1b9c53634	equal to 2002
+t_high_score_entry::set_score(const std::string &)	15fa3b1c2ae7	equal to 2002
+t_high_score_entry::t_high_score_entry(const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	01900437ee10	equal to 2002
+t_high_scores::build_default_scores_table()	ddb4e518919d	equal to 2002
+t_high_scores::check_high_scores(const std::string &, int, int, const std::string &, bool, t_creature_type)	8e4ab2e2c1d5	2002 wrote over the entry without moving the others down and without set_highlighted; Complete's change
+t_high_scores::get_campaign_entry(int)	535b3e743824	equal to 2002
+t_high_scores::get_standard_entry(int)	dc17a109c845	equal to 2002
+t_high_scores::read(std::streambuf &)	7127750cda61	equal to 2002
+t_high_scores::set_campaign_entry(int, const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	2cc30625c516	equal to 2002
+t_high_scores::set_standard_entry(int, const std::string &, const std::string &, const std::string &, t_creature_type, const std::string &)	cee2d892227b	equal to 2002
+t_high_scores::t_high_scores()	9663c4b99a42	equal to 2002
+t_high_scores::write(std::streambuf &) const	c87c8de47fe3	equal to 2002
+write_high_scores_file(t_counted_ptr<t_high_scores>)	ddb5339882c9	2002 is 2 shorter: ok_dialog has one parameter more in Complete

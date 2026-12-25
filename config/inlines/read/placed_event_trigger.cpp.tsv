@@ -1,17 +1,17 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_object_pandoras_box::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	f52d4152156b	names1	read beside 2002, nothing lost
-t_adv_object_pandoras_box::blocks_army(const t_creature_array &, t_path_search_type) const	aa7d1c453a5b	names1	read beside 2002, nothing lost
-t_adv_object_pandoras_box::is_triggered_by(const t_creature_array &) const	11664b9bcd20	names1	read beside 2002, nothing lost
-t_adv_object_pandoras_box::is_visible_to(int) const	36a2c620041d	names1	read beside 2002, nothing lost
-t_placed_event_base::get_version() const	8b3316bdc822	names1	read beside 2002, nothing lost
-t_placed_event_base::is_visible_to(int) const	471923a36e09	names1	read beside 2002, nothing lost
-t_placed_event_base::read(std::streambuf &, const t_qualified_adv_object_type &, int)	929fb9edd730	names1	read beside 2002, nothing lost
-t_placed_event_base::read_from_map(std::streambuf &, t_progress_handler *)	6032f1e01b30	names1	read beside 2002, nothing lost
-t_placed_event_base::trigger_event(t_army &)	4de6a4c3d212	names1	read beside 2002, nothing lost
-t_placed_event_base::write(std::streambuf &) const	2c6ae22a437c	names1	read beside 2002, nothing lost
-t_placed_event_trigger::blocks_army(const t_creature_array &, t_path_search_type) const	471923a36e09	names1	read beside 2002, nothing lost
-t_placed_event_trigger::get_shadow_rect() const	d7ca9d547e95	names1	read beside 2002, nothing lost
-t_placed_event_trigger::get_shadow_rect(unsigned long) const	d7ca9d547e95	names1	read beside 2002, nothing lost
-t_placed_event_trigger::get_subimage_count() const	44f218f2509f	names1	read beside 2002, nothing lost
-t_placed_event_trigger::is_triggered_by(const t_creature_array &) const	471923a36e09	names1	read beside 2002, nothing lost
+name	hash	note
+t_adv_object_pandoras_box::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	f52d4152156b	read beside 2002, nothing lost
+t_adv_object_pandoras_box::blocks_army(const t_creature_array &, t_path_search_type) const	aa7d1c453a5b	read beside 2002, nothing lost
+t_adv_object_pandoras_box::is_triggered_by(const t_creature_array &) const	11664b9bcd20	read beside 2002, nothing lost
+t_adv_object_pandoras_box::is_visible_to(int) const	36a2c620041d	read beside 2002, nothing lost
+t_placed_event_base::get_version() const	8b3316bdc822	read beside 2002, nothing lost
+t_placed_event_base::is_visible_to(int) const	471923a36e09	read beside 2002, nothing lost
+t_placed_event_base::read(std::streambuf &, const t_qualified_adv_object_type &, int)	929fb9edd730	read beside 2002, nothing lost
+t_placed_event_base::read_from_map(std::streambuf &, t_progress_handler *)	6032f1e01b30	read beside 2002, nothing lost
+t_placed_event_base::trigger_event(t_army &)	4de6a4c3d212	read beside 2002, nothing lost
+t_placed_event_base::write(std::streambuf &) const	2c6ae22a437c	read beside 2002, nothing lost
+t_placed_event_trigger::blocks_army(const t_creature_array &, t_path_search_type) const	471923a36e09	read beside 2002, nothing lost
+t_placed_event_trigger::get_shadow_rect() const	d7ca9d547e95	read beside 2002, nothing lost
+t_placed_event_trigger::get_shadow_rect(unsigned long) const	d7ca9d547e95	read beside 2002, nothing lost
+t_placed_event_trigger::get_subimage_count() const	44f218f2509f	read beside 2002, nothing lost
+t_placed_event_trigger::is_triggered_by(const t_creature_array &) const	471923a36e09	read beside 2002, nothing lost

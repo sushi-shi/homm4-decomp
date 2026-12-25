@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-draw_horizontal(t_abstract_bitmap<unsigned short> &, t_screen_point, int, unsigned short)	03c9b3c207da	tidy1	equal to 2002
-draw_vertical(t_abstract_bitmap<unsigned short> &, t_screen_point, int, unsigned short)	ef5848717015	tidy1	equal to 2002
-t_help_balloon::paint(t_paint_surface &)	3b2bae5a2168	tidy1	equal to 2002
-t_help_balloon::t_help_balloon(t_screen_point, const char *)	5bffa3081114	tidy1	equal to 2002
+name	hash	note
+draw_horizontal(t_abstract_bitmap<unsigned short> &, t_screen_point, int, unsigned short)	03c9b3c207da	equal to 2002
+draw_vertical(t_abstract_bitmap<unsigned short> &, t_screen_point, int, unsigned short)	ef5848717015	equal to 2002
+t_help_balloon::paint(t_paint_surface &)	3b2bae5a2168	equal to 2002
+t_help_balloon::t_help_balloon(t_screen_point, const char *)	5bffa3081114	equal to 2002

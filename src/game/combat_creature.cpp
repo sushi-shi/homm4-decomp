@@ -7,7 +7,7 @@
 #include "animated_window.h"
 #include "animation.h"
 #include "artifact.h"
-#include "artifact_prop.h"
+#include "artifact_props.h"
 #include "attack.h"
 #include "attack_angle.h"
 #include "battlefield.h"
@@ -33,10 +33,10 @@
 #include "enum_operators.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
-#include "keyword_replacer.h"
 #include "martyr.h"
 #include "pixel_24.h"
 #include "play_combat_animation.h"
+#include "replace_keywords.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
@@ -224,7 +224,7 @@ void t_combat_creature::initialize()
 	m_new_damage = 0;
 	m_new_damage_is_permanent = false;
 	m_new_poison = 0;
-	m_normal_alpha = 15;
+	m_normal_alpha = k_opaque_alpha;
 	m_offense_bonus = 0;
 	m_permanent_deaths = 0;
 	m_plague_checked = false;
@@ -774,6 +774,9 @@ static void recharge_wands(t_combat_creature& creature)
 	}
 }
 
+// A turn, for the time stamps of retaliation: more than the difference between any two of them.
+int const k_turn_time = 3000000;
+
 VA(0x005ed400, 0x116)
 void t_combat_creature::process_new_turn()
 {
@@ -790,7 +793,7 @@ void t_combat_creature::process_new_turn()
 	m_got_bad_morale = false;
 	m_morale_shown = false;
 	if (m_has_retaliated)
-		m_retaliation_time += 3000000;
+		m_retaliation_time += k_turn_time;
 }
 
 VA(0x005ed520, 0x4a)
@@ -878,7 +881,7 @@ int t_combat_creature::get_speed() const
 	if (is_active(k_spell_speed))
 		speed += 3;
 	if (is_active(k_spell_haste) || is_active(k_spell_nature_haste))
-		speed += 3;
+		speed += k_haste_speed;
 	if (is_active(k_spell_aging))
 		speed >>= 1;
 	if (is_active(k_spell_slow) || is_active(k_spell_order_slow) || is_active(k_spell_bind_flyer))
@@ -1629,7 +1632,7 @@ int t_combat_creature::get_combat_movement() const
 	if (m_battlefield.is_sea_battle() && has_ability(k_ability_sea_bonus))
 		movement += 600;
 	if (is_active(k_spell_haste) || is_active(k_spell_nature_haste))
-		movement += 900;
+		movement += k_haste_movement;
 	if (is_active(k_spell_aging))
 		movement >>= 1;
 	if (is_active(k_spell_slow) || is_active(k_spell_order_slow) || is_active(k_spell_bind_flyer))
@@ -1711,18 +1714,18 @@ VA(0x005eff50, 0x8c)
 int t_combat_creature::get_luck() const
 {
 	if (is_active(k_spell_fortune))
-		return 10;
+		return k_max_luck;
 	if (is_active(k_spell_misfortune))
-		return -10;
+		return -k_max_luck;
 
 	int luck = get_luck_without_spells();
 
 	if (is_active(k_spell_luck))
 		luck += 5;
-	if (luck < -10)
-		luck = -10;
-	if (luck > 10)
-		luck = 10;
+	if (luck < -k_max_luck)
+		luck = -k_max_luck;
+	if (luck > k_max_luck)
+		luck = k_max_luck;
 	return luck;
 }
 
@@ -1740,9 +1743,9 @@ VA(0x005f0020, 0xf5)
 int t_combat_creature::get_morale() const
 {
 	if (is_active(k_spell_sorrow))
-		return -10;
+		return -k_max_morale;
 	if (is_active(k_spell_spiritual_fervor))
-		return 10;
+		return k_max_morale;
 	if (has_ability(k_ability_mechanical) || has_ability(k_ability_undead))
 		return 0;
 
@@ -1752,10 +1755,10 @@ int t_combat_creature::get_morale() const
 		morale += 5;
 	if (is_active(k_spell_despair))
 		morale -= 10;
-	if (morale < -10)
-		morale = -10;
-	if (morale > 10)
-		morale = 10;
+	if (morale < -k_max_morale)
+		morale = -k_max_morale;
+	if (morale > k_max_morale)
+		morale = k_max_morale;
 	return morale;
 }
 
@@ -3587,7 +3590,7 @@ int t_combat_creature::get_depth() const
 	if (size > 4)
 		depth += (4 << 4) - (size << 4);
 	if (m_is_elevated && is_underlay())
-		depth -= 20000;
+		depth -= k_underlay_depth;
 	return depth;
 }
 
@@ -3631,7 +3634,7 @@ void t_combat_creature::set_retaliated(bool retaliated)
 		return;
 	m_has_retaliated = retaliated;
 	if (retaliated)
-		m_retaliation_time = m_battlefield.get_retaliation_time_stamp() - 3000000;
+		m_retaliation_time = m_battlefield.get_retaliation_time_stamp() - k_turn_time;
 }
 
 VA(0x005f6fb0, 0x22)

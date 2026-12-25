@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_prison::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	0cbd13167462	tidy1	+6 is only the place of the temporary sound beyond ebp-0x80: 2002 had one local of 4 bytes more, which nothing reads
-t_adv_prison::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	1287d919ad0a	tidy1	equal to 2002
-t_adv_prison::get_version() const	e8bbd2f875d0	tidy1	equal to 2002
-t_adv_prison::preplacement(t_adventure_map &, int)	229488c73f24	tidy1	equal to 2002
-t_adv_prison::process_new_day()	a426c674ed9f	tidy1	equal to 2002
-t_adv_prison::read(std::streambuf &, const t_qualified_adv_object_type &, int)	430ca7c390aa	tidy1	equal to 2002
-t_adv_prison::read_from_map(std::streambuf &, t_progress_handler *)	b6559a3d17a5	tidy1	equal to 2002
-t_adv_prison::read_postplacement(t_adventure_map &)	aa718edb8343	tidy1	equal to 2002
-t_adv_prison::right_click(const t_mouse_event &, t_adventure_frame *)	44353fd581f3	tidy1	equal to 2002
-t_adv_prison::t_adv_prison(const std::string &)	9971c0b99e71	tidy1	equal to 2002
-t_adv_prison::write(std::streambuf &) const	cb6f749d7a8a	tidy1	equal to 2002
+name	hash	note
+t_adv_prison::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	0cbd13167462	+6 is only the place of the temporary sound beyond ebp-0x80: 2002 had one local of 4 bytes more, which nothing reads
+t_adv_prison::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	1287d919ad0a	equal to 2002
+t_adv_prison::get_version() const	e8bbd2f875d0	equal to 2002
+t_adv_prison::preplacement(t_adventure_map &, int)	229488c73f24	equal to 2002
+t_adv_prison::process_new_day()	a426c674ed9f	equal to 2002
+t_adv_prison::read(std::streambuf &, const t_qualified_adv_object_type &, int)	430ca7c390aa	equal to 2002
+t_adv_prison::read_from_map(std::streambuf &, t_progress_handler *)	b6559a3d17a5	equal to 2002
+t_adv_prison::read_postplacement(t_adventure_map &)	aa718edb8343	equal to 2002
+t_adv_prison::right_click(const t_mouse_event &, t_adventure_frame *)	44353fd581f3	equal to 2002
+t_adv_prison::t_adv_prison(const std::string &)	9971c0b99e71	equal to 2002
+t_adv_prison::write(std::streambuf &) const	cb6f749d7a8a	equal to 2002

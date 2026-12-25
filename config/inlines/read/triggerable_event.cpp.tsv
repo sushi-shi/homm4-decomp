@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::to_base_map_format_version(int)	44f218f2509f	tidy1	equal to 2002
-t_triggerable_event::read(std::streambuf &, int)	7d3e2b01e89d	tidy1	equal to 2002
-t_triggerable_event::read_from_map(std::streambuf &, int)	86b29d75bf32	tidy1	equal to 2002
-t_triggerable_event::write(std::streambuf &) const	930a7f4a2fad	tidy1	equal to 2002
+name	hash	note
+-::to_base_map_format_version(int)	44f218f2509f	equal to 2002
+t_triggerable_event::read(std::streambuf &, int)	7d3e2b01e89d	equal to 2002
+t_triggerable_event::read_from_map(std::streambuf &, int)	86b29d75bf32	equal to 2002
+t_triggerable_event::write(std::streambuf &) const	930a7f4a2fad	equal to 2002

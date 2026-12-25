@@ -26,7 +26,7 @@ The operand with the larger rank is evaluated first. An OPERAND is its rank, wha
 a the address of one, c the result of a call, e the value of an expression that the function uses again, l a load through
 such a value, - something else), the number of its symbol and the name of the variable or of the function.
 
-The rules stand in docs/vc6/registers.md, and `homm4 vc6 check` proves them.
+The rules stand in docs/vc6/regalloc.md, and `homm4 vc6 check` proves them.
 """
 from __future__ import annotations
 

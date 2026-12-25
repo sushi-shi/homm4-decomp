@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_object_factory::create(const std::string &, const t_qualified_adv_object_type &) const	581f5f513c4f	names5	equal to 2002
-t_object_factory_with_type::create(const std::string &, const t_qualified_adv_object_type &) const	2518f1caed4a	names5	equal to 2002
-t_object_registration::t_object_registration<t_object>(t_adv_object_type)	b4f911769096	names5	equal to 2002
-t_object_registration::t_object_registration<t_object>(t_adv_object_type, int)	b4f911769096	names5	equal to 2002
-t_register_with_type::t_register_with_type<t_object>(t_adv_object_type)	b4f911769096	names5	equal to 2002
-t_register_with_type::t_register_with_type<t_object>(t_adv_object_type, int)	b4f911769096	names5	equal to 2002
+name	hash	note
+t_object_factory::create(const std::string &, const t_qualified_adv_object_type &) const	581f5f513c4f	equal to 2002
+t_object_factory_with_type::create(const std::string &, const t_qualified_adv_object_type &) const	2518f1caed4a	equal to 2002
+t_object_registration::t_object_registration<t_object>(t_adv_object_type)	b4f911769096	equal to 2002
+t_object_registration::t_object_registration<t_object>(t_adv_object_type, int)	b4f911769096	equal to 2002
+t_register_with_type::t_register_with_type<t_object>(t_adv_object_type)	b4f911769096	equal to 2002
+t_register_with_type::t_register_with_type<t_object>(t_adv_object_type, int)	b4f911769096	equal to 2002

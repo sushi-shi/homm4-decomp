@@ -13,16 +13,16 @@
 #include "angle.h"
 #include "army.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "network_manager.h"
 #include "network_message.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "va.h"
-#include "windows_game.h"
 
 #include <iostream>
 

@@ -2,6 +2,7 @@
 
 #include "adv_treasure_chest.h"
 
+#include "adv_object_model.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -11,12 +12,12 @@
 #include "basic_dialog.h"
 #include "default_artifacts.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "music.h"
 #include "material.h"
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"

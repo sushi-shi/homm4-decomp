@@ -14,10 +14,10 @@
 #include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "material_icons.h"
 #include "material_keywords.h"
 #include "material_names.h"
+#include "replace_keywords.h"
 #include "standard_fonts.h"
 
 #include "va.h"

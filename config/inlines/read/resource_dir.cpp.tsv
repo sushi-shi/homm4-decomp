@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-add_alias(std::string, std::string, t_resource_directory &)	43d69c05d9ca	names1	the directory is Complete's
-add_resource_file(const char *)	46c09e5215a7	names1	2002 has one function without a directory, Complete two
-add_resource_file(const char *, t_resource_directory &)	eb580a02fdab	names1	2002 has one function without a directory, Complete two
-add_resource_folder(const char *)	e379c7f55205	names1	equal to 2002 but 3 bytes at the start and 5 at add_alias, whose directory is Complete's
-close_resource_directory()	6f1f0aad9126	names1	equal to 2002
-find_resource(std::string)	522e81980e7c	names1	2002 has one function without a directory, Complete two
-find_resource(std::string, const t_resource_directory &)	a9cf7f9a3bff	names1	2002 has one function without a directory, Complete two
-find_resource_file_handle(std::string)	31699679525a	names1	equal to 2002
-find_resource_offset(std::string)	690e4b345287	names1	equal to 2002
-get_resource(int)	dfecfbd008cb	names1	equal to 2002
-get_resource_count()	7547cd93f1c8	names1	equal to 2002
+name	hash	note
+add_alias(std::string, std::string, t_resource_directory &)	43d69c05d9ca	the directory is Complete's
+add_resource_file(const char *)	46c09e5215a7	2002 has one function without a directory, Complete two
+add_resource_file(const char *, t_resource_directory &)	eb580a02fdab	2002 has one function without a directory, Complete two
+add_resource_folder(const char *)	e379c7f55205	equal to 2002 but 3 bytes at the start and 5 at add_alias, whose directory is Complete's
+close_resource_directory()	6f1f0aad9126	equal to 2002
+find_resource(std::string)	522e81980e7c	2002 has one function without a directory, Complete two
+find_resource(std::string, const t_resource_directory &)	a9cf7f9a3bff	2002 has one function without a directory, Complete two
+find_resource_file_handle(std::string)	31699679525a	equal to 2002
+find_resource_offset(std::string)	690e4b345287	equal to 2002
+get_resource(int)	dfecfbd008cb	equal to 2002
+get_resource_count()	7547cd93f1c8	equal to 2002

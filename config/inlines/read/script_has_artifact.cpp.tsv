@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_has_artifact::do_evaluate(const t_creature_array *) const	217d287ecb23	codecs2	equal to 2002
-t_script_has_artifact::do_evaluate(const t_creature_stack *) const	d6f5637cbf42	codecs2	equal to 2002
-t_script_has_artifact::do_evaluate(const t_player *) const	c7c2f135a67d	codecs2	equal to 2002
-t_script_has_artifact::evaluate(const t_expression_context_army &) const	fb2196d00347	codecs2	equal to 2002
-t_script_has_artifact::evaluate(const t_expression_context_global &) const	a21f3cb09b2b	codecs2	equal to 2002
-t_script_has_artifact::evaluate(const t_expression_context_hero &) const	ec7ac3e58179	codecs2	equal to 2002
-t_script_has_artifact::evaluate(const t_expression_context_object &) const	35feef1ea914	codecs2	equal to 2002
-t_script_has_artifact::evaluate(const t_expression_context_town &) const	dcb12eafddae	codecs2	equal to 2002
-t_script_has_artifact::read(std::streambuf &, int)	eb07c836ec4f	codecs2	equal to 2002
-t_script_has_artifact::read_from_map(std::streambuf &, int)	f752b5943c4d	codecs2	equal to 2002
-t_script_has_artifact::write(std::streambuf &) const	84f1a7df8c30	codecs2	equal to 2002
+name	hash	note
+t_script_has_artifact::do_evaluate(const t_creature_array *) const	217d287ecb23	equal to 2002
+t_script_has_artifact::do_evaluate(const t_creature_stack *) const	d6f5637cbf42	equal to 2002
+t_script_has_artifact::do_evaluate(const t_player *) const	c7c2f135a67d	equal to 2002
+t_script_has_artifact::evaluate(const t_expression_context_army &) const	fb2196d00347	equal to 2002
+t_script_has_artifact::evaluate(const t_expression_context_global &) const	a21f3cb09b2b	equal to 2002
+t_script_has_artifact::evaluate(const t_expression_context_hero &) const	ec7ac3e58179	equal to 2002
+t_script_has_artifact::evaluate(const t_expression_context_object &) const	35feef1ea914	equal to 2002
+t_script_has_artifact::evaluate(const t_expression_context_town &) const	dcb12eafddae	equal to 2002
+t_script_has_artifact::read(std::streambuf &, int)	eb07c836ec4f	equal to 2002
+t_script_has_artifact::read_from_map(std::streambuf &, int)	f752b5943c4d	equal to 2002
+t_script_has_artifact::write(std::streambuf &) const	84f1a7df8c30	equal to 2002

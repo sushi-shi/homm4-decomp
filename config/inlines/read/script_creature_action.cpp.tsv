@@ -1,16 +1,16 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_add_creature_action_context::get_army() const	646bfe83041b	names2	Complete's own
--::t_add_creature_action_context::has_army() const	547d0003a23e	names2	Complete's own
--::t_add_creature_action_context::set_army(t_counted_ptr<t_counted_object>)	f94dbb930576	names2	Complete's own
--::t_add_creature_action_context::t_add_creature_action_context(bool)	c3d191e61f15	names2	Complete's own
--::t_remove_creature_action_context::get_quantity() const	4e985a5271de	names2	Complete's own
--::t_remove_creature_action_context::t_remove_creature_action_context(int)	f7a3be383e25	names2	Complete's own
-t_script_creature_action::read(std::streambuf &, int)	26337a91ad45	names2	read beside 2002, nothing lost
-t_script_creature_action::read_from_map(std::streambuf &, int)	b477c6281409	names2	read beside 2002, nothing lost
-t_script_creature_action::write(std::streambuf &) const	7bde5a5b8a9f	names2	read beside 2002, nothing lost
-t_script_give_creatures::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	5860d381200a	names2	2002 has no context to ask; Complete's
-t_script_give_creatures::do_action(t_creature_array *, t_counted_ptr<t_script_action_execution_context> &) const	c88173d72078	names2	rewritten by Complete with the context; the army dialog stands a second time in finish_execute, no helper of 2002 for it
-t_script_give_creatures::finish_execute(t_counted_ptr<t_script_action_execution_context>) const	f3e9eb122e38	names2	Complete's own; the army dialog as at the end of do_action
-t_script_take_creatures::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	2575ab04223c	names2	2002 has no context to ask; Complete's
-t_script_take_creatures::do_action(t_creature_array *, t_counted_ptr<t_script_action_execution_context> &) const	5c033335815a	names2	2002 keeps no context, and has an assert on a bool in front of army->empty() that is not found
+name	hash	note
+-::t_add_creature_action_context::get_army() const	646bfe83041b	Complete's own
+-::t_add_creature_action_context::has_army() const	547d0003a23e	Complete's own
+-::t_add_creature_action_context::set_army(t_counted_ptr<t_counted_object>)	f94dbb930576	Complete's own
+-::t_add_creature_action_context::t_add_creature_action_context(bool)	c3d191e61f15	Complete's own
+-::t_remove_creature_action_context::get_quantity() const	4e985a5271de	Complete's own
+-::t_remove_creature_action_context::t_remove_creature_action_context(int)	f7a3be383e25	Complete's own
+t_script_creature_action::read(std::streambuf &, int)	26337a91ad45	read beside 2002, nothing lost
+t_script_creature_action::read_from_map(std::streambuf &, int)	b477c6281409	read beside 2002, nothing lost
+t_script_creature_action::write(std::streambuf &) const	7bde5a5b8a9f	read beside 2002, nothing lost
+t_script_give_creatures::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	5860d381200a	2002 has no context to ask; Complete's
+t_script_give_creatures::do_action(t_creature_array *, t_counted_ptr<t_script_action_execution_context> &) const	c88173d72078	rewritten by Complete with the context; the army dialog stands a second time in finish_execute, no helper of 2002 for it
+t_script_give_creatures::finish_execute(t_counted_ptr<t_script_action_execution_context>) const	f3e9eb122e38	Complete's own; the army dialog as at the end of do_action
+t_script_take_creatures::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	2575ab04223c	2002 has no context to ask; Complete's
+t_script_take_creatures::do_action(t_creature_array *, t_counted_ptr<t_script_action_execution_context> &) const	5c033335815a	2002 keeps no context, and has an assert on a bool in front of army->empty() that is not found

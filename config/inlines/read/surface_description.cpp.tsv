@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-set_bitmap_mode(DDSURFACEDESC2 &)	8b76bf9b8c4a	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-set_capabilities(DDSURFACEDESC2 &, int)	33a3a64a5c2f	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-set_pixel_format(DDSURFACEDESC2 &, DDPIXELFORMAT &)	96dcf7df74ef	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-set_primary_surface(DDSURFACEDESC2 &)	894a3e9b6d10	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-set_size(DDSURFACEDESC2 &, int, int)	fed53b6e5c1c	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-set_surface(DDSURFACEDESC2 &, void *, int, int, int, DDPIXELFORMAT &)	b1d972052c32	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+set_bitmap_mode(DDSURFACEDESC2 &)	8b76bf9b8c4a	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_capabilities(DDSURFACEDESC2 &, int)	33a3a64a5c2f	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_pixel_format(DDSURFACEDESC2 &, DDPIXELFORMAT &)	96dcf7df74ef	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_primary_surface(DDSURFACEDESC2 &)	894a3e9b6d10	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_size(DDSURFACEDESC2 &, int, int)	fed53b6e5c1c	read whole; the calls lie where 2002 has them, nothing of the database fits
+set_surface(DDSURFACEDESC2 &, void *, int, int, int, DDPIXELFORMAT &)	b1d972052c32	read whole; the calls lie where 2002 has them, nothing of the database fits

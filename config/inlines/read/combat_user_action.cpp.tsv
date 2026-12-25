@@ -1,22 +1,22 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_combat_user_action_area::get_action() const	44f218f2509f	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_area::t_combat_user_action_area(const t_screen_point &, const t_map_point_2d &, t_combat_creature *)	1f8c55fb6db0	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_melee::get_action() const	a2b55715b357	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_melee::t_combat_user_action_melee(const t_screen_point &, const t_attack_angle &, t_abstract_combat_object *)	d8f37e2aee83	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_move::execute(t_battlefield &) const	a67387f5e11c	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_move::get_action() const	8d523b9e9bda	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_move::get_cursor(t_battlefield &, std::string &)	93a23bd2e340	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_move::t_combat_user_action_move(const t_screen_point &, const t_map_point_2d &)	d86c2a3805af	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_none::execute(t_battlefield &) const	b4f911769096	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_none::get_action() const	5d1427d42fc1	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_none::get_cursor(t_battlefield &, std::string &)	8af1aed55ab8	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_ranged::get_action() const	44f218f2509f	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_ranged::get_cursor(t_battlefield &, std::string &)	654cfb540835	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_ranged::t_combat_user_action_ranged(const t_screen_point &, t_combat_creature *)	0f9b09d822aa	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_spell::get_action() const	3611020e0285	h4-inline	read beside 2002, nothing lost
--::t_combat_user_action_spell::t_combat_user_action_spell(const t_screen_point &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-compare_user_actions(t_combat_user_action *, t_combat_user_action *)	67b6335ac53d	h4-inline	read beside 2002, nothing lost
-create_spell_action(t_battlefield &, const t_screen_point &)	51b9221d04a9	h4-inline	read beside 2002, nothing lost
-get_combat_user_action(t_battlefield &, const t_screen_point &, t_combat_creature *)	6260f2287fd5	h4-inline	read beside 2002, nothing lost
-t_combat_user_action::~t_combat_user_action()	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+-::t_combat_user_action_area::get_action() const	44f218f2509f	read beside 2002, nothing lost
+-::t_combat_user_action_area::t_combat_user_action_area(const t_screen_point &, const t_map_point_2d &, t_combat_creature *)	1f8c55fb6db0	read beside 2002, nothing lost
+-::t_combat_user_action_melee::get_action() const	a2b55715b357	read beside 2002, nothing lost
+-::t_combat_user_action_melee::t_combat_user_action_melee(const t_screen_point &, const t_attack_angle &, t_abstract_combat_object *)	d8f37e2aee83	read beside 2002, nothing lost
+-::t_combat_user_action_move::execute(t_battlefield &) const	a67387f5e11c	read beside 2002, nothing lost
+-::t_combat_user_action_move::get_action() const	8d523b9e9bda	read beside 2002, nothing lost
+-::t_combat_user_action_move::get_cursor(t_battlefield &, std::string &)	93a23bd2e340	read beside 2002, nothing lost
+-::t_combat_user_action_move::t_combat_user_action_move(const t_screen_point &, const t_map_point_2d &)	d86c2a3805af	read beside 2002, nothing lost
+-::t_combat_user_action_none::execute(t_battlefield &) const	b4f911769096	read beside 2002, nothing lost
+-::t_combat_user_action_none::get_action() const	5d1427d42fc1	read beside 2002, nothing lost
+-::t_combat_user_action_none::get_cursor(t_battlefield &, std::string &)	8af1aed55ab8	read beside 2002, nothing lost
+-::t_combat_user_action_ranged::get_action() const	44f218f2509f	read beside 2002, nothing lost
+-::t_combat_user_action_ranged::get_cursor(t_battlefield &, std::string &)	654cfb540835	read beside 2002, nothing lost
+-::t_combat_user_action_ranged::t_combat_user_action_ranged(const t_screen_point &, t_combat_creature *)	0f9b09d822aa	read beside 2002, nothing lost
+-::t_combat_user_action_spell::get_action() const	3611020e0285	read beside 2002, nothing lost
+-::t_combat_user_action_spell::t_combat_user_action_spell(const t_screen_point &)	b4f911769096	read beside 2002, nothing lost
+compare_user_actions(t_combat_user_action *, t_combat_user_action *)	67b6335ac53d	read beside 2002, nothing lost
+create_spell_action(t_battlefield &, const t_screen_point &)	51b9221d04a9	read beside 2002, nothing lost
+get_combat_user_action(t_battlefield &, const t_screen_point &, t_combat_creature *)	6260f2287fd5	read beside 2002, nothing lost
+t_combat_user_action::~t_combat_user_action()	b4f911769096	read beside 2002, nothing lost

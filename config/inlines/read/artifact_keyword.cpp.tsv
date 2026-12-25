@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_artifact_level(std::string)	501f019bef80	names1	equal to 2002
-get_artifact_slot(std::string)	1b5c0feb7d9e	names1	equal to 2002
-get_artifact_type(std::string)	60001759c49c	names1	equal to 2002
-get_keyword(t_artifact_level)	d55c6d18c8f3	names1	equal to 2002
-get_keyword(t_artifact_slot)	ef6a46539243	names1	equal to 2002
-get_keyword(t_artifact_type)	ba15a93c7353	names1	equal to 2002
-get_level_map()	15c7f692059d	names1	equal to 2002
-get_slot_map()	2437ab1df381	names1	equal to 2002
+name	hash	note
+get_artifact_level(std::string)	501f019bef80	equal to 2002
+get_artifact_slot(std::string)	1b5c0feb7d9e	equal to 2002
+get_artifact_type(std::string)	60001759c49c	equal to 2002
+get_keyword(t_artifact_level)	d55c6d18c8f3	equal to 2002
+get_keyword(t_artifact_slot)	ef6a46539243	equal to 2002
+get_keyword(t_artifact_type)	ba15a93c7353	equal to 2002
+get_level_map()	15c7f692059d	equal to 2002
+get_slot_map()	2437ab1df381	equal to 2002

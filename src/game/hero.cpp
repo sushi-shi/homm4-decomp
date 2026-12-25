@@ -20,8 +20,8 @@
 #include "ai_value.h"
 #include "adventure_tile.h"
 #include "army.h"
-#include "artifact_prop.h"
 #include "artifact_properties.h"
+#include "artifact_props.h"
 #include "automatic_spells.h"
 #include "basic_dialog.h"
 #include "combat_actor_model_cache.h"
@@ -35,7 +35,6 @@
 #include "hero_carryover_data.h"
 #include "hero_class_properties.h"
 #include "hero_events.h"
-#include "hero_keyword_replacer.h"
 #include "hero_messages.h"
 #include "hero_portrait.h"
 #include "missile_type.h"
@@ -45,6 +44,7 @@
 #include "offense_type.h"
 #include "player.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "script_targeting.h"
 #include "simple_dialog.h"
 #include "single_use_object.h"
@@ -66,6 +66,8 @@ static int const k_map_version_artifacts = 2;
 static int const k_max_level = 70;
 static int const k_oldest_map_version = 8;
 static int const k_archery_shots = 12;
+static int const k_skill_choice_count = 3; // after a new level
+static int const k_mining_divisor = 200;   // of k_mining_income
 static int const k_last_backpack_place = 32000;
 
 DATA(0x00abaeb0)
@@ -849,7 +851,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 	increase_existing_skills(*this, choices, map, chosen);
 	if (primary_skill_count == k_primary_skill_limit)
 		increase_existing_skills(*this, choices, map, chosen);
-	if (choices.size() < 3 && !chosen[k_skill_toughness])
+	if (choices.size() < k_skill_choice_count && !chosen[k_skill_toughness])
 	{
 		// Toughness comes back every third level.
 		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
@@ -865,7 +867,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 				has_new_skill = true;
 		}
 	}
-	if (choices.size() < 3)
+	if (choices.size() < k_skill_choice_count)
 	{
 		int total = 0;
 
@@ -881,7 +883,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 	}
 	if (choices.size() >= 2 && !has_new_skill)
 		return choices;
-	while (choices.size() < 3)
+	while (choices.size() < k_skill_choice_count)
 	{
 		skills.clear();
 		for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
@@ -903,7 +905,7 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 		chosen[skill.type] = true;
 		choices.push_back(skill);
 	}
-	while (choices.size() < 3)
+	while (choices.size() < k_skill_choice_count)
 	{
 		skills.clear();
 		for (skill.type = t_skill_type(0); skill.type < k_skill_type_count; enum_incr(skill.type))
@@ -1331,22 +1333,22 @@ void t_hero::get_income(int day, t_material_array& result) const
 		{
 			int amount = k_mining_income[i][mining + 1] * (m_level + 9);
 
-			result[i] += amount / 200;
+			result[i] += amount / k_mining_divisor;
 
-			int remainder = amount % 200;
+			int remainder = amount % k_mining_divisor;
 
 			if (remainder == 0)
 				continue;
 
 			// The rest comes as one piece on some of the days, and not all materials come on the same day.
-			int period = 200 / remainder;
+			int period = k_mining_divisor / remainder;
 			int shifted_day = day;
 
 			if (i <= k_ore)
 				shifted_day += (i - 1) * period / 2;
 			else
 				shifted_day += (i - 3) * period / 4;
-			if (shifted_day * remainder / 200 > (shifted_day - 1) * remainder / 200)
+			if (shifted_day * remainder / k_mining_divisor > (shifted_day - 1) * remainder / k_mining_divisor)
 				result[i]++;
 		}
 	}

@@ -1,45 +1,45 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::get_base_point(const t_animation &)	837ef86e2e35	h4-combatwin	a constructor of t_screen_point proposed: wrong, 2002 has the default constructor and two assignments. Found instead: the scale is multiplied into each part (row * 8 * scale + column * 8 * scale), now as long as 2002
--::t_idle_processing_resumer::t_idle_processing_resumer(t_idle_processor &)	1dacca9970f7	h4-combatwin	nothing proposed, nothing found
--::t_idle_processing_resumer::~t_idle_processing_resumer()	5cd9c8b8c785	h4-combatwin	nothing proposed, nothing found
--::t_object_placer::t_object_placer(t_adventure_map &, t_adventure_object &, const t_adv_map_point &)	429e928e97f8	h4-combatwin	nothing proposed, nothing found
--::t_object_placer::~t_object_placer()	9c97a333271f	h4-combatwin	nothing proposed, nothing found
-t_adv_magic_resistance_effect::get_animation()	3eae7cc9e322	h4-combatwin	nothing proposed, nothing found
-t_adv_magic_resistance_effect::t_adv_magic_resistance_effect(const t_army &)	b4f911769096	h4-combatwin	nothing proposed, nothing found
-t_adv_mire_effect::get_animation()	986f134d0ee1	h4-combatwin	nothing proposed, nothing found
-t_adv_mire_effect::t_adv_mire_effect(const t_army &)	b4f911769096	h4-combatwin	nothing proposed, nothing found
-t_adventure_animation_spell_effect::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	15337e8eee45	h4-combatwin	the offset of get_rect proposed as a helper: wrong, draw_to and get_rect have the length and the calls of 2002 as they are
-t_adventure_animation_spell_effect::get_rect() const	be9cd4b4136d	h4-combatwin	nothing proposed, nothing found
-t_adventure_animation_spell_effect::on_idle()	4217662d2a3d	h4-combatwin	2002 has 40 bytes more without another call: a test of m_done in front (17), more around the frame; Complete does not have the test
-t_adventure_animation_spell_effect::run_modal()	108063daf0f1	h4-combatwin	nothing proposed, nothing found
-t_adventure_animation_spell_effect::t_adventure_animation_spell_effect(const t_adventure_object &, bool, t_cached_ptr<t_animation>)	b82e93610875	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::accept(t_abstract_adv_object_visitor &)	b4f911769096	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::accept(t_abstract_adv_object_visitor &) const	b4f911769096	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::animates() const	471923a36e09	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::clone() const	29d173bb468f	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b4f911769096	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::draw_subimage_to(int, unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	3615067399b0	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_footprint() const	080f7fa6370c	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_name() const	8c08e7b44a56	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_rect(unsigned long) const	18ec69841e81	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_shadow_rect() const	d7ca9d547e95	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_shadow_rect(unsigned long) const	443eae67797f	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_size() const	df6a2b19e0c2	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_subimage_count() const	8b3316bdc822	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_subimage_depth_offset(int) const	2ac792c7dce0	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_subimage_rect(int) const	18ec69841e81	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::get_subimage_rect(int, unsigned long) const	7dfe185cdf93	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::hit_test(unsigned long, const t_screen_point &) const	471923a36e09	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::is_cell_flat(const t_map_point_2d &) const	471923a36e09	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::is_cell_impassable(const t_map_point_2d &) const	471923a36e09	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::is_left_edge_trigger(const t_map_point_2d &) const	471923a36e09	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::is_right_edge_trigger(const t_map_point_2d &) const	471923a36e09	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::is_trigger_cell(const t_map_point_2d &) const	471923a36e09	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::run_modal()	12809706f129	h4-combatwin	the loop is a while in 2002 (do/while from us was 2 bytes off), corrected; no helper
-t_adventure_spell_effect::subimage_animates(int) const	9c0852a6b220	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::subimage_is_underlay(int) const	693627e3be73	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::subimage_needs_redrawing(int, unsigned long, unsigned long) const	2cd7774bbcbb	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::t_adventure_spell_effect(const t_adventure_object &, bool)	9c18be55c909	h4-combatwin	nothing proposed, nothing found
-t_adventure_spell_effect::write_object(std::streambuf &) const	11664b9bcd20	h4-combatwin	nothing proposed, nothing found
+name	hash	note
+-::get_base_point(const t_animation &)	837ef86e2e35	a constructor of t_screen_point proposed: wrong, 2002 has the default constructor and two assignments. Found instead: the scale is multiplied into each part (row * 8 * scale + column * 8 * scale), now as long as 2002
+-::t_idle_processing_resumer::t_idle_processing_resumer(t_idle_processor &)	1dacca9970f7	nothing proposed, nothing found
+-::t_idle_processing_resumer::~t_idle_processing_resumer()	5cd9c8b8c785	nothing proposed, nothing found
+-::t_object_placer::t_object_placer(t_adventure_map &, t_adventure_object &, const t_adv_map_point &)	429e928e97f8	nothing proposed, nothing found
+-::t_object_placer::~t_object_placer()	9c97a333271f	nothing proposed, nothing found
+t_adv_magic_resistance_effect::get_animation()	3eae7cc9e322	nothing proposed, nothing found
+t_adv_magic_resistance_effect::t_adv_magic_resistance_effect(const t_army &)	b4f911769096	nothing proposed, nothing found
+t_adv_mire_effect::get_animation()	986f134d0ee1	nothing proposed, nothing found
+t_adv_mire_effect::t_adv_mire_effect(const t_army &)	b4f911769096	nothing proposed, nothing found
+t_adventure_animation_spell_effect::draw_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	15337e8eee45	the offset of get_rect proposed as a helper: wrong, draw_to and get_rect have the length and the calls of 2002 as they are
+t_adventure_animation_spell_effect::get_rect() const	be9cd4b4136d	nothing proposed, nothing found
+t_adventure_animation_spell_effect::on_idle()	4217662d2a3d	2002 has 40 bytes more without another call: a test of m_done in front (17), more around the frame; Complete does not have the test
+t_adventure_animation_spell_effect::run_modal()	108063daf0f1	nothing proposed, nothing found
+t_adventure_animation_spell_effect::t_adventure_animation_spell_effect(const t_adventure_object &, bool, t_cached_ptr<t_animation>)	b82e93610875	nothing proposed, nothing found
+t_adventure_spell_effect::accept(t_abstract_adv_object_visitor &)	b4f911769096	nothing proposed, nothing found
+t_adventure_spell_effect::accept(t_abstract_adv_object_visitor &) const	b4f911769096	nothing proposed, nothing found
+t_adventure_spell_effect::animates() const	471923a36e09	nothing proposed, nothing found
+t_adventure_spell_effect::clone() const	29d173bb468f	nothing proposed, nothing found
+t_adventure_spell_effect::draw_shadow_to(unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	b4f911769096	nothing proposed, nothing found
+t_adventure_spell_effect::draw_subimage_to(int, unsigned long, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	3615067399b0	nothing proposed, nothing found
+t_adventure_spell_effect::get_footprint() const	080f7fa6370c	nothing proposed, nothing found
+t_adventure_spell_effect::get_name() const	8c08e7b44a56	nothing proposed, nothing found
+t_adventure_spell_effect::get_rect(unsigned long) const	18ec69841e81	nothing proposed, nothing found
+t_adventure_spell_effect::get_shadow_rect() const	d7ca9d547e95	nothing proposed, nothing found
+t_adventure_spell_effect::get_shadow_rect(unsigned long) const	443eae67797f	nothing proposed, nothing found
+t_adventure_spell_effect::get_size() const	df6a2b19e0c2	nothing proposed, nothing found
+t_adventure_spell_effect::get_subimage_count() const	8b3316bdc822	nothing proposed, nothing found
+t_adventure_spell_effect::get_subimage_depth_offset(int) const	2ac792c7dce0	nothing proposed, nothing found
+t_adventure_spell_effect::get_subimage_rect(int) const	18ec69841e81	nothing proposed, nothing found
+t_adventure_spell_effect::get_subimage_rect(int, unsigned long) const	7dfe185cdf93	nothing proposed, nothing found
+t_adventure_spell_effect::hit_test(unsigned long, const t_screen_point &) const	471923a36e09	nothing proposed, nothing found
+t_adventure_spell_effect::is_cell_flat(const t_map_point_2d &) const	471923a36e09	nothing proposed, nothing found
+t_adventure_spell_effect::is_cell_impassable(const t_map_point_2d &) const	471923a36e09	nothing proposed, nothing found
+t_adventure_spell_effect::is_left_edge_trigger(const t_map_point_2d &) const	471923a36e09	nothing proposed, nothing found
+t_adventure_spell_effect::is_right_edge_trigger(const t_map_point_2d &) const	471923a36e09	nothing proposed, nothing found
+t_adventure_spell_effect::is_trigger_cell(const t_map_point_2d &) const	471923a36e09	nothing proposed, nothing found
+t_adventure_spell_effect::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	nothing proposed, nothing found
+t_adventure_spell_effect::run_modal()	12809706f129	the loop is a while in 2002 (do/while from us was 2 bytes off), corrected; no helper
+t_adventure_spell_effect::subimage_animates(int) const	9c0852a6b220	nothing proposed, nothing found
+t_adventure_spell_effect::subimage_is_underlay(int) const	693627e3be73	nothing proposed, nothing found
+t_adventure_spell_effect::subimage_needs_redrawing(int, unsigned long, unsigned long) const	2cd7774bbcbb	nothing proposed, nothing found
+t_adventure_spell_effect::t_adventure_spell_effect(const t_adventure_object &, bool)	9c18be55c909	nothing proposed, nothing found
+t_adventure_spell_effect::write_object(std::streambuf &) const	11664b9bcd20	nothing proposed, nothing found

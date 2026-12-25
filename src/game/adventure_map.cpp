@@ -2871,13 +2871,11 @@ void t_adventure_map::clear_selection()
 	m_selection_marker = 0;
 }
 
-// Evidence: the debug build has no tests for the replay map.
+// Evidence: the debug build does not ask the frame.
 VA(0x004d8520, 0x12c)
 void t_adventure_map::display_selection(t_adventure_object* object)
 {
-	if (m_is_replay_map == true)
-		return;
-	if (object->get_map_id() == -1)
+	if (m_is_replay_map == true || object->get_map_id() == -1)
 		return;
 
 	t_adventure_frame* frame = 0;

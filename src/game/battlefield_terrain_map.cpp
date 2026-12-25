@@ -75,7 +75,7 @@ public:
 	t_shared_ptr<t_metatile_map> m_metatile_map;
 };
 
-VA(0x00585620, 0x1B1)
+VA(0x00585620, 0x1b1)
 t_battlefield_terrain_map::t_impl::t_impl()
 	: m_tiles(internal_get_view_size(), k_tile_height, t_battlefield_terrain_tile()),
 	  m_vertices(internal_get_view_size(), k_tile_height, t_battlefield_terrain_tile_vertex())
@@ -83,14 +83,14 @@ t_battlefield_terrain_map::t_impl::t_impl()
 	m_metatile_map = new t_metatile_map(*this, rand());
 }
 
-VA(0x00585A90, 0x16)
+VA(0x00585a90, 0x16)
 void t_battlefield_terrain_map::t_impl::get_size(int& row_count, int& level_count) const
 {
 	row_count = m_tiles.get_size();
 	level_count = 1;
 }
 
-VA(0x00585AB0, 0x2F)
+VA(0x00585ab0, 0x2f)
 void t_battlefield_terrain_map::t_impl::get_row_bounds(int row, int& start_column, int& stop_column) const
 {
 	assert(row >= 0 && row < m_tiles.get_size());
@@ -98,13 +98,13 @@ void t_battlefield_terrain_map::t_impl::get_row_bounds(int row, int& start_colum
 	stop_column = m_tiles.get_row_end(row);
 }
 
-VA(0x00585AE0, 0x12)
+VA(0x00585ae0, 0x12)
 t_screen_point t_battlefield_terrain_map::get_view_size()
 {
 	return internal_get_view_size();
 }
 
-VA(0x00585B00, 0x71)
+VA(0x00585b00, 0x71)
 t_battlefield_terrain_map::t_battlefield_terrain_map()
 	: m_impl(new t_impl)
 {
@@ -116,12 +116,12 @@ t_battlefield_terrain_map::t_battlefield_terrain_map(t_battlefield_terrain_map c
 {
 }
 
-VA(0x00585BA0, 0xD9)
+VA(0x00585ba0, 0xd9)
 t_battlefield_terrain_map::~t_battlefield_terrain_map()
 {
 }
 
-VA(0x00585C80, 0xD1)
+VA(0x00585c80, 0xd1)
 void t_battlefield_terrain_map::establish_transitions()
 {
 	t_impl&                 impl = *m_impl;
@@ -139,19 +139,19 @@ void t_battlefield_terrain_map::establish_transitions()
 	}
 }
 
-VA(0x00585D60, 0x7)
+VA(0x00585d60, 0x7)
 t_metatile_map const& t_battlefield_terrain_map::get_metatile_map() const
 {
 	return *m_impl->m_metatile_map;
 }
 
-VA(0x00585D70, 0x1C)
+VA(0x00585d70, 0x1c)
 t_screen_point t_battlefield_terrain_map::get_screen_point(t_map_point_2d const& point) const
 {
 	return m_impl->m_tiles.get_screen_point(point);
 }
 
-VA(0x00585D90, 0x7)
+VA(0x00585d90, 0x7)
 int t_battlefield_terrain_map::get_size() const
 {
 	return m_impl->m_tiles.get_size();
@@ -162,7 +162,7 @@ int t_battlefield_terrain_map::get_vertex_size() const
 	return m_impl->m_vertices.get_size();
 }
 
-VA(0x00585DA0, 0x28)
+VA(0x00585da0, 0x28)
 t_battlefield_terrain_tile& t_battlefield_terrain_map::get_tile(t_map_point_2d const& point)
 {
 	return m_impl->m_tiles.get(t_level_map_point_2d(point, 0));
@@ -173,13 +173,13 @@ t_battlefield_terrain_tile const& t_battlefield_terrain_map::get_tile(t_map_poin
 	return m_impl->m_tiles.get(t_level_map_point_2d(point, 0));
 }
 
-VA(0x00585DD0, 0x17)
+VA(0x00585dd0, 0x17)
 int t_battlefield_terrain_map::get_tile_row_end(int row) const
 {
 	return m_impl->m_tiles.get_row_end(row);
 }
 
-VA(0x00585DF0, 0x17)
+VA(0x00585df0, 0x17)
 int t_battlefield_terrain_map::get_tile_row_start(int row) const
 {
 	return m_impl->m_tiles.get_row_start(row);
@@ -190,7 +190,7 @@ t_battlefield_terrain_tile_vertex& t_battlefield_terrain_map::get_tile_vertex(t_
 	return m_impl->m_vertices.get(t_level_map_point_2d(point, 0));
 }
 
-VA(0x00585E10, 0x28)
+VA(0x00585e10, 0x28)
 t_battlefield_terrain_tile_vertex const& t_battlefield_terrain_map::get_tile_vertex(t_map_point_2d const& point) const
 {
 	return m_impl->m_vertices.get(t_level_map_point_2d(point, 0));
@@ -217,7 +217,7 @@ t_quad<t_battlefield_terrain_tile_vertex&> t_battlefield_terrain_map::get_tile_v
 	return t_quad<t_battlefield_terrain_tile_vertex&>(left, top, right, bottom);
 }
 
-VA(0x00585E40, 0x7C)
+VA(0x00585e40, 0x7c)
 t_quad<t_battlefield_terrain_tile_vertex const&> t_battlefield_terrain_map::get_tile_vertex_quad(t_map_point_2d const& point) const
 {
 	t_impl const&                            impl = *m_impl;
@@ -239,25 +239,25 @@ t_quad<t_battlefield_terrain_tile_vertex const&> t_battlefield_terrain_map::get_
 	return t_quad<t_battlefield_terrain_tile_vertex const&>(left, top, right, bottom);
 }
 
-VA(0x00585EC0, 0x17)
+VA(0x00585ec0, 0x17)
 int t_battlefield_terrain_map::get_tile_vertex_row_end(int row) const
 {
 	return m_impl->m_vertices.get_row_end(row);
 }
 
-VA(0x00585EE0, 0x17)
+VA(0x00585ee0, 0x17)
 int t_battlefield_terrain_map::get_tile_vertex_row_start(int row) const
 {
 	return m_impl->m_vertices.get_row_start(row);
 }
 
-VA(0x00585F00, 0x3B)
+VA(0x00585f00, 0x3b)
 bool t_battlefield_terrain_map::is_valid(t_map_point_2d const& point) const
 {
 	return m_impl->m_tiles.is_valid(point);
 }
 
-VA(0x00585F40, 0x117)
+VA(0x00585f40, 0x117)
 void t_battlefield_terrain_map::recalculate_vertex_lighting()
 {
 	t_impl&        impl = *m_impl;
@@ -311,7 +311,7 @@ t_battlefield_terrain_map& t_battlefield_terrain_map::operator=(t_battlefield_te
 	return *this;
 }
 
-VA(0x00586060, 0x26A)
+VA(0x00586060, 0x26a)
 void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, int height)
 {
 	t_map_point_2d_list                points;
@@ -358,7 +358,7 @@ void t_battlefield_terrain_map::reset_height(t_map_point_2d const& point, int he
 	}
 }
 
-VA(0x005862D0, 0x10B)
+VA(0x005862d0, 0x10b)
 void t_battlefield_terrain_map::set_river_height()
 {
 	t_map_point_2d point;
@@ -389,7 +389,7 @@ void t_battlefield_terrain_map::set_river_height()
 	}
 }
 
-VA(0x005863E0, 0x1AA)
+VA(0x005863e0, 0x1aa)
 bool t_battlefield_terrain_map::read(std::streambuf& stream)
 {
 	t_map_point_2d point;
@@ -432,7 +432,7 @@ bool t_battlefield_terrain_map::read(std::streambuf& stream)
 	return true;
 }
 
-VA(0x00586590, 0x1AF)
+VA(0x00586590, 0x1af)
 bool t_battlefield_terrain_map::write(std::streambuf& stream) const
 {
 	t_map_point_2d point;

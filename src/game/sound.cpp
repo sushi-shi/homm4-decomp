@@ -140,7 +140,7 @@ namespace
 		IDirectSoundNotify*                  m_notify;       // always 0
 		int                                  m_half_size;
 		bool                                 m_is_streamed;
-		int                                  m_unknown_64;
+		int                                  m_half_size_percent; // Dead in retail (never read)
 		int                                  m_volume;
 		int                                  m_target_volume;
 		t_counted_ptr<t_direct_sound_object> m_direct_sound;
@@ -400,7 +400,7 @@ namespace
 			m_buffer_size = m_sound.m_sound->get_size();
 		}
 		m_half_size = m_buffer_size / 2;
-		m_unknown_64 = m_half_size * 0.01;
+		m_half_size_percent = m_half_size * 0.01;
 		m_bytes_left = m_sound.m_sound->get_size();
 		m_volume = m_target_volume = DSBVOLUME_MIN;
 		m_notify = 0;

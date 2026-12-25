@@ -24,6 +24,11 @@ class t_player;
 class t_dialog_booty : public t_window, public t_drag_artifact_source_holder
 {
 public:
+	enum
+	{
+		k_max_display = 5
+	};
+
 	t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_creature_array& creatures, t_artifact_list& artifacts,
 	               std::string const& title, std::string const& text);
 
@@ -34,11 +39,6 @@ public:
 	virtual void update_artifacts();
 
 protected:
-	enum
-	{
-		k_max_display = 5
-	};
-
 	virtual void on_close();
 
 	// One of the places in which an artifact is seen.

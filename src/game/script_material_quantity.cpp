@@ -38,7 +38,7 @@ bool t_script_material_quantity::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x008303D0, 0x39)
+VA(0x008303d0, 0x39)
 int t_script_material_quantity::evaluate(t_expression_context_hero const& context) const
 {
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, context.player, context.other_player);
@@ -70,7 +70,7 @@ int t_script_material_quantity::evaluate(t_expression_context_army const& contex
 	return player != 0 ? player->get_funds()[get_material()] : 0;
 }
 
-VA(0x008304B0, 0x34)
+VA(0x008304b0, 0x34)
 int t_script_material_quantity::evaluate(t_expression_context_global const& context) const
 {
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);

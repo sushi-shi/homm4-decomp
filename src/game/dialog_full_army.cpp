@@ -11,6 +11,7 @@
 #include "creature_array.h"
 #include "creature_array_window.h"
 #include "creature_array_wrapper.h"
+#include "dialog_garrison.h"
 #include "drag_creature.h"
 #include "external_string.h"
 #include "handler.h"
@@ -27,8 +28,6 @@
 #include "va.h"
 
 #include <iostream>
-
-extern t_bitmap_group_cache k_garrison_bitmaps;
 
 DATA(0x00ab91e0)
 static t_external_string const k_text_title("title.full_army");
@@ -68,7 +67,7 @@ private:
 	t_adventure_frame*           m_frame;
 	t_cached_ptr<t_bitmap_group> m_bitmaps;
 	bool                         m_can_create_army;
-	int                          m_unknown_d4;
+	int                          m_unknown_d4; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_creature_array*            m_army;
 	t_creature_array_window*     m_army_window;
 	bool                         m_is_remote;

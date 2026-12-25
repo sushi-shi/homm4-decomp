@@ -28,6 +28,8 @@ public:
 	t_impl();
 	t_impl(t_impl const& other);
 
+	t_impl& operator=(t_impl const& other);
+
 	int                          compute_frame(unsigned long time) const;
 	// The flag comes after the subimages of the model.
 	t_adv_object_subimage const& get_subimage(int subimage) const;

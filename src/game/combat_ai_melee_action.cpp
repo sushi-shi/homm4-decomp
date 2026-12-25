@@ -335,9 +335,7 @@ static bool contains_other_members(t_combat_creature_list const& creatures, t_co
 
 	for (; iter != end; ++iter)
 	{
-		t_combat_creature* other = *iter;
-
-		if (other != creature)
+		if ((*iter).get() != creature)
 			return true;
 	}
 	return false;
@@ -350,7 +348,9 @@ static double get_zoc_removal_value(t_combat_creature const& creature)
 	t_battlefield& battlefield = creature.get_battlefield();
 	double         value = 0.0;
 
-	creature.get_total_hits(false, k_spell_none);
+	int            hits = creature.get_total_hits(false, k_spell_none);
+
+	assert(hits > 0);
 
 	t_ai_combat_data_cache&                cache = battlefield.get_data_cache();
 	t_combat_creature_list const&          creatures = cache.get_creature_interferes_with_list(creature);
@@ -358,9 +358,10 @@ static double get_zoc_removal_value(t_combat_creature const& creature)
 
 	for (iter = creatures.begin(); iter != creatures.end(); ++iter)
 	{
-		t_combat_creature& other = **iter;
+		t_combat_creature&            other = **iter;
+		t_combat_creature_list const& hindered = cache.get_interferes_with_creature_list(other);
 
-		if (!contains_other_members(cache.get_interferes_with_creature_list(other), &creature))
+		if (!contains_other_members(hindered, &creature))
 			value += other.get_interference_bonus();
 	}
 
@@ -381,9 +382,10 @@ static double get_zoc_add_value(t_battlefield& battlefield, t_combat_creature_li
 
 	for (; iter != end; ++iter)
 	{
-		t_combat_creature* other = *iter;
+		t_combat_creature*            other = *iter;
+		t_combat_creature_list const& hindered = cache.get_interferes_with_creature_list(*other);
 
-		if (!contains_other_members(cache.get_interferes_with_creature_list(*other), creature))
+		if (!contains_other_members(hindered, creature))
 			value += other->get_interference_bonus();
 	}
 	return value;

@@ -17,7 +17,7 @@ VA(0x00610450, 0x142)
 t_combat_results_listener::t_combat_results_listener(t_combat_context& context, unsigned long player_id,
                                                      t_combat_escape_data const& escape_data)
 	: m_results_applied(false), m_context(context), m_player_left(false), m_player_id(player_id), m_escape_data(escape_data),
-	  m_result(t_combat_result(-1))
+	  m_result(k_combat_result_none)
 {
 	get_network_manager()->add_message_processor(this);
 	m_dialog = new t_basic_dialog(0);

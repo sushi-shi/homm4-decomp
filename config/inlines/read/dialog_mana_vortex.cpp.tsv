@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_mana_vortex::cancel_click(t_button *)	313bb20a90ea	names1	equal to 2002
+t_dialog_mana_vortex::close_click(t_button *)	44cdf0482a0e	names1	equal to 2002
+t_dialog_mana_vortex::close_dialog()	ac127c09a23e	names1	Complete's own, not in 2002; read, nothing written out
+t_dialog_mana_vortex::hero_selection_change(t_creature_array_window *, int)	e3b99d6200a3	names1	equal to 2002
+t_dialog_mana_vortex::init_dialog(t_creature_array *, t_creature_array *, const std::string &, const std::string &, const std::string &)	d0ae7e3ce6f0	names1	same calls as 2002; three army windows get the frame and two flags more in Complete
+t_dialog_mana_vortex::t_dialog_mana_vortex(t_window *, t_adventure_frame *)	b4f911769096	names1	2002 had no frame argument and no listener base; the rest is the same

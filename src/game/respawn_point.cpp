@@ -4,7 +4,6 @@
 
 #include <math.h>
 
-#include "abstract_adventure_map.h"
 #include "adventure_map.h"
 #include "army.h"
 #include "army_array.h"
@@ -97,7 +96,7 @@ bool t_respawn_point::respawn(t_adventure_map& map)
 	}
 
 	t_creature_type creature = map.get_next_month_creature();
-	bool            in_water = !map.is_land(m_location);
+	bool            in_water = map.is_ocean(m_location);
 	int             experience = get_current_xp(map.get_day());
 	int             creature_experience;
 

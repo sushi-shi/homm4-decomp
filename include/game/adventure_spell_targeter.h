@@ -1,6 +1,6 @@
 // Waits for the player to choose the target of a spell on the adventure map.
 //
-// Evidence: the function table 0x00979E0C, and that of the only class that is derived from it (0x00979DFC).
+// Evidence: the function table 0x00979e0c, and that of the only class that is derived from it (0x00979dfc).
 #ifndef ADVENTURE_SPELL_TARGETER_H
 #define ADVENTURE_SPELL_TARGETER_H
 

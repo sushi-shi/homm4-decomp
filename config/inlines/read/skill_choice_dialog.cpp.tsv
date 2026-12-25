@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+receive_skill_choice(t_network_message *, t_window *, t_adventure_map *)	27dab645da88	h4-townwin	network, not in 2002
+t_skill_choice_dialog::choose_skill(t_button *, int)	9e0ec10d55d5	h4-townwin	read beside 2002, nothing lost
+t_skill_choice_dialog::close_click(t_button *)	48e0dd101c95	h4-townwin	read beside 2002, nothing lost
+t_skill_choice_dialog::set_skill(const t_skill &)	30a27cbf31fc	h4-townwin	same calls; 3 bytes at a time: locals beyond 0x80
+t_skill_choice_dialog::set_skill_icons(const t_skill_mastery *)	05c00f44c032	h4-townwin	read beside 2002, nothing lost
+t_skill_choice_dialog::t_skill_choice_dialog(t_hero &, t_window *, const t_adventure_map &)	b566301d5418	h4-townwin	2002 sets the click handler after help and hotkey and no shadow; Complete's code shows the present order

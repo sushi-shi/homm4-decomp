@@ -20,7 +20,7 @@
 namespace
 {
 	DATA(0x00aa5b20)
-	t_object_registration<t_campfire> k_registration(k_adv_object_campfire);
+	t_object_registration<t_campfire> const k_registration(k_adv_object_campfire);
 }
 
 VA(0x005aeb50, 0x1b6)

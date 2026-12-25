@@ -1,6 +1,6 @@
 // A combat that is stored with the adventure map, or that goes to another player of a network game.
 //
-// Evidence: the constructors 0x0080D400, 0x0080D540 and 0x0080D780 give the layout.
+// Evidence: the constructors 0x0080d400, 0x0080d540 and 0x0080d780 give the layout.
 #ifndef SAVED_COMBAT_H
 #define SAVED_COMBAT_H
 

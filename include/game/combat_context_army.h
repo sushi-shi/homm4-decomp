@@ -1,6 +1,6 @@
 // A combat of two armies on the adventure map.
 //
-// Evidence: t_saved_combat::read (0x0080DAF0) gives the size, 0xe8 bytes. The names of the members are ours.
+// Evidence: t_saved_combat::read (0x0080daf0) gives the size, 0xe8 bytes. The names of the members are ours.
 #ifndef COMBAT_CONTEXT_ARMY_H
 #define COMBAT_CONTEXT_ARMY_H
 

@@ -30,7 +30,7 @@ public:
 
 private:
 	t_counted_ptr<t_memory_buffer_counted> m_data;
-	bool                                   m_unknown_c;
+	bool                                   m_unused_flag; // read and saved, but always false: nothing sets or asks for it
 	int                                    m_use_count;
 };
 

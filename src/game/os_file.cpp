@@ -148,5 +148,5 @@ unsigned long t_os_file::write(void const* data, unsigned long size, unsigned lo
 
 char* t_os_file::get_file_handle()
 {
-	return (char*)m_handle;
+	return static_cast<char*>(m_handle);
 }

@@ -268,7 +268,7 @@ void t_resource_file_dir::remove(std::string const& name)
 	std::vector<t_resource_dir_entry>::iterator i;
 
 	for (i = m_entries.begin(); i != m_entries.end(); i++)
-		if (_strcmpi(i->m_name.c_str(), name.c_str()) == 0)
+		if (stricmp(i->m_name.c_str(), name.c_str()) == 0)
 			break;
 	if (i != m_entries.end())
 	{
@@ -284,7 +284,7 @@ void t_resource_file_dir::rename(std::string const& old_name, std::string const&
 
 	for (i = m_entries.begin(); i != m_entries.end(); i++)
 	{
-		if (_strcmpi(i->m_name.c_str(), old_name.c_str()) == 0)
+		if (stricmp(i->m_name.c_str(), old_name.c_str()) == 0)
 		{
 			i->m_name = new_name;
 			break;
@@ -298,7 +298,7 @@ void t_resource_file_dir::update(t_resource_dir_entry const& entry)
 	std::vector<t_resource_dir_entry>::iterator i;
 
 	for (i = m_entries.begin(); i != m_entries.end(); i++)
-		if (_strcmpi(i->m_name.c_str(), entry.m_name.c_str()) == 0)
+		if (stricmp(i->m_name.c_str(), entry.m_name.c_str()) == 0)
 			break;
 	if (i != m_entries.end())
 		*i = entry;
@@ -312,7 +312,7 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	std::vector<t_resource_dir_entry>::iterator i;
 
 	for (i = m_entries.begin(); i != m_entries.end(); i++)
-		if (_strcmpi(i->m_name.c_str(), entry.m_name.c_str()) == 0)
+		if (stricmp(i->m_name.c_str(), entry.m_name.c_str()) == 0)
 			break;
 	if (i == m_entries.end())
 	{

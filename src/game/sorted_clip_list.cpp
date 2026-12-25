@@ -111,7 +111,6 @@ bool t_sorted_clip_list::preallocate_quadtree_nodes(int levels, t_screen_rect ar
 		return false;
 	}
 
-
 	clear(area);
 	m_intersect_limit = float(area.width()) * area.height() * k_intersect_limit;
 	m_insert_limit = float(area.width()) * area.height() * k_insert_limit;

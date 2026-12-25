@@ -183,79 +183,6 @@ namespace
 	t_town_type  k_skill_alignments[k_skill_type_count];
 }
 
-static void read_data();
-static void set_requirements();
-static void set_requirements(t_skill_type skill, t_skill_type required, t_skill_mastery const* masteries);
-static void set_secular_requirements(t_skill_type primary, t_skill_type const* secondary);
-static void set_magic_requirements(t_skill_type primary, t_skill_type const* secondary);
-static void read_table();
-static void set_properties(std::vector<t_skill_properties>& properties);
-
-// Dead in retail (never called):
-t_town_type get_skill_alignment(t_skill_type skill)
-{
-	read_data();
-	return k_skill_alignments[skill];
-}
-
-static void read_data()
-{
-	DATA(0x00ac6fd4)
-	static bool s_data_read = false;
-
-	if (s_data_read)
-		return;
-	s_data_read = true;
-	read_table();
-	k_skill_alignments[k_skill_life] = k_town_life;
-	k_skill_alignments[k_skill_order] = k_town_order;
-	k_skill_alignments[k_skill_death] = k_town_death;
-	k_skill_alignments[k_skill_chaos] = k_town_chaos;
-	k_skill_alignments[k_skill_nature] = k_town_nature;
-	set_requirements();
-}
-
-VA(0x00853f00, 0x415)
-static void set_requirements()
-{
-	// Each primary skill with its secondary skills.
-	t_skill_type const k_secular_skills[][k_secondary_skill_count + 1] = {
-		{ k_skill_tactics, k_skill_offense, k_skill_defense, k_skill_leadership },
-		{ k_skill_toughness, k_skill_combat, k_skill_archery, k_skill_resistance },
-		{ k_skill_scouting, k_skill_pathfinding, k_skill_seamanship, k_skill_stealth },
-		{ k_skill_nobility, k_skill_estates, k_skill_mining, k_skill_diplomacy },
-	};
-	t_skill_type const k_magic_skills[][k_secondary_skill_count + 1] = {
-		{ k_skill_life, k_skill_healing, k_skill_spirit, k_skill_resurrection },
-		{ k_skill_order, k_skill_enchantment, k_skill_mind, k_skill_charm },
-		{ k_skill_death, k_skill_black, k_skill_demonology, k_skill_necromancy },
-		{ k_skill_chaos, k_skill_conjuration, k_skill_pyromancy, k_skill_sorcery },
-		{ k_skill_nature, k_skill_herbalism, k_skill_meditation, k_skill_summoning },
-	};
-	int                i;
-
-	for (i = 0; i < ELEMENTS_OF(k_secular_skills); i++)
-		set_secular_requirements(k_secular_skills[i][0], k_secular_skills[i] + 1);
-	for (i = 0; i < ELEMENTS_OF(k_magic_skills); i++)
-		set_magic_requirements(k_magic_skills[i][0], k_magic_skills[i] + 1);
-
-	// Stealth alone needs the same mastery of its primary skill.
-	for (t_skill_mastery mastery = k_mastery_basic; mastery <= k_mastery_grandmaster; mastery = t_skill_mastery(mastery + 1))
-		k_skill_properties[k_skill_stealth][mastery].requirements.clear();
-	set_requirements(k_skill_stealth, k_skill_scouting, k_stealth_masteries);
-
-	t_skill_mastery const k_masteries[] =
-		{ k_mastery_none, k_mastery_none, k_mastery_basic, k_mastery_advanced, k_mastery_expert };
-	t_skill_mastery const k_pathfinding_masteries[] =
-		{ k_mastery_none, k_mastery_none, k_mastery_basic, k_mastery_advanced, k_mastery_master };
-
-	set_requirements(k_skill_tactics, k_skill_offense, k_masteries);
-	set_requirements(k_skill_tactics, k_skill_defense, k_masteries);
-	set_requirements(k_skill_scouting, k_skill_pathfinding, k_pathfinding_masteries);
-	set_requirements(k_skill_nobility, k_skill_estates, k_masteries);
-	set_requirements(k_skill_nobility, k_skill_mining, k_masteries);
-}
-
 // The skill needs these masteries of the required one.
 VA(0x008533e0, 0x206)
 static void set_requirements(t_skill_type skill, t_skill_type required, t_skill_mastery const* masteries)
@@ -306,28 +233,45 @@ static void set_magic_requirements(t_skill_type primary, t_skill_type const* sec
 	set_requirements(secondary[2], primary, k_secondary_masteries);
 }
 
-VA(0x008535f0, 0x25f)
-static void read_table()
+VA(0x00853f00, 0x415)
+static void set_requirements()
 {
-	t_cached_ptr<t_table>           table = g_skill_table.get();
-	t_table::iterator               row = table->begin();
-	std::vector<t_skill_properties> list;
-	t_skill_properties              properties;
+	// Each primary skill with its secondary skills.
+	t_skill_type const k_secular_skills[][k_secondary_skill_count + 1] = {
+		{ k_skill_tactics, k_skill_offense, k_skill_defense, k_skill_leadership },
+		{ k_skill_toughness, k_skill_combat, k_skill_archery, k_skill_resistance },
+		{ k_skill_scouting, k_skill_pathfinding, k_skill_seamanship, k_skill_stealth },
+		{ k_skill_nobility, k_skill_estates, k_skill_mining, k_skill_diplomacy },
+	};
+	t_skill_type const k_magic_skills[][k_secondary_skill_count + 1] = {
+		{ k_skill_life, k_skill_healing, k_skill_spirit, k_skill_resurrection },
+		{ k_skill_order, k_skill_enchantment, k_skill_mind, k_skill_charm },
+		{ k_skill_death, k_skill_black, k_skill_demonology, k_skill_necromancy },
+		{ k_skill_chaos, k_skill_conjuration, k_skill_pyromancy, k_skill_sorcery },
+		{ k_skill_nature, k_skill_herbalism, k_skill_meditation, k_skill_summoning },
+	};
+	int                i;
 
-	row++; // without effect: the loop reads the headings too, and set_properties finds no skill for them
-	for (row = table->begin(); row != table->end(); row++)
-	{
-		bool is_empty = (*row)[0].empty();
+	for (i = 0; i < ELEMENTS_OF(k_secular_skills); i++)
+		set_secular_requirements(k_secular_skills[i][0], k_secular_skills[i] + 1);
+	for (i = 0; i < ELEMENTS_OF(k_magic_skills); i++)
+		set_magic_requirements(k_magic_skills[i][0], k_magic_skills[i] + 1);
 
-		if (is_empty)
-			continue;
-		properties.keyword = (*row)[0];
-		properties.name = (*row)[1];
-		properties.help_text = (*row)[2];
-		list.push_back(properties);
-	}
-	std::sort(list.begin(), list.end(), t_sort_properties());
-	set_properties(list);
+	// Stealth alone needs the same mastery of its primary skill.
+	for (t_skill_mastery mastery = k_mastery_basic; mastery <= k_mastery_grandmaster; mastery = t_skill_mastery(mastery + 1))
+		k_skill_properties[k_skill_stealth][mastery].requirements.clear();
+	set_requirements(k_skill_stealth, k_skill_scouting, k_stealth_masteries);
+
+	t_skill_mastery const k_masteries[] =
+		{ k_mastery_none, k_mastery_none, k_mastery_basic, k_mastery_advanced, k_mastery_expert };
+	t_skill_mastery const k_pathfinding_masteries[] =
+		{ k_mastery_none, k_mastery_none, k_mastery_basic, k_mastery_advanced, k_mastery_master };
+
+	set_requirements(k_skill_tactics, k_skill_offense, k_masteries);
+	set_requirements(k_skill_tactics, k_skill_defense, k_masteries);
+	set_requirements(k_skill_scouting, k_skill_pathfinding, k_pathfinding_masteries);
+	set_requirements(k_skill_nobility, k_skill_estates, k_masteries);
+	set_requirements(k_skill_nobility, k_skill_mining, k_masteries);
 }
 
 // Finds the row of each skill at each mastery in the sorted rows.
@@ -359,6 +303,54 @@ static void set_properties(std::vector<t_skill_properties>& properties)
 			k_skill_properties[type][i] = *place;
 		}
 	}
+}
+
+VA(0x008535f0, 0x25f)
+static void read_table()
+{
+	t_cached_ptr<t_table>           table = g_skill_table.get();
+	t_table::iterator               row = table->begin();
+	std::vector<t_skill_properties> list;
+	t_skill_properties              properties;
+
+	row++; // without effect: the loop reads the headings too, and set_properties finds no skill for them
+	for (row = table->begin(); row != table->end(); row++)
+	{
+		bool is_empty = (*row)[0].empty();
+
+		if (is_empty)
+			continue;
+		properties.keyword = (*row)[0];
+		properties.name = (*row)[1];
+		properties.help_text = (*row)[2];
+		list.push_back(properties);
+	}
+	std::sort(list.begin(), list.end(), t_sort_properties());
+	set_properties(list);
+}
+
+static void read_data()
+{
+	DATA(0x00ac6fd4)
+	static bool s_data_read = false;
+
+	if (s_data_read)
+		return;
+	s_data_read = true;
+	read_table();
+	k_skill_alignments[k_skill_life] = k_town_life;
+	k_skill_alignments[k_skill_order] = k_town_order;
+	k_skill_alignments[k_skill_death] = k_town_death;
+	k_skill_alignments[k_skill_chaos] = k_town_chaos;
+	k_skill_alignments[k_skill_nature] = k_town_nature;
+	set_requirements();
+}
+
+// Dead in retail (never called):
+t_town_type get_skill_alignment(t_skill_type skill)
+{
+	read_data();
+	return k_skill_alignments[skill];
 }
 
 VA(0x00853b60, 0x39d)

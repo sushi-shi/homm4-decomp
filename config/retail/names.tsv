@@ -135,6 +135,7 @@ rva	kind	unit	name
 0x10a570	function	-	?accept@t_adventure_spell_effect@@$4PPPPPPPM@CM@AEXAAVt_abstract_adv_object_visitor@@@Z
 0x13fe70	function	-	??_G?$t_bound_handler_2@Vt_army_info_window@@PAVt_creature_info_window@@H@@UAEPAXI@Z
 0x13fe90	function	-	??1?$t_bound_handler_2@Vt_army_info_window@@PAVt_creature_info_window@@H@@UAE@XZ
+0x142ef0	function	-	?size@?$vector@Ut_item@t_army_list_window@@V?$allocator@Ut_item@t_army_list_window@@@std@@@std@@QBEIXZ
 0x1486c0	function	-	??_Gt_cost_visitor@?%C:\Work\game\artifact_cost.cpp898915957@@UAEPAXI@Z
 0x14dbc0	function	-	?create@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@SAPAVt_artifact_effect@@XZ
 0x14dbf0	function	-	?clone@?$t_effect@Vt_cast_once_in_combat_base@t_artifact_prop@@$0DK@@t_artifact_prop@@UBEPAVt_artifact_effect@@XZ

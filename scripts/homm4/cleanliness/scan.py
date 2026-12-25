@@ -548,8 +548,22 @@ class Scan:
         if cursor.is_definition() and cursor.spelling and not cursor.is_anonymous():
             name = self.scope(cursor).removesuffix(cursor.spelling) + cursor.displayname
             self.record("class", name, self.tokens(self.text(cursor)), cursor)
+            if (size := cursor.type.get_size()) > 0:                    # not a template
+                self.record("size", name, json.dumps([size, cursor.extent.end.line, self.places(cursor)]), cursor)
 
     struct_decl = class_template = class_decl
+
+    def places(self, class_) -> list[tuple[int, str, str]]:
+        """(offset, type, name) of the bases and members, as they lie in memory. The bases only where they fill it up to the first
+        member: a table of the class's own, an empty base and a virtual one lie otherwise."""
+        bases, members, end = [], [], 0
+        for child in class_.get_children():
+            if child.kind == K.CXX_BASE_SPECIFIER:
+                bases.append((end, bare(child.type), ""))
+                end += child.type.get_size()
+            elif child.kind == K.FIELD_DECL and not child.is_bitfield() and (at := child.get_field_offsetof()) >= 0:
+                members.append((at // 8, bare(child.type), child.spelling))
+        return bases * bool(members and members[0][0] == end) + members
 
     def enum_decl(self, cursor, above):
         values = [(child.spelling, child.enum_value) for child in cursor.get_children() if child.kind == K.ENUM_CONSTANT_DECL]

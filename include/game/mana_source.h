@@ -1,5 +1,5 @@
-// A mana source fills up the spell points of heroes. How much it gives depends on its kind. What other sources gave the
-// hero on the same day is taken off.
+// A mana source fills up the spell points of heroes. How much it gives depends on its kind. What
+// other sources gave the hero on the same day is taken off.
 //
 // Evidence: the constructor has no members.
 #ifndef MANA_SOURCE_H

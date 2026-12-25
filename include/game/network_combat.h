@@ -20,7 +20,8 @@ bool send_combat_start(unsigned long player_id, t_combat_context const& context,
                        t_saved_combat const* saved_combat);
 bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream); // and fights the combat
 
-// For the computer that has the adventure map. The armies and their losses are those of the attacker and the defender.
+// For the computer that has the adventure map. The armies and their losses are those of the
+// attacker and the defender.
 bool send_combat_results(unsigned long player_id, t_creature_array** armies, t_creature_array const* losses, t_combat_result result,
                          t_artifact_list const& artifacts);
 bool receive_combat_results(t_combat_context& context, std::streambuf& stream, t_combat_result& result, t_artifact_list& artifacts);

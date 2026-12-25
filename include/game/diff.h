@@ -1,5 +1,5 @@
-// What differs between two states of a game, for saving a replay: the parts that stayed, by their length, and the parts
-// that are new.
+// What differs between two states of a game, for saving a replay: the parts that stayed, by their
+// length, and the parts that are new.
 #ifndef DIFF_H
 #define DIFF_H
 

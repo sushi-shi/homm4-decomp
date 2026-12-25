@@ -101,7 +101,7 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume(), false, false);
+	get_dialog_sound(k_dialog_sound_university)->play(get_sound_volume());
 
 	std::string text;
 
@@ -110,14 +110,14 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 		text = get_text("heroes_dead");
 		if (text == "")
 			text = k_text_dead_heroes_ineligible;
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
 	if (!has_heroes)
 	{
 		text = get_text("help.empty");
-		ok_dialog(text, get_dialog_bottom(point), "", false);
+		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;
 	}
@@ -172,7 +172,7 @@ void t_magic_university::select_heroes_dialog(std::vector<t_hero*> const& heroes
 {
 	t_seminary_window* window = new t_seminary_window(army, 0, *this, get_name(), m_skills, frame, frame);
 
-	window->run_modal(false);
+	window->run_modal();
 }
 
 int t_magic_university::get_version() const

@@ -159,8 +159,9 @@ void t_memory_buffer::compact()
 	reset_put_stream_ptrs();
 }
 
-// Evidence: both the debug build and the inlining in heroes4.exe have a call here that takes no argument, has no
-// effect and belongs to a string member. empty() is the likely one, for either of the two buffers.
+// Evidence: both the debug build and the inlining in heroes4.exe have a call here that takes
+// no argument, has no effect and belongs to a string member. empty() is the likely one, for
+// either of the two buffers.
 VA(0x00793150, 0x23e)
 void t_memory_buffer::merge_buffers_for_read()
 {
@@ -299,8 +300,8 @@ bool t_memory_buffer::read(std::streambuf& stream)
 	return true;
 }
 
-// Retail bug: a put buffer that is not compacted is written as a whole, in front of the blocks that were filled
-// before it.
+// Retail bug: a put buffer that is not compacted is written as a whole, in front of the blocks
+// that were filled before it.
 VA(0x00793be0, 0x12b)
 bool t_memory_buffer::write(std::streambuf& stream) const
 {

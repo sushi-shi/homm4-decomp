@@ -1,4 +1,5 @@
-// One of the players of a game: what they own, what they know and what the computer thinks about their funds.
+// One of the players of a game: what they own, what they know and what the computer
+// thinks about their funds.
 #ifndef PLAYER_H
 #define PLAYER_H
 
@@ -269,8 +270,9 @@ public:
 	void set_to_computer();
 	// The computer of this machine plays on for one whose machine left the game.
 	//
-	// Evidence: net_player_retired expands its strings only with a helper of less than 40 tuples here; the name is ours. It is not
-	// set_to_player(true, true, 0): net_drop_player falls to 92.10 with it and net_player_retired to 69.58.
+	// Evidence: net_player_retired expands its strings only with a helper of less than 40 tuples
+	// here; the name is ours. It is not set_to_player(true, true, 0): net_drop_player falls to
+	// 92.10 with it and net_player_retired to 69.58.
 	void set_to_local_computer()
 	{
 		m_is_local = true;
@@ -387,8 +389,9 @@ inline bool is_ally(t_player const* left, t_player const* right)
 	return !left->is_eliminated() && !right->is_eliminated();
 }
 
-// The town of the player or of an ally that is nearest to the start, but not nearer than the minimum distance, and a cell
-// next to it where the army can stand. 0 if there is none; the flags then tell what was in the way.
+// The town of the player or of an ally that is nearest to the start, but not nearer than the
+// minimum distance, and a cell next to it where the army can stand. 0 if there is none; the flags
+// then tell what was in the way.
 t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_point const& start, t_adv_map_point& destination,
                           t_creature_array* army, t_town const* excluded_town, bool* enemy_near, bool* no_space,
                           bool avoid_enemies, int minimum_distance, bool* too_near);

@@ -4,8 +4,9 @@
 
 #include <string>
 
-// Evidence: the names and the order are those of the keywords in get_keyword (0x00874500). The first seven are of the
-// game itself, the next six of The Gathering Storm, the last six of Winds of War.
+// Evidence: the names and the order are those of the keywords in get_keyword
+// (0x00874500). The first seven are of the game itself, the next six of The Gathering
+// Storm, the last six of Winds of War.
 enum t_standard_campaign_id
 {
 	k_standard_campaign_none = -1,

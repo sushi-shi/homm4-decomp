@@ -136,7 +136,7 @@ bool t_bink_window::open(std::string resource_name, t_screen_point const& origin
 		rect.top = origin.y;
 		rect.right = rect.left + bink_rect.width();
 		rect.bottom = rect.top + bink_rect.height();
-		move(rect, true);
+		move(rect);
 	}
 	return result;
 }

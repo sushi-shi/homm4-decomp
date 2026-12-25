@@ -65,7 +65,7 @@ protected:
 	t_morale_icon_window*                m_morale_icon;
 	t_text_window*                       m_morale_text;
 	t_text_window*                       m_movement_text;
-	t_text_window*                       m_unknown_124; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_text_window*                       m_unknown_124; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_text_window*                       m_ranged_attack_text;
 	t_text_window*                       m_ranged_defense_text;
 	t_skill_mastery                      m_information_level;
@@ -73,9 +73,9 @@ protected:
 	t_text_window*                       m_shots_text;
 	t_text_window*                       m_spell_points_text;
 	t_text_window*                       m_speed_text;
-	t_text_window*                       m_unknown_144; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_text_window*                       m_unknown_144; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_counted_ptr<t_skill_icon>          m_skills[k_skill_count];
-	int                                  m_unknown_15c[3]; // Dead in retail (never used): neither 2002 nor Complete names them
+	int                                  m_unknown_15c[3]; // Dead in retail (never used): neither the debug build nor Complete names them
 	t_text_window*                       m_outcome_text; // of a battle against the army that the player has selected
 };
 

@@ -36,15 +36,15 @@ struct t_blacksmith_item_struct
 	}
 
 	t_text_window*          m_cost_window;
-	t_counted_ptr<t_window> m_unknown_4; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_counted_ptr<t_window> m_unknown_4; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_button*               m_down_button;
 	t_artifact              m_artifact;
 	t_button*               m_button; // the picture of the artifact: it buys one more
 	t_text_window*          m_count_window;
-	t_counted_ptr<t_window> m_unknown_70; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_counted_ptr<t_window> m_unknown_70; // Dead in retail (never used): neither the debug build nor Complete names it
 	int                     m_count;
-	t_counted_ptr<t_window> m_unknown_78; // Dead in retail (never used): neither 2002 nor Complete names it
-	int                     m_unknown_7c; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_counted_ptr<t_window> m_unknown_78; // Dead in retail (never used): neither the debug build nor Complete names it
+	int                     m_unknown_7c; // Dead in retail (never used): neither the debug build nor Complete names it
 	bool                    m_is_used;
 	t_button*               m_up_button;
 };

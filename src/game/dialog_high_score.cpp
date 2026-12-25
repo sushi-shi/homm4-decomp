@@ -111,7 +111,7 @@ t_high_score_dialog::t_impl::t_impl(t_high_score_dialog& dialog, t_high_scores& 
 	t_screen_rect rect = m_layout->get_rect();
 	t_screen_rect parent_rect = m_dialog->get_parent()->get_client_rect();
 
-	m_dialog->move(t_screen_rect((parent_rect.size() - rect.size()) / 2, rect.size()), true);
+	m_dialog->move(t_screen_rect((parent_rect.size() - rect.size()) / 2, rect.size()));
 }
 
 VA(0x006b9b00, 0x1785)
@@ -140,7 +140,7 @@ void t_high_score_dialog::t_impl::initialize()
 	button = new t_button(g_large_button.get(), layer->get_rect().top_left(), m_dialog, k_text_next);
 	button->set_click_handler(bound_handler(*this, &t_impl::ok_clicked));
 	set_help(button, shared_help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 	layer = m_layout->find("scrollbar");
 	rect = layer->get_rect();
 	m_scrollbar = new t_scrollbar(rect.top_left(), rect.height(), m_dialog, 0, k_entry_count, true);
@@ -221,8 +221,8 @@ void t_high_score_dialog::t_impl::initialize()
 		player_rect += offset;
 		line->player_name = new t_text_edit_window(get_font(player_rect.height()), player_rect, parent, "", t_pixel_24(0, 0, 0));
 		line->player_name->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		line->player_name->set_center_horizontal(true);
-		line->player_name->set_center_vertical(true);
+		line->player_name->set_center_horizontal();
+		line->player_name->set_center_vertical();
 		handler = bound_handler(*this, &t_impl::player_name_change);
 		line->player_name->set_change_handler(handler);
 		handler = bound_handler(*this, &t_impl::player_name_end_edit);
@@ -255,7 +255,7 @@ void t_high_score_dialog::t_impl::campaign_clicked(t_button* button)
 VA(0x006bb2f0, 0x10)
 void t_high_score_dialog::t_impl::ok_clicked(t_button* button)
 {
-	m_dialog->close(true);
+	m_dialog->close();
 }
 
 VA(0x006bb300, 0x1e9)
@@ -379,7 +379,7 @@ t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, st
 		font = get_font(line_count);
 	else
 		font = get_font(rect.height() / line_count);
-	window = new t_text_window(font, rect, m_dialog, text, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(font, rect, m_dialog, text, t_pixel_24(0, 0, 0));
 	if (center)
 		window->set_justification(k_justify_center);
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -399,18 +399,18 @@ t_text_window* t_high_score_dialog::t_impl::add_text(std::string const& text, st
 	rect = layer->get_rect();
 	font = get_font(rect.height() / line_count);
 	rect += offset;
-	window = new t_text_window(font, rect, parent, text, t_pixel_24(0, 0, 0), false, false);
+	window = new t_text_window(font, rect, parent, text, t_pixel_24(0, 0, 0));
 	if (center)
 		window->set_justification(k_justify_center);
 	if (center_vertical)
-		window->set_center_vertical(true);
+		window->set_center_vertical();
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 	return window;
 }
 
 VA(0x006bbf00, 0x8a)
 t_high_score_dialog::t_high_score_dialog(t_window* parent, t_high_scores& high_scores, bool show_standard)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent, true), m_impl(new t_impl(*this, high_scores, show_standard))
+	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent), m_impl(new t_impl(*this, high_scores, show_standard))
 {
 }
 

@@ -54,17 +54,17 @@ void t_adv_prison::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		std::string                   text;
 
 		text = replace_keywords(get_text("Initial"), m_hero);
-		dialog->set_text(text, k_justify_center);
+		dialog->set_text(text);
 		dialog->add_ok_button();
 		dialog->add_creature(*m_hero, false);
 		frame->update();
-		dialog->open(false);
+		dialog->open();
 
 		t_sound_cache music = get_music_playing();
 
 		stop_music();
-		get_dialog_sound(k_dialog_sound_thieves_guild)->play(get_sound_volume(), false, false);
-		dialog->run_modal(false);
+		get_dialog_sound(k_dialog_sound_thieves_guild)->play(get_sound_volume());
+		dialog->run_modal();
 		play_music(music);
 	}
 
@@ -186,7 +186,7 @@ void t_adv_prison::right_click(t_mouse_event const& event, t_adventure_frame* fr
 
 	t_popup_window* popup = new t_popup_window(point, main_window);
 
-	popup->set_cursor(frame->get_cursor(false), true);
+	popup->set_cursor(frame->get_cursor(false));
 	dialog = new t_basic_dialog(popup);
 	dialog->add_creature(*m_hero, true);
 
@@ -196,7 +196,7 @@ void t_adv_prison::right_click(t_mouse_event const& event, t_adventure_frame* fr
 	level_text = replace_keywords(level_text, "%class_name", m_hero->get_class_name());
 	text = replace_keywords(text, "%hero_class", level_text);
 	text = replace_keywords(text, m_hero.get());
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->open(t_screen_point(0, 0), main_window->get_client_rect() - point, true, k_align_top, false);
 	popup->fit_to_parent_rect();
 }

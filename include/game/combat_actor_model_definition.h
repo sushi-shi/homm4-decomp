@@ -27,7 +27,8 @@ struct t_combat_actor_model_definition_traits
 class t_combat_actor_model_definition : public t_actor_model_definition<t_combat_actor_model_definition_traits>
 {
 public:
-	// Evidence: the debug build compares with both limits, the upper one is above 127. The file has a byte for the height.
+	// Evidence: the debug build compares with both limits, the upper one is above 127. The file
+	// has a byte for the height.
 	enum
 	{
 		k_min_height = 0,

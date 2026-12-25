@@ -1,6 +1,6 @@
 // A map of values for the tiles of the adventure map, or for the cells of a battlefield, whose rows
-// run diagonally: a row starts on the upper left of the screen and ends on its lower right. A map has
-// only the cells that can be seen in its view, so its rows differ in length.
+// run diagonally: a row starts on the upper left of the screen and ends on its lower right. A map
+// has only the cells that can be seen in its view, so its rows differ in length.
 //
 // Evidence: the debug map has the names of the classes and functions, and the texts of the asserts.
 // The names m_cell_count, m_tile_height, m_view_size, m_rows and m_values are ours.
@@ -143,8 +143,9 @@ protected:
 	void initialize(int size, int tile_height, t_screen_point const& view_size);
 };
 
-// Evidence: only the destructor is defined in the class. The executable has it among the destructors of the maps, in front of what it
-// calls, and so it has an exception frame that it does not need; the other members come behind.
+// Evidence: only the destructor is defined in the class. The executable has it among the
+// destructors of the maps, in front of what it calls, and so it has an exception frame that it does
+// not need; the other members come behind.
 template <class t_base, class t_type>
 class t_basic_isometric_map : public t_base
 {

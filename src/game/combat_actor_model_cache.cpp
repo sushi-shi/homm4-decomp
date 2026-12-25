@@ -1,4 +1,5 @@
-// The models of what stands on the battlefield: creatures, heroes and missiles, for every size that is asked for.
+// The models of what stands on the battlefield: creatures, heroes and missiles, for
+// every size that is asked for.
 #include "precompiled.h"
 #include "combat_actor_model_cache.h"
 
@@ -93,8 +94,9 @@ namespace
 		m_model.reset();
 	}
 
-	// Evidence: the debug build does not have this class, so its name is ours. It stands in front of the others, because the
-	// executable has the members of its map in front of those of the maps for creatures and heroes.
+	// Evidence: the debug build does not have this class, so its name is ours. It stands in front
+	// of the others, because the executable has the members of its map in front of those of the
+	// maps for creatures and heroes.
 	class t_named_caches
 	{
 	public:

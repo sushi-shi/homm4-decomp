@@ -1,7 +1,7 @@
 // An array of flags that is kept in maps and saved games.
 //
-// Evidence: the debug map has the names of the class and its two functions; read adds elements of one byte with
-// vector::insert, so the base is an ordinary std::vector<bool>.
+// Evidence: the debug map has the names of the class and its two functions; read adds elements of
+// one byte with vector::insert, so the base is an ordinary std::vector<bool>.
 #ifndef BOOL_ARRAY_H
 #define BOOL_ARRAY_H
 

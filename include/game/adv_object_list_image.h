@@ -1,5 +1,5 @@
-// The picture of a town or a dwelling for the lists of the kingdom, with bars for how much of a town is built, and the
-// small map around it.
+// The picture of a town or a dwelling for the lists of the kingdom, with bars for how much of a
+// town is built, and the small map around it.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_OBJECT_LIST_IMAGE_H
@@ -41,7 +41,8 @@ public:
 
 protected:
 	void create_renderer(t_adventure_map const& map, int team, t_screen_point const& size, t_cached_ptr<t_bitmap_layer> frame);
-	// How many of the buildings the town has, of those that it can have, but no more than the maximum.
+	// How many of the buildings the town has, of those that it can have, but no
+	// more than the maximum.
 	void draw_bar(std::string area_name, std::string bar_name, t_town* town, t_town_building const* buildings, int count,
 	              int maximum);
 

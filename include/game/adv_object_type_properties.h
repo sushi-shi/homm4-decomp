@@ -1,5 +1,5 @@
-// The keywords of the objects on the adventure map: a type has major subtypes, and those have minor ones. Files name an
-// object by all three, and the editor lists them.
+// The keywords of the objects on the adventure map: a type has major subtypes, and those have minor
+// ones. Files name an object by all three, and the editor lists them.
 //
 // Evidence: the debug map has the names of the classes and functions.
 #ifndef ADV_OBJECT_TYPE_PROPERTIES_H

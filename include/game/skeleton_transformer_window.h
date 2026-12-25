@@ -1,6 +1,7 @@
 // The window of the skeleton transformer of a town, which makes the undead out of other creatures.
 //
-// Evidence: the constructor (0x0084bab0) and the destructor have the members; the debug map has the names of the functions.
+// Evidence: the constructor (0x0084bab0) and the destructor have the members; the debug map has
+// the names of the functions.
 #ifndef SKELETON_TRANSFORMER_WINDOW_H
 #define SKELETON_TRANSFORMER_WINDOW_H
 
@@ -51,8 +52,8 @@ protected:
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;
 	t_creature_array*                      m_garrison;
 	std::vector<t_transformer_window_item> m_garrison_items;
-	int                                    m_unknown_fc;  // Dead in retail (never used): neither 2002 nor Complete names it
-	t_counted_ptr<t_window>                m_unknown_100; // Dead in retail (never used): neither 2002 nor Complete names it
+	int                                    m_unknown_fc;  // Dead in retail (never used): neither the debug build nor Complete names it
+	t_counted_ptr<t_window>                m_unknown_100; // Dead in retail (never used): neither the debug build nor Complete names it
 	t_button*                              m_transform_button;
 };
 

@@ -58,7 +58,7 @@ void add_random_helpers(t_army* army, bool in_water, int experience, int expansi
 		int                      count = experience / traits.experience;
 
 		if (count > 0)
-			army->get_creatures().add(type, count, -1);
+			army->get_creatures().add(type, count);
 	}
 }
 
@@ -183,7 +183,7 @@ void t_random_monster_base::place(t_adventure_map& map, t_adv_map_point const& p
 		army = new t_army(m_alignment);
 	else
 		army = new t_army;
-	army->get_creatures().add(type, count, -1);
+	army->get_creatures().add(type, count);
 	experience -= count * creature_experience;
 	if (experience > 0 && type != k_creature_sea_monster && type != k_creature_mermaid)
 		add_random_helpers(army.get(), map.is_ocean(point), experience, map.get_expansion_version());

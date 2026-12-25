@@ -1,5 +1,6 @@
-// What the options dialogs have in common: a picture as large as the dialog, an "ok" and a "cancel" button, and the
-// scrollbars for the volume of the sounds, the volume of the music and the speed of the animations in combat.
+// What the options dialogs have in common: a picture as large as the dialog, an "ok" and a "cancel"
+// button, and the scrollbars for the volume of the sounds, the volume of the music and the speed of
+// the animations in combat.
 #ifndef DIALOG_OPTIONS_BASE_H
 #define DIALOG_OPTIONS_BASE_H
 
@@ -21,7 +22,8 @@ class t_dialog_options_base : public t_window
 public:
 	t_dialog_options_base(t_window* parent, t_cached_ptr<t_bitmap_group> bitmaps);
 
-	// Whether the scrollbar was moved, even if it stands where it was: the two numbers have different units.
+	// Whether the scrollbar was moved, even if it stands where it was: the two
+	// numbers have different units.
 	bool sound_volume_changed() const
 	{
 		return m_old_sound_volume != m_sound_volume;
@@ -42,8 +44,8 @@ protected:
 	t_toggle_button* add_checkbox(std::string const& name, t_handler_1<t_button*> handler, bool pressed,
 	                              std::string const& text, t_help_block const* help = 0);
 	void             combat_speed_change(t_scrollbar* scrollbar, int position);
-	// A speed is a percentage, and each step of the scrollbar multiplies it by the square root of two. "Linear" is the
-	// percentage here, not the position of the scrollbar.
+	// A speed is a percentage, and each step of the scrollbar multiplies it by the square root of
+	// two. "Linear" is the percentage here, not the position of the scrollbar.
 	int            convert_speed_from_linear(int speed);
 	int            convert_speed_to_linear(int position);
 	void           create_scrollbars();

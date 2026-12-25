@@ -98,7 +98,7 @@ protected:
 	t_text_window*               m_movement_text;
 	t_text_window*               m_attack_text;
 	t_text_window*               m_defense_text;
-	int                          m_unknown_1a0[3]; // Dead in retail (never used): neither 2002 nor Complete names them
+	int                          m_unknown_1a0[3]; // Dead in retail (never used): neither the debug build nor Complete names them
 	t_text_window*               m_speed_text;
 	t_counted_ptr<t_window>      m_unknown_1b0[4]; // Dead in retail (never used): the constructor shows them, nothing names them
 };

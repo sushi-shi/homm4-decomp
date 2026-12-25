@@ -1,4 +1,5 @@
-// An action that changes a number of one hero or of all stacks of an army, which its target chooses.
+// An action that changes a number of one hero or of all stacks of an army, which
+// its target chooses.
 #ifndef SCRIPT_STACK_ADJUSTMENT_ACTION_H
 #define SCRIPT_STACK_ADJUSTMENT_ACTION_H
 

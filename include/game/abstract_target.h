@@ -1,8 +1,8 @@
 // What a spell or an attack in combat can be aimed at: a creature or an object that can be broken.
 //
-// Evidence: the table 0x009707a0 has these three functions, and all three places hold the one that returns false. The base
-// of t_combat_creature that holds it has one number behind the table: do_update_original_army (0x0040d210) gives it to the
-// hero as its wounds.
+// Evidence: the table 0x009707a0 has these three functions, and all three places hold the one that
+// returns false. The base of t_combat_creature that holds it has one number behind the table:
+// do_update_original_army (0x0040d210) gives it to the hero as its wounds.
 #ifndef ABSTRACT_TARGET_H
 #define ABSTRACT_TARGET_H
 

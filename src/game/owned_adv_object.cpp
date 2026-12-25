@@ -49,7 +49,8 @@ bool t_owned_adv_object::read(std::streambuf& stream, t_qualified_adv_object_typ
 	return true;
 }
 
-// Evidence: the debug build has an assert at the start, as long as the test of one member; the words are ours.
+// Evidence: the debug build has an assert at the start, as long as the test of one
+// member; the words are ours.
 VA(0x007d6cc0, 0x63)
 void t_owned_adv_object::initialize(t_adventure_map& map)
 {

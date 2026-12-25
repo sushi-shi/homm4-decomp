@@ -11,7 +11,7 @@
 
 VA(0x00851980, 0x103)
 t_skill_icon::t_skill_icon(t_screen_rect const& rect, t_window* parent)
-	: t_bitmap_layer_window(0, rect.top_left(), parent, true)
+	: t_bitmap_layer_window(0, rect.top_left(), parent)
 {
 	m_size = rect.height();
 	initialize();
@@ -19,7 +19,7 @@ t_skill_icon::t_skill_icon(t_screen_rect const& rect, t_window* parent)
 
 VA(0x00851b80, 0x110)
 t_skill_icon::t_skill_icon(t_skill const& skill, t_screen_rect const& rect, t_window* parent)
-	: t_bitmap_layer_window(0, rect.top_left(), parent, true)
+	: t_bitmap_layer_window(0, rect.top_left(), parent)
 {
 	m_size = rect.height();
 	initialize();
@@ -31,7 +31,7 @@ void t_skill_icon::initialize()
 	m_skill.type = k_skill_none;
 	m_skill.mastery = k_mastery_none;
 	m_ability = k_ability_none;
-	m_mastery_window = new t_bitmap_layer_window(0, t_screen_point(0, 0), this, true);
+	m_mastery_window = new t_bitmap_layer_window(0, t_screen_point(0, 0), this);
 }
 
 VA(0x00851c90, 0x28a)

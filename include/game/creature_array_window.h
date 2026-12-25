@@ -61,7 +61,7 @@ public:
 	};
 
 	t_creature_array_window(t_screen_point const& point, t_creature_array* army, t_layout layout, int transfer_cost,
-	                        t_window* parent, t_adventure_frame* frame, bool accepts_others, bool allow_drags);
+	                        t_window* parent, t_adventure_frame* frame, bool accepts_others, bool allow_drags = true);
 	virtual ~t_creature_array_window();
 
 	void              accept_artifact_drag(t_drag_artifact* drag, int slot);
@@ -149,7 +149,7 @@ public:
 	}
 	void swap(t_creature_array_window* other);
 	void toggle_highlight(int slot);
-	void update(bool dragging);
+	void update(bool dragging = false);
 
 protected:
 	virtual void on_close();

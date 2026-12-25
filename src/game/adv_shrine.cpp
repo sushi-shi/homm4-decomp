@@ -175,14 +175,14 @@ void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, 
 		dialog->add_skill(skill, true);
 	}
 	text = replace_text(text);
-	dialog->set_text(text, k_justify_center);
-	dialog->open(get_dialog_bottom(point), true, k_align_bottom, false);
+	dialog->set_text(text);
+	dialog->open(get_dialog_bottom(point));
 
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_shrine)->play(get_sound_volume(), false, false);
-	dialog->run_modal(false);
+	get_dialog_sound(k_dialog_sound_shrine)->play(get_sound_volume());
+	dialog->run_modal();
 	play_music(music);
 }
 
@@ -285,10 +285,10 @@ void t_adv_shrine::right_click(t_mouse_event const& event, t_adventure_frame* fr
 
 	t_popup_window* popup = new t_popup_window(point, main_window);
 
-	popup->set_cursor(frame->get_cursor(false), true);
+	popup->set_cursor(frame->get_cursor(false));
 	dialog = new t_basic_dialog(popup);
 	dialog->add_spell(m_spell, false);
-	dialog->set_text(text, k_justify_center);
+	dialog->set_text(text);
 	dialog->open(t_screen_point(0, 0), main_window->get_client_rect() - point, true, k_align_top, false);
 	popup->fit_to_parent_rect();
 }
@@ -299,8 +299,8 @@ float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 	float value = 0;
 	if (m_visited[get_player_number(army)])
 	{
-		// Retail bug: this sum is lost, so a computer player sees no value in a shrine that it has visited, even if a hero
-		// could still learn the spell there.
+		// Retail bug: this sum is lost, so a computer player sees no value in a shrine that it has
+		// visited, even if a hero could still learn the spell there.
 		float value = 0;
 
 		for (int i = 0; i < t_creature_array::k_size; i++)
@@ -380,9 +380,10 @@ bool t_random_adv_shrine::preplacement(t_adventure_map& map, int pass)
 	case t_linkage_data::k_link_not_ready:
 		return true;
 	default:
-		// k_link_random, the answer for every object without a link, comes here too, so a debug build stops at every
-		// ordinary random shrine. That is odd, but the build of 2002 does not decide it: `case k_link_random:` behind
-		// the assertion has the same size and the same calls.
+		// k_link_random, the answer for every object without a link, comes here too, so a
+		// debug build stops at every ordinary random shrine. That is odd, but the debug
+		// build does not decide it: `case k_link_random:` behind the assertion has the same
+		// size and the same calls.
 		assert(false);
 		m_alignment = random(k_town_might);
 		break;

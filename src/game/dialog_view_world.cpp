@@ -356,8 +356,9 @@ namespace
 		void move_icons(t_screen_point const& offset);
 		void place_icon(t_window& window, t_screen_point point);
 
-		// The upper left corner of the view stands here in the buffer. What would lie beyond its right or its lower edge
-		// continues at the opposite one, so only the new strips are drawn when the view moves.
+		// The upper left corner of the view stands here in the buffer. What would lie beyond its
+		// right or its lower edge continues at the opposite one, so only the new strips are
+		// drawn when the view moves.
 		t_screen_point                               m_buffer_origin;
 		t_owned_ptr<t_abstract_bitmap<unsigned short> > m_buffer;
 		t_scaled_adventure_map_drawer                m_map_drawer;
@@ -794,7 +795,7 @@ namespace
 		{
 			t_window& window = *icon->window;
 
-			window.move(window.to_parent(window.get_screen_rect()) + offset, true);
+			window.move(window.to_parent(window.get_screen_rect()) + offset);
 		}
 	}
 
@@ -808,7 +809,7 @@ namespace
 
 		point.x -= size.x / 2;
 		point.y -= size.y;
-		window.move(t_screen_rect(point, size), true);
+		window.move(t_screen_rect(point, size));
 	}
 
 	class t_mini_map_pane : public t_window, private t_mini_map_renderer_client
@@ -1021,7 +1022,7 @@ public:
 	void close_dialog()
 	{
 		if (m_dialog.is_open())
-			m_dialog.close(true);
+			m_dialog.close();
 	}
 	void create_close_button(t_help_block const& help);
 	void create_legend();
@@ -1071,7 +1072,7 @@ t_view_world_dialog::t_impl::t_impl(t_view_world_dialog& dialog, t_adventure_map
 	t_screen_rect rect = m_bitmaps->get_rect();
 	t_screen_rect parent_rect = m_dialog.get_parent()->get_client_rect();
 
-	m_dialog.move(t_screen_rect((parent_rect.size() - rect.size()) / 2, rect.size()), true);
+	m_dialog.move(t_screen_rect((parent_rect.size() - rect.size()) / 2, rect.size()));
 }
 
 void t_view_world_dialog::t_impl::clamp_viewport_pos(t_screen_point& point, t_map_pane::t_zoom_level zoom_level) const
@@ -1092,7 +1093,7 @@ void t_view_world_dialog::t_impl::create_close_button(t_help_block const& help)
 
 	button->set_click_handler(bound_handler(*this, &t_impl::ok_clicked));
 	set_help(button.get(), help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 }
 
 void t_view_world_dialog::t_impl::create_legend()
@@ -1125,9 +1126,9 @@ void t_view_world_dialog::t_impl::create_legend_text(t_adv_object_icon_type type
 
 	t_screen_rect                rect = m_bitmaps->find(name)->get_rect();
 	t_counted_ptr<t_text_window> window = new t_text_window(get_font(rect.height() / 2), rect, &m_dialog, get_text(type),
-	                                                        t_pixel_24(0, 0, 0), false, false);
+	                                                        t_pixel_24(0, 0, 0));
 
-	window->set_center_vertical(true);
+	window->set_center_vertical();
 }
 
 VA(0x00700cf0, 0x200)
@@ -1210,7 +1211,7 @@ void t_view_world_dialog::t_impl::move_viewport(t_screen_point const& point)
 VA(0x007017f0, 0xd)
 void t_view_world_dialog::t_impl::ok_clicked(t_button* button)
 {
-	m_dialog.close(true);
+	m_dialog.close();
 }
 
 VA(0x00701800, 0x52)
@@ -1243,7 +1244,7 @@ void t_view_world_dialog::t_impl::zoom_clicked(t_button* button, t_map_pane::t_z
 VA(0x007019c0, 0xae)
 t_view_world_dialog::t_view_world_dialog(t_window* parent, t_adventure_map const& adventure_map,
                                          t_screen_point const& view_center, int level, int team)
-	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent, true)
+	: t_bitmap_layer_window(0, t_screen_point(0, 0), parent)
 	, t_adventure_frame_listener(static_cast<t_adventure_frame*>(parent))
 	, m_impl(new t_impl(*this, adventure_map, view_center, level, team))
 {

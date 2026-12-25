@@ -35,7 +35,8 @@ void add_to_spell_points(t_hero* hero, int amount)
 	}
 }
 
-// The dialog would say 3 points of attack where the hero gets 6, but the only caller with a dialog never opens it.
+// The dialog would say 3 points of attack where the hero gets 6, but the only caller with
+// a dialog never opens it.
 VA(0x006bffe0, 0xc8)
 void give_hero_gem_bonus(t_hero* hero, t_magic_gem_type type, t_basic_dialog* dialog)
 {
@@ -72,10 +73,12 @@ t_dialog_magic_gem::t_dialog_magic_gem(t_adventure_frame* frame)
 {
 }
 
-// Evidence: without a type in front, as in dialog_mana_vortex: 2002 names it as a function that returns int, but no value is
-// returned. set_center_horizontal(true) as in the other dialogs of this kind; set_justification has the same code in both builds,
-// but with it the inliner decides otherwise in five places. The offset of the hero window is one variable, and the
-// width of the ring has none: only so do the code of both builds and a register at m_text in 2002 agree.
+// Evidence: without a type in front, as in dialog_mana_vortex: the debug build names it as a
+// function that returns int, but no value is returned. set_center_horizontal(true) as in the
+// other dialogs of this kind; set_justification has the same code in both builds, but with it
+// the inliner decides otherwise in five places. The offset of the hero window is one variable,
+// and the width of the ring has none: only so do the code of both builds and a register at
+// m_text in the debug build agree.
 VA(0x006c0250, 0x1320)
 t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_type type,
                                 t_stationary_adventure_object& object)
@@ -92,7 +95,7 @@ t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_
 	m_type = type;
 	m_bitmaps = k_pick_hero_bitmaps.get();
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 
 	position = m_bitmaps->find("hero_rings")->get_rect().top_left() + origin;
 	m_hero_window = new t_creature_toggle_window(position, this);
@@ -100,7 +103,7 @@ t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_
 	{
 		m_hero_window->add(heroes[i], false, false);
 		m_hero_window->enable(i, true);
-		m_hero_window->set_help_text(i, heroes[i]->get_name(false, -1));
+		m_hero_window->set_help_text(i, heroes[i]->get_name(false));
 	}
 	m_hero_window->set_handler(bound_handler(*this, &t_dialog_magic_gem::hero_selection_change));
 	m_hero_window->select_none();
@@ -116,14 +119,14 @@ t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_
 	hero_selection_change(0, 0);
 
 	rect = m_bitmaps->find("title")->get_rect() + origin;
-	text_window = new t_text_window(get_font(18), rect, this, object.get_text("name"), t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(18), rect, this, object.get_text("name"), t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	m_text = object.get_text("initial");
 	rect = m_bitmaps->find("text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(18), rect, this, m_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
+	text_window = new t_text_window(get_font(18), rect, this, m_text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	t_help_block const&          help = get_help_block("shared");
@@ -154,22 +157,22 @@ t_dialog_magic_gem::init_dialog(std::vector<t_hero*> const& heroes, t_magic_gem_
 	}
 	window = new t_bitmap_group_window(icons, position, icon_name, this);
 	rect = m_bitmaps->find("icon_text")->get_rect() + origin;
-	text_window = new t_text_window(get_font(rect.height()), rect, this, icon_text, t_pixel_24(0, 0, 0), false, false);
-	text_window->set_center_horizontal(true);
-	text_window->set_center_vertical(true);
+	text_window = new t_text_window(get_font(rect.height()), rect, this, icon_text, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	text_window->set_center_vertical();
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	rect = m_bitmaps->find("ok_button")->get_rect();
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_magic_gem::close_click));
 	set_help(button, help, "accept");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 
 	rect = m_bitmaps->find("cancel_button")->get_rect();
 	button = new t_button(g_cancel_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_dialog_magic_gem::cancel_click));
 	set_help(button, help, "cancel");
-	button->add_hotkey(t_key_event(k_key_escape, 0));
+	button->add_hotkey(t_key_event(k_key_escape));
 
 	t_screen_rect parent_rect = get_parent()->get_client_rect();
 
@@ -200,13 +203,13 @@ void t_dialog_magic_gem::close_click(t_button* button)
 
 	give_hero_gem_bonus(m_hero, m_type, dialog);
 	m_modal_result = 1;
-	close(true);
+	close();
 }
 
 void t_dialog_magic_gem::cancel_click(t_button* button)
 {
 	m_modal_result = 0;
-	close(true);
+	close();
 }
 
 // Folded with t_dialog_choose_lord::close_dialog.

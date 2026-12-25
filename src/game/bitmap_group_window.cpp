@@ -86,7 +86,7 @@ void t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const& bitm
 	point = get_screen_rect().top_left();
 	m_origin = rect.top_left();
 	rect = get_parent()->to_client(rect + point);
-	move(rect, true);
+	move(rect);
 	set_visible(was_visible);
 	get_parent()->update_size();
 }

@@ -1,6 +1,8 @@
-// Finds places on the battlefield that a large creature cannot reach because obstacles stand in the way.
+// Finds places on the battlefield that a large creature cannot reach because
+// obstacles stand in the way.
 //
-// Evidence: the names of the class and its functions are those of the debug build, those of the members are ours.
+// Evidence: the names of the class and its functions are those of the debug build, those
+// of the members are ours.
 #ifndef COMBAT_OBSTRUCTION_FINDER_H
 #define COMBAT_OBSTRUCTION_FINDER_H
 

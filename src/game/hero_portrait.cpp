@@ -435,8 +435,9 @@ bool is_hero_portrait_available(int portrait_id)
 	return g_available_portraits.at(portrait_id);
 }
 
-// Evidence: in initialize_available_portraits the registers behind the comparison show that it is an expanded function and not a direct
-// call. Its name and place are ours: it may be an overload of string_insensitive_compare for two char pointers.
+// Evidence: in initialize_available_portraits the registers behind the comparison show that it is
+// an expanded function and not a direct call. Its name and place are ours: it may be an overload of
+// string_insensitive_compare for two char pointers.
 inline int compare_names(char const* left, char const* right)
 {
 	return _strcmpi(left, right);

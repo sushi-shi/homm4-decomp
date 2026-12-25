@@ -44,5 +44,5 @@ void t_creature_icon_window::set_creature(t_abstract_creature const* creature, b
 
 	portrait = creature->get_portrait(m_size, as_living);
 	m_portrait->set_bitmap(portrait, false);
-	m_portrait->set_help_balloon_text(creature->get_name(false, -1));
+	m_portrait->set_help_balloon_text(creature->get_name(false));
 }

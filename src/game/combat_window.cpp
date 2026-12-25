@@ -137,8 +137,8 @@ namespace
 	struct t_terrain_texture
 	{
 		t_terrain_type terrain;
-		int            normal;
-		int            preferred;
+		int            normal;    // of most cells
+		int            preferred; // strewn over some of the cells
 	};
 }
 
@@ -1604,7 +1604,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 
 int const k_any_distance = 100; // more than the battlefield has
 
-// Moves a creature as far as it goes, count + 1 steps at the most. False if it stands where it was.
+// Moves a creature as far as it goes, count steps at the most. False if it stands where it was.
 VA(0x0062e750, 0xde)
 static bool shift_creature(t_battlefield& battlefield, t_combat_creature& creature, t_map_point_2d const& offset, int count)
 {

@@ -1,4 +1,4 @@
-// An obstacle that can be broken: a wall or the gate of a castle.
+// An obstacle that can be broken: the gate of a castle or a summoned rock.
 //
 // Evidence: the constructor 0x00556240 gives the layout, read (0x00556720) the last two members; the names of the functions
 // are those of the debug build.

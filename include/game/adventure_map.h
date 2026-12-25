@@ -813,7 +813,7 @@ private:
 	bool                                  m_is_game_over;
 	char                                  m_unknown_23e[2];
 	std::list<t_counted_ptr<t_ownable_garrisonable_adv_object> > m_garrisons;
-	std::vector<std::vector<t_counted_ptr<t_gateway> > > m_gateways; // by color
+	std::vector<std::vector<t_counted_ptr<t_gateway> > > m_gateways; // by type
 	t_adventure_global_id_factory         m_global_id_factory;
 	t_global_id_map                       m_global_ids;
 	bool                                  m_guards_can_move;
@@ -869,7 +869,7 @@ private:
 	int                                   m_spell_counts[k_spell_count]; // how many mage guilds have the spell
 	bool                                  m_standard_victory_condition;
 	std::vector<t_counted_ptr<t_adv_subterranean_gate> > m_subterranean_gates;
-	std::vector<std::vector<t_counted_ptr<t_adv_teleporter_exit> > > m_teleporter_exits; // by color
+	std::vector<std::vector<t_counted_ptr<t_adv_teleporter_exit> > > m_teleporter_exits; // by type
 	t_timed_event_vector                  m_timed_events;
 	int                                   m_total_income; // of the best player
 	t_town_list                           m_towns;

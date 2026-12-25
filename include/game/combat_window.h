@@ -115,7 +115,9 @@ public:
 		return m_is_defender;
 	}
 	void load_game();
-	void net_send_skip_creature_id(); // tells the other player that a spell has no effect; the name is a guess
+	// For a summoned creature that found no room: the other computer leaves out a number for creatures too, so that both go on with
+	// the same ones. Our name, after the message.
+	void net_send_skip_creature_id();
 	bool net_request_surrender(); // true if the other player accepts
 	void net_send_retreat();
 	void new_game();

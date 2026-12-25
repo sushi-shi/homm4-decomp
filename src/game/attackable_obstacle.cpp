@@ -1,4 +1,4 @@
-// The walls and gates that can be broken in a combat.
+// The gate of a castle and the summoned rocks, which can be broken in a combat.
 #include "precompiled.h"
 #include "attackable_obstacle.h"
 

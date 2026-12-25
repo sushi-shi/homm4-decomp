@@ -113,7 +113,7 @@ namespace
 {
 	unsigned int const k_first_global_id = 1;
 
-	int const k_gateway_type_count = 6; // their colors
+	int const k_gateway_type_count = 6;
 
 	int const k_map_progress = 500000; // each of the big parts of the map counts as much as this many bytes
 	int const k_object_progress = 50000; // the same for all objects of a saved game

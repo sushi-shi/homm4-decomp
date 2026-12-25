@@ -29,7 +29,7 @@ t_combat_context_type t_combat_context_army::get_type() const
 	return k_combat_context_army;
 }
 
-// The mover of the army that has won does not exist any more in a restored combat, so that a new one brings it on its way.
+// The mover of the army that has won does not exist any more in a restored combat, so that a new one brings it back.
 VA(0x005e9720, 0x109)
 void t_combat_context_army::on_combat_end(t_combat_result result)
 {

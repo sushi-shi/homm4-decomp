@@ -26,7 +26,7 @@ enum t_artifact_effect_type
 	k_artifact_effect_creature_attack,
 	k_artifact_effect_magic_weapon,
 	k_artifact_effect_defense,
-	k_artifact_effect_creature_defense,
+	k_artifact_effect_demon_slayer,
 	k_artifact_effect_unknown_12,
 	k_artifact_effect_fragment,
 	k_artifact_effect_unknown_14,

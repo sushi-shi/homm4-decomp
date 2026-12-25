@@ -113,8 +113,9 @@ t_text_window* t_combat_results_dialog::add_text(std::string const& text, std::s
 	t_screen_rect        rect;
 	t_cached_ptr<t_font> font;
 	t_text_window*       window;
+	t_bitmap_layer*      layer = m_bitmaps->find(name);
 
-	rect = m_bitmaps->find(name)->get_rect();
+	rect = layer->get_rect();
 	if (is_font_height)
 		font = get_font(size);
 	else
@@ -352,11 +353,10 @@ static std::string format_hero_list(t_creature_array const& army, std::string co
 	{
 		t_hero const* hero = army[i].get_hero();
 
-		if (hero != 0)
-		{
-			count++;
-			replacer.add_hero(hero);
-		}
+		if (hero == 0)
+			continue;
+		count++;
+		replacer.add_hero(hero);
 	}
 	if (count == 0)
 		return replace_keywords(single, "%hero_name", k_text_the_army);

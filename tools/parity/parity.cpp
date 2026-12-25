@@ -716,7 +716,7 @@ namespace
 		number("first character", font.m_first_character);
 		number("height", font.m_height);
 		number("unknown 10", font.m_unknown_10);
-		number("unknown 4", font.m_unknown_4);
+		number("unknown 4", font.m_base_line);
 		number("characters", font.m_character_count);
 		for (int i = 0; i < font.m_character_count; i++)
 		{

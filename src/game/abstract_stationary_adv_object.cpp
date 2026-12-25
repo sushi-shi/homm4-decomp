@@ -12,6 +12,7 @@
 #include "adv_object_flag.h"
 #include "adv_object_model.h"
 #include "adv_object_model_cache.h"
+#include "resource_traits.h"
 #include "strip_resource_name.h"
 #include "tile_size.h"
 #include "va.h"
@@ -116,6 +117,22 @@ void t_impl::set_model(t_resource_cache<t_adv_object_model> const& model)
 	m_flag_subimage = m_model->get_image().get_subimage_count();
 	m_time_offset = pick_time_offset(new_model->get_frames_per_second(), new_model->get_image().get_frame_count());
 	m_flag.swap(flag);
+}
+
+// Dead in retail (never called).
+t_impl& t_impl::operator=(t_impl const& other)
+{
+	t_owned_ptr<t_adv_object_flag> flag;
+
+	if (other.m_flag.get() != 0)
+		flag.reset(new t_adv_object_flag(*other.m_flag));
+	m_model = other.m_model;
+	m_flag_subimage = other.m_flag_subimage;
+	m_model_name = other.m_model_name;
+	m_time_offset = other.m_time_offset;
+	m_flag_color = other.m_flag_color;
+	m_flag.swap(flag);
+	return *this;
 }
 
 } // namespace abstract_stationary_adv_object_details
@@ -225,7 +242,7 @@ void t_abstract_stationary_adv_object::draw_to(unsigned long time, t_abstract_bi
 VA(0x00412540, 0x7)
 t_footprint const& t_abstract_stationary_adv_object::get_footprint() const
 {
-	return *m_impl->m_model;
+	return get_model();
 }
 
 t_adv_object_model const& t_abstract_stationary_adv_object::get_model() const
@@ -235,7 +252,7 @@ t_adv_object_model const& t_abstract_stationary_adv_object::get_model() const
 
 namespace
 {
-	std::string const k_prefix = "adv_object";
+	std::string const k_prefix = t_resource_traits<t_adv_object_model_24>::prefix;
 	std::string const k_extension = ".h4d";
 }
 
@@ -293,7 +310,9 @@ t_screen_rect t_abstract_stationary_adv_object::get_shadow_rect(unsigned long ti
 VA(0x00412aa0, 0x18)
 int t_abstract_stationary_adv_object::get_subimage_count() const
 {
-	return m_impl->get_subimage_count();
+	t_impl const& impl = *m_impl;
+
+	return impl.m_flag_subimage + (impl.m_flag.get() != 0);
 }
 
 VA(0x00412ac0, 0x33)
@@ -336,7 +355,7 @@ bool t_abstract_stationary_adv_object::hit_test(unsigned long time, t_screen_poi
 VA(0x00412c60, 0x10)
 bool t_abstract_stationary_adv_object::is_decorative() const
 {
-	return m_impl->m_model->get_qualified_type().get() == k_adv_object_decorative;
+	return get_model().get_qualified_type().get() == k_adv_object_decorative;
 }
 
 VA(0x00412c70, 0x74)
@@ -407,6 +426,8 @@ t_abstract_stationary_adv_object& t_abstract_stationary_adv_object::operator=(t_
 VA(0x00412f40, 0xe5)
 void t_abstract_stationary_adv_object::set_flag_color(t_player_color color)
 {
+	// Evidence: places and lengths of both are those of the debug build, the words are ours.
+	assert(color >= 0 && color < k_player_color_count);
 	if (color == m_impl.get_const()->m_flag_color)
 		return;
 
@@ -414,9 +435,13 @@ void t_abstract_stationary_adv_object::set_flag_color(t_player_color color)
 
 	if (impl.m_flag.get() == 0)
 		impl.m_flag = create_flag_subimage(*impl.m_model, color);
-	else if (color != k_player_gray)
-		impl.m_flag->set_color(color);
 	else
-		impl.m_flag.reset();
+	{
+		assert(impl.m_model->has_flag());
+		if (color != k_player_gray)
+			impl.m_flag->set_color(color);
+		else
+			impl.m_flag.reset();
+	}
 	impl.m_flag_color = color;
 }

@@ -297,7 +297,7 @@ bool t_combat_context::base_read(std::streambuf& stream, t_adventure_map& map, i
 		m_was_cursor_visible = true;
 	else
 		m_was_cursor_visible = get<unsigned char>(stream) != 0;
-	stream.sgetn((char*)&m_location, sizeof(m_location));
+	::read(stream, &m_location, sizeof(m_location));
 	return true;
 }
 
@@ -336,7 +336,7 @@ bool t_combat_context::write(std::streambuf& stream) const
 	write_adventure_global_id(stream, m_garrison == 0 ? 0 : m_garrison->get_global_id());
 	write_adventure_global_id(stream, m_town == 0 ? 0 : m_town->get_global_id());
 	put<unsigned char>(stream, m_was_cursor_visible);
-	stream.sputn((char const*)&m_location, sizeof(m_location));
+	::write(stream, &m_location, sizeof(m_location));
 	return true;
 }
 

@@ -91,9 +91,6 @@ int const k_version = 19;
 int const k_max_spell_level = 5;
 int const k_start_portal_experience = 350;
 
-DATA(0x00996028)
-double const k_creatures_per_population = 1.0 / k_population_scale;
-
 // What a town is worth for the computer.
 DATA(0x00995d10)
 float const k_ai_town_value = 1000000;
@@ -103,6 +100,10 @@ DATA(0x00995d18)
 double const k_weekly_interest = 0.1;
 DATA(0x00acffe8)
 double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / 7.0) - 1.0;
+
+// The part of their spell points that a visit gives back to the heroes, in percent, by the level of the mage guild.
+DATA(0x00995d20)
+int const k_mage_guild_spell_points[k_max_spell_level + 1] = { 0, 35, 50, 65, 80, 100 };
 
 // The towns whose magic each library teaches.
 DATA(0x00995d38)
@@ -934,11 +935,17 @@ void t_town::create_building(t_town_building building)
 	case k_building_grove:
 	case k_building_arena:
 		if (m_map != 0)
+		{
+			assert(m_single_use_id < 0);
 			m_single_use_id = m_map->get_new_single_use_id();
+		}
 		break;
 	case k_building_training_grounds:
 		if (m_map != 0)
+		{
+			assert(m_training_grounds_id < 0);
 			m_training_grounds_id = m_map->get_new_single_use_id();
+		}
 		break;
 	case k_building_creature_portal:
 		m_portal_experience = k_start_portal_experience;
@@ -948,13 +955,17 @@ void t_town::create_building(t_town_building building)
 
 	int dwelling = building - k_building_dwelling_1;
 
-	if (dwelling >= 0 && dwelling < k_dwelling_count)
-	{
-		t_creature_type creature = get_traits(m_type, building).creature;
+	if (dwelling < 0 || dwelling >= k_dwelling_count)
+		return;
 
-		if (creature != -1)
-			m_population[dwelling] = (get_traits(creature).growth + 1) * k_population_scale / 2;
-	}
+	t_building_traits const& traits = get_traits(m_type, building);
+
+	if (traits.creature == k_creature_none)
+		return;
+
+	t_creature_traits const& creature_traits = get_traits(traits.creature);
+
+	m_population[dwelling] = (creature_traits.growth + 1) * k_population_scale / 2;
 }
 
 VA(0x008943a0, 0x47)
@@ -964,12 +975,18 @@ int t_town::get_population(t_creature_type creature)
 
 	if (traits.alignment != m_type)
 		return 0;
-	return get_population(traits.dwelling - k_building_dwelling_1);
+
+	t_town_building building = traits.dwelling;
+	int             dwelling = building - k_building_dwelling_1;
+
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
+	return m_population[dwelling] / k_population_scale;
 }
 
 VA(0x008943f0, 0x21)
 int t_town::get_population(int dwelling) const
 {
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
 	return m_population[dwelling] / k_population_scale;
 }
 
@@ -1146,6 +1163,7 @@ void t_town::set_terrain()
 VA(0x00894e00, 0x60)
 void t_town::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
+	assert(frame != 0);
 	if (same_team(&m_map->get_local_player(), get_owner()))
 		frame->do_town_dialog(this, 0);
 }
@@ -1425,13 +1443,25 @@ void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_ga
 		gain_spell_points(*this, *this);
 	}
 	if (has(k_building_grove))
+	{
+		assert(m_single_use_id >= 0);
 		visit_single_use(visit_garrison, army, m_single_use_id, k_building_grove, window);
+	}
 	else if (has(k_building_arena))
+	{
+		assert(m_single_use_id >= 0);
 		visit_single_use(visit_garrison, army, m_single_use_id, k_building_arena, window);
+	}
 	else if (has(k_building_academy))
+	{
+		assert(m_single_use_id >= 0);
 		visit_single_use(visit_garrison, army, m_single_use_id, k_building_academy, window);
+	}
 	if (has(k_building_training_grounds))
+	{
+		assert(m_training_grounds_id >= 0);
 		visit_single_use(visit_garrison, army, m_training_grounds_id, k_building_training_grounds, window);
+	}
 	if (has(k_building_stables))
 		visit_booster(visit_garrison, army, k_building_stables, window);
 	if (has(k_building_abbey))
@@ -1443,10 +1473,6 @@ void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_ga
 	if (visit_garrison)
 		gain_spell_points(*this, *this);
 }
-
-// The part of their spell points that a visit gives back to the heroes, in percent, by the level of the mage guild.
-DATA(0x00995d20)
-static int const k_mage_guild_spell_points[k_max_spell_level + 1] = { 0, 35, 50, 65, 80, 100 };
 
 VA(0x008963b0, 0xc3)
 static void gain_spell_points(t_creature_array& army, t_town const& town)
@@ -1678,7 +1704,9 @@ void t_town::free_prisoners()
 		int       player_number = m_prisoners[i].player_number;
 		t_player& player = get_map()->get_player(player_number);
 
-		if (team != player.get_team())
+		int player_team = player.get_team();
+
+		if (team != player_team)
 			continue;
 
 		bool is_placed;
@@ -1693,10 +1721,12 @@ void t_town::free_prisoners()
 		}
 		else
 		{
-			is_placed = false;
+			bool is_added; // Evidence: the debug build of 2002 has the stores of all three flags.
+
 			if (armies->size() != 0)
 			{
-				int j;
+				bool found = false;
+				int  j;
 
 				for (j = 0; j < armies->size(); j++)
 				{
@@ -1707,13 +1737,18 @@ void t_town::free_prisoners()
 					if (army->can_add_hero())
 					{
 						army->add(hero, -1);
-						is_placed = true;
+						found = true;
 						break;
 					}
 				}
+				is_added = found;
 			}
-			if (!is_placed)
+			else
+				is_added = false;
+			if (!is_added)
 				is_placed = create_nearby_army_with_hero(armies.get(), map, this, player_number, hero);
+			else
+				is_placed = true;
 		}
 		if (is_placed)
 		{
@@ -1928,12 +1963,12 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	t_creature_traits traits = get_traits(creature);
 
 	title = replace_keywords(k_weekly_growth_title, "%Creature", traits.name);
-	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * k_creatures_per_population));
+	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * (1.0 / k_population_scale)));
 	if (nobility_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_nobility_growth, "%growth",
-		                         format_string(format, nobility_growth * k_creatures_per_population), "%skill_name",
+		                         format_string(format, nobility_growth * (1.0 / k_population_scale)), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
 		                         hero->get_name(false, -1));
 	}
@@ -1943,17 +1978,17 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, breeding_growth * k_creatures_per_population), "%Building",
+		                         format_string(format, breeding_growth * (1.0 / k_population_scale)), "%Building",
 		                         building_traits.name);
 	}
 	if (grail_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, grail_growth * k_creatures_per_population), "%Building", grail_name);
+		                         format_string(format, grail_growth * (1.0 / k_population_scale)), "%Building", grail_name);
 	}
 
-	double number = total_growth * k_creatures_per_population;
+	double number = total_growth * (1.0 / k_population_scale);
 
 	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
 	                         number > 1.0 ? traits.plural_name : traits.name);
@@ -2489,7 +2524,7 @@ bool t_town::update_model()
 	char const*        model_name = get_town_model_name(m_type, level, facing);
 	bool               result;
 
-	if (_strcmpi(model_name, get_model_name().c_str()) == 0)
+	if (stricmp(model_name, get_model_name().c_str()) == 0)
 		result = false;
 	else
 	{
@@ -2667,6 +2702,7 @@ t_town_type t_town::get_library_type(t_town_building building) const
 		return k_library_types[m_type][building - k_building_library_1];
 	if (building >= k_building_mage_guild_1 && building <= k_building_mage_guild_5)
 		return m_type;
+	assert(false);
 	return k_town_neutral;
 }
 
@@ -2784,6 +2820,9 @@ bool t_town::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_school_skills.size());
 	for (i = 0; i < m_school_skills.size(); i++)
 		put<unsigned char>(stream, m_school_skills[i]);
+	assert(!has(k_building_grove) || !has(k_building_arena));
+	assert(!has(k_building_grove) || !has(k_building_academy));
+	assert(!has(k_building_arena) || !has(k_building_academy));
 	if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
 		put<int>(stream, m_single_use_id);
 	if (has(k_building_training_grounds))

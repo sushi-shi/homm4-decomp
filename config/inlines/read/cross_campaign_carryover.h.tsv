@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+read(std::streambuf &, t_cross_campaign_carryover &)	88b927ccdba7	codecs2	only in Complete, no helper fits
+t_cross_campaign_carryover::get_data_buffer()	d05c985b8cc4	codecs2	only in Complete, no helper fits
+t_cross_campaign_carryover::has_data() const	4f71a82d9ce3	codecs2	only in Complete, no helper fits

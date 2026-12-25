@@ -1,6 +1,6 @@
 // The objects of the adventure map that move.
 //
-// Evidence: as for adventure_object.h; the constructors (0x00402D40, 0x0041A880) and t_actor::read (0x0041B490) fix the
+// Evidence: as for adventure_object.h; the constructors (0x00402d40, 0x0041a880) and t_actor::read (0x0041b490) fix the
 // members.
 #ifndef ACTOR_H
 #define ACTOR_H

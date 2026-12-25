@@ -44,7 +44,7 @@ void t_script_set_loss_condition_text::do_action(t_adventure_map* map, t_player*
 	map->set_loss_condition_string(player->get_color(), get_text());
 }
 
-VA(0x00834A70, 0x14e)
+VA(0x00834a70, 0x14e)
 void t_script_set_win_condition_text::do_action(t_adventure_map* map, t_player* player,
                                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {

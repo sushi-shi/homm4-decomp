@@ -1,0 +1,21 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::common_read(std::streambuf &, int &)	cad3ce85b628	tidy1	equal to 2002
+t_obelisk_reward::add_to_basic_dialog(t_basic_dialog &)	b4f911769096	tidy1	equal to 2002
+t_obelisk_reward::give_reward(t_army *)	b4f911769096	tidy1	equal to 2002
+t_obelisk_reward::read(std::streambuf &)	0f5aea34f7c0	tidy1	equal to 2002
+t_obelisk_reward::read_from_map(std::streambuf &)	1228210dea43	tidy1	equal to 2002
+t_obelisk_reward_artifact::add_to_basic_dialog(t_basic_dialog &)	4b479d538064	tidy1	equal to 2002
+t_obelisk_reward_artifact::give_reward(t_army *)	b3fe555f56fd	tidy1	equal to 2002
+t_obelisk_reward_artifact::read_data(std::streambuf &, int)	4018ae2ade25	tidy1	equal to 2002
+t_obelisk_reward_artifact::read_data_from_map(std::streambuf &, int)	79832e0378fe	tidy1	equal to 2002
+t_obelisk_reward_artifact::t_obelisk_reward_artifact()	9af6582b154c	tidy1	equal to 2002
+t_obelisk_reward_artifact::t_obelisk_reward_artifact(t_artifact_type, unsigned long)	15aac2dbbba2	tidy1	equal to 2002
+t_obelisk_reward_artifact::write(std::streambuf &) const	a71454059da5	tidy1	equal to 2002
+t_obelisk_reward_material::add_to_basic_dialog(t_basic_dialog &)	17afb29a66ae	tidy1	equal to 2002
+t_obelisk_reward_material::give_reward(t_army *)	cd82f1089014	tidy1	equal to 2002
+t_obelisk_reward_material::read_data(std::streambuf &, int)	815a865ece54	tidy1	equal to 2002
+t_obelisk_reward_material::read_data_from_map(std::streambuf &, int)	815a865ece54	tidy1	equal to 2002
+t_obelisk_reward_material::t_obelisk_reward_material()	cbee8cdb7b1f	tidy1	equal to 2002
+t_obelisk_reward_material::t_obelisk_reward_material(t_material, unsigned long)	c3490510bfeb	tidy1	equal to 2002
+t_obelisk_reward_material::write(std::streambuf &) const	bab1102e15ca	tidy1	equal to 2002

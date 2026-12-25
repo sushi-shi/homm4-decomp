@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_flotsam::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	7ace74174bd9	tidy1	equal to 2002
+t_flotsam::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	15ec6f5c97df	tidy1	equal to 2002
+t_flotsam::read(std::streambuf &, const t_qualified_adv_object_type &, int)	399433418145	tidy1	equal to 2002
+t_flotsam::t_flotsam(const t_stationary_adventure_object &)	c3bf656576d3	tidy1	put in: 1000 - m_wood * 100; equal to 2002
+t_flotsam::write(std::streambuf &) const	8dadfa45aadd	tidy1	equal to 2002

@@ -3,6 +3,8 @@
     homm4 debug-map            one line for each unit that differs, then the sums
     homm4 debug-map UNIT...    everything that differs, with both sides and the likely place in our source; compiles the debug
                                objects of these units first
+    homm4 debug-map --text T   whether 2002 has the text T in an inline function: the names of texts keep 32 characters, but also the
+                               length and a checksum of the whole, which proves the rest of a guess
     homm4 debug-map --renew    in the checkout with the main branch, after a merge: compile every debug object that is out of date
 
     symbols/heroes4_debug.map --> config/symbols/shapes.tsv, places.tsv --+
@@ -34,7 +36,10 @@ the link that needs it, and in the order of the first use:
 
 The debug build is two months older than Complete. A difference is a mistake of ours only where the code of Complete does not
 contradict it: `exact` says that our function gives Complete's code already, and what Complete's tables and initializers confirm is
-only counted. It links again only when one of the objects is another one than in the last link.
+only counted. Where somebody has read Complete and found that it changed the thing, config/reviews/debug_map.tsv has a row with the
+reason (cause, then patterns for the unit and the name of 2002): these are only counted too, and `homm4 model` does not report the name.
+config/reviews/absent.tsv does the same for the functions that we lack; those with the verdict `open` are still shown.
+A row that covers nothing any more is called spent. It links again only when one of the objects is another one than in the last link.
 """
 from __future__ import annotations
 
@@ -45,7 +50,9 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
-from functools import cache
+from fnmatch import filter as matching
+from functools import cache, reduce
+from operator import xor
 from pathlib import Path
 from typing import NamedTuple
 
@@ -62,12 +69,18 @@ CAUSES = ("spelling", "types", "name", "missing", "use", "too early", "extra", "
           "variable", "table", "string", "unnamed")
 QUALIFIED = re.compile(r"(?:\?\?_?[0-9A-Z]|\?).*?@@")
 UNNAMED = re.compile(r"\?%c:\\[^@]*@")
-STRING = re.compile(r"\?\?_C@_0([A-P]+@|[0-9])[A-P]+@(.*)$")
+STRING = re.compile(r"\?\?_C@_0(([A-P]+@|[0-9])(?:[A-P]*@|[0-9]))(.*)$")
+#: The checksum in the name of a literal: what each bit of the sum so far, and each bit of the next character, add to the next sum.
+#: Read off from 1,840 literals in a source of our own, and right for all others that we tried.
+STEP = (0x9700, 0xb900, 0x7200, 0x7300, 0xe600, 0xcc00, 0x0f00, 0x1e00, 0xab01, 0x5602, 0xac04, 0x5808, 0xb010, 0xf720, 0xee40, 0x4b80)
+NEXT = (0xaa97, 0x552e, 0xaa5c, 0x54b8, 0xa970, 0x52e0, 0xa5c0, 0x4b80)
 #: What the compiler numbers anew in each unit.
 NUMBER = re.compile(r"(?<=\$S)\d+(?=@)")
 #: Free templates: their names hold no arguments, so two of them are no pair.
 LIBRARY = re.compile(r"\?\w+@std@@Y")
 FREE = re.compile(r"\?(\?\w)?\w*@(\?%[^@]*@)?@Y")
+#: `@@`, then the access and the constness of a member: in front of it stands its class.
+MEMBER = re.compile(r"@@(?=[AIQEMU][AB]E)")
 INITIALIZER = re.compile(r"_\$E\d+$")
 #: Our headers stand in a folder of their own, the original ones beside the sources.
 HEADERS = re.compile(r"C:\\Work\\(?:include\\)?game\\", re.I)
@@ -108,14 +121,39 @@ def literal(name: str) -> tuple[int, str] | None:
     """(length, the characters that the name keeps) of a literal of the map of 2002."""
     if (match := STRING.match(name)) is None:
         return None
-    body = re.sub(r"\?\$([A-P])([A-P])", lambda m: chr((ord(m[1]) - 65) * 16 + ord(m[2]) - 65), match[2].removesuffix("@"))
-    return number(match[1]), re.sub(r"\?(\d)", lambda m: ",/\\:. \n\t'-"[int(m[1])], body).lower()
+    body = re.sub(r"\?\$([A-P])([A-P])", lambda m: chr((ord(m[1]) - 65) * 16 + ord(m[2]) - 65), match[3].removesuffix("@"))
+    return number(match[2]), re.sub(r"\?(\d)", lambda m: ",/\\:. \n\t'-"[int(m[1])], body).lower()
 
 
 def as_there(text: str) -> tuple[int, str]:
     """The same for one of our literals, with the path that the original header had."""
     text = HEADERS.sub(lambda _: "C:\\work\\game\\", text)
     return len(text), text[:32].lower()
+
+
+def code(value: int) -> str:
+    """A number as decorated names write it, the reverse of number()."""
+    if 1 <= value <= 10:
+        return str(value - 1)
+    return (f"{value:x}" if value else "").translate({ord(c): 65 + int(c, 16) for c in "0123456789abcdef"}) + "@"
+
+
+def sums(text: str) -> str:
+    """Length and checksum of a whole text, as they stand in its name `??_C@_0BP@NJKI@g_factory_...`: BP@NJKI@. The name itself
+    keeps only 32 characters, so this is how the rest of an assert is proven."""
+    value = 0
+    for character in text.encode("latin-1"):
+        bits = [STEP[i] for i in range(16) if value >> i & 1] + [NEXT[i] for i in range(8) if character >> i & 1]
+        value = reduce(xor, bits, 0)
+    return code(len(text) + 1) + code(value)
+
+
+def ways(text: str) -> set[str]:
+    """The ways in which the original sources put blanks into one expression: `f(x)` or `f( x )`, `a[i]`, `cast<t>(x)`, `t const *`."""
+    found = {text}
+    for before, behind in (r"\((?=[^\s)])", r"(?<=[^\s(])\)"), (r"\[(?=\S)", r"(?<=\S)\]"), (r"(?<=_cast)<(?=\S)", r"(?<=\S)>(?=\s*\()"):
+        found |= {re.sub(behind, lambda m: " " + m[0], re.sub(before, lambda m: m[0] + " ", way)) for way in found}
+    return found | {re.sub(r"(\w)([*&])", r"\1 \2", way) for way in found}
 
 
 def read_object(path: Path) -> Object:
@@ -197,6 +235,12 @@ def alike(there: str, here: str) -> float:
     return SequenceMatcher(None, there, here, autojunk=False).ratio()
 
 
+def is_overload(there: str, here: str) -> bool:
+    """Two functions of a library, or two constructors or operators of one template: another call, not another declaration."""
+    classes = [MEMBER.split(name, 1)[0] for name in (there, here)]
+    return bool(LIBRARY.match(there) or classes[0].endswith("@std") or re.match(r"\?\?\w\?\$", there) and classes[0] == classes[1])
+
+
 def spelling(there: str, here: str) -> str | None:
     """How two decorated names of one function differ, if the difference makes no code."""
     there, here = there[len(qualified(there)):], here[len(qualified(here)):]
@@ -243,6 +287,7 @@ class Maps:
         self.total: Counter = Counter()
         self.found: list[Finding] = []
         self.swaps: Counter = Counter()
+        self.spent: list[tables.Change] = []
 
     def add(self, cause: str, unit: str, name: str, text: str) -> None:
         self.found.append(Finding(cause, unit, name, text))
@@ -280,12 +325,14 @@ class Maps:
         names = self.renamed(lost, left)
         for shape in lost:
             name = plain(shape.name)
-            twins = [ours for ours in by_name[qualified(name)] if key(ours) in left
-                     and not LIBRARY.match(name) and (qualified(name) not in overloads or spelling(name, plain(ours.name)))]
+            twins = [ours for ours in by_name[qualified(name)] if key(ours) in left and not is_overload(name, plain(ours.name))
+                     and (qualified(name) not in overloads or spelling(name, plain(ours.name)))]
             twin = min(twins, key=lambda ours: (spelling(name, plain(ours.name)) is None, -alike(name, plain(ours.name)), ours.name), default=None)
-            said = twin and (f"{shape.kind}, ours {twin.kind}" if name == plain(twin.name) else spelling(name, plain(twin.name)))
             k = names.get(key(shape))
-            if twin and (said or k not in left):
+            if k in left and qualified(plain(here[k].name)) == qualified(name) and not LIBRARY.match(name):
+                twin = here[k]              # the same name at the same place
+            said = twin and (f"{shape.kind}, ours {twin.kind}" if name == plain(twin.name) else spelling(name, plain(twin.name)))
+            if twin and (said or k not in left or twin is here[k]):
                 left.pop(key(twin))
                 self.add("spelling" if said else "types", shape.unit, name, (said or f"ours: {plain(twin.name)}") + self.score(plain(twin.name)))
             elif k in left:
@@ -344,7 +391,8 @@ class Maps:
         ends = sorted(place[ours.root[other]] for other in (before, behind) if other and ours.root[other] in place)
         near = {ours.order[i] for i in range(ends[0], ends[-1] + 1)} if ends else set()
         near |= {other for other in inline[max(0, at - 12):at] if other in place}
-        more = [other for other in ours.order if other in near and len(self.calls_there.get(other, ())) > len(self.calls_here.get(other, ()))]
+        more = [other for other in ours.order if other in near and other in self.calls_here
+                and len(self.calls_there.get(other, ())) > len(self.calls_here[other])]
         text = "; ".join(f"{word} {other}, which {ours.root[other]} needs first" for word, other in (("behind", before), ("in front of", behind)) if other)
         return more, text
 
@@ -437,25 +485,31 @@ class Maps:
         return a is not None and b is not None and plain(a) == plain(b)
 
     def strings(self) -> None:
-        there = {}
+        """Whole texts, by the checksums in their names. A name that ends before the text does is a proof all the same."""
+        there: dict[str, Place] = {}
         for place in self.places:
-            if text := literal(place.name):
-                there.setdefault(text, place)
-        first: dict[tuple[int, str], str] = {}
+            if text := STRING.match(place.name):
+                there.setdefault(text[1], place)
+        first: dict[str, str] = {}
         for unit in sorted(objects(), key=lambda unit: self.rank.get(unit, 0)):
             for text in objects()[unit].texts.values():
-                first.setdefault(as_there(text), unit)
+                first.setdefault(text.rstrip("\0"), unit)
+        found = set()
+        for text, unit in first.items():
+            paths = {HEADERS.sub(lambda _, path=path: path, text) for path in ("C:\\work\\game\\", "C:\\Work\\game\\")}
+            if same := {sums(way) for path in paths for way in ways(path)} & there.keys():
+                found |= same
+            else:
+                self.total["strings that 2002 lacks" if unit not in self.new else "strings in units that 2002 lacks"] += 1
+                if unit not in self.new:
+                    self.add("string", unit, as_there(text)[1] if HEADERS.search(text) else text, "not in 2002")
         for text, place in there.items():
-            if text in first:
+            if text in found:
                 self.total["strings of inline functions that agree"] += 1
             else:
                 self.total["strings that we lack"] += 1
-                self.add("string", place.unit, text[1].rstrip("\0"), f"{text[0]} characters; not with us")
-        for text, unit in first.items():
-            if text not in there:
-                self.total["strings that 2002 lacks" if unit not in self.new else "strings in units that 2002 lacks"] += 1
-                if unit not in self.new:
-                    self.add("string", unit, text[1].rstrip("\0"), f"{text[0]} characters; not in 2002")
+                length, start = literal(place.name)
+                self.add("string", place.unit, start.rstrip("\0"), f"not with us; {length - 1} characters, {text}")
 
     def unnamed(self) -> None:
         """The distances between the names that both maps have in the same order."""
@@ -492,6 +546,20 @@ class Maps:
         self.data()
         self.strings()
         self.unnamed()
+        self.review()
+
+    def review(self) -> None:
+        """Take out what Complete changed. A row that covers nothing: somebody has taken the change back, or 2002's name is wrong."""
+        left, used = [], set()
+        for finding in self.found:
+            known = {change for change in tables.changes() if change.covers(*finding[:3])}
+            used |= known
+            if not known:
+                left.append(finding)
+        self.total["differences that Complete made, by the reasons in config/reviews: debug_map.tsv and absent.tsv"] = len(self.found) - len(left)
+        # absent.tsv also has the functions of three units that Complete has not at all.
+        self.found, self.spent = left, [change for change in tables.changes()
+                                        if change not in used and matching(sources(), change.unit)]
 
 
 def swap(there: str, here: str) -> tuple[str, str]:
@@ -536,10 +604,16 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 debug-map", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("unit", nargs="*", help="show what differs in it")
     parser.add_argument("--cause", choices=CAUSES, help="show everything of one cause")
+    parser.add_argument("--text", metavar="TEXT", help="whether 2002 has this text in an inline function, by its length and checksum")
     parser.add_argument("--renew", action="store_true", help="compile the debug objects that all checkouts share")
     args = parser.parse_args(argv)
     if args.renew:
         return renew()
+    if args.text:
+        known = {match[1]: place for place in tables.places() if (match := STRING.match(place.name))}
+        found = [known[sums(way)] for way in ways(args.text) if sums(way) in known]
+        print("\n".join(f"[debug-map] {place.unit}: {literal(place.name)[1]}" for place in found) or "[debug-map] 2002 has no such text")
+        return 0
     if strangers := [unit for unit in args.unit if unit not in sources()]:
         raise SystemExit(f"[debug-map] config/units.toml has no unit {', '.join(strangers)}")
     if len(args.unit) > hold.MANY:
@@ -563,10 +637,12 @@ def main(argv: list[str] | None = None) -> int:
     print(f"{'unit':<38}" + "".join(f"{cause:>13}" for cause in CAUSES))
     for unit in sorted(count, key=lambda unit: maps.rank.get(unit, 0)):
         print(f"{unit:<38}" + "".join(f"{count[unit][cause] or '-':>13}" for cause in CAUSES))
-    sums = Counter(finding.cause for finding in found)
-    print("[debug-map] " + ", ".join(f"{sums[cause]} {cause}" for cause in CAUSES))
+    causes = Counter(finding.cause for finding in found)
+    print("[debug-map] " + ", ".join(f"{causes[cause]} {cause}" for cause in CAUSES))
     for what, number_ in maps.total.items():
         print(f"[debug-map] {number_:>8,} {what}")
+    for change in maps.spent:
+        print(f"[debug-map] config/reviews has a spent row: {change.cause} {change.unit} {change.name}")
     for (there, here), number_ in maps.swaps.most_common(12):
         print(f"[debug-map] {number_:>8} names with {there} there and {here} with us")
     return 0

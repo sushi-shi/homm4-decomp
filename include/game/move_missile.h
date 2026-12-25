@@ -1,6 +1,6 @@
 // Moves a missile from the creature to its target.
 //
-// Evidence: 0x007A37F0 and 0x007A3B00.
+// Evidence: 0x007a37f0 and 0x007a3b00.
 #ifndef MOVE_MISSILE_H
 #define MOVE_MISSILE_H
 

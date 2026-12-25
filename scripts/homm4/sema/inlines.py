@@ -169,7 +169,7 @@ def count_calls(node: list, calls: Counter) -> None:
 
 def collected_rows() -> list[Row]:
     """The rows of the other tables, their bodies read by clang."""
-    rows = [Row(*(row[name] for name in HEADER)) for path in sorted(TABLES.glob("*.tsv")) if path != GAME for row in tsv.read(path)]
+    rows = [Row(*(row[name] for name in HEADER)) for path in sorted(TABLES.glob("*.tsv")) if path not in (GAME, LOST) for row in tsv.read(path)]
     lines = ["#include \"precompiled.h\""]                       # a struct for each: a row that clang cannot read spoils only itself
     for at, row in enumerate(rows):
         if row.body != "-":
@@ -511,13 +511,14 @@ def print_places(unit: str, function: dict, there: Debug | None, text: list[str]
               f"{' '.join(map(hex, place.there))} there, {here} here, {behind}{'   ' + place.sign() if place.sign() else ''}")
         print(f"{'':>12} | {text[place.line - 1].strip()}")
         for distance in dict.fromkeys(place.lacks()):
-            found = []
+            found = {}
             for weight, name, why in fitting[at, distance]:
                 called = without_arguments(spelled[name])
                 stands = any(line <= place.end and end >= place.line and called == row for line, end, row in alike)
-                found.append((weight + 3 * stands, f"{spelled[name]} ({why}{', its text stands here' if stands else ''}"
-                                                   f"{', 2002 has it here first' if name in calls.names(unit).lost else ''})"))
-            found = [one for weight, one in sorted(found, reverse=True)[:4] if weight >= 1.5]
+                new = (weight + 3 * stands, f"{spelled[name]} ({why}{', its text stands here' if stands else ''}"
+                                                   f"{', 2002 has it here first' if name in calls.names(unit).lost else ''})")
+                found[calls.family(name)] = max(new, found.get(calls.family(name), new))
+            found = [one for weight, one in sorted(found.values(), reverse=True)[:5] if weight >= 1.1]
             if not place.sign():
                 print(f"{'':>12}   {distance:#x} fits " + ("; ".join(found) or "nothing that this unit calls: a local with a constructor, or a helper that we do not know"))
     for name, (first, last) in {name: (first, last) for first, last, name in reversed(there.one_call)}.items():

@@ -16,6 +16,7 @@ class t_bitmap_layer_window;
 class t_button;
 class t_creature_array;
 class t_creature_info_window;
+class t_external_string;
 class t_luck_icon_window;
 class t_morale_icon_window;
 class t_text_window;
@@ -68,7 +69,7 @@ protected:
 	t_morale_icon_window*                m_morale_icon;
 	t_text_window*                       m_morale_text;
 	t_text_window*                       m_movement_text;
-	t_text_window*                       m_unknown_124; // nobody sets it
+	t_text_window*                       m_unknown_124; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_text_window*                       m_ranged_attack_text;
 	t_text_window*                       m_ranged_defense_text;
 	t_skill_mastery                      m_information_level;
@@ -76,12 +77,14 @@ protected:
 	t_text_window*                       m_shots_text;
 	t_text_window*                       m_spell_points_text;
 	t_text_window*                       m_speed_text;
-	t_text_window*                       m_unknown_144; // nobody sets it
+	t_text_window*                       m_unknown_144; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_skill_icon>          m_skills[k_skill_count];
-	int                                  m_unknown_15c[3];
+	int                                  m_unknown_15c[3]; // Dead in retail (never used): neither 2002 nor Complete names them
 	t_text_window*                       m_outcome_text; // of a battle against the army that the player has selected
 };
 
 void run_army_info_window(t_creature_array* army, t_adventure_frame* frame);
+
+extern t_external_string const k_text_shots;
 
 #endif

@@ -143,7 +143,7 @@ protected:
 	void           close_with_dialogs(); // one dialog after the other, then the window; the name is ours
 
 	t_counted_ptr<t_army>                             m_army; // that visits the town
-	t_bitmap_group_array                              m_unknown_d4;
+	t_bitmap_group_array                              m_unknown_d4; // Dead in retail (never used): the constructor shows it, nothing names it
 	t_idle_processor*                                 m_animator;
 	t_counted_ptr<t_window>                           m_animations[k_town_building_count];
 	t_counted_ptr<t_button>                           m_building_buttons[k_town_building_count];
@@ -164,7 +164,7 @@ protected:
 	std::set<t_town_building>                         m_appearing_buildings;
 	std::set<t_town_building>                         m_vanishing_buildings;
 	t_cached_ptr<t_bitmap_group>                      m_bitmaps;
-	t_bitmap_layer_window*                            m_background;
+	t_window*                                         m_background;
 	bool                                              m_army_is_selected; // not the garrison
 	t_cached_ptr<t_bitmap_group>                      m_layout;
 	t_counted_ptr<t_window>                           m_lord_border;

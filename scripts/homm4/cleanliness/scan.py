@@ -132,6 +132,8 @@ def needless(cursor) -> str | None:
         return None
     source, target = inner[-1], cursor.type
     a, b = pointee(source.type) or source.type, pointee(target) or target
+    if source.kind == K.CALL_EXPR and source.referenced and source.referenced.kind in (K.CONVERSION_FUNCTION, K.CONSTRUCTOR):
+        return None                                               # it asks for the conversion of a class, or for its base
     if bare(a) == bare(b) and a.is_const_qualified() >= b.is_const_qualified() and (pointee(source.type) is None) == (pointee(target) is None):
         return "same type"
     if is_enum(target) and source.kind == K.BINARY_OPERATOR and source.binary_operator.name in ("Add", "Sub"):
@@ -140,15 +142,36 @@ def needless(cursor) -> str | None:
     return None
 
 
+def outside(cursor) -> bool:
+    """Declared by Windows or by a library."""
+    named = cursor.referenced if cursor is not None else None
+    return bool(named and named.location.file and Path(named.location.file.name) not in texts())
+
+
+def demanded(cursor, above) -> bool:
+    """A function or a field of Windows or of a library stands on one side of this cast and has the type of its own."""
+    chain = [parent for parent in reversed(above) if parent.kind not in THROUGH]
+    parent, source = chain[0] if chain else None, strip(list(cursor.get_children())[-1])
+    if parent is not None and parent.kind == K.BINARY_OPERATOR and parent.binary_operator.name == "Assign":
+        parent = strip(next(iter(parent.get_children())))
+    while source.kind == K.ARRAY_SUBSCRIPT_EXPR:
+        source = strip(next(iter(source.get_children())))
+    return any(side is not None and side.kind in (K.CALL_EXPR, K.MEMBER_REF_EXPR) and outside(side) for side in (parent, source))
+
+
 class Scan:
     def __init__(self, unit: str):
         self.files = {str(path): path for path in owners()[unit]}
         self.sites, self.records, self.locals = {}, [], {}
+        self.enums, self.numbers = [], set()
         self.lines = {name: texts()[path].split("\n") for name, path in self.files.items()}
         self.unit = clang.parse(units()[unit], texts())
         for cursor in self.unit.cursor.get_children():
             if cursor.location.file and cursor.location.file.name in self.files:
                 self.walk(cursor, [])
+        for target, detail, cursor in self.enums:
+            if target not in self.numbers:
+                self.site("enum kept as int", detail, cursor)
         for variable, function, reads, values in self.locals.values():
             if not reads:
                 self.only_set(variable, function, values)
@@ -190,8 +213,11 @@ class Scan:
             self.site("needless cast", why, cursor)
 
     def cxx_reinterpret_cast_expr(self, cursor, above):
-        target = bare(cursor.type)
-        self.site("reinterpret_cast", "to char*" if target in ("char *", "unsigned char *") else "other", cursor)
+        source = strip(list(cursor.get_children())[-1])
+        if bare(source.type) == "void *" and pointee(cursor.type):
+            self.site("reinterpret_cast", "from void*", cursor)
+        elif not demanded(cursor, above):
+            self.site("reinterpret_cast", "to char*" if bare(cursor.type) in ("char *", "unsigned char *") else "other", cursor)
 
     def cxx_const_cast_expr(self, cursor, above):
         self.site("const_cast", "", cursor)
@@ -222,13 +248,13 @@ class Scan:
         elif kind in NUMBERS and is_enum(inner.type) and above and not self.is_count(inner):
             parent = above[-1]
             if parent.kind == K.VAR_DECL and bare(parent.type) in ("int", "unsigned int", "short", "char", "unsigned char"):
-                self.site("enum kept as int", "local or variable", cursor)
+                self.enums.append((parent.hash, "local or variable", cursor))
             elif parent.kind == K.RETURN_STMT:
                 self.site("enum kept as int", "result", cursor)
             elif parent.kind == K.BINARY_OPERATOR and parent.binary_operator.name == "Assign":
                 target = next(iter(parent.get_children())).referenced
                 if not (target and target.kind == K.FIELD_DECL and target.is_bitfield()):
-                    self.site("enum kept as int", "assignment", cursor)
+                    self.enums.append((target.hash if target else None, "assignment", cursor))
 
     @staticmethod
     def is_count(cursor) -> bool:
@@ -237,8 +263,18 @@ class Scan:
         return bool(named and named.kind == K.ENUM_CONSTANT_DECL
                     and (re.search(r"count|size|max|min", named.spelling) or named.semantic_parent.is_anonymous()))
 
+    def number(self, target, value) -> None:
+        """A local that also takes a value of another kind, one read from a file or an index, is a number and no enum."""
+        if target is not None and target.kind == K.VAR_DECL and (value is None or not is_enum(strip(value).type)):
+            self.numbers.add(target.hash)
+
+    def compound_assignment_operator(self, cursor, above):
+        self.number(strip(next(iter(cursor.get_children()))).referenced, None)
+
     def binary_operator(self, cursor, above):
         name, sides = cursor.binary_operator.name, [strip(child) for child in cursor.get_children()]
+        if name == "Assign":
+            self.number(sides[0].referenced, sides[1])
         if name == "Assign" and sides[0].kind == K.MEMBER_REF_EXPR and self.text(sides[0]) == self.text(sides[1]):
             self.site(DEVICE, "self-assignment", cursor)
         if name in COMPARE and len(sides) == 2:
@@ -504,6 +540,8 @@ class Scan:
             owner = next(parent for parent in above if parent.kind == K.COMPOUND_STMT)
             self.locals[cursor.hash] = (cursor, owner, [], [])
         start = next((child for child in cursor.get_children() if child.kind.is_expression()), None)
+        if start is not None:
+            self.number(cursor, start)
         in_source = cursor.location.file.name.endswith(".cpp")
         if cursor.storage_class == cindex.StorageClass.EXTERN and in_source and start is None:
             self.record("declared in a source", self.scope(cursor), self.tokens(self.text(cursor)), cursor)

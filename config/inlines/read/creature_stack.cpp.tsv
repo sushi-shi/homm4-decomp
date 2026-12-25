@@ -1,0 +1,128 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_stat_type(t_terrain_type)	5602d3258223	names2	read beside 2002, nothing lost
+get_terrain_cost(t_terrain_type)	69b75a39134f	names2	read beside 2002, nothing lost
+get_terrain_type(t_stat_type)	375cd9f6bf85	names2	read beside 2002, nothing lost
+t_abstract_creature::can_cast_spells() const	d465962154d2	names2	read beside 2002, nothing lost
+t_abstract_creature::get_damage_modifier(const t_has_defense &, bool, float) const	ea5cca27462c	names2	read beside 2002, nothing lost
+t_abstract_creature::get_range_effect(int, bool) const	1a083e13c7cd	names2	read beside 2002, nothing lost
+t_abstract_creature::is_native_terrain(t_terrain_type) const	471923a36e09	names2	read beside 2002, nothing lost
+t_abstract_creature::~t_abstract_creature()	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::add(const t_artifact &, bool)	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::add_bonus(t_stat_type, int, const t_qualified_adv_object_type &)	ad19ba76216a	names2	read beside 2002, nothing lost
+t_creature_stack::add_temp_bonus(t_stat_type, int)	4f1d9de5f0f9	names2	read beside 2002, nothing lost
+t_creature_stack::add_timed_bonus(t_stat_type, int, const t_qualified_adv_object_type &, int)	fa84d7a6cf61	names2	read beside 2002, nothing lost
+t_creature_stack::add_to_backpack(const t_artifact &, int)	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::ai_get_average_defense() const	9ec71194ce69	names2	read beside 2002, nothing lost
+t_creature_stack::ai_get_total_defense() const	c7bc4d5b14a1	names2	equal to 2002 now: the number of creatures comes first
+t_creature_stack::ai_get_total_defense(bool) const	a35be1e6cda2	names2	equal to 2002 now: the number of creatures comes first
+t_creature_stack::ai_get_total_offense() const	5fd50d0aac27	names2	read beside 2002, nothing lost
+t_creature_stack::ai_get_total_offense(bool) const	73e4f9e9b841	names2	read beside 2002, nothing lost
+t_creature_stack::ai_value() const	46280dc5b46c	names2	read beside 2002, nothing lost
+t_creature_stack::ai_value(const t_creature_array *) const	dc67b58c05cb	names2	read beside 2002, nothing lost
+t_creature_stack::can_add(const t_creature_stack &) const	11664b9bcd20	names2	read beside 2002, nothing lost
+t_creature_stack::can_add(t_creature_type) const	11664b9bcd20	names2	read beside 2002, nothing lost
+t_creature_stack::can_cast(t_spell) const	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::clear_temporary_bonuses()	81a1c887220a	names2	read beside 2002, nothing lost
+t_creature_stack::clone() const	7c2932bebb75	names2	equal to 2002 now: the copy is a local
+t_creature_stack::compute_scouting_range() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::copy_bonuses(const t_creature_stack &)	2968681e59c8	names2	read beside 2002, nothing lost
+t_creature_stack::get_adv_model() const	9826b0aa5d8f	names2	Complete's own, one call
+t_creature_stack::get_adventure_movement_modifier(float, float, float) const	37e123b5e158	names2	read beside 2002, nothing lost
+t_creature_stack::get_alignment() const	5d1427d42fc1	names2	read beside 2002, nothing lost
+t_creature_stack::get_anti_stealth_level() const	5d1427d42fc1	names2	read beside 2002, nothing lost
+t_creature_stack::get_army_move_bonus(bool) const	2561bc672c9e	names2	read beside 2002, nothing lost
+t_creature_stack::get_army_move_cost(t_terrain_type) const	73af01112cdd	names2	read beside 2002, nothing lost
+t_creature_stack::get_army_move_multiplier(bool) const	d6d3ea2e4fc6	names2	read beside 2002, nothing lost
+t_creature_stack::get_army_name() const	8b8d35b70a4d	names2	read beside 2002, nothing lost
+t_creature_stack::get_artifact(t_artifact_slot) const	47a8d9aa2099	names2	read beside 2002, nothing lost
+t_creature_stack::get_backpack_count() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_backpack_slot(int) const	47a8d9aa2099	names2	read beside 2002, nothing lost
+t_creature_stack::get_bonus(t_stat_type) const	33e4d2e35dc9	names2	read beside 2002, nothing lost
+t_creature_stack::get_bonus_array() const	ff9aeed12323	names2	read beside 2002, nothing lost
+t_creature_stack::get_bonus_time(const t_qualified_adv_object_type &) const	45f2e26871c0	names2	read beside 2002, nothing lost
+t_creature_stack::get_combat_model(double) const	9826b0aa5d8f	names2	read beside 2002, nothing lost
+t_creature_stack::get_combat_movement() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_const_creature() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_const_hero() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_creature_type() const	5d1427d42fc1	names2	read beside 2002, nothing lost
+t_creature_stack::get_damage_high() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_damage_low() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_defense(bool, const t_creature_array &) const	8413e3617664	names2	read beside 2002, nothing lost
+t_creature_stack::get_defense_basic(bool) const	d6d3ea2e4fc6	names2	read beside 2002, nothing lost
+t_creature_stack::get_defense_bonus(bool) const	d6d3ea2e4fc6	names2	read beside 2002, nothing lost
+t_creature_stack::get_defense_reduction(bool) const	d6d3ea2e4fc6	names2	read beside 2002, nothing lost
+t_creature_stack::get_experience_value(int) const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_hit_points() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_income(int, t_material_array &) const	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::get_leadership_luck_bonus() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_leadership_morale_bonus() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_luck() const	900fc6ff2821	names2	read beside 2002, nothing lost
+t_creature_stack::get_luck(const t_creature_array &) const	a8c1c50a9126	names2	read beside 2002, nothing lost
+t_creature_stack::get_luck_bonus(const t_hero &) const	704308c84a71	names2	read beside 2002, nothing lost
+t_creature_stack::get_magic_resistance(int, t_spell) const	44f218f2509f	names2	Complete's own, one call
+t_creature_stack::get_maximum_spell_points() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_missile_type() const	5d1427d42fc1	names2	read beside 2002, nothing lost
+t_creature_stack::get_morale() const	0196a2ca955a	names2	read beside 2002, nothing lost
+t_creature_stack::get_morale(const t_creature_array &) const	007e0ced7bc2	names2	read beside 2002, nothing lost
+t_creature_stack::get_morale_bonus(const t_hero &) const	8d2f9caaac2e	names2	read beside 2002, nothing lost
+t_creature_stack::get_move_cost(t_terrain_type) const	73af01112cdd	names2	read beside 2002, nothing lost
+t_creature_stack::get_name(bool, int) const	62225e3ef8ea	names2	read beside 2002, nothing lost
+t_creature_stack::get_number() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_offense(bool) const	d6d3ea2e4fc6	names2	read beside 2002, nothing lost
+t_creature_stack::get_offense(bool, const t_creature_array &) const	172d51431624	names2	read beside 2002, nothing lost
+t_creature_stack::get_portrait(int, bool) const	9826b0aa5d8f	names2	read beside 2002, nothing lost
+t_creature_stack::get_raw_adventure_movement() const	09e170b4bda0	names2	read beside 2002, nothing lost
+t_creature_stack::get_right_click_text() const	62225e3ef8ea	names2	read beside 2002, nothing lost
+t_creature_stack::get_shots() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_skill(t_skill_type) const	5d1427d42fc1	names2	read beside 2002, nothing lost
+t_creature_stack::get_sound(t_adv_actor_action_id)	5c2b3a8fa4d8	names2	read beside 2002, nothing lost
+t_creature_stack::get_speed() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_speed(const t_creature_array &) const	a4d321e969e0	names2	read beside 2002, nothing lost
+t_creature_stack::get_spell_cost(t_spell) const	46f131dd3371	names2	read beside 2002, nothing lost
+t_creature_stack::get_spell_points() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	a0adca8f3273	names2	read beside 2002, nothing lost
+t_creature_stack::get_stealth_level() const	5d1427d42fc1	names2	read beside 2002, nothing lost
+t_creature_stack::get_stoning_chance() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_tactics_defense_bonus(bool) const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_tactics_move_bonus(bool) const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_tactics_offense_bonus(bool) const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_tactics_speed_bonus(bool) const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::get_wounds() const	44f218f2509f	names2	read beside 2002, nothing lost
+t_creature_stack::has_ability(t_creature_ability) const	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::has_temporary_bonus(const t_qualified_adv_object_type &) const	6e3f3078aa70	names2	read beside 2002, nothing lost
+t_creature_stack::has_timed_bonus(const t_qualified_adv_object_type &) const	ff793ff97ded	names2	read beside 2002, nothing lost
+t_creature_stack::is_active() const	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::is_dead() const	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::is_spell_active(t_spell) const	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::is_undead() const	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::knows_spell(t_spell) const	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::learn_spells(const t_town *)	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::on_begin_turn(t_player *, t_creature_array *)	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::on_end_turn(t_player *, t_creature_array *)	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::preplacement(t_adventure_map &, int, t_player *)	8d3f38c15c60	names2	read beside 2002, nothing lost
+t_creature_stack::process_new_day(t_player *, bool, t_creature_array *, int)	52681941799c	names2	read beside 2002, nothing lost
+t_creature_stack::read(std::streambuf &)	11664b9bcd20	names2	read beside 2002, nothing lost
+t_creature_stack::read_from_map(std::streambuf &)	11664b9bcd20	names2	read beside 2002, nothing lost
+t_creature_stack::read_postplacement(t_adventure_map &)	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::redistribute_artifacts(t_creature_array &, t_artifact_list &)	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::remove(int)	b4f911769096	names2	read beside 2002, nothing lost
+t_creature_stack::remove_backpack(int)	efb17b0d4727	names2	read beside 2002, nothing lost
+t_creature_stack::set_spell(t_spell, bool)	471923a36e09	names2	read beside 2002, nothing lost
+t_creature_stack::t_creature_stack()	d42de3c1989b	names2	read beside 2002, nothing lost
+t_creature_stack::write(std::streambuf &) const	11664b9bcd20	names2	read beside 2002, nothing lost
+t_creature_stack::~t_creature_stack()	b4f911769096	names2	read beside 2002, nothing lost
+t_has_defense::~t_has_defense()	b4f911769096	names2	read beside 2002, nothing lost
+t_stack_with_backpack::add(const t_artifact &, bool)	09aca866bd8c	names2	read beside 2002, nothing lost
+t_stack_with_backpack::add_to_backpack(const t_artifact &, int)	075bf4326f1d	names2	read beside 2002, nothing lost
+t_stack_with_backpack::get_army_move_cost(t_terrain_type) const	a77f6ab25c06	names2	read beside 2002, nothing lost
+t_stack_with_backpack::has_terrain_mastery(t_terrain_type) const	e7119647bf1c	names2	read beside 2002, nothing lost
+t_stack_with_backpack::is_spell_active(t_spell) const	3f5f9ca77a69	names2	read beside 2002, nothing lost
+t_stack_with_backpack::on_begin_turn(t_player *, t_creature_array *)	e6468929c2f8	names2	read beside 2002, nothing lost
+t_stack_with_backpack::on_end_turn(t_player *, t_creature_array *)	44e4ec7110b3	names2	read beside 2002, nothing lost
+t_stack_with_backpack::read_from_map(std::streambuf &)	cbca82b7f0e3	names2	no statement differs: a t_artifact had 4 bytes less in 2002, so two places of the frame lie within 0x80
+t_stack_with_backpack::read_header(std::streambuf &, int &)	3fe7b1a8fcbf	names2	read beside 2002, nothing lost
+t_stack_with_backpack::redistribute_artifacts(t_creature_array &, t_artifact_list &)	bd77a1e2ef36	names2	no statement differs: a t_artifact had 4 bytes less in 2002, so a temporary lies within 0x80
+t_stack_with_backpack::remove_backpack(int)	d91bce2fe38d	names2	read beside 2002, nothing lost
+t_stack_with_backpack::set_spell(t_spell, bool)	88839f315dd1	names2	read beside 2002, nothing lost
+t_stack_with_backpack::write_header(std::streambuf &) const	53c2a6ae3a56	names2	read beside 2002, nothing lost

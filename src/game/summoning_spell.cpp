@@ -70,7 +70,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 
 	offset.row = offset.column = creature->get_footprint_size() << 3;
 	points = battlefield.get_placement_points(center, *creature, 64);
-	if (points.size() == 0)
+	if (points.empty())
 		return false;
 
 	t_map_point_2d_list::iterator iterator;
@@ -362,8 +362,8 @@ double t_summon_phantom::ai_weight(t_combat_creature const& target) const
 			value = ranged_value;
 	}
 
-	return power * value / target.get_hit_points() * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller())
-	       * 0.5;
+	value = power * value / target.get_hit_points() * 0.5 * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
+	return value;
 }
 
 VA(0x0087cfb0, 0x91)

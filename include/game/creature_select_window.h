@@ -56,7 +56,7 @@ protected:
 	t_button_group                                            m_button_group;
 	std::vector<t_creature_stack*>                            m_creatures;
 	t_handler_2<t_creature_select_window*, t_creature_stack*> m_handler;
-	std::vector<t_counted_ptr<t_window> >                     m_unknown_100; // only the way of its elements is known
+	std::vector<t_counted_ptr<t_window> >                     m_unknown_100; // Dead in retail (never used): the destructor shows it, nothing names it
 	bool                                                      m_select_one;
 };
 

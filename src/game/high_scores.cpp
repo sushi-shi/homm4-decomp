@@ -255,8 +255,8 @@ void t_high_scores::build_default_scores_table()
 // Evidence: heroes4.exe has it only inside read_high_scores_file.
 bool t_high_scores::read(std::streambuf& stream)
 {
-	int   i;
-	short version = get<short>(stream);
+	int            i;
+	unsigned short version = get<unsigned short>(stream);
 
 	if (version != 0)
 		return false;
@@ -443,13 +443,14 @@ t_counted_ptr<t_high_scores> read_high_scores_file()
 {
 	std::filebuf                 file;
 	std::string                  message; // Dead in retail (never used)
+	bool                         was_read = false; // Dead in retail (never read)
 	t_counted_ptr<t_high_scores> result = new t_high_scores;
 
 	if (file.open(get_file_name().c_str(), std::ios_base::in | std::ios_base::binary) != 0)
 	{
 		t_inflate_filter stream(file);
 
-		result->read(stream);
+		was_read = result->read(stream);
 	}
 	return result;
 }

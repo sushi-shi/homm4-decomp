@@ -42,12 +42,12 @@ namespace
 	int const k_material_income = 500;
 
 	DATA(0x00a7382c)
-	char const* const k_model_names[k_material_count] = { "mine.gold",   "mine.sawmill",        "mine.ore pit", "mine.crystal",
-		                                                  "mine.sulfur", "mine.alchemists lab", "mine.gem" };
+	char const* k_model_names[k_material_count] = { "mine.gold",   "mine.sawmill",        "mine.ore pit", "mine.crystal",
+		                                            "mine.sulfur", "mine.alchemists lab", "mine.gem" };
 	DATA(0x00a73848)
-	char const* const k_right_model_names[k_material_count] = { "mine.gold R",    "mine.sawmill R", "mine.ore pit R",
-		                                                        "mine.crystal R", "mine.sulfur R",  "mine.alchemists lab R",
-		                                                        "mine.gem R" };
+	char const* k_right_model_names[k_material_count] = { "mine.gold R",    "mine.sawmill R", "mine.ore pit R",
+		                                                  "mine.crystal R", "mine.sulfur R",  "mine.alchemists lab R",
+		                                                  "mine.gem R" };
 }
 
 VA(0x0079c250, 0xc)

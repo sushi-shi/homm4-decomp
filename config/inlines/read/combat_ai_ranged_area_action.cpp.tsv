@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_ai_ranged_area_action::perform_action()	b2600755315b	tidy1	Complete's change: the common random numbers take ids; the rest equal
+t_combat_ai_ranged_area_action::weigh_action(const t_combat_ai &)	a1dacc205758	tidy1	Complete's change: the ids of the targets for the common random numbers; the rest equal

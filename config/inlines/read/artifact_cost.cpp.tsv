@@ -1,0 +1,6 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_cost_visitor::get_cost() const	f729bfe06e90	codecs2	only in Complete, no helper fits
+-::t_cost_visitor::t_cost_visitor(int)	1339fde17729	codecs2	only in Complete, no helper fits
+-::t_cost_visitor::visit_spell(t_artifact_prop::t_single_spell &)	924908afb58d	codecs2	only in Complete, no helper fits
+get_artifact_cost(const t_artifact &)	fbda810414af	codecs2	only in Complete, no helper fits

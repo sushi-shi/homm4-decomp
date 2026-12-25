@@ -3,6 +3,7 @@
 #include "abbreviate_number.h"
 #include "adventure_frame.h"
 #include "artifact.h"
+#include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -269,20 +270,14 @@ void t_creature_array_window::t_bar_graph::set_visible(bool visible)
 }
 
 DATA(0x00a64428)
-static char const* k_ring_names[3][3] = {
+static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 	{ "top_left", "top", "top_right" },
 	{ "left", "middle", "right" },
 	{ "bottom_left", "bottom", "bottom_right" }
 };
 
-struct t_ring_place
-{
-	int row;
-	int column;
-};
-
 DATA(0x00984b50)
-static t_ring_place const k_ring_places[4][t_creature_array::k_size] = {
+static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{ { 1, 0 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 2 } },
 	{ { 0, 0 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 2 } },
 	{ { 2, 0 }, { 2, 1 }, { 2, 1 }, { 2, 1 }, { 2, 1 }, { 2, 1 }, { 2, 2 } },
@@ -308,13 +303,13 @@ t_creature_array_window::t_creature_array_window(t_screen_point const& point, t_
 
 	t_screen_point        position;
 	std::string           name;
-	t_bitmap_layer const* rings[3][3];
-	t_bitmap_layer const* highlights[3][3];
-	t_bitmap_layer const* disabled[3][3];
+	t_bitmap_layer const* rings[k_ring_rows][k_ring_columns];
+	t_bitmap_layer const* highlights[k_ring_rows][k_ring_columns];
+	t_bitmap_layer const* disabled[k_ring_rows][k_ring_columns];
 
-	for (int row = 0; row < 3; row++)
+	for (int row = 0; row < k_ring_rows; row++)
 	{
-		for (int column = 0; column < 3; column++)
+		for (int column = 0; column < k_ring_columns; column++)
 		{
 			name = k_ring_names[row][column];
 			rings[row][column] = m_rings->find(name);
@@ -403,9 +398,6 @@ int t_creature_array_window::get_frame_height() const
 {
 	return m_windows[0].m_ring->get_height();
 }
-
-extern t_external_string const k_text_hit_points;
-extern t_external_string const k_text_spell_points;
 
 VA(0x00644cd0, 0x9fc)
 void t_creature_array_window::update(bool dragging)

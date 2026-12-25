@@ -7,7 +7,6 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
-#include "button_bitmaps.h"
 #include "button_cache.h"
 #include "combat_window.h"
 #include "external_string.h"
@@ -22,7 +21,7 @@
 #include "va.h"
 
 // These stand in adventure_frame.
-extern t_external_string const k_text_cancel;
+extern t_external_string const k_text_cancel_quit;
 extern t_external_string const k_text_quit;
 extern t_external_string const k_text_quit_title;
 extern t_external_string const k_text_save;
@@ -173,7 +172,7 @@ void t_dialog_combat_options::quit_game_clicked(t_button* button)
 	set_help(dialog_button, help, "quit_dialog_save_and_quit");
 	dialog->add_button(dialog_button);
 
-	dialog_button = new t_button(g_large_button.get(), t_screen_point(0, 0), dialog, k_text_cancel);
+	dialog_button = new t_button(g_large_button.get(), t_screen_point(0, 0), dialog, k_text_cancel_quit);
 	dialog->add_close_button(dialog_button, 0);
 	set_help(dialog_button, help, "quit_dialog_cancel");
 

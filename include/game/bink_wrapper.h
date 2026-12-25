@@ -21,6 +21,7 @@ class t_bink_wrapper
 {
 public:
 	t_bink_wrapper();
+	t_bink_wrapper(std::string name);
 	virtual ~t_bink_wrapper();
 
 	void                                                cleanup();
@@ -34,7 +35,9 @@ public:
 	unsigned int get_total_time(); // in milliseconds
 	bool         is_bink_open()
 	{
-		return m_bink != 0;
+		if (m_bink != 0)
+			return true;
+		return false;
 	}
 	bool is_finished_playing()
 	{
@@ -52,6 +55,7 @@ public:
 	bool open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track);
 	void pause();
 	void reset_vars();
+	void resume();
 	void set_bink_resource_name(std::string name);
 	// Shows the next picture when its time has come.
 	void step_bink();
@@ -60,11 +64,11 @@ protected:
 	void next_frame(); // decodes a picture into the bitmap
 
 	BINK*                                         m_bink;
-	int                                           m_unknown_08;
-	std::string                                   m_unknown_0c;
+	int                                           m_unknown_08; // Dead in retail (never used): neither 2002 nor Complete names it
+	std::string                                   m_unknown_0c; // Dead in retail (never used): the constructor shows it, nothing names it
 	std::string                                   m_resource_name;
 	t_owned_ptr<t_memory_bitmap<unsigned short> > m_bitmap;
-	std::string                                   m_unknown_30;
+	std::string                                   m_unknown_30; // Dead in retail (never used): the constructor shows it, nothing names it
 	t_counted_ptr<t_abstract_file>                m_file;
 	bool                                          m_is_finished;
 	bool                                          m_is_new_frame;

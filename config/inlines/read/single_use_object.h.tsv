@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_single_use_object::get_single_use_id() const	2d932bbf4604	h4-combatwin	creatures as a reference in visited
+t_single_use_object::t_single_use_object(const std::string &)	422b11fa9986	h4-combatwin	creatures as a reference in visited

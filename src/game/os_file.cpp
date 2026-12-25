@@ -6,6 +6,8 @@
 
 #include "va.h"
 
+#include <assert.h>
+
 VA(0x007cc060, 0x2e)
 t_os_file::t_os_file()
 {
@@ -23,22 +25,33 @@ t_os_file::~t_os_file()
 VA(0x007cc1a0, 0xb3)
 bool t_os_file::open(char const* name, char const* mode)
 {
-	SECURITY_ATTRIBUTES attributes;
+	LPCTSTR             file_name;
 	DWORD               access;
+	DWORD               share_mode;
+	SECURITY_ATTRIBUTES attributes;
 	DWORD               creation;
+	DWORD               flags;
+	HANDLE              template_file;
 	HANDLE              handle;
 
 	close();
+	file_name = name;
+	assert(name != 0 && mode != 0);
 	if (strstr(mode, "r"))
 		access = GENERIC_READ;
 	if (strstr(mode, "w"))
 		access = GENERIC_WRITE;
+	share_mode = FILE_SHARE_READ | FILE_SHARE_WRITE;
 	attributes.bInheritHandle = FALSE;
 	attributes.lpSecurityDescriptor = 0;
 	attributes.nLength = sizeof(attributes);
-	creation = strstr(mode, "w+") ? OPEN_ALWAYS : OPEN_EXISTING;
-	handle = CreateFile(name, access, FILE_SHARE_READ | FILE_SHARE_WRITE, &attributes, creation,
-	                    FILE_ATTRIBUTE_NORMAL | FILE_FLAG_RANDOM_ACCESS, 0);
+	if (strstr(mode, "w+"))
+		creation = OPEN_ALWAYS;
+	else
+		creation = OPEN_EXISTING;
+	flags = FILE_ATTRIBUTE_NORMAL | FILE_FLAG_RANDOM_ACCESS;
+	template_file = 0;
+	handle = CreateFile(file_name, access, share_mode, &attributes, creation, flags, template_file);
 	if (handle == INVALID_HANDLE_VALUE)
 		return false;
 	m_state = k_file_open;
@@ -79,6 +92,8 @@ VA(0x007cc2b0, 0x44)
 long t_os_file::seek(long offset, int origin)
 {
 	HANDLE handle = m_handle;
+	LONG   distance = offset;
+	PLONG  high_distance = 0;
 	DWORD  method;
 	DWORD  result;
 
@@ -96,34 +111,42 @@ long t_os_file::seek(long offset, int origin)
 	default:
 		return -1;
 	}
-	result = SetFilePointer(handle, offset, 0, method);
-	return result == 0xffffffff;
+	result = SetFilePointer(handle, distance, high_distance, method);
+	if (result == 0xffffffff)
+		return 1;
+	return 0;
 }
 
 // Unlike fread both return the number of bytes, not of items.
 VA(0x007cc300, 0x31)
 unsigned long t_os_file::read(void* data, unsigned long size, unsigned long count)
 {
-	HANDLE handle = m_handle;
-	DWORD  bytes = size * count;
-	DWORD  result = 0;
+	HANDLE       handle = m_handle;
+	LPVOID       buffer = data;
+	DWORD        byte_count = size * count;
+	DWORD        bytes_read = 0;
+	LPOVERLAPPED overlapped = 0;
+	BOOL         result;
 
-	ReadFile(handle, data, bytes, &result, 0);
-	return result;
+	result = ReadFile(handle, buffer, byte_count, &bytes_read, overlapped);
+	return bytes_read;
 }
 
 VA(0x007cc340, 0x31)
 unsigned long t_os_file::write(void const* data, unsigned long size, unsigned long count)
 {
-	HANDLE handle = m_handle;
-	DWORD  bytes = size * count;
-	DWORD  result = 0;
+	HANDLE       handle = m_handle;
+	LPCVOID      buffer = data;
+	DWORD        byte_count = size * count;
+	DWORD        bytes_written = 0;
+	LPOVERLAPPED overlapped = 0;
+	BOOL         result;
 
-	WriteFile(handle, data, bytes, &result, 0);
-	return result;
+	result = WriteFile(handle, buffer, byte_count, &bytes_written, overlapped);
+	return bytes_written;
 }
 
 char* t_os_file::get_file_handle()
 {
-	return (char*)m_handle;
+	return static_cast<char*>(m_handle);
 }

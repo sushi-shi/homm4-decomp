@@ -5,8 +5,6 @@
 #include "adventure_frame.h"
 #include "adventure_sounds.h"
 #include "army.h"
-#include "basic_dialog.h"
-#include "creature_array.h"
 #include "dialog_marketplace.h"
 #include "external_string.h"
 #include "music.h"

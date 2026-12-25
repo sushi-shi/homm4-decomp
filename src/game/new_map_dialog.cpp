@@ -852,7 +852,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 				{
 					char const* extension = strrchr(data.name, '.');
 
-					if (extension == 0 || _strcmpi(extension, ".h4c") != 0)
+					if (extension == 0 || stricmp(extension, ".h4c") != 0)
 						continue;
 
 					t_counted_ptr<t_campaign_file_header> header = create_campaign_file_header(std::string(data.name), 0);

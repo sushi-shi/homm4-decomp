@@ -13,6 +13,7 @@
 #include "basic_dialog.h"
 #include "building_traits.h"
 #include "creature.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -24,7 +25,6 @@
 #include "terrain_type.h"
 #include "va.h"
 
-int const k_map_version = 0;
 int const k_version = 3;
 
 VA(0x0063f3c0, 0x1bd)
@@ -59,9 +59,13 @@ t_creature_array::t_creature_array(t_creature_array* other)
 void t_creature_array::move_creatures_from(t_creature_array& other)
 {
 	for (int i = 0; i < k_size; i++)
-		m_stacks[i] = other.m_stacks[i];
-	other.clear();
-	post_change();
+	{
+		if (other.m_stacks[i]->get_number() != 0)
+		{
+			m_stacks[i] = other.m_stacks[i];
+			other.clear(i);
+		}
+	}
 }
 
 VA(0x0063f7a0, 0x85)
@@ -115,9 +119,9 @@ t_abstract_grail_data_source const& t_creature_array::get_grail_data() const
 {
 	t_player* owner = get_owner();
 
-	if (owner == 0)
-		return t_null_grail_data_source::get();
-	return *owner;
+	if (owner != 0)
+		return *owner;
+	return t_null_grail_data_source::get();
 }
 
 VA(0x0063fa10, 0x28)
@@ -300,18 +304,19 @@ void t_creature_array::expend_most_movement(int remaining)
 VA(0x0063fe30, 0xc9)
 int t_creature_array::get_move_cost(t_terrain_type terrain) const
 {
-	int result = 0;
-	int i;
+	int                     result = 0;
+	int                     cost;
+	int                     i;
+	t_creature_stack const* stack;
 
 	for (i = 0; i < k_size; i++)
 	{
-		t_creature_stack const& stack = *m_stacks[i];
-
-		if (stack.get_number() == 0 || stack.is_dead() || stack.get_hero() != 0)
+		stack = &*m_stacks[i];
+		if (stack->get_number() == 0 || stack->is_dead())
 			continue;
-
-		int cost = stack.get_move_cost(terrain);
-
+		if (stack->get_hero() != 0)
+			continue;
+		cost = stack->get_move_cost(terrain);
 		if (result < cost)
 			result = cost;
 	}
@@ -319,13 +324,10 @@ int t_creature_array::get_move_cost(t_terrain_type terrain) const
 		result = get_terrain_cost(terrain);
 	for (i = 0; i < k_size; i++)
 	{
-		t_creature_stack const& stack = *m_stacks[i];
-
-		if (stack.get_number() == 0 || stack.is_dead())
+		stack = &*m_stacks[i];
+		if (stack->get_number() == 0 || stack->is_dead())
 			continue;
-
-		int cost = stack.get_army_move_cost(terrain);
-
+		cost = stack->get_army_move_cost(terrain);
 		if (result > cost)
 			result = cost;
 	}
@@ -489,7 +491,10 @@ bool t_creature_array::add(t_artifact const& artifact)
 {
 	if (empty())
 		return false;
-	return get_leader().add(artifact, true);
+
+	t_creature_stack& leader = get_leader();
+
+	return leader.add(artifact, true);
 }
 
 VA(0x006402e0, 0x26)
@@ -519,10 +524,10 @@ int t_creature_array::get_morale(t_town_type alignment) const
 		if (m_stacks[i]->is_undead())
 			undead = true;
 	}
-	for (i = 0; i < k_town_type_count; i++)
+	for (t_town_type town_type = t_town_type(0); town_type < k_town_type_count; enum_incr(town_type))
 	{
-		if (present[i])
-			result += k_adjustments[get_alignment_relationship(alignment, t_town_type(i))];
+		if (present[town_type])
+			result += k_adjustments[get_alignment_relationship(alignment, town_type)];
 	}
 	if (undead && alignment != k_town_death)
 		result -= 2;
@@ -662,10 +667,10 @@ namespace
 			result = new t_hero;
 			break;
 		default:
-			return 0;
+			return t_counted_ptr<t_creature_stack>();
 		}
 		if (!result->read_from_map(stream))
-			return 0;
+			return t_counted_ptr<t_creature_stack>();
 		return result;
 	}
 }
@@ -673,7 +678,8 @@ namespace
 VA(0x00640d00, 0x18a)
 bool t_creature_array::read_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	int const k_map_version = 0;
+	int       version = get<unsigned short>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -682,8 +688,10 @@ bool t_creature_array::read_from_map(std::streambuf& stream)
 
 	for (int i = 0; i < k_size; i++)
 	{
-		stacks[i] = reconstruct_stack_from_map(stream);
-		if (stacks[i] == 0)
+		t_counted_ptr<t_creature_stack>& stack = stacks[i];
+
+		stack = reconstruct_stack_from_map(stream);
+		if (stack.get() == 0)
 			return false;
 	}
 	std::copy(stacks, stacks + k_size, m_stacks);
@@ -694,7 +702,8 @@ bool t_creature_array::read_from_map(std::streambuf& stream)
 VA(0x00640e90, 0x1f6)
 bool t_creature_array::read_summary_from_map(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
+	int const k_map_version = 0;
+	int       version = get<unsigned short>(stream);
 
 	if (version < 0 || version > k_map_version)
 		return false;
@@ -702,7 +711,7 @@ bool t_creature_array::read_summary_from_map(std::streambuf& stream)
 	t_counted_ptr<t_creature_stack> stacks[k_size];
 
 	stacks[0] = reconstruct_stack_from_map(stream);
-	if (stacks[0] == 0)
+	if (stacks[0].get() == 0)
 		return false;
 	for (int i = 1; i < k_size; i++)
 		stacks[i] = new t_creature_stack;
@@ -914,7 +923,7 @@ bool can_combine(t_creature_array const& left, t_creature_array const& right)
 				types.set(type);
 		}
 	}
-	return types.count() + hero_count <= t_creature_array::k_size;
+	return hero_count + types.count() <= t_creature_array::k_size;
 }
 
 VA(0x00641a60, 0x4d)
@@ -924,8 +933,7 @@ bool t_creature_array::preplacement(t_adventure_map& map, int pass, t_player* pl
 
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i]->preplacement(map, pass, player) || result)
-			result = true;
+		result = m_stacks[i]->preplacement(map, pass, player) || result;
 	}
 	return result;
 }
@@ -963,6 +971,8 @@ t_skill_mastery t_creature_array::get_skill(t_skill_type skill, t_hero** hero) c
 	{
 		if (m_stacks[i]->get_number() == 0 || m_stacks[i]->is_dead())
 			continue;
+		if (m_stacks[i]->get_wounds() >= m_stacks[i]->get_hit_points())
+			continue;
 
 		t_skill_mastery mastery = m_stacks[i]->get_skill(skill);
 
@@ -981,20 +991,23 @@ t_hero const* t_creature_array::get_most_powerful_skill_const(t_skill_type skill
 {
 	t_hero const* result = 0;
 	int           best_power = 0;
+	int           power = 0;
 
 	for (int i = 0; i < k_size; i++)
 	{
 		t_hero const* hero = m_stacks[i]->get_hero();
 
-		if (hero != 0 && hero->get_number() != 0 && !hero->is_dead() && hero->get_wounds() < hero->get_hit_points())
+		if (hero == 0)
+			continue;
+		if (hero->get_number() == 0 || hero->is_dead())
+			continue;
+		if (hero->get_wounds() >= hero->get_hit_points())
+			continue;
+		power = hero->get_skill_power(skill);
+		if (power > best_power)
 		{
-			int power = hero->get_skill_power(skill);
-
-			if (power > best_power)
-			{
-				result = hero;
-				best_power = power;
-			}
+			result = hero;
+			best_power = power;
 		}
 	}
 	return result;
@@ -1139,7 +1152,10 @@ bool t_creature_array::add_move_bonus(int amount, t_qualified_adv_object_type co
 
 		if (stack.get_number() == 0)
 			continue;
-		if (stack.get_bonus_time(source) == 0)
+
+		int old_time = stack.get_bonus_time(source);
+
+		if (old_time == 0)
 			stack.change_raw_adventure_movement(amount);
 		if (stack.add_timed_bonus(k_stat_adventure_movement, amount, source, time))
 			result = true;
@@ -1482,7 +1498,7 @@ t_skill_mastery t_creature_array::get_stealth_level() const
 			result = level;
 	}
 	if (!found)
-		return k_mastery_none;
+		result = k_mastery_none;
 	return result;
 }
 
@@ -1514,9 +1530,10 @@ bool t_creature_array::is_aquatic() const
 
 		if (type == k_creature_none)
 			continue;
-		if (type != k_creature_sea_monster && type != k_creature_mermaid)
+		if (type == k_creature_sea_monster || type == k_creature_mermaid)
+			result = true;
+		else
 			return false;
-		result = true;
 	}
 	return result;
 }
@@ -1551,7 +1568,8 @@ static int choose_slot(t_creature_array const& army, t_creature_type type, int c
 VA(0x00642a60, 0x8d)
 void add_start_creature(t_creature_array& army, t_town_type town, t_town_building building)
 {
-	t_creature_type          type = get_traits(town, building).creature;
+	t_building_traits const& building_traits = get_traits(town, building);
+	t_creature_type          type = building_traits.creature;
 	t_creature_traits const& traits = get_traits(type);
 	int                      count = traits.growth;
 	int                      slot;

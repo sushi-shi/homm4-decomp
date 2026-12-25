@@ -5,14 +5,14 @@
 #include <assert.h>
 
 #include "battlefield_size.h"
-#include "actor_model_functions.h"
+#include "actor_model_impl.h"
 #include "actor_sequence.h"
 #include "actor_sequence_cache.h"
 #include "va.h"
 
 // Dead in retail (never called).
 t_combat_actor_model::t_combat_actor_model(t_combat_actor_model const& other)
-	: t_actor_model<t_combat_actor_model_definition>(other), m_sequence(other.m_sequence), m_scale(other.m_scale)
+	: t_actor_model<t_combat_actor_model_definition>(other), m_scale(other.m_scale)
 {
 }
 

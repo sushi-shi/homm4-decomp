@@ -280,7 +280,7 @@ namespace
 		static unsigned short special_combat_colors[1];
 
 		DATA(0x00a73c08)
-		static unsigned short* terrain_color_table[k_terrain_count] =
+		static unsigned short* color_table[k_terrain_count] =
 		{
 			water_colors,
 			grass_colors,
@@ -302,9 +302,9 @@ namespace
 			special_nature_colors,
 			special_combat_colors
 		};
-		static t_terrain_color_table_maintainer const k_maintainer(terrain_color_table);
+		static t_terrain_color_table_maintainer const k_maintainer(color_table);
 
-		return terrain_color_table[type][subtype];
+		return color_table[type][subtype];
 	}
 
 	inline unsigned short get_player_color(t_player_color color)
@@ -341,10 +341,9 @@ namespace
 				return get_player_color(color);
 			if (!is_blocked && object.is_decorative())
 			{
-				t_level_map_point_2d object_pos = adventure_map.get_object_pos(object_id);
-				t_map_point_2d       object_point = point - object_pos;
+				t_level_map_point_2d const& object_pos = adventure_map.get_object_pos(object_id);
 
-				if (object.get_footprint().is_cell_impassable(object_point))
+				if (object.get_footprint().is_cell_impassable(point - object_pos))
 					is_blocked = true;
 			}
 		}
@@ -395,20 +394,23 @@ namespace
 	                                            t_abstract_adventure_tile const& tile, int team, bool is_odd_column,
 	                                            bool is_odd_row)
 	{
+		unsigned short color;
+
 		if (tile.get_rock_terrain_type() == k_rock_none)
 		{
-			unsigned short color = get_terrain_color(adventure_map, point, tile, team);
-
-			return apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
+			color = get_terrain_color(adventure_map, point, tile, team);
+			color = apply_lighting(color, adventure_map.get_tile_vertex(point).get_light(), is_odd_column, is_odd_row);
 		}
-		return 0;
+		else
+			color = 0;
+		return color;
 	}
 
 	bool transitions_to_unexplored(t_shroud_transition_map const& shroud_transition_map, t_level_map_point_2d const& point)
 	{
 		std::vector<t_shroud_transition> const&          transitions = shroud_transition_map.get_transitions(point);
-		std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
 		std::vector<t_shroud_transition>::const_iterator stop = transitions.end();
+		std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
 
 		for (; iterator != stop; ++iterator)
 			if (iterator->get_visibility() == k_tile_unexplored)
@@ -433,18 +435,18 @@ namespace
 		t_abstract_adventure_tile const& tile = adventure_map.get_tile(point);
 		unsigned short                   color;
 
-		if (team >= 0 && tile.get_visibility(team) == k_tile_unexplored)
+		if (team < 0 || tile.get_visibility(team) != k_tile_unexplored)
+		{
+			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
+			if (shroud_transition_map != 0 && transitions_to_unexplored(*shroud_transition_map, point))
+				color = alpha_blend16(color, 0, 5);
+		}
+		else
 		{
 			color = 0;
 			if (shroud_transition_map != 0 && !shroud_transition_map->get_transitions(point).empty())
 				color = alpha_blend16(
 				    color, get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row), 5);
-		}
-		else
-		{
-			color = get_lit_terrain_color(adventure_map, point, tile, team, is_odd_column, is_odd_row);
-			if (shroud_transition_map != 0 && transitions_to_unexplored(*shroud_transition_map, point))
-				color = alpha_blend16(color, 0, 5);
 		}
 		return color;
 	}
@@ -618,18 +620,18 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 			build_tile_color_table(m_tile_color_map->get_max_color() + 1, tile_colors);
 
 		int                  map_size = m_map.get_size();
+		int                  view_area = m_view_size.x * m_view_size.y;
 		int                  down_step = m_view_size.x * map_size;
 		int                  right_step = m_view_size.y * map_size;
-		int                  view_area = m_view_size.x * m_view_size.y;
 		unsigned short*      line = m_back_buffer->advance_line(m_back_buffer->get_data_ptr(), rect.top) + rect.left;
 		t_screen_point       point;
-		t_map_point_2d       line_start((rect.top * m_view_size.x - rect.left * m_view_size.y + view_area) * map_size,
-		                                (rect.top * m_view_size.x + rect.left * m_view_size.y) * map_size);
+		t_map_point_2d       line_start(map_size * (rect.top * m_view_size.x - rect.left * m_view_size.y + view_area),
+		                                map_size * (rect.top * m_view_size.x + rect.left * m_view_size.y));
 
 		for (point.y = rect.top; point.y < rect.bottom; point.y++)
 		{
-			unsigned short* dest = line;
 			t_map_point_2d  start = line_start;
+			unsigned short* dest = line;
 
 			for (point.x = rect.left; point.x < rect.right; point.x++)
 			{
@@ -637,11 +639,11 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 
 				*dest++ = get_color(m_map, shroud_transition_map, m_tile_color_map.get(), tile_colors, m_team_view, map_point,
 				                    (point.x & 1) != 0, (point.y & 1) != 0);
-				start.row -= right_step;
 				start.column += right_step;
+				start.row -= right_step;
 			}
-			line_start.row += down_step;
 			line_start.column += down_step;
+			line_start.row += down_step;
 			line = m_back_buffer->advance_line(line);
 		}
 

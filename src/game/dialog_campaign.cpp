@@ -18,6 +18,7 @@
 #include "map_header.h"
 #include "minimum_maximum.h"
 #include "music.h"
+#include "new_map_dialog.h"
 #include "new_map_options_dialog.h"
 #include "options.h"
 #include "owned_ptr.h"
@@ -30,9 +31,6 @@
 #include "toggle_button.h"
 
 #include "va.h"
-
-extern t_external_string const k_text_cancel_button;
-extern t_external_string const k_text_next;
 
 namespace
 {
@@ -238,7 +236,7 @@ static t_external_string const k_text_play_map("play_map"); // Dead in retail (n
 VA(0x00679530, 0x92d)
 void t_scenario_dialog::create_buttons()
 {
-	t_screen_point      origin;
+	t_screen_point      origin(0, 0);
 	t_screen_rect       rect; // Dead in retail (never used)
 	t_help_block const& shared_help = get_help_block("shared");
 	t_help_block const& help = get_help_block("campaign");
@@ -277,7 +275,7 @@ void t_scenario_dialog::create_buttons()
 VA(0x00679e60, 0xcbd)
 void t_scenario_dialog::create_icons()
 {
-	t_screen_point                point;
+	t_screen_point                point(0, 0);
 	t_screen_rect                 rect;
 	t_help_block const&           help = get_help_block("campaign");
 	t_help_block const&           shared_help = get_help_block("shared");
@@ -354,7 +352,7 @@ void t_scenario_dialog::create_icons()
 VA(0x0067ab20, 0x8e2)
 void t_scenario_dialog::create_text()
 {
-	t_screen_point origin;
+	t_screen_point origin(0, 0);
 	t_screen_rect  rect;
 	std::string    title;
 	std::string    text;
@@ -481,7 +479,7 @@ static t_external_string const k_text_carryover("carryover.campaign");
 VA(0x0067c010, 0x447)
 void t_scenario_dialog::create_scenario_details_controls()
 {
-	t_screen_point      origin; // Dead in retail (never used)
+	t_screen_point      origin(0, 0); // Dead in retail (never used)
 	t_help_block const& help = get_help_block("campaign");
 	t_map_header const& map_header = m_header->get_map_header(m_scenario);
 
@@ -625,10 +623,9 @@ VA(0x0067ca80, 0x214)
 void t_scenario_dialog::guard_clicked(t_button* button)
 {
 	t_help_block const& shared_help = get_help_block("shared");
-	bool                is_pressed = button->is_pressed();
 
-	m_guards_can_move = is_pressed;
-	set_guard_move_preference(is_pressed);
+	m_guards_can_move = button->is_pressed();
+	set_guard_move_preference(m_guards_can_move);
 	if (m_guards_can_move)
 	{
 		m_guard_text->set_text(k_text_guards_move);
@@ -672,7 +669,7 @@ void t_multi_scenario_dialog::campaign_info_clicked(t_button* button)
 VA(0x0067cfc0, 0x39c)
 void t_multi_scenario_dialog::create_buttons()
 {
-	t_screen_point      origin;
+	t_screen_point      origin(0, 0);
 	t_screen_rect       rect; // Dead in retail (never used)
 	t_help_block const& shared_help = get_help_block("shared"); // Dead in retail (never used)
 	t_help_block const& help = get_help_block("campaign");
@@ -694,7 +691,7 @@ void t_multi_scenario_dialog::create_buttons()
 VA(0x0067d360, 0x247)
 void t_multi_scenario_dialog::create_campaign_info_controls()
 {
-	t_screen_point      origin; // Dead in retail (never used)
+	t_screen_point      origin(0, 0); // Dead in retail (never used)
 	t_help_block const& help = get_help_block("campaign"); // Dead in retail (never used)
 	t_map_header const& map_header = m_multi_header->get_map_header(m_scenario);
 

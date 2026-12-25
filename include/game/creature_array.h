@@ -1,7 +1,7 @@
 // The seven stacks of an army or a garrison.
 //
 // Evidence: the type information of the executable has the bases, and the order of the virtual functions is that of
-// their table. The constructors, read_version (0x00640680) and write (0x006403B0) have the members.
+// their table. The constructors, read_version (0x00640680) and write (0x006403b0) have the members.
 #ifndef CREATURE_ARRAY_H
 #define CREATURE_ARRAY_H
 

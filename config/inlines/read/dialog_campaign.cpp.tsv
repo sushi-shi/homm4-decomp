@@ -1,0 +1,35 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::get_cache(t_scenario_cut_scene_image_id)	2b5eeaca83b5	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::add_tab(const char *, const std::string &, const std::string &, void (t_multi_scenario_dialog::*)(t_button *) __attribute__((thiscall)), bool)	2086075d2ad7	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::campaign_info_clicked(t_button *)	9afa185e7e7e	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::create_buttons()	9f254b322700	names2	equal to 2002 now: origin(0, 0)
+t_multi_scenario_dialog::create_campaign_info_controls()	7b604e3abc4a	names2	equal to 2002 now: origin(0, 0)
+t_multi_scenario_dialog::create_icons()	b4f911769096	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::create_text()	b4f911769096	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::initialize()	ea21515157af	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::player_difficulty_left_clicked(t_button *)	d3833de14fb2	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::player_difficulty_right_clicked(t_button *)	5010422d6bec	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::scenario_details_clicked(t_button *)	09da74fee791	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::scenario_info_clicked(t_button *)	b68516a50f74	names2	read beside 2002, nothing lost
+t_multi_scenario_dialog::t_multi_scenario_dialog(t_window *, t_counted_ptr<t_multi_scenario_campaign_file_header>, int, bool, t_adventure_map *)	3cb0a0b782cf	names2	read beside 2002, nothing lost
+t_scenario_dialog::add_tab(const char *, const std::string &, const std::string &, bool)	0fc5f87038a5	names2	read beside 2002, nothing lost
+t_scenario_dialog::add_tab(const char *, const std::string &, const std::string &, void (t_scenario_dialog::*)(t_button *) __attribute__((thiscall)), bool)	445de158308d	names2	read beside 2002, nothing lost
+t_scenario_dialog::add_text(const std::string &, const std::string &, int, bool, bool, t_window *const)	ef05c1e0350d	names2	read beside 2002, nothing lost
+t_scenario_dialog::begin_clicked(t_button *)	696eb509cbcf	names2	read beside 2002, nothing lost
+t_scenario_dialog::cancel_clicked(t_button *)	1f86eef780bd	names2	read beside 2002, nothing lost
+t_scenario_dialog::create_buttons()	47316a0efd3d	names2	equal to 2002 now: origin(0, 0)
+t_scenario_dialog::create_icons()	337167c69029	names2	point(0, 0); is_available and the disabled button are Complete's additions
+t_scenario_dialog::create_scenario_details_controls()	ceab5732ef2b	names2	equal to 2002 now: origin(0, 0)
+t_scenario_dialog::create_scenario_info_controls()	24711466548f	names2	read beside 2002, nothing lost
+t_scenario_dialog::create_text()	49d50da1c0e6	names2	origin(0, 0); m_has_voice_over and its two times are Complete's addition: 2002 always takes m_voice_over_time * 1000
+t_scenario_dialog::find_location(const std::string &) const	2f1657c1ee3a	names2	read beside 2002, nothing lost
+t_scenario_dialog::guard_clicked(t_button *)	6890f71914c3	names2	as in 2002 now, without a local; set_guard_move_preference is Complete's addition
+t_scenario_dialog::initialize()	052b680a73ad	names2	2002 has no play_music, and assert(counted pointer != 0) behind play_voice_over_sound, by its size m_voice_over; Complete may lack the sound, so it is not in our source
+t_scenario_dialog::pause_clicked(t_button *)	aab738581189	names2	the two is_active tests are Complete's addition
+t_scenario_dialog::play_voice_over_sound()	463dcf2bd2aa	names2	get_resource_name and m_has_voice_over are Complete's addition
+t_scenario_dialog::replay_clicked(t_button *)	7c39e021bdd6	names2	the is_active test and the scroll position are Complete's addition
+t_scenario_dialog::scenario_details_clicked(t_button *)	36c4521ba50f	names2	read beside 2002, nothing lost
+t_scenario_dialog::scenario_info_clicked(t_button *)	1868d2801da0	names2	read beside 2002, nothing lost
+t_scenario_dialog::set_difficulty(t_difficulty)	2f996ea6551c	names2	read beside 2002, nothing lost
+t_scenario_dialog::t_scenario_dialog(t_window *, t_counted_ptr<t_campaign_file_header>, int, bool, t_adventure_map *)	ade0412ee750	names2	2002 sets one bool member less (10 bytes): Complete added a member

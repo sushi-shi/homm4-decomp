@@ -90,9 +90,9 @@ namespace
 	bool read_path_data(std::streambuf& stream, t_adventure_path_data& data)
 	{
 		get<unsigned short>(stream);
-		data.direction = (t_direction)get<int>(stream);
-		data.enemy_direction = (t_direction)get<int>(stream);
-		data.visible_enemy_direction = (t_direction)get<int>(stream);
+		data.direction = t_direction(get<int>(stream));
+		data.enemy_direction = t_direction(get<int>(stream));
+		data.visible_enemy_direction = t_direction(get<int>(stream));
 		data.previous = get<t_adv_map_point>(stream);
 		data.state = get<t_army_path_state>(stream);
 		data.barrier = get<float>(stream);
@@ -544,7 +544,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 
 	m_max_movement[0] = m_army->get_max_movement(false);
 	m_max_movement[1] = m_army->get_max_movement(true);
-	for (t_terrain_type terrain = (t_terrain_type)0; terrain < k_terrain_count; enum_incr(terrain))
+	for (t_terrain_type terrain = t_terrain_type(0); terrain < k_terrain_count; enum_incr(terrain))
 		terrain_costs[terrain] = m_army->get_move_cost(terrain);
 	while (!m_queue.empty())
 	{

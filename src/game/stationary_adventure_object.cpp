@@ -54,7 +54,7 @@ void t_stationary_adventure_object::right_click(t_mouse_event const& event, t_ad
 {
 	std::string text = get_string(get_type(), "help");
 
-	if (text.size() == 0)
+	if (text.empty())
 		return;
 	text = replace_keywords(text, "%object_name", get_name());
 	show_popup_text(text, event.screen_point);
@@ -100,7 +100,7 @@ int t_stationary_adventure_object::get_subimage_depth_offset(int subimage) const
 	int result = t_abstract_stationary_adv_object::get_subimage_depth_offset(subimage);
 
 	if (m_position.on_bridge)
-		return result - 1;
+		result--;
 	return result;
 }
 

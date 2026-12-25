@@ -14,6 +14,8 @@
 #include "adventure_map_window.h"
 #include "adventure_sounds.h"
 #include "army.h"
+#include "army_dialog_base.h"
+#include "army_info_window.h"
 #include "artifact_effect.h"
 #include "artifact_effect_visitor.h"
 #include "basic_dialog.h"
@@ -28,6 +30,7 @@
 #include "chat_window.h"
 #include "cheat_commands.h"
 #include "combat_actor_model_cache.h"
+#include "combat_ai.h"
 #include "combat_creature.h"
 #include "combat_creature_icon.h"
 #include "combat_escape_data.h"
@@ -78,15 +81,6 @@
 #include "windows_game.h"
 
 #include <iostream>
-
-// Texts of other files.
-extern t_external_string const k_text_do_you_want_to_quit;
-extern t_external_string const k_text_infinity_abbreviation;
-extern t_external_string const k_text_not_applicable;
-extern t_external_string const k_text_shots;
-
-// Of combat_ai.cpp: asks the player whether the other side may surrender.
-bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forced);
 
 DATA(0x00aaeff8)
 static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
@@ -901,11 +895,6 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 	}
 }
 
-static bool is_water(t_terrain_type terrain)
-{
-	return terrain == k_terrain_water || terrain == k_terrain_river || terrain == k_terrain_ice;
-}
-
 // The terrain of a cell of the adventure map. For water it is the one that most of the nearest land has.
 static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_2d const& location)
 {
@@ -1030,6 +1019,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 				int direction;
 
 				point = location + offset;
+				// 2002 calls enum_incr here; Complete's code has the plain form.
 				for (direction = 0; direction < k_direction_count; direction++)
 				{
 					int i;
@@ -1269,9 +1259,10 @@ static bool is_river(t_adventure_map const& map, t_level_map_point_2d const& loc
 {
 	t_level_map_point_2d point;
 	t_direction          direction;
+	t_terrain_type       terrain = map.get_tile(location).get_terrain();
 	int                  i;
 
-	if (!is_water(map.get_tile(location).get_terrain()))
+	if (terrain != k_terrain_water && terrain != k_terrain_river && terrain != k_terrain_ice)
 		return false;
 	direction = k_direction_northeast;
 	for (i = 0; i < k_direction_count; i++)
@@ -1279,7 +1270,8 @@ static bool is_river(t_adventure_map const& map, t_level_map_point_2d const& loc
 		point = location + get_direction_offset(direction);
 		if (!map.is_valid(point))
 			return false;
-		if (is_water(map.get_tile(point).get_terrain()))
+		terrain = map.get_tile(point).get_terrain();
+		if (terrain == k_terrain_water || terrain == k_terrain_river || terrain == k_terrain_ice)
 			break;
 		direction = clockwise(direction, 1);
 	}
@@ -1287,11 +1279,17 @@ static bool is_river(t_adventure_map const& map, t_level_map_point_2d const& loc
 		return false;
 	direction = clockwise(direction, 1);
 	point = location + get_direction_offset(direction);
-	if (!map.is_valid(point) || is_water(map.get_tile(point).get_terrain()))
+	if (!map.is_valid(point))
+		return false;
+	terrain = map.get_tile(point).get_terrain();
+	if (terrain == k_terrain_water || terrain == k_terrain_river || terrain == k_terrain_ice)
 		return false;
 	direction = counter_clockwise(direction, 2);
 	point = location + get_direction_offset(direction);
-	if (!map.is_valid(point) || is_water(map.get_tile(point).get_terrain()))
+	if (!map.is_valid(point))
+		return false;
+	terrain = map.get_tile(point).get_terrain();
+	if (terrain == k_terrain_water || terrain == k_terrain_river || terrain == k_terrain_ice)
 		return false;
 	return true;
 }
@@ -1819,6 +1817,7 @@ void t_combat_window::place_combatants(t_town_image_level castle_level)
 VA(0x0062e9e0, 0x24)
 void t_combat_window::auto_combat_click(t_button* button)
 {
+	assert(m_battlefield);
 	net_send_auto_combat();
 	m_battlefield->set_auto_combat(true, button->is_pressed());
 }
@@ -2007,7 +2006,7 @@ void t_combat_window::create_displays(t_window* background)
 	else
 		m_shots_text = 0;
 
-	for (i = 0; i < 4; i++)
+	for (i = 0; i < k_spell_icon_count; i++)
 	{
 		std::string name = format_string("spell_%d", i + 1);
 
@@ -2054,7 +2053,7 @@ void t_combat_window::update_status_icons()
 		m_shots_icon->set_visible(shows_icons);
 	if (m_shots_text != 0)
 		m_shots_text->set_visible(shows_creature);
-	for (i = 0; i < 4; i++)
+	for (i = 0; i < k_spell_icon_count; i++)
 	{
 		if (m_spell_icons[i] == 0)
 			continue;
@@ -2110,7 +2109,7 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 				m_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
 			i = 1;
 		}
-		for (; it != creature->get_active_spells().end() && i != 4; i++)
+		for (; it != creature->get_active_spells().end() && i != k_spell_icon_count; i++)
 		{
 			if (m_spell_icons[i] != 0)
 			{
@@ -2118,7 +2117,7 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 				++it;
 			}
 		}
-		for (; i != 4; i++)
+		for (; i != k_spell_icon_count; i++)
 		{
 			if (m_spell_icons[i] != 0)
 				m_spell_icons[i]->set_spell(k_spell_none);
@@ -2134,13 +2133,9 @@ void t_combat_window::display_creature_action(t_combat_action_message_displayer&
 		return;
 	if (m_displayers.size() != 0)
 	{
-		t_combat_creature const* creature = m_message.get_creature();
-
-		if (creature != message.get_creature() || m_message.get_text() != message.get_text())
+		if (m_message.get_creature() != message.get_creature() || m_message.get_text() != message.get_text())
 		{
-			t_combat_action_message_priority priority = m_message.get_priority();
-
-			if (message.get_priority() <= priority)
+			if (message.get_priority() <= m_message.get_priority())
 				return;
 			m_displayers.clear();
 		}
@@ -2194,6 +2189,11 @@ VA(0x006320e0, 0xe)
 void t_combat_window::cancel_spell_click(t_button*)
 {
 	m_battlefield->cancel_spell();
+}
+
+// Dead in retail (never called). 2002 has it empty too.
+void t_combat_window::melee_click(t_button* button)
+{
 }
 
 VA(0x006320f0, 0xf2)
@@ -2264,8 +2264,9 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 		return;
 
 	t_combat_creature* creature = battlefield.get_acting_creature();
+	t_hero*            hero = creature->get_hero();
 
-	if (creature->get_hero() == 0)
+	if (hero == 0)
 	{
 		ok_dialog(k_text_not_a_hero, true, "", false);
 		return;
@@ -3135,9 +3136,9 @@ bool t_combat_window::net_request_surrender()
 			return true;
 		}
 
-		bool    is_defender = m_is_defender || !m_is_network_game;
-		t_hero* hero;
-		t_skill skill;
+		bool          is_defender = m_is_defender || !m_is_network_game;
+		t_hero const* hero;
+		t_skill       skill;
 
 		if (m_battlefield->can_force_surrender(is_defender, hero, skill))
 			return true;

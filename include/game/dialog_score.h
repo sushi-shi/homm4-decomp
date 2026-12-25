@@ -36,7 +36,7 @@ protected:
 	t_cached_ptr<t_bitmap_group>      m_difficulty_icons;
 	t_adventure_map const*            m_map;
 	t_window*                         m_owner; // the parent of the dialog, and of the table of the best results
-	t_counted_ptr<t_window>           m_unknown_e4[2]; // the constructor clears them
+	t_counted_ptr<t_window>           m_unknown_e4[2]; // Dead in retail (never read): the constructor clears them, nothing names them
 	t_final_scores                    m_scores;
 	int                               m_team;
 };

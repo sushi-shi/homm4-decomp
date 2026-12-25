@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_battlefield_preset_map_cache::t_battlefield_preset_map_cache()	b4f911769096	tidy1	an empty constructor, proven by the order of the virtual members

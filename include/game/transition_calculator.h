@@ -83,7 +83,7 @@ protected:
 	t_map& m_map;
 };
 
-} // namespace transition_calculator_details
+}
 
 class t_transition_calculator : private t_uncopyable
 {

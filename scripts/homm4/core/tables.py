@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from bisect import bisect_right
 from dataclasses import dataclass
+from fnmatch import fnmatchcase
 from functools import cache
 
 from homm4.core import tsv
@@ -17,6 +18,8 @@ UNIT_NAMES = RETAIL / "unit-names.tsv"
 FOLDS = RETAIL / "folds.tsv"
 BY_HAND = RETAIL / "names.tsv"
 SYMBOLS = ROOT / "config/symbols"
+CHANGED = ROOT / "config/reviews/debug_map.tsv"
+ABSENT = ROOT / "config/reviews/absent.tsv"
 
 
 @dataclass(frozen=True, slots=True)
@@ -61,6 +64,26 @@ class Place:
     at: int
     size: int           # up to the next name
     name: str
+
+
+@dataclass(frozen=True, slots=True)
+class Change:
+    """What Complete does otherwise than the debug build, for a reason that somebody has read."""
+    cause: str          # as `homm4 debug-map` calls it
+    unit: str           # this one and the next are patterns
+    name: str           # the name of 2002
+    reason: str
+
+    def covers(self, cause: str, unit: str, name: str) -> bool:
+        return cause == self.cause and fnmatchcase(unit, self.unit) and fnmatchcase(name, self.name)
+
+
+@cache
+def changes() -> list[Change]:
+    """The differences with a reason. A function that absent.tsv calls open has none yet."""
+    return ([Change(row["cause"], row["unit"], row["name"], row["reason"]) for row in tsv.read(CHANGED)]
+            + [Change("missing", row["unit"], row["name"], row["reason"]) for row in tsv.read(ABSENT)
+               if row["verdict"] != "open"])
 
 
 @cache

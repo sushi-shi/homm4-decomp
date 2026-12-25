@@ -1,6 +1,6 @@
 // Lets a creature fly to another place of the battlefield, over the objects that stand in its way.
 //
-// Evidence: 0x007DD400 to 0x007DE770.
+// Evidence: 0x007dd400 to 0x007de770.
 #ifndef PLAY_COMBAT_FLIGHT_H
 #define PLAY_COMBAT_FLIGHT_H
 

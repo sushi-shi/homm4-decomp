@@ -32,10 +32,10 @@ KINDS = {
     "0 or 1 as bool": "a number where a bool is wanted",
     "true or false as number": "a bool where a number is wanted",
     "number for an enum": "a case or a comparison with a bare number although the other side is an enum",
-    "enum kept as int": "an int that receives a value of an enum",
+    "enum kept as int": "an int that receives a value of an enum, and no other number",
     "bare number": "3 or more, outside of constants, tables and enums",
     "needless cast": "to the type that the value has already, or a step of an enum without enum_add or enum_incr",
-    "reinterpret_cast": "",
+    "reinterpret_cast": "that no function or field of Windows or of a library asks for; from void* a static_cast does it",
     "const_cast": "",
     "C cast": "(type)x",
     "placeholder": "a declaration whose name says that its meaning is not known",
@@ -274,6 +274,10 @@ def measure(names: list[str]) -> tuple[dict[str, list], list[str]]:
     unclaimed(sites)
     for path in dict.fromkeys(path for name in names for path in scan.owners()[name]):
         comments(str(path.relative_to(ROOT)), scan.texts()[path], sites)
+    # The whole line, so that a row can ask for what the comment says.
+    lines = {ROOT / file: scan.texts()[ROOT / file].splitlines() for _, file, _, _ in sites["placeholder"]}
+    sites["placeholder"] = [(detail, file, number, lines[ROOT / file][number - 1].strip())
+                            for detail, file, number, _ in sites["placeholder"]]
     # A local that nobody reads is counted once, also when a comment says so.
     unread = {site[1:3] for site in sites[scan.DEVICE] if site[0] == "only set"}
     sites["said to be unused"] = [site for site in sites["said to be unused"] if site[1:3] not in unread]

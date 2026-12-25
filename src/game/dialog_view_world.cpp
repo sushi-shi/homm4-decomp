@@ -397,7 +397,6 @@ namespace
 		, m_viewport_pos(viewport_pos)
 		, m_zoom_level(k_zoom_4)
 		, m_is_dragging(false)
-		, m_drag_point(0, 0)
 	{
 		draw_map_to_buffer(t_screen_rect(t_screen_point(0, 0), t_screen_point(rect.width(), rect.height())));
 		create_icons();

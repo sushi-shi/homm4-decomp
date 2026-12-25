@@ -86,7 +86,7 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 		hero_data = data->retrieve_most_powerful_hero_for_human();
 	else
 		hero_data = data->retrieve_most_powerful_hero(m_owner_color);
-	if (hero_data == 0)
+	if (hero_data.get() == 0)
 		return;
 	strip_invalid_artifacts(*hero_data, *data, is_human ? map.get_carry_in_artifacts() : t_artifact_set(),
 	                        m_owner_color);

@@ -115,6 +115,10 @@ the same release code and the same distances between the calls of the debug buil
 | `do { ... } while (0)`, `if (true) { ... }` | +9 |
 | `if (0) f(x);` | +14 |
 
+Braces round single statements were no habit of the team that our text has lost. With them round every single statement 34 of 1,590
+exact functions would lose a call or a copy, with them only round the arms of an `if` with `else` 7 of 221, among them the reading
+functions `t_hero::read`, `t_hero::write`, `t_creature_array::read_version` and that of the map header.
+
 `++i`, `i++` and `i += 1` cost the same, and so do two variables in one declaration or in two, and a value in the
 declaration or in a statement behind it. The declaration of a class does not count either: `struct` or `class`, who may use a
 member, a copy constructor of its own, members that stand in a base class, in a structure or in a union, `mutable`, a `const` member function, `throw()`; nor

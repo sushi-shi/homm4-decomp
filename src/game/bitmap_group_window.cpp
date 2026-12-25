@@ -3,6 +3,7 @@
 #include "bitmap_group_window.h"
 
 #include "abstract_bitmap.h"
+#include "bitmap_group.h"
 #include "paint_surface.h"
 #include "shared_ptr.h"
 

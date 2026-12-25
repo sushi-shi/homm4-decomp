@@ -11,6 +11,7 @@
 #include "script_context.h"
 #include "script_targeting.h"
 #include "streambuf_operators.h"
+#include "town.h"
 #include "va.h"
 
 VA(0x0082c260, 0x70)

@@ -2750,16 +2750,16 @@ static bool crosses_gate(t_battlefield& battlefield, t_combat_path& path, t_comb
 }
 
 VA(0x0056bc30, 0x799)
-bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d position,
+bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path, t_map_point_2d destination,
                                t_handler_1<t_combat_creature&> handler, t_combat_action_message const& message)
 {
 	if (creature.has_ability(k_ability_binding))
 		creature.clear_bindings();
-	if (!gate_is_open() && touches_gate(*this, position, creature.get_footprint_size()))
+	if (!gate_is_open() && touches_gate(*this, destination, creature.get_footprint_size()))
 	{
 		t_counted_ptr<t_open_gate_animation> animation;
 
-		animation = new t_open_gate_animation(creature, path, position, handler);
+		animation = new t_open_gate_animation(creature, path, destination, handler);
 		animation->display_action_message(message);
 		open_gate(animation.get());
 		return true;
@@ -2767,7 +2767,7 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 	m_data_cache.clear_paths();
 	if (creature.has_ability(k_ability_teleport) || creature.is_flying())
 	{
-		t_map_point_3d end(position, 0);
+		t_map_point_3d end(destination, 0);
 
 		end <<= 4;
 		end.height = compute_terrain_height_under_object(creature, end);
@@ -2805,7 +2805,7 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 	{
 		t_counted_ptr<t_open_gate_animation> animation;
 
-		animation = new t_open_gate_animation(creature, path, position, handler);
+		animation = new t_open_gate_animation(creature, path, destination, handler);
 		animation->display_action_message(message);
 		open_gate(animation.get());
 		return true;
@@ -3046,17 +3046,17 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
 }
 
 VA(0x0056d100, 0x3fb)
-t_handler_1<t_combat_creature&> t_battlefield::multi_attack(t_combat_creature& creature, t_attackable_object& target, bool is_retaliation,
-                                                            t_combat_action_message const& message, bool is_large)
+t_handler_1<t_combat_creature&> t_battlefield::multi_attack(t_combat_creature& creature, t_attackable_object& target, bool can_flinch,
+                                                            t_combat_action_message const& message, bool is_breath)
 {
 	std::list<t_attackable_object*>           targets;
 	std::list<t_attackable_object*>::iterator position;
 	t_attack_angle                            angle;
-	t_combat_flinch*                          flinch = new t_combat_flinch(creature, target, message, !is_retaliation);
+	t_combat_flinch*                          flinch = new t_combat_flinch(creature, target, message, !can_flinch);
 
 	angle.position = creature.get_cell_position();
 	angle.angle = get_angle(creature.get_footprint_center(), target.get_object()->get_footprint_center());
-	if (is_large)
+	if (is_breath)
 		targets = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + 9, true, false);
 	else
 		targets = get_multi_attack_targets(creature, target, angle, false, true);
@@ -3076,7 +3076,7 @@ t_handler_1<t_combat_creature&> t_battlefield::multi_attack(t_combat_creature& c
 VA(0x0056d620, 0x49b)
 t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const& attacker, t_attackable_object const& target,
                                                          t_map_point_2d const& position, t_map_point_2d const& target_position,
-                                                         bool ignores_fire_resistance) const
+                                                         bool skips_fire_resistant) const
 {
 	t_combat_creature_list          result;
 	t_map_point_2d                  start;
@@ -3131,7 +3131,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 		if (std::find(checked.begin(), checked.end(), creature) != checked.end())
 			continue;
 		checked.push_back(creature);
-		if (ignores_fire_resistance)
+		if (skips_fire_resistant)
 			if (creature->has_ability(k_ability_fire_resistance))
 				continue;
 		if (creature->is_active(k_spell_sanctuary))
@@ -3197,7 +3197,7 @@ void t_battlefield::show_breath_targets(t_combat_creature& creature, t_attackabl
 
 VA(0x0056e110, 0x347)
 void t_battlefield::show_multi_attack_targets(t_combat_creature& creature, t_attackable_object& target, t_screen_point const& point,
-                                              bool is_large)
+                                              bool is_breath)
 {
 	std::list<t_attackable_object*>           objects;
 	t_combat_creature_list                    targets;
@@ -3209,7 +3209,7 @@ void t_battlefield::show_multi_attack_targets(t_combat_creature& creature, t_att
 		select_target(0);
 		return;
 	}
-	if (is_large)
+	if (is_breath)
 		objects = get_multi_attack_targets(creature, target, angle, creature.get_attack_range() + 9, true, false);
 	else
 		objects = get_multi_attack_targets(creature, target, angle, false, true);
@@ -3578,7 +3578,7 @@ static std::string damage_range_text(int low, int high)
 VA(0x0056ff60, 0x3e2)
 t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& creature, t_map_point_2d const& position,
                                                     t_ranged_result& result, bool only_at_position,
-                                                    t_combat_creature const* ignored) const
+                                                    t_combat_creature const* wanted) const
 {
 	t_map_point_2d start = creature.get_footprint_center();
 	t_map_point_2d distance;
@@ -3643,7 +3643,7 @@ t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& cre
 		if (target != 0)
 		{
 			if (target->get_controller() == creature.get_controller() && !creature.is_active(k_spell_berserk)
-			    && !target->is_active(k_spell_berserk) && target != ignored)
+			    && !target->is_active(k_spell_berserk) && target != wanted)
 				continue;
 			if (target->is_active(k_spell_sanctuary))
 				continue;
@@ -3830,7 +3830,7 @@ DATA(0x00aa0f50)
 static t_external_string const k_text_throw_boulder("throw_boulder.combat");
 
 VA(0x00570bd0, 0x31c)
-t_mouse_window* t_battlefield::get_ranged_cursor(t_combat_creature const* target, int damage, std::string& text)
+t_mouse_window* t_battlefield::get_ranged_cursor(t_combat_creature const* target, int range_factor, std::string& text)
 {
 	if (target == 0)
 		text = k_text_throw_boulder;
@@ -3851,7 +3851,7 @@ t_mouse_window* t_battlefield::get_ranged_cursor(t_combat_creature const* target
 			high = 1;
 		text = replace_keywords(k_text_attack, "%creature_name", target->get_name(false, -1), "%damage", damage_range_text(low, high));
 	}
-	m_shoot_cursor.bitmap_window->set_frame(format_string("%i", damage));
+	m_shoot_cursor.bitmap_window->set_frame(format_string("%i", range_factor));
 	return m_shoot_cursor.window;
 }
 
@@ -5339,7 +5339,7 @@ t_combat_creature_list t_battlefield::get_resurrection_targets(t_screen_point co
 }
 
 VA(0x00577170, 0x269)
-t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& position, t_combat_creature& creature, int range)
+t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& position, t_combat_creature& creature, int tolerance)
 {
 	t_map_point_2d      cell;
 	t_map_point_2d      offset;
@@ -5367,7 +5367,7 @@ t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& po
 				best_distance = cell_distance;
 			else
 			{
-				if (cell_distance > best_distance + range)
+				if (cell_distance > best_distance + tolerance)
 					continue;
 				if (cell_distance < best_distance)
 					best_distance = cell_distance;
@@ -5389,7 +5389,7 @@ t_map_point_2d_list t_battlefield::get_placement_points(t_map_point_2d const& po
 		offset += half_size;
 		offset -= position;
 		cell_distance = sqrt(offset.row * offset.row + offset.column * offset.column);
-		if (cell_distance > best_distance + range)
+		if (cell_distance > best_distance + tolerance)
 			current = result.erase(current);
 	}
 	return result;

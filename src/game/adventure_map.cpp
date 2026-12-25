@@ -3785,10 +3785,11 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
-// Evidence: all 91 calls of 2002 stand at their distances. The two loops over the footprint without braces are chosen, not proven: each
-// pair costs the inliner 2 tuples, and with them SP5 copies one call too many. The compiler of the Chinese edition gives 61.54 and
-// wants 5 to 27 tuples fewer still. It is exact without `result` and its assert, or without any three of the four asserts; but 2002 has
-// them all, and nothing says which one Complete lost.
+// Evidence: 2002 has a variable `neighbor` in the last loop too. With it all 91 distances agree and SP5 is exact, but the compiler of the
+// Chinese edition gives 61.54 in every form measured that keeps the calls of 2002, so Complete's text is another one here. Without the
+// variable both are exact. That it was this one is chosen, not proven: without `result` and its assert, or without three of the four
+// asserts, both are exact too. The loops without braces are chosen as well: with braces round the two over the footprint no form measured
+// is exact with both.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -3872,11 +3873,7 @@ void t_adventure_map::calculate_ferry_groups() const
 				i++;
 			}
 			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
-			{
-				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
-
-				calculate_ferry_groups_push(neighbor, points, tested);
-			}
+				calculate_ferry_groups_push(point + get_direction_offset(direction), points, tested);
 		}
 		assert(!group.empty());
 		m_ferry_groups.push_back(group);

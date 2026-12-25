@@ -217,7 +217,7 @@ void t_high_score_dialog::t_impl::initialize()
 		line->highlight->set_visible(false);
 
 		t_handler_1<t_text_edit_window*> handler;
-		t_screen_rect                    player_rect = m_layout->find("player_text")->get_rect();
+		t_screen_rect                    player_rect(m_layout->find("player_text")->get_rect());
 
 		player_rect += offset;
 		line->player_name = new t_text_edit_window(get_font(player_rect.height()), player_rect, parent, "", t_pixel_24(0, 0, 0));

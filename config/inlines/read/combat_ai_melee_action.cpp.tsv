@@ -5,7 +5,7 @@ attack_gate(const t_combat_creature &, const t_combat_creature &, const t_attack
 attack_obstacle(const t_combat_creature &, t_abstract_combat_object &)	be6eefee68a3	compiled with attack() taking the angle by const reference: equal
 contains_other_members(const t_combat_creature_list &, const t_combat_creature *)	fb8fca378713	equal to 2002
 contains_path(t_isometric_map<bool> &, const t_combat_creature &, const t_map_point_2d &)	bc602aa1f618	equal to 2002
-gate_destruction_value(t_battlefield &, bool)	3295d1c11d2e	2 bytes more in the argument of get_damage_decrease_ai_value; damage * (wall_bonus - 1) / wall_bonus compiled is 6 more, damage * (1 - 1 / wall_bonus) 9: how it was written is not known; all 19 calls
+gate_destruction_value(t_battlefield &, bool)	66f28b91cd33	equal to 2002: a change of sign in the damage; five ways to write it are equal and exact, damage - damage / wall_bonus is not; before: 2 bytes more in the argument of get_damage_decrease_ai_value; damage * (wall_bonus - 1) / wall_bonus compiled is 6 more, damage * (1 - 1 / wall_bonus) 9: how it was written is not known; all 19 calls
 generate_best_melee_action(t_combat_ai &)	ed85503d280a	equal to 2002
 generate_melee_action(t_combat_creature *, const t_combat_ai &, bool)	19223cb4728e	equal to 2002
 get_alternate_move_time(const t_combat_creature &, const t_map_point_2d &, t_counted_ptr<t_abstract_combat_object> &, t_map_point_2d &)	eaa6ad6730b2	compiled with a cost of 16 bits in the path data and the asserts on lines above 127: equal but for one call, b bytes in front of path.size() in the comparison; its length fits a function with one object whose result goes into a local, not known

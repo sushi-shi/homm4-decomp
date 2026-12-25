@@ -20,9 +20,9 @@ t_simulated_combat::get_losses() const	f215dd2cc286	equal to 2002
 t_simulated_combat::get_mass_spell_value(const t_simulated_combat_creature &, t_spell) const	8409f6dd8bea	equal to 2002
 t_simulated_combat::get_spell_target_value(const t_simulated_combat_creature &, t_spell, const t_simulated_combat_creature &) const	ce913024f32c	equal to 2002
 t_simulated_combat::initialize()	3b927015e0e9	equal to 2002
-t_simulated_combat::query_combat_value() const	3b24462eda02	compiled with other names for four locals (defender_count and new_defender_value nearer in the frame, attacker_count and old_defender_value farther): equal, 62 calls
+t_simulated_combat::query_combat_value() const	01e208c432f6	equal to 2002 with these names for the two indices and the two values of the army; other names would give the same places in the frame; exact; before: compiled with other names for four locals (defender_count and new_defender_value nearer in the frame, attacker_count and old_defender_value farther): equal, 62 calls
 t_simulated_combat::query_value_drop() const	550c30b28809	equal to 2002
-t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	m_keeps_artifacts is Complete's (-c, and -3 for the shorter jump). Not explained: a call 11 bytes behind the begin() of the first loop whose result is assigned (5 bytes) and one behind the loop of consolidate with 22 bytes around it
+t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	2002 takes something of m_result in front of the first loop, by one function with one argument, and does not use it (attacker_won, defender_won, attacker_lost or defender_lost: not visible which); the release does not show it. At the end it had two objects of 12 bytes and the older parameters of post_process_combat_results, in 1.0 too, gone in 2.2
 t_simulated_combat::report_results(t_adventure_frame *)	de91a56df6fa	compiled without the tests of the players, the computer's and the remote report: equal; report_combat_results took the town and the place there (its name in the debug build), Complete a bool for the town and the data of the escape
 t_simulated_combat::run()	ae777a188e4e	equal to 2002
 t_simulated_combat::select_next_creature(bool)	96ee97efb0f7	equal to 2002

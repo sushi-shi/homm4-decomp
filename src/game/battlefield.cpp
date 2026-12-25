@@ -2628,10 +2628,7 @@ void t_battlefield::missile_impact(t_combat_creature& creature, t_direction dire
 		return;
 	}
 	if (creature.get_new_damage() >= creature.get_total_hits())
-	{
-		if (direction != creature.get_current_direction())
-			set_current_direction(creature, direction);
-	}
+		set_current_direction(creature, direction);
 	else
 	{
 		t_direction              new_direction = creature.get_current_direction();
@@ -4268,7 +4265,8 @@ void t_battlefield::add_threat(t_combat_creature* creature)
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
 	t_direction const*        angle = footprint.get_angles(); // Dead in retail (never read)
-	int                       border = (size - creature->get_footprint_size()) / 2;
+	int                       creature_size = creature->get_footprint_size();
+	int                       border = (size - creature_size) / 2;
 
 	position.row -= border;
 	position.column -= border;
@@ -6359,7 +6357,7 @@ int t_battlefield::calculate_surrender_cost(bool defender) const
 
 	if (percentage > get_diplomacy_surrender_percentage(diplomacy))
 		percentage = get_diplomacy_surrender_percentage(diplomacy);
-	cost = cost * percentage * 0.01;
+	cost = cost * percentage / 100.0;
 	return cost;
 }
 

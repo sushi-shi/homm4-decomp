@@ -13,7 +13,7 @@ translating the other: a mistake would then be in both and never show.
 - `homm4-resource` has the small kinds and `high_scores.dat`.
 - `homm4-map` has campaigns and the maps in them, from the header to the last height. It gives the packed maps as
   bytes, and `homm4-oracle` unpacks them. It also has the two files of the campaign editor, whose objects are stored
-  as on a map.
+  as on a map. It writes [scripts](scripts.md) as text, too, and turns the text into their bytes again.
 - C++: the usual matching loop. A decoder that is byte-exact is the retail decoder, so agreement with it is agreement
   with the game.
 
@@ -26,6 +26,7 @@ translating the other: a mistake would then be in both and never show.
     target/release/homm4-oracle census MAPS                  the files outside the archives that have a reader
     target/release/homm4-oracle show DATA/text.h4r table.skills.h4d      one member as text
     target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.png        an image, drawn
+    target/release/homm4-oracle scripts --check DATA MAPS    every script of every map as text and back
 
 A reader passes when it accepts every member and stops at its last byte. That shows the layout is right, not that
 each field has the right value. For that:
@@ -69,7 +70,7 @@ those of `heroes4.exe`. Members that are only another name for a member are not 
 | `combat_actor` | 167 | `read(streambuf &, t_combat_actor_model_definition &)` 0x005defd0 | `homm4-resource` | yes |
 | `adv_actor` | 146 | `read(streambuf &, t_adv_actor_model_definition &)` 0x0042cfc0 | `homm4-resource` | yes |
 | `terrain` | 61 | `t_metatile_texture_24::read` 0x00797260 | `homm4-image` | yes |
-| `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0; [layout](maps.md) | `homm4-map` | 11 values of each header |
+| `game_maps` | 25 | `t_multi_scenario_campaign_file_header::read` 0x005a9c30, `t_adventure_map::read_from_map` 0x004d12d0; [layout](maps.md), [scripts](scripts.md) | `homm4-map` | 11 values of each header |
 | `battlefield_preset_map` | 23 | `t_battlefield_preset_map::read` 0x00584930 | `homm4-resource` | yes |
 | `bink` | 22 | `binkw32.dll` | outside the game | |
 | `font` | 21 | `t_font::read` 0x0071bee0 | `homm4-image` | yes |

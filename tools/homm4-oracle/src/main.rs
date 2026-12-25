@@ -8,9 +8,13 @@
 //! homm4-oracle show    ARCHIVE NAME                    a member as text
 //! homm4-oracle show    FILE                            a file outside the archives as text
 //! homm4-oracle fields  KIND FIELDS FILE|FOLDER...      what the readers find in all files of a kind
+//! homm4-oracle scripts CAMPAIGN                        the scripts of a campaign as text
+//! homm4-oracle scripts --check FILE|FOLDER...          all scripts of all campaigns as text and back
+//! homm4-oracle compile TEXT FILE.h4c CAMPAIGN          a campaign with the scripts of a text
 //! ```
 //!
-//! FILE is an archive or a file that the game keeps outside of them.
+//! FILE is an archive or a file that the game keeps outside of them. CAMPAIGN is such a file, `.h4c`, or ARCHIVE NAME of
+//! a member `game_maps`.
 
 mod archive;
 mod campaign;
@@ -20,6 +24,7 @@ mod fields;
 mod loose;
 mod palette;
 mod read;
+mod scripts;
 mod show;
 
 use std::path::{Path, PathBuf};
@@ -27,6 +32,7 @@ use std::process::ExitCode;
 
 use archive::{latin1, Archive, Failure};
 use homm4_h4r::Content;
+use homm4_read::Reader;
 use loose::File;
 
 const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
@@ -35,7 +41,10 @@ const USAGE: &str = "usage: homm4-oracle list ARCHIVE...
        homm4-oracle census [--kind KIND] FILE|FOLDER...
        homm4-oracle show ARCHIVE NAME
        homm4-oracle show FILE
-       homm4-oracle fields KIND FIELDS FILE|FOLDER...";
+       homm4-oracle fields KIND FIELDS FILE|FOLDER...
+       homm4-oracle scripts FILE.h4c|ARCHIVE NAME
+       homm4-oracle scripts --check FILE|FOLDER...
+       homm4-oracle compile TEXT FILE.h4c FILE.h4c|ARCHIVE NAME";
 
 fn main() -> ExitCode {
     let arguments: Vec<String> = std::env::args().skip(1).collect();
@@ -66,6 +75,20 @@ fn main() -> ExitCode {
                 sources.iter().for_each(|source| println!("{}", source.display()));
                 !sources.is_empty()
             }),
+        ["scripts", "--check", ref paths @ ..] if !paths.is_empty() => {
+            Input::open(paths).and_then(|input| check_scripts(&input))
+        }
+        ["scripts", ref campaign @ ..] => campaign_file(campaign).and_then(|file| {
+            print!("{}", scripts::show(&file)?);
+            Ok(true)
+        }),
+        ["compile", text, new, ref campaign @ ..] => campaign_file(campaign).and_then(|file| {
+            let fail = |path: &str, error: std::io::Error| format!("{path}: {error}");
+            let words = std::fs::read_to_string(text).map_err(|error| fail(text, error))?;
+            let file = scripts::build(&file, &words).map_err(|failure| format!("{text}: {failure}"))?;
+            std::fs::write(new, file).map_err(|error| fail(new, error))?;
+            Ok(true)
+        }),
         _ => Err(USAGE.to_owned()),
     };
     match result {
@@ -165,6 +188,39 @@ fn member(path: &Path, name: &str) -> Result<Vec<u8>, Failure> {
         .find(|entry| latin1(entry.name).eq_ignore_ascii_case(name))
         .ok_or_else(|| format!("{}: no member {name}", path.display()))?;
     archive.unpack(entry, archive.packed(entry)?)?.ok_or_else(|| format!("{name} is an alias, see list"))
+}
+
+/// The file of a campaign, wherever the game keeps it.
+fn campaign_file(words: &[&str]) -> Result<Vec<u8>, Failure> {
+    match words {
+        [path] => match File::new(Path::new(path)) {
+            Some(file) if file.kind == "h4c" => file.bytes(),
+            _ => Err(format!("{path}: not a campaign")),
+        },
+        [path, name] => campaign::member(&mut Reader::new(&member(Path::new(path), name)?)),
+        _ => Err(USAGE.to_owned()),
+    }
+}
+
+/// Prints how many scripts of the campaigns come back from their text as the same bytes, and which do not.
+fn check_scripts(input: &Input) -> Result<bool, Failure> {
+    let mut counts = scripts::Counts::default();
+    let mut campaigns = 0;
+    for file in input.files.iter().filter(|file| file.kind == "h4c") {
+        campaigns += 1;
+        counts += scripts::check(&file.name(), &file.bytes()?)?;
+    }
+    for archive in &input.archives {
+        for entry in archive.entries().iter().filter(|entry| census::kind(entry.name) == "game_maps") {
+            let Some(bytes) = archive.unpack(entry, archive.packed(entry)?)? else { continue };
+            let name = format!("{} {}", archive.name(), latin1(entry.name));
+            campaigns += 1;
+            counts += scripts::check(&name, &campaign::member(&mut Reader::new(&bytes))?)?;
+        }
+    }
+    counts.different.iter().for_each(|different| println!("{different}"));
+    println!("{campaigns} campaigns, {counts}");
+    Ok(campaigns != 0 && counts.different.is_empty())
 }
 
 fn show(kind: &str, bytes: &[u8]) -> Result<(), Failure> {

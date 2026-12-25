@@ -8,11 +8,11 @@
 //! kind     version(2)  { number(2) word } x 3     such as 95 "town", 1 "order", 0 "left"
 //! ```
 
-use homm4_read::Reader;
+use homm4_read::{Reader, Stored};
 
 use crate::event::{owned_triggerable, Order};
 use crate::{
-    army, counted, flag, optional, version16, Army, Bits, Boolean, Colour, Error, Events, ForOwners, Hero, Items,
+    army, counted, flag, optional, version16, Army, Bits, Colour, Condition, Error, Events, ForOwners, Hero, Items,
     Script, Spell, SpellSet, Stack, Town, Triggerable, Why,
 };
 
@@ -297,7 +297,7 @@ pub enum Data<'a> {
     /// Who sits in the prison.
     Prison(Hero<'a>),
     /// A quest gate, a quest guard or a seer's hut.
-    Quest(Quest<'a>),
+    Quest(Stored<'a, Quest<'a>>),
     /// A monster that the game chooses.
     RandomMonster(RandomMonster<'a>),
     /// A town.
@@ -418,15 +418,15 @@ impl<'a> Data<'a> {
             }
             "quest_gate" => {
                 last(1)?;
-                Self::Quest(Quest::read(reader)?)
+                Self::Quest(Stored::read(reader, |reader| Quest::read(reader, version))?)
             }
             "quest_guard" => {
                 last(2)?;
-                Self::Quest(Quest::guard(reader, version)?)
+                Self::Quest(Stored::read(reader, |reader| Quest::guard(reader, version))?)
             }
             "seers_hut" => {
                 last(2)?;
-                Self::Quest(Quest::hut(reader, version)?)
+                Self::Quest(Stored::read(reader, |reader| Quest::hut(reader, version))?)
             }
             "random_monster" | "random_random_monster" => {
                 last(4)?;
@@ -522,61 +522,86 @@ impl<'a> Linkage<'a> {
 /// Follows `t_quest_origin_site::read_from_map_impl` at `0x007ed980`.
 #[derive(Clone, Copy, Debug)]
 pub struct Quest<'a> {
+    /// The version of the object. In version 1 of a hut the last text lies in front of the last script.
+    pub version: u16,
     /// Name of the place.
     pub name: &'a [u8],
     /// Its line in the list of quests.
     pub log: &'a [u8],
     /// Shown at the first visit.
-    pub first: &'a [u8],
-    /// Shown at later visits.
-    pub again: &'a [u8],
+    pub proposal: &'a [u8],
+    /// Shown at later visits, until it is fulfilled.
+    pub progress: &'a [u8],
     /// Happens at every visit, before the condition is looked at.
-    pub visit: Script<'a>,
+    pub triggered: Script<'a>,
     /// When it is fulfilled.
-    pub condition: Boolean<'a>,
-    /// Shown when it is fulfilled; not for gates.
-    pub thanks: Option<&'a [u8]>,
+    pub condition: Condition<'a>,
+    /// Asked when it is fulfilled, unless it is empty: no leaves it open. Computers are not asked. Not for gates.
+    pub question: Option<&'a [u8]>,
     /// Happens when it is fulfilled; not for gates.
-    pub reward: Option<Script<'a>>,
-    /// Shown after that; for huts only.
-    pub after: Option<&'a [u8]>,
+    pub completion: Option<Script<'a>>,
+    /// Shown at the visits after that; for huts only.
+    pub completed: Option<&'a [u8]>,
+}
+
+/// What a quest has behind its name.
+pub(crate) enum QuestPart<'a> {
+    Text(&'a [u8]),
+    Script(Script<'a>),
+    Condition(Condition<'a>),
 }
 
 impl<'a> Quest<'a> {
-    fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
+    /// What follows the name, in the order of the file and with the words of the text form.
+    pub(crate) fn parts(&self) -> impl Iterator<Item = (&'static str, QuestPart<'a>)> {
+        let completion = self.completion.map(|script| ("completion", QuestPart::Script(script)));
+        let completed = self.completed.map(|text| ("completed", QuestPart::Text(text)));
+        let last = if self.version < 2 { [completed, completion] } else { [completion, completed] };
+        let first = [
+            ("log", QuestPart::Text(self.log)),
+            ("proposal", QuestPart::Text(self.proposal)),
+            ("progress", QuestPart::Text(self.progress)),
+            ("triggered", QuestPart::Script(self.triggered)),
+            ("condition", QuestPart::Condition(self.condition)),
+        ];
+        let question = self.question.map(|text| ("question", QuestPart::Text(text)));
+        first.into_iter().chain(question).chain(last.into_iter().flatten())
+    }
+
+    fn read(reader: &mut Reader<'a>, version: u16) -> Result<Self, Error> {
         Ok(Self {
+            version,
             name: reader.string16()?,
             log: reader.string16()?,
-            first: reader.string16()?,
-            again: reader.string16()?,
-            visit: Script::read(reader)?,
-            condition: Boolean::versioned(reader)?,
-            thanks: None,
-            reward: None,
-            after: None,
+            proposal: reader.string16()?,
+            progress: reader.string16()?,
+            triggered: Script::read(reader)?,
+            condition: Condition::read(reader)?,
+            question: None,
+            completion: None,
+            completed: None,
         })
     }
 
     /// Follows `t_quest_guard::read_from_map` at `0x007ef7e0`.
     fn guard(reader: &mut Reader<'a>, version: u16) -> Result<Self, Error> {
-        let quest = Self::read(reader)?;
-        let thanks = Some(reader.string16()?);
-        let reward = (version >= 2).then(|| Script::read(reader)).transpose()?;
-        Ok(Self { thanks, reward, ..quest })
+        let quest = Self::read(reader, version)?;
+        let question = Some(reader.string16()?);
+        let completion = (version >= 2).then(|| Script::read(reader)).transpose()?;
+        Ok(Self { question, completion, ..quest })
     }
 
-    /// Follows `t_seers_hut::read_from_map` at `0x007efac0`: the reward lies behind the last text in version 1 and in
-    /// front of it in version 2.
+    /// Follows `t_seers_hut::read_from_map` at `0x007efac0`.
     fn hut(reader: &mut Reader<'a>, version: u16) -> Result<Self, Error> {
-        let quest = Self::read(reader)?;
-        let thanks = Some(reader.string16()?);
-        let (reward, after) = if version >= 2 {
+        let quest = Self::read(reader, version)?;
+        let question = Some(reader.string16()?);
+        let (completion, completed) = if version >= 2 {
             (Script::read(reader)?, reader.string16()?)
         } else {
-            let after = reader.string16()?;
-            (Script::read(reader)?, after)
+            let completed = reader.string16()?;
+            (Script::read(reader)?, completed)
         };
-        Ok(Self { thanks, reward: Some(reward), after: Some(after), ..quest })
+        Ok(Self { question, completion: Some(completion), completed: Some(completed), ..quest })
     }
 }
 

@@ -39,7 +39,7 @@ The choice of a position, `t_campaign_position_choice::read` 0x005AD6F0:
 | `bool` | whether there is a choice; if not, nothing follows |
 | text | the question |
 | `uint8` | number of positions |
-| 6 × | by color: `bool` whether it can be chosen; if so, `int32` portrait and, from 1, `bool` whether it has texts of its own; if so, biography and name |
+| 6 × | by color: `bool` whether it can be chosen; if so, `int32` portrait and, from 1, `bool` whether it has texts of its own; if so, name and biography |
 
 ## Header of a map
 
@@ -96,6 +96,24 @@ What the obelisks of a color give, `t_obelisk_data::read_from_map`: `uint16` ver
 the usual one; `uint16` how many obelisks must be seen, 65535 for all; then, only if the list is not the usual one,
 `uint16` number and the rewards. A reward, `t_obelisk_reward::read_from_map` 0x007C7130: `uint16` version 0; the keyword
 `artifact` or `material`; then an artifact and an `uint32` number, or an `uint8` material and an `uint32` amount.
+
+The events and the scripts in them are described in [Scripts](scripts.md). An event of the map or of an object, each part of it
+in the order of the file:
+
+| Sort | Parts |
+|---|---|
+| built-in | `uint16` version 0, script, message, 7 × `int32` gifts, owners |
+| timed | version 0, script, message, gifts, text name, `uint16` first day, `uint16` interval or 0, players |
+| triggerable | version 0, script, message, gifts, text name; for an object the owners |
+| continuous | version 0, script, text name; for an object `bool` whether only in the owner's turn, and the owners |
+| placed | version 0 or 1, script, message, gifts, from 1 the players, text name of the places |
+
+Players and owners are two bytes of bits: the colors, with nobody as the seventh; and humans, computers. The game has no use for
+the names of timed and continuous events, which the campaign editor shows.
+
+A quest: texts for its name, the list of quests, the first visit and later ones; the script of a visit; `uint16` version and
+condition. A guard or a hut goes on with a text to ask, the script for the end, and for huts a text for later; in version 1 of
+a hut the last two are the other way round, and a guard of version 1 has no script for the end.
 
 An object, `read_objects` in the same unit:
 

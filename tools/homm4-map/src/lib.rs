@@ -10,21 +10,28 @@
 //! default.pbg, unpacked   Brushes: the brushes with which the editor scatters objects
 //! ```
 //!
+//! The scripts of a map also have a text form: [`Map::sources`] shows the events and quests with their bytes, `Display`
+//! writes a [`Source`] as text, and [`Source::compile`] turns the text into bytes again.
+//!
 //! This crate does not unpack. [`Campaign`] says where the packed maps lie, and [`Map`] reads one that is unpacked.
 //! Each reader takes a [`Reader`] at its first byte and leaves it behind the last byte the game
 //! reads. Everything is checked once, when it is read; the types borrow the bytes.
 
 mod army;
 mod campaign;
+mod compile;
 mod event;
 mod header;
 mod map;
 mod number;
 mod object;
 mod palette;
+mod print;
 mod script;
+mod source;
 mod terrain;
 mod town;
+mod words;
 
 use core::fmt;
 
@@ -32,6 +39,7 @@ use homm4_read::{Ends, List, Reader};
 
 pub use army::{Army, Artifact, Bonus, Creature, Hero, Patrol, Stack};
 pub use campaign::{Campaign, Memory, Packed, Portrait, Position, PositionChoice, Scenarios};
+pub use compile::Mistake;
 pub use event::{
     Continuous, Discrete, Events, ForOwners, ForPlayers, GlobalPlaced, OwnedContinuous, Players, Script, Timed,
     Triggerable,
@@ -41,7 +49,11 @@ pub use map::{Importance, Importances, Map, Obelisk, PlayerLimit, Reward, Rules}
 pub use number::{ArtifactKind, Bits, Colour, CreatureKind, HeroKind, Mastery, Skill, Spell, SpellSet};
 pub use object::{Body, Data, Kind, Linkage, Model, Object, Quest, RandomMonster};
 pub use palette::{Boxed, Brush, Brushes, Group, Item, Layer, Page, Palette};
-pub use script::{Action, ArtifactTarget, Boolean, HeroAttribute, HeroTarget, Numeric, Pick, PlayerTarget, Side};
+pub use print::Quoted;
+pub use script::{
+    Action, ArtifactTarget, Boolean, Condition, HeroAttribute, HeroTarget, Numeric, Pick, PlayerTarget, Side,
+};
+pub use source::{BuiltIn, Holder, Owned, Source};
 pub use terrain::{Heights, Road, Row, Shape, Terrain, Tile, Tiles, Transition};
 pub use town::{Buildings, Town};
 

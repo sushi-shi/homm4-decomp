@@ -10,7 +10,7 @@ output.
 | `homm4-h4r` | `no_std`, no allocation, only `homm4-read` | Read the directory of an archive and find its members |
 | `homm4-image` | `no_std`, no allocation, only `homm4-read` | Read and draw bitmaps, layers, animations, actors, map objects, tiles and fonts |
 | `homm4-resource` | `no_std`, no allocation, only `homm4-read` | Read the small kinds: tables, actors, battlefields, castles, obstacles, sounds, high scores |
-| `homm4-map` | `no_std`, no allocation, only `homm4-read` | Read campaigns and maps, and the two files of the campaign editor |
+| `homm4-map` | `no_std`, no allocation, only `homm4-read` | Read campaigns and maps, and the two files of the campaign editor; write scripts as text and back |
 | `homm4-oracle` | `std` | Open files, unpack gzip, run every reader over a folder, print members, draw PNG files |
 
 The format crates contain no `unsafe` code. Their readers borrow the bytes, stop at the last byte that the game reads, and
@@ -43,7 +43,12 @@ target/release/homm4-oracle list DATA/text.h4r                               # t
 target/release/homm4-oracle show DATA/text.h4r table.skills.h4d              # a member as text
 target/release/homm4-oracle extract DATA/text.h4r table.skills.h4d skills.h4d
 target/release/homm4-oracle dump DATA/heroes4.h4r terrain.grass.1.1.h4d grass.png
+target/release/homm4-oracle scripts MAPS/Name.h4c > name.txt                 # the scripts of a campaign as text
+target/release/homm4-oracle compile name.txt New.h4c MAPS/Name.h4c           # the campaign with the scripts of a text
+target/release/homm4-oracle scripts --check DATA MAPS                        # every script as text and back
 ```
+
+[Scripts](../docs/formats/scripts.md) describes the text.
 
 ## Evidence boundary
 

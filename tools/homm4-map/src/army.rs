@@ -106,7 +106,7 @@ impl<'a> Creature<'a> {
 /// ```text
 /// version(2)  portrait(2)  class(1)  gender(1)  level(1)
 /// damage  hit points  speed(1)  spell points(1)            the first two of 2 bytes, from version 10 of 1 byte
-/// name  biography
+/// biography  name
 /// flag(1) { masteries(36) }  spells
 /// 14 x { flag(1) { artifact } }  backpack
 /// events  from 9: unknown(1)
@@ -128,10 +128,10 @@ pub struct Hero<'a> {
     pub level: i8,
     /// Added to the numbers every hero begins with.
     pub bonus: Bonus,
-    /// The name; empty for the usual one.
-    pub name: &'a [u8],
     /// The story of the hero's life; empty for the usual one.
     pub biography: &'a [u8],
+    /// The name; empty for the usual one.
+    pub name: &'a [u8],
     /// The mastery of each of the 36 skills; nothing if the usual ones are taken.
     pub skills: Option<Items<'a, Option<Mastery>>>,
     /// The spells the hero knows.
@@ -184,7 +184,7 @@ impl<'a> Hero<'a> {
             speed: reader.u8()?,
             spell_points: reader.u8()?,
         };
-        let (name, biography) = (reader.string16()?, reader.string16()?);
+        let (biography, name) = (reader.string16()?, reader.string16()?);
         let skills = optional(reader, |reader| {
             Items::read(reader, 36, (), |reader, ()| match reader.rest().first() {
                 Some(0xff) => reader.u8().map(|_| None).map_err(Error::from),
@@ -203,8 +203,8 @@ impl<'a> Hero<'a> {
             gender,
             level,
             bonus,
-            name,
             biography,
+            name,
             skills,
             spells,
             worn,

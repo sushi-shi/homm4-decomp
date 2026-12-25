@@ -3,9 +3,9 @@
 //! ```text
 //! script       version(2)  action
 //! discrete     script  text  materials(7 x 4)
-//! timed        discrete  text  day(2)  every(2)
+//! timed        discrete  name  day(2)  every(2)
 //! triggerable  discrete  name
-//! continuous   script  text
+//! continuous   script  name
 //! ```
 //!
 //! An event of the whole map or of one object has a version(2) in front that must be 0, and behind it two bytes with
@@ -51,6 +51,14 @@ impl<'a> Discrete<'a> {
     fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         Ok(Self { script: Script::read(reader)?, text: reader.string16()?, materials: materials(reader)? })
     }
+
+    /// Whether nothing happens.
+    pub(crate) fn is_blank(&self) -> bool {
+        let Self { script, text, materials } = self;
+        matches!(script.action, Action::Sequence(actions) if actions.is_empty())
+            && text.is_empty()
+            && *materials == [0; 7]
+    }
 }
 
 /// An event of the calendar.
@@ -60,8 +68,8 @@ impl<'a> Discrete<'a> {
 pub struct Timed<'a> {
     /// The event.
     pub event: Discrete<'a>,
-    /// The game reads this text and throws it away.
-    pub unused: &'a [u8],
+    /// The name it has in the campaign editor. The game reads it and throws it away.
+    pub name: &'a [u8],
     /// The day it happens for the first time; the first day of a game is 1.
     pub day: u16,
     /// It happens again after so many days; 0 for never.
@@ -71,7 +79,7 @@ pub struct Timed<'a> {
 impl<'a> Timed<'a> {
     fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         let event = Discrete::read(reader)?;
-        Ok(Self { event, unused: reader.string16()?, day: reader.u16()?, every: reader.u16()? })
+        Ok(Self { event, name: reader.string16()?, day: reader.u16()?, every: reader.u16()? })
     }
 }
 
@@ -99,13 +107,13 @@ impl<'a> Triggerable<'a> {
 pub struct Continuous<'a> {
     /// What happens.
     pub script: Script<'a>,
-    /// Meaning unknown.
-    pub text: &'a [u8],
+    /// The name it has in the campaign editor. The game keeps it and has no use for it.
+    pub name: &'a [u8],
 }
 
 impl<'a> Continuous<'a> {
     fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
-        Ok(Self { script: Script::read(reader)?, text: reader.string16()? })
+        Ok(Self { script: Script::read(reader)?, name: reader.string16()? })
     }
 }
 
@@ -117,11 +125,20 @@ pub struct Players {
 }
 
 impl Players {
-    /// Everybody, as the game takes it where a file has no players.
-    const ALL: Self = Self { colours: 0x3f, minds: 3 };
+    /// Everybody on a map, as the game takes it where a file has no players.
+    pub const ALL: Self = Self { colours: 0x3f, minds: 3 };
 
     fn read(reader: &mut Reader<'_>) -> Result<Self, Error> {
         Ok(Self { colours: reader.u8()?, minds: reader.u8()? })
+    }
+
+    pub(crate) const fn new(colours: u8, minds: u8) -> Self {
+        Self { colours, minds }
+    }
+
+    /// The two bytes of the file.
+    pub(crate) const fn bytes(self) -> [u8; 2] {
+        [self.colours, self.minds]
     }
 
     /// The colours.
@@ -187,8 +204,8 @@ impl<'a> Continuous<'a> {
 pub struct GlobalPlaced<'a> {
     /// The event.
     pub event: Discrete<'a>,
-    /// The players; from version 1.
-    pub players: Players,
+    /// The players; from version 1, else [`Players::ALL`].
+    pub players: Option<Players>,
     /// The name.
     pub name: &'a [u8],
 }
@@ -197,7 +214,7 @@ impl<'a> GlobalPlaced<'a> {
     pub(crate) fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
         let version = version16(reader, "a placed event", 1)?;
         let event = Discrete::read(reader)?;
-        let players = if version >= 1 { Players::read(reader)? } else { Players::ALL };
+        let players = (version >= 1).then(|| Players::read(reader)).transpose()?;
         Ok(Self { event, players, name: reader.string16()? })
     }
 }
@@ -225,8 +242,8 @@ fn for_owners<'a, T>(
 pub struct OwnedContinuous<'a> {
     /// The event.
     pub event: Continuous<'a>,
-    /// Meaning unknown.
-    pub flag: bool,
+    /// Whether it is tried only while it is its owner's turn.
+    pub own_turn: bool,
     /// The owners.
     pub owners: Players,
 }
@@ -234,7 +251,7 @@ pub struct OwnedContinuous<'a> {
 impl<'a> OwnedContinuous<'a> {
     fn read(reader: &mut Reader<'a>, (): ()) -> Result<Self, Error> {
         version16(reader, "an event of an object", 0)?;
-        Ok(Self { event: Continuous::read(reader)?, flag: flag(reader)?, owners: Players::read(reader)? })
+        Ok(Self { event: Continuous::read(reader)?, own_turn: flag(reader)?, owners: Players::read(reader)? })
     }
 }
 
@@ -251,7 +268,7 @@ pub struct Events<'a> {
     /// | number | hero                | army         | town, mine, garrison              |
     /// |--------|---------------------|--------------|-----------------------------------|
     /// | 0      | before a combat     | is met       | is attacked                       |
-    /// | 1      | after a combat      | is defeated  | is taken                          |
+    /// | 1      | fell in a combat    | is defeated  | is taken                          |
     /// | 2      | after a combat won  | wins         | the attack is beaten back         |
     /// | 3      |                     |              | is visited by an army of its owner|
     pub built_in: Items<'a, ForOwners<Discrete<'a>>>,

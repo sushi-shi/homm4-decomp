@@ -135,6 +135,34 @@ impl<'a> Reader<'a> {
     }
 }
 
+/// Something together with the bytes that it was read from.
+#[derive(Clone, Copy, Debug)]
+pub struct Stored<'a, T> {
+    /// Where the bytes begin.
+    pub at: usize,
+    /// The bytes.
+    pub bytes: &'a [u8],
+    /// What they say.
+    pub item: T,
+}
+
+impl<'a, T> Stored<'a, T> {
+    /// Reads an item and keeps its bytes.
+    ///
+    /// # Errors
+    /// Those of `read`.
+    pub fn read<E>(reader: &mut Reader<'a>, read: impl FnOnce(&mut Reader<'a>) -> Result<T, E>) -> Result<Self, E> {
+        let at = reader.at;
+        let item = read(reader)?;
+        Ok(Self { at, bytes: &reader.bytes[at..reader.at], item })
+    }
+
+    /// The same bytes, seen as something else.
+    pub fn map<U>(self, see: impl FnOnce(T) -> U) -> Stored<'a, U> {
+        Stored { at: self.at, bytes: self.bytes, item: see(self.item) }
+    }
+}
+
 /// A stored sequence whose items have all been read once.
 ///
 /// It keeps where the items start and how to read one, and reads them again when asked: nothing is copied or
@@ -198,9 +226,19 @@ impl<'a, T, E, C: Copy> List<'a, T, E, C> {
         E: 'a,
         C: 'a,
     {
+        self.stored().map(|stored| stored.item)
+    }
+
+    /// The items with their bytes.
+    pub fn stored(&self) -> impl Iterator<Item = Stored<'a, T>> + 'a
+    where
+        T: 'a,
+        E: 'a,
+        C: 'a,
+    {
         let Self { count, mut items, context, read } = *self;
         // `read` accepted these bytes before and depends on nothing else.
-        (0..count).map_while(move |_| read(&mut items, context).ok())
+        (0..count).map_while(move |_| Stored::read(&mut items, |reader| read(reader, context)).ok())
     }
 }
 

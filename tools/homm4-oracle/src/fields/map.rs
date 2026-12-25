@@ -8,10 +8,10 @@
 use homm4_map::{
     Action, Army, Artifact, ArtifactTarget, Bits, Body, Boolean, Boxed, Brush, Brushes, Buildings, Campaign, Colour,
     Continuous, Creature, CutScene, Data, Discrete, Events, ForOwners, ForPlayers, GlobalPlaced, Group, Hero,
-    HeroAttribute, HeroTarget, Importance, Item, Items, Layer, Linkage, Map, MapHeader, Memory, Model, Numeric,
-    Obelisk, Object, OwnedContinuous, Page, Palette, Patrol, Pick, Player, PlayerLimit, PlayerTarget, Players,
-    Portrait, Position, PositionChoice, Quest, RandomMonster, Reward, Road, Rules, Scenarios, Script, Side, Spell,
-    SpellSet, Stack, Tile, Timed, Town, Transition, Triggerable,
+    HeroAttribute, Importance, Item, Items, Layer, Linkage, Map, MapHeader, Memory, Model, Numeric, Obelisk, Object,
+    OwnedContinuous, Page, Palette, Patrol, Player, PlayerLimit, PlayerTarget, Players, Portrait, Position,
+    PositionChoice, Quest, RandomMonster, Reward, Road, Rules, Scenarios, Script, Side, Spell, SpellSet, Stack, Tile,
+    Timed, Town, Transition, Triggerable,
 };
 use homm4_read::Reader;
 
@@ -26,38 +26,6 @@ fn text<T>(result: Result<T, homm4_map::Error>) -> Result<T, Failure> {
 /// 6 is nobody.
 fn owner(colour: Option<Colour>) -> u16 {
     colour.map_or(6, Colour::number)
-}
-
-fn side(side: Side) -> u8 {
-    match side {
-        Side::Own => 0,
-        Side::Garrison => 1,
-        Side::Other => 2,
-    }
-}
-
-fn stack(stack: Option<Side>) -> u8 {
-    stack.map_or(0, |of| side(of) + 1)
-}
-
-fn hero(hero: HeroTarget) -> u8 {
-    let HeroTarget::Of(pick, of) = hero else { return 0 };
-    let pick = match pick {
-        Pick::Any => 0,
-        Pick::Strongest => 1,
-        Pick::Weakest => 2,
-    };
-    1 + 3 * pick + side(of)
-}
-
-/// As scripts of version 2 number them.
-fn player(player: PlayerTarget) -> u16 {
-    match player {
-        PlayerTarget::Owner => 0,
-        PlayerTarget::Current => 1,
-        PlayerTarget::Other => 2,
-        PlayerTarget::Colour(colour) => 3 + colour.number(),
-    }
 }
 
 impl Fields {
@@ -229,7 +197,7 @@ impl Fields {
         self.number("placed", map.placed.len());
         for GlobalPlaced { event, players, name } in map.placed.iter() {
             self.discrete(&event);
-            self.players(players);
+            self.players(players.unwrap_or(Players::ALL));
             self.text("name", name);
         }
         for Obelisk { needed, rewards } in map.obelisks.iter() {
@@ -412,7 +380,7 @@ impl Fields {
             Data::RandomTemple(linkage) => self.linkage(linkage),
             Data::ObeliskMarker(distance) => self.number("distance", distance),
             Data::Prison(hero) => self.hero(hero),
-            Data::Quest(quest) => self.quest(quest),
+            Data::Quest(quest) => self.quest(&quest.item),
             Data::RandomMonster(RandomMonster { patrol, events, linkage, count }) => {
                 self.patrol(*patrol);
                 events.iter().for_each(|events| self.events(events, false));
@@ -432,13 +400,13 @@ impl Fields {
     fn quest(&mut self, quest: &Quest<'_>) {
         self.text("name", quest.name);
         self.text("log", quest.log);
-        self.text("first", quest.first);
-        self.text("again", quest.again);
-        self.script(&quest.visit);
-        self.boolean(&quest.condition);
-        quest.thanks.iter().for_each(|words| self.text("thanks", words));
-        quest.reward.iter().for_each(|script| self.script(script));
-        quest.after.iter().for_each(|words| self.text("after", words));
+        self.text("proposal", quest.proposal);
+        self.text("progress", quest.progress);
+        self.script(&quest.triggered);
+        self.boolean(&quest.condition.expression);
+        quest.question.iter().for_each(|words| self.text("question", words));
+        quest.completion.iter().for_each(|script| self.script(script));
+        quest.completed.iter().for_each(|words| self.text("completed", words));
     }
 
     fn town(&mut self, town: &Town<'_>) {
@@ -519,8 +487,8 @@ impl Fields {
         self.number("hit points", hero.bonus.hit_points);
         self.number("speed", hero.bonus.speed);
         self.number("spell points", hero.bonus.spell_points);
-        self.text("name", hero.name);
         self.text("biography", hero.biography);
+        self.text("name", hero.name);
         self.flag("has skills", hero.skills.is_some());
         if let Some(skills) = &hero.skills {
             self.numbers("masteries", skills.iter().map(|skill| skill.map_or(-1, |mastery| mastery.number().into())));
@@ -580,9 +548,9 @@ impl Fields {
 
     fn owned_continuous<'a>(&mut self, events: &Items<'a, OwnedContinuous<'a>>) {
         self.number("continuous", events.len());
-        for OwnedContinuous { event, flag, owners } in events.iter() {
+        for OwnedContinuous { event, own_turn, owners } in events.iter() {
             self.continuous(&event);
-            self.flag("event flag", flag);
+            self.flag("own turn", own_turn);
             self.players(owners);
         }
     }
@@ -601,7 +569,7 @@ impl Fields {
 
     fn timed(&mut self, event: &Timed<'_>) {
         self.discrete(&event.event);
-        self.text("unused", event.unused);
+        self.text("name", event.name);
         self.number("day", event.day);
         self.number("every", event.every);
     }
@@ -613,7 +581,7 @@ impl Fields {
 
     fn continuous(&mut self, event: &Continuous<'_>) {
         self.script(&event.script);
-        self.text("text", event.text);
+        self.text("name", event.name);
     }
 
     fn script(&mut self, script: &Script<'_>) {
@@ -651,7 +619,7 @@ impl Fields {
             Action::ClearVictoryMessage(target) => self.word_player("clear_v_msg", *target),
             Action::Combat(against, creatures, branches) => {
                 self.word("combat");
-                self.number("side", side(*against));
+                self.number("side", against.number());
                 self.stacks(Some(creatures));
                 self.actions(branches);
             }
@@ -671,23 +639,23 @@ impl Fields {
                     (true, HeroAttribute::SpellPoints) => "inc_max_mana",
                     (true, HeroAttribute::Speed) => "inc_speed",
                 });
-                self.number("hero", hero(*target));
+                self.number("hero", target.number());
                 self.number("by", by);
                 self.flag("lasting", *lasting);
             }
             Action::SpellPoints { up, hero: target, by } => {
                 self.word(if *up { "inc_mana" } else { "dec_mana" });
-                self.number("hero", hero(*target));
+                self.number("hero", target.number());
                 self.number("by", by);
             }
             Action::Luck { up, stack: target, by } => {
                 self.word(if *up { "inc_luck" } else { "dec_luck" });
-                self.number("stack", stack(*target));
+                self.number("stack", Side::stack_number(*target));
                 self.number("by", by);
             }
             Action::Morale { up, stack: target, by } => {
                 self.word(if *up { "inc_morale" } else { "dec_morale" });
-                self.number("stack", stack(*target));
+                self.number("stack", Side::stack_number(*target));
                 self.number("by", by);
             }
             Action::Population { up, dwelling, by } => {
@@ -704,21 +672,21 @@ impl Fields {
             }
             Action::GiveArtifacts(target, artifacts) => {
                 self.word("give_artifact");
-                self.number("stack", stack(*target));
+                self.number("stack", Side::stack_number(*target));
                 self.artifacts(artifacts);
             }
             Action::TakeArtifacts(target, artifacts) => {
                 self.word("rem_artifact");
-                self.number("stack", stack(*target));
+                self.number("stack", Side::stack_number(*target));
                 self.artifacts(artifacts);
             }
             Action::GiveCreatures(target, kind, count) => {
                 self.word("give_creature");
-                self.numbers("creatures", [side(*target).into(), kind.number(), *count]);
+                self.numbers("creatures", [target.number().into(), kind.number(), *count]);
             }
             Action::TakeCreatures(target, kind, count) => {
                 self.word("take_creature");
-                self.numbers("creatures", [side(*target).into(), kind.number(), *count]);
+                self.numbers("creatures", [target.number().into(), kind.number(), *count]);
             }
             Action::GiveMaterials(target, amounts) => {
                 self.word_player("give_material", *target);
@@ -730,27 +698,27 @@ impl Fields {
             }
             Action::GiveSkill(target, skill, mastery) => {
                 self.word("give_skill");
-                self.numbers("skill", [hero(*target).into(), skill.number(), mastery.number()]);
+                self.numbers("skill", [target.number().into(), skill.number(), mastery.number()]);
             }
             Action::RaiseSkill { hero: target, by, skill } => {
                 self.word("inc_skill");
-                self.numbers("skill", [hero(*target).into(), u16::from(*by), skill.number()]);
+                self.numbers("skill", [target.number().into(), u16::from(*by), skill.number()]);
             }
             Action::GiveSpell(target, spell) => {
                 self.word("give_spell");
-                self.numbers("spell", [hero(*target).into(), spell.number()]);
+                self.numbers("spell", [target.number().into(), spell.number()]);
             }
             Action::Movement(target, by) => {
                 self.word("inc_move");
-                self.numbers("move", [side(*target), *by]);
+                self.numbers("move", [target.number(), *by]);
             }
             Action::Experience(target, by) => {
                 self.word("inc_exp");
-                self.numbers("experience", [hero(*target).into(), *by]);
+                self.numbers("experience", [target.number().into(), *by]);
             }
             Action::Levels(target, by) => {
                 self.word("inc_level");
-                self.numbers("levels", [hero(*target), *by]);
+                self.numbers("levels", [target.number(), *by]);
             }
             Action::Nothing => self.word("no_op"),
             Action::Win(target) => self.word_player("win", *target),
@@ -779,7 +747,7 @@ impl Fields {
 
     fn word_player(&mut self, word: &str, target: PlayerTarget) {
         self.word(word);
-        self.number("player", player(target));
+        self.number("player", target.number());
     }
 
     fn word_text(&mut self, word: &str, words: &[u8]) {
@@ -807,22 +775,22 @@ impl Fields {
             Boolean::Variable(name) => return self.word_text("var", name),
             Boolean::ArmyHasAlignment(target, kind) => {
                 self.word("has_alignment");
-                return self.numbers("town kind", [side(*target), *kind]);
+                return self.numbers("town kind", [target.number(), *kind]);
             }
             Boolean::ArmyHasHero(target, name) => {
                 self.word("has_hero");
-                self.number("side", side(*target));
+                self.number("side", target.number());
                 return self.text("text", name);
             }
             Boolean::CanLearn(target, skill, mastery) => {
                 self.word("give_skill?");
-                return self.numbers("skill", [hero(*target).into(), skill.number(), mastery.number()]);
+                return self.numbers("skill", [target.number().into(), skill.number(), mastery.number()]);
             }
             Boolean::HasArtifact(target, artifact) => {
                 self.word("has_artifact");
                 match target {
-                    ArtifactTarget::Player(target) => self.number("player", player(*target)),
-                    ArtifactTarget::Stack(target) => self.number("stack", stack(*target)),
+                    ArtifactTarget::Player(target) => self.number("player", target.number()),
+                    ArtifactTarget::Stack(target) => self.number("stack", Side::stack_number(*target)),
                 }
                 return self.artifact(*artifact);
             }
@@ -871,23 +839,23 @@ impl Fields {
             }
             Numeric::Creatures(target, kind) => {
                 self.word("creatures");
-                return self.numbers("creatures", [side(*target).into(), kind.number()]);
+                return self.numbers("creatures", [target.number().into(), kind.number()]);
             }
             Numeric::AllCreatures(target) => {
                 self.word("total_creatures");
-                return self.number("side", side(*target));
+                return self.number("side", target.number());
             }
             Numeric::AllHeroes(target) => {
                 self.word("total_heroes");
-                return self.number("side", side(*target));
+                return self.number("side", target.number());
             }
             Numeric::Level(target) => {
                 self.word("exp_level");
-                return self.number("hero", hero(*target));
+                return self.number("hero", target.number());
             }
             Numeric::Mastery(target, skill) => {
                 self.word("mastery");
-                return self.numbers("skill", [hero(*target).into(), skill.number()]);
+                return self.numbers("skill", [target.number().into(), skill.number()]);
             }
             Numeric::Materials(target, material) => {
                 self.word_player("materials", *target);

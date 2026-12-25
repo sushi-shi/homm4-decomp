@@ -90,6 +90,15 @@ impl HeroTarget {
             _ => Self::Of(Pick::Weakest, Side::Other),
         })
     }
+
+    /// The number in the file.
+    #[must_use]
+    pub const fn number(self) -> u8 {
+        match self {
+            Self::This => 0,
+            Self::Of(pick, of) => 1 + 3 * pick as u8 + of.number(),
+        }
+    }
 }
 
 impl Side {
@@ -110,6 +119,21 @@ impl Side {
             2 => Some(Self::Garrison),
             _ => Some(Self::Other),
         })
+    }
+
+    /// The number in the file.
+    #[must_use]
+    pub const fn number(self) -> u8 {
+        self as u8
+    }
+
+    /// The number of a side, or of the hero with the event, where a file can have both.
+    #[must_use]
+    pub const fn stack_number(stack: Option<Self>) -> u8 {
+        match stack {
+            None => 0,
+            Some(side) => 1 + side.number(),
+        }
     }
 }
 
@@ -144,14 +168,25 @@ impl PlayerTarget {
             3.. => Self::Colour(Colour::check(reader.at() - 1, number - 3)?),
         })
     }
+
+    /// The number in a file from version 2 of scripts.
+    #[must_use]
+    pub const fn number(self) -> u16 {
+        match self {
+            Self::Owner => 0,
+            Self::Current => 1,
+            Self::Other => 2,
+            Self::Colour(colour) => 3 + colour.number(),
+        }
+    }
 }
 
 /// A number of a hero that a script can raise or lower.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HeroAttribute {
-    /// `damage`
+    /// `damage`, which the campaign editor calls attack.
     Damage,
-    /// `max_hp`: hit points.
+    /// `max_hp`: hit points, which the campaign editor calls defense.
     HitPoints,
     /// `max_mana`: spell points.
     SpellPoints,
@@ -534,11 +569,21 @@ impl<'a> Boolean<'a> {
             _ => return Err(Why::Word { at: word.at, what: WHAT }.into()),
         })
     }
+}
 
-    /// A boolean with its own version in front, as quests have it.
-    pub(crate) fn versioned(reader: &mut Reader<'a>) -> Result<Self, Error> {
+/// A boolean with the version that its whole tree was written with, as quests have it.
+#[derive(Clone, Copy, Debug)]
+pub struct Condition<'a> {
+    /// The version. The game takes any number.
+    pub version: u16,
+    /// What must be true.
+    pub expression: Boolean<'a>,
+}
+
+impl<'a> Condition<'a> {
+    pub(crate) fn read(reader: &mut Reader<'a>) -> Result<Self, Error> {
         let version = reader.u16()?;
-        Self::read(reader, Place::top(version))
+        Ok(Self { version, expression: Boolean::read(reader, Place::top(version))? })
     }
 }
 
@@ -549,7 +594,7 @@ pub enum Numeric<'a> {
     Literal(i32),
     /// `var`: a variable.
     Variable(&'a [u8]),
-    /// `neg`: the other sign.
+    /// `neg`: the other sign by its name, but the game gives 1 for 0 and 0 for all others (`0x0081fc20`).
     Negative(Parts<'a, Numeric<'a>>),
     /// `+`
     Sum(Parts<'a, Numeric<'a>>),
@@ -557,9 +602,9 @@ pub enum Numeric<'a> {
     Difference(Parts<'a, Numeric<'a>>),
     /// `*`
     Product(Parts<'a, Numeric<'a>>),
-    /// `/`
+    /// `/`. The game gives the second number, or 1 if the quotient is 0 (`0x0081fbe0`).
     Quotient(Parts<'a, Numeric<'a>>),
-    /// `%`
+    /// `%`. The game gives the second number, or 1 if the remainder is 0 (`0x0081fc00`).
     Remainder(Parts<'a, Numeric<'a>>),
     /// `rand`: any number from the first to the second; the first is not below 0, the second not below the first.
     Random(i32, i32),
@@ -585,7 +630,7 @@ pub enum Numeric<'a> {
     Mastery(HeroTarget, Skill),
     /// `materials`: how much a player has of one of the seven materials.
     Materials(PlayerTarget, u8),
-    /// `player`: number of a player.
+    /// `player`: number of a player by its name, but the game gives 0 for everybody.
     Player(PlayerTarget),
 }
 

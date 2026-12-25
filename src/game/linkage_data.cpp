@@ -3,6 +3,7 @@
 #include "linkage_data.h"
 
 #include "adventure_map.h"
+#include "player.h"
 #include "streambuf_operators.h"
 #include "town.h"
 #include "va.h"

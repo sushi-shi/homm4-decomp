@@ -14,6 +14,7 @@
 #include "format_string.h"
 #include "interface_help.h"
 #include "key_code.h"
+#include "player.h"
 #include "player_color.h"
 #include "standard_fonts.h"
 #include "text_window.h"

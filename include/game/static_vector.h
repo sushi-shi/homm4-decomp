@@ -10,7 +10,7 @@
 #include <new>
 #include <stddef.h>
 
-template <class t_type, int t_size>
+template <class t_type, size_t t_size>
 class t_static_vector
 {
 public:
@@ -62,7 +62,7 @@ private:
 	char   m_rest[(t_size - 1) * sizeof(t_type)];
 };
 
-template <class t_type, int t_size>
+template <class t_type, size_t t_size>
 inline t_static_vector<t_type, t_size>::t_static_vector()
 {
 	iterator element = begin() + 1;
@@ -83,7 +83,7 @@ inline t_static_vector<t_type, t_size>::t_static_vector()
 	}
 }
 
-template <class t_type, int t_size>
+template <class t_type, size_t t_size>
 inline t_static_vector<t_type, t_size>::t_static_vector(t_type const& value)
 	: m_first(value)
 {
@@ -105,7 +105,7 @@ inline t_static_vector<t_type, t_size>::t_static_vector(t_type const& value)
 	}
 }
 
-template <class t_type, int t_size>
+template <class t_type, size_t t_size>
 inline t_static_vector<t_type, t_size>::t_static_vector(t_static_vector const& other)
 	: m_first(other.m_first)
 {
@@ -128,7 +128,7 @@ inline t_static_vector<t_type, t_size>::t_static_vector(t_static_vector const& o
 	}
 }
 
-template <class t_type, int t_size>
+template <class t_type, size_t t_size>
 inline t_static_vector<t_type, t_size>::~t_static_vector()
 {
 	iterator element = end();
@@ -140,7 +140,7 @@ inline t_static_vector<t_type, t_size>::~t_static_vector()
 	}
 }
 
-template <class t_type, int t_size>
+template <class t_type, size_t t_size>
 inline t_static_vector<t_type, t_size> const& t_static_vector<t_type, t_size>::operator=(t_static_vector const& other)
 {
 	if (this != &other)

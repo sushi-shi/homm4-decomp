@@ -15,26 +15,26 @@
 #include <vector>
 
 #include "abstract_adventure_map.h"
+#include "adventure_events_playback.h"
 #include "adventure_object_global_id.h"
 #include "adventure_tile.h"
 #include "artifact_ai_importance_map.h"
 #include "artifact_set.h"
 #include "bool_array.h"
 #include "campaign_file_ref.h"
-#include "carryover_data.h"
+#include "caravan_set.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
 #include "default_heroes.h"
 #include "difficulty.h"
-#include "global_event.h"
 #include "isometric_map.h"
+#include "level_map_point_2d_list.h"
 #include "map_size.h"
 #include "minimum_maximum.h"
 #include "obelisk_data.h"
 #include "obelisk_marker.h"
 #include "owned_ptr.h"
 #include "path_search_type.h"
-#include "player.h"
 #include "respawn_point.h"
 #include "saved_game_header.h"
 #include "scenario_cut_scene_info.h"
@@ -55,12 +55,18 @@ class t_adv_shipyard;
 class t_adv_subterranean_gate;
 class t_adventure_event_base;
 class t_caravan_cache_manager;
+class t_player;
+class t_carryover_data;
 class t_network_player_map;
 class t_saved_combat;
 class t_adv_teleporter_exit;
 class t_adv_whirlpool;
 class t_adventure_object_cache_manager;
 class t_gateway;
+class t_global_continuous_event;
+class t_global_placed_event;
+class t_global_timed_event;
+class t_global_triggerable_event;
 class t_visibility_point;
 class t_adventure_ai;
 class t_adventure_frame;
@@ -73,7 +79,6 @@ class t_ownable_garrisonable_adv_object;
 class t_path_arrow;
 class t_selection_marker;
 class t_hero;
-class t_level_map_point_2d_list;
 class t_map_header;
 class t_owned_adv_object;
 class t_progress_handler;
@@ -97,6 +102,10 @@ int const k_days_in_week = 7;
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {
+	class t_town_list : public std::list<t_counted_ptr<t_town> >
+	{
+	};
+
 public:
 	// The player has been told already why the map cannot be read.
 	class t_read_failure_no_message : public std::exception
@@ -330,13 +339,21 @@ public:
 		m_winning_team = team;
 		m_victory_timer = 3;
 	}
+	int get_town_count() const
+	{
+		return m_towns.size();
+	}
 	int get_total_income() const
 	{
 		return m_total_income;
 	}
-	int get_town_count() const
+	t_difficulty get_player_difficulty() const
 	{
-		return m_towns.size();
+		return m_difficulty;
+	}
+	int get_map_number() const // in the campaign
+	{
+		return m_map_number;
 	}
 	int get_turn_duration_index() const // in milliseconds, in spite of the name; 0 without a limit
 	{
@@ -597,10 +614,6 @@ public:
 		return m_is_multi_scenario;
 	}
 	bool is_password_protected() const;
-	int get_map_number() const // in the campaign
-	{
-		return m_map_number;
-	}
 	bool guards_can_move() const
 	{
 		return m_guards_can_move;
@@ -644,10 +657,6 @@ public:
 	int get_saved_game_version() const
 	{
 		return m_saved_game_version;
-	}
-	t_difficulty get_player_difficulty() const
-	{
-		return m_difficulty;
 	}
 	std::vector<t_adv_magi_eye> const& get_magi_eyes() const
 	{
@@ -784,10 +793,6 @@ protected:
 	int place_object(t_adventure_object* object, t_adv_map_point point); // returns its number
 
 private:
-	class t_town_list : public std::list<t_counted_ptr<t_town> >
-	{
-	};
-
 	typedef std::map<t_counted_const_ptr<t_adv_ferry>, int>         t_ferry_group_map;
 	typedef std::vector<t_counted_const_ptr<t_adv_ferry> >          t_ferry_group;
 	typedef std::map<unsigned int, t_counted_ptr<t_adventure_object> > t_global_id_map;
@@ -906,8 +911,8 @@ private:
 	t_timed_event_vector                  m_timed_events;
 	int                                   m_total_income; // in gold a day, of all towns and mines on the map, whoever owns them
 	t_town_list                           m_towns;
-	int                                   m_turn_duration;
-	int                                   m_turn_time; // what the player has used of it
+	unsigned long                         m_turn_duration;
+	unsigned long                         m_turn_time; // what the player has used of it
 	t_triggerable_event_vector            m_triggerable_events;
 	t_continuous_event_vector             m_continuous_events;
 	t_artifact_set                        m_used_artifacts; // they are not found again before all others were

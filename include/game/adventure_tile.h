@@ -18,6 +18,28 @@ class t_creature_array;
 
 enum t_path_search_type;
 
+// A corner of the tiles.
+class t_adventure_tile_vertex : public t_abstract_adventure_tile_vertex
+{
+public:
+	t_adventure_tile_vertex()
+		: m_bridge_height(0)
+	{
+	}
+
+	int get_bridge_height() const
+	{
+		return m_bridge_height;
+	}
+	void set_bridge_height(int height)
+	{
+		m_bridge_height = height;
+	}
+
+private:
+	unsigned short m_bridge_height; // of the ground where there is no bridge
+};
+
 class t_adventure_tile : public t_abstract_adventure_tile
 {
 public:
@@ -165,28 +187,6 @@ private:
 	unsigned char    m_ramp_open_counts[2]; // by edge
 	unsigned char    m_right_trigger_counts[2];
 	std::vector<int> m_triggers[2]; // on the ground and on a bridge
-};
-
-// A corner of the tiles.
-class t_adventure_tile_vertex : public t_abstract_adventure_tile_vertex
-{
-public:
-	t_adventure_tile_vertex()
-		: m_bridge_height(0)
-	{
-	}
-
-	int get_bridge_height() const
-	{
-		return m_bridge_height;
-	}
-	void set_bridge_height(int height)
-	{
-		m_bridge_height = height;
-	}
-
-private:
-	unsigned short m_bridge_height; // of the ground where there is no bridge
 };
 
 #endif

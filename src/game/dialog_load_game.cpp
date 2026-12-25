@@ -25,6 +25,7 @@ t_dialog_load_game::t_dialog_load_game(t_window* parent, bool is_network_game)
 	: t_dialog_file(k_bitmaps.get(), parent), m_is_network_game(is_network_game)
 {
 	t_screen_point      position;
+	t_screen_rect       rect; // Dead in retail (never used).
 	t_help_block const& help = get_help_block("load_game");
 
 	position = m_bitmaps->find("load_location")->get_rect().top_left() + m_offset;

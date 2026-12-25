@@ -118,7 +118,11 @@ impl<'a> Part<'a> for Object<'a> {
     }
 
     fn label(&self) -> Option<Label<'a>> {
-        self.id.and_then(|id| id.label())
+        let kind = match self.body {
+            Body::Army(_) => b"army",
+            Body::Thing(model, _) => model.kind.part.word.0,
+        };
+        self.id.map(|id| Label::Object(id.0, kind))
     }
 }
 
@@ -364,6 +368,7 @@ impl<'a, T: Part<'a> + Known> Part<'a> for ShortVersioned<T> {
     }
 
     fn show(&self, view: &mut dyn View) {
+        inside(view, Name::Field("version"), |view| view.value(Sort::Set, &self.version));
         self.part.show(view);
     }
 }

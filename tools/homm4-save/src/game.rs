@@ -9,7 +9,7 @@ use crate::{
     AdventureAi, Artifact, Artifacts, As, Buffer, Caravan, CaravanCaches, Carryover, Cells, Corners, CutScene, Each,
     Error, Frame, Header, Hero, Id, Importance, Known, Listed, MapEvents, Material, Maybe, Name, ObeliskColour, Object,
     ObjectCache, Optional, Part, Patrol, Place, Player, Point, ReplayEvent, SameVersion, SavedCombat, Set, Shroud,
-    Shrouds, Sort, Text, Tile, Tiles, TownKind, UnplacedMapEvents, Versioned, View, Why,
+    Shrouds, SizedSet, Sort, Text, Tile, Tiles, TownKind, UnplacedMapEvents, Versioned, View, Why,
 };
 
 /// A saved game: a file `.h4s`, unpacked.
@@ -115,13 +115,13 @@ record! {
         /// One for each hero of the game's list.
         allowed_heroes: Listed<'a, u16, bool> [13..],
         allowed_skills: Skills<'a> [13..],
-        allowed_spells: SizedSpells<'a> [13..],
+        allowed_spells: SizedSet<'a, Spell> [13..],
         old_conditions: Conditions<'a> [16..46],
         conditions: Each<'a, Colour, Conditions<'a>> [46..],
         previous_month_creature: Maybe<u16, CreatureKind, 0xffff> [18..],
         next_month_creature: Maybe<u16, CreatureKind, 0xffff> [18..],
         respawn_points: SameVersion<'a, u16, RespawnPoint> [18..],
-        ai: AdventureAi,
+        ai: AdventureAi [15..],
         artifact_importance: Versioned<ArtifactImportance<'a>> [28..],
         parchment_importance: Versioned<SpellImportance<'a>> [28..],
         scroll_importance: Versioned<SpellImportance<'a>> [28..],
@@ -330,30 +330,6 @@ impl<'a> Part<'a> for Skills<'a> {
 
     fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
         writer.u8(0)?;
-        self.0.write(writer)
-    }
-
-    fn show(&self, view: &mut dyn View) {
-        self.0.show(view);
-    }
-}
-
-/// The spells that a map allows, with the number of bits in front.
-#[derive(Clone, Copy, Debug)]
-pub struct SizedSpells<'a>(pub Set<'a, Spell>);
-
-impl<'a> Part<'a> for SizedSpells<'a> {
-    fn read(reader: &mut Reader<'a>, place: Place) -> Result<Self, Error> {
-        let at = reader.at();
-        // An older game with fewer spells writes fewer bits.
-        match reader.u16()? {
-            Spell::COUNT => Ok(Self(Set::read(reader, place)?)),
-            found => Err(Why::Value { at, what: "the size of a set of spells", found: found.into() }.into()),
-        }
-    }
-
-    fn write(&self, writer: &mut Writer<'_>) -> Result<(), Full> {
-        writer.u16(Spell::COUNT)?;
         self.0.write(writer)
     }
 

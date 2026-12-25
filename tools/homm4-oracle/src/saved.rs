@@ -1,5 +1,7 @@
 //! Saved games: everything they say, one line for each value, and what is different in two of them.
 
+mod compare;
+
 use std::collections::HashMap;
 use std::fmt::{Display, Write};
 use std::io::Read;
@@ -9,6 +11,8 @@ use homm4_read::{Reader, Writer};
 use homm4_save::{Name, Package, Packing, SavedGame, Sort, View};
 
 use crate::archive::Failure;
+
+pub use compare::compare;
 
 /// Reads a saved game up to its last byte.
 fn read(bytes: &[u8]) -> Result<SavedGame<'_>, Failure> {
@@ -34,9 +38,29 @@ fn unpack(package: &dyn Package) -> Result<Vec<u8>, Failure> {
     })
 }
 
+/// What a part is called inside the part around it.
+#[derive(Clone, Debug, PartialEq, Eq, Hash)]
+enum Title {
+    Field(&'static str),
+    Number(usize),
+    /// Each label only once in a list: the second one with the same words gets a number behind it.
+    Label(Box<str>),
+}
+
+impl Title {
+    /// Writes it behind the path of the part around it.
+    fn add_to(&self, path: &mut String) {
+        match self {
+            Self::Field(name) if path.is_empty() => path.push_str(name),
+            Self::Field(name) => write!(path, ".{name}").expect("a string takes everything"),
+            Self::Number(number) => write!(path, "[{number}]").expect("a string takes everything"),
+            Self::Label(label) => write!(path, "[{label}]").expect("a string takes everything"),
+        }
+    }
+}
+
 /// The path to a part, such as `map.objects[#12 army].place.row`.
-///
-/// Items of a list with the same label get a number behind it, so that no two parts have the same path.
+/// No two parts of a game have the same.
 #[derive(Default)]
 struct Path {
     text: String,
@@ -45,28 +69,25 @@ struct Path {
 }
 
 impl Path {
-    fn open(&mut self, name: Name<'_>) {
-        let before = self.text.len();
-        match name {
-            Name::Field(name) if before == 0 => self.text.push_str(name),
-            Name::Field(name) => write!(self.text, ".{name}").expect("a string takes everything"),
-            Name::Number(number) => write!(self.text, "[{number}]").expect("a string takes everything"),
+    fn open(&mut self, name: Name<'_>) -> Title {
+        let title = match name {
+            Name::Field(name) => Title::Field(name),
+            Name::Number(number) => Title::Number(number),
             Name::Label(label) => {
-                let label = label.to_string();
-                let seen = self.open.last_mut().map_or(1, |(_, labels)| {
+                let mut label = label.to_string();
+                if let Some((_, labels)) = self.open.last_mut() {
                     let seen = labels.entry(label.clone()).or_default();
                     *seen += 1;
-                    *seen
-                });
-                self.text.push('[');
-                self.text.push_str(&label);
-                if seen > 1 {
-                    write!(self.text, " ({seen})").expect("a string takes everything");
+                    if *seen > 1 {
+                        write!(label, " ({seen})").expect("a string takes everything");
+                    }
                 }
-                self.text.push(']');
+                Title::Label(label.into())
             }
-        }
-        self.open.push((before, HashMap::new()));
+        };
+        self.open.push((self.text.len(), HashMap::new()));
+        title.add_to(&mut self.text);
+        title
     }
 
     fn close(&mut self) {

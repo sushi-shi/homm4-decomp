@@ -40,8 +40,8 @@ pub use ai::{AdventureAi, MapValues};
 pub use army::{Actor, ActorAction, Army, Direction, LevelPoint, ScreenPoint};
 pub use artifact::{
     Ability, AlignedBonus, Artifact, ArtifactLevel, ArtifactOrNone, ArtifactSet, Artifacts, CreatureGrowth, Damage,
-    Effect, Fragment, InCombat, Income, MagicWeapon, Movement, OneAbility, OneSkill, OneSpell, Properties, Slot,
-    SpellCharges, SpellCost, SpellWithAttack, Spells, Strength, Target, Zero,
+    Effect, Fragment, InCombat, Income, MagicWeapon, Movement, OneAbility, OneSkill, OneSpell, Properties, SizedSet,
+    Slot, SpellCharges, SpellCost, SpellWithAttack, Spells, Strength, Target, Zero,
 };
 pub use buffer::{Buffer, CaravanState, Contents, ObjectState, Package, Packing, Shrouds, Tiles, WholeObject};
 pub use caravan::{Caravan, CaravanCache, CaravanCaches, CaravanCopy, ObjectCache, SmallPlace};

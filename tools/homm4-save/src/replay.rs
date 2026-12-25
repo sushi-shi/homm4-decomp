@@ -39,7 +39,7 @@ choice! {
 
 record! {
     /// What each event has; `t_adventure_event_base::write`.
-    pub struct Happened {
+    pub struct Happened[object] {
         object: Id,
         player: i32,
         /// Counted by the map.
@@ -49,7 +49,7 @@ record! {
 
 record! {
     /// Something moves; `t_adventure_event_mover::write` at `0x0049b1c0`.
-    pub struct Moved<'a> {
+    pub struct Moved<'a>[event] {
         old_start: LevelPoint [..30],
         old_destination: LevelPoint [..30],
         start: Point [30..],
@@ -126,7 +126,7 @@ record! {
 
 record! {
     /// Something appears.
-    pub struct Placed<'a> {
+    pub struct Placed<'a>[event] {
         object: Stored<Buffer<'a, WholeObject>>,
         event: Happened,
     }
@@ -134,7 +134,7 @@ record! {
 
 record! {
     /// Something goes away.
-    pub struct Removed<'a> {
+    pub struct Removed<'a>[event] {
         object: Stored<Buffer<'a, WholeObject>>,
         /// As it was before the events.
         state: Stored<Buffer<'a, ObjectState>> [28..],
@@ -145,7 +145,7 @@ record! {
 
 record! {
     /// An army comes out somewhere else.
-    pub struct Teleported {
+    pub struct Teleported[event] {
         old_from: LevelPoint [..30],
         from: Point [30..],
         to: LevelPoint,
@@ -155,7 +155,7 @@ record! {
 
 record! {
     /// Something changes.
-    pub struct Updated<'a> {
+    pub struct Updated<'a>[event] {
         old_state: Stored<Buffer<'a, ObjectState>>,
         new_state: Stored<Buffer<'a, ObjectState>>,
         has_new_picture: bool [55..],
@@ -165,7 +165,7 @@ record! {
 
 record! {
     /// Somebody sees more of the map.
-    pub struct Uncovered {
+    pub struct Uncovered[event] {
         direction: Maybe<i32, Direction>,
         place: Point,
         by: Id,
@@ -175,7 +175,7 @@ record! {
 
 record! {
     /// A picture does something else.
-    pub struct NewAction {
+    pub struct NewAction[event] {
         action: As<i32, ActorAction>,
         event: Happened,
     }
@@ -183,7 +183,7 @@ record! {
 
 record! {
     /// Something gets another owner.
-    pub struct NewOwner {
+    pub struct NewOwner[event] {
         /// 1 for an army, 2 for anything else.
         kind: i32,
         new_owner: i32,
@@ -194,7 +194,7 @@ record! {
 
 record! {
     /// A spell is seen at an army.
-    pub struct ShownEffect {
+    pub struct ShownEffect[event] {
         army: Id,
         effect: As<i32, SpellEffect>,
         run_modal: bool,
@@ -204,7 +204,7 @@ record! {
 
 record! {
     /// An army looks at what it comes to.
-    pub struct Looked {
+    pub struct Looked[event] {
         direction: Maybe<i32, Direction>,
         event: Happened,
     }
@@ -212,7 +212,7 @@ record! {
 
 record! {
     /// A caravan leaves, or it is no more.
-    pub struct CaravanEvent<'a> {
+    pub struct CaravanEvent<'a>[event] {
         caravan: Buffer<'a, CaravanState>,
         id: Id,
         version: u16,
@@ -222,7 +222,7 @@ record! {
 
 record! {
     /// A caravan changes.
-    pub struct UpdatedCaravan<'a> {
+    pub struct UpdatedCaravan<'a>[event] {
         new_state: Buffer<'a, CaravanState>,
         old_state: Buffer<'a, CaravanState>,
         id: Id,

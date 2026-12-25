@@ -57,6 +57,8 @@ pub enum Label<'a> {
     Text(&'a [u8]),
     /// The number that the game gives to an object for as long as it exists.
     Id(u32),
+    /// The same with the word for its kind.
+    Object(u32, &'a [u8]),
 }
 
 impl Display for Label<'_> {
@@ -64,6 +66,7 @@ impl Display for Label<'_> {
         match self {
             Self::Text(text) => Quoted(text).fmt(f),
             Self::Id(id) => write!(f, "#{id}"),
+            Self::Object(id, kind) => write!(f, "#{id} {}", kind.escape_ascii()),
         }
     }
 }

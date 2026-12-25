@@ -322,6 +322,8 @@ include/game/material_values.h	0	0
 src/game/material_values.cpp	3	0	
 include/game/memory_buffer.h	0	0	
 src/game/memory_buffer.cpp	28	0	merge_buffers_for_read: 2002 has one local more that nothing reads
+include/game/memory_manager.h	0	0	
+src/game/memory_manager.cpp	7	0	g_unused_function and g_unused_buffer: what they were for is not known
 include/game/memory_window.h	0	0	
 src/game/memory_window.cpp	6	0	
 include/game/menu_commands.h	0	0	
@@ -359,6 +361,8 @@ include/game/network_address.h	0	0
 src/game/network_address.cpp	10	0	
 include/game/network_application_description.h	0	0	
 src/game/network_application_description.cpp	9	0	
+include/game/network_combat.h	0	0	
+src/game/network_combat.cpp	18	0	send_combat_start: which locals the original has is not known
 include/game/network_direct_connect.h	0	0	m_unknown_d0: no name for it
 include/game/network_event_playback.h	0	0	
 src/game/network_event_playback.cpp	9	0	

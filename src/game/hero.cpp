@@ -338,7 +338,7 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 		for (int i = 0; i < skills.size(); i++)
 			learn_skill(skills[i]);
 	}
-	set_spell_points(get_maximum_spell_points());
+	m_spell_points = get_maximum_spell_points();
 	m_unknown_9c = -1;
 	m_ai_spell_offense = 0;
 }
@@ -384,8 +384,10 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 		m_skills[skill] = data.get_mastery(skill);
 	for (t_stat_type stat = t_stat_type(0); stat < k_stat_count; enum_incr(stat))
 	{
-		if (data.get_bonus(stat) != 0)
-			add_bonus(stat, data.get_bonus(stat));
+		int bonus = data.get_bonus(stat);
+
+		if (bonus != 0)
+			add_bonus(stat, bonus);
 	}
 }
 
@@ -644,6 +646,10 @@ bool t_hero::equip(t_artifact const& artifact)
 
 	switch (slot)
 	{
+	case k_artifact_slot_both_hands:
+		if (m_artifacts[k_artifact_slot_left_hand].get_icon() != k_artifact_none)
+			return false;
+		return equip(artifact, k_artifact_slot_right_hand);
 	case k_artifact_slot_miscellaneous:
 		for (slot = k_artifact_slot_misc_1; slot <= k_artifact_slot_misc_4; enum_incr(slot))
 		{
@@ -651,10 +657,6 @@ bool t_hero::equip(t_artifact const& artifact)
 				return true;
 		}
 		return false;
-	case k_artifact_slot_both_hands:
-		if (m_artifacts[k_artifact_slot_left_hand].get_icon() != k_artifact_none)
-			return false;
-		return equip(artifact, k_artifact_slot_right_hand);
 	case k_artifact_slot_ring:
 		if (equip(artifact, k_artifact_slot_right_ring))
 			return true;

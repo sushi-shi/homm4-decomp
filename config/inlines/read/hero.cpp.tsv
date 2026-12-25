@@ -17,7 +17,7 @@ increase_existing_skills(const t_hero &, std::vector<t_skill> &, const t_adventu
 read_skills_from_map(std::streambuf &, int, std::vector<t_skill> &)	040058e7057c	read beside 2002, nothing lost
 receive_max_level_reached(t_network_message *, t_window *)	1311ef01a2fc	read beside 2002, nothing lost
 show_max_level_reached(const t_hero &, t_window *)	ec9f21390d46	read beside 2002, nothing lost
-t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	Complete has the sets of artifacts
+t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	Complete has the sets of artifacts; left: 2002 has three calls (0x25, 0x47, 0x68), the first without an argument; which one it is and the form of its loop are not known
 t_hero::add(const t_artifact &, bool)	a9052cd31354	read beside 2002, nothing lost
 t_hero::add_experience_level()	b1f9e68f059e	read beside 2002, nothing lost
 t_hero::add_primary_skill(std::vector<t_skill> &, const t_adventure_map &, bool *) const	96cccec5df35	read beside 2002, nothing lost
@@ -41,7 +41,7 @@ t_hero::clone() const	74ff2b7f75f4	read beside 2002, nothing lost
 t_hero::compute_scouting_range() const	4a87b3f6a78e	read beside 2002, nothing lost
 t_hero::derandomize(t_adventure_map &, t_player *)	6633175ee546	open; as 2002 but for the size of t_default_hero, which has two names more in Complete
 t_hero::do_summoning(t_creature_array &)	2b6211627e92	read beside 2002, nothing lost
-t_hero::equip(const t_artifact &)	39dc9d9db30f	as 2002 in size and first calls; 2002 has the ring first, and another form for the first ring
+t_hero::equip(const t_artifact &)	5b008aaaeada	the cases stand as in 2002: both hands, miscellaneous, ring; equal now; before: as 2002 in size and first calls; 2002 has the ring first, and another form for the first ring
 t_hero::equip(const t_artifact &, t_artifact_slot)	fccd11c491b5	read beside 2002, nothing lost
 t_hero::execute_script(t_hero_scriptable_event, const t_script_context_hero &)	66f72960d4aa	execute was virtual in 2002
 t_hero::get_accusative_pronoun() const	db6baaf9634b	read beside 2002, nothing lost
@@ -52,7 +52,7 @@ t_hero::get_army_move_cost(t_terrain_type) const	196e43e3689a	read beside 2002, 
 t_hero::get_army_move_multiplier(bool) const	f365fe308905	read beside 2002, nothing lost
 t_hero::get_class_description() const	8f0fce69ee9d	read beside 2002, nothing lost
 t_hero::get_class_name() const	ad2810db8ebd	read beside 2002, nothing lost
-t_hero::get_combat_model(double) const	7047d9be06e4	Complete has the own models of a hero
+t_hero::get_combat_model(double) const	7047d9be06e4	compiled without the hero's own model: equal
 t_hero::get_combat_movement() const	2e9274788fab	read beside 2002, nothing lost
 t_hero::get_const_hero() const	53dedd0ef0a7	read beside 2002, nothing lost
 t_hero::get_damage_high() const	d83b29ff1d40	read beside 2002, nothing lost
@@ -110,7 +110,7 @@ t_hero::has_ability(t_creature_ability) const	69bb8ee9f5ac	read beside 2002, not
 t_hero::has_visited(const t_single_use_object &) const	318d24597523	read beside 2002, nothing lost
 t_hero::has_visited(int) const	dccf8e20af09	read beside 2002, nothing lost
 t_hero::initialize()	1567f8ae9314	read beside 2002, nothing lost
-t_hero::initialize(t_adventure_map &, const t_default_hero &)	aa4610bb46a5	two names of models more in Complete; learn_skill and check_level had fewer parameters in 2002
+t_hero::initialize(t_adventure_map &, const t_default_hero &)	aa4610bb46a5	compiled without the names of the models and the number of the biography, with 2002's parameters of learn_skill, check_level and update_class: equal
 t_hero::is_active() const	cb70d2462db1	read beside 2002, nothing lost
 t_hero::is_dead() const	e7cd8737a616	read beside 2002, nothing lost
 t_hero::is_native_terrain(t_terrain_type) const	19f0a320840d	read beside 2002, nothing lost
@@ -126,10 +126,10 @@ t_hero::mark_eluded(const t_army &)	0c680194e219	read beside 2002, nothing lost
 t_hero::preplacement(t_adventure_map &, int, t_player *)	dd06c2f3afad	2002 has an assertion in front of the question for pass 0: a method of the hero against a function of the portrait; its text is not known
 t_hero::process_continuous_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *)	48f0b3ad592b	2002 copies the pointer of the event (constructor, two destructors); Complete has a reference; execute was virtual
 t_hero::process_new_day(t_player *, bool, t_creature_array *, int)	1b247e7b77c7	as 2002 but for the distance of a local; the assertion of the governed town is back
-t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	2002 copies the pointer, `t_counted_ptr<...> event = m_timed_events[i]`: copy constructor and destructors are the calls more. Complete has a reference (the game stores the new event in the vector); execute was virtual
+t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	compiled with the pointer copied and one question for the end of the game (behind execute): equal but for execute, which was virtual in 2002; Complete's reference mends that the new event went only into the copy
 t_hero::process_triggerable_events(t_adventure_map &, const std::string &, t_creature_array *, t_player *, const t_adv_map_point *)	e0a1ecd9510a	2002 copies the pointer of the event (constructor, two destructors); Complete has a reference; execute was virtual
 t_hero::raise_nobility_priority()	f904a7bdf268	read beside 2002, nothing lost
-t_hero::read(std::streambuf &)	01b0fc75b47f	as 2002 up to the names of the models, which Complete added; exact with SP5 and RTM
+t_hero::read(std::streambuf &)	01b0fc75b47f	compiled without version 23 (the names of the models): equal
 t_hero::read_ai_importance_from_map(std::streambuf &, int)	7c4478c915d0	read beside 2002, nothing lost
 t_hero::read_artifacts_from_map(std::streambuf &, int)	e7c72d00a088	read beside 2002, nothing lost
 t_hero::read_bonuses_from_map(std::streambuf &, int)	73761fa608fb	read beside 2002, nothing lost
@@ -141,7 +141,7 @@ t_hero::read_gender_from_map(std::streambuf &)	f6b48dfa4fa3	read beside 2002, no
 t_hero::read_hero_class_from_map(std::streambuf &)	91ecc9df3e59	read beside 2002, nothing lost
 t_hero::read_level_from_map(std::streambuf &, int)	673ef5c8ae57	read beside 2002, nothing lost
 t_hero::read_name_from_map(std::streambuf &, int)	652bf14e06f2	read beside 2002, nothing lost
-t_hero::read_portrait_id_from_map(std::streambuf &)	4b8a48e072c7	Complete says that the map needs an addition
+t_hero::read_portrait_id_from_map(std::streambuf &)	4b8a48e072c7	compiled without the message about the addition, as return m_portrait_id >= -1 && m_portrait_id < get_hero_portrait_count(): equal
 t_hero::read_postplacement(t_adventure_map &)	29e4f27a3211	equal to 2002: an assertion that the town is not known yet, and assert(m_nobility_town != 0) behind the search
 t_hero::read_spellbook_from_map(std::streambuf &, int)	3db894e7b5f0	read beside 2002, nothing lost
 t_hero::read_timed_events_from_map(std::streambuf &, int)	c06f0a12e962	read beside 2002, nothing lost
@@ -154,9 +154,9 @@ t_hero::set_nobility_town(t_abstract_town *)	5be3d6a90495	read beside 2002, noth
 t_hero::set_visited(const t_single_use_object &, bool)	3fafd1227a90	read beside 2002, nothing lost
 t_hero::set_visited(int, bool)	4feb595b7e90	read beside 2002, nothing lost
 t_hero::store(t_hero_carryover_data &) const	812ee8011111	read beside 2002, nothing lost
-t_hero::t_hero()	a0d4623be3a0	the constructors have two names of models more in Complete
-t_hero::t_hero(const t_default_hero &, t_town_type)	3f088e07a53a	the constructors have two names of models more in Complete
-t_hero::t_hero(const t_hero_carryover_data &)	6f9c44dad272	the constructors have two names of models more in Complete
+t_hero::t_hero()	a0d4623be3a0	compiled without the two names of models: equal
+t_hero::t_hero(const t_default_hero &, t_town_type)	7d943d8406a3	the spell points are assigned directly, as in 2002; compiled without the two names of models, learn_skill with its bool of 2002: equal; before: the constructors have two names of models more in Complete
+t_hero::t_hero(const t_hero_carryover_data &)	e0717217149c	get_bonus is asked once and kept, as in 2002; compiled without the two names of models: equal; before: the constructors have two names of models more in Complete
 t_hero::take_continuous_events(std::vector<t_counted_ptr<t_ownable_continuous_event> > &)	2a60fa0487dc	read beside 2002, nothing lost
 t_hero::take_timed_events(std::vector<t_counted_ptr<t_ownable_timed_event> > &)	feaaa33aea53	read beside 2002, nothing lost
 t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	bb194d2d095a	read beside 2002, nothing lost

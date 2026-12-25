@@ -131,9 +131,9 @@ namespace
 	VA(0x005874f0, 0x128)
 	void t_bitmap16_scaler::accumulate_src_row(unsigned short const* src, int height)
 	{
-		int           x = 0;
-		t_work_pixel* work_pixel = m_work_row.begin();
 		int           dest_x = 0;
+		t_work_pixel* work_pixel = m_work_row.begin();
+		int           x = 0;
 		int           next_x;
 		int           width;
 
@@ -151,11 +151,11 @@ namespace
 
 				dest_x += m_dest_step.x;
 				width = dest_x - x;
+				x = dest_x;
 				sum.red += red * width;
 				sum.green += green * width;
 				sum.blue += blue * width;
 				work_pixel++;
-				x = dest_x;
 			}
 
 			t_work_pixel& sum = *work_pixel;

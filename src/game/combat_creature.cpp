@@ -4478,7 +4478,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	if (place < 0)
 	{
 		t_creature_type type = t_creature_type(get<short>(stream));
-		int             number = get<long>(stream);
+		int             number = get<unsigned long>(stream);
 
 		m_creature_stack = new t_creature(type, number);
 	}
@@ -4515,7 +4515,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	if (version < 2)
 		m_creature_id = m_battlefield.get_new_battlefield_id();
 	else
-		m_creature_id = get<long>(stream);
+		m_creature_id = get<unsigned long>(stream);
 
 	read_abilities(stream, m_abilities);
 	m_is_underlay = get<unsigned char>(stream) != 0;
@@ -4647,7 +4647,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	if (place < 0)
 	{
 		put<short>(stream, get_creature_type());
-		put<long>(stream, get_original_number());
+		put<unsigned long>(stream, get_original_number());
 	}
 	else
 		put<unsigned char>(stream, defender);
@@ -4668,7 +4668,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	put<unsigned char>(stream, m_has_leeched);
 	put<unsigned char>(stream, m_has_regenerated);
 	put<short>(stream, m_guardian_robe);
-	put<long>(stream, m_creature_id);
+	put(stream, m_creature_id);
 
 	write_abilities(stream, m_abilities);
 	put<unsigned char>(stream, m_is_underlay);

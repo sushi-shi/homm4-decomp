@@ -413,6 +413,7 @@ rva	name	reason
 0xfbd0	??C?$t_counted_ptr@Vt_town@@@@QBEPAVt_town@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??C?$t_owned_ptr@Vt_creature_array@@@@QBEPAVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??C?$t_owned_ptr@Vt_network_peer@@@@QBEPAVt_network_peer@@XZ	equal bodies and references; the copy that was kept stands in -
+0xfbd0	??D?$t_counted_const_ptr@Vt_adv_ferry@@@@QBEABVt_adv_ferry@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@V?$t_handler_base_1@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@@@@QBEAAV?$t_handler_base_1@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@V?$t_handler_base_1@V?$t_counted_ptr@Vt_combat_creature@@@@@@@@QBEAAV?$t_handler_base_1@V?$t_counted_ptr@Vt_combat_creature@@@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??D?$t_counted_ptr@V?$t_handler_base_1@Vt_combat_action_message@@@@@@QBEAAV?$t_handler_base_1@Vt_combat_action_message@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object

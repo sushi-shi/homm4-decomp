@@ -4428,8 +4428,8 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 VA(0x00572630, 0x6d)
 void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 {
-	// Evidence: the debug build has an assertion here and one behind set_buttons(); the words of
-	// both are ours, a guess.
+	// Evidence: the debug build has an assertion here; the words are ours, a guess. Its end is
+	// another one than here: it calls the window once more in front of choose_action().
 	assert(m_combat_window);
 
 	bool attacker;
@@ -4450,7 +4450,6 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	set_buttons();
 	if (enabled)
 	{
-		assert(attacker || defender);
 		m_state = k_combat_state_turn_start;
 		choose_action();
 	}
@@ -5182,7 +5181,10 @@ void t_battlefield::start_pre_action_animation(t_combat_creature& creature, t_sp
 {
 	t_handler_1<t_window*> handler;
 
-	assert(m_animation_count == 0);
+	// Chosen for the match, not proven: the debug build has an assertion here, as long as the test
+	// of one number. m_animation_count is not that number: a creature with bad morale flinches
+	// first, and two creatures can show their morale at the same time.
+	assert(m_state == k_combat_state_none);
 	handler = add_2nd_argument<t_window*, t_combat_creature&>(bound_handler(*this, &t_battlefield::end_pre_action_animation), creature);
 	m_combat_window->enable_all_buttons(false);
 	set_buttons();

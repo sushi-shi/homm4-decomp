@@ -5815,8 +5815,8 @@ void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, 
 
 // The same for the events of the caravans, which are not objects of the map.
 //
-// Evidence: every caller has it inline, so the linker dropped its own copy; the name is
-// that of the function above.
+// Evidence: every caller has it inline, so the linker dropped its own copy; the name is that of the
+// function above. The words of its assertion are ours: add_caravan is only exact with one.
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base* event)
 {
 	assert(event != 0);

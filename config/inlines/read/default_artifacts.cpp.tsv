@@ -16,7 +16,7 @@ name	hash	note
 -::t_trait_base::t_trait_base(t_artifact_effect *)	306a65fabf72	read beside 2002, nothing lost
 add_ring_of_permanency(t_effect<t_spell_list_effect, k_artifact_effect_immunity> *)	3e2f98b5e621	read beside 2002, nothing lost
 add_spells(t_spell_list_effect *, int)	80949344fcf5	read beside 2002, nothing lost
-add_spells(t_spell_list_effect *, t_town_type)	7d9d61dad791	read beside 2002, nothing lost
+add_spells(t_spell_list_effect *, t_town_type)	4f8fbaad5cce	not in 2002; read beside add_spells(effect, properties), the same loop with another test, nothing written out
 get_ability(t_creature_ability)	6cae09732e4a	read beside 2002, nothing lost
 get_ability(t_creature_ability, t_artifact_target)	81fb057af5ce	read beside 2002, nothing lost
 get_aiffes_mandolin()	2451aec11614	read beside 2002, nothing lost

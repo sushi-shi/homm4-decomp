@@ -31,7 +31,7 @@ t_army::change_movement(int)	94a3fb799d84	0x520b30: the names are built in place
 t_army::compute_initial_alignment_and_xp()	2f8b2ff1c305	0x520b30: the names are built in place
 t_army::compute_scouting_range() const	24ffed26e685	0x520b30: the names are built in place
 t_army::destroy()	98e190ee0a4b	0x520b30: the names are built in place
-t_army::do_charm(t_army *, t_adventure_frame *)	13e8d213c150	compiled without Complete's messages for the other player, with the case ok in front of buy, the full army dialog made here, `continue` in the loop of the costs, the result of the dialog and own_experience as locals, charm_value = gain without the experience: all distances equal but two; left: 1 byte in the lines on charm_resistance and diplomacy_resistance, and a call without argument on a far object where Complete has empty() and create_army for the diplomacy creatures
+t_army::do_charm(t_army *, t_adventure_frame *)	8a55ea4a7c47	compiled without Complete's messages for the other player, with the case ok in front of buy, the full army dialog made here, `continue` in the loop of the costs, the result of the dialog and own_experience as locals, charm_value = gain without the experience: all distances equal but two; left: 1 byte in the lines on charm_resistance and diplomacy_resistance, and a call without argument on a far object where Complete has empty() and create_army for the diplomacy creatures
 t_army::execute_script(t_army_scriptable_event, t_army *)	d50ac8922ebd	equal but for execute, which was virtual in 2002 (+12), and two locals more there
 t_army::expend_all_movement()	684a862594b6	0x520b30: the names are built in place
 t_army::expend_embarkation_movement()	119186ca8ef7	0x520b30: the names are built in place

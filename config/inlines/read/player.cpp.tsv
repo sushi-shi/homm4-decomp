@@ -92,6 +92,6 @@ t_player::set_password(const std::string &)	8006d081242c	spend proven; record_re
 t_player::set_to_computer()	b447a962649f	clear_password is Complete's; 2002 sets the flag without a call, but with Complete's budget _Tidy stays a call only behind set_local_flag; before: clear_password is Complete's; m_is_local is set without set_local_flag in 2002 (no call), put in
 t_player::spend(const t_material_array &)	ebfef1e46a6e	net_send_funds is Complete's; the rest equal
 t_player::spend(t_material, int)	f6e85775bfb9	net_send_funds is Complete's; the rest equal
-t_player::t_player(t_adventure_map *)	c6d170e58260	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
-t_player::t_player(t_adventure_map *, bool, int)	cca34e1dad87	spend proven; record_replay_shroud in on_end_turn fits retail only; set_key, has_key, and in read clear_max_level, clear_password: wrong; lead: nine add functions share one body
+t_player::t_player(t_adventure_map *)	18bf394717d5	2002 has it without the map, which is Complete's; the common part is common_construct() there too, nothing written out
+t_player::t_player(t_adventure_map *, bool, int)	a8697df5ebfc	2002 has it without the map, which is Complete's; the common part is common_construct() there too, nothing written out
 t_player::write(std::streambuf &) const	b20fa233c597	compiled without what follows m_seen_town_boosters and with m_color, m_is_computer, m_funds and m_team within 0x80 as in 2002: left 3 bytes for m_alignment's place and 1 byte at four calls, which register holds the member's address

@@ -5,10 +5,11 @@
 #include <string>
 #include <vector>
 
-#include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "skill.h"
 #include "town_type.h"
+
+class t_bitmap_group;
 
 int                          get_charm_surrender_percentage(t_skill_mastery mastery);
 int                          get_diplomacy_surrender_percentage(t_skill_mastery mastery);

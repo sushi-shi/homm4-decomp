@@ -175,7 +175,7 @@ public:
 	void            move_creatures_from(t_creature_array& other);
 	void            on_begin_turn();
 	void            on_end_turn();
-	bool            preplacement(t_adventure_map& map, int player_number, t_player* player);
+	bool            preplacement(t_adventure_map& map, int pass, t_player* player);
 	void            process_new_day(bool in_town);
 	bool            read(std::streambuf& stream);
 	bool            read_from_map(std::streambuf& stream);

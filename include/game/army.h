@@ -99,7 +99,7 @@ public:
 	                                               t_adventure_frame* frame);
 	virtual void                     on_end_turn();
 	virtual void                     place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool                     preplacement(t_adventure_map& map, int player_number);
+	virtual bool                     preplacement(t_adventure_map& map, int pass);
 	virtual bool                     process_continuous_events(t_adventure_map& map);
 	virtual void                     process_new_day();
 	virtual bool                     process_timed_events(t_adventure_map& map, bool new_day);

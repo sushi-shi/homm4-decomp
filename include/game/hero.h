@@ -126,7 +126,7 @@ public:
 	virtual bool                               is_native_terrain(t_terrain_type terrain) const;
 	virtual bool                               knows_spell(t_spell spell) const;
 	virtual void                               learn_spells(t_town const* town);
-	virtual bool                               preplacement(t_adventure_map& map, int player_number, t_player* player);
+	virtual bool                               preplacement(t_adventure_map& map, int pass, t_player* player);
 	virtual void                               process_new_day(t_player* player, bool in_town, t_creature_array* army,
 	                                                           int day);
 	virtual bool                               read(std::streambuf& stream);

@@ -587,10 +587,10 @@ float t_adv_abandoned_mine::ai_value(t_adventure_ai const& ai, t_creature_array 
 }
 
 VA(0x00426c70, 0x3c)
-bool t_adv_abandoned_mine::preplacement(t_adventure_map& map, int player_number)
+bool t_adv_abandoned_mine::preplacement(t_adventure_map& map, int pass)
 {
-	bool result = t_stationary_adventure_object::preplacement(map, player_number);
-	bool garrison_result = t_creature_array::preplacement(map, player_number, 0);
+	bool result = t_stationary_adventure_object::preplacement(map, pass);
+	bool garrison_result = t_creature_array::preplacement(map, pass, 0);
 
 	return result || garrison_result;
 }

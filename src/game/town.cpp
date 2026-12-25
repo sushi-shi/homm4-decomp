@@ -2397,11 +2397,11 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 }
 
 VA(0x0089aa90, 0x144)
-bool t_town::preplacement(t_adventure_map& map, int player_number)
+bool t_town::preplacement(t_adventure_map& map, int pass)
 {
 	int i;
 
-	if (player_number == 0)
+	if (pass == 0)
 	{
 		if (m_name_is_custom)
 			map.add_mapped_name(get_name(), this);
@@ -2413,7 +2413,7 @@ bool t_town::preplacement(t_adventure_map& map, int player_number)
 				map.add_mapped_name(hero->get_name(false, -1), hero);
 		}
 	}
-	return t_abstract_town::preplacement(map, player_number);
+	return t_abstract_town::preplacement(map, pass);
 }
 
 VA(0x0089abe0, 0xc5)

@@ -146,7 +146,7 @@ void t_adventure_object::place(t_adventure_map& map, t_adv_map_point const& poin
 	}
 }
 
-bool t_adventure_object::preplacement(t_adventure_map& map, int player_number)
+bool t_adventure_object::preplacement(t_adventure_map& map, int pass)
 {
 	return false;
 }

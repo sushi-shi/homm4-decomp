@@ -919,13 +919,13 @@ bool can_combine(t_creature_array const& left, t_creature_array const& right)
 }
 
 VA(0x00641a60, 0x4d)
-bool t_creature_array::preplacement(t_adventure_map& map, int player_number, t_player* player)
+bool t_creature_array::preplacement(t_adventure_map& map, int pass, t_player* player)
 {
 	bool result = false;
 
 	for (int i = 0; i < k_size; i++)
 	{
-		if (m_stacks[i]->preplacement(map, player_number, player) || result)
+		if (m_stacks[i]->preplacement(map, pass, player) || result)
 			result = true;
 	}
 	return result;

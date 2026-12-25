@@ -337,11 +337,11 @@ bool t_ownable_garrisonable_adv_object::write_events(std::streambuf& stream) con
 }
 
 VA(0x007d51d0, 0x6e)
-bool t_ownable_garrisonable_adv_object::preplacement(t_adventure_map& map, int player_number)
+bool t_ownable_garrisonable_adv_object::preplacement(t_adventure_map& map, int pass)
 {
-	bool      result = t_owned_adv_object::preplacement(map, player_number);
+	bool      result = t_owned_adv_object::preplacement(map, pass);
 	t_player* player = map.get_player(get_player_color());
-	bool      garrison_result = t_creature_array::preplacement(map, player_number, player);
+	bool      garrison_result = t_creature_array::preplacement(map, pass, player);
 
 	return result || garrison_result;
 }

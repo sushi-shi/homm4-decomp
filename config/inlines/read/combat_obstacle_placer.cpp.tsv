@@ -9,9 +9,9 @@ read_terrain_weights(const t_string_vector &, t_obstacle_weighting *, const int 
 read_weights(t_obstacle_weighting *)	ea8895391bc5	equal to 2002: section set at its declaration too, continue for a word that names no obstacle, type_columns as the name (its place in the frame); before: 2002's while with row++ at the end is back; what is left is the place of locals (other names there) and section, which 2002 sets at its declaration (99.56 for Complete)
 t_combat_obstacle_placer::clear_rect(const t_map_rect_2d &)	638249c846c2	equal to 2002
 t_combat_obstacle_placer::clear_start_positions()	0e5afc514200	equal to 2002
-t_combat_obstacle_placer::cut_path(const t_map_point_2d &, const t_map_point_2d &, int)	2082a2e29143	2002 has one random generator for the program, without the numbers behind the bounds: -10 for the call and its arguments
-t_combat_obstacle_placer::cut_path(int)	0e0242a963e5	2002 has one random generator for the program, without the numbers behind the bounds: -d and -e for the two calls
-t_combat_obstacle_placer::cut_paths()	90255d687623	2002 has one random generator for the program, without the numbers behind the bounds: -d
+t_combat_obstacle_placer::cut_path(const t_map_point_2d &, const t_map_point_2d &, int)	2082a2e29143	compiled with random(n) for the generator of the battlefield: equal
+t_combat_obstacle_placer::cut_path(int)	0e0242a963e5	compiled with random(n) for the generator of the battlefield: equal
+t_combat_obstacle_placer::cut_paths()	90255d687623	compiled with random(n) for the generator of the battlefield: equal
 t_combat_obstacle_placer::examine(const t_map_point_2d &)	94a221337688	2002 has one random generator for the program (-19 and -12, one call less each); all other differences are 3 for each use of weights, maximum and weight, which stand in front of counts there (another name for the array)
 t_combat_obstacle_placer::execute()	8df599cc489e	vector::empty() of the path as in 2002; the loop there has two calls more (+20 +13, a second comparison of points, see the comment in the function)
 t_combat_obstacle_placer::get_weight(const t_combat_object_model_base &, const t_map_point_2d &) const	b9002fb61d2e	equal to 2002; equal to 2002 since the two parts of the sum have their locals (+c), exact with both compilers

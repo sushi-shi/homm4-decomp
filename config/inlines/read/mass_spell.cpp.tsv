@@ -46,7 +46,7 @@ t_mass_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_c
 t_mass_spell::get_cancel_weight(const t_combat_creature &) const	128f576ca4ec	read beside 2002, no difference
 t_mass_spell::spell_can_affect(const t_combat_creature &, const t_combat_creature &) const	65110c955b2b	read beside 2002, no difference
 t_mass_spell::t_mass_spell(t_battlefield &, t_spell, t_spell)	b70f445cfef1	read beside 2002, no difference
-t_mass_spell_base::begin_casting()	031390a4e13f	2002: -2 = ok_dialog has one parameter less there
+t_mass_spell_base::begin_casting()	031390a4e13f	compiled without the last argument of ok_dialog: equal
 t_mass_spell_base::begin_remote_casting(const t_combat_target_list &)	39d846ec25f9	Complete's own, read
 t_mass_spell_base::execute(t_combat_creature &)	12bcbd25829e	read beside 2002, no difference
 t_mass_spell_base::generate_combat_ai_action_list(t_combat_ai &)	c3df9fa0751d	read beside 2002, no difference

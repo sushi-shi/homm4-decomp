@@ -67,10 +67,10 @@ t_army::on_combat_end(t_army *, t_combat_result, t_creature_array *, t_adventure
 t_army::on_end_turn()	0478783be694	0x520b30: the names are built in place
 t_army::place(t_adventure_map &, const t_adv_map_point &)	62423e4337ab	0x520b30: the names are built in place
 t_army::preplacement(t_adventure_map &, int)	bdc4810ef3be	0x520b30: the names are built in place
-t_army::process_continuous_events(t_adventure_map &)	76b774e3f326	equal but for execute, which was virtual in 2002 (+12)
+t_army::process_continuous_events(t_adventure_map &)	76b774e3f326	compiled with a virtual execute: equal
 t_army::process_new_day()	37e66dc6f431	0x520b30: the names are built in place
 t_army::process_timed_events(t_adventure_map &, bool)	d6bf72e0de32	equal but for execute, which was virtual in 2002 (+12), and the two tests of is_game_over, which are Complete's
-t_army::process_triggerable_events(t_adventure_map &, const std::string &)	877056f93a0f	equal but for execute, which was virtual in 2002 (+12)
+t_army::process_triggerable_events(t_adventure_map &, const std::string &)	877056f93a0f	compiled with a virtual execute: equal
 t_army::read(std::streambuf &, int)	1e2f22ab3c74	0x520b30: the names are built in place
 t_army::read_built_in_events(std::streambuf &, int, int)	6ad1941662be	0x520b30: the names are built in place
 t_army::read_from_map(std::streambuf &, t_progress_handler *)	a6664b63ba45	0x520b30: the names are built in place

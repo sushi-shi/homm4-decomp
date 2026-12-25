@@ -208,7 +208,7 @@ get_enemy_alignment_ratio(t_battlefield &, bool, t_town_type)	28b32a8b0b29	every
 get_poison_value(const t_combat_creature &, int)	15959753115b	every distance of 2002: the free spellcasting_is_worthwhile, no named defender
 get_spell_cost_per_turn(const t_combat_creature &)	9ed09929bbed	every distance of 2002: continue for a spell that the creature cannot cast
 get_spell_protection_value(const t_combat_creature &, const t_combat_creature &, t_spell, double, double)	5b83b4c7d2e5	every distance of 2002: value += in both tests of the curse
-t_combat_spell_single_target::begin_casting()	6761e41ce3a5	every distance of 2002 except the last ok_dialog (15 for 13: a parameter more in Complete); the assert on m_target and is_potion are from its distances
+t_combat_spell_single_target::begin_casting()	6761e41ce3a5	compiled without the last argument of ok_dialog: equal
 t_combat_spell_single_target::begin_remote_casting(const t_combat_target_list &)	4f9987ce8a51	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::can_cast(const t_screen_point &) const	1ab83ccc950f	read with the distances of 2002; conditions that end the function are returns of their own
 t_combat_spell_single_target::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	a4066159e187	read with the distances of 2002; conditions that end the function are returns of their own

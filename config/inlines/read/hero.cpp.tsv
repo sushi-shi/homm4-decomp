@@ -43,7 +43,7 @@ t_hero::derandomize(t_adventure_map &, t_player *)	6633175ee546	open; as 2002 bu
 t_hero::do_summoning(t_creature_array &)	44f8d0f8033b	read beside 2002, nothing lost
 t_hero::equip(const t_artifact &)	5b008aaaeada	equal to 2002; the hands come before the four places for anything
 t_hero::equip(const t_artifact &, t_artifact_slot)	fccd11c491b5	read beside 2002, nothing lost
-t_hero::execute_script(t_hero_scriptable_event, const t_script_context_hero &)	66f72960d4aa	execute was virtual in 2002
+t_hero::execute_script(t_hero_scriptable_event, const t_script_context_hero &)	66f72960d4aa	compiled with a virtual execute: equal
 t_hero::get_accusative_pronoun() const	db6baaf9634b	read beside 2002, nothing lost
 t_hero::get_adv_model() const	c5021c0bfae8	Complete has the own models of a hero
 t_hero::get_anti_stealth_level() const	3cd1e7722356	read beside 2002, nothing lost

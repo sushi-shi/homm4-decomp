@@ -26,7 +26,7 @@ t_kingdom_overview_window::create_skill_frames()	b2c42f269815	size and calls as 
 t_kingdom_overview_window::create_town_frame(t_town *)	5e1c2107e3a3	Complete's: the frame as a parameter of t_creature_array_window (d) and set_allow_drags(can_act()) (1a); the rest is 3 bytes for a use of a local, by its place in the frame
 t_kingdom_overview_window::create_town_list_screen()	ca2cd160f1ad	Complete's: m_first_visible_town = 0 (d)
 t_kingdom_overview_window::display_hero_stats(const t_hero *, t_creature_array *)	cf6263883bb9	size and calls as in 2002
-t_kingdom_overview_window::hero_bio_clicked(t_button *)	5c51f026194b	Complete's: a fourth parameter of ok_dialog (2)
+t_kingdom_overview_window::hero_bio_clicked(t_button *)	5c51f026194b	compiled without the last argument of ok_dialog: equal
 t_kingdom_overview_window::hero_list_click(t_button *)	1ca666839cec	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_list_scrollbar_move(t_scrollbar *, int)	c428b9f18296	read whole; town_list_click(0) put back in the constructor; hide_..._screen and town_image_clicked are not called there in 2002
 t_kingdom_overview_window::hero_portrait_clicked(t_button *, int)	87a67851c9b6	OPEN: 2002 has two calls in front (29, 1e, 13), the first of them m_armies[index], the vector of t_army* that Complete dropped

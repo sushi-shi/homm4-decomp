@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_single_use_object::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	42c9ed6016cd	heroes.front() at the one hero (2 bytes; the first vector of heroes in the map has it) and are_ineligible set to false before the call (4 bytes; that one bool is set there is proven, that it is this one is our choice); exact with both. Left: ok_dialog has one parameter more in Complete (4 times 2)
+t_single_use_object::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	42c9ed6016cd	compiled without the last argument of ok_dialog: equal
 t_single_use_object::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	388cbe229955	creatures as a reference in visited
 t_single_use_object::are_all_heroes_ineligible(t_army *) const	471923a36e09	creatures as a reference in visited
 t_single_use_object::get_balloon_help() const	ba49e878160a	creatures as a reference in visited

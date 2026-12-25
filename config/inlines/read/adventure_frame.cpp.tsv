@@ -116,7 +116,7 @@ t_adventure_frame::process_arriving_caravans_move_to_garrisons()	97f2c8027a4c	fo
 t_adventure_frame::process_message(t_counted_ptr<t_network_message>)	5e68ba18731b	compared with the Mac version (mac:8d550): insert is written out in all three places
 t_adventure_frame::process_queued_messages()	6be4a74e4ed9	form of the Mac version: both conditions in the loop, the flag is a static of the function
 t_adventure_frame::process_queued_messages(unsigned long)	f85021638b26	form of the Mac version: both conditions in the loop, the flag is a static of the function
-t_adventure_frame::puzzle_window()	c388705bea7c	compared with 2002 and the Mac version: +2 is the fourth argument of ok_dialog, which 2002 does not have
+t_adventure_frame::puzzle_window()	c388705bea7c	compiled without the last argument of ok_dialog: equal
 t_adventure_frame::puzzle_window_click(t_button *)	bf7c4178b51e	size and calls equal to 2002
 t_adventure_frame::quest_log_click(t_button *)	63edc8befeb3	size and calls equal to 2002
 t_adventure_frame::quest_log_window()	265ce383939e	size and calls equal to 2002
@@ -152,7 +152,7 @@ t_adventure_frame::show_local_player()	110de239c1d6	read: Complete only
 t_adventure_frame::show_player_info()	4feb19c0bd6a	size and calls equal to 2002
 t_adventure_frame::show_player_scroll_window()	d3e5bebceda8	compared with the Mac version, which has it only expanded
 t_adventure_frame::show_town_dialog(t_town *)	cf4aa19fdda3	size and calls equal to 2002
-t_adventure_frame::sleep_selected_army(bool)	2e970908575f	compared with 2002: +2 at each of the two messages is the fourth argument of ok_dialog, which 2002 does not have
+t_adventure_frame::sleep_selected_army(bool)	2e970908575f	compiled without the last argument of ok_dialog: equal
 t_adventure_frame::spellbook_click(t_button *)	065545768b34	compiled without the test for can_act and with one argument less for the spellbook's constructor: equal
 t_adventure_frame::start_army_moving(t_army *)	5a0e5a237f90	size and calls equal to 2002
 t_adventure_frame::start_human_turn()	ab20ff83efb2	compiled without network, sound, timer and the second test for the network, with the body of show_local_player at its beginning instead of set_turn_time, and without clearing m_player_window: equal; show_local_player is therefore a function of Complete

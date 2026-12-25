@@ -179,6 +179,10 @@ of numbers inside the program are the same in 2.2 and Complete.
 The ten new heroes have figures of their own in combat, for which the table got two columns. One old hero, Blackdog, now appears by
 chance, too.
 
+**The rest of the data of 1.1 is unchanged.** `heroes4.h4r`, `movies.h4r` and `music.h4r`, with the pictures, films and music, are
+the same files in Complete; all that is new lies in the archives of the add-ons and in `updates.h4r`. Of its 31 single maps, 30
+differ in the language alone. In "Last Man Standing" the ground is a little higher or lower in one small place, too.
+
 **Texts.** From 2.2.2 to Complete not one description was corrected: what is wrong in a text of Complete was wrong there, too.
 Between 1.1 and 2.2.2 some promises changed. "Always" means that the program of the first release had the number already, so the
 text was brought in line with the game:

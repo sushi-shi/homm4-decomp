@@ -56,7 +56,7 @@ one is no longer so (`UNFINISHED` in [source.py](../../scripts/homm4/clean/sourc
 Bink's and Miles's import libraries are made as here. SmartHeap and one function of Miles are not free. The usual build has two small
 files for them, `src/libraries/smartheap.cpp` on top of the C runtime and `miles.cpp`. The exact build cuts them out of the reader's own
 executable, by the tables of `cmake/stand-ins/`: places, names and relocations of the objects that `homm4 link` uses, without a byte of
-them.
+them. A function that LINK dropped has `-` for its place, and `tools/retail_inputs.py` writes it without code, as `homm4 link` does.
 
 ## The exact build
 

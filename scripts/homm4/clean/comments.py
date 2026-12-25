@@ -42,7 +42,8 @@ LABELS = {"never read": "Never read", "never called": "Never called", "never rea
           "redundant": "Redundant", "debug build only": "Debug only"}
 #: A sentence can begin with a name of the code, in lower case.
 NAME = r" [a-z]+_\w"
-#: The first sentence of a flagged form says what it is; the rest is the search for the real one.
+#: The first sentence of a flagged form says what it is; the rest is the search for the real one. One about the debug build says nothing
+#: to a reader: there it is the line below the comment that is ours.
 FLAGGED = re.compile(r"^(?:FLAGGED FOR CLEANUP \(accepted for 100%\)|Chosen for the match, not proven): (.+?\.)(?= [A-Z]|" + NAME + "|$)")
 CHOSEN = "Ours, not proven: "
 #: The same for what stands in the place of something that nobody has.
@@ -162,7 +163,7 @@ def paragraph(lines: list[str], verdict: Verdict, behind_evidence: bool) -> list
         return wrapped(chosen, lines, verdict) if chosen else []
     if match := FLAGGED.match(words):
         verdict.dropped.append(("flagged", words[match.end():].strip()))
-        return wrapped(CHOSEN + match[1], lines, verdict)
+        return wrapped(CHOSEN.strip(": ") + "." if mark(match[1]) else CHOSEN + match[1], lines, verdict)
     if match := PLACEHOLDER.match(words):
         verdict.dropped.append(("flagged", words[match.end():].strip()))
         return wrapped(f"A placeholder: {match[1]}", lines, verdict)

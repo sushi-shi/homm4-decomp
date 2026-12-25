@@ -1263,7 +1263,7 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 
 			if (chance * number >= 500)
 			{
-				double factor = chance * 0.001 * number;
+				double factor = chance / 1000.0 * number;
 
 				damage += int(factor * creature->get_hit_points());
 			}
@@ -2182,18 +2182,13 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		// Evidence: the debug build writes m_spell_effects[spell] each time: then its distances
-		// agree, and RTM gives the code of the game. SP5 copies its calls only with the references.
-		t_spell_effect& effect = m_spell_effects[spell];
-		bool&           is_influenced = effect.sources[k_spell_source_influence];
-
-		if (effect.is_active && is_influenced && !spells[spell])
+		if (m_spell_effects[spell].is_active && m_spell_effects[spell].sources[k_spell_source_influence] && !spells[spell])
 		{
-			is_influenced = false;
-			if (!effect.sources[k_spell_source_cast] && !effect.sources[k_spell_source_artifact])
+			m_spell_effects[spell].sources[k_spell_source_influence] = false;
+			if (!m_spell_effects[spell].sources[k_spell_source_cast] && !m_spell_effects[spell].sources[k_spell_source_artifact])
 				clear_spell(spell, t_combat_action_message());
 		}
-		if (!effect.is_active && spells[spell])
+		if (!m_spell_effects[spell].is_active && spells[spell])
 			set_spell(spell, t_combat_action_message(), 0, k_spell_source_influence);
 	}
 	m_defense_bonus += defense;
@@ -3594,6 +3589,7 @@ void t_combat_creature::get_interfered_by_list(t_combat_creature_list& result, t
 VA(0x005f6a60, 0x5f)
 t_map_point_3d t_combat_creature::get_position_in_tower(t_stationary_combat_object* tower) const
 {
+	t_battlefield& battlefield = m_battlefield; // Dead in retail (never read)
 	t_map_point_3d position;
 	int            offset;
 

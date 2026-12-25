@@ -21,7 +21,7 @@ and it is the only writer of its output.
                                      |                |                        |
                                    claims ------> gen/claims/UNIT.tsv          |
                                                       |                        |
- symbols/*.tsv  names.tsv                             |                        |
+ symbols/*.tsv  names.tsv  smartheap.tsv              |                        |
  folds.tsv  runtime-map.tsv ------ model <------------+                        |
                                      |                                         |
                                      +---------> gen/symbol_names.tsv          |
@@ -66,11 +66,13 @@ executable has between our pieces, for example another row of a table:
 
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
 LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
-SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
+SmartHeap and one object of Miles are cut out of the executable (`stand-ins.tsv`, function by function with `smartheap.tsv`); it
+prints how many bytes that is:
 
 ```
  objdiff/base/  link-order.tsv --------------------------+
  gen/link_view.exe  relocs.tsv  stand-ins.tsv -+         |
+ smartheap.tsv --------------------------------+         |
  retail/imports/*.c --> CL --> LINK /IMPLIB ---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
  src/game/gamespy_*.c, smart_heap*.c --> link/*.obj -----+                  |
@@ -107,6 +109,17 @@ the link is left out where it no longer fits the program, and more is unknown th
 other contents, another length, a field that means something else. The rest is the choice among equal functions, the order of type
 information, or a thing without a name. It also counts what stands out of order, and names the exact functions whose cleanups do
 (`homm4.build.causes`). It reads the same files as `--beside` and `build/gen/funclets.tsv`.
+
+`homm4 link-diff --in-order` tells before the last link what the right order would not repair in the data. It lays every section of our
+objects and of the libraries at the address that its names have in the original, common variables too, and translates the addresses in
+it (`homm4.build.in_order`). What is not equal then, and each gap or overlap between two sections, has a cause of its own. .bss has no
+bytes to compare, but a variable that is missing or too small leaves a gap there. It reads the objects that went into the link, so ask
+right after it.
+
+```
+ link/heroes4.exe  link/heroes4.map  link/heroes4.rsp  objdiff/base/*.obj  *.lib --> sections, sizes, alignments ---+
+ gen/link_view.exe  gen/symbol_names.tsv --> the addresses of their names, the bytes --------------------------------+--> --in-order --> text
+```
 
 `homm4 link-diff --merged` lists the functions that LINK made one in the original and not in ours, or the other way round. It pairs
 the two images by the slots of their virtual tables, which also name the adjustors. LINK merges only functions whose checksums are
@@ -175,11 +188,20 @@ The map of our debug build beside that of October 2002, `homm4 debug-map`. What 
 reports a name that differs from homm4-symbols. `homm4 debug-map --numbers UNIT` compares only the numbers of the initializers and says
 which headers stand in front of the first one that differs. `--cause callee` finds the wrong types that Complete cannot show, because
 the code is the same: a function with the length and the calls of 2002 cannot call something that 2002 has nowhere.
+`--cause constant` compares the real numbers, whose spelling the release hides, and `--open` lists what 2002 has in another form, with
+what was tried; `--write-readme` makes [a page](../todos/debug-forms.md) of it. For one unit at a time the comparison is kept in
+`build/shared/forms`, so only the first run takes minutes.
 
 ```
  debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\
  symbols/shapes.tsv  symbols/places.tsv -------------------------------+--> debug-map ----> text
  reviews/debug_map.tsv  reviews/absent.tsv ---------------------------/
+```
+
+```
+ debug/UNIT.obj  symbols/shapes.tsv --> shared/forms/UNIT.HASH.json --\
+ inlines/read/FILE.tsv  inlines/lost.tsv  reviews/absent.tsv ----------+--> debug-map --open --> text, docs/todos/debug-forms.md
+ orig/chs-1.1  orig/us-2.2 --> retail/older-versions.tsv -------------/
 ```
 
 Our source with the compiler of the Traditional Chinese edition beside that program, `homm4 second-target`
@@ -198,6 +220,7 @@ Functions that LINK dropped from the game beside the campaign editor, which has 
 ```
  src/  include/ ----------------------------------> second-target/editor/UNIT.obj --\
  orig/editor-3.0/campaign_editor.exe  retail/editor-pairs.tsv ------------------------+--> second-target --editor ----> text
+                                      retail/editor-units.tsv --------------------------> second-target --editor --order
 ```
 
 The calls that the Mac program still makes and our source does not, `homm4 mac` ([what they are worth](../matching/mac-program.md)). Both
@@ -225,8 +248,8 @@ from our debug objects, so `--write` refuses while a unit has none made from the
 follow the function when its signature or place changes; a note whose function is gone is printed. `inlines/lost.tsv` says what became
 of the inline functions that the debug build has first in a unit and ours lacked, `inlines/read/FILE.tsv` which functions somebody
 has read. `sema inlines UNIT --read` leaves a function alone that somebody has read and that is still the same; the function
-itself as the target, or `--again`, enters it anew. `homm4 inlines --repeats` looks for text that stands three times and has no
-helper.
+itself as the target, or `--again`, enters it anew and keeps the former note behind the new one (`; before: `); only `--replace` drops
+it, for a note that is settled or was wrong. `homm4 inlines --repeats` looks for text that stands three times and has no helper.
 
 ```
  src/  include/ ---------- trees, with libclang --> trees/UNIT.json --\

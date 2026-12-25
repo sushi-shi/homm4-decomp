@@ -2,10 +2,10 @@
 #ifndef ADV_OBJECT_IMAGE_VISITOR_H
 #define ADV_OBJECT_IMAGE_VISITOR_H
 
-class t_overlay_adv_object_image;
 class t_overlay_adv_object_image_24;
-class t_underlay_adv_object_image;
+class t_overlay_adv_object_image;
 class t_underlay_adv_object_image_24;
+class t_underlay_adv_object_image;
 
 template <class t_overlay_image, class t_underlay_image> class t_adv_object_image_visitor_base
 {

@@ -187,7 +187,7 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 			if (keyword.empty())
 				continue;
 
-			t_artifact_type type = get_artifact_type(keyword);
+			type = get_artifact_type(keyword);
 
 			if (type == k_artifact_none)
 				continue;

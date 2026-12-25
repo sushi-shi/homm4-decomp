@@ -308,7 +308,8 @@ int t_abstract_tile_vertex::compute_default_light()
 //
 // Evidence: Complete and the debug build have two copies of k_pi here, and the code uses the second
 // one, so the function has its own. The debug build has the numbers 3.0, 4.0 and 54614.0; the
-// optimizer makes 0.75 and -54614.0 of them. The debug build is 3 bytes longer in front of sqrt.
+// optimizer makes 0.75 and -54614.0 of them. Its prologue shows that the range is a constant of the
+// function.
 VA(0x00414390, 0xcb)
 int compute_edge_light(int left_height, int right_height)
 {
@@ -316,6 +317,7 @@ int compute_edge_light(int left_height, int right_height)
 	static double const k_pi = 3.14159265358979323846;
 	static double const k_minimum_angle = k_pi / 2.0;
 	static double const k_full_angle = k_pi * 2.0;
+	int const           k_light_range = k_maximum_light - k_minimum_light;
 	static double const k_edge_length = 64.0 / sqrt(2.0); // the width of a tile is the diagonal of its square
 
 	double angle = atan2(static_cast<double>(left_height - right_height), k_edge_length) + k_pi * 3.0 / 4.0;
@@ -325,5 +327,5 @@ int compute_edge_light(int left_height, int right_height)
 	angle -= k_minimum_angle;
 	if (angle <= 0.0)
 		return k_minimum_light;
-	return k_minimum_light + static_cast<int>(angle * (k_maximum_light - k_minimum_light) / k_minimum_angle);
+	return k_minimum_light + static_cast<int>(angle * k_light_range / k_minimum_angle);
 }

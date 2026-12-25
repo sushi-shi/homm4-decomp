@@ -297,16 +297,7 @@ void t_chat_window::set_target(unsigned long player_id)
 	m_target_text->set_text(replace_keywords(k_text_send_to, "%target%", name));
 }
 
-VA(0x005cb1f0, 0x2d)
-void t_chat_window::left_button_down(t_mouse_event const& event)
-{
-	if (capture_mouse())
-	{
-		m_is_dragged = true;
-		m_drag_point = event.screen_point;
-	}
-}
-
+// Evidence: the Mac version has it at this place (0x612c10).
 void t_chat_window::drag(t_screen_point point)
 {
 	t_screen_point offset = point - m_drag_point;
@@ -317,6 +308,16 @@ void t_chat_window::drag(t_screen_point point)
 	rect += offset;
 	if (limits.contains(rect))
 		move(rect);
+}
+
+VA(0x005cb1f0, 0x2d)
+void t_chat_window::left_button_down(t_mouse_event const& event)
+{
+	if (capture_mouse())
+	{
+		m_is_dragged = true;
+		m_drag_point = event.screen_point;
+	}
 }
 
 VA(0x005cb220, 0x132)

@@ -13,7 +13,7 @@ name	hash	note
 -::t_simple_draw::draw(int, unsigned short *, const unsigned char *, int)	2422a73ecb58	read beside 2002, nothing lost
 -::t_simple_draw::t_simple_draw<t_source>(t_source)	a3933797bb63	read beside 2002, nothing lost
 draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *)	a82522d71df2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, const unsigned char *, const unsigned char *)	e3b8c1bba6ed	30 calls each; left: 7 bytes in front of the first alpha_blend16, the length of a local set to 0, and 6 in front of the last one, the length of one local copied into another; without a call, not known
+draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, const unsigned char *, const unsigned char *)	e3b8c1bba6ed	not Complete's change but the branch's: March and July 2002 have our code, January 2003 another. tried 2025-12-25: seven heads of the row loop with six of the two pixel loops, 42 forms: for (int y = height; y; y--) gives the 7 bytes in front of the first alpha_blend16, the others miss. Left: 6 in front of the last one, the length of one local copied into another; untried: such a copy in the block of the odd pixel (dest_ptr or alpha_ptr), to be read from the program of January 2003 at 0x576240
 draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, const unsigned char *, int)	1251c8e6a4ba	read beside 2002, nothing lost
 draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, int)	995408d6e5c5	read beside 2002, nothing lost
 draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *)	29b4bf5b4bf2	read beside 2002, nothing lost
@@ -31,7 +31,7 @@ t_bitmap_layer::~t_bitmap_layer()	b4f911769096	read beside 2002, nothing lost
 t_bitmap_layer_16::adjust_brightness(int) const	d04e438491ee	read beside 2002, nothing lost
 t_bitmap_layer_16::adjust_color(int, int, int, int) const	bdd67deb14cf	read beside 2002, nothing lost
 t_bitmap_layer_16::adjust_saturation(int) const	9a56b17e7cdf	read beside 2002, nothing lost
-t_bitmap_layer_16::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	7d148429d783	places in the frame, and a variable set to 0, see the comment; compiled: the 48 calls agree, left 11 differences, all multiples of 3, places in the frame
+t_bitmap_layer_16::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	13974d1ec030	equal to 2002: the frame names line, height, new_alpha_data (names of ours in the buckets that 2002 needs) and new_row in front of offset; int right = 0 at the top, and i takes lines.size() there; before: places in the frame, and a variable set to 0, see the comment; compiled: the 48 calls agree, left 11 differences, all multiples of 3, places in the frame
 t_bitmap_layer_16::data_contains(int) const	11664b9bcd20	read beside 2002, nothing lost
 t_bitmap_layer_16::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	d03c4d2aa1b2	read beside 2002, nothing lost
 t_bitmap_layer_16::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	d65f947e66c2	read beside 2002, nothing lost
@@ -49,7 +49,7 @@ t_bitmap_layer_24::write(std::streambuf &) const	e553f8bd9a48	read beside 2002, 
 t_paletted_16_layer::adjust_brightness(int) const	3f0cbad16c35	read beside 2002, nothing lost
 t_paletted_16_layer::adjust_color(int, int, int, int) const	9e48692fc4a9	read beside 2002, nothing lost
 t_paletted_16_layer::adjust_saturation(int) const	fe3468639722	read beside 2002, nothing lost
-t_paletted_16_layer::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	feb59994361d	places in the frame, and a variable set to 0, see the comment; compiled: the 47 calls agree, left 11 differences, all multiples of 3, places in the frame
+t_paletted_16_layer::copy(const t_screen_point &, const std::vector<t_bitmap_line> &) const	7a9cf4b939d0	equal to 2002, as the copy of t_bitmap_layer_16. That i takes lines.size() is proven here: with a variable of its own right = i + next has its operands exchanged in Complete; before: places in the frame, and a variable set to 0, see the comment; compiled: the 47 calls agree, left 11 differences, all multiples of 3, places in the frame
 t_paletted_16_layer::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point) const	3fb202743bf0	read beside 2002, nothing lost
 t_paletted_16_layer::draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, int) const	02542b320ea7	read beside 2002, nothing lost
 t_paletted_16_layer::t_paletted_16_layer(const std::string &, const t_screen_rect &, int, const std::vector<unsigned short> &, const t_bitmap_row *, t_shared_array<unsigned char> &, t_shared_array<unsigned char> &)	5c77c15902c3	read beside 2002, nothing lost

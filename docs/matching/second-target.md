@@ -140,9 +140,10 @@ of October 2002 gives only their size and their calls. The editor is the one pro
 homm4 init --editor-exe FILE                       # once in a checkout: campaign_editor.exe, 4,513,792 bytes
 homm4 second-target --editor map_renderer          # the pairs of config/retail/editor-pairs.tsv, at most 12 units
 homm4 second-target --editor --find map_renderer   # and rows for functions that the table does not have yet
+homm4 second-target --editor --order map_renderer  # which of our functions stand in another place there
 ```
 
-The table has 57 functions of 17 units, 20,806 bytes, and our source gives every byte of them outside of the fields. A pair is only
+The table has 65 functions of 20 units, and our source gives every byte of them outside of the fields. A pair is only
 in it when no other function of ours has the same code, so the short ones and most templates are not.
 
 **What is different in it.** Two flags, and `[inputs.editor-3_0]` in `config/project.toml` names them:
@@ -160,6 +161,34 @@ Whether 1.0 and 1.1 had the header is open: the four functions tried (`get_flag_
 **What it has shown.** `t_obstacle_brush_layer_map` has its name from the editor's type information, which also says that the map is a
 member of it and not a base. In `on_terrain_changed_helper` one line and one `else` were wrong, although the debug build agreed with the
 old text in the size and in all 80 calls: it does not tell `a - b + c` from `c - b + a`, nor an `else` behind a `return`.
+
+### The order of its functions
+
+The editor compiled 102 units of the game itself ([where they stand](../../config/retail/editor-units.tsv)). LINK keeps an inline
+function or a member of a template from the first object that has it, and the editor has other units in front. So it shows places
+that Complete does not, and with them the order in which a unit read its headers
+([the rules](README.md#where-the-bodies-of-a-template-stand)). `--order` compares: 1,854 of our functions are found, and on 25 December
+2026 three stood elsewhere with us.
+
+The debug map of 2 October 2002 shows an order too, but of a build that expands nothing and eleven weeks earlier. It puts all inline
+functions behind the others, so only two things can be compared:
+
+- **Ordinary functions.** 707 stand in both, with no exception in the same order.
+- **Whole class templates.** Of 392 pairs of neighbours 379 have the same order. The other 13 are members like the destructor of
+  `t_abstract_cache_data`, whose place follows the first user, and the first user is another one when calls are expanded. Our
+  objects have the editor's order in all 13.
+
+So where the map of 2002 proves an order of headers or classes, nothing in the editor speaks against it for Complete. What it settled:
+
+| header or unit | what stands first | who says it |
+|---|---|---|
+| `abstract_adventure_map.h` | the headers of its members in the order of 2002 | both |
+| `adv_object_type` | the constructor of a major subtype, then its `get_subtype_value` | both |
+| `bitmap_group_cache.h` | `t_bitmap_group_cache`, then `t_bitmap_group_cache_data` | both |
+| `creature_traits` | the table of texts, `vector<t_string_pair>`, then the class of a creature's spells | the editor |
+
+A unit in which nothing stands elsewhere is not proven by it: most headers complete no class template, and then every order gives the
+same object.
 
 ## All functions against three programs with `/Gr`
 

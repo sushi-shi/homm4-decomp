@@ -43,7 +43,7 @@ t_combat_creature::check_cowardice(const t_combat_creature &) const	5c86bd3a0fc2
 t_combat_creature::check_flinch(const t_combat_action_message &)	903591ac5a87	equal to 2002
 t_combat_creature::check_guardian_robe()	258a12de7535	equal to 2002
 t_combat_creature::check_influence(t_combat_creature *)	32742cae948b	equal to 2002
-t_combat_creature::check_influences()	a96d053f7507	2002 has m_spell_effects[spell] written out, exact with RTM; SP5 needs the two references (85.64 without them); compiled so: equal, 46 calls
+t_combat_creature::check_influences()	77ec2e0eb915	equal to 2002 and exact: m_spell_effects[spell] written out each time; that it needed two references is out of date; before: 2002 has m_spell_effects[spell] written out, exact with RTM; SP5 needs the two references (85.64 without them); compiled so: equal, 46 calls
 t_combat_creature::check_morale()	2150f5128568	compiled without the battlefield's generator and its ids, with random(1, 10): equal
 t_combat_creature::clear_ai_variables()	0e265e981c49	equal to 2002
 t_combat_creature::clear_all_spells(const t_combat_action_message &)	7ab26bfa784b	equal to 2002
@@ -57,12 +57,12 @@ t_combat_creature::fade_in(const t_combat_action_message &)	fa132d7708a5	equal t
 t_combat_creature::fade_out(const t_combat_action_message &)	70058588446c	equal to 2002
 t_combat_creature::fade_out(t_handler, const t_combat_action_message &)	02ba1bac9034	equal to 2002
 t_combat_creature::flinch(const t_combat_creature &, const t_combat_action_message &)	139dd021677f	equal to 2002
-t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	2002 has the rest inside if (damage > 0); the game's code leaves with return number (94.89 with the other form, both compilers); compiled so: equal
+t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	tried 25 December 2026: if (damage > 0) around the two spells alone, with the second test behind it, equal to 2002, 96.92 in Complete, which has a copy of the return there; the rest inside if (damage > 0) equal too, 94.89; untried: one result variable with a single return
 t_combat_creature::get_adjusted_speed() const	c3119dc45303	equal to 2002
 t_combat_creature::get_ai_estimated_value(t_spell) const	d61f4bef2ffe	equal to 2002
 t_combat_creature::get_ai_melee_reduction() const	7fed10b7ea9a	equal to 2002
 t_combat_creature::get_ai_melee_value_per_hit() const	a1275f6281e7	equal to 2002
-t_combat_creature::get_ai_move_value(int) const	b5cd7ee0c701	another formula in 2002: after the turns it asks for both damages, then calls one ordinary function and get_ai_value_per_hit (12 calls, Complete 14); get_attacks, offense and number are Complete's; the formula is not known
+t_combat_creature::get_ai_move_value(int) const	b5cd7ee0c701	untried: the whole formula of 2002 has not been compiled, get_damage_increase_ai_value((low + high) * 0.5) * 0.5 is the first guess by the distances; before: another formula in 2002: after the turns it asks for both damages, then calls one ordinary function and get_ai_value_per_hit (12 calls, Complete 14); get_attacks, offense and number are Complete's; the formula is not known
 t_combat_creature::get_ai_ranged_reduction() const	18639f0b2c92	equal to 2002
 t_combat_creature::get_ai_ranged_value_per_hit() const	0e6d90563d4e	equal to 2002
 t_combat_creature::get_ai_speed_value(int, int) const	8a3b9010e8ff	equal to 2002
@@ -131,7 +131,7 @@ t_combat_creature::get_object_type() const	a2b55715b357	equal to 2002
 t_combat_creature::get_objects() const	aca461374298	equal to 2002
 t_combat_creature::get_offense(bool) const	693d0c1a4c0d	equal to 2002
 t_combat_creature::get_path_finder(bool) const	bf690b19727a	equal to 2002
-t_combat_creature::get_position_in_tower(t_stationary_combat_object *) const	9339ba295a2a	all calls and distances equal behind the first; 2002 has five words more of locals that no code uses; compiled: the 9 calls agree, left one difference of 15 bytes, a place in the frame
+t_combat_creature::get_position_in_tower(t_stationary_combat_object *) const	fe4c2ca3122f	equal to 2002: the battlefield in a local that nobody reads, as in place_in_tower, which begins with the same two asserts; exact; before: all calls and distances equal behind the first; 2002 has five words more of locals that no code uses; compiled: the 9 calls agree, left one difference of 15 bytes, a place in the frame
 t_combat_creature::get_ranged_damage(const t_combat_creature &, int, int) const	aa27f0689bf8	equal to 2002
 t_combat_creature::get_remaining_hitpoints() const	cf3dc166fee2	equal to 2002: get_effect_power() twice and get_wounds(); before: 3 calls only in 2002; 2 places differ
 t_combat_creature::get_speed() const	64e12411a5dd	equal to 2002

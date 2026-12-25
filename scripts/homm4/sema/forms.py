@@ -1,0 +1,248 @@
+"""homm4 sema forms - many forms of one function in one compile, against the debug build of 2002 and then against Complete.
+
+    homm4 sema forms FUNCTION                 prints the definition, as the first form of a file
+    homm4 sema forms FUNCTION FILE            tries every form in the file. In front of each stands a line `//// NAME`; a form is a
+                                              whole definition of the function, with its own name
+
+    FILE                                 the source of the unit                    build/forms/UNIT.obj
+    //// now                             int t_x::f(int a) const { ... }           ?f@t_x@@   as it is
+    int t_x::f(int a) const { ... }  --> int t_x::f__1(int a) const { ... }  -->   ?f__1@t_x@@  size, calls --> symbols/shapes.tsv
+    //// the loop from the back          int t_x::f__2(int a) const { ... }        ?f__2@t_x@@
+    int t_x::f(int a) const { ... }
+
+The copies stand behind the function with its line numbers, for the assertions, and the class gets a declaration of each. Hundreds of forms
+take as long as one. A constructor, a destructor, an operator, a template or a function in a header cannot be copied so: there each form is a
+compile of its own.
+
+A form that is equal to 2002 is then put in place of the function, and the unit is compiled as for Complete: "exact" if no function of the
+unit loses its code. For a function that Complete copies into its callers these decide. Nothing in src/ and include/ changes, but nothing else
+may compile in this checkout meanwhile. The result belongs into the ledger, also when no form fits: `homm4 debug-map --open`.
+"""
+from __future__ import annotations
+
+import argparse
+import re
+from dataclasses import dataclass, replace
+from pathlib import Path
+
+from homm4.cleanliness import scan
+from homm4.compare import normalize
+from homm4.compile import cc
+from homm4.core import coff, wine
+from homm4.core.pe import Pe
+from homm4.core.post_link import VIEW
+from homm4.core.project import ROOT, sources
+from homm4.model import plain
+from homm4.sema import inlines, shape
+from homm4.sema.function import die
+
+FOLDER = ROOT / "build/forms"
+HEADING = re.compile(r"^////[ \t]*(.*)\n", re.M)
+#: So many forms that are equal to 2002 are compiled for Complete.
+JUDGED = 12
+
+
+@dataclass(frozen=True, slots=True)
+class Target:
+    """The function that the forms stand for."""
+    unit: str
+    path: Path
+    title: str
+    class_: str             # "" for a free function
+    word: str               # its name without the class
+    first: int              # the lines of its definition
+    last: int
+    copyable: bool
+
+    @property
+    def text(self) -> str:
+        return "".join(self.path.read_text("latin-1").splitlines(keepends=True)[self.first - 1:self.last])
+
+
+def target(selector: str) -> Target:
+    found = [(file, one) for file, functions in inlines.functions_named(selector) for one in functions]
+    if len(found) != 1:
+        die(f"{selector}: " + ("no function with a body has this name" if not found else
+                               "name one of\n" + "\n".join(f"  '{one['title']}'" for _, one in found)))
+    file, one = found[0]
+    path = ROOT / one["file"]
+    name = one["name"].rpartition("::")[2]
+    copyable = path.suffix == ".cpp" and one["kind"] != "template" and not one["special"] and not one["inline"] and name.isidentifier()
+    return Target(inlines.owner()[file], path, one["title"], one["class"].rpartition("::")[2], name, one["line"], one["end"], copyable)
+
+
+def forms(path: Path) -> dict[str, str]:
+    """Name -> definition."""
+    parts = HEADING.split(path.read_text("latin-1"))
+    if parts[0].strip() or len(parts) < 3:
+        die(f"{path}: a form begins with a line `//// NAME`")
+    found = {name.strip() or f"form {number}": text.strip("\n") + "\n" for number, (name, text) in enumerate(zip(parts[1::2], parts[2::2]), 1)}
+    if len(found) < len(parts) // 2:
+        die(f"{path}: two forms have the same name")
+    return found
+
+
+def renamed(text: str, word: str, number: int) -> str:
+    """The definition or declaration under the name of a copy."""
+    new, count = re.subn(rf"(?<![\w~]){re.escape(word)}(?=\s*\()", f"{word}__{number}", text, count=1)
+    return new if count else die(f"form {number} is no definition of {word}")
+
+
+def declared(one: Target) -> tuple[Path, int, str]:
+    """The file with the class, the place behind the declaration of the function, and the declaration."""
+    parameters = inlines_bare(one.title)
+    for path in (one.path, *scan.closure(one.path)):
+        text = scan.texts()[path]
+        for match in re.finditer(rf"\b(?:class|struct)\s+{re.escape(one.class_)}\b[^;{{}}()]*\{{", text):
+            depth, end = 1, match.end()
+            while depth and end < len(text):
+                depth += (text[end] == "{") - (text[end] == "}")
+                end += 1
+            fitting = [found for found in re.finditer(rf"[^;{{}}:]*(?<![\w~]){re.escape(one.word)}\s*\([^;{{}}]*;", text[match.end():end])]
+            fitting = [found for found in fitting if inlines_bare(found[0]) == parameters] or fitting
+            if len(fitting) == 1:
+                return path, match.end() + fitting[0].end(), fitting[0][0]
+    return die(f"{one.title}: its declaration was not found")
+
+
+def inlines_bare(signature: str) -> int:
+    """The number of parameters."""
+    inner = signature[signature.find("(") + 1:signature.rfind(")")]
+    return 0 if inner.strip() in ("", "void") else 1 + re.sub(r"<[^<>]*>", "", inner).count(",")
+
+
+def with_copies(one: Target, texts: list[str]) -> dict[str, str]:
+    """File name -> its text with a copy of the function for each form."""
+    lines = one.path.read_text("latin-1").splitlines(keepends=True)
+    copies = [f"#line {one.first}\n{renamed(re.sub(r'^static\s+', '', text), one.word, number)}" for number, text in enumerate(texts, 1)]
+    changed = {one.path: "".join([*lines[:one.last], *copies, f"#line {one.last + 1}\n", *lines[one.last:]])}
+    if one.class_:
+        path, at, text = declared(one)
+        # Without its comments, which may stand in front of it, and without `virtual`: a copy has no place in the table.
+        text = re.sub(r"\bvirtual\s+", "", re.sub(r"//[^\n]*\n|^\s*\w+\(0x\w+[^)]*\)", "\n", text)).strip()
+        more = "\n" + "\n".join(renamed(text, one.word, number) for number in range(1, len(texts) + 1)) + f"\n#line {{}}\n"
+        source = changed.get(path) or path.read_text("latin-1")
+        more = more.format(source[:at].count("\n") + 1)
+        changed[path] = source[:at] + more + source[at:]
+    return {path.name: text for path, text in changed.items()}
+
+
+def in_place(one: Target, text: str) -> dict[str, str]:
+    lines = one.path.read_text("latin-1").splitlines(keepends=True)
+    return {one.path.name: "".join([*lines[:one.first - 1], text, f"#line {one.last + 1}\n", *lines[one.last:]])}
+
+
+def compiled(unit: str, texts: dict[str, str], debug: bool) -> coff.Coff | str:
+    """The object of a unit with these texts in place of its files, or what the compiler says."""
+    files, out = FOLDER / "files", FOLDER / f"{unit}.obj"
+    files.mkdir(parents=True, exist_ok=True)
+    for name, text in texts.items():
+        (files / name).write_text(text, "latin-1")
+        wine.INSTEAD[name] = str(files / name)
+    try:
+        cc.compile_to(out, unit, cc.flags_of(unit, debug))
+    except SystemExit as error:
+        return "\n".join([line for line in str(error).splitlines() if "error" in line][:4] or [str(error)[:300]])
+    finally:
+        wine.INSTEAD.clear()
+        wine.gather()
+    return coff.Coff.read(out)
+
+
+def of_2002(one: Target, names: list[str]) -> tuple[str, shape.Shape]:
+    """The decorated name of the function and what 2002 says of it."""
+    units, common = shape.debug_shapes()
+    theirs = units.get(shape.original(one.unit), {})
+    own = [name for name in names if (scoped := shape.scoped(name)) and re.match(rf"\?{one.word}@{one.class_ + '@' if one.class_ else ''}", scoped)
+           or one.word in ("operator", one.class_) or one.word.startswith(("~", "operator"))]
+    fitting = [(name, found) for name in own if (found := theirs.get(plain(name)) or common.get(plain(name)))]
+    if len(fitting) > 1:
+        short = shape.undecorated([name for name, _ in fitting])
+        fitting = [(name, found) for name, found in fitting if inlines_bare(short[name]) == inlines_bare(one.title)
+                   and inlines.without_arguments(shape.short(short[name])).endswith(f"{one.class_}::{one.word}" if one.class_ else one.word)]
+    return fitting[0] if len(fitting) == 1 else die(f"{one.title}: 2002 has {len(fitting)} functions that it can be")
+
+
+def verdict(one: Target, ours: shape.Compiled, there: shape.Shape) -> str:
+    """"" if the size and the calls are those of 2002, else each place with the bytes that 2002 has more or fewer."""
+    row = shape.Row(one.unit, ours, there)
+    if row.verdict == shape.EQUAL:
+        return ""
+    places = [f"{part.more:+d} to {', '.join(re.split('@', name)[0].lstrip('?') or 'the end' for _, name in part.here)}"
+              + (f" ({len(part.there) - len(part.here):+d} calls)" if len(part.there) != len(part.here) else "") for part in shape.apart(row)]
+    return f"{sum(part.more for part in shape.apart(row)):+d}: " + "; ".join(places[:8]) + (f"; {len(places) - 8} more" if len(places) > 8 else "")
+
+
+def against_2002(one: Target, texts: dict[str, str]) -> dict[str, str]:
+    """Form -> its verdict."""
+    result = {}
+    if one.copyable:
+        object_ = compiled(one.unit, with_copies(one, list(texts.values())), True)
+        if isinstance(object_, str):
+            die(object_)
+        found = {function.name: function for function in shape.compiled(object_)}
+        name, there = of_2002(one, [name for name in found if f"{one.word}__" not in name])
+        for number, form in enumerate(texts, 1):
+            copy = next((function for key, function in found.items() if key.replace(f"{one.word}__{number}@", f"{one.word}@", 1) != key), None)
+            result[form] = verdict(one, replace(copy, name=name), there) if copy else "no code"
+        return result
+    for form, text in texts.items():
+        object_ = compiled(one.unit, in_place(one, text), True)
+        if isinstance(object_, str):
+            result[form] = object_
+            continue
+        found = {function.name: function for function in shape.compiled(object_)}
+        name, there = of_2002(one, list(found))
+        result[form] = verdict(one, found[name], there)
+    return result
+
+
+def exact(unit: str, object_: coff.Coff) -> dict[str, bool]:
+    """The functions of the unit in Complete, and whether this object has their code."""
+    def bodies(side: coff.Coff) -> dict[str, tuple]:
+        return {symbol.name: (section.data, [(fixup.offset, fixup.kind, fixup.symbol.name) for fixup in section.relocations])
+                for symbol in side.symbols if symbol.section > 0 and (section := side.sections[symbol.section - 1])}
+
+    comparison = normalize.of(unit, Pe(VIEW), object_)
+    ours, theirs = map(bodies, comparison.objects())
+    return {(name := comparison.title(rva)): ours.get(name) == theirs[name] for rva in comparison.theirs}
+
+
+def against_complete(one: Target, texts: dict[str, str]) -> None:
+    now = compiled(one.unit, {}, False)
+    if isinstance(now, str):
+        die(now)
+    before = exact(one.unit, now)
+    for form, text in texts.items():
+        object_ = compiled(one.unit, in_place(one, text), False)
+        if isinstance(object_, str):
+            print(f"  {form}: {object_}")
+            continue
+        after = exact(one.unit, object_)
+        fell, rose = ([name for name in before if before[name] == was and after.get(name, False) != was] for was in (True, False))
+        print(f"  {form}: " + ("exact" if not fell else f"{len(fell)} functions lose their code: {', '.join(fell[:4])}")
+              + (f"; {len(rose)} gain it: {', '.join(rose[:4])}" if rose else ""), flush=True)
+
+
+def run(args: argparse.Namespace) -> int:
+    one = target(args.function)
+    if args.file is None:
+        print(f"//// now\n{one.text}", end="")
+        return 0
+    texts = forms(Path(args.file))
+    result = against_2002(one, texts)
+    for form in sorted(result, key=lambda form: (len(result[form]) > 0, result[form].count(";"), len(result[form]))):
+        print(f"  {form}: {result[form] or 'equal to 2002'}")
+    equal = {form: texts[form] for form, text in result.items() if not text}
+    print(f"[{one.title}: {len(equal)} of {len(texts)} forms are equal to 2002]")
+    if equal and not args.debug_only:
+        print(f"The unit in Complete with each of them{f' (the first {JUDGED})' if len(equal) > JUDGED else ''}:")
+        against_complete(one, dict(list(equal.items())[:JUDGED]))
+    return 0
+
+
+def options(parser: argparse.ArgumentParser) -> None:
+    parser.set_defaults(run=run)
+    parser.add_argument("function")
+    parser.add_argument("file", nargs="?")
+    parser.add_argument("--debug-only", action="store_true", help="2002 alone")

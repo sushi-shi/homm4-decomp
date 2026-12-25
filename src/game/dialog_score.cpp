@@ -316,6 +316,7 @@ void t_score_dialog::create_text()
 		rect = m_bitmaps->find("player")->get_rect();
 
 		int left = 0;
+		int width = 0; // Dead in retail (never read)
 
 		if (text.size() > 0)
 			left = m_bitmaps->find("name")->get_rect().left + get_font(rect.height())->get_width(text.c_str());

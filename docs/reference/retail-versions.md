@@ -49,6 +49,22 @@ belongs to the 1.x branch. 38 classes of the English 2.2 are not in it, among th
 passwords, so a function that it lacks is not always new in Complete. Its names, sizes, calls and texts are
 `config/symbols/`, and `homm4 sema shape` and `homm4 debug-map` compare our source with it.
 
+### Classes that got another base
+
+The names of the virtual tables tell the bases of a class, and the type information in the executables lists them all. 2,156
+classes have tables in the debug build and in ours, and 51 of them have others here. Each time 1.1 agrees with the debug
+build, and 2.2 with Complete. So these bases came with the add-on, and no class of ours has a wrong one:
+
+| New base | Classes |
+| --- | --- |
+| `t_adventure_frame_listener` | 46 windows and dialogs of the adventure map and of the towns |
+| `t_network_message_processor` | `t_adventure_frame`, `t_combat_window`, `t_main_menu`, `t_town_window` (which has both) |
+| `t_counted_object` | `t_player`, `t_turn_duration_timer` |
+
+A window with the first of them has a destructor that is one call and about 47 bytes longer than in 2002. The members of
+`t_adv_blacksmith` and `t_adventure_event_playback` moved to a new base, so their destructors are shorter. The other
+destructors that differ from 2002 have other members or statements in Complete's code, too.
+
 ### What the map kept in 2002
 
 Before a player's turn the game shows what the others did, on the map as this player saw it last. 1.0 and the debug

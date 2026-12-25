@@ -17,13 +17,6 @@
 #include "transitions.h"
 #include "va.h"
 
-// What a new ground changes.
-struct t_abstract_adventure_map::t_apply_height_map_result
-{
-	t_vector_set<t_map_point_2d> points;         // the corners that have another height or another light now
-	std::map<int, int>           height_changes; // of the objects, by their number
-};
-
 DATA(0x00a8d7b0)
 static t_external_string const k_default_map_name("default_map_name.misc");
 
@@ -809,10 +802,17 @@ t_map_point_2d t_abstract_adventure_map::get_map_point(t_screen_point point) con
 	return convert_screen_point_to_map(point, k_adventure_tile_height, get_view_size(), get_size());
 }
 
+// Chosen for the match, not proven: the cast, which changes nothing. Without it the copy of this
+// function in compute_object_shadow_extent() is too cheap, and stamp_object_image() differs.
+//
+// Evidence: the original costs 1 to 5 tuples more than the plain line, and the debug build has the
+// size and the calls of that line, so an assert is out. A cast costs 1, `this` written as
+// t_abstract_adventure_map:: 4. With either of them stamp_object_image() has the code of Complete,
+// of the Chinese edition, of 1.0, of 1.1 and of the campaign editor.
 VA(0x004061f0, 0x4d)
 t_screen_point t_abstract_adventure_map::get_screen_point(t_map_point_2d point) const
 {
-	return convert_map_point_to_screen(point, k_adventure_tile_height, get_view_size(), get_size());
+	return convert_map_point_to_screen(point, k_adventure_tile_height, get_view_size(), static_cast<int>(get_size()));
 }
 
 VA(0x00406240, 0x83)
@@ -1102,15 +1102,6 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 				}
 				else
 				{
-					// Chosen for the match, not proven: the variable stands in front of the loop.
-					//
-					// Evidence: the debug build declares it in the loop, with its value. Written
-					// so, the function has the size and all calls of that build, but costs 9 to 23
-					// tuples too many: compute_object_shadow_extent gets a copy of
-					// get_screen_point() where the game calls it. The names of the locals are those
-					// that give the places in the frame of the debug build.
-					t_map_point_2d other_object_pos;
-
 					while (position != view_cell.object_subimage_begin())
 					{
 						int                          other_object_id = position[-1].object_id;
@@ -1120,9 +1111,8 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 						if (other.subimage_is_underlay(other_subimage))
 							break;
 
-						other_object_pos = get_object_pos(other_object_id);
-
-						int other_depth
+						t_map_point_2d other_object_pos = get_object_pos(other_object_id);
+						int            other_depth
 						    = -(other_object_pos.row + other_object_pos.column) + other.get_subimage_depth_offset(other_subimage);
 
 						if (subimage_depth < other_depth

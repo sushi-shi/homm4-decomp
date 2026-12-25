@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_cartographer::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	e2ebbdf3b12a	read beside 2002, nothing lost
-t_cartographer::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	92346b4c54f8	equal to 2002 but for 6 bytes behind owner != 0, a second test there (cmp, je). VC6 drops such a test of map, frame or army, which are known not to be 0, so Complete does not show it; the Mac 2.2.2 has one test only
+t_cartographer::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	92346b4c54f8	equal to 2002: size is a reference to what get_size returns, 6 bytes more than a copy; the second test at owner != 0 that this note had is not needed, and the Mac 2.2.2 has none
 t_cartographer::show_dialog(bool, const t_adv_map_point &)	6aed27cfe0fc	read beside 2002, nothing lost
 t_cartographer::t_cartographer(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
 t_magi_hut::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	1e9f2a1b9d0a	2002 asserts that the idle processor is not active and that no eye is visible; equal now
@@ -19,6 +19,6 @@ t_shroud_remover::show_dialog(bool, const t_adv_map_point &)	b4f911769096	read b
 t_shroud_remover::t_shroud_remover(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
 t_shroud_remover::write(std::streambuf &) const	c751323cf8d0	read beside 2002, nothing lost
 t_tower::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	301330bd063d	read beside 2002, nothing lost
-t_tower::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	449368b850d1	compiled with a second condition of 6 bytes beside owner != 0 (a local compared with 0): equal, 15 calls; which one is not known
+t_tower::do_logic(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	449368b850d1	equal to 2002: size is a reference to what get_size returns, 6 bytes more than a copy, as in t_cartographer::do_logic
 t_tower::show_dialog(bool, const t_adv_map_point &)	6aed27cfe0fc	read beside 2002, nothing lost
 t_tower::t_tower(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost

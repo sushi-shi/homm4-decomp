@@ -5901,6 +5901,18 @@ bool t_adventure_map::record_set_owner_event(t_owned_adv_object* object, int pla
 	return true;
 }
 
+// Dead in retail (never called).
+bool t_adventure_map::record_set_owner_event(t_army* army, int player_number)
+{
+	if (!army->is_event_recordable() || !m_is_recording_events)
+		return false;
+
+	t_counted_ptr<t_adventure_event_base> event = new t_adventure_event_set_owner(army, player_number);
+
+	attach_event_to_adventure_map(army, event.get());
+	return true;
+}
+
 VA(0x004e3e20, 0x1ab)
 bool t_adventure_map::record_teleport_event(t_adventure_object* object, t_adv_map_point from, t_level_map_point_2d to)
 {

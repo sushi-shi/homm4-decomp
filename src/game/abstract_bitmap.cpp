@@ -88,7 +88,10 @@ void fill(t_abstract_bitmap<unsigned short>& bitmap, t_screen_rect const& rect, 
 		int count = width;
 
 		while (count--)
-			*ptr++ = alpha_blend16(*ptr, color, opacity);
+		{
+			*ptr = alpha_blend16(*ptr, color, opacity);
+			ptr++;
+		}
 		ptr = bitmap.byte_increment(ptr, skip);
 	}
 }

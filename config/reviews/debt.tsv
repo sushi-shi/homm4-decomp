@@ -2,7 +2,6 @@
 kind	file	text	reason
 proven name	src/game/abstract_town.cpp	invalid bitset<N> position	The text stands in <bitset> of the library.
 proven name	src/game/network_session.cpp	*	Complete has no t_network_session: t_network_manager took its place, and this unit holds other functions.
-proven name	src/game/script_action_type.cpp	t_script_context	Only available() uses it, which says to an editor what a script may contain. The linker left it out.
 same function twice	src/game/adventure_events_destroy_caravan.cpp	*	The type information of the game gives the two events no common base below t_adventure_event_base: each has its own body, and LINK folded them.
 same function twice	src/game/cloud_animation.cpp	*	The type information of the game gives the two animations no common base with this function.
 same function twice	src/game/password_entry_listener.cpp	*	The type information of the game gives the two listeners no common base but t_network_message_processor.

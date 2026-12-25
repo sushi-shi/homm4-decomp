@@ -14,13 +14,13 @@ static int return_zero()
 	return 0;
 }
 
-// Dead in retail (never used): nothing names these two. What they were for is not known, and the names
-// and types are ours.
+// Dead in retail (never used): nothing names these two. What they were for is not known, and the
+// names and types are ours.
 //
-// Evidence: .data has one pointer between the data of memory_buffer and memory_window, to a function
-// that is only `return 0`. .bss has 4,104 bytes behind g_default_pool_initializer, and VC6 lays the
-// variables of .bss in the reverse order of their declarations. Version 2.2 has both, with the same
-// size. The debug build of 2002 has neither.
+// Evidence: .data has one pointer between the data of memory_buffer and memory_window, to a
+// function that is only `return 0`. .bss has 4,104 bytes behind g_default_pool_initializer, and VC6
+// lays the variables of .bss in the reverse order of their declarations. Version 2.2 has both, with
+// the same size. The debug build has neither.
 DATA(0x00a73248)
 static int (*g_unused_function)() = return_zero;
 DATA(0x00abe878)

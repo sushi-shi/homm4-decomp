@@ -14,8 +14,8 @@ namespace
 {
 // Sorts the colors by one axis. Dead in retail (never used).
 //
-// Evidence: the debug build names the class, both functions and their parameters. t_color_cube::init
-// sorts with it there.
+// Evidence: the debug build names the class, both functions and their parameters.
+// t_color_cube::init sorts with it there.
 class t_color_order
 {
 public:

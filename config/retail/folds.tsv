@@ -357,6 +357,7 @@ rva	name	reason
 0xfbd0	??B?$t_counted_ptr@Vt_creature_array_window@@@@QBEPAVt_creature_array_window@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_counted_ptr@Vt_town@@@@QBEPAVt_town@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_counted_ptr@Vt_window@@@@QBEPAVt_window@@XZ	equal bodies and references; the copy that was kept stands in -
+0xfbd0	??B?$t_handler_1@PAVt_creature_stack@@@@QBEPAV?$t_handler_base_1@PAVt_creature_stack@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_handler_1@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@@QBEPAV?$t_handler_base_1@V?$t_counted_ptr@Vt_abstract_combat_object@@@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_handler_1@V?$t_counted_ptr@Vt_combat_creature@@@@@@QBEPAV?$t_handler_base_1@V?$t_counted_ptr@Vt_combat_creature@@@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	??B?$t_handler_1@Vt_combat_action_message@@@@QBEPAV?$t_handler_base_1@Vt_combat_action_message@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
@@ -476,7 +477,6 @@ rva	name	reason
 0xfbd0	?get@?$t_counted_ptr@Vt_hero@@@@QBEPAVt_hero@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get@?$t_counted_ptr@Vt_open_gate_animation@@@@QBEPAVt_open_gate_animation@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get@?$t_counted_ptr@Vt_toggle_button@@@@QBEPAVt_toggle_button@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
-0xfbd0	?get@?$t_handler_1@PAVt_creature_stack@@@@QBEPAV?$t_handler_base_1@PAVt_creature_stack@@@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get_army@t_adventure_enemy_marker@@QAEPAVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0xfbd0	?get_army@t_adventure_path_finder@@QBEPBVt_creature_array@@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_object
 0x12550	?get_adventure_map@t_mini_map_renderer@@QBEABVt_abstract_adventure_map@@XZ	equal bodies and references; the copy that was kept stands in abstract_stationary_adv_object

@@ -9,7 +9,7 @@ t_simulated_combat::add(t_simulated_combat_creature *)	fc04444015e1	equal to 200
 t_simulated_combat::cast_damage(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature &)	f19bebc3ac9e	equal to 2002
 t_simulated_combat::cast_spell(t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *, t_simulated_combat_creature *)	fb928d3ee3b7	equal to 2002
 t_simulated_combat::cast_summoning(t_simulated_combat_creature &, t_spell)	8232a3454554	equal to 2002
-t_simulated_combat::choose_action(t_simulated_combat_creature &)	65633b59984c	same calls; open: +3, -1, +2 around can_shoot
+t_simulated_combat::choose_action(t_simulated_combat_creature &)	65633b59984c	same calls; +3 and +2 where ours sets can_shoot to false: a store of 4 bytes fits both (7 for 4, and -1 for another register), but its setting to true and its tests have the lengths of a bool; Complete has a bool
 t_simulated_combat::choose_damage_target(const t_simulated_combat_creature &, t_spell, t_simulated_combat_creature *&)	d2adccc5162b	equal to 2002
 t_simulated_combat::choose_sacrifice_target(const t_simulated_combat_creature &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	f5835632d42f	equal to 2002
 t_simulated_combat::choose_spell(const t_simulated_combat_creature &, t_spell &, t_simulated_combat_creature *&, t_simulated_combat_creature *&)	4b3d3cb06f80	equal to 2002
@@ -22,9 +22,9 @@ t_simulated_combat::get_spell_target_value(const t_simulated_combat_creature &, 
 t_simulated_combat::initialize()	3b927015e0e9	equal to 2002
 t_simulated_combat::query_combat_value() const	3b24462eda02	as long as in 2002; only the slots of the two counts differ (their names)
 t_simulated_combat::query_value_drop() const	550c30b28809	equal to 2002
-t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	m_keeps_artifacts is Complete's; open: two calls of 2002 without a name, one between begin and ++ of the first loop, one behind consolidate
+t_simulated_combat::record_results(t_adventure_frame *)	787b64cf5ece	m_keeps_artifacts is Complete's (-c, and -3 for the shorter jump). Not explained: a call 11 bytes behind the begin() of the first loop whose result is assigned (5 bytes) and one behind the loop of consolidate with 22 bytes around it
 t_simulated_combat::report_results(t_adventure_frame *)	de91a56df6fa	Complete's additions (555 bytes); the rest reads as in 2002
-t_simulated_combat::run()	c31c28d9a2f6	equal to 2002
+t_simulated_combat::run()	ae777a188e4e	equal to 2002
 t_simulated_combat::select_next_creature(bool)	96ee97efb0f7	equal to 2002
 t_simulated_combat::set_effectiveness(bool, double)	21caecb69b1a	equal to 2002
 t_simulated_combat::set_keeps_artifacts(bool)	107e813fd465	Complete's own, not in 2002; read, nothing written out
@@ -48,4 +48,4 @@ t_simulated_combat_creature::set_enchantment(t_spell, int, int)	4d346dd01d40	equ
 t_simulated_combat_creature::set_spell(t_spell, const t_combat_action_message &, int, t_spell_source)	7800ee85255a	equal to 2002
 t_simulated_combat_creature::set_spell(t_spell, int, t_spell_source)	34c6f593135e	equal to 2002
 t_simulated_combat_creature::t_simulated_combat_creature(const t_combat_creature &)	f6ae8aba168f	same calls; 2002 sets one int less
-t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack *, int, bool, double, const t_abstract_grail_data_source &, int)	b3331a0b97b6	2002 has other arguments; read, nothing written out
+t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack *, int, bool, double, const t_abstract_grail_data_source &, int)	b3331a0b97b6	equal to 2002

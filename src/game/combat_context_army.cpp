@@ -34,18 +34,14 @@ VA(0x005e9720, 0x109)
 void t_combat_context_army::on_combat_end(t_combat_result result)
 {
 	t_combat_context_adv_object::on_combat_end(result);
-	if (!m_is_restored)
-		return;
-	if (result < k_combat_result_attacker_defeated || !defender_won(result))
-		return;
-	if (m_defending_army->get_position() == m_origin)
-		return;
+	if (m_is_restored && defender_won(result) && m_defending_army->get_position() != m_origin)
+	{
+		t_adventure_map*        map = m_defender->get_map();
+		t_adventure_map_window* window = map->get_map_window();
 
-	t_adventure_map*        map = m_defender->get_map();
-	t_adventure_map_window* window = map->get_map_window();
-
-	if (window->get_object_mover() == 0)
-		window->move_enemy_army(m_defending_army, m_origin);
+		if (window->get_object_mover() == 0)
+			window->move_enemy_army(m_defending_army, m_origin);
+	}
 }
 
 VA(0x005e9830, 0xe3)

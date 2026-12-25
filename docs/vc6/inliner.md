@@ -84,6 +84,7 @@ reason to write what nobody would write.
 | `else if` | 0 | `else { if ... }` | +2 |
 | a last `case` without `break` | 0 | with `break` | +1 |
 | no `default` | 0 | `default: break;` | +3 |
+| `int i; for (i = 0; ...)` | 0 | `for (int i = 0; ...)` | +3 |
 | `a.set(d = n)` | 0 | `d = n; a.set(d)` | +3 |
 | `bool b = f() == 0` | 0 | `bool b = !f()` | +1 |
 | `P& q = *p` | 0 | `P const& q = *p` | +2 |

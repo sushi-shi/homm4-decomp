@@ -11,7 +11,7 @@
 #include "combat_action_message.h"
 #include "combat_path_finder.h"
 #include "handler.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "va.h"
 

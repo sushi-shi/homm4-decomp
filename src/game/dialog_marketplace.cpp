@@ -43,8 +43,8 @@ VA(0x006c5880, 0x242)
 static t_button* create_marketplace_player_button(t_screen_point& point, t_window* parent, int material,
                                                   std::string keyword, t_help_block const& help)
 {
-	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_screen_point               origin(0, 0);
+	t_cached_ptr<t_bitmap_group> icons = k_large_material_bitmaps.get(0);
 	t_button*                    button = new t_button(point, parent);
 	t_bitmap_layer*              layer = icons->find(k_material_keyword[material]);
 	t_bitmap_layer_window*       window = new t_bitmap_layer_window(layer, origin, button, true);

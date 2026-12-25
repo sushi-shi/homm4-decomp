@@ -17,7 +17,7 @@ place_outside_town(t_adventure_map &, t_caravan *, t_town *, int, t_counted_ptr<
 possible_skill_cheat(t_hero *, t_skill_type)	0dcc26f193bb	size and calls equal to 2002
 t_adventure_frame::add_listener(t_adventure_frame_listener *)	aec13d23cbda	compared with the Mac version (mac:884a0, there paired with call_listeners)
 t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window>)	c34ffc5dc143	size and calls equal to 2002
-t_adventure_frame::attach_normal_adventure_map()	321d1eefafa2	read beside 2002: no helper
+t_adventure_frame::attach_normal_adventure_map()	321d1eefafa2	compared with 2002: +2 is the second argument of select_town, which 2002 does not have
 t_adventure_frame::attach_replay_adventure_map()	a1e92f28bac5	exact; 2002 has one more assert behind the replay text (of a near member or a far local), not named
 t_adventure_frame::autosave_game()	9d2a19faabcf	same as 2002; only places of the frame beyond 0x80
 t_adventure_frame::call_listeners(void (t_adventure_frame_listener::*)() __attribute__((thiscall)))	7036d5d202b3	read: the step is taken before the call
@@ -112,6 +112,7 @@ t_adventure_frame::process_arriving_caravans_move_to_garrisons()	97f2c8027a4c	fo
 t_adventure_frame::process_message(t_counted_ptr<t_network_message>)	50c33d0526b7	compared with the Mac version (mac:8d550): insert is written out in all three places
 t_adventure_frame::process_queued_messages()	6be4a74e4ed9	form of the Mac version: both conditions in the loop, the flag is a static of the function
 t_adventure_frame::process_queued_messages(unsigned long)	f85021638b26	form of the Mac version: both conditions in the loop, the flag is a static of the function
+t_adventure_frame::puzzle_window()	62b7dd279e2e	compared with 2002 and the Mac version: +2 is the fourth argument of ok_dialog, which 2002 does not have
 t_adventure_frame::puzzle_window_click(t_button *)	bf7c4178b51e	size and calls equal to 2002
 t_adventure_frame::quest_log_click(t_button *)	63edc8befeb3	size and calls equal to 2002
 t_adventure_frame::quest_log_window()	016821ab85a0	size and calls equal to 2002
@@ -135,7 +136,7 @@ t_adventure_frame::select_army(t_army *)	bbc6aad4e8eb	exact; 2002 passes the poi
 t_adventure_frame::select_creature(t_creature_array_window *, int)	6e03f09ff4ad	size and calls equal to 2002
 t_adventure_frame::select_first_item()	6a24d4ff471c	exact; the argument of select_town is Complete's
 t_adventure_frame::select_town(t_town *, bool)	15aec03f734a	compared with 2002 and the Mac version: the point for the sounds has a name in Complete
-t_adventure_frame::set_army_mode(bool)	f3d56169837a	form of 2002: get_creatures() of the army; one call without arguments behind m_army_mode is not in Complete
+t_adventure_frame::set_army_mode(bool)	f3d56169837a	form of 2002: get_creatures() of the army. +11 there: a getter of the frame without arguments behind m_army_mode, its 4 bytes stored in a local that nobody uses; get_map, get_map_window and get_selected_army fit alike, so it is not written
 t_adventure_frame::set_day(int)	976222b034d6	exact; one more call in Complete
 t_adventure_frame::set_in_combat(bool)	5905570e9d71	read: one store
 t_adventure_frame::set_resolution(int)	e4e852675a13	compared with 2002: push_back stands in it, not add_to_non_permanent_windows_list
@@ -147,7 +148,7 @@ t_adventure_frame::show_local_player()	110de239c1d6	read: Complete only
 t_adventure_frame::show_player_info()	4feb19c0bd6a	size and calls equal to 2002
 t_adventure_frame::show_player_scroll_window()	d3e5bebceda8	compared with the Mac version, which has it only expanded
 t_adventure_frame::show_town_dialog(t_town *)	cf4aa19fdda3	size and calls equal to 2002
-t_adventure_frame::sleep_selected_army(bool)	2e970908575f	read beside 2002: no helper
+t_adventure_frame::sleep_selected_army(bool)	2e970908575f	compared with 2002: +2 at each of the two messages is the fourth argument of ok_dialog, which 2002 does not have
 t_adventure_frame::spellbook_click(t_button *)	030bfb3216ae	exact; can_act and its text are Complete's
 t_adventure_frame::start_army_moving(t_army *)	5a0e5a237f90	size and calls equal to 2002
 t_adventure_frame::start_human_turn()	b468299f8f36	compared with 2002 and the Mac version; show_local_player is ours
@@ -168,6 +169,7 @@ t_adventure_frame::update_army(t_army *)	5570fe953d01	size and calls equal to 20
 t_adventure_frame::update_buttons()	2e39efd09ec2	exact; can_act is Complete's
 t_adventure_frame::update_funds()	09a543f6c168	exact; call_listeners is Complete's
 t_adventure_frame::update_towns()	653747eb4e7d	exact; call_listeners is Complete's
+t_adventure_frame::view_caravan()	fd186a40dfea	compared with 2002 and the Mac version: +4 the dialog takes the frame too, which 2002 does not have (its constructor names a window and the map)
 t_adventure_frame::view_world()	e3dc7e36ef92	size and calls equal to 2002
 t_adventure_frame::~t_adventure_frame()	0688fde430d2	compared with the Mac version: same statements; not exact, one register
 t_win_lose_window::cancel()	e5fd7603d17d	size and calls equal to 2002

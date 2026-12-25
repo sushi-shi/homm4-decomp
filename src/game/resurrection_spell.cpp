@@ -16,13 +16,13 @@
 #include "format_string.h"
 #include "game_time.h"
 #include "hero.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "missile_type.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "summoning_spell.h"
 #include "va.h"
-#include "windows_game.h"
 
 namespace
 {
@@ -551,17 +551,19 @@ double t_raise_undead::ai_weight(t_combat_creature const& target) const
 VA(0x00806770, 0x33)
 int t_raise_undead::get_basic_health_power() const
 {
-	int hit_points = get_traits(get_summoned_creature(m_spell)).hit_points;
+	t_creature_type type = get_summoned_creature(m_spell);
+	int             hit_points = get_traits(type).hit_points;
 
-	return hit_points * m_caster->get_spell_power(m_spell, -1);
+	return m_caster->get_spell_power(m_spell, -1) * hit_points;
 }
 
 VA(0x008067b0, 0xa3)
 int t_raise_undead::get_health_power(t_combat_creature const& target) const
 {
-	int hit_points = get_traits(get_summoned_creature(m_spell)).hit_points;
+	t_creature_type type = get_summoned_creature(m_spell);
+	int             hit_points = get_traits(type).hit_points;
 
-	return hit_points * get_undead_number(&target);
+	return get_undead_number(&target) * hit_points;
 }
 
 int t_raise_undead::get_undead_number(t_combat_creature const* creature) const

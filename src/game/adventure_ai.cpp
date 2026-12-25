@@ -38,7 +38,7 @@
 #include "handler.h"
 #include "hero.h"
 #include "hero_class_properties.h"
-#include "keyword_replacer.h"
+#include "main_window.h"
 #include "options.h"
 #include "override_input_handler.h"
 #include "ownable_garrisonable_adv_object.h"
@@ -50,6 +50,7 @@
 #include "profile.h"
 #include "progress_bar.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "shared_ptr.h"
 #include "simple_dialog.h"
 #include "simulated_combat.h"
@@ -59,7 +60,6 @@
 #include "tile_size.h"
 #include "town.h"
 #include "town_list.h"
-#include "windows_game.h"
 
 #include "va.h"
 

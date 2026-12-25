@@ -18,11 +18,14 @@ template <class t_object>
 class t_combat_object_factory : public t_combat_object_factory_base
 {
 public:
-	virtual t_combat_saveable_object* create(t_battlefield& battlefield) const
-	{
-		return new t_object(battlefield);
-	}
+	virtual t_combat_saveable_object* create(t_battlefield& battlefield) const;
 };
+
+template <class t_object>
+t_combat_saveable_object* t_combat_object_factory<t_object>::create(t_battlefield& battlefield) const
+{
+	return new t_object(battlefield);
+}
 
 class t_combat_object_registration_base
 {

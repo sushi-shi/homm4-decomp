@@ -2,18 +2,19 @@
 # create-toolchain-release.nix with these files in place of its own.
 #
 #   nix build .#second-toolchain -o build/second-target/toolchain
+#
+# A file that is on the machine already needs no download:
+#   nix-store --add-fixed sha256 C2.DLL
 { pkgs, toolchains, pins }:
 let
-  archive = pkgs.fetchurl {
-    name = pins.file;
-    inherit (pins) url sha256;
-  };
+  files = builtins.mapAttrs (name: sha256: pkgs.fetchurl {
+    inherit name sha256;
+    url = pins.folder + name;
+  }) pins.files;
 in
-pkgs.runCommand "homm4-second-toolchain" { nativeBuildInputs = [ pkgs.xz ]; } (''
+pkgs.runCommand "homm4-second-toolchain" { } (''
   cp -r --no-preserve=mode ${toolchains}/${pins.headers} $out
-  tar xJf ${archive}
-'' + pkgs.lib.concatStrings (pkgs.lib.mapAttrsToList (name: sha256: ''
+'' + pkgs.lib.concatStrings (pkgs.lib.mapAttrsToList (name: file: ''
   test -f $out/bin/${name}
-  cp --no-preserve=mode */msvc/bin/${name} $out/bin/${name}
-  echo "${sha256}  $out/bin/${name}" | sha256sum -c
-'') pins.files))
+  cp --no-preserve=mode ${file} $out/bin/${name}
+'') files))

@@ -1,21 +1,22 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_fire_ring::ai_weight(const t_combat_creature &) const	e0d974215032	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::begin_casting()	11664b9bcd20	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::begin_remote_casting(const t_combat_target_list &)	c8af97f92045	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::can_cast(const t_screen_point &) const	f4346a452c18	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::can_cast(const t_screen_point &, t_counted_ptr<t_combat_creature> &, t_map_point_2d &, t_combat_creature_list &, std::string *) const	634258981a7a	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	121a1a3c011f	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::execute(t_combat_creature &)	a9f55ac26f02	get_cell proposed for position >> 4: wrong, 2002 calls operator>>. Found: a point for the offset, set from half_size, and a local for the mirror action, as in 2002
-t_fire_ring::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::get_basic_target_list(t_battlefield &, const t_combat_creature *, t_combat_creature_list &)	4fc072db4725	a local position in front of the call, and distance in two steps, as in 2002
-t_fire_ring::get_basic_target_list(t_battlefield &, const t_map_point_2d &, const t_combat_creature *, int, t_combat_creature_list &)	587c44dce182	a local position in front of the call, and distance in two steps, as in 2002
-t_fire_ring::get_basic_target_list(t_battlefield &, const t_map_point_2d &, t_combat_creature_list &)	c2de685d219a	a local position in front of the call, and distance in two steps, as in 2002
-t_fire_ring::get_cancel_weight(const t_combat_creature &) const	e0d974215032	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::get_targets(const t_map_point_2d &) const	2efc18db87de	a local position in front of the call, and distance in two steps, as in 2002
-t_fire_ring::get_targets(const t_map_point_2d &, t_combat_creature *, int) const	236e9969a849	a local position in front of the call, and distance in two steps, as in 2002
-t_fire_ring::get_targets(t_combat_creature *) const	f8fec04a8437	a local position in front of the call, and distance in two steps, as in 2002
-t_fire_ring::initiate_remote_casting()	fea9f1f15d7e	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::left_click(const t_screen_point &)	c8c18453e98c	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::mouse_move(const t_screen_point &, std::string &)	3c033fd414cd	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
-t_fire_ring::t_fire_ring(t_battlefield &, t_spell)	b4f911769096	nothing proposed; the calls and distances of 2002, apart from Complete's own parameter of the animation
+t_fire_ring::ai_weight(const t_combat_creature &) const	e0d974215032	Complete's own: 2002 has the function without the parameters of Complete's computer player
+t_fire_ring::begin_casting()	11664b9bcd20	equal to 2002
+t_fire_ring::begin_remote_casting(const t_combat_target_list &)	c8af97f92045	Complete's own (fight over the network)
+t_fire_ring::can_cast(const t_screen_point &) const	f4346a452c18	equal to 2002
+t_fire_ring::can_cast(const t_screen_point &, t_counted_ptr<t_combat_creature> &, t_map_point_2d &, t_combat_creature_list &, std::string *) const	634258981a7a	equal to 2002
+t_fire_ring::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	121a1a3c011f	equal to 2002
+t_fire_ring::execute(t_combat_creature &)	18ee32ad89e2	not explained: 2002 has 8 bytes fewer of locals (the temporaries at 0x84 and 0x88 lie within 0x80 there: -3 and -6); all three points, the action, the angle and the power are proven by their calls and lengths, so two of the ints
+t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	c755796cb95c	equal to 2002
+t_fire_ring::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
+t_fire_ring::get_basic_target_list(t_battlefield &, const t_combat_creature *, t_combat_creature_list &)	4fc072db4725	equal to 2002
+t_fire_ring::get_basic_target_list(t_battlefield &, const t_map_point_2d &, const t_combat_creature *, int, t_combat_creature_list &)	587c44dce182	equal to 2002
+t_fire_ring::get_basic_target_list(t_battlefield &, const t_map_point_2d &, t_combat_creature_list &)	c2de685d219a	equal to 2002
+t_fire_ring::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
+t_fire_ring::get_targets(const t_map_point_2d &) const	2efc18db87de	equal to 2002
+t_fire_ring::get_targets(const t_map_point_2d &, t_combat_creature *, int) const	236e9969a849	equal to 2002
+t_fire_ring::get_targets(t_combat_creature *) const	f8fec04a8437	equal to 2002
+t_fire_ring::initiate_remote_casting()	fea9f1f15d7e	Complete's own (fight over the network)
+t_fire_ring::left_click(const t_screen_point &)	c8c18453e98c	equal to 2002
+t_fire_ring::mouse_move(const t_screen_point &, std::string &)	3c033fd414cd	equal to 2002
+t_fire_ring::t_fire_ring(t_battlefield &, t_spell)	b4f911769096	equal to 2002

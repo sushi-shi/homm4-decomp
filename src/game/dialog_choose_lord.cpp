@@ -17,8 +17,8 @@
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "portrait_size.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "skill.h"
 #include "skill_properties.h"
@@ -83,7 +83,9 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 	: t_window(k_invisible, parent), t_adventure_frame_listener(parent->get_adventure_frame()), m_heroes(heroes),
 	  m_town(town)
 {
-	std::sort(m_heroes.begin(), m_heroes.end(), t_nobility_sorting_predicate(m_town));
+	t_nobility_sorting_predicate predicate(town);
+
+	std::sort(m_heroes.begin(), m_heroes.end(), predicate);
 	m_selected_hero = 0;
 
 	t_bitmap_layer const* layer;

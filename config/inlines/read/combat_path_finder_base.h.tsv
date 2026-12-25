@@ -7,7 +7,7 @@ t_combat_path_finder_base::get_data(const t_map_point_2d &)	52b955b70b1b	equal t
 t_combat_path_finder_base::get_row_end(int) const	3d08cc5383ff	equal to 2002
 t_combat_path_finder_base::get_row_start(int) const	53eb6e75b07e	equal to 2002
 t_combat_path_finder_base::get_size() const	c757eeb14944	equal to 2002
-t_combat_path_point::t_combat_path_point()	b4f911769096	read beside 2002
+t_combat_path_point::t_combat_path_point()	b4f911769096	its two bases set themselves; nothing written out
 t_combat_path_point::t_combat_path_point(const t_map_point_2d &)	b4f911769096	equal to 2002
 t_combat_path_point::t_combat_path_point(const t_map_point_2d &, const t_combat_path_data &)	b4f911769096	equal to 2002
 t_combat_path_queue::clear()	364974f170ea	equal to 2002

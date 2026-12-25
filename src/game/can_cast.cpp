@@ -10,6 +10,7 @@
 #include "format_string.h"
 #include "hero.h"
 #include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "spell_properties.h"
 #include "town_properties.h"
 #include "va.h"

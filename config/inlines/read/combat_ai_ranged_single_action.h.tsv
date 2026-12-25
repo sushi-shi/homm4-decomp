@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_combat_ai_ranged_single_action::t_combat_ai_ranged_single_action(t_battlefield &, t_counted_ptr<t_combat_creature>, int)	5da643eae153	+12 in front of the base constructor and +13 behind it: 2002's base took other arguments
+t_combat_ai_ranged_single_action::t_combat_ai_ranged_single_action(t_battlefield &, t_counted_ptr<t_combat_creature>, int)	5da643eae153	2002's base class took other arguments (+c in front of its constructor, +d behind it)

@@ -353,12 +353,6 @@ protected:
 	t_function m_function;
 };
 
-template <class t_arg_1>
-inline t_handler_1<t_arg_1> function_1_handler(void (*function)(t_arg_1))
-{
-	return new t_function_handler_1<void (*)(t_arg_1), t_arg_1>(function);
-}
-
 template <class t_function, class t_arg_1, class t_arg_2>
 class t_function_handler_2 : public t_handler_base_2<t_arg_1, t_arg_2>
 {

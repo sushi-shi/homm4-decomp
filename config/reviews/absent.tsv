@@ -115,8 +115,7 @@ color_sum	??Yt_color_sum@@QAEAAV0@ABUt_color_count@@@Z	not determinable		A tool 
 color_sum	??Zt_color_sum@@QAEAAV0@ABUt_color_count@@@Z	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
 color_sum	?get_average@t_color_sum@@QBE?AUt_pixel_24@@XZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
 color_sum	?get_delta@t_color_sum@@QBE_JXZ	not determinable		A tool of the artists; Complete links the unit, but nothing of it is used.
-combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	not determinable		Size and calls do not settle the body.
-combat_creature	?clear_spells@t_combat_creature@@AAEXW4t_town_type@@ABVt_combat_action_message@@@Z	not determinable		Size and calls do not settle the body.
+combat_ai	?no_heroes@@YA_NAAVt_battlefield@@_N@Z	not determinable		By its bytes, for every creature of the battlefield: if (belongs_to_defender() != defender || X()) continue; if (F() != 0) return false; and true at the end. X returns a bool, F a pointer or a number, both are functions of the base class that are not virtual. X is perhaps is_summoned(); nothing that fits F asks for a hero.
 combat_object_visitor	??1t_combat_object_visitor@@UAE@XZ	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
 combat_object_visitor	?visit@t_combat_object_visitor@@UAEXAAVt_combat_actor@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
 combat_object_visitor	?visit@t_combat_object_visitor@@UAEXAAVt_stationary_combat_object@@@Z	not determinable	combat_object_visitor.cpp says so	No class of Complete derives from it.
@@ -132,7 +131,7 @@ combat_window	?net_async_receive@t_combat_window@@IAE_NKPAEI@Z	reworked	process_
 combat_window	?net_send_acting_creature@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?net_send_begin_ranged_attack@t_combat_window@@QAEXPAVt_combat_creature@@@Z	reworked	process_message	The messages of CommSession; Complete's windows have process_message of t_network_message_processor.
 combat_window	?place_terrain@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1PBH@Z	reworked	place_terrain	Complete gives it the random number generator.
-creature_array_window	?set_disabled@t_creature_array_window@@QAEXH_N@Z	not determinable		It shows three windows (disabled, !disabled, disabled); which ones is open.
+creature_array_window	?set_disabled@t_creature_array_window@@QAEXH_N@Z	not determinable		The shape of set_highlight: set_visible for three windows of the slot with disabled, !disabled, disabled, none of them m_portrait. Which ones is open.
 creature_traits	?is_ownable@@YA_NW4t_creature_type@@@Z	not determinable		Two creature types, but nothing says which.
 dialog_campaign_selection	?add_text@t_campaign_selection_dialog@@IAEPAVt_text_window@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0H_N1@Z	dropped		The function create_text is empty in 2002, and only it needs add_text.
 dialog_campaign_selection	?create_text@t_campaign_selection_dialog@@IAEXXZ	dropped		The function create_text is empty in 2002, and only it needs add_text.

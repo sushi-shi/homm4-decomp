@@ -2612,8 +2612,8 @@ source = "src/game/network_event_playback.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "network_session"
-source = "src/game/network_session.cpp"
+unit = "new_class_dialog"
+source = "src/game/new_class_dialog.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]

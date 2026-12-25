@@ -16,8 +16,8 @@ Start with [Quickstart](../README.md#quickstart) and
 
 ## Formats and oracles
 
-- [File formats](formats/README.md), [maps](formats/maps.md), [campaigns](formats/campaigns.md) and
-  [saved games](formats/saved-games.md)
+- [File formats](formats/README.md), [maps](formats/maps.md), [campaigns](formats/campaigns.md), [saved games](formats/saved-games.md)
+  and the [messages of the network game](formats/network.md)
 - [The resource oracle](../tools/README.md) in Rust
 - [A map for tests](tooling/test-map.md), made by the oracle
 

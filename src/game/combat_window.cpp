@@ -2327,6 +2327,8 @@ void t_combat_window::new_game()
 	launch_new_game(map);
 }
 
+// Retail bug: in a network game the others get the loaded map in place of theirs. Nobody asks them,
+// or whether it is a game of the same players. The same goes for t_adventure_frame::load_game.
 VA(0x006321f0, 0xf2)
 void t_combat_window::load_game()
 {
@@ -2481,6 +2483,10 @@ void t_combat_window::options_click(t_button*)
 	}
 }
 
+// Retail bug: options_click asks after its dialog whether the window is still open, this function
+// and surrender_click do not. If the attacker leaves a network game while the defender still has
+// the question before him, net_drop_player closes the window and there is no battlefield any more;
+// "yes" then uses it all the same.
 VA(0x00632cf0, 0x181)
 void t_combat_window::retreat_click(t_button*)
 {
@@ -3277,6 +3283,10 @@ bool t_combat_window::net_request_surrender()
 	return true;
 }
 
+// Retail bug: the other player may leave the game while the question stands here. For the defender
+// the window is closed then, as in retreat_click. For the attacker the computer plays on for the
+// one who left, and "yes" means the side whose turn it is by then: that can be the attacker
+// himself, who then surrenders and pays.
 VA(0x00636610, 0x205)
 void t_combat_window::net_surrender_requested(t_network_message* message)
 {

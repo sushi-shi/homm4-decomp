@@ -957,7 +957,7 @@ src/game/network_peer.cpp	21	0	new in Complete; a wide name is copied to a narro
 include/game/network_player_info.h	1	0	
 include/game/network_player_map.h	0	0	
 src/game/network_player_map.cpp	4	0	
-src/game/network_session.cpp	3	0	
+src/game/new_class_dialog.cpp	3	0	
 include/game/network_setup.h	1	0	four members without a name
 include/game/new_game_details.h	6	0	m_unknown_102: no name that is proven
 src/game/new_game_details.cpp	3	0	

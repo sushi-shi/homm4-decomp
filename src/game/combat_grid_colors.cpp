@@ -8,6 +8,7 @@
 #include <string>
 
 #include "convert_16_bit.h"
+#include "elements_of.h"
 #include "string_insensitive_compare.h"
 #include "table.h"
 #include "pointer_cache.h"
@@ -15,6 +16,11 @@
 #include "va.h"
 
 int const k_terrain_colors_count = 9;
+
+DATA(0x00aa6f50)
+static t_combat_grid_colors g_bridge_colors;
+DATA(0x00aa6ee0)
+static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
 
 DATA(0x00aa6ed8)
 static t_pointer_cache<t_table> g_colors_table("combat_grid_colors");
@@ -27,12 +33,8 @@ static std::string const k_yes_keyword = "yes";
 DATA(0x00aa6ea8)
 static std::string const k_no_keyword = "no";
 
-DATA(0x00aa6ee0)
-static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
-DATA(0x00aa6f50)
-static t_combat_grid_colors g_bridge_colors;
 DATA(0x00aa6f5e)
-static bool                 g_colors_read = false;
+static bool g_colors_read = false;
 
 VA(0x005fee40, 0x2dd)
 static void read_combat_grid_colors()
@@ -99,7 +101,7 @@ t_combat_grid_colors const& get_combat_grid_colors(t_terrain_type terrain, bool 
 	if (on_bridge)
 		return g_bridge_colors;
 	terrain = get_basic_terrain(terrain);
-	if (terrain < 0 || terrain >= sizeof(g_terrain_colors) / sizeof(g_terrain_colors[0]))
+	if (terrain < 0 || terrain >= ELEMENTS_OF(g_terrain_colors))
 		return g_terrain_colors[0];
 	return g_terrain_colors[terrain];
 }

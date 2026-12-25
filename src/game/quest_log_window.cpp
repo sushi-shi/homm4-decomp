@@ -229,3 +229,8 @@ void t_quest_log_window::mini_map_clicked(t_button* button, int index)
 
 	map_window->center_view(point);
 }
+
+void t_quest_log_window::close_clicked(t_button* button)
+{
+	close(true);
+}

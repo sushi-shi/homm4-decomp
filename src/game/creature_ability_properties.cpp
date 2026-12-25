@@ -3,6 +3,7 @@
 #include "creature_ability_properties.h"
 
 #include "bitmap_group_cache.h"
+#include "elements_of.h"
 #include "enum_map.h"
 #include "pointer_cache.h"
 #include "table.h"
@@ -99,7 +100,7 @@ namespace
 		{ k_ability_arc_breath_attack, "arc_breath_attack" },
 		{ k_ability_no_ranged_penalties, "no_ranged_penalties" },
 	};
-	int const k_ability_keyword_count = sizeof(k_ability_keywords) / sizeof(k_ability_keywords[0]);
+	int const k_ability_keyword_count = ELEMENTS_OF(k_ability_keywords);
 
 	DATA(0x00aafc30)
 	t_enum_map<t_creature_ability> const k_ability_map(

@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "abstract_tile.h"
+#include "elements_of.h"
 #include "pointer_cache.h"
 #include "tile_size.h"
 #include "transition_mask.h"
@@ -18,7 +19,7 @@ static char const* k_names[] = {
 	"road 1",          "road 1",          "road 2",          "road 2",          "road 2",
 	"land 1",          "land 2",          "land 2",          "land 3",          "land 3",
 };
-int const k_transition_set_count = sizeof(k_names) / sizeof(k_names[0]);
+int const k_transition_set_count = ELEMENTS_OF(k_names);
 
 namespace
 {

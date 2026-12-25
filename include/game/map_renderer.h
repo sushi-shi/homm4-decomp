@@ -5,6 +5,7 @@
 #ifndef MAP_RENDERER_H
 #define MAP_RENDERER_H
 
+#include <map>
 #include <vector>
 
 #include "abstract_bitmap.h"
@@ -30,12 +31,8 @@ class t_map_renderer_client
 {
 public:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size) = 0;
-	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects)
-	{
-	}
-	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size)
-	{
-	}
+	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
+	virtual void on_view_moved(int level, t_screen_point const& pos, t_screen_point const& size);
 
 protected:
 	~t_map_renderer_client()
@@ -70,31 +67,54 @@ public:
 	virtual ~t_map_renderer();
 
 	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id, int level,
+	                                t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes);
 	static void on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id, int level,
+	                                 t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes);
 	static void on_adv_object_removed(t_abstract_adventure_map const& adventure_map, t_abstract_adv_object const& object,
 	                                  t_level_map_point_2d const& point);
 	static void on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_multiple_adv_objects_removed(t_abstract_adventure_map const& adventure_map);
 	static void on_removing_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
+	static void on_removing_multiple_adv_objects(t_abstract_adventure_map const& adventure_map,
+	                                             t_vector_set<int> const&        object_ids);
+	static void on_rock_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
+	                                    t_vector_set<t_map_point_2d> const& points, t_vector_set<int> const& object_ids);
+	// The points are tiles. height_changes: for each object that stands on them, how much lower it is drawn now.
+	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
+	                               t_vector_set<t_map_point_2d> const& points);
+	static void on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
+	                               t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes);
 	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int level, int team,
 	                                  t_vector_set<t_visibility_point> const& visibility_points,
 	                                  t_vector_set<t_map_point_2d> const&     shroud_points);
+	static void refresh(t_abstract_adventure_map const& adventure_map);
 
 	// The object that is drawn at the point of the window, or -1.
 	int            adv_object_hit_test(t_screen_point const& point) const
 	{
 		return adv_object_hit_test_helper(point, t_exclude_nothing_func());
 	}
+	t_screen_point clamp_to_map(t_screen_point const& point) const;
 	void           enable_animation(bool enable);
+	t_screen_rect  get_adv_object_extent(int object_id) const;
+	t_abstract_adventure_map const& get_adventure_map() const;
 	t_map_point_2d get_map_point(t_screen_point const& point) const;
 	int            get_team_view() const;
+	bool           get_view_grid() const;
 	int            get_view_level() const;
+	bool           get_view_passability() const;
 	t_screen_point get_view_pos() const;
 	t_screen_point get_view_size() const;
 	void           move_view(t_screen_point const& pos);
 	void           move_view(t_screen_point const& pos, t_screen_point const& size);
 	void           refresh();
 	void           set_team_view(int team);
+	void           set_view_grid(bool view_grid);
 	void           set_view_level(int level);
+	void           set_view_passability(bool view_passability);
+	bool           subtile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const;
 	bool           tile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const;
 	void           update(t_screen_rect const& rect);
 

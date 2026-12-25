@@ -320,27 +320,12 @@ namespace
 		t_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map,
 		           t_screen_point const& viewport_pos, int level, int team, t_handler_1<t_screen_point const&> move_handler);
 
-		t_screen_rect get_map_view_rect() const
-		{
-			return get_view_rect(m_adventure_map);
-		}
-		int get_view_level() const
-		{
-			return m_map_drawer.get_view_level();
-		}
-		t_screen_point get_viewport_pos() const
-		{
-			return m_viewport_pos;
-		}
+		t_screen_rect  get_map_view_rect() const;
+		int            get_view_level() const;
+		t_screen_point get_viewport_pos() const;
+		t_screen_point get_viewport_size() const;
 		t_screen_point get_viewport_size(t_zoom_level zoom_level) const;
-		t_screen_point get_viewport_size() const
-		{
-			return get_viewport_size(m_zoom_level);
-		}
-		t_zoom_level get_zoom_level() const
-		{
-			return m_zoom_level;
-		}
+		t_zoom_level   get_zoom_level() const;
 		virtual void left_button_down(t_mouse_event const& event);
 		virtual void left_button_up(t_mouse_event const& event);
 		virtual void mouse_move(t_mouse_event const& event);
@@ -418,10 +403,35 @@ namespace
 		init(rect);
 	}
 
+	t_screen_rect t_map_pane::get_map_view_rect() const
+	{
+		return get_view_rect(m_adventure_map);
+	}
+
+	int t_map_pane::get_view_level() const
+	{
+		return m_map_drawer.get_view_level();
+	}
+
+	t_screen_point t_map_pane::get_viewport_pos() const
+	{
+		return m_viewport_pos;
+	}
+
+	t_screen_point t_map_pane::get_viewport_size() const
+	{
+		return get_viewport_size(m_zoom_level);
+	}
+
 	VA(0x006fe720, 0x3f)
 	t_screen_point t_map_pane::get_viewport_size(t_zoom_level zoom_level) const
 	{
 		return get_viewport_size(t_screen_point(m_buffer->get_width(), m_buffer->get_height()), zoom_level);
+	}
+
+	t_map_pane::t_zoom_level t_map_pane::get_zoom_level() const
+	{
+		return m_zoom_level;
 	}
 
 	VA(0x006fe760, 0x2d)
@@ -800,26 +810,14 @@ namespace
 		t_mini_map_pane(t_screen_rect const& rect, t_window* parent, t_adventure_map const& adventure_map, int level, int team,
 		                t_handler_1<t_screen_point const&> move_handler);
 
-		int get_view_level() const
-		{
-			return m_renderer->get_view_level();
-		}
+		int          get_view_level() const;
 		virtual void left_button_down(t_mouse_event const& event);
 		virtual void left_button_up(t_mouse_event const& event);
 		virtual void mouse_move(t_mouse_event const& event);
-		void         move_viewport(t_screen_point const& point)
-		{
-			m_renderer->set_viewport_rect(t_screen_rect(point, m_renderer->get_viewport_rect().size()));
-		}
-		void move_viewport(t_screen_rect const& rect)
-		{
-			m_renderer->set_viewport_rect(rect);
-		}
+		void         move_viewport(t_screen_point const& point);
+		void         move_viewport(t_screen_rect const& rect);
 		virtual void paint(t_paint_surface& surface);
-		void         set_view_level(int level)
-		{
-			m_renderer->set_view_level(level);
-		}
+		void         set_view_level(int level);
 
 	private:
 		virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
@@ -845,6 +843,11 @@ namespace
 	{
 		m_renderer->set_view_level(level);
 		m_renderer->resize(rect.size());
+	}
+
+	int t_mini_map_pane::get_view_level() const
+	{
+		return m_renderer->get_view_level();
 	}
 
 	VA(0x006ffd70, 0x91)
@@ -884,11 +887,26 @@ namespace
 		}
 	}
 
+	void t_mini_map_pane::move_viewport(t_screen_point const& point)
+	{
+		m_renderer->set_viewport_rect(t_screen_rect(point, m_renderer->get_viewport_rect().size()));
+	}
+
+	void t_mini_map_pane::move_viewport(t_screen_rect const& rect)
+	{
+		m_renderer->set_viewport_rect(rect);
+	}
+
 	VA(0x006fff10, 0x8d)
 	void t_mini_map_pane::paint(t_paint_surface& surface)
 	{
 		m_renderer->update(surface.get_rect());
 		surface.draw_direct(t_screen_point(0, 0), *m_back_buffer, m_back_buffer->get_rect());
+	}
+
+	void t_mini_map_pane::set_view_level(int level)
+	{
+		m_renderer->set_view_level(level);
 	}
 
 	VA(0x006fffa0, 0x2c)

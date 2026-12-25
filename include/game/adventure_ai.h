@@ -69,29 +69,12 @@ public:
 	void                            reset_ai_value(t_creature_array const* army);
 	void                            reset_ai_value(t_creature_stack const* stack);
 	void                            reset_ai_value(t_town const* town);
-	void                            reset_army()
-	{
-		m_alignment_modifiers.clear();
-		m_army_values.clear();
-		m_stack_values.clear();
-		m_swap_values.clear();
-		m_town_values.clear();
-		m_distance_maps.clear();
-		m_combat_values.clear();
-		m_combat_losses.clear();
-	}
-	void reset_danger()
-	{
-		m_danger_points.clear();
-	}
-	void reset_player()
-	{
-		m_danger_points.clear();
-		m_value_points.clear();
-	}
-	float value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender, bool unknown);
-	float value_of_combat(t_creature_array const& attacker, t_creature_array const& defender);
-	float value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
+	void                            reset_army();
+	void                            reset_danger();
+	void                            reset_player();
+	float                           value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender, bool unknown);
+	float                           value_of_combat(t_creature_array const& attacker, t_creature_array const& defender);
+	float                           value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 
 private:
 	struct t_distance_point
@@ -136,17 +119,15 @@ public:
 	}
 	t_adventure_path const& get_current_path() const; // of the army that it moves
 	void                    set_current_path(t_adventure_path const& path);
-	int                     get_hero_count() const
-	{
-		return m_hero_count;
-	}
+	int                     get_hero_count() const;
 	float                   get_land_coverage() const;  // the part of the map that is land
 	float                   get_rough_coverage() const; // the part of the map where an army moves slowly
-	t_material_array const& get_ship_cost() const
+	t_material_array const& get_boat_cost() const
 	{
 		return m_ship_cost;
 	}
 	float                   get_ship_construction_barrier() const;
+	t_material_array const& get_ship_cost() const;
 	int                     get_spell_immunity_levels() const;
 	bool                    consider_alternate_destinations(bool unknown); // while an army moves
 	void                    do_neutral_player();

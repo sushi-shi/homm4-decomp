@@ -10,7 +10,7 @@
 class t_adventure_frame;
 class t_adventure_map;
 
-class t_turn_duration_timer : public t_idle_processor, public t_counted_object
+class t_turn_duration_timer : private t_idle_processor, public t_counted_object
 {
 public:
 	explicit t_turn_duration_timer(t_adventure_frame* frame);

@@ -2,6 +2,7 @@
 
 #include "abbreviate_number.h"
 
+#include "elements_of.h"
 #include "font.h"
 #include "format_string.h"
 #include "va.h"
@@ -9,7 +10,7 @@
 DATA(0x00970358)
 static char const* const k_suffixes[] = { "", "k", "M", "G" };
 
-int const k_suffix_count = sizeof(k_suffixes) / sizeof(k_suffixes[0]);
+int const k_suffix_count = ELEMENTS_OF(k_suffixes);
 
 VA(0x00401450, 0x20b)
 static std::string insert_commas(int number)

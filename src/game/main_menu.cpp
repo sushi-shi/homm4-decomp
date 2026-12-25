@@ -141,7 +141,7 @@ static t_bitmap_raw_cache const k_background_1280("menu.main.1280");
 namespace
 {
 // Finds the name of a map or campaign that the player has chosen. A campaign of the game itself has none.
-class t_campaign_file_name_getter : public t_campaign_file_ref_accessor
+class t_campaign_file_name_getter : private t_campaign_file_ref_accessor
 {
 public:
 	std::string operator()(t_campaign_file_ref const& file);
@@ -502,20 +502,22 @@ namespace
 class t_item_locker
 {
 public:
-	t_item_locker(t_main_menu::t_item* items, int index)
-		: m_items(items)
-	{
-		for (int i = 0; i < t_main_menu::k_item_count; i++)
-		{
-			items[i].set_selected(i == index);
-			items[i].lock(true);
-		}
-	}
+	t_item_locker(t_main_menu::t_item* items, int index);
 	~t_item_locker();
 
 private:
 	t_main_menu::t_item* m_items;
 };
+
+t_item_locker::t_item_locker(t_main_menu::t_item* items, int index)
+	: m_items(items)
+{
+	for (int i = 0; i < t_main_menu::k_item_count; i++)
+	{
+		items[i].set_selected(i == index);
+		items[i].lock(true);
+	}
+}
 
 VA(0x0076c950, 0x35)
 t_item_locker::~t_item_locker()
@@ -571,6 +573,30 @@ t_main_menu::t_item::t_item()
 	m_unknown_c = 0;
 	m_text = 0;
 	m_is_locked = false;
+}
+
+void t_main_menu::t_item::set(t_button* button, t_text_window* text)
+{
+	m_button = button;
+	m_text = text;
+	m_is_locked = false;
+}
+
+void t_main_menu::t_item::set_visible(bool is_visible)
+{
+	if (m_button != 0)
+		m_button->set_visible(is_visible);
+	if (m_unknown_0 != 0)
+		m_unknown_0->set_visible(is_visible);
+	if (m_unknown_c != 0)
+		m_unknown_c->set_visible(is_visible);
+	if (m_text != 0)
+		m_text->set_visible(is_visible);
+}
+
+void t_main_menu::t_item::lock(bool is_locked)
+{
+	m_is_locked = is_locked;
 }
 
 VA(0x0076cbd0, 0x1b)
@@ -682,6 +708,12 @@ void t_main_menu::process_command_line(t_game_application::t_argument_map const&
 		host.set_port(k_tcp_ip_port);
 		net_join(player_name, host, "");
 	}
+}
+
+void t_main_menu::select(int index)
+{
+	for (int i = 0; i < k_item_count; i++)
+		m_items[i].set_selected(i == index);
 }
 
 VA(0x0076d9b0, 0x252)

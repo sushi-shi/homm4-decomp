@@ -32,7 +32,7 @@ def weight(node: list) -> float:
 
 def last(name: str) -> str:
     """The name without its class and its template arguments."""
-    return name.rpartition("::")[2].partition("<")[0] if "operator" not in name else name.rpartition("::")[2]
+    return name.rpartition("::")[2].partition("{")[0]
 
 
 def names(node: list, found: set[str] | None = None) -> set[str]:
@@ -210,7 +210,7 @@ def named_alike(one: str, other: str) -> bool:
         return True
     (class_, _, name), (other_class, _, other_name) = one.rpartition("::"), other.rpartition("::")
     return last(name) == last(other_name) and (class_ == other_class or not class_ or not other_class) and \
-        ("<" not in name or "<" not in other_name or name == other_name)
+        ("{" not in name or "{" not in other_name or name == other_name)
 
 
 def bind(name: str, target: list, bound: dict) -> dict | None:
@@ -275,6 +275,8 @@ class Patterns:
         self.values, self.runs, self.count = defaultdict(list), defaultdict(list), 0
         seen = {}
         for one in found:
+            if not one.trees:                               # `return;`: nothing that could be found
+                continue
             first = one.trees[0]
             if one.weight < least or first[0] == "$" or not any(map(is_open, one.trees)):
                 continue
@@ -326,6 +328,8 @@ class Patterns:
                         if (bound := unify(tree, target, bound)) is None:
                             break
                     else:
+                        if one.constructor and not fresh(bound.get("S"), statements[:at]):
+                            continue
                         # `m_x = 1;` of its own class is no setter written out.
                         if size > 1 or first[0] != "=" or one.trees[0][3][0] != "." or not own(first[3]) or weight(one.trees[0]) > 4:
                             yield Place(one, first[2], lowest(statements[at + size - 1]), bound)
@@ -356,6 +360,11 @@ class Patterns:
                         yield from self.value(one, whole)
 
 
+def fresh(object_: list | None, before: list[list]) -> bool:
+    """A local that was declared without a value just before: only there could its members have come from a constructor."""
+    return object_ is not None and object_[0] == "l" and any(one[:2] == ["decl", object_[1]] and len(one) == 3 for one in before[-3:])
+
+
 def own(member: list) -> bool:
     return member[0] == "." and member[3][0] == "*" and member[3][3][0] == "this"
 
@@ -366,3 +375,34 @@ def strip_lines(node: list) -> tuple:
 
 def lowest(node: list) -> int:
     return max([node[2], *map(lowest, node[3:])])
+
+
+# repeated text --------------------------------------------------------------------------------------------------------------------
+
+def runs(body: list, longest: int = 6, least: float = 8.0) -> Iterator[list[list]]:
+    """Every run of statements of every block that weighs enough to be a helper."""
+    if body[0] == "{}":
+        statements = body[3:]
+        for start in range(len(statements)):
+            for end in range(start + 1, min(start + longest, len(statements)) + 1):
+                run = statements[start:end]
+                if len(run) == 1 and run[0][0] in ("return", "decl", "break", "continue"):
+                    continue
+                if sum(map(weight, run)) >= least:
+                    yield run
+    for child in body[3:]:
+        yield from runs(child, longest, least)
+
+
+def anonymous(run: list[list]) -> str:
+    """The run with its locals and parameters numbered in their order."""
+    names = {}
+
+    def look(node: list) -> tuple:
+        if node[0] in ("l", "p"):
+            return "$", names.setdefault(node[1], len(names))
+        if node[0] == "decl":
+            return "decl", names.setdefault(node[1], len(names)), *map(look, node[3:])
+        return node[0], node[1], *map(look, node[3:])
+
+    return repr([look(one) for one in run])

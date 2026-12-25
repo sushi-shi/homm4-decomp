@@ -3956,7 +3956,7 @@ void t_internal_map_data::refresh()
 // How far the ground reaches into the lower margin at the given place, between two points of the border.
 int t_internal_map_data::get_bottom_margin_height(int level, int x) const
 {
-	assert(level >= 0 && level < m_margin_point_heights.size());
+	assert(level >= 0 && level < m_adventure_map.get_num_levels());
 	assert(x >= 0 && x < m_adventure_map.get_size() * (k_adventure_tile_width / 2));
 
 	int                                            column = x / (k_adventure_tile_width / 2);
@@ -3976,7 +3976,7 @@ int t_internal_map_data::get_bottom_margin_height(int level, int x) const
 
 int t_internal_map_data::get_top_margin_height(int level, int x) const
 {
-	assert(level >= 0 && level < m_margin_point_heights.size());
+	assert(level >= 0 && level < m_adventure_map.get_num_levels());
 	assert(x >= 0 && x < m_adventure_map.get_size() * (k_adventure_tile_width / 2));
 
 	int                                            column = x / (k_adventure_tile_width / 2);
@@ -4126,7 +4126,9 @@ t_screen_point t_map_renderer::clamp_to_map(t_screen_point const& point) const
 VA(0x00784220, 0xa)
 int t_map_renderer::get_team_view() const
 {
-	return m_impl->m_team_view;
+	t_impl const& impl = *m_impl;
+
+	return impl.m_team_view;
 }
 
 VA(0x00784230, 0x1cc)

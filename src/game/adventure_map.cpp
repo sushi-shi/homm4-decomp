@@ -54,6 +54,7 @@
 #include "external_string.h"
 #include "flag_guard.h"
 #include "footprint.h"
+#include "function_handler.h"
 #include "gateway.h"
 #include "global_event.h"
 #include "hero.h"

@@ -22,6 +22,23 @@ Both compilers copy helpers, only not the same ones:
 - A call that the Mac lacks says nothing: it may have been copied there.
 - The other way round, `b(); b();` in several functions can be an `a` that both compilers copied. These groups have a list of their own.
 
+## The frame shows functions that both compilers copied
+
+A helper that both compilers copied leaves no call, but its objects have their place in the frame of the Mac function. From the highest
+address down stand
+
+1. the named locals of the function itself, then its objects without a name (texts made for an argument, returned pointers),
+2. the objects of the inline functions that it calls, in the order of the calls,
+3. the objects of the functions that those call, and so on.
+
+So an object that stands behind those of later calls came in through one function more. In `t_network_setup::process_message` the text that
+`set_difficulty` makes stands behind the read failures of two later cases; in `receive_setup`, which calls `set_difficulty` itself, it
+stands before them. That is the only trace of `receive_difficulty`. A second case is the test for the local player: of two equal tests in
+one block the first has its pointer among the objects of the inline functions, the second among the function's own.
+
+CodeWarrior Pro 6 keeps the same order in a model of these two functions. A helper without an object of its own, and one that only gets or
+returns a reference, leaves nothing there. The frame does not tell the helper's name, and not how it takes its parameters.
+
 ## The versions differ
 
 The Mac program is 2.2.2, Complete is 3.0, and the debug build of October 2002 is older than both. A call that only the Mac has can be

@@ -15,6 +15,7 @@
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"
+#include "function_handler.h"
 #include "magic_mirror.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"

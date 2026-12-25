@@ -314,11 +314,13 @@ float ai_value_of_additional_speed(t_creature_stack const* stack, int speed)
 	return bonus * stack->ai_value();
 }
 
+// Dead in retail (never called).
 float ai_value_of_additional_speed(t_creature_array const* army, int speed)
 {
 	return ai_bonus_for_speed(speed) * army->ai_value();
 }
 
+// Dead in retail (never called).
 float ai_value_of_additional_move_speed(t_creature_array const* army, int speed)
 {
 	return ai_bonus_for_move_speed(speed) * army->ai_value();

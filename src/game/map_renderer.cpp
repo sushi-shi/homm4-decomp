@@ -335,10 +335,6 @@ namespace map_renderer_details
 			assert(margin_point_num >= 0 && margin_point_num <= m_adventure_map.get_size());
 			return m_margin_point_heights[level][margin_point_num].top;
 		}
-		t_abstract_adventure_map const& get_map() const
-		{
-			return m_adventure_map;
-		}
 		t_metatile_map const& get_metatile_map() const
 		{
 			return *m_metatile_map;
@@ -428,8 +424,8 @@ namespace map_renderer_details
 		}
 	}
 
-	// Only the editor calls this. Stores the new heights of the border, and returns for each column
-	// of a margin how far its outermost point moved.
+	// Dead in retail (never called): only the editor calls it. Stores the new heights of the
+	// border, and returns for each column of a margin how far its outermost point moved.
 	//
 	// Evidence: agrees with the editor's 0x5d2400 in every branch and call, and with the debug
 	// build in its size and in each distance between its 80 calls. The names are those that fit
@@ -3227,8 +3223,8 @@ unsigned long t_map_renderer::t_impl::get_last_update_time(int object_id, t_abst
 	return m_last_update_time;
 }
 
-// Only the editor calls this. The objects were drawn at another height, so both
-// places are drawn again.
+// Dead in retail (never called): only the editor calls it. The objects were drawn at another
+// height, so both places are drawn again.
 void t_map_renderer::t_impl::invalidate(std::map<int, int> const& height_changes, t_clip_list& clip_list)
 {
 	if (m_team_view == k_team_view_nothing)
@@ -3330,7 +3326,7 @@ void t_map_renderer::t_impl::on_adv_object_moved(int object_id)
 	dirty(clip_list);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::on_adv_object_moved(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
                                                  std::map<int, int> const& height_changes,
                                                  std::map<int, int> const& top_margin_changes,
@@ -3359,7 +3355,7 @@ void t_map_renderer::t_impl::on_adv_object_placed(int object_id)
 	dirty(clip_list);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::on_adv_object_placed(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
                                                   std::map<int, int> const& height_changes,
                                                   std::map<int, int> const& top_margin_changes,
@@ -3445,7 +3441,7 @@ void t_map_renderer::t_impl::on_moving_adv_object(int object_id)
 	dirty(clip_list);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::on_multiple_adv_objects_removed()
 {
 }
@@ -3460,7 +3456,7 @@ void t_map_renderer::t_impl::on_removing_adv_object(int object_id)
 	dirty(clip_list);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::on_removing_multiple_adv_objects(t_vector_set<int> const& object_ids)
 {
 	t_vector_set<int>::const_iterator object_id = object_ids.begin();
@@ -3470,7 +3466,7 @@ void t_map_renderer::t_impl::on_removing_multiple_adv_objects(t_vector_set<int> 
 		on_removing_adv_object(*object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::on_rock_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
                                                      t_vector_set<int> const& object_ids)
 {
@@ -3488,7 +3484,7 @@ void t_map_renderer::t_impl::on_rock_terrain_changed(int level, t_vector_set<t_m
 	dirty(clip_list);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
                                                 std::map<int, int> const& top_margin_changes,
                                                 std::map<int, int> const& bottom_margin_changes)
@@ -3502,7 +3498,7 @@ void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_po
 	dirty(clip_list);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
                                                 std::map<int, int> const& height_changes,
                                                 std::map<int, int> const& top_margin_changes,
@@ -3519,7 +3515,8 @@ void t_map_renderer::t_impl::on_terrain_changed(int level, t_vector_set<t_map_po
 	dirty(clip_list);
 }
 
-// Only the editor calls this. Where a margin grew, its new part is drawn too.
+// Dead in retail (never called): only the editor calls it. Where a margin grew,
+// its new part is drawn too.
 //
 // Evidence: the debug build is the only witness. Its offsets prove column_rect in front of the
 // loops and everything in both loops up to the height; behind the height it has one more object
@@ -3713,7 +3710,7 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids()
 	}
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 //
 // Evidence: agrees with the editor's 0x5da540; the debug build has one virtual
 // call less in the condition.
@@ -3743,7 +3740,7 @@ void t_map_renderer::t_impl::reevaluate_animating_object_ids(std::map<int, int> 
 	}
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::refresh_terrain(t_clip_list const& clip_list)
 {
 	if (!clip_list.empty())
@@ -3756,7 +3753,7 @@ void t_map_renderer::t_impl::refresh_terrain(t_clip_list const& clip_list)
 	}
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::t_impl::refresh_terrain(t_vector_set<t_map_point_2d> const& points, t_clip_list& clip_list)
 {
 	t_clip_list terrain_clip_list;
@@ -3897,7 +3894,7 @@ void t_internal_map_data::on_adv_object_moved(int object_id)
 		(*iterator)->m_impl->on_adv_object_moved(object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::on_adv_object_moved(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
                                               std::map<int, int> const& height_changes)
 {
@@ -3921,7 +3918,7 @@ void t_internal_map_data::on_adv_object_placed(int object_id)
 		(*iterator)->m_impl->on_adv_object_placed(object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::on_adv_object_placed(int object_id, int level, t_vector_set<t_map_point_2d> const& points,
                                                std::map<int, int> const& height_changes)
 {
@@ -3953,7 +3950,7 @@ void t_internal_map_data::on_moving_adv_object(int object_id)
 		(*iterator)->m_impl->on_moving_adv_object(object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::on_multiple_adv_objects_removed()
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
@@ -3970,7 +3967,7 @@ void t_internal_map_data::on_removing_adv_object(int object_id)
 		(*iterator)->m_impl->on_removing_adv_object(object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::on_removing_multiple_adv_objects(t_vector_set<int> const& object_ids)
 {
 	t_vector_set<t_map_renderer*>::const_iterator iterator;
@@ -3979,7 +3976,7 @@ void t_internal_map_data::on_removing_multiple_adv_objects(t_vector_set<int> con
 		(*iterator)->m_impl->on_removing_multiple_adv_objects(object_ids);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::on_rock_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
                                                   t_vector_set<int> const& object_ids)
 {
@@ -3989,7 +3986,7 @@ void t_internal_map_data::on_rock_terrain_changed(int level, t_vector_set<t_map_
 		(*iterator)->m_impl->on_rock_terrain_changed(level, points, object_ids);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points)
 {
 	std::map<int, int> top_margin_changes;
@@ -4003,7 +4000,7 @@ void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point
 		(*iterator)->m_impl->on_terrain_changed(level, points, top_margin_changes, bottom_margin_changes);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points,
                                              std::map<int, int> const& height_changes)
 {
@@ -4026,7 +4023,7 @@ void t_internal_map_data::on_visibility_changed(int team, int level, t_vector_se
 		(*iterator)->m_impl->on_visibility_changed(team, level, visibility_points, shroud_points);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_internal_map_data::refresh()
 {
 	compute_margin_point_heights();
@@ -4182,7 +4179,8 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 	return -1;
 }
 
-// Only the editor calls this. The point of the map that lies nearest to a point of the view.
+// Dead in retail (never called): only the editor calls it. The point of the map that lies
+// nearest to a point of the view.
 t_screen_point t_map_renderer::clamp_to_map(t_screen_point const& point) const
 {
 	t_impl const&  impl = *m_impl;
@@ -4260,7 +4258,7 @@ t_screen_rect t_map_renderer::get_adv_object_extent(int object_id) const
 	return object.get_rect() + pos;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 t_abstract_adventure_map const& t_map_renderer::get_adventure_map() const
 {
 	return m_impl->m_map;
@@ -4310,7 +4308,7 @@ namespace
 	}
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::refresh(t_abstract_adventure_map const& adventure_map)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
@@ -4328,7 +4326,7 @@ void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventu
 		internal_map_data->on_adv_object_moved(object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id, int level,
                                          t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes)
 {
@@ -4347,7 +4345,7 @@ void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& advent
 		internal_map_data->on_adv_object_placed(object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id, int level,
                                           t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes)
 {
@@ -4375,7 +4373,7 @@ void t_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& advent
 		internal_map_data->on_moving_adv_object(object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::on_multiple_adv_objects_removed(t_abstract_adventure_map const& adventure_map)
 {
 	t_internal_map_data* internal_map_data = get_internal_map_data_ptr(adventure_map);
@@ -4393,7 +4391,7 @@ void t_map_renderer::on_removing_adv_object(t_abstract_adventure_map const& adve
 		internal_map_data->on_removing_adv_object(object_id);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::on_removing_multiple_adv_objects(t_abstract_adventure_map const& adventure_map,
                                                       t_vector_set<int> const& object_ids)
 {
@@ -4403,7 +4401,7 @@ void t_map_renderer::on_removing_multiple_adv_objects(t_abstract_adventure_map c
 		internal_map_data->on_removing_multiple_adv_objects(object_ids);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::on_rock_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
                                              t_vector_set<t_map_point_2d> const& points, t_vector_set<int> const& object_ids)
 {
@@ -4413,7 +4411,7 @@ void t_map_renderer::on_rock_terrain_changed(t_abstract_adventure_map const& adv
 		internal_map_data->on_rock_terrain_changed(level, points, object_ids);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
                                         t_vector_set<t_map_point_2d> const& points)
 {
@@ -4423,7 +4421,7 @@ void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventur
 		internal_map_data->on_terrain_changed(level, points);
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 void t_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
                                         t_vector_set<t_map_point_2d> const& points, std::map<int, int> const& height_changes)
 {

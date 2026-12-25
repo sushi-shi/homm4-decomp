@@ -52,6 +52,7 @@ t_stationary_combat_object::~t_stationary_combat_object()
 {
 }
 
+// Dead in retail (never called): only an assert asks.
 bool t_stationary_combat_object::can_be_destroyed() const
 {
 	return m_segment->can_be_destroyed();

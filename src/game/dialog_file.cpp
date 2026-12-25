@@ -88,7 +88,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 	t_help_block const& menu_help = get_help_block("main_menu");
 
 	position = m_bitmaps->find("cancel_location")->get_rect().top_left() + offset;
-	m_cancel_button = new t_button(g_large_button.get(), position, parent, k_text_cancel_button);
+	m_cancel_button = new t_button(g_large_button.get(), position, parent, k_text_cancel);
 	m_cancel_button->set_click_handler(bound_handler(*this, &t_dialog_file::cancel_click));
 	m_cancel_button->add_hotkey(t_key_event(k_key_escape));
 	set_help(m_cancel_button, help, "cancel");

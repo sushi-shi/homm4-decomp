@@ -17,7 +17,7 @@
 #include "army_dialog_base.h"
 #include "army_info_window.h"
 #include "artifact_effect_visitor.h"
-#include "artifact_prop.h"
+#include "artifact_props.h"
 #include "basic_dialog.h"
 #include "battlefield_preset_map_cache.h"
 #include "battlefield_terrain_map.h"
@@ -56,6 +56,7 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "main_menu.h"
+#include "main_window.h"
 #include "map_rect_2d.h"
 #include "memory_window.h"
 #include "menu_commands.h"
@@ -78,7 +79,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "va.h"
-#include "windows_game.h"
 
 #include <iostream>
 

@@ -20,6 +20,7 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "key_code.h"
+#include "main_window.h"
 #include "mini_map_renderer.h"
 #include "mouse_event.h"
 #include "paint_surface.h"
@@ -31,7 +32,6 @@
 #include "text_window.h"
 #include "tile_size.h"
 #include "toggle_button.h"
-#include "windows_game.h"
 
 #include "va.h"
 

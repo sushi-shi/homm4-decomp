@@ -3,13 +3,13 @@
 #include "game_application.h"
 
 #include "game_time.h"
+#include "main_window.h"
 #include "mouse_event.h"
 #include "mouse_window.h"
 #include "music.h"
 #include "network_manager.h"
 #include "sound.h"
 #include "window.h"
-#include "windows_game.h"
 
 #include "va.h"
 

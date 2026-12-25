@@ -33,11 +33,12 @@
 #include "hero_class_properties.h"
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
+#include "main_window.h"
 #include "morale_icon_window.h"
 #include "player.h"
 #include "portrait_size.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "skill_icon.h"
@@ -47,7 +48,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "town.h"
-#include "windows_game.h"
 
 #include "va.h"
 

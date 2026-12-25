@@ -2,6 +2,7 @@
 
 #include "material_pile.h"
 
+#include "adv_object_model.h"
 #include "adv_object_strings.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -9,12 +10,12 @@
 #include "adventure_sounds.h"
 #include "army.h"
 #include "format_string.h"
-#include "keyword_replacer.h"
 #include "material_names.h"
 #include "mouse_event.h"
 #include "object_registration.h"
 #include "player.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"

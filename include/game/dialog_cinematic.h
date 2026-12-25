@@ -33,7 +33,7 @@ public:
 
 	void cancel();
 	void end(t_window* window);
-	void init_bink(t_window* parent, std::string name, std::string sound_name, std::string text, t_cinematic_frame frame,
+	void init_bink(t_window* parent, std::string name, std::string loop_name, std::string text, t_cinematic_frame frame,
 	               bool has_sound_track, int sound_track);
 	// The time is that of the whole text, in milliseconds.
 	void init_text_only(std::string const& text, t_screen_rect const& rect, int time, t_pixel_24 const& color,
@@ -43,7 +43,7 @@ private:
 	t_owned_ptr<t_override_input> m_input;
 	t_counted_ptr<t_bink_window>  m_bink_window;
 	t_screen_point                m_bink_origin;
-	t_scrolling_text_window*      m_text_window; // set by the two init functions
+	t_scrolling_text_window*      m_text_window; // unset if init_bink got no text
 };
 
 bool cinematic_exists(std::string name);

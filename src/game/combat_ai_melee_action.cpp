@@ -898,7 +898,7 @@ static int get_move_time(int distance, t_combat_creature const& creature)
 
 static bool has_creatures_outside_castle(t_battlefield& battlefield, bool defender)
 {
-	if (battlefield.get_castle_level() == 0)
+	if (battlefield.get_castle_level() == k_town_image_village)
 		return true;
 
 	t_combat_creature_list::iterator iter = battlefield.creatures_begin();

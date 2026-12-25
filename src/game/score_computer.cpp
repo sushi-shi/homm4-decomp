@@ -322,7 +322,7 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	                     + scores.town_score;
 	if (scores.total_score < 0)
 		scores.total_score = 0;
-	scores.rank_creature = get_rank_creature(scores.total_score, 1000);
+	scores.rank_creature = get_rank_creature(scores.total_score, k_max_scenario_score);
 
 	if (map.is_cheater())
 	{

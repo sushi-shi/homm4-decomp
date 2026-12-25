@@ -614,7 +614,7 @@ float t_adventure_map::get_percent_explored(int team) const
 			while (point.column-- > m_tiles.get_row_start(point.row))
 			{
 				tile_count++;
-				if (m_tiles.get(point).get_visibility(team) != 0)
+				if (m_tiles.get(point).get_visibility(team) != k_tile_unexplored)
 					explored_count++;
 			}
 		}
@@ -995,7 +995,7 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 VA(0x004cf9a0, 0xe4)
 void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
 {
-	if (setup.alignment != -1)
+	if (setup.alignment != k_town_none)
 	{
 		player.set_alignment(setup.alignment);
 		return;
@@ -5446,7 +5446,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	{
 		terrain.clear_buffer();
 
-		t_deflate_filter filter(terrain, 3);
+		t_deflate_filter filter(terrain, k_default_compression);
 
 		write_terrain_map(filter);
 		filter.pubsync();
@@ -5454,7 +5454,7 @@ bool t_adventure_map::record_replay_shroud(t_memory_buffer& terrain, t_memory_bu
 	{
 		shroud.clear_buffer();
 
-		t_deflate_filter filter(shroud, 3);
+		t_deflate_filter filter(shroud, k_default_compression);
 
 		write_shroud_transition_maps(filter);
 		filter.pubsync();
@@ -5475,12 +5475,12 @@ bool t_adventure_map::use_replay_shroud()
 		return false;
 	terrain.reset_for_read();
 
-	t_inflate_filter terrain_filter(terrain, 3);
+	t_inflate_filter terrain_filter(terrain, k_default_compression);
 
 	read_terrain_map(terrain_filter, m_event_header.version);
 	shroud.reset_for_read();
 
-	t_inflate_filter shroud_filter(shroud, 3);
+	t_inflate_filter shroud_filter(shroud, k_default_compression);
 
 	read_shroud_transition_maps(shroud_filter, m_event_header.version);
 	return true;
@@ -5493,7 +5493,7 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	t_memory_buffer buffer;
 
 	{
-		t_deflate_filter filter(buffer, 3);
+		t_deflate_filter filter(buffer, k_default_compression);
 
 		write(filter, handler, 0);
 		filter.pubsync();
@@ -5503,14 +5503,14 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	buffer.reset_for_read();
 
 	t_saved_game_header header;
-	t_inflate_filter    header_filter(buffer, 3);
+	t_inflate_filter    header_filter(buffer, k_default_compression);
 
 	if (!::read(header_filter, header, handler))
 		return 0;
 	m_event_header = header;
 	buffer.reset_for_read();
 
-	t_inflate_filter               filter(buffer, 3);
+	t_inflate_filter               filter(buffer, k_default_compression);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
 	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);

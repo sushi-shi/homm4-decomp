@@ -311,8 +311,9 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 // Evidence: Heroes IV 1.x adds 6 to top and bottom of the name of a spell; Complete still
 // adds a point, now (0, 0).
 //
-// Evidence: the debug build stores the result of one call in front of layer_name; m_spells.begin()
-// would fit as well. Its distances from the frame pointer show which locals stand at the top. It
+// Evidence: the debug build stores the result of one call in front of layer_name;
+// m_spells.begin() would fit it and all five releases as well, m_spells.size() does not fit the
+// Chinese edition. Its distances from the frame pointer show which locals stand at the top. It
 // has eight calls more where layer is 0.
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()

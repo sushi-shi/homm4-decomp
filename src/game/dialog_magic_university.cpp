@@ -15,7 +15,8 @@
 // Evidence: the debug build builds a second local of 8 or 12 bytes and calls two functions in
 // front of the new dialog, as t_seminary_window::buy_clicked does. With these lines its size and
 // the places of all its calls are those of the debug build. The class t_screen_point and width
-// instead of height are chosen.
+// are chosen, not proven: a t_map_point_2d or a t_skill, and height, fit all five releases and
+// the debug build as well.
 VA(0x006c1810, 0x25f)
 void display_skill(t_skill const& skill, t_window* parent, std::vector<t_hero*> const& heroes, std::string const& text)
 {

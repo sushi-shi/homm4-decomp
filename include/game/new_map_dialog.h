@@ -151,7 +151,9 @@ protected:
 	t_counted_ptr<t_adventure_map>                    m_adventure_map;
 	t_counted_ptr<t_toggle_button>                    m_allies_button;
 	t_cached_ptr<t_bitmap_group>                      m_bitmaps;
-	t_counted_ptr<t_window>                           m_background; // t_window is chosen, not proven
+	// Evidence: m_background and m_grid are of the type t_window. With a t_bitmap_layer_window
+	// for either one Complete and the Chinese edition get another create_controls.
+	t_counted_ptr<t_window>                           m_background;
 	t_counted_ptr<t_button>                           m_begin_button;
 	int                                               m_column_width;
 	t_counted_ptr<t_toggle_button>                    m_difficulty_button;
@@ -161,7 +163,7 @@ protected:
 	t_counted_ptr<t_scrollbar>                        m_scrollbar;
 	std::string                                       m_folder; // ends with a backslash
 	std::vector<t_counted_ptr<t_new_map_file_info> >  m_folder_entries;
-	t_counted_ptr<t_window>                           m_grid; // t_window is chosen, not proven
+	t_counted_ptr<t_window>                           m_grid;
 	t_counted_ptr<t_toggle_button>                    m_humans_button;
 	t_counted_ptr<t_toggle_button>                    m_players_button;
 	t_screen_rect                                     m_line_rect; // of the first line, in the grid

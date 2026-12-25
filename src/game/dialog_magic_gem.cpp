@@ -38,8 +38,10 @@ void add_to_spell_points(t_hero* hero, int amount)
 // The dialog would say 3 points of attack where the hero gets 6, but the only caller with
 // a dialog never opens it.
 //
-// Chosen for the match, not proven: the closing `default`. Without it the function costs 174 and is
-// copied into close_click(), where the game calls it.
+// Chosen for the match, not proven: the closing `default`. Without it the function costs 174
+// and is copied into close_click(), where Complete, the Chinese edition, 2.2, 1.1 and 1.0 call
+// it. A closing `return;` or braces round the statements of the ifs fit all five and the debug
+// build as well. A `return` in each case or `if (dialog)` does not.
 VA(0x006bffe0, 0xc8)
 void give_hero_gem_bonus(t_hero* hero, t_magic_gem_type type, t_basic_dialog* dialog)
 {

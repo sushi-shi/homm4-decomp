@@ -46,7 +46,10 @@ struct t_saved_game_header
 	// Evidence: long, although read() takes an int from the stream: with an int member the compiler
 	// copies other helpers into t_adventure_map::read.
 	long                version;                      // from 12 to 58
-	// Chosen for the match, not proven: long, of which put<int> makes a copy.
+	// Evidence: not an int, for write() makes a copy of it, and the Mac version has put<int> there.
+	// t_adventure_map::initialize takes the same type: with an int there the Chinese edition gets
+	// another t_adventure_map::read. That it is long like the version is chosen, not proven;
+	// t_expansion_version fits all programs as well.
 	long                expansion;                    // from 57
 }; // SIZE(t_saved_game_header, 0xb4)
 

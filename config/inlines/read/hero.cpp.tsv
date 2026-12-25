@@ -136,7 +136,7 @@ t_hero::read_artifacts_from_map(std::streambuf &, int)	e7c72d00a088	read beside 
 t_hero::read_bonuses_from_map(std::streambuf &, int)	73761fa608fb	read beside 2002, nothing lost
 t_hero::read_built_in_events_from_map(std::streambuf &, int)	10cded7db809	read beside 2002, nothing lost
 t_hero::read_continuous_events_from_map(std::streambuf &, int)	4aa619f60c8b	read beside 2002, nothing lost
-t_hero::read_events(std::streambuf &, int)	92ffff73b6cb	read beside 2002, nothing lost
+t_hero::read_events(std::streambuf &, int)	92ffff73b6cb	the types of get and put are now those of the Mac's instances; nothing else changed; before: read beside 2002, nothing lost
 t_hero::read_from_map(std::streambuf &)	adc43de560ba	compiled with a second argument 0 of learn_skill: equal, 27 calls
 t_hero::read_gender_from_map(std::streambuf &)	f6b48dfa4fa3	read beside 2002, nothing lost
 t_hero::read_hero_class_from_map(std::streambuf &)	91ecc9df3e59	read beside 2002, nothing lost

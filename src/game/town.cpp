@@ -1557,6 +1557,8 @@ static t_external_string const k_lost_town("town_lost_town.misc");
 DATA(0x00acfb00)
 static t_external_string const k_captured_town("town_captured_town.misc");
 
+// The town changes hands before the script for a lost combat runs, so the owner in it is the new
+// one. In a mine and a garrison the script runs first and sees the old one.
 VA(0x00896830, 0x735)
 void t_town::captured(t_army* army, t_adventure_frame* frame)
 {

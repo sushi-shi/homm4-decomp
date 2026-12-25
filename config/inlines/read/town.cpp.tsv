@@ -125,7 +125,7 @@ t_town::process_continuous_events(t_adventure_map &)	24fc169556f6	compiled witho
 t_town::process_new_day()	035f94a0aaf7	read beside 2002, nothing lost
 t_town::process_timed_events(t_adventure_map &, bool)	bc4127bd696d	compiled without the loop over the heroes, with get_adventure_frame() three times instead of the counted pointer, 0 as last argument of the context and a virtual execute: equal
 t_town::process_triggerable_events(t_adventure_map &, const std::string &)	fbd38e1e6e34	compiled without the loop over the heroes, with 0 as last argument of the context and a virtual execute: equal
-t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	1920591272a5	every size and distance of 2002 but for remove_mage_guilds, and the statements of the Mac. 29 to 34 tuples are missing that leave no trace, already in the 1.0 (Complete alone: 27 to 46); 30 more make both programs equal once window.h stands in town.h. Of 35 natural headers only that one gives the order of the two size() and keeps the numbers of 2002
+t_town::read(std::streambuf &, const t_qualified_adv_object_type &, int)	1920591272a5	the types of get and put are now those of the Mac's instances; nothing else changed; before: every size and distance of 2002 but for remove_mage_guilds, and the statements of the Mac. 29 to 34 tuples are missing that leave no trace, already in the 1.0 (Complete alone: 27 to 46); 30 more make both programs equal once window.h stands in town.h. Of 35 natural headers only that one gives the order of the two size() and keeps the numbers of 2002
 t_town::read_from_map(std::streambuf &, t_progress_handler *)	a1d129a74256	read beside 2002, nothing lost
 t_town::read_postplacement(t_adventure_map &)	974666414b98	read beside 2002, nothing lost
 t_town::remove_mage_guilds()	ab1bdcec5fad	Complete's, not in 2002
@@ -145,8 +145,8 @@ t_town::update_spells()	7084965dfde2	equal to 2002
 t_town::update_state()	76fd24c04f85	read beside 2002, nothing lost
 t_town::use_portal(int, int)	b875447c1803	the price is Complete's: 2002 has no gold_cost here, 4 bytes at the call of create_creatures. Equal beside that, 4 calls: the assertion stands in front of the return, as in create_creatures; its place and length are proven, its words are ours
 t_town::use_up_mana_vortex()	5e4c67bedf8a	read beside 2002, nothing lost
+t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	compiled with a constant in a local at the stables and another one in front of the loop over the creatures: equal, 68 calls; they are constants declared in the function or ints that start with a number, their names are not known
 t_town::visit_single_use(bool, t_army *, int, t_town_building, t_window *)	04a3f73d35d7	compiled with check_level without the frame (its virtual call goes too) and with two int locals more (15 bytes: the temporaries of new pass 0x80): equal, 109 calls
 t_town::warn_of_approaching_caravans()	2f5e50c5c7a3	compiled without the last argument of ok_dialog: equal
-t_town::write(std::streambuf &) const	f2599c7fa6ea	three asserts of 2002 put back, now equal
+t_town::write(std::streambuf &) const	f2599c7fa6ea	the types of get and put are now those of the Mac's instances; nothing else changed; before: three asserts of 2002 put back, now equal
 t_town::~t_town()	b4f911769096	read beside 2002, nothing lost
-t_town::visit_booster(bool, t_army *, t_town_building, t_window *)	e58458f30116	compiled with a constant in a local at the stables and another one in front of the loop over the creatures: equal, 68 calls; they are constants declared in the function or ints that start with a number, their names are not known

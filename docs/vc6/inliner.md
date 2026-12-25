@@ -129,7 +129,7 @@ Three signs name such a block when nothing calls for it in the code. `t_adventur
 
 - **The function lacks a large amount of its own cost**, here 62 to 74 tuples with both compilers. Conversions of a type explain a few
   tuples, not sixty.
-- **The original has more lines.** `PROFILE_BLOCK` keeps the line numbers of Complete's own source. Between the marks of `do_turn` and
+- **The original has more lines.** `PROFILE_BLOCK` keeps the line numbers of Complete's own source (the `#line` above it). Between the marks of `do_turn` and
   `start_turn` lie 71 lines, in our text 52; over the next 623 lines the two differ by one.
 - **The debug build of 2002 has calls there that the release lacks**, four behind the first `m_log.flush()` and one behind the second.
 

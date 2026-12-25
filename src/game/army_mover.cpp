@@ -424,7 +424,8 @@ void t_army_mover::on_idle()
 VA(0x00544ce0, 0x386)
 void t_army_mover::finish_path()
 {
-	PROFILE_BLOCK("finish_path", 509);
+#line 509
+	PROFILE_BLOCK("finish_path");
 
 	end_move();
 	if (m_has_trigger || m_leaves_boat)
@@ -436,7 +437,8 @@ void t_army_mover::finish_path()
 		paint_windows();
 		if (m_has_trigger)
 		{
-			PROFILE_BLOCK("Activate trigger", 531);
+#line 531
+			PROFILE_BLOCK("Activate trigger");
 
 			trigger_event();
 			activate_trigger();
@@ -467,7 +469,8 @@ void t_army_mover::do_hidden_move()
 	t_player&        player = map.get_local_player();
 	int              team = player.get_team();
 
-	PROFILE_BLOCK("do_hidden_movement", 565);
+#line 565
+	PROFILE_BLOCK("do_hidden_movement");
 
 	while (!m_is_visible && !m_is_done)
 	{
@@ -489,7 +492,8 @@ void t_army_mover::do_hidden_move()
 			break;
 		m_path_index++;
 
-		PROFILE_BLOCK("on_starting_new_square: hidden", 585);
+#line 585
+		PROFILE_BLOCK("on_starting_new_square: hidden");
 
 		on_starting_new_square();
 	}
@@ -514,7 +518,8 @@ void t_army_mover::do_movement()
 	t_counted_ptr<t_adventure_frame> adventure_frame = m_window->get_frame();
 	bool                             new_square = false;
 
-	PROFILE_BLOCK("do_movement", 612);
+#line 612
+	PROFILE_BLOCK("do_movement");
 
 	while (m_steps_left > 0 && (!m_is_visible || elapsed_time(time, next_time) >= 0))
 	{
@@ -557,7 +562,8 @@ void t_army_mover::do_movement()
 		prepare_move(frame);
 		if (new_square)
 		{
-			PROFILE_BLOCK("on_starting_new_square", 663);
+#line 663
+			PROFILE_BLOCK("on_starting_new_square");
 
 			on_starting_new_square();
 		}
@@ -629,7 +635,8 @@ void t_army_mover::mark_eluded_army(t_army const& army)
 {
 	double divisor = 4.0;
 
-	PROFILE_BLOCK("mark eluded armies", 758);
+#line 758
+	PROFILE_BLOCK("mark eluded armies");
 
 	if (m_army->get_owner() != 0 && !m_army->get_owner()->is_computer())
 		divisor = get_monster_difficulty(m_army->get_map()->get_player_difficulty()) * 4.0;
@@ -756,7 +763,8 @@ void t_army_mover::end_move()
 	if (m_is_done)
 		return;
 
-	PROFILE_BLOCK("end_move", 894);
+#line 894
+	PROFILE_BLOCK("end_move");
 
 	m_army->get_map()->record_mover_event(m_army, m_path, m_only_today, m_start);
 	m_is_done = true;

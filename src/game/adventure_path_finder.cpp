@@ -515,7 +515,8 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 	bool is_simple = m_path_type == k_path_search_visible || m_path_type == k_path_search_enemy_attack;
 	bool is_computer_search = m_path_type == k_path_search_destinations; // Dead in retail (never read); which type is a guess.
 	bool at_sea = m_army->is_boat() || m_army->is_aquatic();
-	static t_profile_marker marker("search to", format_string("%s(%d)", __FILE__, 688)); // __LINE__ of the original
+#line 688
+	static t_profile_marker marker("search to", format_string("%s(%d)", __FILE__, __LINE__));
 	t_profile_timer         timer(marker, true);
 
 	initialize();

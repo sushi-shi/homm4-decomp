@@ -375,7 +375,8 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 	int                                         end_column = point.column + column_count;
 	int                                         end_row = point.row + row_count;
 
-	PROFILE_BLOCK("mark enemies", 501);
+#line 501
+	PROFILE_BLOCK("mark enemies");
 
 	for (; i != end; i++)
 	{

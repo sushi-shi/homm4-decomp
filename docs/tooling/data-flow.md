@@ -163,6 +163,8 @@ And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/REA
 - **Names meet in one place.** `model` joins claims, imported names and names given by hand. Two claims on one
   address, a claim that is not the start of a function and a wrong size stop it. `normalize` reads only its
   result.
+- **A line is a line of the file.** The compiler counts anew behind a `#line` (it stands above each use of `__LINE__` whose number the
+  original has kept); `core.line_numbers` turns its numbers back before anything else reads them.
 - **`normalize` gives both objects of a unit the same names** and writes down what it could not settle:
 
   | Finding | Meaning |

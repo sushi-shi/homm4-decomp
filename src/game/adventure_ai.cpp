@@ -370,7 +370,8 @@ t_ai_army_mover::t_ai_army_mover(t_adventure_map_window* window, t_army* army, t
 VA(0x00479a50, 0x1a3)
 void t_ai_army_mover::on_starting_new_square()
 {
-	PROFILE_BLOCK("t_ai_army_mover::on_starting_new_square()", 430);
+#line 430
+	PROFILE_BLOCK("t_ai_army_mover::on_starting_new_square()");
 
 	if (m_can_change && m_ai->consider_alternate_destinations(true))
 		end_move();
@@ -527,7 +528,8 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 	if (!m_player->is_computer())
 		return;
 
-	PROFILE_BLOCK("t_adventure_ai::do_turn()", 595);
+#line 595
+	PROFILE_BLOCK("t_adventure_ai::do_turn()");
 
 	m_team = m_player->get_team();
 
@@ -579,7 +581,8 @@ void t_adventure_ai::do_turn(t_adventure_frame* frame)
 VA(0x0047bd10, 0x28e)
 void t_adventure_ai::start_turn()
 {
-	PROFILE_BLOCK("t_adventure_ai::start_turn()", 666);
+#line 666
+	PROFILE_BLOCK("t_adventure_ai::start_turn()");
 
 	m_army_count = 0;
 	m_hero_count = 0;
@@ -1203,7 +1206,8 @@ t_army* t_adventure_ai::get_army()
 // Empties the danger map.
 void t_adventure_ai::clear_danger_map()
 {
-	PROFILE_BLOCK("t_adventure_ai::clear_danger_map()", 1289);
+#line 1289
+	PROFILE_BLOCK("t_adventure_ai::clear_danger_map()");
 
 	m_danger_map->assign(m_cell_count, 0);
 }
@@ -1274,7 +1278,8 @@ float t_adventure_ai::calculate_value_of_location(t_adv_map_point const& point)
 VA(0x0047dfc0, 0x406)
 bool t_adventure_ai::choose_destination(int movement, t_adv_map_point& destination, float& value)
 {
-	PROFILE_BLOCK("t_adventure_ai::choose_destination()", 1364);
+#line 1364
+	PROFILE_BLOCK("t_adventure_ai::choose_destination()");
 
 	std::vector<t_adv_map_point> destinations;
 
@@ -1331,7 +1336,8 @@ void t_adventure_ai::mark_object_on_value_map(t_adventure_object const& object, 
 VA(0x0047e3e0, 0xca4)
 void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& destinations, int movement, bool keep_values)
 {
-	PROFILE_BLOCK("t_adventure_ai::find_potential_destinations()", 1419);
+#line 1419
+	PROFILE_BLOCK("t_adventure_ai::find_potential_destinations()");
 
 	t_town* town = 0;
 
@@ -1349,8 +1355,9 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 	m_path_finder.set_danger_map(m_danger_map);
 	m_path_finder.seed_position(points, movement);
 	// The rest of the function has a timer of its own.
+#line 1434
 	static t_profile_marker post_path_marker("t_adventure_ai::find_potential_destinations() post path",
-	                                         format_string("%s(%d)", __FILE__, 1435));
+	                                         format_string("%s(%d)", __FILE__, __LINE__));
 	t_profile_timer         post_path_timer(post_path_marker, true);
 
 	bool seeks_safety = m_current_danger > 0.2f;
@@ -1478,7 +1485,8 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 VA(0x0047f130, 0x52b)
 void t_adventure_ai::build_danger_map()
 {
-	PROFILE_BLOCK("t_adventure_ai::build_danger_map()", 1636);
+#line 1636
+	PROFILE_BLOCK("t_adventure_ai::build_danger_map()");
 
 	clear_danger_map();
 
@@ -1768,7 +1776,8 @@ void t_adventure_ai::halt_movement()
 VA(0x00480270, 0x6c0)
 void t_adventure_ai::attempt_move(t_adv_map_point const& destination, bool can_change)
 {
-	PROFILE_BLOCK("t_adventure_ai::attempt_move()", 1946);
+#line 1946
+	PROFILE_BLOCK("t_adventure_ai::attempt_move()");
 
 	t_counted_ptr<t_adventure_map> map = &m_map; // the game can end while the army moves
 	t_army*                        army = get_army();
@@ -1785,7 +1794,8 @@ void t_adventure_ai::attempt_move(t_adv_map_point const& destination, bool can_c
 	trim_path(destination);
 	army->set_path(m_path);
 	{
-		PROFILE_BLOCK("t_adventure_ai::attempt_move() entire move", 1969);
+#line 1969
+		PROFILE_BLOCK("t_adventure_ai::attempt_move() entire move");
 
 		m_mover = new t_ai_army_mover(army->get_map_window(), army, this, &m_path_finder, can_change);
 		m_mover->on_idle();
@@ -3435,7 +3445,8 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adven
 		else
 			path_finder.set_path_type(k_path_search_danger);
 
-		PROFILE_BLOCK("t_adv_ai_data_cache::get_danger_points() generating points", 3740);
+#line 3740
+		PROFILE_BLOCK("t_adv_ai_data_cache::get_danger_points() generating points");
 
 		path_finder.seed_position(points, army->get_max_movement() + 400);
 	}

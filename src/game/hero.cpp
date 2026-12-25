@@ -1578,45 +1578,45 @@ bool t_hero::write(std::streambuf& stream) const
 		m_artifacts[i].write(stream);
 	write_string16(stream, m_biography);
 	put<short>(stream, m_biography_id);
-	put<int>(stream, get_class());
+	put(stream, get_class());
 	put(stream, m_uses_spellcaster_model);
-	put<long>(stream, m_experience);
+	put<unsigned long>(stream, m_experience);
 	put(stream, is_male());
-	put<short>(stream, m_level);
+	put<unsigned short>(stream, m_level);
 	write_string16(stream, m_name);
-	put<short>(stream, m_portrait_id);
+	put<unsigned short>(stream, m_portrait_id);
 	::write(stream, m_skills, sizeof(m_skills));
-	put<short>(stream, m_diplomas.size());
+	put<unsigned short>(stream, m_diplomas.size());
 
 	for (t_university_diploma_array::const_iterator diploma = m_diplomas.begin(); diploma != m_diplomas.end(); ++diploma)
 	{
-		put<long>(stream, diploma->first);
+		put<unsigned long>(stream, diploma->first);
 		::write(stream, &diploma->second, sizeof(diploma->second));
 	}
 	::write(stream, m_known_spells);
-	put<short>(stream, m_spell_points);
-	put<short>(stream, m_summoning_points);
+	put<unsigned short>(stream, m_spell_points);
+	put<unsigned short>(stream, m_summoning_points);
 	put(stream, m_is_dead);
-	put<short>(stream, m_wounds);
-	put<int>(stream, m_visited.size());
+	put<unsigned short>(stream, m_wounds);
+	put<unsigned long>(stream, m_visited.size());
 	::write(stream, m_visited.begin(), m_visited.size());
-	put<int>(stream, m_eluded_armies.size());
+	put<unsigned long>(stream, m_eluded_armies.size());
 
 	for (std::set<int>::const_iterator army = m_eluded_armies.begin(); army != m_eluded_armies.end(); ++army)
-		put<long>(stream, *army);
-	put<char>(stream, m_well_recharge_level);
-	put<char>(stream, m_sphinx_count);
-	put<char>(stream, m_is_imprisoned);
+		put<unsigned long>(stream, *army);
+	put<unsigned char>(stream, m_well_recharge_level);
+	put<unsigned char>(stream, m_sphinx_count);
+	put<unsigned char>(stream, m_is_imprisoned);
 	put(stream, m_was_named_by_map);
 	if (!m_nobility_town)
 		write_adventure_global_id(stream, 0);
 	else
 		write_adventure_global_id(stream, m_nobility_town->get_global_id());
 	put(stream, m_nobility_priority);
-	put<short>(stream, m_last_toughness_offer);
+	put<unsigned short>(stream, m_last_toughness_offer);
 	write_events(stream);
-	put<char>(stream, m_ai_importance);
-	put<char>(stream, m_max_experience_flag);
+	put<unsigned char>(stream, m_ai_importance);
+	put<unsigned char>(stream, m_max_experience_flag);
 
 	if (!write_string16(stream, m_ranged_model_name) || !write_string16(stream, m_model_name))
 		return false;
@@ -1720,9 +1720,9 @@ bool t_hero::read(std::streambuf& stream)
 	else if (version < 14)
 	{
 		m_nobility_town_id = 0;
-		m_nobility_town_location.row = get<long>(stream);
-		m_nobility_town_location.column = get<long>(stream);
-		m_nobility_town_location.level = get<long>(stream);
+		m_nobility_town_location.row = get<int>(stream);
+		m_nobility_town_location.column = get<int>(stream);
+		m_nobility_town_location.level = get<int>(stream);
 	}
 	else
 	{
@@ -1732,7 +1732,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (version < 11)
 		m_nobility_priority = 0;
 	else
-		m_nobility_priority = get<long>(stream);
+		m_nobility_priority = get<int>(stream);
 	if (version < 12)
 		m_last_toughness_offer = 0;
 	else
@@ -1811,7 +1811,7 @@ static bool read_skills_from_map(std::streambuf& stream, int version, std::vecto
 		return true;
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 	{
-		t_skill_mastery mastery = t_skill_mastery(get<char>(stream));
+		t_skill_mastery mastery = t_skill_mastery(get<signed char>(stream));
 
 		if (mastery == k_mastery_none)
 			continue;
@@ -1889,20 +1889,20 @@ bool t_hero::read_continuous_events_from_map(std::streambuf& stream, int version
 
 bool t_hero::read_gender_from_map(std::streambuf& stream)
 {
-	m_gender = t_gender(get<char>(stream));
+	m_gender = t_gender(get<signed char>(stream));
 	return m_gender == k_gender_unknown || m_gender == k_gender_female || m_gender == k_gender_male;
 }
 
 bool t_hero::read_hero_class_from_map(std::streambuf& stream)
 {
-	set_class(t_hero_class(get<char>(stream)));
+	set_class(t_hero_class(get<signed char>(stream)));
 	return get_class() == k_hero_class_none || (get_class() >= 0 && get_class() < k_hero_class_count);
 }
 
 bool t_hero::read_level_from_map(std::streambuf& stream, int version)
 {
 	if (version >= 5)
-		m_level = get<char>(stream);
+		m_level = get<signed char>(stream);
 	else
 		m_level = 1;
 	return true;
@@ -2076,28 +2076,28 @@ bool t_hero::write_events(std::streambuf& stream) const
 	int                     count;
 	t_hero_scriptable_event type;
 
-	put<short>(stream, t_abstract_script_action::get_version());
+	put<unsigned short>(stream, t_abstract_script_action::get_version());
 	for (type = k_hero_event_begin_combat; type < k_hero_scriptable_event_count; enum_incr(type))
 	{
 		if (!m_built_in_events[type]->write(stream))
 			return false;
 	}
 	count = m_timed_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_timed_events[i]->write(stream))
 			return false;
 	}
 	count = m_triggerable_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_triggerable_events[i]->write(stream))
 			return false;
 	}
 	count = m_continuous_events.size();
-	put<short>(stream, count);
+	put<unsigned short>(stream, count);
 	for (i = 0; i < count; i++)
 	{
 		if (!m_continuous_events[i]->write(stream))

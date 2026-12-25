@@ -209,7 +209,7 @@ t_combat_spell_single_target::left_click(const t_screen_point &)	65e433d669d8	re
 -::t_spell_ward::get_spell_protection(const t_combat_creature &) const	59886a6a8e26	every distance of 2002: ++iterator, result behind the iterators
 -::t_spell_ward::get_spell_protection(const t_combat_creature &, const t_combat_creature &) const	003694e52b10	every distance of 2002: the value per hit is called first
 -::t_spell_weakness::ai_weight(const t_combat_creature &) const	e63662a2db27	every distance of 2002: early returns, decrease is named, the chance is called last
--::t_spell_weakness::get_cancel_weight(const t_combat_creature &) const	55bdcf211b04	every distance of 2002: * 0.5 * 0.25, not * 0.125 (h4-tidy2 found this cause)
+-::t_spell_weakness::get_cancel_weight(const t_combat_creature &) const	55bdcf211b04	every distance of 2002: * 0.5 * 0.25, not * 0.125
 -::t_strength_spell::get_cancel_weight(const t_combat_creature &) const	ad304c0ab524	every distance of 2002: value = -value * factor, one return
 -::t_town_gate::begin_casting()	0ad05d811433	2002 is 0x28 shorter and asks for the state of the gate through other calls (after get_controller: f, 8, 11, then begin_spell at 25); Complete changed the data of t_combat_escape_data; the texts below it are string constants there in other places
 get_enemy_alignment_ratio(t_battlefield &, bool, t_town_type)	167b3206d925	every distance of 2002: ++iterator, the totals stand behind the iterators, continue for another alignment

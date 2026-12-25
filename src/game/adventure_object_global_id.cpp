@@ -2,6 +2,7 @@
 
 #include "adventure_object_global_id.h"
 
+#include "screen_point.h" // Evidence: the game has a copy of k_pi here. Another header may have brought it.
 #include "streambuf_operators.h"
 #include "va.h"
 
@@ -28,6 +29,12 @@ VA(0x004fb630, 0x8)
 unsigned int t_adventure_global_id_factory::get_new_id()
 {
 	return m_counter++;
+}
+
+// Dead in retail (never called).
+unsigned int t_adventure_global_id_factory::get_id_counter()
+{
+	return m_counter;
 }
 
 VA(0x004fb640, 0xb)

@@ -2,6 +2,7 @@
 
 #include "bitmap_layer_cache.h"
 
+#include "bitmap_group.h"
 #include "va.h"
 
 VA(0x00597800, 0xb0)

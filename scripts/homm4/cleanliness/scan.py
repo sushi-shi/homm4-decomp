@@ -31,6 +31,10 @@ PLACEHOLDER = re.compile(r"(?:^|_)(?:unknown|unk|field|sub|fn)(?:_?\d*|_[0-9a-f]
 THROUGH = (K.UNEXPOSED_EXPR, K.PAREN_EXPR)
 NUMBERS = {T.INT, T.UINT, T.SHORT, T.USHORT, T.LONG, T.ULONG, T.CHAR_S, T.SCHAR, T.UCHAR, T.FLOAT, T.DOUBLE, T.LONGLONG}
 COMPARE = {"EQ", "NE", "LT", "GT", "LE", "GE"}
+#: Classes and names that measure something on the screen or on the map.
+GEOMETRY = re.compile(r"^(struct |class )?t_(\w+_)?(point|rect)(_[23]d)?$")
+MEASURE = re.compile(r"(^|_)(x|y|top|left|right|bottom|row|column|width|height|pitch)(_|$)")
+SCREEN = {480, 600, 640, 768, 800, 1024, 1280}
 #: The kind for a form that costs units of the inliner's budget and that nobody writes for its own sake.
 DEVICE = "device for the inliner"
 #: The statements that have others inside, and expressions whose result is what they do.
@@ -141,7 +145,7 @@ class Scan:
         self.files = {str(path): path for path in owners()[unit]}
         self.sites, self.records, self.locals = {}, [], {}
         self.lines = {name: texts()[path].split("\n") for name, path in self.files.items()}
-        self.unit = cindex.Index.create().parse(str(units()[unit]), clang.arguments())
+        self.unit = clang.parse(units()[unit], texts())
         for cursor in self.unit.cursor.get_children():
             if cursor.location.file and cursor.location.file.name in self.files:
                 self.walk(cursor, [])
@@ -269,8 +273,9 @@ class Scan:
 
     def integer_literal(self, cursor, above):
         text = self.text(cursor)
-        if not text or not text[0].isdigit() or int(re.sub(r"[uUlL]+$|i64$", "", text), 0) < 3:
+        if not text or not text[0].isdigit() or (value := int(re.sub(r"[uUlL]+$|i64$", "", text), 0)) < 3:
             return
+        detail = self.meaning(cursor, value, above)
         outer = [parent.kind for parent in above]
         if K.ENUM_CONSTANT_DECL in outer or K.INIT_LIST_EXPR in outer or K.CASE_STMT in outer[-1:]:
             return
@@ -282,12 +287,38 @@ class Scan:
                 if parent.type.kind == T.CONSTANTARRAY:
                     self.site("bare number", "array size", cursor)
                 elif not parent.type.is_const_qualified():
-                    self.site("bare number", "in code", cursor)
+                    self.site("bare number", detail, cursor)
                 return
             if parent.kind == K.FIELD_DECL:
                 self.site("bare number", "bit field" if parent.is_bitfield() else "array size", cursor)
                 return
-        self.site("bare number", "in code", cursor)
+        self.site("bare number", detail, cursor)
+
+    @staticmethod
+    def meaning(cursor, value: int, above) -> str:
+        """What the expression or the variable around a number says about it."""
+        found, inner = "in code", cursor
+        for parent in reversed(above):
+            if parent.kind in (K.BINARY_OPERATOR, K.COMPOUND_ASSIGNMENT_OPERATOR):
+                names = [strip(part).spelling for part in parent.get_children() if part != inner]
+                if parent.binary_operator.name in COMPARE and any(name.endswith("version") for name in names):
+                    return "file version"
+                if any(map(MEASURE.search, names)):
+                    found = "geometry"
+            elif parent.kind == K.CALL_EXPR:
+                if parent.spelling == "get_font":
+                    return "font size"
+                if parent.spelling.startswith("t_pixel_"):
+                    return "color"
+                class_ = parent.referenced.semantic_parent.spelling if parent.referenced else ""
+                if GEOMETRY.match(class_) or GEOMETRY.match(bare(parent.type)):
+                    found = "geometry"
+            elif parent.kind == K.VAR_DECL and MEASURE.search(parent.spelling):
+                found = "geometry"
+            if not parent.kind.is_expression():
+                break
+            inner = parent
+        return "screen size" if value in SCREEN and found == "geometry" else found
 
     # control flow ---------------------------------------------------------------------------------------------------
 

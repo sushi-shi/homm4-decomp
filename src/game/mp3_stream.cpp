@@ -65,6 +65,17 @@ t_mp3_data::~t_mp3_data()
 {
 }
 
+// Dead in retail (never called): intitialize_asi_interface does it itself.
+void t_mp3_stream::initialize_miles()
+{
+	if (g_Miles_is_initialized == true)
+		return;
+	if (g_ASI_is_intitalized)
+		shutdown_asi_interface();
+	AIL_startup();
+	g_Miles_is_initialized = true;
+}
+
 bool t_mp3_stream::is_asi_active()
 {
 	return g_ASI_is_intitalized;
@@ -75,6 +86,22 @@ void t_mp3_stream::shutdown_asi_interface()
 {
 	g_ASI_is_intitalized = false;
 	AIL_shutdown();
+}
+
+// Dead in retail (never called): the decoder is started by intitialize_asi_interface.
+bool t_mp3_stream::is_miles_active()
+{
+	return g_Miles_is_initialized;
+}
+
+// Dead in retail (never called): shutdown_asi_interface shuts the library down.
+void t_mp3_stream::shutdown_miles()
+{
+	if (g_Miles_is_initialized == true)
+	{
+		AIL_shutdown();
+		g_Miles_is_initialized = false;
+	}
 }
 
 VA(0x007a3df0, 0x2b)

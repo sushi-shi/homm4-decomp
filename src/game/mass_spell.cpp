@@ -120,8 +120,8 @@ bool t_mass_spell_base::begin_casting()
 {
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
-	t_counted_ptr<t_combat_creature> target; // never used, but the original constructs and destroys these two
-	std::string                      reason;
+	t_counted_ptr<t_combat_creature> target; // Dead in retail (never used): the original constructs and destroys it
+	std::string                      reason; // Dead in retail (never used): the same
 
 	for (; iterator != end; iterator++)
 	{
@@ -160,7 +160,7 @@ void t_mass_spell_base::execute(t_combat_creature&)
 	pay_cost();
 	m_battlefield.set_spell(0);
 
-	std::string                      reason; // never used, but the original constructs and destroys it
+	std::string                      reason; // Dead in retail (never used): the original constructs and destroys it
 	int                              power = m_caster->get_spell_power(m_spell, -1);
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
@@ -185,7 +185,7 @@ t_combat_spell::t_action_list t_mass_spell_base::generate_combat_ai_action_list(
 	t_action_list                    list;
 	double                           weight = 0.0;
 	t_combat_creature*               caster = get_caster();
-	int                              power = caster->get_spell_power(m_spell, -1); // never used
+	int                              power = caster->get_spell_power(m_spell, -1); // Dead in retail (never read)
 	t_battlefield&                   battlefield = m_battlefield;
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
@@ -759,7 +759,7 @@ double t_spell_necromancy_ward::get_spell_protection(t_combat_creature const& ca
 {
 	double other_value = 0.0;
 	double necromancy_value = 0.0;
-	double target_value = target.get_ai_value_per_hit() * target.get_total_hits(false, k_spell_none); // never used
+	double target_value = target.get_ai_value_per_hit() * target.get_total_hits(false, k_spell_none); // Dead in retail (never read)
 
 	for (t_spell spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 	{

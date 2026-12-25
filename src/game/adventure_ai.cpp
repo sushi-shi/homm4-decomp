@@ -65,7 +65,7 @@
 namespace
 {
 
-float const k_forbidden_value = -500000.0f; // is not used any more
+float const k_forbidden_value = -500000.0f; // Dead in retail (never used)
 float const k_value_scale = 100.0f;         // the value of a place is that for each part of a day's move
 float const k_first_unexplored_value = 10000.0f; // of the cells that the player has not seen, for the first army that goes there
 float const k_next_unexplored_value = 0.5f;
@@ -172,7 +172,7 @@ static void set_combat_effectiveness(t_simulated_combat& combat, t_creature_arra
 namespace
 {
 
-// Takes all artifacts from the stack. Nothing calls it any more.
+// Dead in retail (never called). Takes all artifacts from the stack.
 void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 {
 	int count = stack.get_backpack_count();
@@ -535,7 +535,7 @@ struct t_creation_comparison
 
 VA(0x0047a640, 0x35e)
 t_adventure_ai::t_adventure_ai(t_adventure_map& map)
-	: m_army_count(-1), m_unknown_38(-1), m_bounties_are_counted(false), m_army(0), m_army_data(0), m_current_danger(0),
+	: m_army_count(-1), m_buildable_mage_guild_level(-1), m_bounties_are_counted(false), m_army(0), m_army_data(0), m_current_danger(0),
 	  m_is_in_danger(false), m_position_index(-1), m_army_value(0), m_team(-1), m_player(0), m_has_explored(false),
 	  m_has_alternate_destination(false), m_hero_count(0), m_land_coverage(0), m_unknown_168(-1), m_last_army(0),
 	  m_is_logging(false), m_map(map), m_move_number(0), m_path_finder(map), m_progress_handler(0), m_rough_coverage(0), m_spell_immunity_levels(0)
@@ -907,7 +907,7 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 VA(0x0047cbd0, 0x4b4)
 void t_adventure_ai::calculate_threat()
 {
-	t_adventure_path_finder path_finder(m_map); // is not used
+	t_adventure_path_finder path_finder(m_map); // Dead in retail (never used)
 
 	path_finder.set_path_type(k_path_search_14);
 
@@ -1966,6 +1966,18 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
+// Dead in retail (never called).
+std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
+{
+	return m_damage_spells;
+}
+
+// Dead in retail (never called).
+int t_adventure_ai::get_buildable_mage_guild_level() const
+{
+	return m_buildable_mage_guild_level;
+}
+
 // The armies that belong to nobody.
 VA(0x00480e60, 0x25a)
 void t_adventure_ai::do_neutral_player()
@@ -2430,6 +2442,7 @@ t_adventure_path const& t_adventure_ai::get_current_path() const
 	return m_path;
 }
 
+// Dead in retail (never called).
 void t_adventure_ai::set_current_path(t_adventure_path const& path)
 {
 	m_path = path;
@@ -2441,6 +2454,7 @@ float t_adventure_ai::get_ship_construction_barrier() const
 	return m_ship_cost_value;
 }
 
+// Dead in retail (never called).
 // Evidence: in 2002 the class has this function here and get_boat_cost() in the header. The game has none at this place: nothing
 // calls it, or the linker has folded it.
 t_material_array const& t_adventure_ai::get_ship_cost() const
@@ -3488,11 +3502,30 @@ float t_adv_ai_data_cache::get_ai_value(t_town const* town)
 	return result.first->second;
 }
 
+// Dead in retail (never called).
+void t_adv_ai_data_cache::reset_ai_value(t_creature_stack const* stack)
+{
+	m_stack_values.erase(stack);
+}
+
+// Dead in retail (never called).
+void t_adv_ai_data_cache::reset_ai_value(t_creature_array const* army)
+{
+	m_army_values.erase(army);
+}
+
+// Dead in retail (never called).
+void t_adv_ai_data_cache::reset_ai_value(t_town const* town)
+{
+	m_town_values.erase(town);
+}
+
 VA(0x00486530, 0x1ca)
 float t_adv_ai_data_cache::value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left,
                                                   t_creature_array const& right)
 {
-	t_pair_value_map::value_type                value(t_creature_array_pair(&left, &right), 0);
+	t_creature_array_pair                       key(&left, &right);
+	t_pair_value_map::value_type                value(key, 0);
 	std::pair<t_pair_value_map::iterator, bool> result = m_swap_values.insert(value);
 
 	if (result.second)
@@ -3504,25 +3537,33 @@ float t_adv_ai_data_cache::value_of_creature_swap(t_adventure_ai const& ai, t_cr
 	return result.first->second;
 }
 
+// Dead in retail (never called).
+float t_adv_ai_data_cache::value_of_combat(t_creature_array const& attacker, t_creature_array const& defender)
+{
+	t_creature_array_pair                       key(&attacker, &defender);
+	t_pair_value_map::value_type                value(key, 0);
+	std::pair<t_pair_value_map::iterator, bool> result = m_combat_values.insert(value);
+
+	if (result.second)
+		result.first->second = ::value_of_combat(&attacker, &defender);
+	return result.first->second;
+}
+
 VA(0x004867b0, 0x67)
 float t_adv_ai_data_cache::value_lost_in_combat(t_creature_array const& attacker, t_creature_array const& defender,
                                                 bool at_attacker)
 {
-	std::pair<t_pair_value_map::iterator, bool> result =
-		m_combat_losses.insert(t_pair_value_map::value_type(t_creature_array_pair(&attacker, &defender), 0));
+	t_creature_array_pair                       key(&attacker, &defender);
+	t_pair_value_map::value_type                value(key, 0);
+	std::pair<t_pair_value_map::iterator, bool> result = m_combat_losses.insert(value);
 
 	if (result.second)
 		result.first->second = ::value_lost_in_combat(&attacker, &defender, at_attacker);
 	return result.first->second;
 }
 
-namespace
-{
-
 DATA(0x00a4fee0)
-int const k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_relationship
-
-} // namespace
+static int k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_relationship
 
 // What the mixture of alignments in the army does to the morale of each.
 VA(0x00486820, 0x172)
@@ -3747,7 +3788,7 @@ t_creature_purchaser::t_creature_purchaser(t_town const& town)
 	  m_uses_discretionary_funds(true)
 {
 	m_discount = 0;
-	m_original_army = &town;
+	m_original_army = &town.get_garrison();
 	m_map = town.get_map();
 	m_player = town.get_owner();
 	m_funds = m_player->ai_get_discretionary_funds();

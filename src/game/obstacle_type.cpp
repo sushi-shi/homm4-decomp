@@ -4,6 +4,7 @@
 
 #include "elements_of.h"
 #include "enum_map.h"
+#include "screen_point.h" // Evidence: the game has a copy of k_pi here. Another header may have brought it.
 #include "va.h"
 
 namespace

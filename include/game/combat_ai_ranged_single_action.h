@@ -17,9 +17,10 @@ public:
 	virtual void perform_action();
 	virtual void weigh_action(t_combat_ai const& ai);
 
-protected:
+private:
 	static double get_attack_weight(t_combat_creature const& actor, t_combat_creature const& target, int damage);
 
+protected:
 	t_counted_ptr<t_combat_creature> m_target;
 	int                              m_range_factor;
 };

@@ -140,10 +140,11 @@ void t_scaled_adventure_map_drawer::operator()(t_scale scale, t_screen_rect cons
 {
 	assert(scale >= 0 && scale < k_scale_count);
 
-	t_impl&        impl = *m_impl;
-	int            shift = k_scale_info[scale].shift;
-	t_screen_rect  unscaled_rect = rect << shift;
-	t_screen_rect  block_rect;
+	t_impl&             impl = *m_impl;
+	t_scale_info const& info = k_scale_info[scale];
+	int                 shift = info.shift;
+	t_screen_rect       unscaled_rect = rect << shift;
+	t_screen_rect       block_rect;
 
 	block_rect.top = unscaled_rect.top;
 	block_rect.bottom = block_rect.top + k_buffer_size.y;
@@ -158,6 +159,8 @@ void t_scaled_adventure_map_drawer::operator()(t_scale scale, t_screen_rect cons
 		dest_point.x = dest_pos.x;
 		while (block_rect.left < unscaled_rect.right)
 		{
+			assert(intersect(unscaled_rect, block_rect));
+
 			t_screen_rect draw_rect = intersection(unscaled_rect, block_rect);
 
 			impl.map_renderer.move_view(draw_rect.top_left(), draw_rect.size());

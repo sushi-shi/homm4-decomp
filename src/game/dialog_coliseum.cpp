@@ -101,7 +101,9 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	m_creature_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	set_help(m_creature_text, help, "creature");
 
-	t_screen_point size = get_parent()->get_client_rect().size();
+	t_screen_point size;
+
+	size = get_parent()->get_client_rect().size();
 
 	rect = m_bitmaps->get_rect();
 	rect += (size - rect.size()) / 2;

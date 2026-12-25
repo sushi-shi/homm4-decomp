@@ -5,11 +5,11 @@
 #include <vector>
 
 #include "angle.h"
+#include "attack.h"
 #include "battlefield.h"
 #include "battlefield_metrics.h"
 #include "can_cast.h"
 #include "combat_action_message.h"
-#include "combat_action_text.h"
 #include "combat_path_finder.h"
 #include "handler.h"
 #include "keyword_replacer.h"
@@ -55,7 +55,8 @@ void t_panic_move::operator()(t_window* window)
 // The cell that lies away from the attacker and costs the most to reach, but no more than six straight steps, for every
 // creature. One of several is drawn.
 static bool find_panic_destination(t_battlefield& battlefield, t_combat_path_finder& path_finder, int angle,
-                                   t_map_point_2d const& position, t_map_point_2d& destination, int creature_id, int attacker_id)
+                                   t_map_point_2d const& position, t_map_point_2d& destination, t_combat_creature const& creature,
+                                   t_combat_creature const& attacker)
 {
 	t_map_point_2d              point;
 	std::vector<t_map_point_2d> points;
@@ -104,7 +105,8 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_path_fin
 
 	if (count == 0)
 		return false;
-	int index = battlefield.get_random()(points.size(), creature_id, attacker_id, k_combat_random_panic);
+	int index = battlefield.get_random()(points.size(), creature.get_creature_id(), attacker.get_creature_id(),
+	                                     k_combat_random_panic);
 
 	destination = points[index];
 	return true;
@@ -113,15 +115,20 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_path_fin
 VA(0x007d83a0, 0x57b)
 bool t_combat_creature::begin_panic(t_combat_creature const& attacker)
 {
-	if (!can_affect(attacker, k_spell_panic, *this) || get_number() == 0 || is_active(k_spell_binding) || is_active(k_spell_frozen))
+	if (!can_affect(attacker, k_spell_panic, *this))
+		return false;
+	if (get_number() == 0)
+		return false;
+	if (is_active(k_spell_binding) || is_active(k_spell_frozen))
 		return false;
 
 	t_combat_path_finder path_finder(*this, false);
 	t_map_point_2d       destination;
 	int                  angle = get_angle(attacker.get_footprint_center(), get_footprint_center());
 
-	if (!find_panic_destination(get_battlefield(), path_finder, angle, get_position() >> 4, destination, get_creature_id(),
-	                            attacker.get_creature_id()))
+	t_battlefield& battlefield = get_battlefield();
+
+	if (!find_panic_destination(battlefield, path_finder, angle, get_cell_position(), destination, *this, attacker))
 		return false;
 
 	t_combat_path path;

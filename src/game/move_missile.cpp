@@ -7,6 +7,7 @@
 #include "battlefield.h"
 #include "combat_actor.h"
 #include "combat_creature.h"
+#include "game_time.h"
 #include "options.h"
 #include "va.h"
 
@@ -49,7 +50,7 @@ void t_move_missile::on_idle()
 {
 	unsigned long now = get_time();
 
-	if (now - m_last_frame_time >= m_frame_delay)
+	if (elapsed_time(now, m_last_frame_time) >= m_frame_delay)
 	{
 		int frame = m_missile.get_current_frame_num();
 
@@ -77,6 +78,9 @@ void t_move_missile::on_idle()
 			m_handler(m_creature, m_end);
 			return;
 		}
+
+		t_map_point_3d step;
+
 		position = m_missile.get_position();
 
 		int distance = m_speed;
@@ -85,9 +89,7 @@ void t_move_missile::on_idle()
 			distance = m_distance_left;
 		m_distance_left -= distance;
 		m_remainder += m_offset * distance;
-
-		t_map_point_3d step = m_remainder / m_distance;
-
+		step = m_remainder / m_distance;
 		position += step;
 		m_remainder -= step * m_distance;
 		if (m_is_arcing)

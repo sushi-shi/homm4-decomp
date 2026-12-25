@@ -32,9 +32,12 @@ struct t_resource_directory
 bool                           add_resource_file(char const* file_name);
 bool                           add_resource_file(char const* file_name, t_resource_directory& directory);
 void                           add_resource_folder(char const* folder);
+void                           close_resource_directory();
 t_resource_entry const*        find_resource(std::string name);
 t_resource_entry const*        find_resource(std::string name, t_resource_directory const& directory);
 t_counted_ptr<t_abstract_file> find_resource_file_handle(std::string name);
 int                            find_resource_offset(std::string name);
+t_resource_entry const*        get_resource(int index);
+int                            get_resource_count();
 
 #endif

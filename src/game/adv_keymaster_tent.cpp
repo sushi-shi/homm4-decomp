@@ -22,7 +22,7 @@
 namespace
 {
 	DATA(0x00a8f030)
-	t_register_with_type<t_adv_keymaster_tent> k_registration(k_adv_object_keymaster_tent);
+	t_register_with_type<t_adv_keymaster_tent> const k_registration(k_adv_object_keymaster_tent);
 }
 
 VA(0x00443110, 0x161)

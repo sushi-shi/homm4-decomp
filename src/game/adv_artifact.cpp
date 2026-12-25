@@ -31,15 +31,6 @@
 
 namespace
 {
-	DATA(0x00a8df34)
-	t_register_with_type<t_adv_artifact> k_registration(k_adv_object_artifact);
-
-	DATA(0x00a8df30)
-	t_register_with_type<t_adv_spell_artifact> k_scroll_registration(k_adv_object_artifact, k_artifact_scroll);
-
-	DATA(0x00a8df2c)
-	t_register_with_type<t_adv_spell_artifact> k_parchment_registration(k_adv_object_artifact, k_artifact_parchment);
-
 	DATA(0x00972270)
 	float const k_minimum_value = 250.0f;
 
@@ -245,7 +236,7 @@ namespace
 	};
 
 	DATA(0x00a4b0e0)
-	t_char_ptr_pair g_tome_names[] = {
+	static t_char_ptr_pair g_tome_names[] = {
 		{k_artifact_apprentices_handbook, "apprentices handbook"},
 		{k_artifact_archmages_spellbook, "archmages codex"},
 		{k_artifact_demonary, "demonary"},
@@ -263,7 +254,7 @@ namespace
 	};
 
 	DATA(0x00a4b150)
-	t_char_ptr_pair g_wand_names[] = {
+	static t_char_ptr_pair g_wand_names[] = {
 		{k_artifact_wand_of_animate_dead, "wand of animatedead"},
 		{k_artifact_wand_of_bless, "wand of bless"},
 		{k_artifact_wand_of_curse, "wand of curse"},
@@ -277,7 +268,7 @@ namespace
 	};
 
 	DATA(0x00a4b1a0)
-	t_char_ptr_pair g_weapon_names[] = {
+	static t_char_ptr_pair g_weapon_names[] = {
 		{k_artifact_axe, "axe"},
 		{k_artifact_axe_of_legends, "axe of legends"},
 		{k_artifact_barbarian_throwing_club, "barbarian throwing club"},
@@ -353,6 +344,18 @@ static std::string get_artifact_model_name(t_artifact_type type)
 	return names[type];
 }
 
+namespace
+{
+	DATA(0x00a8df34)
+	t_register_with_type<t_adv_artifact> const k_registration(k_adv_object_artifact);
+
+	DATA(0x00a8df30)
+	t_register_with_type<t_adv_spell_artifact> const k_scroll_registration(k_adv_object_artifact, k_artifact_scroll);
+
+	DATA(0x00a8df2c)
+	t_register_with_type<t_adv_spell_artifact> const k_parchment_registration(k_adv_object_artifact, k_artifact_parchment);
+}
+
 VA(0x0042f300, 0x273)
 t_adv_artifact::t_adv_artifact(std::string const& model_name, t_qualified_adv_object_type const& type)
 	: t_stationary_adventure_object(model_name)
@@ -378,12 +381,12 @@ void t_adv_artifact::activate_trigger(t_army* army, t_adv_map_point const& point
 		army->add(m_artifact);
 
 		std::string                   text = m_artifact.get_pickup_text();
-		std::string                   name = m_artifact.get_name(false); // not used
+		std::string                   name = m_artifact.get_name(false); // Dead in retail (never read): the build of 2002 has it
 		t_adventure_map&              map = *get_map();
 		t_adventure_map_window*       window = frame->get_map_window();
 		t_level_map_point_2d          position = get_position();
 		t_screen_point                screen_point = get_screen_point(map, *this, position) - window->get_view_pos();
-		t_cached_ptr<t_bitmap_layer>  icon = get_icon(m_artifact.get_icon()); // not used
+		t_cached_ptr<t_bitmap_layer>  icon = get_icon(m_artifact.get_icon()); // Dead in retail (never read)
 		t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(frame);
 
 		dialog->add_ok_button();
@@ -477,7 +480,7 @@ bool t_adv_spell_artifact::read_from_map(std::streambuf& stream, t_progress_hand
 namespace
 {
 	DATA(0x00a8df28)
-	t_object_registration<t_random_artifact> k_random_artifact_registration(k_adv_object_random_artifact);
+	t_object_registration<t_random_artifact> const k_random_artifact_registration(k_adv_object_random_artifact);
 }
 
 VA(0x00431130, 0x111)
@@ -500,7 +503,7 @@ void t_random_artifact::place(t_adventure_map& map, t_adv_map_point const& point
 namespace
 {
 	DATA(0x00a8df24)
-	t_object_registration<t_random_tome> k_random_tome_registration(k_adv_object_random_tome);
+	t_object_registration<t_random_tome> const k_random_tome_registration(k_adv_object_random_tome);
 }
 
 VA(0x004313c0, 0x111)
@@ -522,7 +525,7 @@ void t_random_tome::place(t_adventure_map& map, t_adv_map_point const& point)
 namespace
 {
 	DATA(0x00a8df20)
-	t_object_registration<t_random_staff> k_random_staff_registration(k_adv_object_random_staff);
+	t_object_registration<t_random_staff> const k_random_staff_registration(k_adv_object_random_staff);
 }
 
 VA(0x00431650, 0x111)
@@ -544,7 +547,7 @@ void t_random_staff::place(t_adventure_map& map, t_adv_map_point const& point)
 namespace
 {
 	DATA(0x00a8df1c)
-	t_object_registration<t_random_potion> k_random_potion_registration(k_adv_object_random_potion);
+	t_object_registration<t_random_potion> const k_random_potion_registration(k_adv_object_random_potion);
 }
 
 VA(0x004318e0, 0x111)

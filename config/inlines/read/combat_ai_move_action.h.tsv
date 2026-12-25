@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_ai_move_action::t_combat_ai_move_action(t_battlefield &, t_map_point_2d, double, int)	aeff1a32b75c	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

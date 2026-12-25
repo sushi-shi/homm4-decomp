@@ -390,11 +390,13 @@ t_combat_object_type t_unsaved_combat_actor::get_object_type() const
 // Folded with other functions that return false.
 bool t_unsaved_combat_actor::read(t_combat_reader& reader)
 {
+	assert(false);
 	return false;
 }
 
 // Folded with other functions that return false.
 bool t_unsaved_combat_actor::write(t_combat_writer& writer) const
 {
+	assert(false);
 	return false;
 }

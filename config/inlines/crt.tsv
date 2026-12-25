@@ -2,7 +2,7 @@
 # The functions of ctype.h are macros only in C, those of stdio.h only without _MT.
 name	kind	origin	home	evidence	signature	body	cost	first	uses	note
 _INTSIZEOF	macro	crt	stdarg.h	vendor	unsigned int _INTSIZEOF(T const& n)	return ( (sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1) );	-	-	-	-
-_Pow_int	template	crt	math.h	vendor	T _Pow_int(T _X, int _Y)	unsigned int _N; if (_Y >= 0) _N = _Y; else _N = -_Y; for (T _Z = T(1); ; _X *= _X) {if ((_N & 1) != 0) _Z *= _X; if ((_N >>= 1) == 0) return (_Y < 0 ? T(1) / _Z : _Z); }	-	-	-	inside of the library
+_Pow_int	template	crt	math.h	vendor	template<class _Ty> _Ty _Pow_int(_Ty _X, int _Y)	-	-	-	-	inside of the library
 __isascii	macro	crt	ctype.h	vendor	bool __isascii(int _c)	return ( (unsigned)(_c) < 0x80 );	-	-	-	-
 __iscsym	macro	crt	ctype.h	vendor	bool __iscsym(int _c)	return (isalnum(_c) || ((_c) == '_'));	-	-	-	-
 __iscsymf	macro	crt	ctype.h	vendor	bool __iscsymf(int _c)	return (isalpha(_c) || ((_c) == '_'));	-	-	-	-

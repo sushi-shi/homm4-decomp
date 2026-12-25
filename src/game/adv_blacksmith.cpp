@@ -405,11 +405,12 @@ void t_adv_conservatory::create_items_list()
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (!choices.test(spell))
-					continue;
-				if (number == 0)
-					break;
-				number--;
+				if (choices.test(spell))
+				{
+					if (number == 0)
+						break;
+					number--;
+				}
 			}
 			count++;
 			add_item(item, spell);

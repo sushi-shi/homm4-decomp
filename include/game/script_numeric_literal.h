@@ -32,8 +32,8 @@ inline int t_script_numeric_literal::evaluate(t_expression_context_global const&
 }
 
 template <>
-class t_script_numeric_expression<k_expression_numeric_literal>
-	: public t_script_numeric_expression_base<k_expression_numeric_literal, t_script_numeric_literal>
+class t_script_numeric_expression<k_script_numeric_literal>
+	: public t_script_numeric_expression_base<k_script_numeric_literal, t_script_numeric_literal>
 {
 };
 

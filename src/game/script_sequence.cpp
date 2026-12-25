@@ -74,7 +74,7 @@ bool t_script_sequence::write(std::streambuf& stream) const
 }
 
 VA(0x00834050, 0x136)
-void t_script_sequence::execute(t_script_context_hero const&             context,
+void t_script_sequence::execute(t_script_context_hero const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();
@@ -95,7 +95,7 @@ void t_script_sequence::execute(t_script_context_hero const&             context
 }
 
 VA(0x00834190, 0x136)
-void t_script_sequence::execute(t_script_context_town const&             context,
+void t_script_sequence::execute(t_script_context_town const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();
@@ -116,7 +116,7 @@ void t_script_sequence::execute(t_script_context_town const&             context
 }
 
 VA(0x008342d0, 0x134)
-void t_script_sequence::execute(t_script_context_object const&           context,
+void t_script_sequence::execute(t_script_context_object const&                    context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();
@@ -137,7 +137,7 @@ void t_script_sequence::execute(t_script_context_object const&           context
 }
 
 VA(0x00834410, 0x136)
-void t_script_sequence::execute(t_script_context_army const&             context,
+void t_script_sequence::execute(t_script_context_army const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();
@@ -158,7 +158,7 @@ void t_script_sequence::execute(t_script_context_army const&             context
 }
 
 VA(0x00834550, 0x134)
-void t_script_sequence::execute(t_script_context_global const&           context,
+void t_script_sequence::execute(t_script_context_global const&                    context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	int count = get_subaction_count();

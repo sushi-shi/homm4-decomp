@@ -86,8 +86,8 @@ class t_script_action<k_script_give_skill> : public t_script_action_base<k_scrip
 };
 
 template <>
-class t_script_boolean_expression<k_expression_can_give_skill>
-	: public t_script_boolean_expression_base<k_expression_can_give_skill, t_script_can_give_skill>
+class t_script_boolean_expression<k_script_boolean_can_give_skill>
+	: public t_script_boolean_expression_base<k_script_boolean_can_give_skill, t_script_can_give_skill>
 {
 };
 

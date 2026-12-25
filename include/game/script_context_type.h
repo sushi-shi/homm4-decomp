@@ -1,4 +1,4 @@
-// What a script belongs to and when it runs. The editor of maps offers only the actions,
+// What a script belongs to and when it runs. The campaign editor offers only the actions,
 // expressions and targets that make sense there.
 //
 // Evidence: the names of the type and of available() and is_valid() come from the debug build,

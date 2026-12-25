@@ -39,7 +39,8 @@ protected:
 }; // SIZE(t_script_set_win_condition_text, 0x1c)
 
 template <>
-class t_script_action<k_script_set_loss_condition_text> : public t_script_action_base<k_script_set_loss_condition_text, t_script_set_loss_condition_text>
+class t_script_action<k_script_set_loss_condition_text>
+	: public t_script_action_base<k_script_set_loss_condition_text, t_script_set_loss_condition_text>
 {
 };
 
@@ -49,7 +50,8 @@ class t_script_action<k_script_set_loss_message> : public t_script_action_base<k
 };
 
 template <>
-class t_script_action<k_script_set_victory_condition_text> : public t_script_action_base<k_script_set_victory_condition_text, t_script_set_win_condition_text>
+class t_script_action<k_script_set_victory_condition_text>
+	: public t_script_action_base<k_script_set_victory_condition_text, t_script_set_win_condition_text>
 {
 };
 

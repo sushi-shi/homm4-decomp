@@ -1653,7 +1653,8 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
-static char const* const k_message_icon_names[k_message_icon_count]
+DATA(0x00a58c44)
+static char const* k_message_icon_names[k_message_icon_count]
 	= { "damage", "death", "heal", "stoned", "angel", "spell_points", "good_luck", "bad_luck", "shield" };
 
 static void add_message_icon(t_battlefield& battlefield, t_message_icon icon, t_window* text_window, t_window* window);
@@ -2040,7 +2041,7 @@ void t_battlefield::update_retaliation()
 }
 
 DATA(0x00a58c68)
-static t_spell const k_incapacitating_spells[]
+static t_spell k_incapacitating_spells[]
 	= { k_spell_blind, k_spell_stun, k_spell_terror, k_spell_confusion, k_spell_summon_stinkbug };
 
 VA(0x00567ef0, 0x706)

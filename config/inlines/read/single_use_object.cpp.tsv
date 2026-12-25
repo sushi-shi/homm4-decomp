@@ -9,5 +9,5 @@ t_single_use_object::place(t_adventure_map &, const t_adv_map_point &)	9eea084d8
 t_single_use_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	09f5af7b8581	creatures as a reference in visited
 t_single_use_object::right_click(const t_mouse_event &, t_adventure_frame *)	bb7d8a804de7	creatures as a reference in visited
 t_single_use_object::set_use_id(t_adventure_map &)	3a3148fb4b2c	creatures as a reference in visited
-t_single_use_object::visited() const	0b60b1b70871	Complete: 2002 has one bool less and its loop ends at the first hero that has not been there (29 bytes behind has_visited, ours 76); has_visitor and has_all are in the code of the game
+t_single_use_object::visited() const	0b60b1b70871	exact with both; compiled with has_all alone, without has_visitor, which is Complete's: equal in all 7 calls. The loop goes over all heroes there too
 t_single_use_object::write(std::streambuf &) const	54a2bb09ee81	creatures as a reference in visited

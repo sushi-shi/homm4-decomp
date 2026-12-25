@@ -24,7 +24,7 @@ MODULES = {"-": "game", "zlib": "zlib-1.1.3"}
 #: The rest comes as objects.
 LIBRARIES = {
     "libcmt": ("C and C++ runtime", "linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`"),
-    "haw32m": ("SmartHeap 5", "not on the compiler's disc: cut out of the program"),
+    "haw32m": ("SmartHeap 6.01", "not on the compiler's disc: cut out of the program"),
     "mss32": ("Miles Sound System", "one object, cut out of the program"),
     "directx": ("DirectX 8", "identifiers, cut out of the program"),
 }

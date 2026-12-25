@@ -7,8 +7,8 @@
                                functions whose CUR or MAX differs from the ledger, or from that of a commit
   homm4 status check [--baseline-ref REF]
                                edits of the source that lowered a function's MAX
-  homm4 status update          bank the scores: config/match_baseline.tsv and the block in README.md. Nothing else
-                               writes them
+  homm4 status update          bank the scores: config/match_baseline.tsv and the block in README.md, and the rows
+                               of docs/todos/open-functions.md. Nothing else writes them
 
     build/objdiff/report/*.json + build/gen/claims/*.tsv + config/match_baseline.tsv
 
@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import subprocess
+import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
@@ -31,7 +32,7 @@ from homm4.core import hold, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
-from homm4.match import ledger, readme
+from homm4.match import ledger, open_functions, readme
 from homm4.match.ledger import Row
 from homm4.match.readme import Total, exact, percent, totals
 
@@ -49,7 +50,7 @@ def of_unit(unit: str) -> dict[int, tuple[str, str, float, str]]:
     titles = {function.rva: names.main(function.rva) or f"fn_{function.rva + image.base:x}"
               for function in tables.functions() if tables.unit_of(function.rva) == unit}
     if stale := [title for title in titles.values() if title not in missing and title not in scores]:
-        print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.")
+        print(f"[status] {unit} is left out: its last build does not know {stale[0]}. Build it.", file=sys.stderr)
         return {}
     return {rva: (unit, title, scores[title], texts.get(rva, "-")) for rva, title in titles.items() if title not in missing}
 
@@ -198,10 +199,11 @@ def update() -> int:
     before, rows = ledger.read(), projected()
     ledger.write(rows)
     readme.write(rows)
+    open_functions.write(rows)
     print(f"[status] baseline: {len(rows.keys() - before.keys())} added, "
           f"{sum(rva in before and row.max > before[rva].max for rva, row in rows.items())} checkpoint(s) raised, "
           f"{sum(rva in before and row.max < before[rva].max for rva, row in rows.items())} MAX reset(s) by source edit "
-          f"-> {ledger.LEDGER.name} ({len(rows)} rows), README.md")
+          f"-> {ledger.LEDGER.name} ({len(rows)} rows), README.md, {open_functions.PAGE.relative_to(ROOT)}")
     print(f"[status] {overall_line(totals(rows)[0])}")
     return 0
 
@@ -231,12 +233,10 @@ def main(argv: list[str] | None = None) -> int:
         return functions(args)
     if args.command == "diff":
         return diff(args)
-    if args.command == "update":
-        return update()
     if args.command == "check":
         hold.refuse(f"`homm4 status {args.command}`", "`homm4 status functions --unit UNIT` shows the scores of a unit.")
         return check(args.baseline_ref)
-    return summary()
+    return update() if args.command == "update" else summary()
 
 
 if __name__ == "__main__":

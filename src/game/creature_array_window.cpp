@@ -570,8 +570,7 @@ void t_creature_array_window::set_army(t_creature_array* army)
 	if (drag != 0 && drag->get_drag_source() == this)
 		cancel_drag();
 	m_army = army;
-	if (army != 0)
-		select_first();
+	select_first();
 	update(false);
 }
 
@@ -919,7 +918,7 @@ void t_creature_array_window::accept_creature_drag(t_drag_creature* drag, int sl
 	t_creature_array*               source_army = source->get_army();
 
 	if (drag->use_split_dialog())
-		stack = &(*source->m_army)[source_slot];
+		stack = &(*source_army)[drag->get_slot()];
 	else
 		stack = drag->get_data();
 	if (source != this && !stack->is_dead())

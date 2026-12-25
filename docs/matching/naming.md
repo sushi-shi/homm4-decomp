@@ -18,12 +18,29 @@ inconsistent or misspelled. What proves a name, in the order in which the witnes
 The names come to this repository through `config/symbols/`, with a tier for each: A and B are facts, C is a proposal
 that needs a look at the code. Never edit these tables; see [config/README.md](../../config/README.md).
 
-Two names of 2002 do not win: that of a function which Complete replaced, and that of a class which Complete's type
-information names otherwise. `config/reviews/debug_map.tsv` and `config/reviews/absent.tsv` have the reasons.
+Two names of the debug build do not win: that of a function which Complete replaced, and that of a class which
+Complete's type information names otherwise. `config/reviews/debug_map.tsv` and `config/reviews/absent.tsv` have the
+reasons.
 
 **A rename can change bytes.** The compiler numbers its symbols, and the order of two operands can depend on the numbers
 ([The order of operands](../vc6/regalloc.md#the-order-of-operands)). No case is known here in which the spelling alone
 counted, but one declaration more or less does. After a rename build the unit and look at every function that fell.
+
+## What we call the witnesses
+
+Comments and documents use one name for each, so that a search finds every place. [Versions of the
+game](../reference/retail-versions.md) has the programs themselves.
+
+| Name | What it is |
+| --- | --- |
+| the game, retail | Complete 3.0, the English program of GOG. "Complete" where a sentence compares it with an older version |
+| the debug map | the linker map of October 2002: names, addresses, the texts of asserts |
+| the debug build | what that map describes: which functions there were, how long they are and where they call another one. The program itself has not survived |
+| the Chinese edition | Complete 3.0 in Traditional Chinese, the same source from another compiler |
+| the Mac version | 2.2.2 for the Macintosh, compiled with CodeWarrior |
+
+`2002` alone is no name: Complete is of that year, too. "Our debug build" is what `homm4 cc --debug` makes. A document may say
+"the debug build of October 2002" where it speaks of it first.
 
 ## Conventions where no original spelling is proven
 

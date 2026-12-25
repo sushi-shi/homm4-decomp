@@ -35,28 +35,28 @@ stay allowed.
    above the definition; do not keep a second list.
 2. **Read the original and the debug build.** `homm4 sema read` gives the short form
    of the machine code, `homm4 sema c` Ghidra's C, `homm4 sema xref` the callers and
-   callees. The linker map of October 2002 gives the size of each function and the
+   callees. The debug map gives the size of each function and the
    offsets of its calls in a build without optimization: `homm4 sema shape NAME`
    compiles our source with its flags and compares both. That build comes from the
    1.x branch. A function that agrees with it can still have a statement of the
    expansions in Complete; for one that is not exact, look for that too. For what is
-   not in 2002, say so and use retail and its neighbours.
+   not in the debug build, say so and use retail and its neighbours.
    The [Mac version](../mac-evidence/SKILL.md) shows the order of statements and
    what stood in which branch.
    `homm4 evidence TARGET...` runs all of this in one pass, with the score, the
-   compiler's inline decisions, the Chinese program and the reading note.
+   compiler's inline decisions, the Chinese edition and the reading note.
 3. **Explain the mismatch.** Start with `homm4 sema diff <target> --summary`, then
    `--structure`, `--branches`, `--calls` or `--source` as it proposes. The source
    lines there are ours, not the original's. `--why-bytes` names the first byte that
    differs. For a large function narrow it with `--base-range` and `--target-range`.
 4. **Recover the source.** Write what a developer of 2002 would have written, with
-   calls to the helpers that the map names. One body for each helper; its size in
-   the kept copy and the decision at each call are separate questions. The size of a
-   gap between two calls of 2002 often names the statement:
-   [the table](../../../docs/matching/README.md#statements-that-the-release-code-cannot-show).
-   When the statements look right, ask the compiler:
-   `homm4 vc6 predict-inline` for a call too many or too few, `homm4 vc6 flow` for a
-   shared end, `homm4 vc6 registers` for a register or a place in the frame.
+   calls to the helpers that the map names. One body for each helper; its size in the
+   kept copy and the decision at each call are separate questions. The size of a gap
+   between two calls of the debug build often names the statement: [the
+   table](../../../docs/matching/README.md#statements-that-the-release-code-cannot-show).
+   When the statements look right, ask the compiler: `homm4 vc6 predict-inline` for a
+   call too many or too few, `homm4 vc6 flow` for a shared end, `homm4 vc6 registers`
+   for a register or a place in the frame.
 
 A callee without source does not block its caller. Separate missing evidence from a
 limit of the compiler that somebody has shown. What is written down about VC6 in
@@ -98,5 +98,5 @@ person work, and a finding about the compiler into `docs/vc6/`.
 
 A unit is closed when every function of its interval has source or a row with a
 reason, the comparison has no open `unnamed`, `handler` or `constant` line, and each
-function that 2002 has there is found, or has its verdict in
+function that the debug build has there is found, or has its verdict in
 `config/reviews/absent.tsv`.

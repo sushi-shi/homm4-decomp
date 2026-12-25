@@ -14,12 +14,12 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `symbols/shapes.tsv` | sizes of the debug build's functions and the offsets of their calls: `unit kind size name calls` | `homm4 import-symbols` |
 | `symbols/variables.tsv` | the debug build's variables, and the conditions of the asserts in its headers: `unit kind size name` | `homm4 import-symbols` |
 | `symbols/places.tsv` | the place of each variable of the debug build: `unit section at size name` | `homm4 import-symbols` |
-| `inlines/game.tsv` | the inline functions, helpers and short functions of the source and of the map of 2002, with their bodies | `homm4 inlines --write` |
+| `inlines/game.tsv` | the inline functions, helpers and short functions of the source and of the debug map, with their bodies | `homm4 inlines --write` |
 | `inlines/ORIGIN.tsv` | the inline functions and macros of a library, in the same columns | hand or a script |
 | `inlines/constants/ORIGIN.tsv` | the named numbers of a library: `name value home` | a script |
-| `inlines/lost.tsv` | what became of the inline functions that the debug build of 2002 has first in a unit and ours lacked: `unit function state note` | hand |
+| `inlines/lost.tsv` | what became of the inline functions that the debug build has first in a unit and ours lacked: `unit function state note` | hand |
 | `inlines/read/FILE.tsv` | functions that somebody has read beside them: `name hash note` | `homm4 sema inlines --read` |
-| `reviews/absent.tsv` | ordinary and static functions of the debug build of 2002 that our source lacks: `unit name verdict ours reason` | hand |
+| `reviews/absent.tsv` | ordinary and static functions of the debug build that our source lacks: `unit name verdict ours reason` | hand |
 | `reviews/debt.tsv` | places that `homm4 debt` finds and that stay, with the reason: `kind file text reason` | hand |
 | `reviews/debug_map.tsv` | what Complete does otherwise than the debug build, with the reason: `cause unit name reason` | hand |
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |

@@ -11,8 +11,8 @@ For each target this runs the commands that one would call one after the other, 
     source         sema       homm4 sema diff TARGET --source                 the same under our source lines
     retail         sema       homm4 sema read TARGET                          the executable's code in short form
     predict-inline vc6        homm4 vc6 predict-inline TARGET                 what the compiler copies, and at what price
-    shape          2002       homm4 sema shape TARGET --verbose               size and calls in the debug build of 2002
-    inlines        2002       homm4 sema inlines TARGET                       the reading note, and helpers that may be written out
+    shape          debug      homm4 sema shape TARGET --verbose               size and calls in the debug build
+    inlines        debug      homm4 sema inlines TARGET                       the reading note, and helpers that may be written out
     chinese        chinese    homm4 sema diff TARGET --second-target --summary    ours by the older compiler, against that program
     mac-calls      mac        homm4 mac calls TARGET                          the calls of the Mac function beside ours
 
@@ -54,8 +54,8 @@ SECTIONS = (
     Section("source", "sema", "sema", "sema diff {} --source"),
     Section("retail", "sema", "sema", "sema read {}"),
     Section("predict-inline", "vc6", "vc6", "vc6 predict-inline {}"),
-    Section("shape", "2002", "sema", "sema shape {} --verbose"),
-    Section("inlines", "2002", "sema", "sema inlines {}"),
+    Section("shape", "debug", "sema", "sema shape {} --verbose"),
+    Section("inlines", "debug", "sema", "sema inlines {}"),
     Section("chinese", "chinese", "sema", "sema diff {} --second-target --summary"),
     Section("mac-calls", "mac", "mac", "mac calls {}"),
 )

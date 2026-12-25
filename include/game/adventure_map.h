@@ -514,8 +514,8 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
-	// Evidence: in 2002 it was !is_land(point). With this body all callers are exact but calculate_ferry_groups. A named tile makes
-	// that one exact, not in the Chinese build though, and loses four others.
+	// Evidence: in 2002 it was !is_land(point). With this body the callers are exact but calculate_ferry_groups and, for a budget,
+	// t_army_mover::initialize. A named tile makes the first exact (not in the Chinese build) and loses four others.
 	bool is_ocean(t_level_map_point_2d const& point) const
 	{
 		return m_tiles.get(point).is_ocean();

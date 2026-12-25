@@ -857,7 +857,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
 
 			tile.set_terrain(terrain);
-			tile.set_terrain_subtype(texture & 1);
+			tile.set_terrain_subtype(texture);
 		}
 	}
 }
@@ -2484,8 +2484,11 @@ static void kill_creatures(t_battlefield& battlefield, bool defender)
 
 	for (; it != end; ++it)
 	{
-		if ((*it)->belongs_to_defender() == defender)
-			(*it)->set_number(0);
+		t_combat_creature& creature = **it;
+
+		if (creature.belongs_to_defender() != defender)
+			continue;
+		creature.set_number(0);
 	}
 }
 

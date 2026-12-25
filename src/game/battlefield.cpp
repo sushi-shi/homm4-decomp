@@ -931,7 +931,8 @@ int t_battlefield::compute_terrain_height(t_map_point_2d const& position) const
 
 	left = (left - top) * offset.row / 16 + top;
 	right = (bottom - right) * offset.row / 16 + right;
-	return (right - left) * offset.column / 16 + left;
+	int height = (right - left) * offset.column / 16 + left;
+	return height;
 }
 
 VA(0x00563430, 0x39)
@@ -1716,7 +1717,7 @@ static void add_message_icon(t_battlefield& battlefield, t_message_icon icon, t_
 	bitmaps = get_message_icon(battlefield.get_model_scale());
 	point = text_window->get_screen_rect().top_right();
 	point = window->to_client(point);
-	new t_bitmap_group_window(bitmaps, point, k_message_icon_names[icon], window);
+	t_window* icon_window = new t_bitmap_group_window(bitmaps, point, k_message_icon_names[icon], window);
 }
 
 VA(0x005668f0, 0x1e8)
@@ -2283,7 +2284,7 @@ void t_battlefield::begin_action(bool ends_sanctuary)
 	if (ends_sanctuary)
 		m_acting_creature->clear_spell(k_spell_sanctuary, t_combat_action_message());
 	set_buttons();
-	for (; position != m_selected_creatures.end(); ++position)
+	for (; position != m_selected_creatures.end(); position++)
 	{
 		(*position)->set_selection_shadow(false);
 		(*position)->set_active_shadow(false);
@@ -5487,10 +5488,10 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 VA(0x00577960, 0x9d)
 t_stationary_combat_object* t_battlefield::get_tower(t_map_point_2d const& position, t_combat_footprint const& footprint) const
 {
-	t_map_point_2d offset;
 	int            size = footprint.get_size();
-	bool const*    cell = footprint.get();
+	t_map_point_2d offset;
 	t_map_point_2d point;
+	bool const*    cell = footprint.get();
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
@@ -5499,13 +5500,13 @@ t_stationary_combat_object* t_battlefield::get_tower(t_map_point_2d const& posit
 			if (!*cell++)
 				continue;
 			point = position + offset;
-			if (!is_valid(point))
-				continue;
+			if (m_map.is_valid(point))
+			{
+				t_stationary_combat_object* tower = m_map.get(point).get_obstacle(k_obstacle_castle_tower);
 
-			t_stationary_combat_object* tower = m_map.get(point).get_obstacle(k_obstacle_castle_tower);
-
-			if (tower != 0)
-				return tower;
+				if (tower != 0)
+					return tower;
+			}
 		}
 	}
 	return 0;
@@ -5514,7 +5515,9 @@ t_stationary_combat_object* t_battlefield::get_tower(t_map_point_2d const& posit
 VA(0x00577a00, 0xc8)
 bool t_battlefield::gate_is_blocked() const
 {
-	if (m_gate == 0 || !m_gate->is_open())
+	if (m_gate == 0)
+		return false;
+	if (!gate_is_open())
 		return false;
 
 	t_map_rect_2d  rect;

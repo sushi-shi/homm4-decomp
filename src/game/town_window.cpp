@@ -448,7 +448,7 @@ t_army* t_visiting_army_selector::choose_visiting_army(t_town* town)
 	m_map = town->get_map();
 	m_town = town;
 	m_army = 0;
-	if (!same_team(town->get_owner(), &m_map->get_local_player()))
+	if (!same_team(m_town->get_owner(), &m_map->get_local_player()))
 		return 0;
 
 	t_adv_map_point point;

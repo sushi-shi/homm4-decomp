@@ -19,7 +19,9 @@ namespace
 
 		t_help_block const& operator[](std::string const& name) const
 		{
-			return *find(name)->second;
+			const_iterator item = find(name);
+
+			return *item->second;
 		}
 	};
 }

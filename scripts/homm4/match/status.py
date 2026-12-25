@@ -82,7 +82,8 @@ def overall_line(whole: Total) -> str:
 def movements(units: list[str]) -> None:
     """What a fast build changed against the ledger, and what is open. Nothing is banked.
 
-    If the text of a function stayed and its score fell, the state of the compiler moved. MAX holds then, and nothing is told.
+    If the text of a function stayed and its score fell, a header or the state of the compiler moved it. MAX holds then. The
+    executable needs the bytes of today, so the function is named all the same, with its CUR.
     """
     before, after, base = ledger.read(), projected(units), Pe(VIEW).base
     for unit in units:
@@ -101,6 +102,10 @@ def movements(units: list[str]) -> None:
                 note = f"its text changed, before {percent(old.max)}"
             if not exact(new.max) or new.cur is None:
                 print(f"[build]   {rva + base:#x} {percent(new.max):>6}  {new.name}{f'  [{note}]' if note else ''}")
+            elif not exact(new.cur):
+                fell = old is not None and old.cur is not None and new.cur < old.cur - EPS
+                print(f"[build]   {rva + base:#x} CUR {new.cur:.4f}  {new.name}  "
+                      + (f"[FELL from {old.cur:.4f}: a header or the compiler's state moved it]" if fell else "[MAX 100]"))
 
 
 def require_build() -> None:

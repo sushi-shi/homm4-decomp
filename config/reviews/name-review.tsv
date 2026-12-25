@@ -85,8 +85,6 @@ function	t_network_manager::get_local_player_id	include/game/network_manager.h	-
 function	t_network_manager::get_max_payload	include/game/network_manager.h	-
 function	t_network_manager::set_max_payload	include/game/network_manager.h	-
 function	t_new_map_dialog::showing_map_type	include/game/new_map_dialog.h	-
-function	t_password_challenge_listener::is_canceled	include/game/password_challenge_listener.h	-
-function	t_password_entry_listener::is_canceled	include/game/password_entry_listener.h	-
 function	t_player::can_be_human	include/game/player.h	-
 function	t_player::set_can_be_human	include/game/player.h	-
 function	t_player::set_computer	include/game/player.h	-
@@ -568,6 +566,7 @@ function	t_network_setup::password_clicked	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::previous_alignment_clicked	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::process_message	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::ready_clicked	src/game/dialog_network_setup.cpp	-
+function	t_network_setup::receive_difficulty	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::receive_name	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::receive_position	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::receive_position_request	src/game/dialog_network_setup.cpp	-
@@ -575,7 +574,6 @@ function	t_network_setup::receive_ready	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::receive_setup	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::remove_player	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::send_setup	src/game/dialog_network_setup.cpp	-
-function	t_network_setup::set_alignment	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::set_difficulty	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::set_guards_move	src/game/dialog_network_setup.cpp	-
 function	t_network_setup::set_map_header	src/game/dialog_network_setup.cpp	-
@@ -1995,15 +1993,32 @@ enumerator	t_combat_random_purpose::k_combat_random_chain_lightning	include/game
 enumerator	t_combat_random_purpose::k_combat_random_curse	include/game/combat_random_number_generator.h	text: curse
 enumerator	t_combat_random_purpose::k_combat_random_damage	include/game/combat_random_number_generator.h	text: damage
 enumerator	t_combat_random_purpose::k_combat_random_devouring	include/game/combat_random_number_generator.h	text: devouring
+enumerator	t_combat_random_purpose::k_combat_random_elevation	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_freeze	include/game/combat_random_number_generator.h	text: freeze
+enumerator	t_combat_random_purpose::k_combat_random_gate_path_start	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_hypnotize	include/game/combat_random_number_generator.h	text: hypnotize
 enumerator	t_combat_random_purpose::k_combat_random_luck	include/game/combat_random_number_generator.h	text: luck
 enumerator	t_combat_random_purpose::k_combat_random_morale	include/game/combat_random_number_generator.h	text: morale
+enumerator	t_combat_random_purpose::k_combat_random_obstacle	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_obstacle_chance	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_panic	include/game/combat_random_number_generator.h	text: panic
+enumerator	t_combat_random_purpose::k_combat_random_path_bend	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_path_end	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_path_start	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_purpose_count	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_receive_enchantment	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_river_bend	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_river_end	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_river_start	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_seed	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_random_purpose::k_combat_random_steal_enchantment	include/game/combat_random_number_generator.h	text: steal_enchantment
 enumerator	t_combat_random_purpose::k_combat_random_stone_gaze	include/game/combat_random_number_generator.h	text: stone_gaze
 enumerator	t_combat_random_purpose::k_combat_random_stun	include/game/combat_random_number_generator.h	text: stun
+enumerator	t_combat_random_purpose::k_combat_random_summon_obstacle	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_summon_place	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_terrain	include/game/combat_random_number_generator.h	text: terrain
+enumerator	t_combat_random_purpose::k_combat_random_terrain_center	include/game/combat_random_number_generator.h	-
+enumerator	t_combat_random_purpose::k_combat_random_texture	include/game/combat_random_number_generator.h	-
 enumerator	t_combat_result::k_combat_result_attacker_defeated	include/game/combat_result.h	-
 enumerator	t_combat_result::k_combat_result_attacker_retreated	include/game/combat_result.h	-
 enumerator	t_combat_result::k_combat_result_attacker_surrendered	include/game/combat_result.h	-
@@ -2592,7 +2607,19 @@ enumerator	t_new_map_dialog::t_sort_order::k_sort_name	include/game/new_map_dial
 enumerator	t_new_map_dialog::t_sort_order::k_sort_order_count	include/game/new_map_dialog.h	-
 enumerator	t_new_map_dialog::t_sort_order::k_sort_players	include/game/new_map_dialog.h	text: players
 enumerator	t_new_map_dialog::t_sort_order::k_sort_size	include/game/new_map_dialog.h	text: size
+enumerator	t_obelisk_color::k_obelisk_black	include/game/obelisk_color.h	text: black
+enumerator	t_obelisk_color::k_obelisk_blue	include/game/obelisk_color.h	text: blue
+enumerator	t_obelisk_color::k_obelisk_bronze	include/game/obelisk_color.h	text: bronze
+enumerator	t_obelisk_color::k_obelisk_brown	include/game/obelisk_color.h	text: brown
 enumerator	t_obelisk_color::k_obelisk_color_count	include/game/obelisk_color.h	-
+enumerator	t_obelisk_color::k_obelisk_gold	include/game/obelisk_color.h	text: gold
+enumerator	t_obelisk_color::k_obelisk_green	include/game/obelisk_color.h	text: green
+enumerator	t_obelisk_color::k_obelisk_orange	include/game/obelisk_color.h	text: orange
+enumerator	t_obelisk_color::k_obelisk_purple	include/game/obelisk_color.h	text: purple
+enumerator	t_obelisk_color::k_obelisk_red	include/game/obelisk_color.h	text: red
+enumerator	t_obelisk_color::k_obelisk_silver	include/game/obelisk_color.h	text: silver
+enumerator	t_obelisk_color::k_obelisk_white	include/game/obelisk_color.h	text: white
+enumerator	t_obelisk_color::k_obelisk_yellow	include/game/obelisk_color.h	text: yellow
 enumerator	t_obelisk_reward_type::k_obelisk_reward_artifact	include/game/obelisk_reward_type.h	text: artifact
 enumerator	t_obelisk_reward_type::k_obelisk_reward_material	include/game/obelisk_reward_type.h	text: material
 enumerator	t_obelisk_reward_type::k_obelisk_reward_type_count	include/game/obelisk_reward_type.h	-
@@ -3422,7 +3449,7 @@ enumerator	t_two_way_facing::k_facing_right	include/game/two_way_facing.h	-
 enumerator	t_two_way_facing::k_two_way_facing_count	include/game/two_way_facing.h	-
 enumerator	t_window::t_transparency::k_invisible	include/game/window.h	-
 enumerator	t_window::t_transparency::k_opaque	include/game/window.h	-
-enumerator	t_window::t_transparency::k_transparent	include/game/window.h	-
+enumerator	t_window::t_transparency::k_transparent	include/game/window.h	text: transparent
 enumerator	-::k_block_size	src/game/abstract_adventure_map.cpp	-
 enumerator	-::k_level_1_mask	src/game/abstract_adventure_map.cpp	-
 enumerator	-::k_level_1_shift	src/game/abstract_adventure_map.cpp	-
@@ -3636,7 +3663,7 @@ enumerator	-::t_spell_column::k_column_level	src/game/spell_properties.cpp	text:
 enumerator	-::t_spell_column::k_column_levels_per_increase	src/game/spell_properties.cpp	-
 enumerator	-::t_spell_column::k_column_line_of_sight	src/game/spell_properties.cpp	-
 enumerator	-::t_spell_column::k_column_mage_guild_text	src/game/spell_properties.cpp	-
-enumerator	-::t_spell_column::k_column_mass_effect	src/game/spell_properties.cpp	-
+enumerator	-::t_spell_column::k_column_mass_effect	src/game/spell_properties.cpp	text: mass_effect
 enumerator	-::t_spell_column::k_column_mechanical	src/game/spell_properties.cpp	text: mechanical
 enumerator	-::t_spell_column::k_column_mind	src/game/spell_properties.cpp	text: mind
 enumerator	-::t_spell_column::k_column_name	src/game/spell_properties.cpp	text: name
@@ -3745,6 +3772,7 @@ constant	k_transition_code_count	include/game/transition_coordinates.h	-
 constant	k_suffix_count	src/game/abbreviate_number.cpp	-
 constant	k_suffixes	src/game/abbreviate_number.cpp	-
 constant	-::k_max_tile_height	src/game/abstract_adventure_map.cpp	-
+constant	-::k_view_cell_shift	src/game/abstract_adventure_map.cpp	-
 constant	-::k_view_cell_size	src/game/abstract_adventure_map.cpp	-
 constant	-::k_view_cell_top	src/game/abstract_adventure_map.cpp	-
 constant	k_default_map_name	src/game/abstract_adventure_map.cpp	-
@@ -4137,9 +4165,12 @@ constant	k_nature_spells	src/game/automatic_spells.cpp	-
 constant	k_order_spells	src/game/automatic_spells.cpp	-
 constant	k_button_spacing	src/game/basic_dialog.cpp	-
 constant	k_caption_spacing	src/game/basic_dialog.cpp	-
+constant	k_large_text_background	src/game/basic_dialog.cpp	-
+constant	k_small_text_background	src/game/basic_dialog.cpp	-
 constant	k_text_attack	src/game/basic_dialog.cpp	-
 constant	k_text_defense	src/game/basic_dialog.cpp	-
 constant	k_text_spacing	src/game/basic_dialog.cpp	-
+constant	k_title_bitmaps	src/game/basic_dialog.cpp	-
 constant	k_window_spacing	src/game/basic_dialog.cpp	-
 constant	k_battlefield_version	src/game/battlefield.cpp	-
 constant	k_blocked_cursor	src/game/battlefield.cpp	-
@@ -4429,7 +4460,6 @@ constant	k_tower_cost	src/game/combat_path_finder.cpp	-
 constant	k_first_place_purpose	src/game/combat_random_number_generator.cpp	-
 constant	k_numbers_per_seed	src/game/combat_random_number_generator.cpp	-
 constant	k_place_count	src/game/combat_random_number_generator.cpp	-
-constant	k_purpose_count	src/game/combat_random_number_generator.cpp	-
 constant	k_combat_action_cast_spell	src/game/combat_spell.cpp	-
 constant	k_combat_action_mana_leech_spell	src/game/combat_spell.cpp	-
 constant	k_combat_action_mirror_artifact	src/game/combat_spell.cpp	-
@@ -5068,6 +5098,8 @@ constant	k_hire_hero_bitmaps	src/game/hire_hero_dialog.cpp	-
 constant	k_text_female	src/game/hire_hero_dialog.cpp	-
 constant	k_text_male	src/game/hire_hero_dialog.cpp	-
 constant	k_text_title	src/game/hire_hero_dialog.cpp	-
+constant	k_hue_blue	src/game/hue_pixel.cpp	-
+constant	k_hue_green	src/game/hue_pixel.cpp	-
 constant	k_hue_range	src/game/hue_pixel.cpp	-
 constant	-::k_minimum_delay	src/game/idle_processor.cpp	-
 constant	-::k_wait_without_processors	src/game/idle_processor.cpp	-
@@ -5419,6 +5451,7 @@ constant	k_text_learned_skill	src/game/seminary_window.cpp	-
 constant	k_text_name	src/game/seminary_window.cpp	-
 constant	k_buffer_size	src/game/shared_file.cpp	-
 constant	-::k_ai_value	src/game/shroud_removers.cpp	-
+constant	-::k_cartographer_land_range	src/game/shroud_removers.cpp	-
 constant	-::k_cartographer_registration	src/game/shroud_removers.cpp	-
 constant	-::k_cartographer_water_range	src/game/shroud_removers.cpp	-
 constant	-::k_eye_range	src/game/shroud_removers.cpp	-
@@ -5758,9 +5791,6 @@ variable	s_saved_players	src/game/adventure_frame.cpp	-
 variable	g_move_down_button	src/game/army_dialog_base.cpp	-
 variable	g_move_tombstone_down_button	src/game/army_dialog_base.cpp	-
 variable	g_move_tombstone_up_button	src/game/army_dialog_base.cpp	-
-variable	large_text_background	src/game/basic_dialog.cpp	-
-variable	small_text_background	src/game/basic_dialog.cpp	-
-variable	title_bitmaps	src/game/basic_dialog.cpp	-
 variable	-::g_maximum_size	src/game/cache_base.cpp	-
 variable	g_chat_key	src/game/chat_window.cpp	-
 variable	g_bridge_colors	src/game/combat_grid_colors.cpp	-
@@ -7502,8 +7532,8 @@ member	t_combat_random_number_generator::m_battlefield	include/game/combat_rando
 member	t_combat_random_number_generator::m_counts	include/game/combat_random_number_generator.h	-
 member	t_combat_random_number_generator::m_seed	include/game/combat_random_number_generator.h	-
 member	t_combat_random_number_generator::m_seeds	include/game/combat_random_number_generator.h	-
-member	t_combat_random_number_generator::t_key::creature_id_1	include/game/combat_random_number_generator.h	-
-member	t_combat_random_number_generator::t_key::creature_id_2	include/game/combat_random_number_generator.h	-
+member	t_combat_random_number_generator::t_key::id_1	include/game/combat_random_number_generator.h	-
+member	t_combat_random_number_generator::t_key::id_2	include/game/combat_random_number_generator.h	-
 member	t_combat_random_number_generator::t_key::purpose	include/game/combat_random_number_generator.h	-
 member	t_combat_reader::m_battlefield	include/game/combat_reader.h	get_battlefield
 member	t_combat_reader::m_objects	include/game/combat_reader.h	-
@@ -9021,7 +9051,7 @@ member	t_paint_surface::m_surface_origin	include/game/paint_surface.h	-
 member	t_paint_surface::m_window_origin	include/game/paint_surface.h	get_window_origin
 member	t_password_challenge_listener::m_dialog	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::m_entries	include/game/password_challenge_listener.h	-
-member	t_password_challenge_listener::m_is_canceled	include/game/password_challenge_listener.h	-
+member	t_password_challenge_listener::m_is_cancelled	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::t_entry::has_answered	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::t_entry::network_id	include/game/password_challenge_listener.h	-
 member	t_password_challenge_listener::t_entry::password	include/game/password_challenge_listener.h	-

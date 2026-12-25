@@ -3905,9 +3905,10 @@ t_skill_mastery t_town::get_anti_stealth_level() const
 VA(0x008a1260, 0x9f)
 bool t_outpost::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	int const k_outpost_map_version = 1;
+	int       version = get<unsigned short>(stream);
 
-	if (version < 0 || version > 1)
+	if (version < 0 || version > k_outpost_map_version)
 		return false;
 
 	int color;

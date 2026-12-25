@@ -178,7 +178,7 @@ protected:
 	unsigned short                           m_sequence_type;
 	short                                    m_base_frame;
 	short                                    m_base_shadow;
-	bool                                     m_draw_base_frame;
+	bool                                     m_draw_base_frame; // Dead in retail (never read)
 };
 
 template <class t_group>

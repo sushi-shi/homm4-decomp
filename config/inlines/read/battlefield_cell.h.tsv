@@ -4,7 +4,7 @@ t_battlefield_cell::get_objects() const	dd3d1fea408f	read beside 2002, no differ
 t_battlefield_cell::get_terrain_type() const	7097e49b3816	read beside 2002, no difference
 t_battlefield_cell::get_threat_list() const	ac0aa9d653dd	read beside 2002, no difference
 t_battlefield_cell::has_brush() const	211af00966db	read beside 2002, no difference
-t_battlefield_cell::has_gate() const	60fde3510a5f	m_has_gate came with Complete
+t_battlefield_cell::has_gate() const	60fde3510a5f	read beside the debug build, no difference; combat_path_finder uses it first there
 t_battlefield_cell::has_no_grid() const	f210f80e1cb0	not in 2002, which has no function for this bit; a plain accessor
 t_battlefield_cell::is_forbidden() const	8379889c5a06	read beside 2002, no difference
 t_battlefield_cell::is_obscured() const	3ab3dbe10855	read beside 2002, no difference

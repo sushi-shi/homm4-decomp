@@ -1,7 +1,7 @@
 // One layer of a group of images, taken from the group when it is needed.
 //
-// Evidence: partial. The debug map has the constructor and the functions, the pool of
-// images (0x00598870) the size.
+// Evidence: the debug map has the constructor and the functions, the pool of images (0x00598870)
+// the size. The names of the members are ours.
 #ifndef BITMAP_LAYER_CACHE_H
 #define BITMAP_LAYER_CACHE_H
 

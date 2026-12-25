@@ -15,8 +15,9 @@ authoritative. Supply your own executables.
 
 **Windows `heroes4.exe`: 99.99% matched (MAX)**
 
-- Functions exact: 23,566 / 23,570 (99.98%), 99.71% of the code by size
-- Linked executable: 16.79% of the file identical to the original at the same offsets (1,156,161 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
+- Functions exact: 23,568 / 23,570 (99.99%), 99.89% of the code by size
+- Not solved: 2 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
+- Linked executable: 19.09% of the file identical to the original at the same offsets (1,314,516 / 6,885,376 bytes; sizes differ: `.text`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -24,8 +25,8 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,558 |   99.99% | last measured score                            |
-| MAX   |          23,566 |   99.99% | best result for each function's current source |
+| CUR   |          23,562 |   99.99% | last measured score                            |
+| MAX   |          23,568 |   99.99% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
@@ -34,12 +35,12 @@ changed in the file later. GOG also wrote `.rsrc` anew; there the section of the
 
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
-| headers    |         3,761 / 4,096 |    91.82% |                      4,096 / 4,096 |                                  |
-| `.text`    |   243,806 / 5,697,536 |     4.27% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,210 (differs) |
-| `.rdata`   |     770,134 / 876,544 |    87.86% |                  876,544 / 876,544 |      873,721 / 873,690 (differs) |
-| `.data`    |     134,777 / 294,912 |    45.70% |                  294,912 / 294,912 |      587,557 / 584,677 (differs) |
-| `.rsrc`    |        3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 1,156,161 / 6,885,376 |    16.79% |              6,885,376 / 6,885,376 |                                  |
+| headers    |         4,092 / 4,096 |    99.90% |                      4,096 / 4,096 |                                  |
+| `.text`    |   274,388 / 5,697,536 |     4.81% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,274 (differs) |
+| `.rdata`   |     759,592 / 876,544 |    86.65% |                  876,544 / 876,544 |                873,690 / 873,690 |
+| `.data`    |     264,156 / 294,912 |    89.57% |                  294,912 / 294,912 |                587,557 / 587,557 |
+| `.rsrc`    |       12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
+| whole file | 1,314,516 / 6,885,376 |    19.09% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -48,27 +49,20 @@ libraries. Type information without a name there is equal if all that it holds i
 nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.
 
 Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts
-out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). One more object holds no code and no data. It
-only names five functions of the C runtime that missing C files of GameSpy called.
+out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). Seven small C files stand for GameSpy's library,
+whose functions LINK dropped: its data, 2,876 bytes of `.bss`, and the names of what its functions called. Which of these names
+are proven, which only GameSpy's own kit shows and which are chosen stands in
+[docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).
 
 | Section  |              Equal |         Unknown |      Different |      Stand-ins |
 | :------- | -----------------: | --------------: | -------------: | -------------: |
-| `.text`  | 5,515,897 (96.86%) | 113,056 (1.98%) | 40,884 (0.71%) | 24,357 (0.42%) |
-| `.rdata` |   833,826 (95.43%) |  32,050 (3.66%) |  7,697 (0.88%) |    148 (0.01%) |
-| `.data`  |   277,648 (94.14%) |  15,278 (5.18%) |    882 (0.29%) |  1,104 (0.37%) |
-
-Known gaps: data of the original for which we have no variable, listed in
-[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.
-
-| Address    | Section | Bytes | Between                                     | What it seems to be                                                                                    |
-| :--------- | :------ | ----: | :------------------------------------------ | :----------------------------------------------------------------------------------------------------- |
-| `0xa49630` | `.data` |     4 | `the runtime's tables`, `abbreviate_number` | a C file in front of all others: every version has one C object that is not GameSpy's                  |
-| `0xa81d80` | `.data` |     4 | `skill_set`, `sorted_clip_list`             | a second C file, which stands between the two in the alphabet: Complete has one C object more than 2.2 |
-| `0xad255c` | `.bss`  | 2,876 | `windows_game`, `haw32m`                    | the GameSpy library                                                                                    |
+| `.text`  | 5,531,857 (97.14%) | 113,067 (1.98%) | 24,902 (0.43%) | 24,368 (0.42%) |
+| `.rdata` |   862,709 (98.74%) |   8,646 (0.98%) |  2,187 (0.25%) |    148 (0.01%) |
+| `.data`  |   277,728 (94.17%) |  15,314 (5.19%) |    766 (0.25%) |  1,104 (0.37%) |
 
 | Module       | Units |      Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,508 / 23,512 (99.98%) |    99.99% |
+| `game`       |   643 | 23,510 / 23,512 (99.99%) |    99.99% |
 | `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):

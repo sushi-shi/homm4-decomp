@@ -4,9 +4,9 @@ name	hash	note
 -::t_fader::t_fader(t_puzzle_window *)	c1ba466bbfc3	read beside 2002, nothing lost
 t_puzzle_window::close_click(t_button *)	a6b86cffeedc	read beside 2002, nothing lost
 t_puzzle_window::close_dialog()	d3520e71bb66	Complete's listener, not in 2002
-t_puzzle_window::display_artifact_location()	1b7a3ed1dddc	read beside 2002, nothing lost
+t_puzzle_window::display_artifact_location()	c3f13dc39e3b	read beside 2002, nothing lost
 t_puzzle_window::obelisk_clicked(t_button *, t_obelisk_color)	51c80dd2d216	read beside 2002, nothing lost
-t_puzzle_window::on_idle()	b3d0f3bc65c5	read beside 2002, nothing lost
+t_puzzle_window::on_idle()	e88765f21f1b	read beside 2002, nothing lost
 t_puzzle_window::reveal_picture(int, int *)	7ddeced895fb	read beside 2002, nothing lost
 t_puzzle_window::t_puzzle_window(t_window *, t_adventure_frame *, t_player *, int)	dbe146da6e9d	compiled without the listener, with m_frame = frame in the body in front of m_map, and one int local more that no code uses (3 bytes: a temporary allocator lies beyond 0x80): equal, 123 calls; before: with set_center_horizontal(true) exact with RTM, 98.54 with SP5
 t_puzzle_window::~t_puzzle_window()	3cb4a3adbef1	compiled without the listener, which is Complete's: equal, 7 calls

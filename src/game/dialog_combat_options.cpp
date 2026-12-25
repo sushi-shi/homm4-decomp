@@ -105,7 +105,7 @@ t_dialog_combat_options::t_dialog_combat_options(t_combat_window* window)
 VA(0x006a8d90, 0x72)
 void t_dialog_combat_options::new_game_clicked(t_button* button)
 {
-	t_counted_ptr<t_dialog_combat_options> keep_alive = this;
+	t_counted_ptr<t_window> keep_alive = this;
 
 	ok_clicked(button);
 	m_combat_window->new_game();
@@ -114,7 +114,7 @@ void t_dialog_combat_options::new_game_clicked(t_button* button)
 VA(0x006a8e10, 0x72)
 void t_dialog_combat_options::load_game_clicked(t_button* button)
 {
-	t_counted_ptr<t_dialog_combat_options> keep_alive = this;
+	t_counted_ptr<t_window> keep_alive = this;
 
 	ok_clicked(button);
 	m_combat_window->load_game();
@@ -123,7 +123,7 @@ void t_dialog_combat_options::load_game_clicked(t_button* button)
 VA(0x006a8e90, 0x16a)
 void t_dialog_combat_options::save_and_quit_clicked(t_basic_dialog* dialog, t_button* button)
 {
-	t_counted_ptr<t_dialog_combat_options> keep_alive = this;
+	t_counted_ptr<t_window> keep_alive = this;
 
 	dialog->close(true);
 	ok_clicked(button);
@@ -140,7 +140,7 @@ void t_dialog_combat_options::save_and_quit_clicked(t_basic_dialog* dialog, t_bu
 VA(0x006a9000, 0x157)
 void t_dialog_combat_options::quit_clicked(t_basic_dialog* dialog, t_button* button)
 {
-	t_counted_ptr<t_dialog_combat_options> keep_alive = this;
+	t_counted_ptr<t_window> keep_alive = this;
 
 	dialog->close(true);
 	ok_clicked(button);
@@ -154,7 +154,7 @@ void t_dialog_combat_options::quit_clicked(t_basic_dialog* dialog, t_button* but
 VA(0x006a9160, 0x4ef)
 void t_dialog_combat_options::quit_game_clicked(t_button* button)
 {
-	t_counted_ptr<t_dialog_combat_options> keep_alive = this;
+	t_counted_ptr<t_window> keep_alive = this;
 	t_help_block const&                    help = get_help_block("combat_options");
 	t_basic_dialog*                        dialog = new t_basic_dialog(0);
 	t_handler_1<t_button*>                 handler;
@@ -184,7 +184,7 @@ void t_dialog_combat_options::quit_game_clicked(t_button* button)
 VA(0x006a9650, 0x72)
 void t_dialog_combat_options::save_game_clicked(t_button* button)
 {
-	t_counted_ptr<t_dialog_combat_options> keep_alive = this;
+	t_counted_ptr<t_window> keep_alive = this;
 
 	ok_clicked(button);
 	m_combat_window->save_game();

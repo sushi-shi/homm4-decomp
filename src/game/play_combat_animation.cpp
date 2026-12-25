@@ -71,7 +71,7 @@ void t_play_combat_animation::on_idle()
 	unsigned long                          now = get_time();
 	unsigned long                          time = get_next_time() - get_delay();
 	t_battlefield&                         battlefield = m_battlefield;
-	t_counted_ptr<t_play_combat_animation> self(this); // the creature lets it go
+	t_counted_ptr<t_counted_idle_processor> self(this); // the creature lets it go
 
 	if (m_creature->is_active(k_spell_frozen))
 	{

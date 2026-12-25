@@ -70,7 +70,7 @@ void t_move_missile::on_idle()
 		time += get_delay();
 		if (m_distance_left <= 0)
 		{
-			t_counted_ptr<t_move_missile> self(this); // the missile lets it go
+			t_counted_ptr<t_counted_idle_processor> self(this); // the missile lets it go
 
 			suspend_idle_processing();
 			m_battlefield.remove_object(&m_missile);

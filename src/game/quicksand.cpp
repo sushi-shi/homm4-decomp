@@ -128,7 +128,7 @@ void t_quicksand_creator::on_idle()
 		return;
 	}
 
-	t_counted_ptr<t_quicksand_creator> hold = this;
+	t_counted_ptr<t_counted_idle_processor> hold = this;
 
 	animation_ended();
 	m_quicksand.set_animation(0);

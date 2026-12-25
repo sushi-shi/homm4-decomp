@@ -17,7 +17,7 @@ enum t_old_terrain_type
 inline t_terrain_type translate(t_old_terrain_type old_type)
 {
 	DATA(0x00970a24)
-	static t_terrain_type const k_terrain_type_table[k_old_terrain_count] = {
+	static t_terrain_type const k_old_to_new_map[k_old_terrain_count] = {
 		k_terrain_water,
 		k_terrain_grass,
 		k_terrain_rough,
@@ -40,7 +40,7 @@ inline t_terrain_type translate(t_old_terrain_type old_type)
 	};
 
 	assert(old_type >= 0 && old_type < k_old_terrain_count);
-	return k_terrain_type_table[old_type];
+	return k_old_to_new_map[old_type];
 }
 
 #endif

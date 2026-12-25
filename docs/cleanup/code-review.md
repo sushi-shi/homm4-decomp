@@ -37,6 +37,8 @@ what is left to judge is names, constants and comments. The others get the full 
 | `t_ai_combat_data_cache::generate_attack_angles` | The point `start` is never used, and two whole numbers beside it hold what it should | With `start.row` and `start.column` in the loops 98.42 |
 | `t_password_challenge_listener::wait_for_passwords` `0x007d8e80`, `t_password_entry_listener::wait_for_passwords` `0x007da6f0` | the loop of `is_finished` is written out a second time | the original has it so: the Mac version lacks the second test of `m_is_cancelled`, and a call of `is_finished` is refused by both compilers |
 | `send_combat_report` `0x007fc5b0`, `send_prisoner_message` `0x007fe3b0` | `if (!send(...)) return;` as the last statement | the original has it so: the Mac version tests the result of `send` there too, and its frame shows no function that both would copy |
+| `t_basic_dialog::add_spell` | 3 bytes longer than in the debug build, all calls equal: one local lies nearer there | six forms with other names and places of `rect` and `origin` give the same length |
+| `t_combat_area_shader::set_area` | begins with the body of `clear()`, word for word | `clear(battlefield)` in its place is not exact: the owned pointer's `reset()` is then a call |
 
 ## Errors of the original
 

@@ -55,9 +55,9 @@ protected:
 	virtual void add_reference();
 	virtual t_type* do_get(t_progress_handler* handler);
 	virtual t_type* do_read(std::streambuf& stream, t_progress_handler* handler) = 0;
+	virtual void    release_memory();
+	virtual void    remove_reference();
 	virtual bool    read(std::streambuf& stream, t_progress_handler* handler);
-	virtual void release_memory();
-	virtual void remove_reference();
 
 	t_type* m_data;
 };

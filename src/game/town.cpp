@@ -1436,7 +1436,7 @@ VA(0x008961a0, 0x20f)
 void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_garrison)
 {
 	if (get_map() != 0 && get_map()->get_map_window() != 0 && get_map()->get_map_window()->get_frame() != 0
-	    && get_map()->get_map_window()->get_frame()->get_replay_map() != 0)
+	    && !get_map()->get_map_window()->get_frame()->can_act())
 		return;
 	if (army != 0)
 	{

@@ -778,7 +778,6 @@ rva	kind	unit	name
 0x3a5800	function	-	??_Gt_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UAEPAXI@Z
 0x3a5820	function	-	??1t_combat_context_remote@?%C:\Work\game\network_combat.cpp731931284@@UAE@XZ
 0x3a67d0	function	-	??0t_persistant_grail_data_source@@QAE@XZ
-0x3a6e10	function	network_combat	_$E41
 0x3a6e30	function	-	??_Et_creature_array_wrapper_with_grail_data@?%C:\Work\game\network_combat.cpp731931284@@WEI@AEPAXI@Z
 0x3a6e40	function	-	?get_adventure_frame@t_creature_array_wrapper@@$4PPPPPPPM@3BEPAVt_adventure_frame@@XZ
 0x3a6e50	function	-	?get_creature_array@t_creature_array@@$4PPPPPPPM@CI@AEPAV1@XZ

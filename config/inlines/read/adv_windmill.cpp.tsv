@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_windmill::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	f03c6be90129	tidy0	equal but for ok_dialog, which has a parameter more in Complete
+name	hash	note
+t_adv_windmill::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	f03c6be90129	equal but for ok_dialog, which has a parameter more in Complete

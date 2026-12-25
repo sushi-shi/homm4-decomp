@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_discount_price(t_creature_type, int)	708416a75e25	names2	equal to 2002 now: the cost in a local
-t_dialog_creature_portal::select_creature(t_button *, t_creature_type)	c7d5847a1bae	names2	read beside 2002, nothing lost
-t_dialog_creature_portal::t_dialog_creature_portal(t_window *, t_adventure_frame *, t_town *, const t_material_array &, int)	a6daf6d3d684	names2	-4 and -16: the frame handed to t_adventure_frame_listener and its table are Complete's; rest equal
+name	hash	note
+get_discount_price(t_creature_type, int)	708416a75e25	equal to 2002 now: the cost in a local
+t_dialog_creature_portal::select_creature(t_button *, t_creature_type)	c7d5847a1bae	read beside 2002, nothing lost
+t_dialog_creature_portal::t_dialog_creature_portal(t_window *, t_adventure_frame *, t_town *, const t_material_array &, int)	a6daf6d3d684	-4 and -16: the frame handed to t_adventure_frame_listener and its table are Complete's; rest equal

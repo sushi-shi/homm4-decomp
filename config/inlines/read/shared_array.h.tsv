@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_shared_array::t_shared_array<t_type>()	f5fe1fa338e4	names2	equal to 2002
-t_shared_array::t_shared_array<t_type>(const t_shared_array<t_type> &)	994b18993931	names2	equal to 2002
-t_shared_array::t_shared_array<t_type>(t_type *)	2bdad9c58baf	names2	equal to 2002
+name	hash	note
+t_shared_array::t_shared_array<t_type>()	f5fe1fa338e4	equal to 2002
+t_shared_array::t_shared_array<t_type>(const t_shared_array<t_type> &)	994b18993931	equal to 2002
+t_shared_array::t_shared_array<t_type>(t_type *)	2bdad9c58baf	equal to 2002

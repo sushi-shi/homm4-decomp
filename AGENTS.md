@@ -36,7 +36,7 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
 
 ## The order of the work
 
-Decided by the user on 2026-12-24. Four lines of work run side by side:
+The project's owner decides the order. Four lines of work run side by side:
 
 1. **Matching.** Give a function that is not exact two or three informed attempts, commit the unit and take the next one. No checks:
    they would take minutes of a shared machine after each change.
@@ -47,8 +47,8 @@ Decided by the user on 2026-12-24. Four lines of work run side by side:
 4. **Cleanup.** As in the Heroes III project, starting with the units that nobody matches any more: names, enums, `bool`, casts,
    comments, helpers in their proper header.
 
-Still switched off, until the user says so: the tests, `homm4 parity`, `homm4 vc6 check`, `homm4 status update` and `check`, builds
-of all units with their report, and work that only serves to bring CUR back to MAX. `scripts/homm4/core/hold.py` lists the commands
+Switched off, until the project's owner says otherwise: the tests, `homm4 parity`, `homm4 vc6 check`, `homm4 status update` and
+`check`, builds of all units with their report, and work that only serves to bring CUR back to MAX. `scripts/homm4/core/hold.py` lists the commands
 that refuse to start.
 
 ## Matching loop
@@ -145,10 +145,10 @@ that refuse to start.
 
 ## Working together
 
-- One worktree for each worker: `homm4 worktree new PATH -b BRANCH`. Work on the SSD, under
-  `/home/sheep/src`.
-- Workers commit source. The coordinator integrates it, and banks the scores with `homm4 status update` when the checks run.
+- One worktree for each branch that somebody works on: `homm4 worktree new PATH -b BRANCH`, on a fast disk and beside this checkout.
+- A branch commits source, not the tables of scores. Who merges the branches banks the scores with `homm4 status update`, when the
+  checks run.
 - Name the files you add to a commit. Scratch files belong in `build/`.
 - Run long jobs with `nice` and at most six compile processes. The machine is shared.
-- This repository is local. Do not add a remote or push. Never commit executables, original game files
+- Only the project's owner decides what is pushed, and one checkout pushes it. Never commit executables, original game files
   or SDK binaries.

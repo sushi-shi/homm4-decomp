@@ -833,7 +833,10 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 		if (army->has_action(k_adv_actor_action_attack))
 			army->set_action(k_adv_actor_action_attack);
 		army->set_in_combat(true);
-		set_direction(::get_direction(get_angle(get_position(), army->get_position())));
+
+		int angle = get_angle(get_position(), army->get_position());
+
+		set_direction(::get_direction(angle));
 		set_in_combat(true);
 		paint_windows();
 
@@ -860,8 +863,8 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 			}
 		}
 
-		t_counted_ptr<t_adventure_object> self = this;
-		t_counted_ptr<t_combat_context>   context;
+		t_counted_ptr<t_army>           self = this;
+		t_counted_ptr<t_combat_context> context;
 
 		context = new t_combat_context_army(army, this, origin);
 		run_combat(*context, gives_up, is_quick_combat);
@@ -1347,7 +1350,11 @@ bool t_army::blocks_army(t_creature_array const& army, t_path_search_type search
 		t_player* army_owner = army.get_owner();
 
 		if (army_owner == 0)
-			army_owner = &get_map()->get_player(army.get_owner_number());
+		{
+			int owner_number = army.get_owner_number();
+
+			army_owner = &get_map()->get_player(owner_number);
+		}
 		team = army_owner->get_team();
 	}
 	return is_visible_to(team);

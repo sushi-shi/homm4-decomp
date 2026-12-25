@@ -1,32 +1,31 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_dialog_sanctuary::close_click(t_button *, int)	8e872b30bae6	names3	read beside 2002, nothing lost
--::t_dialog_sanctuary::close_dialog()	ccee9074844b	names3	read beside 2002, nothing lost
--::t_dialog_sanctuary::enable_entry(bool)	ba9e59310411	names3	read beside 2002, nothing lost
--::t_dialog_sanctuary::set_text(const std::string &)	400f69114aa2	names3	read beside 2002, nothing lost
--::t_dialog_sanctuary::set_title(const std::string &)	9402d091a530	names3	read beside 2002, nothing lost
--::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	4a349113b42f	names3	read beside 2002, nothing lost
-t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9fcd4d61a58a	names3	2002 has a call of a member with one parameter before resurrect_heroes; not found
-t_sanctuary::compute_scouting_range() const	594a38fadee1	names3	read beside 2002, nothing lost
-t_sanctuary::dump_visitors()	caca1940b42f	names3	update_state came after 2002
-t_sanctuary::get_anti_stealth_level() const	37937863151d	names3	read beside 2002, nothing lost
-t_sanctuary::get_version() const	21669551f51c	names3	read beside 2002, nothing lost
-t_sanctuary::initialize(t_adventure_map &)	f18df78e224f	names3	the cached state came after 2002
-t_sanctuary::is_deleted_by_deletion_marker() const	471923a36e09	names3	read beside 2002, nothing lost
-t_sanctuary::is_triggered_by(const t_creature_array &) const	bb3922cae740	names3	read beside 2002, nothing lost
-t_sanctuary::left_double_click(const t_mouse_event &, t_adventure_frame *)	af11e7d419ce	names3	yes_no_dialog got a parameter after 2002
-t_sanctuary::on_begin_turn()	d274928887f6	names3	read beside 2002, nothing lost
-t_sanctuary::on_end_turn()	0478783be694	names3	read beside 2002, nothing lost
-t_sanctuary::on_event_record_start()	d6a91c728d1a	names3	read beside 2002, nothing lost
-t_sanctuary::place(t_adventure_map &, const t_adv_map_point &)	03544ac17dfb	names3	read beside 2002, nothing lost
-t_sanctuary::process_new_day()	8b9fe7ffba7b	names3	2002 asks the hero with a virtual function that has a parameter, not is_dead()
-t_sanctuary::read(std::streambuf &, const t_qualified_adv_object_type &, int)	273cb84bb0b3	names3	read beside 2002, nothing lost
-t_sanctuary::read_postplacement(t_adventure_map &)	5460b4c33b26	names3	read beside 2002, nothing lost
-t_sanctuary::right_click(const t_mouse_event &, t_adventure_frame *)	310aeb0db3e0	names3	read beside 2002, nothing lost
-t_sanctuary::set_owner(int)	94ef8d135aec	names3	read beside 2002, nothing lost
-t_sanctuary::t_sanctuary(const std::string &)	71b98833fc6c	names3	read beside 2002, nothing lost
-t_sanctuary::update_state()	9d7c26c9c3f0	names3	read beside 2002, nothing lost
-t_sanctuary::write(std::streambuf &) const	46e919c74686	names3	read beside 2002, nothing lost
-t_sea_sanctuary::dump_visitors()	782835d97448	names3	army->get_creatures().get_leader() as in 2002, equal now
-t_sea_sanctuary::is_triggered_by(const t_creature_array &) const	11664b9bcd20	names3	read beside 2002, nothing lost
-t_sea_sanctuary::t_sea_sanctuary(const std::string &)	b4f911769096	names3	read beside 2002, nothing lost
+name	hash	note
+-::t_dialog_sanctuary::close_click(t_button *, int)	8e872b30bae6	read beside 2002, nothing lost
+-::t_dialog_sanctuary::close_dialog()	ccee9074844b	read beside 2002, nothing lost
+-::t_dialog_sanctuary::enable_entry(bool)	ba9e59310411	read beside 2002, nothing lost
+-::t_dialog_sanctuary::set_text(const std::string &)	400f69114aa2	read beside 2002, nothing lost
+-::t_dialog_sanctuary::set_title(const std::string &)	9402d091a530	read beside 2002, nothing lost
+t_sanctuary::compute_scouting_range() const	594a38fadee1	read beside 2002, nothing lost
+t_sanctuary::dump_visitors()	caca1940b42f	update_state came after 2002
+t_sanctuary::get_anti_stealth_level() const	37937863151d	read beside 2002, nothing lost
+t_sanctuary::get_version() const	21669551f51c	read beside 2002, nothing lost
+t_sanctuary::initialize(t_adventure_map &)	f18df78e224f	the cached state came after 2002
+t_sanctuary::is_deleted_by_deletion_marker() const	471923a36e09	read beside 2002, nothing lost
+t_sanctuary::is_triggered_by(const t_creature_array &) const	bb3922cae740	read beside 2002, nothing lost
+t_sanctuary::left_double_click(const t_mouse_event &, t_adventure_frame *)	af11e7d419ce	yes_no_dialog got a parameter after 2002
+t_sanctuary::on_begin_turn()	d274928887f6	read beside 2002, nothing lost
+t_sanctuary::on_end_turn()	0478783be694	read beside 2002, nothing lost
+t_sanctuary::on_event_record_start()	d6a91c728d1a	read beside 2002, nothing lost
+t_sanctuary::place(t_adventure_map &, const t_adv_map_point &)	03544ac17dfb	read beside 2002, nothing lost
+t_sanctuary::process_new_day()	8b9fe7ffba7b	2002 asks the hero with a virtual function that has a parameter, not is_dead()
+t_sanctuary::read(std::streambuf &, const t_qualified_adv_object_type &, int)	273cb84bb0b3	read beside 2002, nothing lost
+t_sanctuary::read_postplacement(t_adventure_map &)	5460b4c33b26	read beside 2002, nothing lost
+t_sanctuary::right_click(const t_mouse_event &, t_adventure_frame *)	310aeb0db3e0	read beside 2002, nothing lost
+t_sanctuary::set_owner(int)	94ef8d135aec	read beside 2002, nothing lost
+t_sanctuary::t_sanctuary(const std::string &)	71b98833fc6c	read beside 2002, nothing lost
+t_sanctuary::update_state()	9d7c26c9c3f0	read beside 2002, nothing lost
+t_sanctuary::write(std::streambuf &) const	46e919c74686	read beside 2002, nothing lost
+t_sea_sanctuary::dump_visitors()	782835d97448	army->get_creatures().get_leader() as in 2002, equal now
+t_sea_sanctuary::is_triggered_by(const t_creature_array &) const	11664b9bcd20	read beside 2002, nothing lost
+t_sea_sanctuary::t_sea_sanctuary(const std::string &)	b4f911769096	read beside 2002, nothing lost
+t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9fcd4d61a58a	2002 has a call of a member with one argument, result unused, in front of resurrect_heroes; neither Complete nor the Mac 2.2.2 has it. The other 6 bytes are two places of the frame

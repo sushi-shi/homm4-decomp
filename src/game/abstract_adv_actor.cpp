@@ -327,10 +327,10 @@ void t_abstract_adv_actor::draw_to(unsigned long time, t_screen_rect const& clip
 	t_impl const& impl = *m_impl;
 
 	if (impl.m_highlight.get() != 0)
-		draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, 0xf);
-	do_draw_to(time, clip, destination, point, 0xf);
+		draw_subimage_helper(*this, *impl.m_highlight, time, clip, destination, point, k_opaque_alpha);
+	do_draw_to(time, clip, destination, point, k_opaque_alpha);
 	if (impl.m_flag.get() != 0)
-		draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, 0xf);
+		draw_subimage_helper(*this, *impl.m_flag, time, clip, destination, point, k_opaque_alpha);
 }
 
 VA(0x004033b0, 0xf7)

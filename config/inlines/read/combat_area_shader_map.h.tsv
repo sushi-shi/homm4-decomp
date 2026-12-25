@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_area_shader_map::add_color(unsigned short)	7d7938a202e9	h4-combatwin	class of Complete, read, nothing lost
-t_combat_area_shader_map::get_bounds() const	ebce77177e48	h4-combatwin	class of Complete, read, nothing lost
-t_combat_area_shader_map::get_cells() const	468685adb9bd	h4-combatwin	class of Complete, read, nothing lost
-t_combat_area_shader_map::get_colors() const	e651c7f40c8b	h4-combatwin	class of Complete, read, nothing lost
-t_combat_area_shader_map::is_empty() const	44a8579908dd	h4-combatwin	class of Complete, read, nothing lost
+name	hash	note
+t_combat_area_shader_map::add_color(unsigned short)	7d7938a202e9	class of Complete, read, nothing lost
+t_combat_area_shader_map::get_bounds() const	ebce77177e48	class of Complete, read, nothing lost
+t_combat_area_shader_map::get_cells() const	468685adb9bd	class of Complete, read, nothing lost
+t_combat_area_shader_map::get_colors() const	e651c7f40c8b	class of Complete, read, nothing lost
+t_combat_area_shader_map::is_empty() const	44a8579908dd	class of Complete, read, nothing lost

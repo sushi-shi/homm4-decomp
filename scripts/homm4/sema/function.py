@@ -17,7 +17,7 @@ from functools import cached_property
 from pathlib import Path
 
 from homm4 import model
-from homm4.build import build, configure
+from homm4.build import build
 from homm4.compare import normalize, report
 from homm4.compile import claims
 from homm4.core import coff, tables, tsv
@@ -85,7 +85,8 @@ def selects(selector: str) -> Callable[[str], bool]:
         last = "?1"
     if scopes:
         own = f"?{last}" + ("" if last in ("?0", "?1") else "@")
-        starts = (own + "".join(f"{scope}@" for scope in reversed(scopes)) + "@", f"{own}?${scopes[-1]}@")
+        path = own + "".join(f"{scope}@" for scope in reversed(scopes))
+        starts = (f"{path}@", f"{path}?%", f"{own}?${scopes[-1]}@")      # ?%: the class stands in an unnamed namespace
     else:
         starts = (f"?{last}@", f"??${last}@", f"@{last}@", f"_{last}@")
     return lambda name: name in (selector, f"_{last}") or name.startswith(starts)
@@ -156,7 +157,7 @@ class Function:
         self.unit, self.size = tables.unit_of(rva), index.functions[rva].size
         self.compiled = self.unit in sources()
         if refresh and self.compiled:
-            build.ninja(configure.configure([self.unit]), [self.unit])
+            build.make([self.unit])
             index.names = Index().names
         self.name = index.title(rva)
 

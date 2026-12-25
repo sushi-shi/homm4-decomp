@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_keyword_replacer::add_keyword(const std::string &, const std::string &)	2b7aad420526	names2	read beside 2002, nothing lost
-t_keyword_replacer::t_keyword_replacer()	33b162306b6a	names2	read beside 2002, nothing lost
+name	hash	note
+t_keyword_replacer::add_keyword(const std::string &, const std::string &)	2b7aad420526	read beside 2002, nothing lost
+t_keyword_replacer::t_keyword_replacer()	33b162306b6a	read beside 2002, nothing lost

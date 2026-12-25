@@ -18,6 +18,7 @@ from homm4.compare import normalize
 from homm4.compile import claim_comments
 from homm4.core import hold, tsv
 from homm4.core.project import ROOT
+from homm4.delink import targets
 from homm4.match import status
 
 #: The machine is shared, and more Wine processes than this do not finish sooner.
@@ -34,6 +35,16 @@ def ninja(graph, targets: list[str], units: list[str] | None = None) -> None:
         other = units and "FINDING" in line and not any(f"/{unit}." in line for unit in units)
         if not other and (not line.startswith("[") or "FINDING" in line):
             print(line)
+
+
+def make(units: list[str]) -> None:
+    """Compile and compare these units. In a new checkout the names that they refer to come from units not compiled yet; the original's
+    objects say which these are."""
+    if not targets.FUNCLETS.is_file():
+        ninja(configure.configure([]), [str(targets.FUNCLETS.relative_to(ROOT))])
+    if new := configure.neighbours(units):
+        print(f"[build] {len(new)} more units are compiled this once, for the names that {' '.join(units)} refers to")
+    ninja(configure.configure([*units, *new]), units, units)
 
 
 def findings(unit: str) -> None:
@@ -59,9 +70,10 @@ def main(argv: list[str] | None = None) -> int:
                     "build the unit you work on, `homm4 build --fast UNIT`, and commit it.")
     if claim_comments.main([]):
         raise SystemExit("[build] `homm4 claim-comments --fix` moves the comments up")
-    ninja(configure.configure(units), units or ["all"], units)
     if units is None:
+        ninja(configure.configure(), ["all"])
         return status.summary()
+    make(units)
     status.movements(units)
     for unit in units:
         findings(unit)

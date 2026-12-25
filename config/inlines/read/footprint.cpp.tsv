@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_footprint::are_any_cells_flat() const	9677f64898a3	codecs2	equal to 2002
-t_footprint::are_any_cells_impassable() const	9109d67d7306	codecs2	equal to 2002
-t_footprint::get_vertex_height(const t_map_point_2d &) const	44f218f2509f	codecs2	equal to 2002
-t_footprint::is_left_edge_blocked(const t_map_point_2d &, bool) const	471923a36e09	codecs2	equal to 2002
-t_footprint::is_right_edge_blocked(const t_map_point_2d &, bool) const	471923a36e09	codecs2	equal to 2002
-t_footprint::~t_footprint()	b4f911769096	codecs2	equal to 2002
+name	hash	note
+t_footprint::are_any_cells_flat() const	9677f64898a3	equal to 2002
+t_footprint::are_any_cells_impassable() const	9109d67d7306	equal to 2002
+t_footprint::get_vertex_height(const t_map_point_2d &) const	44f218f2509f	equal to 2002
+t_footprint::is_left_edge_blocked(const t_map_point_2d &, bool) const	471923a36e09	equal to 2002
+t_footprint::is_right_edge_blocked(const t_map_point_2d &, bool) const	471923a36e09	equal to 2002
+t_footprint::~t_footprint()	b4f911769096	equal to 2002

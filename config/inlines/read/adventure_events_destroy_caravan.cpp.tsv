@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_events_destroy_caravan::execute_event(t_adventure_map *, const t_saved_game_header &)	40faa2ed6b7f	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_adventure_events_destroy_caravan::read(std::streambuf &, int)	7a3576b3a380	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_adventure_events_destroy_caravan::t_adventure_events_destroy_caravan()	afab74da9eb2	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_adventure_events_destroy_caravan::t_adventure_events_destroy_caravan(t_caravan *)	110788639082	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_adventure_events_destroy_caravan::undo_event(t_adventure_map *, const t_saved_game_header &)	3ec7f45ba38d	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_adventure_events_destroy_caravan::write(std::streambuf &)	0d12543ee21f	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_adventure_events_destroy_caravan::~t_adventure_events_destroy_caravan()	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+t_adventure_events_destroy_caravan::execute_event(t_adventure_map *, const t_saved_game_header &)	40faa2ed6b7f	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adventure_events_destroy_caravan::read(std::streambuf &, int)	7a3576b3a380	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adventure_events_destroy_caravan::t_adventure_events_destroy_caravan()	afab74da9eb2	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adventure_events_destroy_caravan::t_adventure_events_destroy_caravan(t_caravan *)	110788639082	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adventure_events_destroy_caravan::undo_event(t_adventure_map *, const t_saved_game_header &)	3ec7f45ba38d	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adventure_events_destroy_caravan::write(std::streambuf &)	0d12543ee21f	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_adventure_events_destroy_caravan::~t_adventure_events_destroy_caravan()	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits

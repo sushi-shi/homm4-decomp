@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_boolean_variable::evaluate(const t_expression_context_global &) const	2f3a5ba83d46	names5	equal to 2002
-t_script_numeric_variable::evaluate(const t_expression_context_global &) const	9c28739c4e6a	names5	equal to 2002
+name	hash	note
+t_script_boolean_variable::evaluate(const t_expression_context_global &) const	2f3a5ba83d46	equal to 2002
+t_script_numeric_variable::evaluate(const t_expression_context_global &) const	9c28739c4e6a	equal to 2002

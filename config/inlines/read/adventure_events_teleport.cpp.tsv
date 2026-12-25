@@ -1,8 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_event_teleport::execute_event(t_adventure_map *, const t_saved_game_header &)	fef7a690bd2f	h4-inline	read beside 2002, nothing lost
-t_adventure_event_teleport::read(std::streambuf &, int)	d396767972c2	h4-inline	read beside 2002, nothing lost
-t_adventure_event_teleport::t_adventure_event_teleport()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_adventure_event_teleport::t_adventure_event_teleport(t_adventure_object *, t_adv_map_point, t_level_map_point_2d)	28243220d433	h4-inline	read beside 2002, nothing lost
-t_adventure_event_teleport::undo_event(t_adventure_map *, const t_saved_game_header &)	b2ea576128fc	h4-inline	read beside 2002, nothing lost
-t_adventure_event_teleport::write(std::streambuf &)	e24ee289ce62	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_adventure_event_teleport::read(std::streambuf &, int)	d396767972c2	read beside 2002, nothing lost
+t_adventure_event_teleport::t_adventure_event_teleport()	b4f911769096	read beside 2002, nothing lost
+t_adventure_event_teleport::t_adventure_event_teleport(t_adventure_object *, t_adv_map_point, t_level_map_point_2d)	28243220d433	read beside 2002, nothing lost
+t_adventure_event_teleport::undo_event(t_adventure_map *, const t_saved_game_header &)	b2ea576128fc	read beside 2002, nothing lost
+t_adventure_event_teleport::write(std::streambuf &)	e24ee289ce62	read beside 2002, nothing lost

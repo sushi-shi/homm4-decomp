@@ -584,7 +584,7 @@ static bool mark_all_paths(t_isometric_map<bool>& map, t_combat_creature const& 
 static bool unblock_paths(t_combat_creature& creature)
 {
 	t_battlefield&        battlefield = creature.get_battlefield();
-	t_isometric_map<bool> map(battlefield.get_size(), 16, k_battlefield_size, false);
+	t_isometric_map<bool> map(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
 	t_map_point_2d        position = creature.get_cell_position();
 
 	if (!mark_all_paths(map, creature))

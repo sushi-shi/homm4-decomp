@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_buffer_window::paint(t_paint_surface &)	83875331fe12	names5	equal to 2002
-t_buffer_window::set_bitmap(const t_image_buffer &)	3fe12ad6e6ac	names5	equal to 2002
-t_buffer_window::t_buffer_window(t_screen_point, t_window *)	b4f911769096	names5	equal to 2002
-t_image_buffer::get_bitmap() const	8b6b700bdd63	names5	equal to 2002
-t_image_buffer::get_dib_section() const	8b6b700bdd63	names5	equal to 2002
-t_image_buffer::operator=(const t_image_buffer &)	0ba4b908925d	names5	equal to 2002
-t_image_buffer::t_image_buffer()	b4f911769096	names5	equal to 2002
-t_image_buffer::t_image_buffer(const t_image_buffer &)	e10d4568c5f8	names5	equal to 2002
-t_image_buffer::t_image_buffer(int, int)	c7d0d10bbd9c	names5	equal to 2002
-t_image_buffer::~t_image_buffer()	b4f911769096	names5	equal to 2002
+name	hash	note
+t_buffer_window::paint(t_paint_surface &)	83875331fe12	equal to 2002
+t_buffer_window::set_bitmap(const t_image_buffer &)	3fe12ad6e6ac	equal to 2002
+t_buffer_window::t_buffer_window(t_screen_point, t_window *)	b4f911769096	equal to 2002
+t_image_buffer::get_bitmap() const	8b6b700bdd63	equal to 2002
+t_image_buffer::get_dib_section() const	8b6b700bdd63	equal to 2002
+t_image_buffer::operator=(const t_image_buffer &)	0ba4b908925d	equal to 2002
+t_image_buffer::t_image_buffer()	b4f911769096	equal to 2002
+t_image_buffer::t_image_buffer(const t_image_buffer &)	e10d4568c5f8	equal to 2002
+t_image_buffer::t_image_buffer(int, int)	c7d0d10bbd9c	equal to 2002
+t_image_buffer::~t_image_buffer()	b4f911769096	equal to 2002

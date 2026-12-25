@@ -106,7 +106,7 @@ int t_abstract_combat_object::get_depth() const
 	int            depth = -(position.row + position.column + size);
 
 	if (is_underlay())
-		depth += 20000;
+		depth += k_underlay_depth;
 	return depth;
 }
 

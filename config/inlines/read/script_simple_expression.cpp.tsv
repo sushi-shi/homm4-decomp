@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_expression_day::evaluate(const t_expression_context_global &) const	0a1e186b0e33	h4-combatwin	read beside 2002, no difference
-t_script_expression_day_of_week::evaluate(const t_expression_context_global &) const	2d59308819a3	h4-combatwin	read beside 2002, no difference
-t_script_expression_false::evaluate(const t_expression_context_global &) const	471923a36e09	h4-combatwin	read beside 2002, no difference
-t_script_expression_month::evaluate(const t_expression_context_global &) const	698b76e08c4b	h4-combatwin	read beside 2002, no difference
-t_script_expression_true::evaluate(const t_expression_context_global &) const	11664b9bcd20	h4-combatwin	read beside 2002, no difference
-t_script_expression_week::evaluate(const t_expression_context_global &) const	724b559ad0c0	h4-combatwin	read beside 2002, no difference
-t_script_expression_week_of_month::evaluate(const t_expression_context_global &) const	a6a52840a75a	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_script_expression_day::evaluate(const t_expression_context_global &) const	0a1e186b0e33	read beside 2002, no difference
+t_script_expression_day_of_week::evaluate(const t_expression_context_global &) const	2d59308819a3	read beside 2002, no difference
+t_script_expression_false::evaluate(const t_expression_context_global &) const	471923a36e09	read beside 2002, no difference
+t_script_expression_month::evaluate(const t_expression_context_global &) const	698b76e08c4b	read beside 2002, no difference
+t_script_expression_true::evaluate(const t_expression_context_global &) const	11664b9bcd20	read beside 2002, no difference
+t_script_expression_week::evaluate(const t_expression_context_global &) const	724b559ad0c0	read beside 2002, no difference
+t_script_expression_week_of_month::evaluate(const t_expression_context_global &) const	a6a52840a75a	read beside 2002, no difference

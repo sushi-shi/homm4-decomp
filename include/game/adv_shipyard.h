@@ -12,6 +12,9 @@
 
 struct t_mouse_event;
 
+int const k_ship_gold_cost = 1000;
+int const k_ship_wood_cost = 10;
+
 class t_adv_shipyard : public t_owned_scriptable_adv_object
 {
 public:

@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_ai_defend_action::t_combat_ai_defend_action(t_battlefield &)	b4f911769096	names1	in 2002 the action takes never_use and weight and hands them to its base (+1a); the base of Complete takes the battlefield alone (0x5e0790 pops 4 bytes)
+name	hash	note
+t_combat_ai_defend_action::t_combat_ai_defend_action(t_battlefield &)	b4f911769096	in 2002 the action takes never_use and weight and hands them to its base (+1a); the base of Complete takes the battlefield alone (0x5e0790 pops 4 bytes)

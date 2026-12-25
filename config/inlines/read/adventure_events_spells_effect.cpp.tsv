@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::play_sound(t_spell)	a9f3b077daf2	h4-combatwin	read beside 2002, no difference
-t_adventure_event_spells_effect::execute_event(t_adventure_map *, const t_saved_game_header &)	6b7bad4e52c4	h4-combatwin	read beside 2002, no difference
-t_adventure_event_spells_effect::read(std::streambuf &, int)	82491217251d	h4-combatwin	read beside 2002, no difference
-t_adventure_event_spells_effect::t_adventure_event_spells_effect()	7ee5bcbbab32	h4-combatwin	read beside 2002, no difference
-t_adventure_event_spells_effect::t_adventure_event_spells_effect(unsigned int, k_spell_effects_event_id, bool)	2ae05704f6d0	h4-combatwin	read beside 2002, no difference
-t_adventure_event_spells_effect::undo_event(t_adventure_map *, const t_saved_game_header &)	b4f911769096	h4-combatwin	read beside 2002, no difference
-t_adventure_event_spells_effect::write(std::streambuf &)	0ecbeae8bd9c	h4-combatwin	read beside 2002, no difference
+name	hash	note
+-::play_sound(t_spell)	a9f3b077daf2	read beside 2002, no difference
+t_adventure_event_spells_effect::execute_event(t_adventure_map *, const t_saved_game_header &)	6b7bad4e52c4	read beside 2002, no difference
+t_adventure_event_spells_effect::read(std::streambuf &, int)	82491217251d	read beside 2002, no difference
+t_adventure_event_spells_effect::t_adventure_event_spells_effect()	7ee5bcbbab32	read beside 2002, no difference
+t_adventure_event_spells_effect::t_adventure_event_spells_effect(unsigned int, k_spell_effects_event_id, bool)	2ae05704f6d0	read beside 2002, no difference
+t_adventure_event_spells_effect::undo_event(t_adventure_map *, const t_saved_game_header &)	b4f911769096	read beside 2002, no difference
+t_adventure_event_spells_effect::write(std::streambuf &)	0ecbeae8bd9c	read beside 2002, no difference

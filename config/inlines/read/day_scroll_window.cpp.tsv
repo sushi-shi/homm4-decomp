@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-get_day_text(int)	c2385fe57a33	names5	not in 2002 with this signature; read, no helper is written out
-t_day_scroll_window::init(t_screen_point, t_window *, int)	1c11d469f7a1	names5	not in 2002 with this signature; read, no helper is written out
-t_day_scroll_window::new_day(int)	ff912d5b93a3	names5	not in 2002 with this signature; read, no helper is written out
-t_day_scroll_window::on_closed()	979405a5b61b	names5	not in 2002 with this signature; read, no helper is written out
-t_day_scroll_window::t_day_scroll_window()	b4f911769096	names5	not in 2002 with this signature; read, no helper is written out
+name	hash	note
+get_day_text(int)	c2385fe57a33	not in 2002 with this signature; read, no helper is written out
+t_day_scroll_window::init(t_screen_point, t_window *, int)	1c11d469f7a1	not in 2002 with this signature; read, no helper is written out
+t_day_scroll_window::new_day(int)	ff912d5b93a3	not in 2002 with this signature; read, no helper is written out
+t_day_scroll_window::on_closed()	979405a5b61b	not in 2002 with this signature; read, no helper is written out
+t_day_scroll_window::t_day_scroll_window()	b4f911769096	not in 2002 with this signature; read, no helper is written out

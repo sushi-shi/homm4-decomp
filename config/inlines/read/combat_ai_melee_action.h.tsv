@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_ai_melee_action::get_attack_angle() const	39f59ee7e6ee	names1	equal to 2002
-t_combat_ai_melee_action::get_turns() const	66e9d0b36df4	names1	equal to 2002
-t_combat_ai_melee_action::get_unreachable() const	cd37fae78e02	names1	equal to 2002
+name	hash	note
+t_combat_ai_melee_action::get_attack_angle() const	39f59ee7e6ee	equal to 2002
+t_combat_ai_melee_action::get_turns() const	66e9d0b36df4	equal to 2002
+t_combat_ai_melee_action::get_unreachable() const	cd37fae78e02	equal to 2002

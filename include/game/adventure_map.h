@@ -93,7 +93,6 @@ enum t_increase_visibility_type
 };
 
 int const k_days_in_week = 7;
-int const k_days_in_month = 28;
 
 class t_adventure_map : public t_abstract_adventure_map, public t_counted_object, private t_uncopyable
 {

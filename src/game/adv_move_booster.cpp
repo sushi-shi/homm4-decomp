@@ -114,7 +114,7 @@ void t_adv_move_booster::get_bonus(t_creature_array const& army, int& amount, in
 			break;
 		case 3:
 			amount = 100;
-			days = k_days_in_month;
+			days = 28;
 			break;
 		default:
 			assert(false);

@@ -50,6 +50,9 @@
 
 namespace
 {
+	// The team that sees the darkness only, and none of what lies below.
+	int const k_team_view_nothing = 6;
+
 	class t_adventure_metatile_map : public t_metatile_map
 	{
 	public:

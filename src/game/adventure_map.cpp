@@ -3066,7 +3066,7 @@ static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 
 		// The day goes on from material to material, so that they do not all bring
 		// one more on the same days.
-		day = (day - material + 6) % 7;
+		day = (day - material + 6) % k_days_in_week;
 		if (day < days)
 			change++;
 		if (-change > player.get_funds()[material])
@@ -3308,7 +3308,7 @@ void t_adventure_map::choose_next_month_creature()
 				{
 					if (creature_counts[creature] * 4 < group_counts[group])
 						continue;
-					if (traits.level > 2 && day <= k_days_in_month)
+					if (traits.level > 2 && day <= 28)
 						continue;
 				}
 				else if (creature_counts[creature] == 0)

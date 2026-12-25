@@ -82,6 +82,9 @@ using namespace mini_map_renderer_details;
 
 namespace
 {
+	// The team that sees nothing at all.
+	int const k_team_view_nothing = 6;
+
 	class t_map_data_map : public t_counted_object,
 	                       public std::map<t_abstract_adventure_map const*, t_counted_ptr<t_internal_map_data> >
 	{

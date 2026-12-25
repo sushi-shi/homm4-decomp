@@ -312,7 +312,7 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 	scores.exploration_score = scores.explored_fraction * 12.0f;
 	scores.map_difficulty_percent = k_map_difficulty_score_percentages[map_difficulty];
 
-	int          weeks = map.get_day() / 7;
+	int          weeks = map.get_day() / k_days_in_week;
 	unsigned int period = weeks / k_weeks_per_period[map_size];
 
 	scores.time_score = scores.player_difficulty_percent;

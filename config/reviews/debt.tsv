@@ -349,7 +349,6 @@ compiler expansion	include/game/counted_ptr.h	*	The code is the same with that o
 bare block	src/game/adventure_frame.cpp	{	The size has a place in the frame that a variable of the outer block never gets; the first message is destroyed before the map is written.
 device for the inliner	src/game/adv_temple.cpp	bool*has_unaffected*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/teleport_ability.cpp	t_battlefield&*battlefield*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/resurrection_spell.cpp	bool*defender*=*caster.belongs_to_defender();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/seminary_window.cpp	t_skill*skill;	Nobody reads it, but the debug build of 2002 constructs it, and with it the function is exact with both compilers.
 device for the inliner	src/game/army_info_window.cpp	int*bonus*=*0;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/mage_guild_window.cpp	t_town_type*town_type*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -372,7 +371,6 @@ bare number:in code	*	*convert_to_16_bit(*	A color: red, green and blue of 0 to 
 bare number:in code	*	*t_blend_window(t_pixel_24(0, 0, 200), *	The color and the opacity of the bar on a chosen line.
 bare number:in code	*	m_gold = [0-9]*;	What the roll in the case above gives.
 bare number:in code	*	*strtol(*, 10);	The base of the number.
-bare number:in code	*	*_itoa(*, 10);	The base of the number.
 bare number:in code	*	*get_spell_icon(*, 180)*	The size of the largest pictures of the spells.
 bare number:in code	*	*t_blended_bitmap_window(*, true, 4);	The opacity of the pale picture behind the text.
 bare number:in code	*	set_delay([0-9]*);*	A time in milliseconds.
@@ -537,7 +535,7 @@ bare number:in code	src/game/adventure_enemy_marker.cpp	*move_cost = 3;	A straig
 bare number:in code	src/game/adventure_frame.cpp	m_scroll_step = 25;	In pixels.
 bare number:in code	src/game/adventure_frame.cpp	hero->set_spell_points(1000);	What the cheat gives.
 bare number:in code	src/game/adventure_frame.cpp	m_selected_army->change_movement(1000000);	What the cheat gives.
-bare number:in code	src/game/adventure_frame.cpp	army.add(type, 20, -1);	What the cheat gives.
+bare number:in code	src/game/adventure_frame.cpp	army.add(type, 20);	What the cheat gives.
 bare number:in code	src/game/adventure_frame.cpp	if (border_distance < 5)	In pixels: nearer to the border the map scrolls faster.
 bare number:in code	src/game/adventure_frame.cpp	step *= 4;	Four times as fast at the border.
 bare number:in code	src/game/adventure_frame.cpp	dialog->init_dialog(this, k_text_market_place, k_text_market_place_intro, 3);	The rate of exchange: that of three marketplaces.
@@ -598,7 +596,7 @@ bare number:in code	src/game/dialog_network_join.cpp	*rand() % 5, *	One of the f
 bare number:in code	src/game/dialog_options_base.cpp	*new t_scrollbar(*, 0, 100, false);	A percentage.
 bare number:in code	src/game/dialog_save_game.cpp	&& get_file_name().length() <= 255)	The longest name that Windows takes.
 bare number:in code	src/game/dib_section.cpp	header.bV4BitCount = 16;	The bits of a pixel.
-bare number:in code	src/game/dib_section.cpp	unsigned int size = width * sizeof(unsigned short) + 3;	Rounds up to four bytes, as Windows wants for each line.
+bare number:in code	src/game/dib_section.cpp	int bytes_per_line = width * sizeof(unsigned short) + 3;	Rounds up to four bytes, as Windows wants for each line.
 bare number:in code	src/game/dump_entire_map_image.cpp	info_header.biBitCount = 24;	The bits of a pixel.
 bare number:in code	src/game/draw_adventure_tile.cpp	mask_shift = 4 - mask_shift;	A byte of the mask holds two columns of four bits: the shift goes from one to the other.
 bare number:in code	src/game/draw_adventure_tile.cpp	*+ column + 32;	The right half of a tile of 64 pixels.
@@ -704,3 +702,11 @@ bare number:in code	src/game/windows_game.cpp	*dwRGBBitCount == 16*	The bits of 
 bare number:in code	src/game/windows_game.cpp	*g_desktop_color_bits <= 8)	The bits of a pixel.
 bare number:in code	src/game/windows_game.cpp	*SetDisplayMode(*	The bits of a pixel.
 same constant twice	src/game/adv_windmill.cpp	*k_days_in_week *	The file does not see adventure_map.h.
+device for the inliner	src/game/combat_creature.cpp	t_battlefield& battlefield = m_battlefield;	Nobody reads it, but the debug build of 2002 has its code, 12 bytes at the head of both functions.
+device for the inliner	src/game/ai_value.cpp	return (speed * 0.01f);	The comment above says what the parentheses do.
+same constant twice	src/game/*	*k_team_view_nothing *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+same constant twice	src/game/*	*k_last_backpack_place *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
+bare number:in code	src/game/adv_move_booster.cpp	days = 28;	A month has four weeks of seven days.
+bare number:in code	src/game/adventure_map.cpp	*day <= 28)	A month has four weeks of seven days.
+bare number:in code	src/game/adventure_map.cpp	day = (day - material + 6) % k_days_in_week;	Keeps the number above 0: no material has a greater number.
+bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind everything that a backpack can hold.

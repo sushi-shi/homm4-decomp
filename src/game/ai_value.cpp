@@ -580,7 +580,7 @@ float ai_value_of_seamanship_increase(t_hero const* hero, t_skill_mastery master
 
 float ai_value_of_stealth_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
 {
-	return k_stealth_values[mastery] + k_stealth_values[mastery] * army->get_map()->get_day() / 7;
+	return k_stealth_values[mastery] + k_stealth_values[mastery] * army->get_map()->get_day() / k_days_in_week;
 }
 
 float ai_value_of_estates_increase(t_hero const* hero, t_skill_mastery mastery, t_creature_array const* army)
@@ -934,7 +934,7 @@ float ai_summed_primary_skill_value(float cost, bool might, t_creature_array con
 float ai_get_slayer_value_multiplier(int day)
 {
 	float result = 0.1f;
-	int   week = day / 7;
+	int   week = day / k_days_in_week;
 
 	if (week > 2)
 	{
@@ -1986,10 +1986,10 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 		    && next_artifact.get_slot() != k_artifact_slot_potion && !best_query.is_rejected)
 		{
 			if (!hero->equip(next_artifact))
-				best_stack->add_to_backpack(artifact, k_last_backpack_place);
+				best_stack->add_to_backpack(artifact, 32000);
 		}
 		else
-			best_stack->add_to_backpack(artifact, k_last_backpack_place);
+			best_stack->add_to_backpack(artifact, 32000);
 	}
 
 	t_creature_stack* strongest = 0;
@@ -2013,7 +2013,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 			if (strongest == 0)
 				return result;
 		}
-		strongest->add_to_backpack(artifacts.back(), k_last_backpack_place);
+		strongest->add_to_backpack(artifacts.back(), 32000);
 		artifacts.pop_back();
 	}
 	return result;

@@ -1394,6 +1394,12 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 	return damage;
 }
 
+VA(0x005ef120, 0x79)
+int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
+{
+	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
+}
+
 // Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
 // the spell active the number went down again, by the power of the spell or by `count`,
 // whichever is less. This version counts them all, so the angel finds no bodies of creatures
@@ -1404,12 +1410,6 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 void t_combat_creature::increase_permanent_death_count(int count)
 {
 	m_permanent_deaths += count;
-}
-
-VA(0x005ef120, 0x79)
-int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
-{
-	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
 }
 
 // Dead in retail (never called): does the same as change_spell_points.

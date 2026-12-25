@@ -1025,6 +1025,30 @@ copy, and the function moved to its next user. In the original it is a call, so 
   In a unit with many thunks the place of a class among them is its address in the table, so distances can be read, too. In 26 units
   885 distances between classes made one after the other differ from the calculated ones by 89 bytes on the average, 104 more or less.
   So the templates of the handlers take what they took in the original, to about 2%.
+  Taken out of our text one after the other, 50 of 136 handler classes are missed at 1 in 100, where one is expected by chance, and the
+  size of the hole is right to 1.6 KB in half of them. As we stand, 10 of the 195 steps are off at 1 in 100, where two are expected.
+  A deferred template stands in the order of its first use, so what is missing is used between these two lines of our text:
+
+  | Unit | Between | The original has |
+  | --- | --- | --- |
+  | `army_dialog` | `update_scroll_buttons` and `enemy_attack_handler` | 12.3 to 13.8 KB more |
+  | `adventure_frame` | `select_army` and `execute_learn_skill_cheat` | 3.6 to 4.6 KB more |
+  | `adventure_frame` | `new_expansion_campaign` and `system_menu` | 0.5 to 2.5 KB less |
+  | `dialog_caravan_view` | `close_clicked` and `selection_changed` | 2.6 to 8.7 KB more |
+  | `dialog_caravan_creation` | `caravan_creature_array_changed` and `location_clicked` | 1 to 9 KB more |
+  | `kingdom_overview_window` | `army_leader_double_clicked` and `army_list_scrollbar_move` | 1.5 to 4.6 KB more |
+  | `mana_leech` | the two handlers at the end of `begin_mana_leech` | 3.6 to 8.2 KB more |
+  | `battlefield` | the caches of the castles and `end_animation` | 0.5 to 2 KB more |
+  | `combat_creature` | inside of the handler for `show_angels` | 1.5 to 9.7 KB more |
+  | `attack` | inside of the handler for `start_stone_gaze` | 8.2 to 8.7 KB more |
+
+  All amounts are modulo 16 KB. A handler of a new kind takes 4.2 to 4.5 KB.
+  The same step in several units can be added up. From one `t_bound_handler` to the next the original has our distance to half a KB, in
+  81 places of 50 units. Only the step from `t_pointer_cache<T>` to `t_abstract_cache<T>` is wrong for certain, in all units with it.
+  Distances between headers cannot be used. Each of the ten pools may stand anywhere in its page, so behind 300 requests (some 10 KB)
+  the calculated order of two classes is right as often as a coin, in every edition. Of the 196 pairs of classes that are named in
+  headers 93 are close enough, and between only ten of these, in five units, another header is read. A header of 1 to 3 KB taken out
+  there changes nothing that the editions could show, and neither does a changed order of includes.
   Rules of style for all headers at once have few witnesses: only 54 pairs in 16 units hold a class that is named first by a forward
   declaration. Refuted are the order of need, declarations directly in front of their use, and a typedef of `t_pointer_cache<T>` or
   `t_abstract_cache<T>` in every header of a T. The 24-bit twin of a class comes first. Typedefs of pointers and vectors, friends and

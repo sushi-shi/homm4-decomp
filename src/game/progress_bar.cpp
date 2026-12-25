@@ -16,9 +16,9 @@ static t_bitmap_group_cache g_bitmaps("icons.progress_bar");
 
 // Retail bug: the point is not used. The bar stands where the image has it.
 //
-// Evidence: the debug build has origin(0, 0) in front of rect in place of the assignment. The
-// original's source is at least 9 tuples longer than that (`homm4 vc6 predict-inline`); the
-// assignment is one way, an assert behind each find and one more another.
+// Chosen for the match, not proven: the assignment of origin. The debug build has origin(0, 0) in
+// front of rect. The original's source is at least 9 tuples longer than that (`homm4 vc6
+// predict-inline`); an assert behind each find and one more fits too.
 VA(0x007e8170, 0x4d7)
 t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char const* bar_name)
 	: t_window(k_invisible, parent)

@@ -147,7 +147,8 @@ void t_options_dialog::create_scrollbars()
 	m_army_speed = get_army_animation_speed();
 	m_army_speed_text = create_text_with_value("army_speed_text", k_text_your_armies, m_army_speed);
 	rect = m_bitmaps->find("army_animation_speed")->get_rect();
-	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, -2, 6, false);
+	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, k_min_speed_position,
+	                            k_max_speed_position, false);
 	scrollbar->set_position(convert_speed_from_linear(m_army_speed));
 	handler = bound_handler(*this, &t_options_dialog::army_speed_change);
 	scrollbar->set_handler(handler);
@@ -158,7 +159,8 @@ void t_options_dialog::create_scrollbars()
 	if (m_enemy_speed == k_enemy_speed_off)
 		m_enemy_speed_text->set_text(k_text_speed_off);
 	rect = m_bitmaps->find("enemy_animation_speed")->get_rect();
-	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, -2, 6, false);
+	scrollbar = new t_scrollbar(rect.top_left(), rect.width(), m_background, k_min_speed_position,
+	                            k_max_speed_position, false);
 	scrollbar->set_position(convert_speed_from_linear(m_enemy_speed));
 	handler = bound_handler(*this, &t_options_dialog::enemy_speed_change);
 	scrollbar->set_handler(handler);

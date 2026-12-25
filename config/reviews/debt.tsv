@@ -122,6 +122,59 @@ bare number:file version	*	*	What a version of a file brought stands in the code
 bare number:geometry	*	*	A place or a size on the screen or on the map: the name beside the number says what it measures. The sizes of a whole screen have a detail of their own and are counted.
 bare number:font size	*	*get_font(*	The name of the function says what the number is. Equal sizes had no common name: the Chinese edition changed single ones, 16 to 18 in dialog_booty, mage_guild_window and new_map_dialog, 16 to 14 in dialog_marketplace. A size that stands in a file for three places of one kind has a name there.
 bare number:color	*	*t_pixel_24*(*	The three numbers are the color, and what it is for stands beside them, most often set_drop_shadow. The code makes it at each place, so there was no object with a name: with one the constructor of dialog_password falls to 93.05.
+bare number:screen size	*	*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
+bare number:in code	*	*resolution*	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
+bare number:in code	*	*->dwWidth == *	The sizes of the screen. The original names what belongs to them by the number: g_interface_800, g_interface_1024.
+bare number:bit field	*	* : [0-9]*;*	The width of the field in bits; its name stands in front.
+bare number:in code	include/game/*	*const k_*[[]][[]*	The size of a row of the table, which its source gives as well.
+bare number:in code	src/game/default_artifacts.cpp	*	What one artifact gives; the function around it says which one.
+bare number:in code	src/game/bitmap_layer.cpp	*	Bits and parts of a pixel; 256 leaves a color as it is.
+bare number:in code	src/game/hue_pixel.cpp	*	Parts of a color: 256 leaves it as it is, 255 is the most of a channel.
+bare number:in code	src/game/scale_bitmap.cpp	*	Bits and parts of a pixel.
+bare number:in code	src/game/convert_16_bit.cpp	*	Bits of a color.
+bare number:in code	src/game/pixel_format.cpp	*	Bits of a color, for Direct Draw.
+bare number:in code	src/game/angle.cpp	*	Degrees.
+bare number:in code	src/game/creature_traits.cpp	*	Where the next word for the size of an army begins.
+bare number:in code	src/game/abbreviate_number.cpp	*	Digits of a decimal number.
+bare number:in code	*	*(*row)*[0-9]*	The column of a table of texts; what takes it stands in front.
+bare number:in code	*	*[*/%] 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*(100, *	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*100 [-+] *	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*bonus*+ 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*percentage + 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*power + 100[!0-9]*	Percent: 100 is the whole, and a name could only repeat it.
+bare number:in code	*	*1000 / *	Milliseconds in a second; with a speed in percent it is 100000.
+bare number:in code	*	*00000 / *	Milliseconds in a second; with a speed in percent it is 100000.
+bare number:in code	*	*/ 1000 % *	Milliseconds in a second; with a speed in percent it is 100000.
+bare number:in code	*	*day*[/%] 7*	A week has seven days.
+bare number:in code	*	*day*[/%] 28*	A month has four weeks of seven days.
+bare number:in code	*	*<< [0-9]*	The distance of a shift in bits.
+bare number:in code	*	*<<= [0-9]*	The distance of a shift in bits.
+bare number:in code	*	*>> [0-9]*	The distance of a shift in bits.
+bare number:in code	*	*>>= [0-9]*	The distance of a shift in bits.
+bare number:in code	*	*[!&|][&|] 0x*	A mask: the number shows the bits.
+bare number:in code	*	*[&|]= 0x*	A mask: the number shows the bits.
+bare number:in code	*	*[!&|][&|] [0-9]*	A mask: the number shows the bits.
+bare number:in code	*	*[&|]= [0-9]*	A mask: the number shows the bits.
+bare number:in code	*	*idle_processor([0-9]*	How often on_idle is called: the number of suspensions and the delay in milliseconds.
+bare number:in code	*	*_window(*, 100, *	The delay between two pictures of an animation, in milliseconds.
+bare number:in code	*	*[[][3-9][]]*	The place in a list whose places have no names.
+bare number:in code	*	*random(*	The limits of a roll, and the seed that tells it from the others.
+bare number:in code	*	*m_random)(*	The limits of a roll, and the seed that tells it from the others.
+bare number:in code	*	*cmp(*	The length of the text beside it.
+bare number:in code	*	*wrapper(*1000)*	The movement of creatures that stand in no army. Only a caravan has another.
+bare number:in code	*	put<unsigned short>(stream, [0-9]*);	The version of the file that is written.
+bare number:in code	*	case [0-9]*:*	The switch says what is compared.
+bare number:in code	*	return *[0-9]*;*	The name of the function says what the number is.
+bare number:in code	*	*[a-z_0-9)] = *[0-9]*;*	The name in front says what the number is.
+bare number:in code	*	*[]] = *[0-9]*;*	The name in front says what the number is.
+bare number:in code	*	*[a-z_0-9] [-+*/^%]= *[0-9]*;*	The name in front says what the number is.
+bare number:in code	*	*[]] [-+*/^%]= *[0-9]*;*	The name in front says what the number is.
+bare number:in code	*	*if (*[0-9]*	What is compared stands beside the number.
+bare number:in code	*	*while (*[0-9]*	What is compared stands beside the number.
+bare number:in code	*	*) < [0-9]*	What is compared stands beside the number.
+bare number:in code	*	&& *[0-9]*	What is compared stands beside the number.
+bare number:in code	*	*[a-z_](*[0-9]*	An argument or a start value: the name of the parameter or of the member says what the number is.
 true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*	Two functions of the debug build of 2002 have their size only with it, and the third stands beside them.
 true or false as number	src/game/town_window.cpp	*check_garrison_space(m_town, type) == false*	Complete's code needs this form; 2002 cannot tell the two apart.
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.

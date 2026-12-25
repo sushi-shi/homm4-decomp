@@ -27,7 +27,6 @@ class t_impl
 public:
 	t_impl();
 	t_impl(t_impl const& other);
-	~t_impl();
 
 	int                          compute_frame(unsigned long time) const;
 	// The flag comes after the subimages of the model.

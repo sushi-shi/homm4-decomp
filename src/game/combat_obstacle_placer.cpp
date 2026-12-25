@@ -75,6 +75,16 @@ enum t_weight_section
 
 static void read_weights(t_obstacle_weighting* weights);
 
+t_obstacle_placer_data::t_obstacle_placer_data()
+{
+	unknown_1 = false;
+	is_queued = false;
+	is_free = true;
+	chance = 20;
+	memset(adjacent, 0, sizeof(adjacent));
+	memset(overlap, 0, sizeof(overlap));
+}
+
 VA(0x00608A70, 0x28D)
 std::vector<t_combat_header_obstacle_data> const& get_obstacle_data()
 {
@@ -448,7 +458,7 @@ void t_combat_obstacle_placer::push_points(t_map_rect_2d const& rect, int distan
 	}
 }
 
-inline void t_combat_obstacle_placer::push_points(t_map_point_2d const& point, int distance)
+void t_combat_obstacle_placer::push_points(t_map_point_2d const& point, int distance)
 {
 	t_map_rect_2d rect(point.row, point.column, point.row + 1, point.column + 1);
 

@@ -29,7 +29,7 @@ int const k_map_version = 2;
 int const k_version = 5;
 
 // The version of the base object that belongs to a version of this one.
-int to_owned_version(int version)
+inline int to_owned_version(int version)
 {
 	return 0;
 }

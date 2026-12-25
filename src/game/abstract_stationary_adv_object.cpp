@@ -76,10 +76,6 @@ t_impl::t_impl(t_impl const& other)
 		m_flag.reset(new t_adv_object_flag(*other.m_flag));
 }
 
-t_impl::~t_impl()
-{
-}
-
 int t_impl::compute_frame(unsigned long time) const
 {
 	t_adv_object_model const& model = *m_model;
@@ -133,7 +129,7 @@ t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(t_abstract_st
 VA(0x00411f50, 0x194)
 t_abstract_stationary_adv_object::t_abstract_stationary_adv_object(std::string const& model_name)
 {
-	set_model(get_adv_object_model_cache(model_name));
+	set_model(model_name);
 }
 
 VA(0x004120f0, 0xed)

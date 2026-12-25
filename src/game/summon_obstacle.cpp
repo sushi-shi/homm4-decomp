@@ -71,6 +71,7 @@ double t_summon_obstacle::get_cancel_weight(t_combat_creature const& target) con
 
 static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size);
 
+// On dirt no rock has a weight: then nothing happens, and nothing is paid.
 VA(0x0087a770, 0x48b)
 void t_summon_obstacle::execute(t_combat_creature& caster)
 {
@@ -100,6 +101,9 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	if (total == 0)
 		return;
 
+	// Retail bug: the roll begins at 0, and an obstacle is taken at 0 too. So the first one of the list comes one time
+	// in `total` too often and the last one too seldom: 6 and 4 times in 15 on grass, where each of the three should
+	// have 5. (A last one of weight 1 would never come, but no table has it: the weights are 5, 10, 20 and 30.)
 	int roll = m_battlefield.get_random()(total, 0, caster.get_creature_id(), 15);
 
 	for (std::list<t_obstacle_weight>::iterator iterator = weights.begin(); iterator != weights.end(); iterator++)

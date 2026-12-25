@@ -1,0 +1,8 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_adv_spell_target::close_dialog()	59a661839da8	h4-inline	read beside 2002, nothing lost
+t_dialog_adv_spell_target::get_status_text(const t_hero *) const	8c08e7b44a56	h4-inline	read beside 2002, nothing lost
+t_dialog_adv_spell_target::init(const std::vector<t_hero *> &, t_spell)	6a2b472966cd	h4-inline	read beside 2002, nothing lost
+t_dialog_adv_spell_target::select_hero(t_button *, t_hero *)	0e396002f1ba	h4-inline	read beside 2002, nothing lost
+t_dialog_healing_target::get_status_text(const t_hero *) const	bfe66fb16266	h4-inline	read beside 2002, nothing lost
+t_dialog_mana_target::get_status_text(const t_hero *) const	9b86947830af	h4-inline	read beside 2002, nothing lost

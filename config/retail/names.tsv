@@ -156,7 +156,6 @@ rva	kind	unit	name
 0xe9eb0	function	-	?_Tidy@?$bitset@$0EK@@std@@AAEXK@Z
 0xe9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
 0xf0fe0	function	-	??0?$t_static_vector@H$0EK@@@QAE@XZ
-0xf1000	function	-	?_Distance@std@@YAXViterator@?$_Tree@IU?$pair@$$CBIV?$t_counted_ptr@Vt_adventure_object@@@@@std@@U_Kfn@?$map@IV?$t_counted_ptr@Vt_adventure_object@@@@U?$less@I@std@@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@3@@2@U?$less@I@2@V?$allocator@V?$t_counted_ptr@Vt_adventure_object@@@@@2@@1@0AAIUbidirectional_iterator_tag@1@@Z
 0xf2fc0	function	-	??0?$vector@Vt_tile_visibility_data@@V?$allocator@Vt_tile_visibility_data@@@std@@@std@@QAE@IABVt_tile_visibility_data@@ABV?$allocator@Vt_tile_visibility_data@@@1@@Z
 0xf43b0	function	-	??_Et_adventure_map@@W7AEPAXI@Z
 0xf8e20	function	-	??_E?$t_bound_handler@Vt_army_mover@@@@W7AEPAXI@Z
@@ -1987,7 +1986,7 @@ rva	kind	unit	name
 0x68ef70	data	adv_coliseum	_k_tile_size
 0x68eff8	data	adv_dwelling	_k_tile_size
 0x68f010	data	adv_ferry	_k_tile_size
-0x68f024	data	adv_garrison	_g_garrison_registration
+0x68f024	data	adv_garrison	?g_garrison_registration@?%c:\work\game\adv_garrison.cpp@@3V?$t_object_registration@Vt_adv_garrison@@@@A
 0x68f028	data	adv_garrison	_k_tile_size
 0x68f050	data	adv_mages_chest	_k_tile_size
 0x68f060	data	adv_magi_eye	_k_tile_size

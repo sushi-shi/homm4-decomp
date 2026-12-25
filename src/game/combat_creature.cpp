@@ -2994,7 +2994,8 @@ void t_sequence_actions::operator()(t_combat_creature& creature)
 // The handler is called at the end of the animation, after the handler that is already there.
 //
 // Evidence: not exact, because one destructor of the parameter `handler` that nothing reaches is missing at the end, as a second exit
-// from the function would leave it; that alone makes it exact with both compilers, and 2002 shows no such exit.
+// from the function would leave it; that alone makes it exact with both compilers, but nothing else speaks for it: the debug
+// build of 2002 would be the same with it and without.
 VA(0x005f4660, 0x186)
 void t_combat_creature::append_handler(t_handler_1<t_combat_creature&> handler)
 {

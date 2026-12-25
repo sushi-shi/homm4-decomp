@@ -308,7 +308,7 @@ namespace
 	VA(0x004cb0d0, 0x297)
 	void strip_extra_artifacts(t_hero_carryover_data& hero, t_artifact_set const& allowed)
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact_type artifact = hero.get_artifact(slot).get_icon();
 

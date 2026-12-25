@@ -377,7 +377,7 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 		m_ranged_model_name.erase();
 		m_model_name.erase();
 	}
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		m_artifacts[slot] = data.get_artifact(slot);
 
 	std::vector<t_artifact> const&          backpack = data.get_backpack();
@@ -389,7 +389,7 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 		add_to_backpack(*artifact, k_front_of_backpack);
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		m_skills[skill] = data.get_mastery(skill);
-	for (t_stat_type stat = t_stat_type(0); stat < k_stat_count; enum_incr(stat))
+	for (t_stat_type stat = t_stat_type(0); stat < k_stat_type_count; enum_incr(stat))
 	{
 		int bonus = data.get_bonus(stat);
 
@@ -647,7 +647,7 @@ bool t_hero::equip(t_artifact const& artifact)
 {
 	t_artifact_slot slot = get_slot(artifact.get_icon());
 
-	if (slot < k_artifact_slot_count)
+	if (slot < k_artifact_slot_hero_count)
 		return equip(artifact, slot);
 
 	switch (slot)
@@ -1584,7 +1584,7 @@ bool t_hero::write(std::streambuf& stream) const
 
 	write_header(stream);
 	put(stream, m_alignment);
-	for (i = 0; i < k_artifact_slot_count; i++)
+	for (i = 0; i < k_artifact_slot_hero_count; i++)
 		m_artifacts[i].write(stream);
 	write_string16(stream, m_biography);
 	put<short>(stream, m_biography_id);
@@ -1641,7 +1641,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (!read_header(stream, version))
 		return false;
 	m_alignment = get<t_town_type>(stream);
-	for (int i = 0; i < k_artifact_slot_count; i++)
+	for (int i = 0; i < k_artifact_slot_hero_count; i++)
 	{
 		if (!m_artifacts[i].read(stream))
 			return false;
@@ -1843,10 +1843,10 @@ bool t_hero::read_name_from_map(std::streambuf& stream, int version)
 VA(0x0072f940, 0x1e1)
 bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 {
-	std::fill(m_artifacts, m_artifacts + k_artifact_slot_count, t_artifact());
+	std::fill(m_artifacts, m_artifacts + k_artifact_slot_hero_count, t_artifact());
 	if (version < k_map_version_artifacts)
 		return true;
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (get<bool>(stream) && !::read_from_map(stream, m_artifacts[slot]))
 			return false;
@@ -2601,7 +2601,7 @@ bool t_hero::accept(t_artifact_effect_visitor& visitor) const
 {
 	t_artifact_set_map sets;
 
-	for (int i = 0; i < k_artifact_slot_count; i++)
+	for (int i = 0; i < k_artifact_slot_hero_count; i++)
 	{
 		t_artifact const& artifact = m_artifacts[i];
 
@@ -2997,17 +2997,17 @@ int t_hero::get_magic_resistance(int percentage, t_spell spell) const
 namespace
 {
 template <class t_bonus>
-void subtract_temporary_bonuses(int (&bonuses)[k_stat_count], std::vector<t_bonus> const& temporary_bonuses)
+void subtract_temporary_bonuses(int (&bonuses)[k_stat_type_count], std::vector<t_bonus> const& temporary_bonuses)
 {
 	std::vector<t_bonus>::const_iterator end = temporary_bonuses.end();
 	std::vector<t_bonus>::const_iterator bonus = temporary_bonuses.begin();
 
 	for (; bonus != end; ++bonus)
 	{
-		t_stat_type stat = bonus->stat;
+		t_stat_type stat_type = bonus->stat;
 
-		assert(stat >= 0 && stat < k_stat_count);
-		bonuses[stat] -= bonus->amount;
+		assert(stat_type >= 0 && stat_type < k_stat_type_count);
+		bonuses[stat_type] -= bonus->amount;
 	}
 }
 } // namespace
@@ -3029,7 +3029,7 @@ void t_hero::store(t_hero_carryover_data& data) const
 	data.set_is_male(m_gender == k_gender_male);
 	data.set_spellbook(m_known_spells);
 	data.set_use_spellcaster_model(m_uses_spellcaster_model);
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		data.set_artifact(slot, m_artifacts[slot]);
 
 	int                     count = get_backpack_count();
@@ -3042,9 +3042,9 @@ void t_hero::store(t_hero_carryover_data& data) const
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		data.set_mastery(skill, m_skills[skill]);
 
-	int bonuses[k_stat_count];
+	int bonuses[k_stat_type_count];
 
-	std::copy(m_bonuses, m_bonuses + k_stat_count, bonuses);
+	std::copy(m_bonuses, m_bonuses + k_stat_type_count, bonuses);
 	subtract_temporary_bonuses(bonuses, m_temporary_bonuses);
 	subtract_temporary_bonuses(bonuses, m_timed_bonuses);
 	data.set_bonuses(bonuses);
@@ -3079,7 +3079,7 @@ void t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_trigger
 VA(0x00733c40, 0x189)
 void t_hero::redistribute_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 {
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact artifact = remove(slot);
 

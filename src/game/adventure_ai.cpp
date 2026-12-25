@@ -194,7 +194,7 @@ void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 
 	if (hero == 0)
 		return;
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const& artifact = hero->get_artifact(slot);
 

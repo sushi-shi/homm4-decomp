@@ -4309,7 +4309,7 @@ void t_battlefield::wait_action()
 
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 
-// The wands of the creature are as full as before the combat.
+// Fills the wands of the creature, so that they begin the next combat full.
 VA(0x00573580, 0x6f)
 static void reset_wands(t_combat_creature& creature)
 {

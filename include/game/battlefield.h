@@ -120,20 +120,23 @@ enum t_message_icon
 enum t_wall_bonus
 {
 	k_wall_bonus_none,
-	k_wall_bonus_attacker, // it stands on the wall
-	k_wall_bonus_defender  // the wall stands between them
+	k_wall_bonus_attacker, // a wall lies between them, and who strikes stands inside: more damage
+	k_wall_bonus_defender  // a wall lies between them, and the target stands inside: less damage
 };
 
 // What a missile meets on its way to a target. Only the numbers are known, the names are guesses.
 enum t_ranged_result
 {
 	k_ranged_result_clear,
-	k_ranged_result_obscured,
+	k_ranged_result_obscured, // by a wall, by the tower that the target stands on or by an obstacle: half of the effect
 	k_ranged_result_blocked
 };
 
-// Evidence: the names of the values are guesses, their use is not: 1 is set for a creature that acts by itself, 2 is asked for
-// before a player's action goes to the other computer, 5 is set when an action begins.
+// 1 lasts from the beginning of a turn until it is known who decides: 2 a person at this computer, 3 the other computer, 4 the
+// computer player.
+//
+// Evidence: the names of the values are guesses, their use is not: set_acting (0x00567EF0) sets 1 for every creature,
+// choose_action (0x00573EF0) makes 2, 3 or 4 of it, and 5 is set when an action begins.
 enum t_combat_state
 {
 	k_combat_state_none,
@@ -336,7 +339,7 @@ public:
 	void                                begin_spell(t_combat_creature const* target, t_handler_1<t_combat_creature&> handler,
 	                                                t_handler_1<t_combat_creature&> end_handler, t_combat_action_message const& message);
 	void                                begin_spell(t_map_point_2d const& target);
-	// Returns false if the target has resisted.
+	// Returns false if the spell cannot affect the target or if the target has resisted.
 	bool                                cast_spell(t_combat_creature const& caster, t_combat_creature& target, t_spell spell,
 	                                               t_combat_action_message const& message, int power);
 	void                                check_ranged_retaliation(t_combat_creature* creature, t_combat_creature* target);

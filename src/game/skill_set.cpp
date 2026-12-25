@@ -34,35 +34,41 @@ static bool is_skill_of_type(t_skill_type skill, bool primary, bool secondary, b
 	return true;
 }
 
-// The sets are made again with each call.
 VA(0x00857cf0, 0x1b8)
 t_skill_set const& get_skill_set(bool primary, bool secondary, bool magic, bool might)
 {
 	DATA(0x00ac6fd8)
 	static t_skill_set s_sets[2][2][2][2];
 
+	// Retail bug: this is not static, so the sets are made again with each call.
+	bool initialized = false;
+
 	int primary_index;
 	int secondary_index;
 	int magic_index;
 	int might_index;
 
-	for (primary_index = 0; primary_index < 2; primary_index++)
+	if (!initialized)
 	{
-		for (secondary_index = 0; secondary_index < 2; secondary_index++)
+		for (primary_index = 0; primary_index < 2; primary_index++)
 		{
-			for (magic_index = 0; magic_index < 2; magic_index++)
+			for (secondary_index = 0; secondary_index < 2; secondary_index++)
 			{
-				for (might_index = 0; might_index < 2; might_index++)
+				for (magic_index = 0; magic_index < 2; magic_index++)
 				{
-					t_skill_type skill;
+					for (might_index = 0; might_index < 2; might_index++)
+					{
+						t_skill_type skill;
 
-					for (skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
-						s_sets[primary_index][secondary_index][magic_index][might_index][skill]
-							= is_skill_of_type(skill, primary_index != 0, secondary_index != 0,
-						                                magic_index != 0, might_index != 0);
+						for (skill = k_skill_tactics; skill < k_skill_type_count; enum_incr(skill))
+							s_sets[primary_index][secondary_index][magic_index][might_index][skill]
+								= is_skill_of_type(skill, primary_index != 0, secondary_index != 0,
+							                                magic_index != 0, might_index != 0);
+					}
 				}
 			}
 		}
+		initialized = true;
 	}
 	return s_sets[primary][secondary][magic][might];
 }
@@ -71,7 +77,7 @@ bool t_skill_set::read_version(std::streambuf& stream, int version)
 {
 	if (version < 0 || version > k_skill_set_version)
 		return false;
-	*this = t_skill_set(get_bitset<k_skill_type_count>(stream));
+	*this = get_bitset<k_skill_type_count>(stream);
 	return true;
 }
 

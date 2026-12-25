@@ -153,7 +153,7 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 	                               context.get_location(), battlefield.is_sea_battle(), battlefield.get_grail_data(false),
 	                               battlefield.get_magic_dampener_bonus(false), battlefield.get_grail_data(true),
 	                               battlefield.get_magic_dampener_bonus(true), battlefield.get_escape_data());
-	t_simulated_creature_index       index;
+	t_simulated_creature_index       data;
 	t_combat_creature_list::iterator iter = battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = battlefield.creatures_end();
 
@@ -161,10 +161,10 @@ static int predict_combat(t_battlefield& battlefield, bool attacker_casts_spells
 	{
 		if ((*iter)->get_number() == 0)
 			continue;
-		index.creature = *iter;
-		index.simulated_creature = new t_simulated_combat_creature(*index.creature);
-		creatures.push_back(index);
-		combat.add(index.simulated_creature.get());
+		data.creature = *iter;
+		data.simulated_creature = new t_simulated_combat_creature(*data.creature);
+		creatures.push_back(data);
+		combat.add(data.simulated_creature.get());
 	}
 	combat.enable_spellcasting(false, attacker_casts_spells);
 	combat.enable_spellcasting(true, defender_casts_spells);
@@ -657,7 +657,7 @@ t_combat_path_map const& t_ai_combat_data_cache::get_obstacle_map(int footprint_
 			blockage.is_obstacle = false;
 			blockage.is_tower = false;
 			blockage.is_wall = false;
-			m_blockage_map.reset(new t_combat_path_blockage_map(size, 16, k_battlefield_size, blockage));
+			m_blockage_map.reset(new t_combat_path_blockage_map(size, k_combat_tile_height, k_battlefield_size, blockage));
 			m_blockage_map->mark_obstacles(battlefield);
 		}
 		map.init_map(battlefield, *m_blockage_map, footprint);
@@ -932,7 +932,7 @@ void t_ai_combat_data_cache::create_influence_map()
 
 	m_influence_map_is_valid = true;
 	if (m_influence_map.get_size() == 0)
-		m_influence_map.initialize(battlefield.get_size(), 16, k_battlefield_size, 0.0);
+		m_influence_map.initialize(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, 0.0);
 
 	t_map_point_2d point;
 
@@ -1068,6 +1068,8 @@ static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creatu
 	}
 	if (creature.can_cast_spells())
 	{
+		double value = 0.0;
+
 		for (int i = 0; i < k_area_effect_spell_count; i++)
 		{
 			t_spell spell = k_area_effect_spells[i];
@@ -1077,9 +1079,9 @@ static double get_area_effect_weight(t_battlefield& battlefield, t_combat_creatu
 			if (!can_affect(creature, spell, target))
 				continue;
 
-			int    damage = creature.get_spell_damage(target, spell);
-			double value = target.get_ai_value(damage);
+			int damage = creature.get_spell_damage(target, spell);
 
+			value = target.get_ai_value(damage);
 			if (result < value)
 				result = value;
 		}
@@ -1098,7 +1100,7 @@ static void mark_circles(t_battlefield& battlefield, t_isometric_map<double>& ma
 	t_combat_creature_list::const_iterator end = battlefield.creatures_end();
 	double                                 repeated_value = value * 0.1;
 	t_map_point_2d                         position;
-	t_isometric_map<bool>                  is_marked(battlefield.get_size(), 16, k_battlefield_size, false);
+	t_isometric_map<bool>                  is_marked(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
 
 	for (; iter != end; ++iter)
 	{
@@ -1202,7 +1204,7 @@ static void mark_multi_headed_attacks(t_battlefield& battlefield, t_isometric_ma
 		= enemy.has_ability(k_ability_arc_breath_attack) + enemy.get_attack_range() != 0 ? 9 : 2;
 	int                   size = enemy.get_footprint_size() + range * 2;
 	t_attack_angle_list   angles;
-	t_isometric_map<bool> is_marked(battlefield.get_size(), 16, k_battlefield_size, false);
+	t_isometric_map<bool> is_marked(battlefield.get_size(), k_combat_tile_height, k_battlefield_size, false);
 
 	for (; iter != end; ++iter)
 	{

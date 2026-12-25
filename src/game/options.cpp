@@ -297,6 +297,7 @@ void load_options()
 	int show_other_combat_text = 1;
 	int show_combat_movement_shading = 0;
 	int show_combat_grid = 0;
+	int enable_auto_play = 0;
 	int guard_move_preference;
 	int volume;
 
@@ -342,7 +343,7 @@ void load_options()
 	if (!get_config_value("show_move_path", show_move_path, true))
 		show_move_path = 1;
 	g_show_move_path = show_move_path != 0;
-	g_enable_auto_play = false;
+	g_enable_auto_play = enable_auto_play != 0;
 	if (!get_config_value("enable_shroud", enable_shroud, true))
 		enable_shroud = 1;
 	g_enable_shroud = enable_shroud != 0;

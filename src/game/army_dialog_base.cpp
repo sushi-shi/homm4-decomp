@@ -33,11 +33,12 @@
 #include "hero_class_properties.h"
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
+#include "main_window.h"
 #include "morale_icon_window.h"
 #include "player.h"
 #include "portrait_size.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "skill_icon.h"
@@ -47,7 +48,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 #include "town.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -152,6 +152,7 @@ VA(0x0052c5d0, 0x873)
 t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), frame, true), t_adventure_frame_listener(frame)
 {
+	assert(creatures != 0);
 	m_bitmaps = g_army_layout.get();
 	m_creatures = creatures;
 	m_army = army;
@@ -1229,7 +1230,9 @@ void t_army_dialog_base::biography_click(t_button* button)
 VA(0x00536ed0, 0x212)
 bool t_army_dialog_base::menu_click(int command)
 {
-	if (m_selected_army == 0 || m_selected_slot < 0)
+	if (m_selected_army == 0)
+		return false;
+	if (m_selected_slot < 0)
 		return false;
 	if (m_frame->get_map()->is_network())
 		return false;
@@ -1643,7 +1646,8 @@ bool t_army_dialog_base::is_restricted(bool army) const
 	if (!m_frame->can_act())
 		return true;
 
-	int player_number = m_frame->get_map()->get_local_player_number();
+	t_adventure_map* map = m_frame->get_map();
+	int              player_number = map->get_local_player_number();
 
 	if (army)
 		return m_army != 0 && m_army->get_owner_number() != player_number;
@@ -1666,44 +1670,45 @@ VA(0x00538940, 0x1f2)
 bool t_army_dialog_base::check_for_allied()
 {
 	t_adventure_map* map = m_frame->get_map();
+	int              player_number = map->get_local_player_number(); // Dead in retail (never used)
 
-	if (!is_restricted(true) && !is_restricted(false))
+	if (is_restricted(true) || is_restricted(false))
 	{
-		if (m_army_window != 0)
-			clear_foreign_creature_array_window_controls(m_army_window);
-		if (m_creature_window != 0)
-			clear_foreign_creature_array_window_controls(m_creature_window);
+		if (m_army_window)
+			setup_foreign_creature_array_window_controls(*map, m_army_window);
+		if (m_creature_window)
+			setup_foreign_creature_array_window_controls(*map, m_creature_window);
+
+		bool enabled = !is_restricted(true);
+
 		if (m_move_up_button != 0)
-			m_move_up_button->enable(true);
+			m_move_up_button->enable(enabled);
 		if (m_move_tombstone_up_button != 0)
-			m_move_tombstone_up_button->enable(true);
+			m_move_tombstone_up_button->enable(enabled);
+		enabled = !is_restricted(false);
 		if (m_move_down_button != 0)
-			m_move_down_button->enable(true);
+			m_move_down_button->enable(enabled);
 		if (m_move_tombstone_down_button != 0)
-			m_move_tombstone_down_button->enable(true);
+			m_move_tombstone_down_button->enable(enabled);
 		if (m_move_garrison_down_button != 0)
-			m_move_garrison_down_button->enable(true);
-		return false;
+			m_move_garrison_down_button->enable(enabled);
+		return true;
 	}
-	if (m_army_window != 0)
-		setup_foreign_creature_array_window_controls(*map, m_army_window);
-	if (m_creature_window != 0)
-		setup_foreign_creature_array_window_controls(*map, m_creature_window);
-
-	bool enabled = !is_restricted(true);
-
+	if (m_army_window)
+		clear_foreign_creature_array_window_controls(m_army_window);
+	if (m_creature_window)
+		clear_foreign_creature_array_window_controls(m_creature_window);
 	if (m_move_up_button != 0)
-		m_move_up_button->enable(enabled);
+		m_move_up_button->enable(true);
 	if (m_move_tombstone_up_button != 0)
-		m_move_tombstone_up_button->enable(enabled);
-	enabled = !is_restricted(false);
+		m_move_tombstone_up_button->enable(true);
 	if (m_move_down_button != 0)
-		m_move_down_button->enable(enabled);
+		m_move_down_button->enable(true);
 	if (m_move_tombstone_down_button != 0)
-		m_move_tombstone_down_button->enable(enabled);
+		m_move_tombstone_down_button->enable(true);
 	if (m_move_garrison_down_button != 0)
-		m_move_garrison_down_button->enable(enabled);
-	return true;
+		m_move_garrison_down_button->enable(true);
+	return false;
 }
 
 VA(0x00538b40, 0x29)

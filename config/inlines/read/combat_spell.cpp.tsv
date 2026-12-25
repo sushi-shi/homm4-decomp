@@ -1,23 +1,23 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_magic_leech_action::operator()()	e3e2c5e4ea3d	tidy1	equal to 2002
--::t_magic_leech_action::receive_power(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_handler)	ad067e7d7279	tidy1	equal to 2002
--::t_magic_leech_action::t_magic_leech_action(t_counted_ptr<t_combat_creature>, int)	24b67b442c77	tidy1	equal to 2002
-execute_spell_shackle(t_counted_ptr<t_combat_creature>, int)	cab7403b1af0	tidy1	equal to 2002
-t_combat_spell::ai_cast_spell()	f97a52737578	tidy1	equal to 2002
-t_combat_spell::ai_weight(const t_combat_creature &) const	e0d974215032	tidy1	equal to 2002
-t_combat_spell::can_cast(const t_screen_point &) const	471923a36e09	tidy1	equal to 2002
-t_combat_spell::can_cast_on(t_combat_creature *, std::string *) const	9e4d7dc9ba40	tidy1	equal to 2002
-t_combat_spell::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	01188ed16ad5	tidy1	equal to 2002
-t_combat_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	471923a36e09	tidy1	equal to 2002
-t_combat_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	b4f911769096	tidy1	equal to 2002
-t_combat_spell::get_action_text(bool) const	94c444ca4ffe	tidy1	equal to 2002
-t_combat_spell::left_button_down(const t_screen_point &)	b4f911769096	tidy1	equal to 2002
-t_combat_spell::left_click(const t_screen_point &)	471923a36e09	tidy1	equal to 2002
-t_combat_spell::mouse_move(const t_screen_point &, std::string &)	44f218f2509f	tidy1	equal to 2002
-t_combat_spell::net_send_spell(const t_combat_target_list &)	3efc940acd97	tidy1	Complete's own, not in 2002: read; the stream's put<> as in the other messages, nothing of 2002 fits elsewhere
-t_combat_spell::net_send_spell(t_spell, const t_combat_target_list &)	a28c66280402	tidy1	Complete's own, not in 2002: read; the stream's put<> as in the other messages, nothing of 2002 fits elsewhere
-t_combat_spell::pay_cost()	fddd792013f2	tidy1	equal to 2002
-t_combat_spell::play_sound() const	f98c1599393e	tidy1	equal to 2002
-t_combat_spell::set_artifact(t_artifact_slot, int)	606402284c4f	tidy1	equal to 2002
-t_combat_spell::t_combat_spell(t_battlefield &, t_spell)	ee7c255c74cd	tidy1	equal to 2002
+name	hash	note
+-::t_magic_leech_action::operator()()	e3e2c5e4ea3d	equal to 2002
+-::t_magic_leech_action::receive_power(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_handler)	ad067e7d7279	equal to 2002
+-::t_magic_leech_action::t_magic_leech_action(t_counted_ptr<t_combat_creature>, int)	24b67b442c77	equal to 2002
+execute_spell_shackle(t_counted_ptr<t_combat_creature>, int)	cab7403b1af0	equal to 2002
+t_combat_spell::ai_cast_spell()	f97a52737578	equal to 2002
+t_combat_spell::ai_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
+t_combat_spell::can_cast(const t_screen_point &) const	471923a36e09	equal to 2002
+t_combat_spell::can_cast_on(t_combat_creature *, std::string *) const	9e4d7dc9ba40	equal to 2002
+t_combat_spell::cast_and_mirror(t_counted_ptr<t_combat_creature>, int)	01188ed16ad5	equal to 2002
+t_combat_spell::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	471923a36e09	equal to 2002
+t_combat_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	b4f911769096	equal to 2002
+t_combat_spell::get_action_text(bool) const	94c444ca4ffe	equal to 2002
+t_combat_spell::left_button_down(const t_screen_point &)	b4f911769096	equal to 2002
+t_combat_spell::left_click(const t_screen_point &)	471923a36e09	equal to 2002
+t_combat_spell::mouse_move(const t_screen_point &, std::string &)	44f218f2509f	equal to 2002
+t_combat_spell::net_send_spell(const t_combat_target_list &)	3efc940acd97	Complete's own, not in 2002: read; the stream's put<> as in the other messages, nothing of 2002 fits elsewhere
+t_combat_spell::net_send_spell(t_spell, const t_combat_target_list &)	a28c66280402	Complete's own, not in 2002: read; the stream's put<> as in the other messages, nothing of 2002 fits elsewhere
+t_combat_spell::pay_cost()	fddd792013f2	equal to 2002
+t_combat_spell::play_sound() const	f98c1599393e	equal to 2002
+t_combat_spell::set_artifact(t_artifact_slot, int)	606402284c4f	equal to 2002
+t_combat_spell::t_combat_spell(t_battlefield &, t_spell)	ee7c255c74cd	equal to 2002

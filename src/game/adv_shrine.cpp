@@ -2,6 +2,7 @@
 
 #include "adv_shrine.h"
 
+#include "adv_object_model.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -19,6 +20,7 @@
 #include "player.h"
 #include "popup_window.h"
 #include "random.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "skill.h"
 #include "skill_properties.h"

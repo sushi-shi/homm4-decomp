@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-operator!=(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	7f34e43857cc	h4-inline	read beside 2002, nothing lost
-operator==(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	aeff30b4227c	h4-inline	read beside 2002, nothing lost
-t_qualified_adv_object_type::get() const	30b162f814e4	h4-inline	read beside 2002, nothing lost
-t_qualified_adv_object_type::major_subtype() const	e544499f3f52	h4-inline	read beside 2002, nothing lost
-t_qualified_adv_object_type::minor_subtype() const	1678cb2dda17	h4-inline	read beside 2002, nothing lost
-t_qualified_adv_object_type::operator t_adv_object_type() const	30b162f814e4	h4-inline	read beside 2002, nothing lost
+name	hash	note
+operator!=(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	7f34e43857cc	read beside 2002, nothing lost
+operator==(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	aeff30b4227c	read beside 2002, nothing lost
+t_qualified_adv_object_type::get() const	30b162f814e4	read beside 2002, nothing lost
+t_qualified_adv_object_type::major_subtype() const	e544499f3f52	read beside 2002, nothing lost
+t_qualified_adv_object_type::minor_subtype() const	1678cb2dda17	read beside 2002, nothing lost
+t_qualified_adv_object_type::operator t_adv_object_type() const	30b162f814e4	read beside 2002, nothing lost

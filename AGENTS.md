@@ -16,27 +16,15 @@ Lasting rules only: no assignments, queues, dates or percentages in this file.
   the release code cannot show, and inlined functions. It is evidence, not a score.
 - The debug map keeps some header names and the text of about 120 asserts, which name members and locals. Use
   them. All other names of headers, parameters, members and locals are ours.
+- The Traditional Chinese edition of 3.0 is the same source from another compiler, a second target:
+  [docs/matching/second-target.md](docs/matching/second-target.md). It gives evidence, no score.
+- The Mac version is a source reference: see the [mac-evidence](.agents/skills/mac-evidence/SKILL.md) skill.
 - The verdict is VC6 under Wine with the flags of `config/units.toml`. What proves each flag stands in
   `docs/matching/README.md`.
 
-## Data flow
-
-Each fact is stored once, and each step reads only the steps before it: `docs/tooling/data-flow.md`.
-`config/README.md` says who writes each table.
-
-- Never edit `config/symbols/`. Correct homm4-symbols and import again.
-- `homm4 parity DATA` compares the game's readers with those in `tools/` over all files of the game; see
-  [docs/formats](docs/formats/README.md).
-- `homm4 status update` alone writes `config/match_baseline.tsv` and `docs/scores.md`. No other step
-  reads them to make a target or a comparison.
-- Everything else goes to `build/`, which can be deleted at any time.
-- `scripts/homm4/layers.py` holds the order of the packages. Do not work around it with an import
-  inside a function or a new process.
-- One parser for each format, in `core`. If it lacks something, extend it.
-
 ## The order of the work
 
-Decided by the user on 2026-12-24. Four lines of work run side by side:
+The project's owner decides the order. Four lines of work run side by side:
 
 1. **Matching.** Give a function that is not exact two or three informed attempts, commit the unit and take the next one. No checks:
    they would take minutes of a shared machine after each change.
@@ -47,8 +35,8 @@ Decided by the user on 2026-12-24. Four lines of work run side by side:
 4. **Cleanup.** As in the Heroes III project, starting with the units that nobody matches any more: names, enums, `bool`, casts,
    comments, helpers in their proper header.
 
-Still switched off, until the user says so: the tests, `homm4 parity`, `homm4 vc6 check`, `homm4 status update` and `check`, builds
-of all units with their report, and work that only serves to bring CUR back to MAX. `scripts/homm4/core/hold.py` lists the commands
+Switched off, until the project's owner says otherwise: the tests, `homm4 parity`, `homm4 vc6 check`, `homm4 status check` and
+`check`, builds of all units with their report, and work that only serves to bring CUR back to MAX. `scripts/homm4/core/hold.py` lists the commands
 that refuse to start.
 
 ## Matching loop
@@ -71,11 +59,24 @@ that refuse to start.
 - `unnamed`, `handler` and `constant` lines of a build say why a reference does not match. Settle
   them by a claim or a row with a reason. Never settle them by guessing.
 - Build only the units you change. Whole builds, the tests, `homm4 parity`, `homm4 vc6 check` and
-  `homm4 status update` are switched off and refuse to start: see [the order of the work](#the-order-of-the-work).
+  `homm4 status check` are switched off and refuse to start: see [the order of the work](#the-order-of-the-work).
 - If the logic of a body is unproven, compare its behaviour with the retail code before you blame the
   compiler.
+- The [match](.agents/skills/match/SKILL.md) skill goes through the loop step by step, and
+  [Matching one function](docs/matching/README.md) through an example.
 
-## Helpers and inlining
+## Experiment lifetime
+
+- Tests only where a mistake would silently change a score or the ledger.
+- A mismatch disappears only when its cause is known.
+- Record a failed attempt beside the function only if it saves the next person work.
+- One-off searches, scripts and their results stay in `build/`. Commit recovered C++, short evidence and tools
+  that somebody will use again.
+
+## Helper boundaries and inlining
+
+Use the [helper-placement](.agents/skills/helper-placement/SKILL.md) skill when the first user in the debug map, the order
+of the addresses or a copy in another unit can tell where a helper stood.
 
 - One body for each helper, in the header or source file where its callers could see it. The map shows
   which object emitted it.
@@ -88,13 +89,26 @@ that refuse to start.
 - Do not split, reorder or rename headers only to change a score.
 - Do not invent a helper unless the code shows it and the map is silent.
 
-## Source
+## Matching data ownership
 
+Each fact is stored once, and each step reads only the steps before it: `docs/tooling/data-flow.md`.
+`config/README.md` says who writes each table.
+
+- Never edit `config/symbols/`. Correct homm4-symbols and import again.
+- `homm4 parity DATA` compares the game's readers with those in `tools/` over all files of the game; see
+  [docs/formats](docs/formats/README.md).
+- `homm4 status update` alone writes `config/match_baseline.tsv` and the block of scores in `README.md`. No other step
+  reads them to make a target or a comparison.
+- Everything else goes to `build/`, which can be deleted at any time.
+- `config/units.toml` holds the units with source. The game's units were linked in alphabetical order.
 - `src/game/` and `include/game/` mirror the original folders. Source files have the original object
   names.
-- `config/units.toml` holds the units with source. The game's units were linked in alphabetical order.
 - Ordinary functions stand in address order. Static, inline and template functions are emitted after
   their first user, so their address does not give their place.
+- `vendor/` holds original library sources, unchanged.
+
+### Names and types
+
 - A proven name always wins, with its spelling and case. Otherwise use the style of the original:
   `snake_case`, classes `t_`, members `m_`, globals `g_`, constants `k_`.
 - A name of ours is a claim about the game, and 100% does not prove it. Look at every writer and reader before you choose one, and
@@ -103,9 +117,9 @@ that refuse to start.
   not proven, choose a neutral name. A comment about what the player sees needs the code, a text or a table as its proof, not a name.
 - A type is `bool` where the decorated name says so, and receives `true` or `false`.
 - No C-style casts. Use an enum type where the decorated name proves one.
-- `vendor/` holds original library sources, unchanged.
+- [Naming conventions](docs/matching/naming.md) says what proves a name and in which order the witnesses count.
 
-## Claims and comments
+### Claims and comments
 
     // Shortens the number until its text has at most max_length characters.
     VA(0x00401000, 0x446)
@@ -119,18 +133,20 @@ that refuse to start.
 - Head code that the original had and the game never runs with `Dead in retail (<why>):`.
 - Put addresses, scores and probes in a paragraph that starts with `Evidence:`. Describe behaviour as
   what "the game" does.
-- Record a failed attempt beside the function only if it saves the next person work.
 
 ## Tooling
 
+- `scripts/homm4/layers.py` holds the order of the packages. Do not work around it with an import
+  inside a function or a new process.
+- One parser for each format, in `core`. If it lacks something, extend it.
 - Parse input once, at the boundary, into types that carry the guarantee. Later code does not check again.
 - Represent a state as a type or an enum, not as several flags that must agree.
 - No abstraction without two real users.
-- Tests only where a mistake would silently change a score or the ledger.
 - A stage fails loudly on missing input, and reports counts, not only an exit code.
-- A mismatch disappears only when its cause is known.
 
-## File formats and Rust code
+## Rust code
+
+These rules apply to every change in `tools/`, the readers of the game's files.
 
 - `docs/formats/README.md` lists the formats, their readers in the game and what is done. Each format gets the
   game's C++ under `src/` and an independent Rust reader under `tools/`. Do not translate one from the other.
@@ -145,10 +161,11 @@ that refuse to start.
 
 ## Working together
 
-- One worktree for each worker: `homm4 worktree new PATH -b BRANCH`. Work on the SSD, under
-  `/home/sheep/src`.
-- Workers commit source. The coordinator integrates it, and banks the scores with `homm4 status update` when the checks run.
+- One worktree for each branch that somebody works on: `homm4 worktree new PATH -b BRANCH`, on a fast disk and beside this checkout.
+- A branch commits source, not the tables of scores. Who merges the branches banks the scores with `homm4 status update`, when the
+  checks run.
 - Name the files you add to a commit. Scratch files belong in `build/`.
 - Run long jobs with `nice` and at most six compile processes. The machine is shared.
-- This repository is local. Do not add a remote or push. Never commit executables, original game files
+- Only the project's owner decides what is pushed, and one checkout pushes it. Never commit executables, original game files
   or SDK binaries.
+- The [lane-integration](.agents/skills/lane-integration/SKILL.md) skill says what to look at when branches are merged.

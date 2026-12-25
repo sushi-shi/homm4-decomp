@@ -1,0 +1,11 @@
+# Written by `homm4 link-diff --write`; do not edit. The linked program against the original, at the same file offsets.
+# linked: 2026-12-25
+# same    equal bytes, of `bytes`
+# size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
+part	same	bytes	size	our_size	memory	our_memory
+headers	3939	4096	4096	4096	0	0
+.text	270819	5697536	5697536	5697536	5694194	5694050
+.rdata	383330	876544	876544	876544	873721	873628
+.data	49205	294912	294912	294912	587557	580069
+.rsrc	3683	12288	12288	12288	11128	11128
+whole file	710976	6885376	6885376	6885376	0	0

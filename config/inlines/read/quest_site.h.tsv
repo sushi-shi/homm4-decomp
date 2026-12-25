@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_quest_gate::t_quest_gate(const t_stationary_adventure_object &)	b4f911769096	names3	read beside 2002, nothing lost
-t_quest_guard::t_quest_guard(const t_stationary_adventure_object &)	b4f911769096	names3	read beside 2002, nothing lost
-t_quest_site::get_completion_question() const	143f34869c19	names3	read beside 2002, nothing lost
-t_seers_hut::t_seers_hut(const t_stationary_adventure_object &)	b4f911769096	names3	read beside 2002, nothing lost
+name	hash	note
+t_quest_gate::t_quest_gate(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
+t_quest_guard::t_quest_guard(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
+t_quest_site::get_completion_question() const	143f34869c19	read beside 2002, nothing lost
+t_seers_hut::t_seers_hut(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost

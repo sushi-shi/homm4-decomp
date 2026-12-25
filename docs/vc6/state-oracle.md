@@ -23,7 +23,7 @@ differs always has a reason in the text.
 
 | Kind | The decision | What in the source turns it |
 |---|---|---|
-| `cost` | so many tuples more or fewer in the function: the budget of its calls | a statement, a getter, a type: the tables in [inlining.md](inlining.md) |
+| `cost` | so many tuples more or fewer in the function: the budget of its calls | a statement, a getter, a type: the tables in [inliner.md](inliner.md) |
 | `site` | one call is copied, or stays a call | the cost of the callee, or an inline call more or fewer in front |
 | `color` | the register of a group | whatever makes its priority or its costs: see `homm4 vc6 registers` |
 | `priority`, `place` | which of two groups gets its register first | a reference more or fewer, a shorter life, the block that sets the value last |

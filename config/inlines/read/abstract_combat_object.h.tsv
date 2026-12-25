@@ -1,20 +1,20 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_abstract_combat_object::get_alpha() const	c093aea1716d	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_list_position()	59efd177f950	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_maximum_alpha() const	44a79c5cd081	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_screen_position() const	ba95c7980cc4	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_shadow_screen_point() const	fe045442191e	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_shadow_view_rect() const	6983a3c99b3a	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::get_view_rect() const	5751db298f3c	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::is_fading() const	acd0348f87c6	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::is_on_draw_list() const	ab5e22ccbc4c	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::set_list_position(t_list::iterator)	30a428f03345	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::set_maximum_alpha(int)	fb838e544c9a	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::set_on_draw_list(bool)	41f57134f7eb	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::set_shadow_view_rect(const t_screen_rect &)	1c360582738d	h4-combatwin	read beside 2002, no difference
-t_abstract_combat_object::set_view_rect(const t_screen_rect &)	ec2bf4cdebe4	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::get_cell_position() const	af1479e642c8	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::get_footprint_center() const	feba6dd85fec	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::get_half_footprint_size() const	a99d21cdfb3f	h4-combatwin	read beside 2002, no difference
-t_combat_object_base::get_position() const	31ef292a1348	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_abstract_combat_object::get_alpha() const	c093aea1716d	equal to 2002
+t_abstract_combat_object::get_list_position()	59efd177f950	equal to 2002
+t_abstract_combat_object::get_maximum_alpha() const	44a79c5cd081	one line on its members; nothing written out
+t_abstract_combat_object::get_screen_position() const	ba95c7980cc4	one line on its members; nothing written out
+t_abstract_combat_object::get_shadow_screen_point() const	fe045442191e	one line on its members; nothing written out
+t_abstract_combat_object::get_shadow_view_rect() const	6983a3c99b3a	one line on its members; nothing written out
+t_abstract_combat_object::get_view_rect() const	5751db298f3c	one line on its members; nothing written out
+t_abstract_combat_object::is_fading() const	acd0348f87c6	one line on its members; nothing written out
+t_abstract_combat_object::is_on_draw_list() const	ab5e22ccbc4c	one line on its members; nothing written out
+t_abstract_combat_object::set_list_position(t_list::iterator)	30a428f03345	one line on its members; nothing written out
+t_abstract_combat_object::set_maximum_alpha(int)	fb838e544c9a	one line on its members; nothing written out
+t_abstract_combat_object::set_on_draw_list(bool)	41f57134f7eb	one line on its members; nothing written out
+t_abstract_combat_object::set_shadow_view_rect(const t_screen_rect &)	1c360582738d	one line on its members; nothing written out
+t_abstract_combat_object::set_view_rect(const t_screen_rect &)	ec2bf4cdebe4	one line on its members; nothing written out
+t_combat_object_base::get_cell_position() const	af1479e642c8	equal to 2002
+t_combat_object_base::get_footprint_center() const	feba6dd85fec	one line on its members; nothing written out
+t_combat_object_base::get_half_footprint_size() const	a99d21cdfb3f	equal to 2002
+t_combat_object_base::get_position() const	31ef292a1348	equal to 2002

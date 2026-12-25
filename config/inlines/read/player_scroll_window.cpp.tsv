@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_player_scroll_window::clicked()	99813e2d0b34	h4-combatwin	read beside 2002, no difference
-t_player_scroll_window::init(t_screen_point, t_window *, const t_player *)	2592a018d061	h4-combatwin	read beside 2002, no difference
-t_player_scroll_window::set_player(const t_player *)	2c5aba356575	h4-combatwin	read beside 2002, no difference
-t_player_scroll_window::t_player_scroll_window()	b4f911769096	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_player_scroll_window::clicked()	99813e2d0b34	read beside 2002, no difference
+t_player_scroll_window::init(t_screen_point, t_window *, const t_player *)	2592a018d061	read beside 2002, no difference
+t_player_scroll_window::set_player(const t_player *)	2c5aba356575	read beside 2002, no difference
+t_player_scroll_window::t_player_scroll_window()	b4f911769096	read beside 2002, no difference

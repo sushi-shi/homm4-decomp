@@ -1,98 +1,98 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_artifact_definition::t_artifact_definition()	b4f911769096	names2	read beside 2002, nothing lost
--::t_artifact_definition::t_artifact_definition(t_artifact_effect *)	f985e875e8dc	names2	read beside 2002, nothing lost
--::t_artifact_trait::get_type() const	cf26ea5db233	names2	read beside 2002, nothing lost
--::t_artifact_trait::operator<<(const t_trait_base &)	2b88dc721180	names2	read beside 2002, nothing lost
--::t_artifact_trait::operator<<(t_artifact_effect *)	2b88dc721180	names2	read beside 2002, nothing lost
--::t_artifact_trait::t_artifact_trait<t_type>()	0b463530d06e	names2	read beside 2002, nothing lost
--::t_artifact_trait::t_artifact_trait<t_type>(t_type)	68c2f441392a	names2	read beside 2002, nothing lost
--::t_artifact_trait::t_artifact_trait<t_type>(t_type, t_artifact_effect *)	a259a031767c	names2	read beside 2002, nothing lost
--::t_artifact_trait::t_artifact_trait<t_type>(t_type, t_trait_base)	68c2f441392a	names2	read beside 2002, nothing lost
--::t_trait_base::get_effects() const	330ee12819d8	names2	read beside 2002, nothing lost
--::t_trait_base::operator<<(const t_trait_base &)	96bc32f8a8c8	names2	read beside 2002, nothing lost
--::t_trait_base::operator<<(t_artifact_effect *)	f4faef134c5c	names2	read beside 2002, nothing lost
--::t_trait_base::t_trait_base()	65b3254a55be	names2	read beside 2002, nothing lost
--::t_trait_base::t_trait_base(t_artifact_effect *)	306a65fabf72	names2	read beside 2002, nothing lost
-add_ring_of_permanency(t_effect<t_spell_list_effect, k_artifact_effect_immunity> *)	3e2f98b5e621	names2	read beside 2002, nothing lost
-add_spells(t_spell_list_effect *, int)	224a0bd6d1ab	names2	read beside 2002, nothing lost
-add_spells(t_spell_list_effect *, t_town_type)	7d9d61dad791	names2	read beside 2002, nothing lost
-get_ability(t_creature_ability)	6cae09732e4a	names2	read beside 2002, nothing lost
-get_ability(t_creature_ability, t_artifact_target)	81fb057af5ce	names2	read beside 2002, nothing lost
-get_aiffes_mandolin()	2451aec11614	names2	read beside 2002, nothing lost
-get_archmage_ability()	079659e2d3d6	names2	read beside 2002, nothing lost
-get_armor(int)	e7be37a02f7a	names2	read beside 2002, nothing lost
-get_badge_of_courage()	897a795458ff	names2	read beside 2002, nothing lost
-get_battle_mage_ability()	2a2fd86819eb	names2	read beside 2002, nothing lost
-get_beast_lord_ability()	2390189515ca	names2	read beside 2002, nothing lost
-get_beastmaster_ability()	2db72b2a0cbc	names2	read beside 2002, nothing lost
-get_caduceus()	c3d727dbe02c	names2	read beside 2002, nothing lost
-get_cast_once_in_combat(t_spell, t_artifact_target, int)	38f687cb373f	names2	read beside 2002, nothing lost
-get_class_ability(t_hero_class)	e264f794f65d	names2	read beside 2002, nothing lost
-get_class_definitions(int &)	c2be62384d89	names2	read beside 2002, nothing lost
-get_class_effects(t_hero_class)	d1eeb5906667	names2	read beside 2002, nothing lost
-get_cloak_of_darkness()	c1a02af8d051	names2	read beside 2002, nothing lost
-get_combat_movement(t_artifact_target, int)	2b742611c5e5	names2	read beside 2002, nothing lost
-get_combined_effect(int)	a18d80ef48dd	names2	read beside 2002, nothing lost
-get_damage(int)	7edda635f81b	names2	read beside 2002, nothing lost
-get_default_artifact(t_artifact_type)	e96c5e0f7af4	names2	no statement differs: a t_artifact had 4 bytes less in 2002
-get_defense(bool, bool, t_artifact_target, int)	db48df00ed6b	names2	read beside 2002, nothing lost
-get_defense(int)	8386938948cd	names2	read beside 2002, nothing lost
-get_definitions(int &)	f98740355425	names2	the artifacts of the expansions are Complete's; read by calls, the shared rows agree
-get_demonary(int)	acd4930368d3	names2	read beside 2002, nothing lost
-get_effects(t_artifact_type)	519aafaaeaca	names2	read beside 2002, nothing lost
-get_elemental_ring()	bb58487a63a2	names2	read beside 2002, nothing lost
-get_enchanter_ability()	2528c3916e8e	names2	read beside 2002, nothing lost
-get_fire_diviner_ability()	f4689c1ed4dd	names2	read beside 2002, nothing lost
-get_flame_of_chaos()	d2484cb5a77d	names2	read beside 2002, nothing lost
-get_frost_hammer()	92f8c8e8f470	names2	read beside 2002, nothing lost
-get_health(int)	f923b40acb33	names2	read beside 2002, nothing lost
-get_ice_scales()	b3414c3cfbda	names2	read beside 2002, nothing lost
-get_illusionist_ability()	c97382bef168	names2	read beside 2002, nothing lost
-get_immunity(t_spell)	19d487e556df	names2	read beside 2002, nothing lost
-get_immunity(t_spell, t_artifact_target)	6c2490bb9e85	names2	read beside 2002, nothing lost
-get_income(t_material, int)	2a8701fe55e9	names2	read beside 2002, nothing lost
-get_logbook()	97b694fe3291	names2	read beside 2002, nothing lost
-get_luck(int)	82c0f54054ac	names2	read beside 2002, nothing lost
-get_magic_armor(t_spell)	000ca8e70e6e	names2	read beside 2002, nothing lost
-get_magic_shield(t_spell)	98fce6f644a7	names2	read beside 2002, nothing lost
-get_magic_weapon(int, int, int, bool, bool, t_damage_type)	25e45086f056	names2	read beside 2002, nothing lost
-get_mana(int, int)	26aed688dbee	names2	read beside 2002, nothing lost
-get_mind_shield()	868e420da6ef	names2	read beside 2002, nothing lost
-get_morale(int)	de80fd33c94c	names2	read beside 2002, nothing lost
-get_movement(int, bool, bool)	9f499f313fd8	names2	read beside 2002, nothing lost
-get_necklace_of_balance()	4b2fc1d55f32	names2	read beside 2002, nothing lost
-get_parchment(t_spell)	1c2cdd5f4139	names2	read beside 2002, nothing lost
-get_parchment_effect(t_spell)	1cf0c6b17674	names2	read beside 2002, nothing lost
-get_potion(t_spell)	972605e2af9b	names2	read beside 2002, nothing lost
-get_resistance(t_artifact_target, int)	72d072a730e2	names2	read beside 2002, nothing lost
-get_ring_of_flares()	4d7be5766928	names2	read beside 2002, nothing lost
-get_ring_of_light()	0d4abfeb3b0a	names2	read beside 2002, nothing lost
-get_ring_of_permanency()	9688f8970af3	names2	read beside 2002, nothing lost
-get_scouting(int)	a131e45022f4	names2	read beside 2002, nothing lost
-get_scroll(t_spell)	347eb596f428	names2	read beside 2002, nothing lost
-get_scroll_artifact(t_spell)	84ab7008f899	names2	read beside 2002, nothing lost
-get_shield(int)	fe195aa5ed73	names2	read beside 2002, nothing lost
-get_skill(t_skill_type, int)	6d28a1fa026b	names2	read beside 2002, nothing lost
-get_speed(t_artifact_target, int)	419706dcd71b	names2	read beside 2002, nothing lost
-get_spell_attack(t_spell, bool, bool, int)	e45367a39ed7	names2	read beside 2002, nothing lost
-get_spell_book(int)	a4d4c33c2459	names2	read beside 2002, nothing lost
-get_spell_book(t_town_type)	9bb62e308dfc	names2	read beside 2002, nothing lost
-get_spell_charges(t_spell, int, int)	f90e90d935ca	names2	read beside 2002, nothing lost
-get_spell_cost_effect(t_artifact_target, int, int)	58836ce58f6e	names2	read beside 2002, nothing lost
-get_spell_effect(t_spell, t_artifact_target, int)	658b1359a5b5	names2	read beside 2002, nothing lost
-get_staff_of_death()	44c8284e242f	names2	read beside 2002, nothing lost
-get_staff_of_disruption()	c8ddc5e8692c	names2	read beside 2002, nothing lost
-get_staff_of_enchantment()	42a597cfccb6	names2	read beside 2002, nothing lost
-get_staff_of_summoning()	c5836d51cbd8	names2	read beside 2002, nothing lost
-get_staff_of_the_witch_king()	9ffd85ba3878	names2	read beside 2002, nothing lost
-get_statue(int)	4b9d38c4a6b5	names2	read beside 2002, nothing lost
-get_statue_piece(int, int)	f912d4b78735	names2	read beside 2002, nothing lost
-get_summoning_scarab()	e598bf5880a2	names2	read beside 2002, nothing lost
-get_supreme_artifact(t_town_type, t_spell, t_spell)	7ca9c2aa4423	names2	the loop over the spells as in 2002 (continue); the loop over the towns has the same form there, but with it the game's code is not met
-get_sword(int, int)	ad5f1001b1f9	names2	read beside 2002, nothing lost
-get_terrain(t_terrain_type)	d27aeb866402	names2	read beside 2002, nothing lost
-get_tiger_armor()	5f788eba0a6d	names2	read beside 2002, nothing lost
-get_tiger_helm()	8f77e4c45ec5	names2	read beside 2002, nothing lost
-get_weapon(bool, bool, int)	0b5c7dba38a2	names2	read beside 2002, nothing lost
-read_from_map(std::streambuf &, t_artifact &)	4fdf9477464e	names2	read beside 2002, nothing lost
+name	hash	note
+-::t_artifact_definition::t_artifact_definition()	b4f911769096	read beside 2002, nothing lost
+-::t_artifact_definition::t_artifact_definition(t_artifact_effect *)	f985e875e8dc	read beside 2002, nothing lost
+-::t_artifact_trait::get_type() const	cf26ea5db233	read beside 2002, nothing lost
+-::t_artifact_trait::operator<<(const t_trait_base &)	2b88dc721180	read beside 2002, nothing lost
+-::t_artifact_trait::operator<<(t_artifact_effect *)	2b88dc721180	read beside 2002, nothing lost
+-::t_artifact_trait::t_artifact_trait<t_type>()	0b463530d06e	read beside 2002, nothing lost
+-::t_artifact_trait::t_artifact_trait<t_type>(t_type)	68c2f441392a	read beside 2002, nothing lost
+-::t_artifact_trait::t_artifact_trait<t_type>(t_type, t_artifact_effect *)	a259a031767c	read beside 2002, nothing lost
+-::t_artifact_trait::t_artifact_trait<t_type>(t_type, t_trait_base)	68c2f441392a	read beside 2002, nothing lost
+-::t_trait_base::get_effects() const	330ee12819d8	read beside 2002, nothing lost
+-::t_trait_base::operator<<(const t_trait_base &)	96bc32f8a8c8	read beside 2002, nothing lost
+-::t_trait_base::operator<<(t_artifact_effect *)	f4faef134c5c	read beside 2002, nothing lost
+-::t_trait_base::t_trait_base()	65b3254a55be	read beside 2002, nothing lost
+-::t_trait_base::t_trait_base(t_artifact_effect *)	306a65fabf72	read beside 2002, nothing lost
+add_ring_of_permanency(t_effect<t_spell_list_effect, k_artifact_effect_immunity> *)	3e2f98b5e621	read beside 2002, nothing lost
+add_spells(t_spell_list_effect *, int)	224a0bd6d1ab	read beside 2002, nothing lost
+add_spells(t_spell_list_effect *, t_town_type)	7d9d61dad791	read beside 2002, nothing lost
+get_ability(t_creature_ability)	6cae09732e4a	read beside 2002, nothing lost
+get_ability(t_creature_ability, t_artifact_target)	81fb057af5ce	read beside 2002, nothing lost
+get_aiffes_mandolin()	2451aec11614	read beside 2002, nothing lost
+get_archmage_ability()	079659e2d3d6	read beside 2002, nothing lost
+get_armor(int)	e7be37a02f7a	read beside 2002, nothing lost
+get_badge_of_courage()	897a795458ff	read beside 2002, nothing lost
+get_battle_mage_ability()	2a2fd86819eb	read beside 2002, nothing lost
+get_beast_lord_ability()	2390189515ca	read beside 2002, nothing lost
+get_beastmaster_ability()	2db72b2a0cbc	read beside 2002, nothing lost
+get_caduceus()	c3d727dbe02c	read beside 2002, nothing lost
+get_cast_once_in_combat(t_spell, t_artifact_target, int)	38f687cb373f	read beside 2002, nothing lost
+get_class_ability(t_hero_class)	e264f794f65d	read beside 2002, nothing lost
+get_class_definitions(int &)	c2be62384d89	read beside 2002, nothing lost
+get_class_effects(t_hero_class)	d1eeb5906667	read beside 2002, nothing lost
+get_cloak_of_darkness()	c1a02af8d051	read beside 2002, nothing lost
+get_combat_movement(t_artifact_target, int)	2b742611c5e5	read beside 2002, nothing lost
+get_combined_effect(int)	a18d80ef48dd	read beside 2002, nothing lost
+get_damage(int)	7edda635f81b	read beside 2002, nothing lost
+get_default_artifact(t_artifact_type)	e96c5e0f7af4	no statement differs: a t_artifact had 4 bytes less in 2002
+get_defense(bool, bool, t_artifact_target, int)	db48df00ed6b	read beside 2002, nothing lost
+get_defense(int)	8386938948cd	read beside 2002, nothing lost
+get_definitions(int &)	f98740355425	the artifacts of the expansions are Complete's; read by calls, the shared rows agree
+get_demonary(int)	acd4930368d3	read beside 2002, nothing lost
+get_effects(t_artifact_type)	519aafaaeaca	read beside 2002, nothing lost
+get_elemental_ring()	bb58487a63a2	read beside 2002, nothing lost
+get_enchanter_ability()	2528c3916e8e	read beside 2002, nothing lost
+get_fire_diviner_ability()	f4689c1ed4dd	read beside 2002, nothing lost
+get_flame_of_chaos()	d2484cb5a77d	read beside 2002, nothing lost
+get_frost_hammer()	92f8c8e8f470	read beside 2002, nothing lost
+get_health(int)	f923b40acb33	read beside 2002, nothing lost
+get_ice_scales()	b3414c3cfbda	read beside 2002, nothing lost
+get_illusionist_ability()	c97382bef168	read beside 2002, nothing lost
+get_immunity(t_spell)	19d487e556df	read beside 2002, nothing lost
+get_immunity(t_spell, t_artifact_target)	6c2490bb9e85	read beside 2002, nothing lost
+get_income(t_material, int)	2a8701fe55e9	read beside 2002, nothing lost
+get_logbook()	97b694fe3291	read beside 2002, nothing lost
+get_luck(int)	82c0f54054ac	read beside 2002, nothing lost
+get_magic_armor(t_spell)	000ca8e70e6e	read beside 2002, nothing lost
+get_magic_shield(t_spell)	98fce6f644a7	read beside 2002, nothing lost
+get_magic_weapon(int, int, int, bool, bool, t_damage_type)	25e45086f056	read beside 2002, nothing lost
+get_mana(int, int)	26aed688dbee	read beside 2002, nothing lost
+get_mind_shield()	868e420da6ef	read beside 2002, nothing lost
+get_morale(int)	de80fd33c94c	read beside 2002, nothing lost
+get_movement(int, bool, bool)	9f499f313fd8	read beside 2002, nothing lost
+get_necklace_of_balance()	4b2fc1d55f32	read beside 2002, nothing lost
+get_parchment(t_spell)	1c2cdd5f4139	read beside 2002, nothing lost
+get_parchment_effect(t_spell)	1cf0c6b17674	read beside 2002, nothing lost
+get_potion(t_spell)	972605e2af9b	read beside 2002, nothing lost
+get_resistance(t_artifact_target, int)	72d072a730e2	read beside 2002, nothing lost
+get_ring_of_flares()	4d7be5766928	read beside 2002, nothing lost
+get_ring_of_light()	0d4abfeb3b0a	read beside 2002, nothing lost
+get_ring_of_permanency()	9688f8970af3	read beside 2002, nothing lost
+get_scouting(int)	a131e45022f4	read beside 2002, nothing lost
+get_scroll(t_spell)	347eb596f428	read beside 2002, nothing lost
+get_scroll_artifact(t_spell)	84ab7008f899	read beside 2002, nothing lost
+get_shield(int)	fe195aa5ed73	read beside 2002, nothing lost
+get_skill(t_skill_type, int)	6d28a1fa026b	read beside 2002, nothing lost
+get_speed(t_artifact_target, int)	419706dcd71b	read beside 2002, nothing lost
+get_spell_attack(t_spell, bool, bool, int)	e45367a39ed7	read beside 2002, nothing lost
+get_spell_book(int)	a4d4c33c2459	read beside 2002, nothing lost
+get_spell_book(t_town_type)	9bb62e308dfc	read beside 2002, nothing lost
+get_spell_charges(t_spell, int, int)	f90e90d935ca	read beside 2002, nothing lost
+get_spell_cost_effect(t_artifact_target, int, int)	58836ce58f6e	read beside 2002, nothing lost
+get_spell_effect(t_spell, t_artifact_target, int)	658b1359a5b5	read beside 2002, nothing lost
+get_staff_of_death()	44c8284e242f	read beside 2002, nothing lost
+get_staff_of_disruption()	c8ddc5e8692c	read beside 2002, nothing lost
+get_staff_of_enchantment()	42a597cfccb6	read beside 2002, nothing lost
+get_staff_of_summoning()	c5836d51cbd8	read beside 2002, nothing lost
+get_staff_of_the_witch_king()	9ffd85ba3878	read beside 2002, nothing lost
+get_statue(int)	4b9d38c4a6b5	read beside 2002, nothing lost
+get_statue_piece(int, int)	f912d4b78735	read beside 2002, nothing lost
+get_summoning_scarab()	e598bf5880a2	read beside 2002, nothing lost
+get_supreme_artifact(t_town_type, t_spell, t_spell)	7ca9c2aa4423	the loop over the spells as in 2002 (continue); the loop over the towns has the same form there, but with it the game's code is not met
+get_sword(int, int)	ad5f1001b1f9	read beside 2002, nothing lost
+get_terrain(t_terrain_type)	d27aeb866402	read beside 2002, nothing lost
+get_tiger_armor()	5f788eba0a6d	read beside 2002, nothing lost
+get_tiger_helm()	8f77e4c45ec5	read beside 2002, nothing lost
+get_weapon(bool, bool, int)	0b5c7dba38a2	read beside 2002, nothing lost
+read_from_map(std::streambuf &, t_artifact &)	4fdf9477464e	+2 in front of get_default_artifact, one more jmp; not explained, every other distance is equal

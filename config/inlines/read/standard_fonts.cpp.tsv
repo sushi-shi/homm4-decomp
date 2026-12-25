@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_search_font::operator()(const t_sized_font &, int) const	6b1f44a932b7	codecs2	equal to 2002
-get_font(int)	f4c6947ae37f	codecs2	equal to 2002
+name	hash	note
+-::t_search_font::operator()(const t_sized_font &, int) const	6b1f44a932b7	equal to 2002
+get_font(int)	f4c6947ae37f	equal to 2002

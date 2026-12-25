@@ -17,8 +17,8 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "handler.h"
-#include "keyword_replacer.h"
 #include "missile_type.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "va.h"
@@ -120,7 +120,7 @@ bool t_mass_spell_base::begin_casting()
 {
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
-	t_counted_ptr<t_combat_creature> target; // Dead in retail (never used): the original constructs and destroys it
+	t_counted_ptr<t_combat_creature> target; // Dead in retail (never used): the game constructs and destroys it
 	std::string                      reason; // Dead in retail (never used): the same
 
 	for (; iterator != end; iterator++)
@@ -160,7 +160,7 @@ void t_mass_spell_base::execute(t_combat_creature&)
 	pay_cost();
 	m_battlefield.set_spell(0);
 
-	std::string                      reason; // Dead in retail (never used): the original constructs and destroys it
+	std::string                      reason; // Dead in retail (never used): the game constructs and destroys it
 	int                              power = m_caster->get_spell_power(m_spell, -1);
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();

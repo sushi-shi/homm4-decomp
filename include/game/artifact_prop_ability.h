@@ -1,7 +1,7 @@
 // The effect of an artifact that gives its owner an ability of creatures.
 //
 // Evidence: in the original this class is defined in front of t_combat (its constructor stands first in default_artifacts). So t_base
-// came from a header that has no t_combat. The name of that header is not known.
+// came from a header that has no t_combat: artifact_effect.h, while t_combat is in artifact_props.h.
 #ifndef ARTIFACT_PROP_ABILITY_H
 #define ARTIFACT_PROP_ABILITY_H
 

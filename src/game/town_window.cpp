@@ -9,6 +9,7 @@
 #include "abstract_resource_cache.h"
 #include "adjusted_animation_cache.h"
 #include "adjusted_bitmap_cache.h"
+#include "adv_shipyard.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -16,7 +17,7 @@
 #include "army.h"
 #include "army_dialog_base.h"
 #include "basic_dialog.h"
-#include "bitmap_group_24.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
@@ -57,8 +58,8 @@
 #include "interface_help.h"
 #include "key_code.h"
 #include "key_event.h"
-#include "keyword_replacer.h"
 #include "mage_guild_window.h"
+#include "main_window.h"
 #include "material_array.h"
 #include "music.h"
 #include "network_manager.h"
@@ -69,6 +70,7 @@
 #include "progress_bar_dialog.h"
 #include "progress_handler.h"
 #include "recruit_dialog.h"
+#include "replace_keywords.h"
 #include "scale_bitmap.h"
 #include "scaled_animation_cache.h"
 #include "scroll_menu.h"
@@ -98,8 +100,6 @@
 #include <string.h>
 #include <string>
 #include <vector>
-
-extern t_external_string const k_text_marketplace;
 
 DATA(0x00ad09f0)
 t_button_cache g_divide_button("button.split");
@@ -145,6 +145,8 @@ namespace
 
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
 	int const    k_highlight_brightness = 384;   // in parts of 256
+	int const    k_mage_guild_count = 5;
+	int const    k_library_count = 2;
 
 	// Remembers the music that plays and begins that of the town.
 	VA(0x008aad20, 0x38b)
@@ -793,6 +795,8 @@ void t_town_window::create_building_image(t_town_building building, int height)
 	}
 }
 
+// Evidence: the Mac version counts the mage guilds from 0 to 4 and the libraries from 0 to 1, the other loops from their first building
+// to the last. Only then both compilers copy the calls that the game has copied.
 VA(0x008aed50, 0x89e)
 void t_town_window::create_building_windows()
 {
@@ -840,15 +844,15 @@ void t_town_window::create_building_windows()
 		handler = bound_handler(*this, &t_town_window::build_ship);
 		m_building_buttons[k_building_shipyard]->set_click_handler(handler);
 	}
-	for (i = k_building_mage_guild_1; i <= k_building_mage_guild_5; i++)
+	for (i = 0; i < k_mage_guild_count; i++)
 	{
-		if (m_building_buttons[i] != 0)
-			m_building_buttons[i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
+		if (m_building_buttons[k_building_mage_guild_1 + i] != 0)
+			m_building_buttons[k_building_mage_guild_1 + i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
 	}
-	for (i = k_building_library_1; i <= k_building_library_2; i++)
+	for (i = 0; i < k_library_count; i++)
 	{
-		if (m_building_buttons[i] != 0)
-			m_building_buttons[i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
+		if (m_building_buttons[k_building_library_1 + i] != 0)
+			m_building_buttons[k_building_library_1 + i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
 	}
 	for (i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
 	{
@@ -1402,30 +1406,33 @@ void t_town_window::marketplace()
 
 // Shows the animation in the button of a building, instead of old_window if the animation does not lie within it. Returns
 // the window of the building.
-// Evidence: the debug build of 2002 stores the three new windows in one variable; with it Complete's code does not come out.
+//
+// Evidence: the debug build of 2002 stores each of the three new windows and has no room for a variable for the second layer
+// beside `layer`; so written, its size and all its distances are ours. It cannot show whether `layer` or `first_layer` comes first
+// (both are operator-> or operator* and then a call with 0); the code of the Chinese edition does: `layer`.
 VA(0x008b4640, 0x433)
 static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t_button* button,
                                          t_bitmap_layer_window* old_window, t_screen_point origin)
 {
 	t_cached_ptr<t_animation> animation = cache->get();
-	t_bitmap_layer const&     first_layer = (*animation)[0];
+	t_bitmap_layer const*     layer = animation->get_frame(0);
 	t_screen_point            offset; // Evidence: the debug build of 2002 constructs it; nothing reads it.
-	t_bitmap_layer const*     frame = animation->get_frame(0);
+	t_bitmap_layer const&     first_layer = (*animation)[0];
 	t_screen_rect             animation_rect = animation->get_rect();
 	t_window*                 window = old_window;
+	t_bitmap_layer_window*    layer_window;
 	t_screen_rect             rect;
 
 	rect = animation_rect - first_layer.get_rect().top_left();
 	rect = old_window->to_screen(rect);
 	rect = button->to_client(rect);
-	if (frame->get_height() > 0)
+	if (layer->get_height() > 0)
 	{
-		t_bitmap_layer const* background = &(*animation)[1];
-
+		layer = animation->begin()[1].get();
 		window = new t_window(rect, t_window::k_invisible, button);
 		origin = -animation_rect.top_left();
 		old_window->set_visible(false);
-		new t_bitmap_layer_window(background, origin, window, true);
+		layer_window = new t_bitmap_layer_window(layer, origin, window, true);
 	}
 	else
 	{
@@ -1440,10 +1447,12 @@ static t_window* create_animation_window(t_abstract_cache<t_animation>* cache, t
 			window = new t_window(rect, t_window::k_invisible, button);
 			origin = -animation_rect.top_left() - extent.top_left() + rect.top_left();
 			old_window->set_visible(false);
-			new t_bitmap_layer_window(old_window->get_bitmap(), origin, window, true);
+			layer_window = new t_bitmap_layer_window(old_window->get_bitmap(), origin, window, true);
 		}
 	}
-	new t_animated_window(animation, origin, 100, window);
+
+	t_animated_window* animated_window = new t_animated_window(animation, origin, 100, window);
+
 	return window;
 }
 
@@ -1566,7 +1575,7 @@ void t_town_window::do_fade()
 
 		t_blended_bitmap_window* image = m_building_images[building];
 
-		if (image->get_alpha() < 15)
+		if (image->get_alpha() < k_opaque_alpha)
 		{
 			t_blended_bitmap_window* shadow;
 
@@ -1575,7 +1584,7 @@ void t_town_window::do_fade()
 			if (shadow != 0)
 				shadow->set_alpha(shadow->get_alpha() + 1);
 		}
-		if (image->get_alpha() == 15 && !animation_added)
+		if (image->get_alpha() == k_opaque_alpha && !animation_added)
 		{
 			animation_added = add_animation(building);
 			m_appearing_buildings.erase(building);
@@ -2178,8 +2187,8 @@ void t_town_window::build_ship(t_button* button)
 	t_player&                     player = m_town->get_map()->get_current_player();
 
 	dialog = new t_basic_dialog(0);
-	cost[k_gold] = 1000;
-	cost[k_wood] = 10;
+	cost[k_gold] = k_ship_gold_cost;
+	cost[k_wood] = k_ship_wood_cost;
 	if (!m_frame->can_act())
 		text = m_frame->get_cannot_act_text();
 	else if (!same_team(m_town->get_owner(), &player))

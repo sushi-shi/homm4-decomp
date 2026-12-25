@@ -37,7 +37,6 @@
 #include "handler.h"
 #include "hero.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "luck_icon_window.h"
 #include "material_array.h"
 #include "material_keywords.h"
@@ -48,6 +47,7 @@
 #include "ownable_garrisonable_adv_object.h"
 #include "paint_surface.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "scrollbar.h"
 #include "simple_dialog.h"
 #include "skill.h"
@@ -70,7 +70,7 @@
 #include <vector>
 
 DATA(0x00abde10)
-extern t_external_string const k_text_day("day.text");
+t_external_string const k_text_day("day.text");
 namespace
 {
 	DATA(0x00abde08)
@@ -250,7 +250,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 
 	t_screen_point         origin(0, 0);
 	t_bitmap_layer const*  layer;
-	t_bitmap_layer_window* window;
+	t_window*              window;
 	t_text_window*         text_window;
 
 	layer = m_layout->find("background");
@@ -265,10 +265,12 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	int                     day = map->get_day();
 	std::string             name;
 	t_material_array const& funds = player->get_funds();
-	t_material_array const  income = player->get_income(day);
+	t_material_array const& income = player->get_income(day);
 	t_help_block const&     material_help = get_help_block("material_display");
 
-	for (int i = 0; i < k_material_count; i++)
+	int i;
+
+	for (i = 0; i < k_material_count; i++)
 	{
 		std::string income_text;
 
@@ -1023,6 +1025,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	t_button*                    button;
 	t_text_window*               text_window;
 	t_town_building              building;
+	t_level_map_point_2d         position;
 
 	image.set_town(town);
 
@@ -1041,8 +1044,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	button->update_size();
 
 	// Dead in retail (never read): the call is there.
-	t_level_map_point_2d position = town->get_position();
-
+	position = town->get_position();
 	rect = bitmaps->find("map")->get_rect();
 	point = rect.top_left();
 	button = new t_button(origin + point, frame);
@@ -1067,7 +1069,9 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 
 	std::string text;
 
-	text = format_string("%d", town->get_gold_production());
+	int gold = town->get_gold_production();
+
+	text = format_string("%d", gold);
 	rect = m_town_layout->find("gold_text")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, frame, text, t_pixel_24(0, 0, 0), false, false);
 	text_window->set_center_horizontal(true);

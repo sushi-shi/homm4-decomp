@@ -77,7 +77,7 @@ std::streampos t_shared_file_buffer::seekoff(std::streamoff offset, std::ios_bas
 	}
 	if (position < 0)
 		position = 0;
-	if (position > m_size)
+	else if (position > m_size)
 		position = m_size;
 	if (position < start || position > m_position)
 	{
@@ -126,7 +126,5 @@ int t_shared_file_buffer::underflow()
 	m_shared_file->unlock();
 	m_position += count;
 	setg(m_buffer.get(), m_buffer.get(), m_buffer.get() + count);
-	if (egptr() > eback())
-		return traits_type::to_int_type(*gptr());
-	return traits_type::eof();
+	return egptr() > eback() ? traits_type::to_int_type(*gptr()) : traits_type::eof();
 }

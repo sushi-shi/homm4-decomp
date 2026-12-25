@@ -1,95 +1,95 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::reconstruct_stack_from_map(std::streambuf &)	a148159cf0bf	names1	equal to 2002
-add_start_creature(t_creature_array &, t_town_type, t_town_building)	9679c448fcc4	names1	equal to 2002
-can_combine(const t_creature_array &, const t_creature_array &)	5f42a8b129bf	names1	equal to 2002
-choose_slot(const t_creature_array &, t_creature_type, const int *, int)	4df42e174d28	names1	equal to 2002
-t_creature_array::add(const t_artifact &)	eea0e15d011c	names1	equal to 2002
-t_creature_array::add(t_counted_ptr<t_creature_stack>, int)	2a9defd7a237	names1	equal to 2002
-t_creature_array::add(t_creature_type, int, int)	b691ebca2d90	names1	equal to 2002
-t_creature_array::add_bonus(t_stat_type, int)	e3341d690d04	h4-codecs	equal to 2002: a named pointer; before: the test for an empty slot is Complete's; the call was virtual in 2002
-t_creature_array::add_experience(int, t_adventure_frame *, bool)	a78bab33404b	h4-codecs	equal to 2002: six continues and a named weight; before: 2002 has other arguments; read, nothing written out
-t_creature_array::add_move_bonus(int, const t_qualified_adv_object_type &, int)	d065f8ad54d2	names1	equal to 2002
-t_creature_array::ai_get_most_powerful(float &, float &) const	20fc184ad4e7	names1	equal to 2002
-t_creature_array::ai_start_turn()	387d9a1c27a9	names1	equal to 2002
-t_creature_array::ai_value() const	f51f3fc3874b	names1	same calls; 2002 multiplies the value by one constant more (+12)
-t_creature_array::ai_value_creatures(bool) const	21d673b653d2	names1	equal to 2002
-t_creature_array::ai_value_including_dead() const	8fb8f594ba15	names1	same calls; 2002 multiplies the value by one constant more (+12); open: +13 in front of get_hero
-t_creature_array::can_add(t_creature_type) const	a702f8b0cf2b	names1	equal to 2002
-t_creature_array::can_add_hero() const	e94fea83eca9	names1	equal to 2002
-t_creature_array::change_movement(int)	e94ceef404ad	names1	equal to 2002
-t_creature_array::check_hero_levels(bool)	761283ade57b	h4-codecs	the frame is an argument as in 2002; behind check_level it is Complete's; before: Complete's additions; the rest as in 2002
-t_creature_array::clear()	3a28c146c639	names1	equal to 2002
-t_creature_array::clear(int)	4ef21bf2ae91	names1	equal to 2002
-t_creature_array::compute_scouting_range() const	e90cf28e1e91	names1	equal to 2002
-t_creature_array::consolidate()	fe579d9662bb	names1	equal to 2002
-t_creature_array::copy_extra_properties(const t_creature_array &)	361cb8a00b58	names1	equal to 2002
-t_creature_array::empty() const	d0255bcc910f	names1	equal to 2002
-t_creature_array::expend_all_movement()	e7050d9bc915	names1	equal to 2002
-t_creature_array::expend_most_movement(int)	b7c5f3d3e28a	names1	equal to 2002
-t_creature_array::find(const t_hero *) const	8160a3801002	h4-codecs	equal to 2002: the pointer itself is compared, m_stacks[i] == hero; before: same calls; open: +7 and +4 in the loop
-t_creature_array::find(t_creature_type) const	954bebaaed13	names1	equal to 2002
-t_creature_array::get_ai_data_cache() const	654cecdab9c7	names1	equal to 2002
-t_creature_array::get_anti_stealth_level() const	2b2e730d8269	names1	equal to 2002
-t_creature_array::get_any_hero()	79389db4b940	names1	equal to 2002
-t_creature_array::get_any_hero() const	dc8cede417a6	names1	equal to 2002
-t_creature_array::get_creature_array()	53dedd0ef0a7	names1	equal to 2002
-t_creature_array::get_empty_slot_count() const	de16be49fa59	names1	equal to 2002
-t_creature_array::get_experience_value() const	9c2779c3c2c5	names1	equal to 2002
-t_creature_array::get_fastest_raw_move() const	4142aa997d45	names1	equal to 2002
-t_creature_array::get_grail_data() const	4f952990da61	names1	equal to 2002
-t_creature_array::get_hero_count() const	49ffa11bb69b	names1	equal to 2002
-t_creature_array::get_initial_location() const	4ba325585045	names1	equal to 2002
-t_creature_array::get_leader_index() const	77ddff3c18c9	names1	equal to 2002
-t_creature_array::get_living_hero_count() const	5011f2f35732	names1	equal to 2002
-t_creature_array::get_magic_dampener_bonus() const	0bbea1d86ffa	names1	Complete's own, not in 2002; read, nothing written out
-t_creature_array::get_max_movement(bool) const	d6021dd38e0e	h4-codecs	same calls; 2002 has one factor more at the rounding (+3)
-t_creature_array::get_morale(t_town_type) const	0d626f7f0aac	names1	equal to 2002
-t_creature_array::get_most_powerful_skill_const(t_skill_type) const	205ceeb57e88	names1	equal to 2002
-t_creature_array::get_most_powerful_skill_power(t_skill_type) const	4b5ed524f8a3	names1	equal to 2002
-t_creature_array::get_move_bonus(bool) const	ae57b03d433a	names1	equal to 2002
-t_creature_array::get_move_cost(t_terrain_type) const	f7c0d73a5fd2	names1	equal to 2002
-t_creature_array::get_move_multiplier(bool) const	5045ab348a70	names1	equal to 2002
-t_creature_array::get_movement(bool) const	43537fa38a7d	h4-codecs	same calls; 2002 has one factor more at the rounding (+3)
-t_creature_array::get_movement_modifier(const t_creature_stack &, bool) const	85a80fc017a7	names1	equal to 2002
-t_creature_array::get_recruitment_discount() const	68ce1e29a4fb	names1	equal to 2002
-t_creature_array::get_shortest_bonus(const t_qualified_adv_object_type &) const	7098e74acb4c	names1	equal to 2002
-t_creature_array::get_skill(t_skill_type, t_hero **) const	04e2d51c6172	names1	equal to 2002
-t_creature_array::get_stealth_level() const	799ab33aee41	names1	equal to 2002
-t_creature_array::get_strongest_hero()	0916a1bade9a	names1	equal to 2002
-t_creature_array::get_strongest_hero() const	b651121da2a7	names1	equal to 2002
-t_creature_array::get_weakest_hero()	459a1c097d92	names1	equal to 2002
-t_creature_array::get_weakest_hero() const	e8c117932eab	names1	equal to 2002
-t_creature_array::has_seamans_hat() const	626b1abc3ec6	names1	equal to 2002
-t_creature_array::initialize()	306c2428dfa6	names1	equal to 2002
-t_creature_array::is_alive() const	b96eb63f788f	names1	equal to 2002
-t_creature_array::is_aquatic() const	515592f3499b	names1	equal to 2002
-t_creature_array::is_full_army() const	77bbaf32baa5	names1	equal to 2002
-t_creature_array::is_graveyard() const	471923a36e09	names1	equal to 2002
-t_creature_array::is_in_patrol_radius(const t_adv_map_point &) const	7706a693c8b6	names1	equal to 2002
-t_creature_array::learn_spells(const t_town *)	2e21b0241f49	names1	equal to 2002
-t_creature_array::move_creatures_from(t_creature_array &)	260275f66399	names1	equal to 2002
-t_creature_array::on_begin_turn()	3da90a791d95	h4-codecs	equal to 2002: (*this)[i]; before: same calls; open: -3 (frame)
-t_creature_array::on_end_turn()	980251306395	h4-codecs	equal to 2002: (*this)[i]; before: same calls; open: -3 (frame)
-t_creature_array::post_change()	b4f911769096	names1	equal to 2002
-t_creature_array::preplacement(t_adventure_map &, int, t_player *)	f39c37186ca0	names1	equal to 2002
-t_creature_array::process_new_day(bool)	fafe30b9da3d	names1	equal to 2002
-t_creature_array::read(std::streambuf &)	cf7814ddad30	names1	equal to 2002
-t_creature_array::read_from_map(std::streambuf &)	91a65a6d9519	names1	equal to 2002
-t_creature_array::read_postplacement(t_adventure_map &)	aeed9462d22b	names1	equal to 2002
-t_creature_array::read_summary_from_map(std::streambuf &)	8e60684597c8	names1	equal to 2002
-t_creature_array::read_version(std::streambuf &, int)	4973bef7727e	names1	the old stack that is put back is Complete's; the rest as in 2002
-t_creature_array::remove(int, int)	b8dd07d631da	names1	equal to 2002
-t_creature_array::select_on_map()	471923a36e09	names1	Complete's own, not in 2002; read, nothing written out
-t_creature_array::set_ai_data_cache(t_counted_ptr<t_ai_army_data_cache>)	84d14c34c102	names1	equal to 2002
-t_creature_array::set_in_combat(bool)	b4f911769096	names1	equal to 2002
-t_creature_array::set_initial_location(const t_adv_map_point &)	b68be41a0a89	names1	equal to 2002
-t_creature_array::set_patrol_radius(signed char)	562322157f1a	names1	equal to 2002
-t_creature_array::set_patrol_type(t_patrol_type)	8440d732bf88	names1	equal to 2002
-t_creature_array::swap(t_creature_array &)	a2f60b72deb6	names1	equal to 2002
-t_creature_array::swap_creatures(t_creature_array &)	2d05d1b91f2c	names1	equal to 2002
-t_creature_array::t_creature_array()	0257745855a4	names1	equal to 2002
-t_creature_array::t_creature_array(t_creature_array *)	5d6ee64089bd	names1	equal to 2002
-t_creature_array::visit_town(t_abstract_town *)	3402991c9cbd	names1	equal to 2002
-t_creature_array::write(std::streambuf &) const	5040bb7e7837	names1	equal to 2002
-t_creature_array::~t_creature_array()	b4f911769096	names1	equal to 2002
+name	hash	note
+-::reconstruct_stack_from_map(std::streambuf &)	a148159cf0bf	equal to 2002
+add_start_creature(t_creature_array &, t_town_type, t_town_building)	9679c448fcc4	equal to 2002
+can_combine(const t_creature_array &, const t_creature_array &)	5f42a8b129bf	equal to 2002
+choose_slot(const t_creature_array &, t_creature_type, const int *, int)	4df42e174d28	equal to 2002
+t_creature_array::add(const t_artifact &)	eea0e15d011c	equal to 2002
+t_creature_array::add(t_counted_ptr<t_creature_stack>, int)	2a9defd7a237	equal to 2002
+t_creature_array::add(t_creature_type, int, int)	b691ebca2d90	equal to 2002
+t_creature_array::add_bonus(t_stat_type, int)	e3341d690d04	equal to 2002: a named pointer; before: the test for an empty slot is Complete's; the call was virtual in 2002
+t_creature_array::add_experience(int, t_adventure_frame *, bool)	a78bab33404b	equal to 2002: six continues and a named weight; before: 2002 has other arguments; read, nothing written out
+t_creature_array::add_move_bonus(int, const t_qualified_adv_object_type &, int)	d065f8ad54d2	equal to 2002
+t_creature_array::ai_get_most_powerful(float &, float &) const	20fc184ad4e7	equal to 2002
+t_creature_array::ai_start_turn()	387d9a1c27a9	equal to 2002
+t_creature_array::ai_value() const	f51f3fc3874b	same calls; 2002 multiplies the value by one constant more (+12)
+t_creature_array::ai_value_creatures(bool) const	21d673b653d2	equal to 2002
+t_creature_array::ai_value_including_dead() const	8fb8f594ba15	+12 behind the value is one multiplication by a constant more (fld, fmul, fstp), +13 in front of get_hero not explained; 1.0 and Complete have our code
+t_creature_array::can_add(t_creature_type) const	a702f8b0cf2b	equal to 2002
+t_creature_array::can_add_hero() const	e94fea83eca9	equal to 2002
+t_creature_array::change_movement(int)	e94ceef404ad	equal to 2002
+t_creature_array::check_hero_levels(bool)	761283ade57b	the frame is an argument as in 2002; behind check_level it is Complete's; before: Complete's additions; the rest as in 2002
+t_creature_array::clear()	3a28c146c639	equal to 2002
+t_creature_array::clear(int)	4ef21bf2ae91	equal to 2002
+t_creature_array::compute_scouting_range() const	e90cf28e1e91	equal to 2002
+t_creature_array::consolidate()	fe579d9662bb	equal to 2002
+t_creature_array::copy_extra_properties(const t_creature_array &)	361cb8a00b58	equal to 2002
+t_creature_array::empty() const	d0255bcc910f	equal to 2002
+t_creature_array::expend_all_movement()	e7050d9bc915	equal to 2002
+t_creature_array::expend_most_movement(int)	b7c5f3d3e28a	equal to 2002
+t_creature_array::find(const t_hero *) const	8160a3801002	equal to 2002: the pointer itself is compared, m_stacks[i] == hero; before: same calls; open: +7 and +4 in the loop
+t_creature_array::find(t_creature_type) const	954bebaaed13	equal to 2002
+t_creature_array::get_ai_data_cache() const	654cecdab9c7	equal to 2002
+t_creature_array::get_anti_stealth_level() const	2b2e730d8269	equal to 2002
+t_creature_array::get_any_hero()	79389db4b940	equal to 2002
+t_creature_array::get_any_hero() const	dc8cede417a6	equal to 2002
+t_creature_array::get_creature_array()	53dedd0ef0a7	equal to 2002
+t_creature_array::get_empty_slot_count() const	de16be49fa59	equal to 2002
+t_creature_array::get_experience_value() const	9c2779c3c2c5	equal to 2002
+t_creature_array::get_fastest_raw_move() const	4142aa997d45	equal to 2002
+t_creature_array::get_grail_data() const	4f952990da61	equal to 2002
+t_creature_array::get_hero_count() const	49ffa11bb69b	equal to 2002
+t_creature_array::get_initial_location() const	4ba325585045	equal to 2002
+t_creature_array::get_leader_index() const	77ddff3c18c9	equal to 2002
+t_creature_array::get_living_hero_count() const	5011f2f35732	equal to 2002
+t_creature_array::get_magic_dampener_bonus() const	0bbea1d86ffa	Complete's own, not in 2002; read, nothing written out
+t_creature_array::get_max_movement(bool) const	d6021dd38e0e	same calls; 2002 has one factor more at the rounding (+3)
+t_creature_array::get_morale(t_town_type) const	0d626f7f0aac	equal to 2002
+t_creature_array::get_most_powerful_skill_const(t_skill_type) const	205ceeb57e88	equal to 2002
+t_creature_array::get_most_powerful_skill_power(t_skill_type) const	4b5ed524f8a3	equal to 2002
+t_creature_array::get_move_bonus(bool) const	ae57b03d433a	equal to 2002
+t_creature_array::get_move_cost(t_terrain_type) const	f7c0d73a5fd2	equal to 2002
+t_creature_array::get_move_multiplier(bool) const	5045ab348a70	equal to 2002
+t_creature_array::get_movement(bool) const	43537fa38a7d	same calls; 2002 has one factor more at the rounding (+3)
+t_creature_array::get_movement_modifier(const t_creature_stack &, bool) const	85a80fc017a7	equal to 2002
+t_creature_array::get_recruitment_discount() const	68ce1e29a4fb	equal to 2002
+t_creature_array::get_shortest_bonus(const t_qualified_adv_object_type &) const	7098e74acb4c	equal to 2002
+t_creature_array::get_skill(t_skill_type, t_hero **) const	04e2d51c6172	equal to 2002
+t_creature_array::get_stealth_level() const	799ab33aee41	equal to 2002
+t_creature_array::get_strongest_hero()	0916a1bade9a	equal to 2002
+t_creature_array::get_strongest_hero() const	b651121da2a7	equal to 2002
+t_creature_array::get_weakest_hero()	459a1c097d92	equal to 2002
+t_creature_array::get_weakest_hero() const	e8c117932eab	equal to 2002
+t_creature_array::has_seamans_hat() const	626b1abc3ec6	equal to 2002
+t_creature_array::initialize()	306c2428dfa6	equal to 2002
+t_creature_array::is_alive() const	b96eb63f788f	equal to 2002
+t_creature_array::is_aquatic() const	515592f3499b	equal to 2002
+t_creature_array::is_full_army() const	77bbaf32baa5	equal to 2002
+t_creature_array::is_graveyard() const	471923a36e09	equal to 2002
+t_creature_array::is_in_patrol_radius(const t_adv_map_point &) const	7706a693c8b6	equal to 2002
+t_creature_array::learn_spells(const t_town *)	2e21b0241f49	equal to 2002
+t_creature_array::move_creatures_from(t_creature_array &)	260275f66399	equal to 2002
+t_creature_array::on_begin_turn()	3da90a791d95	equal to 2002: (*this)[i]; before: same calls; open: -3 (frame)
+t_creature_array::on_end_turn()	980251306395	equal to 2002: (*this)[i]; before: same calls; open: -3 (frame)
+t_creature_array::post_change()	b4f911769096	equal to 2002
+t_creature_array::preplacement(t_adventure_map &, int, t_player *)	f39c37186ca0	equal to 2002
+t_creature_array::process_new_day(bool)	fafe30b9da3d	equal to 2002
+t_creature_array::read(std::streambuf &)	cf7814ddad30	equal to 2002
+t_creature_array::read_from_map(std::streambuf &)	91a65a6d9519	equal to 2002
+t_creature_array::read_postplacement(t_adventure_map &)	aeed9462d22b	equal to 2002
+t_creature_array::read_summary_from_map(std::streambuf &)	8e60684597c8	equal to 2002
+t_creature_array::read_version(std::streambuf &, int)	4973bef7727e	the old stack that is put back is Complete's; the rest as in 2002
+t_creature_array::remove(int, int)	b8dd07d631da	equal to 2002
+t_creature_array::select_on_map()	471923a36e09	Complete's own, not in 2002; read, nothing written out
+t_creature_array::set_ai_data_cache(t_counted_ptr<t_ai_army_data_cache>)	84d14c34c102	equal to 2002
+t_creature_array::set_in_combat(bool)	b4f911769096	equal to 2002
+t_creature_array::set_initial_location(const t_adv_map_point &)	b68be41a0a89	equal to 2002
+t_creature_array::set_patrol_radius(signed char)	562322157f1a	equal to 2002
+t_creature_array::set_patrol_type(t_patrol_type)	8440d732bf88	equal to 2002
+t_creature_array::swap(t_creature_array &)	a2f60b72deb6	equal to 2002
+t_creature_array::swap_creatures(t_creature_array &)	2d05d1b91f2c	equal to 2002
+t_creature_array::t_creature_array()	0257745855a4	equal to 2002
+t_creature_array::t_creature_array(t_creature_array *)	5d6ee64089bd	equal to 2002
+t_creature_array::visit_town(t_abstract_town *)	3402991c9cbd	equal to 2002
+t_creature_array::write(std::streambuf &) const	5040bb7e7837	equal to 2002
+t_creature_array::~t_creature_array()	b4f911769096	equal to 2002

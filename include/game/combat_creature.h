@@ -27,7 +27,6 @@
 #include "map_point_2d.h"
 #include "missile_type.h"
 #include "owned_ptr.h"
-#include "sound.h"
 #include "spell.h"
 #include "uncopyable.h"
 
@@ -36,6 +35,8 @@ class t_animation;
 class t_combat_ai_melee_action;
 class t_combat_label;
 class t_combat_path_finder;
+class t_playing_sound;
+class t_sound;
 class t_spell_effect_window;
 class t_stationary_combat_object;
 class t_threat_footprint;
@@ -128,6 +129,9 @@ struct t_combat_creature_ai_data
 	double                            threat_type_weights[2];
 	double                            value_per_hit;
 };
+
+int const k_haste_speed = 3; // what haste adds
+int const k_haste_movement = 900;
 
 class t_combat_creature : public t_combat_actor,
 						  public t_abstract_combat_creature,

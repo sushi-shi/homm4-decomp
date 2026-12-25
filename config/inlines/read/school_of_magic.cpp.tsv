@@ -1,18 +1,18 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_school_of_magic::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	baf548d9c46b	names2	equal to 2002 behind the test of a hero since the three tests are continues; 2002 gave learn_skill and update_class a bool each, ok_dialog one argument less, and set one more local to a constant at the start
-t_school_of_magic::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	fab2d415f157	names2	read beside 2002, nothing lost
-t_school_of_magic::get_default_available_skill_set()	dfda94c4b8a1	names2	read beside 2002, nothing lost
-t_school_of_magic::get_version() const	e8bbd2f875d0	names2	read beside 2002, nothing lost
-t_school_of_magic::place(t_adventure_map &, const t_adv_map_point &)	af108a2de34d	names2	one byte (a register) of 2002
-t_school_of_magic::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c022ccdd6d8b	names2	read beside 2002, nothing lost
-t_school_of_magic::read_from_map(std::streambuf &, t_progress_handler *)	06cf3a83df8a	names2	equal to 2002 in size and calls, with else
-t_school_of_magic::right_click(const t_mouse_event &, t_adventure_frame *)	805d1615681b	names2	read beside 2002, nothing lost
-t_school_of_magic::select_heroes_dialog(const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	fac17b60fbc1	names2	not in 2002 with these parameters
-t_school_of_magic::sum_available_skill_values(const t_creature_array &) const	a6ee4d9a6dd1	names2	read beside 2002, nothing lost
-t_school_of_magic::t_school_of_magic(const std::string &)	6093bf966a35	names2	read beside 2002, nothing lost
-t_school_of_magic::visit(t_hero *)	b4f911769096	names2	read beside 2002, nothing lost
-t_school_of_magic::write(std::streambuf &) const	6f77b973b83e	names2	read beside 2002, nothing lost
-t_school_of_war::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	c42564b8fc75	names2	read beside 2002, nothing lost
-t_school_of_war::get_default_available_skill_set()	e10977bdd4f4	names2	read beside 2002, nothing lost
-t_school_of_war::t_school_of_war(const std::string &)	b4f911769096	names2	read beside 2002, nothing lost
+name	hash	note
+t_school_of_magic::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	baf548d9c46b	equal to 2002 behind the test of a hero since the three tests are continues; 2002 gave learn_skill and update_class a bool each, ok_dialog one argument less, and set one more local to a constant at the start
+t_school_of_magic::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	fab2d415f157	read beside 2002, nothing lost
+t_school_of_magic::get_default_available_skill_set()	dfda94c4b8a1	read beside 2002, nothing lost
+t_school_of_magic::get_version() const	e8bbd2f875d0	read beside 2002, nothing lost
+t_school_of_magic::place(t_adventure_map &, const t_adv_map_point &)	af108a2de34d	one byte (a register) of 2002
+t_school_of_magic::read(std::streambuf &, const t_qualified_adv_object_type &, int)	c022ccdd6d8b	read beside 2002, nothing lost
+t_school_of_magic::read_from_map(std::streambuf &, t_progress_handler *)	06cf3a83df8a	equal to 2002 in size and calls, with else
+t_school_of_magic::right_click(const t_mouse_event &, t_adventure_frame *)	805d1615681b	read beside 2002, nothing lost
+t_school_of_magic::select_heroes_dialog(const std::vector<t_hero *> &, t_adventure_frame *, t_army *)	76c1f7dfc298	+4 is the t_window* that init_dialog had in 2002 (by its name there) and no longer has; every other distance is equal; before: not in 2002 with these parameters
+t_school_of_magic::sum_available_skill_values(const t_creature_array &) const	a6ee4d9a6dd1	read beside 2002, nothing lost
+t_school_of_magic::t_school_of_magic(const std::string &)	6093bf966a35	read beside 2002, nothing lost
+t_school_of_magic::visit(t_hero *)	b4f911769096	read beside 2002, nothing lost
+t_school_of_magic::write(std::streambuf &) const	6f77b973b83e	read beside 2002, nothing lost
+t_school_of_war::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	c42564b8fc75	read beside 2002, nothing lost
+t_school_of_war::get_default_available_skill_set()	e10977bdd4f4	read beside 2002, nothing lost
+t_school_of_war::t_school_of_war(const std::string &)	b4f911769096	read beside 2002, nothing lost

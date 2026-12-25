@@ -8,9 +8,9 @@
 #include "basic_dialog.h"
 #include "external_string.h"
 #include "hero.h"
-#include "hero_keyword_replacer.h"
 #include "mouse_event.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "va.h"
@@ -44,9 +44,11 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 	std::vector<t_hero*> heroes;
 	bool                 has_heroes = false;
 	bool                 are_dead = true;
-	bool                 are_ineligible = are_all_heroes_ineligible(army);
+	bool                 are_ineligible = false;
 	int                  i;
 	t_hero*              hero;
+
+	are_ineligible = are_all_heroes_ineligible(army);
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
@@ -91,7 +93,7 @@ void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& 
 			return;
 		}
 		if (heroes.size() == 1)
-			text = replace_keywords(get_text("one_hero"), heroes[0]);
+			text = replace_keywords(get_text("one_hero"), heroes.front());
 		else
 			text = replace_keywords(get_text("several_heroes"), heroes);
 

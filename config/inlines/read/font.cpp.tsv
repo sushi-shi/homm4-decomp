@@ -1,20 +1,20 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_font::draw_to(t_abstract_bitmap<unsigned short> &, const t_screen_rect &, const char *, unsigned short, bool, unsigned short) const	d1a9c879a248	codecs2	equal to 2002
-t_font::draw_to(t_abstract_bitmap<unsigned short> &, const t_screen_rect &, const t_string_vector &, unsigned short, bool, unsigned short) const	c892d52fa957	codecs2	equal to 2002
-t_font::draw_to(t_abstract_bitmap<unsigned short> &, t_screen_point, const char *, unsigned short, bool, unsigned short) const	295a2c8b96db	codecs2	equal to 2002
-t_font::get_column(const char *, int) const	43b43dcc0830	codecs2	equal to 2002
-t_font::get_width(const char *) const	044126e091bb	codecs2	equal to 2002
-t_font::get_wrapped_height(const char *, int) const	59a3c9df176c	codecs2	equal to 2002
-t_font::longest_word_length(const char *) const	31aa6f1a251d	codecs2	equal to 2002
-t_font::read(std::streambuf &)	92c905ea605c	codecs2	equal to 2002
-t_font::t_font()	6edf0f1b8840	codecs2	equal to 2002
-t_font::t_font(int, int, int, int, int)	58bcb0102e4f	codecs2	equal to 2002
-t_font::wrap_text(t_string_vector &, const char *, int) const	1328885f93bb	codecs2	2002 has one call more; not found
-t_font::wrap_text(t_string_vector &, const char *, int, int) const	644277016234	codecs2	Complete: also stops when the width of the result is 0; the rest is equal to 2002
-t_font::write(std::streambuf &) const	7f0424653502	codecs2	equal to 2002
-t_font::~t_font()	606f50bada83	codecs2	equal to 2002
-t_font_bitmap::create(int, int, int, int)	9a026ffba428	codecs2	equal to 2002
-t_font_bitmap::draw_to(t_abstract_bitmap<unsigned short> &, t_screen_point, unsigned short, bool, unsigned short) const	6e6d77f75cf1	codecs2	equal to 2002
-t_font_bitmap::read(std::streambuf &, int)	311fd4ced088	codecs2	equal to 2002
-t_font_bitmap::write(std::streambuf &) const	292022d27847	codecs2	equal to 2002
+name	hash	note
+t_font::draw_to(t_abstract_bitmap<unsigned short> &, const t_screen_rect &, const char *, unsigned short, bool, unsigned short) const	d1a9c879a248	equal to 2002
+t_font::draw_to(t_abstract_bitmap<unsigned short> &, const t_screen_rect &, const t_string_vector &, unsigned short, bool, unsigned short) const	c892d52fa957	equal to 2002
+t_font::draw_to(t_abstract_bitmap<unsigned short> &, t_screen_point, const char *, unsigned short, bool, unsigned short) const	295a2c8b96db	equal to 2002
+t_font::get_column(const char *, int) const	43b43dcc0830	equal to 2002
+t_font::get_width(const char *) const	044126e091bb	equal to 2002
+t_font::get_wrapped_height(const char *, int) const	59a3c9df176c	equal to 2002
+t_font::longest_word_length(const char *) const	31aa6f1a251d	equal to 2002
+t_font::read(std::streambuf &)	92c905ea605c	equal to 2002
+t_font::t_font()	6edf0f1b8840	equal to 2002
+t_font::t_font(int, int, int, int, int)	58bcb0102e4f	equal to 2002
+t_font::wrap_text(t_string_vector &, const char *, int) const	1328885f93bb	2002: assert behind result.clear() (put in); it has no gap += word_width but line_width + gap + word_width in the condition and line_width += gap + word_width (Complete falls to 96.77 with that in all twelve orders, so ours is Complete's), and 6 bytes more where gap is set: a copy of a 4-byte value that nobody reads
+t_font::wrap_text(t_string_vector &, const char *, int, int) const	644277016234	Complete: also stops when the width of the result is 0; the rest is equal to 2002
+t_font::write(std::streambuf &) const	7f0424653502	equal to 2002
+t_font::~t_font()	606f50bada83	equal to 2002
+t_font_bitmap::create(int, int, int, int)	9a026ffba428	equal to 2002
+t_font_bitmap::draw_to(t_abstract_bitmap<unsigned short> &, t_screen_point, unsigned short, bool, unsigned short) const	6e6d77f75cf1	equal to 2002
+t_font_bitmap::read(std::streambuf &, int)	311fd4ced088	equal to 2002
+t_font_bitmap::write(std::streambuf &) const	292022d27847	equal to 2002

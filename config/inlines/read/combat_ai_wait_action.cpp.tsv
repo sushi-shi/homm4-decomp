@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_ai_wait_action::perform_action()	dff70f7a59d1	names1	2002's constructor also took never_use and the weight
-t_combat_ai_wait_action::weigh_action(const t_combat_ai &)	1c2875bfc752	names1	2002's constructor also took never_use and the weight
+name	hash	note
+t_combat_ai_wait_action::perform_action()	dff70f7a59d1	2002's constructor also took never_use and the weight
+t_combat_ai_wait_action::weigh_action(const t_combat_ai &)	1c2875bfc752	2002's constructor also took never_use and the weight

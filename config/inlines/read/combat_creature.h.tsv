@@ -1,61 +1,61 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_creature::add_movement(int)	9895dcb9ad09	codecs2	equal to 2002
-t_combat_creature::apply_damage(bool)	431b494777a7	codecs2	equal to 2002
-t_combat_creature::change_morale(int)	aebf1d7bdf87	codecs2	equal to 2002
-t_combat_creature::consider_active(t_spell, t_spell, t_spell) const	01e61646ba88	codecs2	equal to 2002
-t_combat_creature::expend_shot()	bebf4ef06225	codecs2	equal to 2002
-t_combat_creature::get_active_spells() const	7f2d1df68c84	codecs2	equal to 2002
-t_combat_creature::get_ai_data() const	13eb9b120dfe	codecs2	equal to 2002
-t_combat_creature::get_battlefield() const	6f6b5bf6f5af	codecs2	equal to 2002
-t_combat_creature::get_creature_id() const	1c30729c15d1	codecs2	only in Complete, no helper fits
-t_combat_creature::get_edge_distance(const t_combat_object_base &) const	6468db9a26f8	codecs2	equal to 2002
-t_combat_creature::get_effect_duration(t_spell) const	0b80321410a8	codecs2	equal to 2002
-t_combat_creature::get_guardian_robe() const	205e1c9bca79	codecs2	only in Complete, no helper fits
-t_combat_creature::get_interfere_with_list(t_combat_creature_list &) const	4636a6948959	codecs2	equal to 2002
-t_combat_creature::get_interfered_by_list(t_combat_creature_list &) const	ab38b89499f8	codecs2	equal to 2002
-t_combat_creature::get_magic_leech_client() const	c7a3173f286e	codecs2	equal to 2002
-t_combat_creature::get_martyr_protector() const	d1f6d7d1cb1a	codecs2	equal to 2002
-t_combat_creature::get_melee_action() const	670321057593	codecs2	equal to 2002
-t_combat_creature::get_plague_checked() const	bda206a3b4b4	codecs2	equal to 2002
-t_combat_creature::get_poison_checked() const	05c864e76421	codecs2	equal to 2002
-t_combat_creature::get_preferred_action() const	08dae429f5c1	codecs2	equal to 2002
-t_combat_creature::get_range_factor(const t_map_point_2d &) const	d03aa8c01885	codecs2	equal to 2002
-t_combat_creature::get_retaliation_weight_reduction(bool) const	39e6244b4015	codecs2	equal to 2002
-t_combat_creature::get_spell_damage(const t_combat_creature &, t_spell, const t_abstract_grail_data_source &) const	7155bf5b5453	codecs2	equal to 2002
-t_combat_creature::get_wait_direction(t_direction) const	eb7db9f5b9f2	codecs2	equal to 2002
-t_combat_creature::got_bad_luck() const	4e41257c67b9	codecs2	equal to 2002
-t_combat_creature::got_good_luck() const	b0d21fda1357	codecs2	equal to 2002
-t_combat_creature::has_leeched() const	c1b568b5c5da	codecs2	equal to 2002
-t_combat_creature::has_magic_mirror() const	e337a1e9a719	codecs2	equal to 2002
-t_combat_creature::has_regenerated() const	2778627fe52c	codecs2	equal to 2002
-t_combat_creature::heal(int)	ac0a21420e04	codecs2	equal to 2002
-t_combat_creature::is_blocking_attack() const	48731b8d90de	codecs2	equal to 2002
-t_combat_creature::is_flying() const	88d9311e2c9f	codecs2	equal to 2002
-t_combat_creature::is_selected() const	842e3d423d98	codecs2	equal to 2002
-t_combat_creature::is_waiting() const	dd6ac797609c	codecs2	equal to 2002
-t_combat_creature::remove_bodies(int)	f3acdb09e328	codecs2	equal to 2002
-t_combat_creature::robe_blocked_damage() const	611e8994082e	codecs2	equal to 2002
-t_combat_creature::set_ability(t_creature_ability, bool)	ed0f7dd40b6f	codecs2	equal to 2002
-t_combat_creature::set_animation(t_combat_actor_action_id)	90e8f555af1f	codecs2	equal to 2002
-t_combat_creature::set_animation(t_combat_actor_action_id, const t_combat_action_message &)	c032b08e513b	codecs2	equal to 2002
-t_combat_creature::set_animation(t_combat_actor_action_id, t_handler_1<t_combat_creature &>, const t_combat_action_message &)	8c433d325bfb	codecs2	equal to 2002
-t_combat_creature::set_animation(t_counted_idle_processor *)	d175ce3195c9	codecs2	equal to 2002
-t_combat_creature::set_block_chance(int)	42a02d753d60	codecs2	equal to 2002
-t_combat_creature::set_blocking(bool)	14dd6e43b1f9	codecs2	equal to 2002
-t_combat_creature::set_cheating(t_cheating_state)	90a7e9749f99	codecs2	equal to 2002
-t_combat_creature::set_default_spell(t_spell)	f20ba05704af	codecs2	equal to 2002
-t_combat_creature::set_defending(bool)	bd1d3cb2dd2b	codecs2	equal to 2002
-t_combat_creature::set_guardian_robe(int)	df6514b3fa71	codecs2	equal to 2002
-t_combat_creature::set_leeched(bool)	d5f74b354156	codecs2	equal to 2002
-t_combat_creature::set_magic_leech_client(t_counted_ptr<t_combat_creature>)	5eaf191b0c50	codecs2	equal to 2002
-t_combat_creature::set_melee_action(t_counted_ptr<t_combat_ai_melee_action>)	eef542a1ff64	codecs2	equal to 2002
-t_combat_creature::set_normal_alpha(int)	3ce4165057a7	codecs2	equal to 2002
-t_combat_creature::set_number(int)	ba0973164657	codecs2	equal to 2002
-t_combat_creature::set_plague_checked(bool)	a784a5125292	codecs2	equal to 2002
-t_combat_creature::set_poison_checked(bool)	ac3a9e6e749e	codecs2	equal to 2002
-t_combat_creature::set_preferred_action(t_combat_cursor_mode)	12e430fd42c5	codecs2	equal to 2002
-t_combat_creature::set_regenerated(bool)	fc257f29620c	codecs2	equal to 2002
-t_combat_creature::set_retaliation_weight_reduction(bool, double)	7064151652c9	codecs2	equal to 2002
-t_combat_creature::set_selected(bool)	a0ea0ad0abb2	codecs2	equal to 2002
-t_combat_creature::set_waiting(bool)	ac257fbe778a	codecs2	equal to 2002
+name	hash	note
+t_combat_creature::add_movement(int)	9895dcb9ad09	equal to 2002
+t_combat_creature::apply_damage(bool)	431b494777a7	equal to 2002
+t_combat_creature::change_morale(int)	aebf1d7bdf87	equal to 2002
+t_combat_creature::consider_active(t_spell, t_spell, t_spell) const	01e61646ba88	equal to 2002
+t_combat_creature::expend_shot()	bebf4ef06225	equal to 2002
+t_combat_creature::get_active_spells() const	7f2d1df68c84	equal to 2002
+t_combat_creature::get_ai_data() const	13eb9b120dfe	equal to 2002
+t_combat_creature::get_battlefield() const	6f6b5bf6f5af	equal to 2002
+t_combat_creature::get_creature_id() const	1c30729c15d1	only in Complete, no helper fits
+t_combat_creature::get_edge_distance(const t_combat_object_base &) const	6468db9a26f8	equal to 2002
+t_combat_creature::get_effect_duration(t_spell) const	0b80321410a8	equal to 2002
+t_combat_creature::get_guardian_robe() const	205e1c9bca79	only in Complete, no helper fits
+t_combat_creature::get_interfere_with_list(t_combat_creature_list &) const	4636a6948959	equal to 2002
+t_combat_creature::get_interfered_by_list(t_combat_creature_list &) const	ab38b89499f8	equal to 2002
+t_combat_creature::get_magic_leech_client() const	c7a3173f286e	equal to 2002
+t_combat_creature::get_martyr_protector() const	d1f6d7d1cb1a	equal to 2002
+t_combat_creature::get_melee_action() const	670321057593	equal to 2002
+t_combat_creature::get_plague_checked() const	bda206a3b4b4	equal to 2002
+t_combat_creature::get_poison_checked() const	05c864e76421	equal to 2002
+t_combat_creature::get_preferred_action() const	08dae429f5c1	equal to 2002
+t_combat_creature::get_range_factor(const t_map_point_2d &) const	d03aa8c01885	equal to 2002
+t_combat_creature::get_retaliation_weight_reduction(bool) const	39e6244b4015	equal to 2002
+t_combat_creature::get_spell_damage(const t_combat_creature &, t_spell, const t_abstract_grail_data_source &) const	7155bf5b5453	equal to 2002
+t_combat_creature::get_wait_direction(t_direction) const	eb7db9f5b9f2	equal to 2002
+t_combat_creature::got_bad_luck() const	4e41257c67b9	equal to 2002
+t_combat_creature::got_good_luck() const	b0d21fda1357	equal to 2002
+t_combat_creature::has_leeched() const	c1b568b5c5da	equal to 2002
+t_combat_creature::has_magic_mirror() const	e337a1e9a719	equal to 2002
+t_combat_creature::has_regenerated() const	2778627fe52c	equal to 2002
+t_combat_creature::heal(int)	ac0a21420e04	equal to 2002
+t_combat_creature::is_blocking_attack() const	48731b8d90de	equal to 2002
+t_combat_creature::is_flying() const	88d9311e2c9f	equal to 2002
+t_combat_creature::is_selected() const	842e3d423d98	equal to 2002
+t_combat_creature::is_waiting() const	dd6ac797609c	equal to 2002
+t_combat_creature::remove_bodies(int)	f3acdb09e328	equal to 2002
+t_combat_creature::robe_blocked_damage() const	611e8994082e	equal to 2002
+t_combat_creature::set_ability(t_creature_ability, bool)	ed0f7dd40b6f	equal to 2002
+t_combat_creature::set_animation(t_combat_actor_action_id)	90e8f555af1f	equal to 2002
+t_combat_creature::set_animation(t_combat_actor_action_id, const t_combat_action_message &)	c032b08e513b	equal to 2002
+t_combat_creature::set_animation(t_combat_actor_action_id, t_handler_1<t_combat_creature &>, const t_combat_action_message &)	8c433d325bfb	equal to 2002
+t_combat_creature::set_animation(t_counted_idle_processor *)	d175ce3195c9	equal to 2002
+t_combat_creature::set_block_chance(int)	42a02d753d60	equal to 2002
+t_combat_creature::set_blocking(bool)	14dd6e43b1f9	equal to 2002
+t_combat_creature::set_cheating(t_cheating_state)	90a7e9749f99	equal to 2002
+t_combat_creature::set_default_spell(t_spell)	f20ba05704af	equal to 2002
+t_combat_creature::set_defending(bool)	bd1d3cb2dd2b	equal to 2002
+t_combat_creature::set_guardian_robe(int)	df6514b3fa71	equal to 2002
+t_combat_creature::set_leeched(bool)	d5f74b354156	equal to 2002
+t_combat_creature::set_magic_leech_client(t_counted_ptr<t_combat_creature>)	5eaf191b0c50	equal to 2002
+t_combat_creature::set_melee_action(t_counted_ptr<t_combat_ai_melee_action>)	eef542a1ff64	equal to 2002
+t_combat_creature::set_normal_alpha(int)	3ce4165057a7	equal to 2002
+t_combat_creature::set_number(int)	ba0973164657	equal to 2002
+t_combat_creature::set_plague_checked(bool)	a784a5125292	equal to 2002
+t_combat_creature::set_poison_checked(bool)	ac3a9e6e749e	equal to 2002
+t_combat_creature::set_preferred_action(t_combat_cursor_mode)	12e430fd42c5	equal to 2002
+t_combat_creature::set_regenerated(bool)	fc257f29620c	equal to 2002
+t_combat_creature::set_retaliation_weight_reduction(bool, double)	7064151652c9	equal to 2002
+t_combat_creature::set_selected(bool)	a0ea0ad0abb2	equal to 2002
+t_combat_creature::set_waiting(bool)	ac257fbe778a	equal to 2002

@@ -287,13 +287,13 @@ float t_magic_university::sum_available_skill_values(t_creature_array const& arm
 		{
 			t_skill_type skill = m_skills[j];
 
-			if (hero->get_skill(skill) != k_mastery_none || !hero->can_learn(t_skill(skill, k_mastery_basic)))
-				continue;
+			if (hero->get_skill(skill) == k_mastery_none && hero->can_learn(t_skill(skill, k_mastery_basic)))
+			{
+				float value = ai_value_of_skill_increase_minus_cost(hero, t_skill(skill, k_mastery_basic), k_price, &army, true);
 
-			float value = ai_value_of_skill_increase_minus_cost(hero, t_skill(skill, k_mastery_basic), k_price, &army, true);
-
-			if (value > 0.0f)
-				total += value;
+				if (value > 0.0f)
+					total += value;
+			}
 		}
 	}
 	return total;

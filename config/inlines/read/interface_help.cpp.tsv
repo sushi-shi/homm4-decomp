@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_help_table::operator[](const std::string &) const	bd8d5d7c0dcd	names2	equal to 2002 in size and calls
--::t_help_table::t_help_table()	4c1f5aa803fc	names2	equal to 2002 in size and calls
-get_element_help(const std::string &, const std::string &)	b882d7d5e9be	names2	equal to 2002 in size and calls
-get_element_name(const std::string &, const std::string &)	a33ab121f28e	names2	equal to 2002 in size and calls
-get_help_block(const std::string &)	970c376d87e8	names2	equal to 2002 in size and calls
-set_help(t_window *, const t_help_block &, const std::string &)	b320df968c22	names2	equal to 2002 in size and calls
-set_help_balloon(t_window *, const t_help_block &, const std::string &)	103b8a495deb	names2	equal to 2002 in size and calls
-t_help_block::get_help(const std::string &) const	920c8e262867	names2	equal to 2002 in size and calls
-t_help_block::get_name(const std::string &) const	5604a1379f3f	names2	equal to 2002 in size and calls
-t_help_block::operator[](const std::string &) const	cea7567da826	names2	equal to 2002 in size and calls
+name	hash	note
+-::t_help_table::operator[](const std::string &) const	bd8d5d7c0dcd	equal to 2002 in size and calls
+-::t_help_table::t_help_table()	4c1f5aa803fc	equal to 2002 in size and calls
+get_element_help(const std::string &, const std::string &)	b882d7d5e9be	equal to 2002 in size and calls
+get_element_name(const std::string &, const std::string &)	a33ab121f28e	equal to 2002 in size and calls
+get_help_block(const std::string &)	970c376d87e8	equal to 2002 in size and calls
+set_help(t_window *, const t_help_block &, const std::string &)	b320df968c22	equal to 2002 in size and calls
+set_help_balloon(t_window *, const t_help_block &, const std::string &)	103b8a495deb	equal to 2002 in size and calls
+t_help_block::get_help(const std::string &) const	920c8e262867	equal to 2002 in size and calls
+t_help_block::get_name(const std::string &) const	5604a1379f3f	equal to 2002 in size and calls
+t_help_block::operator[](const std::string &) const	cea7567da826	equal to 2002 in size and calls

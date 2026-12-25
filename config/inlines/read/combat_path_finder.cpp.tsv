@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-mark_path_map(t_combat_path_map &, const t_combat_creature *, bool)	937215fea130	names1	equal to 2002
-t_combat_path_finder::generate_paths()	533fbc73fc98	names1	same calls as 2002 but for get_direction_offsets, which 2002 does not have at all (Complete's static table); the attack part is 50 bytes longer there without a call, code exact
-t_combat_path_finder::initialize()	9642227a2e81	names1	same calls as 2002, one byte less: another register at the test of gate_is_marked
-t_combat_path_finder::initialize_tower(const t_map_rect_2d &, const t_map_point_2d &)	d9406fbabbbf	names1	same calls as 2002, two bytes more there; probably only other registers, for instance from another order of the flags
-t_combat_path_finder::t_combat_path_finder(const t_combat_creature &, bool)	c588bf995691	names1	equal to 2002
-t_combat_path_finder::tower_initialization()	abbf8de8ad89	names1	equal to 2002
+name	hash	note
+mark_path_map(t_combat_path_map &, const t_combat_creature *, bool)	ecbd62bb8f27	equal to 2002
+t_combat_path_finder::generate_paths()	5013a550b41d	2002 asks get_direction_offset(direction) where Complete has a table; the cost has 16 bits there, +3 at each read. With both the last part is equal (the if inside is_tower), and -1 and +5 are left in the two parts for an attack: with attack_distance and is_in_attack_reach set before the cost, as in the last part, they are 0 and +3; Complete has our order
+t_combat_path_finder::initialize()	c6bd4ceeb3f0	one byte: another register at the test of gate_is_marked
+t_combat_path_finder::initialize_tower(const t_map_rect_2d &, const t_map_point_2d &)	d9406fbabbbf	equal to 2002 but for the cost of the path data, 16 bits there (-1 at each of its two stores)
+t_combat_path_finder::t_combat_path_finder(const t_combat_creature &, bool)	90e0e4345f80	equal to 2002
+t_combat_path_finder::tower_initialization()	abbf8de8ad89	equal to 2002

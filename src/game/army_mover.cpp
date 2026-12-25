@@ -17,6 +17,7 @@
 #include "game_time.h"
 #include "hero.h"
 #include "hero_keyword_replacer.h"
+#include "main_window.h"
 #include "map_rect_2d.h"
 #include "options.h"
 #include "player.h"
@@ -25,7 +26,6 @@
 #include "sound_cache.h"
 #include "sound_configurations.h"
 #include "town.h"
-#include "windows_game.h"
 
 #include "va.h"
 
@@ -680,9 +680,9 @@ void t_army_mover::mark_eluded_armies()
 	if (m_army->get_living_hero_count() == 0)
 		return;
 
-	int stealth = m_army->get_stealth_level();
+	t_skill_mastery stealth = m_army->get_stealth_level();
 
-	if (stealth < 1)
+	if (stealth < k_mastery_advanced)
 		return;
 
 	t_map_rect_2d    rect;

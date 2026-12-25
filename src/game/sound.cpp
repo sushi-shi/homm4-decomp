@@ -456,6 +456,7 @@ namespace
 		m_buffer = get_direct_sound().create_buffer(&format, m_buffer_size,
 			DSBCAPS_STATIC | DSBCAPS_CTRLPAN | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPOSITIONNOTIFY | DSBCAPS_GLOBALFOCUS
 				| DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_LOCDEFER);
+		assert(m_buffer != 0);
 		if (m_is_streamed)
 			fill_first_half();
 		else

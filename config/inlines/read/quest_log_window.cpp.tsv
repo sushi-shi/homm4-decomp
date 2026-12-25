@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_quest_log_window::close_clicked(t_button *)	48e0dd101c95	h4-townwin	read beside 2002, nothing lost
-t_quest_log_window::create_quests_windows()	bf9f07984956	h4-townwin	2002 has two calls more between the text and the button; not found
-t_quest_log_window::gather_data()	5f0b3d44ebed	h4-townwin	2002 has two calls more on the object before the cast; its declarations cost exactness
-t_quest_log_window::mini_map_clicked(t_button *, int)	ff87f73d4a17	h4-townwin	read beside 2002, nothing lost
-t_quest_log_window::scrollbar_move(t_scrollbar *, int)	30d717e94053	h4-townwin	read beside 2002, nothing lost
-t_quest_log_window::show_quests(int)	9fdd932c4b47	h4-townwin	read beside 2002, nothing lost
-t_quest_log_window::t_quest_log_window(t_window *, t_adventure_frame *)	112d2aa51179	h4-townwin	2002 stores the frame where Complete has the listener
+name	hash	note
+t_quest_log_window::close_clicked(t_button *)	48e0dd101c95	read beside 2002, nothing lost
+t_quest_log_window::create_quests_windows()	bf9f07984956	2002 declares both points first (two constructors, 8 and b) and assigns them, 173 of 173 calls with that; Complete initialises them (99.73 otherwise)
+t_quest_log_window::gather_data()	5f0b3d44ebed	2002 has two calls more on the object before the cast; its declarations cost exactness
+t_quest_log_window::mini_map_clicked(t_button *, int)	ff87f73d4a17	read beside 2002, nothing lost
+t_quest_log_window::scrollbar_move(t_scrollbar *, int)	30d717e94053	read beside 2002, nothing lost
+t_quest_log_window::show_quests(int)	9fdd932c4b47	read beside 2002, nothing lost
+t_quest_log_window::t_quest_log_window(t_window *, t_adventure_frame *)	112d2aa51179	2002 stores the frame where Complete has the listener

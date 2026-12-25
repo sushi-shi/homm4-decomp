@@ -37,7 +37,7 @@ t_screen_point get_base_point(t_animation const& animation)
 }
 
 DATA(0x00a8f15d)
-bool g_flag_extent_is_known = false;
+static bool g_flag_extent_is_known = false;
 
 } // namespace
 

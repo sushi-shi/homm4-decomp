@@ -175,14 +175,13 @@ VA(0x007167e0, 0x109)
 void t_area_spell::evaluate_overlap(t_combat_creature const& first, t_combat_creature const& second,
                                     t_ai_area_target_list& targets) const
 {
-	t_map_rect_2d first_extent;
+	t_map_rect_2d extent;
 	t_map_rect_2d second_extent;
 	int           radius = get_radius();
 
-	first_extent = get_target_extent(first, radius);
+	extent = get_target_extent(first, radius);
 	second_extent = get_target_extent(second, radius);
-
-	t_map_rect_2d extent = intersection(first_extent, second_extent);
+	extent = intersection(extent, second_extent);
 
 	if (extent.height() <= 0 || extent.width() <= 0)
 		return;
@@ -194,8 +193,9 @@ void t_area_spell::evaluate_overlap(t_combat_creature const& first, t_combat_cre
 	{
 		for (position.column = extent.left(); position.column < extent.right(); position.column++)
 		{
-			if (battlefield.is_valid(position))
-				evaluate_target(position, targets);
+			if (!battlefield.is_valid(position))
+				continue;
+			evaluate_target(position, targets);
 		}
 	}
 }
@@ -255,7 +255,7 @@ t_combat_spell::t_action_list t_area_spell::generate_combat_ai_action_list(t_com
 	evaluate_targets(targets);
 	if (targets.empty())
 		return list;
-	for (iterator = targets.begin(); iterator != targets.end(); iterator++)
+	for (iterator = targets.begin(); iterator != targets.end(); ++iterator)
 	{
 		if (best == 0 || (*iterator).value > best->value)
 		{
@@ -300,11 +300,13 @@ bool t_area_spell::can_cast(t_map_point_2d const& position) const
 
 	if (!m_battlefield.can_see_cell(*m_caster, position))
 		return false;
+
 	targets = get_targets(m_caster, position);
 
-	t_combat_creature_list::iterator iterator;
+	t_combat_creature_list::iterator iterator = targets.begin();
+	t_combat_creature_list::iterator list_end = targets.end();
 
-	for (iterator = targets.begin(); iterator != targets.end(); iterator++)
+	for (; iterator != targets.end(); iterator++)
 	{
 		if (!m_caster->is_friendly(**iterator))
 			return true;
@@ -325,13 +327,16 @@ bool t_area_spell::can_cast(t_screen_point const& point) const
 VA(0x00717470, 0x211)
 void t_area_spell::execute(t_combat_creature& target)
 {
-	t_combat_creature_list targets;
+	t_combat_creature_list           targets;
+	t_combat_creature_list::iterator iterator;
+	t_combat_creature_list::iterator list_end;
 
 	targets = get_targets(m_caster, m_target);
 
-	int                              power = m_caster->get_spell_power(m_spell, -1);
-	t_combat_creature_list::iterator iterator = targets.begin();
+	int power = m_caster->get_spell_power(m_spell, -1);
 
+	iterator = targets.begin();
+	list_end = targets.end();
 	pay_cost();
 	for (; iterator != targets.end(); iterator++)
 	{
@@ -386,12 +391,23 @@ void t_area_spell::launch(t_missile_type type, t_counted_ptr<t_combat_creature> 
 VA(0x00717a70, 0xca)
 void t_area_spell::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, int power)
 {
-	t_map_point_2d position = m_caster->get_footprint_center();
+	t_map_point_2d position;
 
-	position >>= 4;
-
+	position = get_cell(m_caster->get_footprint_center());
 	m_battlefield.set_spell(this);
 	cast(target, position, power, true);
+}
+// Dead in retail (never called).
+double t_area_spell::get_square_value(t_map_point_2d const& position) const
+{
+	t_combat_creature_list           targets;
+	t_combat_creature_list::iterator iterator;
+	double                           value = 0.0;
+
+	targets = get_targets(m_caster, position);
+	for (iterator = targets.begin(); iterator != targets.end(); ++iterator)
+		value += ai_weight(**iterator);
+	return value;
 }
 
 bool t_area_spell::get_map_point(t_screen_point const& point, t_map_point_2d& position) const
@@ -477,13 +493,14 @@ void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_p
 VA(0x00718170, 0x1aa)
 void t_area_spell::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point_2d position, t_impact_data data)
 {
-	t_combat_creature_list           targets;
-	t_combat_creature_list::iterator iterator;
-
-	t_map_point_2d cell = position >> 4;
+	t_combat_creature_list targets;
+	t_map_point_2d         cell = position >> 4;
 
 	targets = get_targets(attacker, cell);
-	iterator = targets.begin();
+
+	t_combat_creature_list::iterator iterator = targets.begin();
+	t_combat_creature_list::iterator list_end = targets.end();
+
 	play_sound();
 	for (; iterator != targets.end(); iterator++)
 		cast_on(attacker, *iterator, data.power, data.mirrored);
@@ -518,7 +535,7 @@ void t_fireball::cast(t_counted_ptr<t_combat_creature> caster, t_map_point_2d po
 {
 	t_missile_type type;
 
-	if (m_is_from_artifact && m_backpack_index >= 0)
+	if (is_potion())
 		type = k_missile_potion;
 	else
 		type = k_missile_fireball;
@@ -590,7 +607,7 @@ void t_inferno::show_impact(t_map_point_2d position, bool mirrored)
 	{
 		target = position + get_direction_offset(direction) * distance;
 		place_fireball(target, mirrored);
-		direction = (t_direction)((direction + 2) & 7);
+		direction = clockwise(direction, 2);
 	}
 }
 
@@ -709,8 +726,8 @@ t_combat_spell::t_action_list t_armageddon::generate_combat_ai_action_list(t_com
 {
 	t_action_list                    list;
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
-	double                           value = 0.0;
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
+	double value = 0.0;
 
 	for (; iterator != end; iterator++)
 	{
@@ -777,7 +794,7 @@ void t_fireball_releaser::on_idle()
 		end = m_battlefield.get_cell_center(target);
 		start = compute_origin(end, offset);
 		m_battlefield.launch_missile(k_missile_armageddon, *m_spell->get_caster(), start, end, handler, get_action_message());
-		if (m_targets.size() == 0)
+		if (m_targets.empty())
 		{
 			animation_ended();
 			suspend_idle_processing();
@@ -852,15 +869,15 @@ bool t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature> caster, t_co
 VA(0x00719a30, 0xe3)
 double t_cloud_of_confusion::ai_weight(t_combat_creature const& target) const
 {
-	if (!target.is_incapacitated() && target.get_controller() != m_caster->get_controller()
-	    && m_battlefield.get_active_creature_count(m_caster->get_controller()) >= 2 && spellcasting_is_worthwhile(m_battlefield, false)
-	    && spellcasting_is_worthwhile(m_battlefield, true) && get_approximate_lifespan(m_battlefield, target) >= 2)
-	{
-		double chance = m_caster->get_spell_chance(target, m_spell);
-
-		return target.get_ai_value_per_action() * chance * 0.01;
-	}
-	return 0.0;
+	if (target.is_incapacitated() || target.get_controller() == m_caster->get_controller())
+		return 0.0;
+	if (m_battlefield.get_active_creature_count(m_caster->get_controller()) < 2)
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, false) || !spellcasting_is_worthwhile(m_battlefield, true))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+	return target.get_ai_value_per_action() * m_caster->get_spell_chance(target, m_spell) * 0.01;
 }
 
 double t_cloud_of_confusion::get_cancel_weight(t_combat_creature const& target) const

@@ -16,7 +16,7 @@ bool t_script_display_text::read_from_map(std::streambuf& stream, int version)
 	return read_string16(stream, m_text) && (version < 1 || t_script_sequence::read_from_map(stream, version));
 }
 
-VA(0x008269D0, 0x2e)
+VA(0x008269d0, 0x2e)
 bool t_script_display_text::read(std::streambuf& stream, int version)
 {
 	if (!t_script_sequence::read(stream, version))
@@ -24,7 +24,7 @@ bool t_script_display_text::read(std::streambuf& stream, int version)
 	return read_string16(stream, m_text);
 }
 
-VA(0x00826A00, 0x6e)
+VA(0x00826a00, 0x6e)
 bool t_script_display_text::write(std::streambuf& stream) const
 {
 	if (!t_script_sequence::write(stream))
@@ -42,7 +42,7 @@ void t_script_display_text::execute_dialog(t_basic_dialog* dialog) const
 	dialog->run_modal(false);
 }
 
-VA(0x00826A70, 0x30c)
+VA(0x00826a70, 0x30c)
 void t_script_display_text::execute(t_script_context_hero const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -76,7 +76,7 @@ void t_script_display_text::execute(t_script_context_hero const& context,
 	}
 }
 
-VA(0x00826D80, 0x30c)
+VA(0x00826d80, 0x30c)
 void t_script_display_text::execute(t_script_context_town const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -144,7 +144,7 @@ void t_script_display_text::execute(t_script_context_object const& context,
 	}
 }
 
-VA(0x008273A0, 0x31b)
+VA(0x008273a0, 0x31b)
 void t_script_display_text::execute(t_script_context_army const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -179,7 +179,7 @@ void t_script_display_text::execute(t_script_context_army const& context,
 	}
 }
 
-VA(0x008276C0, 0x309)
+VA(0x008276c0, 0x309)
 void t_script_display_text::execute(t_script_context_global const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {

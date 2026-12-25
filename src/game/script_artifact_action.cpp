@@ -52,7 +52,7 @@ bool t_script_artifact_action::read_from_map(std::streambuf& stream, int version
 	return true;
 }
 
-VA(0x00821A90, 0x228)
+VA(0x00821a90, 0x228)
 bool t_script_artifact_action::read(std::streambuf& stream, int version)
 {
 	if (!t_script_stack_action::read(stream, version))
@@ -72,7 +72,7 @@ bool t_script_artifact_action::read(std::streambuf& stream, int version)
 	return true;
 }
 
-VA(0x00821CC0, 0xcb)
+VA(0x00821cc0, 0xcb)
 bool t_script_artifact_action::write(std::streambuf& stream) const
 {
 	if (!t_script_stack_action::write(stream))
@@ -89,7 +89,7 @@ bool t_script_artifact_action::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x00821D90, 0x99)
+VA(0x00821d90, 0x99)
 void t_script_artifact_action::add_icons(t_basic_dialog*                                  dialog,
                                          t_counted_ptr<t_script_action_execution_context> execution) const
 {
@@ -104,7 +104,7 @@ void t_script_artifact_action::add_icons(t_basic_dialog*                        
 	}
 }
 
-VA(0x00821E30, 0x133)
+VA(0x00821e30, 0x133)
 void t_script_give_artifact::make_adjustment(t_creature_stack* stack, t_creature_array* army,
                                              t_counted_ptr<t_script_action_execution_context>& execution) const
 {

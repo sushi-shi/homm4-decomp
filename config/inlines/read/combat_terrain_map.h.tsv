@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+operator<(const t_terrain_bit_cost &, const t_terrain_bit_cost &)	d3519ec561f8	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+t_terrain_bit_cost::t_terrain_bit_cost(unsigned long, int)	7e9ff6478673	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+t_terrain_bit_cost_array::t_terrain_bit_cost_array()	b4f911769096	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left

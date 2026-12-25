@@ -1,7 +1,7 @@
 // A spell while it is cast on the battlefield: the player chooses the target, the computer player gets its choices here.
 //
-// Evidence: the vftable 0x00982CEC and those of the derived classes; the debug map has the names. The constructor
-// (0x00611BF0) and set_artifact (0x00612870) show the members.
+// Evidence: the vftable 0x00982cec and those of the derived classes; the debug map has the names. The constructor
+// (0x00611bf0) and set_artifact (0x00612870) show the members.
 #ifndef COMBAT_SPELL_H
 #define COMBAT_SPELL_H
 

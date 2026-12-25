@@ -1,0 +1,10 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+get_brush_terrain_bit(t_terrain_type)	f7854ee5521c	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+get_terrain_bit(t_terrain_type)	d773ec3ee5ae	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+get_terrain_flags(t_battlefield &, const t_map_point_2d &, const t_combat_footprint &, const t_combat_creature *)	9471134da45c	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+t_combat_terrain_map::refresh(const t_combat_creature *)	e38a1923a946	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+t_combat_terrain_map::refresh(const t_map_rect_2d &, const t_combat_creature *)	a6e944e98894	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+t_combat_terrain_map::set_points(const t_map_rect_2d &, const t_combat_creature *)	4dae0bcaf444	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+t_combat_terrain_map::t_combat_terrain_map(int, t_battlefield &)	11aee51dbe9e	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left
+t_terrain_bit_cost_array::compute(const t_combat_creature &)	2ea09192a035	h4-combatwin	while loops with point.column++, assert(size() == 0) in compute, refresh writes into rect; no difference to 2002 left

@@ -36,7 +36,7 @@ protected:
 	t_text_window*               m_gain_window;
 	std::string                  m_text;
 	t_creature_array_window*     m_army_window;
-	int                          m_unknown_fc;
+	int                          m_unknown_fc;         // Dead in retail (never used): neither 2002 nor Complete names it
 	t_creature_array_window*     m_second_army_window; // nothing sets it if there is no second army
 };
 

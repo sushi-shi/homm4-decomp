@@ -25,9 +25,6 @@ public:
 	{
 		set_weight(weight, id_1, id_2, purpose);
 	}
-	virtual ~t_abstract_combat_ai_action()
-	{
-	}
 
 	virtual void perform_action() = 0;
 	virtual void weigh_action(t_combat_ai const& ai) = 0;

@@ -85,6 +85,9 @@ private:
 	};
 
 	// Nothing puts one into the map any more.
+	//
+	// Evidence: in 2002 build_distance_points filled it for a position, an int and the creatures of an army. That int may be the
+	// last member; the functions are not in Complete, so that nothing shows it.
 	struct t_distance_map_info
 	{
 		std::vector<t_distance_point> points;
@@ -231,10 +234,10 @@ private:
 	bool                              m_has_alternate_destination;
 	int                               m_hero_count;
 	float                             m_land_coverage;
-	int                               m_unknown_168;
+	int                               m_unknown_168; // Dead in retail (never read): -1, and 0 after the first look at the caravans
 	t_creature_array*                 m_last_army;
 	std::ofstream                     m_log;
-	std::ofstream                     m_unknown_1fc;
+	std::ofstream                     m_unknown_1fc; // Dead in retail (never used): a file for output that nobody opens
 	bool                              m_is_logging;
 	t_adventure_map&                  m_map;
 	int                               m_cell_count;

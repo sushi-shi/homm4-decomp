@@ -188,7 +188,7 @@ int t_deflate_filter::sync_compressed()
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
 	m_zlib.avail_in = pptr() - input;
 	m_crc = crc32(m_crc, m_zlib.next_in, m_zlib.avail_in);
-	for (result = deflate(&m_zlib, Z_SYNC_FLUSH); m_zlib.avail_in > 0; result = deflate(&m_zlib, Z_SYNC_FLUSH))
+	while (result = deflate(&m_zlib, Z_SYNC_FLUSH), m_zlib.avail_in > 0)
 	{
 		assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
 		if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)
@@ -245,7 +245,7 @@ int t_deflate_filter::overflow_compress(int c)
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
 	m_zlib.avail_in = pptr() - input;
 	m_crc = crc32(m_crc, m_zlib.next_in, m_zlib.avail_in);
-	for (result = deflate(&m_zlib, Z_NO_FLUSH); m_zlib.avail_in > 0; result = deflate(&m_zlib, Z_NO_FLUSH))
+	while (result = deflate(&m_zlib, Z_NO_FLUSH), m_zlib.avail_in > 0)
 	{
 		assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
 		if (m_stream.sputn(output, k_buffer_size - m_zlib.avail_out) < k_buffer_size - m_zlib.avail_out)

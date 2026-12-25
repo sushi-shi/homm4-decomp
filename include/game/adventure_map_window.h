@@ -44,6 +44,8 @@ public:
 	t_adventure_map const& get_map() const;
 	void               move_view(t_screen_point point);
 
+	virtual void paint(t_paint_surface& surface);
+
 protected:
 	virtual t_shared_ptr<t_abstract_bitmap<unsigned short> > create_back_buffer(t_screen_point const& size);
 	virtual void                                             on_rects_dirtied(std::vector<t_screen_rect> const& rects);
@@ -70,7 +72,9 @@ public:
 	}
 	t_bitmap_cursor const& get_activate_cursor() const
 	{
-		return use_boat_cursors() ? m_boat_activate_cursor : m_activate_cursor;
+		if (use_boat_cursors())
+			return m_boat_activate_cursor;
+		return m_activate_cursor;
 	}
 	t_bitmap_cursor const& get_attack_cursor() const
 	{
@@ -79,7 +83,9 @@ public:
 	virtual std::string    get_help_text(t_screen_point point) const;
 	t_bitmap_cursor const& get_move_cursor() const
 	{
-		return use_boat_cursors() ? m_boat_move_cursor : m_move_cursor;
+		if (use_boat_cursors())
+			return m_boat_move_cursor;
+		return m_move_cursor;
 	}
 	t_bitmap_cursor const& get_normal_cursor() const
 	{

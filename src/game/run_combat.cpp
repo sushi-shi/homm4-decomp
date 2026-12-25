@@ -364,6 +364,7 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 
 			result = combat.get_result();
 
+			// Evidence: a second array beside the one at the start; with that one here the function is not exact.
 			t_creature_array* armies[2] = {attacker, defender};
 			t_player*         players[2] = {attacking_player, defending_player};
 

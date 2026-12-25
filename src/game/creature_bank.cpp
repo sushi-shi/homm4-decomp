@@ -40,7 +40,7 @@ namespace
 {
 	int const k_version = 4;
 	int const k_days_after_defeat = 28;
-	int const k_maximum_start_days = 36;
+	int const k_maximum_start_days = 35;
 	int const k_gold_unit = 250;
 
 	DATA(0x00984dd8)
@@ -217,10 +217,15 @@ t_creature_bank::t_creature_bank(t_stationary_adventure_object const& other)
 	m_value = 0;
 
 	t_bank_traits const& traits = get_traits(m_type);
+	t_creature_pair      pair;
 	int                  i;
 
 	for (i = 0; i < traits.creatures.size(); i++)
-		m_growth.push_back(t_creature_pair(traits.creatures[i], 0));
+	{
+		pair.type = traits.creatures[i];
+		pair.amount = 0;
+		m_growth.push_back(pair);
+	}
 }
 
 VA(0x00648980, 0x8ba)
@@ -339,7 +344,7 @@ void t_creature_bank::initialize(t_adventure_map& map)
 {
 	t_stationary_adventure_object::initialize(map);
 	reset();
-	add_value(random(k_maximum_start_days), map);
+	add_value(random(0, k_maximum_start_days), map);
 	t_creature_array::initialize();
 	map.cache_adventure_object_state(this);
 }
@@ -352,6 +357,7 @@ bool t_creature_bank::preplacement(t_adventure_map& map, int pass)
 VA(0x00649840, 0x10)
 void t_creature_bank::read_postplacement(t_adventure_map& map)
 {
+	t_stationary_adventure_object::read_postplacement(map);
 	t_creature_array::read_postplacement(map);
 }
 
@@ -391,6 +397,7 @@ void t_creature_bank::process_new_day()
 VA(0x006498c0, 0x53e)
 void t_creature_bank::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
+	bool            is_visited = false;
 	int             player_number = get_map()->get_local_player_number();
 	std::string     text;
 	t_skill_mastery level = get_information_level();
@@ -399,9 +406,8 @@ void t_creature_bank::right_click(t_mouse_event const& event, t_adventure_frame*
 		m_visited.insert(m_visited.end(), player_number - m_visited.size() + 1, false);
 	if (level >= k_mastery_basic)
 		m_visited[player_number] = true;
-
-	bool is_visited = player_number < m_visited.size() && m_visited[player_number];
-
+	if (player_number < m_visited.size())
+		is_visited = m_visited[player_number];
 	if (!is_visited)
 		text = get_text("help");
 	else if (empty())
@@ -427,7 +433,9 @@ t_reward_artifact_type get_artifact_type(t_artifact const& artifact, bool has_po
 		return k_reward_potion;
 	if (type == k_artifact_parchment)
 	{
-		switch (artifact.get_effects()[0]->get_level())
+		t_artifact_effect_list const& effects = artifact.get_effects();
+
+		switch (effects.front()->get_level())
 		{
 			case 1:
 				return k_reward_parchment_1;
@@ -441,9 +449,11 @@ t_reward_artifact_type get_artifact_type(t_artifact const& artifact, bool has_po
 				return k_reward_parchment_5;
 		}
 	}
-	else if (type == k_artifact_scroll)
+	if (type == k_artifact_scroll)
 	{
-		switch (artifact.get_effects()[0]->get_level())
+		t_artifact_effect_list const& effects = artifact.get_effects();
+
+		switch (effects.front()->get_level())
 		{
 			case 1:
 				return k_reward_scroll_1;
@@ -723,9 +733,9 @@ void t_creature_bank::set_reward()
 		int amount = 0;
 
 		if (start_shares > 0)
-			amount += traits.start_materials[i] * start_value / start_shares;
+			amount += start_value * traits.start_materials[i] / start_shares;
 		if (growth_shares > 0)
-			amount += traits.growth_materials[i] * growth_value / growth_shares;
+			amount += growth_value * traits.growth_materials[i] / growth_shares;
 		amount /= k_material_value[i];
 		m_materials[i] = amount;
 
@@ -752,7 +762,7 @@ bool t_creature_bank::write(std::streambuf& stream) const
 		::write(stream, &m_growth[i], sizeof(t_creature_pair));
 	put<unsigned int>(stream, m_value);
 	put<unsigned char>(stream, m_visited.size());
-	if (!m_visited.empty())
+	if (m_visited.size() > 0)
 		::write(stream, m_visited.begin(), m_visited.size());
 	m_materials.write(stream);
 	put<unsigned char>(stream, m_artifacts.size());

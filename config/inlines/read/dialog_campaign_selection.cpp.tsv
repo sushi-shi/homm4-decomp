@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+are_campaigns_available(t_expansion_version)	02dbdc48960f	names1	Complete's own, not in 2002; read, nothing written out
+get_grayed_splashscreen_cache(int, t_expansion_version)	c062da8d8b7f	names1	Complete's own, not in 2002; read, nothing written out
+get_splashscreen_cache(int, t_expansion_version)	d5ceaa9379f5	names1	Complete's own, not in 2002; read, nothing written out
+t_campaign_selection_dialog::cancel_clicked(t_button *)	48e0dd101c95	names1	equal to 2002
+t_campaign_selection_dialog::create_buttons()	77adff839795	names1	2002 had six functions, one for each campaign, and no versions; read, nothing written out
+t_campaign_selection_dialog::create_icons()	396a66b294b2	names1	equal to 2002
+t_campaign_selection_dialog::do_campaign_dialog(t_standard_campaign_id)	1655191bef0f	names1	Complete's own, not in 2002; read, nothing written out in this signature
+t_campaign_selection_dialog::initialize()	e32ccdcf1a95	names1	2002 called an empty create_text at the end, Complete does not
+t_campaign_selection_dialog::t_campaign_selection_dialog(t_window *, t_expansion_version)	01216560a42e	names1	2002 had no version argument; the rest is the same

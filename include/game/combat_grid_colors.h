@@ -1,7 +1,7 @@
 // The colors of the grid that the player can lay over the battlefield, for each terrain.
 //
-// Evidence: new in Complete; all names are ours. 0x005FEE40 reads them from a table of the resource files, and show_combat_grid
-// (0x00588B60) uses them.
+// Evidence: new in Complete; all names are ours. 0x005fee40 reads them from a table of the resource files, and show_combat_grid
+// (0x00588b60) uses them.
 #ifndef COMBAT_GRID_COLORS_H
 #define COMBAT_GRID_COLORS_H
 

@@ -28,7 +28,7 @@ void t_script_win_game::do_action(t_adventure_map* map, t_player* player,
 		frame->game_over(k_game_over_lost, player->get_team(), true);
 }
 
-VA(0x00837A30, 0x40)
+VA(0x00837a30, 0x40)
 void t_script_lose_game::do_action(t_adventure_map* map, t_player* player,
                                    t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -47,14 +47,14 @@ void t_script_lose_game::do_action(t_adventure_map* map, t_player* player,
 	frame->evaluate_victory_condition();
 }
 
-VA(0x00837A70, 0xe)
+VA(0x00837a70, 0xe)
 void t_script_action_disable_std_victory_condition::do_action(t_adventure_map* map, t_player* player,
                                                               t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	map->set_standard_victory_condition(false);
 }
 
-VA(0x00837A80, 0xe)
+VA(0x00837a80, 0xe)
 void t_script_action_enable_std_victory_condition::do_action(t_adventure_map* map, t_player* player,
                                                              t_counted_ptr<t_script_action_execution_context>& execution) const
 {

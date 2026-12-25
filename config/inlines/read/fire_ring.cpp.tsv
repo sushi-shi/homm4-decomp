@@ -5,7 +5,7 @@ t_fire_ring::begin_remote_casting(const t_combat_target_list &)	c8af97f92045	Com
 t_fire_ring::can_cast(const t_screen_point &) const	f4346a452c18	equal to 2002
 t_fire_ring::can_cast(const t_screen_point &, t_counted_ptr<t_combat_creature> &, t_map_point_2d &, t_combat_creature_list &, std::string *) const	634258981a7a	equal to 2002
 t_fire_ring::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	121a1a3c011f	equal to 2002
-t_fire_ring::execute(t_combat_creature &)	4d045d2c0619	not looked at on 25 December 2025; untried: which two ints of ours are one in 2002, by the version of 1.0
+t_fire_ring::execute(t_combat_creature &)	4d045d2c0619	not looked at on 25 December 2026; untried: which two ints of ours are one in 2002, by the version of 1.0
 t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature>, int)	c755796cb95c	equal to 2002
 t_fire_ring::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
 t_fire_ring::get_basic_target_list(t_battlefield &, const t_combat_creature *, t_combat_creature_list &)	4fc072db4725	equal to 2002

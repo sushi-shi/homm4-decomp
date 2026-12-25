@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 estimate_outcome(t_creature_array &, t_creature_array &)	6ab90cc268e5	equal to 2002
-get_outcome_text(t_creature_array &)	19c3834dbae9	not looked at on 25 December 2025; untried: nothing, the call that nobody reads leaves no trace
+get_outcome_text(t_creature_array &)	19c3834dbae9	not looked at on 25 December 2026; untried: nothing, the call that nobody reads leaves no trace
 run_estimate(t_creature_array &, t_creature_array &, float)	408fe6365aa6	compiled without the escape data and the two magic dampeners, Complete's, in the order of 2002's constructor of t_simulated_combat (armies with their players, map, position, town): equal

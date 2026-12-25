@@ -23,15 +23,15 @@ choose_height(t_battlefield_terrain_map &, const t_map_rect_2d &, const t_map_po
 choose_terrain(const t_adventure_map &, t_battlefield_terrain_map &, const t_level_map_point_2d &, t_combat_random_number_generator &)	1ea6fb7bec6f	as in 2002 but for the arguments of the combat's random numbers; compiled so: equal
 create_river(t_battlefield_terrain_map &, t_combat_random_number_generator &)	65a5b7016568	as in 2002 but for the arguments of the combat's random numbers; compiled so: equal
 draw_river(t_battlefield_terrain_map &, const t_map_point_2d &, const t_map_point_2d &, t_combat_random_number_generator &)	59ab845b4ede	as in 2002 but for the arguments of the combat's random numbers; compiled so: equal
-get_alternate_texture(t_terrain_type)	68b11419efd5	tried 25 December 2025: nothing compiled; untried: two early returns of a constant in front of memset, or a table filled by hand
+get_alternate_texture(t_terrain_type)	68b11419efd5	tried 25 December 2026: nothing compiled; untried: two early returns of a constant in front of memset, or a table filled by hand
 get_battlefield_preset_map_resource_attacker(t_town_type)	5dced3429dba	equal to 2002
 get_battlefield_preset_map_resource_bridge(t_combat_type)	8ecf1e8ca54f	equal to 2002
 get_battlefield_preset_map_resource_defender(t_town_type)	bddf4608aa22	equal to 2002
 get_battlefield_preset_map_resource_single(t_town_type)	e5184507f63d	equal to 2002
-get_preferred_texture(t_terrain_type)	7deade9cb006	tried 25 December 2025: nothing compiled; untried: as get_alternate_texture
+get_preferred_texture(t_terrain_type)	7deade9cb006	tried 25 December 2026: nothing compiled; untried: as get_alternate_texture
 get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > &, t_town_type, t_town_type, const t_adv_map_point &)	09353ae374f8	compiled with the two armies, their is_boat() and get_boat_type() instead of the two types, == true and == false in the second and third condition, and three locals that nothing uses (two ints and a bool, set at the start): equal; else and size() != 0 stand in the source now; before: 2002 takes the two creature arrays and has other code (0x3e0); Complete's version is decided by the bytes
 get_terrain(const t_adventure_map &, const t_level_map_point_2d &)	96621d30b7cc	equal to 2002
-get_terrain_weights(const t_adventure_map &, int *, const t_level_map_point_2d &, const t_map_point_2d &)	59e8af4b380c	tried 25 December 2025: nothing compiled, 1.0 and Complete compared by eye; untried: a size of the array as a local in front of memset, the shift through a local of its own
+get_terrain_weights(const t_adventure_map &, int *, const t_level_map_point_2d &, const t_map_point_2d &)	59e8af4b380c	tried 25 December 2026: nothing compiled, 1.0 and Complete compared by eye; untried: a size of the array as a local in front of memset, the shift through a local of its own
 hero_model_cheat(t_battlefield &, t_cheating_state)	077839c36f18	compiled without the last argument of ok_dialog: equal
 is_all_snow(t_battlefield_terrain_map &, const t_map_point_2d &, int)	53f0615a6ded	same calls; 2002 has 10 words of locals or more, ours 7: from 10 on the frame is filled by rep stosd, which is 10 bytes shorter here; compiled with three more: equal
 is_river(const t_adventure_map &, const t_level_map_point_2d &)	ebc3bc842ffa	equal to 2002
@@ -100,7 +100,7 @@ t_combat_window::process_action_messages()	49aac2f2247b	Complete's own, not in 2
 t_combat_window::process_message(t_counted_ptr<t_network_message>)	8aa1ee232259	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_retreat_messages()	003d69427661	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::process_start_messages()	953cdb2d68f1	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions; exact with SP5, 4 tuples short with RTM
-t_combat_window::quit()	6df10b886964	not looked at on 25 December 2025; untried: the five calls as a test of the network session
+t_combat_window::quit()	6df10b886964	not looked at on 25 December 2026; untried: the five calls as a test of the network session
 t_combat_window::remove_termination_listener(t_combat_termination_listener *)	b6af270a83ee	Complete's own, not in 2002; read beside the Mac 2.2.2, same loop
 t_combat_window::retreat_click(t_button *)	e535e9b85ca2	as in 2002 but for the network and the fourth argument of ok_dialog; compiled so: equal
 t_combat_window::save_game()	a6c9789e3d41	compiled without a result and with a t_saved_combat on the stack, &saved_combat for write_saved_game: all 14 calls; the rest are three bytes at each use of this and one long jump, because that object is larger today

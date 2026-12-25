@@ -1337,7 +1337,7 @@ DATA(0x00a98a68)
 static t_external_string const k_text_dig_on_bridge("dig_on_bridge.dialog");
 
 DATA(0x00a50f88)
-static char const* const k_dig_holes[] = {
+static char const* k_dig_holes[] = {
 	"cracks-holes.hole01",
 	"cracks-holes.hole02",
 };
@@ -5568,7 +5568,9 @@ void t_adventure_frame::toggle_players_as_ai(bool enabled)
 		{
 			t_player& player = get_map()->get_player(i);
 
-			player.set_to_player(s_saved_players[i].is_computer, s_saved_players[i].is_local, s_saved_players[i].network_id);
+			t_saved_player& saved = s_saved_players[i];
+
+			player.set_to_player(saved.is_computer, saved.is_local, saved.network_id);
 		}
 	}
 }

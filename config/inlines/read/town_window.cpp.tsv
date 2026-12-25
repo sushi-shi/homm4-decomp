@@ -55,7 +55,7 @@ t_town_window::create_army()	02477218ea76	h4-townwin	read beside 2002, nothing l
 t_town_window::create_building_image(t_town_building, int)	52120fd680ff	h4-townwin	read beside 2002, nothing lost
 t_town_window::create_building_windows()	07d35f0f592e	h4-townwin	the listener block is Complete's; 84.53, wants 7 to 18 tuples more
 t_town_window::create_buildings()	0ffc67008345	h4-townwin	read beside 2002, nothing lost
-t_town_window::create_buttons()	6b01c3699f02	h4-townwin	shape of 2002; 99.07, wants 13 to 78 tuples fewer
+t_town_window::create_buttons()	6b01c3699f02	h4-townwin	shape of 2002; exact since m_background is a t_window*
 t_town_window::create_creature_detail()	0edc913e84cc	h4-townwin	read beside 2002, nothing lost
 t_town_window::create_dwelling_icons()	0a8aa8a26b6e	h4-townwin	read beside 2002, nothing lost
 t_town_window::create_garrison_window()	fc97fae9c626	h4-townwin	the checks for the network and the frame argument of the dialogs are Complete's
@@ -98,7 +98,7 @@ t_town_window::setup_temp_army()	396949894747	h4-townwin	four bytes; not found
 t_town_window::show_icon_detail(t_button *)	1bd1a0a7b8a6	h4-townwin	read beside 2002, nothing lost
 t_town_window::show_text_detail(t_button *)	91234d86574f	h4-townwin	read beside 2002, nothing lost
 t_town_window::skeleton_transformer(t_button *)	84302b4375c6	h4-townwin	read beside 2002, nothing lost
-t_town_window::t_town_window(t_town *, t_army *, t_adventure_frame *)	c479d3d71c10	h4-townwin	2002 stores the frame where Complete has the listener; 99.50, wants 8 to 47 tuples fewer
+t_town_window::t_town_window(t_town *, t_army *, t_adventure_frame *)	c479d3d71c10	h4-townwin	2002 stores the frame where Complete has the listener; exact since m_background is a t_window* and border a t_bitmap_layer_window*
 t_town_window::town_menu(t_button *)	945c63ce3924	h4-townwin	read beside 2002, nothing lost
 t_town_window::trigger_temporary_army_events()	845176de1947	h4-townwin	2002 is 12 bytes longer; not found
 t_town_window::university(t_button *)	6e3962fde288	h4-townwin	2002 lacks Complete's check of the player or an argument, else the same

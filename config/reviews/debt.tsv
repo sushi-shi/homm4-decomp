@@ -754,3 +754,4 @@ call 2002 lacks	src/game/battlefield_window.cpp	t_counted_ptr<t_battlefield>::op
 call 2002 lacks	src/game/player.cpp	t_counted_ptr<t_sanctuary>::operator->*	The loop that sorts the sanctuaries is newer than the debug build, where the function only calls push_front.
 call 2002 lacks	src/game/script_give_skill.cpp	list<t_skill>::*() const*	The loop over the skills that the hero got is newer than the debug build, which has no context of an execution.
 call 2002 lacks	src/game/dialog_campaign_selection.cpp	t_counted_ptr<t_multi_scenario_campaign_file_header>::operator[*]*	The call of check_carryin_data is newer than the debug build.
+call 2002 lacks	src/game/battlefield.cpp	t_counted_ptr<t_combat_context>::operator->*	The statement is newer than the debug build, whose spellbook window takes no adventure frame. With a local for the context the release code differs.

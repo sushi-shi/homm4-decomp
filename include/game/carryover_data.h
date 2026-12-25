@@ -87,8 +87,8 @@ private:
 	bool write(std::streambuf& stream, bool with_scores) const;
 
 	std::vector<t_carryover_artifact>                   m_artifacts[k_artifact_type_count];
-	std::vector< t_counted_ptr<t_hero_carryover_data> > m_heroes[k_max_players];
-	std::vector< t_counted_ptr<t_hero_carryover_data> > m_human_heroes;
+	std::vector< t_counted_ptr<t_hero_carryover_data> > m_heroes[k_max_players]; // heaps, the most powerful hero first
+	std::vector< t_counted_ptr<t_hero_carryover_data> > m_human_heroes;          // the same
 	std::vector<t_scenario_score>                       m_scenario_scores;
 }; // SIZE(t_carryover_data, 0x1008)
 

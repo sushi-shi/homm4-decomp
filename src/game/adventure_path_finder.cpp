@@ -38,6 +38,7 @@ struct t_path_step
 
 static int const k_enemy_penalty = std::numeric_limits<int>::max(); // for the first cell in the reach of an enemy
 
+// How long a detour is as bad as a barrier of 1 and as a danger of 1; a cell of a dirt road is 100.
 static float const          k_barrier_weight = 10.0f;
 static float const          k_danger_weight = 1500.0f;
 static unsigned short const k_path_data_version = 0;
@@ -58,6 +59,7 @@ namespace
 		dest.visible_enemy_can_attack = source.visible_enemy_can_attack;
 	}
 
+	// The enemy and enemy_can_attack are not saved.
 	VA(0x004fd680, 0x3f4)
 	bool write_path_data(std::streambuf& stream, t_adventure_path_data const& data)
 	{
@@ -221,6 +223,7 @@ void t_adventure_path_finder::initialize()
 
 	int radius = m_army->get_patrol_radius();
 
+	// The game shows no danger that is farther than three cells away.
 	if (m_path_type == k_path_search_shown_danger && (m_army->get_patrol_type() == k_patrol_none || radius > 3))
 		radius = 3;
 	m_area_radius = radius + 1;
@@ -299,6 +302,7 @@ bool t_adventure_path_finder::push(t_path_step& step)
 		case k_path_search_14:
 			if (!data.was_visited)
 			{
+				// outside of the 5 x 5 cells around the start
 				int column = step.to.column - m_start.column + 2;
 				int row = step.to.row - m_start.row + 2;
 
@@ -336,6 +340,8 @@ bool t_adventure_path_finder::push(t_path_step& step)
 	}
 }
 
+// Whether the step may go to a cell that is blocked: onto an object that it sets off, and in a
+// search for dangers, which marks the cell but does not go on from it.
 VA(0x004fe990, 0xea)
 bool t_adventure_path_finder::enter_blocked_tile(t_path_step& step)
 {
@@ -365,6 +371,8 @@ t_adventure_object* t_adventure_path_finder::check_trigger(t_path_step& step) co
 	return step.trigger;
 }
 
+// Whether the step may lead over water or ashore. It gets the state behind it, and what a ship
+// costs that has to be called or built first.
 VA(0x004fea80, 0x474)
 bool t_adventure_path_finder::check_water(t_path_step& step)
 {
@@ -395,7 +403,10 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 				step.to.state = k_army_path_on_land;
 			return true;
 		}
-		// A ship does not go between two cells of land.
+		// A ship does not cut a corner of the land. From S it gets to x only by the third cell:
+		//
+		//     # x
+		//     S ~
 		if (step.direction & 1)
 		{
 			t_adv_map_point point;
@@ -452,6 +463,9 @@ bool t_adventure_path_finder::check_water(t_path_step& step)
 	return true;
 }
 
+// Whether a computer player dares the step. It gets the part of the army's value that it may cost:
+// a fight with an enemy that reaches the cell, what the object there takes, and the danger of a
+// cell where the army ends its day.
 VA(0x004fef00, 0x280)
 bool t_adventure_path_finder::check_danger(t_path_step& step) const
 {
@@ -484,6 +498,7 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 	else
 	{
 		step.to.movement_left = step.from.movement_left - step.to.move_cost;
+		// An army that can hardly go on is taken to stop there.
 		if (step.from.movement_left <= 400 && step.to.is_dangerous)
 		{
 			step.to.danger += danger;
@@ -553,6 +568,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 
 		t_adventure_path_data const& data = m_path_map.get(step.from, true);
 
+		// a shorter way to the cell was found since
 		if (step.from.adjusted_move_cost > data.adjusted_move_cost)
 			continue;
 		// The debug build has two assertions here; what they say is a guess.
@@ -609,6 +625,7 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 			else
 			{
 				step.to.move_cost = terrain_costs[step.tile->get_terrain()];
+				// a road counts only from cell to cell
 				if (tile.get_road_type() != k_road_none && step.tile->get_road_type() != k_road_none)
 				{
 					if (step.tile->get_road_type() == k_road_dirt)
@@ -617,8 +634,9 @@ void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsi
 						step.to.move_cost = 75;
 				}
 			}
-			if (step.direction & 1)
+			if (step.direction & 1) // over a corner of the cell
 				step.to.move_cost += step.to.move_cost / 2;
+			// going on board and ashore takes the rest of the day
 			if (step.to.state != step.from.state)
 				step.to.move_cost = step.from.movement_left;
 			if (m_path_type == k_path_search_destinations)
@@ -687,6 +705,7 @@ bool t_adventure_path_finder::validate_danger(t_adventure_path_point const& poin
 
 	if (column < 0 || column >= m_area_size || row < 0 || row >= m_area_size)
 		return false;
+	// The way may come to the edge of the area, but not go along it.
 	if (column == 0 || row == 0 || column == m_area_size - 1 || row == m_area_size - 1)
 	{
 		column = point.previous.column - m_start.column + m_area_radius;

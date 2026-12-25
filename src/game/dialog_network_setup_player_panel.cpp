@@ -384,6 +384,7 @@ void t_network_setup::t_player_panel::previous_alignment()
 	select_alignment(m_alignment);
 }
 
+// Both tests of the number say the same. One below 0 does not pass either: size() is unsigned.
 VA(0x006ea660, 0x152)
 void t_network_setup::t_player_panel::select_alignment(int index)
 {

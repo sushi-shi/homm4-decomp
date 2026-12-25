@@ -230,6 +230,9 @@ with `this` far from EBP. In `t_stack_with_backpack::read_from_map` these two ga
 class, which only returns true and leaves nothing in the release code but other decisions of the inliner.
 
 - The debug build is older than Complete. A difference can be a real change, and then the release code decides.
+- It still proves the rest of a function that Complete changed. Take Complete's additions out of a copy and compare that one. For
+  `t_adventure_frame::evaluate_victory_condition` the copy has all 126 calls at their places, and it needs `is_out` in the first loop
+  and `owner` in the last branch for it.
 - A call that only the debug build has is not always debug text: `t_abstract_combat_creature::redistribute_artifacts` asks three
   virtual functions there, while the releases of March and July 2002 have Complete's code, which asks one.
 - Offsets do not name what is called, nor show constants, offsets of members or the direction of a comparison.

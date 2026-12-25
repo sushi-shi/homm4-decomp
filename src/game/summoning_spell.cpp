@@ -58,6 +58,9 @@ static t_combat_spell_registration<t_summoning_spell> const k_summoning_registra
 DATA(0x00acef08)
 static t_external_string const k_text_no_room("summoning_no_room.spell");
 
+// Retail bug: north and northeast are neighbors, but their numbers differ by 7. So if a caster
+// that looks northeast has no room there, the new creature comes to the east, and the north is
+// the last choice.
 VA(0x0087bac0, 0x307)
 bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature* creature)
 {
@@ -175,6 +178,11 @@ bool t_summoning_spell::begin_casting()
 	return true;
 }
 
+double t_summoning_spell::get_cancel_weight(t_combat_creature const& target) const
+{
+	return 0.0;
+}
+
 VA(0x0087c1c0, 0x1c8)
 void t_summoning_spell::execute(t_combat_creature& caster)
 {
@@ -198,7 +206,33 @@ void t_summoning_spell::execute(t_combat_creature& caster)
 	play_sound();
 }
 
-static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d const& position);
+// The distance of the next enemy, 1 if there is none.
+static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d const& position)
+{
+	t_battlefield&                   battlefield = creature.get_battlefield();
+	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
+	t_combat_creature_list::iterator end = battlefield.creatures_end();
+	int                              result = 1;
+	bool                             is_first = true;
+
+	for (; iterator != end; ++iterator)
+	{
+		t_combat_creature* other = *iterator;
+
+		if (other->get_number() == 0)
+			continue;
+		if (other->belongs_to_defender() == creature.get_controller())
+			continue;
+
+		int distance = other->get_edge_distance(position);
+
+		if (!is_first && distance >= result)
+			continue;
+		is_first = false;
+		result = distance;
+	}
+	return result;
+}
 
 VA(0x0087c390, 0x3b7)
 double get_summoning_value(t_combat_creature const& caster, t_combat_creature const& target, t_creature_type type, int number)
@@ -231,34 +265,6 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 			value = ranged_value;
 	}
 	return get_friendly_weighing_factor(battlefield, caster.get_controller()) * number * value;
-}
-
-// The distance of the next enemy, 1 if there is none.
-static int get_closest_enemy(t_combat_creature const& creature, t_map_point_2d const& position)
-{
-	t_battlefield&                   battlefield = creature.get_battlefield();
-	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
-	t_combat_creature_list::iterator end = battlefield.creatures_end();
-	int                              result = 1;
-	bool                             is_first = true;
-
-	for (; iterator != end; ++iterator)
-	{
-		t_combat_creature* other = *iterator;
-
-		if (other->get_number() == 0)
-			continue;
-		if (other->belongs_to_defender() == creature.get_controller())
-			continue;
-
-		int distance = other->get_edge_distance(position);
-
-		if (!is_first && distance >= result)
-			continue;
-		is_first = false;
-		result = distance;
-	}
-	return result;
 }
 
 VA(0x0087c750, 0x31a)
@@ -301,11 +307,6 @@ void t_summoning_spell::begin_remote_casting(t_combat_target_list const& targets
 	begin_casting();
 }
 
-double t_summoning_spell::get_cancel_weight(t_combat_creature const& target) const
-{
-	return 0.0;
-}
-
 VA(0x0087caf0, 0xb2)
 void t_summoning_spell::initiate_remote_casting()
 {
@@ -314,7 +315,7 @@ void t_summoning_spell::initiate_remote_casting()
 
 namespace
 {
-// Makes a copy of a creature that fights for the caster.
+// Create Illusion and Phantom Image: makes a copy of a creature that fights for the caster.
 class t_summon_phantom : public t_combat_spell_single_target
 {
 public:

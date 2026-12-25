@@ -137,7 +137,21 @@ that live at the same time and came before it. A value that is used as a byte ne
 value lives and three of these four are in use, the groups there that can do without lose all four (`byteRegisterKept`,
 `byteRegisterLeft`).
 
-If too many values live at one place, the compiler cuts one of them in two, and all begins again with the priorities.
+### After a cut
+
+If too many values live at one place, the compiler cuts one of them, often a constant: each stretch that uses it becomes a group,
+with a load in front. Then a new round begins. Blocks without a cut value keep what was worked out for them, the priorities too. Two
+places in the code show such a round:
+
+- **`p - 4` in the register of `p`.** For `t = p - c`, a `lea`, the group of `t` gets the - 1 for the register of `p` only if its
+  block is worked out again after `p` got one. So `p ? p - 4 : 0` ends as `add eax, -4` where a value was cut between the two choices,
+  and as `lea ecx, [eax-4]` where none was. The source is the same in both. In `t_adventure_frame::~t_adventure_frame` the group of
+  `t` and that of another address had the same priority. One local in a function that is copied into the next block turned them.
+- **The order of loads.** The loads in front of a block stand in the order of the group numbers. A cut takes the groups by ascending
+  number, and each new group takes the number that was released last. So the order often turns round. All lives of a variable get
+  their first numbers together, where the variable is first used: with one `int i` for two loops, the `i` of the second loop has a
+  lower number than a variable that is first used between them. `t_adventure_frame::evaluate_victory_condition` loads `text_count` before
+  `i` for that reason.
 
 ## Temporaries
 

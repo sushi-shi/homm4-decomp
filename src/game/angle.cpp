@@ -29,6 +29,8 @@ int get_difference(int angle_1, int angle_2)
 	return result;
 }
 
+// The nearest direction. The angle is doubled because half of 45 is no whole number: 23 degrees are
+// (46 + 45) / 90 = 1, the east.
 VA(0x0051edd0, 0x21)
 t_direction get_direction(int angle)
 {
@@ -52,8 +54,11 @@ int get_angle(t_map_point_2d const& start, t_map_point_2d const& end)
 	return get_angle(end - start);
 }
 
-// The angle on the map between two points of the screen, where a cell is twice
-// as wide as it is high.
+// The angle on the map between two points of the screen, where a cell is twice as wide as it is
+// high.
+//
+// Retail bug: the height has to be doubled for that and not halved. From (0, 0) to (100, 50) the
+// screen shows a row of cells, southeast on the map, and the result is 59 instead of 90 degrees.
 VA(0x0051eed0, 0x5a)
 int get_map_angle(t_screen_point const& start, t_screen_point const& end)
 {

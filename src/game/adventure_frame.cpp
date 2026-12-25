@@ -4396,7 +4396,7 @@ void t_adventure_frame::kingdom_trade()
 
 	for (int i = 0; i < m_map->get_player_count(); i++)
 	{
-		t_player& player = m_map->get_player(i);
+		t_player& player = *m_map->get_players()[i];
 
 		if (is_ally(&m_map->get_local_player(), &player))
 		{

@@ -932,9 +932,7 @@ bool t_creature_array::preplacement(t_adventure_map& map, int pass, t_player* pl
 	bool result = false;
 
 	for (int i = 0; i < k_size; i++)
-	{
 		result = m_stacks[i]->preplacement(map, pass, player) || result;
-	}
 	return result;
 }
 

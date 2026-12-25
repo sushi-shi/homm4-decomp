@@ -573,13 +573,13 @@ t_creature_type get_summoned_creature(t_spell spell)
 }
 
 VA(0x00865520, 0x1a)
-int get_mage_guild_spell_count(int level, bool is_neighbour)
+int get_mage_guild_spell_count(int level, bool is_neighbor)
 {
 	DATA(0x009951d0)
 	static int const k_counts[2][5] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
 
 	assert(level >= 1 && level <= 5);
-	return k_counts[is_neighbour][level - 1];
+	return k_counts[is_neighbor][level - 1];
 }
 
 VA(0x00865540, 0x14)

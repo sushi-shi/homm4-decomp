@@ -61,8 +61,8 @@ t_ai_spell_type get_ai_spell_type(t_spell spell);
 int             get_ai_spell_value(t_spell spell);
 // The power for a hero of that level (0 for creatures), or how many creatures the spell summons.
 int             get_basic_spell_power(t_spell spell, int level, int percentage);
-// How many spells of a level a mage guild gets, from its own alignment or from a neighbouring one.
-int             get_mage_guild_spell_count(int level, bool is_neighbour);
+// How many spells of a level a mage guild gets, from its own alignment or from a neighboring one.
+int             get_mage_guild_spell_count(int level, bool is_neighbor);
 std::string     get_mage_guild_text(t_spell spell); // for a hero in a mage guild
 std::string     get_short_spell_name(t_spell spell);
 t_spell         get_spell(std::string keyword); // k_spell_none if there is no such keyword

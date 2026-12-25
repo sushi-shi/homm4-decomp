@@ -503,3 +503,5 @@ include/game/window_paint_surface.h	0	0	-
 src/game/window_paint_surface.cpp	5	0	-
 include/game/window_rect.h	1	0	-
 include/game/windows_rect.h	2	0	-
+include/game/town.h	13	0	-
+src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known

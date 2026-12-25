@@ -81,8 +81,8 @@ device for the inliner	src/game/resurrection_spell.cpp	std::string*reason;*	Nobo
 device for the inliner	src/game/town.cpp	t_skill_set*required_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*excluded_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	m_tavern_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
-device for the inliner	src/game/town.cpp	has_abbey_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	has_seminary_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	has_university_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	needs_skills = !has_*_skills;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	m_school_skills = *_skills;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	m_prisoners.clear();	Chosen for the match, not proven: the note above the function has the cost.

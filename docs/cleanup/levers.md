@@ -17,3 +17,22 @@ once the whole executable matches, the work goes on here, and a row goes away wh
 | `0x00577b00` `t_battlefield::mark_gate` | `battlefield` | the braces of the inner loop, as in `gate_is_blocked`: 2 tuples. `open_gate` `0x00577ba0` and `check_gate_close` `0x00577c30` are exact by it | both callers call it in every release and in the debug build, so it costs 175 or more; the text without the braces costs 174. Twelve forms are enough, and nothing tells them apart |
 | `0x005f4660` `t_combat_creature::append_handler` | `combat_creature` | the closing `return;` | at the end of the original stands a second destructor of the parameter `handler` that nothing reaches, in version 1.0 too, as if the function had a second exit |
 | `0x0068f1f0` `t_dialog_caravan_creation::update_text_and_creators` | `dialog_caravan_creation` | braces round the twelve single statements that set the text of a purchase: 24 tuples | the original costs 17 to 57 tuples more than without them, and the first release bears up to 47. Without `can_act()` the text is equal to the debug build in every byte |
+
+## Placeholders of the link
+
+LINK met objects and names in the original that left no code in it, and still they decide bytes: it counts them in the Rich header,
+whose checksum decides where the PE header stands, and they move the entries of the import tables. Where no source and no library
+shows them, C files of ours or a stand-in names something in their place. If the number or the order of one of them ever contradicts
+another section, it goes first. "Chosen" means: met and dropped by the original's LINK; only their number is known, the names are
+chosen.
+
+| Where | What | Proven | Not proven |
+| --- | --- | --- | --- |
+| `gamespy_query.c`, `gamespy_platform.c` | what they call: `ntohs`, `bind`, `htonl`, `recvfrom`, `select`, `sendto`; `WSAStartup`, `WSACleanup`, `ioctlsocket`, `setsockopt`, `GetTickCount`, `QueryPerformanceCounter`, `clock` | 13 names of WSOCK32 and two of KERNEL32 were dropped, behind the last C++ object. `clock`: its object is in the program | the names of Windows. GameSpy's published kit of about that time, compiled with our compiler, names these, and its initialized data has the size of the game's |
+| the same | `.bss`: 792 and 260 bytes | 2,876 bytes for all files of the library | the parts: they are those of the same kit |
+| `gamespy_rest_1.c` | `strncpy`, `_strdup`, `tolower`, `strchr` | their objects stand in this order in front of `clock`'s in the program | that this file names them |
+| the same | `send`, `recv`, `WSAGetLastError` | three more names of WSOCK32 | chosen |
+| the same | `strlwr` | one alias of `OLDNAMES.LIB` and one object of LIBCMT that left nothing in the program, both only since GameSpy came in | chosen |
+| the same | 1,820 bytes of `.bss` | the rest of the 2,876 | that one file has them |
+| `gamespy_rest_2.c` to `gamespy_rest_4.c` | nothing | the Rich header counts nine C objects: two for SmartHeap, three with data, and four more | all else |
+| `DROPPED` in `scripts/homm4/build/vendor.py` | `HeapReAlloc`, `HeapSize`, named by the stand-in for SmartHeap | two names of KERNEL32 stood in front of `FindClose`, brought by a library. `HeapReAlloc` is one, since the runtime names it only later | `HeapSize` is chosen |

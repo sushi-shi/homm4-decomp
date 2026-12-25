@@ -37,6 +37,10 @@ from homm4.core.project import SPEC, directx, find_ci, toolchain
 IMPORTS = tables.RETAIL / "vendor-imports.tsv"
 STAND_INS = tables.RETAIL / "stand-ins.tsv"
 FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss": 0xC0400080}
+#: Library -> what dropped functions of a stand-in named, which LINK met and dropped with them. In KERNEL32's import table two names
+#: are missing in front of FindClose that only the libraries can have brought: HeapReAlloc is one, since the runtime names it too late.
+#: Of the other only the number is known, the name is chosen (docs/cleanup/levers.md).
+DROPPED = {"haw32m": ("HeapReAlloc", "HeapSize")}
 WORD, SHORT = 0xC0300040, 0xC0200040
 
 
@@ -177,7 +181,8 @@ def stand_in(rows: list[dict[str, str]], imports: dict[str, str]) -> bytes:
             symbols += [coff.Symbol(text, rva - start, number, kind, coff.EXTERNAL) for text in public_names()[rva]]
     # LINK loads what the object needs in the order of these symbols: that of the hints and of the runtime in the original.
     needed = [outside[rva] for rva in sorted(outside, key=lambda rva: image.dword(rva) if rva in slots else rva)]
-    return coff.Coff(sections, [*identity(compiler(rows[0])), *anchors, *symbols, *commons.values(), *needed]).write()
+    dropped = [coff.Symbol(system_imports()[name], 0, 0, 0, coff.EXTERNAL) for name in DROPPED.get(rows[0]["library"], ())]
+    return coff.Coff(sections, [*identity(compiler(rows[0])), *anchors, *symbols, *commons.values(), *needed, *dropped]).write()
 
 
 def libraries(folder: Path) -> dict[str, int]:

@@ -143,6 +143,8 @@ namespace
 
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
 	int const    k_highlight_brightness = 384;   // in parts of 256
+	int const    k_mage_guild_count = 5;
+	int const    k_library_count = 2;
 
 	// Remembers the music that plays and begins that of the town.
 	VA(0x008aad20, 0x38b)
@@ -791,6 +793,8 @@ void t_town_window::create_building_image(t_town_building building, int height)
 	}
 }
 
+// Evidence: the Mac version counts the mage guilds from 0 to 4 and the libraries from 0 to 1, the other loops from their first building
+// to the last. Only then both compilers copy the calls that the game has copied.
 VA(0x008aed50, 0x89e)
 void t_town_window::create_building_windows()
 {
@@ -838,15 +842,15 @@ void t_town_window::create_building_windows()
 		handler = bound_handler(*this, &t_town_window::build_ship);
 		m_building_buttons[k_building_shipyard]->set_click_handler(handler);
 	}
-	for (i = k_building_mage_guild_1; i <= k_building_mage_guild_5; i++)
+	for (i = 0; i < k_mage_guild_count; i++)
 	{
-		if (m_building_buttons[i] != 0)
-			m_building_buttons[i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
+		if (m_building_buttons[k_building_mage_guild_1 + i] != 0)
+			m_building_buttons[k_building_mage_guild_1 + i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
 	}
-	for (i = k_building_library_1; i <= k_building_library_2; i++)
+	for (i = 0; i < k_library_count; i++)
 	{
-		if (m_building_buttons[i] != 0)
-			m_building_buttons[i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
+		if (m_building_buttons[k_building_library_1 + i] != 0)
+			m_building_buttons[k_building_library_1 + i]->set_click_handler(bound_handler(*this, &t_town_window::mage_guild));
 	}
 	for (i = k_building_dwelling_1; i <= k_building_dwelling_8; i++)
 	{

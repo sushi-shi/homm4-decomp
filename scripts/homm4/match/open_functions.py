@@ -25,7 +25,7 @@ def titles(names: list[str]) -> list[str]:
     done = subprocess.run(["llvm-undname", "--no-access-specifier", "--no-calling-convention", "--no-member-type", "--no-return-type",
                            "--no-variable-type"], input="".join(name + "\n" for name in names), capture_output=True, text=True, check=True)
     texts = [block.strip("\n").split("\n")[-1] for block in done.stdout.split("\n\n") if block.strip()]
-    return [re.sub(r"^.*\.cpp\d*'?::|`anonymous[^']*'::|\(.*", "", text) for text in texts]
+    return [re.sub(r"^.*\.cpp\d*'?::|`anonymous[^']*'::", "", text.split("(")[0]) for text in texts]
 
 
 def write(rows: dict[int, Row]) -> bool:

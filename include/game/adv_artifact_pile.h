@@ -1,5 +1,4 @@
-// A pile of artifacts on the adventure map. This header has only what the scripts of a
-// map and the combats use.
+// A pile of artifacts on the adventure map.
 #ifndef ADV_ARTIFACT_PILE_H
 #define ADV_ARTIFACT_PILE_H
 

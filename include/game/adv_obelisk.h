@@ -1,4 +1,5 @@
-// An obelisk shows a piece of the map where the treasure of its color is.
+// An obelisk, which the game calls Oracle, shows a piece of the map where the treasure of its color
+// is.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_OBELISK_H

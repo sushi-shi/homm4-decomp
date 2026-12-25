@@ -60,7 +60,7 @@ t_item_help const& t_help_block::operator[](std::string const& keyword) const
 VA(0x0074b330, 0x4c9)
 t_help_table::t_help_table()
 {
-	t_pointer_cache<t_table> cache("interface");
+	t_pointer_cache<t_table> cache = t_pointer_cache<t_table>("interface");
 	t_cached_ptr<t_table>    table = cache.get();
 	t_table::const_iterator  row = table->begin();
 	std::string              block_name;

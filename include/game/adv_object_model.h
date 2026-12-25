@@ -9,6 +9,7 @@
 #include "adv_object_type.h"
 #include "footprint.h"
 #include "map_point_2d.h"
+#include "resource_traits.h"
 #include "screen_point.h"
 #include "shared_ptr.h"
 
@@ -144,6 +145,14 @@ class t_adv_object_model_24 : public t_adv_object_model_base<t_adv_object_image_
 public:
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
+};
+
+template <>
+class t_resource_traits<t_adv_object_model_24>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 // In the colors of the screen.

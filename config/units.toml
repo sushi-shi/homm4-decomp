@@ -3362,8 +3362,8 @@ source = "src/game/circle_calculator.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]
-unit = "unit_23bd80"
-source = "src/game/unit_23bd80.cpp"
+unit = "conservatory_spell_counts"
+source = "src/game/conservatory_spell_counts.cpp"
 flags = "game_o2_ob2_mt_gx_gr"
 
 [[unit]]

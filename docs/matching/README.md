@@ -545,6 +545,11 @@ of a template, first ask where its members are defined.
   player; the sources that use them do.
 - **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
   `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **Members of a class template that stand a round too early** are defined outside of the class in the original. This compiler takes no
+  `typename t_base::t_name` in the result of such a function; a typedef in the class itself works (`t_overlay_adv_object_image_base`).
+- **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in
+  order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
+- **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
 - **`template class ...;`** writes the members in the order in which the class declares them, and the overloads of one name in the
   reverse order. Where they are defined does not matter (measured with a small source). `t_actor_model` is the example.
 - **`std::vector<...>::iterator` in a declaration** completes the vector, a pointer to the element does not, and both have the same

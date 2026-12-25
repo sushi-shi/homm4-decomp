@@ -7,6 +7,10 @@
 class t_null_grail_data_source : public t_abstract_grail_data_source
 {
 public:
+	t_null_grail_data_source()
+	{
+	}
+
 	static t_null_grail_data_source& get();
 
 	virtual bool gets_global_grail_effects(t_town_type town_type) const;

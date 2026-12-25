@@ -10,11 +10,19 @@
 
 #include "va.h"
 
-// The parent is not used: the dialog stands above the main window.
+// The dialog stands above the main window. The width of the parent and the point are not used.
+//
+// Evidence: the 2002 build builds a second local of 8 or 12 bytes and calls two functions in front of the new dialog, as
+// t_seminary_window::buy_clicked does. With these lines its size and the places of all its calls are those of 2002. The class
+// t_screen_point and width instead of height are chosen.
 VA(0x006c1810, 0x25f)
 void display_skill(t_skill const& skill, t_window* parent, std::vector<t_hero*> const& heroes, std::string const& text)
 {
-	t_screen_rect   rect;
+	t_screen_rect  rect;
+	t_screen_point point;
+
+	parent->get_client_rect().width();
+
 	t_basic_dialog* dialog = new t_basic_dialog(0);
 
 	if (text != "")

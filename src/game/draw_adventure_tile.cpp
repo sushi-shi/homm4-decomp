@@ -5,6 +5,7 @@
 #include "abstract_tile.h"
 #include "convert_16_bit.h"
 #include "metatile_texture.h"
+#include "transition_mask.h"
 #include "va.h"
 
 #include <assert.h>

@@ -6,6 +6,7 @@
 #define FONT_H
 
 #include "abstract_bitmap.h"
+#include "resource_traits.h"
 #include "screen_point.h"
 #include "screen_rect.h"
 
@@ -107,6 +108,14 @@ protected:
 	int            m_unknown_10; // Dead in retail (never read): grows with the height, 11 for 10 and 40 for 36
 	int            m_character_count;
 	t_font_bitmap* m_characters;
+};
+
+template <>
+class t_resource_traits<t_font>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_font& font)

@@ -292,7 +292,7 @@ void t_adv_shrine::right_click(t_mouse_event const& event, t_adventure_frame* fr
 }
 
 VA(0x0046cc50, 0x134)
-float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float value = 0;
 	if (m_visited[get_player_number(army)])

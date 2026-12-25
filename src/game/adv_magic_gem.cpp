@@ -138,7 +138,7 @@ bool t_adv_magic_gem::write(std::streambuf& stream) const
 }
 
 VA(0x00445830, 0xb8)
-float t_adv_magic_gem::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_adv_magic_gem::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float best_value = 0.0f;
 	int   i;

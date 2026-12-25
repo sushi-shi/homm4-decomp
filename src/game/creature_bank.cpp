@@ -816,7 +816,7 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 }
 
 VA(0x0064b7e0, 0x1c1)
-float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (empty())
 		return 0;

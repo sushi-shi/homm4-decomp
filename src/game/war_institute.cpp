@@ -334,7 +334,7 @@ bool t_war_institute::write(std::streambuf& stream) const
 }
 
 VA(0x008cb960, 0x5b)
-float t_war_institute::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_war_institute::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (!player_can_afford(&army, k_price))
 		return 0.0f;

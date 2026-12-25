@@ -3609,7 +3609,7 @@ t_ai_town_data_cache* t_town::get_ai_town_data_cache() const
 // What a visit of the army is worth: for the owner the defense and the dead heroes that come back to life, for others the
 // town.
 VA(0x008a0e10, 0x241)
-float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int distance) const
+float t_town::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float     value = 0;
 	t_player* owner = get_owner();

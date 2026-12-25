@@ -397,7 +397,10 @@ std::string t_army::get_name() const
 {
 	if (empty() && is_boat())
 		return k_text_empty_ship_name;
-	return get_leader().get_army_name();
+
+	t_creature_stack const& leader = get_leader();
+
+	return leader.get_army_name();
 }
 
 VA(0x005212d0, 0x8b)
@@ -1215,14 +1218,14 @@ void t_army::destroy()
 VA(0x005242b0, 0xe6)
 bool t_army::preplacement(t_adventure_map& map, int pass)
 {
-	if (!map.guards_can_move() && m_patrol_type == k_patrol_guard)
+	if (!map.guards_can_move() && get_patrol_type() == k_patrol_guard)
 		set_patrol_radius(1);
 
 	t_player* player = map.get_player(m_initial_color);
 
 	if (m_add_start_creatures && pass == 0)
 	{
-		t_town_type alignment;
+		t_town_type alignment = k_town_none;
 
 		if (player != 0)
 			alignment = player->get_alignment();

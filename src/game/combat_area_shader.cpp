@@ -79,8 +79,8 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 	else
 		right = window->get_width() - 1;
 
-	int                          width = right - left;
 	int                          height = bottom - top;
+	int                          width = right - left;
 	int                          size = width * height;
 	t_owned_array<unsigned char> mask(new unsigned char[size]);
 

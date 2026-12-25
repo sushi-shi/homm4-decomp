@@ -1,6 +1,7 @@
 #include "precompiled.h"
 #include "combat_spell_single_target.h"
 #include "adv_object_strings.h"
+#include "army.h"
 #include "attack_angle.h"
 #include "battlefield.h"
 #include "can_cast.h"
@@ -378,10 +379,9 @@ double t_spell_anti_magic::ai_weight(t_combat_creature const& target) const
 			spells.push_back(*spell);
 	}
 	// Retail bug: the spells that end are in the list `spells`, but the value of all active ones is taken.
-	t_battlefield& spell_battlefield = m_battlefield;
 
 	return get_cancel_value(m_battlefield, target, active_spells)
-	       + get_spell_protection(target) * get_friendly_weighing_factor(spell_battlefield, m_caster->get_controller());
+	       + get_spell_protection(target) * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
 }
 
 double t_spell_anti_magic::get_cancel_weight(t_combat_creature const& target) const

@@ -31,7 +31,7 @@ namespace
 		t_hero const* hero = stack.get_hero();
 
 		if (hero == 0)
-			return value;
+			return 0.0f;
 		switch (type)
 		{
 			case k_opal_of_magic:

@@ -2437,16 +2437,17 @@ void t_town_window::check_for_grail()
 					slot = k;
 				}
 			}
-			for (k = 0; artifact == 0 && k < k_artifact_slot_count; k++)
+			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_count;
+			     enum_incr(worn_slot))
 			{
-				t_artifact const& worn_artifact = stack.get_artifact(t_artifact_slot(k));
+				t_artifact const& worn_artifact = stack.get_artifact(worn_slot);
 
 				if (worn_artifact.has_effect(k_artifact_effect_grail))
 				{
 					artifact = &worn_artifact;
 					holder = &stack;
 					in_backpack = false;
-					slot = k;
+					slot = worn_slot;
 				}
 			}
 		}
@@ -2492,6 +2493,7 @@ void t_town_window::check_for_grail()
 			{
 				t_hero* hero = holder->get_hero();
 
+				assert(hero != 0);
 				if (hero != 0)
 					hero->remove(t_artifact_slot(slot));
 			}

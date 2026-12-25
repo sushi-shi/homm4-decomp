@@ -479,9 +479,8 @@ float t_adv_vein::ai_value(t_adventure_ai const& ai, t_creature_array const& arm
 		return 0.0f;
 
 	t_material_array cost = player->get_material_values() * m_cost;
-	int              production = get_mine_production(m_material);
 
-	return player->get_material_value(m_material) * k_ai_mine_value_multiplier * production - cost.get_sum();
+	return player->get_material_value(m_material) * get_mine_production(m_material) * k_ai_mine_value_multiplier - cost.get_sum();
 }
 
 VA(0x0079e660, 0x31)

@@ -2,7 +2,8 @@
 name	hash	by	note
 -::t_adventure_map_view_cell_grid::t_adventure_map_view_cell_grid(const t_screen_rect &)	5e73f703ed48	leaf5	read; calls resize, nothing written out
 sum_land_transitions(const t_abstract_adventure_tile &)	60ff061578e0	leaf5	read; its two helpers stand in it as calls
+t_abstract_adventure_map::apply_height_map(int, const std::map<t_map_point_2d, int> &)	317991fb7821	names4	the same calls but four more between the lights of the corners and the loop of the objects (+88), not explained; the other +3 and +12 are slots beyond 0x80; the game does not have the function
 t_abstract_adventure_map::init(const t_params &)	c61c7d9a2fb9	leaf5	2002 has only another name for the vertex map of the second block: row lies behind it in the frame, so its name has the bucket 0 or 1; no code
 t_abstract_adventure_map::set_num_levels(int)	9813cac4f331	leaf5	its four last statements are those at the end of init, where 2002 has them written out: no helper
-t_abstract_adventure_map::stamp_object_image(int)	5e6967ba111b	leaf5	with other_object_pos declared in the loop equal to 2002 (0x431, 33 calls); Complete then lacks 1 to 5 tuples in get_screen_point (RTM), 1 to 46 (SP5). Refused: int(), width / 2, t_screen_point(...) there, 1 to 4 constructors more here
+t_abstract_adventure_map::stamp_object_image(int)	5e6967ba111b	names4	its local stands in front of the loop, 8 bytes, on purpose: see the source
 t_abstract_adventure_tile::is_land() const	46b92ccd56e7	leaf5	the body of t_adventure_map::is_land of 2002, moved here in Complete

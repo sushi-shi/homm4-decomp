@@ -14,7 +14,7 @@ t_creature_array::ai_get_most_powerful(float &, float &) const	20fc184ad4e7	name
 t_creature_array::ai_start_turn()	387d9a1c27a9	names1	equal to 2002
 t_creature_array::ai_value() const	f51f3fc3874b	names1	same calls; 2002 multiplies the value by one constant more (+12)
 t_creature_array::ai_value_creatures(bool) const	21d673b653d2	names1	equal to 2002
-t_creature_array::ai_value_including_dead() const	8fb8f594ba15	names1	same calls; 2002 multiplies the value by one constant more (+12); open: +13 in front of get_hero
+t_creature_array::ai_value_including_dead() const	8fb8f594ba15	names4	+12 behind the value is one multiplication by a constant more (fld, fmul, fstp), +13 in front of get_hero not explained; 1.0 and Complete have our code
 t_creature_array::can_add(t_creature_type) const	a702f8b0cf2b	names1	equal to 2002
 t_creature_array::can_add_hero() const	e94fea83eca9	names1	equal to 2002
 t_creature_array::change_movement(int)	e94ceef404ad	names1	equal to 2002

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
-create_effect(t_artifact_effect_type)	f682d5ef72e5	names1	2002 is 62 longer with one call more right before the return, probably an assert whose words the length does not decide; left out
+create_effect(t_artifact_effect_type)	f682d5ef72e5	names4	+62 and one call behind the loop: an assert (23 bytes) with a condition of 37 and 2 more at the call through the table; its words are not known, 1.0 has our code
 t_artifact_effect::accept(t_artifact_effect_visitor &)	c75e1cddcd73	names1	equal to 2002
 t_artifact_effect::get_level() const	44f218f2509f	names1	equal to 2002
 t_artifact_effect::read(std::streambuf &)	0d2975fb468b	names1	equal to 2002

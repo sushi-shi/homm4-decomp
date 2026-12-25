@@ -5,4 +5,4 @@ t_caravan::get_destination() const	c22b125917df	names2	read beside 2002, nothing
 t_caravan::get_id() const	32f8a836053a	names2	read beside 2002, nothing lost
 t_caravan::get_origin_name() const	54d99d86939e	names2	read beside 2002, nothing lost
 t_caravan::get_owner_number() const	5b4e3f0be76b	names2	read beside 2002, nothing lost
-t_caravan::~t_caravan()	b4f911769096	names2	read beside 2002, nothing lost
+t_caravan::~t_caravan()	b4f911769096	names4	2002 has the implicit destructor (without the declared one every distance is equal, 0x98); the game stores the vtables (74.27 without it), so Complete declares it

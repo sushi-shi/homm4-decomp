@@ -1,0 +1,16 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_file_name_body::accept(t_campaign_file_ref_accessor &) const	79ef0a146e7d	h4-combatwin	read beside 2002, no difference
+-::t_file_name_body::t_file_name_body(const std::string &)	ba7b5e5eaa08	h4-combatwin	read beside 2002, no difference
+-::t_standard_campaign_id_body::accept(t_campaign_file_ref_accessor &) const	ced2f4391584	h4-combatwin	read beside 2002, no difference
+-::t_standard_campaign_id_body::t_standard_campaign_id_body(t_standard_campaign_id)	bac9d80029e0	h4-combatwin	read beside 2002, no difference
+-::t_write_helper::access(const std::string &)	af046edf55e8	h4-combatwin	read beside 2002, no difference
+-::t_write_helper::access(t_standard_campaign_id)	c93292f6ef24	h4-combatwin	read beside 2002, no difference
+-::t_write_helper::operator()(const t_campaign_file_ref_body &)	385de140e985	h4-combatwin	read beside 2002, no difference
+-::t_write_helper::t_write_helper(std::streambuf &)	096656b7d787	h4-combatwin	read beside 2002, no difference
+t_campaign_file_ref::read(std::streambuf &)	259370f0f172	h4-combatwin	read beside 2002, no difference
+t_campaign_file_ref::t_campaign_file_ref(const std::string &)	1438d21051ae	h4-combatwin	read beside 2002, no difference
+t_campaign_file_ref::t_campaign_file_ref(t_standard_campaign_id)	0d6a13a6a059	h4-combatwin	read beside 2002, no difference
+t_campaign_file_ref::write(std::streambuf &) const	bd42ecb9b2f8	h4-combatwin	read beside 2002, no difference
+t_campaign_file_ref_accessor::access(const std::string &)	b4f911769096	h4-combatwin	read beside 2002, no difference
+t_campaign_file_ref_accessor::access(t_standard_campaign_id)	b4f911769096	h4-combatwin	read beside 2002, no difference

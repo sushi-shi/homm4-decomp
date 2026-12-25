@@ -1637,7 +1637,7 @@ void t_adventure_ai::mark_shipyards()
 
 void t_adventure_ai::clear_shipyards()
 {
-	while (m_shipyard_tiles.size() != 0)
+	while (!m_shipyard_tiles.empty())
 	{
 		t_adventure_tile* tile = m_shipyard_tiles.back();
 
@@ -2761,7 +2761,7 @@ void t_adventure_ai::consider_caravans()
 			if (town->has(k_building_caravan))
 				caravan_towns.push_back(town);
 		}
-		if (caravan_towns.size() == 0)
+		if (caravan_towns.empty())
 			return;
 
 		std::list<t_counted_ptr<t_adv_dwelling> > const&          dwellings = m_player->get_dwellings();
@@ -3287,7 +3287,8 @@ bool t_ai_army_builder::find_best_swap(int& weak_index, int& strong_index)
 				continue;
 			}
 
-			float gain = m_strong_army.ai_value_including_dead() - value;
+			float new_value = m_strong_army.ai_value_including_dead();
+			float gain = new_value - value;
 
 			if (gain > 0)
 			{
@@ -3300,9 +3301,9 @@ bool t_ai_army_builder::find_best_swap(int& weak_index, int& strong_index)
 			}
 			else if (old_hero_count == 0 && new_hero_count == 1)
 			{
-				best_gain = std::numeric_limits<float>::max();
 				weak_index = j;
 				strong_index = i;
+				best_gain = std::numeric_limits<float>::max();
 			}
 			m_strong_army.swap(stack, i);
 		}
@@ -3549,11 +3550,11 @@ static int k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_rel
 
 // What the mixture of alignments in the army does to the morale of each.
 VA(0x00486820, 0x172)
-t_int_array<6> const& t_adv_ai_data_cache::get_alignment_modifiers(t_creature_array const* army)
+t_int_array<k_town_type_count> const& t_adv_ai_data_cache::get_alignment_modifiers(t_creature_array const* army)
 {
-	typedef std::map<t_creature_array const*, t_int_array<6> > t_modifier_map;
+	typedef std::map<t_creature_array const*, t_int_array<k_town_type_count> > t_modifier_map;
 
-	t_modifier_map::value_type                value(army, t_int_array<6>());
+	t_modifier_map::value_type                value(army, t_int_array<k_town_type_count>());
 	std::pair<t_modifier_map::iterator, bool> result = m_alignment_modifiers.insert(value);
 
 	if (result.second)

@@ -1,0 +1,7 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_set_variable::get_expression() const	cf62db9b6f6f	tidy1	equal to 2002
+t_script_set_variable::get_variable_name() const	03380197bd9b	tidy1	equal to 2002
+t_script_set_variable::read(std::streambuf &, int)	2867fb8c2319	tidy1	equal to 2002
+t_script_set_variable::read_from_map(std::streambuf &, int)	2867fb8c2319	tidy1	equal to 2002
+t_script_set_variable::write(std::streambuf &) const	f34eb951e39e	tidy1	equal to 2002

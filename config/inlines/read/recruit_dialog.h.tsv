@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_recruit_dialog::get_amount() const	4122d5c0e293	names2	read beside 2002, nothing lost
+t_recruit_dialog::get_creature_type() const	280cbadb639a	names2	read beside 2002, nothing lost
+t_recruit_dialog::get_total_cost() const	26cf0bb8c18c	names2	read beside 2002, nothing lost

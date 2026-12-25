@@ -11,7 +11,7 @@ void t_simple_adv_object_image_24::get_frames(t_bitmap_group_24& frames) const
 	frames = m_sequence.get_frames();
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_simple_adv_object_image_24::set_frames(t_bitmap_group_24 const& frames, t_screen_point const& offset)
 {
 	t_screen_rect old_rect = m_sequence.get_rect();
@@ -64,7 +64,7 @@ bool t_simple_adv_object_image_24::read_version(std::streambuf& stream, int vers
 	return true;
 }
 
-// Only the editor calls this.
+// Dead in retail (never called): only the editor calls it.
 bool t_simple_adv_object_image_24::write(std::streambuf& stream) const
 {
 	try

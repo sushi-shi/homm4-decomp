@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_box_bitmaps::get_background() const	cf939cfad1bb	h4-combatwin	read beside 2002, no difference
+t_dialog_box_bitmaps::get_bottom() const	f8de284be17f	h4-combatwin	read beside 2002, no difference
+t_dialog_box_bitmaps::get_bottom_left() const	61b511cfa69f	h4-combatwin	read beside 2002, no difference
+t_dialog_box_bitmaps::get_bottom_right() const	73eadf71b03d	h4-combatwin	read beside 2002, no difference
+t_dialog_box_bitmaps::get_left() const	67a17b686bc2	h4-combatwin	read beside 2002, no difference
+t_dialog_box_bitmaps::get_right() const	908df2a34878	h4-combatwin	read beside 2002, no difference
+t_dialog_box_bitmaps::get_top() const	13ddab66c55a	h4-combatwin	read beside 2002, no difference
+t_dialog_box_bitmaps::get_top_left() const	395719b176ae	h4-combatwin	read beside 2002, no difference
+t_dialog_box_bitmaps::get_top_right() const	191a551e71f0	h4-combatwin	read beside 2002, no difference

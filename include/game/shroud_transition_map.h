@@ -38,10 +38,10 @@ public:
 	{
 		m_mask_set = mask_set;
 	}
-	void set_visibility(t_tile_visibility visibility)
+	void set_visibility(t_tile_visibility new_visibility)
 	{
-		assert(visibility >= 0 && visibility < k_tile_visibility_count);
-		m_visibility = visibility;
+		assert(new_visibility >= 0 && new_visibility < k_tile_visibility_count);
+		m_visibility = new_visibility;
 	}
 
 private:
@@ -50,31 +50,33 @@ private:
 	unsigned short m_mask_set : 5;
 };
 
-class t_shroud_transition_map : private t_uncopyable, public t_isometric_map<t_copy_on_write_ptr<std::vector<t_shroud_transition> > >
+class t_shroud_transition_map : private t_uncopyable
 {
 public:
 	t_shroud_transition_map(int size, int level_count)
-		: t_isometric_map<t_copy_on_write_ptr<std::vector<t_shroud_transition> > >(
-			  size, level_count, 32, t_copy_on_write_ptr<std::vector<t_shroud_transition> >())
+		: m_impl(size, level_count, 32, t_copy_on_write_ptr<std::vector<t_shroud_transition> >())
 	{
 	}
 
 	std::vector<t_shroud_transition> const& get_transitions(t_level_map_point_2d const& point) const
 	{
-		assert(is_valid(point));
-		return *get(point);
+		assert(m_impl.is_valid(point));
+		return *m_impl.get(point);
 	}
 	// The vector stays empty.
 	void take_transitions(t_level_map_point_2d const& point, std::vector<t_shroud_transition>& transitions)
 	{
-		assert(is_valid(point));
+		assert(m_impl.is_valid(point));
 
 		t_copy_on_write_ptr<std::vector<t_shroud_transition> > data;
 
 		if (!transitions.empty())
 			data->swap(transitions);
-		get(point) = data;
+		m_impl.get(point) = data;
 	}
+
+private:
+	t_isometric_map<t_copy_on_write_ptr<std::vector<t_shroud_transition> > > m_impl;
 };
 
 #endif

@@ -479,7 +479,7 @@ bool t_adv_random_conservatory::preplacement(t_adventure_map& map, int pass)
 		case t_linkage_data::k_link_nature:
 			m_alignment = k_town_nature;
 			break;
-		case t_linkage_data::k_link_unknown:
+		case t_linkage_data::k_link_not_ready:
 			return true;
 		default:
 			m_alignment = random(k_town_might);

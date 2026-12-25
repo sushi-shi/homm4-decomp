@@ -1,0 +1,11 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_script_event::get_script() const	16bf55dd2087	tidy1	equal to 2002
+t_script_event::operator=(const t_script_event &)	c7a7a80ddede	tidy1	equal to 2002
+t_script_event::read(std::streambuf &, int)	b1999a3c70fe	tidy1	equal to 2002
+t_script_event::read_from_map(std::streambuf &, int)	0ee1a085ee1c	tidy1	equal to 2002
+t_script_event::set_script(t_counted_ptr<t_abstract_script_action>)	2de53c1bf325	tidy1	equal to 2002
+t_script_event::t_script_event()	3f06beb689a2	tidy1	equal to 2002
+t_script_event::t_script_event(const t_script_event &)	53fc1babc0cf	tidy1	equal to 2002
+t_script_event::write(std::streambuf &) const	4ab12e41ce08	tidy1	equal to 2002
+t_script_event::~t_script_event()	b4f911769096	tidy1	equal to 2002

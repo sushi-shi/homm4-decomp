@@ -71,7 +71,7 @@ namespace
 
 	DATA(0x00984de8)
 	int const k_reward_artifact_value[k_reward_artifact_type_count] = {250, 450, 500, 500, 500, 800, 900, 1500, 1600, 2000, 2500, 3000, 4000, 5000, 8000};
-	int const k_growth_scale = 256;
+	int const k_growth_scale = 256; // the table gives the growth in creatures
 
 	enum
 	{
@@ -189,11 +189,12 @@ namespace
 			traits.maximum[k_reward_major] = atoi(cells[k_column_majors].c_str());
 			traits.maximum_artifacts = atoi(cells[k_column_artifacts].c_str());
 
-			int experience = 0;
+			int value = 0;
 
 			for (i = 0; i < traits.creatures.size(); i++)
-				experience += ::get_traits(traits.creatures[i]).experience * traits.counts[i];
-			traits.value = experience * k_value_of_experience + 1000.0;
+				value += ::get_traits(traits.creatures[i]).experience * traits.counts[i];
+			value = value * k_value_of_experience + 1000.0;
+			traits.value = value;
 		}
 	}
 

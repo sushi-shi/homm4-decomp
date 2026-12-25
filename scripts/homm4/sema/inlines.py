@@ -169,7 +169,7 @@ def count_calls(node: list, calls: Counter) -> None:
 
 def collected_rows() -> list[Row]:
     """The rows of the other tables, their bodies read by clang."""
-    rows = [Row(*(row[name] for name in HEADER)) for path in sorted(TABLES.glob("*.tsv")) if path != GAME for row in tsv.read(path)]
+    rows = [Row(*(row[name] for name in HEADER)) for path in sorted(TABLES.glob("*.tsv")) if path not in (GAME, LOST) for row in tsv.read(path)]
     lines = ["#include \"precompiled.h\""]                       # a struct for each: a row that clang cannot read spoils only itself
     for at, row in enumerate(rows):
         if row.body != "-":

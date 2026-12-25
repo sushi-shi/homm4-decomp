@@ -19,7 +19,7 @@ t_combat_spell_cell_target::t_combat_spell_cell_target(t_battlefield& battlefiel
 VA(0x00613950, 0xd0)
 t_combat_spell_cell_target::~t_combat_spell_cell_target()
 {
-	if (m_shadow != 0 && m_shadow->get_list_position() != 0)
+	if (m_shadow && m_shadow->get_list_position() != 0)
 		m_battlefield.remove_object(m_shadow);
 }
 

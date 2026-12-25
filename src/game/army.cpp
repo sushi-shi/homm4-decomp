@@ -250,11 +250,9 @@ void t_army::remove_from_owner_lists()
 	remove_from_owner_object_list();
 }
 
-// Evidence: 97.63%. In the ship of an army with creatures the original calls the destructor of the first temporary model and
-// expands the assignment of the second; ours does the reverse. There the original has 25 to 39 tuples less to expand with
-// (`homm4 vc6 predict-inline`). The debug build has the same shape up to add_to_owner_army_list(). Behind it, it returns where
-// Complete reports `changed`, and makes the model from the creature or the hero itself. update_model of t_town at 0x0089ae70
-// has the same end, and shows that `changed` goes to record_update_event without a helper.
+// Evidence: the debug build has the same shape up to add_to_owner_army_list(). Behind it, it returns where Complete reports
+// `changed`, and makes the model from the creature or the hero itself. update_model of t_town at 0x0089ae70 has the same end,
+// and shows that `changed` goes to record_update_event without a helper.
 VA(0x00520b30, 0x5c0)
 void t_army::update_state()
 {
@@ -925,7 +923,7 @@ void t_army::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 		if (!m_map->is_game_over())
 			army->execute_script(k_army_event_lose_combat, this);
 	}
-	else if (defender_won(result))
+	else if (attacker_lost(result))
 	{
 		if (!m_map->is_game_over())
 			execute_script(k_army_event_win_combat, army);

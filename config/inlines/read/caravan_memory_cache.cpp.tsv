@@ -1,0 +1,18 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_caravan_cache_manager::attach_caravans_to_their_cache(t_adventure_map *)	c88065306fd3	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::get_memory_cache(t_caravan *)	874f7e260bf9	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::insert(t_caravan *)	5aec57875c28	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::read(std::streambuf &)	db05f7852a2d	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::remove(t_caravan *)	bd981f10812a	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::t_caravan_cache_manager()	b4f911769096	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::update(t_caravan *)	d714af92f8fa	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::write(std::streambuf &)	80c0007e8348	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::~t_caravan_cache_manager()	b4f911769096	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_memory_cache::get_data_buffer()	fea222b13ed7	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_memory_cache::get_version() const	705aa11d87e5	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_memory_cache::read(std::streambuf &)	def29adca39f	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_memory_cache::t_caravan_memory_cache()	27557c8238e2	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_memory_cache::update_state(t_caravan *)	ecf11d0acc22	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_memory_cache::write(std::streambuf &)	a0b9ad6551b6	names5	not in 2002 with this signature; read, no helper is written out
+t_caravan_memory_cache::~t_caravan_memory_cache()	b4f911769096	names5	not in 2002 with this signature; read, no helper is written out

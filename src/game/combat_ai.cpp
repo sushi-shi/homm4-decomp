@@ -533,10 +533,10 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	std::string             text;
 	t_hero_keyword_replacer replacer;
 	t_skill                 skill;
-	t_hero*                 hero;
+	t_hero const*           hero;
 
 	replacer.add_keyword("%surrender_cost", cost);
-	replacer.add_keyword("%town_name", battlefield.get_escape_data().town_names[defender + 2]);
+	replacer.add_keyword("%town_name", battlefield.get_escape_data().town_names[defender + k_town_for_surrender]);
 	was_forced = battlefield.can_force_surrender(defender, hero, skill);
 	if (was_forced)
 	{
@@ -674,7 +674,8 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 	{
 		std::string cost = format_string("%i", battlefield.calculate_surrender_cost(defender));
 
-		text = replace_keywords(k_text_suggest_surrender, "%surrender_cost", cost, "%town_name", data.town_names[defender + 2]);
+		text = replace_keywords(k_text_suggest_surrender, "%surrender_cost", cost, "%town_name",
+		                        data.town_names[defender + k_town_for_surrender]);
 		if (yes_no_dialog(text, true))
 		{
 			if (!window->is_network_game() || window->net_request_surrender())
@@ -691,7 +692,7 @@ static bool suggest_retreat(t_battlefield& battlefield, bool defender)
 		text = k_text_suggest_retreat;
 	if (!battlefield.can_retreat(defender, 0))
 		return false;
-	text = replace_keywords(text, "%town_name", data.town_names[defender]);
+	text = replace_keywords(text, "%town_name", data.town_names[defender + k_town_for_retreat]);
 	if (!yes_no_dialog(text, true))
 		return false;
 	if (window->is_network_game())

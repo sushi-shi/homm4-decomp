@@ -811,8 +811,8 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_best_melee_action(t_combat_a
 	t_battlefield&                          battlefield = actor.get_battlefield();
 	t_ai_combat_data_cache&                 cache = battlefield.get_data_cache();
 	bool                                    defender = actor.get_controller();
-	t_counted_ptr<t_combat_ai_melee_action> action;
 	t_combat_creature_list::iterator        iter;
+	t_counted_ptr<t_combat_ai_melee_action> action;
 	t_counted_ptr<t_combat_ai_melee_action> best;
 	bool can_leave = has_creatures_outside_castle(battlefield, defender) || battlefield.gate_is_open();
 	bool loses_hits = actor.is_active(k_spell_poison) || actor.is_active(k_spell_plague);

@@ -18,6 +18,11 @@ byte by byte says little. The length of a unit is the sum of its functions, each
     missing     we have no function of its names
     ours only   no function of the executable has its name: nobody calls it there, or it has another name
 
+What counts is how many functions stand in order, the wrong lengths and the missing bytes. How many stand at their address is chance
+as long as any length is wrong: a function is there only where everything in front of it adds up to zero. From the third image to
+the fourth that number fell from 431 to 208, while 49 more functions stood in order and the missing bytes fell from 7,328 to 944. So
+do not work on it before all lengths are right.
+
 It reads the image and the map of the last `homm4 link` and compiles nothing. `homm4 order` compares the order inside a unit,
 `homm4 data` the data.
 """

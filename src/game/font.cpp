@@ -116,12 +116,12 @@ t_font::t_font()
 }
 
 // Dead in retail (never called).
-t_font::t_font(int first_character, int height, int unknown_10, int unknown_4, int character_count)
+t_font::t_font(int first_character, int height, int unknown_10, int base_line, int character_count)
 {
 	m_first_character = first_character;
 	m_height = height;
 	m_unknown_10 = unknown_10;
-	m_unknown_4 = unknown_4;
+	m_base_line = base_line;
 	m_characters = new t_font_bitmap[character_count];
 	m_character_count = character_count;
 }
@@ -221,7 +221,7 @@ bool t_font::read(std::streambuf& stream)
 		m_height = stream.sbumpc();
 	}
 	m_unknown_10 = stream.sbumpc();
-	m_unknown_4 = stream.sbumpc();
+	m_base_line = stream.sbumpc();
 	m_character_count = stream.sbumpc();
 
 	// Retail bug: this frees an array as if it were one object. The game reads each font once, so that it never gets here.
@@ -246,7 +246,7 @@ bool t_font::write(std::streambuf& stream) const
 	stream.sputc(m_first_character);
 	stream.sputc(m_height);
 	stream.sputc(m_unknown_10);
-	stream.sputc(m_unknown_4);
+	stream.sputc(m_base_line);
 	stream.sputc(m_character_count);
 	for (int i = 0; i < m_character_count; i++)
 	{

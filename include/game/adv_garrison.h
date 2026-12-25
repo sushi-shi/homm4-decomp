@@ -1,6 +1,4 @@
 // A garrison on the map: an army of its own keeps the way until it is beaten.
-//
-// Evidence: the whole unit and its vftables.
 #ifndef ADV_GARRISON_H
 #define ADV_GARRISON_H
 

@@ -233,7 +233,7 @@ public:
 		return m_cursor_mode;
 	}
 	void                                change_model(t_combat_creature& creature, t_cached_ptr<t_combat_actor_model> model);
-	bool                                can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const;
+	bool                                can_force_surrender(bool defender, t_hero const*& hero, t_skill& skill) const;
 	void                                check_gate_close();
 	void                                close_creature_dialog();
 	void                                creature_dialog_closed();
@@ -357,6 +357,8 @@ public:
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
+	t_mouse_window*                     get_tower_move_cursor() const;
+	void                                set_passability(t_battlefield_preset_map_in_game const* map);
 	t_cached_ptr<t_animation>           get_spell_cursor_animation() const
 	{
 		return m_spell_cursor_animation;

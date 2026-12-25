@@ -1,0 +1,33 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_hero::add_book_spell(t_spell)	7ebcfa8e2538	names3	read beside 2002, nothing lost
+t_hero::add_diploma(int, int, const t_skill &)	700b19add1fb	names3	read beside 2002, nothing lost
+t_hero::add_experience(int, const t_adventure_map *, t_player *, t_adventure_frame *)	97f24995756d	names3	read beside 2002, nothing lost
+t_hero::add_scroll_spell(t_spell)	2dc0930df1d2	names3	read beside 2002, nothing lost
+t_hero::get_alignment() const	933f437198b7	names3	read beside 2002, nothing lost
+t_hero::get_artifact(t_artifact_slot) const	2fa106930e24	names3	read beside 2002, nothing lost
+t_hero::get_biography() const	1ecbda34d240	names3	read beside 2002, nothing lost
+t_hero::get_biography_id() const	0239a1d32802	names3	read beside 2002, nothing lost
+t_hero::get_class() const	379b4435c41f	names3	read beside 2002, nothing lost
+t_hero::get_diploma(int) const	f89f79590b5c	names3	read beside 2002, nothing lost
+t_hero::get_experience() const	c0371b67074b	names3	read beside 2002, nothing lost
+t_hero::get_known_spells() const	459f15dc53bc	names3	read beside 2002, nothing lost
+t_hero::get_level() const	1543edb17feb	names3	read beside 2002, nothing lost
+t_hero::get_max_experience_flag() const	4d2e936c56c8	names3	read beside 2002, nothing lost
+t_hero::get_nobility_priority() const	f763b51f30ca	names3	read beside 2002, nothing lost
+t_hero::get_nobility_town() const	8db283d1ce1f	names3	read beside 2002, nothing lost
+t_hero::get_portrait_id() const	09ef93e60596	names3	read beside 2002, nothing lost
+t_hero::get_sphinx_count() const	5f43119366f2	names3	read beside 2002, nothing lost
+t_hero::get_well_recharge_level() const	d2dbe2ef46c5	names3	read beside 2002, nothing lost
+t_hero::in_spellbook(t_spell) const	2a1694f19d75	names3	read beside 2002, nothing lost
+t_hero::is_imprisoned() const	9c724c5fbf14	names3	read beside 2002, nothing lost
+t_hero::is_male() const	ed3153a7d4e9	names3	read beside 2002, nothing lost
+t_hero::remove(t_artifact_slot)	93b9959f5295	names3	read beside 2002, nothing lost
+t_hero::set_imprisoned(bool)	07c3221813be	names3	read beside 2002, nothing lost
+t_hero::set_max_experience_flag()	54b088d07639	names3	read beside 2002, nothing lost
+t_hero::set_spell_points(int)	845b915cb376	names3	read beside 2002, nothing lost
+t_hero::set_well_recharge_level(int)	26fc93783458	names3	read beside 2002, nothing lost
+t_hero::set_wounds(int)	81a3eec4fbf9	names3	read beside 2002, nothing lost
+t_hero::uses_spellcaster_model() const	11cb8bad7c99	names3	read beside 2002, nothing lost
+t_hero::visit_sphinx()	5b31c6213165	names3	read beside 2002, nothing lost
+t_hero::was_named_by_map() const	2d215f4eef96	names3	read beside 2002, nothing lost

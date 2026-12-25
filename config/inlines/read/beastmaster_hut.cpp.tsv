@@ -1,0 +1,16 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_beastmaster_hut::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	bbd83acd9744	names2	nested if around the learning; the rest are signatures: learn_skill and update_class had a bool more in 2002, ok_dialog one less
+t_beastmaster_hut::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	b7185e4bc02d	names2	read beside 2002, nothing lost
+t_beastmaster_hut::get_balloon_help() const	9953a2394b10	names2	equal to 2002 now: no local for the player
+t_beastmaster_hut::get_default_available_skill_set()	e10977bdd4f4	names2	read beside 2002, nothing lost
+t_beastmaster_hut::get_version() const	e8bbd2f875d0	names2	read beside 2002, nothing lost
+t_beastmaster_hut::place(t_adventure_map &, const t_adv_map_point &)	ed02afa6bd05	names2	equal to 2002 now: all inside if (m_skill == k_skill_none)
+t_beastmaster_hut::read(std::streambuf &, const t_qualified_adv_object_type &, int)	80615f5d0421	names2	read beside 2002, nothing lost
+t_beastmaster_hut::read_from_map(std::streambuf &, t_progress_handler *)	f3d319ef961c	names2	read beside 2002, nothing lost
+t_beastmaster_hut::right_click(const t_mouse_event &, t_adventure_frame *)	55ad45daf5bf	names2	read beside 2002, nothing lost
+t_beastmaster_hut::show_dialog(const std::string &, t_level_map_point_2d)	321c27632bd3	names2	read beside 2002, nothing lost
+t_beastmaster_hut::t_beastmaster_hut(const t_stationary_adventure_object &)	6782ccbc3def	names2	read beside 2002, nothing lost
+t_beastmaster_hut::write(std::streambuf &) const	60e464889192	names2	read beside 2002, nothing lost
+t_witch_hut::get_default_available_skill_set()	dfda94c4b8a1	names2	read beside 2002, nothing lost
+t_witch_hut::t_witch_hut(const t_stationary_adventure_object &)	b4f911769096	names2	read beside 2002, nothing lost

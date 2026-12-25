@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+#include <assert.h>
+
 #include "enum_operators.h"
 
 #include "simulated_combat.h"
@@ -104,11 +106,17 @@ bool t_simulated_combat_creature::can_retaliate(t_simulated_combat_creature cons
 	if (m_has_retaliated)
 		return false;
 	if (get_position() != attacker.get_position())
-		return can_shoot();
-	if (attacker.has_ability(k_ability_no_retaliation))
-		return false;
-	if (attacker.has_ability(k_ability_long_weapon) && !has_ability(k_ability_long_weapon))
-		return false;
+	{
+		if (!can_shoot())
+			return false;
+	}
+	else
+	{
+		if (attacker.has_ability(k_ability_no_retaliation))
+			return false;
+		if (attacker.has_ability(k_ability_long_weapon) && !has_ability(k_ability_long_weapon))
+			return false;
+	}
 	return true;
 }
 
@@ -181,7 +189,7 @@ void t_simulated_combat_creature::do_melee(t_simulated_combat_creature& target, 
 	int  attacks = 1;
 
 	if (has_ability(k_ability_strikes_twice))
-		attacks = 2;
+		attacks++;
 	do_attack(target, first_strike, target_first_strike, attacks, time);
 }
 
@@ -192,7 +200,7 @@ void t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature& 
 	int  attacks = 1;
 
 	if (has_ability(k_ability_shoots_twice))
-		attacks = 2;
+		attacks++;
 	if (attacks > m_shots)
 		attacks = m_shots;
 	do_attack(target, first_strike, target_first_strike, attacks, time);
@@ -234,21 +242,21 @@ VA(0x00845eb0, 0x88)
 void t_simulated_combat_creature::resurrect(int hits)
 {
 	m_wounds -= hits;
-	if (m_wounds >= 0)
-		return;
-
-	int maximum = get_original_number();
-	int hit_points = get_hit_points();
-	int count = (hit_points - m_wounds - 1) / hit_points;
-
-	m_number += count;
-	if (m_number > maximum)
+	if (m_wounds < 0)
 	{
-		m_number = maximum;
-		m_wounds = 0;
+		int maximum = get_original_number();
+		int hit_points = get_hit_points();
+		int count = (hit_points - m_wounds - 1) / hit_points;
+
+		m_number += count;
+		if (m_number > maximum)
+		{
+			m_number = maximum;
+			m_wounds = 0;
+		}
+		else
+			m_wounds += count * hit_points;
 	}
-	else
-		m_wounds += count * hit_points;
 }
 
 void t_simulated_combat_creature::set_enchantment(t_spell spell, int multiplier, int divisor)
@@ -341,17 +349,17 @@ static void add_creatures(t_creature_array& army, t_simulated_combat_creature_li
 
 void t_simulated_combat_creature::cast_spell_on(t_spell spell, t_simulated_combat_creature& target)
 {
-	double power;
+	double          power;
+	t_ai_spell_type type = get_ai_spell_type(spell);
 
-	switch (get_ai_spell_type(spell))
+	switch (type)
 	{
 	case k_ai_spell_blessing:
 	case k_ai_spell_curse:
 		power = (m_spell_offense - 1.0) * 100.0;
 		break;
 	default:
-		power = get_spell_power(spell, -1);
-		power *= m_spell_offense;
+		power = m_spell_offense * get_spell_power(spell, -1);
 		break;
 	}
 	target.set_spell(spell, static_cast<int>(power), k_spell_source_cast);
@@ -525,7 +533,7 @@ void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell
 		break;
 	case k_ai_spell_hand_of_death:
 	{
-		double damage = caster.get_spell_power(spell, -1) * caster.get_spell_offense() * target->get_hit_points();
+		double damage = caster.get_spell_offense() * caster.get_spell_power(spell, -1) * target->get_hit_points();
 
 		damage = damage * (100 - target->get_magic_resistance(spell)) / (target->get_spell_defense() * 100.0);
 		target->add_wounds(static_cast<int>(damage), m_turns);
@@ -772,8 +780,7 @@ int t_simulated_combat::choose_sacrifice_target(t_simulated_combat_creature cons
 static int get_summoning_value(t_simulated_combat_creature const& caster, t_spell spell)
 {
 	t_creature_type type = get_summoned_creature(spell);
-	double          offense = caster.get_spell_offense();
-	int             count = static_cast<int>(caster.get_spell_power(spell, -1) * offense);
+	int             count = static_cast<int>(caster.get_spell_power(spell, -1) * caster.get_spell_offense());
 
 	if (type == k_creature_none)
 	{
@@ -835,16 +842,11 @@ int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& c
 			continue;
 		if (!can_affect_target(caster, spell, *other))
 			continue;
-		if (type == k_ai_spell_blessing)
-		{
-			if (other->belongs_to_defender() != caster.belongs_to_defender())
-				continue;
-		}
-		else if (type == k_ai_spell_curse || type == k_ai_spell_hand_of_death)
-		{
-			if (other->belongs_to_defender() == caster.belongs_to_defender())
-				continue;
-		}
+		if (type == k_ai_spell_blessing && other->belongs_to_defender() != caster.belongs_to_defender())
+			continue;
+		if ((type == k_ai_spell_curse || type == k_ai_spell_hand_of_death)
+		    && other->belongs_to_defender() == caster.belongs_to_defender())
+			continue;
 
 		int value = get_spell_target_value(caster, spell, *other);
 
@@ -869,7 +871,7 @@ int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& c
 	switch (type)
 	{
 	case k_ai_spell_none:
-		return 0;
+		return -1;
 	case k_ai_spell_summoning:
 		return get_summoning_value(caster, spell);
 	case k_ai_spell_sacrifice:
@@ -931,11 +933,14 @@ VA(0x00848090, 0x418)
 int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const& caster, t_spell spell,
                                                t_simulated_combat_creature const& target) const
 {
-	switch (get_ai_spell_type(spell))
+	int             enchantment_value = 0;
+	t_ai_spell_type type = get_ai_spell_type(spell);
+
+	switch (type)
 	{
 	case k_ai_spell_blessing:
-		return get_enchantment_value(caster, spell, target,
-		                             static_cast<int>(target.get_total_hits() * get_ai_spell_value(spell) * 0.005), m_has_casters);
+		enchantment_value = static_cast<int>(target.get_total_hits() * get_ai_spell_value(spell) * 0.005);
+		return get_enchantment_value(caster, spell, target, enchantment_value, m_has_casters);
 	case k_ai_spell_curse:
 	{
 		int strength = get_ai_spell_value(spell);
@@ -943,9 +948,8 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 		if (!affects_magic(spell))
 			strength = static_cast<int>(strength / target.get_spell_defense());
 
-		int value = (target.get_total_hits() - target.get_total_hits() * 100 / (strength + 100)) / 2;
-
-		return get_enchantment_value(caster, spell, target, value, m_has_casters);
+		enchantment_value = (target.get_total_hits() - target.get_total_hits() * 100 / (strength + 100)) / 2;
+		return get_enchantment_value(caster, spell, target, enchantment_value, m_has_casters);
 	}
 	case k_ai_spell_damage:
 		return get_spell_damage(caster, spell, target);
@@ -971,6 +975,7 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 		return value;
 	}
 	}
+	assert(false);
 	return 0;
 }
 
@@ -985,7 +990,7 @@ static int get_enchantment_value(t_simulated_combat_creature const& caster, t_sp
 	if (affects_defense(spell) && (!affects_magic(spell) || has_casters[!target.belongs_to_defender()]))
 		result += value;
 	if (!affects_magic(spell))
-		result = static_cast<int>(caster.get_spell_offense() * result);
+		result = static_cast<int>(result * caster.get_spell_offense());
 	return result;
 }
 
@@ -1044,12 +1049,12 @@ void t_simulated_combat::run()
 {
 	bool                                       last_defender = true;
 	t_simulated_combat_creature_list::iterator creature;
+	t_simulated_combat_creature*               next;
 
 	initialize();
-	for (;;)
+	do
 	{
-		t_simulated_combat_creature* next = select_next_creature(last_defender);
-
+		next = select_next_creature(last_defender);
 		if (next == 0)
 		{
 			for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
@@ -1060,14 +1065,12 @@ void t_simulated_combat::run()
 			m_turns++;
 		}
 		last_defender = next->belongs_to_defender();
-		if (!choose_action(*next))
-			break;
-	}
+	} while (choose_action(*next));
 
 	bool attacker_lives = false;
 	bool defender_lives = false;
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 	{
 		t_simulated_combat_creature* other = *creature;
 
@@ -1133,15 +1136,16 @@ void t_simulated_combat::record_results(t_adventure_frame* frame)
 	if ((m_players[0] == 0 || m_players[0]->is_computer()) && (m_players[1] == 0 || m_players[1]->is_computer())
 	    && m_result != k_combat_result_both_lost)
 	{
-		for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+		for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 		{
 			t_simulated_combat_creature* other = *creature;
 
-			if (other->get_hero() != 0)
-				other->resurrect(1);
+			if (other->get_hero() == 0)
+				continue;
+			other->resurrect(1);
 		}
 	}
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 	{
 		t_simulated_combat_creature* other = *creature;
 
@@ -1222,10 +1226,12 @@ void t_simulated_combat::update_attacking_force()
 	t_simulated_combat_creature_list::iterator creature;
 	int                                        i;
 
-	for (creature = m_creatures.begin(); creature != m_creatures.end(); ++creature)
+	for (creature = m_creatures.begin(); creature != m_creatures.end(); creature++)
 	{
-		if (!(*creature)->belongs_to_defender())
-			(*creature)->update_original_army(m_armies);
+		t_simulated_combat_creature* other = *creature;
+
+		if (!other->belongs_to_defender())
+			other->update_original_army(m_armies);
 	}
 	for (i = 0; i < 2; i++)
 	{
@@ -1257,7 +1263,11 @@ float t_simulated_combat::query_combat_value() const
 		if (other->belongs_to_defender())
 		{
 			if (defender_count > t_creature_array::k_size - 1)
+			{
+				// Evidence: place and length are those of the debug build.
+				assert(false);
 				continue;
+			}
 			if (other->get_hero() != 0)
 				defender.add(other->get_creature_stack(), defender_count++);
 			else
@@ -1266,7 +1276,10 @@ float t_simulated_combat::query_combat_value() const
 		else
 		{
 			if (attacker_count > t_creature_array::k_size - 1)
+			{
+				assert(false);
 				continue;
+			}
 			if (other->get_hero() != 0)
 				attacker.add(other->get_creature_stack(), attacker_count++);
 			else
@@ -1274,12 +1287,14 @@ float t_simulated_combat::query_combat_value() const
 		}
 	}
 	aggression = ai.scale_for_combat_aggression(m_armies[0]->get_owner(), m_armies[1]->get_owner());
-	m_armies[1]->ai_value();
-	defender.ai_value();
+
+	float old_defender_value = m_armies[1]->ai_value();
+	float new_defender_value = defender.ai_value();
+
 	result = 0;
 	if (m_armies[1]->get_owner() == 0)
 		result = attacker.ai_value() - m_armies[0]->ai_value();
-	if (m_result >= k_combat_result_defender_defeated && m_result <= k_combat_result_defender_used_town_gate)
+	if (attacker_won(get_result()))
 	{
 		result += m_armies[1]->ai_value() * aggression;
 		result += ai_value_of_xp_for_army(m_armies[0], m_armies[1]->get_experience_value());

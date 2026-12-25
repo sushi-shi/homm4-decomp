@@ -146,6 +146,7 @@ rva	kind	unit	name
 0x14e4f0	function	-	??1?$t_effect@Vt_combined_effect@t_artifact_prop@@$0DL@@t_artifact_prop@@UAE@XZ
 0x151ec0	function	-	??1t_icon_visitor@?%C:\Work\game\artifact_spell_icon.cpp2949619787@@UAE@XZ
 0x151f50	function	-	??_Gt_icon_visitor@?%C:\Work\game\artifact_spell_icon.cpp2949619787@@UAEPAXI@Z
+0x169af0	function	-	?get_creature@t_combat_target@@QBE?AV?$t_counted_ptr@Vt_combat_creature@@@@XZ
 0x178d10	function	-	??4?$t_isometric_vertex_map@Vt_battlefield_cell_vertex@@@@QAEAAV0@ABV0@@Z
 0x17bdf0	function	-	??1t_combat_area_shader_map@@QAE@XZ
 0x17e9f0	function	-	??1?$t_owned_ptr@Vt_combat_random_number_generator@@@@QAE@XZ
@@ -1071,6 +1072,7 @@ rva	kind	unit	name
 0x57937c	data	-	??_7t_adventure_event_update_caravan@@6Bt_adventure_object_memory_cache_refrence@@@
 0x579384	data	-	??_7t_adventure_event_update_caravan@@6Bt_counted_object@@@
 0x579708	data	-	??_7t_adventure_frame@@6Bt_network_message_processor@@@
+0x579720	data	-	??_7t_adventure_frame@@6Bt_window@@@
 0x57978c	data	-	??_7t_network_message_processor@@6B@
 0x579800	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_expansion_version@@@@6B?$t_abstract_function_1@XW4t_expansion_version@@@@@
 0x57980c	data	-	??_7?$t_bound_handler_1@Vt_adventure_frame@@W4t_expansion_version@@@@6Bt_counted_object@@@
@@ -1139,6 +1141,7 @@ rva	kind	unit	name
 0x57ac90	data	-	??_8t_army@@7Bt_abstract_adv_actor@@@
 0x57acdc	data	-	__real@4@400a9c40000000000000
 0x57acec	data	-	??_7t_army_dialog@@6Bt_adventure_frame_listener@@@
+0x57ad24	data	-	??_7t_army_dialog@@6Bt_bitmap_layer_window@@@
 0x57ae94	data	-	??_7t_army_dialog_base@@6Bt_adventure_frame_listener@@@
 0x57aecc	data	-	??_7t_army_dialog_base@@6Bt_bitmap_layer_window@@@
 0x57afb8	data	-	__real@4@4002a000000000000000
@@ -1648,7 +1651,6 @@ rva	kind	unit	name
 0x650c38	data	-	??_R0?AVt_adventure_event_playback_base@@@8
 0x652008	data	-	??_R0?AVt_adventure_frame_listener@@@8
 0x652440	data	-	??_R0?AVt_network_event_playback@@@8
-0x658c44	data	battlefield	_k_message_icon_names
 0x65abe8	data	-	??_C@_02JKAF@rb?$AA@
 0x663bf8	data	-	??_R0_N@8
 0x66a1ec	data	dialog_network_host_game	_k_player_name_value

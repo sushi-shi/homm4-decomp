@@ -49,32 +49,32 @@ namespace
 	}
 
 	template <class t_iterator, class t_predicate>
-	void up_heap(t_iterator begin, t_iterator changed, t_predicate predicate)
+	void up_heap(t_iterator begin, t_iterator iter, t_predicate predicate)
 	{
-		assert(changed >= begin);
+		assert(begin <= iter);
 
-		unsigned int index = changed - begin;
+		unsigned int index = iter - begin;
 
 		while (index > 0)
 		{
 			unsigned int parent_index = compute_parent_index(index);
 			t_iterator   parent = begin + parent_index;
 
-			if (!predicate(*parent, *changed))
+			if (!predicate(*parent, *iter))
 				break;
-			std::iter_swap(parent, changed);
-			changed = parent;
+			std::iter_swap(parent, iter);
+			iter = parent;
 			index = parent_index;
 		}
 	}
 
 	template <class t_iterator, class t_predicate>
-	void down_heap(t_iterator begin, t_iterator end, t_iterator changed, t_predicate predicate)
+	void down_heap(t_iterator begin, t_iterator end, t_iterator iter, t_predicate predicate)
 	{
-		assert(changed >= begin && changed < end);
+		assert(begin <= iter && iter < end);
 
 		unsigned int size = end - begin;
-		unsigned int index = changed - begin;
+		unsigned int index = iter - begin;
 
 		while (true)
 		{
@@ -108,38 +108,38 @@ namespace
 					child = left;
 				}
 			}
-			if (!predicate(*changed, *child))
+			if (!predicate(*iter, *child))
 				break;
-			std::iter_swap(child, changed);
-			changed = child;
+			std::iter_swap(child, iter);
+			iter = child;
 			index = child_index;
 		}
 	}
 
-	// Puts the element at `changed` where it belongs in the heap.
+	// Puts the element at `iter` where it belongs in the heap.
 	template <class t_iterator, class t_predicate>
-	void adjust_heap(t_iterator begin, t_iterator end, t_iterator changed, t_predicate predicate)
+	void adjust_heap(t_iterator begin, t_iterator end, t_iterator iter, t_predicate predicate)
 	{
-		assert(changed >= begin && changed < end);
+		assert(begin <= iter && iter < end);
 
-		unsigned int index = changed - begin;
+		unsigned int index = iter - begin;
 
-		if (index > 0 && predicate(begin[compute_parent_index(index)], *changed))
-			up_heap(begin, changed, predicate);
+		if (index > 0 && predicate(begin[compute_parent_index(index)], *iter))
+			up_heap(begin, iter, predicate);
 		else
-			down_heap(begin, end, changed, predicate);
+			down_heap(begin, end, iter, predicate);
 	}
 
 	// Moves the element to the end, outside of the heap that is left.
 	template <class t_iterator, class t_predicate>
-	void pop_heap_element(t_iterator begin, t_iterator end, t_iterator element, t_predicate predicate)
+	void pop_heap_element(t_iterator begin, t_iterator end, t_iterator iter, t_predicate predicate)
 	{
-		assert(element >= begin && element < end);
+		assert(begin <= iter && iter < end);
 		end--;
-		if (element == end)
+		if (iter == end)
 			return;
-		std::iter_swap(element, end);
-		adjust_heap(begin, end, element, predicate);
+		std::iter_swap(iter, end);
+		adjust_heap(begin, end, iter, predicate);
 	}
 
 	bool read_hero_pool(std::streambuf& stream, std::vector< t_counted_ptr<t_hero_carryover_data> >& pool, int forced_version)

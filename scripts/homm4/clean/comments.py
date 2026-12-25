@@ -42,6 +42,9 @@ LABELS = {"never read": "Never read", "never called": "Never called", "never rea
 #: The first sentence of a flagged form says what it is; the rest is the search for the real one.
 FLAGGED = re.compile(r"^FLAGGED FOR CLEANUP \(accepted for 100%\): (.+?\.)(?= [A-Z]|$)")
 CHOSEN = "Ours, not proven: "
+#: The same for what stands in the place of something that nobody has.
+PLACEHOLDER = re.compile(r"^(?:FLAGGED FOR CLEANUP \(a placeholder\)|PLACEHOLDER \(docs/cleanup/levers\.md\)): (.+?\.)(?= [A-Z]|$)")
+STAR = re.compile(r"^ *\*(?!/)|^ *$")
 #: A sentence that says which part of the form is ours. What stands behind that is the reason.
 CHOICE = re.compile(r"^(?P<opening>(?:Evidence: )?(?:[Cc]hosen, n|N)ot proven: )|^(?:Evidence: )?(?P<what>.+?) (?P<verb>is|are) chosen, not proven\b")
 EVIDENCE = re.compile(r"^Evidence\b")
@@ -59,7 +62,7 @@ class Comment:
     end: int
     line: int
     kind: str               # own (whole lines), behind (code in front), block
-    column: str             # what stands in front of the slashes
+    column: str             # what stands in front of the slashes; `*` for a block with a star in front of each line
     lines: tuple[str, ...]
 
 
@@ -92,8 +95,10 @@ def comments(text: str) -> Iterator[Comment]:
             run.append(token)
         else:
             kind = "behind" if token.text.startswith("//") else "block"
-            lines = (token.text[2:],) if kind == "behind" else tuple(token.text[2:-2].split("\n"))
-            yield Comment(token.start, token.end, text.count("\n", 0, start) + 1, kind, text[start:token.start], lines)
+            lines, column = (token.text[2:],) if kind == "behind" else tuple(token.text[2:-2].split("\n")), text[start:token.start]
+            if len(lines) > 1 and all(STAR.match(line) for line in lines[1:]):
+                lines, column = tuple(STAR.sub("", line) for line in lines), "*"
+            yield Comment(token.start, token.end, text.count("\n", 0, start) + 1, kind, column, lines)
     if run:
         yield finish()
 
@@ -155,6 +160,9 @@ def paragraph(lines: list[str], verdict: Verdict, behind_evidence: bool) -> list
     if match := FLAGGED.match(words):
         verdict.dropped.append(("flagged", words[match.end():].strip()))
         return wrapped(CHOSEN + match[1], lines, verdict)
+    if match := PLACEHOLDER.match(words):
+        verdict.dropped.append(("flagged", words[match.end():].strip()))
+        return wrapped(f"A placeholder: {match[1]}", lines, verdict)
     if any(comment_width.DRAWN.match(line) for line in lines):
         if rule := mark(words):
             verdict.dropped.append((rule, words))
@@ -184,7 +192,7 @@ def judge(comment: Comment) -> Verdict:
     group: list[str] = []
     evidence = False
     for line in [*comment.lines, ""]:
-        if line.strip(" *"):
+        if line.strip():
             group.append(line)
             continue
         if group:
@@ -205,4 +213,6 @@ def rewritten(comment: Comment, verdict: Verdict) -> str:
     words = " ".join(line.strip() for line in verdict.lines)
     if comment.kind == "behind":
         return f"// {words}"
+    if comment.column == "*":
+        return "\n".join(["/*", *(f" *{line}".rstrip() for line in verdict.lines), " */"])
     return "/*" + "\n".join(verdict.lines) + ("\n" if len(comment.lines) > 1 else "") + " */"

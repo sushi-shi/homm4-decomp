@@ -50,7 +50,18 @@ If Nix says that `nix-command` or `flakes` is disabled, add
 
 ## Run
 
-@RUN@
+Rename the `heroes4.exe` in your game folder, copy the built one there and
+start it. If Windows misses a DLL, copy `binkw32.dll`, `Mss32.dll` and
+`Mp3dec.asi` from the folder `Data` to the game folder. The game does not ask
+for its CD.
+
+On Linux, start the game in a virtual desktop of Wine:
+
+```sh
+wine explorer /desktop=heroes4,1024x768 heroes4.exe
+```
+
+The original keeps its settings in the registry, and so does the built game.
 
 ## Build without Nix
 

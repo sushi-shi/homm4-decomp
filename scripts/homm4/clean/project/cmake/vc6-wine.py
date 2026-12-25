@@ -252,7 +252,7 @@ def main() -> int:
         else:
             arguments = [response_file(argument, Path(scratch)) if argument.startswith("@") else translate(argument) for argument in arguments]
         if exact and tool == "link":
-            stop_clock(environment, "heroes4.exe")
+            stop_clock(environment, expected[0].name)
             environment["WINEDLLOVERRIDES"] += ";msvcrt=n,b"
         for _attempt in range(3):
             for path in expected if tool == "cl" else ():

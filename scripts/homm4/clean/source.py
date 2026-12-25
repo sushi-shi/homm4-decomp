@@ -17,6 +17,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from homm4.build import vendor
 from homm4.clean import build_files, comments, exact_lines, guide
 from homm4.core import tsv
 from homm4.core.project import ROOT
@@ -25,6 +26,8 @@ OUT = ROOT / "build/clean"
 PROJECT = Path(__file__).parent / "project"
 #: The folders that go over, and what in them does not.
 FOLDERS = ("src", "include", "vendor")
+#: And what stands elsewhere there.
+IMPORTS = {str(path.relative_to(ROOT)): f"src/libraries/{path.name}" for path in sorted(vendor.IMPORTS.iterdir())}
 LEFT_OUT = {"include/game/va.h", "src/heroes4.dsw", "src/game/heroes4.dsp", "vendor/README.md"}
 CODE = (".cpp", ".c", ".h", ".rc")
 #: Nothing of it may be left in the text of a file.
@@ -120,10 +123,10 @@ def sync(tree: dict[str, bytes]) -> None:
 
 def generate() -> Count:
     count, wrong, tree, moved = Count(), [], {}, []
-    for name in tracked(*FOLDERS):
-        if name in LEFT_OUT:
+    for file in tracked(*FOLDERS, *IMPORTS):
+        if file in LEFT_OUT:
             continue
-        data = (ROOT / name).read_bytes()
+        name, data = IMPORTS.get(file, file), (ROOT / file).read_bytes()
         if not name.startswith("vendor/") and name.endswith(CODE):
             ours, text = data.decode("latin-1"), code(name, data.decode("latin-1"), count)
             wrong += check(name, text)

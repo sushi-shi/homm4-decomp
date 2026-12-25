@@ -1,7 +1,7 @@
 """homm4.clean.build_files - the files of the source branch that follow from the tables of our own build.
 
     units.toml  link-order.tsv  link.py -->  src/CMakeLists.txt  src/game/CMakeLists.txt
-    projects.py ------------------------->  src/heroes4.dsw  src/game/heroes4.dsp  src/zlib/zlib.dsp
+    projects.py ------------------------->  src/heroes4.dsw  src/game/heroes4.dsp, and a project for each library
     config/retail/*.tsv ----------------->  cmake/*.tsv
     the executable ---------------------->  cmake/pictures.tsv, the format of each picture without the picture
     stand-ins.tsv  relocs.tsv  names ---->  cmake/stand-ins/, where in the original they lie and what refers to what
@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 import struct
 from collections import Counter
+from itertools import groupby
 from pathlib import Path
 
 from homm4.build import link, projects, vendor
@@ -24,10 +25,12 @@ from homm4.core.project import ROOT, SPEC, includes, sources
 
 WRITTEN = "Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost."
 #: What the tools of the source branch take over from ours, and how the package is called there.
-CORE, PACKAGE = ("coff", "import_library", "pe", "resources", "tsv"), "heroes4"
+CORE, PACKAGE = ("coff", "pe", "resources", "tsv"), "heroes4"
 #: Two files of ours for what the vendors' libraries would supply (project/src/libraries).
 OWN_LIBRARIES = ("smartheap.cpp", "miles.cpp")
 ZLIB = "zlib"
+#: The flags of link.compile_c.
+C_FLAGS = ("/O2", "/MT", "/DNDEBUG")
 OPTIONS_OF_LINK = [option.lower() for option in link.OPTIONS if option not in ("/NOLOGO", "/MACHINE:IX86")]
 
 
@@ -39,21 +42,25 @@ def table(header: list[str], rows: list[tuple], banner: str) -> bytes:
 # CMake
 
 def linked() -> tuple[list[str], list[str]]:
-    """The units of the game and those of zlib, in the order of the link."""
+    """The files of the game, with the C files of link.py at their places, and the units of zlib, in the order of the link."""
     order = [unit for unit in tables.link_order() if unit.unit in sources()]
-    return [unit.unit for unit in order if unit.lib != ZLIB], [unit.unit for unit in order if unit.lib == ZLIB]
+    before = {unit: name for name, unit in link.C_FILES.items() if unit}
+    game = [name for unit in order if unit.lib != ZLIB for name in (before.get(unit.unit), unit.unit) if name]
+    return [*game, *(name for name, unit in link.C_FILES.items() if unit is None)], [unit.unit for unit in order if unit.lib == ZLIB]
 
 
-def compile_calls(target: str, units: list[str], folder: Path) -> list[str]:
+def compile_calls(target: str, names: list[str], folder: Path) -> list[str]:
     """heroes4_compile() for all sources with the usual flags, then once more for those with others."""
-    flags = {unit: tuple(flag for flag in sources()[unit].flags if flag not in ("/nologo", "/c") and not flag.startswith("/Fp"))
-             for unit in units}
-    name = {unit: Path(projects.os.path.relpath(sources()[unit].path, folder)).as_posix() for unit in units}
+    flags, file = {}, {}
+    for name in names:
+        unit = sources().get(name)
+        file[name] = Path(projects.os.path.relpath(unit.path, folder)).as_posix() if unit else f"{name}.c"
+        flags[name] = tuple(flag for flag in unit.flags if flag not in ("/nologo", "/c") and not flag.startswith("/Fp")) if unit else C_FLAGS
     usual = Counter(flags.values()).most_common(1)[0][0]
-    lines = [f"heroes4_compile({target} FLAGS {' '.join(usual)}", "  SOURCES", *(f"    {name[unit]}" for unit in units), ")"]
+    lines = [f"heroes4_compile({target} FLAGS {' '.join(usual)}", "  SOURCES", *(f"    {file[name]}" for name in names), ")"]
     for other in sorted(set(flags.values()) - {usual}):
         lines += ["", f"heroes4_compile({target} FLAGS {' '.join(other)}", "  SOURCES",
-                  *(f"    {name[unit]}" for unit in units if flags[unit] == other), ")"]
+                  *(f"    {file[name]}" for name in names if flags[name] == other), ")"]
     return lines
 
 
@@ -65,15 +72,15 @@ def cmake() -> dict[str, bytes]:
            "add_library(zlib STATIC)", *compile_calls("zlib", zlib, ROOT / "src"), "heroes4_compiler(zlib HOMM4_MSVC_SP3_DIR)", "",
            "add_subdirectory(game)", ""]
     libraries = [ZLIB if name == ZLIB else f"{name}.lib" for name in link.LIBRARIES]
-    own = [ROOT / f"src/game/{name}.c" for name in link.DATA_ONLY]
-    lines = [f"# {WRITTEN}", "", "# The sources in the order in which the original was linked.", "add_executable(Heroes4)",
+    lines = [f"# {WRITTEN}", "",
+             "# Only the exact build has these: they stand for what the linker met of SmartHeap and of the GameSpy library.",
+             "heroes4_exact_only(", *(f"  {name}.c" for name in link.C_FILES), ")", "",
+             "# The sources in the order in which the original was linked.", "add_executable(Heroes4)",
              *compile_calls("Heroes4", game, projects.PROJECT.parent), "",
              "# SmartHeap and a part of the Miles Sound System are not free. The usual build has two small files for them; the exact one",
-             "# takes both out of your heroes4.exe, and links the data of a library whose functions the game never calls.",
-             "if(HOMM4_EXACT)",
-             "  heroes4_compile(Heroes4 FLAGS /O2 /MT /DNDEBUG", "    SOURCES " + " ".join(path.name for path in own), "  )",
-             "else()",
-             "  heroes4_compile(Heroes4 FLAGS /O2 /MT /DNDEBUG",
+             "# takes both out of your heroes4.exe.",
+             "if(NOT HOMM4_EXACT)",
+             f"  heroes4_compile(Heroes4 FLAGS {' '.join(C_FLAGS)}",
              "    SOURCES " + " ".join(f"../libraries/{name}" for name in OWN_LIBRARIES), "  )",
              "endif()", "",
              "heroes4_resources(Heroes4 heroes4.rc)", "heroes4_link(Heroes4",
@@ -87,78 +94,96 @@ def source_block(name: str, settings: list[str]) -> str:
     return "\r\n".join(["# Begin Source File", "", f"SOURCE={name}", *(["", *settings] if settings else []), "# End Source File", ""])
 
 
-def workspace() -> dict[str, bytes]:
-    """The project of `homm4 projects`, without what only our checkout has, and one for zlib, which `homm4 link` supplies there."""
-    game = projects.project()
-    banner = "\r\n".join(projects.COMMENT)
-    folder = projects.there(link.FOLDER)
-    for text in (banner, folder, "zlib.lib ", "haw32m.lib ", '/l 0x409 /d "NDEBUG"', "# End Group\r\n# Begin Group \"Header Files\""):
-        if text not in game:
-            raise SystemExit(f"[clean] projects.py writes no {text!r} any more")
-    game = game.replace(banner, f"# {WRITTEN}").replace(folder, r"..\..\retail").replace("zlib.lib ", "").replace("haw32m.lib ", "")
-    game = re.sub(r"/l 0x409 (?=/d)", lambda found: found[0] + r'/i "..\..\retail" ', game)
-    game = game.replace(source_block(projects.source_line(ROOT / "include/game/va.h")[7:], []), "")
-    without = ["# SUBTRACT CPP /YX /Yc /Yu"]
-    own = "".join(source_block(rf"..\libraries\{name}", without) for name in OWN_LIBRARIES)
-    game = game.replace("# End Group\r\n# Begin Group \"Header Files\"", own + "# End Group\r\n# Begin Group \"Header Files\"", 1)
-    line, empty = "#" * 79, ["{{{", "}}}", ""]
-    needs = ["Package=<4>", "{{{", "    Begin Project Dependency", "    Project_Dep_Name zlib", "    End Project Dependency", "}}}", ""]
-    both = "\r\n".join([
-        "Microsoft Developer Studio Workspace File, Format Version 6.00", "# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!",
-        f"# {WRITTEN}", "", line, "", 'Project: "heroes4"=.\\game\\heroes4.dsp - Package Owner=<4>', "", "Package=<5>", *empty, *needs, line,
-        "", 'Project: "zlib"=.\\zlib\\zlib.dsp - Package Owner=<4>', "", "Package=<5>", *empty, "Package=<4>", *empty, line, "",
-        "Global:", "", "Package=<5>", *empty, "Package=<3>", *empty, line, "", ""])
-    return {"src/heroes4.dsw": both.encode(), "src/game/heroes4.dsp": game.encode("latin-1"), "src/zlib/zlib.dsp": zlib_project().encode()}
+def library_project(name: str, kind: tuple[str, str], files: list[str], flags: str, linker: list[str]) -> str:
+    """The project of a library: `flags` are those of the compiler, `linker` the settings of LINK or LIB."""
+    release, debug = f"{name} - Win32 Release", f"{name} - Win32 Debug"
+    kind_name = f'"{kind[0]}"'
 
-
-def zlib_project() -> str:
-    release, debug = "zlib - Win32 Release", "zlib - Win32 Debug"
-    kind = '"Win32 (x86) Static Library"'
-
-    def settings(folder: str, define: str, flags: str) -> list[str]:
+    def settings(folder: str, define: str, compiler: str) -> list[str]:
         lines = []
         for base in ("BASE ", ""):
             lines += [f"# PROP {base}Use_MFC 0", f"# PROP {base}Use_Debug_Libraries {int(define == '_DEBUG')}",
                       f'# PROP {base}Output_Dir "{folder}"', f'# PROP {base}Intermediate_Dir "{folder}"', f'# PROP {base}Target_Dir ""']
-        for tool, text in (("CPP", flags), ("LIB32", "/nologo")):
-            lines += [f"# ADD BASE {tool} {text}", f"# ADD {tool} {text}"]
-        return lines
+        return [*lines, *(f"# ADD {base}{text}" for text in (f"CPP {compiler}", *linker) for base in ("BASE ", ""))]
 
+    folder = f"{name}_Release" if linker[0].startswith("LINK32") else "Release"
+    lines = [f'# Microsoft Developer Studio Project File - Name="{name}" - Package Owner=<4>',
+             "# Microsoft Developer Studio Generated Build File, Format Version 6.00", "# ** DO NOT EDIT **", "", f"# {WRITTEN}", "",
+             f"# TARGTYPE {kind_name} {kind[1]}", "", f"CFG={debug}", "!MESSAGE Possible choices for configuration are:", "!MESSAGE ",
+             f'!MESSAGE "{release}" (based on {kind_name})', f'!MESSAGE "{debug}" (based on {kind_name})', "!MESSAGE ", "",
+             "# Begin Project", "# PROP AllowPerConfigDependencies 0", '# PROP Scc_ProjName ""', '# PROP Scc_LocalPath ""', "CPP=cl.exe",
+             "RSC=rc.exe", *(["MTL=midl.exe", "LINK32=link.exe"] if linker[0].startswith("LINK32") else ["LIB32=link.exe -lib"]), "",
+             f'!IF  "$(CFG)" == "{release}"', "", *settings(folder, "NDEBUG", f"{flags} /c"), "",
+             f'!ELSEIF  "$(CFG)" == "{debug}"', "",
+             *settings(folder.replace("Release", "Debug"), "_DEBUG", flags.replace("/O2", "/Od").replace("/MT", "/MTd") + " /c"), "", "!ENDIF ", "",
+             "# Begin Target", "", f'# Name "{release}"', f'# Name "{debug}"',
+             *(line for file in files for line in ("# Begin Source File", "", f"SOURCE={file}", "# End Source File"))]
+    return "\r\n".join([*lines, "# End Target", "# End Project", ""])
+
+
+def zlib_project() -> str:
     units = linked()[1]
     flags, = {sources()[unit].flags for unit in units}
-    plain = " ".join(flag for flag in flags if flag not in ("/c", "/TC"))
-    lines = ['# Microsoft Developer Studio Project File - Name="zlib" - Package Owner=<4>',
-             "# Microsoft Developer Studio Generated Build File, Format Version 6.00", "# ** DO NOT EDIT **", "", f"# {WRITTEN}", "",
-             f"# TARGTYPE {kind} 0x0104", "", f"CFG={debug}", "!MESSAGE Possible choices for configuration are:", "!MESSAGE ",
-             f'!MESSAGE "{release}" (based on {kind})', f'!MESSAGE "{debug}" (based on {kind})', "!MESSAGE ", "",
-             "# Begin Project", "# PROP AllowPerConfigDependencies 0", '# PROP Scc_ProjName ""', '# PROP Scc_LocalPath ""', "CPP=cl.exe",
-             "RSC=rc.exe", "LIB32=link.exe -lib", "",
-             f'!IF  "$(CFG)" == "{release}"', "", *settings("Release", "NDEBUG", f"{plain} /c"), "",
-             f'!ELSEIF  "$(CFG)" == "{debug}"', "",
-             *settings("Debug", "_DEBUG", plain.replace("/O2", "/Od").replace("/MT", "/MTd") + " /c"), "", "!ENDIF ", "",
-             "# Begin Target", "", f'# Name "{release}"', f'# Name "{debug}"']
-    for unit in units:
-        name = projects.os.path.relpath(sources()[unit].path, ROOT / "src/zlib").replace("/", "\\")
-        lines += ["# Begin Source File", "", f"SOURCE={name}", "# End Source File"]
-    return "\r\n".join([*lines, "# End Target", "# End Project", ""])
+    files = [projects.os.path.relpath(sources()[unit].path, ROOT / "src/zlib").replace("/", "\\") for unit in units]
+    return library_project("zlib", ("Win32 (x86) Static Library", "0x0104"), files,
+                           " ".join(flag for flag in flags if flag not in ("/c", "/TC")), ["LIB32 /nologo"])
+
+
+def import_project(dll: str) -> str:
+    """The DLL that nobody uses: LINK writes the import library beside it, into the folder where the game's project looks."""
+    stem = dll.partition(".")[0]
+    names = [rf'/def:".\{stem}.def"'] if (vendor.IMPORTS / f"{stem}.def").exists() else []
+    linker = ["/nologo", "/dll", "/noentry", "/link50compat", "/machine:I386", *names, rf'/out:"..\..\retail\{dll}"',
+              rf'/implib:"..\..\retail\{stem}.lib"']
+    return library_project(stem, ("Win32 (x86) Dynamic-Link Library", "0x0102"), [f".\\{stem}.c"], "/nologo /Zl",
+                           ["LINK32 " + " ".join(linker)])
+
+
+def workspace() -> dict[str, bytes]:
+    """The project of `homm4 projects`, without what only our checkout has, and one for each library, which `homm4 link` supplies there."""
+    game = projects.project()
+    banner = "\r\n".join(projects.COMMENT)
+    folder = projects.there(link.FOLDER)
+    headers = "# End Group\r\n# Begin Group \"Header Files\""
+    stems = [dll.partition(".")[0] for dll in vendor.DLLS]
+    for text in (banner, folder, "zlib.lib ", "haw32m.lib ", '/l 0x409 /d "NDEBUG"', headers):
+        if text not in game:
+            raise SystemExit(f"[clean] projects.py writes no {text!r} any more")
+    game = game.replace(banner, f"# {WRITTEN}").replace(folder, r"..\..\retail")
+    # Developer Studio links the library of each project that the game depends on by itself.
+    for name in ("zlib", "haw32m", *stems):
+        game = game.replace(f"{name}.lib ", "")
+    game = re.sub(r"/l 0x409 (?=/d)", lambda found: found[0] + r'/i "..\..\retail" ', game)
+    game = game.replace(source_block(projects.source_line(ROOT / "include/game/va.h")[7:], []), "")
+    own = "".join(source_block(rf"..\libraries\{name}", ["# SUBTRACT CPP /YX /Yc /Yu"]) for name in OWN_LIBRARIES)
+    game = game.replace(headers, own + headers, 1)
+    line, empty = "#" * 79, ["{{{", "}}}", ""]
+    needs = [text for name in ("zlib", *stems) for text in ("    Begin Project Dependency", f"    Project_Dep_Name {name}", "    End Project Dependency")]
+    places = {"heroes4": r".\game\heroes4.dsp", "zlib": r".\zlib\zlib.dsp", **{stem: rf".\libraries\{stem}.dsp" for stem in stems}}
+    both = ["Microsoft Developer Studio Workspace File, Format Version 6.00", "# WARNING: DO NOT EDIT OR DELETE THIS WORKSPACE FILE!",
+            f"# {WRITTEN}", ""]
+    for name, place in places.items():
+        both += [line, "", f'Project: "{name}"={place} - Package Owner=<4>', "", "Package=<5>", *empty, "Package=<4>", "{{{",
+                 *(needs if name == "heroes4" else []), "}}}", ""]
+    both += [line, "", "Global:", "", "Package=<5>", *empty, "Package=<3>", *empty, line, "", ""]
+    return {"src/heroes4.dsw": "\r\n".join(both).encode(), "src/game/heroes4.dsp": game.encode("latin-1"),
+            "src/zlib/zlib.dsp": zlib_project().encode(),
+            **{f"src/libraries/{dll.partition('.')[0]}.dsp": import_project(dll).encode() for dll in vendor.DLLS}}
 
 
 # Tables
 
 def retail_tables() -> dict[str, bytes]:
-    imports = tsv.read(vendor.IMPORTS)
     edits = tsv.read(EDITS)
     clocks = [(f"{row['unit']}.cpp", row["second"]) for row in tsv.read(ROOT / "config/retail/source-times.tsv")]
     return {
-        "cmake/vendor-imports.tsv": table(list(imports[0]), [tuple(row.values()) for row in imports],
-            "What the game takes from the DLLs of Bink and Miles. tools/retail_inputs.py makes their import libraries of it.\n"
-            "hint: the place of the name in the DLL. compiler: the LIB that made the original's library."),
         "cmake/post-link-edits.tsv": table(list(edits[0]), [tuple(row.values()) for row in edits],
             "What was changed in GOG's heroes4.exe after the linker had written it. docs/exact-build.md explains the kinds.\n"
             "retail: the bytes in GOG's file. link: what the linker wrote there."),
-        "cmake/build-times.tsv": table(["file", "second"], [*clocks, ("heroes4.exe", Pe(VIEW).stamp)],
+        "cmake/build-times.tsv": table(["file", "second"], [*clocks, ("heroes4.exe", Pe(VIEW).stamp), *vendor.DLLS.items()],
             "When the original was compiled and linked, in seconds since 1970. The compiler makes names from the time where a source has an\n"
-            "unnamed namespace, so those sources need theirs. All others take the midnight before, 1040688000.")}
+            "unnamed namespace, so those sources need theirs. All others take the midnight before, 1040688000. The two DLLs have the time\n"
+            "when their makers linked them, which the linker writes into their import libraries.")}
 
 
 def pictures() -> bytes:
@@ -183,30 +208,42 @@ def lines(moved: list[tuple[str, int, str]]) -> bytes:
                  "128 on, and names of macros take memory. The source that this one was made from has more comments, and va.h.")
 
 
+def imported() -> dict[str, str]:
+    """What vendor.stand_in needs: the exports of the two DLLs, out of the import libraries that LINK writes."""
+    found = {}
+    for dll in vendor.DLLS:
+        stem = dll.partition(".")[0]
+        made, source = link.FOLDER / f"imports/{stem}.lib", vendor.IMPORTS / f"{stem}.c"
+        if not made.is_file() or made.stat().st_mtime_ns < source.stat().st_mtime_ns:
+            vendor.import_library(dll, link.FOLDER)
+        found |= vendor.imported(made)
+    return found
+
+
 def stand_ins() -> dict[str, bytes]:
     """How to cut SmartHeap and one object of Miles out of an executable: the objects of vendor.py without their bytes."""
-    rows_of, sections, symbols, fixups = {}, [], [], []
-    for row in tsv.read(vendor.STAND_INS):
-        rows_of.setdefault(row["library"], []).append(row)
-    names = {row["name"]: f"__imp_{row['symbol']}" for row in tsv.read(vendor.IMPORTS)}
-    for library, rows in rows_of.items():
-        object_ = coff.Coff.parse(vendor.stand_in(rows, names), library)
-        starts = [row["start"] for row in rows if row["section"] != "common"]
+    sections, symbols, fixups, names = [], [], [], imported()
+    made = [(library, f"{library}_{number}", [part for part in parts if part.section != "common"], data)
+            for library, all_parts in vendor.stand_ins().items()
+            for number, ((_, parts), data) in enumerate(zip([(key, list(group)) for key, group in groupby(all_parts, key=lambda part: part.object)],
+                                                            vendor.stand_in(library, names), strict=True), 1)]
+    for library, name, parts, data in made:
+        object_ = coff.Coff.parse(data, name)
         number = {symbol: at for at, symbol in enumerate(object_.symbols)}
-        symbols += [(library, symbol.name, symbol.value, symbol.section, symbol.type, symbol.storage, len(symbol.aux) // 18)
+        symbols += [(name, symbol.name, symbol.value, symbol.section, symbol.type, symbol.storage, symbol.aux.hex() or "-")
                     for symbol in object_.symbols]
-        for at, (section, start) in enumerate(zip(object_.sections, starts, strict=True), 1):
-            sections.append((library, section.name, f"{section.flags:#x}", start, section.size))
-            fixups += [(library, at, fixup.offset, number[fixup.symbol], fixup.kind, struct.unpack_from("<I", section.data, fixup.offset)[0])
+        for at, (section, part) in enumerate(zip(object_.sections, parts, strict=True), 1):
+            sections.append((library, name, section.name, f"{section.flags:#x}", f"{part.start:#x}", section.size))
+            fixups += [(name, at, fixup.offset, number[fixup.symbol], fixup.kind, struct.unpack_from("<I", section.data, fixup.offset)[0])
                        for fixup in section.relocations]
     return {
-        "cmake/stand-ins/sections.tsv": table(["library", "name", "flags", "start", "size"], sections,
+        "cmake/stand-ins/sections.tsv": table(["library", "object", "name", "flags", "start", "size"], sections,
             "The parts of heroes4.exe that the exact build cuts out, since neither their source nor their library is free: SmartHeap\n"
-            "(haw32m) and one function of Miles (mss32). tools/retail_inputs.py makes an object of each. start: relative to the image."),
-        "cmake/stand-ins/symbols.tsv": table(["library", "name", "value", "section", "type", "storage", "aux"], symbols,
+            "(haw32m) and one function of Miles (mss32). tools/retail_inputs.py makes the objects. start: relative to the image."),
+        "cmake/stand-ins/symbols.tsv": table(["object", "name", "value", "section", "type", "storage", "aux"], symbols,
             "The names in these objects, as the COFF format has them."),
-        "cmake/stand-ins/fixups.tsv": table(["library", "section", "offset", "symbol", "kind", "value"], fixups,
-            "Where the cut out parts refer to something: the number of its line in symbols.tsv, from 0 for each library, and what to add.")}
+        "cmake/stand-ins/fixups.tsv": table(["object", "section", "offset", "symbol", "kind", "value"], fixups,
+            "Where the cut out parts refer to something: the number of its line in symbols.tsv, from 0 for each object, and what to add.")}
 
 
 # Tools
@@ -221,8 +258,6 @@ def tools() -> dict[str, bytes]:
     text = (f'"""{PACKAGE}.project - the original that this source belongs to. {WRITTEN}"""\n'
             "from pathlib import Path\n\nROOT = Path(__file__).resolve().parents[2]\n"
             f"#: heroes4.exe of the English Complete 3.0 of GOG; `resources_sha256` is that of the linker's own .rsrc.\nSPEC = {{'inputs': {{'retail': {known!r}}}}}\n"
-            "#: What dropped functions of a missing library called: the exact build names them, so that the linker takes the same objects.\n"
-            f"CALLED = {link.CALLED!r}\n"
             f"SECTIONS_CUT_OUT = {dict(vendor.cut_out())!r}\n")
     return found | {f"tools/{PACKAGE}/project.py": text.encode(), f"tools/{PACKAGE}/__init__.py": b""}
 

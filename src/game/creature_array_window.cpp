@@ -855,9 +855,9 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 
 		creatures->set_raw_adventure_movement(dest.get_raw_adventure_movement_left());
 		creatures->copy_bonuses(stack);
-		// Retail bug: this is the slot in this window, not the one in the window that they go back to
-		// (source_slot). In the other army they come to the opposite place. If other creatures stand
-		// there, those that go back are lost. Inside of one army nothing changes at all.
+		// Retail bug: this is the slot in this window, not the one in the window that they go back
+		// to (source_slot). In the other army they come to the opposite place. If other creatures
+		// stand there, those that go back are lost. Inside of one army nothing changes at all.
 		source->add(creatures, slot, other_cost, m_windows[slot].m_transfer_charge);
 		m_army->remove(-moved, slot);
 	}

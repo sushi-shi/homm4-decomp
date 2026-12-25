@@ -5724,6 +5724,14 @@ bool t_battlefield::gate_is_open() const
 	return m_gate->is_open();
 }
 
+// Evidence: exact, but it costs 174 where open_gate and check_gate_close need 175 or more to call
+// it instead of copying it, as the game does; the program of March 2002 calls it, too. What is
+// missing leaves no trace: twelve forms were measured that cost enough and keep the debug build's
+// size and calls. A closing `return;`, a closing `continue;` in the outer loop, a cast of is_open
+// or of the rectangle to the type it has: 175. Braces round the inner statement, an empty block, a
+// macro that expands to `((void)0)`: 176. `continue;` in the inner loop, a t_map_point_3d: 177. `x
+// = x + 1` for either counter: 179. A dead `if (0)`: 185. Nothing tells them apart, so none stands
+// here.
 VA(0x00577b00, 0x9b)
 void t_battlefield::mark_gate(bool is_open)
 {

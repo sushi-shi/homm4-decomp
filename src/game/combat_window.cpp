@@ -905,14 +905,18 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
 			int                         value = random(total, position.row, position.column, 0x24);
 
-			for (terrain = k_terrain_subterranean; terrain > k_terrain_grass; enum_decr(terrain))
+			terrain = t_terrain_type(k_basic_terrain_count);
+			while (enum_decr(terrain) > k_terrain_grass)
 			{
 				value -= weights[terrain];
 				if (value < 0)
 					break;
 			}
 			tile.set_terrain(terrain);
-			tile.set_terrain_subtype(get_normal_texture(terrain) & 1);
+
+			int texture = get_normal_texture(terrain) & 1;
+
+			tile.set_terrain_subtype(texture);
 		}
 	}
 }

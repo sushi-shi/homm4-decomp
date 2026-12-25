@@ -415,6 +415,8 @@ What this decided about headers:
   without them. `adv_mages_chest` and `adv_medicine_wagon` included it, too, by the same numbers. `adv_border_gate`,
   `adv_border_guard` and `adv_keymaster_tent` read `<iostream>` between `army.h` and the end of `basic_dialog.h`, and `mine` and
   `town` later than their `adv_object_model.h` stands with us: which header brought it there is not known.
+- A source does not always begin with its own header: `dialog_campaign` and `dialog_campaign_selection` have `tile_size.h` behind 15
+  initializers, which is `adventure_map.h` with no other header in front of it. Their own headers stand in the alphabet.
 - `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
 
 ### `<iostream>` without a use
@@ -488,6 +490,38 @@ classes, one behind it among the function templates (`std::find`, `bound_handler
 `advance_line` for 32 bits comes in front of `byte_increment` for 24 bits, both bodies stand in the class. So the members of
 `t_abstract_bitmap` but four went into the class, and those of `t_map_segment_overlay` and `t_owned_array` out of it. The number of a
 line checks it: the asserts of `t_abstract_bitmap::init` then stand in front of line 128, as in 2002.
+
+Among the inline functions of a unit the debug build of 2002 has, inside of one round, three groups one after the other. Found by
+moving one definition at a time in 18 units, and reading our debug object again:
+
+1. inline functions and members of ordinary classes, in the order of the text;
+2. members of class templates, by the place where each *class* is completed first, in a header or in the source;
+3. instances of function templates, in the order in which they are asked for. A member template belongs here, a constructor, too.
+
+| What stands elsewhere than in 2002 | What it says |
+|---|---|
+| all members of one class template, later with us | in 2002 a header completed the class, with us only the source does. Either a header was read earlier, or it had one more member or inline function then |
+| the same, earlier with us | a header of ours has a structure or an inline function that it did not have in 2002. In `resource_dir` it is `t_resource_directory`, which only Complete has |
+| the destructor of an ordinary class, among the inline functions of the headers | it is written, `~t_a() {}`. The one that the compiler makes stands behind the function that needs it (`t_adventure_tile_texture`; `t_metatile_info` has none) |
+| one inline function behind the others of its class | it is defined behind the class (`t_discount_visitor::get_result`) |
+| two classes of one header the other way round | their order, with a declaration in front of the first (`t_scaled_animation_cache`, `t_pixel_format`) |
+| an inline function of a class of the source, in front of those of a header | the class had a header of its own, which was read first (`t_adv_obelisk_marker`) |
+| one member of a class template alone, such as `size` | an ordinary function calls it that does not call it with us. No header changes that |
+
+Whether an object is made by `t_a x = y` or by `t_a x(y)` changes nothing here, and the places of thunks are chance.
+
+Complete is a later version, so the last word on each such change has `homm4 order`. An include that puts 20 functions of
+`resource_dir` in the order of 2002 puts one of Complete at a wrong place, so it stays out. Differences to 2002 that are Complete's
+own work: `player` (its registrations are in the order of their ids now), `main_menu` (`set_loaded_game_players` and its
+neighbours), `palette_creator`, `dialog_view_world`, `default_artifacts`, `resource_dir`, `town` (the network message of the lost
+caravans asks for the number of heroes), `quicksand` (the destructor of the spell) and `skeleton_transformer_window` (`size()` as the
+end of two loops, which was `k_size`).
+
+Open is `script_target_type.h`. In `script_army_boolean_expression`, `script_adjust_cur_spell_points` and
+`script_adjust_luck_or_morale` one instance stands elsewhere. It is at its place only if `read_script_target_from_map` is one
+function template for all kinds of targets *and* the header completes `t_read_script_target_from_map_helper` for the army, the hero
+and the stack. Either alone, explicit specializations, `friend`, a typedef and a base class do not do it. What the header had there is
+not known.
 
 ## What .bss says
 
@@ -992,7 +1026,8 @@ copy, and the function moved to its next user. In the original it is a call, so 
   whose code stands in front of it, behind the same user, is defined above that user: `~t_combat_obstacle_placer` behind
   `draw_moat`.
 - **An inline function among the instances at the end of a unit**, far behind its first user, is a template: VC6 does not show the
-  arguments of a function template in the name. `greatest_common_divisor` is one.
+  arguments of a function template in the name. `greatest_common_divisor` is one. A constructor there is a member template: the
+  one of `t_clip_list` from two iterators, which two units use, one with pointers and one with the iterators of a list.
 - **A member of a class template that stands a round or two too late with us** was asked for by ordinary code in the original, and
   with us only by other templates. Look for a class that is no template and uses it inline. In `adventure_ai` the constructor of
   `basic_ostream`, `_Init` and `setg` of `basic_streambuf` stand early because the unit includes `<strstream>`.

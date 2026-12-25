@@ -36,7 +36,7 @@ static int const k_maximum_primary_skills = 5;
 static int const k_price = 2000;
 
 DATA(0x00ac3ba8)
-static t_bitmap_group_cache const k_magic_university_bitmaps("dialog.magic_university");
+extern t_bitmap_group_cache const k_magic_university_bitmaps("dialog.magic_university");
 DATA(0x00ac3b90)
 static t_external_string const    k_text_name("seminary_name.misc");
 DATA(0x00ac3b78)

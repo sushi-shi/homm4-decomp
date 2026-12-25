@@ -23,8 +23,12 @@
 #include "tile_size.h"
 #include "va.h"
 
-DATA(0x00ac1608)
-static t_bitmap_group_cache k_puzzle_background_bitmaps("dialog.puzzle");
+namespace
+{
+	DATA(0x00ac1608)
+	t_bitmap_group_cache k_puzzle_background_bitmaps("dialog.puzzle");
+}
+
 DATA(0x00ac15f0)
 static t_external_string const k_text_visited_obelisks("puzzle_visit.misc");
 DATA(0x00ac15d8)

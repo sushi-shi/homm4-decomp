@@ -39,7 +39,7 @@
 #include <string.h>
 
 DATA(0x00ac1400)
-static t_external_string const k_player_income_text("player_income.text");
+extern t_external_string const k_player_income_text("player_income.text");
 
 // What a player starts with: the first table for the players, the second for the computer.
 DATA(0x0098e9e8)

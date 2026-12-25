@@ -267,7 +267,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	t_micro_map_window* map = new t_micro_map_window(rect.top_left(), background);
 
 	map->set_renderer(&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), rect.size(),
-	                                            g_town_list_marker.get(0)));
+	                                            g_town_marker.get(0)));
 	set_help(map, help, "mini_mini_map");
 	layer = m_bitmaps->find("target_town_frame");
 	new t_bitmap_layer_window(layer, t_screen_point(0, 0), background, true);
@@ -1056,7 +1056,7 @@ void t_dialog_caravan_creation::update_location(int index)
 	t_screen_point size = m_bitmaps->find("location_1_map")->get_rect().size();
 
 	m_visible_locations[index].map->set_renderer(
-		&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), size, g_town_list_marker.get(0)));
+		&m_image.get_map_renderer(*m_map, m_map->get_local_player().get_team(), size, g_town_marker.get(0)));
 	m_visible_locations[index].button->set_released_image(m_visible_locations[index].picture);
 	m_visible_locations[index].button->set_visible(true);
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);

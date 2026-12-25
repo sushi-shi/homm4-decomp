@@ -114,7 +114,7 @@ DATA(0x00a8775c)
 static int g_desktop_color_bits = 16;
 
 DATA(0x00a87760)
-t_screen_resolution g_screen_resolutions[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
+t_graphics_mode g_game_graphics_modes[3] = { { 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false } };
 
 DATA(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
@@ -1164,8 +1164,8 @@ static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* contex
 			set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
 			for (i = 0; i < 3; i++)
 			{
-				if (mode->dwWidth == g_screen_resolutions[i].width && mode->dwHeight == g_screen_resolutions[i].height)
-					g_screen_resolutions[i].is_available = true;
+				if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
+					g_game_graphics_modes[i].is_available = true;
 			}
 		}
 	}

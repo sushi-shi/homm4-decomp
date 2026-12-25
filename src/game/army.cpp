@@ -47,7 +47,7 @@
 #include "windows_game.h"
 
 DATA(0x00a99b60)
-static t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
+extern t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
 
 static int const k_map_version = 9;
 static int const k_version = 9;

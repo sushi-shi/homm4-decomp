@@ -1031,7 +1031,7 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	t_micro_map_window* map_window = new t_micro_map_window(t_screen_point(0, 0), button);
 
 	map_window->set_renderer(
-		&image.get_map_renderer(*map, map->get_local_player().get_team(), rect.size(), g_town_list_marker.get(0)));
+		&image.get_map_renderer(*map, map->get_local_player().get_team(), rect.size(), g_town_marker.get(0)));
 	map_window->set_help_balloon_text(town->get_name());
 	button->set_released_image(map_window);
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_kingdom_overview_window::town_image_clicked), town));

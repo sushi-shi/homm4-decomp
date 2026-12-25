@@ -19,7 +19,7 @@
 #include "va.h"
 
 DATA(0x00ad2048)
-static t_external_string const k_text_gold("gold");
+t_external_string                 k_text_gold("gold");
 DATA(0x00ad2040)
 static t_bitmap_group_cache const k_treasure_chest_bitmaps("dialog.treasure_chest");
 

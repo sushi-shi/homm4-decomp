@@ -1,44 +1,44 @@
 # Vendor code and data of the executable for which we have neither a source nor the library. `homm4 link` cuts these ranges out and
 # gives them to LINK as objects of the named library (homm4.build.vendor). They are stand-ins: nothing here is reconstructed.
 # `compiler` is what @comp.id says, from the Rich header: product/build, `-` for an object without one.
-# SmartHeap has 18 objects, by the Rich header; where one ends is not known, the cuts are chosen. The order in which LINK
-# takes objects out of a library allows 19 at most, and these 18 are among them (docs/reference/linked-objects.md).
+# SmartHeap has 18 objects, by the Rich header. Which functions stand in one is known from other versions of the library
+# (docs/reference/linked-objects.md); smartheap.tsv has them one by one, with those that LINK dropped.
 library	object	section	start	end	compiler	what
 mss32	1	.text	0x4d9860	0x4d9880	48/9044	MSS_auto_cleanup: shuts Miles down at the end of the program
-haw32m	1	.data	0x688f44	0x688f78	-	`SmartHeap_malloc` and a table of `malloc` and eleven more: `shmalimp.obj` in the map of 2002
-haw32m	2	.text	0x4d98a0	0x4d98c0	-	operator new
-haw32m	3	.text	0x4d98c0	0x4d9930	-	the default pool
+haw32m	1	.data	0x688f44	0x688f78	-	shmaljmp: `SmartHeap_malloc` and a table of `malloc` and eleven more; `shmalimp.obj` in the map of 2002
+haw32m	2	.text	0x4d98a0	0x4d98c0	-	shnew: operator new
+haw32m	3	.text	0x4d98c0	0x4d9930	-	defpool: the default pool
 haw32m	3	.data	0x688f78	0x688fc0	-	the copyright
 haw32m	3	.bss	0x6d3098	0x6d309c	-	the default pool
-haw32m	4	.text	0x4d9930	0x4db3d0	-	pools, blocks, `malloc` and `free` of a pool: all in front of MemPoolSize, whom the game names next
+haw32m	4	.text	0x4d9930	0x4db3d0	-	heap: pools and blocks
 haw32m	4	.data	0x688fc0	0x688fe8	-	-
 haw32m	4	.bss	0x6d309c	0x6d30a8	-	-
-haw32m	5	.text	0x4db3d0	0x4dbc50	-	MemPoolSize and the walk through a pool: all in front of `free`, whom the game names next
-haw32m	6	.text	0x4dbc50	0x4dbda0	-	`malloc`, `calloc`, `realloc`, `free`
-haw32m	7	.text	0x4dbda0	0x4dbdd0	-	`_expand`
-haw32m	8	.text	0x4dbdd0	0x4dbed0	-	`_heapadd`, `_heapwalk`, `_heapused`, `_heapmin`, `_msize`
-haw32m	8	.bss	0x6d30a8	0x6d30cc	-	-
-haw32m	9	.text	0x4dbed0	0x4dbef0	-	`_heapchk`
-haw32m	10	.text	0x4dbef0	0x4dbf00	-	`_heapset`
-haw32m	11	.text	0x4dbf00	0x4dbf70	-	what operator new calls
-haw32m	11	.bss	0x6d30cc	0x6d30d0	-	-
-haw32m	12	.text	0x4dbf70	0x4dd250	-	what asks Windows, and the locks
-haw32m	12	.rdata	0x599600	0x599630	-	exception tables
-haw32m	12	.data	0x688fe8	0x689014	-	-
-haw32m	12	.bss	0x6d30d0	0x6d310c	-	-
-haw32m	12	common	0x6d4320	0x6d4338	-	a critical section
-haw32m	12	common	0x6d4340	0x6d4358	-	a critical section
-haw32m	12	common	0x6d4360	0x6d4378	-	a critical section
-haw32m	13	.text	0x4dd250	0x4ddb70	-	the start and the end of the library
-haw32m	13	.data	0x689014	0x689104	-	-
-haw32m	13	.bss	0x6d310c	0x6d3114	-	-
-haw32m	14	.text	0x4ddb70	0x4ddfe0	-	errors
+haw32m	5	.text	0x4db3d0	0x4dbc50	-	info: the size of a pool, and the walk through it
+haw32m	6	.text	0x4dbc50	0x4dbf00	-	shmalloc: `malloc` to `_heapset`
+haw32m	6	.bss	0x6d30a8	0x6d30cc	-	-
+haw32m	7	.text	0x4dbf00	0x4dbf70	-	what operator new calls; the object has no known name
+haw32m	7	.bss	0x6d30cc	0x6d30d0	-	-
+haw32m	8	.text	0x4dbf70	0x4dd250	-	syswin32: what asks Windows, and the locks
+haw32m	8	.rdata	0x599600	0x599630	-	exception tables
+haw32m	8	.data	0x688fe8	0x689014	-	-
+haw32m	8	.bss	0x6d30d0	0x6d310c	-	-
+haw32m	8	common	0x6d4320	0x6d4338	-	a critical section
+haw32m	8	common	0x6d4340	0x6d4358	-	a critical section
+haw32m	8	common	0x6d4360	0x6d4378	-	a critical section
+haw32m	9	.text	0x4dd250	0x4dda40	-	pool: its start, settings and end
+haw32m	9	.bss	0x6d310c	0x6d3110	-	-
+haw32m	10	.data	0x689014	0x689018	-	defsizfs: the default block size, 0xffff
+haw32m	11	.bss	0x6d3110	0x6d3114	-	defpagsz: the default page size, 0
+haw32m	12	.data	0x689018	0x689020	-	defflags: the default flags, 0x8000
+haw32m	13	.text	0x4dda40	0x4ddb70	-	task: the context of a thread
+haw32m	13	.data	0x689020	0x689104	-	-
+haw32m	14	.text	0x4ddb70	0x4ddfe0	-	error
 haw32m	14	.rdata	0x599630	0x599680	-	an exception table and texts
 haw32m	14	.data	0x689104	0x689368	-	the names of the errors
-haw32m	15	.text	0x4ddfe0	0x4df1a0	-	pages
+haw32m	15	.text	0x4ddfe0	0x4df1a0	-	region: pages
 haw32m	15	.data	0x689368	0x6893a0	-	nothing refers to the last 12 bytes; every version with SmartHeap has them in front of the runtime, the others lack them
 haw32m	15	.bss	0x6d3114	0x6d3124	-	nothing refers to the last 4 bytes; the runtime begins at the next one
-haw32m	16	.text	0x4df1a0	0x4df1e0	-	-
-haw32m	17	.text	0x4df1e0	0x4df720	-	-
-haw32m	18	.text	0x4df720	0x4df7b0	-	the message box
+haw32m	16	.text	0x4df1a0	0x4df1e0	-	shnewhnd: the handler of operator new
+haw32m	17	.text	0x4df1e0	0x4df720	-	check: the check of a block
+haw32m	18	.text	0x4df720	0x4df7b0	-	iowinapi: the message box
 haw32m	18	.rdata	0x599680	0x599694	-	its title

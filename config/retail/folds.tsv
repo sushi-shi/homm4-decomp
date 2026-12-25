@@ -1465,6 +1465,8 @@ rva	name	reason
 0xc98f0	??1?$t_resource_cache@Vt_button_bitmaps@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc98f0	??1t_button_cache@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc9950	??R?$t_add_2nd_handler_1@PAVt_button@@_N@@UAEXPAVt_button@@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
+0xc9990	??R?$t_function_handler_3@P6AXU?$pair@PAVt_army@@PAVt_hero@@@std@@W4t_skill_type@@PAVt_window@@@ZU12@W43@PAV4@@@UAEXU?$pair@PAVt_army@@PAVt_hero@@@std@@W4t_skill_type@@PAVt_window@@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
+0xc99b0	??R?$t_add_1st_handler_2@U?$pair@PAVt_army@@PAVt_hero@@@std@@W4t_skill_type@@PAVt_window@@@@UAEXW4t_skill_type@@PAVt_window@@@Z	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc9cc0	??1?$t_bound_handler_1@Vt_adventure_frame@@PAVt_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc9cc0	??1?$t_bound_handler_1@Vt_battlefield@@PAVt_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0xc9cc0	??1?$t_bound_handler_1@Vt_chat_window@@PAVt_window@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
@@ -3637,7 +3639,10 @@ rva	name	reason
 0x4c6090	??1?$t_pointer_cache@Vt_transition_set_array@@@@UAE@XZ	equal bodies and references; the copy that was kept stands in adventure_frame
 0x4c6620	?do_get@?$t_abstract_resource_cache_data@Vt_combat_header_table@@@@MAEPAVt_combat_header_table@@PAVt_progress_handler@@@Z	equal bodies and references; the copy that was kept stands in transitions
 0x4c6680	?read@?$t_abstract_resource_cache_data@Vt_combat_header_table@@@@MAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	equal bodies and references; the copy that was kept stands in transitions
+0x4c9a30	?get_rect@?$t_underlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_underlay_adv_object_image@@@@UBE?AUt_screen_rect@@XZ	equal bodies and references; the copy that was kept stands in underlay_adv_object_image
+0x4c9a50	?get_rect@?$t_underlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_underlay_adv_object_image@@@@UBE?AUt_screen_rect@@H@Z	equal bodies and references; the copy that was kept stands in underlay_adv_object_image
 0x4c9a70	??8std@@YA_NABV?$allocator@D@0@0@Z	equal bodies and references; the copy that was kept stands in underlay_adv_object_image
+0x4c9a70	?is_underlay@?$t_underlay_adv_object_subimage_base@Vt_adv_object_subimage@@Vt_underlay_adv_object_image@@@@UBE_NXZ	equal bodies and references; the copy that was kept stands in underlay_adv_object_image
 0x4ccd70	?read_from_map@t_random_weekly_generator@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	equal bodies and references; the copy that was kept stands beside it, in weekly_generator
 0x4d3df0	??R?$t_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@QBEXABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@Z	same code as the operator for a mouse event
 0x4d3df0	??R?$t_handler_2@PAVt_creature_array_window@@H@@QBEXPAVt_creature_array_window@@H@Z	same code as the operator for a mouse event

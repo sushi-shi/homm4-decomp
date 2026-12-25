@@ -160,7 +160,7 @@ void                           set_local_player(unsigned long player_id, t_count
 bool                           start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version version);
 void                           verify_external_strings();
 
-extern t_external_string const k_text_human;
+extern t_external_string const k_text_default_player_name;
 extern t_external_string const k_text_do_you_want_to_quit;
 
 #endif

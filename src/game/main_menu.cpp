@@ -115,7 +115,7 @@ static t_cinematic_frame const k_intro_frames[k_expansion_version_count] = {
 	k_cinematic_frame_prologue, k_cinematic_frame_gathering_storm, k_cinematic_frame_gathering_storm};
 
 DATA(0x00abe070)
-extern t_external_string const k_text_human("main_menu_player.misc");
+extern t_external_string const k_text_default_player_name("main_menu_player.misc");
 DATA(0x00abe068)
 extern t_sound_cache const k_main_menu_music("main_menu");
 namespace
@@ -165,7 +165,7 @@ namespace
 DATA(0x00abe410)
 t_button_cache const k_large_button("large_button");
 DATA(0x00abe4f8)
-t_external_string const k_text_no_gamespy("multiplayer_no_gamespy");
+t_external_string const k_text_gamespy_not_installed("multiplayer_no_gamespy");
 DATA(0x00abe328)
 t_external_string const k_text_failed_gamespy("multiplayer_failed_gamespy");
 DATA(0x00abe2e8)
@@ -197,14 +197,14 @@ t_external_string const k_text_campaign("main_menu_campaign.misc");
 DATA(0x00abe0c8)
 t_external_string const k_text_tutorial("main_menu_tutorial.misc");
 DATA(0x00abe510)
-t_external_string const k_text_loading("loading.dialog");
+t_external_string const k_text_loading_label("loading.dialog");
 DATA(0x00abe188)
-t_external_string const k_text_receiving("receiving.dialog");
+t_external_string const k_text_receiving_label("receiving.dialog");
 // Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00abe0f8)
-t_external_string const k_text_general_failure("multiplayer_msg_general_failure");
+t_external_string const k_text_general_error("multiplayer_msg_general_failure");
 DATA(0x00abe1d0)
-t_external_string const k_text_multiplayer_message("main_menu_multiplayer_message.misc"); // Dead in retail (never used)
+t_external_string const k_text_multiplayer_patch("main_menu_multiplayer_message.misc"); // Dead in retail (never used)
 DATA(0x00abe3c8)
 t_external_string const k_text_host_game("main_menu_host_game");
 DATA(0x00abe480)
@@ -224,14 +224,14 @@ t_external_string const k_text_tcpip("main_menu_tcpip");
 DATA(0x00abe468)
 t_external_string const k_text_lan("main_menu_lan");
 DATA(0x00abe110)
-t_external_string const k_text_establishing("multiplayer_msg_establishing");
+t_external_string const k_text_connecting("multiplayer_msg_establishing");
 DATA(0x00abe128)
-t_external_string const k_text_failed_connection("multiplayer_msg_failed_connection");
+t_external_string const k_text_failed_connect("multiplayer_msg_failed_connection");
 // Retail bug: the game has no text of this name, so the player reads the name.
 DATA(0x00abe450)
-t_external_string const k_text_no_connection("multiplayer_join_no_connection_selected");
+t_external_string const k_text_join_no_connection("multiplayer_join_no_connection_selected");
 DATA(0x00abe250)
-t_external_string const k_text_failed_listening("multiplayer_host_failed_start_listening");
+t_external_string const k_text_cannot_host_session("multiplayer_host_failed_start_listening");
 DATA(0x00abe370)
 t_external_string const k_text_awaiting_state("multiplayer_awaiting_state");
 // Retail bug: the game has no text of this name, so the player reads the name.
@@ -254,9 +254,9 @@ t_external_string const k_text_game_credits("credits.main_menu");
 DATA(0x00abe280)
 t_external_string const k_text_invalid_password("multiplayer_invalid_password");
 DATA(0x00abe200)
-t_external_string const k_text_old_version("multiplayer_load_old_version");
+t_external_string const k_text_old_saved_game_multiplayer("multiplayer_load_old_version");
 DATA(0x00abe0b0)
-t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
+t_external_string const k_text_campaign_carryin_data_not_available("campaign.carryin_data_not_available");
 }
 
 VA(0x0076b570, 0xb6)
@@ -413,7 +413,7 @@ void launch_gamespy_arcade()
 
 	if (!get_config_value(k_gamespy_key, "InstDir", directory))
 	{
-		ok_dialog(k_text_no_gamespy);
+		ok_dialog(k_text_gamespy_not_installed);
 		return;
 	}
 
@@ -439,7 +439,7 @@ bool check_carryin_data(t_campaign_file_header& header)
 		replacer.add_keyword("%campaign_name", header.get_name());
 		for (std::vector<std::string>::iterator it = missing.begin(); it != missing.end(); it++)
 			replacer.add_to_list("%other_campaigns", std::distance(missing.begin(), it) + 1, *it);
-		ok_dialog(replacer(k_text_carryin_data_not_available));
+		ok_dialog(replacer(k_text_campaign_carryin_data_not_available));
 		return false;
 	}
 	return true;
@@ -466,7 +466,7 @@ std::vector<t_player_setup> create_default_player_setup_vector(t_map_header cons
 		}
 		else
 			setup.is_human = false;
-		setup.name = k_text_human;
+		setup.name = k_text_default_player_name;
 		setup.color = color;
 		setup.alignment = k_town_none;
 		result.push_back(setup);
@@ -1027,7 +1027,7 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 		return 0;
 	}
 
-	t_progress_bar_dialog*         progress = new t_progress_bar_dialog(parent, k_text_loading);
+	t_progress_bar_dialog*         progress = new t_progress_bar_dialog(parent, k_text_loading_label);
 	t_progress_handler*            handler = progress->get_handler();
 	bool                           shows_error = true;
 	bool                           result;
@@ -1094,7 +1094,7 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 		return 0;
 	}
 
-	t_progress_bar_dialog*         progress = new t_progress_bar_dialog(parent, k_text_loading);
+	t_progress_bar_dialog*         progress = new t_progress_bar_dialog(parent, k_text_loading_label);
 	t_progress_handler*            handler = progress->get_handler();
 	t_inflate_filter               filter(file);
 	bool                           shows_error = true;
@@ -1178,7 +1178,7 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long
 
 	t_game_application::set_cursor_visible(false);
 
-	t_progress_bar_dialog* progress = new t_progress_bar_dialog(parent, k_text_receiving);
+	t_progress_bar_dialog* progress = new t_progress_bar_dialog(parent, k_text_receiving_label);
 	t_progress_handler*    handler = progress->get_handler();
 	int                    size = 0;
 
@@ -1210,7 +1210,7 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long
 	if (!result)
 	{
 		if (shows_error)
-			ok_dialog(k_text_general_failure);
+			ok_dialog(k_text_general_error);
 		return 0;
 	}
 	set_local_player(player_id, map);
@@ -1428,7 +1428,7 @@ void t_main_menu::join_game_clicked()
 	if (!dialog->get_selected_address(address))
 	{
 		get_network_manager()->terminate();
-		ok_dialog(k_text_no_connection);
+		ok_dialog(k_text_join_no_connection);
 		return;
 	}
 
@@ -1474,11 +1474,11 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 	if (!manager->start_join(player_name, description, address))
 	{
 		terminate_network();
-		ok_dialog(k_text_failed_connection);
+		ok_dialog(k_text_failed_connect);
 		return;
 	}
 	m_message_dialog = new t_basic_dialog(0);
-	m_message_dialog->set_text(k_text_establishing);
+	m_message_dialog->set_text(k_text_connecting);
 	m_message_dialog->add_cancel_button();
 	m_message_dialog->open();
 
@@ -1495,7 +1495,7 @@ void t_main_menu::net_join(std::string const& player_name, t_network_address con
 		terminate_network();
 		return;
 	case k_result_failed:
-		ok_dialog(k_text_failed_connection);
+		ok_dialog(k_text_failed_connect);
 		terminate_network();
 		return;
 	}
@@ -1619,7 +1619,7 @@ void t_main_menu::net_host(bool is_new_game)
 		if (!manager->start_host(m_game_info->m_player_name, description, *address))
 		{
 			terminate_network();
-			ok_dialog(k_text_failed_listening);
+			ok_dialog(k_text_cannot_host_session);
 			return;
 		}
 
@@ -1659,7 +1659,7 @@ void t_main_menu::net_host(bool is_new_game)
 
 			if (header.version < 49)
 			{
-				ok_dialog(k_text_old_version);
+				ok_dialog(k_text_old_saved_game_multiplayer);
 				return;
 			}
 			description.set_application_data(header.map_name, header.description, header.map_difficulty, has_password,
@@ -1667,7 +1667,7 @@ void t_main_menu::net_host(bool is_new_game)
 			if (!manager->start_host(m_game_info->m_player_name, description, *address))
 			{
 				terminate_network();
-				ok_dialog(k_text_failed_listening);
+				ok_dialog(k_text_cannot_host_session);
 				return;
 			}
 
@@ -1944,7 +1944,7 @@ void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> messag
 	{
 		get_network_manager()->terminate();
 		// Retail bug: read_network_game has shown this message already, so it comes twice.
-		ok_dialog(k_text_general_failure);
+		ok_dialog(k_text_general_error);
 		return;
 	}
 	clear_pending_messages();

@@ -1209,6 +1209,7 @@ rva	name	reason
 0x7a010	??1?$t_counted_ptr@Vt_managed_sound@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_map_data_map@?%C:\Work\game\mini_map_renderer.cpp1461324839@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_map_pane@?%C:\Work\game\dialog_view_world.cpp17134505@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
+0x7a010	??1?$t_counted_ptr@Vt_mass_spell_base@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_memory_buffer_counted@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_memory_window@?%C:\Work\game\memory_window.cpp134425957@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x7a010	??1?$t_counted_ptr@Vt_micro_map_renderer@@@@QAE@XZ	equal bodies and references; the copy that was kept stands in adventure_ai

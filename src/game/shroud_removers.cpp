@@ -133,7 +133,8 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 		{
 			map->increase_visibility(owner->get_team(), point, size, k_cartographer_range, k_tile_explored, changes,
 			                         k_increase_visibility_water);
-			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes, k_increase_visibility_land);
+			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes,
+			                         k_increase_visibility_land);
 			map->on_visibility_changed(owner->get_team(), point.level, changes);
 		}
 	}
@@ -338,7 +339,8 @@ void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction d
 
 		if (owner != 0)
 		{
-			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes, k_increase_visibility_all);
+			map->increase_visibility(owner->get_team(), point, size, k_tower_range, k_tile_explored, changes,
+			                         k_increase_visibility_all);
 			map->on_visibility_changed(owner->get_team(), point.level, changes);
 		}
 	}

@@ -493,6 +493,7 @@ rva	name	reason
 0x14650	?size@?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adventure_ai
 0x14670	?insert@?$vector@HV?$allocator@H@std@@@std@@QAEXPAHIABH@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@IV?$allocator@I@std@@@std@@QAEXPAIIABI@Z	equal bodies and references; the copy that was kept stands in abstract_tile
+0x14670	?insert@?$vector@JV?$allocator@J@std@@@std@@QAEXPAJIABJ@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@KV?$allocator@K@std@@@std@@QAEXPAKIABK@Z	equal bodies and references; the copy that was kept stands in abstract_tile
 0x14670	?insert@?$vector@PAVt_bitmap_group_window@@V?$allocator@PAVt_bitmap_group_window@@@std@@@std@@QAEXPAPAVt_bitmap_group_window@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in -
 0x14670	?insert@?$vector@PAVt_blended_bitmap_window@@V?$allocator@PAVt_blended_bitmap_window@@@std@@@std@@QAEXPAPAVt_blended_bitmap_window@@IABQAV3@@Z	equal bodies and references; the copy that was kept stands in abstract_tile
@@ -1869,6 +1870,7 @@ rva	name	reason
 0x1178c0	??0?$t_isometric_map@Ut_combat_path_data@@@@QAE@ABV0@@Z	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x118600	?size@?$vector@HV?$allocator@H@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
 0x118600	?size@?$vector@IV?$allocator@I@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in ai_combat_data_cache
+0x118600	?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x118600	?size@?$vector@KV?$allocator@K@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x118600	?size@?$vector@MV?$allocator@M@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x118600	?size@?$vector@PAVt_bitmap_group_window@@V?$allocator@PAVt_bitmap_group_window@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in -
@@ -3386,6 +3388,7 @@ rva	name	reason
 0x472530	?_Construct@std@@YAXPAUt_spellbook_window_data@@ABU2@@Z	equal bodies and references; the copy that was kept stands in adventure_ai
 0x4798f0	?erase@?$vector@HV?$allocator@H@std@@@std@@QAEPAHPAH0@Z	equal bodies and references; the copy that was kept stands in string_table
 0x4798f0	?erase@?$vector@IV?$allocator@I@std@@@std@@QAEPAIPAI0@Z	equal bodies and references; the copy that was kept stands in string_table
+0x4798f0	?erase@?$vector@JV?$allocator@J@std@@@std@@QAEPAJPAJ0@Z	equal bodies and references; the copy that was kept stands in sound
 0x4798f0	?erase@?$vector@KV?$allocator@K@std@@@std@@QAEPAKPAK0@Z	equal bodies and references; the copy that was kept stands in sound
 0x4798f0	?erase@?$vector@PAVt_bitmap_group_window@@V?$allocator@PAVt_bitmap_group_window@@@std@@@std@@QAEPAPAVt_bitmap_group_window@@PAPAV3@0@Z	equal bodies and references; the copy that was kept stands in -
 0x4798f0	?erase@?$vector@PAVt_button@@V?$allocator@PAVt_button@@@std@@@std@@QAEPAPAVt_button@@PAPAV3@0@Z	equal bodies and references; the copy that was kept stands in sound

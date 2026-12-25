@@ -28,7 +28,7 @@ t_scenario_dialog::guard_clicked(t_button *)	6890f71914c3	compiled without set_g
 t_scenario_dialog::initialize()	1d2918cac300	compiled without play_music, one call at its end: equal. The call without arguments can be init_voice_over() or play_voice_over_sound(), the length is the same
 t_scenario_dialog::pause_clicked(t_button *)	4d2b25355b47	compiled without the tests of m_is_paused and set_pressed: the voice over is handled as there (9 of 14 distances equal), but the text is stopped and started without is_active, and one call without a name follows in each branch (19 bytes behind it, a member function of a member with a flag); before: 2002 has no questions whether the text is active or the sound plays: Complete adds them
 t_scenario_dialog::play_voice_over_sound()	eefcfa64cc0b	compiled without is_available(id) and without the two assignments of m_has_voice_over: equal
-t_scenario_dialog::replay_clicked(t_button *)	90cc561e85c0	compiled with if (m_is_pause_pressed) return; in front and without the question whether the text is active: equal. The question is Complete's; the early return fits Complete as well as the block does
+t_scenario_dialog::replay_clicked(t_button *)	90cc561e85c0	compiled with if (m_is_pause_pressed) return; in front and without the question whether the text is active: equal. The question is Complete's; with it, the early return is exact with SP5 and RTM as well as the block
 t_scenario_dialog::scenario_details_clicked(t_button *)	36c4521ba50f	read beside 2002, nothing lost
 t_scenario_dialog::scenario_info_clicked(t_button *)	1868d2801da0	read beside 2002, nothing lost
 t_scenario_dialog::set_difficulty(t_difficulty)	2f996ea6551c	read beside 2002, nothing lost

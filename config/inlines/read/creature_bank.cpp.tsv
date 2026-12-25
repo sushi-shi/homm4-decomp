@@ -9,7 +9,7 @@ t_creature_bank::add_value(int, t_adventure_map &)	f88625d38381	equal to 2002
 t_creature_bank::ai_activation_value_drop(const t_creature_array &) const	4d0169b518a8	equal to 2002
 t_creature_bank::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	e5c3ac08f2df	equal to 2002
 t_creature_bank::create_artifacts(int *)	bc194fd86958	equal to 2002
-t_creature_bank::create_artifacts(int)	585cbc2631cd	compiled with a loop that clears the array in place of memset, and if (value > rest) continue; in the last loop: equal. The loop is certain; the second change is one short jump, and other places for it are possible
+t_creature_bank::create_artifacts(int)	585cbc2631cd	compiled with a loop that clears the array in place of memset, and if (value > rest) continue; in the last loop: equal, and both together are exact with SP5 and RTM. The loop is certain; the second change is one short jump, and other places for it are possible
 t_creature_bank::get_anti_stealth_level() const	37937863151d	equal to 2002
 t_creature_bank::get_version() const	e8bbd2f875d0	equal to 2002
 t_creature_bank::initialize(t_adventure_map &)	2b052b2513da	compiled without cache_adventure_object_state, which is Complete's: equal

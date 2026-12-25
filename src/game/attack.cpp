@@ -26,6 +26,12 @@ static t_external_string const k_text_devour("combat_action.devour");
 DATA(0x00aa0b40)
 static t_external_string const k_text_freeze("combat_action.freeze_enemy");
 
+VA(0x00554320, 0x12d)
+static std::string get_effect_text(t_spell spell)
+{
+	return replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(spell));
+}
+
 namespace
 {
 	// The creatures are eaten when the animation is over.
@@ -139,6 +145,41 @@ namespace
 	}
 }
 
+VA(0x00554720, 0x168)
+static void start_freeze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target)
+{
+	if (target->get_number() > 0)
+	{
+		t_combat_action_message message(*attacker, k_text_freeze, k_combat_action_message_priority_2);
+
+		target->set_spell(k_spell_frozen, message, 0, k_spell_source_cast);
+
+		t_counted_ptr<t_freeze_animation> animation = new t_freeze_animation(*target);
+
+		animation->display_action_message(message);
+		target->set_animation(animation);
+	}
+}
+
+VA(0x00554470, 0x2af)
+static void check_freeze(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> attacker,
+                         t_counted_ptr<t_combat_creature> target)
+{
+	if (!attacker->has_ability(k_ability_freeze))
+		return;
+	if (!can_affect(k_spell_frozen, *target))
+		return;
+	if (battlefield.get_random()(100, target->get_creature_id(), attacker->get_creature_id(), k_combat_random_freeze) >= 30)
+		return;
+	if (!battlefield.check_resistance(*attacker, *target, k_spell_frozen))
+		return;
+
+	t_handler handler;
+
+	handler = add_argument(add_1st_argument(function_2_handler(start_freeze), attacker), target);
+	battlefield.add_action(handler, true);
+}
+
 VA(0x00552bf0, 0xb8)
 t_attack::t_attack(t_battlefield& battlefield, t_combat_creature* attacker, t_abstract_combat_object* target, bool is_ranged,
                    int damage)
@@ -197,7 +238,22 @@ void t_attack::check_random_curse()
 DATA(0x00aa0b28)
 static t_external_string const k_text_stone_gaze("combat_action.stone_gaze");
 
-static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target, int count);
+VA(0x005532c0, 0x179)
+static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target, int count)
+{
+	if (count > target->get_number())
+		count = target->get_number();
+	if (count > 0)
+	{
+		t_combat_action_message            message(*attacker, k_text_stone_gaze, k_combat_action_message_priority_2);
+		t_counted_ptr<t_stoning_animation> animation = new t_stoning_animation(*target, count);
+		t_battlefield&                     battlefield = target->get_battlefield();
+
+		battlefield.start_animation(*target, k_spell_stone_gaze, message);
+		animation->display_action_message(message);
+		target->set_animation(animation);
+	}
+}
 
 int const k_max_attacker_rolls = 100; // of more attackers only so many are tried, and the result is multiplied
 
@@ -249,28 +305,6 @@ void t_attack::check_stone_gaze()
 	handler = add_argument(add_1st_argument(add_1st_argument(function_3_handler(start_stone_gaze), m_attacker), target_ptr), count);
 	m_battlefield->add_action(handler, true);
 }
-
-VA(0x005532c0, 0x179)
-static void start_stone_gaze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target, int count)
-{
-	if (count > target->get_number())
-		count = target->get_number();
-	if (count > 0)
-	{
-		t_combat_action_message            message(*attacker, k_text_stone_gaze, k_combat_action_message_priority_2);
-		t_counted_ptr<t_stoning_animation> animation = new t_stoning_animation(*target, count);
-		t_battlefield&                     battlefield = target->get_battlefield();
-
-		battlefield.start_animation(*target, k_spell_stone_gaze, message);
-		animation->display_action_message(message);
-		target->set_animation(animation);
-	}
-}
-
-static std::string get_effect_text(t_spell spell);
-static void        check_freeze(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> attacker,
-                                t_counted_ptr<t_combat_creature> target);
-static void        start_freeze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target);
 
 // The lightning and the fire of a hero's weapon.
 static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* attacker, t_combat_creature* target, bool is_ranged)
@@ -441,47 +475,6 @@ void t_attack::resolve()
 
 			m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
 		}
-	}
-}
-
-VA(0x00554320, 0x12d)
-static std::string get_effect_text(t_spell spell)
-{
-	return replace_keywords(k_combat_action_cause_effect, "%spell", get_short_spell_name(spell));
-}
-
-VA(0x00554470, 0x2af)
-static void check_freeze(t_battlefield& battlefield, t_counted_ptr<t_combat_creature> attacker,
-                         t_counted_ptr<t_combat_creature> target)
-{
-	if (!attacker->has_ability(k_ability_freeze))
-		return;
-	if (!can_affect(k_spell_frozen, *target))
-		return;
-	if (battlefield.get_random()(100, target->get_creature_id(), attacker->get_creature_id(), k_combat_random_freeze) >= 30)
-		return;
-	if (!battlefield.check_resistance(*attacker, *target, k_spell_frozen))
-		return;
-
-	t_handler handler;
-
-	handler = add_argument(add_1st_argument(function_2_handler(start_freeze), attacker), target);
-	battlefield.add_action(handler, true);
-}
-
-VA(0x00554720, 0x168)
-static void start_freeze(t_counted_ptr<t_combat_creature> attacker, t_counted_ptr<t_combat_creature> target)
-{
-	if (target->get_number() > 0)
-	{
-		t_combat_action_message message(*attacker, k_text_freeze, k_combat_action_message_priority_2);
-
-		target->set_spell(k_spell_frozen, message, 0, k_spell_source_cast);
-
-		t_counted_ptr<t_freeze_animation> animation = new t_freeze_animation(*target);
-
-		animation->display_action_message(message);
-		target->set_animation(animation);
 	}
 }
 

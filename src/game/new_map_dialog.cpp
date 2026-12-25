@@ -385,7 +385,7 @@ DATA(0x00ac0418) static std::string const k_map_type_names[] = {"original", "exp
 DATA(0x00ac0408) static std::string const k_multiplayer_suffix = "_multiplayer";
 
 VA(0x007b04b0, 0x1c5)
-static std::string get_map_type_help_name(t_map_header const& header)
+std::string get_map_type_help_name(t_map_header const& header)
 {
 	std::string name = "map_type_";
 

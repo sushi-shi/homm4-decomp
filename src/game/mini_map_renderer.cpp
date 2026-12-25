@@ -341,10 +341,9 @@ namespace
 				return get_player_color(color);
 			if (!is_blocked && object.is_decorative())
 			{
-				t_level_map_point_2d object_pos = adventure_map.get_object_pos(object_id);
-				t_map_point_2d       object_point = point - object_pos;
+				t_level_map_point_2d const& object_pos = adventure_map.get_object_pos(object_id);
 
-				if (object.get_footprint().is_cell_impassable(object_point))
+				if (object.get_footprint().is_cell_impassable(point - object_pos))
 					is_blocked = true;
 			}
 		}

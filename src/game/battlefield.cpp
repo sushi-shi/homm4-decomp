@@ -6163,7 +6163,9 @@ bool t_battlefield::shackles_of_war_present(std::string* text) const
 		t_hero const*     hero = creature->get_hero();
 		t_artifact const* artifact;
 
-		if (hero != 0 && has_shackles_of_war(*hero, artifact))
+		if (hero == 0)
+			continue;
+		if (has_shackles_of_war(*hero, artifact))
 		{
 			if (text != 0)
 			{

@@ -2114,10 +2114,11 @@ void t_combat_creature::check_influences()
 	{
 		// Evidence: the debug build of 2002 has no reference here; the inlined calls of the game need one.
 		t_spell_effect& effect = m_spell_effects[spell];
+		bool&           is_influenced = effect.sources[k_spell_source_influence];
 
-		if (effect.is_active && effect.sources[k_spell_source_influence] && !spells[spell])
+		if (effect.is_active && is_influenced && !spells[spell])
 		{
-			effect.sources[k_spell_source_influence] = false;
+			is_influenced = false;
 			if (!effect.sources[k_spell_source_cast] && !effect.sources[k_spell_source_artifact])
 				clear_spell(spell, t_combat_action_message());
 		}

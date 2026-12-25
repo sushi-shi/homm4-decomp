@@ -330,7 +330,7 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 		t_counted_ptr<t_multi_scenario_campaign_file_header> campaign_header
 			= create_multi_scenario_campaign_file_header(file, 0);
 
-		if (campaign_header == 0)
+		if (campaign_header.get() == 0)
 		{
 			file_open_failure(file);
 			return 0;
@@ -461,7 +461,7 @@ void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group
 
 	t_screen_rect name_rect(name_x, 0, width - 8, rect.height());
 
-	new t_blend_window(t_pixel_24(0, 0, 200), 8, window_rect, m_highlighted_window.get());
+	t_window* window = new t_blend_window(t_pixel_24(0, 0, 200), 8, window_rect, m_highlighted_window.get());
 
 	t_pixel_24 black(0, 0, 0);
 	t_pixel_24 white(255, 255, 255);
@@ -830,6 +830,9 @@ void t_new_map_dialog::create_controls()
 VA(0x007b58a0, 0x69d)
 void t_new_map_dialog::read_directory(std::string const& path)
 {
+	long        handle;
+	char const* extension;
+
 	{
 		t_directory_changer changer(path.c_str());
 
@@ -839,9 +842,9 @@ void t_new_map_dialog::read_directory(std::string const& path)
 
 		std::vector<t_counted_ptr<t_new_map_file_info> > files;
 		_finddata_t                                      data;
-		long                                             handle = _findfirst("*.*", &data);
 
 		// Retail bug: the search is never closed.
+		handle = _findfirst("*.*", &data);
 		if (handle != -1)
 		{
 			do
@@ -854,8 +857,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 				}
 				else
 				{
-					char const* extension = strrchr(data.name, '.');
-
+					extension = strrchr(data.name, '.');
 					if (extension == 0 || stricmp(extension, ".h4c") != 0)
 						continue;
 
@@ -1167,11 +1169,8 @@ void t_new_map_dialog::sort_maps(t_button* button, t_sort_order order)
 	int                count = m_folder_entries.size();
 	int                i;
 
-	for (i = 0; i < count; i++)
-	{
-		if (string_insensitive_compare(name, m_folder_entries[i]->get_file_name()) == 0)
-			break;
-	}
+	for (i = 0; i < count && string_insensitive_compare(name, m_folder_entries[i]->get_file_name()) != 0; i++)
+		;
 	if (m_selected_item >= 0)
 	{
 		m_top_line += i - m_selected_item;

@@ -99,6 +99,9 @@ protected:
 	t_new_map_dialog*                    m_dialog;
 };
 
+// Evidence for m_loss_button and m_victory_button: version 1.0 sorts by the two conditions as well (2002 names
+// t_sort_loss and t_sort_victory) and has a place for each of their columns, always hidden. The members stand in the
+// order of the alphabet.
 class t_new_map_dialog : public t_window
 {
 public:
@@ -167,7 +170,7 @@ protected:
 	t_counted_ptr<t_toggle_button>                    m_players_button;
 	t_screen_rect                                     m_line_rect; // of the first line, in the grid
 	std::vector<t_new_map_item>                       m_items;     // the lines that are shown
-	t_counted_ptr<t_window>                           m_unknown_15c; // Dead in retail (never read): the constructor clears it, nothing names it
+	t_counted_ptr<t_toggle_button>                    m_loss_button; // Dead in retail (never read): of a column that was never shown
 	t_counted_ptr<t_toggle_button>                    m_name_button;
 	t_counted_ptr<t_toggle_button>                    m_map_type_button;
 	t_cached_ptr<t_bitmap_group>                      m_map_type_icons;
@@ -186,7 +189,7 @@ protected:
 	t_sort_order                                      m_last_sort_order; // a second click on it turns the order round
 	t_button_group                                    m_unknown_194;     // Dead in retail (never used): the constructor shows it, nothing names it
 	t_window_list                                     m_vertical_lines;
-	t_counted_ptr<t_window>                           m_unknown_1b0; // Dead in retail (never read): the constructor clears it, nothing names it
+	t_counted_ptr<t_toggle_button>                    m_victory_button; // Dead in retail (never read): of a column that was never shown
 	int                                               m_top_line;
 };
 

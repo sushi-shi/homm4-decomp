@@ -3112,7 +3112,6 @@ rva	kind	unit	name
 0x6bf890	data	metatile_map	_k_tile_size
 0x6bf898	data	metatile_texture	_k_metatile_size
 0x6bf8a0	data	metatile_texture	_k_tile_size
-0x6bfab8	data	-	??_B?1??get_road_texture_info@?%C:\Work\game\metatile_texture_cache.cpp1667115996@@YAABUt_texture_info@1@W4t_road_type@@@Z@51
 0x6bfe70	data	metatile_texture_cache	_k_metatile_size
 0x6bfe78	data	metatile_texture_cache	_k_tile_size
 0x6bfe88	data	micro_map_window	_k_tile_size
@@ -3414,7 +3413,6 @@ rva	kind	unit	name
 0x6d0040	data	town_drawing	_?replacements@?1??get_replaced_buildings@@YAABV?$bitset@$0CL@@std@@W4t_town_building@@@Z@4Vt_replacement_array@?%C:\Work\game\town_drawing.cpp2768712833@@B
 0x6d01f0	data	town_list_window	_k_tile_size
 0x6d0250	data	town_prison_window	_k_tile_size
-0x6d0868	data	-	??_B?1??get_layout_array@@YAAAVt_layout_array@?%C:\Work\game\town_window.cpp2264030838@@XZ@51
 0x6d08a0	data	-	_?$S156@?1??set_town_music@?%C:\Work\game\town_window.cpp2264030838@@YAXW4t_town_type@@@Z@4EA
 0x6d0a00	data	town_window	_k_tile_size
 0x6d0a08	data	-	?_Nilrefs@?$_Tree@PAVt_town@@PAV1@U_Kfn@?$set@PAVt_town@@U?$less@PAVt_town@@@std@@V?$allocator@PAVt_town@@@3@@std@@U?$less@PAVt_town@@@4@V?$allocator@PAVt_town@@@4@@std@@1IA
@@ -3692,6 +3690,7 @@ rva	kind	unit	name
 0x6d417c	data	-	?_Stz@?$fpos@H@std@@0HA
 0x6d4180	data	-	?_Stinit@?1??_Init@?$basic_filebuf@DU?$char_traits@D@std@@@std@@IAEXPAU_iobuf@@W4_Initfl@23@@Z@4HA
 0x6d4190	data	-	_?cache_ptr_map@?1??get_cache_ptr_map@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@YAAAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_cache@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_shared_ptr@Vt_cache@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@@@@2@@std@@XZ@4V34@A
+0x6d41a0	data	-	??_B?1??get_adv_actor_action_properties@?%C:\Work\game\adv_actor_action.cpp846715883@@YAABUt_adv_actor_action_properties@1@W4t_adv_actor_action_id@@@Z@51
 0x6d41b0	data	-	_?sequence_cache_ptr_map@?1??get_sequence_cache_ptr_map@?%C:\Work\game\actor_sequence_cache.cpp640922876@@YAAAV?$map@Ut_sequence_cache_key@?%C:\Work\game\actor_sequence_cache.cpp640922876@@V?$t_shared_ptr@Vt_sequence_cache@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@@Ut_sequence_cache_key_less@2@V?$allocator@V?$t_shared_ptr@Vt_sequence_cache@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@@@std@@@std@@XZ@4V34@A
 0x6d41d0	data	-	_?scaled_sequence_cache_ptr_map@?1??get_scaled_sequence_cache_ptr_map@?%C:\Work\game\actor_sequence_cache.cpp640922876@@YAAAV?$map@Ut_scaled_sequence_cache_key@?%C:\Work\game\actor_sequence_cache.cpp640922876@@Vt_scaled_sequence_cache_ptr@2@Ut_scaled_sequence_cache_key_less@2@V?$allocator@Vt_scaled_sequence_cache_ptr@?%C:\Work\game\actor_sequence_cache.cpp640922876@@@std@@@std@@XZ@4V34@A
 0x6d41e0	data	-	??_B?1???g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@t_actor_sequence_24@@@@$D@@9@51

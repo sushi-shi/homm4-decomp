@@ -108,6 +108,8 @@ Outside the archives:
 
 heroes4.exe does not name the files of the editor.
 
+What the computers of a network game send each other is no file, but it is read and written the same way: [messages](network.md).
+
 ### Put together again
 
 What `rebuild` puts together comes from the values that the readers give, not from the old bytes: numbers of things and

@@ -14,6 +14,7 @@
 #include "alignment_relationship.h"
 #include "army.h"
 #include "army_array.h"
+#include "army_info_window.h"
 #include "basic_dialog.h"
 #include "building_traits.h"
 #include "caravan_set.h"
@@ -866,7 +867,7 @@ bool t_town::can_buy(t_town_building building) const
 	t_player*               owner = get_owner();
 	t_material_array const& cost = get_traits(m_type, building).cost;
 
-	if (!(owner->get_funds() >= cost))
+	if (owner->get_funds() < cost)
 		return false;
 	return can_build(building);
 }
@@ -880,7 +881,7 @@ bool t_town::can_afford(t_town_building building) const
 	t_player*               owner = get_owner();
 	t_material_array const& cost = get_traits(m_type, building).cost;
 
-	if (!(owner->get_funds() >= cost))
+	if (owner->get_funds() < cost)
 		return false;
 	return true;
 }
@@ -1604,6 +1605,12 @@ void t_town::army_visits_town(t_army* army, t_adventure_frame* frame, bool scrip
 		frame->do_town_dialog(this, army);
 }
 
+// Folded with t_ownable_garrisonable_adv_object::is_triggered_by.
+bool t_town::is_triggered_by(t_creature_array const& army) const
+{
+	return !army.is_boat();
+}
+
 VA(0x00897230, 0xb9)
 void t_town::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
@@ -1674,13 +1681,12 @@ void t_town::free_prisoners()
 		if (team != player.get_team())
 			continue;
 
-		int  new_owner = player_number;
 		bool is_placed;
 
 		if (player.is_eliminated())
-			new_owner = get_owner_number();
+			player_number = get_owner_number();
 		hero = m_prisoners[i].hero;
-		if (get_owner_number() == new_owner && can_add_hero())
+		if (get_owner_number() == player_number && can_add_hero())
 		{
 			add(hero, -1);
 			is_placed = true;
@@ -1696,7 +1702,7 @@ void t_town::free_prisoners()
 				{
 					t_army* army = (*armies)[j].get();
 
-					if (new_owner != army->get_owner_number())
+					if (player_number != army->get_owner_number())
 						continue;
 					if (army->can_add_hero())
 					{
@@ -1707,7 +1713,7 @@ void t_town::free_prisoners()
 				}
 			}
 			if (!is_placed)
-				is_placed = create_nearby_army_with_hero(armies.get(), map, this, new_owner, hero);
+				is_placed = create_nearby_army_with_hero(armies.get(), map, this, player_number, hero);
 		}
 		if (is_placed)
 		{
@@ -1729,14 +1735,14 @@ void t_town::free_prisoners()
 
 		if (some_freed)
 		{
-			freed.add("%town_name", get_name());
+			freed.add_keyword("%town_name", get_name());
 			text = freed(k_free_prisoner);
 		}
 		if (some_unfreed)
 		{
 			if (!text.empty())
 				text += k_unfreed_prisoner_separator;
-			unfreed.add("%town_name", get_name());
+			unfreed.add_keyword("%town_name", get_name());
 			text += unfreed(k_unfreed_prisoner);
 		}
 		dialog = new t_basic_dialog(0);
@@ -2665,6 +2671,12 @@ t_town_type t_town::get_library_type(t_town_building building) const
 	return k_town_neutral;
 }
 
+// Folded with t_adv_garrison::right_click.
+void t_town::right_click(t_mouse_event const& event, t_adventure_frame* frame)
+{
+	run_army_info_window(this, frame);
+}
+
 VA(0x0089b780, 0x162)
 void t_town::update_spells()
 {
@@ -3193,12 +3205,12 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 		position.on_bridge = false;
 		if (!find_new_ship_position(position, false))
 			return;
-		finder.push(position, point, point.unknown_2c, 0, get_ai()->get_ship_construction_barrier(),
+		finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(),
 		            k_army_path_state_2);
 	}
 	else if (type == k_path_search_2)
 	{
-		if (point.unknown_30 != 0)
+		if (point.state != 0)
 			return;
 		if (!same_team(finder.get_army()->get_owner(), get_owner()))
 			return;
@@ -3242,7 +3254,7 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 		for (destination.column = rect.left(); destination.column < rect.right(); destination.column++)
 		{
 			if (map->can_place_new_boat(destination, false))
-				finder.push(destination, point, point.unknown_2c, 0, 0, k_army_path_state_2);
+				finder.push(destination, point, point.movement_left, 0, 0, k_army_path_state_2);
 		}
 	}
 }
@@ -3392,7 +3404,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			std::string             text;
 			t_hero_keyword_replacer replacer;
 
-			replacer.add("%town", get_name());
+			replacer.add_keyword("%town", get_name());
 			if (heroes.size() != 0)
 			{
 				for (hero = heroes.begin(); hero != heroes.end(); hero++)
@@ -3491,7 +3503,7 @@ void receive_killed_caravans(t_network_message* message)
 			replacer.add_hero(hero);
 			count--;
 		}
-		replacer.add("%town", town_name);
+		replacer.add_keyword("%town", town_name);
 		if (killed_heroes)
 		{
 			if (killed_creatures)
@@ -3740,12 +3752,12 @@ bool t_outpost::read_from_map(std::streambuf& stream, t_progress_handler* handle
 	if (version >= 1)
 	{
 		color = get<unsigned char>(stream);
-		if (color < 0 || color >= k_player_color_count + 1)
+		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else
 		color = k_player_gray;
-	set_initial_color(static_cast<t_player_color>(color));
+	set_player_color(static_cast<t_player_color>(color));
 	return true;
 }
 

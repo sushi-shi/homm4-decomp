@@ -71,7 +71,7 @@ public:
 		m_was_cursor_visible = visible;
 	}
 
-	virtual bool                  allows_auto_arrange(bool unknown) const;
+	virtual bool                  allows_auto_arrange(bool is_defender) const;
 	virtual bool const*           get_are_real_armies() const; // for the attacker and for the defender
 	virtual t_combat_context_type get_type() const = 0;
 	virtual bool                  keeps_artifacts() const;

@@ -10,7 +10,9 @@
 
 class t_battlefield;
 
-// What a number is for. The names are guesses, from the calls.
+// What a number is for.
+//
+// Evidence: the names are guesses, from the calls.
 enum t_combat_random_purpose
 {
 	k_combat_random_damage              = 0,

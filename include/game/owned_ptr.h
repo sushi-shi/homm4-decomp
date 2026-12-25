@@ -46,11 +46,11 @@ t_owned_ptr<t_type>::~t_owned_ptr()
 }
 
 template <class t_type>
-t_owned_ptr<t_type>& t_owned_ptr<t_type>::operator=(std::auto_ptr<t_type> ptr)
+t_owned_ptr<t_type>& t_owned_ptr<t_type>::operator=(std::auto_ptr<t_type> new_ptr)
 {
-	assert(ptr.get() == 0 || ptr.get() != m_ptr);
+	assert(new_ptr.get() == 0 || new_ptr.get() != m_ptr);
 	delete m_ptr;
-	m_ptr = ptr.release();
+	m_ptr = new_ptr.release();
 	return *this;
 }
 

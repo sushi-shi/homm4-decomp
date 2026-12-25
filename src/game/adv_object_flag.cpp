@@ -14,7 +14,7 @@ namespace
 
 t_cached_ptr<t_animation> get_flag_animation(t_player_color color)
 {
-	assert(color >= 0 && color <= k_player_gray);
+	assert(color >= 0 && color < k_player_color_count);
 	DATA(0x00a8f108)
 	static t_animation_cache animations[] = { t_animation_cache("flags.red"),    t_animation_cache("flags.blue"),
 		                                      t_animation_cache("flags.green"),  t_animation_cache("flags.orange"),
@@ -52,7 +52,7 @@ t_screen_rect const& t_adv_object_flag::get_flag_extent()
 		t_cached_ptr<t_animation> animation = get_flag_animation(color);
 
 		extent = animation->get_rect() - get_base_point(*animation);
-		for (color = k_player_blue; color < k_player_gray + 1; enum_incr(color))
+		for (color = k_player_blue; color < k_player_color_count; enum_incr(color))
 		{
 			animation = get_flag_animation(color);
 			extent = ::get_extent(extent, animation->get_rect() - get_base_point(*animation));
@@ -153,7 +153,7 @@ bool t_adv_object_flag::is_underlay() const
 VA(0x0044b530, 0x157)
 void t_adv_object_flag::set_color(t_player_color color)
 {
-	assert(color >= 0 && color <= k_player_gray);
+	assert(color >= 0 && color < k_player_color_count);
 	if (color != m_color)
 	{
 		m_animation = get_flag_animation(color);

@@ -77,12 +77,12 @@ bool t_ownable_garrisonable_adv_object::read_data_from_map(std::streambuf& strea
 	if (version >= 1)
 	{
 		color = get<unsigned char>(stream);
-		if (color < 0 || color >= k_player_color_count + 1)
+		if (color < 0 || color >= k_player_color_count)
 			return false;
 	}
 	else
 		color = k_player_gray;
-	set_initial_color((t_player_color)color);
+	set_player_color((t_player_color)color);
 	if (version >= 2 && color != k_player_gray)
 		m_can_remove_garrison = get<unsigned char>(stream) != 0;
 	else

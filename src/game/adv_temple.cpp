@@ -13,6 +13,7 @@
 #include "creature_stack.h"
 #include "external_string.h"
 #include "format_string.h"
+#include "mana_source.h"
 #include "morale_icon_window.h"
 #include "mouse_event.h"
 #include "music.h"
@@ -35,7 +36,7 @@ namespace
 	{
 		k_temple_negative, // nobody can pray here
 		k_temple_empty,    // all have done it
-		k_temple_some,
+		k_temple_some,     // the army also has creatures that cannot
 		k_temple_positive
 	};
 
@@ -57,8 +58,6 @@ namespace
 
 static void            show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_object_type const& type, t_basic_dialog* dialog);
 static t_temple_result get_result(t_army const* army, t_town_type alignment, t_qualified_adv_object_type const& type);
-
-extern t_external_string const k_text_no_benefit;
 
 VA(0x00472490, 0x111)
 t_adv_temple::t_adv_temple(std::string const& model_name)

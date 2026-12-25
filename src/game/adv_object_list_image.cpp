@@ -98,7 +98,7 @@ void t_adv_object_list_image::draw_bar(std::string area_name, std::string bar_na
 	if (legal_count > maximum)
 		legal_count = maximum;
 
-	rect -= rect.top_left();
+	rect -= area.top_left();
 	if (legal_count == 0)
 		rect.right = 0;
 	else
@@ -159,7 +159,7 @@ void t_adv_object_list_image::set_dwelling(t_adv_dwelling* dwelling)
 
 		if (dwelling->get_trigger_cell(position))
 		{
-			t_adventure_map& map = *dwelling->get_map();
+			t_adventure_map const& map = *dwelling->get_map();
 
 			m_terrain = map[position].get_terrain();
 		}

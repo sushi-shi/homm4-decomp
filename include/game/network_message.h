@@ -21,7 +21,9 @@ private:
 	unsigned long m_sender_id;
 };
 
-// The names are ours. The first six come from the connection.
+// The first six come from the connection.
+//
+// Evidence: the names are ours.
 enum t_network_message_type
 {
 	k_message_connected = 0,     // followed by the result

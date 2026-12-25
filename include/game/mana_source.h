@@ -7,6 +7,8 @@
 
 #include "owned_adv_object.h"
 
+class t_external_string;
+
 class t_mana_source : public t_stationary_adventure_object
 {
 public:
@@ -23,5 +25,7 @@ protected:
 	bool        benefits(t_army* army) const; // a hero of the army can get spell points
 	std::string replace_text(std::string const& text) const;
 };
+
+extern t_external_string const k_text_no_benefit;
 
 #endif

@@ -4,6 +4,7 @@
 
 #include "adv_object_image_visitor.h"
 #include "overlay_adv_object_image.h"
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "streambuf_screen_point.h"
 #include "underlay_adv_object_image.h"
@@ -12,6 +13,11 @@
 #include <algorithm>
 #include <assert.h>
 #include <memory>
+
+DATA(0x00976698)
+char const t_resource_traits<t_adv_object_model_24>::prefix[] = "adv_object";
+DATA(0x009766a4)
+char const t_resource_traits<t_adv_object_model_24>::extension[] = "psd";
 
 namespace
 {

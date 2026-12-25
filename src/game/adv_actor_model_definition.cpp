@@ -3,10 +3,16 @@
 #include "adv_actor_model_definition.h"
 
 #include "enum_operators.h"
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "streambuf_screen_point.h"
 #include "tile_size.h"
 #include "va.h"
+
+DATA(0x00971d30)
+char const t_resource_traits<t_adv_actor_model_definition>::prefix[] = "adv_actor";
+DATA(0x00971d3c)
+char const t_resource_traits<t_adv_actor_model_definition>::extension[] = "aac";
 
 VA(0x0042cfc0, 0x406)
 bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)

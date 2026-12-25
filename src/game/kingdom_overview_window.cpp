@@ -277,13 +277,13 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 	{
 		std::string income_text;
 
-		layer = m_layout->find(g_material_keywords[i]);
+		layer = m_layout->find(k_material_keyword[i]);
 		window = new t_bitmap_layer_window(layer, origin, this, true);
-		window->set_help_balloon_text(g_material_keywords[i]);
-		set_help(window, material_help, g_material_keywords[i]);
+		window->set_help_balloon_text(k_material_keyword[i]);
+		set_help(window, material_help, k_material_keyword[i]);
 		player->get_income_text(day, i, income_text);
 		window->set_right_click_text(income_text);
-		name = format_string("%s_owned", g_material_keywords[i]);
+		name = format_string("%s_owned", k_material_keyword[i]);
 		rect = m_layout->find(name)->get_rect();
 		text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 		text_window->set_text(abbreviate_number(funds[i], *text_window->get_font(), text_window->get_width()));
@@ -291,7 +291,7 @@ t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventu
 
 		std::string text;
 
-		name = format_string("%s_earned", g_material_keywords[i]);
+		name = format_string("%s_earned", k_material_keyword[i]);
 		rect = m_layout->find(name)->get_rect();
 		text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
 		text = format_string("%s/%s", abbreviate_number(income[i], *text_window->get_font(), text_window->get_width()).c_str(),
@@ -1295,7 +1295,7 @@ void t_kingdom_overview_window::close_dialog()
 }
 
 VA(0x0075acc0, 0x26d)
-void t_kingdom_overview_window::unknown_c()
+void t_kingdom_overview_window::on_armies_changed()
 {
 	if (!is_open())
 		return;
@@ -1341,7 +1341,7 @@ void t_kingdom_overview_window::unknown_c()
 }
 
 VA(0x0075af30, 0x21d)
-void t_kingdom_overview_window::unknown_14()
+void t_kingdom_overview_window::on_towns_changed()
 {
 	if (!is_open())
 		return;

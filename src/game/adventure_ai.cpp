@@ -1752,7 +1752,7 @@ void t_adventure_ai::log_path(int trimmed_step)
 		float                         danger = (*m_danger_map)[get_map_index(m_map, step)];
 
 		m_log << format_string("[(%d,%d,%d) MC:%u AMC:%u MR:%u DV:%.2f MDV:%.2f)] ", step.row, step.column, step.level,
-		                       step.move_cost, step.adjusted_move_cost, step.unknown_2c, danger, step.danger);
+		                       step.move_cost, step.adjusted_move_cost, step.movement_left, danger, step.danger);
 	}
 	m_log << '\n';
 	if (trimmed_step != -1)
@@ -2001,41 +2001,42 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	int             movement = army.get_movement() / 2;
 	int             tries = 0;
 	bool            is_changed;
+	int             new_direction;
 	t_wander_target target;
 
 	do
 	{
-		int new_direction;
-
 		is_changed = false;
 
 		bool any_direction = random(0, 3) == 0;
 
 		target = select_wandering_destination(army, direction, movement, false, any_direction, new_direction);
-		if (target == k_wander_nowhere && direction != -1)
+		if (target == k_wander_nowhere)
 		{
-			direction = new_direction;
-			army.ai_set_wander_direction(direction);
-			is_changed = true;
-		}
-		else if (target != k_wander_nowhere)
-		{
-			if (any_direction)
+			if (direction != -1)
 			{
-				t_adventure_path const& path = army.get_path();
-
-				if (path.size() > 0)
-				{
-					int    column_offset = path[0].column - position.column;
-					int    row_offset = path[0].row - position.row;
-					double angle;
-
-					direction = offset_to_direction(row_offset, column_offset, angle);
-				}
-			}
-			else if (direction == -1)
 				direction = new_direction;
+				army.ai_set_wander_direction(direction);
+				is_changed = true;
+				continue;
+			}
+			break;
 		}
+		if (any_direction)
+		{
+			t_adventure_path const& path = army.get_path();
+
+			if (path.size() > 0)
+			{
+				int    column_offset = path[0].column - position.column;
+				int    row_offset = path[0].row - position.row;
+				double angle;
+
+				direction = offset_to_direction(row_offset, column_offset, angle);
+			}
+		}
+		else if (direction == -1)
+			direction = new_direction;
 	} while (is_changed && tries++ < 2);
 
 	int chance = army.get_patrol_radius() == -1 ? 3 : 2;
@@ -2058,10 +2059,9 @@ void t_adventure_ai::process_wandering_army(t_army& army)
 	}
 	if (target == k_wander_free_cell)
 	{
-		int new_direction;
+		t_wander_target new_target = select_wandering_destination(army, direction, movement, true, false, new_direction);
 
-		target = select_wandering_destination(army, direction, movement, true, false, new_direction);
-		if (target == k_wander_enemy)
+		if (new_target == k_wander_enemy)
 		{
 			t_counted_ptr<t_army_mover> mover = new t_army_mover(army.get_map_window(), &army, true, 0);
 
@@ -2904,7 +2904,7 @@ bool t_adventure_ai::impending_defeat() const
 				return true;
 		}
 	}
-	return m_map.get_victory_team() != -1;
+	return m_map.get_winning_team() != -1;
 }
 
 VA(0x00484890, 0x4)
@@ -3084,25 +3084,28 @@ void t_ai_army_builder::build_initial_armies(t_creature_array const& army, t_cre
 	add_army(army);
 	add_army(other);
 
-	unsigned int              count = m_creatures.size();
+	int                       count = m_creatures.size();
 	t_creature_list::iterator iter = m_creatures.begin();
 	t_creature_list::iterator end = m_creatures.end();
-	int                       rest = count - t_creature_array::k_size;
+	int                       strong_count = 0;
+	int                       weak_count = count - t_creature_array::k_size;
 
-	if (rest > 0)
+	if (weak_count > 0)
 	{
-		count -= rest;
-		while (rest--)
+		strong_count = count - weak_count;
+		while (weak_count--)
 		{
 			assert(iter != end);
-			m_weak_army.swap(*iter, rest);
+			m_weak_army.swap(*iter, weak_count);
 			iter++;
 		}
 	}
-	while (count--)
+	else
+		strong_count = count;
+	while (strong_count--)
 	{
 		assert(iter != end);
-		m_strong_army.swap(*iter, count);
+		m_strong_army.swap(*iter, strong_count);
 		iter++;
 	}
 }
@@ -3359,7 +3362,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 	start.adjusted_move_cost = 0;
 	start.blocked_by_enemy = false;
 	start.step_count = 0;
-	start.unknown_2c = std::numeric_limits<unsigned int>::max();
+	start.movement_left = std::numeric_limits<unsigned int>::max();
 	if (result.second)
 	{
 		t_value_pathfinding_subject subject(map, object, map->get_player_number(player->get_color()));
@@ -3393,7 +3396,7 @@ std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_value_points(t_advent
 							continue;
 						if (map->get_trigger_object(neighbor, t_direction((direction - 4) & 7), 0) == 0)
 							continue;
-						start.unknown_30 = map->is_land(neighbor) ? k_army_path_state_0 : k_army_path_state_2;
+						start.state = map->is_land(neighbor) ? k_army_path_state_0 : k_army_path_state_2;
 						path_finder.push(neighbor, start, 0, 0, 0, k_army_path_state_4);
 						result.first->second.push_back(neighbor);
 					}
@@ -3992,10 +3995,7 @@ float t_creature_purchaser::do_best_purchase()
 				bool              can_add = place.can_add(option->type);
 
 				// What stands there goes to the other army.
-				if (!is_empty && !can_add
-				    && (m_other.get() == 0 || !m_other->can_add(place.get_creature_type())))
-					continue;
-				if (is_empty || !can_add)
+				if (is_empty || !can_add && m_other.get() != 0 && m_other->can_add(place.get_creature_type()))
 				{
 					if (is_empty)
 					{
@@ -4018,7 +4018,7 @@ float t_creature_purchaser::do_best_purchase()
 					}
 					m_army->swap(stack, i);
 				}
-				else
+				else if (can_add)
 				{
 					t_counted_ptr<t_creature_stack> joined;
 
@@ -4052,9 +4052,10 @@ float t_creature_purchaser::do_best_purchase()
 		}
 		option++;
 	}
-	if (best_index == -1 || best_value <= 0)
-		return 0;
-	execute_best_purchase(best_option, best_index, best_count, day);
+	if (best_index != -1 && best_value > 0)
+		execute_best_purchase(best_option, best_index, best_count, day);
+	else
+		best_value = 0;
 	return best_value;
 }
 

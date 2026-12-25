@@ -2,8 +2,14 @@
 
 #include "animation.h"
 
+#include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "va.h"
+
+DATA(0x0097aa50)
+char const t_resource_traits<t_animation_24>::prefix[] = "animation";
+DATA(0x0097aa5c)
+char const t_resource_traits<t_animation_24>::extension[] = "psd";
 
 VA(0x0051f4a0, 0x3f)
 t_animation_24::t_animation_24()

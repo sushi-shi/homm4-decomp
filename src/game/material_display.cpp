@@ -20,21 +20,22 @@ void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* pl
 	std::string           name;
 	t_help_block const&   help = get_help_block("material_display");
 	t_bitmap_layer const* layer;
+	int                   i;
 
 	m_player = player;
-	for (int i = 0; i < k_material_count; i++)
+	for (i = 0; i < k_material_count; i++)
 	{
 		if (m_visible_materials.test(i))
 		{
-			layer = bitmaps->find(g_material_keywords[i]);
+			layer = bitmaps->find(k_material_keyword[i]);
 			if (layer == 0)
 				continue;
 			m_icons[i] = new t_bitmap_layer_window(layer, -origin, parent, true);
-			set_help(m_icons[i].get(), help, g_material_keywords[i]);
+			set_help(m_icons[i].get(), help, k_material_keyword[i]);
 			if (!m_is_visible)
 				m_icons[i]->set_visible(false);
 
-			name = g_material_keywords[i];
+			name = k_material_keyword[i];
 			name += "_number";
 			layer = bitmaps->find(name);
 			if (layer == 0)
@@ -46,7 +47,7 @@ void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* pl
 			if (!m_is_visible)
 				m_numbers[i]->set_visible(false);
 			m_numbers[i]->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-			set_help(m_numbers[i].get(), help, g_material_keywords[i]);
+			set_help(m_numbers[i].get(), help, k_material_keyword[i]);
 			m_numbers[i]->set_center_horizontal(true);
 		}
 	}

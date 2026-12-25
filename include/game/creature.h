@@ -46,7 +46,7 @@ public:
 	virtual t_missile_type               get_missile_type() const;
 	virtual int                          get_morale(t_creature_array const& army) const;
 	virtual int                          get_move_cost(t_terrain_type terrain) const;
-	virtual std::string                  get_name(bool unknown, int count) const;
+	virtual std::string                  get_name(bool with_article, int count) const;
 	virtual int                          get_number() const;
 	virtual float                        get_offense(bool ranged) const;
 	virtual float                        get_offense(bool ranged, t_creature_array const& army) const;
@@ -65,7 +65,7 @@ public:
 	virtual bool                         is_native_terrain(t_terrain_type terrain) const;
 	virtual bool                         is_undead() const;
 	virtual bool                         knows_spell(t_spell spell) const;
-	virtual bool                         preplacement(t_adventure_map& map, int player_number, t_player* player);
+	virtual bool                         preplacement(t_adventure_map& map, int pass, t_player* player);
 	virtual void                         process_new_day(t_player* player, bool in_town, t_creature_array* army, int day);
 	virtual bool                         read(std::streambuf& stream);
 	virtual bool                         read_from_map(std::streambuf& stream);

@@ -15,7 +15,7 @@
 
 t_bitmap_group_cache        g_small_town_list_bitmaps("town.small_list");
 DATA(0x00ad01d8)
-static t_bitmap_layer_cache k_small_marker(g_small_town_list_bitmaps, "marker");
+t_bitmap_layer_cache        g_small_town_list_marker(g_small_town_list_bitmaps, "marker");
 t_bitmap_group_cache        g_town_list_bitmaps("town.list");
 DATA(0x00ad01c0)
 t_bitmap_layer_cache        g_town_list_marker(g_town_list_bitmaps, "marker");
@@ -30,7 +30,7 @@ t_town_list_window::t_town_list_window(t_screen_rect const& rect, t_window* pare
 	if (is_small)
 	{
 		m_bitmaps = g_small_town_list_bitmaps.get(0);
-		m_marker = k_small_marker.get(0);
+		m_marker = g_small_town_list_marker.get(0);
 	}
 	else
 	{
@@ -210,8 +210,8 @@ void t_town_list_window::update()
 		item.button->set_released_image(item.picture);
 		item.button->set_visible(true);
 		item.button->set_help_balloon_text(town->get_name());
-		item.button->set_help_balloon_text(replace_keywords(k_text_location, "%town_name", town->get_name()));
-		item.button->set_visible(true);
+		item.map->set_help_balloon_text(replace_keywords(k_text_location, "%town_name", town->get_name()));
+		item.map->set_visible(true);
 		if (item.built)
 		{
 			if (town->has_built())

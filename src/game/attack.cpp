@@ -290,7 +290,7 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 
 // Applies the damage and then all that an attack does besides.
 //
-// Not exact: the game has a copy of get_effect_text for the binding, ours calls it.
+// Not exact: the original has one call less after the text of the binding.
 VA(0x00553440, 0xed7)
 void t_attack::resolve()
 {
@@ -425,8 +425,8 @@ void t_attack::resolve()
 	}
 	if (m_attacker->is_active(k_spell_firebreathing) && can_affect(k_spell_fire_aura_effect, *target))
 	{
-		int power = m_attacker->get_effect_power(k_spell_firebreathing);
-		int damage = target->modify_spell_damage(0, power, k_spell_fire_aura_effect);
+		int damage
+		    = target->modify_spell_damage(0, m_attacker->get_effect_power(k_spell_firebreathing), k_spell_fire_aura_effect);
 
 		m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
 	}

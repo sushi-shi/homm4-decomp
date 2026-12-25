@@ -33,7 +33,6 @@ t_adv_tavern::t_adv_tavern(std::string const& model_name)
 	m_day_count = 0;
 }
 
-// Retail bug: nothing sets m_is_empty, so that a tavern always has a hero.
 VA(0x004705e0, 0x731)
 void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                     t_adventure_frame* frame)
@@ -93,6 +92,7 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	m_is_empty = true;
 }
 
+// The week counts from the day on which the last hero came, not from the day on which a player hired that hero.
 VA(0x00470df0, 0x1a)
 void t_adv_tavern::process_new_day()
 {

@@ -131,7 +131,7 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int*
 	else
 		visited = get<unsigned short>(stream);
 	m_visited.reset();
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (visited & (1 << i))
 			m_visited.set(i);
@@ -141,7 +141,7 @@ bool t_quest_origin_site::read_version(std::streambuf& stream, int version, int*
 	else
 		completed = get<unsigned short>(stream);
 	m_completed.reset();
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (completed & (1 << i))
 			m_completed.set(i);
@@ -215,13 +215,13 @@ bool t_quest_origin_site::write_impl(std::streambuf& stream) const
 	int completed = 0;
 	int i;
 
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (m_visited.test(i))
 			visited |= 1 << i;
 	}
 	put<short>(stream, visited);
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (m_completed.test(i))
 			completed |= 1 << i;
@@ -238,7 +238,7 @@ void t_quest_origin_site::place(t_adventure_map& map, t_adv_map_point const& poi
 
 	int i;
 
-	for (i = 0; i < k_player_color_count; i++)
+	for (i = 0; i < k_max_players; i++)
 	{
 		if (m_visited.test(i) && !m_completed.test(i))
 		{
@@ -252,25 +252,25 @@ void t_quest_origin_site::place(t_adventure_map& map, t_adv_map_point const& poi
 
 inline void t_quest_origin_site::set_visited(t_player_color color, bool visited)
 {
-	assert(color >= 0 && color < k_player_color_count);
+	assert(color >= 0 && color < k_max_players);
 	m_visited.set(color, visited);
 }
 
 inline bool t_quest_origin_site::get_visited(t_player_color color) const
 {
-	assert(color >= 0 && color < k_player_color_count);
+	assert(color >= 0 && color < k_max_players);
 	return m_visited.test(color);
 }
 
 inline void t_quest_origin_site::set_completed(t_player_color color, bool completed)
 {
-	assert(color >= 0 && color < k_player_color_count);
+	assert(color >= 0 && color < k_max_players);
 	m_completed.set(color, completed);
 }
 
 inline bool t_quest_origin_site::get_completed(t_player_color color) const
 {
-	assert(color >= 0 && color < k_player_color_count);
+	assert(color >= 0 && color < k_max_players);
 	return m_completed.test(color);
 }
 

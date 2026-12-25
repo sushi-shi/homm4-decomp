@@ -973,7 +973,6 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 	int            size = m_vertices.get_size();
 	t_map_point_2d point;
 	t_map_point_2d position;
-	int            height;
 
 	point.row = 0;
 	for (position.row = 0; position.row < size; position.row += 2, point.row++)
@@ -986,7 +985,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			height = map.get_tile_vertex(point).get_height();
+			int height = map.get_tile_vertex(point).get_height();
 			m_vertices.get(t_level_map_point_2d(position, 0)).set_height(height);
 		}
 		position.column = start;
@@ -994,7 +993,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			height = map.get_tile_vertex(point).get_height();
+			int height = map.get_tile_vertex(point).get_height();
 
 			t_map_point_2d next(point.row, point.column + 1);
 
@@ -1013,7 +1012,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 			position.column++;
 		for (point.column = position.column >> 1; position.column < stop; position.column += 2, point.column++)
 		{
-			height = map.get_tile_vertex(point).get_height();
+			int height = map.get_tile_vertex(point).get_height();
 
 			t_map_point_2d next(point.row + 1, point.column);
 
@@ -1027,7 +1026,7 @@ void t_battlefield::initialize_cell_vertex_map(t_battlefield_terrain_map const& 
 		{
 			t_quad<t_battlefield_terrain_tile_vertex const&> vertices = map.get_tile_vertex_quad(point);
 
-			height = vertices.right.get_height() + vertices.bottom.get_height() + vertices.left.get_height()
+			int height = vertices.right.get_height() + vertices.bottom.get_height() + vertices.left.get_height()
 			         + vertices.top.get_height();
 			m_vertices.get(t_level_map_point_2d(position, 0)).set_height((height + 2) / 4);
 		}
@@ -1167,13 +1166,13 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 	{
 		if (depth < (*prior_iterator(place))->get_depth())
 			break;
-		place--;
+		--place;
 	}
 	while (place != m_objects.end())
 	{
 		if (depth > (*place)->get_depth())
 			break;
-		place++;
+		++place;
 	}
 	m_objects.splice(place, list, position);
 	invalidate(object);
@@ -2756,6 +2755,8 @@ bool t_battlefield::begin_move(t_combat_creature& creature, t_combat_path& path,
 		end <<= 4;
 		end.height = compute_terrain_height_under_object(creature, end);
 
+		// Retail bug: `end` counts sixteenths of a cell here, but get_tower takes a cell. So it finds no tower: a creature that
+		// flies or teleports onto a tower goes to the ground under it and stands on top only after it has arrived.
 		t_stationary_combat_object* tower = get_tower(end, creature.get_footprint());
 
 		if (tower != 0)
@@ -3067,7 +3068,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	t_map_point_2d                  remainder(0, 0);
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
-	t_map_point_2d                  target_center; // never used, but the debug build has it too
+	t_map_point_2d                  target_center; // never used; the 2002 build calls its constructor too, the seventh one without arguments
 	std::list<t_attackable_object*> checked;
 	int                             limit;
 	int                             length;
@@ -5408,12 +5409,15 @@ void t_battlefield::use_town_gate()
 
 	assert(!m_used_town_gate[defender]);
 
-	t_combat_creature_list::iterator position = m_creatures.begin();
+	t_combat_creature_list::iterator current;
+	t_combat_creature_list::iterator next;
 
-	while (position != m_creatures.end())
+	for (current = m_creatures.begin(); current != m_creatures.end(); current = next)
 	{
-		t_combat_creature_list::iterator current = position++;
-		t_combat_creature const*         creature = *current;
+		next = current;
+		++next;
+
+		t_combat_creature const* creature = *current;
 
 		if (creature->belongs_to_defender() == defender && !creature->is_summoned())
 		{
@@ -5519,6 +5523,7 @@ void t_battlefield::mark_gate(bool is_open)
 	t_map_rect_2d  rect;
 	t_map_point_2d cell;
 
+	assert(m_gate != 0);
 	rect = m_gate->get_open_rect();
 	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
 	{

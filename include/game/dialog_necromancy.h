@@ -27,9 +27,9 @@ public:
 	void set_resurrection(t_hero* hero, t_creature_array const& creatures);
 
 protected:
-	void create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill, t_hero const* hero,
+	void create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill_type, t_hero const* hero,
 	                 std::string const& text);
-	void create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill, t_hero const* hero,
+	void create_item(t_screen_point const& origin, std::string const& name, t_skill_type skill_type, t_hero const* hero,
 	                 t_creature_stack const* creatures, std::string const& text);
 	void create_necromancy(t_screen_point const& origin);
 	void create_resurrection(t_screen_point const& origin);

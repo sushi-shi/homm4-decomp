@@ -62,7 +62,7 @@ public:
 	t_blacksmith_window(t_town const* town, t_army const* army, t_adventure_frame* frame, t_window* parent);
 
 	virtual void close_dialog();
-	virtual void unknown_10(); // the materials of the player have changed
+	virtual void on_materials_changed(); // the materials of the player have changed
 
 protected:
 	void              add_to_total_cost(int amount);

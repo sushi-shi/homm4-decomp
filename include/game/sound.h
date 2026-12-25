@@ -4,6 +4,7 @@
 
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "resource_traits.h"
 
 #include <streambuf>
 
@@ -74,6 +75,22 @@ public:
 	t_counted_ptr<t_abstract_sound> m_sound;
 };
 
+template <>
+class t_resource_traits<t_sound>
+{
+public:
+	static char const prefix[];
+	static char const wave_extension[];
+	static char const mp3_extension[];
+};
+
+enum t_play_state
+{
+	k_play_state_none = 0,
+	k_play_state_first_half = 3,
+	k_play_state_second_half = 4
+};
+
 // A sound that plays, or that did or will.
 class t_playing_sound : public t_counted_object
 {
@@ -100,7 +117,7 @@ protected:
 	bool                          m_loop;
 	bool                          m_unknown_a;
 	bool                          m_is_playing;
-	int                           m_state;
+	t_play_state                  m_state;
 	int                           m_priority;
 	t_sound                       m_sound;
 	t_counted_ptr<t_sound_stream> m_stream;

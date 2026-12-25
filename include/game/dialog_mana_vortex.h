@@ -37,7 +37,7 @@ protected:
 	std::string                  m_text;
 	t_creature_array_window*     m_army_window;
 	int                          m_unknown_fc;
-	t_creature_array_window*     m_second_army_window;
+	t_creature_array_window*     m_second_army_window; // nothing sets it if there is no second army
 };
 
 #endif

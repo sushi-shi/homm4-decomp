@@ -99,8 +99,8 @@ protected:
 	void town_list_scrollbar_move(t_scrollbar* scrollbar, int position);
 
 	virtual void close_dialog();
-	virtual void unknown_c();  // the armies have changed
-	virtual void unknown_14(); // the towns have changed
+	virtual void on_armies_changed(); // the armies have changed
+	virtual void on_towns_changed();  // the towns have changed
 
 	t_adventure_map_window*              m_map_window;
 	t_counted_ptr<t_bitmap_layer_window> m_army_highlight;

@@ -53,6 +53,26 @@ The order of the functions is compared without a link, by `homm4 order`:
  objdiff/raw/  link-order.tsv -------------------> order ----> text
 ```
 
+The data, by `homm4 data`: contents and order of .rdata, .data and .bss. The addresses come from the pairs of exact functions
+and from the pointers in the data itself:
+
+```
+ objdiff/base/  gen/symbol_names.tsv ------------+
+ objdiff/raw/  link-order.tsv  link_view.exe ----+--> data ----> text
+```
+
+The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
+SmartHeap, one object of Miles and the DirectX 8 GUIDs are cut out of the executable (`stand-ins.tsv`); it prints how many bytes that is:
+
+```
+ objdiff/base/  link-order.tsv --------------------------+
+ gen/link_view.exe  relocs.tsv  stand-ins.tsv            |
+ vendor-imports.tsv ------------------------> link/*.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
+                                                         |                  |
+ src/game/heroes4.rc ----------> link/heroes4.res -------+                  +--> link/unresolved.tsv
+ the libraries of Visual C++ ----------------------------+
+```
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
 place without a review.

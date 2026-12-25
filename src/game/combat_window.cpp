@@ -902,7 +902,7 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 		for (position.column = start_column; position.column < end_column; position.column++)
 		{
 			t_battlefield_terrain_tile& tile = map.get_tile(position);
-			int                         value = random(total, position.row, position.column, 0x24);
+			int                         value = random(total, position.row, position.column, k_combat_random_terrain);
 
 			terrain = t_terrain_type(k_basic_terrain_count);
 			while (enum_decr(terrain) > k_terrain_grass)
@@ -1070,7 +1070,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	if (points.empty())
 		return t_map_point_2d(0, 0);
 
-	unsigned int                  choice = random(points.size(), 0, 0, 0x25);
+	unsigned int                  choice = random(points.size(), 0, 0, k_combat_random_terrain_center);
 	t_map_point_2d_list::iterator iter = points.begin();
 
 	while (choice-- != 0)
@@ -1161,7 +1161,7 @@ static void choose_height(t_battlefield_terrain_map& map, t_map_rect_2d const& r
 			range = 0;
 	}
 	if (range > 0)
-		height += random(-range, range, point.row, point.column, 0x26);
+		height += random(-range, range, point.row, point.column, k_combat_random_elevation);
 	height >>= 1;
 	if (height < low)
 		height = low;
@@ -1309,7 +1309,7 @@ static void draw_river(t_battlefield_terrain_map& map, t_map_point_2d const& sta
 		int shift = length / 2;
 
 		if (shift > 0)
-			shift = random(-shift, shift, target.row, target.column, 0x2a);
+			shift = random(-shift, shift, target.row, target.column, k_combat_random_river_bend);
 		if (shift != 0)
 		{
 			side.row = -(shift * offset.column / length);
@@ -1436,7 +1436,7 @@ static void place_alternate_texture(t_battlefield_terrain_map& map, t_combat_ran
 
 		while (point.column < row_end)
 		{
-			if (random(point.row, point.column, 0x27) % 100 < 15)
+			if (random(point.row, point.column, k_combat_random_texture) % 100 < 15)
 			{
 				t_terrain_type terrain = map.get_tile(point).get_terrain();
 				int            texture = get_alternate_texture(terrain);
@@ -1474,13 +1474,13 @@ static void create_river(t_battlefield_terrain_map& map, t_combat_random_number_
 	t_map_point_2d end;
 	int            size = map.get_size();
 
-	start.row = random(size, 0, 0, 0x28);
+	start.row = random(size, 0, 0, k_combat_random_river_start);
 	if (start.row < size / 4)
-		end.row = random(size / 4, size - 1, 0, 0, 0x29);
+		end.row = random(size / 4, size - 1, 0, 0, k_combat_random_river_end);
 	else if (start.row > size * 3 / 4)
-		end.row = random(0, size * 3 / 4, 0, 0, 0x29);
+		end.row = random(0, size * 3 / 4, 0, 0, k_combat_random_river_end);
 	else
-		end.row = random(size, 0, 0, 0x29);
+		end.row = random(size, 0, 0, k_combat_random_river_end);
 	start.column = map.get_tile_row_start(start.row);
 	end.column = map.get_tile_row_end(end.row);
 	draw_river(map, start, end, random);
@@ -1535,7 +1535,7 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 
 	t_screen_point size_of_window = get_parent()->get_client_rect().bottom_right();
 
-	m_battlefield = creator.create(size_of_window, map, preset_maps, is_sea_battle, random(0, 0, 0x2b));
+	m_battlefield = creator.create(size_of_window, map, preset_maps, is_sea_battle, random(0, 0, k_combat_random_seed));
 	if (!is_sea_battle)
 		map.establish_transitions();
 	initialize();

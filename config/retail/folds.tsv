@@ -180,6 +180,7 @@ rva	name	reason
 0xc9c0	?get_host_player_id@t_network_peer@@QBEKXZ	equal bodies and references; the copy that was kept stands in -
 0xcc90	?get_network_id@t_player_panel@t_network_setup@@QBEKXZ	equal bodies and references; the copy that was kept stands in -
 0xcc90	?get_portrait_type@t_high_score_entry@@QBE?AW4t_creature_type@@XZ	equal bodies; the copy that was kept has another name
+0xdc10	??1t_read_failure_no_message@t_adventure_map@@UAE@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_creature
 0xdc10	??1t_streambuf_read_failure@@UAE@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_creature
 0xde90	?begin@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?$less@H@3@V?$allocator@H@3@@std@@QAE?AViterator@12@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_creature
 0xde90	?begin@?$_Tree@HHU_Kfn@?$set@HU?$less@H@std@@V?$allocator@H@2@@std@@U?$less@H@3@V?$allocator@H@3@@std@@QBE?AVconst_iterator@12@XZ	equal bodies and references; the copy that was kept stands in abstract_combat_creature
@@ -934,6 +935,7 @@ rva	name	reason
 0x35c80	?get_object_type@t_combat_creature@@UBE?AW4t_combat_object_type@@XZ	a body that only returns 2, by its slot of the virtual table
 0x35c80	?get_version@t_magic_university@@UBEHXZ	returns 2; the copy that was kept stands in adv_blacksmith
 0x35c80	?get_version@t_school_of_magic@@UBEHXZ	returns 2; the copy that was kept stands in adv_blacksmith
+0x37470	??_Gt_read_failure_no_message@t_adventure_map@@UAEPAXI@Z	equal bodies and references; the copy that was kept stands in adv_blacksmith
 0x3b8b0	?size@?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_coliseum
 0x3b8b0	?size@?$vector@Ut_combat_castle_item@@V?$allocator@Ut_combat_castle_item@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in creature
 0x3b8b0	?size@?$vector@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@V?$allocator@Ut_elevation_rect@?%C:\Work\game\combat_window.cpp956028317@@@std@@@std@@QBEIXZ	equal bodies and references; the copy that was kept stands in adv_coliseum
@@ -2324,6 +2326,7 @@ rva	name	reason
 0x18bfc0	?get_default_available_skill_set@t_school_of_war@@MAEABVt_skill_set@@XZ	equal bodies and references; the copy that was kept stands in beastmaster_hut
 0x18c4c0	?get_default_available_skill_set@t_school_of_magic@@MAEABVt_skill_set@@XZ	equal bodies and references; the copy that was kept stands in beastmaster_hut
 0x18df00	?reset@?$t_owned_ptr@V?$t_memory_bitmap@E@@@@QAEXPAV?$t_memory_bitmap@E@@@Z	equal bodies and references; the copy that was kept stands in bink_wrapper
+0x18df00	?reset@?$t_owned_ptr@Vt_cached_grail_data_source@@@@QAEXPAVt_cached_grail_data_source@@@Z	equal bodies and references; the copy that was kept stands in bink_wrapper
 0x18e700	??1t_bitmap_group_base@@QAE@XZ	equal bodies and references; the copy that was kept stands in bitmap_group
 0x18e950	?find@t_bitmap_group@@QAEPAVt_bitmap_layer@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	equal bodies and references; the copy that was kept stands in bitmap_group
 0x18e950	?find@t_bitmap_group@@QBEPBVt_bitmap_layer@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	equal bodies and references; the copy that was kept stands in bitmap_group

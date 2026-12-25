@@ -5,8 +5,6 @@ name	hash	by	note
 -::t_dialog_sanctuary::enable_entry(bool)	ba9e59310411	names3	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_text(const std::string &)	400f69114aa2	names3	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_title(const std::string &)	9402d091a530	names3	read beside 2002, nothing lost
--::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	4a349113b42f	names3	read beside 2002, nothing lost
-t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9fcd4d61a58a	names3	2002 has a call of a member with one parameter before resurrect_heroes; not found
 t_sanctuary::compute_scouting_range() const	594a38fadee1	names3	read beside 2002, nothing lost
 t_sanctuary::dump_visitors()	caca1940b42f	names3	update_state came after 2002
 t_sanctuary::get_anti_stealth_level() const	37937863151d	names3	read beside 2002, nothing lost
@@ -30,3 +28,4 @@ t_sanctuary::write(std::streambuf &) const	46e919c74686	names3	read beside 2002,
 t_sea_sanctuary::dump_visitors()	782835d97448	names3	army->get_creatures().get_leader() as in 2002, equal now
 t_sea_sanctuary::is_triggered_by(const t_creature_array &) const	11664b9bcd20	names3	read beside 2002, nothing lost
 t_sea_sanctuary::t_sea_sanctuary(const std::string &)	b4f911769096	names3	read beside 2002, nothing lost
+t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	9fcd4d61a58a	h4-townwin	2002 has a call of a member with one argument, result unused, in front of resurrect_heroes; neither Complete nor the Mac 2.2.2 has it. The other 6 bytes are two places of the frame

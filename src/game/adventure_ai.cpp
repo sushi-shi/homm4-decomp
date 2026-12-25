@@ -2,7 +2,6 @@
 
 #include "adventure_ai.h"
 #include "ai_army_builder.h"
-#include "creature_purchaser.h"
 
 #include <algorithm>
 #include <bitset>
@@ -29,6 +28,7 @@
 #include "combat_escape_data.h"
 #include "creature_array_wrapper.h"
 #include "creature.h"
+#include "creature_purchaser.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "external_string.h"
@@ -512,9 +512,11 @@ t_adventure_ai::~t_adventure_ai()
 {
 }
 
-// Something is missing here that leaves no code in the release: the 2002 debug build has four more calls between the
-// first flush and start_turn, and one more between the last flush and close. With code of that size (62 to 78 tuples)
-// in both places the compiler makes the same decisions as the original. What the calls are is not known.
+// Not exact: a block that a constant switches off is missing in front of start_turn and probably another behind the last flush.
+//
+// Evidence: the function costs 62 to 74 tuples more with both compilers. The marks of do_turn and start_turn lie 71 lines apart in the
+// original and 52 here. The debug build of 2002 has four more calls behind the first flush and one behind the second. The exception
+// table has no state without an action, so no object with a destructor is built there. What the calls are is not known.
 VA(0x0047b720, 0x5d7)
 void t_adventure_ai::do_turn(t_adventure_frame* frame)
 {

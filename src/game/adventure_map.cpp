@@ -39,6 +39,7 @@
 #include "adventure_path.h"
 #include "adventure_path_finder.h"
 #include "army.h"
+#include "artifact_prop.h"
 #include "artifact_properties.h"
 #include "caravan.h"
 #include "caravan_memory_cache.h"
@@ -106,7 +107,7 @@ inline int square(int const& value)
 }
 
 DATA(0x00a99350)
-extern t_external_string const k_text_password_incorrect("password_incorrect_message");
+t_external_string const k_text_password_incorrect("password_incorrect_message");
 
 namespace
 {
@@ -2224,7 +2225,7 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 }
 
 // The game has only the copies in place_object and remove_object.
-// Not proven: the "else" behind the first return rests on the inliner's budget alone.
+// Not proven: the "else" behind the first return. Only the copy in place_object speaks for it; the size of 2002 fits both.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -5825,7 +5826,7 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 }
 
 // The game has only the copies in its callers.
-// Not proven: the "else" behind the return rests on the inliner's budget alone.
+// Not proven: the "else" behind the return. Only the copy in place_object speaks for it; the size of 2002 fits both.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)

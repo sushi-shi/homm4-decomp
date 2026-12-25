@@ -9,7 +9,6 @@ name	hash	by	note
 -::get_coliseum_properties()	3b9324dd4263	h4-inline	read beside 2002, nothing lost
 -::get_conservatory_properties()	5ec932a500c8	h4-inline	read beside 2002, nothing lost
 -::get_creature_bank_properties()	e59c6b3debd1	h4-inline	read beside 2002, nothing lost
--::get_creature_dwelling_properties()	09c78b4b1370	h4-inline	read beside 2002, nothing lost
 -::get_decorative_properties()	324bc620383f	h4-inline	read beside 2002, nothing lost
 -::get_exhausted_mine_properties()	cdd9e381d905	h4-inline	read beside 2002, nothing lost
 -::get_fountain_properties()	6bab2de0e7f7	h4-inline	read beside 2002, nothing lost
@@ -47,7 +46,6 @@ name	hash	by	note
 -::get_victory_flag_properties()	2ffab1202041	h4-inline	read beside 2002, nothing lost
 -::get_weekly_material_generator_properties()	e2e2bf078309	h4-inline	read beside 2002, nothing lost
 -::t_properties_array::operator[](int) const	baeabe834a1f	h4-inline	read beside 2002, nothing lost
--::t_properties_array::t_properties_array()	93d6611fa660	h4-inline	read beside 2002, nothing lost
 -::t_properties_map::t_properties_map()	62ea239e9055	h4-inline	read beside 2002, nothing lost
 get_adv_object_type(const std::string &)	962d5cc55a59	h4-inline	read beside 2002, nothing lost
 get_adv_object_type_properties(t_adv_object_type)	823c57946beb	h4-inline	read beside 2002, nothing lost
@@ -55,7 +53,6 @@ operator<(const t_qualified_adv_object_type &, const t_qualified_adv_object_type
 operator<=(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	2f945dc36fe1	h4-inline	read beside 2002, nothing lost
 operator>(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	f69922fc271a	h4-inline	read beside 2002, nothing lost
 operator>=(const t_qualified_adv_object_type &, const t_qualified_adv_object_type &)	9950780a58db	h4-inline	read beside 2002, nothing lost
-read(std::streambuf &, t_qualified_adv_object_type &)	f3c8f4619006	h4-inline	read beside 2002, nothing lost
 t_adv_object_major_subtype_properties::get_subtype_value(const std::string &) const	bc55da00becd	h4-inline	read beside 2002, nothing lost
 t_adv_object_major_subtype_properties::t_adv_object_major_subtype_properties(const std::string &, int, const t_adv_object_minor_subtype_properties *)	00424126347b	h4-inline	read beside 2002, nothing lost
 t_adv_object_type_properties::get_subtype_value(const std::string &) const	c8ed60510f71	h4-inline	read beside 2002, nothing lost

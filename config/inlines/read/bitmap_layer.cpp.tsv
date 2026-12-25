@@ -13,7 +13,6 @@ name	hash	by	note
 -::t_simple_draw::draw(int, unsigned short *, const unsigned char *, int)	2422a73ecb58	names2	read beside 2002, nothing lost
 -::t_simple_draw::t_simple_draw<t_source>(t_source)	a3933797bb63	names2	read beside 2002, nothing lost
 draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *)	a82522d71df2	names2	read beside 2002, nothing lost
-draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, const unsigned char *, const unsigned char *)	e3b8c1bba6ed	names2	read beside 2002, nothing lost
 draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, const unsigned char *, int)	1251c8e6a4ba	names2	read beside 2002, nothing lost
 draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned char *, const unsigned short *, int)	995408d6e5c5	names2	read beside 2002, nothing lost
 draw(t_screen_rect, t_abstract_bitmap<unsigned short> &, t_screen_point, const t_screen_rect &, const t_bitmap_row *, const unsigned short *)	29b4bf5b4bf2	names2	read beside 2002, nothing lost

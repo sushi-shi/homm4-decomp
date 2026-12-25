@@ -41,7 +41,7 @@ namespace
 				return;
 			}
 
-			t_creature_stack& stack = (*data.window->get_army())[data.slot];
+			t_creature_stack const& stack = (*data.window->get_army())[data.slot];
 
 			if (stack.get_number() > 0 && stack.get_creature_type() != creature->get_data()->get_creature_type())
 			{

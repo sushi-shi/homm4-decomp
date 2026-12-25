@@ -12,10 +12,8 @@ t_combat_obstacle_placer::clear_start_positions()	0e5afc514200	h4-combatwin	top(
 t_combat_obstacle_placer::cut_path(const t_map_point_2d &, const t_map_point_2d &, int)	2082a2e29143	h4-combatwin	distance_squared and a constructor with two values proposed: wrong, 2002 has the calls and lengths of our formula and assignments
 t_combat_obstacle_placer::cut_path(int)	0e0242a963e5	h4-combatwin	distance_squared and a constructor with two values proposed: wrong, 2002 has the calls and lengths of our formula and assignments
 t_combat_obstacle_placer::cut_paths()	90255d687623	h4-combatwin	a constructor with two values proposed: wrong, 2002 has the default constructor
-t_combat_obstacle_placer::examine(const t_map_point_2d &)	94a221337688	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
 t_combat_obstacle_placer::execute()	46edcb915a9b	h4-combatwin	vector::empty() of the path where we had size() == 0 (2002 has the call); the loop of 2002 has two calls more, which Complete does not have
 t_combat_obstacle_placer::get_weight(const t_combat_object_model_base &, const t_map_point_2d &) const	525b6f72e246	h4-combatwin	nothing proposed; 2002 is 12 bytes longer behind the last call, as with a local for each of the two parts of the sum; Complete is the same either way, left
-t_combat_obstacle_placer::place_obstacle(const std::string &, const t_map_point_2d &)	86377b6f6205	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
 t_combat_obstacle_placer::push_points(const t_map_point_2d &, int)	4f31d01362ec	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
 t_combat_obstacle_placer::push_points(const t_map_rect_2d &, int)	bd4ab1ec8502	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots
 t_combat_obstacle_placer::t_combat_obstacle_placer(t_battlefield &, bool, int)	0758f8159080	h4-combatwin	nothing found; the sizes and calls of 2002, or only locals in other slots

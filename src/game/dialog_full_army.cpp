@@ -305,10 +305,7 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 	if (player == 0)
 		return;
 	if (player->is_computer())
-	{
 		create_army(army, creatures);
-		return;
-	}
 	else if (player->is_local())
 	{
 		t_counted_ptr<t_dialog_full_army> dialog;
@@ -316,32 +313,33 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 		dialog = new t_dialog_full_army(frame, frame, army, creatures);
 		dialog->init_dialog();
 		dialog->run_modal(false);
-		return;
 	}
-
-	bool failed = false;
-
-	try
+	else
 	{
-		t_full_army_listener             listener(player, frame, &army, &creatures);
-		t_counted_ptr<t_network_message> message = new t_network_message(k_message_full_army);
-		t_adv_map_point                  position;
+		bool failed = false;
 
-		put<bool>(*message, can_create_army(army, position));
-		// Retail bug: the last condition lacks its `!`. After the answer of the other player a new army is made even if no
-		// creature is left for it, and after a failure only if one is left.
-		if (!army.write(*message) || !creatures.write(*message)
-		    || !get_network_manager()->send(player->get_network_id(), message, false, true) || listener.wait_for_answer())
+		try
+		{
+			t_full_army_listener             listener(player, frame, &army, &creatures);
+			t_counted_ptr<t_network_message> message = new t_network_message(k_message_full_army);
+			t_adv_map_point                  position;
+
+			put<bool>(*message, can_create_army(army, position));
+			// Retail bug: the last condition lacks its `!`. After the answer of the other player a new army is made even if no
+			// creature is left for it, and after a failure only if one is left.
+			if (!army.write(*message) || !creatures.write(*message)
+			    || !get_network_manager()->send(player->get_network_id(), message, false, true) || listener.wait_for_answer())
+				failed = true;
+			else if (!creatures.empty())
+				create_army(army, creatures);
+		}
+		catch (std::exception& error)
+		{
 			failed = true;
-		else if (!creatures.empty())
+		}
+		if (failed)
 			create_army(army, creatures);
 	}
-	catch (std::exception& error)
-	{
-		failed = true;
-	}
-	if (failed)
-		create_army(army, creatures);
 }
 
 VA(0x006b61e0, 0x6f)

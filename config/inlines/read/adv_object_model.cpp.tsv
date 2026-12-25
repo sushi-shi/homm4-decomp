@@ -31,5 +31,4 @@ t_adv_object_model_base_base::set_left_edge_blocked(const t_map_point_2d &, bool
 t_adv_object_model_base_base::set_right_edge_blocked(const t_map_point_2d &, bool, bool)	108ebab8f6fe	h4-inline	read beside 2002, nothing lost
 t_adv_object_model_base_base::set_vertex_height(const t_map_point_2d &, int)	0ae51baf1a1a	h4-inline	read beside 2002, nothing lost
 t_adv_object_model_base_base::write(std::streambuf &) const	ccb07b97e4f5	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::write_footprint(std::streambuf &) const	fe1001b093ba	h4-inline	read beside 2002, nothing lost
 write_bool_array(std::streambuf &, const std::vector<bool> &)	dab7a6844ebd	h4-inline	read beside 2002, nothing lost

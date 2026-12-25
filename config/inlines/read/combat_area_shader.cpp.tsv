@@ -21,7 +21,7 @@ t_combat_area_shader::is_underlay() const	471923a36e09	names1	Complete's own, no
 t_combat_area_shader::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	names1	Complete's own, not in 2002; read, nothing written out
 t_combat_area_shader::place_during_read(t_battlefield &)	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out
 t_combat_area_shader::read(t_combat_reader &)	11664b9bcd20	names1	Complete's own, not in 2002; read, nothing written out
-t_combat_area_shader::set_area(const t_combat_area_shader_map &, t_battlefield &)	3cfb4506d00e	names1	Complete's own, not in 2002; read, nothing written out
+t_combat_area_shader::set_area(const t_combat_area_shader_map &, t_battlefield &)	24fe9d5652e8	h4-tidy1	the four edges are one t_screen_rect: frame and places agree with both programs; one exchange of EBX and EDI is left from the row loop on (probably a value more lives through it in the original); Mac 0x5fb450; Complete's own, not in 2002
 t_combat_area_shader::t_combat_area_shader(t_battlefield *)	558db373b0be	names1	Complete's own, not in 2002; read, nothing written out
 t_combat_area_shader::write(t_combat_writer &) const	11664b9bcd20	names1	Complete's own, not in 2002; read, nothing written out
 t_combat_area_shader::~t_combat_area_shader()	b4f911769096	names1	Complete's own, not in 2002; read, nothing written out

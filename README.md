@@ -5,7 +5,7 @@ Complete 3.0 from the released Windows program. Each function is compiled with
 the original compiler and compared with the English GOG release, byte for byte.
 
 The reconstruction is not finished, and it does not build a game that runs yet.
-Nearly every function has source: 98.69% of the game's own code, by size, has
+Nearly every function has source: 99.00% of the game's own code, by size, has
 compiled to the original bytes (25 December 2026). Some of these functions
 differ again at the moment, because what this compiler writes also depends on
 the rest of the file. The [scores by file](docs/scores.md) are older than that.
@@ -35,15 +35,17 @@ You need [Nix](https://nixos.org/download) with flakes enabled and this file:
 nix develop .#build
 export HOMM4_EXE=/path/to/heroes4.exe
 homm4 init
-HOMM4_ALLOW_CHECKS=1 homm4 build
+homm4 build --fast abbreviate_number
 ```
 
-`homm4 init` checks the program, sets up Wine and tries both compilers.
-`homm4 build` compiles every source file, compares it with the original and
-prints the scores. Everything it writes is in `build/`, which Git ignores.
+The first `nix develop` downloads the original compilers and builds the other
+tools. `homm4 init` checks the program, sets up Wine and tries both compilers.
+`homm4 build --fast` compiles a source file, compares it with the original and
+prints its score. The first time it also compiles the files that this one refers
+to, for their names. Everything it writes is in `build/`, which Git ignores.
 
-For now, builds of the whole tree and the other checks need
-`HOMM4_ALLOW_CHECKS=1`, because [matching comes first](AGENTS.md#the-order-of-the-work).
+`homm4 build` alone compiles all source files. It refuses to start for now, like
+the other checks of the whole tree: [matching comes first](AGENTS.md#the-order-of-the-work).
 
 ## Working on a function
 
@@ -59,28 +61,18 @@ homm4 build --fast abbreviate_number        # compile src/game/abbreviate_number
 homm4 sema diff 0x00401450 --summary        # what still differs
 ```
 
-`homm4 status functions --non-exact` lists what is not finished.
+`homm4 status functions --non-exact` lists what is not finished. For files that
+you have not built it shows the scores of the last full build.
 [Matching one function](docs/matching/README.md) goes through an example, and
 the full method is in [AGENTS.md](AGENTS.md). The commands are those of
 homm3-decomp wherever both projects have them.
-
-## Where things are
-
-| Folder | Contents |
-| --- | --- |
-| [src/game](src/game), [include/game](include/game) | The game |
-| [vendor](vendor) | Libraries with source that the game contains |
-| [config](config/README.md) | Facts about the program, names, compiler flags and scores |
-| [scripts/homm4](scripts/homm4) | The tools |
-| [tools](tools) | Readers of the game's files in Rust, and the compiler tools |
-| [nix](nix) | The compilers and other programs |
 
 ## Documentation
 
 - [All pages](docs/README.md)
 - [Match scores](docs/scores.md)
-- [File formats](docs/formats/README.md)
-- [How data flows through the tools](docs/tooling/data-flow.md)
+- [Functions that are still open](docs/todos/open-functions.md)
+- [Fields whose purpose is unknown](docs/todos/unresolved-data-fields.md#open-fields)
 
 ## Pinned executables
 

@@ -20,6 +20,7 @@
 #include "interface_help.h"
 #include "minimum_maximum.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "resurrect_heroes.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"

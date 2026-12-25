@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_wave_stream::read(void *, unsigned long)	be382b4debfc	h4-inline	read beside 2002, nothing lost
-t_wave_stream::t_wave_stream(const t_shared_array<char> &, int)	4fb285686f09	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_wave_stream::read(void *, unsigned long)	be382b4debfc	read beside 2002, nothing lost
+t_wave_stream::t_wave_stream(const t_shared_array<char> &, int)	4fb285686f09	read beside 2002, nothing lost

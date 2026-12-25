@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_play_combat_animation::on_idle()	4c8e9ea6cc3c	tidy1	put in: the assert of the last frame (words ours) and the empty handler; 2002 made self in each of the four blocks, Complete's code makes it once for the whole function
-t_play_combat_animation::set_reverse(bool)	57dece472943	tidy1	equal to 2002
-t_play_combat_animation::t_play_combat_animation(t_combat_creature &, t_direction, t_combat_actor_action_id, bool)	56216c8e9127	tidy1	put in: first_action by if and else, the branches of set_delay turned round, the last test as an early return; what is left is Complete's care for the dead and the frozen
-t_play_combat_animation::~t_play_combat_animation()	b4f911769096	tidy1	equal to 2002
+name	hash	note
+t_play_combat_animation::on_idle()	4c8e9ea6cc3c	put in: the assert of the last frame (words ours) and the empty handler; 2002 made self in each of the four blocks, Complete's code makes it once for the whole function
+t_play_combat_animation::set_reverse(bool)	57dece472943	equal to 2002
+t_play_combat_animation::t_play_combat_animation(t_combat_creature &, t_direction, t_combat_actor_action_id, bool)	56216c8e9127	put in: first_action by if and else, the branches of set_delay turned round, the last test as an early return; what is left is Complete's care for the dead and the frozen
+t_play_combat_animation::~t_play_combat_animation()	b4f911769096	equal to 2002

@@ -1,23 +1,23 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_creatures_in_army::do_evaluate(const t_creature_array *) const	4f86fad9d4ee	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::evaluate(const t_expression_context_army &) const	f0b5b022d73f	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::evaluate(const t_expression_context_global &) const	44f218f2509f	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::evaluate(const t_expression_context_hero &) const	7639b106efcd	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::evaluate(const t_expression_context_object &) const	44f218f2509f	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::evaluate(const t_expression_context_town &) const	e5366a2840d9	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::read(std::streambuf &, int)	e8156b91e1cb	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::read_from_map(std::streambuf &, int)	f9602b46399e	h4-combatwin	read beside 2002, no difference
-t_script_creatures_in_army::write(std::streambuf &) const	7c5c4c9bc0fb	h4-combatwin	read beside 2002, no difference
-t_script_total_creatures_in_army::do_evaluate(const t_creature_array *) const	9659a0d973a5	h4-combatwin	read beside 2002, no difference
-t_script_total_creatures_in_army::evaluate(const t_expression_context_army &) const	31a599e89b99	h4-combatwin	read beside 2002, no difference
-t_script_total_creatures_in_army::evaluate(const t_expression_context_global &) const	44f218f2509f	h4-combatwin	read beside 2002, no difference
-t_script_total_creatures_in_army::evaluate(const t_expression_context_hero &) const	902b3d1ab6f0	h4-combatwin	read beside 2002, no difference
-t_script_total_creatures_in_army::evaluate(const t_expression_context_object &) const	44f218f2509f	h4-combatwin	read beside 2002, no difference
-t_script_total_creatures_in_army::evaluate(const t_expression_context_town &) const	8c7020671612	h4-combatwin	read beside 2002, no difference
-t_script_total_heroes_in_army::do_evaluate(const t_creature_array *) const	5f0d65e8875b	h4-combatwin	read beside 2002, no difference
-t_script_total_heroes_in_army::evaluate(const t_expression_context_army &) const	c4da747cfb6f	h4-combatwin	read beside 2002, no difference
-t_script_total_heroes_in_army::evaluate(const t_expression_context_global &) const	44f218f2509f	h4-combatwin	read beside 2002, no difference
-t_script_total_heroes_in_army::evaluate(const t_expression_context_hero &) const	2deb8f4ed10e	h4-combatwin	read beside 2002, no difference
-t_script_total_heroes_in_army::evaluate(const t_expression_context_object &) const	44f218f2509f	h4-combatwin	read beside 2002, no difference
-t_script_total_heroes_in_army::evaluate(const t_expression_context_town &) const	71aae4856c39	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_script_creatures_in_army::do_evaluate(const t_creature_array *) const	4f86fad9d4ee	read beside 2002, no difference
+t_script_creatures_in_army::evaluate(const t_expression_context_army &) const	f0b5b022d73f	read beside 2002, no difference
+t_script_creatures_in_army::evaluate(const t_expression_context_global &) const	44f218f2509f	read beside 2002, no difference
+t_script_creatures_in_army::evaluate(const t_expression_context_hero &) const	7639b106efcd	read beside 2002, no difference
+t_script_creatures_in_army::evaluate(const t_expression_context_object &) const	44f218f2509f	read beside 2002, no difference
+t_script_creatures_in_army::evaluate(const t_expression_context_town &) const	e5366a2840d9	read beside 2002, no difference
+t_script_creatures_in_army::read(std::streambuf &, int)	e8156b91e1cb	read beside 2002, no difference
+t_script_creatures_in_army::read_from_map(std::streambuf &, int)	f9602b46399e	read beside 2002, no difference
+t_script_creatures_in_army::write(std::streambuf &) const	7c5c4c9bc0fb	read beside 2002, no difference
+t_script_total_creatures_in_army::do_evaluate(const t_creature_array *) const	9659a0d973a5	read beside 2002, no difference
+t_script_total_creatures_in_army::evaluate(const t_expression_context_army &) const	31a599e89b99	read beside 2002, no difference
+t_script_total_creatures_in_army::evaluate(const t_expression_context_global &) const	44f218f2509f	read beside 2002, no difference
+t_script_total_creatures_in_army::evaluate(const t_expression_context_hero &) const	902b3d1ab6f0	read beside 2002, no difference
+t_script_total_creatures_in_army::evaluate(const t_expression_context_object &) const	44f218f2509f	read beside 2002, no difference
+t_script_total_creatures_in_army::evaluate(const t_expression_context_town &) const	8c7020671612	read beside 2002, no difference
+t_script_total_heroes_in_army::do_evaluate(const t_creature_array *) const	5f0d65e8875b	read beside 2002, no difference
+t_script_total_heroes_in_army::evaluate(const t_expression_context_army &) const	c4da747cfb6f	read beside 2002, no difference
+t_script_total_heroes_in_army::evaluate(const t_expression_context_global &) const	44f218f2509f	read beside 2002, no difference
+t_script_total_heroes_in_army::evaluate(const t_expression_context_hero &) const	2deb8f4ed10e	read beside 2002, no difference
+t_script_total_heroes_in_army::evaluate(const t_expression_context_object &) const	44f218f2509f	read beside 2002, no difference
+t_script_total_heroes_in_army::evaluate(const t_expression_context_town &) const	71aae4856c39	read beside 2002, no difference

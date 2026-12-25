@@ -11,8 +11,8 @@
 #include "format_string.h"
 #include "hero.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
 #include "portrait_size.h"
+#include "replace_keywords.h"
 #include "town_properties.h"
 #include "va.h"
 

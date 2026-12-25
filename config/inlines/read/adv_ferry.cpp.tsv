@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_ferry::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	d35f5c3415c7	names5	ok_dialog has one parameter more in Complete, init_dialog one less than in 2002; nothing else differs
-t_adv_ferry::destroy()	ae8e89219154	names5	equal to 2002
-t_adv_ferry::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	6dd1e0c1d359	names5	equal to 2002
-t_adv_ferry::place(t_adventure_map &, const t_adv_map_point &)	61191f78c080	names5	equal to 2002
-t_adv_ferry::t_adv_ferry(const std::string &)	b4f911769096	names5	equal to 2002
+name	hash	note
+t_adv_ferry::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	d35f5c3415c7	ok_dialog has one parameter more in Complete, init_dialog one less than in 2002; nothing else differs
+t_adv_ferry::destroy()	ae8e89219154	equal to 2002
+t_adv_ferry::pathing_destination_query(const t_adventure_path_point &, t_adventure_path_finder &) const	6dd1e0c1d359	equal to 2002
+t_adv_ferry::place(t_adventure_map &, const t_adv_map_point &)	61191f78c080	equal to 2002
+t_adv_ferry::t_adv_ferry(const std::string &)	b4f911769096	equal to 2002

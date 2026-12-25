@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_viewed_list::insert(t_viewed_list<t_type>::iterator, const t_type &)	1fbf4fcb530a	names2	new in Complete: erase with another call; player inserts armies and towns in their order
+name	hash	note
+t_viewed_list::insert(t_viewed_list<t_type>::iterator, const t_type &)	1fbf4fcb530a	new in Complete: erase with another call; player inserts armies and towns in their order

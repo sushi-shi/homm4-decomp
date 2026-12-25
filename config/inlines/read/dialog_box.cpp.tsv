@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_box::drag(t_screen_point)	d4ab7d44357c	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_box::left_button_down(const t_mouse_event &)	6c9451371007	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_box::left_button_up(const t_mouse_event &)	66c991d09620	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_box::mouse_move(const t_mouse_event &)	05c688480952	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_box::t_dialog_box(const t_screen_rect &, t_window *)	9f424b15b679	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_dialog_box::t_dialog_box(t_window *)	9f424b15b679	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+t_dialog_box::drag(t_screen_point)	d4ab7d44357c	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_box::left_button_down(const t_mouse_event &)	6c9451371007	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_box::left_button_up(const t_mouse_event &)	66c991d09620	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_box::mouse_move(const t_mouse_event &)	05c688480952	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_box::t_dialog_box(const t_screen_rect &, t_window *)	9f424b15b679	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_dialog_box::t_dialog_box(t_window *)	9f424b15b679	read whole; the calls lie where 2002 has them, nothing of the database fits

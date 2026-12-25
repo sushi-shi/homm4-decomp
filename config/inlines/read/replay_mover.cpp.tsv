@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_replay_mover::activate_trigger()	b4f911769096	names2	read beside 2002, nothing lost
-t_replay_mover::expend_movement(const t_adv_map_point &, t_direction)	b4f911769096	names2	read beside 2002, nothing lost
-t_replay_mover::mark_eluded_armies()	b4f911769096	names2	Complete's own, empty
-t_replay_mover::on_end()	b4f911769096	names2	read beside 2002, nothing lost
-t_replay_mover::t_replay_mover(t_adventure_map_window *, t_army *, const t_adventure_path &, bool)	5e30413e4bba	names2	read beside 2002, nothing lost
-t_replay_mover::trigger_event()	b4f911769096	names2	read beside 2002, nothing lost
-t_replay_mover::~t_replay_mover()	b4f911769096	names2	read beside 2002, nothing lost
+name	hash	note
+t_replay_mover::activate_trigger()	b4f911769096	read beside 2002, nothing lost
+t_replay_mover::expend_movement(const t_adv_map_point &, t_direction)	b4f911769096	read beside 2002, nothing lost
+t_replay_mover::mark_eluded_armies()	b4f911769096	Complete's own, empty
+t_replay_mover::on_end()	b4f911769096	read beside 2002, nothing lost
+t_replay_mover::t_replay_mover(t_adventure_map_window *, t_army *, const t_adventure_path &, bool)	5e30413e4bba	read beside 2002, nothing lost
+t_replay_mover::trigger_event()	b4f911769096	read beside 2002, nothing lost
+t_replay_mover::~t_replay_mover()	b4f911769096	read beside 2002, nothing lost

@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_bink_window::get_bink_wrapper()	ddba265018c2	names1	equal to 2002
-t_bink_window::set_end_handler(t_handler_1<t_window *>)	22441a308f74	names1	equal to 2002
+name	hash	note
+t_bink_window::get_bink_wrapper()	ddba265018c2	equal to 2002
+t_bink_window::set_end_handler(t_handler_1<t_window *>)	22441a308f74	equal to 2002

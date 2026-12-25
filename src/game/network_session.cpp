@@ -11,9 +11,9 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "hero.h"
-#include "keyword_replacer.h"
 #include "music.h"
 #include "network_manager.h"
+#include "replace_keywords.h"
 #include "sound_configurations.h"
 #include "va.h"
 

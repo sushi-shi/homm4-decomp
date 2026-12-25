@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_script_expression_equals::do_evaluation(int, int) const	3e209384016e	h4-inline	read beside 2002, nothing lost
-t_script_expression_greater_than::do_evaluation(int, int) const	865181e92e6d	h4-inline	read beside 2002, nothing lost
-t_script_expression_greater_than_or_equals::do_evaluation(int, int) const	09c79eb80c39	h4-inline	read beside 2002, nothing lost
-t_script_expression_less_than::do_evaluation(int, int) const	7830bc0d0f0c	h4-inline	read beside 2002, nothing lost
-t_script_expression_less_than_or_equals::do_evaluation(int, int) const	f471a0ccb68c	h4-inline	read beside 2002, nothing lost
-t_script_relational_expression::evaluate(const t_expression_context_army &) const	e95479c4f3b0	h4-inline	read beside 2002, nothing lost
-t_script_relational_expression::evaluate(const t_expression_context_global &) const	e95479c4f3b0	h4-inline	read beside 2002, nothing lost
-t_script_relational_expression::evaluate(const t_expression_context_hero &) const	e95479c4f3b0	h4-inline	read beside 2002, nothing lost
-t_script_relational_expression::evaluate(const t_expression_context_object &) const	e95479c4f3b0	h4-inline	read beside 2002, nothing lost
-t_script_relational_expression::evaluate(const t_expression_context_town &) const	e95479c4f3b0	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_script_expression_equals::do_evaluation(int, int) const	3e209384016e	read beside 2002, nothing lost
+t_script_expression_greater_than::do_evaluation(int, int) const	865181e92e6d	read beside 2002, nothing lost
+t_script_expression_greater_than_or_equals::do_evaluation(int, int) const	09c79eb80c39	read beside 2002, nothing lost
+t_script_expression_less_than::do_evaluation(int, int) const	7830bc0d0f0c	read beside 2002, nothing lost
+t_script_expression_less_than_or_equals::do_evaluation(int, int) const	f471a0ccb68c	read beside 2002, nothing lost
+t_script_relational_expression::evaluate(const t_expression_context_army &) const	e95479c4f3b0	read beside 2002, nothing lost
+t_script_relational_expression::evaluate(const t_expression_context_global &) const	e95479c4f3b0	read beside 2002, nothing lost
+t_script_relational_expression::evaluate(const t_expression_context_hero &) const	e95479c4f3b0	read beside 2002, nothing lost
+t_script_relational_expression::evaluate(const t_expression_context_object &) const	e95479c4f3b0	read beside 2002, nothing lost
+t_script_relational_expression::evaluate(const t_expression_context_town &) const	e95479c4f3b0	read beside 2002, nothing lost

@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_freeze_animation::on_idle()	008ce6f28c50	h4-combatwin	35 bytes more in front of self in 2002, one local less: undecided
-t_freeze_animation::t_freeze_animation(t_combat_creature &)	4fd6c8d20d76	h4-combatwin	read beside 2002, no difference
-t_stoning_animation::on_idle()	71e45c956b12	h4-combatwin	read beside 2002, no difference
-t_stoning_animation::t_stoning_animation(t_combat_creature &, int)	519b54e5c191	h4-combatwin	read beside 2002, no difference
+name	hash	note
+t_freeze_animation::on_idle()	008ce6f28c50	35 bytes more in front of self in 2002, one local less: undecided
+t_freeze_animation::t_freeze_animation(t_combat_creature &)	4fd6c8d20d76	read beside 2002, no difference
+t_stoning_animation::on_idle()	71e45c956b12	read beside 2002, no difference
+t_stoning_animation::t_stoning_animation(t_combat_creature &, int)	519b54e5c191	read beside 2002, no difference

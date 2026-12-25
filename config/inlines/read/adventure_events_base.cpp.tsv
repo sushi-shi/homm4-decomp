@@ -1,16 +1,16 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_event_base::attach_event_to_cache(t_adventure_map *)	05cc192f456f	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::cancel_event()	b4f911769096	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::execute_event(t_adventure_map *, const t_saved_game_header &)	b4f911769096	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::get_event_type()	0c10075f0a67	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::is_valid()	70ebbf2192c3	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::pause()	b4f911769096	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::read(std::streambuf &, int)	137156868ee2	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::resume()	b4f911769096	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::set_playback(t_adventure_event_playback_base *)	f21dd8fe000b	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::undo_event(t_adventure_map *, const t_saved_game_header &)	b4f911769096	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::update()	73605915509b	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_base::write(std::streambuf &)	46f429dfa363	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_functions::create_and_place_adv_object(t_adventure_map *, t_counted_ptr<t_memory_buffer_counted>, const t_saved_game_header &)	e55215f843be	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
-t_adventure_event_functions::create_state_cahce_buffer(t_adventure_object *)	f58d2a6f805a	h4-combatwin	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+name	hash	note
+t_adventure_event_base::attach_event_to_cache(t_adventure_map *)	05cc192f456f	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::cancel_event()	b4f911769096	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::execute_event(t_adventure_map *, const t_saved_game_header &)	b4f911769096	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::get_event_type()	0c10075f0a67	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::is_valid()	70ebbf2192c3	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::pause()	b4f911769096	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::read(std::streambuf &, int)	137156868ee2	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::resume()	b4f911769096	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::set_playback(t_adventure_event_playback_base *)	f21dd8fe000b	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::undo_event(t_adventure_map *, const t_saved_game_header &)	b4f911769096	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::update()	73605915509b	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_base::write(std::streambuf &)	46f429dfa363	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_functions::create_and_place_adv_object(t_adventure_map *, t_counted_ptr<t_memory_buffer_counted>, const t_saved_game_header &)	e55215f843be	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002
+t_adventure_event_functions::create_state_cahce_buffer(t_adventure_object *)	f58d2a6f805a	assert(object != 0) in three functions, early return in update; finished, constructor and read_object are older in 2002

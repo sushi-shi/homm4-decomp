@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_event_playback_base::adventure_event_finished(t_adventure_event_base *)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_adventure_event_playback_base::pause()	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_adventure_event_playback_base::resume()	b4f911769096	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_adventure_event_playback_base::adventure_event_finished(t_adventure_event_base *)	b4f911769096	read beside 2002, nothing lost
+t_adventure_event_playback_base::pause()	b4f911769096	read beside 2002, nothing lost
+t_adventure_event_playback_base::resume()	b4f911769096	read beside 2002, nothing lost

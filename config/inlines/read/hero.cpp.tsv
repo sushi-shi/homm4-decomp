@@ -1,169 +1,169 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::read_old_built_in_event(std::streambuf &, int, t_ownable_built_in_event &)	7df13484f6fe	names3	read beside 2002, nothing lost
--::read_old_timed_event(std::streambuf &, int, t_ownable_timed_event &)	9af66575cc16	names3	read beside 2002, nothing lost
--::subtract_temporary_bonuses(int (&)[16], const std::vector<t_bonus> &)	33f0b5e7494d	names3	read beside 2002, nothing lost
--::t_level_up_listener::get_dialog() const	350184d0f510	names3	read beside 2002, nothing lost
--::t_level_up_listener::get_skill() const	af435a17ac86	names3	read beside 2002, nothing lost
--::t_level_up_listener::has_failed() const	6cd3b7c94d8e	names3	read beside 2002, nothing lost
--::t_level_up_listener::process_message(t_counted_ptr<t_network_message>)	70ccf392820a	names3	read beside 2002, nothing lost
--::t_level_up_listener::t_level_up_listener(t_window *, t_adventure_frame *, unsigned long)	a40de1cbeb0e	names3	read beside 2002, nothing lost
--::t_level_up_listener::~t_level_up_listener()	36c24fd80132	names3	read beside 2002, nothing lost
-accept_combined_effects(t_artifact_set_map &, const t_artifact &, t_artifact_effect_visitor &)	32054daee3d6	names3	read beside 2002, nothing lost
-ai_choose_skill(const t_hero &, const std::vector<t_skill> &)	0c338bfe07c4	names3	read beside 2002, nothing lost
-choose_summoned_creature(t_creature_array &, int)	5d3fd3d93eeb	names3	2002 is one byte longer: probably the type in a local and continue, not equal so far
-get_tactics_skill(const t_hero &, t_skill_type, bool)	ffad89dae46d	names3	read beside 2002, nothing lost
-increase_existing_skills(const t_hero &, std::vector<t_skill> &, const t_adventure_map &, bool *)	36b34b20e441	names3	read beside 2002, nothing lost
-read_skills_from_map(std::streambuf &, int, std::vector<t_skill> &)	040058e7057c	names3	read beside 2002, nothing lost
-receive_max_level_reached(t_network_message *, t_window *)	1311ef01a2fc	names3	read beside 2002, nothing lost
-show_max_level_reached(const t_hero &, t_window *)	ec9f21390d46	names3	read beside 2002, nothing lost
-t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	names3	Complete has the sets of artifacts
-t_hero::add(const t_artifact &, bool)	a9052cd31354	names3	read beside 2002, nothing lost
-t_hero::add_experience_level()	b1f9e68f059e	names3	read beside 2002, nothing lost
-t_hero::add_primary_skill(std::vector<t_skill> &, const t_adventure_map &, bool *) const	96cccec5df35	names3	read beside 2002, nothing lost
-t_hero::ai_get_total_defense() const	c7bc4d5b14a1	names3	read beside 2002, nothing lost
-t_hero::ai_get_total_offense() const	42282ff799ca	names3	read beside 2002, nothing lost
-t_hero::ai_get_total_offense(t_offense_type) const	984a531dc657	names3	read beside 2002, nothing lost
-t_hero::ai_value() const	9f09cbdbe88e	names3	read beside 2002, nothing lost
-t_hero::ai_value(const t_creature_array *) const	dc65e7732288	names3	read beside 2002, nothing lost
-t_hero::ai_value_including_dead() const	d57140b2e9ac	names3	read beside 2002, nothing lost
-t_hero::can_add(const t_creature_stack &) const	471923a36e09	names3	read beside 2002, nothing lost
-t_hero::can_add(t_creature_type) const	471923a36e09	names3	read beside 2002, nothing lost
-t_hero::can_add_experience(t_player *) const	edeca4727d48	names3	read beside 2002, nothing lost
-t_hero::can_cast(t_spell) const	1d2d6c7803bc	names3	read beside 2002, nothing lost
-t_hero::can_learn(const t_skill &) const	d6c6bce171ef	names3	read beside 2002, nothing lost
-t_hero::can_learn(t_spell) const	9293acd10575	names3	read beside 2002, nothing lost
-t_hero::check_level(const t_adventure_map &, t_adventure_frame *, t_player *)	50818ffd0fc6	names3	not in 2002; nothing lost
-t_hero::check_level(const t_adventure_map &, t_window *, t_adventure_frame *, t_player *)	c9d5ceb699a7	names5	open; 2002 has no message for another computer, no frame, and the text of the highest level inside
-t_hero::choose_skill(const std::vector<t_skill> &) const	9f04f4c56ac6	names3	read beside 2002, nothing lost
-t_hero::clear_nobility_town()	3fa6d302f9e0	names3	read beside 2002, nothing lost
-t_hero::clone() const	74ff2b7f75f4	names3	read beside 2002, nothing lost
-t_hero::compute_scouting_range() const	4a87b3f6a78e	names3	read beside 2002, nothing lost
-t_hero::derandomize(t_adventure_map &, t_player *)	6633175ee546	names3	open; as 2002 but for the size of t_default_hero, which has two names more in Complete
-t_hero::do_summoning(t_creature_array &)	2b6211627e92	names3	read beside 2002, nothing lost
-t_hero::equip(const t_artifact &)	39dc9d9db30f	names3	as 2002 in size and first calls; 2002 has the ring first, and another form for the first ring
-t_hero::equip(const t_artifact &, t_artifact_slot)	fccd11c491b5	names3	read beside 2002, nothing lost
-t_hero::execute_script(t_hero_scriptable_event, const t_script_context_hero &)	66f72960d4aa	names3	execute was virtual in 2002
-t_hero::get_accusative_pronoun() const	db6baaf9634b	names3	read beside 2002, nothing lost
-t_hero::get_adv_model() const	c5021c0bfae8	names3	Complete has the own models of a hero
-t_hero::get_anti_stealth_level() const	3cd1e7722356	names3	read beside 2002, nothing lost
-t_hero::get_army_move_bonus(bool) const	62a4492a6b41	names3	read beside 2002, nothing lost
-t_hero::get_army_move_cost(t_terrain_type) const	196e43e3689a	names3	read beside 2002, nothing lost
-t_hero::get_army_move_multiplier(bool) const	f365fe308905	names3	read beside 2002, nothing lost
-t_hero::get_class_description() const	8f0fce69ee9d	names3	read beside 2002, nothing lost
-t_hero::get_class_name() const	ad2810db8ebd	names3	read beside 2002, nothing lost
-t_hero::get_combat_model(double) const	7047d9be06e4	names3	Complete has the own models of a hero
-t_hero::get_combat_movement() const	2e9274788fab	names3	read beside 2002, nothing lost
-t_hero::get_const_hero() const	53dedd0ef0a7	names3	read beside 2002, nothing lost
-t_hero::get_damage_high() const	d83b29ff1d40	names3	read beside 2002, nothing lost
-t_hero::get_damage_high(int) const	c5273be67f52	names3	read beside 2002, nothing lost
-t_hero::get_damage_low() const	1c1d380fe066	names3	read beside 2002, nothing lost
-t_hero::get_damage_low(int) const	d48292f49dd9	names3	read beside 2002, nothing lost
-t_hero::get_defense_basic(bool) const	d6d3ea2e4fc6	names3	read beside 2002, nothing lost
-t_hero::get_defense_bonus(bool) const	2d2d400361fe	names3	read beside 2002, nothing lost
-t_hero::get_defense_reduction(bool) const	bb2131bb776b	names3	read beside 2002, nothing lost
-t_hero::get_experience(int)	c3f4d0d084cc	names3	read beside 2002, nothing lost
-t_hero::get_experience_needed_for_next_level() const	1a7cdc35fd58	names3	read beside 2002, nothing lost
-t_hero::get_experience_value(int) const	3cc64f399eae	names3	read beside 2002, nothing lost
-t_hero::get_hit_points() const	81d488aba882	names3	read beside 2002, nothing lost
-t_hero::get_hit_points(int) const	53941bb43a3c	names3	read beside 2002, nothing lost
-t_hero::get_income(int, t_material_array &) const	3cbd467c4e6e	names3	as 2002 but for two bytes at the piece of the remainder
-t_hero::get_leadership_luck_bonus() const	2d10246150a5	names3	read beside 2002, nothing lost
-t_hero::get_leadership_morale_bonus() const	dd658f0fae54	names3	read beside 2002, nothing lost
-t_hero::get_level(int)	27e6a66ca9cc	names3	read beside 2002, nothing lost
-t_hero::get_luck() const	a4246152e318	names3	read beside 2002, nothing lost
-t_hero::get_maximum_spell_points() const	bee6e7eb0123	names3	read beside 2002, nothing lost
-t_hero::get_missile_type() const	05ab999cc6d9	names3	read beside 2002, nothing lost
-t_hero::get_morale(const t_creature_array &) const	fde947d823fa	names3	read beside 2002, nothing lost
-t_hero::get_name(bool, int) const	6238db6c9ba6	names3	read beside 2002, nothing lost
-t_hero::get_number() const	8b3316bdc822	names3	read beside 2002, nothing lost
-t_hero::get_offense(bool) const	2579460fec85	names3	read beside 2002, nothing lost
-t_hero::get_portrait(int, bool) const	08d8a91c2182	names3	read beside 2002, nothing lost
-t_hero::get_possessive_pronoun() const	4fb92caaf687	names3	read beside 2002, nothing lost
-t_hero::get_primary_skill_count() const	d1d50669e9f5	names3	read beside 2002, nothing lost
-t_hero::get_primary_skills() const	62e1710708c3	names5	equal to 2002
-t_hero::get_pronoun() const	0584a43144bb	names3	read beside 2002, nothing lost
-t_hero::get_reflexive_pronoun() const	846d243d23a0	names3	read beside 2002, nothing lost
-t_hero::get_resurrection_cost() const	c77a6ede5691	names3	read beside 2002, nothing lost
-t_hero::get_right_click_text() const	40e3e32df665	names3	read beside 2002, nothing lost
-t_hero::get_shots() const	5ab9b8c9d5e5	names3	read beside 2002, nothing lost
-t_hero::get_skill(t_skill_type) const	05eea9ddbc1a	names3	read beside 2002, nothing lost
-t_hero::get_skill_choices(const t_adventure_map &)	bd01ee2ee0e3	names3	2002 sets one more variable before the allowed skills, not found
-t_hero::get_skill_power(const t_skill &) const	0d0e03458db5	names3	2002 has one skill more in the switch
-t_hero::get_skill_power(t_skill_type) const	a5ad49021517	names3	read beside 2002, nothing lost
-t_hero::get_skills() const	c80b06e9ac08	names3	read beside 2002, nothing lost
-t_hero::get_sound(t_adv_actor_action_id)	24a43af497fb	names3	2002 builds the static object otherwise
-t_hero::get_speed() const	f10c413762d9	names3	read beside 2002, nothing lost
-t_hero::get_spell_cost(t_spell) const	739ebcdaf91e	names3	read beside 2002, nothing lost
-t_hero::get_spell_points() const	ab161d861671	names3	read beside 2002, nothing lost
-t_hero::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	4b7cee55a58a	names3	as 2002 but for three bytes at the bonus of sorcery
-t_hero::get_stealth_level() const	51ef6d637c75	names3	read beside 2002, nothing lost
-t_hero::get_stoning_chance() const	667c00e79e61	names3	read beside 2002, nothing lost
-t_hero::get_tactics_defense_bonus(bool) const	206b9a2eace0	names3	read beside 2002, nothing lost
-t_hero::get_tactics_move_bonus(bool) const	3b5f822b35a5	names3	read beside 2002, nothing lost
-t_hero::get_tactics_offense_bonus(bool) const	00cc6dc1b005	names3	read beside 2002, nothing lost
-t_hero::get_tactics_speed_bonus(bool) const	9b57cdf2a633	names3	read beside 2002, nothing lost
-t_hero::get_upgradable_skills() const	04dd184dbdf9	names3	read beside 2002, nothing lost
-t_hero::get_wounds() const	651aaac6043d	names3	read beside 2002, nothing lost
-t_hero::has_ability(t_creature_ability) const	69bb8ee9f5ac	names3	read beside 2002, nothing lost
-t_hero::has_visited(const t_single_use_object &) const	318d24597523	names3	read beside 2002, nothing lost
-t_hero::has_visited(int) const	dccf8e20af09	names3	read beside 2002, nothing lost
-t_hero::initialize()	1567f8ae9314	names3	read beside 2002, nothing lost
-t_hero::initialize(t_adventure_map &, const t_default_hero &)	aa4610bb46a5	names3	two names of models more in Complete; learn_skill and check_level had fewer parameters in 2002
-t_hero::is_active() const	cb70d2462db1	names3	read beside 2002, nothing lost
-t_hero::is_dead() const	e7cd8737a616	names3	read beside 2002, nothing lost
-t_hero::is_native_terrain(t_terrain_type) const	19f0a320840d	names3	read beside 2002, nothing lost
-t_hero::knows_spell(t_spell) const	7a8173ae2410	names3	read beside 2002, nothing lost
-t_hero::learn_all_spells_cheat()	4df6a4021a10	names3	read beside 2002, nothing lost
-t_hero::learn_skill(const t_skill &)	9e3ad0957169	names3	read beside 2002, nothing lost
-t_hero::learn_skill(const t_skill &, t_player *)	7591bc7495cb	names3	read beside 2002, nothing lost
-t_hero::learn_skill(const t_skill &, t_player *, bool)	785a285c0e12	names3	read beside 2002, nothing lost
-t_hero::learn_spell(t_spell)	7b91dc684967	names3	read beside 2002, nothing lost
-t_hero::learn_spells(const t_town *)	f833a3618270	names3	read beside 2002, nothing lost
-t_hero::lower_nobility_priority()	6eb0ccbad69e	names3	read beside 2002, nothing lost
-t_hero::mark_eluded(const t_army &)	0c680194e219	names3	read beside 2002, nothing lost
-t_hero::preplacement(t_adventure_map &, int, t_player *)	dd06c2f3afad	names3	2002 has three calls more before the hero of the portrait, one compares two points
-t_hero::process_continuous_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *)	48f0b3ad592b	h4-townwin	2002 copies the pointer of the event (constructor, two destructors); Complete has a reference; execute was virtual
-t_hero::process_new_day(t_player *, bool, t_creature_array *, int)	1b247e7b77c7	names3	as 2002 but for the distance of a local; the assertion of the governed town is back
-t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	h4-townwin	2002 copies the pointer, `t_counted_ptr<...> event = m_timed_events[i]`: copy constructor and destructors are the calls more. Complete has a reference (the game stores the new event in the vector); execute was virtual
-t_hero::process_triggerable_events(t_adventure_map &, const std::string &, t_creature_array *, t_player *, const t_adv_map_point *)	e0a1ecd9510a	h4-townwin	2002 copies the pointer of the event (constructor, two destructors); Complete has a reference; execute was virtual
-t_hero::raise_nobility_priority()	f904a7bdf268	names3	read beside 2002, nothing lost
-t_hero::read(std::streambuf &)	01b0fc75b47f	names5	as 2002 up to the names of the models, which Complete added; exact with SP5 and RTM
-t_hero::read_ai_importance_from_map(std::streambuf &, int)	7c4478c915d0	names3	read beside 2002, nothing lost
-t_hero::read_artifacts_from_map(std::streambuf &, int)	e7c72d00a088	names3	read beside 2002, nothing lost
-t_hero::read_bonuses_from_map(std::streambuf &, int)	73761fa608fb	names3	read beside 2002, nothing lost
-t_hero::read_built_in_events_from_map(std::streambuf &, int)	10cded7db809	names3	read beside 2002, nothing lost
-t_hero::read_continuous_events_from_map(std::streambuf &, int)	4aa619f60c8b	names3	read beside 2002, nothing lost
-t_hero::read_events(std::streambuf &, int)	92ffff73b6cb	names3	read beside 2002, nothing lost
-t_hero::read_from_map(std::streambuf &)	adc43de560ba	names3	learn_skill had two parameters in 2002
-t_hero::read_gender_from_map(std::streambuf &)	f6b48dfa4fa3	names3	read beside 2002, nothing lost
-t_hero::read_hero_class_from_map(std::streambuf &)	91ecc9df3e59	names3	read beside 2002, nothing lost
-t_hero::read_level_from_map(std::streambuf &, int)	673ef5c8ae57	names3	read beside 2002, nothing lost
-t_hero::read_name_from_map(std::streambuf &, int)	652bf14e06f2	names3	read beside 2002, nothing lost
-t_hero::read_portrait_id_from_map(std::streambuf &)	4b8a48e072c7	names3	Complete says that the map needs an addition
-t_hero::read_postplacement(t_adventure_map &)	29e4f27a3211	names3	2002 compares the place of the town with both special places first; two assertions are back
-t_hero::read_spellbook_from_map(std::streambuf &, int)	3db894e7b5f0	names3	read beside 2002, nothing lost
-t_hero::read_timed_events_from_map(std::streambuf &, int)	c06f0a12e962	names3	read beside 2002, nothing lost
-t_hero::read_triggerable_events_from_map(std::streambuf &, int)	efa42ffcb611	names3	read beside 2002, nothing lost
-t_hero::redistribute_artifacts(t_creature_array &, t_artifact_list &)	0b0e6f26e117	names3	2002 has two calls more behind add, Complete does not
-t_hero::set_built_in_events(const t_counted_ptr<t_ownable_built_in_event> (&)[3])	f88f919b965b	names3	read beside 2002, nothing lost
-t_hero::set_class(t_hero_class)	b90005124c38	names3	read beside 2002, nothing lost
-t_hero::set_dead(bool)	f7b2521ed644	names3	read beside 2002, nothing lost
-t_hero::set_nobility_town(t_abstract_town *)	5be3d6a90495	names3	read beside 2002, nothing lost
-t_hero::set_visited(const t_single_use_object &, bool)	3fafd1227a90	names3	read beside 2002, nothing lost
-t_hero::set_visited(int, bool)	4feb595b7e90	names3	read beside 2002, nothing lost
-t_hero::store(t_hero_carryover_data &) const	812ee8011111	names3	read beside 2002, nothing lost
-t_hero::t_hero()	a0d4623be3a0	names3	the constructors have two names of models more in Complete
-t_hero::t_hero(const t_default_hero &, t_town_type)	3f088e07a53a	names3	the constructors have two names of models more in Complete
-t_hero::t_hero(const t_hero_carryover_data &)	6f9c44dad272	names3	the constructors have two names of models more in Complete
-t_hero::take_continuous_events(std::vector<t_counted_ptr<t_ownable_continuous_event> > &)	2a60fa0487dc	names3	read beside 2002, nothing lost
-t_hero::take_timed_events(std::vector<t_counted_ptr<t_ownable_timed_event> > &)	feaaa33aea53	names3	read beside 2002, nothing lost
-t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	bb194d2d095a	names3	read beside 2002, nothing lost
-t_hero::update_artifact_spells()	a1a320ff4d69	names3	read beside 2002, nothing lost
-t_hero::update_class()	b40c769eaa09	names3	read beside 2002, nothing lost
-t_hero::update_class(t_player *)	4500533a5288	names3	read beside 2002, nothing lost
-t_hero::visit_town(t_abstract_town *, const t_creature_array &)	8a8966d8d905	names3	2002 has one local more and another end, not found
-t_hero::was_eluded(const t_army &) const	008701d9ea80	names3	read beside 2002, nothing lost
-t_hero::write(std::streambuf &) const	8b028f8ba5d1	names5	as 2002 up to the names of the models
-t_hero::write_events(std::streambuf &) const	30d97984e880	names3	read beside 2002, nothing lost
-t_hero::~t_hero()	75200fa1cbad	names3	Complete has two names of models more
+name	hash	note
+-::read_old_built_in_event(std::streambuf &, int, t_ownable_built_in_event &)	7df13484f6fe	read beside 2002, nothing lost
+-::read_old_timed_event(std::streambuf &, int, t_ownable_timed_event &)	9af66575cc16	read beside 2002, nothing lost
+-::subtract_temporary_bonuses(int (&)[16], const std::vector<t_bonus> &)	33f0b5e7494d	read beside 2002, nothing lost
+-::t_level_up_listener::get_dialog() const	350184d0f510	read beside 2002, nothing lost
+-::t_level_up_listener::get_skill() const	af435a17ac86	read beside 2002, nothing lost
+-::t_level_up_listener::has_failed() const	6cd3b7c94d8e	read beside 2002, nothing lost
+-::t_level_up_listener::process_message(t_counted_ptr<t_network_message>)	70ccf392820a	read beside 2002, nothing lost
+-::t_level_up_listener::t_level_up_listener(t_window *, t_adventure_frame *, unsigned long)	a40de1cbeb0e	read beside 2002, nothing lost
+-::t_level_up_listener::~t_level_up_listener()	36c24fd80132	read beside 2002, nothing lost
+accept_combined_effects(t_artifact_set_map &, const t_artifact &, t_artifact_effect_visitor &)	32054daee3d6	read beside 2002, nothing lost
+ai_choose_skill(const t_hero &, const std::vector<t_skill> &)	0c338bfe07c4	read beside 2002, nothing lost
+choose_summoned_creature(t_creature_array &, int)	5d3fd3d93eeb	2002 is one byte longer: probably the type in a local and continue, not equal so far
+get_tactics_skill(const t_hero &, t_skill_type, bool)	ffad89dae46d	read beside 2002, nothing lost
+increase_existing_skills(const t_hero &, std::vector<t_skill> &, const t_adventure_map &, bool *)	36b34b20e441	read beside 2002, nothing lost
+read_skills_from_map(std::streambuf &, int, std::vector<t_skill> &)	040058e7057c	read beside 2002, nothing lost
+receive_max_level_reached(t_network_message *, t_window *)	1311ef01a2fc	read beside 2002, nothing lost
+show_max_level_reached(const t_hero &, t_window *)	ec9f21390d46	read beside 2002, nothing lost
+t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	Complete has the sets of artifacts
+t_hero::add(const t_artifact &, bool)	a9052cd31354	read beside 2002, nothing lost
+t_hero::add_experience_level()	b1f9e68f059e	read beside 2002, nothing lost
+t_hero::add_primary_skill(std::vector<t_skill> &, const t_adventure_map &, bool *) const	96cccec5df35	read beside 2002, nothing lost
+t_hero::ai_get_total_defense() const	c7bc4d5b14a1	read beside 2002, nothing lost
+t_hero::ai_get_total_offense() const	42282ff799ca	read beside 2002, nothing lost
+t_hero::ai_get_total_offense(t_offense_type) const	984a531dc657	read beside 2002, nothing lost
+t_hero::ai_value() const	9f09cbdbe88e	read beside 2002, nothing lost
+t_hero::ai_value(const t_creature_array *) const	dc65e7732288	read beside 2002, nothing lost
+t_hero::ai_value_including_dead() const	d57140b2e9ac	read beside 2002, nothing lost
+t_hero::can_add(const t_creature_stack &) const	471923a36e09	read beside 2002, nothing lost
+t_hero::can_add(t_creature_type) const	471923a36e09	read beside 2002, nothing lost
+t_hero::can_add_experience(t_player *) const	edeca4727d48	read beside 2002, nothing lost
+t_hero::can_cast(t_spell) const	1d2d6c7803bc	read beside 2002, nothing lost
+t_hero::can_learn(const t_skill &) const	d6c6bce171ef	read beside 2002, nothing lost
+t_hero::can_learn(t_spell) const	9293acd10575	read beside 2002, nothing lost
+t_hero::check_level(const t_adventure_map &, t_adventure_frame *, t_player *)	50818ffd0fc6	not in 2002; nothing lost
+t_hero::check_level(const t_adventure_map &, t_window *, t_adventure_frame *, t_player *)	c9d5ceb699a7	open; 2002 has no message for another computer, no frame, and the text of the highest level inside
+t_hero::choose_skill(const std::vector<t_skill> &) const	9f04f4c56ac6	read beside 2002, nothing lost
+t_hero::clear_nobility_town()	3fa6d302f9e0	read beside 2002, nothing lost
+t_hero::clone() const	74ff2b7f75f4	read beside 2002, nothing lost
+t_hero::compute_scouting_range() const	4a87b3f6a78e	read beside 2002, nothing lost
+t_hero::derandomize(t_adventure_map &, t_player *)	6633175ee546	open; as 2002 but for the size of t_default_hero, which has two names more in Complete
+t_hero::do_summoning(t_creature_array &)	2b6211627e92	read beside 2002, nothing lost
+t_hero::equip(const t_artifact &)	39dc9d9db30f	as 2002 in size and first calls; 2002 has the ring first, and another form for the first ring
+t_hero::equip(const t_artifact &, t_artifact_slot)	fccd11c491b5	read beside 2002, nothing lost
+t_hero::execute_script(t_hero_scriptable_event, const t_script_context_hero &)	66f72960d4aa	execute was virtual in 2002
+t_hero::get_accusative_pronoun() const	db6baaf9634b	read beside 2002, nothing lost
+t_hero::get_adv_model() const	c5021c0bfae8	Complete has the own models of a hero
+t_hero::get_anti_stealth_level() const	3cd1e7722356	read beside 2002, nothing lost
+t_hero::get_army_move_bonus(bool) const	62a4492a6b41	read beside 2002, nothing lost
+t_hero::get_army_move_cost(t_terrain_type) const	196e43e3689a	read beside 2002, nothing lost
+t_hero::get_army_move_multiplier(bool) const	f365fe308905	read beside 2002, nothing lost
+t_hero::get_class_description() const	8f0fce69ee9d	read beside 2002, nothing lost
+t_hero::get_class_name() const	ad2810db8ebd	read beside 2002, nothing lost
+t_hero::get_combat_model(double) const	7047d9be06e4	Complete has the own models of a hero
+t_hero::get_combat_movement() const	2e9274788fab	read beside 2002, nothing lost
+t_hero::get_const_hero() const	53dedd0ef0a7	read beside 2002, nothing lost
+t_hero::get_damage_high() const	d83b29ff1d40	read beside 2002, nothing lost
+t_hero::get_damage_high(int) const	c5273be67f52	read beside 2002, nothing lost
+t_hero::get_damage_low() const	1c1d380fe066	read beside 2002, nothing lost
+t_hero::get_damage_low(int) const	d48292f49dd9	read beside 2002, nothing lost
+t_hero::get_defense_basic(bool) const	d6d3ea2e4fc6	read beside 2002, nothing lost
+t_hero::get_defense_bonus(bool) const	2d2d400361fe	read beside 2002, nothing lost
+t_hero::get_defense_reduction(bool) const	bb2131bb776b	read beside 2002, nothing lost
+t_hero::get_experience(int)	c3f4d0d084cc	read beside 2002, nothing lost
+t_hero::get_experience_needed_for_next_level() const	1a7cdc35fd58	read beside 2002, nothing lost
+t_hero::get_experience_value(int) const	3cc64f399eae	read beside 2002, nothing lost
+t_hero::get_hit_points() const	81d488aba882	read beside 2002, nothing lost
+t_hero::get_hit_points(int) const	53941bb43a3c	read beside 2002, nothing lost
+t_hero::get_income(int, t_material_array &) const	3cbd467c4e6e	as 2002 but for two bytes at the piece of the remainder
+t_hero::get_leadership_luck_bonus() const	2d10246150a5	read beside 2002, nothing lost
+t_hero::get_leadership_morale_bonus() const	dd658f0fae54	read beside 2002, nothing lost
+t_hero::get_level(int)	27e6a66ca9cc	read beside 2002, nothing lost
+t_hero::get_luck() const	a4246152e318	read beside 2002, nothing lost
+t_hero::get_maximum_spell_points() const	bee6e7eb0123	read beside 2002, nothing lost
+t_hero::get_missile_type() const	05ab999cc6d9	read beside 2002, nothing lost
+t_hero::get_morale(const t_creature_array &) const	fde947d823fa	read beside 2002, nothing lost
+t_hero::get_name(bool, int) const	6238db6c9ba6	read beside 2002, nothing lost
+t_hero::get_number() const	8b3316bdc822	read beside 2002, nothing lost
+t_hero::get_offense(bool) const	2579460fec85	read beside 2002, nothing lost
+t_hero::get_portrait(int, bool) const	08d8a91c2182	read beside 2002, nothing lost
+t_hero::get_possessive_pronoun() const	4fb92caaf687	read beside 2002, nothing lost
+t_hero::get_primary_skill_count() const	d1d50669e9f5	read beside 2002, nothing lost
+t_hero::get_primary_skills() const	62e1710708c3	equal to 2002
+t_hero::get_pronoun() const	0584a43144bb	read beside 2002, nothing lost
+t_hero::get_reflexive_pronoun() const	846d243d23a0	read beside 2002, nothing lost
+t_hero::get_resurrection_cost() const	c77a6ede5691	read beside 2002, nothing lost
+t_hero::get_right_click_text() const	40e3e32df665	read beside 2002, nothing lost
+t_hero::get_shots() const	5ab9b8c9d5e5	read beside 2002, nothing lost
+t_hero::get_skill(t_skill_type) const	05eea9ddbc1a	read beside 2002, nothing lost
+t_hero::get_skill_choices(const t_adventure_map &)	bd01ee2ee0e3	2002 sets one more variable before the allowed skills, not found
+t_hero::get_skill_power(const t_skill &) const	0d0e03458db5	2002 has one skill more in the switch
+t_hero::get_skill_power(t_skill_type) const	a5ad49021517	read beside 2002, nothing lost
+t_hero::get_skills() const	c80b06e9ac08	read beside 2002, nothing lost
+t_hero::get_sound(t_adv_actor_action_id)	24a43af497fb	2002 builds the static object otherwise
+t_hero::get_speed() const	f10c413762d9	read beside 2002, nothing lost
+t_hero::get_spell_cost(t_spell) const	739ebcdaf91e	read beside 2002, nothing lost
+t_hero::get_spell_points() const	ab161d861671	read beside 2002, nothing lost
+t_hero::get_spell_power(t_spell, const t_abstract_grail_data_source &, int) const	4b7cee55a58a	as 2002 but for three bytes at the bonus of sorcery
+t_hero::get_stealth_level() const	51ef6d637c75	read beside 2002, nothing lost
+t_hero::get_stoning_chance() const	667c00e79e61	read beside 2002, nothing lost
+t_hero::get_tactics_defense_bonus(bool) const	206b9a2eace0	read beside 2002, nothing lost
+t_hero::get_tactics_move_bonus(bool) const	3b5f822b35a5	read beside 2002, nothing lost
+t_hero::get_tactics_offense_bonus(bool) const	00cc6dc1b005	read beside 2002, nothing lost
+t_hero::get_tactics_speed_bonus(bool) const	9b57cdf2a633	read beside 2002, nothing lost
+t_hero::get_upgradable_skills() const	04dd184dbdf9	read beside 2002, nothing lost
+t_hero::get_wounds() const	651aaac6043d	read beside 2002, nothing lost
+t_hero::has_ability(t_creature_ability) const	69bb8ee9f5ac	read beside 2002, nothing lost
+t_hero::has_visited(const t_single_use_object &) const	318d24597523	read beside 2002, nothing lost
+t_hero::has_visited(int) const	dccf8e20af09	read beside 2002, nothing lost
+t_hero::initialize()	1567f8ae9314	read beside 2002, nothing lost
+t_hero::initialize(t_adventure_map &, const t_default_hero &)	aa4610bb46a5	two names of models more in Complete; learn_skill and check_level had fewer parameters in 2002
+t_hero::is_active() const	cb70d2462db1	read beside 2002, nothing lost
+t_hero::is_dead() const	e7cd8737a616	read beside 2002, nothing lost
+t_hero::is_native_terrain(t_terrain_type) const	19f0a320840d	read beside 2002, nothing lost
+t_hero::knows_spell(t_spell) const	7a8173ae2410	read beside 2002, nothing lost
+t_hero::learn_all_spells_cheat()	4df6a4021a10	read beside 2002, nothing lost
+t_hero::learn_skill(const t_skill &)	9e3ad0957169	read beside 2002, nothing lost
+t_hero::learn_skill(const t_skill &, t_player *)	7591bc7495cb	read beside 2002, nothing lost
+t_hero::learn_skill(const t_skill &, t_player *, bool)	785a285c0e12	read beside 2002, nothing lost
+t_hero::learn_spell(t_spell)	7b91dc684967	read beside 2002, nothing lost
+t_hero::learn_spells(const t_town *)	f833a3618270	read beside 2002, nothing lost
+t_hero::lower_nobility_priority()	6eb0ccbad69e	read beside 2002, nothing lost
+t_hero::mark_eluded(const t_army &)	0c680194e219	read beside 2002, nothing lost
+t_hero::preplacement(t_adventure_map &, int, t_player *)	dd06c2f3afad	2002 has three calls more before the hero of the portrait, one compares two points
+t_hero::process_continuous_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *)	48f0b3ad592b	2002 copies the pointer of the event (constructor, two destructors); Complete has a reference; execute was virtual
+t_hero::process_new_day(t_player *, bool, t_creature_array *, int)	1b247e7b77c7	as 2002 but for the distance of a local; the assertion of the governed town is back
+t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	2002 copies the pointer, `t_counted_ptr<...> event = m_timed_events[i]`: copy constructor and destructors are the calls more. Complete has a reference (the game stores the new event in the vector); execute was virtual
+t_hero::process_triggerable_events(t_adventure_map &, const std::string &, t_creature_array *, t_player *, const t_adv_map_point *)	e0a1ecd9510a	2002 copies the pointer of the event (constructor, two destructors); Complete has a reference; execute was virtual
+t_hero::raise_nobility_priority()	f904a7bdf268	read beside 2002, nothing lost
+t_hero::read(std::streambuf &)	01b0fc75b47f	as 2002 up to the names of the models, which Complete added; exact with SP5 and RTM
+t_hero::read_ai_importance_from_map(std::streambuf &, int)	7c4478c915d0	read beside 2002, nothing lost
+t_hero::read_artifacts_from_map(std::streambuf &, int)	e7c72d00a088	read beside 2002, nothing lost
+t_hero::read_bonuses_from_map(std::streambuf &, int)	73761fa608fb	read beside 2002, nothing lost
+t_hero::read_built_in_events_from_map(std::streambuf &, int)	10cded7db809	read beside 2002, nothing lost
+t_hero::read_continuous_events_from_map(std::streambuf &, int)	4aa619f60c8b	read beside 2002, nothing lost
+t_hero::read_events(std::streambuf &, int)	92ffff73b6cb	read beside 2002, nothing lost
+t_hero::read_from_map(std::streambuf &)	adc43de560ba	learn_skill had two parameters in 2002
+t_hero::read_gender_from_map(std::streambuf &)	f6b48dfa4fa3	read beside 2002, nothing lost
+t_hero::read_hero_class_from_map(std::streambuf &)	91ecc9df3e59	read beside 2002, nothing lost
+t_hero::read_level_from_map(std::streambuf &, int)	673ef5c8ae57	read beside 2002, nothing lost
+t_hero::read_name_from_map(std::streambuf &, int)	652bf14e06f2	read beside 2002, nothing lost
+t_hero::read_portrait_id_from_map(std::streambuf &)	4b8a48e072c7	Complete says that the map needs an addition
+t_hero::read_postplacement(t_adventure_map &)	29e4f27a3211	2002 compares the place of the town with both special places first; two assertions are back
+t_hero::read_spellbook_from_map(std::streambuf &, int)	3db894e7b5f0	read beside 2002, nothing lost
+t_hero::read_timed_events_from_map(std::streambuf &, int)	c06f0a12e962	read beside 2002, nothing lost
+t_hero::read_triggerable_events_from_map(std::streambuf &, int)	efa42ffcb611	read beside 2002, nothing lost
+t_hero::redistribute_artifacts(t_creature_array &, t_artifact_list &)	0b0e6f26e117	2002 has two calls more behind add, Complete does not
+t_hero::set_built_in_events(const t_counted_ptr<t_ownable_built_in_event> (&)[3])	f88f919b965b	read beside 2002, nothing lost
+t_hero::set_class(t_hero_class)	b90005124c38	read beside 2002, nothing lost
+t_hero::set_dead(bool)	f7b2521ed644	read beside 2002, nothing lost
+t_hero::set_nobility_town(t_abstract_town *)	5be3d6a90495	read beside 2002, nothing lost
+t_hero::set_visited(const t_single_use_object &, bool)	3fafd1227a90	read beside 2002, nothing lost
+t_hero::set_visited(int, bool)	4feb595b7e90	read beside 2002, nothing lost
+t_hero::store(t_hero_carryover_data &) const	812ee8011111	read beside 2002, nothing lost
+t_hero::t_hero()	a0d4623be3a0	the constructors have two names of models more in Complete
+t_hero::t_hero(const t_default_hero &, t_town_type)	3f088e07a53a	the constructors have two names of models more in Complete
+t_hero::t_hero(const t_hero_carryover_data &)	6f9c44dad272	the constructors have two names of models more in Complete
+t_hero::take_continuous_events(std::vector<t_counted_ptr<t_ownable_continuous_event> > &)	2a60fa0487dc	read beside 2002, nothing lost
+t_hero::take_timed_events(std::vector<t_counted_ptr<t_ownable_timed_event> > &)	feaaa33aea53	read beside 2002, nothing lost
+t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	bb194d2d095a	read beside 2002, nothing lost
+t_hero::update_artifact_spells()	a1a320ff4d69	read beside 2002, nothing lost
+t_hero::update_class()	b40c769eaa09	read beside 2002, nothing lost
+t_hero::update_class(t_player *)	4500533a5288	read beside 2002, nothing lost
+t_hero::visit_town(t_abstract_town *, const t_creature_array &)	8a8966d8d905	2002 has one local more and another end, not found
+t_hero::was_eluded(const t_army &) const	008701d9ea80	read beside 2002, nothing lost
+t_hero::write(std::streambuf &) const	8b028f8ba5d1	as 2002 up to the names of the models
+t_hero::write_events(std::streambuf &) const	30d97984e880	read beside 2002, nothing lost
+t_hero::~t_hero()	75200fa1cbad	Complete has two names of models more

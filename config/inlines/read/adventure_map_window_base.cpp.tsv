@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_map_window_base::center_view(const t_level_map_point_2d &)	adbd942c11c5	names1	size and calls equal 2002, or came with Complete
-t_adventure_map_window_base::center_view(t_screen_point)	0702f086cbdb	names1	size and calls equal 2002, or came with Complete
-t_adventure_map_window_base::create_back_buffer(const t_screen_point &)	bcbad0f87807	names1	size and calls equal 2002, or came with Complete
-t_adventure_map_window_base::get_map()	c003c8efa863	names1	size and calls equal 2002, or came with Complete
-t_adventure_map_window_base::get_map() const	c003c8efa863	names1	size and calls equal 2002, or came with Complete
-t_adventure_map_window_base::move_view(t_screen_point)	4b45fcb51023	names1	size and calls equal 2002, or came with Complete
-t_adventure_map_window_base::on_rects_dirtied(const std::vector<t_screen_rect> &)	b4f911769096	names1	size and calls equal 2002, or came with Complete
-t_adventure_map_window_base::on_view_moved(int, const t_screen_point &, const t_screen_point &)	b4f911769096	names1	size and calls equal 2002, or came with Complete
-t_adventure_map_window_base::t_adventure_map_window_base(const t_screen_rect &, t_adventure_frame *, t_window *)	8e790fbd36a7	names1	size and calls equal 2002, or came with Complete
+name	hash	note
+t_adventure_map_window_base::center_view(const t_level_map_point_2d &)	adbd942c11c5	size and calls equal 2002, or came with Complete
+t_adventure_map_window_base::center_view(t_screen_point)	0702f086cbdb	size and calls equal 2002, or came with Complete
+t_adventure_map_window_base::create_back_buffer(const t_screen_point &)	bcbad0f87807	size and calls equal 2002, or came with Complete
+t_adventure_map_window_base::get_map()	c003c8efa863	size and calls equal 2002, or came with Complete
+t_adventure_map_window_base::get_map() const	c003c8efa863	size and calls equal 2002, or came with Complete
+t_adventure_map_window_base::move_view(t_screen_point)	4b45fcb51023	size and calls equal 2002, or came with Complete
+t_adventure_map_window_base::on_rects_dirtied(const std::vector<t_screen_rect> &)	b4f911769096	size and calls equal 2002, or came with Complete
+t_adventure_map_window_base::on_view_moved(int, const t_screen_point &, const t_screen_point &)	b4f911769096	size and calls equal 2002, or came with Complete
+t_adventure_map_window_base::t_adventure_map_window_base(const t_screen_rect &, t_adventure_frame *, t_window *)	8e790fbd36a7	size and calls equal 2002, or came with Complete

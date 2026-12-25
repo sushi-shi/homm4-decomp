@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_castle_gate::get_position() const	ff9186c8f9fc	names1	equal to 2002
+name	hash	note
+t_castle_gate::get_position() const	ff9186c8f9fc	equal to 2002

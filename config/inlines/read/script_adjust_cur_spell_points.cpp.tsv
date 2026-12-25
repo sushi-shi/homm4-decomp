@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_adjust_spell_points_execution_context::has_hero() const	01286dd53b89	h4-combatwin	__max at line 74 undecided, the function of 2002 is an older version
--::t_adjust_spell_points_execution_context::t_adjust_spell_points_execution_context(bool)	5905145c1385	h4-combatwin	__max at line 74 undecided, the function of 2002 is an older version
+name	hash	note
+-::t_adjust_spell_points_execution_context::has_hero() const	01286dd53b89	__max at line 74 undecided, the function of 2002 is an older version
+-::t_adjust_spell_points_execution_context::t_adjust_spell_points_execution_context(bool)	5905145c1385	__max at line 74 undecided, the function of 2002 is an older version

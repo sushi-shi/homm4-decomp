@@ -30,10 +30,10 @@ adventure_frame	t_town_type_set::t_town_type_set()	put back	-
 adventure_frame	t_player::set_to_computer()	replaced	Complete has set_to_player with three values
 adventure_frame	t_random_number_generator::set_seed(long)	replaced	the text of 2002 that called it is gone in Complete
 adventure_frame	t_random_number_generator::get_seed() const	replaced	the text of 2002 that called it is gone in Complete
-adventure_map	t_random_number_generator::t_random_number_generator(long)	with the owner	h4-codecs
-adventure_map	t_artifact::get_effects() const	put back	by h4-codecs
-adventure_map	t_artifact_prop::t_single_spell::get_spell() const	put back	by h4-codecs
-ai_combat_data_cache	t_area_effect_point::get_range_factor() const	open	2002 compares get_range_factor in t_area_effect_set_predicate first. The game does not (0x510c80), but insert 0x510a10 calls the predicate where ours is expanded: the predicate costs 116 to 156 tuples there, ours 55. h4-spells
+adventure_map	t_random_number_generator::t_random_number_generator(long)	open	the place that had it is not known
+adventure_map	t_artifact::get_effects() const	put back	-
+adventure_map	t_artifact_prop::t_single_spell::get_spell() const	put back	-
+ai_combat_data_cache	t_area_effect_point::get_range_factor() const	open	2002 compares get_range_factor in t_area_effect_set_predicate first. The game does not (0x510c80), but insert 0x510a10 calls the predicate where ours is expanded: the predicate costs 116 to 156 tuples there, ours 55
 ai_value	t_artifact_prop::t_income::get_bonus() const	replaced	the game passes the funds of the player to get_valued_funds in visit_income (Retail bug)
 army	t_hero::is_male() const	replaced	the text of 2002 that called it is gone in Complete
 army	t_hero::uses_spellcaster_model() const	replaced	the text of 2002 that called it is gone in Complete
@@ -54,20 +54,20 @@ adventure_frame	t_adventure_frame::get_saved_elapsed_time() const	replaced	the t
 adventure_frame	CommSession::GetLocalID()	replaced	the text of 2002 that called it is gone in Complete
 adventure_frame	t_adventure_map::get_previous_month_creature()	put back	-
 adventure_frame	t_owned_ptr<t_saved_combat>::get() const	replaced	the text of 2002 that called it is gone in Complete
-adventure_map	t_artifact_set::t_artifact_set(bitset<232> const &)	with the owner	h4-codecs
-adventure_map	t_carryover_data::get_scenario_score_count() const	put back	by h4-codecs
-adventure_map	t_owned_ptr<t_saved_combat>::t_owned_ptr<t_saved_combat>(t_saved_combat *)	with the owner	h4-codecs
-adventure_map	t_owned_ptr<t_saved_combat>::reset(t_saved_combat *)	with the owner	h4-codecs
-adventure_map	t_owned_ptr<t_saved_combat>::operator->() const	with the owner	h4-codecs
-adventure_map	t_owned_ptr<t_shroud_transition_map>::operator*() const	with the owner	h4-codecs
-adventure_map	t_basic_isometric_map<t_isometric_vertex_map_base, t_adventure_tile_vertex>::is_valid(t_level_map_point_2d const &) const	put back	by h4-codecs
-adventure_map	t_abstract_function_1<void, t_adventure_event_base *>::t_abstract_function_1<void, t_adventure_event_base *>()	with the owner	h4-codecs
-adventure_map	t_counted_const_ptr<t_gateway>::t_counted_const_ptr<t_gateway>(t_counted_const_ptr<t_gateway> const &)	put back	by h4-codecs
-adventure_map	t_counted_const_ptr<t_gateway>::operator=(t_counted_const_ptr<t_gateway> const &)	put back	by h4-codecs
-adventure_map	t_counted_const_ptr<t_adv_teleporter_exit>::t_counted_const_ptr<t_adv_teleporter_exit>(t_counted_const_ptr<t_adv_teleporter_exit> const &)	put back	by h4-codecs
-adventure_map	t_counted_const_ptr<t_adv_teleporter_exit>::operator=(t_counted_const_ptr<t_adv_teleporter_exit> const &)	put back	by h4-codecs
-adventure_map	t_counted_const_ptr<t_adv_whirlpool>::t_counted_const_ptr<t_adv_whirlpool>(t_counted_const_ptr<t_adv_whirlpool> const &)	put back	by h4-codecs
-adventure_map	t_counted_const_ptr<t_adv_whirlpool>::operator=(t_counted_const_ptr<t_adv_whirlpool> const &)	put back	by h4-codecs
+adventure_map	t_artifact_set::t_artifact_set(bitset<232> const &)	open	the place that had it is not known
+adventure_map	t_carryover_data::get_scenario_score_count() const	put back	-
+adventure_map	t_owned_ptr<t_saved_combat>::t_owned_ptr<t_saved_combat>(t_saved_combat *)	open	the place that had it is not known
+adventure_map	t_owned_ptr<t_saved_combat>::reset(t_saved_combat *)	open	the place that had it is not known
+adventure_map	t_owned_ptr<t_saved_combat>::operator->() const	open	the place that had it is not known
+adventure_map	t_owned_ptr<t_shroud_transition_map>::operator*() const	put back	-
+adventure_map	t_basic_isometric_map<t_isometric_vertex_map_base, t_adventure_tile_vertex>::is_valid(t_level_map_point_2d const &) const	put back	-
+adventure_map	t_abstract_function_1<void, t_adventure_event_base *>::t_abstract_function_1<void, t_adventure_event_base *>()	open	the place that had it is not known
+adventure_map	t_counted_const_ptr<t_gateway>::t_counted_const_ptr<t_gateway>(t_counted_const_ptr<t_gateway> const &)	put back	-
+adventure_map	t_counted_const_ptr<t_gateway>::operator=(t_counted_const_ptr<t_gateway> const &)	put back	-
+adventure_map	t_counted_const_ptr<t_adv_teleporter_exit>::t_counted_const_ptr<t_adv_teleporter_exit>(t_counted_const_ptr<t_adv_teleporter_exit> const &)	put back	-
+adventure_map	t_counted_const_ptr<t_adv_teleporter_exit>::operator=(t_counted_const_ptr<t_adv_teleporter_exit> const &)	put back	-
+adventure_map	t_counted_const_ptr<t_adv_whirlpool>::t_counted_const_ptr<t_adv_whirlpool>(t_counted_const_ptr<t_adv_whirlpool> const &)	put back	-
+adventure_map	t_counted_const_ptr<t_adv_whirlpool>::operator=(t_counted_const_ptr<t_adv_whirlpool> const &)	put back	-
 adventure_map_window	t_army::ai_value() const	replaced	2002 let the enemy retreat in check_enemy_attack and compared the values of the armies for it; Complete has no such text
 adventure_object	t_adventure_map::float_object(int)	put back	set_floating calls them
 adventure_object	t_adventure_map::sink_object(int)	put back	set_floating calls them
@@ -82,7 +82,7 @@ battlefield_preset_map	t_isometric_map_base_base::get_tile_height() const	replac
 combat_ai	t_random_number_generator::operator()(double)	replaced	Complete asks the random numbers of the battlefield, with the numbers of the two creatures
 combat_creature	t_counted_const_ptr<t_combat_creature>::operator*() const	open	the variable or member of this type is not known
 combat_window	t_abstract_combat_object::get_battlefield_id() const	replaced	the id of the battlefield is gone in Complete
-dialog_caravan_creation	operator+(t_map_point_2d const &, t_adv_map_point const &)	there already	h4-spells
+dialog_caravan_creation	operator+(t_map_point_2d const &, t_adv_map_point const &)	there already	-
 dialog_caravan_creation	t_counted_ptr<t_pathfinding_subject>::scalar deleting dtor(unsigned int)	replaced	Complete has the class as t_creature_array_wrapper, the name in its type information
 dialog_caravan_creation	t_counted_ptr<t_pathfinding_subject>::t_counted_ptr<t_pathfinding_subject>(t_counted_ptr<t_pathfinding_subject> const &)	replaced	Complete has the class as t_creature_array_wrapper, the name in its type information
 dialog_caravan_creation	t_creature_array_window::set_change_handler(t_handler)	replaced	Complete has it as an ordinary function in creature_array_window.cpp

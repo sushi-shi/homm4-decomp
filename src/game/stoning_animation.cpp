@@ -1,4 +1,3 @@
-// The two spells that color a creature: one that turns to stone and dies, and one that freezes.
 #include "precompiled.h"
 
 #include "stoning_animation.h"

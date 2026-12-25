@@ -387,11 +387,8 @@ How they think, what they count and what they forget is told on [a page of its o
 - **Their heroes can learn both skills of a School of Magic or a School of War**, and yours only one. (read, `0x00819560`)
 - **An army that has nothing better to do goes to the nearest place within three steps**, not to the most useful one. (read,
   `0x004835A0`)
-- **Most places that help a hero are worth nothing to them**, and they only go where they see a value: the Temples, the Tree of
-  Knowledge, the Magic Well and all others that give spell points, the Sacred Fountain, the Coliseums, the Blacksmith, the Conservatories,
-  the Tavern, the Trading Post and the Sanctuaries on the map, the Eye of the Magi, Pandora's Boxes, Seer's Huts, and artifacts
-  that somebody left on the ground. The Temple, the wells, the Coliseum and the quests even have a part for the visit of a computer
-  player. (read, `0x00415270`, `0x00436750`, `0x0047E3E0`)
+- **Most places that help a hero are worth nothing to them**, the Temples, the wells, the Tree of Knowledge and the Seer's Huts among
+  them. No army sets out for these; [here are all of them](computer-players.md#what-never-gets-a-value). (read, `0x0047E3E0`)
 - **A shrine that they have seen has no value for them**, though a hero may still learn the spell there. (read, `0x0046CC50`) A
   hero's first Dream Teacher is worth nothing either. (read, `0x0046E4A0`)
 - **They rate many skills and artifacts wrongly.** The first level of Offense, Defense, Leadership and Summoning counts for nothing,
@@ -646,12 +643,12 @@ the makers gave to their events; the player does not see them. How to read the s
   armies and mines do it right. 13 heroes on 11 maps have such an event. Seven of these end the map, and then it does no harm. But
   if Gurt or Joklut Jawbreaker in "At the Crossroads" of the Order campaign loses again, the same page about the victory comes
   again. (measured, `0x00732280`)
-- **Desette and Sir Kentaine may fall.** In "Seeking the Steel" and "The Rightful Heir", the last two maps of the Life campaign, you are
-  said to lose with Lysander, Proetho or Desette, and then with Sir Kentaine. For most of them the event belongs to the hero, but in the
-  first map that of Desette and in the second that of Sir Kentaine belongs to the army in which he or she stands on the first day.
-  Put the hero into Lysander's army, and the event is gone: nothing happens when the hero falls. The other way round, leave
-  creatures in that first army without the hero: when they are beaten, you read "Without Desette we were unable to convince the
-  populace" and have lost, though she is safe. (measured in both versions of the campaign, `0x005239C0`)
+- **Desette and Sir Kentaine may fall.** In "Seeking the Steel" and "The Rightful Heir", the last two maps of the Life campaign,
+  you are said to lose with Lysander, Proetho or Desette, and then with Sir Kentaine. For most of them the event belongs to the
+  hero, but in the first map that of Desette and in the second that of Sir Kentaine belongs to the army in which he or she stands
+  on the first day. Put the hero into Lysander's army, and the event is gone: nothing happens when the hero falls. The other way
+  round, leave creatures in that first army without the hero: when they are beaten, you read "Without Desette we were unable to
+  convince the populace" and have lost, though she is safe. (measured in both versions of the campaign, `0x005239C0`)
 - **Pages of the story that nobody sees.** The event has its text, and no place on the map has the name of the event: (measured)
 
   | Campaign | Map | Event |

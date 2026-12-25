@@ -15,3 +15,4 @@ t_artifact::set_level(t_artifact_level)	17ea64ddf076	read beside 2002; what diff
 t_artifact::set_name(std::string)	8dad3a38e5ed	read beside 2002; what differs belongs to m_is_combined, which came with Complete
 t_artifact::set_name_with_article(std::string)	4ce10a125ec8	read beside 2002; what differs belongs to m_is_combined, which came with Complete
 t_artifact::set_pickup_text(const std::string &)	103f55d01130	read beside 2002; what differs belongs to m_is_combined, which came with Complete
+t_artifact::t_artifact(const t_artifact &)	f261e390e0ce	m_is_combined of Complete accounts for the 12 bytes in front of the first call: 10 to copy it and 2 because m_level is no longer the first member; every other distance is equal

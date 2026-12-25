@@ -8,7 +8,7 @@ t_dialog_blacksmith::close_dialog()	14a89fdfdb40	read beside 2002, nothing lost
 t_dialog_blacksmith::create_creature_windows()	6bd640fec9f4	another version in 2002
 t_dialog_blacksmith::create_creature_windows()	fe40a1e48030	equal to 2002 but for the frame, a parameter of Complete; assert, get_creatures, layout and window put in; before: another version in 2002
 t_dialog_blacksmith::create_item_display(const t_artifact &, char *, t_window *, t_blacksmith_item_struct *, int)	37e3dcc40804	read beside 2002, nothing lost
-t_dialog_blacksmith::create_item_display(const t_artifact &, char *, t_window *, t_blacksmith_item_struct *, int)	c2513895d6bd	2002 has point(0, 0) at the top: here it costs 11 tuples too many; index + 1 and window put in; the rest is Complete's artifact instead of the type, and its icon; before: read beside 2002 by h4-inline, nothing lost; entered again, because the kind is char* since 6fa1a97c
+t_dialog_blacksmith::create_item_display(const t_artifact &, char *, t_window *, t_blacksmith_item_struct *, int)	c2513895d6bd	2002 has point(0, 0) at the top: here it costs 11 tuples too many; index + 1 and window put in; the rest is Complete's artifact instead of the type, and its icon; before: read beside 2002, nothing lost
 t_dialog_blacksmith::creature_double_click(t_creature_array_window *, int)	c7bf86ab166f	read beside 2002, nothing lost
 t_dialog_blacksmith::enemy_attack_handler()	48e0dd101c95	read beside 2002, nothing lost
 t_dialog_blacksmith::get_selected_creature()	cebb36ef62b5	read beside 2002, nothing lost

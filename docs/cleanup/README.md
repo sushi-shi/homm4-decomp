@@ -39,6 +39,15 @@ A place that was read and stays gets a row in [config/reviews/debt.tsv](../../co
 witness of 2002 or a rule of a library. "It is exact this way" is no reason alone. A row that covers nothing any more is
 reported as spent.
 
+## Two forms that both are original
+
+- **A null pointer** is `0`: [null pointer constants](null-constants.md).
+- **The variable of a loop** stands in the loop, `for (int i = 0; ...)`, or in front of it, `int i;` at the top of the function.
+  The authors wrote both, so neither is a mistake to clean up. Three things tell them apart: the first form costs the
+  inliner [three tuples more](../vc6/inliner.md#the-same-code-at-another-cost); a variable whose address is taken has
+  another place in the frame; and Visual C++ 6 keeps the variable of a loop until the end of the block, so of two loops with
+  one name in a block at most one declares it.
+
 ## Order of a change
 
 1. Read what 2002 says about the function: `homm4 sema shape` and `homm4 sema inlines`.

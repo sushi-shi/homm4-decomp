@@ -1,25 +1,46 @@
-# The original tools, assembled from the pinned media of config/project.toml
-# [toolchain.media] by create-toolchain-release.py:
+# The original tools, from the archives that config/project.toml [toolchain.media] pins:
 #
 #   $out/<compiler>/{bin,include,lib,mfc}   one tree for each compiler
 #   $out/runtime/MSVCRT.DLL                 the C runtime LINK.EXE runs on
 #
 #   nix build .#toolchains
 #
-# A file that is on the machine already needs no download:
-#   nix-store --add-fixed sha256 vs6sp5.exe
-{ pkgs, pins }:
+# The archives of our release are made from the original media, which have to be in the store:
+#
+#   nix-store --add-fixed sha256 vs6sp5.exe C1.DLL C1XX.DLL C2.DLL
+#   nix build .#toolchain-release
+{ pkgs, pins, second }:
 let
   media = builtins.mapAttrs (_: medium: pkgs.fetchurl {
     name = medium.file;
     inherit (medium) url sha256;
   }) pins.media;
-in
-pkgs.runCommand "homm4-toolchains" {
-  nativeBuildInputs = [ pkgs.python3 pkgs.p7zip pkgs.cabextract ];
-  # Only the [toolchain] table: another edit of project.toml rebuilds nothing.
-  request = builtins.toJSON { inherit pins media; };
-  passAsFile = [ "request" ];
-} ''
-  python3 ${./create-toolchain-release.py} "$requestPath" "$out"
-''
+  original = name: sha256: pkgs.requireFile {
+    inherit name sha256;
+    message = "${name} is a part of the original media: nix-store --add-fixed sha256 ${name}";
+  };
+  tools = [ pkgs.python3 pkgs.xz ];
+in {
+  toolchains = pkgs.runCommand "homm4-toolchains" {
+    nativeBuildInputs = tools;
+    # Only the [toolchain] table: another edit of project.toml rebuilds nothing.
+    request = builtins.toJSON { inherit pins media; };
+    passAsFile = [ "request" ];
+  } ''
+    python3 ${./create-toolchain-release.py} unpack "$requestPath" "$out"
+  '';
+
+  toolchain-release = pkgs.runCommand "homm4-toolchain-release" {
+    nativeBuildInputs = tools ++ [ pkgs.p7zip pkgs.cabextract ];
+    request = builtins.toJSON {
+      media = {
+        inherit (media) vc6-sp3;
+        original-sp5 = original pins.original.vc6-sp5.file pins.original.vc6-sp5.sha256;
+        original-rtm = builtins.mapAttrs original second.files;
+      };
+    };
+    passAsFile = [ "request" ];
+  } ''
+    python3 ${./create-toolchain-release.py} release "$requestPath" "$out"
+  '';
+}

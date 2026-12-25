@@ -2357,14 +2357,17 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 					continue;
 
 				t_adventure_path path;
+				bool             is_reached = path_finder.get_path(point, path);
 
-				if (path_finder.get_path(point, path))
+				if (!is_reached)
 				{
-					enemy_player = enemy->get_owner();
-					is_attacking = true;
-					army.set_path(path);
-					break;
+					assert(false);
+					continue;
 				}
+				enemy_player = enemy->get_owner();
+				is_attacking = true;
+				army.set_path(path);
+				break;
 			}
 			else
 			{
@@ -2377,13 +2380,16 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 				        && !should_neutral_army_attack(army, *garrison)
 				    || path_finder.get_existing_data(point).enemy_near)
 					continue;
-				if (dynamic_cast<t_owned_adv_object*>(object) == 0)
-					continue;
-
-				t_adventure_path path;
-
-				if (path_finder.get_path(point, path))
+				if (dynamic_cast<t_owned_adv_object*>(object) != 0)
 				{
+					t_adventure_path path;
+					bool             is_reached = path_finder.get_path(point, path);
+
+					if (!is_reached)
+					{
+						assert(false);
+						continue;
+					}
 					enemy_player = object->get_owner();
 					is_attacking = true;
 					army.set_path(path);

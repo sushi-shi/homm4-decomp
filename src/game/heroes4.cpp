@@ -266,8 +266,8 @@ void t_game::initialize()
 		disable_newer_creature_cheats();
 	}
 
-	// The brackets are chosen, not proven: the function costs 3 to 16 tuples more than with `=`,
-	// and four other forms would do.
+	// That desktop_size has brackets and no `=` is chosen, not proven: the function costs 3 to
+	// 16 tuples more than with `=`, and four other forms would do.
 	t_screen_point desktop_size(get_desktop_size());
 
 	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), 0);

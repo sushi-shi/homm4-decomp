@@ -523,7 +523,7 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 }
 
 // Evidence: the debug build constructs an object without arguments before anything else. Chosen,
-// not proven: that this object is a t_screen_point, and that the generator has a variable. A map
+// not proven: that `point` is a t_screen_point, and that the generator has a variable. A map
 // point and a variable for the player in the first loop fit as well. `int i;` at the top is needed
 // too: declared in the first `for`, it gives another code.
 VA(0x00561150, 0x64e)

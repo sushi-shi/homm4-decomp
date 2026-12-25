@@ -60,7 +60,7 @@ enum t_artifact_effect_type
 	k_artifact_effect_unknown_48,
 	k_artifact_effect_spell_with_attack,
 	k_artifact_effect_skill,
-	k_artifact_effect_unknown_51,
+	k_artifact_effect_skill_level,
 	k_artifact_effect_unknown_52,
 	k_artifact_effect_unknown_53,
 	k_artifact_effect_terrain,

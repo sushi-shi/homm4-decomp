@@ -90,7 +90,7 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         f"**Linked executable and the original** (linked {state.date}): each section byte for byte at the same file offset, so one",
         "function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The",
         "original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was",
-        "changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot become equal.", "",
+        "changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.", "",
         *table("lrrrr", ("Section", "Identical bytes", "Identical", "Size in the file (original / ours)", "Size in memory (original / ours)"),
                *((f"`{p.name}`" if p.name.startswith(".") else p.name, f"{p.same:,} / {p.bytes:,}", share(p), pair(p.size, p.our_size),
                   pair(p.memory, p.our_memory) if p.memory else "") for p in state.parts)), "",

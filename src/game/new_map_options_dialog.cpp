@@ -565,6 +565,7 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 	return button;
 }
 
+// Not exact: the calls agree with 2002, but the inline budget lacks a few calls or tuples behind the difficulty box.
 VA(0x007c1e20, 0x3160)
 void t_new_map_options_dialog::create_controls()
 {
@@ -623,11 +624,11 @@ void t_new_map_options_dialog::create_controls()
 	player_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
 	layer = m_bitmaps->find("player_difficulty_box");
 	m_difficulty_box = new t_bitmap_layer_window(layer, origin, m_background.get(), true);
-	point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
+	player_box_point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
 
 	t_cached_ptr<t_bitmap_group> difficulty_icons = g_difficulty_60_icons.get();
 
-	m_difficulty_icon = new t_bitmap_group_window(difficulty_icons, point, 0, m_difficulty_box.get());
+	m_difficulty_icon = new t_bitmap_group_window(difficulty_icons, player_box_point, 0, m_difficulty_box.get());
 	set_help(m_difficulty_icon, help_block, "player_difficulty");
 
 	t_handler_1<t_button*> handler;
@@ -655,11 +656,11 @@ void t_new_map_options_dialog::create_controls()
 
 	t_help_block const& campaign_help_block = get_help_block("campaign");
 
-	m_difficulty_left_button = create_button(m_bitmaps, "left", m_background.get(), t_screen_point(0, 0));
+	m_difficulty_left_button = create_button(m_bitmaps, "left", m_background.get(), -point);
 	m_difficulty_left_button->set_click_handler(
 		bound_handler(*this, &t_new_map_options_dialog::options_decrease_difficulty));
 	set_help(m_difficulty_left_button.get(), campaign_help_block, "player_difficulty_left");
-	m_difficulty_right_button = create_button(m_bitmaps, "right", m_background.get(), t_screen_point(0, 0));
+	m_difficulty_right_button = create_button(m_bitmaps, "right", m_background.get(), -point);
 	m_difficulty_right_button->set_click_handler(
 		bound_handler(*this, &t_new_map_options_dialog::options_increase_difficulty));
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
@@ -745,7 +746,7 @@ void t_new_map_options_dialog::create_controls()
 			= new t_toggle_button(g_checkbox.get(), checkbox_rect.top_left(), controls.window, false, "");
 		handler = add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::human_checkbox_click), i);
 		controls.human_checkbox->set_click_handler(handler);
-		point.y += window_rect.height();
+		player_box_point.y += window_rect.height();
 	}
 	set_difficulty(m_difficulty);
 }

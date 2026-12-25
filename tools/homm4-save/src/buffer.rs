@@ -8,7 +8,9 @@ use core::marker::PhantomData;
 use homm4_read::{Full, List, Reader, Writer};
 
 use crate::view::inside;
-use crate::{Caravan, Cells, Error, Name, Object, Of, Part, Place, Shroud, Sort, State, Tile, View, Why};
+use crate::{
+    Caravan, Carryover, Cells, Error, Name, Object, Of, Part, Place, Shroud, Sort, State, Tile, Versioned, View, Why,
+};
 
 /// What a [`Buffer`] holds.
 pub trait Contents: Copy + 'static {
@@ -51,6 +53,8 @@ contents! {
     Shrouds: Shroud<'b>, Deflated;
     /// A caravan. Every game that keeps some writes the version 3.
     CaravanState: Of<3, Caravan<'b>>, Plain;
+    /// What a campaign keeps.
+    CampaignState: Versioned<Carryover<'b>>, Plain;
 }
 
 /// Bytes that the game keeps in blocks; `t_memory_buffer::read` and `write`.

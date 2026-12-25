@@ -1,4 +1,5 @@
-//! Saved games: everything they say, one line for each value, and what is different in two of them.
+//! Saved games: everything they say, one line for each value, and what is different in two of them. The same for what a
+//! finished campaign leaves for others.
 
 mod compare;
 
@@ -8,7 +9,7 @@ use std::io::Read;
 
 use flate2::read::GzDecoder;
 use homm4_read::{Reader, Writer};
-use homm4_save::{Name, Package, Packing, SavedGame, Sort, View};
+use homm4_save::{FinishedCampaign, Name, Package, Packing, Part, SavedGame, Sort, Versioned, View};
 
 use crate::archive::Failure;
 
@@ -97,8 +98,8 @@ impl Path {
     }
 }
 
-/// Checks that each part that lies packed in a saved game comes back as the same bytes.
-pub fn packages(game: &SavedGame<'_>) -> Result<(), Failure> {
+/// Checks that each part that lies packed in what `show` shows comes back as the same bytes.
+pub fn packages(show: impl FnOnce(&mut dyn View)) -> Result<(), Failure> {
     struct Check {
         path: Path,
         result: Result<(), Failure>,
@@ -123,7 +124,7 @@ pub fn packages(game: &SavedGame<'_>) -> Result<(), Failure> {
     }
 
     let mut check = Check { path: Path::default(), result: Ok(()) };
-    game.show(&mut check);
+    show(&mut check);
     check.result
 }
 
@@ -140,8 +141,20 @@ fn again(package: &dyn Package) -> Result<(), Failure> {
     Err(format!("{length} of {} bytes come back, and differ from {same:#x} on", bytes.len()))
 }
 
+/// The values of a saved game.
+pub fn game(bytes: &[u8]) -> Result<String, Failure> {
+    let game = read(bytes)?;
+    lines(|view| game.show(view))
+}
+
+/// The values of what a campaign leaves.
+pub fn finished_campaign(reader: &mut Reader<'_>) -> Result<String, Failure> {
+    let campaign = Versioned::<FinishedCampaign>::from_member(reader).map_err(|error| error.to_string())?;
+    lines(|view| campaign.show(view))
+}
+
 /// One line for each value, with its path.
-pub fn show(bytes: &[u8]) -> Result<String, Failure> {
+fn lines(show: impl FnOnce(&mut dyn View)) -> Result<String, Failure> {
     struct Lines {
         path: Path,
         text: String,
@@ -178,6 +191,6 @@ pub fn show(bytes: &[u8]) -> Result<String, Failure> {
     }
 
     let mut lines = Lines { path: Path::default(), text: String::new(), result: Ok(()) };
-    read(bytes)?.show(&mut lines);
+    show(&mut lines);
     lines.result.map(|()| lines.text)
 }

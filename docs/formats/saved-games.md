@@ -150,6 +150,21 @@ the numbers that the battlefield has given them (`creature #3`, `stationary #458
 
 A creature of an army has its side and place there, and not its own number; one that was summoned has kind and number.
 
+## What a campaign keeps
+
+A saved game of a campaign has it twice: what came into the map, and what will go out of it. For other campaigns it stands in
+`Data/carryover.dat`, an [archive](archives.md) that the game makes itself. Each campaign that is won gets a member with its
+name (`t_multi_scenario_campaign_file_header::save_carryover_data` 0x005AA960), also one that gives nothing away:
+
+```text
+cross_campaign_carryover.internal.<name of the campaign>.h4d
+    version 1(2)  1(1)  buffer { artifacts, heroes, 0 scores }     others may take its heroes
+    version 1(2)  0(1)                                             it is only won
+```
+
+    homm4-oracle list Data/carryover.dat
+    homm4-oracle show Data/carryover.dat "cross_campaign_carryover.internal.<name>.h4d"
+
 ## What is written without being set
 
 Two saved games of the same moment differ in their bytes. The lists call the fields that do it `Unset`, `Sometimes` and
@@ -182,9 +197,10 @@ from there. Games with other random numbers differ in much more.
 
 ## What was checked
 
-146 saved games of version 58, no two the same, come back byte for byte, with all that is packed in them. They are from two
-maps, both 76 x 76 with one level and two players, and hold 31 kinds of objects; three were saved during one combat of two
-armies on land.
+164 saved games of version 58, no two the same, come back byte for byte, with all that is packed in them. 146 are from two
+maps of the game with one level, and hold 31 kinds of objects; three of these were saved during a combat of two armies. 18 are
+from [our map for tests](../tooling/test-map.md): two levels with a gate, ships, a combat on land with two heroes, one at sea,
+one for a castle, summoned creatures, a caravan under way, and the replay of its arrival.
 
-None of them has a caravan, a defeated hero, a campaign with a second map, a network game, a level below the ground, or a
-combat for a town. These parts, and every version before 58, follow the game's code alone.
+None of them has a defeated hero, a campaign with a second map, or a network game. These parts, and every version before 58,
+follow the game's code alone.

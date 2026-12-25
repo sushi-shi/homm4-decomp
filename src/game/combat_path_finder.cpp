@@ -402,7 +402,12 @@ void t_combat_path_finder::generate_paths()
 			if (old_data.is_tower)
 			{
 				if (data.is_tower)
-					cost = data.is_obstacle ? k_step_cost : 0;
+				{
+					if (data.is_obstacle)
+						cost = k_step_cost;
+					else
+						cost = 0;
+				}
 				else if (old_data.cost == 0)
 					cost = k_tower_cost;
 				else

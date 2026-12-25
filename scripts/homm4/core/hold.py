@@ -5,7 +5,7 @@ helpers and the cleanup. The checks run once, when a lot of functions are in. A 
 refuse to start:
 
     homm4 build            without --fast, or --fast with more units than MANY
-    homm4 status           update, check (both need a whole build)
+    homm4 status check     (`status update` runs: README.md shows its numbers. Who merges the branches runs it, nobody else)
     homm4 parity
     homm4 vc6 check
     the unit tests (three files)

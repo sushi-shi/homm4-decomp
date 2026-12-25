@@ -186,7 +186,7 @@ namespace
 	t_counted_ptr<t_hero_carryover_data> retrieve_most_powerful_hero_from_pool(std::vector< t_counted_ptr<t_hero_carryover_data> >& pool)
 	{
 		if (pool.empty())
-			return 0;
+			return t_counted_ptr<t_hero_carryover_data>();
 		std::pop_heap(pool.begin(), pool.end(), t_sort_by_power());
 
 		t_counted_ptr<t_hero_carryover_data> hero = pool.back();
@@ -201,13 +201,15 @@ namespace
 		std::vector< t_counted_ptr<t_hero_carryover_data> >::iterator i = pool.begin();
 		std::vector< t_counted_ptr<t_hero_carryover_data> >::iterator end = pool.end();
 
-		while (true)
+		for (; true; i++)
 		{
 			if (i == end)
-				return 0;
-			if ((*i)->is_named_by_map() && string_insensitive_compare((*i)->get_name(), name) == 0)
+				return t_counted_ptr<t_hero_carryover_data>();
+
+			t_hero_carryover_data const& hero = **i;
+
+			if (hero.is_named_by_map() && string_insensitive_compare(hero.get_name(), name) == 0)
 				break;
-			i++;
 		}
 		pop_heap_element(pool.begin(), end, i, t_sort_by_power());
 
@@ -295,7 +297,6 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 		m_use_spellcaster_model = is_spellcaster(m_class);
 
 	t_skill_type skill;
-	t_stat_type  stat;
 
 	for (skill = static_cast<t_skill_type>(0); skill < k_skill_type_count; enum_incr(skill))
 	{
@@ -310,6 +311,8 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 		return false;
 	if (version >= 2)
 	{
+		t_stat_type stat;
+
 		for (stat = static_cast<t_stat_type>(0); stat < k_stat_count; enum_incr(stat))
 			m_bonuses[stat] = get<long>(stream);
 	}
@@ -433,10 +436,10 @@ bool t_carryover_data::read(std::streambuf& stream)
 VA(0x005bc000, 0x548)
 bool t_carryover_data::append(std::streambuf& stream)
 {
-	int version = get<unsigned short>(stream);
-	int count;
-	int hero_version;
-	int i;
+	int            version = get<unsigned short>(stream);
+	int            count;
+	int            hero_version;
+	t_player_color color;
 
 	if (version < 0 || version > k_version)
 		return false;
@@ -458,15 +461,15 @@ bool t_carryover_data::append(std::streambuf& stream)
 				return false;
 			artifact = old_artifact;
 		}
-		add(artifact);
+		m_artifacts[artifact.get_icon()].push_back(artifact);
 		count--;
 	}
 	hero_version = -1;
 	if (version == 1)
 		hero_version = 1;
-	for (i = 0; i < k_max_players; i++)
+	for (color = static_cast<t_player_color>(0); color < k_max_players; enum_incr(color))
 	{
-		if (!read_hero_pool(stream, m_heroes[i], hero_version))
+		if (!read_hero_pool(stream, m_heroes[color], hero_version))
 			return false;
 	}
 	if (!read_hero_pool(stream, m_human_heroes, hero_version))
@@ -539,30 +542,28 @@ void t_carryover_data::take_artifacts_from_heroes(t_artifact_set const& artifact
 VA(0x005bcb20, 0x245)
 std::vector<t_carryover_artifact> t_carryover_data::retrieve_artifacts(t_artifact_set const& artifacts)
 {
-	int type;
-	int count = 0;
+	t_artifact_type type;
+	int             count = 0;
 
-	for (type = 0; type < k_artifact_type_count; type++)
+	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
 	{
-		if (artifacts[type])
-			count += m_artifacts[type].size();
+		if (!artifacts[type])
+			continue;
+		count += m_artifacts[type].size();
 	}
 
 	std::vector<t_carryover_artifact> result;
 
 	result.reserve(count);
-	for (type = 0; type < k_artifact_type_count; type++)
+	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
 	{
-		if (artifacts[type])
-		{
-			std::vector<t_carryover_artifact>&          list = m_artifacts[type];
-			std::vector<t_carryover_artifact>::iterator i;
-			std::vector<t_carryover_artifact>::iterator end = list.end();
+		if (!artifacts[type])
+			continue;
 
-			for (i = list.begin(); i != end; i++)
-				result.push_back(*i);
-			std::vector<t_carryover_artifact>().swap(list);
-		}
+		std::vector<t_carryover_artifact>& list = m_artifacts[type];
+
+		std::copy(list.begin(), list.end(), std::back_inserter(result));
+		std::vector<t_carryover_artifact>().swap(list);
 	}
 	return result;
 }
@@ -602,26 +603,28 @@ bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 {
 	put<short>(stream, k_version);
 
-	int count = 0;
-	int i;
+	int             count = 0;
+	t_artifact_type type;
+	t_player_color  color;
 
-	for (i = 0; i < k_artifact_type_count; i++)
-		count += m_artifacts[i].size();
+	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
+		count += m_artifacts[type].size();
 	put<short>(stream, count);
-	for (i = 0; i < k_artifact_type_count; i++)
+	for (type = static_cast<t_artifact_type>(0); type < k_artifact_type_count; enum_incr(type))
 	{
+		std::vector<t_carryover_artifact> const&          list = m_artifacts[type];
 		std::vector<t_carryover_artifact>::const_iterator artifact;
-		std::vector<t_carryover_artifact>::const_iterator end = m_artifacts[i].end();
+		std::vector<t_carryover_artifact>::const_iterator end = list.end();
 
-		for (artifact = m_artifacts[i].begin(); artifact != end; artifact++)
+		for (artifact = list.begin(); artifact != end; artifact++)
 		{
 			if (!artifact->write(stream))
 				return false;
 		}
 	}
-	for (i = 0; i < k_max_players; i++)
+	for (color = static_cast<t_player_color>(0); color < k_max_players; enum_incr(color))
 	{
-		if (!write_hero_pool(stream, m_heroes[i]))
+		if (!write_hero_pool(stream, m_heroes[color]))
 			return false;
 	}
 	if (!write_hero_pool(stream, m_human_heroes))

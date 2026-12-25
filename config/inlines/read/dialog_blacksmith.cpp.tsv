@@ -1,15 +1,23 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_dialog_blacksmith::add_to_total_cost(int)	afbb816dddf7	2002 asked for the gold and enabled the button here; Complete does it in check_buy_button_disable
+t_dialog_blacksmith::buy_click(t_button *)	d8be6063867f	2002 made an artifact of each type in the loops (get_default_artifact, operator=, destructor); the member is an artifact in Complete
+t_dialog_blacksmith::check_buy_button_disable()	479579760108	the variable stack put in; 2002 sets it to 0, here five functions fall with that; the price against the gold is Complete's; before: read beside 2002, nothing lost
 t_dialog_blacksmith::close_click(t_button *)	f0b5a68f36f6	read beside 2002, nothing lost
 t_dialog_blacksmith::close_dialog()	14a89fdfdb40	read beside 2002, nothing lost
 t_dialog_blacksmith::create_creature_windows()	6bd640fec9f4	another version in 2002
+t_dialog_blacksmith::create_creature_windows()	fe40a1e48030	equal to 2002 but for the frame, a parameter of Complete; assert, get_creatures, layout and window put in; before: another version in 2002
 t_dialog_blacksmith::create_item_display(const t_artifact &, char *, t_window *, t_blacksmith_item_struct *, int)	37e3dcc40804	read beside 2002, nothing lost
+t_dialog_blacksmith::create_item_display(const t_artifact &, char *, t_window *, t_blacksmith_item_struct *, int)	c2513895d6bd	2002 has point(0, 0) at the top: here it costs 11 tuples too many; index + 1 and window put in; the rest is Complete's artifact instead of the type, and its icon; before: read beside 2002, nothing lost
 t_dialog_blacksmith::creature_double_click(t_creature_array_window *, int)	c7bf86ab166f	read beside 2002, nothing lost
 t_dialog_blacksmith::enemy_attack_handler()	48e0dd101c95	read beside 2002, nothing lost
 t_dialog_blacksmith::get_selected_creature()	cebb36ef62b5	read beside 2002, nothing lost
 t_dialog_blacksmith::hero_select(t_creature_array_window *, int)	e22c42fea179	read beside 2002, nothing lost
 t_dialog_blacksmith::init_dialog(t_window *, t_army *, const t_artifact *, const t_artifact *, const t_artifact *, const std::string &)	419777db3807	no result type (2002: int, and no code for a value): exact with SP5 and RTM; before: read beside 2002, nothing lost
+t_dialog_blacksmith::init_dialog(t_window *, t_army *, const t_artifact *, const t_artifact *, const t_artifact *, const std::string &)	4db3ecd26609	as 2002 but for the title and the artifacts, which are Complete's; parent_rect declared behind the members and a variable for the frame put in; before: no result type (2002: int, and no code for a value): exact with SP5 and RTM; before: read beside 2002, nothing lost
 t_dialog_blacksmith::item_clicked_down(t_button *, t_blacksmith_item_struct *)	1e8be5eab4d5	read beside 2002, nothing lost
 t_dialog_blacksmith::item_clicked_up(t_button *, t_blacksmith_item_struct *)	dec873d56293	read beside 2002, nothing lost
 t_dialog_blacksmith::on_materials_changed()	b7c813ab688c	read beside 2002, nothing lost
 t_dialog_blacksmith::show_current_creature()	ef90fa0e0aa4	read beside 2002, no difference
+t_dialog_blacksmith::subtract_from_total_cost(int)	0ecf6f185e0d	2002 asked for the gold and enabled the button here; Complete does it in check_buy_button_disable
+t_dialog_blacksmith::t_dialog_blacksmith(t_adventure_frame *)	b4f911769096	the frame is a parameter of Complete, 2002 took the window

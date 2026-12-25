@@ -66,12 +66,15 @@ def new(tree: Path, branch: str, start: str) -> None:
     print(f"[worktree] ready: cd {tree} && nix develop .#build")
 
 
-def remove(tree: Path) -> None:
+def remove(tree: Path, delete_branch: bool) -> None:
     if git(tree, "status", "--porcelain").strip():
         raise SystemExit(f"[worktree] {tree} has uncommitted or untracked files")
     subprocess.run(["wineserver", "-k"], env={**os.environ, "WINEPREFIX": str(tree / "build/wineprefix")},
                    check=False, stderr=subprocess.DEVNULL)
+    branch = git(tree, "branch", "--show-current").strip()
     git(ROOT, "worktree", "remove", "--force", str(tree))   # --force: ignored build/ files only
+    if delete_branch and branch:
+        git(ROOT, "branch", "-d", branch)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -81,10 +84,12 @@ def main(argv: list[str] | None = None) -> int:
     add.add_argument("path", type=Path)
     add.add_argument("-b", "--branch", required=True)
     add.add_argument("--from", dest="start", default="HEAD")
-    commands.add_parser("remove").add_argument("path", type=Path)
+    drop = commands.add_parser("remove")
+    drop.add_argument("path", type=Path)
+    drop.add_argument("--delete-branch", action="store_true", help="also `git branch -d` its branch, which refuses unmerged work")
     args = parser.parse_args(argv)
     tree = args.path.resolve()
-    new(tree, args.branch, args.start) if args.command == "new" else remove(tree)
+    new(tree, args.branch, args.start) if args.command == "new" else remove(tree, args.delete_branch)
     return 0
 
 

@@ -1,6 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_adventure_map_window::adv_object_hit_test(const t_screen_point &) const	3db39cd4d9a9	read beside 2002, nothing lost
+t_adventure_map_window::check_enemy_attack(t_army *, t_handler)	6c106d070351	the retreat of 2002 is gone in Complete; +6 +3 +6 at the second path finder: its temporaries lie beyond 0x80 there, because of the variables of the retreat
 t_adventure_map_window::check_enemy_attack(t_army *, t_handler)	6c106d070351	the retreat of 2002 is gone in Complete; +6 at the second path finder not explained
 t_adventure_map_window::clear_enemy_attack()	f6c187c6fdaf	read beside 2002, nothing lost
 t_adventure_map_window::clear_spell_targeter()	7e27c0b2eb92	read beside 2002, nothing lost
@@ -22,6 +23,7 @@ t_adventure_map_window::left_button_down(const t_mouse_event &)	f721d03690d8	rea
 t_adventure_map_window::left_button_up(const t_mouse_event &)	4e1470dea8d8	2002 asks the frame something before the drag, then drag and release_mouse, and has no can_act behind it; Complete's change
 t_adventure_map_window::left_double_click(const t_mouse_event &)	045d657a6c97	Complete tests is_visible_to and get_next_step_cost; rest equal
 t_adventure_map_window::mouse_move(const t_mouse_event &)	f4c5e443de12	equal to 2002 now: != and return
+t_adventure_map_window::move_enemy_army(t_army *, const t_adv_map_point &)	0707ec834b05	2002 set m_enemy_army in front of set_army; Complete sets it when a path is found
 t_adventure_map_window::move_enemy_army(t_army *, const t_adv_map_point &)	0707ec834b05	read beside 2002, nothing lost
 t_adventure_map_window::on_close()	c65251d29238	read beside 2002, nothing lost
 t_adventure_map_window::on_rects_dirtied(const std::vector<t_screen_rect> &)	632f93781392	read beside 2002, nothing lost
@@ -30,6 +32,7 @@ t_adventure_map_window::on_view_moved(int, const t_screen_point &, const t_scree
 t_adventure_map_window::paint(t_paint_surface &)	276fb3984717	read beside 2002, nothing lost
 t_adventure_map_window::right_button_up(const t_mouse_event &)	d02a9bfc0285	is_visible_to is Complete's; rest equal
 t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover>, bool)	1075667fd69d	read beside 2002, nothing lost
+t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter>)	96efe67136e7	2002 has four calls more (a method of the window first, then two on a member); all gone in Complete
 t_adventure_map_window::t_adventure_map_window(const t_screen_rect &, t_adventure_frame *)	83f7dace8700	the last window is a t_window*; exact with SP5 and RTM
 t_adventure_map_window::update_cursor()	119ff8fb7da6	equal to 2002 now: the client rectangle in a local
 t_adventure_map_window::update_cursor(t_screen_point)	06c71230a517	equal to 2002 now: the client rectangle in a local

@@ -56,6 +56,7 @@ public:
 	virtual bool                 is_underlay() const;
 	virtual bool                 needs_redrawing(unsigned long old_time, unsigned long new_time) const;
 	virtual bool                 obscures_vision() const;
+	virtual void                 on_placed();
 	virtual void                 on_removed();
 	virtual void                 place_during_read(t_battlefield& battlefield);
 	virtual bool                 read(t_combat_reader& reader);

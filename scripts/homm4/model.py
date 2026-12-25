@@ -109,9 +109,12 @@ class Names:
             if row["kind"] != "fold":
                 self.names[rva] = name
         for rva, (_, name) in image.imports().items():
-            name = "_" + DECORATED.sub(r"\1", name)
-            self.names[rva] = f"__imp_{name}"
-            self.addresses[f"__imp_{name}"] = rva
+            if name.startswith("#") and rva in self.names:       # by number: config/retail/names.tsv knows its name
+                name = re.sub(r"@\d+$", "", self.names[rva])
+            else:
+                name = "__imp__" + DECORATED.sub(r"\1", name)
+            self.names[rva] = name
+            self.addresses[name] = rva
 
     def address(self, name: str) -> int | None:
         if name.startswith("__imp__"):

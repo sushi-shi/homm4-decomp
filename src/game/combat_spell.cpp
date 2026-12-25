@@ -27,17 +27,17 @@
 
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 
-DATA(0x00aae378)
-static t_external_string const k_combat_action_cast_spell("combat_action.cast_spell");
-
-DATA(0x00aae360)
-static t_external_string const k_combat_action_mirror_spell("combat_action.mirror_spell");
-
-DATA(0x00aae348)
-static t_external_string const k_combat_action_use_artifact("combat_action.use_artifact");
-
-DATA(0x00aae330)
-static t_external_string const k_combat_action_mirror_artifact("combat_action.mirror_artifact");
+namespace
+{
+	DATA(0x00aae378)
+	t_external_string const k_combat_action_cast_spell("combat_action.cast_spell");
+	DATA(0x00aae360)
+	t_external_string const k_combat_action_mirror_spell("combat_action.mirror_spell");
+	DATA(0x00aae348)
+	t_external_string const k_combat_action_use_artifact("combat_action.use_artifact");
+	DATA(0x00aae330)
+	t_external_string const k_combat_action_mirror_artifact("combat_action.mirror_artifact");
+}
 
 VA(0x00611bf0, 0xac)
 t_combat_spell::t_combat_spell(t_battlefield& battlefield, t_spell spell) : m_battlefield(battlefield)

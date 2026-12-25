@@ -785,25 +785,25 @@ void t_battlefield::set_preset_passability_maps(std::vector<t_cached_ptr<t_battl
 					if (location.on_bridge)
 					{
 						cell->set_forbidden(true);
-						cell->set_gate(true);
+						cell->set_no_grid(true);
 						cell->set_obstacle_allowed(true);
 					}
 					break;
 				case -1:
 					cell->set_forbidden(true);
-					cell->set_gate(true);
+					cell->set_no_grid(true);
 					cell->set_obstacle_allowed(false);
 					break;
 				case 1:
 					cell->set_terrain_type(k_terrain_grass, 0);
 					cell->set_forbidden(false);
-					cell->set_gate(false);
+					cell->set_no_grid(false);
 					cell->set_obstacle_allowed(!location.on_bridge);
 					break;
 				case 2:
 					cell->set_terrain_type(k_terrain_grass, 0);
 					cell->set_forbidden(false);
-					cell->set_gate(false);
+					cell->set_no_grid(false);
 					cell->set_obstacle_allowed(false);
 					break;
 				}
@@ -5546,7 +5546,7 @@ void t_battlefield::mark_gate(bool is_open)
 	for (cell.row = rect.top(); cell.row < rect.bottom(); cell.row++)
 	{
 		for (cell.column = rect.left(); cell.column < rect.right(); cell.column++)
-			m_map.get(cell).set_bridge(is_open);
+			m_map.get(cell).set_gate(is_open);
 	}
 }
 

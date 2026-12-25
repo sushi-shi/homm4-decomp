@@ -301,12 +301,20 @@ What this decided about headers:
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
 
+**Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
+`homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.
+`script_conditional_action` had `adventure_map.h` so, which 2002 has not.
+
 When a number is wrong, look for the header whose numbers are missing or too many in several units, and for what those units have
 in common that the others lack. In one unit alone many headers explain a difference of 2.
 
 What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`, the statics of `resource_directory.h` and
-`cross_campaign_carryover.h`. One difference is not explained: `abstract_adventure_map.h` takes one number fewer in the debug
-build, although the debug map names everything that takes one in ours.
+`cross_campaign_carryover.h`.
+
+`abstract_adventure_map.h` had two causes at once, which hid each other. It only names `t_apply_height_map_result`, whose
+`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `abstract_adventure_tile.h` and
+`adventure_map_view_cell.h` behind all others, 1 each. With both, 299 units have all numbers of 2002, with one of them 257 at
+most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
 
 The order can decide about code: `add_damage` at `0x00555ef0` is the original's only with a large header in front of
 `attackable_object.h`.

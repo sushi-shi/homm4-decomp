@@ -1,6 +1,6 @@
 #include "precompiled.h"
 
-#include "adventure_object.h"
+#include "abstract_adv_object.h"
 #include "va.h"
 
 VA(0x00404ba0, 0x7)

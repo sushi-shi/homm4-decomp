@@ -1253,11 +1253,11 @@ namespace
 			}
 
 			std::vector<t_shroud_transition>::const_iterator iterator = transitions.begin();
-			t_shroud_transition const& transition = *iterator;
-			unsigned char              transition_alpha = get_visibility_alpha(transition.get_visibility());
-			t_transition_mask const&   mask = g_transition_masks[transition.get_mask_set()][transition.get_id()];
+			t_shroud_transition const& first_transition = *iterator;
+			unsigned char              first_alpha = get_visibility_alpha(first_transition.get_visibility());
+			t_transition_mask const&   first_mask = g_transition_masks[first_transition.get_mask_set()][first_transition.get_id()];
 
-			fill_adventure_tile_alpha_mask(transition_alpha, alpha, dest, pos, clip_rect, heights, mask);
+			fill_adventure_tile_alpha_mask(first_alpha, alpha, dest, pos, clip_rect, heights, first_mask);
 
 			std::vector<t_shroud_transition>::const_iterator end = transitions.end();
 

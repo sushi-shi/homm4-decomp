@@ -1435,11 +1435,13 @@ void t_player::set_password(std::string const& password)
 	m_has_password = true;
 }
 
+// Evidence: 2002 sets the flag without a call and has no clear_password here. In Complete the call is needed: with a plain
+// assignment the compiler copies _Tidy into clear_password, and the original calls it.
 VA(0x007e4290, 0xe2)
 void t_player::set_to_computer()
 {
 	clear_password();
-	m_is_local = true;
+	set_local_flag(true);
 	m_is_computer = true;
 }
 

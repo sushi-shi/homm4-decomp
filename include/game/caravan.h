@@ -15,6 +15,8 @@ class t_adventure_map;
 class t_adventure_object;
 class t_town;
 
+int const k_caravan_movement = 3000; // in a day
+
 class t_caravan : public t_counted_object, public t_creature_array
 {
 public:

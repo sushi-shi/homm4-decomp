@@ -2041,8 +2041,8 @@ double t_spell_haste::ai_weight(t_combat_creature const& target) const
 	    || get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
-	int speed = 3;
-	int movement = 900;
+	int speed = k_haste_speed;
+	int movement = k_haste_movement;
 
 	if (target.is_active(k_spell_slow) || target.is_active(k_spell_order_slow))
 	{
@@ -2060,7 +2060,7 @@ double t_spell_haste::get_cancel_weight(t_combat_creature const& target) const
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
-	double value = target.get_ai_speed_value(-3, 0) + target.get_ai_move_value(-900);
+	double value = target.get_ai_speed_value(-k_haste_speed, 0) + target.get_ai_move_value(-k_haste_movement);
 
 	if (target.belongs_to_defender() != m_caster->get_controller())
 		value = -value;
@@ -2079,9 +2079,9 @@ double t_spell_slow::ai_weight(t_combat_creature const& target) const
 
 		if (target.is_active(k_spell_haste) || target.is_active(k_spell_nature_haste))
 		{
-			speed = (target.get_speed() - 3) / 2 + 3;
+			speed = (target.get_speed() - k_haste_speed) / 2 + k_haste_speed;
 			// Retail bug: this is the speed, not the movement.
-			movement = (target.get_speed() - 900) / 2 + 900;
+			movement = (target.get_speed() - k_haste_movement) / 2 + k_haste_movement;
 		}
 		else
 		{

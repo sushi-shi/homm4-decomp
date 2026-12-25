@@ -1264,11 +1264,11 @@ namespace
 		}
 	}
 
-	// The opacity of the darkness, of 15.
+	// The opacity of the darkness.
 	inline unsigned char get_visibility_alpha(t_tile_visibility visibility)
 	{
 		DATA(0x0098be48)
-		static unsigned char const k_visibility_alphas[k_tile_visibility_count] = {15, 8, 0};
+		static unsigned char const k_visibility_alphas[k_tile_visibility_count] = {k_opaque_alpha, 8, 0};
 
 		assert(visibility >= 0 && visibility < k_tile_visibility_count);
 		return k_visibility_alphas[visibility];
@@ -2598,7 +2598,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_subimage_to(subimage->subimage, time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos,
-					                        15);
+					                        k_opaque_alpha);
 			}
 			for (int const* shadow = cell.shadow_begin(); shadow != cell.shadow_end(); ++shadow)
 			{
@@ -2638,7 +2638,7 @@ void t_map_renderer::t_impl::draw_objects(t_screen_rect const& rect)
 
 				if (intersect(object_clip_rect, object_rect))
 					object.draw_subimage_to(subimage->subimage, time, intersection(object_clip_rect, object_rect), *m_back_buffer, pos,
-					                        15);
+					                        k_opaque_alpha);
 			}
 
 			bool is_covered = false;
@@ -2886,7 +2886,7 @@ void t_map_renderer::t_impl::draw_to_shroud_mask(t_screen_rect const& rect, t_sc
 	}
 	if (m_team_view == k_team_view_nothing)
 	{
-		fill(*m_shroud_mask, dest_rect, 15);
+		fill(*m_shroud_mask, dest_rect, k_opaque_alpha);
 		return;
 	}
 	enumerate_tile_points_within_screen_rect(t_draw_terrain_map_adapter(*this), m_view_level, dest_rect + offset, dest_rect.top_left(),
@@ -4100,7 +4100,8 @@ int t_map_renderer::adv_object_hit_test_helper(t_screen_point const& point, t_ab
 				mask_point.x -= mask_size.x;
 			if (mask_point.y >= mask_size.y)
 				mask_point.y -= mask_size.y;
-			if (impl.m_shroud_mask->advance_line(impl.m_shroud_mask->get_data_ptr(), mask_point.y)[mask_point.x] >= 15)
+			if (impl.m_shroud_mask->advance_line(impl.m_shroud_mask->get_data_ptr(), mask_point.y)[mask_point.x]
+			    >= k_opaque_alpha)
 				visibility = k_tile_unexplored;
 		}
 		if (visibility == k_tile_unexplored)

@@ -17,7 +17,7 @@ t_adventure_path::write(std::streambuf &) const	7a938a2ff96b	equal to 2002
 t_adventure_path_finder::can_summon_boat()	584da0cefe7e	equal to 2002
 t_adventure_path_finder::check_danger(t_path_step &) const	73cdc1700efa	equal to 2002
 t_adventure_path_finder::check_trigger(t_path_step &) const	1de257b63d0f	equal to 2002
-t_adventure_path_finder::check_water(t_path_step &)	8e81947b7f5d	compiled with get_direction_offset() for the table kept in a static pointer (the Chinese edition is exact with it): all 22 calls, 19 distances equal. Left: 19 and 23 bytes between check_trigger and the virtual call, 2 less after the first; the empty trigger asked first gives 27 and 27, so it is not that
+t_adventure_path_finder::check_water(t_path_step &)	8e81947b7f5d	compiled with get_direction_offset() for the table kept in a static pointer (the Chinese edition is exact with it): all 22 calls, 19 distances equal. Left: 19 and 23 bytes between check_trigger and the virtual call, 2 less after the first. With the answer of check_trigger kept as t_adv_object_map_info const* 3 and 7 are left there, so the pointer was probably of a base class; a cast at the call gives 9, the empty trigger asked first 27; 1.0 and 1.x have the code of Complete
 t_adventure_path_finder::enter_blocked_tile(t_path_step &)	1cedc4197888	equal to 2002
 t_adventure_path_finder::get_data(const t_adv_map_point &)	03643c5b5c9d	equal to 2002
 t_adventure_path_finder::get_path(t_adv_map_point, t_adventure_path &, unsigned int)	d21483ba0166	equal to 2002: the data of the next cell is a reference, with an assert that compares a member of both (which one is ours); the handler is 0

@@ -1,0 +1,17 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_attackable_object::add_damage(int, t_combat_creature *, bool, bool, const t_combat_action_message &)	00ea2be75e4f	names1	equal to 2002
+t_attackable_object::add_poison(int, const t_combat_creature &)	b4f911769096	names1	equal to 2002
+t_attackable_object::begin_panic(const t_combat_creature &)	471923a36e09	names1	equal to 2002
+t_attackable_object::can_retaliate(const t_combat_creature &, bool, int) const	471923a36e09	names1	equal to 2002
+t_attackable_object::check_blocking()	b4f911769096	names1	equal to 2002
+t_attackable_object::check_guardian_robe()	471923a36e09	names1	equal to 2002
+t_attackable_object::flinch(const t_combat_creature &, const t_combat_action_message &)	b4f911769096	names1	equal to 2002
+t_attackable_object::get_attack_angles(const t_battlefield &)	f377bcd90cb6	names1	equal to 2002
+t_attackable_object::has_ability(t_creature_ability) const	586f511161f6	names1	equal to 2002
+t_attackable_object::is_awake() const	25ddba61fe2a	names1	equal to 2002
+t_attackable_object::is_blocking_attack() const	471923a36e09	names1	equal to 2002
+t_attackable_object::is_gate() const	471923a36e09	names1	equal to 2002
+t_attackable_object::is_giant() const	471923a36e09	names1	equal to 2002
+t_attackable_object::on_battlefield_destruction_attackable_object()	c32feaae476e	names1	equal to 2002
+t_attackable_object::preload_flinch(const t_combat_creature &)	b4f911769096	names1	equal to 2002

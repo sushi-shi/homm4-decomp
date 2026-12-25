@@ -30,6 +30,9 @@
 #include "town.h"
 #include "va.h"
 
+// Evidence: the places of the asserts and the lengths of their conditions are those of the debug build of 2002, the words
+// are ours.
+
 // Why the town gate does not work, on the adventure map and in combat.
 extern t_external_string const k_text_spells_no_town;
 extern t_external_string const k_text_spells_town_blocked;
@@ -65,7 +68,7 @@ t_army* find_nearest_owned_boat(t_adventure_map& map, int player_number, t_level
 			continue;
 
 		t_adv_map_point offset = army->get_position() - point;
-		int             distance = distance_squared(offset);
+		int             distance = offset.row * offset.row + offset.column * offset.column;
 		int             level_distance = offset.level >= 0 ? offset.level : -offset.level;
 
 		if (result == 0 || level_distance < best_level_distance
@@ -87,17 +90,20 @@ void pay_cost(t_creature_stack& caster, t_spellbook_window_data const& data)
 	{
 		t_hero* hero = caster.get_hero();
 		int     cost = caster.get_spell_cost(data.spell);
+		int     points = hero->get_spell_points() - cost;
 
-		hero->set_spell_points(hero->get_spell_points() - cost);
+		hero->set_spell_points(points);
 		return;
 	}
 	if (data.slot == k_artifact_slot_none)
 	{
+		assert(data.backpack_index >= 0);
 		caster.remove_backpack(data.backpack_index);
 		return;
 	}
 
-	t_artifact_effect_list const& effects = caster.get_artifact(data.slot).get_effects();
+	t_artifact const&             artifact = caster.get_artifact(data.slot);
+	t_artifact_effect_list const& effects = artifact.get_effects();
 
 	for (int i = effects.size() - 1; i >= 0; i--)
 	{
@@ -108,20 +114,27 @@ void pay_cost(t_creature_stack& caster, t_spellbook_window_data const& data)
 
 		t_spell_charges* charges = dynamic_cast<t_spell_charges*>(effect);
 
-		if (charges != 0 && charges->get_spell() == data.spell)
-		{
-			charges->use_spell_points(get_spell_cost(data.spell));
-			return;
-		}
+		if (charges == 0)
+			continue;
+
+		t_spell spell = charges->get_spell();
+
+		if (spell != data.spell)
+			continue;
+		charges->use_spell_points(get_spell_cost(data.spell));
+		return;
 	}
+	assert(false);
 }
 
 VA(0x00505a70, 0xd3)
 void play_sound(t_spell spell)
 {
+	assert(spell >= 0 && spell < k_spell_count);
+
 	t_cached_ptr<t_sound> sound = get_combat_sound(spell);
 
-	if (sound != 0)
+	if (sound.get() != 0)
 		sound->play(get_sound_volume(), false, false);
 }
 
@@ -150,6 +163,7 @@ t_mire_targeter::t_mire_targeter(t_adventure_frame& frame, t_creature_array& arm
                                  t_spellbook_window_data const& data)
 	: m_army(army), m_caster(caster), m_frame(frame), m_data(data)
 {
+	assert(caster >= 0 && caster < t_creature_array::k_size);
 }
 
 VA(0x00505b70, 0x42)
@@ -258,13 +272,15 @@ static t_external_string const k_text_no_spell_targets("no_spell_targets.misc");
 VA(0x00506190, 0x2ba)
 bool t_adventure_frame::cast_endurance(t_creature_array& army, int caster, t_spellbook_window_data const& data)
 {
+	assert(caster >= 0 && caster < t_creature_array::k_size);
+
+	int const                      k_extra_movement = 300;
 	std::vector<t_creature_stack*> targets;
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
 	{
-		if (army[i].get_number() <= 0 || army[i].is_dead() || army[i].is_spell_active(k_spell_endurance))
-			continue;
-		targets.push_back(&army[i]);
+		if (army[i].get_number() > 0 && !army[i].is_dead() && !army[i].is_spell_active(k_spell_endurance))
+			targets.push_back(&army[i]);
 	}
 	if (targets.empty())
 		return fail_to_cast_spell(k_text_no_spell_targets, data);
@@ -277,7 +293,7 @@ bool t_adventure_frame::cast_endurance(t_creature_array& army, int caster, t_spe
 		t_creature_stack& stack = **it;
 
 		stack.set_spell(k_spell_endurance, true);
-		stack.change_raw_adventure_movement(300);
+		stack.change_raw_adventure_movement(k_extra_movement);
 	}
 	pay_cost(army[caster], data);
 	play_sound(k_spell_endurance);
@@ -342,6 +358,8 @@ static t_external_string const k_text_no_mana("no_mana.misc");
 VA(0x00506ee0, 0x371)
 bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellbook_window_data const& data)
 {
+	assert(caster >= 0 && caster < t_creature_array::k_size);
+
 	t_creature_stack&    stack = army[caster];
 	std::vector<t_hero*> heroes;
 
@@ -373,8 +391,9 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 	}
 
 	int power = get_basic_spell_power(k_spell_mana, 0, 100);
+	int points = target->get_spell_points() + power;
 
-	target->set_spell_points(target->get_spell_points() + power);
+	target->set_spell_points(points);
 	pay_cost(stack, data);
 	play_sound(k_spell_mana);
 	update();
@@ -427,6 +446,8 @@ static t_external_string const k_text_no_boats_available("no_boats_available.mis
 VA(0x00507910, 0x450)
 bool t_adventure_frame::cast_summon_boat(t_creature_array& army, int caster, t_spellbook_window_data const& data)
 {
+	assert(caster >= 0 && caster < t_creature_array::k_size);
+
 	t_army* caster_army = army.get_army();
 
 	if (caster_army == 0)
@@ -460,8 +481,9 @@ bool t_adventure_frame::ai_cast_summon_boat(t_creature_array& army, t_hero& hero
 		return false;
 
 	int cost = hero.get_spell_cost(k_spell_summon_boat);
+	int points = hero.get_spell_points() - cost;
 
-	hero.set_spell_points(hero.get_spell_points() - cost);
+	hero.set_spell_points(points);
 	boat->teleport(point);
 	return true;
 }
@@ -512,6 +534,7 @@ static t_external_string const k_text_cant_cast_in_town("cant_cast_in_town.misc"
 VA(0x00508300, 0x1cb)
 bool t_adventure_frame::cast_mire(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town)
 {
+	assert(caster >= 0 && caster < t_creature_array::k_size);
 	if (town != 0)
 		return fail_to_cast_spell(k_text_cant_cast_in_town, data);
 	m_map_window->set_spell_targeter(new t_mire_targeter(*this, army, caster, data));
@@ -525,6 +548,7 @@ static t_external_string const k_text_too_many_armies("too_many_armies.spells");
 VA(0x005085e0, 0x7d5)
 bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town)
 {
+	assert(caster >= 0 && caster < t_creature_array::k_size);
 	if (town != 0)
 		return fail_to_cast_spell(k_text_cant_cast_in_town, data);
 
@@ -594,14 +618,13 @@ bool t_adventure_frame::cast_pathfinding(t_creature_array& army, int caster, t_s
 {
 	int i;
 
-	i = 0;
-	while (true)
+	assert(caster >= 0 && caster < t_creature_array::k_size);
+	for (i = 0; true; i++)
 	{
 		if (i >= t_creature_array::k_size)
 			return fail_to_cast_spell(k_text_no_spell_targets, data);
 		if (army[i].get_number() > 0 && !army[i].is_spell_active(k_spell_pathfinding))
 			break;
-		i++;
 	}
 	for (; i < t_creature_array::k_size; i++)
 	{
@@ -618,6 +641,8 @@ bool t_adventure_frame::cast_pathfinding(t_creature_array& army, int caster, t_s
 
 bool t_adventure_frame::cast_visions(t_creature_array& army, int caster, t_spellbook_window_data const& data)
 {
+	assert(caster >= 0 && caster < t_creature_array::k_size);
+
 	t_creature_stack& stack = army[caster];
 
 	stack.set_spell(k_spell_visions, true);

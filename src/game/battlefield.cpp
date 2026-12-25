@@ -4721,6 +4721,12 @@ t_mouse_window* t_battlefield::get_spell_cannot_cast_cursor() const
 	return m_spell_cannot_cast_cursor.window;
 }
 
+// Dead in retail (never called).
+t_mouse_window* t_battlefield::get_tower_move_cursor() const
+{
+	return m_tower_cursor.window;
+}
+
 VA(0x005743f0, 0x250)
 void t_battlefield::begin_throw_potion(t_direction direction)
 {
@@ -4982,6 +4988,11 @@ void t_battlefield::set_influences()
 
 	for (position = m_creatures.begin(); position != stop; ++position)
 		(*position)->set_influence();
+}
+
+// Dead in retail (never called). It is empty in 2002 too.
+void t_battlefield::set_passability(t_battlefield_preset_map_in_game const* map)
+{
 }
 
 VA(0x00575bb0, 0xf6)
@@ -6020,21 +6031,21 @@ bool t_battlefield::get_acting_side() const
 	return m_acting_creature->get_controller();
 }
 
-static t_hero* get_best_diplomat(t_battlefield const& battlefield, bool defender, t_skill& skill);
+static t_hero* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill);
 
 VA(0x00579780, 0x54)
 bool t_battlefield::can_force_surrender(bool defender, t_hero*& hero, t_skill& skill) const
 {
 	t_skill enemy_skill;
 
-	hero = get_best_diplomat(*this, defender, skill);
-	get_best_diplomat(*this, !defender, enemy_skill);
+	hero = get_charm(*this, defender, skill);
+	get_charm(*this, !defender, enemy_skill);
 	return enemy_skill.mastery < skill.mastery;
 }
 
 // The hero with the best charm or diplomacy.
 VA(0x005797e0, 0xdd)
-static t_hero* get_best_diplomat(t_battlefield const& battlefield, bool defender, t_skill& skill)
+static t_hero* get_charm(t_battlefield const& battlefield, bool defender, t_skill& skill)
 {
 	t_combat_creature_list::const_iterator stop = battlefield.creatures_end();
 	t_combat_creature_list::const_iterator position = battlefield.creatures_begin();

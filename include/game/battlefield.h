@@ -357,6 +357,8 @@ public:
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
+	t_mouse_window*                     get_tower_move_cursor() const;
+	void                                set_passability(t_battlefield_preset_map_in_game const* map);
 	t_cached_ptr<t_animation>           get_spell_cursor_animation() const
 	{
 		return m_spell_cursor_animation;

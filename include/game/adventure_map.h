@@ -206,9 +206,9 @@ public:
 	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
-	t_creature_type get_month_creature() const
+	t_creature_type get_previous_month_creature() // the one that came with the present month
 	{
-		return m_month_creature;
+		return m_previous_month_creature;
 	}
 	t_creature_type get_next_month_creature()
 	{
@@ -251,8 +251,10 @@ public:
 	void            attach_event_to_adventure_map(t_adventure_object* object, t_adventure_event_base* event);
 	bool            record_remove_event(t_adventure_object* object);
 	bool            record_set_owner_event(t_owned_adv_object* object, int player_number);
+	bool            record_placement_event(t_adventure_object* object, t_level_map_point_2d position);
 	bool            record_update_event(t_adventure_object* object, bool has_new_model);
 	bool            record_update_event(t_caravan* caravan);
+	void            rollback_replay_events(int player_number);
 	bool            record_look_trigger_event(t_actor* actor, t_direction direction);
 	bool            record_set_action_event(t_actor* actor, t_adv_actor_action_id action);
 	bool            record_mover_event(t_army* army, t_adventure_path const& path, bool only_today, t_adv_map_point start);
@@ -479,6 +481,7 @@ public:
 		return m_tiles.get(point).is_blocked(point.on_bridge);
 	}
 	bool is_blocked(t_adv_map_point const& point, t_direction direction) const;
+	bool is_permanently_blocked(t_adv_map_point const& point) const;
 	// Whether something at the two cells beside a diagonal step stands in its way.
 	bool corners_block(t_adv_map_point const& from, t_adv_map_point const& to, t_direction direction) const;
 	bool is_trigger(t_adv_map_point point)
@@ -672,6 +675,14 @@ protected:
 	void rebuild_shroud_transitions(int team);
 	bool write_shroud_transition_maps(std::streambuf& stream) const;
 	void do_new_month();
+	void float_object(int object_id)
+	{
+		on_floating_object(object_id);
+	}
+	void sink_object(int object_id)
+	{
+		on_object_placed(object_id);
+	}
 	void calculate_ferry_groups() const; // again, after a ferry has been added or removed
 	void calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry, t_level_map_point_2d_list& points, t_bool_array& tested,
 	                                      int group_number, std::vector<t_counted_const_ptr<t_adv_ferry> >& group,
@@ -682,8 +693,6 @@ protected:
 	void process_new_day();
 	void begin_neutral_turn(); // of the objects that have no owner
 	int  get_next_player() const;
-	void rollback_replay_events(int player_number);
-	bool is_permanently_blocked(t_adv_map_point const& point) const;
 	bool read_deletion_marker_map(std::streambuf& stream, int version);
 	bool read_events(std::streambuf& stream, int version);
 	bool read_obelisk_data(std::streambuf& stream, int version);
@@ -719,7 +728,6 @@ protected:
 	bool write_defeated_heroes(std::streambuf& stream) const;
 	bool write_replay_event_state_cache(std::streambuf& stream) const;
 	bool write_winloss_strings(std::streambuf& stream) const;
-	bool record_placement_event(t_adventure_object* object, t_level_map_point_2d position);
 	void calculate_ferry_groups_push(t_level_map_point_2d const& point, t_level_map_point_2d_list& points,
 	                                 t_bool_array& tested) const;
 	bool write_caravans(std::streambuf& stream) const;
@@ -858,7 +866,7 @@ private:
 	t_placed_event_vector                 m_placed_events;
 	std::vector<t_counted_ptr<t_player> > m_players;
 	t_difficulty                          m_difficulty;
-	t_creature_type                       m_month_creature; // the wandering armies of this month
+	t_creature_type                       m_previous_month_creature; // the wandering armies of this month
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
 	t_counted_ptr<t_caravan_cache_manager> m_caravan_caches;
@@ -893,7 +901,7 @@ private:
 
 inline int t_adventure_map::get_required_obelisks(t_obelisk_color color) const
 {
-	return minimum<int>(m_obelisk_counts[color], m_obelisk_data[color].get_needed_count());
+	return minimum(m_obelisk_counts[color], static_cast<int>(m_obelisk_data[color].get_needed_count()));
 }
 
 // The cells that may be within the scouting range of the center, which is in halves of a cell, inside a map of map_size.

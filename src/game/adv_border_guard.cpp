@@ -23,7 +23,7 @@
 namespace
 {
 	DATA(0x00a8ef3c)
-	t_register_with_type<t_adv_border_guard> k_registration(k_adv_object_border_guard);
+	t_register_with_type<t_adv_border_guard> const k_registration(k_adv_object_border_guard);
 
 	DATA(0x00973bc0)
 	float const k_value_with_key = 1500.0f;

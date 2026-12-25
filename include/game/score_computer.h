@@ -45,4 +45,8 @@ void calculate_scores(t_adventure_map const& map, int team, t_final_scores& scor
 // The creature that stands for this score, by its value among all creatures. max_score gives the best one.
 t_creature_type get_rank_creature(int score, int max_score);
 
+// The scores that give the best creature.
+int const k_max_scenario_score = 1000;
+int const k_max_campaign_score = 5000;
+
 #endif

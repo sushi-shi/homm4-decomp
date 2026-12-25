@@ -13,8 +13,6 @@
 
 int get_mine_production(int material); // of a day
 
-extern int const k_ai_mine_value_multiplier; // the days of production that count for the computer player
-
 class t_mine : public t_ownable_garrisonable_adv_object
 {
 public:

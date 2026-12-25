@@ -21,8 +21,9 @@ t_spell_icon_window::t_spell_icon_window(t_spell spell, t_screen_rect const& rec
 VA(0x00863cb0, 0x35)
 void t_spell_icon_window::right_button_up(t_mouse_event const& event)
 {
-	if (m_spell != k_spell_none)
-		show_popup_text(get_spell_help(m_spell), event.screen_point);
+	if (m_spell == k_spell_none)
+		return;
+	show_popup_text(get_spell_help(m_spell), event.screen_point);
 }
 
 VA(0x00863cf0, 0x1d1)
@@ -32,8 +33,9 @@ void t_spell_icon_window::set_spell(t_spell spell)
 		return;
 	m_spell = spell;
 	set_visible(spell != k_spell_none);
-	if (spell == k_spell_none)
-		return;
-	set_bitmap(get_spell_icon(spell, m_size), false);
-	set_help_balloon_text(get_spell_name(spell));
+	if (spell != k_spell_none)
+	{
+		set_bitmap(get_spell_icon(spell, m_size), false);
+		set_help_balloon_text(get_spell_name(spell));
+	}
 }

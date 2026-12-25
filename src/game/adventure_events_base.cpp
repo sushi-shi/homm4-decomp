@@ -49,6 +49,8 @@ namespace t_adventure_event_functions
 	VA(0x00499360, 0x205)
 	t_counted_ptr<t_memory_buffer_counted> create_state_cahce_buffer(t_adventure_object* object)
 	{
+		assert(object != 0);
+
 		t_counted_ptr<t_memory_buffer_counted> buffer = new t_memory_buffer_counted(k_memory_event_buffer_size);
 
 		{

@@ -102,8 +102,6 @@ struct t_sorted_artifacts_index
 };
 }
 
-static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero);
-
 // A button of the dialog's own bitmaps. The bitmaps lie relative to the point.
 VA(0x0052c210, 0x3be)
 t_button* create_dialog_button(std::string const& name, t_cached_ptr<t_bitmap_group> bitmaps, t_window* parent,
@@ -748,6 +746,39 @@ void t_army_dialog_base::close_click(t_button* button)
 	close(true);
 }
 
+VA(0x00535670, 0x247)
+static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
+{
+	DATA(0x00a99c30)
+	static t_bitmap_group_cache bitmaps[k_town_type_count][2][2];
+	DATA(0x00a99e10)
+	static bool is_initialized = false;
+
+	if (!is_initialized)
+	{
+		std::string name;
+
+		for (int type = 0; type < k_town_type_count; type++)
+		{
+			for (int is_male = 0; is_male < 2; is_male++)
+			{
+				for (int is_magic = 0; is_magic < 2; is_magic++)
+				{
+					name = "dialog.army."
+						   + get_type_keyword(static_cast<t_town_type>(type), is_male != 0, is_magic != 0);
+					bitmaps[type][is_male][is_magic] = t_bitmap_group_cache(name);
+				}
+			}
+		}
+		is_initialized = true;
+	}
+
+	bool is_male = hero->is_male();
+	bool is_magic = hero->uses_spellcaster_model();
+
+	return bitmaps[hero->get_alignment()][is_male][is_magic].get();
+}
+
 DATA(0x00a99c18)
 extern t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
 
@@ -957,39 +988,6 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 			update_statistics();
 		}
 	}
-}
-
-VA(0x00535670, 0x247)
-static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
-{
-	DATA(0x00a99c30)
-	static t_bitmap_group_cache bitmaps[k_town_type_count][2][2];
-	DATA(0x00a99e10)
-	static bool is_initialized = false;
-
-	if (!is_initialized)
-	{
-		std::string name;
-
-		for (int type = 0; type < k_town_type_count; type++)
-		{
-			for (int is_male = 0; is_male < 2; is_male++)
-			{
-				for (int is_magic = 0; is_magic < 2; is_magic++)
-				{
-					name = "dialog.army."
-						   + get_type_keyword(static_cast<t_town_type>(type), is_male != 0, is_magic != 0);
-					bitmaps[type][is_male][is_magic] = t_bitmap_group_cache(name);
-				}
-			}
-		}
-		is_initialized = true;
-	}
-
-	bool is_male = hero->is_male();
-	bool is_magic = hero->uses_spellcaster_model();
-
-	return bitmaps[hero->get_alignment()][is_male][is_magic].get();
 }
 
 DATA(0x00a99c00)
@@ -1639,10 +1637,7 @@ VA(0x00538910, 0x24)
 void t_army_dialog_base::close_dialog()
 {
 	if (is_open())
-	{
-		close_creature_windows();
-		close(true);
-	}
+		close_click(0);
 }
 
 VA(0x00538940, 0x1f2)

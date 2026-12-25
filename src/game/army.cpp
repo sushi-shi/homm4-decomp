@@ -657,8 +657,9 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 
 	t_creature_array& army_creatures = army->get_creatures();
 	int               experience = army_creatures.get_experience_value();
+	int               own_experience = get_experience_value();
 
-	if (experience < get_experience_value() * 3)
+	if (experience < own_experience * 3)
 		return;
 
 	t_creature_array creatures;
@@ -719,8 +720,9 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 		if (!charmed_creatures.empty())
 		{
 			float experience_value = ai_value_of_xp(army, charmed_creatures.get_experience_value());
+			float gain = charm_builder.shuffle_armies();
 
-			charm_value = charm_builder.shuffle_armies() - experience_value;
+			charm_value = gain - experience_value;
 		}
 		if (charm_value <= 0.0 && diplomacy_value <= 0.0)
 			return;
@@ -761,6 +763,12 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 	{
 	case t_dialog_charm::k_result_close:
 		return;
+	case t_dialog_charm::k_result_ok:
+		if (get_owner() != 0 && !get_owner()->is_local())
+			show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
+		::remove(*this, charmed_creatures);
+		merge(army_creatures, charmed_creatures);
+		break;
 	case t_dialog_charm::k_result_buy:
 		if (get_owner() != 0 && !get_owner()->is_local())
 			show_enemy_charm_result(get_owner(), false, diplomacy_hero, diplomacy_creatures, get_adventure_frame());
@@ -769,12 +777,6 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 		merge(army_creatures, diplomacy_creatures);
 		charmed_creatures.clear();
 		merge(charmed_creatures, diplomacy_creatures);
-		break;
-	case t_dialog_charm::k_result_ok:
-		if (get_owner() != 0 && !get_owner()->is_local())
-			show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
-		::remove(*this, charmed_creatures);
-		merge(army_creatures, charmed_creatures);
 		break;
 	}
 	if (!charmed_creatures.empty())
@@ -1267,9 +1269,7 @@ void t_army::initialize(t_adventure_map& map)
 	else
 		set_direction(k_direction_southwest);
 
-	t_level_map_point_2d const& point = t_level_map_point_2d(get_position());
-
-	if (map.get_adv_tile(point).has_ramp())
+	if (map[get_position()].has_ramp())
 	{
 		t_adv_map_point position = get_position();
 
@@ -1796,7 +1796,7 @@ bool t_army::is_visible_to(int team) const
 	if (owner != 0 && owner->get_team() == team)
 		return true;
 
-	t_adventure_tile const& tile = get_map()->get_adv_tile(t_level_map_point_2d(get_position()));
+	t_adventure_tile const& tile = (*get_map())[get_position()];
 
 	if (tile.get_visibility(team) != k_tile_visible)
 		return false;
@@ -1822,10 +1822,9 @@ void t_army::ai_set_wander_direction(int direction)
 	m_ai_wander_direction = direction;
 }
 
-// Evidence: the debug build copies the point of the tile twice, here and in is_visible_to: a local
-// point gives that, but not the game's order of two additions. It has the other statements too, but
-// returns 0 where the first two zeros go into the value here. In the release build the code of
-// these two is shared, and not with that of the returns behind them.
+// Evidence: the debug build has the same statements, but returns 0 where the first two zeros go
+// into the value here. In the release build the code of these two is shared, and not with that of
+// the returns behind them.
 VA(0x00526280, 0x2b1)
 float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
@@ -1872,7 +1871,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 	}
 
 	t_adventure_map const*  map = get_map();
-	t_adventure_tile const& tile = map->get_adv_tile(t_level_map_point_2d(get_position()));
+	t_adventure_tile const& tile = (*map)[get_position()];
 	int                     team;
 
 	if (army.get_owner() == 0)

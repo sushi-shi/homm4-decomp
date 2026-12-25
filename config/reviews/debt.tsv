@@ -81,8 +81,8 @@ device for the inliner	src/game/resurrection_spell.cpp	std::string*reason;*	Nobo
 device for the inliner	src/game/town.cpp	t_skill_set*required_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	t_skill_set*excluded_skills;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/town.cpp	m_tavern_delay = *;	Chosen for the match, not proven: the note above the function has the cost.
-device for the inliner	src/game/town.cpp	has_abbey_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	has_seminary_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
+device for the inliner	src/game/town.cpp	has_university_skills = false;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	needs_skills = !has_*_skills;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	m_school_skills = *_skills;	Chosen for the match, not proven: the note above the function has the cost.
 device for the inliner	src/game/town.cpp	m_prisoners.clear();	Chosen for the match, not proven: the note above the function has the cost.
@@ -684,7 +684,7 @@ bare number:in code	src/game/report_combat_results.cpp	limit += limit * (* - 1) 
 bare number:in code	src/game/report_combat_results.cpp	percentage += 10;	What the grail gives.
 bare number:in code	src/game/report_combat_results.cpp	*percentage* 100*	A percentage.
 bare number:in code	src/game/report_combat_results.cpp	army.expend_most_movement(310);	So much of its movement the army keeps.
-bare number:in code	src/game/resource_file_dir.cpp	unsigned long const* size = *	The length of an unpacked file stands in the last four bytes.
+bare number:in code	src/game/resource_file_dir.cpp	*data.begin() + data.size() - 4*	The length of an unpacked file stands in the last four bytes.
 bare number:in code	src/game/respawn_point.cpp	creature_experience = experience * 2 / 3;	On land the army gets two thirds.
 bare number:in code	src/game/score_computer.cpp	*period + 1 > 8)	The table above ends with the eighth period; from there on each takes five percent.
 bare number:in code	src/game/score_computer.cpp	*percent* 30*	A percentage.
@@ -697,7 +697,7 @@ bare number:in code	src/game/sound.cpp	*get_bits_per_sample() / 4 * 2;	The bytes
 bare number:in code	src/game/spell_artifact_cost.cpp	costs?i? = 500;	The price in gold for the first level; each other costs twice the one before it.
 bare number:in code	src/game/thieves_guild_window.cpp	set_bar_height(*, 1, [68]);	In pixels: the borders of the bar.
 bare number:in code	src/game/thieves_guild_window.cpp	int maximum = 6000;	The bar of a weaker army is not full.
-bare number:in code	src/game/tile_color_table.cpp	*value* 255*	The greatest value of a color.
+bare number:in code	src/game/obstacle_brush_layer_colors.cpp	*value* 255*	The greatest value of a color.
 bare number:in code	src/game/town.cpp	*add_to_spell_points(hero, 3);	What the building gives; the texts of the dialog below have the numbers too.
 bare number:in code	src/game/town.cpp	hero->add_*(*	What the building gives; the texts of the dialog below have the numbers too.
 bare number:in code	src/game/town.cpp	dialog->add_*(*	What the building gives; the text in the case has the number too.
@@ -713,9 +713,6 @@ bare number:in code	src/game/town.cpp	restored = 100;	A percentage.
 bare number:in code	src/game/town.cpp	maximum = *	A percentage.
 bare number:in code	src/game/town.cpp	while (i < 4 && possible_skills.any())	The four places of a school.
 bare number:in code	src/game/town.cpp	int *best_distance = 1000;	More than any distance on a map.
-bare number:in code	src/game/transition_calculator.cpp	*/ 16*	Half of the height of a tile, rounded up.
-bare number:in code	src/game/transition_calculator.cpp	*/ 32;	Half of the width of a tile, rounded away from the middle.
-bare number:in code	src/game/transition_calculator.cpp	if (mask_set >= 2 * k_mask_sets_per_group *	The third group.
 bare number:in code	src/game/transition_coordinates.cpp	*di*	A code is a number of four decimal digits, and a 4 in it stands for one of the last codes.
 bare number:in code	src/game/transition_mask.cpp	if (count < 0 || count > 1000)	A file with more is taken for a broken one.
 bare number:in code	src/game/turn_duration_timer.cpp	*seconds* / 1000;	From milliseconds to seconds.
@@ -735,7 +732,7 @@ bare number:in code	src/game/adventure_map.cpp	day = (day - material + 6) % k_da
 bare number:in code	src/game/ai_value.cpp	*add_to_backpack(*, 32000);	Behind everything that a backpack can hold.
 same enum twice:same words	include/game/combat_escape_data.h	t_escape_status *	The game has other numbers for the two: a town that is blocked is 3 for the gate and 4 for a retreat.
 same enum twice:same words	src/game/score_computer.cpp	t_artifact_points_column *	The columns of a table that has none for items and fragments, so the numbers are others.
-same enum twice:same words	src/game/tile_color_table.cpp	t_color_channel *	The three parts of a color; the pictures of a color on the map of the world only have the same words.
+same enum twice:same words	src/game/obstacle_brush_layer_colors.cpp	t_color_channel *	The three parts of a color; the pictures of a color on the map of the world only have the same words.
 bare number:in code	src/game/battlefield.cpp	mouse_angle += 45;	An angle in degrees.
 bare number:in code	src/game/adventure_map.cpp	if (creature_counts* 4 < group_counts*	A quarter of the places, as the comment above the loop says.
 address in a comment	include/game/va.h	*A(0x*	An example of a claim.
@@ -744,3 +741,8 @@ bare number	src/game/memory_manager.cpp	char g_unused_buffer[[]4104];	So many by
 placeholder	include/game/hero.h	*k_gender_unknown*	The name in an assert of 2002: a hero of the map has no gender until the map is ready.
 declared in a source	src/game/spellbook_window.cpp	k_script_font	The debug map has the name in mage_guild_window. Declared in the header of that window it asks for the cache of the font before the handlers, and in the program the handlers come first.
 warning of clang:shadow	src/game/abstract_tile.cpp	*k_pi = *	The program has both copies, and the function reads its own.
+call 2002 lacks	src/game/battlefield_window.cpp	t_counted_ptr<t_battlefield>::operator t_battlefield*	The statement is newer than the debug build, which has no t_combat_area_shader.
+call 2002 lacks	src/game/player.cpp	t_counted_ptr<t_sanctuary>::operator->*	The loop that sorts the sanctuaries is newer than the debug build, where the function only calls push_front.
+call 2002 lacks	src/game/script_give_skill.cpp	list<t_skill>::*() const*	The loop over the skills that the hero got is newer than the debug build, which has no context of an execution.
+call 2002 lacks	src/game/dialog_campaign_selection.cpp	t_counted_ptr<t_multi_scenario_campaign_file_header>::operator[*]*	The call of check_carryin_data is newer than the debug build.
+call 2002 lacks	src/game/battlefield.cpp	t_counted_ptr<t_combat_context>::operator->*	The statement is newer than the debug build, whose spellbook window takes no adventure frame. With a local for the context the release code differs.

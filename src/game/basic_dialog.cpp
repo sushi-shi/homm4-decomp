@@ -776,6 +776,17 @@ void t_basic_dialog::add_hit_points(int amount, bool is_percentage)
 	add_statistic("hit_points", amount, k_text_hit_points, is_percentage);
 }
 
+// Dead in retail (never called): the same as add_spell_points.
+//
+// Evidence: size and calls are those of the debug build. The Mac version still has the texts of a
+// function that its linker dropped. Those of this file stand there in the reverse order of the
+// source, each where it is used last, and "spell_points" comes behind that of add_hit_points and
+// before those of add_artifact. No text for a name is left over.
+void t_basic_dialog::add_mana(int amount)
+{
+	add_statistic("spell_points", amount, k_text_spell_points, false);
+}
+
 VA(0x0055c300, 0x448)
 void t_basic_dialog::add_artifact(t_artifact const& artifact, int count, bool show_frame)
 {

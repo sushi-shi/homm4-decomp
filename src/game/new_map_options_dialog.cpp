@@ -269,7 +269,7 @@ void t_new_map_options_dialog::set_difficulty(t_difficulty difficulty)
 		m_difficulty_left_button->enable(false);
 	else
 		m_difficulty_left_button->enable(true);
-	if (m_difficulty == k_difficulty_heroic)
+	if (m_difficulty == k_difficulty_champion)
 		m_difficulty_right_button->enable(false);
 	else
 		m_difficulty_right_button->enable(true);
@@ -280,7 +280,7 @@ void t_new_map_options_dialog::options_increase_difficulty(t_button* button)
 {
 	enum_incr(m_difficulty);
 	if (m_difficulty >= k_difficulty_count)
-		m_difficulty = k_difficulty_heroic;
+		m_difficulty = k_difficulty_champion;
 	set_difficulty(m_difficulty);
 }
 

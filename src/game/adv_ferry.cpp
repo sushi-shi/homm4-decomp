@@ -32,8 +32,6 @@ t_adv_ferry::t_adv_ferry(std::string const& model_name)
 {
 }
 
-// Evidence: every call agrees with the debug build, but the budget at the last destructors is 20
-// tuples too large, as in t_gateway.
 VA(0x00440170, 0x9df)
 void t_adv_ferry::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                    t_adventure_frame* frame)

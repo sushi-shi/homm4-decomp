@@ -16,6 +16,7 @@
 #include "vector_set.h"
 
 class t_abstract_adventure_map;
+class t_obstacle_brush_layer_map;
 
 namespace mini_map_renderer_details
 {
@@ -42,6 +43,7 @@ public:
 	t_mini_map_renderer(t_mini_map_renderer_client& client, t_abstract_adventure_map const& adventure_map, int team);
 	virtual ~t_mini_map_renderer();
 
+	static void clear_obstacle_brush_layer_map(t_abstract_adventure_map const& adventure_map);
 	static void on_adv_object_moved(t_abstract_adventure_map const& adventure_map, int object_id);
 	static void on_adv_object_placed(t_abstract_adventure_map const& adventure_map, int object_id);
 	static void on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id);
@@ -49,6 +51,8 @@ public:
 	static void on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level,
 	                                  t_vector_set<t_map_point_2d> const& points);
 	static void refresh(t_abstract_adventure_map const& adventure_map);
+	static void set_obstacle_brush_layer_map(t_abstract_adventure_map const&   adventure_map,
+	                                         t_obstacle_brush_layer_map const& layer_map);
 
 	t_abstract_adventure_map const& get_adventure_map() const;
 	t_screen_rect                   get_tile_rect(t_map_point_2d const& point) const;

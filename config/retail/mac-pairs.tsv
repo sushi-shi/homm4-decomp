@@ -7144,7 +7144,7 @@ mac	rva	name	how
 0x54cdc0	-	?on_view_level_changed@t_mini_map_renderer_client@@UAEXH@Z	table
 0x54cdd0	-	?on_rect_dirtied@t_mini_map_renderer_client@@UAEXABUt_screen_rect@@@Z	table
 0x54cde0	0x39fee0	?invalidate_viewport_rect@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAXUt_screen_rect@@ABU2@AAVt_clip_list@@@Z	calls
-0x54d1f0	0x39fca0	?get_color@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAGABVt_abstract_adventure_map@@PBVt_shroud_transition_map@@PBVt_tile_color_map@@ABV?$vector@GV?$allocator@G@std@@@std@@HABUt_level_map_point_2d@@_N5@Z	unit
+0x54d1f0	0x39fca0	?get_color@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAGABVt_abstract_adventure_map@@PBVt_shroud_transition_map@@PBVt_obstacle_brush_layer_map@@ABV?$vector@GV?$allocator@G@std@@@std@@HABUt_level_map_point_2d@@_N5@Z	unit
 0x54d4a0	0x39fa40	?draw_rect@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAXABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@G0@Z	unit
 0x54d870	0x39f870	?get_terrain_color@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YAGABVt_abstract_adventure_map@@ABUt_map_point_2d@@ABVt_abstract_adventure_tile@@H@Z	unit
 0x54df50	0x39f560	??0t_player_color_table_maintainer@?%C:\Work\game\mini_map_renderer.cpp1461324839@@QAE@AAY06G@Z	calls

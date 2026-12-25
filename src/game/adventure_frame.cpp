@@ -746,9 +746,9 @@ void t_adventure_frame::initialize()
 		t_level_map_point_2d point;
 
 		if (local_player.get_armies()->size() > 0)
-			point = (*local_player.get_armies())[0]->get_position();
+			point = local_player.get_armies()->front()->get_position();
 		else if (local_player.get_towns()->size() > 0)
-			point = (*local_player.get_towns())[0]->get_position();
+			point = local_player.get_towns()->front()->get_position();
 
 		t_screen_point position = m_map->get_screen_point(point);
 
@@ -2088,7 +2088,7 @@ void t_adventure_frame::force_end_turn()
 
 	if (player.is_local() && !player.is_computer())
 	{
-		t_army_array* armies = player.get_armies();
+		t_army_array const* armies = player.get_armies();
 
 		for (int i = 0; i < armies->size(); i++)
 			(*armies)[i]->expend_all_movement();
@@ -2110,8 +2110,8 @@ void t_adventure_frame::end_turn_click(t_button* button)
 	m_map_window->clear_spell_targeter();
 	if (army_movement_reminder() && player.is_local() && !player.is_computer())
 	{
-		t_army_array* armies = player.get_armies();
-		bool          has_movement = false;
+		t_army_array const* armies = player.get_armies();
+		bool                has_movement = false;
 
 		for (int i = 0; i < armies->size(); i++)
 		{
@@ -2897,7 +2897,7 @@ void t_adventure_frame::main_menu()
 	t_counted_ptr<t_window> parent = get_parent();
 
 	close();
-	new t_main_menu(parent.get());
+	new t_main_menu(parent);
 }
 
 VA(0x004b6da0, 0x12)
@@ -3966,7 +3966,7 @@ void t_adventure_frame::on_idle()
 	if ((!m_mouse_scrolls && !m_keys_scroll) || !m_can_scroll)
 	{
 		suspend_idle_processing();
-		set_cursor(m_sample_cursor.get());
+		set_cursor(m_sample_cursor);
 		return;
 	}
 
@@ -3981,7 +3981,7 @@ void t_adventure_frame::on_idle()
 		if (!is_point_in_rect(point, get_client_rect()) || direction == k_direction_count)
 		{
 			m_mouse_scrolls = false;
-			set_cursor(m_sample_cursor.get());
+			set_cursor(m_sample_cursor);
 			suspend_idle_processing();
 			return;
 		}
@@ -3991,7 +3991,7 @@ void t_adventure_frame::on_idle()
 		int step = m_scroll_step;
 
 		m_scroll_cursor.set_frame(get_direction_name(direction));
-		set_cursor(m_scroll_cursor.window.get());
+		set_cursor(m_scroll_cursor.window);
 
 		// The directions of the map are turned by an eighth against those of the screen.
 		direction = clockwise(direction, 1);
@@ -4437,7 +4437,7 @@ void t_adventure_frame::puzzle_window()
 	bool      visited = false;
 	t_player* player = &m_map->get_local_player();
 
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		if (m_map->get_required_obelisks(color) > 0 && player->get_obelisk_count(color) > 0)
 			visited = true;

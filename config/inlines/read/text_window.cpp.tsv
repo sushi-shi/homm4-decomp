@@ -4,7 +4,7 @@ t_scrolling_text_window::on_idle()	7628ada697d4	read beside 2002, no difference
 t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font>, const t_screen_rect &, t_window *, const std::string &, const t_pixel_24 &, int)	25a2e3811c95	+1 at the start and at the end = one saved register more in 2002, undecided
 t_text_window::button_scroll_down_arrow(t_button *)	5b57f0deb243	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::button_scroll_up_arrow(t_button *)	b3adde3b00cd	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
-t_text_window::get_row_start(int) const	734f35ce6c9c	compiled with m_wrapped_text.size() > 0: equal, 17 calls
+t_text_window::get_row_start(int) const	734f35ce6c9c	compiled with m_wrapped_text.size() > 0: equal, 17 calls; Complete: 94
 t_text_window::get_text_height() const	bd5968832bc7	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::init_scrollbar()	3042757c55b8	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002
 t_text_window::on_size_change(const t_screen_rect &)	c1f35502e074	get_row_count in get_row_start: wrong, a call is 6 bytes too many in 2002

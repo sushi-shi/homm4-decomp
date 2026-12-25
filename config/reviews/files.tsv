@@ -847,7 +847,7 @@ include/game/mine.h	1	0
 src/game/mine.cpp	26	0	
 include/game/mini_map_marker_window.h	0	0	
 include/game/mini_map_renderer.h	1	0	
-src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players; read twice
+src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; read twice
 include/game/mini_map_window.h	0	0	
 src/game/mini_map_window.cpp	13	0	
 include/game/minimum_maximum.h	2	0	
@@ -1168,6 +1168,11 @@ src/game/scenario_cut_scene_info.cpp	6	0	-
 src/game/scenario_info_window.cpp	5	0	-
 src/game/school_of_magic.cpp	16	0	-
 src/game/score_computer.cpp	6	0	-
+include/game/adv_object_type.h	6	0	-
+include/game/adv_object_type_properties.h	14	0	-
+include/game/map_renderer.h	4	0	-
+src/game/adv_object_type.cpp	64	0	-
+src/game/map_renderer.cpp	230	0	draw_tile_passability: an assertion of 2002 that costs another function; two lines chosen against the debug build
 
 # 8: scrollbar_bitmaps to windows_rect
 include/game/scrollbar_bitmaps.h	6	0	-

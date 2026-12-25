@@ -3925,7 +3925,6 @@ float t_creature_purchaser::query_shopping_value()
 	return result;
 }
 
-// Not exact: the original keeps `this` in EBP and `option` in EBX, ours the other way round, and other values are spilled.
 VA(0x00488a90, 0x76d)
 float t_creature_purchaser::do_best_purchase()
 {
@@ -3947,7 +3946,8 @@ float t_creature_purchaser::do_best_purchase()
 		}
 
 		// Dead in retail (never read):
-		t_material_array total_cost = option->cost * option->count;
+		int              max_count = option->count;
+		t_material_array total_cost = option->cost * max_count;
 
 		if (option->building_cost != 0 && m_has_built)
 		{

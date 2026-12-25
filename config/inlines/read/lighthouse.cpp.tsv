@@ -2,7 +2,7 @@
 name	hash	note
 -::to_base_map_format_version(int)	bae4695ca920	no proposal held; ai_value is older in 2002
 t_lighthouse::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	8f27da4d5738	compiled without the last argument of ok_dialog: equal
-t_lighthouse::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	52d45530bf99	compiled with value = (1.0f - ai.get_land_coverage()) * 0.1333f and scale = ai.scale_for_aggression(...) * value as two variables: equal. 1.0 and Complete have our order
+t_lighthouse::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	7357fd479093	compiled as one product, (1.0f - coverage) * 0.1333f * scale * value of the army, put in: equal to 2002 in size and calls, and the code of Complete and the Chinese edition: the optimizer calls scale_for_aggression first, the debug build get_land_coverage. Of 720 forms of the product only this one gives both (0.1333f may stand in front); before: compiled with value = (1.0f - ai.get_land_coverage()) * 0.1333f and scale = ai.scale_for_aggression(...) * value as two variables: equal. 1.0 and Complete have our order
 t_lighthouse::place(t_adventure_map &, const t_adv_map_point &)	c22a72a3e8c9	no proposal held; ai_value is older in 2002
 t_lighthouse::read_from_map(std::streambuf &, t_progress_handler *)	b2f5bc3b2c18	no proposal held; ai_value is older in 2002
 t_lighthouse::set_owner(int)	21afddc4b0b8	no proposal held; ai_value is older in 2002

@@ -94,11 +94,53 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 | --- | --- | --- |
 | A page for each kind of cleanup | 12 pages | [README.md](README.md) |
 | A project for Visual C++ 6 | `src/heroes4.dsw`. Its flags agree with ours; it has not been opened in the IDE yet | `homm4 projects` |
-| For players: errors and cut features | read in the code; 17 of the errors measured in maps, tables and saved games, three seen in the running game | [bugs.md](../research/bugs.md), [dead-code.md](../research/dead-code.md) |
+| For players: errors and cut features | read in the code; 79 of the errors measured in maps, tables and saved games, ten seen in the running game | [bugs.md](../research/bugs.md), [dead-code.md](../research/dead-code.md) |
 | What comes from Heroes II | 22 functions, 8 KB of common code | [ancestry.md](../research/ancestry.md) |
 | Fixed limits | sizes of lists, and what a saved game cuts | [engine-limits.md](../engine-limits.md) |
 | Readers of the file formats that do not depend on the game's code | five, in Rust | [formats](../formats/README.md) |
 | No private paths or texts, no single-use scripts in the repository | none | |
+
+## The asserts
+
+An assert leaves nothing in the retail program, so nothing tells us when one of ours is wrong. On 25 December 2026 we read
+all 1,395 of them with their callers and asked two things: which witness has it, and can it fail in a normal game?
+
+| Witness | Asserts |
+| --- | --- |
+| The debug build of 2002 has it at the same distance from the calls beside it | 1,319 |
+| Its function changed after 2002; read by hand, the debug build has it | 36 |
+| The function is not in the debug build; its sisters with the same text are | 31 |
+| Only the inliner: without it `t_adventure_map::add_caravan` is not exact | 1 |
+| None. They are gone, and every function stayed exact | 8 |
+
+The text of an assert is proven only in inline functions: 210 of ours stand in the debug map, and 124 more have a text that is
+proven in another function. Everywhere else the debug build proves the place and the length of the condition, not its words.
+
+Two tours through the game with a build whose asserts write into a log asked 616 of them. Sieges, combat at sea, campaigns
+and the borders of the map were not in the tours; the asserts there are only read.
+
+These failed in the log, or would fail in a normal game by reading:
+
+| Place | It was | When it fails | It is now | What speaks for it |
+| --- | --- | --- | --- | --- |
+| `t_abstract_stationary_adv_object::set_model` | `strncmp( name, prefix ) == 0` | for every object: the cache adds the prefix, the name comes without it | `!= 0` | the log, and the same length |
+| `t_owned_adv_object::initialize` | `m_map == 0` | always: `place()` sets the map first | `m_map != 0` | the log, and the same length |
+| `t_battlefield::start_pre_action_animation` | `m_animation_count == 0` | bad morale, which begins with a flinch; morale of two creatures at once | `m_state == k_combat_state_none` | the log; chosen, not proven |
+| `t_adv_subterranean_gate::read_postplacement` | `m_exit->m_exit.get() == this` | a saved game: the other gate has only the number of its exit yet | `m_exit->m_exit_id == get_global_id()` | size and calls equal |
+| `t_adv_shrine::preplacement`, `t_adv_temple::preplacement` | `assert( false )` for `k_link_random` | every random shrine or temple without a link | it stands before that case | size and calls equal |
+| `t_ownable_garrisonable_adv_object::run_garrison_dialog` | the current player owns it | a player looks at a garrison in the turn of another | the local player owns it | the callers ask that; the same length |
+| `t_army_dialog::setup_temp_army` | `m_main_army != 0` | not seen, but it has a call that 2002 does not have | `!m_is_closing` | calls equal; which flag is chosen |
+
+Five inline functions had the right condition with other names than the proven text: `k_artifact_slot_hero_count`,
+`k_stat_type_count`, `k_terrain_subtype_max` and `k_max_tile_vertex_height` come from there. One is still open: the text in
+`get_player_color( t_script_player_target )` is 115 characters long and ours is not.
+
+Two asserts of 2002 point at errors of the original:
+
+- `t_town::create_building` wants that the town has no number for its academy yet. An event that builds a building which stands
+  already breaks that, and Complete does it.
+- `get_direction_offset` wants a valid direction. `t_adventure_enemy_marker::mark_enemy` never sets that of the enemy's own
+  cell. A debug build fills the variables with `0xcc`, which makes a valid 6 here, so the authors never saw it.
 
 ## Does not apply
 

@@ -4,7 +4,7 @@ name	hash	note
 -::t_footprint_key::t_footprint_key(int, int)	24d921fcbd45	nothing proposed, nothing found
 get_combat_footprint(int)	cfde3ea56300	nothing proposed, nothing found
 get_footprint_overlap(int, int)	3c627ab50d27	nothing proposed, nothing found
-t_combat_footprint::overlaps(const t_map_point_2d &, const t_combat_footprint &) const	94ab27ca2e6d	compiled with one more object behind rect that nobody uses (its class is not known, a t_map_point_2d fits): equal; the four asserts, m_cells.begin() and the continue are from there
+t_combat_footprint::overlaps(const t_map_point_2d &, const t_combat_footprint &) const	a1368c8d62e2	equal to 2002 with one object of 8 bytes behind rect that nobody uses (a t_map_point_2d fits, its class is not known); the four asserts, m_cells.begin() and the continue are from there; before: compiled with one more object behind rect that nobody uses (its class is not known, a t_map_point_2d fits): equal; the four asserts, m_cells.begin() and the continue are from there
 t_combat_footprint::t_combat_footprint()	b4f911769096	nothing proposed, nothing found
 t_combat_footprint::t_combat_footprint(const t_combat_footprint &, const t_combat_footprint &)	d33ae41d1a71	equal to 2002: the two sizes declared in front of the position; before: all calls equal, 3 bytes stand in front of left.get_size() there instead of behind right.get_size(); not found
 t_combat_footprint::t_combat_footprint(int)	0f945a5df629	equal to 2002: x_squared and y_squared put in; before: nothing proposed, nothing found

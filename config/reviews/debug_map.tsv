@@ -125,9 +125,7 @@ types	dialog_high_score	?show_scores@t_impl@t_high_score_dialog@*	0x6bb620 takes
 types	dialog_kingdom_trade	?init_dialog@t_dialog_kingdom_trade@*	0x6bc6a0 takes as many bytes of arguments as ours, by its ret.
 types	dialog_load_game	??0t_dialog_load_game@*	0x6bf890 takes as many bytes of arguments as ours, by its ret.
 types	dialog_magic_gem	??0t_dialog_magic_gem@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
-types	dialog_magic_gem	?init_dialog@t_dialog_magic_gem@*	0x6c0250 returns nothing: eax is what the last call left.
 types	dialog_mana_vortex	??0t_dialog_mana_vortex@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
-types	dialog_mana_vortex	?init_dialog@t_dialog_mana_vortex@*	0x6c1d90 returns nothing: eax is what the last call left.
 types	dialog_marketplace	??0t_dialog_marketplace@*	Takes the frame: the dialogs of Complete have the base t_adventure_frame_listener.
 types	dialog_marketplace	?init_dialog@t_dialog_marketplace@*	0x6c3b40 takes as many bytes of arguments as ours, by its ret.
 types	dialog_options_base	?add_checkbox@t_dialog_options_base@*	0x6ecb80 takes as many bytes of arguments as ours, by its ret.
@@ -262,3 +260,12 @@ inline	combat_spell_single_target	??0t_abstract_combat_ai_spell_action@@*	Ordina
 inline	adventure_map	?is_*@t_adventure_map@@QBE_NABUt_level_map_point_2d@@@Z	Inline in Complete: it has no copy, and the other units that ask have the body in them.
 inline	battlefield	?cell_to_screen_point@t_battlefield@@*	Inline in Complete, as is_land of t_adventure_map.
 inline	adventure_events_base	?get_team_turn_on@t_adventure_event_base@@*	Inline in Complete, as is_land of t_adventure_map.
+callee	adventure_map	*[?]$t_counted_ptr@Vt_saved_combat@@@@*	Complete counts m_saved_combat down in clear_saved_combat, 0x4d2160; 2002 had a t_owned_ptr.
+callee	adventure_map	*[?]$t_counted_const_ptr@Vt_carryover_data@@@@*	The data carried in is const in Complete: the callers of read_game_file have one unwind state more for the conversion.
+callee	battlefield	?get_area_targets@t_battlefield@*	0x5769b0 takes as many bytes of arguments as ours, by its ret.
+callee	*	*Vt_carryover_artifact@@*	Complete keeps the colour of the player with an artifact that is carried over.
+callee	creature_array_window	*[?]$t_handler_1@W4t_creature_array_window_change_type@@@@*	The handler has an argument in Complete.
+callee	*blacksmith*	?get_artifact_cost@*	2002 asked get_cost(t_artifact_type), whose argument is as long; Complete adds the price of the spells of the artifact.
+callee	dialog_caravan_creation	*t_creature_array_wrapper@@*	2002 has the class as t_pathfinding_subject; this is the name in the type information of Complete.
+callee	fireball	??0t_cloud_animation@@*	2002 has the class in the unnamed namespace of fireball.cpp; the type information of Complete has it without one.
+calls	*	?erase@?$_Tree@*AViterator@12@V312@@Z	The library of that build: this erase has no lock there, so neither the two calls of _Lockit nor the frame for its destructor (64 bytes).

@@ -170,16 +170,16 @@ void t_single_use_object::right_click(t_mouse_event const& event, t_adventure_fr
 	show_popup_text(text, event.screen_point);
 }
 
-bool t_single_use_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
-{
-	m_single_use_id = get<int>(stream);
-	return true;
-}
-
 VA(0x0084a4d0, 0x39)
 bool t_single_use_object::write(std::streambuf& stream) const
 {
 	put<int>(stream, m_single_use_id);
+	return true;
+}
+
+bool t_single_use_object::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+{
+	m_single_use_id = get<int>(stream);
 	return true;
 }
 

@@ -50,12 +50,6 @@ t_shroud_remover::t_shroud_remover(t_stationary_adventure_object const& other)
 {
 }
 
-bool t_shroud_remover::write(std::streambuf& stream) const
-{
-	put(stream, m_visited);
-	return true;
-}
-
 VA(0x00842120, 0x56)
 float t_shroud_remover::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
@@ -91,6 +85,12 @@ bool t_shroud_remover::read(std::streambuf& stream, t_qualified_adv_object_type 
 {
 	if (version > 0)
 		m_visited = get<std::bitset<k_max_players> >(stream);
+	return true;
+}
+
+bool t_shroud_remover::write(std::streambuf& stream) const
+{
+	put(stream, m_visited);
 	return true;
 }
 
@@ -132,7 +132,7 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 
 	if (map != 0)
 	{
-		t_map_point_2d size = get_footprint().get_size();
+		t_map_point_2d const& size = get_footprint().get_size();
 
 		if (owner != 0)
 		{
@@ -349,7 +349,7 @@ void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction d
 
 	if (map != 0)
 	{
-		t_map_point_2d size = get_footprint().get_size();
+		t_map_point_2d const& size = get_footprint().get_size();
 
 		if (owner != 0)
 		{

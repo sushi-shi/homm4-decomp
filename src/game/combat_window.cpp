@@ -762,6 +762,12 @@ void t_combat_window::start()
 	m_battlefield->update_state();
 }
 
+void t_combat_window::quit()
+{
+	if (yes_no_dialog(k_text_do_you_want_to_quit))
+		m_context->get_adventure_frame()->do_quit(0);
+}
+
 VA(0x0062be30, 0x7)
 t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 {
@@ -2327,6 +2333,8 @@ void t_combat_window::new_game()
 	launch_new_game(map);
 }
 
+// Retail bug: in a network game the others get the loaded map in place of theirs. Nobody asks them,
+// or whether it is a game of the same players. The same goes for t_adventure_frame::load_game.
 VA(0x006321f0, 0xf2)
 void t_combat_window::load_game()
 {
@@ -2397,12 +2405,6 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 	}
 	creature->set_cheating(state);
 	battlefield.change_model(*creature, model);
-}
-
-void t_combat_window::quit()
-{
-	if (yes_no_dialog(k_text_do_you_want_to_quit))
-		m_context->get_adventure_frame()->do_quit(0);
 }
 
 VA(0x006326d0, 0x230)
@@ -2481,6 +2483,10 @@ void t_combat_window::options_click(t_button*)
 	}
 }
 
+// Retail bug: options_click asks after its dialog whether the window is still open, this function
+// and surrender_click do not. If the attacker leaves a network game while the defender still has
+// the question before him, net_drop_player closes the window and there is no battlefield any more;
+// "yes" then uses it all the same.
 VA(0x00632cf0, 0x181)
 void t_combat_window::retreat_click(t_button*)
 {
@@ -2987,7 +2993,7 @@ void t_combat_window::net_drop_player(t_network_message* message)
 }
 
 VA(0x00634c80, 0x2eb)
-void t_combat_window::net_send_action_started(unsigned int action_id)
+void t_combat_window::net_send_action_started(unsigned long action_id)
 {
 	if (!m_is_network_game)
 		return;
@@ -3010,7 +3016,7 @@ void t_combat_window::net_send_action_started(unsigned int action_id)
 
 void t_combat_window::net_action_started(t_network_message* message)
 {
-	unsigned int action_id = get<unsigned int>(*message);
+	unsigned long action_id = get<unsigned long>(*message);
 
 	if (action_id == 1)
 		net_send_first_action_received();
@@ -3288,6 +3294,10 @@ bool t_combat_window::net_request_surrender()
 	return true;
 }
 
+// Retail bug: the other player may leave the game while the question stands here. For the defender
+// the window is closed then, as in retreat_click. For the attacker the computer plays on for the
+// one who left, and "yes" means the side whose turn it is by then: that can be the attacker
+// himself, who then surrenders and pays.
 VA(0x00636610, 0x205)
 void t_combat_window::net_surrender_requested(t_network_message* message)
 {

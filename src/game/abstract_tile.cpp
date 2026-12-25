@@ -110,37 +110,54 @@ t_tile_visibility t_abstract_tile::get_visibility(int team_num) const
 VA(0x004136a0, 0x4c)
 void t_abstract_tile::set_anti_stealth(int team_num, t_skill_mastery level)
 {
+	int new_state = level;
+
 	assert(team_num < k_max_players);
 	if (team_num < 0)
 		team_num = k_max_players;
+	assert(team_num >= 0); // the debug build has an assertion here; its condition is ours
 
-	int state = get_visibility_state(m_visibility_data, team_num);
+	new_state += k_tile_visible + 1;
+
+	unsigned long data = m_visibility_data;
+	int           state = get_visibility_state(data, team_num);
 
 	if (state >= k_tile_visible)
 	{
+		assert(new_state > k_tile_visible); // as above
 		team_num *= k_visibility_bits;
-		m_visibility_data = (m_visibility_data & ~(k_visibility_mask << team_num)) | ((level + k_tile_visible + 1) << team_num);
+		data = m_visibility_data;
+		data &= ~(k_visibility_mask << team_num);
+		data |= new_state << team_num;
+		m_visibility_data = data;
 	}
 }
 
 VA(0x004136f0, 0x4d)
 void t_abstract_tile::set_visibility(int team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth)
 {
+	int new_state = anti_stealth;
+
 	assert(team_num < k_max_players);
 	assert(visibility >= 0 && visibility < k_tile_visibility_count);
 	assert(anti_stealth >= k_mastery_none && anti_stealth < k_skill_mastery_count);
 	if (team_num < 0)
 		team_num = k_max_players;
+	assert(team_num >= 0); // the debug build has an assertion here; its condition is ours
+
+	new_state += k_tile_visible + 1;
+
+	int state = visibility;
+
+	assert(new_state > k_tile_visible); // as above
 
 	unsigned long data = m_visibility_data;
-	int           state = visibility;
 
 	if (visibility >= k_tile_visible)
-		state = anti_stealth + k_tile_visible + 1;
-
+		state = new_state;
 	team_num *= k_visibility_bits;
-	data &= ~(k_visibility_mask << team_num);
-	data |= state << team_num;
+	state <<= team_num;
+	data = (data & ~(k_visibility_mask << team_num)) | state;
 	m_visibility_data = data;
 }
 
@@ -299,6 +316,7 @@ int compute_edge_light(int left_height, int right_height)
 	static double const k_pi = 3.14159265358979323846;
 	static double const k_minimum_angle = k_pi / 2.0;
 	static double const k_full_angle = k_pi * 2.0;
+	int const           k_light_range = k_maximum_light - k_minimum_light;
 	static double const k_edge_length = 64.0 / sqrt(2.0); // the width of a tile is the diagonal of its square
 
 	double angle = atan2(static_cast<double>(left_height - right_height), k_edge_length) + k_pi * 3.0 / 4.0;
@@ -308,5 +326,5 @@ int compute_edge_light(int left_height, int right_height)
 	angle -= k_minimum_angle;
 	if (angle <= 0.0)
 		return k_minimum_light;
-	return k_minimum_light + static_cast<int>(angle * (k_maximum_light - k_minimum_light) / k_minimum_angle);
+	return k_minimum_light + static_cast<int>(angle * k_light_range / k_minimum_angle);
 }

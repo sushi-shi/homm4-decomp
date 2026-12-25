@@ -16,6 +16,11 @@ abstract_stationary_adv_object	0xd4f0	??0t_abstract_stationary_adv_object@@QAE@A
 adv_actor_model_cache	0x18070	?map_adv_actor_model_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV12@@Z
 adv_object_model_cache	0x1e42b0	?get_cache_map@?%c:\work\game\adv_object_model_cache.cpp@@YAAAV?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@Ut_string_insensitive_less@@V?$allocator@V?$t_conversion_cache@Vt_adv_object_model_24@@Vt_adv_object_model@@@@@2@@std@@XZ
 artifact_properties	0x534d0	?get_artifact_type_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_artifact_type@@@Z
+campaign_position_choice	0x8e260	?clear_custom_text@t_campaign_position_choice@@AAEXW4t_player_color@@@Z
+campaign_position_choice	0x8e840	?set_text@t_campaign_position_choice@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+campaign_position_choice	0x8e980	?set_custom_text@t_campaign_position_choice@@QAEXW4t_player_color@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@1@Z
+campaign_position_choice	0x8ebf0	?write@t_campaign_position_choice@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
+campaign_position_choice	0x8ee50	??8@YA_NABVt_campaign_position_choice@@0@Z
 default_heroes	0xd3eb0	?get_default_biography@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
 default_heroes	0xd4030	?get_default_hero_class@@YA?AW4t_hero_class@@H@Z
 default_heroes	0xd4060	?get_default_is_male@@YA_NH@Z
@@ -53,9 +58,12 @@ resource_dir	0x21a690	?get_resource_count@@YAHXZ
 script_action_type	0x226c80	?available@@YA_NW4t_script_action_type@@W4t_script_context@@@Z
 script_expression_type	0x229580	?available@@YA_NW4t_script_numeric_expression_type@@W4t_script_context@@@Z
 script_expression_type	0x229720	?available@@YA_NW4t_script_boolean_expression_type@@W4t_script_context@@@Z
+signal	0x22c5c0	?wait_for_message@t_signal@@QAE_NH@Z
 string_table	0x2389e0	?create_index_vector@t_string_table@@CA?AV?$vector@IV?$allocator@I@std@@@std@@ABVt_table@@@Z
 string_table	0x238ba0	??Rt_compare_keys@?%c:\work\game\string_table.cpp@@QBE_NII@Z
+string_table	0x238c80	??0t_string_table@@QAE@ABV0@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 string_table	0x238e60	?do_find@t_string_table@@ABEPBIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
 string_table	0x238f50	??Rt_compare_keys@?%c:\work\game\string_table.cpp@@QBE_NIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
+string_vector	0x239900	?write@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_string_vector@@@Z
 strip_resource_name	0x239ee0	?get_prefix@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@Z
 town_properties	0x247570	?get_town_type_name@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z

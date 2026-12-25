@@ -318,6 +318,11 @@ namespace
 	};
 }
 
+double const get_scale_factor()
+{
+	return get_main_window_rect().width() * k_scale_per_pixel;
+}
+
 VA(0x008ab0d0, 0x270)
 t_backdrop_caches::t_backdrop_caches(double scale)
 {
@@ -491,11 +496,6 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
 			return;
 		}
 	}
-}
-
-double const get_scale_factor()
-{
-	return get_main_window_rect().width() * k_scale_per_pixel;
 }
 
 // The images for the size of the main window, which are made when a town is first shown with it.
@@ -1981,7 +1981,23 @@ void t_town_window::create_dwelling_icons()
 DATA(0x00ad0650)
 static t_external_string const k_purchase_creature("purchase_creature.town");
 
-static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population);
+VA(0x008b79f0, 0x2c2)
+static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population)
+{
+	if (icon.portrait == 0)
+		return;
+	icon.creature = type;
+	icon.portrait->set_bitmap(get_creature_portrait(icon.creature, k_small_portrait_size), false);
+
+	std::string text;
+
+	text = format_string("%i", (growth + k_population_scale / 2) / k_population_scale);
+	text = replace_keywords(k_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
+	                        "%growth", text);
+	icon.portrait->set_help_balloon_text(text);
+	icon.inset->set_visible(true);
+	icon.text->set_text(abbreviate_number(population, *icon.text->get_font(), icon.text->get_width()));
+}
 
 VA(0x008b7620, 0x3d0)
 void t_town_window::set_dwelling_icons()
@@ -2031,24 +2047,6 @@ void t_town_window::set_dwelling_icons()
 	icon.button->set_right_click_handler(add_2nd_argument(
 		bound_handler(*this, &t_town_window::display_growth_breakdown_window), k_building_creature_portal));
 	icon.button->set_visible(true);
-}
-
-VA(0x008b79f0, 0x2c2)
-static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population)
-{
-	if (icon.portrait == 0)
-		return;
-	icon.creature = type;
-	icon.portrait->set_bitmap(get_creature_portrait(icon.creature, k_small_portrait_size), false);
-
-	std::string text;
-
-	text = format_string("%i", (growth + k_population_scale / 2) / k_population_scale);
-	text = replace_keywords(k_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
-	                        "%growth", text);
-	icon.portrait->set_help_balloon_text(text);
-	icon.inset->set_visible(true);
-	icon.text->set_text(abbreviate_number(population, *icon.text->get_font(), icon.text->get_width()));
 }
 
 DATA(0x00ad0638)
@@ -2124,6 +2122,8 @@ void t_town_window::display_growth_breakdown_window(t_button* button, t_town_bui
 	m_town->display_growth_breakdown_window(building, this);
 }
 
+// Retail bug: unlike the other buttons of the town it does not ask can_act(). In the turn of
+// another player of a network game it seems to work, and with the next map all is as before.
 VA(0x008b8560, 0xcc)
 void t_town_window::skeleton_transformer(t_button* button)
 {
@@ -2143,6 +2143,8 @@ void t_town_window::on_close()
 	g_cheats_window = 0;
 }
 
+// Retail bug: a freed hero goes into the garrison, and nothing draws the garrison anew. The hero
+// is seen there only after the next change of the garrison or when the town is opened again.
 VA(0x008b8680, 0x11f)
 void t_town_window::prison(t_button* button)
 {
@@ -2468,7 +2470,7 @@ void t_town_window::check_for_grail()
 					slot = k;
 				}
 			}
-			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_count;
+			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_hero_count;
 			     enum_incr(worn_slot))
 			{
 				t_artifact const& worn_artifact = stack.get_artifact(worn_slot);
@@ -2566,6 +2568,8 @@ static t_external_string const k_no_lords("town.no_lords");
 DATA(0x00ad03e0)
 static t_external_string const k_choose_lord_not_owner("town.choose_lord_not_owner");
 
+// Retail bug: the growth of the creatures can be another one now, but the balloons of the dwellings
+// keep the old number, because nothing calls set_dwelling_icons().
 VA(0x008bbc60, 0x39a)
 void t_town_window::choose_lord()
 {

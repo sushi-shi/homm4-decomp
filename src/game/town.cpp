@@ -16,7 +16,7 @@
 #include "alignment_relationship.h"
 // Evidence: in the debug build <iostream> is read here, behind ai_town_data_cache.h and in front
 // of army.h: with it all initializers have their numbers.
-#include <iostream>
+#include "debug_message.h"
 #include "army.h"
 #include "army_array.h"
 #include "army_info_window.h"
@@ -828,10 +828,10 @@ bool is_legal(t_town_type town, t_town_building building)
 
 // Dead in retail (never called), and incomplete: two more calls follow init().
 //
-// Evidence: in the debug build (0x21f bytes) they stand at 0x1df and at 0x1f6. By their distances
-// the first asks a member function without arguments and stores its result in a member of the town,
-// and the second calls a function of another member. Which ones is not known. The name of the model
-// is from the Mac version, which kept the text without the function.
+// Evidence: in the debug build (0x21f bytes) they stand at 0x1df and at 0x1f6. By its distance the
+// first is a member function without arguments of t_town, t_abstract_town or their first base. The
+// 18 bytes behind it fit more than one form, so the second and the two names are not known. The
+// name of the model is from the Mac version, which kept the text without the function.
 t_town::t_town()
 	: t_abstract_town("castle-towns.order fort")
 {
@@ -937,6 +937,10 @@ bool t_town::has_built() const
 }
 
 // A new dwelling has half of a week's growth, and half a creature more.
+//
+// Retail bug: nobody asks whether the building stands already. An event that builds it once more
+// sets the creatures that wait in the dwelling, or the portal, back to those of a new one, and
+// lets the heroes use a grove, an arena, an academy or training grounds again.
 VA(0x00894270, 0x130)
 void t_town::create_building(t_town_building building)
 {
@@ -1592,6 +1596,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -1634,6 +1639,7 @@ void receive_town_lost(t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -1936,14 +1942,16 @@ static t_external_string const k_icon_label("town_icon_label.misc");
 // its first decimal counts.
 static bool number_needs_decimal(int population)
 {
-	int fraction;
+	int const k_maximum_population = 5 * k_population_scale;
+	int const k_minimum_fraction = k_population_scale / 20;
+	int const k_maximum_fraction = k_population_scale - k_population_scale / 20;
 
-	if (population > 5 * k_population_scale)
+	if (population > k_maximum_population)
 		return false;
-	fraction = population % k_population_scale;
-	if (fraction < k_population_scale / 20 || fraction > k_population_scale - k_population_scale / 20)
-		return false;
-	return true;
+
+	int fraction = population % k_population_scale;
+
+	return fraction >= k_minimum_fraction && fraction <= k_maximum_fraction;
 }
 
 VA(0x00898930, 0xffe)
@@ -2025,12 +2033,12 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	t_creature_traits creature_traits = get_traits(creature);
 
 	title = replace_keywords(k_weekly_growth_title, "%Creature", creature_traits.name);
-	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * (1.0 / k_population_scale)));
+	text = replace_keywords(k_base_growth, "%growth", format_string(format, double(base_growth) / k_population_scale));
 	if (nobility_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_nobility_growth, "%growth",
-		                         format_string(format, nobility_growth * (1.0 / k_population_scale)), "%skill_name",
+		                         format_string(format, double(nobility_growth) / k_population_scale), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
 		                         hero->get_name(false));
 	}
@@ -2040,17 +2048,17 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, breeding_growth * (1.0 / k_population_scale)), "%Building",
+		                         format_string(format, double(breeding_growth) / k_population_scale), "%Building",
 		                         building_traits.name);
 	}
 	if (grail_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, grail_growth * (1.0 / k_population_scale)), "%Building", grail_name);
+		                         format_string(format, double(grail_growth) / k_population_scale), "%Building", grail_name);
 	}
 
-	double number = total_growth * (1.0 / k_population_scale);
+	double number = double(total_growth) / k_population_scale;
 
 	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
 	                         number > 1.0 ? creature_traits.plural_name : creature_traits.name);
@@ -3616,6 +3624,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -3675,6 +3684,7 @@ void receive_killed_caravans(t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -3901,9 +3911,10 @@ t_skill_mastery t_town::get_anti_stealth_level() const
 VA(0x008a1260, 0x9f)
 bool t_outpost::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	int const k_outpost_map_version = 1;
+	int       version = get<unsigned short>(stream);
 
-	if (version < 0 || version > 1)
+	if (version < 0 || version > k_outpost_map_version)
 		return false;
 
 	int color;

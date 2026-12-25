@@ -78,12 +78,6 @@ t_host_game::t_host_game(t_window* parent, bool hide_port)
 	init(rect);
 }
 
-void t_host_game::cancel_clicked(t_button* button)
-{
-	m_modal_result = 0;
-	close();
-}
-
 VA(0x006cb380, 0x20)
 void t_host_game::ok_clicked(t_button* button)
 {
@@ -169,6 +163,13 @@ VA(0x006cbbe0, 0x20)
 t_counted_ptr<t_network_game_info> t_host_game::get_game_info() const
 {
 	return m_game_info;
+}
+
+// Evidence: the Mac version has it at this place (0x61f180).
+void t_host_game::cancel_clicked(t_button* button)
+{
+	m_modal_result = 0;
+	close();
 }
 
 VA(0x006cbc00, 0xb1)

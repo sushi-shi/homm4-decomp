@@ -36,21 +36,25 @@ MARKS = tuple((name, re.compile(pattern)) for name, pattern in (
     ("compiler", r"\btuples?\b|\bin a register\b|\bDiffers:|\bwith both compilers\b|\bcompiler evaluates\b|\bmore symbols come before\b"),
 ))
 #: The heading of code that the game does not run -> what a reader of the source gets.
-DEAD = re.compile(r"Dead in retail \((never read|never called|never reached|never used|redundant|debug build only)\)")
+DEAD = re.compile(r"Dead in retail \((never read|never called|never reached|never used|redundant|debug build only)"
+                  r"( but by [\w:~]+\(\)[^()]*)?\)")
 LABELS = {"never read": "Never read", "never called": "Never called", "never reached": "Unreachable", "never used": "Unused",
           "redundant": "Redundant", "debug build only": "Debug only"}
-#: The first sentence of a flagged form says what it is; the rest is the search for the real one.
-FLAGGED = re.compile(r"^(?:FLAGGED FOR CLEANUP \(accepted for 100%\)|Chosen for the match, not proven): (.+?\.)(?= [A-Z]|$)")
+#: A sentence can begin with a name of the code, in lower case.
+NAME = r" [a-z]+_\w"
+#: The first sentence of a flagged form says what it is; the rest is the search for the real one. One about the debug build says nothing
+#: to a reader: there it is the line below the comment that is ours.
+FLAGGED = re.compile(r"^(?:FLAGGED FOR CLEANUP \(accepted for 100%\)|Chosen for the match, not proven): (.+?\.)(?= [A-Z]|" + NAME + "|$)")
 CHOSEN = "Ours, not proven: "
 #: The same for what stands in the place of something that nobody has.
-PLACEHOLDER = re.compile(r"^(?:FLAGGED FOR CLEANUP \(a placeholder\)|PLACEHOLDER \(docs/cleanup/levers\.md\)): (.+?\.)(?= [A-Z]|$)")
+PLACEHOLDER = re.compile(r"^(?:FLAGGED FOR CLEANUP \(a placeholder\)|PLACEHOLDER \(docs/cleanup/levers\.md\)): (.+?\.)(?= [A-Z]|" + NAME + "|$)")
 STAR = re.compile(r"^ *\*(?!/)|^ *$")
 #: A sentence that says which part of the form is ours. What stands behind that is the reason.
 CHOICE = re.compile(r"^(?P<opening>(?:Evidence: )?(?:[Cc]hosen, n|N)ot proven: )|^(?:Evidence: )?(?P<what>.+?) (?P<verb>is|are) chosen(?:,| and) not proven\b")
 EVIDENCE = re.compile(r"^Evidence\b")
 SIZE = re.compile(r"^SIZE\(\w+, 0x[0-9a-f]+\)$")
 #: The end of a sentence, and what divides one.
-SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z`\"0-9])")
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z`\"0-9]|[a-z]+_\w)")
 CLAUSE = re.compile(r"(?<=[:;])\s+")
 WRAP = comment_width.LIMIT
 
@@ -146,7 +150,7 @@ def sentences(text: str, verdict: Verdict) -> str:
 
 def headings(text: str) -> str:
     """`Dead in retail (never called):` in a reader's words."""
-    text = DEAD.sub(lambda match: LABELS[match[1]], text)
+    text = DEAD.sub(lambda match: LABELS[match[1]] + (match[2] or ""), text)
     return re.sub(rf"^({'|'.join(LABELS.values())}):$", r"\1.", text)
 
 
@@ -159,7 +163,7 @@ def paragraph(lines: list[str], verdict: Verdict, behind_evidence: bool) -> list
         return wrapped(chosen, lines, verdict) if chosen else []
     if match := FLAGGED.match(words):
         verdict.dropped.append(("flagged", words[match.end():].strip()))
-        return wrapped(CHOSEN + match[1], lines, verdict)
+        return wrapped(CHOSEN.strip(": ") + "." if mark(match[1]) else CHOSEN + match[1], lines, verdict)
     if match := PLACEHOLDER.match(words):
         verdict.dropped.append(("flagged", words[match.end():].strip()))
         return wrapped(f"A placeholder: {match[1]}", lines, verdict)

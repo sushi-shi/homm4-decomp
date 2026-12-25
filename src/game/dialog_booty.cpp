@@ -215,6 +215,12 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 	update_booty_display();
 }
 
+// Evidence: folded with t_army_dialog_base::on_close.
+void t_dialog_booty::on_close()
+{
+	cancel_drag();
+}
+
 VA(0x006760d0, 0x47)
 void t_dialog_booty::ok_clicked()
 {
@@ -336,12 +342,6 @@ void t_dialog_booty::artifact_accepted(t_drag_artifact_source* source, t_window*
 	}
 }
 
-// Evidence: folded with t_army_dialog_base::on_close.
-void t_dialog_booty::on_close()
-{
-	cancel_drag();
-}
-
 VA(0x00676660, 0x3bf)
 bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& artifacts, t_adventure_frame* frame)
 {
@@ -371,8 +371,10 @@ bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& 
 	return true;
 }
 
-// Retail bug: a hero who governs a town by Nobility loses it here. Nobody calls
-// read_postplacement(), which finds the town by its number, so the answer says that there is none.
+// Retail bug: a hero who governs a town by Nobility is no longer its governor after this. The
+// number of the town is read, but nobody looks for the town, so the answer goes back without it.
+//
+// Evidence: only t_hero::read_postplacement (0x00732aa0) makes the town out of its number.
 VA(0x00676a30, 0x44b)
 void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_message* message)
 {

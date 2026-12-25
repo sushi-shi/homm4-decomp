@@ -250,6 +250,11 @@ bool t_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_handler* h
 	return true;
 }
 
+int t_adv_dwelling::get_version() const
+{
+	return k_version;
+}
+
 VA(0x0043cae0, 0x26c)
 bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
@@ -282,11 +287,6 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	if (version < 5)
 		m_population = m_population * k_population_unit / k_old_population_unit;
 	return true;
-}
-
-int t_adv_dwelling::get_version() const
-{
-	return k_version;
 }
 
 // Retail bug: who has visited the dwelling is not saved, as it is for the blacksmith, the mine and
@@ -582,18 +582,19 @@ void t_adv_dwelling::update_state()
 		m_map->record_update_event(this, false);
 }
 
-// Evidence: folded with t_creature_bank::on_event_record_start.
+VA(0x0043ec80, 0x10)
+void t_adv_dwelling::read_postplacement(t_adventure_map& map)
+{
+	t_creature_array::read_postplacement(map);
+}
+
+// Evidence: folded with t_creature_bank::on_event_record_start. The Mac version has it
+// at this place (0x2f780).
 void t_adv_dwelling::on_event_record_start()
 {
 	t_owned_scriptable_adv_object::on_event_record_start();
 	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
 		m_map->cache_adventure_object_state(this);
-}
-
-VA(0x0043ec80, 0x10)
-void t_adv_dwelling::read_postplacement(t_adventure_map& map)
-{
-	t_creature_array::read_postplacement(map);
 }
 
 VA(0x0043ec90, 0x38)
@@ -663,7 +664,7 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 
 		value = purchaser.query_shopping_value();
 
-		if (army.ai_value() * 0.25f > value)
+		if (army.ai_value() / 4.0f > value)
 			return ai.moving_last_army() ? value * 0.05f : 0.0f;
 		return value;
 	}

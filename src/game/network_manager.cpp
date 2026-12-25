@@ -18,11 +18,6 @@
 #include "va.h"
 #include "zlib.h"
 
-// Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.
-void t_network_message_processor::message_processed()
-{
-}
-
 VA(0x007a7580, 0xc9)
 t_network_message_processor_registration::t_network_message_processor_registration(t_network_message_processor* processor)
 	: m_processor(processor)
@@ -185,6 +180,7 @@ long t_network_manager::handle_message(unsigned long message_id, void* message)
 	case DPN_MSGID_ASYNC_OP_COMPLETE:
 		if (static_cast<DPNMSG_ASYNC_OP_COMPLETE*>(message)->hAsyncOp == m_host_search)
 		{
+			// Dead in retail (never read): neither the member nor the message.
 			m_host_search_finished = true;
 			m_host_search = 0;
 			add_message(new t_network_message(k_message_host_search_finished));
@@ -513,4 +509,10 @@ VA(0x007a92a0, 0xa)
 void t_network_manager::suspend_messages(bool suspended)
 {
 	m_is_suspended = suspended;
+}
+
+// Evidence: folded with the ordinary functions at 0x0040f600, so this one is no inline function.
+// The Mac version has it at this place (0x6372c0).
+void t_network_message_processor::message_processed()
+{
 }

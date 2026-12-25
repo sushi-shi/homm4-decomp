@@ -680,8 +680,9 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 	int     charm_resistance = get_most_powerful_skill_power(k_skill_charm);
 	int     diplomacy_resistance = get_most_powerful_skill_power(k_skill_diplomacy);
 
-	if (diplomacy_resistance < charm_resistance * 2)
-		diplomacy_resistance = charm_resistance * 2;
+	charm_resistance *= 2;
+	if (diplomacy_resistance < charm_resistance)
+		diplomacy_resistance = charm_resistance;
 	charm_resistance = diplomacy_resistance / 2;
 	if (charm_power > charm_resistance)
 		get_charmed_creatures(charmed_creatures, creatures, charm_power - charm_resistance, *charm_hero);
@@ -1028,6 +1029,9 @@ bool t_army::write_object(std::streambuf& stream) const
 	return true;
 }
 
+// Retail bug: m_position is set only by place(), after this. So m_trigger_location is no place of
+// the map, and after loading the army sets off the events of its cell once more, for example when
+// its window is closed.
 VA(0x00523640, 0x373)
 bool t_army::read(std::streambuf& stream, int version)
 {

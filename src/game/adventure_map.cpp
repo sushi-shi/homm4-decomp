@@ -102,8 +102,6 @@
 #include "visibility_point.h"
 #include "va.h"
 
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
-
 inline int square(int const& value)
 {
 	return value * value;
@@ -308,7 +306,7 @@ namespace
 	VA(0x004cb0d0, 0x297)
 	void strip_extra_artifacts(t_hero_carryover_data& hero, t_artifact_set const& allowed)
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact_type artifact = hero.get_artifact(slot).get_icon();
 
@@ -966,6 +964,36 @@ void t_adventure_map::add_player(t_counted_ptr<t_player> player)
 	m_players.push_back(player);
 }
 
+VA(0x004cf9a0, 0xe4)
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
+{
+	if (setup.alignment != k_town_none)
+	{
+		player.set_alignment(setup.alignment);
+		return;
+	}
+
+	t_town_type_set const& alignments = header.alignments[setup.color];
+	int                    count = alignments.count();
+
+	if (count == 0)
+	{
+		player.set_alignment(random(k_town_type_count));
+		return;
+	}
+
+	count = random(count);
+
+	t_town_type alignment;
+
+	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
+	{
+		if (alignments[alignment] && --count < 0)
+			break;
+	}
+	player.set_alignment(alignment);
+}
+
 // Evidence: the debug build neither gives a player the map nor calls set_can_be_human.
 VA(0x004cf440, 0x451)
 bool t_adventure_map::set_players(t_map_header const& header, t_player_setup const* setups)
@@ -1015,36 +1043,6 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 		m_local_player = 0;
 		return true;
 	}
-}
-
-VA(0x004cf9a0, 0xe4)
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
-{
-	if (setup.alignment != k_town_none)
-	{
-		player.set_alignment(setup.alignment);
-		return;
-	}
-
-	t_town_type_set const& alignments = header.alignments[setup.color];
-	int                    count = alignments.count();
-
-	if (count == 0)
-	{
-		player.set_alignment(random(k_town_type_count));
-		return;
-	}
-
-	count = random(count);
-
-	t_town_type alignment;
-
-	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
-	{
-		if (alignments[alignment] && --count < 0)
-			break;
-	}
-	player.set_alignment(alignment);
 }
 
 // Evidence: this reader and the next two compare a member of the header with a small number
@@ -1166,7 +1164,7 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 			number++;
 		if (number >= m_players.size())
 			return false;
-		if (get<bool>(stream))
+		if (get<unsigned char>(stream))
 			m_players[number]->set_max_level(get<unsigned short>(stream));
 		else
 			m_players[number]->clear_max_level();
@@ -1315,18 +1313,6 @@ bool t_adventure_map::read_cut_scene_info_from_map(std::streambuf& stream, t_map
 		m_epilogue = t_scenario_cut_scene_info();
 	}
 	return true;
-}
-
-bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
-{
-	if (header.version < 23)
-	{
-		m_artifact_importance.clear();
-		m_parchment_importance.clear();
-		m_scroll_importance.clear();
-		return true;
-	}
-	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
@@ -1513,7 +1499,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	header.scenario_number = m_map_number;
 	header.is_multi_scenario = m_is_multi_scenario;
 	header.terrain_random_seed = m_terrain_random_seed;
-	header.id = random.get_seed();
+	header.random_seed = random.get_seed();
 	header.size = m_tiles.get_size();
 	header.map_name = get_map_name();
 	header.map_difficulty = get_map_difficulty();
@@ -1926,7 +1912,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 
 				if (!dialog->run_modal())
 				{
-					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_canceled);
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_cancelled);
 
 					put<unsigned char>(*message, color);
 					get_network_manager()->send(0, message);
@@ -1962,7 +1948,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_map_number = header.scenario_number;
 	m_is_multi_scenario = header.is_multi_scenario;
 	m_terrain_random_seed = header.terrain_random_seed;
-	random = t_random_number_generator(header.id);
+	random = t_random_number_generator(header.random_seed);
 	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
@@ -3510,7 +3496,9 @@ t_artifact_type t_adventure_map::get_random_potion()
 		}
 	}
 
-	int index = random(count);
+	int index = count;
+
+	index = random(index);
 
 	for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 	{
@@ -3847,7 +3835,10 @@ void t_adventure_map::calculate_ferry_groups() const
 
 					if (is_valid(center) && is_ocean(center))
 						points.push_back(center);
-					for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+
+					t_direction direction;
+
+					for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 					{
 						t_level_map_point_2d neighbor = center + get_direction_offset(direction);
 
@@ -3899,7 +3890,10 @@ void t_adventure_map::calculate_ferry_groups() const
 				calculate_ferry_groups_add_ferry(i->second, points, tested, group_number, group, ferry_points);
 				i++;
 			}
-			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+
+			t_direction direction;
+
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
 				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 
@@ -5152,21 +5146,6 @@ bool t_adventure_map::write_carryover_artifacts(std::streambuf& stream) const
 	return m_carry_in_artifacts.write(stream) && m_carry_out_artifacts.write(stream);
 }
 
-// Evidence: the game has only the copies in its callers.
-bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
-{
-	if (m_carry_in_data.get() != 0)
-	{
-		assert(m_carry_out_data.get() != 0);
-		put<bool>(stream, true);
-		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
-			return false;
-	}
-	else
-		put<bool>(stream, false);
-	return true;
-}
-
 VA(0x004e0620, 0x324)
 bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 {
@@ -5193,6 +5172,21 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 		m_carry_in_data = 0;
 		m_carry_out_data = 0;
 	}
+	return true;
+}
+
+// Evidence: the game has only the copies in its callers.
+bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
+{
+	if (m_carry_in_data.get() != 0)
+	{
+		assert(m_carry_out_data.get() != 0);
+		put<bool>(stream, true);
+		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
+			return false;
+	}
+	else
+		put<bool>(stream, false);
 	return true;
 }
 
@@ -5751,12 +5745,12 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	m_event_header = header;
 	buffer.reset_for_read();
 
-	t_inflate_filter               filter(buffer);
+	t_inflate_filter               stream(buffer);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
 	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);
 
-	if (!map->read(filter, handler, 0))
+	if (!map->read(stream, handler, 0))
 		return 0;
 	map->set_event_header(m_event_header);
 	map->stop_event_record();
@@ -5827,8 +5821,8 @@ void t_adventure_map::attach_event_to_adventure_map(t_adventure_object* object, 
 
 // The same for the events of the caravans, which are not objects of the map.
 //
-// Evidence: every caller has it inline, so the linker dropped its own copy; the name is
-// that of the function above.
+// Evidence: every caller has it inline, so the linker dropped its own copy; the name is that of the
+// function above. The words of its assertion are ours: add_caravan is only exact with one.
 void t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base* event)
 {
 	assert(event != 0);
@@ -6153,6 +6147,12 @@ void t_adventure_map::stop_event_record()
 	m_is_recording_events = false;
 }
 
+VA(0x004e4ca0, 0x7)
+void t_adventure_map::increment_event_tick()
+{
+	m_event_tick++;
+}
+
 // Takes all recorded events back, the last one first. The number of the player is not used.
 //
 // Evidence: the debug map has the name; the only caller has it inline, so the
@@ -6170,29 +6170,10 @@ void t_adventure_map::rollback_replay_events(int player_number)
 	}
 }
 
-VA(0x004e4ca0, 0x7)
-void t_adventure_map::increment_event_tick()
-{
-	m_event_tick++;
-}
-
 VA(0x004e4cb0, 0x7)
 unsigned int t_adventure_map::get_event_tick() const
 {
 	return m_event_tick;
-}
-
-// Evidence: the game has only the copies in its callers.
-bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
-{
-	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
-	{
-		if (!write_string16(stream, m_loss_condition_strings[color]))
-			return false;
-		if (!write_string16(stream, m_victory_condition_strings[color]))
-			return false;
-	}
-	return true;
 }
 
 VA(0x004e4cc0, 0xd7)
@@ -6217,6 +6198,19 @@ bool t_adventure_map::write_terrain_map(std::streambuf& stream) const
 				tile++;
 			}
 		}
+	}
+	return true;
+}
+
+// Evidence: the game has only the copies in its callers.
+bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
+{
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+	{
+		if (!write_string16(stream, m_loss_condition_strings[color]))
+			return false;
+		if (!write_string16(stream, m_victory_condition_strings[color]))
+			return false;
 	}
 	return true;
 }
@@ -6376,6 +6370,18 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
+bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
+{
+	if (header.version < 23)
+	{
+		m_artifact_importance.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
+		return true;
+	}
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
+}
+
 // Evidence: the game has only the copies in its callers.
 bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
@@ -6451,10 +6457,10 @@ void t_adventure_map::store_carry_out_data()
 				hero_data->set_player_color(player.get_color());
 				hero.store(*hero_data);
 				strip_extra_artifacts(*hero_data, m_carry_out_artifacts);
-				if (!is_first_human && !m_can_choose_position)
-					m_carry_out_data->add(hero_data, player.get_color());
-				else
+				if (is_first_human || m_can_choose_position)
 					m_carry_out_data->add_for_human(hero_data);
+				else
+					m_carry_out_data->add(hero_data, player.get_color());
 			}
 			else if (is_first_human || m_can_choose_position)
 			{
@@ -6614,6 +6620,10 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 	set_current_player(player_number);
 }
 
+// Retail bug: if an army without an owner began the saved combat, the next day begins here, but
+// nobody does for the next player what do_end_turn() does. A human gets no start_human_turn(): the
+// timed events of that day, the caravans, the messages, the limit of the turn and the automatic
+// save are lost. See t_saved_combat::launch.
 VA(0x004e5d80, 0x98)
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {

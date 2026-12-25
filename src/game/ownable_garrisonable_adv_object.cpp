@@ -355,6 +355,15 @@ void t_ownable_garrisonable_adv_object::read_postplacement(t_adventure_map& map)
 	t_creature_array::read_postplacement(map);
 }
 
+// Evidence: folded with t_creature_bank::on_event_record_start. The Mac version has it
+// at this place (0x3fa2c0).
+void t_ownable_garrisonable_adv_object::on_event_record_start()
+{
+	t_owned_adv_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 VA(0x007d5250, 0x2b)
 void t_ownable_garrisonable_adv_object::process_new_day()
 {
@@ -611,22 +620,6 @@ void t_ownable_garrisonable_adv_object::on_end_turn()
 	t_owned_adv_object::on_end_turn();
 }
 
-// Evidence: folded with t_adv_dwelling::update_state.
-void t_ownable_garrisonable_adv_object::update_state()
-{
-	t_owned_adv_object::update_state();
-	if (m_map != 0)
-		m_map->record_update_event(this, false);
-}
-
-// Evidence: folded with t_creature_bank::on_event_record_start.
-void t_ownable_garrisonable_adv_object::on_event_record_start()
-{
-	t_owned_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
-		m_map->cache_adventure_object_state(this);
-}
-
 VA(0x007d61c0, 0x8)
 t_skill_mastery t_ownable_garrisonable_adv_object::get_anti_stealth_level() const
 {
@@ -640,7 +633,7 @@ void t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army* army)
 
 	if (army == 0)
 	{
-		assert(get_map()->get_current_player_number() == get_owner_number());
+		assert(get_map()->get_local_player_number() == get_owner_number());
 		if (can_remove_garrison())
 			message = get_text("view_garrison");
 		else
@@ -723,4 +716,13 @@ bool t_ownable_garrisonable_adv_object::select_on_map()
 		return false;
 	window->center_view(get_position());
 	return true;
+}
+
+// Evidence: folded with t_adv_dwelling::update_state. The Mac version has it at
+// this place (0x3f88f0).
+void t_ownable_garrisonable_adv_object::update_state()
+{
+	t_owned_adv_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
 }

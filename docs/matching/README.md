@@ -124,9 +124,9 @@ functions with 65,880 calls:
 
 | The pair | What the Mac shows | Other than ours |
 | --- | --- | --- |
-| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions: 38 changed, 6 in units in work |
-| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write`, changed; `t_adventure_frame::game_over` |
-| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three; two changed, `t_adventure_frame::dig` is not exact with it |
+| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions, all changed |
+| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write` and `t_adventure_frame::game_over`, both changed |
+| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three, all changed. `t_adventure_frame::dig` also turns with the number of symbols in front of it |
 | the same, if the second base class only hands on to one table: `get_creature()`, `get_attack_range()` | nothing | |
 | `get()`, the conversion, `->` and `*` of a counted or cached pointer | nothing: both compilers copy them, one load is left | |
 | a const and a plain getter, or a twin in the base class, each with its own address | which one is called | none |
@@ -505,6 +505,7 @@ the names. A namespace has a table of its own with 256 places, which stands at t
 that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the characters of the bare name, then
 `((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
+Of two names with the same place the one declared later comes first.
 
 ### Names and scopes from the programs without `/Yu`
 
@@ -537,6 +538,9 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
 - **The scope shows itself.** The number in the name of an unnamed namespace differs from build to build, so its block moves
   among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_save_problem`, the icons and `k_text_title` stand in front of
   the block in 1.0 and behind it in 1.1: they are global. In 1.x the texts of `main_menu` are global, in Complete they are not.
+  Every program holds the numbers of its namespaces, so the place of the block is known in each: that of `main_menu` stands at 377,
+  989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
+  front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
 
@@ -737,14 +741,20 @@ thing that shows its code:
 | nothing | 5 |
 
 Of the last five, two are in the debug map with other parameters (`add_map_renderer` and `add_renderer`, which Complete has expanded)
-and two in another class (`is_river` and `calculate_purchase_options`). Only `t_cross_campaign_carryover::load_carryover_file` is
-ours alone. The ten with another size are never called: `t_town::t_town()`, `t_bink_wrapper::write`, `shut_down`,
-`write_footprint`, `set_bitmaps`, the constructor of `t_adventure_event_set_owner` for an army, and `create`, `write`, `open` and
-`add` of `t_transition_mask`, `t_image_sequence_24`, `t_resource_shared_file` and `t_subtype_table`.
+and two in another class: `is_river` is the counterpart of `is_land`, which is exact and has the same size and calls there, and
+`calculate_purchase_options` has its size and all 15 calls with the plain numbers of artifacts that the class had in 2002. Only
+`t_cross_campaign_carryover::load_carryover_file` is ours alone. The ten with another size are never called: `t_town::t_town()`,
+`t_bink_wrapper::write`, `shut_down`, `write_footprint`, `set_bitmaps`, the constructor of `t_adventure_event_set_owner` for an army,
+and `create`, `write`, `open` and `add` of `t_transition_mask`, `t_image_sequence_24`, `t_resource_shared_file` and `t_subtype_table`.
+
+**The import tables tell of dropped functions, too.** LINK lists the functions of a DLL by the function of an object that uses them
+first: the functions from the last to the first, and inside a function in the order of its code. A dropped function counts. So a call
+of Windows, DirectX, Bink or Miles in a function that the game does not have can be disproved: the debug build's `shut_down` begins
+with `SetWindowLong`, but in Complete that name stands with those of `set_resolution`, which is behind it.
 
 A call in our unoptimized object is no proof that a function was expanded: `draw_map` calls `draw_passability` behind a condition
 that is always false, and the game has nothing of it. What the function refers to has to stand in the optimized caller, too. The
-campaign editor shows 57 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
+campaign editor shows 65 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
 
 ## The precompiled header
 
@@ -759,11 +769,11 @@ campaign editor shows 57 functions that no version of the game has ([how](second
 
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
-56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 51 constants
-of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)): 41 of the 51 are
-in order, and random names give 8 to 17. So at least ten others have wrong names, and so have `k_text_human` and
-`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`. The parts of the keys contain 30 of 33 names that
-fit, but for the wrong ones they give no more hits than chance, except for `k_text_credits`.
+56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 52 constants
+of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)). In `main_menu`
+12 names of 56 do not fit, and `k_frame` of `dialog_booty`. One of them is `k_text_human`: the text is "Player", and
+`k_text_default_player_name` fits all three windows that the programs give. With one fitting name for each of the 13, all variables of both
+units stand at the distances of the original, so nothing else is wrong there. But most of these names are choices, no findings.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:
@@ -873,6 +883,10 @@ the second row. A `typedef`, a reference or a pointer does not complete a class;
 by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
 of a template, first ask where its members are defined.
 
+Two more programs show such an order where Complete's own does not, because LINK took a member from another unit there:
+`homm4 debug-map UNIT` (`order`) for October 2002, and `homm4 second-target --editor --order UNIT` for the campaign editor of
+Complete ([what they agree in](second-target.md#the-order-of-its-functions)).
+
 **A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
 first round, what only a function template or a member of the second row asks for comes a round later. When a member stands in the
 first round of the original and in our second, something there asked for it that we lack. This need not be a function that LINK dropped.
@@ -932,9 +946,29 @@ copy, and the function moved to its next user. In the original it is a call, so 
   much earlier. The other editions of the game decide which: seven of them are seven draws, since of the pairs far apart any two
   editions agree in half. A pair that always stands the same way is close there, and one that turns is far apart. In `abstract_town.h`
   `t_ownable_continuous_event` was named behind the timed and the triggerable event, in `campaign_file_header.h`
-  `t_campaign_file_header` in front of `t_single_scenario_campaign_file_header`.
-  The attribute of `??_R3` turns with it: where a class has `t_uncopyable` twice among its bases, one class of the unit gets 5
-  ("ambiguous") and the others get 1.
+  `t_campaign_file_header` in front of `t_single_scenario_campaign_file_header`. In `overlay_adv_object_image.h` the 24-bit image comes
+  first, and both images of `underlay_adv_object_image.h` were named long before their subimages.
+  The pairs of deferred handlers turn in the seven editions as often as the calculated memory says, at every distance: 22 of 426
+  signs below 1 KB, where 21 are expected, and 83 of 359 at 2 to 3 KB, where 91 are. So their templates and the order of their first
+  uses are right, and what is wrong in those units is only where the memory starts.
+  In a unit with many thunks the place of a class among them is its address in the table, so distances can be read, too. In 26 units
+  885 distances between classes made one after the other differ from the calculated ones by 89 bytes on the average, 104 more or less.
+  So the templates of the handlers take what they took in the original, to about 2%.
+  Rules of style for all headers at once have few witnesses: only 54 pairs in 16 units hold a class that is named first by a forward
+  declaration. Refuted are the order of need, declarations directly in front of their use, and a typedef of `t_pointer_cache<T>` or
+  `t_abstract_cache<T>` in every header of a T. The 24-bit twin of a class comes first. Typedefs of pointers and vectors, friends and
+  the order of includes leave no trace that the editions could show.
+  Three places are open. One class of each pair was named much earlier, and it is not known in which header:
+  `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
+  `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
+  `t_memory_bitmap<t_pixel_24>` in `bitmap_raw`.
+  The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, at most one of a unit gets 5
+  ("ambiguous") and the others get 1. Among `t_abstract_resource_cache_data<T>` and the classes derived from it that is the first one
+  of the walk, whether it is written or not: 36 units have the 5 there, and in 6 no class has it, since one that is not written comes
+  first (often `t_bitmap_group_cache_data`). So the 5 says of the original which class had the lowest place, also between functions,
+  where the order says nothing: in `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is
+  at another class. For the windows with two such bases (`t_window` and `t_map_renderer`) this is not so: in 4 of 7 units a class that
+  is not written stands lower, and the one that is written has the 5 all the same. All of them are right.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In
@@ -942,7 +976,10 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **Tables of virtual functions, strings and variables** do not turn. A wrong place there is a wrong place in the source.
 - **A constructor or destructor written outside of its class** is an ordinary function. It is compiled where it stands and
   brings the table and the type information of its class there, also when it is expanded everywhere and LINK drops it.
-  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example.
+  `homm4 order` then says `no user there`. The two creators of battlefields in `combat_window` are an example. So for a class with
+  virtual functions the place of the constructor is proven where `homm4 order` and `homm4 data` agree. Tried on three constructors
+  that the debug build does not have (`t_scrollbar_button`, `t_artifact_execution_context`, `t_add_creature_action_context`):
+  written behind the class, each sends two destructors to a wrong place, so all three stand in the class.
 - **A static function** is compiled once compiled code refers to it. So its code stands behind its first user, wherever it is
   defined, and its address does not tell where that is. **It is defined in front of its first user, without a declaration.** All 434
   static functions in the map of the debug build (106 units) stand where such a definition puts them, several of one user in the order

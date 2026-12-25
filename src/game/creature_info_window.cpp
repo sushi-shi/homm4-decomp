@@ -73,17 +73,9 @@ void t_portrait_window::left_button_up(t_mouse_event const& event)
 	select();
 }
 
-// Nothing of the mouse goes on to the window behind. The next three are folded
-// with other empty functions.
+// Nothing of the mouse goes on to the window behind. This one, mouse_move and
+// mouse_leaving are folded with other empty functions.
 void t_portrait_window::left_double_click(t_mouse_event const& event)
-{
-}
-
-void t_portrait_window::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
-{
-}
-
-void t_portrait_window::mouse_move(t_mouse_event const& event)
 {
 }
 
@@ -97,6 +89,14 @@ void t_portrait_window::select()
 			return;
 		m_window->select_creature(m_slot);
 	}
+}
+
+void t_portrait_window::mouse_move(t_mouse_event const& event)
+{
+}
+
+void t_portrait_window::mouse_leaving(t_window* old_window, t_window* new_window, t_mouse_event const& event)
+{
 }
 
 VA(0x0064e450, 0xcc8)
@@ -140,12 +140,13 @@ t_creature_info_window::t_creature_info_window(t_screen_point const& point, t_cr
 	position.y = 0;
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		row = k_layouts[layout][i].row;
-		column = k_layouts[layout][i].column;
-
 		t_window*                   window = 0;
 		t_creature_portrait_window& portrait = m_portraits[i];
-		t_bitmap_layer const*       ring = rings[row][column];
+		t_bitmap_layer const*       ring;
+
+		row = k_layouts[layout][i].row;
+		column = k_layouts[layout][i].column;
+		ring = rings[row][column];
 
 		ring_origin = -ring->get_rect().top_left();
 		window = new t_portrait_window(portrait_rect + position + ring_origin, this, i);

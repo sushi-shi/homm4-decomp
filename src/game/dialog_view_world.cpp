@@ -203,51 +203,68 @@ namespace
 	t_icon_window_factory_ptr_table& get_icon_window_factory_ptr_table()
 	{
 		DATA(0x00aba280)
-		static t_icon_window_factory<t_flagged_icon_window> const alchemist_lab(k_icon_layer_mercury);
+		static t_icon_window_factory<t_flagged_icon_window> const k_alchemists_lab_factory(k_icon_layer_mercury);
 		DATA(0x00aba278)
-		static t_icon_window_factory<t_flagged_icon_window> const army(k_icon_layer_army);
+		static t_icon_window_factory<t_flagged_icon_window> const k_army_factory(k_icon_layer_army);
 		DATA(0x00aba270)
-		static t_icon_window_factory<t_simple_icon_window> const  artifact(k_icon_layer_artifacts);
+		static t_icon_window_factory<t_simple_icon_window> const  k_artifact_factory(k_icon_layer_artifacts);
 		DATA(0x00aba268)
-		static t_icon_window_factory<t_flagged_icon_window> const creature_dwelling(k_icon_layer_dwellings);
+		static t_icon_window_factory<t_flagged_icon_window> const k_creature_dwelling_factory(k_icon_layer_dwellings);
 		DATA(0x00aba260)
-		static t_icon_window_factory<t_simple_icon_window> const  crystal(k_icon_layer_crystal);
+		static t_icon_window_factory<t_simple_icon_window> const  k_crystal_factory(k_icon_layer_crystal);
 		DATA(0x00aba258)
-		static t_icon_window_factory<t_flagged_icon_window> const crystal_cavern(k_icon_layer_crystal);
+		static t_icon_window_factory<t_flagged_icon_window> const k_crystal_mine_factory(k_icon_layer_crystal);
 		DATA(0x00aba250)
-		static t_icon_window_factory<t_flagged_icon_window> const gem_pond(k_icon_layer_gems);
+		static t_icon_window_factory<t_flagged_icon_window> const k_gem_mine_factory(k_icon_layer_gems);
 		DATA(0x00aba248)
-		static t_icon_window_factory<t_simple_icon_window> const  gems(k_icon_layer_gems);
+		static t_icon_window_factory<t_simple_icon_window> const  k_gems_factory(k_icon_layer_gems);
 		DATA(0x00aba238)
-		static t_icon_window_factory<t_simple_icon_window> const  gold(k_icon_layer_gold);
+		static t_icon_window_factory<t_simple_icon_window> const  k_gold_factory(k_icon_layer_gold);
 		DATA(0x00aba230)
-		static t_icon_window_factory<t_flagged_icon_window> const gold_mine(k_icon_layer_gold);
+		static t_icon_window_factory<t_flagged_icon_window> const k_gold_mine_factory(k_icon_layer_gold);
 		DATA(0x00aba228)
-		static t_icon_window_factory<t_simple_icon_window> const  mercury(k_icon_layer_mercury);
+		static t_icon_window_factory<t_simple_icon_window> const  k_mercury_factory(k_icon_layer_mercury);
 		DATA(0x00aba220)
-		static t_icon_window_factory<t_simple_icon_window> const  ore(k_icon_layer_ore);
+		static t_icon_window_factory<t_simple_icon_window> const  k_ore_factory(k_icon_layer_ore);
 		DATA(0x00aba218)
-		static t_icon_window_factory<t_flagged_icon_window> const ore_pit(k_icon_layer_ore);
+		static t_icon_window_factory<t_flagged_icon_window> const k_ore_pit_factory(k_icon_layer_ore);
 		DATA(0x00aba210)
-		static t_icon_window_factory<t_flagged_icon_window> const sawmill(k_icon_layer_wood);
+		static t_icon_window_factory<t_flagged_icon_window> const k_sawmill_factory(k_icon_layer_wood);
 		DATA(0x00aba208)
-		static t_icon_window_factory<t_simple_icon_window> const  subterranean_gate(k_icon_layer_subterranean_gates);
+		static t_icon_window_factory<t_simple_icon_window> const  k_subterranean_gate_factory(k_icon_layer_subterranean_gates);
 		DATA(0x00aba200)
-		static t_icon_window_factory<t_simple_icon_window> const  sulfur(k_icon_layer_sulfur);
+		static t_icon_window_factory<t_simple_icon_window> const  k_sulfur_factory(k_icon_layer_sulfur);
 		DATA(0x00aba1f0)
-		static t_icon_window_factory<t_flagged_icon_window> const sulfur_dune(k_icon_layer_sulfur);
+		static t_icon_window_factory<t_flagged_icon_window> const k_sulfur_mine_factory(k_icon_layer_sulfur);
 		DATA(0x00aba1e8)
-		static t_icon_window_factory<t_simple_icon_window> const  teleporter(k_icon_layer_teleporters);
+		static t_icon_window_factory<t_simple_icon_window> const  k_teleporter_factory(k_icon_layer_teleporters);
 		DATA(0x00aba1e0)
-		static t_icon_window_factory<t_flagged_icon_window> const town(k_icon_layer_town);
+		static t_icon_window_factory<t_flagged_icon_window> const k_town_factory(k_icon_layer_town);
 		DATA(0x00aba1d8)
-		static t_icon_window_factory<t_simple_icon_window> const  wood(k_icon_layer_wood);
+		static t_icon_window_factory<t_simple_icon_window> const  k_wood_factory(k_icon_layer_wood);
 
 		DATA(0x00987b0c)
 		static t_icon_window_factory_ptr_table table = {
-			&alchemist_lab, &army, &artifact, &creature_dwelling, &crystal,           &crystal_cavern, &gem_pond,
-			&gems,          &gold, &gold_mine, &mercury,          &ore,               &ore_pit,        &sawmill,
-			&subterranean_gate,    &sulfur,    &sulfur_dune,      &teleporter,        &town,           &wood,
+			&k_alchemists_lab_factory,
+			&k_army_factory,
+			&k_artifact_factory,
+			&k_creature_dwelling_factory,
+			&k_crystal_factory,
+			&k_crystal_mine_factory,
+			&k_gem_mine_factory,
+			&k_gems_factory,
+			&k_gold_factory,
+			&k_gold_mine_factory,
+			&k_mercury_factory,
+			&k_ore_factory,
+			&k_ore_pit_factory,
+			&k_sawmill_factory,
+			&k_subterranean_gate_factory,
+			&k_sulfur_factory,
+			&k_sulfur_mine_factory,
+			&k_teleporter_factory,
+			&k_town_factory,
+			&k_wood_factory
 		};
 
 		return table;
@@ -926,16 +943,16 @@ namespace
 		return m_back_buffer;
 	}
 
-	VA(0x006fffd0, 0x13)
-	void t_mini_map_pane::on_rect_dirtied(t_screen_rect const& rect)
-	{
-		invalidate(rect);
-	}
-
 	// The view goes to where the mouse is.
 	void t_mini_map_pane::drag(t_screen_point const& point)
 	{
 		m_move_handler(m_renderer->mini_to_view(point) - m_renderer->get_viewport_rect().size() / 2);
+	}
+
+	VA(0x006fffd0, 0x13)
+	void t_mini_map_pane::on_rect_dirtied(t_screen_rect const& rect)
+	{
+		invalidate(rect);
 	}
 
 	char const* get_text_layout_name(t_adv_object_icon_type type)
@@ -972,6 +989,20 @@ namespace
 		return texts[type];
 	}
 
+	char const* get_icon_layout_name(t_adv_object_icon_type type)
+	{
+		assert(type >= 0 && type < k_icon_type_count);
+
+		DATA(0x00987bb8)
+		static char const* const icon_layout_names[k_icon_type_count] = {
+			"alchemist's_lab", "armies", "artifacts", "dwellings", "crystal", "crystal_mine", "gem_mine", "gems",
+			"gold", "gold_mine", "mercury", "ore", "ore_mine", "sawmill", "gates", "sulfur", "sulfur_mine",
+			"teleporters", "towns", "wood",
+		};
+
+		return icon_layout_names[type];
+	}
+
 	// Keeps the view on the map, or in the middle of it if the map is smaller.
 	VA(0x00700260, 0x96)
 	void clamp_map_viewport_pos(t_screen_point& point, t_screen_point const& size, t_screen_rect const& map_rect)
@@ -996,20 +1027,6 @@ namespace
 		}
 		else
 			point.y = map_rect.top + (map_size.y - size.y) / 2;
-	}
-
-	char const* get_icon_layout_name(t_adv_object_icon_type type)
-	{
-		assert(type >= 0 && type < k_icon_type_count);
-
-		DATA(0x00987bb8)
-		static char const* const icon_layout_names[k_icon_type_count] = {
-			"alchemist's_lab", "armies", "artifacts", "dwellings", "crystal", "crystal_mine", "gem_mine", "gems",
-			"gold", "gold_mine", "mercury", "ore", "ore_mine", "sawmill", "gates", "sulfur", "sulfur_mine",
-			"teleporters", "towns", "wood",
-		};
-
-		return icon_layout_names[type];
 	}
 }
 

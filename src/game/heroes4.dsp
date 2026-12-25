@@ -1823,7 +1823,7 @@ SOURCE=.\network_peer.cpp
 # End Source File
 # Begin Source File
 
-SOURCE=.\network_session.cpp
+SOURCE=.\new_class_dialog.cpp
 # End Source File
 # Begin Source File
 
@@ -4906,6 +4906,10 @@ SOURCE=..\..\include\game\owned_scriptable_adv_object.h
 # Begin Source File
 
 SOURCE=..\..\include\game\paint_surface.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\palette_creator.h
 # End Source File
 # Begin Source File
 

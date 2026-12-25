@@ -5,6 +5,10 @@
     homm4 link-diff --write    config/link_state.tsv: how much of each section is the original, for README.md, at the same offsets and
                                with each function and variable laid beside the one of its name (homm4.build.beside)
     homm4 link-diff --beside   the functions and variables that differ when each lies beside the one of its name
+    homm4 link-diff --causes   why each byte is not equal when each thing lies beside the one of its name, and all that is a mistake of
+                               ours (homm4.build.causes)
+    homm4 link-diff --in-order what is not equal in the data when each section lies at its place in the original, and where the room
+                               there does not fit ours: what the right order alone would not repair (homm4.build.in_order)
     homm4 link-diff --merged   the functions that LINK made one in one of the two images and not in the other, and what went into
                                the checksum of each (homm4.build.merged)
     homm4 link-diff --shifts N the first N places in .text where the distance to the original changes, why, and what each cause does
@@ -52,6 +56,8 @@ from typing import NamedTuple
 from homm4 import model
 from homm4.build import merged, vendor
 from homm4.build.beside import EQUAL, UNKNOWN, Beside
+from homm4.build.causes import Causes
+from homm4.build.in_order import InOrder
 from homm4.build.link import IMAGE
 from homm4.build.steps import CAUSES as STEP_CAUSES
 from homm4.build.steps import Walk
@@ -225,6 +231,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--shifts", type=int, metavar="N", help="the first N places where .text gets out of step, 0 for the sums alone")
     parser.add_argument("--cause", action="append", choices=STEP_CAUSES, help="only steps of this cause, with --shifts")
     parser.add_argument("--beside", action="store_true", help="what differs when each thing lies beside the one of its name")
+    parser.add_argument("--causes", action="store_true", help="why each byte that is not equal by name is not, and all mistakes")
+    parser.add_argument("--in-order", action="store_true", help="what the right order would not repair in the data")
     parser.add_argument("--merged", action="store_true", help="functions that are one in one image and several in the other")
     parser.add_argument("--write", action="store_true", help="write config/link_state.tsv")
     options = parser.parse_args(argv)
@@ -245,6 +253,14 @@ def main(argv: list[str] | None = None) -> int:
     images = Images()
     if options.beside:
         for line in Beside(images).lines():
+            print(line)
+        return 0
+    if options.causes:
+        for line in Causes(Beside(images)).lines():
+            print(line)
+        return 0
+    if options.in_order:
+        for line in InOrder(Beside(images), IMAGE.parent).lines():
             print(line)
         return 0
     if options.merged:

@@ -385,20 +385,6 @@ void t_ai_combat_data_cache::generate_attack_angles(t_combat_creature const& cre
 	trim(result, creature.get_combat_movement());
 }
 
-VA(0x0050cc90, 0x40)
-bool operator<(t_attack_angle const& left, t_attack_angle const& right)
-{
-	if (left.angle < right.angle)
-		return true;
-	if (left.angle > right.angle)
-		return false;
-	if (left.position.row < right.position.row)
-		return true;
-	if (left.position.row > right.position.row)
-		return false;
-	return left.position.column < right.position.column;
-}
-
 VA(0x0050ccd0, 0x13a)
 t_combat_creature_list const& t_ai_combat_data_cache::get_creature_interferes_with_list(t_combat_creature const& creature)
 {
@@ -1197,14 +1183,14 @@ static void mark_all_multi_headed_attacks(t_battlefield& battlefield, t_isometri
 			continue;
 		if (enemy->is_active(k_spell_song_of_peace))
 			continue;
-		if (enemy->has_ability(k_ability_hydra_strike) || enemy->has_ability(k_ability_3_headed_attack)
-		    || enemy->has_ability(k_ability_arc_breath_attack))
-		{
-			int    damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
-			double value = -creature.get_ai_value(damage);
+		if (!enemy->has_ability(k_ability_hydra_strike) && !enemy->has_ability(k_ability_3_headed_attack)
+		    && !enemy->has_ability(k_ability_arc_breath_attack))
+			continue;
 
-			mark_multi_headed_attacks(battlefield, map, creature, *enemy, value, cache);
-		}
+		int    damage = enemy->get_melee_damage(creature, enemy->get_combat_movement()) * enemy->get_attacks(false);
+		double value = -creature.get_ai_value(damage);
+
+		mark_multi_headed_attacks(battlefield, map, creature, *enemy, value, cache);
 	}
 }
 

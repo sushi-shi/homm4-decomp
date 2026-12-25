@@ -93,22 +93,6 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield)
 	initialize();
 }
 
-// Takes over the spells that work on the stack; only the guardian angel stays there.
-void t_combat_creature::transfer_spells(t_creature_stack* stack)
-{
-	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (!spell_is(spell, k_spell_property_combat, true))
-			continue;
-		if (stack->is_spell_active(spell))
-		{
-			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
-			if (spell != k_spell_guardian_angel)
-				stack->set_spell(spell, false);
-		}
-	}
-}
-
 VA(0x005eb4a0, 0x73d)
 t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army,
                                      double scale, bool defender)
@@ -566,6 +550,8 @@ static double get_estimated_hand_of_death_value(t_combat_creature const& caster,
 	return result;
 }
 
+// Retail bug: Fire Bolt has no value for the computer in the table of the spells. A caster who
+// knows nothing better counts as harmless.
 VA(0x005ec780, 0x31c)
 double t_combat_creature::get_ai_estimated_value(t_spell spell) const
 {
@@ -749,7 +735,7 @@ typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artif
 
 static void recharge_wands(t_combat_creature& creature)
 {
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const&                      artifact = creature.get_artifact(slot);
 		t_artifact_effect_list const&          effects = artifact.get_effects();
@@ -1277,7 +1263,7 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 
 			if (chance * number >= 500)
 			{
-				double factor = chance * 0.001 * number;
+				double factor = chance / 1000.0 * number;
 
 				damage += int(factor * creature->get_hit_points());
 			}
@@ -1414,6 +1400,18 @@ VA(0x005ef120, 0x79)
 int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
 {
 	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
+}
+
+// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
+// the spell active the number went down again, by the power of the spell or by `count`,
+// whichever is less. This version counts them all, so the angel finds no bodies of creatures
+// that were killed for good.
+//
+// Evidence: the code of July 2002 and of US 2.2 in both callers; its length is that of the 79 bytes
+// the debug build has more.
+void t_combat_creature::increase_permanent_death_count(int count)
+{
+	m_permanent_deaths += count;
 }
 
 // Dead in retail (never called): does the same as change_spell_points.
@@ -1681,12 +1679,6 @@ double t_combat_creature::get_combat_value() const
 	return sqrt(value * defense);
 }
 
-VA(0x005efea0, 0x8e)
-int t_combat_creature::get_hit_points() const
-{
-	return get_hit_points(k_spell_none);
-}
-
 int t_combat_creature::get_hit_points(t_spell ignored_spell) const
 {
 	int hit_points = m_creature_stack->get_hit_points();
@@ -1700,6 +1692,12 @@ int t_combat_creature::get_hit_points(t_spell ignored_spell) const
 	if (consider_active(k_spell_dragon_strength, k_spell_none, ignored_spell))
 		hit_points += hit_points;
 	return hit_points;
+}
+
+VA(0x005efea0, 0x8e)
+int t_combat_creature::get_hit_points() const
+{
+	return get_hit_points(k_spell_none);
 }
 
 int t_combat_creature::get_base_luck() const
@@ -1901,6 +1899,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 	case k_spell_summon_stinkbug:
 		duration = 1;
 		break;
+	// The text of the ability says one turn, that of the spell two.
 	case k_spell_terror:
 		duration = 2;
 		break;
@@ -2009,6 +2008,22 @@ void t_combat_creature::do_update_original_army(t_creature_array** armies)
 {
 	clear_all_spells(t_combat_action_message());
 	t_abstract_combat_creature::do_update_original_army(armies);
+}
+
+// Takes over the spells that work on the stack; only the guardian angel stays there.
+void t_combat_creature::transfer_spells(t_creature_stack* stack)
+{
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (!spell_is(spell, k_spell_property_combat, true))
+			continue;
+		if (stack->is_spell_active(spell))
+		{
+			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
+			if (spell != k_spell_guardian_angel)
+				stack->set_spell(spell, false);
+		}
+	}
 }
 
 VA(0x005f0950, 0x63)
@@ -2167,18 +2182,13 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		// Evidence: the debug build writes m_spell_effects[spell] each time: then its distances
-		// agree, and RTM gives the code of the game. SP5 copies its calls only with the references.
-		t_spell_effect& effect = m_spell_effects[spell];
-		bool&           is_influenced = effect.sources[k_spell_source_influence];
-
-		if (effect.is_active && is_influenced && !spells[spell])
+		if (m_spell_effects[spell].is_active && m_spell_effects[spell].sources[k_spell_source_influence] && !spells[spell])
 		{
-			is_influenced = false;
-			if (!effect.sources[k_spell_source_cast] && !effect.sources[k_spell_source_artifact])
+			m_spell_effects[spell].sources[k_spell_source_influence] = false;
+			if (!m_spell_effects[spell].sources[k_spell_source_cast] && !m_spell_effects[spell].sources[k_spell_source_artifact])
 				clear_spell(spell, t_combat_action_message());
 		}
-		if (!effect.is_active && spells[spell])
+		if (!m_spell_effects[spell].is_active && spells[spell])
 			set_spell(spell, t_combat_action_message(), 0, k_spell_source_influence);
 	}
 	m_defense_bonus += defense;
@@ -2235,6 +2245,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	return length >> 4;
 }
 
+// Retail bug: under the lowered bridge of an open gate lies the moat. Who stands there counts as
+// standing in the water, though the search for ways leaves out the cells with has_gate().
 static bool check_water(t_combat_creature const& creature)
 {
 	t_battlefield&            battlefield = creature.get_battlefield();
@@ -2837,18 +2849,6 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 		return false;
 	set_animation(k_combat_actor_action_flinch, message);
 	return true;
-}
-
-// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
-// the spell active the number went down again, by the power of the spell or by `count`,
-// whichever is less. This version counts them all, so the angel finds no bodies of creatures
-// that were killed for good.
-//
-// Evidence: the code of July 2002 and of US 2.2 in both callers; its length is that of the 79 bytes
-// the debug build has more.
-void t_combat_creature::increase_permanent_death_count(int count)
-{
-	m_permanent_deaths += count;
 }
 
 VA(0x005f3cb0, 0x6c)
@@ -3589,6 +3589,7 @@ void t_combat_creature::get_interfered_by_list(t_combat_creature_list& result, t
 VA(0x005f6a60, 0x5f)
 t_map_point_3d t_combat_creature::get_position_in_tower(t_stationary_combat_object* tower) const
 {
+	t_battlefield& battlefield = m_battlefield; // Dead in retail (never read)
 	t_map_point_3d position;
 	int            offset;
 
@@ -4699,7 +4700,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	::write(stream, m_unused_values, sizeof(m_unused_values));
 	put<short>(stream, m_block_chance);
 	put<short>(stream, m_default_spell);
-	put<unsigned char>(stream, m_is_defending);
+	put<signed char>(stream, m_is_defending);
 	put<short>(stream, m_defense_bonus);
 	::write(stream, m_defense_factors, sizeof(m_defense_factors));
 	put<unsigned char>(stream, m_got_bad_luck);

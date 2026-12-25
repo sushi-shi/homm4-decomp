@@ -73,7 +73,8 @@ t_counted_ptr<t_memory_buffer_counted> t_cross_campaign_carryover::get_data_buff
 //
 // Evidence: the initializer 0x00658840 constructs codecvt<char, char, int>::id behind
 // ctype<wchar_t>::id. Only a file stream names it, as in the 13 other units with this initializer:
-// so a function of this unit used one, and LINK dropped it. Nothing else shows it: the debug build
+// so a function of this unit used one, and LINK dropped it. Without such a function our initializer
+// has only its first half, up to 0x00658862. Nothing else shows it: the debug build
 // and the editors do not have the unit, the Mac's linker drops such functions, too, and US 2.2, the
 // first program with the class, has no room for another function.
 void t_cross_campaign_carryover::load_carryover_file(std::string& name)

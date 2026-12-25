@@ -197,11 +197,6 @@ void t_network_setup::initialize(t_window* parent)
 	init(rect);
 }
 
-void t_network_setup::back_clicked(t_button* button)
-{
-	close();
-}
-
 // Those that are not ready have to go.
 VA(0x006dd7b0, 0x282)
 void t_network_setup::begin(t_button* button)
@@ -246,6 +241,12 @@ void t_network_setup::begin(t_button* button)
 		get_network_manager()->kick_player(unready_players[i]);
 	if (m_is_host)
 		get_network_manager()->send(0, new t_network_message(k_message_begin_game));
+	close();
+}
+
+// Evidence: the Mac version has it at this place (0x6058d0).
+void t_network_setup::back_clicked(t_button* button)
+{
 	close();
 }
 
@@ -336,6 +337,8 @@ void t_network_setup::set_map_header(t_map_header const& header)
 	set_panel_handlers();
 }
 
+// Retail bug: nobody asks whether the player has been eliminated in the saved game. Who takes that
+// line can only watch.
 VA(0x006de060, 0x3e8)
 void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 {
@@ -689,7 +692,7 @@ void t_network_setup::guards_clicked(t_button* button)
 VA(0x006e13f0, 0x138)
 void t_network_setup::password_clicked(t_button* button)
 {
-	t_counted_ptr<t_network_message> message = new t_network_message(k_message_password);
+	t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_protection);
 
 	put(*message, button->is_pressed());
 	get_network_manager()->send(0, message);
@@ -931,6 +934,8 @@ void t_network_setup::kick_player(int index)
 	drop_player(m_player_ids[index]);
 }
 
+// Retail bug: it counts messages and not rows. Long ones take several rows, and the newest can
+// stand below the edge of the window.
 VA(0x006e2da0, 0x15d)
 void t_network_setup::add_chat_line(std::string const& line)
 {
@@ -1131,7 +1136,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		set_guards_move(get<bool>(*message));
 		return true;
 
-	case k_message_password:
+	case k_message_password_protection:
 		m_password_button->set_pressed(get<bool>(*message));
 		return true;
 

@@ -1,16 +1,16 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::get_default_visibility_data()	5168f41fe818	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
--::get_visibility_state(unsigned long, int)	80b32f34be9e	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
--::read_terrain_type(std::streambuf &, int)	e417975bf1a4	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
--::read_visibility_data(std::streambuf &, int)	ecf7a2192bb4	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
--::validate_range(t_type, t_minimum, t_maximum)	b61c278d9a59	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-compute_edge_light(int, int)	8e4eb5b49fe3	2002's form, and exact: its own k_pi, times 3 through 4, the light added at the end; compiled: all 4 calls, left 3 bytes in front of sqrt, not known
-t_abstract_tile::compute_default_visibility_data()	1f34846c7afe	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_anti_stealth(int) const	d15784cbd09f	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::get_visibility(int) const	2a34ad82246d	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::read(std::streambuf &, int)	a2094a2b01ad	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile::set_anti_stealth(int, t_skill_mastery)	ac2d4601c861	open: two asserts more, one of them with a condition of 6 bytes behind the change of team_num, text unknown; one 4-byte local more
-t_abstract_tile::set_visibility(int, t_tile_visibility, t_skill_mastery)	08a789022d5e	open: two asserts more, one behind the change of team_num and one behind the test of visibility, each with a condition of 6 bytes, text unknown; the first condition is 2 bytes longer. visibility itself changed (instead of state) fits the calls, but the release falls to 27.59
-t_abstract_tile::write(std::streambuf &) const	a3f56c1ea5b1	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
-t_abstract_tile_vertex::compute_default_light()	54b4c640a95e	read, read_terrain_type and the asserts as in 2002; the asserts of set_anti_stealth and set_visibility have three calls more there
+-::get_default_visibility_data()	5168f41fe818	read, read_terrain_type and the asserts as in 2002
+-::get_visibility_state(unsigned long, int)	80b32f34be9e	read, read_terrain_type and the asserts as in 2002
+-::read_terrain_type(std::streambuf &, int)	e417975bf1a4	read, read_terrain_type and the asserts as in 2002
+-::read_visibility_data(std::streambuf &, int)	ecf7a2192bb4	read, read_terrain_type and the asserts as in 2002
+-::validate_range(t_type, t_minimum, t_maximum)	b61c278d9a59	read, read_terrain_type and the asserts as in 2002
+compute_edge_light(int, int)	b18cbe7507e0	equal to 2002 in size and calls: a local integer constant in front of the edge length (7 bytes; its 4 bytes of frame bring rep stosd, 4 bytes less). That it is the range of the light is our reading, and so is its place among the constants; compiled: Complete and the Chinese edition do not change; before: 2002's form, and exact: its own k_pi, times 3 through 4, the light added at the end; compiled: all 4 calls, left 3 bytes in front of sqrt, not known
+t_abstract_tile::compute_default_visibility_data()	1f34846c7afe	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_anti_stealth(int) const	d15784cbd09f	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::get_visibility(int) const	2a34ad82246d	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::read(std::streambuf &, int)	a2094a2b01ad	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile::set_anti_stealth(int, t_skill_mastery)	3fdeeaae5e4f	compiled with an assertion behind the change of team_num and one behind the test of state, and new_state counted from level: equal to 2002 in size and calls when the lines are above 128, as here 3 bytes less at each of the three; the texts of the two conditions are ours; Complete and the Chinese edition: exact; before: open: two asserts more, one of them with a condition of 6 bytes behind the change of team_num, text unknown; one 4-byte local more
+t_abstract_tile::set_visibility(int, t_tile_visibility, t_skill_mastery)	ac1121bd1142	compiled with an assertion behind the change of team_num and one behind new_state, both conditions ours, state changed instead of visibility: equal to 2002 in size and calls; Complete and the Chinese edition: exact; several orders of the last statements satisfy all three, this one is like set_anti_stealth; before: open: two asserts more, one behind the change of team_num and one behind the test of visibility, each with a condition of 6 bytes, text unknown; the first condition is 2 bytes longer. visibility itself changed (instead of state) fits the calls, but the release falls to 27.59
+t_abstract_tile::write(std::streambuf &) const	a3f56c1ea5b1	read, read_terrain_type and the asserts as in 2002
+t_abstract_tile_vertex::compute_default_light()	54b4c640a95e	read, read_terrain_type and the asserts as in 2002

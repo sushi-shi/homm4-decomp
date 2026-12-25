@@ -255,9 +255,9 @@ DATA(0x00abe280)
 t_external_string const k_text_invalid_password("multiplayer_invalid_password");
 DATA(0x00abe200)
 t_external_string const k_text_old_version("multiplayer_load_old_version");
-}
 DATA(0x00abe0b0)
-static t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
+t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
+}
 
 VA(0x0076b570, 0xb6)
 t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups,
@@ -1261,6 +1261,8 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
+// The map after the one that was won. Unset after the last one, and also after "Cancel" in the
+// window of the next map. Then the victory is lost, for nothing has saved it.
 VA(0x00771070, 0x6d1)
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
 {
@@ -1915,7 +1917,7 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 	case k_message_wrong_password:
 		net_wrong_password(message.get());
 		return true;
-	case k_message_password_canceled:
+	case k_message_password_cancelled:
 		net_password_cancelled(message.get());
 		return true;
 	default:
@@ -1985,7 +1987,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 
 	if (result == 0)
 	{
-		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_canceled);
+		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_cancelled);
 
 		put(*answer, static_cast<unsigned char>(color));
 		get_network_manager()->send(0, answer);

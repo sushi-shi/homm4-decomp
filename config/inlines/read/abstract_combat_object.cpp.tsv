@@ -7,7 +7,7 @@ t_abstract_combat_object::fade_out(t_battlefield &, const t_combat_action_messag
 t_abstract_combat_object::fade_out(t_battlefield &, t_handler, const t_combat_action_message &)	8ad302c6bb08	equal to 2002
 t_abstract_combat_object::get_attackable_object()	44f218f2509f	equal to 2002
 t_abstract_combat_object::get_compound_object() const	44f218f2509f	equal to 2002
-t_abstract_combat_object::get_depth() const	bb0904162788	2002 has one local of 4 bytes more that nobody reads (+3 at the start); the rest is equal; compiled: the 4 calls agree, left one difference of 3 bytes, a place in the frame
+t_abstract_combat_object::get_depth() const	3476d4f37bfe	equal to 2002: the size has a variable of its own beside the footprint's; one unused int in its place would be equal too; before: 2002 has one local of 4 bytes more that nobody reads (+3 at the start); the rest is equal; compiled: the 4 calls agree, left one difference of 3 bytes, a place in the frame
 t_abstract_combat_object::get_normal_alpha() const	84e9d097be4f	equal to 2002
 t_abstract_combat_object::get_version()	8b3316bdc822	Complete's own
 t_abstract_combat_object::hinders_movement() const	471923a36e09	equal to 2002

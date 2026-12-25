@@ -1,13 +1,16 @@
 # homm4-decomp
 
-> **Work in progress.** Nearly every function of `heroes4.exe` matches; the
-> remaining functions, the data and the link are being reconstructed.
+> **Work in progress.** Every function of `heroes4.exe` has been matched. The
+> finished file is not identical to the original yet.
 
 C++ reconstruction of **Heroes of Might and Magic IV Complete**
 (`heroes4.exe`, New World Computing, 2002), built with the original Visual C++
 6.0 SP5 toolchain under Wine. The linker map of a debug build of October 2002
 is the reference for names and source structure. Retail bytes are
 authoritative. Supply your own executables.
+
+**To read or build the game, use
+[`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0).**
 
 ## Match status
 
@@ -17,7 +20,7 @@ authoritative. Supply your own executables.
 
 - Functions exact: 23,570 / 23,570 (100.00%), 100.00% of the code by size
 - Not solved: 2 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 16.24% of the file identical to the original at the same offsets (1,118,763 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-25
+- Linked executable: 15.64% of the file identical to the original at the same offsets (1,077,459 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-25
 
 <details><summary>Details</summary>
 
@@ -25,7 +28,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,567 |   99.99% | last measured score                            |
+| CUR   |          23,569 |   99.99% | last measured score                            |
 | MAX   |          23,570 |  100.00% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
@@ -36,11 +39,11 @@ changed in the file later. GOG also wrote `.rsrc` anew; there the section of the
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
 | headers    |         4,092 / 4,096 |    99.90% |                      4,096 / 4,096 |                                  |
-| `.text`    |   284,526 / 5,697,536 |     4.99% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,258 (differs) |
-| `.rdata`   |     756,377 / 876,544 |    86.29% |                  876,544 / 876,544 |                873,690 / 873,690 |
-| `.data`    |      61,480 / 294,912 |    20.84% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
+| `.text`    |   256,364 / 5,697,536 |     4.49% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,242 (differs) |
+| `.rdata`   |     758,002 / 876,544 |    86.47% |                  876,544 / 876,544 |                873,690 / 873,690 |
+| `.data`    |      46,713 / 294,912 |    15.83% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
 | `.rsrc`    |       12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 1,118,763 / 6,885,376 |    16.24% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 1,077,459 / 6,885,376 |    15.64% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -56,9 +59,9 @@ are proven, which only GameSpy's own kit shows and which are chosen stands in
 
 | Section  |              Equal |         Unknown |      Different |      Stand-ins |
 | :------- | -----------------: | --------------: | -------------: | -------------: |
-| `.text`  | 5,547,736 (97.42%) | 106,314 (1.86%) | 15,776 (0.27%) | 24,368 (0.42%) |
-| `.rdata` |   863,158 (98.79%) |   8,646 (0.98%) |  1,738 (0.19%) |    148 (0.01%) |
-| `.data`  |   277,736 (94.17%) |  15,266 (5.17%) |    806 (0.27%) |  1,104 (0.37%) |
+| `.text`  | 5,539,968 (97.29%) | 106,314 (1.86%) | 23,544 (0.41%) | 24,368 (0.42%) |
+| `.rdata` |   862,768 (98.74%) |   8,563 (0.98%) |  2,211 (0.25%) |    148 (0.01%) |
+| `.data`  |   277,634 (94.14%) |  15,264 (5.17%) |    898 (0.30%) |  1,116 (0.37%) |
 
 | Module       | Units |       Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | ------------------------: | --------: |
@@ -82,12 +85,10 @@ The scores of each function are in [config/match_baseline.tsv](config/match_base
 
 ## Branches
 
-```text
-decomp-complete-3.0 (you are here) --homm4 clean--> source-complete-3.0
-```
-
-- [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#branches) — Complete 3.0 `heroes4.exe` (Dec 2002), VC6 SP5
-- [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) — the same program as ordinary C++ to read and build, without the decompilation's marks and tools. It is [generated](docs/tooling/clean-source.md) from this branch
+| Branch | Contents |
+| --- | --- |
+| `decomp-complete-3.0` | The reconstruction, its evidence and tools |
+| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools, [generated](docs/tooling/clean-source.md) from this branch |
 
 The other branches will follow those of
 [homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): small
@@ -102,6 +103,9 @@ optional. Supply your own copies; sizes and SHA-256 hashes are pinned in
 - `heroes4.exe`: English Complete 3.0 from GOG (VC6 SP5, zlib with SP3, Dec 2002)
 - `heroes4.exe`: Traditional Chinese Complete 3.0 (VC6 without a service pack), a [second target](docs/matching/second-target.md)
 - `heroes4.exe`: Simplified Chinese 1.1 (VC6)
+=======
+- `heroes4.exe`: English 2.2 (VC6 SP5). It tells `homm4 mac` what changed between the versions
+- `Heroes 4.pef`: 2.2.2 for the Mac, PowerPC (CodeWarrior). It shows [helpers that it still calls](docs/matching/mac-program.md)
 - `campaign_editor.exe`: the editor of Complete 3.0 from GOG (VC6 SP5), which has
   [functions that the game dropped](docs/matching/second-target.md#the-campaign-editor-of-complete)
 
@@ -151,8 +155,6 @@ commands are those of homm3-decomp wherever both projects have them.
 - [File formats](docs/formats/README.md) and
   [how data flows through the tools](docs/tooling/data-flow.md)
 - Contributor rules and the full method are in [AGENTS.md](AGENTS.md)
-| `heroes4.exe` | 2.2, English. Optional: tells `homm4 mac` what changed between the versions. | Visual C++ 6.0 SP5 |
-| `Heroes 4.pef` | 2.2.2 for the Mac, PowerPC. Optional: shows [helpers that it still calls](docs/matching/mac-program.md). | CodeWarrior |
 
 ## License
 

@@ -295,7 +295,7 @@ public:
 	void                      open_spellbook(t_window* window);
 	void                      preload_flinch(t_combat_creature& creature);
 	void                      preload_flinch(t_combat_creature& creature, t_direction direction);
-	void                      remote_action_started(unsigned int action_id);
+	void                      remote_action_started(unsigned long action_id);
 	void                      sanctuary_cast(bool defender);
 	void                      select_next_creature();
 	void                      select_targets(t_combat_creature_list const& targets);
@@ -721,8 +721,8 @@ protected:
 	t_bitmap_cursor                                      m_info_cursor;
 	bool                                                 m_is_sea_battle;
 	bool                                                 m_is_town_battle;
-	unsigned int                                         m_remote_action_id;
-	unsigned int                                         m_action_id;
+	unsigned long                                        m_remote_action_id;
+	unsigned long                                        m_action_id;
 	t_counted_ptr<t_combat_creature>                     m_last_moused_creature;
 	bool                                                 m_last_side_is_defender;
 	t_owned_ptr<t_combat_random_number_generator>        m_random;

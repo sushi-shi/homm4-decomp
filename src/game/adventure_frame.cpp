@@ -131,13 +131,11 @@
 #include "turn_duration_timer.h"
 #include "windows_game.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 #include "va.h"
 
 extern t_animation_cache g_sample_cursor;
-static void              execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
-static bool              possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
 
 // Dead in retail (never read).
 DATA(0x00a992a8)
@@ -420,18 +418,17 @@ t_win_lose_window::t_win_lose_window(t_window* parent, t_handler handler)
 	m_input_handler->set_input_handler(cancel_handler);
 	switch (parent->get_width())
 	{
-	default:
-		m_origin.x = 0;
-		m_origin.y = 0;
+	case 1024:
+		m_origin.x = 112;
+		m_origin.y = 84;
 		break;
 	case 1280:
 		m_origin.x = 240;
 		m_origin.y = 212;
 		break;
-	case 1024:
-		m_origin.x = 112;
-		m_origin.y = 84;
-		break;
+	default:
+		m_origin.x = 0;
+		m_origin.y = 0;
 	}
 }
 
@@ -1198,7 +1195,7 @@ t_adventure_map* t_adventure_frame::get_map() const
 VA(0x004a9d10, 0xc4)
 void t_adventure_frame::move_selected_army(t_button* button)
 {
-	if (m_selected_army.get() != 0 && m_map_window->get_object_mover() == 0)
+	if (m_selected_army.get() != 0 && !get_map_window()->get_object_mover())
 	{
 		if (get_selected_army() == 0)
 			select_army(m_selected_army.get());
@@ -1384,9 +1381,7 @@ void t_adventure_frame::dig()
 		return;
 	}
 
-	t_creature_array& creatures = army->get_creatures();
-
-	if (creatures.get_movement() < creatures.get_max_movement())
+	if (army->get_movement() < army->get_max_movement())
 	{
 		t_counted_ptr<t_basic_dialog> dialog;
 
@@ -1397,7 +1392,7 @@ void t_adventure_frame::dig()
 		dialog->run_modal();
 		return;
 	}
-	creatures.expend_all_movement();
+	army->expend_all_movement();
 	refresh_path();
 
 	int                 number = random(2);
@@ -1880,8 +1875,8 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
                                                                         t_town_list& occupied_towns,
                                                                         int&         occupied_count) const
 {
-	t_adventure_map*              map = get_map();
-	t_player&                     player = map->get_current_player();
+	t_adventure_map const*        map = get_map();
+	t_player const&               player = map->get_current_player();
 	int                           player_number = map->get_current_player_number();
 	t_caravan_set                 caravans = player.get_caravans();
 	t_caravan_set::iterator       i;
@@ -2885,7 +2880,7 @@ void t_adventure_frame::do_town_dialog(t_town* town, t_army* army)
 
 		is_computer = owner != 0 && owner->is_computer();
 	}
-	if (m_selected_army.get() != 0 && !is_computer)
+	if (m_selected_army.get() != 0 && town != 0 && !is_computer)
 	{
 		t_level_map_point_2d const& position = m_selected_army->get_creatures().get_position();
 
@@ -3041,6 +3036,42 @@ static std::string get_skill_name(t_skill_type skill)
 	return name.substr(6); // without "Basic "
 }
 
+VA(0x004b8a20, 0x3cd)
+static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill)
+{
+	t_hero*            hero = army_and_hero.second;
+	std::string        text;
+	std::list<t_skill> skills; // that the hero has still to learn, the last one first
+	bool               first = true;
+
+	skills.push_back(skill);
+	while (!skills.empty())
+	{
+		skill = skills.back();
+		skills.pop_back();
+		if (hero->get_skill(skill.type) >= skill.mastery)
+			continue;
+
+		std::vector<t_skill> const& requirements = get_requirements(skill);
+
+		hero->learn_skill(skill, army_and_hero.first->get_owner());
+		for (std::vector<t_skill>::const_iterator i = requirements.begin(); i != requirements.end(); i++)
+		{
+			if (hero->get_skill(i->type) < i->mastery)
+				skills.push_back(*i);
+		}
+		if (!first)
+			text = ", " + text;
+		text = get_name(skill) + text;
+		first = false;
+	}
+	text = " learned " + text;
+	text = hero->get_name(false) + text;
+	ok_dialog(text);
+	hero->update_class(army_and_hero.first->get_owner());
+	army_and_hero.first->update_state();
+}
+
 VA(0x004b87a0, 0x280)
 static void choose_skill_level_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill_type skill, t_window* window)
 {
@@ -3083,6 +3114,20 @@ static void choose_skill_type_cheat(std::pair<t_army*, t_hero*> army_and_hero, t
 		handler();
 	else
 		menu->open(get_mouse_position(window));
+}
+
+// Evidence: the debug map has the name; every caller has it inline, so the
+// linker dropped its own copy.
+static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
+{
+	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
+		return false;
+	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
+	{
+		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
+			return true;
+	}
+	return false;
 }
 
 VA(0x004b7440, 0xfe8)
@@ -3165,56 +3210,6 @@ void learn_skill_cheat(t_army* army, int slot, t_window* window)
 		handler();
 	else
 		menu->open(get_mouse_position(window));
-}
-
-VA(0x004b8a20, 0x3cd)
-static void execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill)
-{
-	t_hero*            hero = army_and_hero.second;
-	std::string        text;
-	std::list<t_skill> skills; // that the hero has still to learn, the last one first
-	bool               first = true;
-
-	skills.push_back(skill);
-	while (!skills.empty())
-	{
-		skill = skills.back();
-		skills.pop_back();
-		if (hero->get_skill(skill.type) >= skill.mastery)
-			continue;
-
-		std::vector<t_skill> const& requirements = get_requirements(skill);
-
-		hero->learn_skill(skill, army_and_hero.first->get_owner());
-		for (std::vector<t_skill>::const_iterator i = requirements.begin(); i != requirements.end(); i++)
-		{
-			if (hero->get_skill(i->type) < i->mastery)
-				skills.push_back(*i);
-		}
-		if (!first)
-			text = ", " + text;
-		text = get_name(skill) + text;
-		first = false;
-	}
-	text = " learned " + text;
-	text = hero->get_name(false) + text;
-	ok_dialog(text);
-	hero->update_class(army_and_hero.first->get_owner());
-	army_and_hero.first->update_state();
-}
-
-// Evidence: the debug map has the name; every caller has it inline, so the
-// linker dropped its own copy.
-static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
-{
-	if (hero->get_skill(primary_skill) == k_mastery_none && hero->get_primary_skill_count() >= k_primary_skill_limit)
-		return false;
-	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
-	{
-		if (hero->get_skill(skill) < k_mastery_grandmaster && get_primary_skill(skill) == primary_skill)
-			return true;
-	}
-	return false;
 }
 
 // Evidence: the debug map has the name; the only caller has it inline, so the
@@ -3589,6 +3584,26 @@ void t_adventure_frame::replay_turn_finish()
 	}
 }
 
+// Evidence: the debug map has the name; the only caller has it inline, so the
+// linker dropped its own copy. The registers of the caller ask for the reference to the traits. The
+// debug build does not have the test of the expansion.
+bool create_creature_cheat(int command, t_creature_array& army)
+{
+	for (int i = 0; i < k_creature_cheat_count; i++)
+	{
+		if (k_creature_cheats[i][0] == command)
+		{
+			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
+			t_creature_traits const& traits = get_traits(type);
+
+			if (traits.expansion <= get_installed_expansion())
+				army.add(type, 20);
+			return true;
+		}
+	}
+	return false;
+}
+
 // Evidence: key_down tests m_playback once more before both calls.
 void t_adventure_frame::pause_playback()
 {
@@ -3756,26 +3771,6 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 	case k_cheat_sword_of_the_gods:
 		artifact = get_default_artifact(k_artifact_sword_of_the_gods);
 		return true;
-	}
-	return false;
-}
-
-// Evidence: the debug map has the name; the only caller has it inline, so the
-// linker dropped its own copy. The registers of the caller ask for the reference to the traits. The
-// debug build does not have the test of the expansion.
-bool create_creature_cheat(int command, t_creature_array& army)
-{
-	for (int i = 0; i < k_creature_cheat_count; i++)
-	{
-		if (k_creature_cheats[i][0] == command)
-		{
-			t_creature_type          type = static_cast<t_creature_type>(k_creature_cheats[i][1]);
-			t_creature_traits const& traits = get_traits(type);
-
-			if (traits.expansion <= get_installed_expansion())
-				army.add(type, 20);
-			return true;
-		}
 	}
 	return false;
 }
@@ -4105,7 +4100,7 @@ void t_adventure_frame::select_first_item()
 VA(0x004be3e0, 0x27f)
 void t_adventure_frame::keyboard_move_army(t_direction direction)
 {
-	if (m_selected_army.get() != 0 && m_map_window->get_object_mover() == 0)
+	if (m_selected_army.get() != 0 && !get_map_window()->get_object_mover())
 	{
 		t_adv_map_point position = m_selected_army->get_position();
 		t_adv_map_point point = position + get_direction_offset(direction);
@@ -4399,7 +4394,7 @@ void t_adventure_frame::kingdom_trade()
 
 	for (int i = 0; i < m_map->get_player_count(); i++)
 	{
-		t_player& player = m_map->get_player(i);
+		t_player& player = *m_map->get_players()[i];
 
 		if (is_ally(&m_map->get_local_player(), &player))
 		{
@@ -4634,6 +4629,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 // of this one and of the next.
 bool t_adventure_frame::net_async_disconnected(long reason)
 {
+	DEBUG_MESSAGE("net_async_disconnected\n");
 	net_drop(0);
 	return true;
 }
@@ -4837,7 +4833,7 @@ void t_adventure_frame::net_game_over(t_counted_ptr<t_network_message> message)
 	}
 	if (!is_result_only)
 	{
-		if (get<bool>(*message) == true)
+		if (get<unsigned char>(*message) == true)
 		{
 			t_owned_ptr<t_memory_buffer> image;
 
@@ -5668,18 +5664,18 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 			{
 				t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
 
-				*message << true;
+				put<unsigned char>(*message, true);
 				*message << team;
 				get_network_manager()->send(0, message);
 			}
 
 			t_counted_ptr<t_network_message> message = new t_network_message(k_message_game_over);
 
-			*message << false;
+			put<unsigned char>(*message, false);
 			*message << team;
 			if (m_full_update_needed)
 			{
-				*message << true;
+				put<unsigned char>(*message, true);
 
 				t_memory_buffer buffer;
 
@@ -5689,7 +5685,7 @@ void t_adventure_frame::game_over(t_game_over_result result, int team, bool noti
 			}
 			else
 			{
-				*message << false;
+				put<unsigned char>(*message, false);
 
 				t_owned_ptr<t_memory_buffer> image(new t_memory_buffer);
 
@@ -5725,29 +5721,30 @@ void t_adventure_frame::toggle_players_as_ai(bool enabled)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
 	int                                          i;
+	t_player*                                    player;
 
 	if (enabled)
 	{
 		for (i = 0; i < players.size(); i++)
 		{
-			t_player& player = get_map()->get_player(i);
+			player = &get_map()->get_player(i);
 
-			s_saved_players[i].is_computer = player.is_computer();
-			s_saved_players[i].is_local = player.is_local();
-			s_saved_players[i].network_id = player.get_network_id();
-			player.set_local_flag(true);
-			player.set_computer(true);
+			s_saved_players[i].is_computer = player->is_computer();
+			s_saved_players[i].is_local = player->is_local();
+			s_saved_players[i].network_id = player->get_network_id();
+			player->set_local_flag(true);
+			player->set_computer(true);
 		}
 	}
 	else
 	{
 		for (i = 0; i < players.size(); i++)
 		{
-			t_player& player = get_map()->get_player(i);
+			player = &get_map()->get_player(i);
 
 			t_saved_player& saved = s_saved_players[i];
 
-			player.set_to_player(saved.is_computer, saved.is_local, saved.network_id);
+			player->set_to_player(saved.is_computer, saved.is_local, saved.network_id);
 		}
 	}
 }

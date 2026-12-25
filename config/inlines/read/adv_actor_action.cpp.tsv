@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::get_adv_actor_action_properties(t_adv_actor_action_id)	e21ea5ff32e1	compiled without the last three actions: equal
+-::get_adv_actor_action_properties(t_adv_actor_action_id)	e21ea5ff32e1	compiled with six actions in place of nine (prewalk, postwalk and full_walk are Complete's; which three is a guess, the number is proven by the 21 calls and the 1.1): equal
 -::t_adv_actor_action_properties::t_adv_actor_action_properties(const std::string &)	c98671ccf94a	read beside 2002, nothing lost
 get_adv_action(const std::string &)	10eeac0f13fd	read beside 2002, nothing lost
 get_adv_action_name(t_adv_actor_action_id)	0714b7bdf965	read beside 2002, nothing lost

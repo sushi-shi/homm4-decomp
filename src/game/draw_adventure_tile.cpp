@@ -34,8 +34,6 @@ namespace
 		void compute_masks();
 	};
 
-	DATA(0x00aba5ec) t_local_pixel_mask_viewer g_pixel_mask_viewer;
-
 	VA(0x007073d0, 0xac)
 	t_local_pixel_mask_viewer::t_local_pixel_mask_viewer()
 	{
@@ -62,6 +60,8 @@ namespace
 		               | (g_red_16_bit_mask & ~(g_red_16_bit_mask << 1));
 		g_inverted_low_bit_mask = ~g_low_bit_mask;
 	}
+
+	DATA(0x00aba5ec) t_local_pixel_mask_viewer g_pixel_mask_viewer;
 
 	VA(0x00707550, 0x28d)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,

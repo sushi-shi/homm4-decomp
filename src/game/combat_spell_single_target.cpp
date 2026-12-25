@@ -191,14 +191,6 @@ public:
 	virtual double ai_weight(t_combat_creature const& target) const;
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 };
-
-// The computer does not cast these.
-t_spell const k_simple_spells[] = {k_spell_fire_resistance, k_spell_luck, k_spell_magic_mirror, k_spell_magic_resistance,
-                                   k_spell_morale, k_spell_pain_mirror, k_spell_poison_attack, k_spell_quickness,
-                                   k_spell_speed, k_spell_strength, k_spell_terrain_walk};
-
-t_combat_spell_registration<t_simple_single_target_spell> const k_simple_registration(k_simple_spells,
-                                                                                     sizeof(k_simple_spells) / sizeof(t_spell));
 }
 
 t_simple_single_target_spell::t_simple_single_target_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
@@ -213,6 +205,17 @@ double t_simple_single_target_spell::ai_weight(t_combat_creature const& target) 
 double t_simple_single_target_spell::get_cancel_weight(t_combat_creature const& target) const
 {
 	return 0.0;
+}
+
+namespace
+{
+// The computer does not cast these.
+t_spell const k_simple_spells[] = {k_spell_fire_resistance, k_spell_luck, k_spell_magic_mirror, k_spell_magic_resistance,
+                                   k_spell_morale, k_spell_pain_mirror, k_spell_poison_attack, k_spell_quickness,
+                                   k_spell_speed, k_spell_strength, k_spell_terrain_walk};
+
+t_combat_spell_registration<t_simple_single_target_spell> const k_simple_registration(k_simple_spells,
+                                                                                     sizeof(k_simple_spells) / sizeof(t_spell));
 }
 
 namespace
@@ -1705,6 +1708,19 @@ public:
 };
 
 t_combat_spell_registration<t_spell_fortune> k_fortune_registration(k_spell_fortune);
+
+class t_spell_misfortune : public t_combat_spell_single_target
+{
+public:
+	t_spell_misfortune(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_misfortune> k_misfortune_registration(k_spell_misfortune);
 }
 
 VA(0x00619110, 0x1a0)
@@ -1746,22 +1762,6 @@ double t_spell_fortune::get_cancel_weight(t_combat_creature const& target) const
 	if (target.belongs_to_defender() == m_caster->get_controller())
 		return -value * get_friendly_weighing_factor(m_battlefield, m_caster->get_controller());
 	return value;
-}
-
-namespace
-{
-class t_spell_misfortune : public t_combat_spell_single_target
-{
-public:
-	t_spell_misfortune(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
-	{
-	}
-
-	virtual double ai_weight(t_combat_creature const& target) const;
-	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
-
-t_combat_spell_registration<t_spell_misfortune> k_misfortune_registration(k_spell_misfortune);
 }
 
 VA(0x00619480, 0xf3)
@@ -1822,6 +1822,19 @@ public:
 };
 
 t_combat_spell_registration<t_spell_mirth> const k_mirth_registration(k_spell_spiritual_fervor);
+
+class t_spell_sorrow : public t_combat_spell_single_target
+{
+public:
+	t_spell_sorrow(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+t_combat_spell_registration<t_spell_sorrow> const k_sorrow_registration(k_spell_sorrow);
 }
 
 VA(0x006196c0, 0x103)
@@ -1865,22 +1878,6 @@ double t_spell_mirth::get_cancel_weight(t_combat_creature const& target) const
 	if (target.belongs_to_defender() == m_caster->get_controller())
 		value = -value;
 	return value;
-}
-
-namespace
-{
-class t_spell_sorrow : public t_combat_spell_single_target
-{
-public:
-	t_spell_sorrow(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
-	{
-	}
-
-	virtual double ai_weight(t_combat_creature const& target) const;
-	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
-
-t_combat_spell_registration<t_spell_sorrow> const k_sorrow_registration(k_spell_sorrow);
 }
 
 VA(0x00619900, 0x1f4)
@@ -2028,6 +2025,22 @@ DATA(0x00aae7d8)
 t_combat_spell_registration<t_spell_haste> k_haste_registration(k_spell_haste);
 DATA(0x00aae7d4)
 t_combat_spell_registration<t_spell_haste> k_nature_haste_registration(k_spell_nature_haste);
+
+class t_spell_slow : public t_combat_spell_single_target
+{
+public:
+	t_spell_slow(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
+	{
+	}
+
+	virtual double ai_weight(t_combat_creature const& target) const;
+	virtual double get_cancel_weight(t_combat_creature const& target) const;
+};
+
+DATA(0x00aae7d0)
+t_combat_spell_registration<t_spell_slow> k_slow_registration(k_spell_slow);
+DATA(0x00aae7cc)
+t_combat_spell_registration<t_spell_slow> k_order_slow_registration(k_spell_order_slow);
 }
 
 VA(0x0061a050, 0x140)
@@ -2064,25 +2077,6 @@ double t_spell_haste::get_cancel_weight(t_combat_creature const& target) const
 	if (target.belongs_to_defender() != m_caster->get_controller())
 		value = -value;
 	return value;
-}
-
-namespace
-{
-class t_spell_slow : public t_combat_spell_single_target
-{
-public:
-	t_spell_slow(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
-	{
-	}
-
-	virtual double ai_weight(t_combat_creature const& target) const;
-	virtual double get_cancel_weight(t_combat_creature const& target) const;
-};
-
-DATA(0x00aae7d0)
-t_combat_spell_registration<t_spell_slow> k_slow_registration(k_spell_slow);
-DATA(0x00aae7cc)
-t_combat_spell_registration<t_spell_slow> k_order_slow_registration(k_spell_order_slow);
 }
 
 VA(0x0061a240, 0x1b2)
@@ -2281,8 +2275,6 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 };
 
-t_combat_spell_registration<t_potion_missile_spell> const k_potion_missile_registration(k_spell_bind_flyer);
-
 struct t_potion_spell_data
 {
 	t_spell                 spell;
@@ -2341,6 +2333,8 @@ void t_potion_missile_spell::cast_and_mirror(t_counted_ptr<t_combat_creature> ta
 
 namespace
 {
+t_combat_spell_registration<t_potion_missile_spell> const k_potion_missile_registration(k_spell_bind_flyer);
+
 class t_damage_spell : public t_combat_spell_single_target
 {
 public:

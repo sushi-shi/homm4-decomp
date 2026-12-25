@@ -21,7 +21,8 @@ byte by byte says little. The length of a unit is the sum of its functions, each
 What counts is how many functions stand in order, the wrong lengths and the missing bytes. How many stand at their address is chance
 as long as any length is wrong: a function is there only where everything in front of it adds up to zero. From the third image to
 the fourth that number fell from 431 to 208, while 49 more functions stood in order and the missing bytes fell from 7,328 to 944. So
-do not work on it before all lengths are right.
+do not work on it before all lengths are right. The bytes of `fold` are chance too, until every function is right that LINK saw
+(docs/matching/README.md, "What the choice among equal functions says").
 
 It reads the image and the map of the last `homm4 link` and compiles nothing. `homm4 order` compares the order inside a unit,
 `homm4 data` the data.
@@ -43,8 +44,10 @@ from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 
 CAUSES = ("length", "fold", "object", "missing", "ours only")
-#: A static initializer.
+#: What the compiler numbers in our objects: a static initializer, and there also what destroys a static variable of a function,
+#: which names.tsv calls after its variable.
 NUMBERED = re.compile(r"_\$E\d+$")
+NUMBERED_THERE = re.compile(r"_\$E\d+$|@\$A")
 
 
 class Finding(NamedTuple):
@@ -99,7 +102,7 @@ class Images:
         taken = set(self.place.values())
         for unit in self.here:
             theirs = [rva for rva in self.there[unit] if rva not in self.place
-                      and all(NUMBERED.match(name) for _, name in self.names[rva])]
+                      and all(NUMBERED_THERE.search(name) for _, name in self.names[rva])]
             ours = [rva for rva in self.here[unit] if rva not in taken and NUMBERED.match(self.titles[rva])]
             if len(theirs) == len(ours):
                 self.place |= zip(theirs, ours)
@@ -162,9 +165,10 @@ def whole(images: Images) -> None:
               f"{same:>18,} of {section.stored:>10,}")
     own = {rva for functions in images.there.values() for rva in functions}
     paired = sorted(own & images.place.keys())
+    alone = [rva for rva in paired if len(images.names[rva]) == 1 and images.place[rva] not in images.folded]
     print(f"[link-diff] {len(own):,} functions of the game, {len(paired):,} have a name of ours; "
-          f"{sum(images.place[rva] == rva for rva in paired)} stand at their address, "
-          f"{len(in_order([images.place[rva] for rva in paired])):,} in order")
+          f"{sum(images.place[rva] == rva for rva in paired)} stand at their address. Of {len(alone):,} that are not merged with "
+          f"others {len(in_order([images.place[rva] for rva in alone])):,} are in order")
     lists = [list(image.imports().values()) for image in (theirs, ours)]
     tables_ = [{dll: [name for other, name in rows if other == dll] for dll, _ in rows} for rows in lists]
     print(f"[link-diff] imports: {len(lists[0])} there, {len(lists[1])} here; the DLLs are "

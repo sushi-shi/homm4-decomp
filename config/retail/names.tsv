@@ -130,7 +130,7 @@ rva	kind	unit	name
 0xe9ee0	function	-	?_Xran@?$bitset@$0EK@@std@@ABEXXZ
 0xf0fe0	function	-	??0?$t_static_vector@H$0EK@@@QAE@XZ
 0xf2fc0	function	-	??0?$vector@Vt_tile_visibility_data@@V?$allocator@Vt_tile_visibility_data@@@std@@@std@@QAE@IABVt_tile_visibility_data@@ABV?$allocator@Vt_tile_visibility_data@@@1@@Z
-0x106b10	data	-	??0t_dialog_adv_spell_target@@QAE@PAVt_window@@PAVt_adventure_frame@@@Z
+0x106b10	function	-	??0t_dialog_adv_spell_target@@QAE@PAVt_window@@PAVt_adventure_frame@@@Z
 0x10a440	function	-	?accept@t_adventure_spell_effect@@$4PPPPPPPM@A@AEXAAVt_abstract_adv_object_visitor@@@Z
 0x10a570	function	-	?accept@t_adventure_spell_effect@@$4PPPPPPPM@CM@AEXAAVt_abstract_adv_object_visitor@@@Z
 0x13fe70	function	-	??_G?$t_bound_handler_2@Vt_army_info_window@@PAVt_creature_info_window@@H@@UAEPAXI@Z
@@ -342,7 +342,7 @@ rva	kind	unit	name
 0x2376c0	function	-	??Rt_combat_random_number_generator@@QAEHHHHHH@Z
 0x2377b0	function	-	?get@@YA?AUt_map_point_2d@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x23e940	function	-	?_Xran@?$bitset@$0FG@@std@@ABEXXZ
-0x247c20	data	-	?discard_argument@@YA?AV?$t_handler_1@W4t_creature_array_window_change_type@@@@PAVt_handler_base@@@Z
+0x247c20	function	-	?discard_argument@@YA?AV?$t_handler_1@W4t_creature_array_window_change_type@@@@PAVt_handler_base@@@Z
 0x247c90	function	-	??_G?$t_discard_handler_1@W4t_creature_array_window_change_type@@@@UAEPAXI@Z
 0x247cb0	function	-	??1?$t_discard_handler_1@W4t_creature_array_window_change_type@@@@UAE@XZ
 0x247d20	function	-	??1?$t_handler_base_1@W4t_creature_array_window_change_type@@@@UAE@XZ
@@ -431,7 +431,7 @@ rva	kind	unit	name
 0x2b4840	function	dialog_full_army	??_Gt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@UAEPAXI@Z
 0x2b4860	function	dialog_full_army	??1t_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@UAE@XZ
 0x2b6660	function	dialog_full_army	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@P823@AEXPAVt_button@@@Z@Z
-0x2b66c0	data	-	?bound_handler@@YA?AV?$t_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@AAVt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@P823@AEXABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@Z@Z
+0x2b66c0	function	-	?bound_handler@@YA?AV?$t_handler_2@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@AAVt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@P823@AEXABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@Z@Z
 0x2b67a0	function	dialog_full_army	??_E?$t_bound_handler_1@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@PAVt_button@@@@W7AEPAXI@Z
 0x2b67b0	function	dialog_full_army	??_E?$t_bound_handler_2@Vt_dialog_full_army@?%C:\Work\game\dialog_full_army.cpp663117815@@ABUt_drag_drop_validate_data@t_creature_array_window@@AA_N@@W7AEPAXI@Z
 0x2bc150	function	-	?bound_handler@@YA?AV?$t_handler_1@PAVt_text_edit_window@@@@AAVt_impl@t_high_score_dialog@@P823@AEXPAVt_text_edit_window@@@Z@Z

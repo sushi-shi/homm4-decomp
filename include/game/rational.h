@@ -29,70 +29,17 @@ template <class t_type>
 class t_rational
 {
 public:
-	t_rational(t_type numerator, t_type denominator)
-	{
-		m_numerator = numerator;
-		m_denominator = denominator;
-		normalize();
-	}
-	t_rational(t_type value)
-	{
-		m_numerator = value;
-		m_denominator = 1;
-	}
-	t_rational(t_rational const& other)
-	{
-		m_numerator = other.m_numerator;
-		m_denominator = other.m_denominator;
-	}
+	t_rational(t_type numerator, t_type denominator);
+	t_rational(t_type value);
+	t_rational(t_rational const& other);
 
-	t_type denominator() const
-	{
-		return m_denominator;
-	}
-	t_type numerator() const
-	{
-		return m_numerator;
-	}
+	t_type denominator() const;
+	t_type numerator() const;
 
-	t_rational& operator+=(t_rational const& other)
-	{
-		t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
-
-		m_numerator = m_numerator * (multiple / m_denominator) + other.m_numerator * (multiple / other.m_denominator);
-		m_denominator = multiple;
-		normalize();
-		return *this;
-	}
-	t_rational& operator-=(t_rational const& other)
-	{
-		t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
-
-		m_numerator = m_numerator * (multiple / m_denominator) - other.m_numerator * (multiple / other.m_denominator);
-		m_denominator = multiple;
-		normalize();
-		return *this;
-	}
-	t_rational& operator*=(t_rational const& other)
-	{
-		t_type divisor_1 = greatest_common_divisor(m_numerator, other.m_denominator);
-		t_type divisor_2 = greatest_common_divisor(other.m_numerator, m_denominator);
-
-		m_numerator = m_numerator / divisor_1 * (other.m_numerator / divisor_2);
-		m_denominator = m_denominator / divisor_2 * (other.m_denominator / divisor_1);
-		return *this;
-	}
-	t_rational& operator/=(t_rational const& other)
-	{
-		assert(other.m_numerator != 0);
-
-		t_type divisor_1 = greatest_common_divisor(m_numerator, other.m_numerator);
-		t_type divisor_2 = greatest_common_divisor(m_denominator, other.m_denominator);
-
-		m_numerator = m_numerator / divisor_1 * (other.m_denominator / divisor_2);
-		m_denominator = m_denominator / divisor_2 * (other.m_numerator / divisor_1);
-		return *this;
-	}
+	t_rational& operator+=(t_rational const& other);
+	t_rational& operator-=(t_rational const& other);
+	t_rational& operator*=(t_rational const& other);
+	t_rational& operator/=(t_rational const& other);
 
 	friend bool operator<(t_rational const& left, t_rational const& right)
 	{
@@ -128,24 +75,107 @@ public:
 	}
 
 private:
-	void normalize()
-	{
-		assert(m_denominator != 0);
-
-		t_type divisor = greatest_common_divisor(m_numerator, m_denominator);
-
-		m_numerator /= divisor;
-		m_denominator /= divisor;
-		if (m_denominator < 0)
-		{
-			m_numerator = -m_numerator;
-			m_denominator = -m_denominator;
-		}
-	}
+	void normalize();
 
 	t_type m_numerator;
 	t_type m_denominator;
 };
+
+template <class t_type>
+t_rational<t_type>::t_rational(t_type numerator, t_type denominator)
+{
+	m_numerator = numerator;
+	m_denominator = denominator;
+	normalize();
+}
+
+template <class t_type>
+t_rational<t_type>::t_rational(t_type value)
+{
+	m_numerator = value;
+	m_denominator = 1;
+}
+
+template <class t_type>
+t_rational<t_type>::t_rational(t_rational const& other)
+{
+	m_numerator = other.m_numerator;
+	m_denominator = other.m_denominator;
+}
+
+template <class t_type>
+t_type t_rational<t_type>::denominator() const
+{
+	return m_denominator;
+}
+
+template <class t_type>
+t_type t_rational<t_type>::numerator() const
+{
+	return m_numerator;
+}
+
+template <class t_type>
+t_rational<t_type>& t_rational<t_type>::operator+=(t_rational const& other)
+{
+	t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
+
+	m_numerator = m_numerator * (multiple / m_denominator) + other.m_numerator * (multiple / other.m_denominator);
+	m_denominator = multiple;
+	normalize();
+	return *this;
+}
+
+template <class t_type>
+t_rational<t_type>& t_rational<t_type>::operator-=(t_rational const& other)
+{
+	t_type multiple = least_common_multiple(m_denominator, other.m_denominator);
+
+	m_numerator = m_numerator * (multiple / m_denominator) - other.m_numerator * (multiple / other.m_denominator);
+	m_denominator = multiple;
+	normalize();
+	return *this;
+}
+
+template <class t_type>
+t_rational<t_type>& t_rational<t_type>::operator*=(t_rational const& other)
+{
+	t_type divisor_1 = greatest_common_divisor(m_numerator, other.m_denominator);
+	t_type divisor_2 = greatest_common_divisor(other.m_numerator, m_denominator);
+
+	m_numerator = m_numerator / divisor_1 * (other.m_numerator / divisor_2);
+	m_denominator = m_denominator / divisor_2 * (other.m_denominator / divisor_1);
+	return *this;
+}
+
+template <class t_type>
+t_rational<t_type>& t_rational<t_type>::operator/=(t_rational const& other)
+{
+	assert(other.m_numerator != 0);
+
+	t_type divisor_1 = greatest_common_divisor(m_numerator, other.m_numerator);
+	t_type divisor_2 = greatest_common_divisor(m_denominator, other.m_denominator);
+
+	m_numerator = m_numerator / divisor_1 * (other.m_denominator / divisor_2);
+	m_denominator = m_denominator / divisor_2 * (other.m_numerator / divisor_1);
+	return *this;
+}
+
+template <class t_type>
+void t_rational<t_type>::normalize()
+{
+	assert(m_denominator != 0);
+
+	t_type divisor = greatest_common_divisor(m_numerator, m_denominator);
+
+	m_numerator /= divisor;
+	m_denominator /= divisor;
+	if (m_denominator < 0)
+	{
+		m_numerator = -m_numerator;
+		m_denominator = -m_denominator;
+	}
+}
 
 inline int round_down(t_rational<int> const& value)
 {

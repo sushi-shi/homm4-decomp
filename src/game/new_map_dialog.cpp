@@ -743,6 +743,7 @@ void t_new_map_dialog::create_controls()
 	title->set_center_vertical(true);
 	m_name_button->set_released_image(title);
 
+	// Dead in retail (never read): 2002 has the two calls here.
 	t_screen_point title_origin = layer->get_rect().top_left();
 
 	m_name_button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_new_map_dialog::sort_maps), k_sort_name));
@@ -754,22 +755,22 @@ void t_new_map_dialog::create_controls()
 	m_show_allies = false;
 	m_show_map_type = true;
 
-	t_screen_point grid_origin;
+	t_screen_point position;
 	int            i = 0;
 	std::string    name;
 
-	grid_origin = layer->get_rect().top_left();
+	point = layer->get_rect().top_left();
 	m_items.reserve(k_line_count);
 	while (i < k_line_count)
 	{
 		name = format_string("map_%d", i + 1);
-		point = m_bitmaps->find(name)->get_rect().top_left() - grid_origin;
+		position = m_bitmaps->find(name)->get_rect().top_left() - point;
 
-		int name_x = point.x - m_line_rect.left;
+		int name_x = position.x - m_line_rect.left;
 
-		point.x = m_line_rect.left;
+		position.x = m_line_rect.left;
 		m_items.push_back(t_new_map_item(this, m_map_type_icons));
-		m_items[i].init(point, m_grid.get(), m_file_buttons, m_line_rect, name_x, i,
+		m_items[i].init(position, m_grid.get(), m_file_buttons, m_line_rect, name_x, i,
 		                bound_handler(*this, &t_new_map_dialog::file_clicked),
 		                bound_handler(*this, &t_new_map_dialog::file_double_clicked), m_column_width);
 		i++;
@@ -778,13 +779,13 @@ void t_new_map_dialog::create_controls()
 	t_bitmap_layer const* line_layer = m_bitmaps->find("vertical_line");
 	int                   line_width = line_layer->get_width();
 
-	point.x = m_grid->get_width() - line_width * 2 - m_column_width;
-	point.y = line_layer->get_rect().top - layer->get_rect().top;
-	point -= line_layer->get_rect().top_left();
+	position.x = m_grid->get_width() - line_width * 2 - m_column_width;
+	position.y = line_layer->get_rect().top - layer->get_rect().top;
+	position -= line_layer->get_rect().top_left();
 	for (int column = 0; column < 7; column++)
 	{
-		m_vertical_lines.push_back(new t_bitmap_layer_window(line_layer, point, m_grid.get(), true));
-		point.x -= m_column_width + line_width;
+		m_vertical_lines.push_back(new t_bitmap_layer_window(line_layer, position, m_grid.get(), true));
+		position.x -= m_column_width + line_width;
 	}
 
 	line_layer = m_bitmaps->find("scrollbar");

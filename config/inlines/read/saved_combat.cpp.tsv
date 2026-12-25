@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	by	note
 t_combat_context::allows_auto_arrange(bool) const	11664b9bcd20	h4-inline	read beside 2002, nothing lost
-t_combat_context::base_read(std::streambuf &, t_adventure_map &, int, t_saved_combat &)	daa409229e4f	h4-inline	read beside 2002, nothing lost
+t_combat_context::base_read(std::streambuf &, t_adventure_map &, int, t_saved_combat &)	e914dec38ca7	leaf5	named object as in 2002; is_remote is Complete's; before: read beside 2002, nothing lost
 t_combat_context::base_read(std::streambuf &, t_adventure_map &, t_saved_combat &)	7a58cbf43cce	h4-inline	read beside 2002, nothing lost
 t_combat_context::get_adventure_frame() const	70f4d06d25bf	h4-inline	read beside 2002, nothing lost
 t_combat_context::get_adventure_map() const	3821a6a660cf	h4-inline	read beside 2002, nothing lost
@@ -11,8 +11,17 @@ t_combat_context::save_allowed() const	471923a36e09	h4-inline	read beside 2002, 
 t_combat_context::t_combat_context(t_creature_array *, t_creature_array *, const t_adv_map_point &, t_town *, const t_ownable_garrisonable_adv_object *)	2db143ce9bb2	h4-inline	read beside 2002, nothing lost
 t_combat_context::~t_combat_context()	b4f911769096	h4-inline	read beside 2002, nothing lost
 t_combat_context_adv_object::get_type() const	44f218f2509f	h4-inline	read beside 2002, nothing lost
+t_combat_context_adv_object::on_combat_end(t_combat_result)	9b62e87196ef	leaf5	m_defender itself, as in 2002: equal now
+t_combat_context_adv_object::read(std::streambuf &, t_adventure_map &, t_saved_combat &)	ce48b77faac2	leaf5	named object as in 2002, equal now but for is_remote, which is Complete's
 t_combat_context_adv_object::save_allowed() const	11664b9bcd20	h4-inline	read beside 2002, nothing lost
 t_combat_context_adv_object::t_combat_context_adv_object()	b4f911769096	h4-inline	read beside 2002, nothing lost
 t_combat_context_adv_object::t_combat_context_adv_object(t_army *, t_creature_array *, const t_adv_map_point &, t_town *, const t_ownable_garrisonable_adv_object *)	9af5628a889f	h4-inline	read beside 2002, nothing lost
+t_combat_context_adv_object::write(std::streambuf &) const	0c60196a4695	leaf5	named id as in 2002; 2002 has a virtual function of m_army more in front of the second write (+75), Complete has none
 t_saved_combat::get_context() const	f1a20885d096	h4-inline	read beside 2002, nothing lost
+t_saved_combat::get_terrain_map()	e74dc4695235	leaf5	as in 2002, the member stands beyond 0x80 in Complete
+t_saved_combat::launch(t_adventure_map *, t_adventure_frame *)	4ac87ea573e0	leaf5	the 37 calls of 2002 one by one: all are there; the local and remote sides, the listener and the timer are Complete's
+t_saved_combat::read(std::streambuf &, t_adventure_map *)	6a8de167c4f8	leaf5	2002 reads into the member (no other computer), no escape data, no seed; every call of 2002 is there
+t_saved_combat::t_saved_combat()	d4fea119d7e1	leaf5	2002 has two counted members, Complete four; the statements are those of 2002
+t_saved_combat::t_saved_combat(t_combat_window &)	989a0696426d	leaf5	2002 has neither escape data nor seed, and other members; its calls are ours
 t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context>, const t_combat_escape_data &, int)	d7e1d4e24b28	h4-inline	read beside 2002, nothing lost
+t_saved_combat::write(std::streambuf &) const	29ad7d132abe	leaf5	equal to 2002 but for the escape data and the seed, which are Complete's

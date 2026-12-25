@@ -39,6 +39,13 @@ static float const k_value_of_defeat = -500000.0f;
 DATA(0x00994100)
 static double const k_castle_bonus[k_town_image_level_count] = { 1.0, 1.25, 1.5, 2.0 };
 
+// Retail bug: t_combat_creature::transfer_spells takes over the spells that work on the stack and
+// ends them there; here nobody does. A hero who has drunk a Potion of Immortality on the map dies
+// like any other. The boost of a fountain counts, because the getters of the hero ask for it, but
+// it stays until a combat is played.
+//
+// Retail bug: the range of the Catapult has a penalty here. It has k_ability_no_ranged_penalties,
+// and only t_combat_creature::has_ability knows that k_ability_long_range is a part of that.
 VA(0x00845410, 0x169)
 t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack* stack, int place, bool defender, double effectiveness,
                                                          t_abstract_grail_data_source const& grail_data, int magic_dampener)
@@ -220,10 +227,11 @@ void t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature& 
 	m_shots -= attacks;
 }
 
-// Retail bug: the defense factor of walls, Tactics and spells is taken from the creature that
-// strikes, and that of the target is not read. So Tactics and spells for the defense protect nobody
-// here and lower the damage of their own side. A castle raises both factors of its side alike and
-// changes nothing. What does count is the defense of the target itself, in get_damage_modifier().
+// Retail bug: the defense factor of walls, the skill Defense and spells is taken from the creature
+// that strikes, and that of the target is not read. So the skill and spells for the defense protect
+// nobody here and lower the damage of their own side, and Misfortune, Disrupting Ray and Acid make
+// the enemy strike harder. A castle raises both factors of its side alike and changes nothing. What
+// does count is the defense of the target itself, in get_damage_modifier().
 VA(0x00845d90, 0x11a)
 int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& target) const
 {
@@ -232,7 +240,7 @@ int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& t
 	double damage = get_damage_low() + get_damage_high();
 	double defense = m_defense;
 
-	damage *= m_offense * m_effectiveness * get_number();
+	damage *= get_number() * m_offense * m_effectiveness;
 	if (ranged)
 		defense = get_range_effect(distance, false) * defense;
 	damage = damage * 0.5 / defense;
@@ -482,6 +490,12 @@ inline int get_spell_damage(t_simulated_combat_creature const& caster, t_spell s
 
 // The value of a damage spell is the number of creatures that it hits: two for Fireball and Chain
 // Lightning, three for Inferno. The others behind the target are the first ones in the list.
+//
+// Retail bug: for Poison and Retribution the value means turns, and here they strike three enemies.
+// Nobody casts Fire Aura, whose value is 3 as well: it works on friends only.
+//
+// Evidence: in table.Spells Plague, which strikes everybody each turn, has the value 3 too, and
+// Armageddon, which strikes once, has 1.
 VA(0x00846cf0, 0x1a0)
 void t_simulated_combat::cast_damage(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature& target)
 {
@@ -862,6 +876,9 @@ int t_simulated_combat::choose_spell(t_simulated_combat_creature const& caster, 
 	return best;
 }
 
+// Retail bug: Rebirth is cast like Resurrection, on any friend who has lost somebody. In
+// a combat that is played t_rebirth_spell always works on its caster. And here no
+// phoenix rises when it dies.
 VA(0x00847e10, 0xed)
 int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell,
                                             t_simulated_combat_creature*& target)

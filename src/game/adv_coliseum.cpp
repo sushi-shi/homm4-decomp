@@ -39,7 +39,7 @@ t_adv_coliseum::t_adv_coliseum(std::string const& model_name)
 {
 	if (get_installed_expansion() < 1)
 	{
-		ok_dialog(k_map_needs_addition, true);
+		ok_dialog(k_map_needs_addition);
 		throw t_adventure_map::t_read_failure_no_message();
 	}
 }
@@ -49,8 +49,8 @@ t_adv_coliseum::~t_adv_coliseum()
 {
 }
 
-// One hero may fight. The player chooses among those who have not been here and can still learn something; the computer
-// sends the one of the highest level.
+// One hero may fight. The player chooses among those who have not been here and can still learn
+// something; the computer sends the one of the highest level.
 VA(0x0043a900, 0xc83)
 void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)
@@ -101,7 +101,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 			{
 				entry.can_fight = true;
 				all_visited = false;
-				entry.help_text = hero->get_name(false, -1);
+				entry.help_text = hero->get_name(false);
 			}
 		}
 		heroes.push_back(entry);
@@ -131,7 +131,7 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 			}
 			else
 				text = get_text("visited");
-			ok_dialog(text, get_dialog_bottom(point), "", false);
+			ok_dialog(text, get_dialog_bottom(point));
 		}
 	}
 	else
@@ -143,11 +143,11 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 			t_sound_cache music(get_music_playing());
 
 			stop_music();
-			get_dialog_sound(k_dialog_sound_combat_start)->play(get_sound_volume(), false, false);
+			get_dialog_sound(k_dialog_sound_combat_start)->play(get_sound_volume());
 
 			t_counted_ptr<t_dialog_coliseum> dialog(new t_dialog_coliseum(frame, this, heroes));
 
-			if (dialog->run_modal(false))
+			if (dialog->run_modal())
 				selected_hero = dialog->get_hero();
 			else
 				play_music(music);

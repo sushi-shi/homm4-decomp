@@ -47,7 +47,8 @@ t_script_combat::t_script_combat()
 {
 }
 
-// Retail bug: the base is not copied, so the copy has neither of the two actions that follow the combat.
+// Retail bug: the base is not copied, so the copy has neither of the two actions
+// that follow the combat.
 t_script_combat::t_script_combat(t_script_combat const& other)
 	: m_target(other.m_target), m_opponents(other.m_opponents)
 {

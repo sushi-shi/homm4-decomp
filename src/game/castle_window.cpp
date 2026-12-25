@@ -94,7 +94,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	std::string    name;
 
 	layer = m_bitmaps->find("background");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 	origin = -layer->get_rect().top_left();
 
 	t_screen_point  monster_origin(0, 0);
@@ -124,7 +124,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 		else
 			name = format_string("monster_%d_of_5", index + 1);
 		rect = m_bitmaps->find(name)->get_rect();
-		window = new t_bitmap_layer_window(creature_layer, rect.top_left() + frame_origin, this, true);
+		window = new t_bitmap_layer_window(creature_layer, rect.top_left() + frame_origin, this);
 		create_creature_window(rect, traits.creature, building, m_town->get_population(traits.creature), index);
 		m_creature_count++;
 		m_creature_buttons[index]->set_click_handler(add_2nd_argument(bound_handler(*this, &t_castle_window::recruit_creatures),
@@ -140,19 +140,19 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 		else
 			name = format_string("monster_%d_of_5", index + 1);
 		rect = m_bitmaps->find(name)->get_rect();
-		window = new t_bitmap_layer_window(blank_layer, rect.top_left() + frame_origin, this, true);
+		window = new t_bitmap_layer_window(blank_layer, rect.top_left() + frame_origin, this);
 		index++;
 	}
 	if (m_has_portal)
 	{
 		rect = m_bitmaps->find("monster_6_of_6")->get_rect();
-		window = new t_bitmap_layer_window(creature_layer, rect.top_left() + frame_origin, this, true);
+		window = new t_bitmap_layer_window(creature_layer, rect.top_left() + frame_origin, this);
 		create_creature_window(rect, m_town->get_portal_creature(), k_building_creature_portal,
 		                       m_town->get_portal_population(), k_portal_window);
 		m_creature_buttons[k_portal_window]->set_click_handler(bound_handler(*this, &t_castle_window::recruit_portal));
 	}
 	layer = m_bitmaps->find("resource_layer");
-	window = new t_bitmap_layer_window(layer, origin, this, true);
+	window = new t_bitmap_layer_window(layer, origin, this);
 
 	std::string text_name;
 
@@ -160,7 +160,7 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	{
 		text_name = format_string("text_%s", k_material_keyword[i]);
 		rect = m_bitmaps->find(text_name)->get_rect();
-		m_material_texts[i] = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0), false, false);
+		m_material_texts[i] = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));
 		m_material_texts[i]->set_justification(k_justify_center);
 	}
 	material_update();
@@ -174,12 +174,12 @@ t_castle_window::t_castle_window(t_town* town, t_town_window* town_window, int d
 	else
 		button->set_click_handler(bound_handler(*this, &t_castle_window::purchase_all_click));
 	set_help(button, help, "maximum");
-	button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0], 0));
+	button->add_hotkey(t_key_event(k_hotkey_buy.c_str()[0]));
 	rect = m_bitmaps->find("close_button")->get_rect();
 	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
 	button->set_click_handler(bound_handler(*this, &t_castle_window::close_click));
 	set_help(button, help, "ok");
-	button->add_hotkey(t_key_event(k_key_enter, 0));
+	button->add_hotkey(t_key_event(k_key_enter));
 }
 
 void t_castle_window::material_update()
@@ -216,13 +216,13 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 
 	m_creature_windows[index].m_creature_type = type;
 	rect = m_bitmaps->find("creature_name")->get_rect() + origin;
-	m_creature_windows[index].m_name_text = new t_text_window(get_font(14), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_name_text->set_center_horizontal(true);
-	m_creature_windows[index].m_name_text->set_center_vertical(true);
+	m_creature_windows[index].m_name_text = new t_text_window(get_font(14), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_name_text->set_center_horizontal();
+	m_creature_windows[index].m_name_text->set_center_vertical();
 	rect = m_bitmaps->find("creature_growth")->get_rect() + origin;
-	m_creature_windows[index].m_growth_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_growth_text->set_center_horizontal(true);
-	m_creature_windows[index].m_growth_text->set_center_vertical(true);
+	m_creature_windows[index].m_growth_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_growth_text->set_center_horizontal();
+	m_creature_windows[index].m_growth_text->set_center_vertical();
 
 	rect = m_bitmaps->find("animation")->get_rect();
 	m_creature_buttons[index] = new t_button(rect.top_left() + origin, this);
@@ -240,78 +240,78 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 	t_help_block const& army_help = get_help_block("army_screen");
 
 	layer = m_bitmaps->find("damage");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, help, "damage");
 	rect = m_bitmaps->find("damage_text")->get_rect() + origin;
-	m_creature_windows[index].m_damage_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_damage_text->set_center_horizontal(true);
+	m_creature_windows[index].m_damage_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_damage_text->set_center_horizontal();
 
 	layer = m_bitmaps->find("melee_attack");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, army_help, "melee_attack");
 	rect = m_bitmaps->find("melee_attack_text")->get_rect() + origin;
-	m_creature_windows[index].m_melee_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_melee_attack_text->set_center_horizontal(true);
+	m_creature_windows[index].m_melee_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_melee_attack_text->set_center_horizontal();
 
 	layer = m_bitmaps->find("melee_defense");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, army_help, "melee_defense");
 	rect = m_bitmaps->find("melee_defense_text")->get_rect() + origin;
-	m_creature_windows[index].m_melee_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_melee_defense_text->set_center_horizontal(true);
+	m_creature_windows[index].m_melee_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_melee_defense_text->set_center_horizontal();
 
 	layer = m_bitmaps->find("hit_points");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, help, "hit_points");
 	rect = m_bitmaps->find("hit_points_text")->get_rect() + origin;
-	m_creature_windows[index].m_hit_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_hit_points_text->set_center_horizontal(true);
+	m_creature_windows[index].m_hit_points_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_hit_points_text->set_center_horizontal();
 
 	layer = m_bitmaps->find("ranged_attack");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, army_help, "ranged_attack");
 	rect = m_bitmaps->find("ranged_attack_text")->get_rect() + origin;
-	m_creature_windows[index].m_ranged_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_ranged_attack_text->set_center_horizontal(true);
+	m_creature_windows[index].m_ranged_attack_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_ranged_attack_text->set_center_horizontal();
 
 	layer = m_bitmaps->find("ranged_defense");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, army_help, "ranged_defense");
 	rect = m_bitmaps->find("ranged_defense_text")->get_rect() + origin;
-	m_creature_windows[index].m_ranged_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_ranged_defense_text->set_center_horizontal(true);
+	m_creature_windows[index].m_ranged_defense_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_ranged_defense_text->set_center_horizontal();
 
 	layer = m_bitmaps->find("shots");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, help, "shots");
 	rect = m_bitmaps->find("shots_text")->get_rect() + origin;
-	m_creature_windows[index].m_shots_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_shots_text->set_center_horizontal(true);
+	m_creature_windows[index].m_shots_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_shots_text->set_center_horizontal();
 
 	layer = m_bitmaps->find("speed");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, help, "speed");
 	rect = m_bitmaps->find("speed_text")->get_rect() + origin;
-	m_creature_windows[index].m_speed_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_speed_text->set_center_horizontal(true);
+	m_creature_windows[index].m_speed_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_speed_text->set_center_horizontal();
 
 	layer = m_bitmaps->find("movement");
-	icon = new t_bitmap_layer_window(layer, origin, this, true);
+	icon = new t_bitmap_layer_window(layer, origin, this);
 	set_help(icon, help, "movement");
 	rect = m_bitmaps->find("movement_text")->get_rect() + origin;
-	m_creature_windows[index].m_movement_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-	m_creature_windows[index].m_movement_text->set_center_horizontal(true);
+	m_creature_windows[index].m_movement_text = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+	m_creature_windows[index].m_movement_text->set_center_horizontal();
 
 	m_material_icons = g_material_icons.get();
 	for (i = 0; i < t_castle_creature_window::k_cost_count; i++)
 	{
 		rect = m_bitmaps->find(format_string("resource_%d", i + 1))->get_rect();
 		rect += origin;
-		window.m_cost_icons[i] = new t_bitmap_layer_window(0, rect.top_left(), this, true);
+		window.m_cost_icons[i] = new t_bitmap_layer_window(0, rect.top_left(), this);
 		rect = m_bitmaps->find(format_string("resource_%d_text", i + 1))->get_rect();
 		rect += origin;
-		window.m_cost_texts[i] = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0), false, false);
-		window.m_cost_texts[i]->set_center_horizontal(true);
+		window.m_cost_texts[i] = new t_text_window(get_font(k_statistic_font_size), rect, this, "", t_pixel_24(0, 0, 0));
+		window.m_cost_texts[i]->set_center_horizontal();
 	}
 
 	t_counted_ptr<t_skill_icon>     icon_window;
@@ -327,7 +327,7 @@ void t_castle_window::create_creature_window(t_screen_rect& position, t_creature
 		m_creature_windows[index].m_ability_icons[i] = new t_skill_icon(rect, this);
 	}
 	layer = m_bitmaps->find("abilities_frame");
-	new t_bitmap_layer_window(layer, origin, this, true);
+	new t_bitmap_layer_window(layer, origin, this);
 	update_creature_quantity(window, type, quantity);
 	update_creature_stats(window, type, building);
 }
@@ -339,8 +339,8 @@ void t_castle_window::update_creature_quantity(t_castle_creature_window& window,
 
 	text = format_string("%d %s", quantity, get_creature_name(type, quantity, false, false).c_str(), t_pixel_24(0, 0, 0));
 	window.m_name_text->set_text(text);
-	window.m_name_text->set_center_horizontal(true);
-	window.m_name_text->set_center_vertical(true);
+	window.m_name_text->set_center_horizontal();
+	window.m_name_text->set_center_vertical();
 }
 
 VA(0x005c5c00, 0x772)
@@ -452,8 +452,8 @@ void t_castle_window::recruit_creatures(t_button* button, int index)
 	t_sound_cache music = get_music_playing();
 
 	stop_music();
-	get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume(), false, false);
-	if (dialog->run_modal(false) == 0)
+	get_dialog_sound(k_dialog_sound_recruit)->play(get_sound_volume());
+	if (dialog->run_modal() == 0)
 	{
 		play_music(music);
 		return;
@@ -486,7 +486,7 @@ void t_castle_window::recruit_portal(t_button* button)
 	if (!check_garrison_space(m_town, type))
 		return;
 	dialog = new t_dialog_creature_portal(this, m_frame, m_town, funds, m_discount);
-	if (dialog->run_modal(false) != 0)
+	if (dialog->run_modal() != 0)
 	{
 		t_creature_type selected_type = dialog->get_creature_type();
 
@@ -506,8 +506,9 @@ void t_castle_window::recruit_portal(t_button* button)
 	material_update();
 }
 
-// Evidence: 2002 reads the funds twice in front of the first vector and sets one more number to 0; nothing uses them. The names are ours.
-// The price in two steps is of Complete alone: with one step the return of `can_act` calls _Destroy of the numbers.
+// Evidence: the debug build reads the funds twice in front of the first vector and sets one more
+// number to 0; nothing uses them. The names are ours. The price in two steps is of Complete alone:
+// with one step the return of `can_act` calls _Destroy of the numbers.
 VA(0x005c6d00, 0x9f1)
 void t_castle_window::purchase_all_click(t_button* button)
 {
@@ -611,18 +612,18 @@ void t_castle_window::purchase_all_click(t_button* button)
 	t_screen_point  point = get_mouse_screen_position();
 	t_basic_dialog* dialog = new t_basic_dialog(0);
 
-	dialog->set_text(k_creatures_recruited, k_justify_center);
+	dialog->set_text(k_creatures_recruited);
 	for (i = 0; i < types.size(); i++)
 		dialog->add_creature(types[i], counts[i], false);
 	dialog->add_ok_button();
-	dialog->open(point, true, k_align_top, false);
-	dialog->run_modal(false);
+	dialog->open(point, true, k_align_top);
+	dialog->run_modal();
 	material_update();
 }
 
 void t_castle_window::close_click(t_button* button)
 {
-	close(true);
+	close();
 }
 
 // Folded with t_scenario_info_window::close_dialog.

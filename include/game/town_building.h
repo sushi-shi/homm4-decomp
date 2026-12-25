@@ -2,8 +2,8 @@
 #ifndef TOWN_BUILDING_H
 #define TOWN_BUILDING_H
 
-// Evidence: the names are those of the lists of names in building_traits.cpp (0x0097dcf8 and following). A dwelling
-// and a library have another name in each list.
+// Evidence: the names are those of the lists of names in building_traits.cpp (0x0097dcf8 and
+// following). A dwelling and a library have another name in each list.
 enum t_town_building
 {
 	k_building_none = -1,

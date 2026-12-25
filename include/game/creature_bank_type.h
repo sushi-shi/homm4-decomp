@@ -1,6 +1,7 @@
 // The kinds of creature banks: places on the adventure map where creatures guard a treasure.
 //
-// Evidence: the values and the names of the constants follow the table of keywords in creature_bank_type.cpp.
+// Evidence: the values and the names of the constants follow the table of keywords
+// in creature_bank_type.cpp.
 #ifndef CREATURE_BANK_TYPE_H
 #define CREATURE_BANK_TYPE_H
 

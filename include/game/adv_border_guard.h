@@ -1,4 +1,5 @@
-// Lets an army through whose player was at the keymaster's tent of its color, and is gone then with its chains.
+// Lets an army through whose player was at the keymaster's tent of its color, and is
+// gone then with its chains.
 //
 // Evidence: the debug map has the class.
 #ifndef ADV_BORDER_GUARD_H

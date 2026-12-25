@@ -1,6 +1,7 @@
 // The window with the armies, the heroes and the towns of a player and with what they earn.
 //
-// Evidence: the debug map has the names of the class and its functions, except for those of the listener.
+// Evidence: the debug map has the names of the class and its functions, except
+// for those of the listener.
 #ifndef KINGDOM_OVERVIEW_WINDOW_H
 #define KINGDOM_OVERVIEW_WINDOW_H
 
@@ -52,7 +53,7 @@ protected:
 	void army_list_scrollbar_move(t_scrollbar* scrollbar, int position);
 	void clear_army_list()
 	{
-		m_army_list_window->close(true);
+		m_army_list_window->close();
 		m_army_list_window = 0;
 		m_army_highlight = 0;
 		m_army_frames.clear();
@@ -60,7 +61,7 @@ protected:
 	void clear_hero_list();
 	void clear_town_list()
 	{
-		m_town_list_window->close(true);
+		m_town_list_window->close();
 		m_town_list_window = 0;
 		m_town_frames.clear();
 	}

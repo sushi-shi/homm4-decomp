@@ -19,8 +19,8 @@ struct t_resource_entry
 	t_counted_ptr<t_abstract_resource_file> m_file;
 };
 
-// Evidence: only Complete has it, the debug build of 2002 has one directory for the whole program. The destructor (a copy
-// stands at 0x005a9a40) fixes the kinds and the places of the members.
+// Evidence: only Complete has it, the debug build has one directory for the whole program. The
+// destructor (a copy stands at 0x005a9a40) fixes the kinds and the places of the members.
 struct t_resource_directory
 {
 	std::map<std::string, std::string, t_string_insensitive_less> m_aliases;

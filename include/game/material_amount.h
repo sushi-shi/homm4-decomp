@@ -1,6 +1,7 @@
 // Some of one material.
 //
-// Evidence: the debug map has the constructor in weekly_generator and adv_windmill. The names of the members are ours.
+// Evidence: the debug map has the constructor in weekly_generator and adv_windmill. The names
+// of the members are ours.
 #ifndef MATERIAL_AMOUNT_H
 #define MATERIAL_AMOUNT_H
 

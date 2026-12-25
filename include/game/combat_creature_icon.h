@@ -1,4 +1,5 @@
-// The ring with the portrait of a creature that fights. The right button shows the creature's dialog.
+// The ring with the portrait of a creature that fights. The right button shows
+// the creature's dialog.
 #ifndef COMBAT_CREATURE_ICON_H
 #define COMBAT_CREATURE_ICON_H
 

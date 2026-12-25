@@ -2,7 +2,8 @@
 #ifndef OPTIONS_H
 #define OPTIONS_H
 
-// The speeds are in percent, 100 is the normal speed. The enemy's moves are not shown at all from 800 on.
+// The speeds are in percent, 100 is the normal speed. The enemy's moves are not
+// shown at all from 800 on.
 bool army_movement_reminder();
 int  get_army_animation_speed();
 int  get_combat_animation_speed();

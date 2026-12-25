@@ -53,13 +53,13 @@ void t_adv_artifact_pile::activate_trigger(t_army* army, t_adv_map_point const& 
 	if (army->t_creature_array::get_owner() != 0 && !army->get_owner()->is_computer())
 	{
 		if (m_artifacts.empty())
-			ok_dialog(get_text("empty"), get_dialog_bottom(point), get_name(), false);
+			ok_dialog(get_text("empty"), get_dialog_bottom(point), get_name());
 		else
 		{
 			t_counted_ptr<t_dialog_booty> dialog
 				= new t_dialog_booty(frame, frame, *army, m_artifacts, get_name(), get_text("initial"));
 
-			dialog->run_modal(false);
+			dialog->run_modal();
 		}
 	}
 	else

@@ -104,7 +104,7 @@ void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 	t_counted_ptr<t_hero> hero = new t_hero(*hero_data);
 
 	if (hero->was_named_by_map())
-		map.add_mapped_name(hero->get_name(false, -1), hero);
+		map.add_mapped_name(hero->get_name(false), hero);
 	hero->set_spell_points(hero->get_maximum_spell_points());
 	hero->set_raw_adventure_movement(hero->get_raw_adventure_movement());
 	hero->set_built_in_events(m_built_in_events);

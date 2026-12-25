@@ -1,8 +1,9 @@
-// The kinds of expressions in the scripts of a map: those with a number and those with true or false.
+// The kinds of expressions in the scripts of a map: those with a number and
+// those with true or false.
 //
-// Evidence: the numbers and their meaning come from the tables of keywords in script_expression_type and
-// from the classes t_script_numeric_expression_base<number, class> and t_script_boolean_expression_base.
-// The names of the values are ours.
+// Evidence: the numbers and their meaning come from the tables of keywords in
+// script_expression_type and from the classes t_script_numeric_expression_base<number, class> and
+// t_script_boolean_expression_base. The names of the values are ours.
 #ifndef SCRIPT_EXPRESSION_TYPE_H
 #define SCRIPT_EXPRESSION_TYPE_H
 

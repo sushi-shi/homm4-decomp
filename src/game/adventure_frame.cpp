@@ -21,7 +21,6 @@
 #include "animated_window.h"
 #include "animation_cache.h"
 #include "army.h"
-#include "army_array.h"
 #include "army_dialog.h"
 #include "army_list_window.h"
 #include "army_mover.h"

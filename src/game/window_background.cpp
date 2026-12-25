@@ -83,8 +83,8 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 	t_screen_rect          top_right_rect = top_right->get_rect();
 	t_screen_rect          bottom_left_rect = bottom_left->get_rect();
 	t_screen_rect          bottom_right_rect = bottom_right->get_rect();
-	t_screen_rect          bottom_rect = bottom->get_rect();
-	t_screen_rect          right_rect = right->get_rect();
+	t_screen_rect          bottom_rect = bottom->get_rect(); // Dead in retail (never read)
+	t_screen_rect          right_rect = right->get_rect(); // Dead in retail (never read)
 	int                    right_edge;
 	int                    bottom_edge;
 	int                    end;
@@ -192,7 +192,7 @@ void t_window_background::init(t_screen_rect const& screen_rect)
 
 	// The background, cut off at the right and at the bottom.
 	t_screen_rect background_rect = m_bitmaps->find("background_rect")->get_rect() - origin;
-	t_screen_rect layer_rect;
+	t_screen_rect layer_rect; // Dead in retail (never used)
 
 	background_rect.right += right_edge;
 	background_rect.bottom += bottom_edge;

@@ -160,7 +160,8 @@ void t_new_map_options_dialog::human_checkbox_click(t_button* button, int player
 	if (button->is_pressed() == setup.is_human)
 		return;
 
-	t_player_setup_controls& controls = m_controls[player]; // Evidence: 2002 computes the place and does not use it.
+	// Evidence: 2002 computes the place and does not use it.
+	t_player_setup_controls& controls = m_controls[player]; // Dead in retail (never read)
 
 	set_human(player, button->is_pressed());
 

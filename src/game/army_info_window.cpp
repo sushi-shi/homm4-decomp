@@ -447,7 +447,8 @@ void t_army_info_window::show_stats()
 	int   artifact_damage = get_artifact_damage(*stack, is_ranged);
 	int   low_damage = stack->get_damage_low() + artifact_damage;
 	int   high_damage = stack->get_damage_high() + artifact_damage;
-	int   bonus = 0; // never read; the dialog of a creature in combat adds one here. Evidence: the map of 2002, 4 bytes in the frame and 7 of code
+	// Evidence: the map of 2002 has 4 bytes more in the frame and 7 more of code.
+	int   bonus = 0; // Dead in retail (never read): the dialog of a creature in combat adds one here
 
 	if (low_damage < 1)
 		low_damage = 1;

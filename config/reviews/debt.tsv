@@ -197,8 +197,8 @@ bare block	src/game/abstract_adventure_map.cpp	{	init destroys each of its two r
 bare block	src/game/town_window.cpp	{	The first dialog of the caravans is destroyed before the dialog that the player chose opens.
 bare block	src/game/campaign_file_header.cpp	{	The filter writes its rest into the buffer when it is destroyed, and that has to come before copy_buffer.
 bare block	src/game/adventure_map.cpp	{	The filters write their rest, and the list of waiting objects ends, before the next statement: 2002 has the destructors at the same places and no helper.
-device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
-device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
+device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/castle_window.cpp	int*gold = m_player->get_funds()[[]k_gold];	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/castle_window.cpp	int*total_cost = 0;	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
@@ -321,6 +321,11 @@ warning of clang:shadow	src/game/*	t_hero? hero = (?army)[[]i].get_hero();	A loo
 warning of clang:shadow	src/game/main_menu.cpp	*map_header = *	The header of the next map, and outside that of the map that is over.
 warning of clang:shadow	src/game/metatile_map.cpp	*metatile_data = *	One element, and outside the iterator of the loop before.
 warning of clang:shadow	src/game/run_combat.cpp	*armies[[]2] = *	The game makes the array twice, as the Chinese edition does. An Evidence paragraph stands there.
+warning of clang:integer-division	src/game/ai_value.cpp	*	Retail bug, with a remark there.
+warning of clang:integer-division	src/game/player.cpp	*get_nobility_bonus() / 100;	Retail bug, with a remark there.
+warning of clang:integer-division	src/game/angle.cpp	*distance.y / 2*	Half a pixel is lost, which no player can see.
+warning of clang:integer-division	src/game/combat_model_window.cpp	position.y = *	Half a pixel is lost, which no player can see.
+warning of clang:integer-division	src/game/dialog_campaign.cpp	/ (data->*	The bits of a second make whole bytes.
 warning of clang:parentheses	src/game/ai_value.cpp	m_value += *	Retail bug, with a remark there.
 warning of clang:tautological-constant-out-of-range-compare	src/game/adventure_ai.cpp	*get_patrol_type() == -1*	Retail bug, with a remark there.
 warning of clang:enum-compare	src/game/hero.cpp	if (skill.type == k_mastery_basic)	Retail bug, with a remark there.

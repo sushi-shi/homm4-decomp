@@ -389,8 +389,8 @@ void t_attack::resolve()
 		check_artifact_spell_attack(*m_attacker, *target, m_is_ranged);
 		check_magic_damage(*m_battlefield, m_attacker, target, m_is_ranged);
 		if (target->is_living_creature()
-		    && (m_attacker->has_ability(k_ability_stunning) && !m_is_ranged
-		        || m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged))
+		    && ((m_attacker->has_ability(k_ability_stunning) && !m_is_ranged)
+		        || (m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged)))
 		{
 			int  hits = target->get_total_hits(false, k_spell_none) + m_damage;
 			long attacker_id = m_attacker->get_creature_id();

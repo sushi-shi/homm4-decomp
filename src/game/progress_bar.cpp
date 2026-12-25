@@ -24,7 +24,7 @@ t_progress_bar::t_progress_bar(t_screen_point point, t_window* parent, char cons
 	: t_window(k_invisible, parent)
 {
 	t_bitmap_layer*        layer;
-	t_bitmap_layer_window* window;
+	t_bitmap_layer_window* window; // the parent keeps each of them
 	t_screen_rect          rect;
 	t_screen_point         origin;
 

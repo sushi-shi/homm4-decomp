@@ -22,7 +22,7 @@ t_spellbook_detail_window::scroll_up(t_button *)	3c81fd69aeac	names2	read beside
 t_spellbook_detail_window::set_spell(const t_spellbook_window_data &)	ea6336f903fc	names2	2002 passes replace_keywords one argument in another way; the rest are places in the frame
 t_spellbook_detail_window::set_text_windows()	3e1812dd3e4e	names2	read beside 2002, nothing lost
 t_spellbook_detail_window::t_spellbook_detail_window(t_screen_point, const t_abstract_creature *, t_window *, t_spellbook_window *, const t_cached_grail_data_source &, t_window *, t_text_window *)	9033b5b09c9f	names2	icon_rect is made first and assigned later, as in 2002; there the size of the window is not made with t_screen_point(0, 0)
-t_spellbook_window::add_artifact(const t_artifact &, t_artifact_slot, int, const t_spell_tester &)	9086b7e24563	names2	2002 reads one entry more of m_spells in front of the comparison of the points; unknown what
+t_spellbook_window::add_artifact(const t_artifact &, t_artifact_slot, int, const t_spell_tester &)	9086b7e24563	h4-names2	+32 not explained: behind potion_count++ 2002 has 11 bytes more and reads m_spells[j] once more in front of the comparison of the points (13 of them would be `if (!is_potion && ...)`); July 2002, US 2.2 and Complete have neither, and with either of them the game's code falls to 90.38 or less
 t_spellbook_window::add_artifacts(const t_spell_tester &)	515a93d40ea0	names2	read beside 2002, nothing lost
 t_spellbook_window::add_spells(const t_spell_tester &)	6aaa60ef7747	names2	read beside 2002, nothing lost
 t_spellbook_window::adventure_spells_click(t_button *)	fce29ff6c5f7	names2	read beside 2002, nothing lost
@@ -44,7 +44,7 @@ t_spellbook_window::key_down(t_key_event)	e6c3f7cf0778	names2	read beside 2002, 
 t_spellbook_window::last_spell_click(t_button *)	6a57a091b158	names2	read beside 2002, nothing lost
 t_spellbook_window::next_spell_click(t_button *)	b138041fb0b4	names2	read beside 2002, nothing lost
 t_spellbook_window::school_click(t_button *, t_town_type)	b7114c29e4db	names2	read beside 2002, nothing lost
-t_spellbook_window::scroll_spells(int)	2f235cca4bd1	names2	see the comment on the sides of the wand
+t_spellbook_window::scroll_spells(int)	2f235cca4bd1	h4-names2	+12 not explained: one assignment more behind the sides of the wand's rectangle, 4 bytes from one place far from EBP to another; the game has nothing of it
 t_spellbook_window::set_spell_type(const char *)	b4ac30fbd83c	names2	read beside 2002, nothing lost
 t_spellbook_window::spell_click(t_button *, int)	21d2c651b241	names2	read beside 2002, nothing lost
 t_spellbook_window::summoning_click(t_button *)	087a418169d7	names2	read beside 2002, nothing lost

@@ -39,8 +39,8 @@ namespace
 		return ai_value_of_additional_hit_points(hero, amount);
 	}
 
-	// Retail bug: the flag for a shooter is taken for the level of the hero. So all heroes are worth the same, and all
-	// of them are taken for shooters.
+	// Retail bug: 1 and 0 were meant as "shooter" and "not", but get_damage_low takes the level. So every hero counts with
+	// the damage of the first level, and always as a shooter.
 	float ai_additional_damage_value(t_hero const* hero)
 	{
 		float ranged = hero->get_damage_low(1) * 0.2;

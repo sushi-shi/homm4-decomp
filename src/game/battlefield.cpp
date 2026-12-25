@@ -953,6 +953,11 @@ int t_battlefield::compute_terrain_height_under_object(t_abstract_combat_object 
 	return compute_terrain_height(center);
 }
 
+t_point_2d<t_rational<int> > const& t_battlefield::get_view_ratio() const
+{
+	return get_battlefield_view_size(m_view_size).ratio;
+}
+
 VA(0x005634b0, 0x10)
 t_screen_point const& t_battlefield::get_view_size() const
 {

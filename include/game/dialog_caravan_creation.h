@@ -30,6 +30,7 @@ class t_bitmap_layer_window;
 class t_button;
 class t_creature_array_window;
 class t_creature_icon_window;
+class t_micro_map_window;
 class t_scrollbar;
 class t_text_window;
 class t_town;

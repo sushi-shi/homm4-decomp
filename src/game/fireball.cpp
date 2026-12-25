@@ -304,7 +304,7 @@ bool t_area_spell::can_cast(t_map_point_2d const& position) const
 	targets = get_targets(m_caster, position);
 
 	t_combat_creature_list::iterator iterator = targets.begin();
-	t_combat_creature_list::iterator list_end = targets.end();
+	t_combat_creature_list::iterator list_end = targets.end(); // Dead in retail (never read)
 
 	for (; iterator != targets.end(); iterator++)
 	{
@@ -499,7 +499,7 @@ void t_area_spell::impact(t_counted_ptr<t_combat_creature> attacker, t_map_point
 	targets = get_targets(attacker, cell);
 
 	t_combat_creature_list::iterator iterator = targets.begin();
-	t_combat_creature_list::iterator list_end = targets.end();
+	t_combat_creature_list::iterator list_end = targets.end(); // Dead in retail (never read)
 
 	play_sound();
 	for (; iterator != targets.end(); iterator++)

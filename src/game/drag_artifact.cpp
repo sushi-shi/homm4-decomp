@@ -72,7 +72,7 @@ t_drag_artifact::t_drag_artifact(t_artifact const& artifact, t_drag_artifact_sou
 	t_screen_rect                rect = icon->get_rect();
 
 	set_hot_spot(t_screen_point(rect.right / 2, rect.bottom / 2));
-	t_window* window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), this, true);
+	t_window* window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), this, true); // the parent keeps it
 }
 
 VA(0x00706960, 0x1be)

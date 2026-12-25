@@ -1,4 +1,4 @@
-# Macros and inline functions of ddraw.h, dsound.h and d3dtypes.h of DirectX 7, and the samples of the SDK. Collected from the headers.
+# Macros and inline functions of ddraw.h, dsound.h and d3dtypes.h of DirectX 8.0, and the samples of the SDK. Collected from the headers.
 # Left out: the 442 macros that name a method of an interface (IDirectDraw_Release).
 name	kind	origin	home	evidence	signature	body	cost	first	uses	note
 CI_GETALPHA	macro	directx	d3dtypes.h	vendor	unsigned long CI_GETALPHA(unsigned long ci)	return ((ci) >> 24);	-	-	-	-

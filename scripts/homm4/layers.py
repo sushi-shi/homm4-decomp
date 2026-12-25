@@ -10,7 +10,7 @@ from functools import cache
 from pathlib import Path
 
 ORDER = ("layers", "core", "init", "census", "delink", "compile", "cleanliness", "model", "compare", "match", "build", "sema", "mac", "vc6",
-         "parity", "worktree", "cli")
+         "parity", "evidence", "worktree", "cli")
 
 
 PACKAGE = Path(__file__).parent

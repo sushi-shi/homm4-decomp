@@ -22,6 +22,7 @@ from homm4.build import debug_link
 from homm4.core import coff, tables
 from homm4.core.project import ROOT
 from homm4.mac.program import Event
+from homm4.sema import brief
 
 CACHE = ROOT / "build/mac/ours.pickle"
 #: What the debug build calls by itself.
@@ -49,6 +50,7 @@ class Source:
     #: name of a virtual table -> its offset in the class, the names of its functions
     tables: dict[str, tuple[int, list[str]]]
     order: list[str]    # the units
+    library: frozenset[str] = frozenset()       # what lies in namespace std, also of what is only called
 
 
 def literal(object_: coff.Coff, symbol: coff.Symbol) -> str | None:
@@ -142,6 +144,9 @@ def source() -> Source:
                 result.functions.setdefault(function.name if function.kind != "init" else f"{function.unit}:{function.name}", function)
             for name, table in virtual.items():
                 result.tables.setdefault(name, table)
+    names = result.functions.keys() | {event.what for function in result.functions.values() for event in function.events if event.kind == "call"}
+    text = brief.undecorated(sorted(name for name in names if name.startswith("?")))
+    result.library = frozenset(name for name, spelled in text.items() if spelled.startswith("std::"))
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     with CACHE.open("wb") as file:
         pickle.dump(stamp, file)

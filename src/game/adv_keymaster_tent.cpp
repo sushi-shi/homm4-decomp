@@ -15,7 +15,6 @@
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "streambuf_operators.h"
 #include "va.h"
 
 namespace
@@ -35,7 +34,7 @@ VA(0x00443310, 0x411)
 void t_adv_keymaster_tent::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                             t_adventure_frame* frame)
 {
-	t_creature_array& creatures = army->get_creatures();
+	t_creature_array& creatures = army->get_creatures(); // Dead in retail (never read)
 	t_player*         player = army->get_owner();
 	std::string       text;
 

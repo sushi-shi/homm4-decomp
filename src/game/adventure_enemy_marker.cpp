@@ -88,7 +88,7 @@ namespace
 	// The owner of the army has not seen the tile.
 	bool blocked_by_shroud(t_creature_array const& army, t_adventure_tile const& tile, t_path_search_type type)
 	{
-	if (type != k_path_search_visible && type != k_path_search_caravan || !get_enable_shroud())
+	if ((type != k_path_search_visible && type != k_path_search_caravan) || !get_enable_shroud())
 		return false;
 
 	t_player* owner = army.get_owner();
@@ -375,7 +375,8 @@ void t_adventure_enemy_marker::mark_enemies(t_adv_map_point const& point, int ro
 	int                                         end_column = point.column + column_count;
 	int                                         end_row = point.row + row_count;
 
-	PROFILE_BLOCK("mark enemies", 501);
+#line 501
+	PROFILE_BLOCK("mark enemies");
 
 	for (; i != end; i++)
 	{

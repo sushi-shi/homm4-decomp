@@ -15,12 +15,12 @@ shuffle_armies(const t_adventure_ai &, t_creature_array &, t_creature_array &, b
 survives_combat_series(t_creature_array *, std::list<t_creature_array *> *, float &)	0291264763b7	as in value_of_combat: the escape data and the magic dampeners are Complete's, 2002's t_simulated_combat takes a town; 2002 copies the army with a virtual function, Complete with ai_deep_copy_of_creature_array
 t_adv_ai_data_cache::get_alignment_modifier(const t_creature_array *, t_town_type)	8c9ba6d62363	named reference as in 2002
 t_adv_ai_data_cache::get_alignment_modifiers(const t_creature_array *)	17a49310fdcf	only places in the frame
-t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	cd00ac5b9b50	the list is named first, as in 2002; exact with both compilers
+t_adv_ai_data_cache::get_danger_points(t_adventure_map *, t_creature_array *)	00f91de6dd3d	the list is named first, as in 2002; exact with both compilers
 t_adv_ai_data_cache::get_value_points(t_adventure_map *, const t_adventure_object *, t_player *)	afec01b51f37	2002 and the Chinese edition call get_direction_offset(); one condition as in 2002
 t_adv_ai_data_cache::value_lost_in_combat(const t_creature_array &, const t_creature_array &, bool)	b552f3e81ef6	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adv_ai_data_cache::value_of_combat(const t_creature_array &, const t_creature_array &)	d661b64859fa	1.x of 2002 is another code here; Complete's is exact (fewer arguments of the combat)
 t_adventure_ai::apply_value_of_building_prerequisites(t_town *, float *)	664da76ecd4a	only places in the frame
-t_adventure_ai::calculate_threat()	292ce90f331e	2002 calls two members more at the start; neither Complete nor the Mac
+t_adventure_ai::calculate_threat()	ce04deba7455	the local is called finder, by its place in 2002; left: two calls at the start of 2002, a member below 0x80 and one of what it points to, the result kept; neither Complete nor the Mac has them; before: 2002 calls two members more at the start; neither Complete nor the Mac
 t_adventure_ai::calculate_value_of_location(const t_adv_map_point &)	d7aaf28476d2	2002 returns the product at once; Complete stores the value twice
 t_adventure_ai::choose_alternate_destination(t_adv_map_point &, float &)	da2919ddbd5a	one condition as in 2002
 t_adventure_ai::consider_alternate_destinations(bool)	d634064a3d57	nested as in 2002

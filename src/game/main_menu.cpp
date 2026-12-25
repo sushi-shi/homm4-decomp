@@ -718,7 +718,7 @@ void t_main_menu::set_resolution(int width)
 {
 	t_window_list::iterator it;
 
-	while (it = get_children_begin(), it != get_children_end())
+	while ((it = get_children_begin()) != get_children_end())
 		(*it)->close(true);
 
 	switch (width)

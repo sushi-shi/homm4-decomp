@@ -337,7 +337,7 @@ void t_blacksmith_window::create_item_display(t_artifact_type artifact, t_window
 	t_screen_point        point(0, 0);
 	t_help_block const&   help = get_help_block("blacksmith");
 	t_bitmap_layer const* layer;
-	t_window*             window;
+	t_window*             window; // the parent keeps it
 
 	rect = m_town_bitmaps->find(get_keyword(artifact))->get_rect();
 	sprintf(cache_name, "dialog.blacksmith.%s", get_keyword(artifact));
@@ -396,7 +396,7 @@ void t_blacksmith_window::create_creature_windows()
 	int              player_number = map->get_local_player_number();
 	bool             is_foreign = m_town->get_owner_number() != player_number || !m_frame->can_act();
 	t_screen_point   point;
-	t_window*        window;
+	t_window*        window; // the parent keeps it
 	t_screen_rect    rect = m_bitmaps->find("army_display")->get_rect();
 
 	point = rect.top_left();

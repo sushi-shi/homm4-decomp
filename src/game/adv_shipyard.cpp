@@ -256,8 +256,8 @@ void t_adv_shipyard::pathing_destination_query(t_adventure_path_point const& poi
 			if (army->get_living_hero_count() == 0)
 				return;
 
-			t_adventure_map* map = get_map();
-			t_adv_map_point  position;
+			t_adventure_tile& tile = get_map()->get_adv_tile(point); // Dead in retail (never read): only get_map() is called
+			t_adv_map_point   position;
 
 			if (find_new_ship_position(position))
 				finder.push(position, point, point.movement_left, 0, get_ai()->get_ship_construction_barrier(), k_army_path_at_sea);

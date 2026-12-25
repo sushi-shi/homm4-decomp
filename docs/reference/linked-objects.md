@@ -1,0 +1,43 @@
+# Objects by compiler
+
+LINK writes into the Rich header of a program how many objects it met of each compiler. It counts an object also when it drops all
+of its functions, so the header shows library code that nothing else in the program shows. `homm4 link-diff` prints the lines that
+differ between Complete and our link.
+
+"Ours" was linked on 25 December 2026. The other versions are those of
+[retail-versions.md](retail-versions.md): 1.0 is the Russian one, 1.1 the Simplified Chinese one, whose localizer compiled a
+part of it with Visual C++ 6.0 as it was released.
+
+| Compiler | 1.0 | 1.1 | 2.2 | Complete | Ours | Missing | What these objects are |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 11/8966 | 590 | 382 | 637 | 643 | 643 | | the game's C++, Service Pack 5 |
+| 11/8168 | | 235 | | | | | the same, compiled by the localizer |
+| 10/8966 | 1 | 1 | 8 | 9 | 0 | **9** | C files of the game's project |
+| 10/8447 | 11 | 11 | 13 | 13 | 13 | | zlib |
+| 10/8047, 10/8168 | 156 | 156 | 154 | 154 | 152 | **2** | the runtime in C |
+| 11/8047 | 27 | | 27 | 27 | 27 | | the runtime in C++; 1.1 has it among 11/8168 |
+| 14/7299 | 35 | 35 | 35 | 35 | 34 | **1** | the runtime in assembler |
+| 12/7291 | 5 | 5 | 6 | 6 | 3 | **3** | a second name of a runtime function, as all of `OLDNAMES.LIB` |
+| 0/0 | 18 | 18 | 18 | 18 | 1 | 17 | without a compiler: SmartHeap, which is one object in ours |
+| 1/0 | 176 | 186 | 204 | 204 | 185 | **19** | one for each imported function |
+| 4/8447 | 22 | 22 | 22 | 22 | 21 | 1 | the import libraries of Bink and Miles |
+| 19/8034 | 13 | 13 | 17 | 17 | 17 | | the import libraries of Windows |
+| 37/8755 | 5 | 5 | 5 | 5 | 5 | | the import libraries of DirectX |
+| 29/8830 | 1 | 1 | 1 | 1 | 1 | | the identifiers of DirectX 8 |
+| 48/9044 | 1 | 1 | 1 | 1 | 1 | | one object of Miles |
+| 6/1735, 6/1720 | 1 | 1 | 1 | 1 | 1 | | the resources |
+| together | 1,062 | 1,072 | 1,149 | 1,156 | 1,104 | 52 | |
+
+What follows from the lines that are missing:
+
+- **All C++ files are there.** What is missing of the game's project is C.
+- **Nine C files.** One is in every version. The others came between 1.1 (July 2002) and 2.2 (9 October 2002), together with the
+  data of the GameSpy library that [gaps.tsv](../../config/retail/gaps.tsv) lists. The Traditional Chinese 3.0, which its localizer
+  compiled with Visual C++ 6.0 as it was released, has no object of 10/8966. So they seem to be source files in the project and not
+  a finished library.
+- **Someone called `clock()`** in a function that was dropped. The program has `__inittime` (0x8e394c), which only the table of
+  initializers names, and `__alldiv` (0x8e1850), which nothing names. The first belongs to the object of `clock`, the second divides
+  its result. They are one of the two objects in C and the one in assembler, and `__inittime` is the only user of the import
+  `GetSystemTimeAsFileTime`, which ours lacks. 1.0 and 1.1 lack it too.
+- **18 further imports** are named by dropped functions only, so the import table does not have them.
+- In the code the missing objects cost only `__inittime` and `__alldiv`, 0x35 and 0xaa bytes. In the data they are the gaps.

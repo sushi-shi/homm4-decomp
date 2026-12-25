@@ -11,7 +11,6 @@
 #include "hero.h"
 #include "music.h"
 #include "object_registration.h"
-#include "player.h"
 #include "random.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"

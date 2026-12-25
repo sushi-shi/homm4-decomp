@@ -915,22 +915,25 @@ void t_basic_dialog::add_creatures(t_creature_array const& creatures, bool show_
 VA(0x0055d350, 0x329)
 void t_basic_dialog::add_spell(t_spell spell, bool show_frame)
 {
+	t_window* window;
+
 	if (!show_frame)
 	{
-		t_window* window = new t_spell_icon_window(spell, t_screen_rect(0, 0, 52, 52), this);
-
+		window = new t_spell_icon_window(spell, t_screen_rect(0, 0, 52, 52), this);
 		add_display_window(window, get_spell_name(spell));
 		return;
 	}
 
 	t_cached_ptr<t_bitmap_group> frames = k_frame_52.get();
 	t_screen_rect                rect(0, 0, 52, 52);
-	t_window*                    window = new t_window(rect, k_invisible, this);
-	t_screen_point               origin = frames->find("icon")->get_rect().top_left();
-	t_window*                    icon = new t_spell_icon_window(spell, rect + origin, window); // the parent keeps it
-	t_bitmap_layer const*        released = frames->find("released");
+
+	window = new t_window(rect, k_invisible, this);
+
+	t_screen_point        origin = frames->find("icon")->get_rect().top_left();
+	t_window*             icon = new t_spell_icon_window(spell, rect + origin, window); // the parent keeps it
+	t_bitmap_layer const* released = frames->find("released");
 	// the parent keeps it
-	t_window*                    frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window);
+	t_window*             frame = new t_bitmap_layer_window(released, t_screen_point(0, 0), window);
 
 	window->set_size_from_children();
 	add_display_window(window, get_spell_name(spell));

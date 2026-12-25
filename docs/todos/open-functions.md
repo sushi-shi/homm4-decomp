@@ -9,6 +9,7 @@ compiler brings the original, `source` if none does.
 
 | Function | Unit | Decision | What is left |
 | --- | --- | --- | --- |
+| `0x004ac160` `t_adventure_frame::dig` | `adventure_frame` | | not examined |
 
 ## How a row is closed
 

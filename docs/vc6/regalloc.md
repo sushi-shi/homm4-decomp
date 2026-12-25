@@ -101,6 +101,8 @@ precompiled header stands in [the matching guide](../matching/README.md#the-prec
   code there, 27 in `t_new_map_item::set` of `new_map_dialog`. When `adventure_frame.h` got the form of 2002, the first moved by 33
   numbers and the second by 3, and both turned over. So such a function does not say what is missing. It only confirms what something
   else shows, and it is worth a look when the headers no longer change.
+  Asking both compilers narrows the choice: that of the Chinese edition has numbers of its own for the first function, and only 9
+  of the 64 give the code of both programs. The second function takes every number there.
 
 ## Groups
 

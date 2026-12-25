@@ -309,10 +309,22 @@ Complete changed it. [The page of open forms](../todos/debug-forms.md) says for 
 Complete, and open, and for each open one what was compiled already. Read it before you try a form:
 
 ```sh
-homm4 sema open sound                    # what is left in a unit, with the last note of each function
-homm4 sema open                          # the number of open functions of each unit
-homm4 sema open --write-readme           # the page again, after notes or sources have changed
+homm4 sema open sound                           # what is left in a unit, with the last note of each function
+homm4 sema open                                 # the number of open functions of each unit
+homm4 sema open --clue param                    # the open functions with one of the lengths that had a known cause elsewhere
+homm4 sema open --write-readme                  # the page again, after notes or sources have changed
 ```
+
+**Trying forms.** Two commands do the work, and neither changes `src/` or `include/`:
+
+```sh
+homm4 sema forms get_value > /tmp/value.forms   # the definition as the first form of a file; write more behind lines `//// NAME`
+homm4 sema forms get_value /tmp/value.forms     # hundreds of forms in one compile: how far each is from 2002, and which are exact, too
+homm4 sema frame get_value                      # which locals lay within 0x80 bytes of EBP in 2002, by the mentions between two calls
+```
+
+`sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
+other side: another name, another scope, or a variable used twice.
 
 **The note.** Whoever looks at an open function leaves a note, also when nothing came out. The newest part stands first:
 
@@ -618,6 +630,14 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
+- **Turn the places as a control.** A search over 98 groups of variables (a unit's, a function's, a table's), with the plain forms of
+  the key and one free word, found 8 groups that chance would give less than once in a hundred searches. With all places turned by a
+  random amount, so that no true name can fit, six runs found none. Between one in a hundred and one in ten there were 4 groups, and
+  1.5 in a turned run: such a form needs another witness. One of the 8 fell later, when its neighbours narrowed the gap.
+- **The names must stand in order among each other, too.** The gap of each one does not test that. The eight texts of the mana vortex in
+  `town_window` are `k_town_mana_vortex_<key>`, and together with nine others in `k_text_<key>` they stand in one rising row.
+- [`config/reviews/bss-names.tsv`](../../config/reviews/bss-names.tsv) lists the variables that no form explains, with the names that
+  would fit and what was tried.
 - **Try both tables.** The hot keys gave nothing modulo 1,024 and 25 of 26 modulo 256: that a group is in order only in the smaller
   table proves the unnamed namespace, also where our source had `static`.
 

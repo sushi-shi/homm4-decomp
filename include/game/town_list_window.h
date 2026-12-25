@@ -15,7 +15,6 @@
 #include "micro_map_window.h"
 #include "screen_point.h"
 #include "scrollbar.h"
-#include "town_list.h"
 #include "window.h"
 
 #include <vector>
@@ -24,6 +23,7 @@ class t_adventure_map;
 class t_bitmap_group;
 class t_bitmap_layer;
 class t_town;
+class t_town_list;
 
 class t_town_list_window : public t_window, public t_list_viewer
 {

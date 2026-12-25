@@ -29,13 +29,6 @@
 
 #include <iostream>
 
-DATA(0x00ab91e0)
-static t_external_string const k_text_title("title.full_army");
-DATA(0x00ab91c8)
-static t_external_string const k_text_description("description.full_army");
-DATA(0x00ab91b0)
-static t_external_string const k_text_new_army_allowed("new_army_allowed.full_army");
-
 static bool can_create_army(t_creature_array& army, t_adv_map_point& position);
 
 namespace
@@ -43,20 +36,10 @@ namespace
 class t_dialog_full_army : public t_window
 {
 public:
-	t_dialog_full_army(t_window* parent, t_adventure_frame* frame, t_creature_array& army, t_creature_array& creatures)
-		: t_window(k_invisible, parent), m_frame(frame), m_army(&army), m_is_remote(false), m_creatures(&creatures)
-	{
-		t_adv_map_point position;
-
-		m_can_create_army = can_create_army(army, position);
-	}
+	t_dialog_full_army(t_window* parent, t_adventure_frame* frame, t_creature_array& army, t_creature_array& creatures);
 	// For the army of a player at another computer.
 	t_dialog_full_army(t_window* parent, t_adventure_frame* frame, bool can_create, t_creature_array* army,
-	                   t_creature_array* creatures)
-		: t_window(k_invisible, parent), m_frame(frame), m_can_create_army(can_create), m_army(army), m_is_remote(true),
-		  m_creatures(creatures)
-	{
-	}
+	                   t_creature_array* creatures);
 
 	void init_dialog();
 
@@ -101,6 +84,29 @@ private:
 	t_counted_ptr<t_basic_dialog>   m_dialog;
 };
 } // namespace
+
+t_dialog_full_army::t_dialog_full_army(t_window* parent, t_adventure_frame* frame, t_creature_array& army,
+                                       t_creature_array& creatures)
+	: t_window(k_invisible, parent), m_frame(frame), m_army(&army), m_is_remote(false), m_creatures(&creatures)
+{
+	t_adv_map_point position;
+
+	m_can_create_army = can_create_army(army, position);
+}
+
+t_dialog_full_army::t_dialog_full_army(t_window* parent, t_adventure_frame* frame, bool can_create, t_creature_array* army,
+                                       t_creature_array* creatures)
+	: t_window(k_invisible, parent), m_frame(frame), m_can_create_army(can_create), m_army(army), m_is_remote(true),
+	  m_creatures(creatures)
+{
+}
+
+DATA(0x00ab91e0)
+static t_external_string const k_text_title("title.full_army");
+DATA(0x00ab91c8)
+static t_external_string const k_text_description("description.full_army");
+DATA(0x00ab91b0)
+static t_external_string const k_text_new_army_allowed("new_army_allowed.full_army");
 
 VA(0x006b4c30, 0x808)
 void t_dialog_full_army::init_dialog()

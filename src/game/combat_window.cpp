@@ -2001,7 +2001,7 @@ void t_combat_window::create_displays(t_window* background)
 	else
 		m_shots_text = 0;
 
-	for (i = 0; i < 4; i++)
+	for (i = 0; i < k_spell_icon_count; i++)
 	{
 		std::string name = format_string("spell_%d", i + 1);
 
@@ -2048,7 +2048,7 @@ void t_combat_window::update_status_icons()
 		m_shots_icon->set_visible(shows_icons);
 	if (m_shots_text != 0)
 		m_shots_text->set_visible(shows_creature);
-	for (i = 0; i < 4; i++)
+	for (i = 0; i < k_spell_icon_count; i++)
 	{
 		if (m_spell_icons[i] == 0)
 			continue;
@@ -2104,7 +2104,7 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 				m_spell_icons[0]->set_spell(k_spell_robe_of_the_guardian);
 			i = 1;
 		}
-		for (; it != creature->get_active_spells().end() && i != 4; i++)
+		for (; it != creature->get_active_spells().end() && i != k_spell_icon_count; i++)
 		{
 			if (m_spell_icons[i] != 0)
 			{
@@ -2112,7 +2112,7 @@ void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 				++it;
 			}
 		}
-		for (; i != 4; i++)
+		for (; i != k_spell_icon_count; i++)
 		{
 			if (m_spell_icons[i] != 0)
 				m_spell_icons[i]->set_spell(k_spell_none);
@@ -2188,6 +2188,11 @@ VA(0x006320e0, 0xe)
 void t_combat_window::cancel_spell_click(t_button*)
 {
 	m_battlefield->cancel_spell();
+}
+
+// Dead in retail (never called). 2002 has it empty too.
+void t_combat_window::melee_click(t_button* button)
+{
 }
 
 VA(0x006320f0, 0xf2)

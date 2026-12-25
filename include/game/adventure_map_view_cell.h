@@ -42,11 +42,11 @@ public:
 	}
 	t_const_reverse_iterator object_subimage_rbegin() const
 	{
-		return t_const_reverse_iterator(object_subimage_end());
+		return m_object_subimages->rbegin();
 	}
 	t_const_reverse_iterator object_subimage_rend() const
 	{
-		return t_const_reverse_iterator(object_subimage_begin());
+		return m_object_subimages->rend();
 	}
 	t_object_subimage_info* object_subimage_begin()
 	{

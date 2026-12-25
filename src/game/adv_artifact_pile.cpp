@@ -188,6 +188,8 @@ VA(0x004338c0, 0x249)
 bool t_adv_artifact_pile::scan_for_good_creation_point(t_adventure_object const& object, t_creature_array const& army,
                                                        t_adv_map_point& point, t_counted_ptr<t_adv_artifact_pile>& pile)
 {
+	assert(object.is_on_map());
+
 	t_object_pile_scanner_data data;
 
 	data.found = false;

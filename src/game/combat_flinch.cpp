@@ -6,7 +6,7 @@
 #include "combat_creature.h"
 #include "va.h"
 
-VA(0x005FC5A0, 0xF7)
+VA(0x005fc5a0, 0xf7)
 void t_combat_flinch::add(t_attackable_object& target, bool only_check_robe)
 {
 	t_flincher flincher;
@@ -16,7 +16,7 @@ void t_combat_flinch::add(t_attackable_object& target, bool only_check_robe)
 	m_flinchers.push_back(flincher);
 }
 
-VA(0x005FC6A0, 0x6D)
+VA(0x005fc6a0, 0x6d)
 void t_combat_flinch::operator()(t_combat_creature& creature)
 {
 	t_flincher_list::iterator it = m_flinchers.begin();

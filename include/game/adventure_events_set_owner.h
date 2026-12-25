@@ -28,7 +28,7 @@ protected:
 
 	void set_owner(t_adventure_object* object, int player_number);
 
-	int           m_unknown_34;
+	int           m_unknown_34; // Dead in retail (never used): not even the files of the events have it; neither 2002 nor Complete names it
 	int           m_new_owner;
 	int           m_old_owner;
 	t_object_kind m_kind;

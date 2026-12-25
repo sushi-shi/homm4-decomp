@@ -1508,7 +1508,7 @@ bool t_artifact_value_visitor::visit_damage(t_artifact_prop::t_damage_bonus_base
 VA(0x0051c4b0, 0x50)
 bool t_artifact_value_visitor::visit_growth(t_artifact_prop::t_creature_growth& effect)
 {
-	for (int level = 0; level < 4; level++)
+	for (int level = 0; level < t_artifact_prop::t_creature_growth::k_level_count; level++)
 	{
 		int bonus = effect.get_bonus(level);
 

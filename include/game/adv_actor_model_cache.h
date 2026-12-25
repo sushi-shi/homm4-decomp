@@ -1,6 +1,4 @@
 // The models of what walks over the adventure map.
-//
-// Evidence: only the functions that the units matched so far use are declared.
 #ifndef ADV_ACTOR_MODEL_CACHE_H
 #define ADV_ACTOR_MODEL_CACHE_H
 
@@ -29,7 +27,10 @@ t_cached_ptr<t_adv_actor_model>      get_adv_model(t_creature_type type);
 t_cached_ptr<t_adv_actor_model>      get_adv_model(t_town_type alignment, bool is_male, bool is_spellcaster); // of a hero
 
 // The names of these models.
+std::string map_adv_actor_model_name(std::string const& name);
 std::string get_adv_model_name(t_creature_type type);
 std::string get_adv_model_name(t_town_type alignment, bool is_male, bool is_spellcaster);
+
+std::string map_adv_actor_model_name(std::string const& name);
 
 #endif

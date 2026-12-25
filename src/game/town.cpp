@@ -934,11 +934,17 @@ void t_town::create_building(t_town_building building)
 	case k_building_grove:
 	case k_building_arena:
 		if (m_map != 0)
+		{
+			assert(m_single_use_id < 0);
 			m_single_use_id = m_map->get_new_single_use_id();
+		}
 		break;
 	case k_building_training_grounds:
 		if (m_map != 0)
+		{
+			assert(m_training_grounds_id < 0);
 			m_training_grounds_id = m_map->get_new_single_use_id();
+		}
 		break;
 	case k_building_creature_portal:
 		m_portal_experience = k_start_portal_experience;
@@ -948,13 +954,17 @@ void t_town::create_building(t_town_building building)
 
 	int dwelling = building - k_building_dwelling_1;
 
-	if (dwelling >= 0 && dwelling < k_dwelling_count)
-	{
-		t_creature_type creature = get_traits(m_type, building).creature;
+	if (dwelling < 0 || dwelling >= k_dwelling_count)
+		return;
 
-		if (creature != k_creature_none)
-			m_population[dwelling] = (get_traits(creature).growth + 1) * k_population_scale / 2;
-	}
+	t_building_traits const& traits = get_traits(m_type, building);
+
+	if (traits.creature == k_creature_none)
+		return;
+
+	t_creature_traits const& creature_traits = get_traits(traits.creature);
+
+	m_population[dwelling] = (creature_traits.growth + 1) * k_population_scale / 2;
 }
 
 VA(0x008943a0, 0x47)
@@ -964,12 +974,18 @@ int t_town::get_population(t_creature_type creature)
 
 	if (traits.alignment != m_type)
 		return 0;
-	return get_population(traits.dwelling - k_building_dwelling_1);
+
+	t_town_building building = traits.dwelling;
+	int             dwelling = building - k_building_dwelling_1;
+
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
+	return m_population[dwelling] / k_population_scale;
 }
 
 VA(0x008943f0, 0x21)
 int t_town::get_population(int dwelling) const
 {
+	assert(dwelling >= 0 && dwelling < k_dwelling_count);
 	return m_population[dwelling] / k_population_scale;
 }
 
@@ -1146,6 +1162,7 @@ void t_town::set_terrain()
 VA(0x00894e00, 0x60)
 void t_town::left_double_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
+	assert(frame != 0);
 	if (same_team(&m_map->get_local_player(), get_owner()))
 		frame->do_town_dialog(this, 0);
 }
@@ -1425,13 +1442,25 @@ void t_town::check_bonus_buildings(t_army* army, t_window* window, bool visit_ga
 		gain_spell_points(*this, *this);
 	}
 	if (has(k_building_grove))
+	{
+		assert(m_single_use_id >= 0);
 		visit_single_use(visit_garrison, army, m_single_use_id, k_building_grove, window);
+	}
 	else if (has(k_building_arena))
+	{
+		assert(m_single_use_id >= 0);
 		visit_single_use(visit_garrison, army, m_single_use_id, k_building_arena, window);
+	}
 	else if (has(k_building_academy))
+	{
+		assert(m_single_use_id >= 0);
 		visit_single_use(visit_garrison, army, m_single_use_id, k_building_academy, window);
+	}
 	if (has(k_building_training_grounds))
+	{
+		assert(m_training_grounds_id >= 0);
 		visit_single_use(visit_garrison, army, m_training_grounds_id, k_building_training_grounds, window);
+	}
 	if (has(k_building_stables))
 		visit_booster(visit_garrison, army, k_building_stables, window);
 	if (has(k_building_abbey))
@@ -1678,7 +1707,9 @@ void t_town::free_prisoners()
 		int       player_number = m_prisoners[i].player_number;
 		t_player& player = get_map()->get_player(player_number);
 
-		if (team != player.get_team())
+		int player_team = player.get_team();
+
+		if (team != player_team)
 			continue;
 
 		bool is_placed;
@@ -1693,10 +1724,12 @@ void t_town::free_prisoners()
 		}
 		else
 		{
-			is_placed = false;
+			bool is_added; // Evidence: the debug build of 2002 has the stores of all three flags.
+
 			if (armies->size() != 0)
 			{
-				int j;
+				bool found = false;
+				int  j;
 
 				for (j = 0; j < armies->size(); j++)
 				{
@@ -1707,13 +1740,18 @@ void t_town::free_prisoners()
 					if (army->can_add_hero())
 					{
 						army->add(hero, -1);
-						is_placed = true;
+						found = true;
 						break;
 					}
 				}
+				is_added = found;
 			}
-			if (!is_placed)
+			else
+				is_added = false;
+			if (!is_added)
 				is_placed = create_nearby_army_with_hero(armies.get(), map, this, player_number, hero);
+			else
+				is_placed = true;
 		}
 		if (is_placed)
 		{
@@ -2489,7 +2527,7 @@ bool t_town::update_model()
 	char const*        model_name = get_town_model_name(m_type, level, facing);
 	bool               result;
 
-	if (_strcmpi(model_name, get_model_name().c_str()) == 0)
+	if (stricmp(model_name, get_model_name().c_str()) == 0)
 		result = false;
 	else
 	{
@@ -2667,6 +2705,7 @@ t_town_type t_town::get_library_type(t_town_building building) const
 		return k_library_types[m_type][building - k_building_library_1];
 	if (building >= k_building_mage_guild_1 && building <= k_building_mage_guild_5)
 		return m_type;
+	assert(false);
 	return k_town_neutral;
 }
 
@@ -2784,6 +2823,9 @@ bool t_town::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_school_skills.size());
 	for (i = 0; i < m_school_skills.size(); i++)
 		put<unsigned char>(stream, m_school_skills[i]);
+	assert(!has(k_building_grove) || !has(k_building_arena));
+	assert(!has(k_building_grove) || !has(k_building_academy));
+	assert(!has(k_building_arena) || !has(k_building_academy));
 	if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
 		put<int>(stream, m_single_use_id);
 	if (has(k_building_training_grounds))

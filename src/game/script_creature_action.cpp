@@ -60,7 +60,7 @@ namespace
 	};
 }
 
-VA(0x00824ED0, 0xda)
+VA(0x00824ed0, 0xda)
 bool t_script_creature_action::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_army_action::read_from_map(stream, version))
@@ -72,7 +72,7 @@ bool t_script_creature_action::read_from_map(std::streambuf& stream, int version
 	return true;
 }
 
-VA(0x00824FB0, 0xc4)
+VA(0x00824fb0, 0xc4)
 bool t_script_creature_action::read(std::streambuf& stream, int version)
 {
 	if (!t_script_army_action::read(stream, version))
@@ -104,7 +104,7 @@ void t_script_give_creatures::add_icons(t_basic_dialog*                         
 		dialog->add_creature(get_creature_type(), get_quantity(), false);
 }
 
-VA(0x008251C0, 0x256)
+VA(0x008251c0, 0x256)
 void t_script_give_creatures::do_action(t_creature_array*                                 army,
                                         t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -180,7 +180,7 @@ void t_script_give_creatures::finish_execute(t_counted_ptr<t_script_action_execu
 	}
 }
 
-VA(0x008256C0, 0x23a)
+VA(0x008256c0, 0x23a)
 void t_script_take_creatures::do_action(t_creature_array*                                 army,
                                         t_counted_ptr<t_script_action_execution_context>& execution) const
 {

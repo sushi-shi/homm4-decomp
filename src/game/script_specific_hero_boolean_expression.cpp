@@ -21,7 +21,7 @@ bool t_script_specific_hero_boolean_expression::read_from_map(std::streambuf& st
 	return read_string16(stream, m_hero_name) && !m_hero_name.empty();
 }
 
-VA(0x008364A0, 0xc4)
+VA(0x008364a0, 0xc4)
 bool t_script_specific_hero_boolean_expression::write(std::streambuf& stream) const
 {
 	if (!t_abstract_script_boolean_expression::write(stream))
@@ -49,7 +49,7 @@ bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_to
 	return do_evaluate(hero);
 }
 
-VA(0x008365B0, 0x1e)
+VA(0x008365b0, 0x1e)
 bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_object const& context) const
 {
 	assert(context.adventure_map != 0);
@@ -77,13 +77,13 @@ bool t_script_specific_hero_boolean_expression::evaluate(t_expression_context_gl
 	return do_evaluate(hero);
 }
 
-VA(0x008365D0, 0x18)
+VA(0x008365d0, 0x18)
 bool t_script_hero_is_dead::do_evaluate(t_hero const* hero) const
 {
 	return hero != 0 ? hero->is_dead() : false;
 }
 
-VA(0x008365F0, 0x18)
+VA(0x008365f0, 0x18)
 bool t_script_hero_is_imprisoned::do_evaluate(t_hero const* hero) const
 {
 	return hero != 0 ? hero->is_imprisoned() : false;

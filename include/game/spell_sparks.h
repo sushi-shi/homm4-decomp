@@ -28,15 +28,6 @@ public:
 	virtual bool            left_click(t_screen_point const& point);
 	virtual int             get_value(t_combat_creature* target) const;
 
-	void set_destination(t_map_point_2d const& position)
-	{
-		m_destination = position;
-	}
-	void set_target(t_counted_ptr<t_combat_creature> target)
-	{
-		m_target = target;
-	}
-
 protected:
 	void begin_attack(t_combat_creature& creature);
 	void cast(t_counted_ptr<t_combat_creature> caster, t_direction direction, int power, t_combat_creature_list const& targets,

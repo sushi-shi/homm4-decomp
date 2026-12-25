@@ -67,29 +67,29 @@ void t_adventure_event_spells_effect::execute_event(t_adventure_map* map, t_save
 
 	switch (m_effect)
 	{
-		case k_spell_effect_magic_resistance:
-		{
-			t_counted_ptr<t_adv_magic_resistance_effect> effect = new t_adv_magic_resistance_effect(*army);
+	case k_spell_effect_magic_resistance:
+	{
+		t_counted_ptr<t_adv_magic_resistance_effect> effect = new t_adv_magic_resistance_effect(*army);
 
-			play_sound(k_spell_magic_resistance);
-			if (m_run_modal == true)
-				effect->run_modal();
-			break;
-		}
+		play_sound(k_spell_magic_resistance);
+		if (m_run_modal == true)
+			effect->run_modal();
+		break;
+	}
 
-		case k_spell_effect_mire:
-		{
-			t_counted_ptr<t_adv_mire_effect> effect = new t_adv_mire_effect(*army);
+	case k_spell_effect_mire:
+	{
+		t_counted_ptr<t_adv_mire_effect> effect = new t_adv_mire_effect(*army);
 
-			play_sound(k_spell_mire);
-			if (m_run_modal == true)
-				effect->run_modal();
-			break;
-		}
+		play_sound(k_spell_mire);
+		if (m_run_modal == true)
+			effect->run_modal();
+		break;
+	}
 
-		default:
-			m_run_modal = false;
-			break;
+	default:
+		m_run_modal = false;
+		break;
 	}
 	m_end_time = get_time();
 }

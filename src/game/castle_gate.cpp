@@ -96,11 +96,13 @@ t_castle_gate::t_castle_gate(t_battlefield& battlefield, t_combat_object_model_c
 	m_animation = k_gate_animation_none;
 }
 
+// Evidence: the debug build has an assert in front of the name, as long as one of two limits; the words are ours.
 VA(0x005C0140, 0x348)
 static t_combat_object_model_cache get_gate_cache(t_town_type town_type, t_town_image_level level, int state, double scale)
 {
 	std::string name;
 
+	assert(state >= 0 && state < 3);
 	if (town_type == k_town_none)
 		name = "garrison.gate.";
 	else
@@ -139,7 +141,7 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 		return;
 	change_model(get_gate_cache(m_town_type, m_level, state, battlefield.get_model_scale()));
 	if (state == 0)
-		start_animation(battlefield, k_gate_animation_destroy, 0);
+		start_animation(battlefield, k_gate_animation_destroy, t_handler());
 }
 
 VA(0x005C0490, 0x1E9)
@@ -248,7 +250,10 @@ bool t_castle_gate::is_open() const
 {
 	if (m_wounds >= m_hit_points)
 		return true;
-	return m_segments[0]->get_frame() == m_model->get_frame_count() - 1;
+
+	int frame = m_segments[0]->get_frame();
+
+	return frame == m_model->get_frame_count() - 1;
 }
 
 bool t_castle_gate::is_gate() const
@@ -302,13 +307,15 @@ void t_castle_gate::remove(t_battlefield& battlefield)
 
 	t_counted_ptr<t_compound_object> reference(this);
 	t_segment_list                   segments;
-	t_segment_list::iterator         it;
 	int                              i;
 
 	for (i = 0; i < m_segments.size(); i++)
 		segments.push_back(m_segments[i]);
 	t_attackable_obstacle::remove(battlefield);
-	for (it = segments.begin(); it != segments.end(); it++)
+
+	t_segment_list::iterator it;
+
+	for (it = segments.begin(); it != segments.end(); ++it)
 		battlefield.remove_gate(*it);
 }
 

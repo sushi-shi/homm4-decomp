@@ -1,6 +1,6 @@
 // The member functions of t_actor_model, for the units that have an instance of it.
-#ifndef ACTOR_MODEL_FUNCTIONS_H
-#define ACTOR_MODEL_FUNCTIONS_H
+#ifndef ACTOR_MODEL_IMPL_H
+#define ACTOR_MODEL_IMPL_H
 
 #include <assert.h>
 

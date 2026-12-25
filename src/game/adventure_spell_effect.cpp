@@ -77,7 +77,7 @@ t_screen_point get_base_point(t_animation const& animation)
 	return result;
 }
 
-} // namespace
+}
 
 VA(0x00509310, 0xea)
 t_adventure_spell_effect::t_adventure_spell_effect(t_adventure_object const& object, bool is_underlay)

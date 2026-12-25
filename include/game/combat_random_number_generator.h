@@ -1,7 +1,7 @@
 // The random numbers of a combat. Each number belongs to two creatures and to a purpose, so what one creature does leaves the
 // numbers of the others alone, and a combat that is loaded again goes the same way.
 //
-// Evidence: partial. The constructor 0x006035C0, operator() (0x00603690) and the calls. The debug build does not have the class.
+// Evidence: partial. The constructor 0x006035c0, operator() (0x00603690) and the calls. The debug build does not have the class.
 #ifndef COMBAT_RANDOM_NUMBER_GENERATOR_H
 #define COMBAT_RANDOM_NUMBER_GENERATOR_H
 

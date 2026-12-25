@@ -686,9 +686,10 @@ void t_combat_obstacle_placer::execute()
 		return;
 
 	t_combat_obstruction_finder finder(m_battlefield, m_is_siege);
-	// offset and last_offset are not used; their names and this reading are ours. Evidence: the distances between the calls of
-	// the 2002 build, which makes three points here and, as we read it, also ends the loop when the offset from the last point
-	// is the same as before. The game compares the points only.
+	// Dead in retail (never used): offset and last_offset. The game compares the points only.
+	//
+	// Evidence: the build of 2002 makes three points here and, as we read the distances between its calls, also ends the loop when
+	// the offset from the last point is the same as before. The names of the two are ours.
 	t_map_point_2d              offset;
 	t_map_point_2d              last_point(-1, -1);
 	t_map_point_2d              last_offset(-1, -1);

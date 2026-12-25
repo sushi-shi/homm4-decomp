@@ -44,7 +44,7 @@ struct t_blacksmith_table
 namespace
 {
 	DATA(0x00a5af88)
-	t_artifact_type k_life_potions[] =
+	static t_artifact_type k_life_potions[] =
 	{
 		k_artifact_potion_of_restoration,
 		k_artifact_holy_water,
@@ -54,9 +54,9 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5afa0)
-	t_artifact_type k_life_arms[] = {k_artifact_plate_mail, k_artifact_longsword, k_artifact_none};
+	static t_artifact_type k_life_arms[] = {k_artifact_plate_mail, k_artifact_longsword, k_artifact_none};
 	DATA(0x00a5afac)
-	t_artifact_type k_order_potions[] =
+	static t_artifact_type k_order_potions[] =
 	{
 		k_artifact_potion_of_restoration,
 		k_artifact_potion_of_precognition,
@@ -66,7 +66,7 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5afc4)
-	t_artifact_type k_order_arms[] =
+	static t_artifact_type k_order_arms[] =
 	{
 		k_artifact_chainmail,
 		k_artifact_mages_staff,
@@ -74,7 +74,7 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5afd4)
-	t_artifact_type k_death_potions[] =
+	static t_artifact_type k_death_potions[] =
 	{
 		k_artifact_potion_of_restoration,
 		k_artifact_vial_of_poison,
@@ -84,7 +84,7 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5afec)
-	t_artifact_type k_death_arms[] =
+	static t_artifact_type k_death_arms[] =
 	{
 		k_artifact_chainmail,
 		k_artifact_longsword,
@@ -92,7 +92,7 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5affc)
-	t_artifact_type k_chaos_potions[] =
+	static t_artifact_type k_chaos_potions[] =
 	{
 		k_artifact_potion_of_restoration,
 		k_artifact_kreegan_fire,
@@ -102,9 +102,9 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5b014)
-	t_artifact_type k_chaos_arms[] = {k_artifact_crossbow, k_artifact_greatsword, k_artifact_none};
+	static t_artifact_type k_chaos_arms[] = {k_artifact_crossbow, k_artifact_greatsword, k_artifact_none};
 	DATA(0x00a5b020)
-	t_artifact_type k_nature_potions[] =
+	static t_artifact_type k_nature_potions[] =
 	{
 		k_artifact_potion_of_restoration,
 		k_artifact_potion_of_precognition,
@@ -114,7 +114,7 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5b038)
-	t_artifact_type k_nature_arms[] =
+	static t_artifact_type k_nature_arms[] =
 	{
 		k_artifact_leather_armor,
 		k_artifact_longbow,
@@ -122,7 +122,7 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5b048)
-	t_artifact_type k_might_potions[] =
+	static t_artifact_type k_might_potions[] =
 	{
 		k_artifact_potion_of_restoration,
 		k_artifact_potion_of_resistance,
@@ -132,7 +132,7 @@ namespace
 		k_artifact_none
 	};
 	DATA(0x00a5b060)
-	t_artifact_type k_might_arms[] =
+	static t_artifact_type k_might_arms[] =
 	{
 		k_artifact_axe,
 		k_artifact_greatsword,

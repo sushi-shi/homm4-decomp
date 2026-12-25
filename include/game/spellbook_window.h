@@ -193,7 +193,7 @@ protected:
 	t_counted_ptr<t_button>           m_up_button;
 	t_spellbook_window_data           m_spell;
 	t_text_window*                    m_flavor_text;
-	int                               m_unknown_124;
+	int                               m_unknown_124; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_spell_icon_window*              m_spell_icon;
 	t_bitmap_layer_window*            m_frame;
 	t_text_window*                    m_name;

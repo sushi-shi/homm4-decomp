@@ -14,7 +14,7 @@ DATA(0x009977cc)
 char const t_resource_traits<t_transition_set_array>::extension[] = "psd";
 
 DATA(0x009977d0)
-int const t_transition_mask::k_offsets[][64] = {
+int const t_transition_mask::k_offsets[][k_adventure_tile_width] = {
 	{
 		0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 27, 30, 33, 36, 39, 42, 45, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84, 88, 92,
 		96, 100, 104, 108, 112, 115, 118, 121, 124, 127, 130, 133, 136, 138, 140, 142, 144, 146, 148, 150, 152, 153, 154, 155, 156,

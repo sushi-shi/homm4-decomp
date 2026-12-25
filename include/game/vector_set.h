@@ -63,7 +63,7 @@ public:
 	{
 		typename t_data::iterator begin = m_data.begin();
 
-		return m_data.erase(begin + (position - this->begin()));
+		return m_data.erase(begin + (position - begin));
 	}
 	const_iterator find(t_key const& key) const
 	{

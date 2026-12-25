@@ -1,6 +1,6 @@
 // The two spells that color a creature: one that turns to stone and dies, and one that freezes.
 //
-// Evidence: 0x00878D90 to 0x00879280.
+// Evidence: 0x00878d90 to 0x00879280.
 #ifndef STONING_ANIMATION_H
 #define STONING_ANIMATION_H
 

@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_marketplace::can_buy()	a587d8e653f4	h4-combatwin	market_material_clicked has one call more in 2002, undecided; update_funds in buy_clicked is Complete's own

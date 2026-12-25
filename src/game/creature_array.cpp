@@ -13,6 +13,7 @@
 #include "basic_dialog.h"
 #include "building_traits.h"
 #include "creature.h"
+#include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "hero.h"
@@ -519,10 +520,10 @@ int t_creature_array::get_morale(t_town_type alignment) const
 		if (m_stacks[i]->is_undead())
 			undead = true;
 	}
-	for (i = 0; i < k_town_type_count; i++)
+	for (t_town_type town_type = t_town_type(0); town_type < k_town_type_count; enum_incr(town_type))
 	{
-		if (present[i])
-			result += k_adjustments[get_alignment_relationship(alignment, t_town_type(i))];
+		if (present[town_type])
+			result += k_adjustments[get_alignment_relationship(alignment, town_type)];
 	}
 	if (undead && alignment != k_town_death)
 		result -= 2;

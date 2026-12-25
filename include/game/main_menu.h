@@ -57,10 +57,10 @@ public:
 		void set(t_button* button, t_text_window* text);
 
 	private:
-		t_window*      m_unknown_0; // not used
+		t_window*      m_unknown_0; // always 0, but set_visible would show and hide it with the button
 		t_button*      m_button;
 		bool           m_is_locked; // the button stays as it is when the line is selected
-		t_window*      m_unknown_c; // not used
+		t_window*      m_unknown_c; // the same
 		t_text_window* m_text;
 	};
 

@@ -632,8 +632,10 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 
 // Takes the places out of the lists that do not belong to the player any more.
 //
-// Evidence: not exact: our loop keeps a second pointer for the target of erase, the game takes it
-// from the iterator. The Mac version has these statements in this order.
+// Evidence: with `i--` at the end the loop does not match. The place in front of i is taken before
+// erase and goes back into i at the end, not earlier; on which line it is taken leaves no trace.
+// The Mac version has these statements in this order, takes nothing from erase, and steps back at
+// the end of the body.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
 {
@@ -662,6 +664,9 @@ void t_dialog_caravan_creation::on_towns_changed()
 			changed = true;
 			if (m_location_type == type && position > index)
 				position--;
+
+			std::vector<t_location_ptr>::iterator previous = i - 1; // stays valid when i is erased
+
 			m_locations[type].erase(i);
 			// Retail bug: the flag in m_unreachable_origins stays, so that the places behind it get
 			// the answer of the one before them.
@@ -671,7 +676,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 				m_selection[type]--;
 			if (m_location_type == type && position > 0 && position + k_visible_count > m_locations[type].size())
 				position--;
-			i--;
+			i = previous;
 		}
 	}
 	if (m_locations[k_to_town].empty() && m_locations[k_from_town].empty())
@@ -1118,10 +1123,12 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Evidence: not exact: the original copies the destructor of the last text for several creatures.
-// All calls stand where they stand in the debug build but for the argument of m_buy_button->enable.
-// The program 1.0 has the same calls without can_act(), so what is missing came with that condition
-// or after it.
+// Evidence: not exact: the original copies the destructor of the text for one creature that cannot
+// be reached, ours calls it. Without can_act() the text is equal to the debug build in every byte,
+// and it makes the calls of the program 1.0. What is missing is 17 to 57 tuples of cost that leave
+// no code; the program 1.0 allows up to 47 more, so they may be older than can_act(). Spellings
+// that no build shows reach that: get() at the twelve texts, or braces round the twelve single
+// statements. None of them is proven.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

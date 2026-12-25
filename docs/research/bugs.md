@@ -477,6 +477,14 @@ makers gave to their events; the player does not see them. How to read the scrip
   counts 100,000 gold goes on with -31,072. (read, `0x004DE900`)
 - **The treasure of the Oracles** never lies as far from its marker as the map allows, only half as far. (read, `0x00449C60`)
 
+### Open questions
+
+What follows may be meant as it is; nothing in the program says so or the contrary.
+
+- **The shops in towns do not ask which artifacts the map allows.** The Blacksmith on the map offers only what the map lets through, with
+  the one exception above. The shop of a town, the Order of Paladins or the Arsenal for example, sells from a fixed list. So one can buy an
+  artifact there that the maker of the map has switched off. (read, `0x0059ACC0`, `0x00436940`)
+
 ## Where it comes from
 
 - The errors are the comments with the heading `Retail bug:` in the source; `grep -rn "Retail bug:" src include` lists all, also those

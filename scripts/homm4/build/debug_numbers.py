@@ -32,14 +32,16 @@ TYPE = "struct t_header_probe { t_header_probe(int); };"
 def initializers(data: bytes, unit: str) -> dict[int, tuple[str, tuple[int, ...]]]:
     """Number -> the variable that the initializer fills, empty where it has no name of its own, and the places of its calls."""
     parsed, found = coff.Coff.parse(data, unit), {}
-    starts = defaultdict(list)                  # section -> where its initializers begin
+    starts = defaultdict(set)                   # section -> where its functions begin, and the numbers of its initializers
     for one in parsed.symbols:
-        if one and one.section > 0 and (match := NUMBER.match(one.name)):
-            starts[one.section].append((one.value, int(match[1])))
+        if one and one.section > 0 and one.type == coff.FUNCTION_TYPE:
+            match = NUMBER.match(one.name)
+            starts[one.section].add((one.value, int(match[1]) if match else 0))
     for at, functions in starts.items():
-        section = parsed.sections[at - 1]
-        functions.sort()
+        section, functions = parsed.sections[at - 1], sorted(functions)
         for (start, number), (end, _) in zip(functions, [*functions[1:], (section.size, 0)]):
+            if not number:
+                continue
             fixups = [one for one in section.relocations if start <= one.offset < end]
             names = [one.symbol.name for one in fixups if one.symbol.section and "$S" not in one.symbol.name
                      and not parsed.sections[one.symbol.section - 1].code]

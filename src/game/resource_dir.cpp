@@ -150,6 +150,7 @@ bool add_resource_file(char const* file_name, t_resource_directory& directory)
 	t_resource_entry                                                entry;
 	std::map<std::string, int, t_string_insensitive_less>::iterator found;
 	int                                                             i;
+	int                                                             index;
 
 	if (!file_dir.read(*stream))
 		return false;
@@ -172,8 +173,7 @@ bool add_resource_file(char const* file_name, t_resource_directory& directory)
 		stream->pubseekpos(entry.m_offset + file_dir[i].get_length() - 4);
 		entry.m_uncompressed_size = file_dir[i].get_uncompressed_size();
 
-		int index = directory.m_entries.size();
-
+		index = directory.m_entries.size();
 		directory.m_entries.push_back(entry);
 		directory.m_indices.insert(std::make_pair(entry.m_name, index));
 	}

@@ -139,7 +139,7 @@ extern t_animation_cache g_sample_cursor;
 static void              execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
 static bool              possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
 
-// Dead in retail (never read):
+// Dead in retail (never read).
 DATA(0x00a992a8)
 static std::string const k_no_text;
 
@@ -158,7 +158,7 @@ static t_button_cache const k_game_menu_button("button.game_menu");
 DATA(0x00a99258)
 static t_button_cache const k_move_army_button("button.move_army");
 DATA(0x00a99248)
-static t_button_cache const k_next_army_button("button.next_army");
+static t_button_cache const k_next_army_button("button.next_army"); // Dead in retail (never read)
 DATA(0x00a99238)
 static t_button_cache const k_overview_button("button.overview");
 DATA(0x00a99228)
@@ -168,29 +168,33 @@ t_button_cache              g_underground_button("button.underground");
 DATA(0x00a991f8)
 static t_button_cache const k_end_turn_button("button.end_turn");
 DATA(0x00a991e8)
-static t_button_cache const k_army_list_button("button.army_list");
+static t_button_cache const k_army_list_button("button.army_list"); // Dead in retail (never read)
 DATA(0x00a991d8)
-static t_button_cache const k_town_list_button("button.town_list");
+static t_button_cache const k_town_list_button("button.town_list"); // Dead in retail (never read)
 DATA(0x00a991c8)
-static t_button_cache const k_dig_button("button.dig");
+static t_button_cache const k_dig_button("button.dig"); // Dead in retail (never read)
 DATA(0x00a991b8)
-static t_button_cache const k_find_army_button("button.find_army");
+static t_button_cache const k_find_army_button("button.find_army"); // Dead in retail (never read)
 DATA(0x00a991a8)
-static t_button_cache const k_quest_log_button("button.quest_log");
+static t_button_cache const k_quest_log_button("button.quest_log"); // Dead in retail (never read)
+// Dead in retail (never read).
 DATA(0x00a99198)
 static t_button_cache const k_view_puzzle_button("button.view_puzzle");
 DATA(0x00a99188)
-static t_button_cache const k_caravan_button("button.caravan");
+static t_button_cache const k_caravan_button("button.caravan"); // Dead in retail (never read)
 DATA(0x00a99178)
 static t_button_cache const k_marketplace_button("button.marketplace");
 DATA(0x00a99168)
-static t_button_cache const k_next_town_button("button.next_town");
+static t_button_cache const k_next_town_button("button.next_town"); // Dead in retail (never read)
+// Dead in retail (never read).
 DATA(0x00a99158)
 static t_button_cache const k_replay_turn_button("button.replay_turn");
+// Dead in retail (never read).
 DATA(0x00a99148)
 static t_button_cache const k_kingdom_trade_button("button.kingdom_trade");
 DATA(0x00a99138)
-static t_button_cache const k_view_world_button("button.view_world");
+static t_button_cache const k_view_world_button("button.view_world"); // Dead in retail (never read)
+// Dead in retail (never read).
 DATA(0x00a99128)
 static t_button_cache const k_thieves_guild_button("button.thieves_guild");
 DATA(0x00a99110)
@@ -200,19 +204,25 @@ t_external_string const k_text_cancel_quit("cancel");
 DATA(0x00a990e0)
 t_external_string const k_text_quit("quit");
 DATA(0x00a990c8)
-static t_external_string const k_text_game_menu("game_menu");
+static t_external_string const k_text_game_menu("game_menu"); // Dead in retail (never read)
 DATA(0x00a990b0)
-static t_external_string const k_text_system_menu("system_menu");
+static t_external_string const k_text_system_menu("system_menu"); // Dead in retail (never read)
+// Dead in retail (never read).
 DATA(0x00a99098)
 static t_external_string const k_text_move_army("move_army.adventure_frame");
+// Dead in retail (never read).
 DATA(0x00a99080)
 static t_external_string const k_text_next_army("next_army.adventure_frame");
+// Dead in retail (never read).
 DATA(0x00a99068)
 static t_external_string const k_text_overview("overview.adventure_frame");
+// Dead in retail (never read).
 DATA(0x00a99050)
 static t_external_string const k_text_cast_spell("cast_spell.adventure_frame");
+// Dead in retail (never read).
 DATA(0x00a99038)
 static t_external_string const k_text_view_surface("view_surface.adventure_frame");
+// Dead in retail (never read).
 DATA(0x00a99020)
 static t_external_string const k_text_view_underground("view_underground.adventure_frame");
 DATA(0x00a99008)
@@ -221,12 +231,15 @@ DATA(0x00a98ff0)
 static t_external_string const k_text_new_month("new_month.message");
 DATA(0x00a98fd8)
 static t_external_string const k_text_new_month_title("new_month.title");
+// Dead in retail (never read).
 DATA(0x00a98fc8)
 static t_animation_cache const k_sample_animated_cursor("sample_animated_cursor");
 DATA(0x00a98fb8)
 static t_animation_cache const k_hourglass("hourglass.flip");
+// Dead in retail (never read).
 DATA(0x00a98fa0)
 static t_external_string const k_text_army_list("army_list.adventure_frame");
+// Dead in retail (never read).
 DATA(0x00a98f88)
 static t_external_string const k_text_town_list("town_list.adventure_frame");
 DATA(0x00a98f70)
@@ -300,32 +313,32 @@ static t_external_string const k_text_army_sleep("army_sleep.misc");
 
 namespace
 {
-DATA(0x00a98c70)
-t_counted_ptr<t_basic_dialog> g_quit_dialog;
+	DATA(0x00a98c70)
+	t_counted_ptr<t_basic_dialog> g_quit_dialog;
 
-VA(0x004a31c0, 0xa5)
-void set_visible_materials(t_material_display& display, bool only_gold)
-{
-	if (only_gold)
+	VA(0x004a31c0, 0xa5)
+	void set_visible_materials(t_material_display& display, bool only_gold)
 	{
-		display.set_material_visible(k_gold, true);
-		display.set_material_visible(k_wood, false);
-		display.set_material_visible(k_ore, false);
-		display.set_material_visible(k_crystal, false);
-		display.set_material_visible(k_sulfur, false);
-		display.set_material_visible(k_mercury, false);
-		display.set_material_visible(k_gems, false);
-	}
-	else
-	{
-		display.set_material_visible(k_gold, true);
-		display.set_material_visible(k_wood, true);
-		display.set_material_visible(k_ore, true);
-		display.set_material_visible(k_crystal, true);
-		display.set_material_visible(k_sulfur, true);
-		display.set_material_visible(k_mercury, true);
-		display.set_material_visible(k_gems, true);
-	}
+		if (only_gold)
+		{
+			display.set_material_visible(k_gold, true);
+			display.set_material_visible(k_wood, false);
+			display.set_material_visible(k_ore, false);
+			display.set_material_visible(k_crystal, false);
+			display.set_material_visible(k_sulfur, false);
+			display.set_material_visible(k_mercury, false);
+			display.set_material_visible(k_gems, false);
+		}
+		else
+		{
+			display.set_material_visible(k_gold, true);
+			display.set_material_visible(k_wood, true);
+			display.set_material_visible(k_ore, true);
+			display.set_material_visible(k_crystal, true);
+			display.set_material_visible(k_sulfur, true);
+			display.set_material_visible(k_mercury, true);
+			display.set_material_visible(k_gems, true);
+		}
 }
 
 DATA(0x00a98c6c)
@@ -377,7 +390,7 @@ int get_next_human_player(t_counted_ptr<t_adventure_map> map, int player_number)
 }
 }
 
-// The mouse scrolls the map when it is as near to the border of the window.
+// The mouse scrolls the map when it is no further than this from the border of the window.
 int const k_scroll_border = 20;
 
 namespace
@@ -439,8 +452,8 @@ void t_win_lose_window::end(t_window* window)
 	cancel();
 }
 
-// Dead in retail (never used): nothing names it, and what it was for is not
-// known. The name is ours.
+// Dead in retail (never used): nothing names it, and what it was for is not known. The name is
+// ours.
 //
 // Evidence: it stands in .data directly in front of bink_info_array. It came with the first add-on;
 // the debug build and version 1 do not have it, and no version reads it.
@@ -471,8 +484,8 @@ void t_win_lose_window::init_bink(t_game_over_result result, t_window* parent, t
 	t_bitmap_layer const*        layer;
 	t_window*                    window; // the parent keeps each of them
 	t_screen_point               position;
-	// Dead in retail (never used): the debug build makes one more object of this
-	// size here and stores a byte.
+	// Dead in retail (never used): the debug build makes one more object of this size here and
+	// stores a byte.
 	t_screen_point               offset;
 	bool                         has_bitmaps = false;
 	t_handler_1<t_window*>       handler = bound_handler(*this, &t_win_lose_window::end);
@@ -849,6 +862,9 @@ void t_adventure_frame::new_campaign()
 	menu->open(get_mouse_position(this));
 }
 
+// Retail bug: who closes the choice of the campaign goes on with a map that stands still, until a
+// town is opened, a combat ends or the options are confirmed. After a choice the map gets a new
+// window, which moves by itself, so the second call belongs behind the block.
 VA(0x004a7b80, 0xc3)
 void t_adventure_frame::new_expansion_campaign(t_expansion_version version)
 {
@@ -1187,7 +1203,7 @@ void t_adventure_frame::move_selected_army(t_button* button)
 		m_map_window->halt_movement();
 }
 
-// Dead in retail (never read):
+// Dead in retail (never read).
 DATA(0x00a98ac8)
 static t_external_string const k_text_end_turn("end_turn.adventure_frame");
 
@@ -1381,7 +1397,7 @@ void t_adventure_frame::dig()
 	bool                found = false;
 
 	hole->place(*m_map, position);
-	for (t_obelisk_color color = t_obelisk_color(0); color < k_obelisk_color_count; enum_incr(color))
+	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
 		t_level_map_point_2d artifact_position = m_map->get_obelisk_artifact_position(color);
 
@@ -2407,6 +2423,8 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	}
 	catch (...)
 	{
+		// Retail bug: the text has the keyword %file_name, so the player reads that word and not
+		// the name.
 		ok_dialog(replace_keywords(k_text_open_failure, "%file", file_name));
 	}
 	progress->close();
@@ -2780,6 +2798,8 @@ void t_adventure_frame::run_army_dialog(t_army* left_army, t_army* right_army, i
 		dialog->trigger_events();
 }
 
+// Retail bug: an event that takes an army away moves the following ones up. The next one is then
+// left out, and behind the last one the loop does not find the end.
 VA(0x004b6600, 0x18e)
 void t_adventure_frame::check_for_event_triggers()
 {
@@ -3191,7 +3211,7 @@ static t_external_string const k_text_scenario_information("scenario_information
 DATA(0x00a987a0)
 static t_external_string const k_text_kingdom_overview("kingdom_overview");
 DATA(0x00a98788)
-static t_external_string const k_text_find_hero("find_hero");
+static t_external_string const k_text_find_hero("find_hero"); // Dead in retail (never read)
 DATA(0x00a98770)
 static t_external_string const k_text_quests("quests");
 DATA(0x00a98758)
@@ -3516,8 +3536,8 @@ unsigned int const k_creature_cheat_count = ELEMENTS_OF(k_creature_cheats);
 VA(0x004bb8e0, 0x231)
 void t_adventure_frame::replay_turn_finish()
 {
-	// The last test without `!= 0` is chosen, not proven: new_campaign, which copies this body,
-	// needs it 2 tuples cheaper.
+	// Chosen for the match, not proven: the last test without `!= 0`. new_campaign, which copies
+	// this body, needs it 2 tuples cheaper.
 	if (m_is_replaying && m_replay_map != 0 && dynamic_cast<t_adventure_event_playback*>(m_playback.get()))
 	{
 		m_playback->stop();
@@ -3720,8 +3740,9 @@ bool create_creature_cheat(int command, t_creature_array& army)
 	return false;
 }
 
-// Evidence: the original costs 4 to 9 tuples more than with the call in the condition. The local
-// is_network is chosen and not proven: the debug build has one switch and no test of the network.
+// Chosen for the match, not proven: the local is_network. The original costs 4 to 9 tuples more
+// than with the call in the condition, and the debug build has one switch and no test of the
+// network.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {
@@ -3843,7 +3864,7 @@ bool t_adventure_frame::menu_click(int item)
 	return t_window::menu_click(item);
 }
 
-// Folded with t_network_setup::get_difficulty.
+// Evidence: folded with t_network_setup::get_difficulty.
 t_adventure_map_window* t_adventure_frame::get_map_window() const
 {
 	return m_map_window;
@@ -4000,6 +4021,7 @@ void t_adventure_frame::on_idle()
 		t_screen_point delta;
 		t_screen_point position = m_map_window->get_view_pos();
 
+		// Almost at the border.
 		if (border_distance < 5)
 			step *= 4;
 		delta.x = offset.column * step;
@@ -4510,7 +4532,10 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 				break;
 		}
 
-		// Dead in retail (never used):
+		// Retail bug: the number that is found here should name the list below, but nobody uses
+		// it. If a player retires and the others have read that before the map comes, the sender
+		// is no player any more. Then the map waits in a list that nobody reads, and so does the
+		// game.
 		unsigned long player_id = message->get_sender_id();
 
 		if (i == count)
@@ -4994,7 +5019,8 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 			std::vector<t_counted_ptr<t_player> > const& new_players = m_map->get_players();
 			int                                          new_count = new_players.size();
 
-			m_map->get_current_player();
+			t_player& new_current_player = m_map->get_current_player(); // Dead in retail (never read)
+
 			for (j = 0; j < new_count; j++)
 			{
 				t_player& player = *new_players[j];
@@ -5258,9 +5284,9 @@ static t_external_string const k_text_victory_initiated("victory_initiated.adven
 DATA(0x00a98458)
 static t_external_string const k_text_victory_terminated("victory_terminated.adventure_map");
 
-// Evidence: i and j stand at the top because this is the only form found that agrees with the game
-// and with the debug build, which has room for a variable there that its text does not use. Their
-// place among the locals is chosen.
+// Chosen for the match, not proven: the place of i and j among the locals. They stand at the top
+// because this is the only form found that agrees with the game and with the debug build, which has
+// room for a variable there that its text does not use.
 VA(0x004c4a50, 0xdfc)
 void t_adventure_frame::evaluate_victory_condition()
 {
@@ -5452,6 +5478,9 @@ void t_adventure_frame::evaluate_victory_condition()
 			{
 				if (live_count == 1)
 				{
+					// Retail bug: with several humans at one computer the player whose turn it is
+					// may be the one who has just lost the last army. The game then ends with that
+					// team as the winner.
 					if (!m_map->is_network())
 						game_over(k_game_over_won, m_map->get_current_player().get_team(), true);
 					else

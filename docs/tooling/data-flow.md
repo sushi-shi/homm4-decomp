@@ -84,6 +84,9 @@ length is another one, with the cause:
  gen/symbol_names.tsv  functions.tsv ------------+--> link-diff ----> text
 ```
 
+`homm4 link-diff --shifts N` lists the first N places in .text where the distance to the original changes, with the functions that
+stand there in only one of the images.
+
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors
 would not have written. `homm4 build --fast` asks it for the few kinds that move the inliner and prints a line for a unit that has a
 place without a review.

@@ -619,8 +619,9 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 		for (point.row = 0; point.row < size + 1; point.row++)
 		{
 			int row_end = get_vertex_row_end(point.row);
+			int row_start = get_vertex_row_start(point.row);
 
-			for (point.column = get_vertex_row_start(point.row); point.column < row_end; point.column++)
+			for (point.column = row_start; point.column < row_end; point.column++)
 			{
 				assert(heights.is_valid(point));
 				get_tile_vertex(point).set_height(heights.get(point));
@@ -632,8 +633,9 @@ void t_abstract_adventure_map::apply_height_map(t_isometric_vertex_map<int> cons
 		for (point.row = 0; point.row < size + 1; point.row++)
 		{
 			int row_end = get_vertex_row_end(point.row);
+			int row_start = get_vertex_row_start(point.row);
 
-			for (point.column = get_vertex_row_start(point.row); point.column < row_end; point.column++)
+			for (point.column = row_start; point.column < row_end; point.column++)
 				get_tile_vertex(point).set_light(compute_vertex_light(point));
 		}
 	}
@@ -1055,36 +1057,38 @@ void t_abstract_adventure_map::stamp_object_image(int object_id)
 				{
 					while (position != view_cell.object_subimage_begin())
 					{
-						int other_id = position[-1].object_id;
+						int other_object_id = position[-1].object_id;
 						int other_subimage = position[-1].subimage;
 
-						if (get_const_object(other_id).subimage_is_underlay(other_subimage))
+						if (get_const_object(other_object_id).subimage_is_underlay(other_subimage))
 							break;
 						position--;
 					}
 				}
 				else
 				{
-					// Evidence: the calls that the release code copies need this constructor. The debug build of 2002 does
-					// not have it: there the declaration below sets the variable.
-					t_map_point_2d other_pos;
+					// Evidence: this constructor fits the calls that the release code copies, and nothing else speaks for it.
+					// The debug build of 2002 declares the variable with its value in the loop; then the function has its size
+					// and all its calls, and in Complete get_screen_point() would have to cost 1 to 46 tuples more. The names
+					// are those of the places in its frame.
+					t_map_point_2d other_object_pos;
 
 					while (position != view_cell.object_subimage_begin())
 					{
-						int                          other_id = position[-1].object_id;
+						int                          other_object_id = position[-1].object_id;
 						int                          other_subimage = position[-1].subimage;
-						t_abstract_adv_object const& other = get_const_object(other_id);
+						t_abstract_adv_object const& other = get_const_object(other_object_id);
 
 						if (other.subimage_is_underlay(other_subimage))
 							break;
 
-						other_pos = get_object_pos(other_id);
+						other_object_pos = get_object_pos(other_object_id);
 
 						int other_depth
-						    = -(other_pos.row + other_pos.column) + other.get_subimage_depth_offset(other_subimage);
+						    = -(other_object_pos.row + other_object_pos.column) + other.get_subimage_depth_offset(other_subimage);
 
 						if (subimage_depth < other_depth
-						    || (subimage_depth == other_depth && placement_num > get_object_placement_num(other_id)))
+						    || (subimage_depth == other_depth && placement_num > get_object_placement_num(other_object_id)))
 							break;
 						position--;
 					}

@@ -6,6 +6,7 @@
 #include <assert.h>
 
 #include "abstract_adv_object.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "adv_object_model.h"
 #include "isometric_map.h"
@@ -538,9 +539,10 @@ t_abstract_adventure_map& t_abstract_adventure_map::operator=(t_abstract_adventu
 //
 // Dead in retail (never called).
 //
-// Evidence: the debug map has the function, and the distances of its calls gave the statements:
-// size and calls are equal. The object of Complete still had it: the first copies of its
-// helpers stand in this unit.
+// Evidence: the campaign editor of Complete still has the function (0x00404b60); compiled with /Gr,
+// as the editor was, ours is equal to it. It also has the size and all calls of the debug build.
+// The index is compared without sign, as the size of a table makes it. The object of the game had
+// the function too: the first copies of its helpers stand in this unit.
 t_abstract_adventure_map::t_apply_height_map_result
 t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, int> const& heights)
 {
@@ -563,16 +565,17 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 		points.insert(point);
 		// The light of a corner comes from the heights to its left and to its right.
 		if (point.column > get_vertex_row_start(point.row))
-			points.insert(point + t_map_point_2d(0, -1));
+			points.insert(point - t_map_point_2d(0, 1));
 		if (point.column < get_vertex_row_end(point.row) - 1)
 			points.insert(point + t_map_point_2d(0, 1));
 
-		static t_map_point_2d const k_tile_offset[4]
-			= { t_map_point_2d(0, 0), t_map_point_2d(0, 1), t_map_point_2d(1, 0), t_map_point_2d(1, 1) };
+		// The four tiles that meet at the corner.
+		static t_map_point_2d const k_tile_offset[]
+			= { t_map_point_2d(-1, -1), t_map_point_2d(-1, 0), t_map_point_2d(0, -1), t_map_point_2d(0, 0) };
 
-		for (int j = 0; j < 4; j++)
+		for (int j = 0; j < ELEMENTS_OF(k_tile_offset); j++)
 		{
-			t_map_point_2d tile_point = point - k_tile_offset[j];
+			t_map_point_2d tile_point = point + k_tile_offset[j];
 
 			if (!is_valid(tile_point))
 				continue;
@@ -611,9 +614,9 @@ t_abstract_adventure_map::apply_height_map(int level, std::map<t_map_point_2d, i
 
 	for (t_vector_set<int>::iterator id = object_ids.begin(); id != object_ids.end(); ++id)
 	{
-		int                          old_height = get_object_height(*id);
-		t_level_map_point_2d         position = get_object_pos(*id);
 		t_abstract_adv_object const& object = get_const_object(*id);
+		t_level_map_point_2d         position = get_object_pos(*id);
+		int                          old_height = get_object_height(*id);
 		int                          height = compute_height(object, position);
 
 		if (height != old_height)

@@ -9,7 +9,8 @@ says more than the code does, or a comment that the code contradicts.
 homm4 debt --unread        # the files that nobody has read whole yet, and how many are done
 ```
 
-**The review has not begun.** Until 25 December 2026 all but 20 files were read for their names and comments alone, 180 sources
+**The review has begun.** The first files were read whole on 25 December 2026; `homm4 debt --unread` ends with the number that is done
+today. Before that, all but 20 files were read for their names and comments alone, 180 sources
 for their style, and nearly all functions that differ from the debug build beside the inline functions of the game. None of these
 gave a verdict on the function as source.
 

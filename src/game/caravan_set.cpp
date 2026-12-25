@@ -14,9 +14,12 @@ namespace
 
 	inline t_compare compare_arrivals(t_counted_ptr<t_caravan> const& left, t_counted_ptr<t_caravan> const& right)
 	{
-		if (left->get_arrival_day() < right->get_arrival_day())
+		int left_day = left->get_arrival_day();
+		int right_day = right->get_arrival_day();
+
+		if (left_day < right_day)
 			return k_less;
-		if (left->get_arrival_day() > right->get_arrival_day())
+		if (left_day > right_day)
 			return k_greater;
 		return k_equal;
 	}
@@ -36,7 +39,11 @@ namespace
 	inline t_compare compare_objects(t_adventure_object const* left, t_adventure_object const* right)
 	{
 		if (left == 0)
-			return right == 0 ? k_equal : k_less;
+		{
+			if (right == 0)
+				return k_equal;
+			return k_less;
+		}
 		if (right == 0)
 			return k_greater;
 

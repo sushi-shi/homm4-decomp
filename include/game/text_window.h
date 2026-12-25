@@ -4,7 +4,6 @@
 
 #include "cached_ptr.h"
 #include "counted_ptr.h"
-#include "font.h"
 #include "handler.h"
 #include "idle_processor.h"
 #include "pixel_24.h"
@@ -15,6 +14,7 @@
 
 class t_bitmap_group_cache;
 class t_button;
+class t_font;
 class t_scrollbar;
 
 extern t_bitmap_group_cache const k_arrow_button_bitmaps; // up and down, beside a scroll bar

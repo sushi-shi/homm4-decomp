@@ -141,6 +141,8 @@ DATA(0x00989158)
 static int const k_pathfinding_cost_reduction[k_skill_mastery_count + 1] = {0, 25, 50, 100, 100, 100};
 DATA(0x00989170)
 static float const k_toughness_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
+// Retail bug: the text of Grandmaster Melee says 4. Only the Megadragon has a defense that
+// shows it.
 DATA(0x00989188)
 static float const k_combat_defense_reduction[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 DATA(0x009891a0)
@@ -168,7 +170,7 @@ namespace
 // The events of the oldest saved games: a script without conditions and effects.
 bool read_old_built_in_event(std::streambuf& stream, int script_version, t_ownable_built_in_event& event)
 {
-	if (!get<bool>(stream))
+	if (!get<unsigned char>(stream))
 		return true;
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
@@ -849,13 +851,13 @@ std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 	std::vector<t_skill> skills;
 	t_skill              skill;
 	bool                 has_new_skill = false;
+	int                  primary_skill_count = 0;
 	t_skill_set const&   allowed_skills = map.get_allowed_skills();
 	bool                 chosen[k_skill_type_count];
 
 	memset(chosen, 0, sizeof(chosen));
 
-	int primary_skill_count = get_primary_skill_count();
-
+	primary_skill_count = get_primary_skill_count();
 	increase_existing_skills(*this, choices, map, chosen);
 	increase_existing_skills(*this, choices, map, chosen);
 	if (primary_skill_count == k_primary_skill_limit)
@@ -2329,6 +2331,8 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 	return false;
 }
 
+// Retail bug: if the map forbids all heroes of the class and sex, random(0) divides by 0.
+//
 // Evidence: the debug build destroys the list of the heroes before it calls initialize().
 VA(0x00731260, 0x36b)
 void t_hero::derandomize(t_adventure_map& map, t_player* player)

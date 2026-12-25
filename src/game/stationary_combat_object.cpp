@@ -295,7 +295,7 @@ bool t_stationary_combat_object::write(t_combat_writer& writer) const
 {
 	std::streambuf& stream = writer.get_stream();
 
-	put<unsigned short>(stream, k_stationary_object_version);
+	put<short>(stream, k_stationary_object_version);
 	if (!write_data(stream))
 		return false;
 	put<short>(stream, m_frame);

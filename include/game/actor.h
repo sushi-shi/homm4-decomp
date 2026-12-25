@@ -142,7 +142,7 @@ private:
 	int                            m_frame_count;
 	t_screen_point                 m_frame_offset;
 	t_direction                    m_direction;
-	unsigned long                  m_frame_time; // when the action began
+	int                            m_frame_time; // when the action began
 };
 
 #endif

@@ -115,6 +115,29 @@ Commit the source, and not the tables of scores: `homm4 status update` writes th
 code of the executable, the compiler's inline decisions, the debug build with the reading note, the Chinese edition and the Mac's
 calls. `--only` and `--skip` choose sections, `--out DIR` writes a file for each. It has no logic of its own.
 
+## Two helpers with the same code
+
+Some pairs of helpers give the same code on Windows, and the debug build has only the places of the calls, not whom they
+call. There the [Mac program](mac-program.md) can speak: CodeWarrior keeps a function of its own for each type and calls a
+virtual function through the table of the class that the source names. Compared on 25 December 2026, all 6,909 paired
+functions with 65,880 calls:
+
+| The pair | What the Mac shows | Other than ours |
+| --- | --- | --- |
+| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions: 38 changed, 6 in units in work |
+| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write`, changed; `t_adventure_frame::game_over` |
+| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three; two changed, `t_adventure_frame::dig` is not exact with it |
+| the same, if the second base class only hands on to one table: `get_creature()`, `get_attack_range()` | nothing | |
+| `get()`, the conversion, `->` and `*` of a counted or cached pointer | nothing: both compilers copy them, one load is left | |
+| a const and a plain getter, or a twin in the base class, each with its own address | which one is called | none |
+
+The rules of the Mac's page hold here, too. The type counts only where the function lives on unchanged: of 86 functions
+whose types differed 26 are the Mac's own code, which writes an array or a point value by value. The type must also be
+exact: a value of another type than the member makes a copy, so `put<int>` on an `unsigned long` member cannot stand, and
+then the member is the `int`. That gave 7 members their types. Build the users of the header, too: `get<int>` goes into a
+`long` member at `t_saved_game_header::version`, and with an `int` there `t_adventure_map::read` copies other helpers.
+`config/reviews/mac.tsv` has a row for each function.
+
 ## Statements that the release code cannot show
 
 Two spellings can give the same release code, and an inlined function has none of its own. For such questions there is

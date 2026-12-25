@@ -46,7 +46,8 @@ What follows from the lines that are missing:
   table of initializers names, `__alldiv` (0x8e1850) and the import `GetSystemTimeAsFileTime`; 1.0 and 1.1 have none of this. 13
   names of WSOCK32 and two of KERNEL32 were met and dropped behind the last C++ object. GameSpy's published kit of about that
   time, compiled with our compiler, names ten of the 13 and both of KERNEL32: `GetTickCount` and `QueryPerformanceCounter`, which
-  the program does not import.
+  the program does not import. The functions of the three certain files name nothing else that is new to LINK, so with them it loads
+  the same members of all libraries, and those of the runtime in the same order.
 - **Which seven files** is known for three, by their data: `gqueryreporting.c`, `md5c.c` and `nonport.c`, in this order. They have
   24, 10 and 13 functions in a version of 2000 whose data the program has, and 27, 10 and 14 in one of May 2002. For the other
   four, published files were compiled with our compiler and held against what the program shows: nothing of the four is in .data,
@@ -156,6 +157,8 @@ name; what that object needs goes to the end of the list. That gives the same or
   names that they are known to refer to, without code. LINK drops them again, but they stand in the list from which it chooses
   among equal functions. 38 have their lengths from two builds of version 6.0, operator delete from the Polish 3.0, and five are
   estimated; [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) says which.
+- **GameSpy's 47 functions of the three certain files are placeholders** of the same kind, in the objects of our C files that hold
+  their data. [config/retail/gamespy.tsv](../../config/retail/gamespy.tsv) has their names, lengths and relocations.
 - **The front and the back of our list do not balance.** LINK looks for equal functions along a list, and its
   [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show where the original cut that list. The first cut
   lies behind our middle. With the known dropped functions of SmartHeap (44) and GameSpy's three certain files (47) in the list,

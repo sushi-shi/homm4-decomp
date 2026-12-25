@@ -89,7 +89,7 @@ t_town::destroy()	0f4924fbf888	read beside 2002, nothing lost
 t_town::display_growth_breakdown_window(t_town_building, t_window *)	3ea9286dc12f	compiled without the plural name of the creature and without set_default_result: 113 calls each; what is left is the frame alone: nine places of 3 or 6 bytes, locals on the other side of 0x80
 t_town::execute_script(t_town_scriptable_event, t_army *)	13ee8f4d59fd	equal to 2002 but for two things: execute was virtual there (+12), and the last argument of the context, the town, was 0 as it still is in the Mac's (-2)
 t_town::find_new_ship_position(t_adv_map_point &, bool) const	7d538c8ad5b0	compiled as it stands: equal
-t_town::free_prisoners()	39356356d598	compiled with a plain pointer to the adjacent armies (the owned pointer is Complete's): 104 calls each; what is left is the frame alone: 23 places of 1 to 15 bytes, locals on the other side of 0x80
+t_town::free_prisoners()	39356356d598	compiled with a plain pointer to the adjacent armies (the owned pointer is Complete's): 104 calls each; seven locals lie on the other side of 0x80; left: +2 at the second replacer, -3 at get_adjacent_armies, +1 at the size behind it, -3 at can_add_hero of the army, +1 where the hero is given to the freed ones
 t_town::get_adjacent_armies()	084c28843960	read beside 2002, nothing lost
 t_town::get_ai_town_data_cache() const	75dcd191b2ca	read beside 2002, nothing lost
 t_town::get_anti_stealth_level() const	37937863151d	read beside 2002, nothing lost
@@ -129,7 +129,7 @@ t_town::read_postplacement(t_adventure_map &)	c882a38ae699	read beside 2002, not
 t_town::remove_mage_guilds()	ab1bdcec5fad	Complete's, not in 2002
 t_town::right_click(const t_mouse_event &, t_adventure_frame *)	00bf6376c0b1	Complete turns the town into another base for the window, 2002 does not
 t_town::select_on_map()	b5005117ec78	Complete's, not in 2002
-t_town::set_owner(int)	434314184384	the test for the map and the local player is Complete's
+t_town::set_owner(int)	434314184384	compiled without the test for a local player and its local for the map: 11 calls each; left: 3 bytes less at the virtual process_timed_events, whose place in the table lies below 0x80 in 2002
 t_town::set_start_buildings()	71dafff619f1	read beside 2002, nothing lost
 t_town::set_start_creatures()	01af88887d50	read beside 2002, nothing lost
 t_town::set_start_population()	acea1b6b8832	read beside 2002, nothing lost
@@ -138,7 +138,7 @@ t_town::setup_school_skills(t_skill_set, t_skill_set, t_skill_set)	4deff522dd0b	
 t_town::t_town()	febae98264a1	never called; two calls more behind init() in 2002, unknown (see the comment); the name of the model is from the Mac's texts
 t_town::t_town(const std::string &, const t_qualified_adv_object_type &)	6748df84c755	read beside 2002, nothing lost
 t_town::t_town(t_abstract_town *)	febae98264a1	read beside 2002, nothing lost
-t_town::update_model()	05c9a0840508	same calls; the test for the map is Complete's
+t_town::update_model()	05c9a0840508	compiled with return false for the same name, record_update_event with one argument in front of the end of the float object, and return true: equal; the result in a local is Complete's
 t_town::update_spells()	7084965dfde2	equal to 2002
 t_town::update_state()	76fd24c04f85	read beside 2002, nothing lost
 t_town::use_portal(int, int)	b875447c1803	2002 has it without the discount (one int less)

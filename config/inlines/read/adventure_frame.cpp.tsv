@@ -30,7 +30,7 @@ t_adventure_frame::create_army(t_adventure_object *, t_army *, t_army *)	0576dc9
 t_adventure_frame::create_button(const char *, const t_button_cache &, t_screen_point)	1bc159ae7637	size and calls equal to 2002
 t_adventure_frame::create_buttons()	b94c964c5fde	compiled with the hotkey of the main menu at the two buttons for the game menu instead of the button for the system menu: equal
 t_adventure_frame::creature_array_changed(t_creature_array_window_change_type)	109747387c95	form of the Mac version: two tests one after the other
-t_adventure_frame::creature_double_click(t_creature_array_window *, int)	a940558172a4	compared with 2002 and the Mac version: another class above the army, no helper
+t_adventure_frame::creature_double_click(t_creature_array_window *, int)	a940558172a4	compiled with window->get_army() compared with the creatures of the selected army, a return of its own if they differ, and t_handler() for the last argument: equal
 t_adventure_frame::destroy_army(t_counted_ptr<t_army>)	01d1d53fc1bb	size and calls equal to 2002
 t_adventure_frame::dig()	734d4d09fddb	the test for can_act and everything behind the last dialog (end of the game, continuous events) are Complete's; left: one call more (35 bytes) between get_selected_army and get_position, get_max_movement is not called (2002 only tests get_movement), 3 and 2 bytes around these two, 4 at expend_all_movement, and 15 bytes less at the new hole (three places; its strings lie nearer in the frame)
 t_adventure_frame::do_end_game_dialogs()	7c5cfaf328b4	compiled with the session as local pointer and as third argument of the new frame: 54 calls each; what is left is the frame alone: scores lies nearer (-3) and the map beyond 0x80 (3 at each of its uses)
@@ -80,10 +80,10 @@ t_adventure_frame::materials_cheat()	a1f6a25b2eab	size and calls equal to 2002
 t_adventure_frame::menu_click(int)	ed143c81d0ec	2002 has one switch for all commands and no test for the network, no recording of events and no third argument at game_over; compiled so, two places are left: -3 at is_visible and -6 at the comparison behind it (a local lies nearer than 0x80 in 2002)
 t_adventure_frame::message_processed()	572b6facafb0	compared with the Mac version: same calls
 t_adventure_frame::mouse_move(const t_mouse_event &)	770eeb3ec0e6	form of 2002: returns early
-t_adventure_frame::move_selected_army(t_button *)	8666831f00ca	compared with the Mac version: Complete selects the army first
+t_adventure_frame::move_selected_army(t_button *)	8666831f00ca	compiled without the first test and selection (the army is taken from m_selected_army directly): 10 calls each; left: 8 bytes less in front of get_object_mover: 2002 does not test the result of the first call; keyboard_move_army has the same
 t_adventure_frame::net_adventure_event(t_counted_ptr<t_network_message>)	68dc15686394	compared with the Mac version: same calls
-t_adventure_frame::net_async_disconnected(long)	106c385d3d62	compared with the Mac version, which has it expanded; 2002 has an older net_drop
-t_adventure_frame::net_async_drop_player(unsigned long)	210ce8121e64	compared with the Mac version, which has it expanded; 2002 has an older form
+t_adventure_frame::net_async_disconnected(long)	106c385d3d62	2002 builds a handler and hands it on in place of calling net_drop directly (5 calls, 2 of ours): another design, read by order of the calls only and not accounted for
+t_adventure_frame::net_async_drop_player(unsigned long)	210ce8121e64	2002 looks for the player through the session and tells the others in a message of its own (34 calls, 7 of ours): another design, read by order of the calls only and not accounted for
 t_adventure_frame::net_connection_lost()	c91d03708590	compared with the Mac version: same calls and conditions
 t_adventure_frame::net_drop(const char *)	1654b5c82b35	12 calls each and the same size; left: eight places between +5 and -16: 2002 calls something else than terminate and remove_message_processor on a manager of another class, and the string of the dialog lies beyond 0x80; the calls are not named
 t_adventure_frame::net_drop_player(unsigned long)	1d78715d0e03	2002 lacks it: read beside the Mac version, the search with a flag stands before the rest
@@ -163,7 +163,7 @@ t_adventure_frame::swap_map_image(t_owned_ptr<t_memory_buffer> &)	5e49b05cf149	r
 t_adventure_frame::system_menu(t_button *)	dab3c198009d	compiled without the network manager's test for a single computer and the item for retiring: equal
 t_adventure_frame::t_adventure_frame(t_adventure_map *, t_window *)	2dc9418ab6df	the members and base classes that only Complete has are constructed in between; 2002 takes the network session as third argument; left: 16 bytes in front of the assignment of m_path_finder, 7 less and one call of 5 bytes at move_memory_window_to_front, 13 behind the animated cursor window, not known
 t_adventure_frame::thieves_guild()	2e9d64b8f04f	size and calls equal to 2002
-t_adventure_frame::toggle_players_as_ai(bool)	6d417ada8885	exact with a name for the saved player; 2002 calls set_to_computer() and one more function of the player in the first loop
+t_adventure_frame::toggle_players_as_ai(bool)	6d417ada8885	compiled with set_to_computer() and one call with a constant of four bytes (set_network_player_id fits) instead of set_local_flag and set_computer: 15 calls each; left: 3 bytes less at the start, one local less in 2002
 t_adventure_frame::unlimited_move()	63c0f53f2caf	size and calls equal to 2002
 t_adventure_frame::update()	9c77b1bee3e7	size and calls equal to 2002
 t_adventure_frame::update_after_event()	c044ab734411	compared with the Mac version (mac:882f0)
@@ -182,4 +182,4 @@ t_win_lose_window::get_bink_pos()	e2f504317785	size and calls equal to 2002
 t_win_lose_window::get_bink_window() const	6455785e7ab2	size and calls equal to 2002
 t_win_lose_window::init_bink(t_game_over_result, t_window *, t_screen_point, bool)	0d0a47406b6d	size and calls equal to 2002
 t_win_lose_window::t_win_lose_window(t_window *, t_handler)	555aaff35578	compared with the Mac version: same statements; 2002 has another member
-write_saved_game(t_window *, t_adventure_map *, t_saved_combat *)	9474cfa1aecb	same as 2002; the saved combat has another pointer in Complete
+write_saved_game(t_window *, t_adventure_map *, t_saved_combat *)	9474cfa1aecb	compiled with a plain pointer to the saved combat for write and ok_dialog without its fourth argument: 51 calls each; what is left is the frame alone: file_name and text lie beyond 0x80 in 2002 (3 bytes at each use, eleven places)

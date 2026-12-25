@@ -111,7 +111,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 		}
 	}
 
-	t_counted_ptr<t_unsaved_combat_actor> actor;
+	t_counted_ptr<t_combat_actor>         actor;
 	t_cached_ptr<t_combat_actor_model>    model;
 	t_map_point_2d                        center;
 	t_map_point_2d                        offset;
@@ -167,7 +167,7 @@ void t_fire_ring::execute_mirror_spell(t_counted_ptr<t_combat_creature> target, 
 	play_sound();
 	cast_on(target, m_caster, power, true);
 
-	t_counted_ptr<t_unsaved_combat_actor>  actor;
+	t_counted_ptr<t_combat_actor>          actor;
 	t_cached_ptr<t_combat_actor_model>     model;
 	t_map_point_2d                         position;
 	t_combat_action_message                message(*target, get_action_text(true), k_combat_action_message_priority_2);

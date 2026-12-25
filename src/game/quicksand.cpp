@@ -277,7 +277,7 @@ void t_quicksand_spell::execute(t_combat_creature& caster)
 		battlefield.place_object(quicksand, *iterator << 4);
 		animation = new t_quicksand_creator(m_battlefield, *quicksand);
 		animation->display_action_message(message);
-		quicksand->set_animation(animation);
+		quicksand->set_animation(animation.get());
 	}
 	battlefield.get_data_cache().clear_terrain_maps();
 }

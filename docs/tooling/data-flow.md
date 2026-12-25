@@ -64,6 +64,17 @@ place without a review.
  reviews/debt.tsv -------------------------------> debt ----> text
 ```
 
+The inline functions and macros, and where one of them is written out by hand, `homm4 inlines` (its `--help` says how to read a
+line). `inlines/game.tsv` is written by `--write` from our source and the map of 2002; the other tables hold what the libraries give
+and were collected, in the same columns. `inlines/read/UNIT.tsv` is the ledger of the functions that somebody has read beside them.
+
+```
+ src/  include/ ---------- trees, with libclang --> trees/UNIT.json --\
+ inlines/*.tsv ---------------------------------------------------------+--> inlines.bin (rows, their users)
+                                                                            |
+ debug/UNIT.obj  symbols/shapes.tsv --> sema shape ----------------> inlines ----> text, inlines/read/UNIT.tsv
+```
+
 And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/README.md)):
 
 ```

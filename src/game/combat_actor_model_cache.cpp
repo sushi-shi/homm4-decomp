@@ -1,5 +1,3 @@
-// The models of what stands on the battlefield: creatures, heroes and missiles, for
-// every size that is asked for.
 #include "precompiled.h"
 #include "combat_actor_model_cache.h"
 
@@ -192,6 +190,7 @@ namespace
 	}
 }
 
+// A hero without a model looks like a mage too.
 VA(0x005d8af0, 0x2de)
 t_cached_ptr<t_combat_actor_model> get_combat_actor_model(t_town_type alignment, bool is_male, bool is_ranged,
                                                           bool is_spellcaster, double scale)

@@ -38,6 +38,9 @@ t_creature::t_creature(t_creature_type type, int number)
 	m_fraction = 0;
 }
 
+// The joined stack has the worse of both: the shorter way that is left today, and only the spells
+// and bonuses that both stacks have, for the shorter time.
+// Retail bug: a malus is meant to stay. That of this stack does, that of the other stack is lost.
 VA(0x0063d300, 0x2f2)
 void t_creature::add(t_creature const& other)
 {
@@ -516,6 +519,8 @@ void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creatu
 	if (player != 0 || !creatures_grow)
 		return;
 
+	// Without an owner a stack grows by a tenth in a week, but not by more than a dwelling gives.
+	// Counted in 1/256 of a creature.
 	int growth = (m_number << 8) / 10;
 	int maximum = get_traits().growth << 8;
 

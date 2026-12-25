@@ -88,7 +88,7 @@ void t_army_dialog::army_up_clicked(t_button* button)
 VA(0x00528c90, 0x1eb)
 void t_army_dialog::setup_temp_army()
 {
-	assert(m_army == 0);
+	assert(m_main_army != 0);
 	if (m_army != 0)
 		return;
 	if (m_main_army->get_owner() == 0 || !m_main_army->get_owner()->can_create_army() || m_main_army->is_graveyard())
@@ -198,7 +198,7 @@ void t_army_dialog::select_army(t_army* army)
 	close_creature_windows();
 	if (!is_open())
 		return;
-	if (new_army->t_creature_array::empty())
+	if (new_army->empty())
 	{
 		new_army = m_main_army;
 		if (new_army == 0)
@@ -325,6 +325,7 @@ void t_army_dialog::get_artifact_pile_position(t_adv_map_point& point, t_counted
 	t_adv_artifact_pile::is_good_creation_point(point, pile, m_main_army->get_map());
 }
 
+// 1: the first army is in sight, 2: the last one is.
 VA(0x00529bf0, 0x32)
 void t_army_dialog::update_scroll_buttons(int limits)
 {

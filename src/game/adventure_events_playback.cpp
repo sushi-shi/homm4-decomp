@@ -35,7 +35,7 @@ void t_adventure_event_playback::start()
 
 		m_event = events.begin();
 		if (m_event != events.end())
-			play_event(*m_event);
+			play_event(m_event->get());
 	}
 }
 
@@ -76,7 +76,7 @@ void t_adventure_event_playback::adventure_event_finished(t_adventure_event_base
 	{
 		m_event++;
 		if (m_event != m_map->get_events_list().end())
-			play_event(*m_event);
+			play_event(m_event->get());
 		else
 		{
 			stop();
@@ -137,7 +137,7 @@ void t_adventure_event_playback::resume()
 		if (m_event != m_map->get_events_list().end())
 		{
 			if (m_must_play)
-				play_event(*m_event);
+				play_event(m_event->get());
 			else
 				m_event->get()->resume();
 		}

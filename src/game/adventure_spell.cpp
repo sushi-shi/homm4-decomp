@@ -237,7 +237,8 @@ void t_mire_targeter::apply(t_army& army) const
 	m_frame.update();
 }
 
-// An army of another team near the caster, with a creature that may be affected.
+// An army of another team not more than 15 cells from the caster, with a creature that may be
+// affected.
 VA(0x00505f40, 0x13a)
 bool t_mire_targeter::is_targetable(t_army const& army) const
 {
@@ -273,7 +274,7 @@ bool t_adventure_frame::cast_endurance(t_creature_array& army, int caster, t_spe
 {
 	assert(caster >= 0 && caster < t_creature_array::k_size);
 
-	int const                      k_extra_movement = 300;
+	int const                      k_extra_movement = 300; // three cells of a dirt road
 	std::vector<t_creature_stack*> targets;
 
 	for (int i = 0; i < t_creature_array::k_size; i++)
@@ -399,6 +400,8 @@ bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellboo
 	return true;
 }
 
+// Retail bug: dead heroes have wounds too and are not left out in front of the question whether
+// anybody is wounded. So with a dead hero and nobody else to heal the spell is paid for nothing.
 VA(0x00507440, 0x2b0)
 bool t_adventure_frame::cast_mass_healing(t_creature_array& army, int caster, t_spellbook_window_data const& data)
 {
@@ -543,7 +546,8 @@ bool t_adventure_frame::cast_mire(t_creature_array& army, int caster, t_spellboo
 DATA(0x00a999b0)
 static t_external_string const k_text_too_many_armies("too_many_armies.spells");
 
-// An army that leaves a building becomes an army of its own on the map.
+// The army goes to the nearest town, if possible to one without an enemy near it. An army that
+// leaves a building becomes an army of its own on the map.
 VA(0x005085e0, 0x7d5)
 bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town)
 {
@@ -666,46 +670,46 @@ bool t_adventure_frame::cast_adventure_spell(t_creature_array& army, int caster,
 
 	switch (data.spell)
 	{
-		case k_spell_bind_wound:
-		case k_spell_heal:
-		case k_spell_regeneration:
-		case k_spell_simple_healing:
-			result = cast_healing(army, caster, data);
-			break;
-		case k_spell_divine_intervention:
-		case k_spell_mass_healing:
-			result = cast_mass_healing(army, caster, data);
-			break;
-		case k_spell_mana:
-			result = cast_mana(army, caster, data);
-			break;
-		case k_spell_freeze:
-		case k_spell_health_boost:
-		case k_spell_immortality:
-		case k_spell_luck:
-		case k_spell_morale:
-		case k_spell_speed:
-		case k_spell_strength:
-			result = cast_targeted_adventure_spell(army, caster, data);
-			break;
-		case k_spell_summon_boat:
-			result = cast_summon_boat(army, caster, data);
-			break;
-		case k_spell_town_gate:
-			result = cast_town_gate(army, caster, data, town);
-			break;
-		case k_spell_mire:
-			result = cast_mire(army, caster, data, town);
-			break;
-		case k_spell_pathfinding:
-			result = cast_pathfinding(army, caster, data);
-			break;
-		case k_spell_visions:
-			result = cast_visions(army, caster, data);
-			break;
-		case k_spell_endurance:
-			result = cast_endurance(army, caster, data);
-			break;
+	case k_spell_bind_wound:
+	case k_spell_heal:
+	case k_spell_regeneration:
+	case k_spell_simple_healing:
+		result = cast_healing(army, caster, data);
+		break;
+	case k_spell_divine_intervention:
+	case k_spell_mass_healing:
+		result = cast_mass_healing(army, caster, data);
+		break;
+	case k_spell_mana:
+		result = cast_mana(army, caster, data);
+		break;
+	case k_spell_freeze:
+	case k_spell_health_boost:
+	case k_spell_immortality:
+	case k_spell_luck:
+	case k_spell_morale:
+	case k_spell_speed:
+	case k_spell_strength:
+		result = cast_targeted_adventure_spell(army, caster, data);
+		break;
+	case k_spell_summon_boat:
+		result = cast_summon_boat(army, caster, data);
+		break;
+	case k_spell_town_gate:
+		result = cast_town_gate(army, caster, data, town);
+		break;
+	case k_spell_mire:
+		result = cast_mire(army, caster, data, town);
+		break;
+	case k_spell_pathfinding:
+		result = cast_pathfinding(army, caster, data);
+		break;
+	case k_spell_visions:
+		result = cast_visions(army, caster, data);
+		break;
+	case k_spell_endurance:
+		result = cast_endurance(army, caster, data);
+		break;
 	}
 	if (result && army.get_adventure_object() != 0)
 		army.get_adventure_object()->update_state();

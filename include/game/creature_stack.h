@@ -114,7 +114,7 @@ public:
 	virtual t_cached_ptr<t_bitmap_layer>               get_portrait(int size, bool as_living) const;
 	virtual int                                        get_shots() const;
 	virtual t_skill_mastery                            get_skill(t_skill_type skill) const;
-	virtual int                                        get_stoning_chance() const;
+	virtual int                                        get_stoning_chance() const; // of 1000
 	virtual t_cached_ptr<t_sound>                      get_sound(t_adv_actor_action_id action);
 	virtual int                                        get_spell_cost(t_spell spell) const;
 	virtual int                                        get_spell_points() const;
@@ -146,10 +146,12 @@ public:
 	virtual bool                                       set_spell(t_spell spell, bool active);
 	virtual bool                                       write(std::streambuf& stream) const;
 
+	// For good.
 	void add_bonus(t_stat_type stat, int amount)
 	{
 		m_bonuses[stat] += amount;
 	}
+	// Until the end of the next combat.
 	void add_bonus(t_stat_type stat, int amount, t_qualified_adv_object_type const& source);
 	void add_temp_bonus(t_stat_type stat, int amount);
 	// Returns false if the place already gave this bonus for as long a time or longer.

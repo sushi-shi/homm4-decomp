@@ -118,10 +118,12 @@ protected:
 	t_army*                                m_army;
 	t_counted_ptr<t_creature_array_window> m_army_window;
 	t_counted_ptr<t_bitmap_layer_window>   m_shots_icon;
-	std::vector<int>                       m_unknown_e0; // Dead in retail (never used): neither the debug build nor Complete names it
+	// Evidence: the debug build constructs and destroys vectors of points and of windows for this
+	// class, the points first. That the third vector is one of windows is chosen.
+	std::vector<t_screen_point>            m_unknown_e0;  // Dead in retail (never used): nothing names it
 	t_counted_ptr<t_creature_array_window> m_creature_window;
-	std::vector<int>                       m_unknown_f4;  // Dead in retail (never used): neither the debug build nor Complete names it
-	std::vector<int>                       m_unknown_104; // Dead in retail (never used): neither the debug build nor Complete names it
+	std::vector<t_bitmap_layer_window*>    m_unknown_f4;  // Dead in retail (never used): nothing names it
+	std::vector<t_bitmap_layer_window*>    m_unknown_104; // Dead in retail (never used): nothing names it
 	t_drag_artifact_source*                m_artifact_windows[k_artifact_slot_count];
 	t_drag_artifact_source*                m_backpack_windows[k_backpack_size];
 	t_counted_ptr<t_window>                m_unknown_174; // Dead in retail (never used): neither the debug build nor Complete names it

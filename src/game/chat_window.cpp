@@ -158,6 +158,8 @@ t_chat_window::~t_chat_window()
 	m_processor->remove_window(this);
 }
 
+// The picture has a place for a button that closes the window too, but the game makes none: only
+// the key closes it.
 VA(0x005c9c50, 0xa5f)
 void t_chat_window::initialize()
 {

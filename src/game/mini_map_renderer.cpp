@@ -34,11 +34,11 @@
 #include "draw_adventure_tile.h"
 #include "enum_operators.h"
 #include "footprint.h"
+#include "obstacle_brush_layer_colors.h"
+#include "obstacle_brush_layer_map.h"
 #include "player_color.h"
 #include "shroud_transition_map.h"
 #include "terrain.h"
-#include "tile_color_map.h"
-#include "tile_color_table.h"
 #include "va.h"
 
 namespace mini_map_renderer_details
@@ -52,25 +52,29 @@ namespace mini_map_renderer_details
 	public:
 		t_internal_map_data(t_abstract_adventure_map const& adventure_map);
 
-		void add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map);
+		void add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_obstacle_brush_layer_map>& layer_map);
 		int  remove_renderer(t_mini_map_renderer* renderer);
 
+		void clear_obstacle_brush_layer_map();
 		void on_adv_object_moved(int object_id);
 		void on_adv_object_placed(int object_id);
 		void on_moving_adv_object(int object_id);
 		void on_removing_adv_object(int object_id);
+		void on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points);
 		void on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points);
 		void refresh();
+		void set_obstacle_brush_layer_map(t_obstacle_brush_layer_map const& layer_map);
 
 	private:
-		t_abstract_adventure_map const&    m_map;
-		t_vector_set<t_mini_map_renderer*> m_renderers;
-		t_counted_ptr<t_tile_color_map>    m_tile_color_map; // Dead in retail (never used): nothing makes one, it stays 0
+		t_abstract_adventure_map const&           m_map;
+		t_vector_set<t_mini_map_renderer*>        m_renderers;
+		t_counted_ptr<t_obstacle_brush_layer_map> m_obstacle_brush_layer_map; // the game makes none, it stays 0
 	}; // SIZE(t_internal_map_data, 0x20)
 
-	void t_internal_map_data::add_renderer(t_mini_map_renderer* renderer, t_counted_ptr<t_tile_color_map>& tile_color_map)
+	void t_internal_map_data::add_renderer(t_mini_map_renderer*                       renderer,
+	                                       t_counted_ptr<t_obstacle_brush_layer_map>& layer_map)
 	{
-		tile_color_map = m_tile_color_map;
+		layer_map = m_obstacle_brush_layer_map;
 		assert(m_renderers.find(renderer) == m_renderers.end());
 		m_renderers.insert(renderer);
 	}
@@ -430,13 +434,13 @@ namespace
 	// The border of the unexplored area is darker, and so is what shines through on its other side.
 	VA(0x0079fca0, 0x234)
 	unsigned short get_color(t_abstract_adventure_map const& adventure_map, t_shroud_transition_map const* shroud_transition_map,
-	                         t_tile_color_map const* tile_color_map, std::vector<unsigned short> const& tile_colors, int team,
-	                         t_level_map_point_2d const& point, bool is_odd_column, bool is_odd_row)
+	                         t_obstacle_brush_layer_map const* layer_map, std::vector<unsigned short> const& tile_colors,
+	                         int team, t_level_map_point_2d const& point, bool is_odd_column, bool is_odd_row)
 	{
-		// Dead in retail (never reached): no map has numbers for its tiles.
-		if (tile_color_map != 0)
+		// Dead in retail (never reached): only the campaign editor shows an obstacle brush.
+		if (layer_map != 0)
 		{
-			int color = tile_color_map->get(point);
+			int color = layer_map->get_layers().get(point);
 
 			if (color >= 0)
 				return tile_colors[color];
@@ -541,7 +545,7 @@ public:
 	int                                              m_team_view;
 	t_shared_ptr<t_abstract_bitmap<unsigned short> > m_back_buffer;
 	t_clip_list                                      m_dirty_list;
-	t_counted_ptr<t_tile_color_map>                  m_tile_color_map;
+	t_counted_ptr<t_obstacle_brush_layer_map>        m_obstacle_brush_layer_map;
 }; // SIZE(t_impl, 0x64)
 
 VA(0x007a0120, 0x22a)
@@ -555,11 +559,11 @@ t_mini_map_renderer::t_impl::t_impl(t_mini_map_renderer& renderer, t_mini_map_re
 	{
 		t_counted_ptr<t_internal_map_data> map_data(new t_internal_map_data(m_map));
 
-		map_data->add_renderer(&m_renderer, m_tile_color_map);
+		map_data->add_renderer(&m_renderer, m_obstacle_brush_layer_map);
 		m_map_data = m_map_data_map->insert(std::make_pair(&m_map, map_data)).first;
 	}
 	else
-		m_map_data->second->add_renderer(&m_renderer, m_tile_color_map);
+		m_map_data->second->add_renderer(&m_renderer, m_obstacle_brush_layer_map);
 }
 
 t_mini_map_renderer::t_impl::~t_impl()
@@ -639,11 +643,11 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 		else
 			shroud_transition_map = 0;
 
-		std::vector<unsigned short> tile_colors;
-		t_tile_color_map const*     tile_color_map = m_tile_color_map.get();
+		std::vector<unsigned short>       tile_colors;
+		t_obstacle_brush_layer_map const* layer_map = m_obstacle_brush_layer_map.get();
 
-		if (tile_color_map != 0)
-			build_tile_color_table(tile_color_map->get_max_color() + 1, tile_colors);
+		if (layer_map != 0)
+			build_obstacle_brush_layer_colors(layer_map->get_max_layer() + 1, tile_colors);
 
 		int                  map_size = m_map.get_size();
 		int                  view_area = m_view_size.x * m_view_size.y;
@@ -663,8 +667,8 @@ void t_mini_map_renderer::t_impl::draw(t_screen_rect const& rect)
 			{
 				t_level_map_point_2d map_point(start / (view_area * 2), m_view_level);
 
-				*dest++ = get_color(m_map, shroud_transition_map, m_tile_color_map.get(), tile_colors, m_team_view, map_point,
-				                    (point.x & 1) != 0, (point.y & 1) != 0);
+				*dest++ = get_color(m_map, shroud_transition_map, m_obstacle_brush_layer_map.get(), tile_colors,
+				                    m_team_view, map_point, (point.x & 1) != 0, (point.y & 1) != 0);
 				start.column += right_step;
 				start.row -= right_step;
 			}
@@ -766,6 +770,31 @@ t_internal_map_data::t_internal_map_data(t_abstract_adventure_map const& adventu
 {
 }
 
+// Dead in retail (never called): only the editor calls it.
+void t_internal_map_data::clear_obstacle_brush_layer_map()
+{
+	t_vector_set<t_map_point_2d> points;
+
+	if (m_obstacle_brush_layer_map != 0)
+	{
+		t_isometric_map<int> const& layers = m_obstacle_brush_layer_map->get_layers();
+		t_isometric_map<int>        no_layers(layers.get_size(), layers.get_levels(), 1, -1);
+
+		points.swap(get_differing_points(layers, no_layers));
+		m_obstacle_brush_layer_map = 0;
+
+		t_vector_set<t_mini_map_renderer*>::const_iterator renderer;
+
+		for (renderer = m_renderers.begin(); renderer != m_renderers.end(); ++renderer)
+		{
+			t_mini_map_renderer::t_impl& impl = *(*renderer)->m_impl;
+
+			impl.m_obstacle_brush_layer_map = 0;
+			impl.on_terrain_changed(points);
+		}
+	}
+}
+
 void t_internal_map_data::on_adv_object_moved(int object_id)
 {
 	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
@@ -802,6 +831,21 @@ void t_internal_map_data::on_removing_adv_object(int object_id)
 		(*renderer)->m_impl->on_removing_adv_object(object_id);
 }
 
+// Dead in retail (never called): only the editor calls it.
+void t_internal_map_data::on_terrain_changed(int level, t_vector_set<t_map_point_2d> const& points)
+{
+	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer = m_renderers.begin();
+
+	for (; renderer != stop; ++renderer)
+	{
+		t_mini_map_renderer::t_impl& impl = *(*renderer)->m_impl;
+
+		if (level == impl.m_view_level)
+			impl.on_terrain_changed(points);
+	}
+}
+
 void t_internal_map_data::on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points)
 {
 	t_vector_set<t_mini_map_renderer*>::const_iterator stop = m_renderers.end();
@@ -818,6 +862,42 @@ void t_internal_map_data::refresh()
 
 	for (; renderer != stop; ++renderer)
 		(*renderer)->m_impl->refresh();
+}
+
+// Dead in retail (never called): only the editor calls it.
+void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_map const& layer_map)
+{
+	t_vector_set<t_map_point_2d> points;
+	t_isometric_map<int> const&  layers = layer_map.get_layers();
+
+	if (m_obstacle_brush_layer_map != 0)
+	{
+		t_isometric_map<int> const& old_layers = m_obstacle_brush_layer_map->get_layers();
+
+		points.swap(get_differing_points(old_layers, layers));
+	}
+	else
+		points.swap(get_differing_points(layers, t_isometric_map<int>(layers.get_size(), layers.get_levels(), 1, -1)));
+	m_obstacle_brush_layer_map = new t_obstacle_brush_layer_map(layer_map);
+
+	t_vector_set<t_mini_map_renderer*>::const_iterator renderer;
+
+	for (renderer = m_renderers.begin(); renderer != m_renderers.end(); ++renderer)
+	{
+		t_mini_map_renderer::t_impl& impl = *(*renderer)->m_impl;
+
+		impl.m_obstacle_brush_layer_map = m_obstacle_brush_layer_map;
+		impl.on_terrain_changed(points);
+	}
+}
+
+// Dead in retail (never called): only the editor calls it.
+void t_mini_map_renderer::clear_obstacle_brush_layer_map(t_abstract_adventure_map const& adventure_map)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->clear_obstacle_brush_layer_map();
 }
 
 VA(0x007a0990, 0xef)
@@ -854,6 +934,16 @@ void t_mini_map_renderer::on_removing_adv_object(t_abstract_adventure_map const&
 		map_data->on_removing_adv_object(object_id);
 }
 
+// Dead in retail (never called): only the editor calls it.
+void t_mini_map_renderer::on_terrain_changed(t_abstract_adventure_map const& adventure_map, int level,
+                                             t_vector_set<t_map_point_2d> const& points)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->on_terrain_changed(level, points);
+}
+
 VA(0x007a0a80, 0x4e)
 void t_mini_map_renderer::on_visibility_changed(t_abstract_adventure_map const& adventure_map, int team, int level,
                                                 t_vector_set<t_map_point_2d> const& points)
@@ -871,6 +961,16 @@ void t_mini_map_renderer::refresh(t_abstract_adventure_map const& adventure_map)
 
 	if (map_data != 0)
 		map_data->refresh();
+}
+
+// Dead in retail (never called): only the editor calls it.
+void t_mini_map_renderer::set_obstacle_brush_layer_map(t_abstract_adventure_map const&   adventure_map,
+                                                       t_obstacle_brush_layer_map const& layer_map)
+{
+	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);
+
+	if (map_data != 0)
+		map_data->set_obstacle_brush_layer_map(layer_map);
 }
 
 VA(0x007a0ad0, 0x68)

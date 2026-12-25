@@ -207,7 +207,7 @@ void t_dialog_mana_vortex::cancel_click(t_button* button)
 	close();
 }
 
-// Folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
 void t_dialog_mana_vortex::close_dialog()
 {
 	if (is_open())

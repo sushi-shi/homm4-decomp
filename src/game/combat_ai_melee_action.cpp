@@ -109,6 +109,8 @@ t_combat_ai_melee_action::t_combat_ai_melee_action(t_battlefield& battlefield, t
 		m_turns = 10;
 		if (angles.empty())
 		{
+			// Retail bug: the angle from a cell to itself is 0, wherever the target stands. The
+			// weight of the attack is computed as if the creature looked that way.
 			m_attack_angle.position = creature.get_cell_position();
 			m_attack_angle.angle = get_angle(m_attack_angle.position, creature.get_cell_position());
 			m_attack_angle.distance = 0;
@@ -352,7 +354,6 @@ static double get_zoc_removal_value(t_combat_creature const& creature)
 {
 	t_battlefield& battlefield = creature.get_battlefield();
 	double         value = 0.0;
-
 	int            hits = creature.get_total_hits();
 
 	assert(hits > 0);
@@ -409,8 +410,10 @@ void t_combat_ai_melee_action::perform_action()
 	t_battlefield&     battlefield = m_battlefield;
 	t_combat_creature& actor = *battlefield.get_acting_creature();
 	// Evidence: the debug build asks for the data cache here and makes one more call, with the
-	// creature and one member of the action, such as can_see_cell(actor, m_attack_angle.position),
-	// and keeps its result; Complete does neither.
+	// creature and one member of the action, such as can_see_cell(actor,
+	// m_attack_angle.position), and keeps its result. Complete does neither: with a local for the
+	// cache alone our code is still exact, but the Chinese edition, which another compiler made,
+	// has two sums the other way.
 
 	if (!actor.is_waiting() && !actor.get_ai_data().is_nudged && !actor.has_ability(k_ability_berserk)
 	    && battlefield.get_difficulty() >= k_difficulty_advanced

@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_obstacle_brush_layer_map::get_max_layer() const	466d39d5fd8a	new in Complete

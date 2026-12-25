@@ -94,7 +94,9 @@ void t_army_mover::initialize(t_adventure_map_window* window, t_army* army, bool
 		{
 			t_adventure_path_point& point = path[i];
 
-			// An enemy that the player did not see when the way was chosen.
+			// An enemy that the player did not see when the way was chosen. If the army can see it,
+			// it stops in front of this cell. If one level of stealth is missing for that, or if
+			// the enemy is neutral, the army stops on this cell.
 			if (path_finder != 0 && point.enemy_near && point.enemy_distance > 0
 			    && (!point.visible_enemy_near || point.enemy_direction != point.visible_enemy_direction
 			        || point.enemy_distance != point.visible_enemy_distance))
@@ -272,6 +274,10 @@ void t_army_mover::start_new_square()
 	m_army->turn_to(point.direction);
 }
 
+// Shares the rest of the way among the animations: the end of the prewalk, a whole number of walks
+// and the postwalk. Each has a length in the model; the steps are stretched so that the way ends
+// with the last picture. Then the next steps are counted, to the next square or to the end of the
+// animation. Until then the distances are kept as multiples of m_scale, so that no step rounds.
 VA(0x00544720, 0x463)
 void t_army_mover::prepare_move(int frame)
 {
@@ -440,9 +446,9 @@ void t_army_mover::finish_path()
 		paint_windows();
 		if (m_has_trigger)
 		{
-			// Evidence: the debug build tests a bool of the first 0x80 bytes here; that it is
-			// this one is our reading.
-			assert(!m_leaves_boat);
+			// Evidence: the debug build tests a bool of the first 0x80 bytes here. That it is this
+			// one is our reading: end_move has just set it. m_leaves_boat can be true or false.
+			assert(m_is_done);
 
 #line 531
 			PROFILE_BLOCK("Activate trigger");
@@ -463,6 +469,7 @@ void t_army_mover::finish_path()
 	on_end();
 }
 
+// Goes from square to square without a picture until the player can see the army or it has arrived.
 VA(0x00545090, 0x4a1)
 void t_army_mover::do_hidden_move()
 {
@@ -515,6 +522,7 @@ void t_army_mover::do_hidden_move()
 	set_next_time(get_time() + get_delay());
 }
 
+// Takes all the steps that are due: several at once if the last picture took too long.
 VA(0x00545560, 0x53d)
 void t_army_mover::do_movement()
 {
@@ -644,6 +652,8 @@ void t_army_mover::enter_new_square()
 		update_active_sounds(m_army->get_creatures().get_position(), map);
 }
 
+// Each hero who gets past the army unseen for the first time gets a quarter of the experience that
+// it is worth, divided by the strength of the monsters at the difficulty of a human player.
 VA(0x00546050, 0x29f)
 void t_army_mover::mark_eluded_army(t_army const& army)
 {

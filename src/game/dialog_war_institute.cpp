@@ -72,7 +72,7 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 
 	layer = materials->find("gold");
 	rect = m_bitmaps->find("gold_icon")->get_rect() + origin;
-	position = rect.top_left() + origin; // the origin is in rect already
+	position = rect.top_left() + origin; // the origin is in rect already, but it is 0, 0
 	position.x += abs(rect.width() / 2 - layer->get_width() / 2);
 	window = new t_bitmap_layer_window(layer, position, background);
 

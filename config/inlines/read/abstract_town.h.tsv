@@ -4,6 +4,6 @@ t_abstract_town::get_buildings() const	279aef30025d	read beside 2002, nothing lo
 t_abstract_town::get_garrison()	080f7fa6370c	read beside 2002, nothing lost
 t_abstract_town::get_garrison() const	080f7fa6370c	read beside 2002, nothing lost
 t_abstract_town::get_type() const	38a00a163490	read beside 2002, nothing lost
-t_abstract_town::has(t_town_building) const	e78b841da4fd	read beside 2002, nothing lost
+t_abstract_town::has(t_town_building) const	507f7b5ec440	read beside 2002, nothing lost
 t_abstract_town::is_hero_in_nobility_list(t_hero *) const	45daa743cbfd	read beside 2002, nothing lost
 t_abstract_town::is_legal(t_town_building) const	b549a98ee488	read beside 2002, nothing lost

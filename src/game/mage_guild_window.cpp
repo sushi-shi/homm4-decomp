@@ -27,7 +27,6 @@
 #include "va.h"
 
 #include <algorithm>
-#include <iostream>
 
 int const k_spell_level_count = 5;
 int const k_guild_column_count = 3; // the town's own alignment, then the two of the library
@@ -143,7 +142,7 @@ void t_mage_guild_window::close_click(t_button* button)
 	close();
 }
 
-// Folded with t_scenario_info_window::close_dialog.
+// Evidence: folded with t_scenario_info_window::close_dialog.
 void t_mage_guild_window::close_dialog()
 {
 	if (is_open())
@@ -223,8 +222,9 @@ void t_mage_guild_window::create_labels()
 
 	for (level = 1; level <= k_spell_level_count; level++)
 	{
-		int index = level;
+		int index = 0;
 
+		index = level;
 		if (level == 3)
 			index = 1;
 		else if (level == 4)
@@ -266,7 +266,7 @@ void t_mage_guild_window::create_labels()
 	text_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 }
 
-// Dead in retail (never reached): it is empty, as in the debug build.
+// Evidence: it is empty in the debug build, too.
 void t_mage_guild_window::create_detail_page()
 {
 }
@@ -311,12 +311,9 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 // Evidence: Heroes IV 1.x adds 6 to top and bottom of the name of a spell; Complete still
 // adds a point, now (0, 0).
 //
-// Evidence: the debug build has one call in front of layer_name whose result it stores and never
-// reads here; the compiler of the Chinese edition needs one, too. Which getter it is remains open:
-// m_spells.begin() fits as well. The distances of the debug build also say which locals lie within
-// 128 bytes of the frame pointer. Hence the locals at the top, frame and window as variables of
-// their own, and the names layer_name, column_counts and spell_background_rect. The debug build has
-// eight calls more where layer is 0.
+// Evidence: the debug build stores the result of one call in front of layer_name; m_spells.begin()
+// would fit as well. Its distances from the frame pointer show which locals stand at the top. It
+// has eight calls more where layer is 0.
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {

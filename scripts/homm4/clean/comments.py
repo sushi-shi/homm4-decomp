@@ -40,13 +40,13 @@ DEAD = re.compile(r"Dead in retail \((never read|never called|never reached|neve
 LABELS = {"never read": "Never read", "never called": "Never called", "never reached": "Unreachable", "never used": "Unused",
           "redundant": "Redundant", "debug build only": "Debug only"}
 #: The first sentence of a flagged form says what it is; the rest is the search for the real one.
-FLAGGED = re.compile(r"^FLAGGED FOR CLEANUP \(accepted for 100%\): (.+?\.)(?= [A-Z]|$)")
+FLAGGED = re.compile(r"^(?:FLAGGED FOR CLEANUP \(accepted for 100%\)|Chosen for the match, not proven): (.+?\.)(?= [A-Z]|$)")
 CHOSEN = "Ours, not proven: "
 #: The same for what stands in the place of something that nobody has.
 PLACEHOLDER = re.compile(r"^(?:FLAGGED FOR CLEANUP \(a placeholder\)|PLACEHOLDER \(docs/cleanup/levers\.md\)): (.+?\.)(?= [A-Z]|$)")
 STAR = re.compile(r"^ *\*(?!/)|^ *$")
 #: A sentence that says which part of the form is ours. What stands behind that is the reason.
-CHOICE = re.compile(r"^(?P<opening>(?:Evidence: )?(?:[Cc]hosen, n|N)ot proven: )|^(?:Evidence: )?(?P<what>.+?) (?P<verb>is|are) chosen, not proven\b")
+CHOICE = re.compile(r"^(?P<opening>(?:Evidence: )?(?:[Cc]hosen, n|N)ot proven: )|^(?:Evidence: )?(?P<what>.+?) (?P<verb>is|are) chosen(?:,| and) not proven\b")
 EVIDENCE = re.compile(r"^Evidence\b")
 SIZE = re.compile(r"^SIZE\(\w+, 0x[0-9a-f]+\)$")
 #: The end of a sentence, and what divides one.

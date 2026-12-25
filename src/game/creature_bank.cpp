@@ -72,7 +72,9 @@ namespace
 	};
 
 	DATA(0x00984de8)
-	int const k_reward_artifact_value[k_reward_artifact_type_count] = {250, 450, 500, 500, 500, 800, 900, 1500, 1600, 2000, 2500, 3000, 4000, 5000, 8000};
+	int const k_reward_artifact_value[k_reward_artifact_type_count] = {
+		250, 450, 500, 500, 500, 800, 900, 1500, 1600, 2000, 2500, 3000, 4000, 5000, 8000,
+	};
 	int const k_growth_scale = 256; // the table gives the growth in creatures
 
 	enum
@@ -200,6 +202,7 @@ namespace
 
 			for (i = 0; i < traits.creatures.size(); i++)
 				value += ::get_traits(traits.creatures[i]).experience * traits.counts[i];
+			// 1000 for every bank, however few creatures it has.
 			value = value * k_value_of_experience + 1000.0;
 			traits.value = value;
 		}
@@ -297,12 +300,14 @@ void t_creature_bank::activate_trigger(t_army* army, t_adv_map_point const& poin
 			play_music(music);
 	}
 
-	t_counted_ptr<t_combat_context_adv_object> context;
+	t_counted_ptr<t_combat_context> context;
 
 	context = new t_combat_context_adv_object(army, this, point, 0, 0);
 	run_combat(*context, false, false);
 }
 
+// Retail bug: m_value stays. So the first creature that comes to the empty bank stands in front of
+// the whole old reward again: a bandit camp has one bandit and at least 1500 gold a month later.
 VA(0x00649240, 0x4ca)
 void t_creature_bank::on_combat_end(t_army* army, t_combat_result result, t_creature_array* losses, t_adventure_frame* frame)
 {
@@ -443,16 +448,16 @@ t_reward_artifact_type get_artifact_type(t_artifact const& artifact, bool has_po
 
 		switch ((*effects.front()).get_level())
 		{
-			case 1:
-				return k_reward_parchment_1;
-			case 2:
-				return k_reward_parchment_2;
-			case 3:
-				return k_reward_parchment_3;
-			case 4:
-				return k_reward_parchment_4;
-			case 5:
-				return k_reward_parchment_5;
+		case 1:
+			return k_reward_parchment_1;
+		case 2:
+			return k_reward_parchment_2;
+		case 3:
+			return k_reward_parchment_3;
+		case 4:
+			return k_reward_parchment_4;
+		case 5:
+			return k_reward_parchment_5;
 		}
 	}
 	if (type == k_artifact_scroll)
@@ -461,28 +466,28 @@ t_reward_artifact_type get_artifact_type(t_artifact const& artifact, bool has_po
 
 		switch ((*effects.front()).get_level())
 		{
-			case 1:
-				return k_reward_scroll_1;
-			case 2:
-				return k_reward_scroll_2;
-			case 3:
-				return k_reward_scroll_3;
-			case 4:
-				return k_reward_scroll_4;
-			case 5:
-				return k_reward_scroll_5;
+		case 1:
+			return k_reward_scroll_1;
+		case 2:
+			return k_reward_scroll_2;
+		case 3:
+			return k_reward_scroll_3;
+		case 4:
+			return k_reward_scroll_4;
+		case 5:
+			return k_reward_scroll_5;
 		}
 	}
 	switch (artifact.get_level())
 	{
-		case k_artifact_item:
-			return k_reward_item;
-		case k_artifact_treasure:
-			return k_reward_treasure;
-		case k_artifact_minor:
-			return k_reward_minor;
-		case k_artifact_major:
-			return k_reward_major;
+	case k_artifact_item:
+		return k_reward_item;
+	case k_artifact_treasure:
+		return k_reward_treasure;
+	case k_artifact_minor:
+		return k_reward_minor;
+	case k_artifact_major:
+		return k_reward_major;
 	}
 	return k_reward_major;
 }
@@ -618,66 +623,66 @@ void t_creature_bank::create_artifacts(int* counts)
 
 			switch (i)
 			{
-				case k_reward_potion:
-					artifact = get_map()->get_random_potion();
-					m_artifacts.push_back(get_default_artifact(artifact));
-					break;
-				case k_reward_item:
-					artifact = get_map()->get_random_artifact(k_artifact_item);
-					m_artifacts.push_back(get_default_artifact(artifact));
-					break;
-				case k_reward_treasure:
-					artifact = get_map()->get_random_artifact(k_artifact_treasure);
-					m_artifacts.push_back(get_default_artifact(artifact));
-					break;
-				case k_reward_minor:
-					artifact = get_map()->get_random_artifact(k_artifact_minor);
-					m_artifacts.push_back(get_default_artifact(artifact));
-					break;
-				case k_reward_major:
-					artifact = get_map()->get_random_artifact(k_artifact_major);
-					m_artifacts.push_back(get_default_artifact(artifact));
-					break;
-				case k_reward_parchment_1:
-					spell = get_map()->get_random_parchment(1);
-					m_artifacts.push_back(get_parchment(spell));
-					break;
-				case k_reward_parchment_2:
-					spell = get_map()->get_random_parchment(2);
-					m_artifacts.push_back(get_parchment(spell));
-					break;
-				case k_reward_parchment_3:
-					spell = get_map()->get_random_parchment(3);
-					m_artifacts.push_back(get_parchment(spell));
-					break;
-				case k_reward_parchment_4:
-					spell = get_map()->get_random_parchment(4);
-					m_artifacts.push_back(get_parchment(spell));
-					break;
-				case k_reward_parchment_5:
-					spell = get_map()->get_random_parchment(5);
-					m_artifacts.push_back(get_parchment(spell));
-					break;
-				case k_reward_scroll_1:
-					spell = get_map()->get_random_parchment(1);
-					m_artifacts.push_back(get_scroll_artifact(spell));
-					break;
-				case k_reward_scroll_2:
-					spell = get_map()->get_random_parchment(2);
-					m_artifacts.push_back(get_scroll_artifact(spell));
-					break;
-				case k_reward_scroll_3:
-					spell = get_map()->get_random_parchment(3);
-					m_artifacts.push_back(get_scroll_artifact(spell));
-					break;
-				case k_reward_scroll_4:
-					spell = get_map()->get_random_parchment(4);
-					m_artifacts.push_back(get_scroll_artifact(spell));
-					break;
-				case k_reward_scroll_5:
-					spell = get_map()->get_random_parchment(5);
-					m_artifacts.push_back(get_scroll_artifact(spell));
-					break;
+			case k_reward_potion:
+				artifact = get_map()->get_random_potion();
+				m_artifacts.push_back(get_default_artifact(artifact));
+				break;
+			case k_reward_item:
+				artifact = get_map()->get_random_artifact(k_artifact_item);
+				m_artifacts.push_back(get_default_artifact(artifact));
+				break;
+			case k_reward_treasure:
+				artifact = get_map()->get_random_artifact(k_artifact_treasure);
+				m_artifacts.push_back(get_default_artifact(artifact));
+				break;
+			case k_reward_minor:
+				artifact = get_map()->get_random_artifact(k_artifact_minor);
+				m_artifacts.push_back(get_default_artifact(artifact));
+				break;
+			case k_reward_major:
+				artifact = get_map()->get_random_artifact(k_artifact_major);
+				m_artifacts.push_back(get_default_artifact(artifact));
+				break;
+			case k_reward_parchment_1:
+				spell = get_map()->get_random_parchment(1);
+				m_artifacts.push_back(get_parchment(spell));
+				break;
+			case k_reward_parchment_2:
+				spell = get_map()->get_random_parchment(2);
+				m_artifacts.push_back(get_parchment(spell));
+				break;
+			case k_reward_parchment_3:
+				spell = get_map()->get_random_parchment(3);
+				m_artifacts.push_back(get_parchment(spell));
+				break;
+			case k_reward_parchment_4:
+				spell = get_map()->get_random_parchment(4);
+				m_artifacts.push_back(get_parchment(spell));
+				break;
+			case k_reward_parchment_5:
+				spell = get_map()->get_random_parchment(5);
+				m_artifacts.push_back(get_parchment(spell));
+				break;
+			case k_reward_scroll_1:
+				spell = get_map()->get_random_parchment(1);
+				m_artifacts.push_back(get_scroll_artifact(spell));
+				break;
+			case k_reward_scroll_2:
+				spell = get_map()->get_random_parchment(2);
+				m_artifacts.push_back(get_scroll_artifact(spell));
+				break;
+			case k_reward_scroll_3:
+				spell = get_map()->get_random_parchment(3);
+				m_artifacts.push_back(get_scroll_artifact(spell));
+				break;
+			case k_reward_scroll_4:
+				spell = get_map()->get_random_parchment(4);
+				m_artifacts.push_back(get_scroll_artifact(spell));
+				break;
+			case k_reward_scroll_5:
+				spell = get_map()->get_random_parchment(5);
+				m_artifacts.push_back(get_scroll_artifact(spell));
+				break;
 			}
 			current[i]++;
 		}
@@ -834,6 +839,8 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 	return true;
 }
 
+// Retail bug: this is the reward of the start and not m_value, so the computer player does not see
+// that a bank has grown.
 VA(0x0064b7e0, 0x1c1)
 float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {

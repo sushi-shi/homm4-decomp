@@ -37,7 +37,7 @@ t_combat_actor::t_combat_actor(t_battlefield* battlefield, t_cached_ptr<t_combat
 	initialize();
 }
 
-// Dead in retail (never called): both constructors hold a copy.
+// The game has only the copies in both constructors.
 void t_combat_actor::initialize()
 {
 	m_brightness = k_normal_brightness;
@@ -279,8 +279,7 @@ void t_combat_actor::set_color(int hue, int hue_amount, int saturation, int brig
 	m_saturation = saturation;
 
 	t_cached_ptr<t_actor_sequence> sequence = m_model->get_sequence_ptr(m_current_action, m_current_direction);
-
-	t_bitmap_layer const* frame = sequence->get_frame_ptr(m_current_frame);
+	t_bitmap_layer const*          frame = sequence->get_frame_ptr(m_current_frame);
 
 	m_adjusted_frame.reset(frame->adjust_color(hue, hue_amount, saturation, brightness));
 	m_adjusted_frame_offset = sequence->get_offset();
@@ -387,14 +386,14 @@ t_combat_object_type t_unsaved_combat_actor::get_object_type() const
 	return k_combat_object_unsaved;
 }
 
-// Folded with other functions that return false.
+// Evidence: folded with other functions that return false.
 bool t_unsaved_combat_actor::read(t_combat_reader& reader)
 {
 	assert(false);
 	return false;
 }
 
-// Folded with other functions that return false.
+// Evidence: folded with other functions that return false.
 bool t_unsaved_combat_actor::write(t_combat_writer& writer) const
 {
 	assert(false);

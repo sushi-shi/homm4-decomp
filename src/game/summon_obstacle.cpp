@@ -1,4 +1,4 @@
-// The two spells that put something on the battlefield: rocks that grow, and a cloud of smoke.
+// Rock Growth and Smoke, the two spells that put an obstacle on the battlefield.
 #include "precompiled.h"
 
 #include <list>
@@ -77,7 +77,57 @@ double t_summon_obstacle::get_cancel_weight(t_combat_creature const& target) con
 	return 0.0;
 }
 
-static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size);
+// The most frequent terrain of a square of cells. The square grows until there is
+// an ordinary terrain in it.
+static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
+{
+	int            total = 0;
+	t_map_point_2d point;
+	t_map_point_2d end;
+	int            counts[k_basic_terrain_count];
+	t_terrain_type result;
+	t_terrain_type i;
+
+	memset(counts, 0, sizeof(counts));
+	while (total == 0)
+	{
+		int limit;
+
+		point.row = position.row;
+		end.row = position.row + size;
+		limit = battlefield.get_size();
+		if (end.row > limit)
+			end.row = limit;
+		for (; point.row < end.row; point.row++)
+		{
+			point.column = position.column;
+			end.column = position.column + size;
+			limit = battlefield.get_row_end(point.row);
+			if (end.column > limit)
+				end.column = limit;
+			for (; point.column < end.column; point.column++)
+			{
+				t_terrain_type terrain = battlefield.get_cell(point).get_terrain_type();
+
+				if (terrain >= k_basic_terrain_count)
+					continue;
+				counts[terrain]++;
+				total++;
+			}
+		}
+		position.row--;
+		position.column--;
+		size += 2;
+	}
+
+	result = k_terrain_grass;
+	for (i = k_terrain_grass; i < k_basic_terrain_count; enum_incr(i))
+	{
+		if (counts[i] > counts[result])
+			result = i;
+	}
+	return result;
+}
 
 // On dirt no rock has a weight: then nothing happens, and nothing is paid.
 //
@@ -137,58 +187,6 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	obstacle->fade_in(m_battlefield, k_opaque_alpha, message);
 	pay_cost();
 	play_sound();
-}
-
-// The most frequent terrain of a square of cells. The square grows until there is
-// an ordinary terrain in it.
-static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point_2d position, int size)
-{
-	int            total = 0;
-	t_map_point_2d point;
-	t_map_point_2d end;
-	int            counts[k_basic_terrain_count];
-	t_terrain_type result;
-	t_terrain_type i;
-
-	memset(counts, 0, sizeof(counts));
-	while (total == 0)
-	{
-		int limit;
-
-		point.row = position.row;
-		end.row = position.row + size;
-		limit = battlefield.get_size();
-		if (end.row > limit)
-			end.row = limit;
-		for (; point.row < end.row; point.row++)
-		{
-			point.column = position.column;
-			end.column = position.column + size;
-			limit = battlefield.get_row_end(point.row);
-			if (end.column > limit)
-				end.column = limit;
-			for (; point.column < end.column; point.column++)
-			{
-				t_terrain_type terrain = battlefield.get_cell(point).get_terrain_type();
-
-				if (terrain >= k_basic_terrain_count)
-					continue;
-				counts[terrain]++;
-				total++;
-			}
-		}
-		position.row--;
-		position.column--;
-		size += 2;
-	}
-
-	result = k_terrain_grass;
-	for (i = k_terrain_grass; i < k_basic_terrain_count; enum_incr(i))
-	{
-		if (counts[i] > counts[result])
-			result = i;
-	}
-	return result;
 }
 
 VA(0x0087ac00, 0x34)

@@ -2,9 +2,12 @@
 
 #include "script_conditional_action.h"
 
-#include "adventure_map.h" // Complete sets up k_tile_size here (0x8248b0), although the numbers of the debug build do without this header
+#include "adventure_map.h"
 #include "script_context.h"
 #include "va.h"
+
+// Evidence: Complete sets up k_tile_size here (0x008248b0), so the unit reads adventure_map.h. The
+// numbers of the debug build do without it.
 
 VA(0x008248d0, 0xac)
 bool t_script_conditional_action::read_from_map(std::streambuf& stream, int version)

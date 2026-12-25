@@ -328,7 +328,7 @@ void t_spellbook_window::close_click(t_button* button)
 	close();
 }
 
-// Folded with t_dialog_choose_lord::close_dialog.
+// Evidence: folded with t_dialog_choose_lord::close_dialog.
 void t_spellbook_window::close_dialog()
 {
 	if (is_open())

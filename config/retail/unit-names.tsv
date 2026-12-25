@@ -41,7 +41,8 @@ start	unit	why
 0x3a7580	network_manager	what it defines; the alphabet allows it
 0x3aa290	network_message	what it defines; the alphabet allows it
 0x3aa4a0	network_peer	what it defines; the alphabet allows it
-0x3c8510	tile_color_table	what it defines; not the original name, which stood between object_registration and obstacle_type
+0x3c8510	obstacle_brush_layer_colors	what it defines; in the campaign editor it stands between obstacle_brush_customize_page and obstacle_brush_layer_window
+0x3c87d0	obstacle_brush_layer_map	t_obstacle_brush_layer_map: in the campaign editor the comparison of two such maps stands in this place
 0x3d89a0	password_challenge_listener	what it defines; the alphabet allows it
 0x3da1a0	password_entry_listener	what it defines; the alphabet allows it
 0x3db460	network_player_map	what it defines; not the original name, which stood between password_entry_listener and path_arrow
@@ -54,3 +55,4 @@ start	unit	why
 0x45eda0	spell_artifact_cost	what it defines; the alphabet allows it
 0x48c4f0	timed_callback	what it defines; the alphabet allows it
 0x4c8e80	turn_duration_timer	what it defines; the alphabet allows it
+0x4c9ac0	version	get_installed_expansion, which the campaign editor has in this place; the alphabet asks for a name between underlay_adv_object_image and war_institute

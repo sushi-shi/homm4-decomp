@@ -5521,7 +5521,7 @@ constant	k_ring_names	src/game/skeleton_transformer_window.cpp	-
 constant	k_ring_places	src/game/skeleton_transformer_window.cpp	-
 constant	k_text_introduction	src/game/skeleton_transformer_window.cpp	-
 constant	k_text_max_button	src/game/skeleton_transformer_window.cpp	-
-constant	k_text_title	src/game/skeleton_transformer_window.cpp	-
+constant	k_text_skeleton_transformer_title	src/game/skeleton_transformer_window.cpp	-
 constant	k_text_transform_button	src/game/skeleton_transformer_window.cpp	-
 constant	k_text_transform_denied	src/game/skeleton_transformer_window.cpp	-
 constant	k_skill_choice_bitmaps	src/game/skill_choice_dialog.cpp	-

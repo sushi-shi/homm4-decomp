@@ -43,6 +43,8 @@ stay allowed.
    not in 2002, say so and use retail and its neighbours.
    The [Mac version](../mac-evidence/SKILL.md) shows the order of statements and
    what stood in which branch.
+   `homm4 evidence TARGET...` runs all of this in one pass, with the score, the
+   compiler's inline decisions, the Chinese program and the reading note.
 3. **Explain the mismatch.** Start with `homm4 sema diff <target> --summary`, then
    `--structure`, `--branches`, `--calls` or `--source` as it proposes. The source
    lines there are ours, not the original's. `--why-bytes` names the first byte that

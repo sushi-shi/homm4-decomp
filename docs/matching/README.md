@@ -109,6 +109,12 @@ Commit the source, and not the tables of scores: `homm4 status update` writes th
 - **`missing`** in one unit and **`extra`** in its neighbour can mean that the border between the two units in
   `config/retail/link-order.tsv` is wrong. Units without ordinary functions have uncertain borders.
 
+## Everything about one function
+
+`homm4 evidence TARGET...` runs one after the other what the sections below explain: the score, `sema diff` in three views, the code of
+the executable, the compiler's inline decisions, the debug build of 2002 with the reading note, the Chinese program and the Mac's calls.
+`--only` and `--skip` choose sections, `--out DIR` writes a file for each. It has no logic of its own.
+
 ## Statements that the release code cannot show
 
 Two spellings can give the same release code, and an inlined function has none of its own. For such questions there is

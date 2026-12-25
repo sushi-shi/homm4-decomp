@@ -3261,7 +3261,7 @@ void t_adventure_map::choose_next_month_creature()
 				creatures.push_back(creature);
 		}
 	}
-	m_month_creature = m_next_month_creature;
+	m_previous_month_creature = m_next_month_creature;
 
 	std::list<t_creature_type>::iterator result = creatures.begin();
 
@@ -5404,7 +5404,7 @@ bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version
 		choose_next_month_creature();
 	else
 	{
-		m_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
+		m_previous_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
 		m_next_month_creature = static_cast<t_creature_type>(get<unsigned short>(stream));
 
 		int count = get<unsigned short>(stream);
@@ -5423,7 +5423,7 @@ bool t_adventure_map::read_monthly_creatures(std::streambuf& stream, int version
 VA(0x004e2460, 0x126)
 bool t_adventure_map::write_monthly_creatures(std::streambuf& stream) const
 {
-	put<unsigned short>(stream, m_month_creature);
+	put<unsigned short>(stream, m_previous_month_creature);
 	put<unsigned short>(stream, m_next_month_creature);
 	put<unsigned short>(stream, m_respawn_points.size());
 	if (m_respawn_points.size() != 0)

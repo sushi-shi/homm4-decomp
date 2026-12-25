@@ -4545,7 +4545,7 @@ void t_adventure_map::process_placed_events(std::string const& name, t_army& arm
 
 		t_abstract_script_action const& script = event->get_script();
 
-		script.execute(t_script_context_army(this, &army, army.get_owner(), 0, 0, &army.get_position(), object.get()));
+		script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &army.get_position(), object.get()));
 		if (is_game_over())
 			return;
 		frame->update();
@@ -4776,6 +4776,8 @@ void t_adventure_map::add_deletion_marker(std::string const& name, t_adv_map_poi
 		i->second.push_back(point);
 }
 
+// Evidence: that the list of points is const is chosen, not proven. The compiler of the Chinese edition is exact only with it (83.38 without):
+// it calls list::end once, and only the const one is dear enough. 2002 looks the same either way.
 VA(0x004df4b0, 0x241)
 void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 {
@@ -4784,10 +4786,10 @@ void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 	if (i == m_deletion_markers.end())
 		return;
 
-	std::list<t_adv_map_point>&                   points = i->second;
+	std::list<t_adv_map_point> const&             points = i->second;
 	std::list<t_counted_ptr<t_adventure_object> > objects;
 
-	for (std::list<t_adv_map_point>::iterator point = points.begin(); point != points.end();)
+	for (std::list<t_adv_map_point>::const_iterator point = points.begin(); point != points.end();)
 	{
 		t_adventure_tile const& tile = m_tiles.get(*point++);
 		int                     count = tile.get_intersecting_object_count();
@@ -5147,6 +5149,8 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 	return true;
 }
 
+// Evidence: the type of `tile` is chosen, not proven. All six functions called on it are the base class's, and the compiler of the Chinese
+// edition is exact only with the base class (67.03 with t_abstract_adventure_tile). 2002 looks the same either way.
 VA(0x004e0a60, 0x44e)
 void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
                                         t_vector_set<t_visibility_point>& changes)
@@ -5185,8 +5189,8 @@ void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& po
 
 		for (position.column = start; position.column < end; position.column++)
 		{
-			t_tile_visibility_data   data = overlay[position];
-			t_abstract_adventure_tile& tile = get_tile(position);
+			t_tile_visibility_data data = overlay[position];
+			t_abstract_tile&       tile = get_tile(position);
 
 			if (tile.get_visibility(team) != k_tile_visible)
 				continue;
@@ -5408,9 +5412,8 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 }
 
 // The game has only the copy in read_shroud_transition_maps.
-// Evidence: the function of this name in the 2002 build has these calls and this loop, with the other function in it.
-//
-// Evidence: in 2002 the loop over the cells of a team stands here.
+// Evidence: in 2002 the text of the function above stands in this loop; with it the size (0x155) and all 12 calls agree. The test reads the
+// member itself: a call of get_shroud_transition_map_ptr would be 8 bytes too long.
 void t_adventure_map::rebuild_shroud_transitions()
 {
 	create_shroud_transition_maps();

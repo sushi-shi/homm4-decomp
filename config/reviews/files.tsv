@@ -170,8 +170,8 @@ src/game/adventure_object_global_id.cpp	8	0	-
 include/game/adventure_object_memory_cache.h	0	0	-
 src/game/adventure_object_memory_cache.cpp	24	0	the destructor of the manager: the debug build has one call more there, and nothing says which
 include/game/adventure_path.h	3	0	-
-include/game/adventure_path_finder.h	2	0	-
-src/game/adventure_path_finder.cpp	33	0	a few bytes of the debug build in find_enemy, check_water, push, search_to and find_nearby_space
+include/game/adventure_path_finder.h	2	0	read twice
+src/game/adventure_path_finder.cpp	33	0	read twice; a few bytes of the debug build in find_enemy, check_water, push, search_to and find_nearby_space
 src/game/adventure_spell.cpp	22	0	the second assert of set_spell_targeter is a guess; 4 bytes in is_targetable of the mire and 3 in cast_town_gate
 include/game/adventure_spell_effect.h	1	0	-
 src/game/adventure_spell_effect.cpp	43	0	40 bytes of the debug build in t_adventure_animation_spell_effect::on_idle
@@ -208,15 +208,15 @@ include/game/artifact_ai_importance_map.h	0	0	-
 src/game/artifact_ai_importance_map.cpp	2	0	-
 include/game/artifact_cost.h	0	0	-
 src/game/artifact_cost.cpp	4	0	-
-include/game/artifact_effect.h	5	0	-
+include/game/artifact_effect.h	5	0	read twice
 include/game/artifact_effect_type.h	0	0	19 numbers that no artifact has and nothing names
-src/game/artifact_effect.cpp	61	0	-
+src/game/artifact_effect.cpp	61	0	read twice
 include/game/artifact_effect_visitor.h	3	0	-
 src/game/artifact_effect_visitor.cpp	16	0	-
 include/game/artifact_icon.h	0	0	-
 src/game/artifact_icon.cpp	4	0	-
-include/game/artifact_keyword.h	0	0	-
-src/game/artifact_keyword.cpp	8	0	-
+include/game/artifact_keyword.h	0	0	read twice
+src/game/artifact_keyword.cpp	8	0	read twice
 include/game/artifact_prop_ability.h	3	0	-
 src/game/artifact_prop_ability.cpp	5	0	-
 include/game/artifact_properties.h	0	0	-
@@ -229,8 +229,8 @@ include/game/artifact_spell_immunity.h	0	0	-
 include/game/artifact_type.h	0	0	-
 include/game/adventure_sounds.h	7	0	-
 src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build
-include/game/ai_value.h	1	0	-
-src/game/ai_value.cpp	100	2	ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
+include/game/ai_value.h	1	0	read twice
+src/game/ai_value.cpp	100	2	read twice; ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
 include/game/army.h	10	0	-
 src/game/army.cpp	103	0	-
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
@@ -493,8 +493,8 @@ src/game/compound_object.cpp	13	0	-
 include/game/compound_object_model.h	6	0	-
 src/game/compound_object_model.cpp	5	0	-
 include/game/compressed_buffer.h	3	0	-
-include/game/compressed_filter.h	6	0	two members whose use is not known
-src/game/compressed_filter.cpp	19	0	-
+include/game/compressed_filter.h	6	0	read twice; two members whose use is not known
+src/game/compressed_filter.cpp	19	0	read twice
 include/game/compression.h	0	0	-
 include/game/configuration.h	0	0	-
 src/game/configuration.cpp	18	0	-
@@ -550,8 +550,8 @@ include/game/day_scroll_window.h	0	0	-
 src/game/day_scroll_window.cpp	5	0	-
 include/game/debug_message.h	0	0	-
 src/game/debug_message.cpp	4	0	the texts of the two functions are ours
-include/game/creature_bank.h	0	0	-
-src/game/creature_bank.cpp	25	0	two errors of the original; set_reward is a byte longer than in 2002
+include/game/creature_bank.h	0	0	read twice
+src/game/creature_bank.cpp	25	0	read twice; five errors of the original; set_reward is a byte longer than in 2002
 include/game/creature_traits.h	2	0	-
 src/game/creature_traits.cpp	24	0	2002 has is_ownable, whose two creatures nothing names
 include/game/default_artifacts.h	0	0	-
@@ -738,8 +738,8 @@ include/game/help_balloon.h	0	0	-
 src/game/help_balloon.cpp	4	0	-
 
 # 6: hero to new_map_dialog
-include/game/hero.h	30	0	m_unknown_9c: no name for it
-src/game/hero.cpp	168	2	get_sound, get_skill_choices, get_spell_power, preplacement and process_new_day: 2002 has a test, a local or 3 bytes more, not known
+include/game/hero.h	30	0	read twice
+src/game/hero.cpp	169	3	read twice; get_sound, get_skill_choices, get_spell_power, preplacement and process_new_day: 2002 has a test, a local or 3 bytes more, not known
 include/game/hero_carryover_data.h	32	0	
 include/game/hero_class.h	0	0	
 include/game/hero_class_properties.h	0	0	
@@ -837,16 +837,16 @@ src/game/memory_manager.cpp	7	0	g_unused_function and g_unused_buffer: what they
 include/game/memory_window.h	0	0	
 src/game/memory_window.cpp	6	0	
 include/game/menu_commands.h	0	0	
-include/game/metatile_map.h	12	0	
-src/game/metatile_map.cpp	15	0	the constructor of t_impl: 5 bytes differ from 2002, not known
+include/game/metatile_map.h	12	0	read twice
+src/game/metatile_map.cpp	15	0	read twice; the constructor of t_impl: 5 bytes differ from 2002, not known
 include/game/metatile_texture.h	8	0	
 src/game/metatile_texture.cpp	7	0	
 include/game/metatile_texture_cache.h	0	0	
 src/game/metatile_texture_cache.cpp	12	0	both get_metatile_texture: the last assertion of 2002 is 2 bytes longer, not known
 include/game/micro_map_window.h	0	0	
 src/game/micro_map_window.cpp	12	0	
-include/game/mine.h	1	0	
-src/game/mine.cpp	26	0	
+include/game/mine.h	1	0	read twice
+src/game/mine.cpp	26	0	read twice
 include/game/mini_map_marker_window.h	0	0	
 include/game/mini_map_renderer.h	1	0	
 src/game/mini_map_renderer.cpp	71	2	draw: a local pointer that is chosen; k_team_view_nothing is k_max_players
@@ -1332,6 +1332,8 @@ include/game/town_window.h	1	0	a member that nothing uses has no name
 src/game/town_window.cpp	106	1	creature_double_click, trigger_temporary_army_events, build_all: 4 to 10 bytes of the debug build are not explained
 include/game/transition_calculator.h	12	0	-
 src/game/transition_calculator.cpp	70	5	clamp_to_map(): 2002 has five int locals more; which ones is not to be seen
+include/game/transition_calculator.h	12	0	read twice
+src/game/transition_calculator.cpp	70	5	read twice; clamp_to_map(): 2002 has five int locals more; which ones is not to be seen
 include/game/transition_coordinates.h	0	0	-
 src/game/transition_coordinates.cpp	5	0	-
 include/game/transition_mask.h	7	0	set_name(): the name is ours
@@ -1375,8 +1377,8 @@ include/game/window_rect.h	1	0	-
 include/game/windows_game.h	0	0	-
 src/game/windows_game.cpp	75	0	paint_windows, WinMain, set_resolution, window_handler: a few bytes and calls of the debug build are not known
 include/game/windows_rect.h	2	0	-
-include/game/town.h	13	0	-
-src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
+include/game/town.h	13	0	read twice
+src/game/town.cpp	150	1	read twice; read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
 include/game/tile_color_table.h	0	0	-
 src/game/tile_color_table.cpp	3	0	-
 src/game/unit_3c87d0.cpp	0	0	-

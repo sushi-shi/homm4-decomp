@@ -417,7 +417,8 @@ t_inflate_filter::~t_inflate_filter()
 	}
 }
 
-// Gives back what was read from the other stream and not used.
+// Gives back what was read from the other stream and not used. When the compressed data has been
+// read to its end, nothing is given back: what follows it in the buffer is lost.
 VA(0x0063b1e0, 0xc7)
 int t_inflate_filter::close()
 {

@@ -672,9 +672,9 @@ void t_army_mover::mark_eluded_armies()
 	if (m_army->get_living_hero_count() == 0)
 		return;
 
-	int stealth = m_army->get_stealth_level();
+	t_skill_mastery stealth = m_army->get_stealth_level();
 
-	if (stealth < 1)
+	if (stealth < k_mastery_advanced)
 		return;
 
 	t_map_rect_2d    rect;

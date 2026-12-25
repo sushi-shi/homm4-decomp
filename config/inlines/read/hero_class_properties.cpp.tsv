@@ -1,24 +1,24 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_class_properties::t_class_properties()	b4f911769096	h4-combatwin	unknown in 2002
--::t_class_properties::t_class_properties(const t_class_data &)	be796d1ae992	h4-combatwin	only two places of the frame differ
--::t_hero_class_keyword_list::t_hero_class_keyword_list()	0b89ab87cb4a	h4-combatwin	read beside 2002, no difference
--::t_skill_weight_table::get_weight(t_hero_class, t_skill_type) const	e205cb3749b7	h4-combatwin	read beside 2002, no difference
--::t_skill_weight_table::t_skill_weight_table()	732164f77dd9	h4-combatwin	assert(row->size() > 1) behind the memset; as long as 2002
-compute_default_experience_level(t_hero_class, const std::vector<t_skill> &)	c0a6b396d02c	h4-combatwin	two asserts of 2002; as long as 2002
-get_alignment(t_hero_class)	69942292cac7	h4-combatwin	assert(hero_class >= 0): one test in 2002, which one is not known; as long as 2002
-get_best_class(const std::vector<t_skill> &)	7cb63e2d3901	h4-townwin	as get_class_weight: the same call between count++ and weight += levels[skill]
-get_class_description(t_hero_class)	c130ce867a45	h4-combatwin	read beside 2002, no difference
-get_class_name(t_hero_class)	a2ebd938d51b	h4-combatwin	read beside 2002, no difference
-get_class_weight(t_hero_class, const std::vector<t_skill> &)	31ff99fe9fa3	h4-townwin	2002 calls one more function between count++ and weight += levels[skill]: cdecl, two arguments, one of them a small constant and one a local (the skill, i or count), its result not used. Neither Complete nor the Mac has it
-get_combat_type_keyword(t_town_type, t_hero_combat_model_type, bool)	41c4650d2289	h4-combatwin	read beside 2002, no difference
-get_hero_class(const std::string &)	b4019d3912d6	h4-combatwin	read beside 2002, no difference
-get_hero_hiring_cost(t_town_type, int *const)	434dd8f4cbc5	h4-townwin	equal to 2002: the cost of the might heroes is an if with two assignments, not one with ? :; before: k_alignment_might has its own case; 12 bytes more in the loop of the might heroes in 2002, undecided
-get_keyword(t_hero_class)	8789cf48c9d5	h4-combatwin	read beside 2002, no difference
-get_keyword_list()	4fb3ee0c1266	h4-combatwin	read beside 2002, no difference
-get_map()	b73027abf9fc	h4-combatwin	read beside 2002, no difference
-get_skill_weight(t_hero_class, t_skill_type)	4c8f7bb44bad	h4-combatwin	read beside 2002, no difference
-get_starting_skills(t_hero_class)	903f3ee17b1c	h4-combatwin	read beside 2002, no difference
-get_type_keyword(t_town_type, bool, bool)	6470fb3d000f	h4-combatwin	read beside 2002, no difference
-is_spellcaster(t_hero_class)	eb151e51c318	h4-combatwin	read beside 2002, no difference
-set_data()	1e067082e1d0	h4-combatwin	read beside 2002, no difference
+name	hash	note
+-::t_class_properties::t_class_properties()	b4f911769096	unknown in 2002
+-::t_class_properties::t_class_properties(const t_class_data &)	be796d1ae992	only two places of the frame differ
+-::t_hero_class_keyword_list::t_hero_class_keyword_list()	0b89ab87cb4a	read beside 2002, no difference
+-::t_skill_weight_table::get_weight(t_hero_class, t_skill_type) const	e205cb3749b7	read beside 2002, no difference
+-::t_skill_weight_table::t_skill_weight_table()	732164f77dd9	assert(row->size() > 1) behind the memset; as long as 2002
+compute_default_experience_level(t_hero_class, const std::vector<t_skill> &)	c0a6b396d02c	two asserts of 2002; as long as 2002
+get_alignment(t_hero_class)	69942292cac7	assert(hero_class >= 0): one test in 2002, which one is not known; as long as 2002
+get_best_class(const std::vector<t_skill> &)	7cb63e2d3901	as get_class_weight: the same call between count++ and weight += levels[skill]
+get_class_description(t_hero_class)	c130ce867a45	read beside 2002, no difference
+get_class_name(t_hero_class)	a2ebd938d51b	read beside 2002, no difference
+get_class_weight(t_hero_class, const std::vector<t_skill> &)	31ff99fe9fa3	2002 calls one more function between count++ and weight += levels[skill]: cdecl, two arguments, one of them a small constant and one a local (the skill, i or count), its result not used. Neither Complete nor the Mac has it
+get_combat_type_keyword(t_town_type, t_hero_combat_model_type, bool)	41c4650d2289	read beside 2002, no difference
+get_hero_class(const std::string &)	b4019d3912d6	read beside 2002, no difference
+get_hero_hiring_cost(t_town_type, int *const)	434dd8f4cbc5	equal to 2002: the cost of the might heroes is an if with two assignments, not one with ? :; before: k_alignment_might has its own case; 12 bytes more in the loop of the might heroes in 2002, undecided
+get_keyword(t_hero_class)	8789cf48c9d5	read beside 2002, no difference
+get_keyword_list()	4fb3ee0c1266	read beside 2002, no difference
+get_map()	b73027abf9fc	read beside 2002, no difference
+get_skill_weight(t_hero_class, t_skill_type)	4c8f7bb44bad	read beside 2002, no difference
+get_starting_skills(t_hero_class)	903f3ee17b1c	read beside 2002, no difference
+get_type_keyword(t_town_type, bool, bool)	6470fb3d000f	read beside 2002, no difference
+is_spellcaster(t_hero_class)	eb151e51c318	read beside 2002, no difference
+set_data()	1e067082e1d0	read beside 2002, no difference

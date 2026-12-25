@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_network_manager::get_local_player_id() const	b69f81f890d3	names6	only read, h4-menus holds the unit: is_active() stays exact at eight places (patch handed over); start_host and start_join are alike by chance; get_peer for the member wrong
-t_network_manager::get_max_payload() const	7d5d7440db38	names6	only read, h4-menus holds the unit: is_active() stays exact at eight places (patch handed over); start_host and start_join are alike by chance; get_peer for the member wrong
-t_network_manager::set_max_payload(int)	bd3297556a08	names6	only read, h4-menus holds the unit: is_active() stays exact at eight places (patch handed over); start_host and start_join are alike by chance; get_peer for the member wrong
+name	hash	note
+t_network_manager::get_local_player_id() const	b69f81f890d3	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
+t_network_manager::get_max_payload() const	7d5d7440db38	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong
+t_network_manager::set_max_payload(int)	bd3297556a08	only read: is_active() would stay exact at eight places; start_host and start_join are alike by chance; get_peer for the member wrong

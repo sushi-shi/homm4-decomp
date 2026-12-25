@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_blattner_stone::t_adv_blattner_stone(const t_stationary_adventure_object &)	b4f911769096	names2	read beside 2002, nothing lost
-t_adv_idol_of_fortune::t_adv_idol_of_fortune(const t_stationary_adventure_object &)	b4f911769096	names2	read beside 2002, nothing lost
-t_morale_object::t_morale_object(const t_stationary_adventure_object &, int)	b4f911769096	names2	read beside 2002, nothing lost
+name	hash	note
+t_adv_blattner_stone::t_adv_blattner_stone(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
+t_adv_idol_of_fortune::t_adv_idol_of_fortune(const t_stationary_adventure_object &)	b4f911769096	read beside 2002, nothing lost
+t_morale_object::t_morale_object(const t_stationary_adventure_object &, int)	b4f911769096	read beside 2002, nothing lost

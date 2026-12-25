@@ -44,9 +44,9 @@ public:
 
 	struct t_drag_drop_validate_data
 	{
-		t_creature_array_window* window;
-		int                      slot;
-		t_drag_object*           object;
+		t_creature_array_window const* window;
+		int                            slot;
+		t_drag_object*                 object;
 	};
 
 	struct t_split_min_max_data

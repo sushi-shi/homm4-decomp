@@ -5,7 +5,7 @@
 #include <iostream>
 
 #include "artifact.h"
-#include "artifact_effect.h"
+#include "artifact_props.h"
 #include "battlefield.h"
 #include "can_cast.h"
 #include "combat_action_message.h"

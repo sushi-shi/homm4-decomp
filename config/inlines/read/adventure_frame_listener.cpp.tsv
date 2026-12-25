@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_frame_listener::on_frame_closed()	44dabbb32bb1	names2	Complete's own; the statement of stop_listening, which stands behind it, so a call would stay one
-t_adventure_frame_listener::stop_listening()	1c3999eceb59	names2	Complete's own, read: no helper is written out
-t_adventure_frame_listener::t_adventure_frame_listener(t_adventure_frame *)	40ee8b60db70	names2	Complete's own, read: no helper is written out
-t_adventure_frame_listener::~t_adventure_frame_listener()	1c3999eceb59	names2	Complete's own, read: no helper is written out
+name	hash	note
+t_adventure_frame_listener::on_frame_closed()	44dabbb32bb1	Complete's own; the statement of stop_listening, which stands behind it, so a call would stay one
+t_adventure_frame_listener::stop_listening()	1c3999eceb59	Complete's own, read: no helper is written out
+t_adventure_frame_listener::t_adventure_frame_listener(t_adventure_frame *)	40ee8b60db70	Complete's own, read: no helper is written out
+t_adventure_frame_listener::~t_adventure_frame_listener()	1c3999eceb59	Complete's own, read: no helper is written out

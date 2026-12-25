@@ -1,57 +1,57 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::do_adventure_map_dialogs(t_new_map_dialog *const &)	788cb160b8e5	names5	2002 has no carryover, no multi scenario campaign and no player setup here; Complete's
--::get_map_header(const t_new_map_file_info &)	fca06ed93381	names5	equal to 2002
--::t_campaign_file_info::get_description() const	eb53763e7ef3	names5	equal to 2002
--::t_campaign_file_info::get_file_header_ptr()	f4e80db78cc2	names5	equal to 2002
--::t_campaign_file_info::get_file_header_ptr() const	f4e80db78cc2	names5	equal to 2002
--::t_campaign_file_info::get_file_name() const	3520a9b9c9df	names5	equal to 2002
--::t_campaign_file_info::get_loss_condition() const	575b927464ec	names5	equal to 2002
--::t_campaign_file_info::get_name() const	131717187284	names5	equal to 2002
--::t_campaign_file_info::get_number_of_maps() const	36f8a68460e6	names5	equal to 2002
--::t_campaign_file_info::get_victory_condition() const	b78108150e24	names5	equal to 2002
--::t_campaign_file_info::t_campaign_file_info(const std::string &, t_counted_ptr<t_campaign_file_header>)	e95f137d7a6d	names5	equal to 2002
--::t_sort_allies::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	77124444d57a	names5	equal to 2002
--::t_sort_difficulty::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	f9a677ce94c8	names5	equal to 2002
--::t_sort_humans::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	6bcb5c386093	names5	equal to 2002
--::t_sort_map_type::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	35abb7bbfc04	names5	not in 2002 with this signature; read, no helper is written out
--::t_sort_name::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	e28d2f203c71	names5	equal to 2002
--::t_sort_players::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	87a85aa83d34	names5	equal to 2002
--::t_sort_size::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	bc33e22464d1	names5	equal to 2002
--::t_subfolder_info::get_description() const	533079be84eb	names5	equal to 2002
--::t_subfolder_info::get_file_header_ptr()	44f218f2509f	names5	equal to 2002
--::t_subfolder_info::get_file_header_ptr() const	44f218f2509f	names5	equal to 2002
--::t_subfolder_info::get_file_name() const	533079be84eb	names5	equal to 2002
--::t_subfolder_info::get_loss_condition() const	533079be84eb	names5	equal to 2002
--::t_subfolder_info::get_name() const	533079be84eb	names5	equal to 2002
--::t_subfolder_info::get_number_of_maps() const	44f218f2509f	names5	equal to 2002
--::t_subfolder_info::get_victory_condition() const	533079be84eb	names5	equal to 2002
--::t_subfolder_info::t_subfolder_info(const std::string &)	e761f3a8242d	names5	equal to 2002
-get_map_type_help_name(const t_map_header &)	8a481572e927	names5	not in 2002 with this signature; read, no helper is written out
-move_column(t_window *, int, int, bool)	57c537286342	names5	equal to 2002
-t_new_map_dialog::begin(t_button *)	a57970795398	names5	as 2002 but for the test of the expansion, Complete's
-t_new_map_dialog::cancel(t_button *)	313bb20a90ea	names5	equal to 2002
-t_new_map_dialog::create_controls()	43642848bd0a	names5	2002: the lines' origin is a point of its own, put in: 98.17 -> 98.33. Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type. Open: before the ninth set_help a little more was spent than here (assign: 69 of 69)
-t_new_map_dialog::create_toggle_button(const std::string &, t_screen_point, t_sort_order, t_window *)	9b3a70ed909e	names5	equal to 2002
-t_new_map_dialog::file_clicked(int)	dcc2bd65fa0d	names5	equal to 2002
-t_new_map_dialog::file_double_clicked(int)	6db9f2e38c12	names5	as 2002 but for the test of the expansion, Complete's
-t_new_map_dialog::file_scroll(t_scrollbar *, int)	916414cdd065	names5	equal to 2002
-t_new_map_dialog::find_location(const std::string &) const	84337c284719	names5	equal to 2002
-t_new_map_dialog::get_difficulty_icon(int) const	190991a0a11e	names5	equal to 2002
-t_new_map_dialog::read_directory(const std::string &)	aedec3145190	names5	forms of 2002, put in: continue for "." and for files that are no campaign, a nested block for the first map
-t_new_map_dialog::scenario_details(t_button *)	8855f36af9dd	names5	equal to 2002
-t_new_map_dialog::set_columns()	aa2128af85fc	names5	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type. The loop over the lines is the one of 2002, put in: one iterator, line++, window and left as locals
-t_new_map_dialog::set_highlight(int)	7aab92d3d788	names5	2002: early return behind enable(false), and the header kept in a local that nothing reads, put in
-t_new_map_dialog::set_top_line(int)	7a35ab16d983	names5	2002: one int i for the old line, the loop and the new line, put in
-t_new_map_dialog::sort_maps(t_button *, t_sort_order)	891746794436	names5	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type: one more sort there
-t_new_map_dialog::t_new_map_dialog(t_window *, bool)	9d14973c03db	names5	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
-t_new_map_item::clicked(t_button *)	018f16441ae4	names5	equal to 2002
-t_new_map_item::double_clicked(t_button *)	ce8c82cd3340	names5	equal to 2002
-t_new_map_item::get_map_type_icon(const t_map_header &) const	c043d393d203	names5	not in 2002 with this signature; read, no helper is written out
-t_new_map_item::init(t_screen_point, t_window *, t_button_group &, t_screen_rect, int, int, t_handler_1<int>, t_handler_1<int>, int)	dc04b4b96b63	names5	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
-t_new_map_item::set(const t_new_map_file_info &)	ed2493ee26c8	names5	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
-t_new_map_item::set_columns(int, int, int, int, int, int, int, int)	2937cc25f5f0	names5	Complete changed it: 2002 has other columns, see t_new_map_line::set_columns
-t_new_map_item::set_highlighted(bool)	aee2ad31610b	names5	equal to 2002
-t_new_map_item::set_visible(bool)	26eb782bd83b	names5	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
-t_new_map_item::t_new_map_item(t_new_map_dialog *, t_cached_ptr<t_bitmap_group>)	fc5d0025ad43	names5	Complete changed it: the constructor of 2002 takes only the dialog, not the icons
-t_new_map_line::set_columns(int, int, int, int, int, int, int, int)	39693ad05861	names5	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
+name	hash	note
+-::do_adventure_map_dialogs(t_new_map_dialog *const &)	788cb160b8e5	2002 has no carryover, no multi scenario campaign and no player setup here; Complete's
+-::get_map_header(const t_new_map_file_info &)	fca06ed93381	equal to 2002
+-::t_campaign_file_info::get_description() const	eb53763e7ef3	equal to 2002
+-::t_campaign_file_info::get_file_header_ptr()	f4e80db78cc2	equal to 2002
+-::t_campaign_file_info::get_file_header_ptr() const	f4e80db78cc2	equal to 2002
+-::t_campaign_file_info::get_file_name() const	3520a9b9c9df	equal to 2002
+-::t_campaign_file_info::get_loss_condition() const	575b927464ec	equal to 2002
+-::t_campaign_file_info::get_name() const	131717187284	equal to 2002
+-::t_campaign_file_info::get_number_of_maps() const	36f8a68460e6	equal to 2002
+-::t_campaign_file_info::get_victory_condition() const	b78108150e24	equal to 2002
+-::t_campaign_file_info::t_campaign_file_info(const std::string &, t_counted_ptr<t_campaign_file_header>)	e95f137d7a6d	equal to 2002
+-::t_sort_allies::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	77124444d57a	equal to 2002
+-::t_sort_difficulty::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	f9a677ce94c8	equal to 2002
+-::t_sort_humans::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	6bcb5c386093	equal to 2002
+-::t_sort_map_type::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	35abb7bbfc04	not in 2002 with this signature; read, no helper is written out
+-::t_sort_name::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	e28d2f203c71	equal to 2002
+-::t_sort_players::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	87a85aa83d34	equal to 2002
+-::t_sort_size::operator()(const t_counted_ptr<t_new_map_file_info> &, const t_counted_ptr<t_new_map_file_info> &)	bc33e22464d1	equal to 2002
+-::t_subfolder_info::get_description() const	533079be84eb	equal to 2002
+-::t_subfolder_info::get_file_header_ptr()	44f218f2509f	equal to 2002
+-::t_subfolder_info::get_file_header_ptr() const	44f218f2509f	equal to 2002
+-::t_subfolder_info::get_file_name() const	533079be84eb	equal to 2002
+-::t_subfolder_info::get_loss_condition() const	533079be84eb	equal to 2002
+-::t_subfolder_info::get_name() const	533079be84eb	equal to 2002
+-::t_subfolder_info::get_number_of_maps() const	44f218f2509f	equal to 2002
+-::t_subfolder_info::get_victory_condition() const	533079be84eb	equal to 2002
+-::t_subfolder_info::t_subfolder_info(const std::string &)	e761f3a8242d	equal to 2002
+get_map_type_help_name(const t_map_header &)	8a481572e927	not in 2002 with this signature; read, no helper is written out
+move_column(t_window *, int, int, bool)	57c537286342	equal to 2002
+t_new_map_dialog::begin(t_button *)	a57970795398	as 2002 but for the test of the expansion, Complete's
+t_new_map_dialog::cancel(t_button *)	313bb20a90ea	equal to 2002
+t_new_map_dialog::create_controls()	43642848bd0a	2002: the lines' origin is a point of its own, put in: 98.17 -> 98.33. Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type. Open: before the ninth set_help a little more was spent than here (assign: 69 of 69)
+t_new_map_dialog::create_toggle_button(const std::string &, t_screen_point, t_sort_order, t_window *)	9b3a70ed909e	equal to 2002
+t_new_map_dialog::file_clicked(int)	dcc2bd65fa0d	equal to 2002
+t_new_map_dialog::file_double_clicked(int)	6db9f2e38c12	as 2002 but for the test of the expansion, Complete's
+t_new_map_dialog::file_scroll(t_scrollbar *, int)	916414cdd065	equal to 2002
+t_new_map_dialog::find_location(const std::string &) const	84337c284719	equal to 2002
+t_new_map_dialog::get_difficulty_icon(int) const	190991a0a11e	equal to 2002
+t_new_map_dialog::read_directory(const std::string &)	aedec3145190	forms of 2002, put in: continue for "." and for files that are no campaign, a nested block for the first map
+t_new_map_dialog::scenario_details(t_button *)	8855f36af9dd	equal to 2002
+t_new_map_dialog::set_columns()	aa2128af85fc	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type. The loop over the lines is the one of 2002, put in: one iterator, line++, window and left as locals
+t_new_map_dialog::set_highlight(int)	7aab92d3d788	2002: early return behind enable(false), and the header kept in a local that nothing reads, put in
+t_new_map_dialog::set_top_line(int)	7a35ab16d983	2002: one int i for the old line, the loop and the new line, put in
+t_new_map_dialog::sort_maps(t_button *, t_sort_order)	891746794436	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type: one more sort there
+t_new_map_dialog::t_new_map_dialog(t_window *, bool)	9d14973c03db	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
+t_new_map_item::clicked(t_button *)	018f16441ae4	equal to 2002
+t_new_map_item::double_clicked(t_button *)	ce8c82cd3340	equal to 2002
+t_new_map_item::get_map_type_icon(const t_map_header &) const	c043d393d203	not in 2002 with this signature; read, no helper is written out
+t_new_map_item::init(t_screen_point, t_window *, t_button_group &, t_screen_rect, int, int, t_handler_1<int>, t_handler_1<int>, int)	dc04b4b96b63	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
+t_new_map_item::set(const t_new_map_file_info &)	ed2493ee26c8	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
+t_new_map_item::set_columns(int, int, int, int, int, int, int, int)	2937cc25f5f0	Complete changed it: 2002 has other columns, see t_new_map_line::set_columns
+t_new_map_item::set_highlighted(bool)	aee2ad31610b	equal to 2002
+t_new_map_item::set_visible(bool)	26eb782bd83b	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type
+t_new_map_item::t_new_map_item(t_new_map_dialog *, t_cached_ptr<t_bitmap_group>)	fc5d0025ad43	Complete changed it: the constructor of 2002 takes only the dialog, not the icons
+t_new_map_line::set_columns(int, int, int, int, int, int, int, int)	39693ad05861	Complete changed it: 2002 has victory, loss and number of maps where Complete has difficulty and map type

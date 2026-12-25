@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_obelisk_marker::get_color() const	88fa370c4d67	names1	equal to 2002
-t_adv_obelisk_marker::place(t_adventure_map &, const t_adv_map_point &)	6e92188ff197	names1	equal to 2002
-t_adv_obelisk_marker::read_from_map(std::streambuf &, t_progress_handler *)	8263eeade383	names1	equal to 2002
-t_adv_obelisk_marker::t_adv_obelisk_marker(const std::string &)	2a7555ec2ca6	names1	equal to 2002
-t_obelisk_marker::read(std::streambuf &)	e4a287c929a7	names1	equal to 2002
-t_obelisk_marker::write(std::streambuf &) const	8f82aa74871b	names1	equal to 2002
+name	hash	note
+t_adv_obelisk_marker::get_color() const	88fa370c4d67	equal to 2002
+t_adv_obelisk_marker::place(t_adventure_map &, const t_adv_map_point &)	6e92188ff197	equal to 2002
+t_adv_obelisk_marker::read_from_map(std::streambuf &, t_progress_handler *)	8263eeade383	equal to 2002
+t_adv_obelisk_marker::t_adv_obelisk_marker(const std::string &)	2a7555ec2ca6	equal to 2002
+t_obelisk_marker::read(std::streambuf &)	e4a287c929a7	equal to 2002
+t_obelisk_marker::write(std::streambuf &) const	8f82aa74871b	equal to 2002

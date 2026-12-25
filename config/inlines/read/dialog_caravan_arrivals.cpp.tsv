@@ -1,11 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_caravan_arrivals::close_dialog()	c2530bb06cdf	h4-inline	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::init_dialog(t_creature_array *)	3e56dbfa17e6	h4-inline	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::move_garrison_clicked()	f0061f43163f	h4-inline	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::move_to_garrison_clicked(int)	d832098610f2	h4-inline	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::move_to_visiting_clicked(int)	8e7dbb0543a3	h4-inline	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::move_visiting_clicked()	b9c1c50bb241	h4-inline	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::ok_clicked(t_button *)	fe62e960a1fe	h4-inline	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::scroll(t_scrollbar *, int)	7d544b56ce28	h4-inline	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window *, t_town *, t_adventure_map *)	a871b5cc29ce	h4-inline	read beside 2002, nothing lost
+name	hash	note
+t_dialog_caravan_arrivals::close_dialog()	c2530bb06cdf	read beside 2002, nothing lost
+t_dialog_caravan_arrivals::move_garrison_clicked()	f0061f43163f	read beside 2002, nothing lost
+t_dialog_caravan_arrivals::move_to_garrison_clicked(int)	d832098610f2	read beside 2002, nothing lost
+t_dialog_caravan_arrivals::move_to_visiting_clicked(int)	8e7dbb0543a3	read beside 2002, nothing lost
+t_dialog_caravan_arrivals::move_visiting_clicked()	b9c1c50bb241	read beside 2002, nothing lost
+t_dialog_caravan_arrivals::ok_clicked(t_button *)	fe62e960a1fe	read beside 2002, nothing lost
+t_dialog_caravan_arrivals::scroll(t_scrollbar *, int)	7d544b56ce28	read beside 2002, nothing lost

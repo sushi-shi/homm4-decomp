@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_window_background::get_bottom_border() const	f8fad6c1dad3	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::get_left_border() const	a229c25606af	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::get_right_border() const	fcbf51f0bea3	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
-t_window_background::get_top_border() const	82a06c14c3d9	h4-combatwin	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
+name	hash	note
+t_window_background::get_bottom_border() const	f8fad6c1dad3	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
+t_window_background::get_left_border() const	a229c25606af	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
+t_window_background::get_right_border() const	fcbf51f0bea3	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided
+t_window_background::get_top_border() const	82a06c14c3d9	init has two layers with their rectangles more in 2002 and one constructor more near the end, which ones is undecided

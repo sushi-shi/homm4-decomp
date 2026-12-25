@@ -1,21 +1,21 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_underlay_adv_object_image::accept(t_adv_object_image_visitor &)	5d0f3bca2aeb	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image::accept(t_adv_object_image_visitor &) const	5d0f3bca2aeb	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image::clone() const	f8e2265cdf13	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image::t_underlay_adv_object_image()	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image::t_underlay_adv_object_image(const t_simple_adv_object_image &)	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image::t_underlay_adv_object_image(const t_underlay_adv_object_image &)	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image::t_underlay_adv_object_image(const t_underlay_adv_object_image_24 &)	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::accept(t_adv_object_image_visitor_24 &)	5d0f3bca2aeb	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::accept(t_adv_object_image_visitor_24 &) const	5d0f3bca2aeb	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::clone() const	d73023a1282e	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::clone_as_16() const	fff4870bea2c	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::read(std::streambuf &)	7e38ea5ce078	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::read_version(std::streambuf &, int)	5f9bc27f1930	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::t_underlay_adv_object_image_24()	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::t_underlay_adv_object_image_24(const t_simple_adv_object_image_24 &)	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::t_underlay_adv_object_image_24(const t_underlay_adv_object_image_24 &)	b4f911769096	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_image_24::write(std::streambuf &) const	36816bda6b39	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_subimage::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	219897b23258	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_underlay_adv_object_subimage::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	11edf3da1d1d	h4-spells	read whole; the calls lie where 2002 has them, nothing of the database fits
+name	hash	note
+t_underlay_adv_object_image::accept(t_adv_object_image_visitor &)	5d0f3bca2aeb	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image::accept(t_adv_object_image_visitor &) const	5d0f3bca2aeb	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image::clone() const	f8e2265cdf13	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image::t_underlay_adv_object_image()	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image::t_underlay_adv_object_image(const t_simple_adv_object_image &)	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image::t_underlay_adv_object_image(const t_underlay_adv_object_image &)	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image::t_underlay_adv_object_image(const t_underlay_adv_object_image_24 &)	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::accept(t_adv_object_image_visitor_24 &)	5d0f3bca2aeb	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::accept(t_adv_object_image_visitor_24 &) const	5d0f3bca2aeb	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::clone() const	d73023a1282e	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::clone_as_16() const	fff4870bea2c	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::read(std::streambuf &)	7e38ea5ce078	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::read_version(std::streambuf &, int)	5f9bc27f1930	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::t_underlay_adv_object_image_24()	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::t_underlay_adv_object_image_24(const t_simple_adv_object_image_24 &)	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::t_underlay_adv_object_image_24(const t_underlay_adv_object_image_24 &)	b4f911769096	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_image_24::write(std::streambuf &) const	36816bda6b39	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage::draw_to(int, const t_screen_rect &, t_abstract_bitmap<unsigned short> &, const t_screen_point &, int) const	219897b23258	read whole; the calls lie where 2002 has them, nothing of the database fits
+t_underlay_adv_object_subimage::draw_to(int, t_abstract_bitmap<unsigned short> &, const t_screen_point &) const	11edf3da1d1d	read whole; the calls lie where 2002 has them, nothing of the database fits

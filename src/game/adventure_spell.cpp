@@ -14,7 +14,7 @@
 #include "adventure_spell_targeter.h"
 #include "army.h"
 #include "army_array.h"
-#include "artifact_effect.h"
+#include "artifact_props.h"
 #include "combat_sounds.h"
 #include "dialog_adv_spell_target.h"
 #include "external_string.h"

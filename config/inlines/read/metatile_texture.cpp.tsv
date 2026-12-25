@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_tile_texture::read(std::streambuf &)	ff6aee0b5bb3	h4-combatwin	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
-t_adventure_tile_texture::set_data(std::vector<unsigned char> &, const int (&)[64])	e27fb7c3ad4c	h4-combatwin	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
-t_adventure_tile_texture::t_adventure_tile_texture(std::vector<unsigned char> &, const int (&)[64])	e03310a31d86	h4-combatwin	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
-t_adventure_tile_texture::write(std::streambuf &) const	cacf13bc43fb	h4-combatwin	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
-t_metatile_texture::t_metatile_texture(const t_metatile_texture_24 &)	8881fc602d6f	h4-combatwin	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
-t_metatile_texture_24::read(std::streambuf &)	4d8c38237f0c	h4-combatwin	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
-t_metatile_texture_24::write(std::streambuf &) const	b1ba150349c1	h4-combatwin	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
+name	hash	note
+t_adventure_tile_texture::read(std::streambuf &)	ff6aee0b5bb3	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
+t_adventure_tile_texture::set_data(std::vector<unsigned char> &, const int (&)[64])	e27fb7c3ad4c	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
+t_adventure_tile_texture::t_adventure_tile_texture(std::vector<unsigned char> &, const int (&)[64])	e03310a31d86	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
+t_adventure_tile_texture::write(std::streambuf &) const	cacf13bc43fb	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
+t_metatile_texture::t_metatile_texture(const t_metatile_texture_24 &)	8881fc602d6f	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
+t_metatile_texture_24::read(std::streambuf &)	4d8c38237f0c	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002
+t_metatile_texture_24::write(std::streambuf &) const	b1ba150349c1	get_palette proposed in the user of m_palette of its own class: 2002 has no such call there; write has a local for each offset, now as long as 2002

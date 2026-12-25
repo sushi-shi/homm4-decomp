@@ -1,15 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::read_table()	1d62ce248e3b	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
--::read_table_helper()	d2af498e0d4d	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
--::t_sort_biography::operator()(int, int) const	02a3132daedb	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
--::t_sort_biography::t_sort_biography(const int *)	35894f427b95	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-get_default_biography_id_from_portrait_id(int)	33bd202bfd21	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-get_default_hero(int)	26fc8ef510bc	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-get_default_name(int)	fc635279520c	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-hero_allowed_by_default(int)	653baeb49146	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-t_default_hero_list::get_generic(int) const	4919ac11a949	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-t_default_hero_list::get_unused(t_hero_class, bool) const	947659b99aad	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-t_default_hero_list::read(std::streambuf &)	21797fbca2d1	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-t_default_hero_list::t_default_hero_list()	1ed3ccb8e26a	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
-t_default_hero_list::write(std::streambuf &) const	a3aaaceff301	h4-combatwin	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+name	hash	note
+-::read_table()	1d62ce248e3b	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+-::t_sort_biography::operator()(int, int) const	02a3132daedb	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+-::t_sort_biography::t_sort_biography(const int *)	35894f427b95	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+get_default_biography_id_from_portrait_id(int)	33bd202bfd21	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+get_default_name(int)	fc635279520c	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+hero_allowed_by_default(int)	653baeb49146	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+t_default_hero_list::read(std::streambuf &)	21797fbca2d1	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+t_default_hero_list::t_default_hero_list()	1ed3ccb8e26a	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002
+t_default_hero_list::write(std::streambuf &) const	a3aaaceff301	hero_allowed_by_default calls get_default_biography_id_from_portrait_id; get_generic, get_unused, get_default_hero are older in 2002

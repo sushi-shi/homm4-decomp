@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adv_medicine_wagon::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	99097d454099	tidy1	equal to 2002
-t_adv_medicine_wagon::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	9e7c7b1f7324	tidy1	equal to 2002
-t_adv_medicine_wagon::initialize(t_adventure_map &)	6ea5e89cebeb	tidy1	equal to 2002
-t_adv_medicine_wagon::read(std::streambuf &, const t_qualified_adv_object_type &, int)	93b7cc9a491d	tidy1	equal to 2002
-t_adv_medicine_wagon::t_adv_medicine_wagon(const std::string &)	b4f911769096	tidy1	equal to 2002
-t_adv_medicine_wagon::write(std::streambuf &) const	ed237aa7198d	tidy1	equal to 2002
+name	hash	note
+t_adv_medicine_wagon::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	99097d454099	equal to 2002
+t_adv_medicine_wagon::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	9e7c7b1f7324	equal to 2002
+t_adv_medicine_wagon::initialize(t_adventure_map &)	6ea5e89cebeb	equal to 2002
+t_adv_medicine_wagon::read(std::streambuf &, const t_qualified_adv_object_type &, int)	93b7cc9a491d	equal to 2002
+t_adv_medicine_wagon::t_adv_medicine_wagon(const std::string &)	b4f911769096	equal to 2002
+t_adv_medicine_wagon::write(std::streambuf &) const	ed237aa7198d	equal to 2002

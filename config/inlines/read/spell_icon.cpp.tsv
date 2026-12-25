@@ -1,5 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_spell_definitions::t_spell_definitions()	2fc81bc65dd8	tidy1	equal to 2002
-get_definitions()	1dc8166c9487	tidy1	equal to 2002
-get_spell_icon(t_spell, int)	711da096d01a	tidy1	equal to 2002
+name	hash	note
+-::t_spell_definitions::t_spell_definitions()	2fc81bc65dd8	equal to 2002
+get_definitions()	1dc8166c9487	equal to 2002
+get_spell_icon(t_spell, int)	711da096d01a	equal to 2002

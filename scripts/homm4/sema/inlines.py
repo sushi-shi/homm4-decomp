@@ -2,17 +2,17 @@
 
   homm4 sema inlines TARGET...       a unit (its source and the header of the same name), a file or a function (`class::name`, or one
                                      of several with the name: 'class::name(int) const'). The first line of a function says how it
-                                     compares with 2002 and who has read it
+                                     compares with 2002 and what somebody noted who has read it
       --todo                         only what is left to read: first the functions that 2002 has otherwise, then those that it does not
                                      have; those equal to 2002 are only counted, unless a macro could hide in one
       --least N                      rows of less weight are left out (3); a member, a call or a rare number counts 2, an operator 1
       --equal                        the similar rows of every function, also where 2002 speaks against them
       --row                          the targets are rows: what they are, their forms, who calls them
-      --read --by WHO [--note TEXT]  writes to the ledger that WHO has read these functions. A function that somebody has read and that
-                                     is still the same keeps its reader and its note, unless the target is the function itself; one that
-                                     has changed since is entered anew, with the old note behind "before:". Of several functions with
-                                     one name each is named by its signature
-      --read --again                 these too, under the new reader and with the new note
+      --read [--note TEXT]           writes to the ledger that these functions have been read. A function that somebody has read and that
+                                     is still the same keeps its note, unless the target is the function itself; one that has changed
+                                     since is entered anew, with the old note behind "before:". Of several functions with one name each
+                                     is named by its signature
+      --read --again                 these too, with the new note
   homm4 inlines --progress           how many functions 2002 settles, how many differ from it or are Complete's alone, how many of them
                                      are still to be read; the table is build/inlines-state.tsv. It also counts the distances that
                                      `sema inlines` proposes by, so run it after a merge
@@ -61,10 +61,10 @@ from functools import cache
 
 from homm4.build import debug_link
 from homm4.cleanliness import patterns, scan, trees
-from homm4.compare import normalize, report
+from homm4.compare import report
 from homm4.compile import claims
-from homm4.core import coff, cpp_tokens, tables, tsv
-from homm4.core.project import ROOT, sources
+from homm4.core import cpp_tokens, tables, tsv
+from homm4.core.project import ROOT
 from homm4.sema import brief, calls, listing, shape
 from homm4.sema.calls import ALONE, DIFFERS, SETTLED, STATES, UNKNOWN, Debug, beside
 from homm4.sema.function import Function, Index, die
@@ -74,7 +74,7 @@ GAME = TABLES / "game.tsv"
 LEDGER = TABLES / "read"
 DATABASE = ROOT / "build/inlines.bin"
 HEADER = ["name", "kind", "origin", "home", "evidence", "signature", "body", "cost", "first", "uses", "note"]
-READ = ["name", "hash", "by", "note"]
+READ = ["name", "hash", "note"]
 #: What became of the inline functions that 2002 has first in a unit and ours lacked, `calls.Names.lost`, as far as somebody has looked.
 LOST = TABLES / "lost.tsv"
 SETTLED_LOST = ("put back", "there already", "replaced")
@@ -469,7 +469,7 @@ def show(args: argparse.Namespace) -> int:
             row, there = ledger(file).get(one["title"]), debug.get((one["file"], one["body"][2]))
             is_read = row is not None and row["hash"] == mark(one)
             if not (is_read and args.todo):
-                items.append((file, one, there, f"read by {row['by']}: {row['note']}" if is_read else "changed since it was read" if row else "not read"))
+                items.append((file, one, there, f"read: {row['note']}" if is_read else "changed since it was read" if row else "not read"))
     if args.todo:
         items.sort(key=lambda item: group(item[2]))
     for file in dict.fromkeys(file for file, *_ in items) if args.todo else [file for file, _ in wanted]:
@@ -594,8 +594,6 @@ def render(node: list) -> str:
 
 
 def enter(args: argparse.Namespace) -> int:
-    if not args.by:
-        die("--read wants --by WHO")
     wanted, named, count = defaultdict(dict), set(), Counter()
     for target in args.target:
         found = chosen([target])
@@ -617,7 +615,7 @@ def enter(args: argparse.Namespace) -> int:
             elif old:
                 note = with_former(note, old["note"])
             count["renewed" if old else "new"] += 1
-            have[title] = dict(zip(READ, [title, mark(one), args.by, note]))
+            have[title] = dict(zip(READ, [title, mark(one), note]))
         now = {one["title"] for one in functions_of(file)}
         count["gone from the source"] += len(have.keys() - now)
         tsv.write(LEDGER / f"{file}.tsv", READ, [[row[name] for name in READ] for name, row in sorted(have.items()) if name in now],
@@ -832,7 +830,7 @@ def options(parser: argparse.ArgumentParser) -> None:
     """Those of `homm4 sema inlines`."""
     parser.add_argument("target", nargs="+")
     parser.add_argument("--least", type=float, default=LEAST)
-    parser.add_argument("--by")
+    parser.add_argument("--by", help=argparse.SUPPRESS)      # the ledger once had a column for the reader; the option is ignored
     parser.add_argument("--note")
     for name in ("--equal", "--todo", "--row", "--read", "--again"):
         parser.add_argument(name, action="store_true")

@@ -7,6 +7,7 @@
 #include "artifact.h"
 #include "artifact_effect_visitor.h"
 #include "artifact_prop_ability.h"
+#include "artifact_props.h"
 #include "creature_stack.h"
 #include "external_string.h"
 #include "hero.h"

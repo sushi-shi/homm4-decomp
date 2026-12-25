@@ -7,6 +7,7 @@
 #include "external_string.h"
 #include "standard_fonts.h"
 #include "string_insensitive_compare.h"
+#include "text_edit_window.h"
 
 #include "va.h"
 

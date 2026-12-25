@@ -154,12 +154,12 @@ namespace
 	t_object_registration<t_adv_skeleton> k_skeleton_registration(k_adv_object_corpse);
 }
 
-VA(0x004447f0, 0x15)
 void t_adv_shipwreck_survivor::initialize(t_adventure_map& map)
 {
 	m_artifact = map.get_random_artifact(k_artifact_treasure);
 }
 
+VA(0x004447f0, 0x15)
 void t_adv_skeleton::initialize(t_adventure_map& map)
 {
 	m_artifact = map.get_random_artifact(k_artifact_treasure);

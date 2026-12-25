@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_footprint::is_edge_blocked(const t_map_point_2d &, bool, bool) const	f3282b0b0ab0	codecs2	equal to 2002

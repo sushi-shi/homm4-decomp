@@ -1,0 +1,12 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+alpha_4(int)	4a36b0d1b2fe	codecs2	equal to 2002
+alpha_8(int)	a203924433b0	codecs2	equal to 2002
+alpha_blend16(int, int, int)	e3c051b0da40	codecs2	equal to 2002
+blue_channel(unsigned short)	571f0f7801fd	codecs2	equal to 2002
+convert_to_16_bit(const t_pixel_24 &)	0837ad2be9b1	codecs2	equal to 2002
+convert_to_16_bit(int, int, int)	89d7216efa55	codecs2	equal to 2002
+convert_to_24_bit(unsigned short)	e9a1d5944b1a	codecs2	equal to 2002
+green_channel(unsigned short)	b83f546ee1f8	codecs2	equal to 2002
+multiply_alpha16(int, int)	58f3a9153aaf	codecs2	equal to 2002
+red_channel(unsigned short)	b08851abd28b	codecs2	equal to 2002

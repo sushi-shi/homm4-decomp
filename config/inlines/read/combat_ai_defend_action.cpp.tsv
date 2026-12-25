@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_combat_ai_defend_action::perform_action()	57756d7827ee	codecs2	equal to 2002
+t_combat_ai_defend_action::weigh_action(const t_combat_ai &)	1c2875bfc752	codecs2	equal to 2002

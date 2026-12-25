@@ -311,7 +311,7 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 			last_id = id;
 		}
 		player.set_local_flag(is_local);
-		player.set_is_computer(is_computer);
+		player.set_computer(is_computer);
 		player.set_network_player_id(id);
 	}
 	map->update_shroud_transition_maps();

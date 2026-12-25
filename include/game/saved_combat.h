@@ -29,14 +29,6 @@ public:
 		return m_battlefield;
 	}
 	t_combat_context* get_context() const;
-	t_combat_escape_data const& get_escape_data() const
-	{
-		return m_escape_data;
-	}
-	int get_seed() const
-	{
-		return m_seed;
-	}
 	t_battlefield_terrain_map* get_terrain_map();
 	bool is_remote() const
 	{

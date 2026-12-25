@@ -177,10 +177,6 @@ public:
 	{
 		return m_caravans;
 	}
-	t_caravan_set const& get_caravans() const
-	{
-		return m_caravans;
-	}
 	t_default_hero  get_generic_hero(int portrait_id) const
 	{
 		return m_default_heroes.get_generic(portrait_id);
@@ -519,6 +515,7 @@ public:
 	{
 		return get_adv_tile(point).is_land();
 	}
+	// Dead in retail (never called).
 	bool is_river(t_level_map_point_2d const& point) const
 	{
 		return get_adv_tile(point).is_river();

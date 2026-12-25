@@ -242,7 +242,7 @@ void t_scenario_dialog::create_buttons()
 
 	if (m_is_prologue)
 	{
-		button = new t_button(g_large_button.get(), find_location("back"), this, k_text_cancel_button);
+		button = new t_button(g_large_button.get(), find_location("back"), this, k_text_cancel);
 		button->set_click_handler(bound_handler(*this, &t_scenario_dialog::cancel_clicked));
 		button->add_hotkey(t_key_event(k_key_escape));
 		set_help(button, shared_help, "cancel");

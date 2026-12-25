@@ -56,7 +56,9 @@ bool t_shroud_remover::write(std::streambuf& stream) const
 VA(0x00842120, 0x56)
 float t_shroud_remover::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
-	if (m_visited.test(army.get_owner()->get_team()))
+	int team = army.get_owner()->get_team();
+
+	if (m_visited.test(team))
 		return 0;
 	return k_ai_value;
 }
@@ -185,22 +187,23 @@ void t_magi_hut::activate_trigger(t_army* army, t_adv_map_point const& point, t_
 		m_team = army->get_owner()->get_team();
 	else
 		m_team = -1;
-	if (army->get_owner() != 0 && !army->get_owner()->is_computer())
+	if (army->get_owner() == 0 || army->get_owner()->is_computer())
 	{
-		bool visited = get_visited(army->get_owner()->get_team());
-
-		t_shroud_remover::activate_trigger(army, point, direction, frame);
-		show_dialog(visited, point);
-		m_input.reset(new t_override_input);
-
-		t_handler handler = bound_handler(*this, &t_magi_hut::cancel);
-
-		m_input->set_input_handler(handler);
-		resume_idle_processing();
-		on_idle();
-	}
-	else
 		do_logic(army, point, direction, frame);
+		return;
+	}
+
+	bool visited = get_visited(army->get_owner()->get_team());
+
+	t_shroud_remover::activate_trigger(army, point, direction, frame);
+	show_dialog(visited, point);
+	m_input.reset(new t_override_input);
+
+	t_handler handler = bound_handler(*this, &t_magi_hut::cancel);
+
+	m_input->set_input_handler(handler);
+	resume_idle_processing();
+	on_idle();
 }
 
 VA(0x00842de0, 0x8d)
@@ -216,6 +219,7 @@ void t_magi_hut::do_logic(t_army* army, t_adv_map_point const& point, t_directio
 VA(0x00842e70, 0x76)
 void t_magi_hut::cancel()
 {
+	assert(get_map_window() != 0);
 	while (visit_next_eye(k_tile_explored))
 	{
 	}
@@ -233,9 +237,11 @@ void t_magi_hut::on_idle()
 }
 
 // Goes on to the next eye that belongs to the hut. The result is false if there is none.
+// Evidence: 2002 leaves first if m_team is negative. With that the inliner copies _Destroy of the cleared vector, which the game calls.
 VA(0x00842f80, 0x2f4)
 bool t_magi_hut::visit_next_eye(t_tile_visibility visibility)
 {
+	assert(get_map() != 0);
 	if (m_team >= 0)
 	{
 		t_vector_set<t_visibility_point> changes;

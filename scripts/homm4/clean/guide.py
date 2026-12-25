@@ -66,8 +66,9 @@ What goes wrong in Complete 3.0, in the order in which a player meets it: combat
 one sees, when, and how to try it.
 
 - **[crash]** stands in front of what ends the game, or makes it hang.
-- **(seen)** at the end: somebody has done it in the running original game. **(read)**: it stands in the code and in the data, and
-  nobody has tried it yet. So an entry with "read" can still turn out to be harmless.
+- **(seen)** at the end: somebody has done it in the running original game. **(measured)**: nobody has tried it, but the data show it,
+  too: the 176 maps of the game, its texts, tables and sounds, or saved games. **(read)**: it stands in the code, and nobody has
+  tried it yet. So an entry with "read" can still turn out to be harmless.
 
 The source keeps the errors of the game and marks each with a comment that starts with `Retail bug:`, also those that no player can
 notice:

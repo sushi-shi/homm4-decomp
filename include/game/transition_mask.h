@@ -88,6 +88,14 @@ class t_transition_set_array : public std::vector<t_transition_set>
 {
 };
 
+template <>
+class t_resource_traits<t_transition_set_array>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
+};
+
 bool read(std::streambuf& stream, t_transition_set_array& array);
 bool write(std::streambuf& stream, t_transition_set_array const& array);
 

@@ -4,6 +4,7 @@
 
 #include "bitmap_group.h"
 #include "bitmap_group_24.h"
+#include "resource_traits.h"
 #include "screen_point.h"
 
 #include <streambuf>
@@ -75,6 +76,14 @@ public:
 
 	bool read(std::streambuf& stream, t_progress_handler* handler = 0);
 	bool write(std::streambuf& stream) const;
+};
+
+template <>
+class t_resource_traits<t_animation_24>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_animation_24& animation)

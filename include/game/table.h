@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 
+#include "resource_traits.h"
 #include "string_vector.h"
 
 class t_table_row : public t_string_vector
@@ -28,6 +29,14 @@ public:
 	int  get_column_count() const;
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
+};
+
+template <>
+class t_resource_traits<t_table>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 inline bool read(std::streambuf& stream, t_table& table)

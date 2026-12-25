@@ -13,6 +13,7 @@
 #include "counted_ptr.h"
 #include "direct_sound_wrapper.h"
 #include "owned_ptr.h"
+#include "resource_traits.h"
 #include "screen_rect.h"
 
 struct BINK;
@@ -77,6 +78,14 @@ protected:
 	int                                           m_volume;
 	int                                           m_surface_type; // the kind of the pixels
 	bool                                          m_is_frame_due;
+};
+
+template <>
+class t_resource_traits<t_bink_wrapper>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 #endif

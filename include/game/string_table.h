@@ -7,6 +7,7 @@
 #include <utility>
 #include <vector>
 
+#include "resource_traits.h"
 #include "table.h"
 
 class t_string_table_const_iterator;
@@ -42,6 +43,14 @@ private:
 
 	t_table                   m_table;
 	std::vector<unsigned int> m_index;      // the rows in the order of their first strings
+};
+
+template <>
+class t_resource_traits<t_string_table>
+{
+public:
+	static char const prefix[];
+	static char const extension[];
 };
 
 // Goes through the rows in the order of their first strings and gives the first two strings of each.

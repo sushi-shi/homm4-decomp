@@ -43,7 +43,7 @@ bool t_campaign_file::read(std::streambuf& stream)
 // Dead in retail (never called):
 bool t_campaign_file::write(std::streambuf& stream) const
 {
-	unsigned char version = k_campaign_file_version;
+	char version = k_campaign_file_version;
 
 	put<int>(stream, version);
 	m_data_buffer->write(stream);
@@ -59,7 +59,7 @@ t_counted_ptr<t_memory_buffer_counted> t_campaign_file::get_data_buffer()
 // Dead in retail (never called):
 void t_campaign_file::load_campaign_file(std::string& name)
 {
-	if (name.empty())
+	if (name.empty() == true)
 		return;
 
 	std::filebuf file;

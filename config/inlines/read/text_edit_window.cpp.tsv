@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_text_edit_window::key_press(char)	919300a648ba	tidy0	2002 has no block for the Escape key, that is Complete's; the rest agrees with it

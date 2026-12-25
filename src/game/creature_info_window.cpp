@@ -89,11 +89,12 @@ void t_portrait_window::select()
 {
 	t_creature_array const* army = m_window->get_army();
 
-	if (army == 0)
-		return;
-	if ((*army)[m_slot].get_number() == 0)
-		return;
-	m_window->select_creature(m_slot);
+	if (army != 0)
+	{
+		if ((*army)[m_slot].get_number() == 0)
+			return;
+		m_window->select_creature(m_slot);
+	}
 }
 
 VA(0x0064e450, 0xcc8)
@@ -210,12 +211,14 @@ void t_creature_info_window::update()
 	}
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
+		t_screen_point              position; // Dead in retail (never read)
 		t_creature_portrait_window& portrait = m_portraits[i];
 		t_creature_stack const&     stack = (*m_army)[i];
 		t_hero const*               hero = stack.get_hero();
 		std::string                 help_text = stack.get_right_click_text();
 
 		portrait.m_portrait->set_bitmap(stack.get_portrait(k_small_portrait_size, false), false);
+		position = portrait.m_portrait->get_screen_rect().top_left();
 		if (hero != 0)
 		{
 			portrait.m_number_text->set_text("");

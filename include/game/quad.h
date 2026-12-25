@@ -1,7 +1,9 @@
 // Four values, one for each corner of a tile.
 //
 // Evidence: the debug map has the constructor of four values and one that converts another quad, and instances of
-// references, so the values are members and no array. The names of the members are ours.
+// references, so the values are members and no array. The names of the members are ours. The copy constructor is written
+// by hand: without it the compiler of the Chinese edition returns a quad through a temporary (get_tile_vertex_quad), which
+// that program does not do. It stands behind the template, because VC6 refuses it in front.
 #ifndef QUAD_H
 #define QUAD_H
 
@@ -15,6 +17,10 @@ public:
 	}
 	template <class t_other>
 	t_quad(t_quad<t_other> const& other)
+		: left(other.left), top(other.top), right(other.right), bottom(other.bottom)
+	{
+	}
+	t_quad(t_quad const& other)
 		: left(other.left), top(other.top), right(other.right), bottom(other.bottom)
 	{
 	}

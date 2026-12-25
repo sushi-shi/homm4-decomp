@@ -1,0 +1,35 @@
+# Macros and inline functions of zlib 1.1.3. Collected from the headers.
+name	kind	origin	home	evidence	signature	body	cost	first	uses	note
+CLEAR_HASH	macro	zlib	deflate.c	vendor	void CLEAR_HASH(deflate_state* s)	s->head[s->hash_size - 1] = 0; memset((Bytef*)s->head, 0, (unsigned)(s->hash_size - 1) * sizeof(*s->head));	-	-	-	-
+DO1	macro	zlib	adler32.c	vendor	void DO1(unsigned char const* buf, int i, unsigned long& s1, unsigned long& s2)	{ s1 += buf[i]; s2 += s1; }	-	-	-	works on locals of its caller; DO2 to DO16 are two of the one before
+DO1	macro	zlib	crc32.c	vendor	void DO1(unsigned char const*& buf, unsigned long& crc, unsigned long const* crc_table)	crc = crc_table[((int)crc ^ (*buf++)) & 0xff] ^ (crc >> 8);	-	-	-	works on locals of its caller; DO2 to DO8 are two of the one before
+DUMPBITS	macro	zlib	infutil.h	vendor	void DUMPBITS(int j, unsigned long& b, unsigned int& k)	{ b >>= (j); k -= (j); }	-	-	-	works on locals of its caller
+ERR_MSG	macro	zlib	zutil.h	vendor	char const* ERR_MSG(int err)	return z_errmsg[Z_NEED_DICT - (err)];	-	-	-	-
+ERR_RETURN	macro	zlib	zutil.h	vendor	int ERR_RETURN(z_stream* strm, int err)	return (strm->msg = (char*)z_errmsg[Z_NEED_DICT - (err)], (err));	-	-	-	the macro has the return itself
+FLUSH_BLOCK	macro	zlib	deflate.c	vendor	void FLUSH_BLOCK(s, eof)	-	-	-	-	returns from its caller: { FLUSH_BLOCK_ONLY(s, eof); if (s->strm->avail_out == 0) return (eof) ? finish_started : need_more; }
+FLUSH_BLOCK_ONLY	macro	zlib	deflate.c	vendor	void FLUSH_BLOCK_ONLY(deflate_state* s, int eof)	{ _tr_flush_block(s, (s->block_start >= 0L ? (charf*)&s->window[(unsigned)s->block_start] : (charf*)Z_NULL), (ulg)((long)s->strstart - s->block_start), (eof)); s->block_start = s->strstart; flush_pending(s->strm); }	-	-	-	-
+GRABBITS	macro	zlib	inffast.c	vendor	void GRABBITS(unsigned int j, unsigned long& b, unsigned int& k, unsigned int& n, unsigned char*& p)	{ while (k < (j)) { b |= ((uLong)(n--, *p++)) << k; k += 8; } }	-	-	-	works on locals of its caller
+INSERT_STRING	macro	zlib	deflate.c	vendor	void INSERT_STRING(deflate_state* s, unsigned int str, unsigned int& match_head)	((s->ins_h = (((s->ins_h) << s->hash_shift) ^ (s->window[(str) + (MIN_MATCH - 1)])) & s->hash_mask), s->prev[(str) & s->w_mask] = match_head = s->head[s->ins_h], s->head[s->ins_h] = (Pos)(str));	-	-	-	-
+MAX	macro	zlib	trees.c	vendor	T MAX(T a, T b)	return (a >= b ? a : b);	-	-	-	the only maximum with >=
+MAX_DIST	macro	zlib	deflate.h	vendor	unsigned int MAX_DIST(deflate_state* s)	return ((s)->w_size - (MAX_MATCH + MIN_MATCH + 1));	-	-	-	-
+NEEDBITS	macro	zlib	infutil.h	vendor	void NEEDBITS(j)	-	-	-	-	works on locals and returns from its caller: {while(k<(j)){NEEDBYTE;b|=((uLong)NEXTBYTE)<<k;k+=8;}}
+NEXTBYTE	macro	zlib	infutil.h	vendor	int NEXTBYTE(unsigned int& n, unsigned char*& p)	return (n--, *p++);	-	-	-	works on locals of its caller
+OUTBYTE	macro	zlib	infutil.h	vendor	void OUTBYTE(int a, unsigned char*& q, unsigned int& m)	{ *q++ = (Byte)(a); m--; }	-	-	-	works on locals of its caller
+TRY_FREE	macro	zlib	zutil.h	vendor	void TRY_FREE(z_stream* s, void* p)	{ if (p) (*((s)->zfree))((s)->opaque, (voidpf)(p)); }	-	-	-	-
+UPDATE_HASH	macro	zlib	deflate.c	vendor	void UPDATE_HASH(deflate_state* s, unsigned int& h, unsigned char c)	(h = (((h) << s->hash_shift) ^ (c)) & s->hash_mask);	-	-	-	-
+ZALLOC	macro	zlib	zutil.h	vendor	void* ZALLOC(z_stream* strm, unsigned int items, unsigned int size)	return (*((strm)->zalloc))((strm)->opaque, (items), (size));	-	-	-	-
+ZFREE	macro	zlib	zutil.h	vendor	void ZFREE(z_stream* strm, void* addr)	(*((strm)->zfree))((strm)->opaque, (voidpf)(addr));	-	-	-	-
+_tr_tally_dist	macro	zlib	deflate.h	vendor	void _tr_tally_dist(deflate_state* s, unsigned short distance, unsigned char length, int& flush)	{ uch len = (length); ush dist = (distance); s->d_buf[s->last_lit] = dist; s->l_buf[s->last_lit++] = len; dist--; s->dyn_ltree[_length_code[len] + LITERALS + 1].fc.freq++; s->dyn_dtree[((dist) < 256 ? _dist_code[dist] : _dist_code[256 + ((dist) >> 7)])].fc.freq++; flush = (s->last_lit == s->lit_bufsize - 1); }	-	-	-	-
+_tr_tally_lit	macro	zlib	deflate.h	vendor	void _tr_tally_lit(deflate_state* s, unsigned char c, int& flush)	{ uch cc = (c); s->d_buf[s->last_lit] = 0; s->l_buf[s->last_lit++] = cc; s->dyn_ltree[cc].fc.freq++; flush = (s->last_lit == s->lit_bufsize - 1); }	-	-	-	-
+d_code	macro	zlib	deflate.h	vendor	int d_code(unsigned int dist)	return ((dist) < 256 ? _dist_code[dist] : _dist_code[256 + ((dist) >> 7)]);	-	-	-	-
+deflateInit	macro	zlib	zlib.h	vendor	int deflateInit(z_stream* strm, int level)	return deflateInit_((strm), (level), ZLIB_VERSION, sizeof(z_stream));	-	-	-	-
+deflateInit2	macro	zlib	zlib.h	vendor	int deflateInit2(z_stream* strm, int level, int method, int windowBits, int memLevel, int strategy)	return deflateInit2_((strm), (level), (method), (windowBits), (memLevel), (strategy), ZLIB_VERSION, sizeof(z_stream));	-	-	-	-
+inflateInit	macro	zlib	zlib.h	vendor	int inflateInit(z_stream* strm)	return inflateInit_((strm), ZLIB_VERSION, sizeof(z_stream));	-	-	-	-
+inflateInit2	macro	zlib	zlib.h	vendor	int inflateInit2(z_stream* strm, int windowBits)	return inflateInit2_((strm), (windowBits), ZLIB_VERSION, sizeof(z_stream));	-	-	-	-
+pqremove	macro	zlib	trees.c	vendor	void pqremove(deflate_state* s, ct_data* tree, int& top)	{ top = s->heap[1]; s->heap[1] = s->heap[s->heap_len--]; pqdownheap(s, tree, 1); }	-	-	-	-
+put_byte	macro	zlib	deflate.h	vendor	void put_byte(deflate_state* s, unsigned char c)	{ s->pending_buf[s->pending++] = (c); }	-	-	-	-
+put_short	macro	zlib	trees.c	vendor	void put_short(deflate_state* s, unsigned short w)	{ { s->pending_buf[s->pending++] = ((uch)((w) & 0xff)); }; { s->pending_buf[s->pending++] = ((uch)((ush)(w) >> 8)); }; }	-	-	-	-
+send_bits	macro	zlib	trees.c	vendor	void send_bits(deflate_state* s, int value, int length)	{ int len = length; if (s->bi_valid > (int)16 - len) { int val = value; s->bi_buf |= (val << s->bi_valid); { { s->pending_buf[s->pending++] = ((uch)((s->bi_buf) & 0xff)); }; { s->pending_buf[s->pending++] = ((uch)((ush)(s->bi_buf) >> 8)); }; }; s->bi_buf = (ush)val >> (16 - s->bi_valid); s->bi_valid += len - 16; } else { s->bi_buf |= (value) << s->bi_valid; s->bi_valid += len; } }	-	-	-	-
+send_code	macro	zlib	trees.c	vendor	void send_code(deflate_state* s, int c, ct_data* tree)	send_bits(s, tree[c].fc.code, tree[c].dl.len);	-	-	-	send_bits is itself a macro in a release
+smaller	macro	zlib	trees.c	vendor	bool smaller(ct_data* tree, int n, int m, unsigned char* depth)	return (tree[n].fc.freq < tree[m].fc.freq || (tree[n].fc.freq == tree[m].fc.freq && depth[n] <= depth[m]));	-	-	-	-
+zmemzero	macro	zlib	zutil.h	vendor	void zmemzero(void* dest, unsigned int len)	memset(dest, 0, len);	-	-	-	-

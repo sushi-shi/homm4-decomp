@@ -1,0 +1,26 @@
+# Macros and inline functions of winsock2.h. Collected from the headers.
+name	kind	origin	home	evidence	signature	body	cost	first	uses	note
+FD_CLR	macro	winsock	winsock2.h	vendor	void FD_CLR(SOCKET fd, fd_set* set)	do { u_int __i; for (__i = 0; __i < ((fd_set *)(set))->fd_count ; __i++) { if (((fd_set *)(set))->fd_array[__i] == fd) { while (__i < ((fd_set *)(set))->fd_count-1) { ((fd_set *)(set))->fd_array[__i] = ((fd_set *)(set))->fd_array[__i+1]; __i++; } ((fd_set *)(set))->fd_count--; break; } } } while(0);	-	-	-	-
+FD_ISSET	macro	winsock	winsock2.h	vendor	int FD_ISSET(SOCKET fd, fd_set* set)	return __WSAFDIsSet((SOCKET)(fd), (fd_set *)(set));	-	-	-	-
+FD_SET	macro	winsock	winsock2.h	vendor	void FD_SET(SOCKET fd, fd_set* set)	do { u_int __i; for (__i = 0; __i < ((fd_set *)(set))->fd_count; __i++) { if (((fd_set *)(set))->fd_array[__i] == (fd)) { break; } } if (__i == ((fd_set *)(set))->fd_count) { if (((fd_set *)(set))->fd_count < FD_SETSIZE) { ((fd_set *)(set))->fd_array[__i] = (fd); ((fd_set *)(set))->fd_count++; } } } while(0);	-	-	-	-
+FD_ZERO	macro	winsock	winsock2.h	vendor	void FD_ZERO(fd_set* set)	(((fd_set *)(set))->fd_count=0);	-	-	-	-
+IN_CLASSA	macro	winsock	winsock2.h	vendor	bool IN_CLASSA(unsigned long i)	return (((long)(i) & 0x80000000) == 0);	-	-	-	-
+IN_CLASSB	macro	winsock	winsock2.h	vendor	bool IN_CLASSB(unsigned long i)	return (((long)(i) & 0xc0000000) == 0x80000000);	-	-	-	-
+IN_CLASSC	macro	winsock	winsock2.h	vendor	bool IN_CLASSC(unsigned long i)	return (((long)(i) & 0xe0000000) == 0xc0000000);	-	-	-	-
+IN_CLASSD	macro	winsock	winsock2.h	vendor	bool IN_CLASSD(unsigned long i)	return (((long)(i) & 0xf0000000) == 0xe0000000);	-	-	-	-
+WSAGETASYNCBUFLEN	macro	winsock	winsock2.h	vendor	WORD WSAGETASYNCBUFLEN(LPARAM lParam)	return ((WORD)(lParam));	-	-	-	-
+WSAGETASYNCERROR	macro	winsock	winsock2.h	vendor	WORD WSAGETASYNCERROR(LPARAM lParam)	return ((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF));	-	-	-	-
+WSAGETSELECTERROR	macro	winsock	winsock2.h	vendor	WORD WSAGETSELECTERROR(LPARAM lParam)	return ((WORD)(((DWORD)(lParam) >> 16) & 0xFFFF));	-	-	-	-
+WSAGETSELECTEVENT	macro	winsock	winsock2.h	vendor	WORD WSAGETSELECTEVENT(LPARAM lParam)	return ((WORD)(lParam));	-	-	-	-
+WSAMAKEASYNCREPLY	macro	winsock	winsock2.h	vendor	LONG WSAMAKEASYNCREPLY(WORD buflen, WORD error)	return ((LONG)(((WORD)(buflen)) | ((DWORD)((WORD)(error))) << 16));	-	-	-	-
+WSAMAKESELECTREPLY	macro	winsock	winsock2.h	vendor	LONG WSAMAKESELECTREPLY(WORD event, WORD error)	return ((LONG)(((WORD)(event)) | ((DWORD)((WORD)(error))) << 16));	-	-	-	-
+_IO	macro	winsock	winsock2.h	vendor	unsigned long _IO(int x, int y)	return (IOC_VOID|((x)<<8)|(y));	-	-	-	-
+_IOR	macro	winsock	winsock2.h	vendor	unsigned long _IOR(int x, int y, T const& t)	return (IOC_OUT|(((long)sizeof(t)&IOCPARM_MASK)<<16)|((x)<<8)|(y));	-	-	-	-
+_IOW	macro	winsock	winsock2.h	vendor	unsigned long _IOW(int x, int y, T const& t)	return (IOC_IN|(((long)sizeof(t)&IOCPARM_MASK)<<16)|((x)<<8)|(y));	-	-	-	-
+_WSAIO	macro	winsock	winsock2.h	vendor	unsigned long _WSAIO(unsigned long x, unsigned long y)	return (IOC_VOID|(x)|(y));	-	-	-	-
+_WSAIOR	macro	winsock	winsock2.h	vendor	unsigned long _WSAIOR(unsigned long x, unsigned long y)	return (IOC_OUT|(x)|(y));	-	-	-	-
+_WSAIORW	macro	winsock	winsock2.h	vendor	unsigned long _WSAIORW(unsigned long x, unsigned long y)	return (IOC_INOUT|(x)|(y));	-	-	-	-
+_WSAIOW	macro	winsock	winsock2.h	vendor	unsigned long _WSAIOW(unsigned long x, unsigned long y)	return (IOC_IN|(x)|(y));	-	-	-	-
+timerclear	macro	winsock	winsock2.h	vendor	void timerclear(timeval* tvp)	(tvp)->tv_sec = (tvp)->tv_usec = 0;	-	-	-	-
+timercmp	macro	winsock	winsock2.h	vendor	void timercmp(tvp, uvp, cmp)	-	-	-	-	an operator as argument: (tvp)->tv_sec cmp (uvp)->tv_sec || (tvp)->tv_sec == (uvp)->tv_sec && (tvp)->tv_usec cmp (uvp)->tv_usec
+timerisset	macro	winsock	winsock2.h	vendor	bool timerisset(timeval const* tvp)	return ((tvp)->tv_sec || (tvp)->tv_usec);	-	-	-	-

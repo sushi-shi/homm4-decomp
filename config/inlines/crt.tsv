@@ -1,0 +1,87 @@
+# Macros and inline functions of the C runtime. Collected from the headers.
+# The functions of ctype.h are macros only in C, those of stdio.h only without _MT.
+name	kind	origin	home	evidence	signature	body	cost	first	uses	note
+_INTSIZEOF	macro	crt	stdarg.h	vendor	unsigned int _INTSIZEOF(T const& n)	return ( (sizeof(n) + sizeof(int) - 1) & ~(sizeof(int) - 1) );	-	-	-	-
+_Pow_int	template	crt	math.h	vendor	T _Pow_int(T _X, int _Y)	unsigned int _N; if (_Y >= 0) _N = _Y; else _N = -_Y; for (T _Z = T(1); ; _X *= _X) {if ((_N & 1) != 0) _Z *= _X; if ((_N >>= 1) == 0) return (_Y < 0 ? T(1) / _Z : _Z); }	-	-	-	inside of the library
+__isascii	macro	crt	ctype.h	vendor	bool __isascii(int _c)	return ( (unsigned)(_c) < 0x80 );	-	-	-	-
+__iscsym	macro	crt	ctype.h	vendor	bool __iscsym(int _c)	return (isalnum(_c) || ((_c) == '_'));	-	-	-	-
+__iscsymf	macro	crt	ctype.h	vendor	bool __iscsymf(int _c)	return (isalpha(_c) || ((_c) == '_'));	-	-	-	-
+__max	macro	crt	stdlib.h	vendor	T __max(T a, T b)	return (((a) > (b)) ? (a) : (b));	-	-	-	-
+__min	macro	crt	stdlib.h	vendor	T __min(T a, T b)	return (((a) < (b)) ? (a) : (b));	-	-	-	-
+__toascii	macro	crt	ctype.h	vendor	int __toascii(int _c)	return ( (_c) & 0x7f );	-	-	-	-
+_fileno	macro	crt	stdio.h	vendor	int _fileno(FILE* _stream)	return ((_stream)->_file);	-	-	-	-
+_tolower	macro	crt	ctype.h	vendor	int _tolower(int _c)	return ( (_c)-'A'+'a' );	-	-	-	-
+_toupper	macro	crt	ctype.h	vendor	int _toupper(int _c)	return ( (_c)-'a'+'A' );	-	-	-	-
+acosf	inline	crt	math.h	vendor	float acosf(float _X)	return ((float)acos((double)_X));	-	-	-	-
+acosl	inline	crt	math.h	vendor	long double acosl(long double _X)	return (acos((double)_X));	-	-	-	-
+asinf	inline	crt	math.h	vendor	float asinf(float _X)	return ((float)asin((double)_X));	-	-	-	-
+asinl	inline	crt	math.h	vendor	long double asinl(long double _X)	return (asin((double)_X));	-	-	-	-
+assert	macro	crt	assert.h	vendor	void assert(exp)	-	-	-	-	in a release ((void)0), in a debug build (void)((exp) || (_assert(#exp, __FILE__, __LINE__), 0))
+atan2f	inline	crt	math.h	vendor	float atan2f(float _X, float _Y)	return ((float)atan2((double)_X, (double)_Y));	-	-	-	-
+atan2l	inline	crt	math.h	vendor	long double atan2l(long double _X, long double _Y)	return (atan2((double)_X, (double)_Y));	-	-	-	-
+atanf	inline	crt	math.h	vendor	float atanf(float _X)	return ((float)atan((double)_X));	-	-	-	-
+atanl	inline	crt	math.h	vendor	long double atanl(long double _X)	return (atan((double)_X));	-	-	-	-
+ceilf	inline	crt	math.h	vendor	float ceilf(float _X)	return ((float)ceil((double)_X));	-	-	-	-
+ceill	inline	crt	math.h	vendor	long double ceill(long double _X)	return (ceil((double)_X));	-	-	-	-
+cosf	inline	crt	math.h	vendor	float cosf(float _X)	return ((float)cos((double)_X));	-	-	-	-
+coshf	inline	crt	math.h	vendor	float coshf(float _X)	return ((float)cosh((double)_X));	-	-	-	-
+coshl	inline	crt	math.h	vendor	long double coshl(long double _X)	return (cosh((double)_X));	-	-	-	-
+cosl	inline	crt	math.h	vendor	long double cosl(long double _X)	return (cos((double)_X));	-	-	-	-
+expf	inline	crt	math.h	vendor	float expf(float _X)	return ((float)exp((double)_X));	-	-	-	-
+expl	inline	crt	math.h	vendor	long double expl(long double _X)	return (exp((double)_X));	-	-	-	-
+fabsf	inline	crt	math.h	vendor	float fabsf(float _X)	return ((float)fabs((double)_X));	-	-	-	-
+fabsl	inline	crt	math.h	vendor	long double fabsl(long double _X)	return (fabs((double)_X));	-	-	-	-
+feof	macro	crt	stdio.h	vendor	int feof(FILE* _stream)	return ((_stream)->_flag & _IOEOF);	-	-	-	-
+ferror	macro	crt	stdio.h	vendor	int ferror(FILE* _stream)	return ((_stream)->_flag & _IOERR);	-	-	-	-
+floorf	inline	crt	math.h	vendor	float floorf(float _X)	return ((float)floor((double)_X));	-	-	-	-
+floorl	inline	crt	math.h	vendor	long double floorl(long double _X)	return (floor((double)_X));	-	-	-	-
+fmodf	inline	crt	math.h	vendor	float fmodf(float _X, float _Y)	return ((float)fmod((double)_X, (double)_Y));	-	-	-	-
+fmodl	inline	crt	math.h	vendor	long double fmodl(long double _X, long double _Y)	return (fmod((double)_X, (double)_Y));	-	-	-	-
+frexpf	inline	crt	math.h	vendor	float frexpf(float _X, int* _Y)	return ((float)frexp((double)_X, _Y));	-	-	-	-
+frexpl	inline	crt	math.h	vendor	long double frexpl(long double _X, int* _Y)	return (frexp((double)_X, _Y));	-	-	-	-
+fwide	inline	crt	wchar.h	vendor	int fwide(FILE*, int _M)	return (_M);	-	-	-	-
+getc	macro	crt	stdio.h	vendor	int getc(FILE* _stream)	return (--(_stream)->_cnt >= 0 ? 0xff & *(_stream)->_ptr++ : _filbuf(_stream));	-	-	-	only without _MT; the game is built with the library for threads, where it is a function
+getwchar	macro	crt	stdio.h	vendor	wint_t getwchar()	return fgetwc(stdin);	-	-	-	-
+isalpha	macro	crt	ctype.h	vendor	int isalpha(int _c)	return (__mb_cur_max > 1 ? _isctype(_c, _ALPHA) : _pctype[_c] & _ALPHA);	-	-	-	in C only, a function in C++; isupper, islower, isdigit, isxdigit, isspace, ispunct, isalnum, isprint, isgraph and iscntrl are the same with their own masks
+ldexpf	inline	crt	math.h	vendor	float ldexpf(float _X, int _Y)	return ((float)ldexp((double)_X, _Y));	-	-	-	-
+ldexpl	inline	crt	math.h	vendor	long double ldexpl(long double _X, int _Y)	return (ldexp((double)_X, _Y));	-	-	-	-
+log10f	inline	crt	math.h	vendor	float log10f(float _X)	return ((float)log10((double)_X));	-	-	-	-
+log10l	inline	crt	math.h	vendor	long double log10l(long double _X)	return (log10((double)_X));	-	-	-	-
+logf	inline	crt	math.h	vendor	float logf(float _X)	return ((float)log((double)_X));	-	-	-	-
+logl	inline	crt	math.h	vendor	long double logl(long double _X)	return (log((double)_X));	-	-	-	-
+mbsinit	inline	crt	wchar.h	vendor	int mbsinit(const mbstate_t*)	return (1);	-	-	-	-
+modff	inline	crt	math.h	vendor	float modff(float _X, float* _Y)	double _Di, _Df = modf((double)_X, &_Di); *_Y = (float)_Di; return ((float)_Df);	-	-	-	-
+modfl	inline	crt	math.h	vendor	long double modfl(long double _X, long double* _Y)	double _Di, _Df = modf((double)_X, &_Di); *_Y = (long double)_Di; return (_Df);	-	-	-	-
+offsetof	macro	crt	stddef.h	vendor	void offsetof(s, m)	-	-	-	-	a type and a member as arguments: (size_t)&((s*)0)->m
+operator delete	inline	crt	new	vendor	void operator delete(void*, void*)	return;	-	-	-	-
+operator new	inline	crt	new	vendor	void* operator new(unsigned int, void* _P)	-	-	-	-	-
+powf	inline	crt	math.h	vendor	float powf(float _X, float _Y)	return ((float)pow((double)_X, (double)_Y));	-	-	-	-
+powl	inline	crt	math.h	vendor	long double powl(long double _X, long double _Y)	return (pow((double)_X, (double)_Y));	-	-	-	-
+putc	macro	crt	stdio.h	vendor	int putc(int _c, FILE* _stream)	return (--(_stream)->_cnt >= 0 ? 0xff & (*(_stream)->_ptr++ = (char)(_c)) : _flsbuf((_c), (_stream)));	-	-	-	only without _MT; the game is built with the library for threads, where it is a function
+putwchar	macro	crt	stdio.h	vendor	wint_t putwchar(wchar_t _c)	return fputwc((_c),stdout);	-	-	-	-
+sinf	inline	crt	math.h	vendor	float sinf(float _X)	return ((float)sin((double)_X));	-	-	-	-
+sinhf	inline	crt	math.h	vendor	float sinhf(float _X)	return ((float)sinh((double)_X));	-	-	-	-
+sinhl	inline	crt	math.h	vendor	long double sinhl(long double _X)	return (sinh((double)_X));	-	-	-	-
+sinl	inline	crt	math.h	vendor	long double sinl(long double _X)	return (sin((double)_X));	-	-	-	-
+sqrtf	inline	crt	math.h	vendor	float sqrtf(float _X)	return ((float)sqrt((double)_X));	-	-	-	-
+sqrtl	inline	crt	math.h	vendor	long double sqrtl(long double _X)	return (sqrt((double)_X));	-	-	-	-
+std::bad_alloc::_Doraise	member	crt	new	vendor	virtual void std::bad_alloc::_Doraise() const	-	-	-	-	inside of the library
+std::bad_alloc::bad_alloc	member	crt	new	vendor	std::bad_alloc::bad_alloc(const char* _S = "bad allocation")	-	-	-	-	-
+std::bad_alloc::~bad_alloc	member	crt	new	vendor	virtual std::bad_alloc::~bad_alloc()	-	-	-	-	-
+tanf	inline	crt	math.h	vendor	float tanf(float _X)	return ((float)tan((double)_X));	-	-	-	-
+tanhf	inline	crt	math.h	vendor	float tanhf(float _X)	return ((float)tanh((double)_X));	-	-	-	-
+tanhl	inline	crt	math.h	vendor	long double tanhl(long double _X)	return (tanh((double)_X));	-	-	-	-
+tanl	inline	crt	math.h	vendor	long double tanl(long double _X)	return (tan((double)_X));	-	-	-	-
+va_arg	macro	crt	stdarg.h	vendor	void va_arg(ap, t)	-	-	-	-	a type as argument: *(t*)((ap += _INTSIZEOF(t)) - _INTSIZEOF(t))
+va_end	macro	crt	stdarg.h	vendor	void va_end(va_list& ap)	( ap = (va_list)0 );	-	-	-	-
+va_start	macro	crt	stdarg.h	vendor	void va_start(ap, v)	-	-	-	-	declarations of the compiler
+wcschr	inline	crt	wchar.h	vendor	wchar_t* wcschr(wchar_t* _S, wchar_t _C)	return ((wchar_t *)wcschr((const wchar_t *)_S, _C));	-	-	-	-
+wcspbrk	inline	crt	wchar.h	vendor	wchar_t* wcspbrk(wchar_t* _S, const wchar_t* _P)	return ((wchar_t *)wcspbrk((const wchar_t *)_S, _P));	-	-	-	-
+wcsrchr	inline	crt	wchar.h	vendor	wchar_t* wcsrchr(wchar_t* _S, wchar_t _C)	return ((wchar_t *)wcsrchr((const wchar_t *)_S, _C));	-	-	-	-
+wcsstr	inline	crt	wchar.h	vendor	wchar_t* wcsstr(wchar_t* _S, const wchar_t* _P)	return ((wchar_t *)wcsstr((const wchar_t *)_S, _P));	-	-	-	-
+wmemchr	inline	crt	wchar.h	vendor	const wchar_t* wmemchr(const wchar_t* _S, wchar_t _C, size_t _N)	for (; 0 < _N; ++_S, --_N) if (*_S == _C) return (_S); return (0);	-	-	-	-
+wmemchr	inline	crt	wchar.h	vendor	wchar_t* wmemchr(wchar_t* _S, wchar_t _C, size_t _N)	return ((wchar_t *)wmemchr((const wchar_t *)_S, _C, _N));	-	-	-	-
+wmemcmp	inline	crt	wchar.h	vendor	int wmemcmp(const wchar_t* _S1, const wchar_t* _S2, size_t _N)	for (; 0 < _N; ++_S1, ++_S2, --_N) if (*_S1 != *_S2) return (*_S1 < *_S2 ? -1 : +1); return (0);	-	-	-	-
+wmemcpy	inline	crt	wchar.h	vendor	wchar_t* wmemcpy(wchar_t* _S1, const wchar_t* _S2, size_t _N)	wchar_t *_Su1 = _S1; for (; 0 < _N; ++_Su1, ++_S2, --_N) *_Su1 = *_S2; return (_S1);	-	-	-	-
+wmemmove	inline	crt	wchar.h	vendor	wchar_t* wmemmove(wchar_t* _S1, const wchar_t* _S2, size_t _N)	wchar_t *_Su1 = _S1; if (_S2 < _Su1 && _Su1 < _S2 + _N) for (_Su1 += _N, _S2 += _N; 0 < _N; --_N) *--_Su1 = *--_S2; else for (; 0 < _N; --_N) *_Su1++ = *_S2++; return (_S1);	-	-	-	-
+wmemset	inline	crt	wchar.h	vendor	wchar_t* wmemset(wchar_t* _S, wchar_t _C, size_t _N)	wchar_t *_Su = _S; for (; 0 < _N; ++_Su, --_N) *_Su = _C; return (_S);	-	-	-	-

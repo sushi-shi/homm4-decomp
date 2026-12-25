@@ -4,13 +4,12 @@
 
 #include "bitmap_group.h"
 #include "bitmap_layer_cache_window.h"
-#include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "creature_array.h"
 #include "handler.h"
 #include "screen_point.h"
-#include "skill.h"
+#include "skill_type.h"
 #include "text_window.h"
 #include "window.h"
 

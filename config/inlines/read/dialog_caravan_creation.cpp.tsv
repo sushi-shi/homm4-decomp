@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_dialog_caravan_creation::buy_clicked(t_button *)	0d969c7bfe48	compiled without can_act(), m_frame for run_recruit_dialog and update_state(): equal but for the last argument of ok_dialog, 2 bytes twice
-t_dialog_caravan_creation::cancel()	2da87d08cee1	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40); ordinary like the other 27 functions of the class in 2002, the callers have the same code
+t_dialog_caravan_creation::cancel()	2da87d08cee1	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40); ordinary like the other 27 functions of the class in 2002, the callers have the same code; before: without inline: no function falls and the order stays; both callers copy it
 t_dialog_caravan_creation::cancel_clicked(t_button *)	2c3f5e05b566	compiled without the last argument of yes_no_dialog: equal
 t_dialog_caravan_creation::cancel_split_mode()	2eef0993d412	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)
 t_dialog_caravan_creation::caravan_creature_array_changed()	02f0b52c675f	0x68d570: operator-> returns t_owned_adv_object (virtual base table at +0x40)

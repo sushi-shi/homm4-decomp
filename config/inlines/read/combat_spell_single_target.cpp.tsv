@@ -81,7 +81,7 @@ name	hash	note
 -::t_spell_anti_magic::t_spell_anti_magic(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_berserk::ai_weight(const t_combat_creature &) const	8994e4bcf50b	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_berserk::get_cancel_weight(const t_combat_creature &) const	56d2a519e727	read with the distances of 2002; conditions that end the function are returns of their own
--::t_spell_berserk::get_weight(const t_combat_creature &, bool) const	95cbc79833aa	not looked at on 25 December 2025; untried: names for its locals, `this` has to lie nearer
+-::t_spell_berserk::get_weight(const t_combat_creature &, bool) const	95cbc79833aa	not looked at on 25 December 2025; untried: names for its locals, `this` has to lie nearer; before: same statements as 2002; compiled: all 32 calls, left 9 bytes, the place of `this` in the frame: it uses it three times with 3 bytes, we with 6
 -::t_spell_berserk::t_spell_berserk(t_battlefield &, t_spell)	b4f911769096	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bless::ai_weight(const t_combat_creature &) const	750182acc003	read with the distances of 2002; conditions that end the function are returns of their own
 -::t_spell_bless::get_cancel_weight(const t_combat_creature &) const	98424203b601	read with the distances of 2002; conditions that end the function are returns of their own

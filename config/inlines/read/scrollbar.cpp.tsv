@@ -4,7 +4,7 @@ name	hash	note
 -::t_scrollbar_button::set_mouse_leaving_handler(const t_handler_1<t_button *> &)	e711ff094aa1	Complete's own, not in 2002; read, nothing written out
 -::t_scrollbar_button::t_scrollbar_button(t_screen_point, t_window *)	b4f911769096	Complete's own, not in 2002; read, nothing written out
 set_button_images(t_button *, const t_bitmap_layer *, const t_bitmap_layer *, t_screen_point &)	241e7fd5f66d	equal to 2002
-t_scrollbar::button_released(t_button *)	49c67ebb80cb	Complete's own, not in 2002; read, nothing written out (2002: click_up, click_down)
+t_scrollbar::button_released(t_button *)	49c67ebb80cb	Complete's own: click_up and click_down of 2002 and of the Mac version stood in front of the functions for the press, this one behind both; read, nothing written out
 t_scrollbar::down_button_down_clicked(t_button *)	69bf937f2874	equal to 2002
 t_scrollbar::drag(t_screen_point)	8543e076fc61	equal to 2002
 t_scrollbar::init(t_screen_point, int, int, int, bool, t_cached_ptr<t_scrollbar_bitmaps>)	6e4c7f6b08b9	compiled with t_button for both buttons and without the handler for leaving: equal

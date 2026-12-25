@@ -388,9 +388,9 @@ void t_button::add_text(std::string const& text, t_cached_ptr<t_font>& font, t_p
 
 // Dead in retail (never called).
 //
-// Evidence: equal to the debug build in size and in all 23 calls. Two assertions test a plain pointer
-// each, then a text is set for four images. Which of the pointers and which four of the five
-// images they are, and their order, is ours.
+// Evidence: equal to the debug build in size and in all 23 calls. Two assertions test a plain
+// pointer each, then a text is set for four images. Which of the pointers and which four of the
+// five images they are, and their order, is ours.
 void t_button::set_text(std::string const& text)
 {
 	assert(m_released_text != 0);

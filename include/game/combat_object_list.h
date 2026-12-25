@@ -6,8 +6,9 @@
 
 #include <list>
 
-#include "abstract_combat_object.h"
 #include "counted_ptr.h"
+
+class t_abstract_combat_object;
 
 class t_combat_object_list : public std::list<t_counted_ptr<t_abstract_combat_object> >
 {

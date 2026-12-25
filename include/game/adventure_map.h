@@ -43,6 +43,7 @@
 #include "spell.h"
 #include "spell_ai_importance_map.h"
 #include "string_insensitive_compare.h"
+#include "town.h"
 #include "uncopyable.h"
 #include "vector_set.h"
 

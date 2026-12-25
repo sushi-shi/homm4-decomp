@@ -14,12 +14,12 @@
 #include "buffer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
-#include "micro_map_window.h"
 #include "terrain_type.h"
 #include "town_building.h"
 
 class t_adv_dwelling;
 class t_adventure_object;
+class t_micro_map_renderer;
 class t_town;
 
 class t_adv_object_list_image

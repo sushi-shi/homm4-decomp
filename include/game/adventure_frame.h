@@ -89,6 +89,7 @@ public:
 	bool                    cast_adventure_spell(t_creature_array& army, int caster, t_spellbook_window_data const& data,
 	                                             t_town* town);
 	void                    call_listeners(void (t_adventure_frame_listener::*function)());
+	void                    add_to_non_permanent_windows_list(t_counted_ptr<t_window> window);
 	void                    center_view_on_selected_creature();
 	void                    check_for_event_triggers();
 	bool                    close_modal_dialog(); // true if there is none
@@ -108,6 +109,7 @@ public:
 	int                     get_displayed_player_number() const;
 	t_adventure_map*        get_map() const;
 	t_adventure_map_window* get_map_window() const;
+	t_mini_map_window*      get_mini_map_window();
 	t_adventure_path_finder* get_path_finder() const
 	{
 		return m_path_finder.get();
@@ -149,6 +151,8 @@ public:
 	void                    process_queued_messages();
 	void                    process_queued_messages(unsigned long player_id);
 	void                    puzzle_window();
+	void                    puzzle_window_click(t_button* button);
+	void                    quest_log_click(t_button* button);
 	void                    quest_log_window();
 	void                    refresh_path();
 	void                    remove_listener(t_adventure_frame_listener* listener);

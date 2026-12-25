@@ -613,6 +613,12 @@ static t_external_string const k_text_options("options");
 DATA(0x00a98b98)
 extern t_external_string const k_text_quit_title("quit");
 
+// Dead in retail (never called).
+void t_adventure_frame::add_to_non_permanent_windows_list(t_counted_ptr<t_window> window)
+{
+	m_non_permanent_windows.push_back(window);
+}
+
 VA(0x004a5910, 0x55)
 void t_adventure_frame::materials_cheat()
 {
@@ -4358,6 +4364,12 @@ void t_adventure_frame::thieves_guild()
 	window->run_modal(false);
 }
 
+// Dead in retail (never called): the menu asks for the window itself.
+void t_adventure_frame::quest_log_click(t_button* button)
+{
+	quest_log_window();
+}
+
 VA(0x004c0360, 0x8e)
 void t_adventure_frame::quest_log_window()
 {
@@ -4368,6 +4380,12 @@ void t_adventure_frame::quest_log_window()
 
 DATA(0x00a98578)
 static t_external_string const k_text_no_obelisks_visited("no_obelisks_visited.dialog");
+
+// Dead in retail (never called): the menu asks for the window itself.
+void t_adventure_frame::puzzle_window_click(t_button* button)
+{
+	puzzle_window();
+}
 
 VA(0x004c0500, 0x225)
 void t_adventure_frame::puzzle_window()
@@ -5114,6 +5132,12 @@ void t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message> m
 	                                    get_player_color_name(player.get_color()));
 
 	ok_dialog(text);
+}
+
+// Dead in retail (never called).
+t_mini_map_window* t_adventure_frame::get_mini_map_window()
+{
+	return m_mini_map;
 }
 
 VA(0x004c3d90, 0x10c)

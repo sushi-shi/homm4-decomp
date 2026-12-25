@@ -34,8 +34,8 @@ are in them.
 - **Computer players** have hardly another way of playing, but in quick combat they hit wild creatures harder than before,
   up to half as much again.
 - **Weak enemies no longer step back.** Up to 2.2 an army with a fifth of the worth of yours avoided it on the map.
-- **Old errors stayed.** Nearly all [errors](../research/bugs.md) of Complete are in the first release already. [Some
-  twenty others](#old-errors-and-new-ones) were corrected on the way, and a handful came with a correction.
+- **Old errors stayed.** Nearly all [errors](../research/bugs.md) of Complete are in the first release already.
+  [Eighteen others](#old-errors-and-new-ones) were corrected on the way, and four came with a correction.
 
 ## Rules of combat
 

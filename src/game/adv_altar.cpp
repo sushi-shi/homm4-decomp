@@ -346,6 +346,7 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 		case t_linkage_data::k_link_unknown:
 			return true;
 		default:
+			assert(false);
 			skills = ~std::bitset<k_primary_skill_count>();
 			break;
 	}
@@ -364,11 +365,12 @@ bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 	m_skill = k_skill_tactics;
 	while (!choices[m_skill])
 		enum_incr(m_skill);
-	for (; count != 0; count--)
+	while (count != 0)
 	{
 		enum_incr(m_skill);
 		while (!choices[m_skill])
 			enum_incr(m_skill);
+		count--;
 	}
 	return false;
 }

@@ -597,6 +597,10 @@ text's key into one pattern and count how many of the names are in the order of 
 | `adventure_frame`, the caravans | `k_caravan_<key>` | 16 of 16 | 10 | global |
 | `dialog_charm` | `k_text_<key>` | 11 of 11 | 8 | global |
 | `battlefield`, the actions | `k_combat_action_<key>` | 10 of 10 | 8 | global |
+| `adventure_frame`, the hot keys | `k_hot_key_<key>` | 25 of 26 | 16 | unnamed namespace |
+| the hot keys of five more windows | `k_hot_key_<key>` | 33 of 34 | - | unnamed namespace |
+| `can_cast` | `k_text_<verb>_<text>` | 39 of 47 | 24 | global |
+| `town_window`, the menu | `k_text_<key>` | 14 of 14 | - | global |
 
 `k_combat_action_cause_effect` of the debug build has the pattern of the last row. In `terrain` the names in order leave narrow
 gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrain_<kind>` fit, together 66 of 70. `k_might` and
@@ -614,6 +618,28 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
+- **Try both tables.** The hot keys gave nothing modulo 1,024 and 25 of 26 modulo 256: that a group is in order only in the smaller
+  table proves the unnamed namespace, also where our source had `static`.
+
+The **static variable of a function** stands in the table of 1,024 too, but its key is the whole decorated name without the leading
+underscore, with `@@YI` for a function, and with the number of the unnamed namespace in that very build. The guard `$S30` beside it
+is a key of its own. So a name that contains the number is tested anew by each program, and five windows leave a chance of 1 in
+10,000,000 for a wrong word. Where the function is not in the namespace, all programs give the same test, and only their common
+part counts.
+
+| Unit | Name | In order |
+|:---|:---|---:|
+| `terrain` | `k_<terrain>_subtype_properties_array` | 19 of 19 |
+| `metatile_texture_cache` | `g_<texture>_cache`, `<terrain>_texture_ptr_array` | 79 of 79 |
+| `dialog_view_world` | `k_<object>_factory` | 20 of 20 |
+| `adv_object_type` | `k_major_subtype_properties_array`, `k_minor_subtype_properties_array` | 39 of 43 |
+| `adv_object_type`, the decorative ones | `k_<object>_properties_array` | 15 of 15 |
+
+The number of the namespace is `rand()` twice, seeded with the second of the compilation and the CRC-32 of the path. For a function
+in the namespace it is not known beforehand: the second is that at which the group stands in order, and it has to lie between those
+of the units compiled before and after. The type belongs to the key as well. If no name at
+all fits, test the type before the words: for the table of `get_properties_array` of `adv_object_type` nothing fitted, until it was
+no longer `const`; then `properties` did.
 
 ## What the section of a constant says
 

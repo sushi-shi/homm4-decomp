@@ -150,9 +150,9 @@ static t_bitmap_group_cache const k_bitmaps_1280("adventure.1280");
 DATA(0x00a99288)
 static t_bitmap_group_cache const k_scroll_cursor("cursor.scroll");
 DATA(0x00a99278)
-static t_button_cache const k_system_menu_button("button.system_menu");
+static t_button_cache const g_system_menu_button("button.system_menu");
 DATA(0x00a99268)
-static t_button_cache const k_game_menu_button("button.game_menu");
+static t_button_cache const g_game_menu_button("button.game_menu");
 DATA(0x00a99258)
 static t_button_cache const k_move_army_button("button.move_army");
 DATA(0x00a99248)
@@ -164,7 +164,7 @@ static t_button_cache const k_spell_button("button.spell");
 t_button_cache              g_surface_button("button.surface");
 t_button_cache              g_underground_button("button.underground");
 DATA(0x00a991f8)
-static t_button_cache const k_end_turn_button("button.end_turn");
+static t_button_cache const g_end_turn_button("button.end_turn");
 DATA(0x00a991e8)
 static t_button_cache const k_army_list_button("button.army_list"); // Dead in retail (never read)
 DATA(0x00a991d8)
@@ -226,9 +226,9 @@ static t_external_string const k_text_view_underground("view_underground.adventu
 DATA(0x00a99008)
 static t_external_string const k_text_player_turn("player_turn.adventure_frame");
 DATA(0x00a98ff0)
-static t_external_string const k_text_new_month("new_month.message");
+static t_external_string const k_new_month_message("new_month.message");
 DATA(0x00a98fd8)
-static t_external_string const k_text_new_month_title("new_month.title");
+static t_external_string const k_new_month_title("new_month.title");
 // Dead in retail (never read).
 DATA(0x00a98fc8)
 static t_animation_cache const k_sample_animated_cursor("sample_animated_cursor");
@@ -1244,7 +1244,7 @@ void t_adventure_frame::create_buttons()
 
 	origin = to_client(m_right_window->get_screen_rect().top_left());
 	rect = m_bitmaps->find("system_menu_button")->get_rect();
-	button = new t_button(k_system_menu_button.get(), rect.top_left() - origin, m_right_window, "");
+	button = new t_button(g_system_menu_button.get(), rect.top_left() - origin, m_right_window, "");
 	set_help(button, help, "system_menu");
 	button->set_click_handler(bound_handler(*this, &t_adventure_frame::system_menu));
 	button->add_hotkey(t_key_event(k_hot_key_main_menu.c_str()[0], k_alt_modifier));
@@ -1252,7 +1252,7 @@ void t_adventure_frame::create_buttons()
 	if (layer != 0)
 	{
 		rect = layer->get_rect();
-		button = new t_button(k_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
+		button = new t_button(g_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(button, help, "game_menu");
 		button->set_click_handler(bound_handler(*this, &t_adventure_frame::game_menu));
 	}
@@ -1260,7 +1260,7 @@ void t_adventure_frame::create_buttons()
 	if (layer != 0)
 	{
 		rect = layer->get_rect();
-		button = new t_button(k_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
+		button = new t_button(g_game_menu_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(button, help, "game_menu");
 		button->set_click_handler(bound_handler(*this, &t_adventure_frame::game_menu));
 	}
@@ -1326,7 +1326,7 @@ void t_adventure_frame::create_buttons()
 	if (layer != 0)
 	{
 		rect = layer->get_rect();
-		m_end_turn_button = new t_button(k_end_turn_button.get(), rect.top_left() - origin, m_right_window, "");
+		m_end_turn_button = new t_button(g_end_turn_button.get(), rect.top_left() - origin, m_right_window, "");
 		set_help(m_end_turn_button, help, "end_turn");
 		m_end_turn_button->set_click_handler(bound_handler(*this, &t_adventure_frame::end_turn_click));
 		m_end_turn_button->add_hotkey(t_key_event(k_hot_key_end_turn.c_str()[0]));
@@ -2318,9 +2318,9 @@ void t_adventure_frame::start_human_turn()
 		if (m_map->get_day() != 0 && m_map->get_day() % 28 == 0)
 		{
 			std::string text
-				= replace_keywords(k_text_new_month, "%creature", get_traits(m_map->get_previous_month_creature()).name);
+				= replace_keywords(k_new_month_message, "%creature", get_traits(m_map->get_previous_month_creature()).name);
 
-			ok_dialog(text, true, k_text_new_month_title);
+			ok_dialog(text, true, k_new_month_title);
 		}
 	}
 

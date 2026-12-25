@@ -299,7 +299,7 @@ namespace
 			t_terrain_type_properties_base(k_might_name_str, k_might_description_str)
 		};
 		DATA(0x00acf008)
-		static t_terrain_type_properties const k_terrain_properties_array[k_terrain_count] = {
+		static t_terrain_type_properties const k_terrain_type_properties_array[k_terrain_count] = {
 			t_terrain_type_properties(k_terrain_water, k_water_subtype_properties_array),
 			t_terrain_type_properties(k_terrain_grass, k_grass_subtype_properties_array),
 			t_terrain_type_properties(k_terrain_rough, k_rough_subtype_properties_array),
@@ -321,7 +321,7 @@ namespace
 			t_terrain_type_properties(k_terrain_grass, k_might_subtype_properties_array)
 		};
 
-		return k_terrain_properties_array;
+		return k_terrain_type_properties_array;
 	}
 
 	inline t_terrain_type_properties const& get_terrain_type_properties(t_terrain_type terrain)

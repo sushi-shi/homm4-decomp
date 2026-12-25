@@ -22,7 +22,6 @@ get_reached_step(const t_combat_path &, unsigned int)	e73e34fd475d	end_combat: c
 get_spell_direction(const t_combat_creature &, const t_map_point_2d &)	a2270121fa1c	end_combat: creature outside of the loops, armies and players as locals
 get_spell_direction(const t_combat_creature *, const t_combat_creature *)	d2c9df40ebf3	end_combat: creature outside of the loops, armies and players as locals
 is_hero_or_catapult(const t_combat_creature &)	f5349b624c12	end_combat: creature outside of the loops, armies and players as locals
-mark_as_grass(const t_compound_object_model &, const t_map_point_2d &, t_battlefield &)	39c1b1374890	end_combat: creature outside of the loops, armies and players as locals
 next_iterator(t_iterator)	c1e6f073d10d	end_combat: creature outside of the loops, armies and players as locals
 pause(unsigned long)	3de63288c3b7	end_combat: creature outside of the loops, armies and players as locals
 prior_iterator(t_iterator)	8f31543ea705	end_combat: creature outside of the loops, armies and players as locals
@@ -253,7 +252,6 @@ t_battlefield::missile_strike(t_counted_ptr<t_combat_creature>, t_map_point_2d, 
 t_battlefield::move_to_attack(t_abstract_combat_object *, const t_map_point_2d &, bool)	698d586d8751	`returns` parameter is Complete's; the rest equal
 t_battlefield::multi_attack(t_combat_creature &, t_attackable_object &, bool, const t_combat_action_message &, bool)	cbf6bf65af0d	2002 has 4 calls fewer (no get_attack_range, no second get_multi_attack_targets): another version, not explained place by place
 t_battlefield::open_spellbook(t_window *)	bb9aa5e86a2f	2002 has 6 calls fewer (no get_context, get_adventure_frame, hide_movement_shading); frame below 128 bytes there; the rest equal
-t_battlefield::place_castle(const t_combat_castle &, const std::vector<t_combat_object_model_cache> &, t_town_type)	cc28a9a90837	open: 2002 has an int local = 0 before the test for the gate; gate made from the town in 2002; extra ctor argument is Complete's
 t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object>, const t_map_point_3d &)	5fa4ed0de19d	asserts get_position() == position and get_list_position() == 0 as in 2002 (operator== of t_map_point_3d is first emitted here)
 t_battlefield::place_obstacle(const t_combat_object_model_cache &, const t_map_point_2d &)	d4367d0e83a0	equal but for Complete's extra constructor argument
 t_battlefield::raw_cell_hit_test(const t_point_2d<t_rational<int> > &, t_map_point_2d &) const	4420c5726e3c	2002 flips is_left behind the distance; not exact here, stays
@@ -288,3 +286,5 @@ t_battlefield::end_ranged_attack(int)	19619817d899	assert of the area ability be
 find_castle_row(const t_combat_castle &, const std::vector<t_cached_ptr<t_compound_object_model> > &)	c419936ab6e6	row stands in front of the loop as in 2002; 2002 has result = 0 first, but the copy in initialize_map clears it behind the model: Complete's own order
 t_battlefield::choose_action()	ba1204650703	2002 has 10 calls fewer (no net_send_action_started, set_buttons, shading): another version, not explained place by place; get_acting_side() for the controller is not exact (91)
 t_battlefield::end_melee_attack(int, bool)	62391921c0f4	locals of 2002; 2002 asks has_ability(strike and return) where Complete has `returns`; the bound arguments follow from it
+mark_as_grass(const t_compound_object_model &, const t_map_point_2d &, t_battlefield &)	61e96f4417d4	equal to 2002; the column is moved by 15 before the row, which place_castle proves; before: end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::place_castle(const t_combat_castle &, const std::vector<t_combat_object_model_cache> &, t_town_type)	8cce5777656e	as in 2002 but for what Complete added (the town type as a parameter, has_id); the local that 2002 sets to 0 is in now; before: open: 2002 has an int local = 0 before the test for the gate; gate made from the town in 2002; extra ctor argument is Complete's

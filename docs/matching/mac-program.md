@@ -1,0 +1,62 @@
+# The Mac program
+
+CodeWarrior left many calls of small functions standing that Visual C++ copied into the caller. So the Mac program shows some of the
+helpers that the original called, and `homm4 mac` lists the calls that stand there and that our source does not make.
+
+**The list suggests, it proves nothing.** Two limits, and both hold for every row:
+
+## The Mac is a lower bound, not the original
+
+Both compilers copy helpers, only not the same ones:
+
+```
+ source      decomp() { a(); }        a() { b(); b(); }        b() { c(); }
+
+ Mac         decomp() { b(); b(); }                            `a` was copied
+ Windows     decomp() { c(); c(); }                            `a` and `b` were copied
+ 2002, /Od   decomp() { a(); }                                 nothing was copied
+```
+
+- A call has no row if ours reaches the function through any chain of helpers. If ours says `a();`, the Mac's `b(); b();` agrees.
+- Never write the inner calls in place of an outer helper because the Mac shows them. We do not shape the source after the Mac.
+- A call that the Mac lacks says nothing: it may have been copied there.
+- The other way round, `b(); b();` in several functions can be an `a` that both compilers copied. These groups have a list of their own.
+
+## The versions differ
+
+The Mac program is 2.2.2, Complete is 3.0, and the debug build of October 2002 is older than both. A call that only the Mac has can be
+code that changed. The US program of 2.2 for Windows decides where it can be asked: if Complete still has its code, the version is not
+the reason. Else the row says `version may differ` and stands at the end.
+
+## Who decides
+
+Complete's own code first; then 2002, which copied nothing: one call at that place, or the inner ones; the Mac last. A function that has
+the size and the calls of 2002 gets no row, and neither does a place that 2002 has as ours.
+
+## Using it
+
+```sh
+homm4 init --mac-pef FILE --us-2.2-exe FILE     # once in a checkout; sizes and hashes are in config/project.toml
+homm4 mac leads                                 # remake build/mac/leads.tsv and groups.tsv, print the first rows
+homm4 mac calls 0x006326d0                      # one function; or a unit, or a name
+```
+
+```
+t_combat_window::menu_click(int)
+  0x6326d0; Mac 0x1fd0c0, known by `table`; 2002: size differs; US 2.2: the same code
+  Mac                                                       ours
+  t_window::set_visible(bool)                               show_grid > t_window::set_visible(bool)
+  0x3f1150 (156 bytes, 57 callers)                          -
+                                                            t_window::get_parent()
+```
+
+The second line is a helper of ours that CodeWarrior copied, the third a call for which ours has nothing, the last one says nothing.
+`homm4 mac --help` explains the columns of the list. What became of a row, taken or refused, and why, goes into `config/reviews/mac.tsv`.
+
+## The pairs
+
+The Mac program has no names. `config/retail/mac-pairs.tsv` says which of its functions is which of ours, and `how` keeps the reason:
+the virtual tables of the same type (`table`), the order in the file with texts, numbers and calls (`unit`), the calls around it in
+functions that are known (`calls`), or somebody who read both (`read`). `homm4 mac pairs --write` remakes the table and keeps the rows
+`read`. A pair can be wrong: held back, 130 of 131 came out as the virtual tables have them. So look at `homm4 mac calls` first; if the
+rest of the function does not agree, the pair is the finding.

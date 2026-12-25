@@ -2136,7 +2136,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	int length = sqrt(delta.row + delta.column) + 0.5;
 
 	length -= get_footprint_size() << 3;
-	length += 8 - (object.get_footprint_size() << 3);
+	length -= object.get_footprint_size() << 3;
+	length += 8;
 	return length >> 4;
 }
 

@@ -41,6 +41,7 @@ what is left to judge is names, constants and comments. The others get the full 
 | `t_combat_area_shader::set_area` | begins with the body of `clear()`, word for word | `clear(battlefield)` in its place is not exact: the owned pointer's `reset()` is then a call |
 | `t_combat_results_listener::apply_results` | `bool is_over` is a local for one test. `battlefield.cpp` and `run_combat.cpp` ask `if (!map->is_game_over())` | The plain test exchanges two operands in the last loop, also with the rest inside of the `if` as there |
 | `t_combat_escape_data` | Everybody reads its members but `report_combat_results`, which has three getters | Two of them are needed there: with the members `positions` and `town_names` in their place its two functions are not exact. Nothing shows a getter elsewhere, and no other build has the class |
+| `t_simulated_combat::record_results` | the debug build has two calls more: one in front of the loop that revives the heroes, one behind the loop with `consolidate()` | Complete has no trace of them, and nothing says which functions they were |
 
 ## Errors of the original
 

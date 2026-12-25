@@ -275,11 +275,43 @@ static t_bitmap_group_cache const k_melee_cursors[k_melee_cursor_count] =
 	t_bitmap_group_cache("cursor.combat.melee.north_northeast")
 };
 
+VA(0x005607d0, 0x281)
+static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town_type type)
+{
+	if (level == k_town_image_village)
+		return t_cached_ptr<t_combat_castle>();
+
+	static t_pointer_cache<t_combat_castle> s_castles[k_town_type_count][k_town_image_level_count - 1];
+	static bool                             s_is_initialized = false;
+
+	if (!s_is_initialized)
+	{
+		std::string name;
+
+		s_is_initialized = true;
+		for (int i = 0; i < k_town_type_count; i++)
+		{
+			for (t_town_image_level j = k_town_image_fort; j < k_town_image_level_count; enum_incr(j))
+			{
+				name = k_town_keyword[i];
+				name += ".";
+				name += get_town_image_keyword(j);
+				s_castles[i][j - 1] = t_pointer_cache<t_combat_castle>(name);
+			}
+		}
+	}
+
+	t_cached_ptr<t_combat_castle> result = s_castles[type][level - 1].get();
+
+	if (result.get() == 0)
+		result = s_castles[k_town_order][level - 1].get();
+	return result;
+}
+
 DATA(0x00aa1158)
 static t_pointer_cache<t_combat_castle> const k_garrison_castle("garrison.garrison"); // for a place that is no town
 
 static t_cached_ptr<t_combat_castle> get_castle(t_town const* town);
-static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town_type type);
 static void draw_moat(t_battlefield_terrain_map& map, int start, int end);
 static void flatten_area(t_compound_object_model const& model, t_map_point_2d const& position, t_battlefield_terrain_map& map,
                          int height);
@@ -406,39 +438,6 @@ VA(0x00560790, 0x39)
 static t_cached_ptr<t_combat_castle> get_castle(t_town const* town)
 {
 	return get_castle(town->get_castle_level(), town->get_town_type());
-}
-
-VA(0x005607d0, 0x281)
-static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town_type type)
-{
-	if (level == k_town_image_village)
-		return t_cached_ptr<t_combat_castle>();
-
-	static t_pointer_cache<t_combat_castle> s_castles[k_town_type_count][k_town_image_level_count - 1];
-	static bool                             s_is_initialized = false;
-
-	if (!s_is_initialized)
-	{
-		std::string name;
-
-		s_is_initialized = true;
-		for (int i = 0; i < k_town_type_count; i++)
-		{
-			for (t_town_image_level j = k_town_image_fort; j < k_town_image_level_count; enum_incr(j))
-			{
-				name = k_town_keyword[i];
-				name += ".";
-				name += get_town_image_keyword(j);
-				s_castles[i][j - 1] = t_pointer_cache<t_combat_castle>(name);
-			}
-		}
-	}
-
-	t_cached_ptr<t_combat_castle> result = s_castles[type][level - 1].get();
-
-	if (result.get() == 0)
-		result = s_castles[k_town_order][level - 1].get();
-	return result;
 }
 
 VA(0x00560b50, 0x5f3)

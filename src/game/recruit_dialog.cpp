@@ -374,6 +374,12 @@ void t_recruit_dialog::initialize(t_creature_type type, int available, t_materia
 	set_creature(type, available, cost);
 }
 
+// Dead in retail (never called).
+void t_recruit_dialog::maximum_clicked(t_button* button)
+{
+	m_scrollbar->set_position(m_maximum);
+}
+
 VA(0x007fa2d0, 0x1a)
 void t_recruit_dialog::purchase_clicked(t_button* button)
 {

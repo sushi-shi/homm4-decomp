@@ -298,6 +298,14 @@ bool t_default_hero_list::read(std::streambuf& stream)
 	return true;
 }
 
+// Only the editor calls this.
+std::string get_default_biography(int biography_id)
+{
+	read_table();
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].text;
+}
+
 VA(0x00668c00, 0x30)
 int get_default_biography_id_from_portrait_id(int portrait_id)
 {
@@ -326,12 +334,36 @@ t_default_hero get_default_hero(int biography_id)
 	return result;
 }
 
+// Only the editor calls this.
+t_hero_class get_default_hero_class(int biography_id)
+{
+	read_table();
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].hero_class;
+}
+
+// Only the editor calls this.
+bool get_default_is_male(int biography_id)
+{
+	read_table();
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].is_male;
+}
+
 VA(0x00668e90, 0x149)
 std::string get_default_name(int biography_id)
 {
 	read_table();
 	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
 	return g_default_heroes[biography_id].name;
+}
+
+// Dead in retail (never called).
+int get_default_portrait_id(int biography_id)
+{
+	read_table();
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].portrait_id;
 }
 
 VA(0x00668fe0, 0x61)

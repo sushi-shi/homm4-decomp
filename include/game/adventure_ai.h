@@ -118,8 +118,10 @@ public:
 	{
 		return m_cache;
 	}
+	int                     get_buildable_mage_guild_level() const;
 	t_adventure_path const& get_current_path() const; // of the army that it moves
 	void                    set_current_path(t_adventure_path const& path);
+	std::vector<t_spell> const& get_damage_spells() const;
 	int                     get_hero_count() const;
 	float                   get_land_coverage() const;  // the part of the map that is land
 	float                   get_rough_coverage() const; // the part of the map where an army moves slowly
@@ -207,7 +209,7 @@ private:
 	int                               m_level_count;
 	int                               m_map_size;
 	t_material_array                  m_ship_cost;
-	int                               m_unknown_38;
+	int                               m_buildable_mage_guild_level; // Dead in retail (never read)
 	bool                              m_bounties_are_counted; // on the map of the danger, in this turn
 	t_creature_array*                 m_army;            // that is moved now
 	t_counted_ptr<t_adventure_object> m_army_object;     // keeps it alive

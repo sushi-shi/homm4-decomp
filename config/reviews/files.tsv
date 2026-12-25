@@ -159,13 +159,13 @@ src/game/adv_tree_of_knowledge.cpp	9	0	two texts that the table lacks
 include/game/adv_tree_of_knowledge.h	0	0	
 src/game/adv_whirlpool.cpp	5	0	
 include/game/adv_whirlpool.h	0	0	
-src/game/adv_windmill.cpp	15	0	the music that does not come back
+src/game/adv_windmill.cpp	15	0	
 include/game/adv_windmill.h	0	0	
 src/game/adventure_enemy_marker.cpp	17	0	
 include/game/adventure_enemy_marker.h	16	0	
 src/game/adv_blacksmith.cpp	21	0	the test for "allowed" looks up the item instead of the weapon; the conservatory can divide by 0
 include/game/adv_blacksmith.h	2	0	
-src/game/adv_abandoned_mine.cpp	33	0	Cancel leaves without music; "no heroes" also for computer players; timed events never run without an owner
+src/game/adv_abandoned_mine.cpp	33	0	"no heroes" also for computer players; timed events never run without an owner
 include/game/adv_abandoned_mine.h	1	0	
 src/game/adv_garrison.cpp	14	0	
 include/game/adv_garrison.h	1	0	

@@ -7,3 +7,4 @@ t_abstract_adventure_map::init(const t_params &)	c61c7d9a2fb9	leaf5	2002 has onl
 t_abstract_adventure_map::set_num_levels(int)	9813cac4f331	leaf5	its four last statements are those at the end of init, where 2002 has them written out: no helper
 t_abstract_adventure_map::stamp_object_image(int)	5e6967ba111b	names4	its local stands in front of the loop, 8 bytes, on purpose: see the source
 t_abstract_adventure_tile::is_land() const	46b92ccd56e7	leaf5	the body of t_adventure_map::is_land of 2002, moved here in Complete
+t_abstract_adventure_tile::is_river() const	cffd8ac8f375	names4	not in 2002, nothing to compare

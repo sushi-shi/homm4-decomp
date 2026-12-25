@@ -3,6 +3,7 @@ name	hash	by	note
 run_army_info_window(t_creature_array *, t_adventure_frame *)	1b40dc866294	codecs2	equal to 2002
 t_army_info_window::army_select(t_creature_info_window *, int)	ebeddc388e16	codecs2	equal to 2002
 t_army_info_window::close_click(t_button *)	48e0dd101c95	codecs2	equal to 2002
+t_army_info_window::close_dialog()	2075ced95115	names4	not in 2002, nothing to compare
 t_army_info_window::create_buttons()	996c40240df9	codecs2	equal to 2002
 t_army_info_window::create_icons()	5b0c1c92d439	h4-codecs	equal to 2002: one point for all positions, the rectangle from four numbers; before: +5, all calls equal; not found
 t_army_info_window::create_text_windows()	3f1e8b3317d4	h4-codecs	equal to 2002: two asserts, the neutral army first; !map because the budget wants 2 tuples less; before: 2002 has three calls more in front of get_local_player_number (0x1d 0x19 0x9 0xd); not found

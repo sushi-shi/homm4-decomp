@@ -111,16 +111,16 @@ void t_script_give_skill::do_action(t_hero* hero, t_counted_ptr<t_script_action_
 		t_skill skill = skills.back();
 
 		skills.pop_back();
-		if (hero->get_skill(skill.type) < skill.mastery)
-		{
-			std::vector<t_skill> const& requirements = get_requirements(skill);
+		if (hero->get_skill(skill.type) >= skill.mastery)
+			continue;
 
-			hero->learn_skill(skill);
-			context->add_skill(skill);
-			for (std::vector<t_skill>::const_iterator i = requirements.begin(); i != requirements.end(); i++)
-				if (hero->get_skill(i->type) < i->mastery)
-					skills.push_back(*i);
-		}
+		std::vector<t_skill> const& requirements = get_requirements(skill);
+
+		hero->learn_skill(skill);
+		context->add_skill(skill);
+		for (std::vector<t_skill>::const_iterator i = requirements.begin(); i != requirements.end(); i++)
+			if (hero->get_skill(i->type) < i->mastery)
+				skills.push_back(*i);
 	}
 }
 
@@ -268,7 +268,10 @@ static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_ex
 	if (hero == 0)
 		return;
 
-	t_skill_mastery             mastery = enum_add(hero->get_skill(type), 1);
+	t_skill_mastery mastery = hero->get_skill(type);
+
+	enum_incr(mastery);
+
 	t_skill                     skill(type, mastery);
 	std::vector<t_skill> const& requirements = get_requirements(skill);
 

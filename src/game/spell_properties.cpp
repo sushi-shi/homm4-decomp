@@ -6,6 +6,7 @@
 #include <stdlib.h>
 
 #include "creature_traits.h"
+#include "elements_of.h"
 #include "enum_map.h"
 #include "enum_operators.h"
 #include "pointer_cache.h"
@@ -315,7 +316,7 @@ namespace
 		{ k_spell_speed_potion, "speed_potion" },
 		{ k_spell_strength_potion, "strength_potion" },
 	};
-	int const k_spell_keyword_count = sizeof(k_spell_keywords) / sizeof(k_spell_keywords[0]);
+	int const k_spell_keyword_count = ELEMENTS_OF(k_spell_keywords);
 
 	DATA(0x00995190)
 	t_char_ptr_pair const k_ai_type_keywords[] = {
@@ -328,7 +329,7 @@ namespace
 		{ k_ai_spell_sacrifice, "sacrifice" },
 		{ k_ai_spell_summoning, "summoning" },
 	};
-	int const k_ai_type_keyword_count = sizeof(k_ai_type_keywords) / sizeof(k_ai_type_keywords[0]);
+	int const k_ai_type_keyword_count = ELEMENTS_OF(k_ai_type_keywords);
 }
 
 VA(0x00863ef0, 0xc0)
@@ -344,8 +345,11 @@ t_spell_properties::t_spell_properties()
 	properties = 0;
 }
 
-DATA(0x00ace9f8)
-static t_pointer_cache<t_table> g_spell_table("spells");
+namespace
+{
+	DATA(0x00ace9f8)
+	t_pointer_cache<t_table> g_spell_table("spells");
+}
 
 VA(0x00864a70, 0x42)
 static t_enum_map<t_spell> const& get_spell_map()
@@ -445,7 +449,7 @@ t_spell_properties const& get_properties(t_spell spell)
 			properties.summoned_creature = get_creature((*row)[k_column_summoned_creature].c_str());
 			assert(properties.summoned_creature != k_creature_none || (*row)[k_column_summoned_creature].empty());
 			properties.properties = 0;
-			for (int i = 0; i < sizeof(columns) / sizeof(columns[0]); i++)
+			for (int i = 0; i < ELEMENTS_OF(columns); i++)
 			{
 				if (!(*row)[columns[i].column].empty())
 					properties.properties |= columns[i].property;

@@ -41,8 +41,12 @@ DATA(0x00ac3138)
 static t_external_string const k_text_player_difficulty("scene_info_player_difficulty.misc");
 DATA(0x00ac3120)
 static t_external_string const k_text_map_difficulty("scene_info_map_difficulty.misc");
-DATA(0x00ac3118)
-static t_bitmap_group_cache k_scenario_info_bitmaps("dialog.scenario_information");
+
+namespace
+{
+	DATA(0x00ac3118)
+	t_bitmap_group_cache k_scenario_info_bitmaps("dialog.scenario_information");
+}
 
 VA(0x00817a20, 0xfdf)
 t_scenario_info_window::t_scenario_info_window(t_adventure_frame* frame, t_adventure_map* map)

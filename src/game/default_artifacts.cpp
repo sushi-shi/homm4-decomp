@@ -12,6 +12,7 @@
 #include "artifact_type.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "elements_of.h"
 #include "enum_operators.h"
 #include "hero_class.h"
 #include "keyword_replacer.h"
@@ -1215,7 +1216,7 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 			<< get_cast_once_in_combat(k_spell_celestial_armor, k_artifact_target_owner, 300)
 			<< get_combined_effect(4)};
 
-	count = sizeof(k_definitions) / sizeof(k_definitions[0]);
+	count = ELEMENTS_OF(k_definitions);
 	return k_definitions;
 }
 
@@ -1484,7 +1485,7 @@ static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
 		t_artifact_trait<t_hero_class>(k_hero_class_demonologist, get_demonary(50)),
 		t_artifact_trait<t_hero_class>(k_hero_class_warlock, get_mana(10, 1))};
 
-	count = sizeof(k_class_definitions) / sizeof(k_class_definitions[0]);
+	count = ELEMENTS_OF(k_class_definitions);
 	return k_class_definitions;
 }
 

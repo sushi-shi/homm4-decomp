@@ -8,10 +8,9 @@
 #include <assert.h>
 #include <math.h>
 
+#include "elements_of.h"
 #include "map_point_2d.h"
 #include "square.h"
-
-#define ELEMENTS_OF(array) (sizeof(array) / sizeof((array)[0]))
 
 class t_circle_calculator
 {

@@ -154,7 +154,7 @@ public:
 	virtual bool                   preplacement(t_adventure_map& map, int player_number);
 	virtual void                   preprocess_new_day();
 	virtual void                   process_new_day();
-	virtual bool                   process_timed_events(t_adventure_map& map, bool unknown);
+	virtual bool                   process_timed_events(t_adventure_map& map, bool new_day);
 	virtual bool                   process_continuous_events(t_adventure_map& map);
 	virtual bool                   process_triggerable_events(t_adventure_map& map, std::string const& name);
 	virtual void                   read_postplacement(t_adventure_map& map)

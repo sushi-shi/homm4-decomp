@@ -2,6 +2,7 @@
 
 #include "creature_type.h"
 
+#include "elements_of.h"
 #include "enum_map.h"
 #include "va.h"
 
@@ -84,10 +85,10 @@ namespace
 		{ k_creature_frenzied_gnasher, "frenzied gnasher" },
 		{ k_creature_mega_dragon, "mega dragon" },
 	};
-	int const k_creature_keyword_count = sizeof(k_creature_keywords) / sizeof(k_creature_keywords[0]);
+	int const k_creature_keyword_count = ELEMENTS_OF(k_creature_keywords);
 
 	DATA(0x00ab5ff8)
-	t_enum_map<t_creature_type> const k_creature_keyword_map(
+	t_enum_map<t_creature_type> k_creature_keyword_map(
 		k_creature_keywords, k_creature_keywords + k_creature_keyword_count, k_creature_count, k_creature_none);
 }
 

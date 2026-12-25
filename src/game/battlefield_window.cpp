@@ -28,7 +28,7 @@ namespace
 	int const k_view_cell_shift = 5;
 	int const k_view_cell_size = 1 << k_view_cell_shift;
 
-	int get_common_divisor(int left, int right)
+	int greatest_common_divisor(int left, int right)
 	{
 		while (right != 0)
 		{
@@ -85,8 +85,8 @@ namespace
 	VA(0x00587180, 0x105)
 	t_bitmap16_scaler::t_bitmap16_scaler(t_abstract_bitmap<unsigned short> const& source, t_screen_point const& size)
 		: m_source(source), m_dest_size(size), m_source_size(m_source.get_width(), m_source.get_height()),
-		  m_divisor(get_common_divisor(m_source_size.x, m_dest_size.x),
-	                get_common_divisor(m_source_size.y, m_dest_size.y)),
+		  m_divisor(greatest_common_divisor(m_source_size.x, m_dest_size.x),
+	                greatest_common_divisor(m_source_size.y, m_dest_size.y)),
 		  m_source_step(m_dest_size.x / m_divisor.x, m_dest_size.y / m_divisor.y),
 		  m_dest_step(m_source_size.x / m_divisor.x, m_source_size.y / m_divisor.y),
 		  m_dest_area(m_dest_step.x * m_dest_step.y),

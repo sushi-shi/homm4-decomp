@@ -1,0 +1,27 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_bonus_factory::create(const std::string &, const t_qualified_adv_object_type &) const	0044d307b6d8	names2	read beside 2002, nothing lost
+-::t_bonus_factory::t_bonus_factory<t_object>(int)	6fc6cb392a7f	names2	read beside 2002, nothing lost
+-::t_register_object::t_register_object<t_object>(int, t_adv_object_type)	7d201856d7f2	names2	read beside 2002, nothing lost
+-::t_register_object::t_register_object<t_object>(int, t_adv_object_type, int)	7d201856d7f2	names2	read beside 2002, nothing lost
+t_adv_blattner_stone::add_bonus(t_creature_stack &)	bc8ee27f7a3c	names2	read beside 2002, nothing lost
+t_adv_blattner_stone::add_icons(t_basic_dialog *)	86734c2e8ea6	names2	read beside 2002, nothing lost
+t_adv_blattner_stone::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	ec770c4b519b	names2	read beside 2002, nothing lost
+t_adv_idol_of_fortune::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	6b808f992e33	names2	read beside 2002, nothing lost
+t_adv_idol_of_fortune::add_bonus(t_creature_stack &)	ebc851fcf338	names2	read beside 2002, nothing lost
+t_adv_idol_of_fortune::add_icons(t_basic_dialog *)	ac19c37d5f27	names2	read beside 2002, nothing lost
+t_adv_idol_of_fortune::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	9efeacf8305b	names2	2002 has a test in front (0xc bytes) and gives one of both values; Complete gives the mean, as the idol changes with the week
+t_luck_object::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	d97466d089a9	names2	read beside 2002, nothing lost
+t_luck_object::add_bonus(t_creature_stack &)	aafa4ceefc0b	names2	read beside 2002, nothing lost
+t_luck_object::add_icons(t_basic_dialog *)	413a7d8d9b3b	names2	read beside 2002, nothing lost
+t_luck_object::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	7d00290e59e8	names2	read beside 2002, nothing lost
+t_luck_object::get_balloon_help() const	5ede21e420fa	names2	read beside 2002, nothing lost
+t_luck_object::get_version() const	21669551f51c	names2	read beside 2002, nothing lost
+t_luck_object::read(std::streambuf &, const t_qualified_adv_object_type &, int)	8b2755cb5702	names2	read beside 2002, nothing lost
+t_luck_object::right_click(const t_mouse_event &, t_adventure_frame *)	5fd2e74c2f4c	names2	read beside 2002, nothing lost
+t_luck_object::t_luck_object(const t_stationary_adventure_object &, int)	b63d1216db9e	names2	read beside 2002, nothing lost
+t_luck_object::visited(const t_army *) const	17211c51c69a	names2	read beside 2002, nothing lost
+t_luck_object::write(std::streambuf &) const	85a1269327ef	names2	read beside 2002, nothing lost
+t_morale_object::add_bonus(t_creature_stack &)	04222fdca188	names2	read beside 2002, nothing lost
+t_morale_object::add_icons(t_basic_dialog *)	3c3b4a3cd49d	names2	read beside 2002, nothing lost
+t_morale_object::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	db10e118b4ec	names2	read beside 2002, nothing lost

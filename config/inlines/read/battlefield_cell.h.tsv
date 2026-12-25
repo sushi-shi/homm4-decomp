@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_battlefield_cell::has_gate() const	60fde3510a5f	tidy0	m_has_gate came with Complete
+t_battlefield_cell::has_no_grid() const	91faaea886dd	tidy0	a plain accessor
+t_battlefield_cell::set_no_grid(bool)	cc96a1d999bc	tidy0	a plain accessor

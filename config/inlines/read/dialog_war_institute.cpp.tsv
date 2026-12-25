@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+t_dialog_war_institute::close_dialog()	c06f53d213ac	tidy0	came with t_adventure_frame_listener
+t_dialog_war_institute::init_dialog(const std::vector<t_hero *> &, const std::vector<t_hero *> &, const t_single_use_object &, t_army *)	5be500cabed3	tidy0	equal but for the place of text_window, which lies beyond 0x80 in 2002: a name of a local is ours
+t_dialog_war_institute::t_dialog_war_institute(t_adventure_frame *)	b4f911769096	tidy0	2002 takes a t_window and is no t_adventure_frame_listener; the rest agrees with it

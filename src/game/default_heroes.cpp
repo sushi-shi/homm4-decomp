@@ -56,11 +56,11 @@ namespace
 	DATA(0x00ab7f70)
 	bool                          g_table_is_read;
 	DATA(0x00ab7f60)
-	std::vector<t_hero_biography> g_biographies;
+	std::vector<t_hero_biography> g_default_heroes;
 	DATA(0x00ab7f58)
 	t_pointer_cache<t_table>      g_hero_table("heroes");
 	DATA(0x00ab7f48)
-	std::vector<int>              g_portrait_biographies; // the place in the table for each portrait, or -1
+	std::vector<int>              g_portrait_to_biography_id_table; // the place in the table for each portrait, or -1
 
 	VA(0x006675e0, 0x5af)
 	void read_table_helper()
@@ -107,8 +107,8 @@ namespace
 				biography.is_available = true;
 			biographies.push_back(biography);
 		}
-		g_biographies = biographies;
-		g_portrait_biographies.swap(portrait_biographies);
+		g_default_heroes = biographies;
+		g_portrait_to_biography_id_table.swap(portrait_biographies);
 	}
 
 	inline void read_table()
@@ -129,34 +129,34 @@ t_default_hero_list::t_default_hero_list()
 	int maximum = 0;
 	int i;
 
-	for (i = 0; i < g_biographies.size(); i++)
+	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		int portrait_id = g_biographies[i].portrait_id;
+		int portrait_id = g_default_heroes[i].portrait_id;
 
 		if (portrait_id > maximum)
 			maximum = portrait_id;
 	}
 	m_portrait_use_counts.insert(m_portrait_use_counts.end(), maximum + 1, 0);
-	m_biography_use_counts.insert(m_biography_use_counts.end(), g_biographies.size(), 0);
+	m_biography_use_counts.insert(m_biography_use_counts.end(), g_default_heroes.size(), 0);
 }
 
 VA(0x00667f10, 0x2c3)
 t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 {
-	assert(portrait_id >= 0 && portrait_id < g_portrait_biographies.size());
+	assert(portrait_id >= 0 && portrait_id < g_portrait_to_biography_id_table.size());
 
-	int                     original_id = g_portrait_biographies[portrait_id];
-	t_hero_biography const& original = g_biographies[original_id];
+	int                     original_id = g_portrait_to_biography_id_table[portrait_id];
+	t_hero_biography const& original = g_default_heroes[original_id];
 	t_hero_class            hero_class = original.hero_class;
 	bool                    is_male = original.is_male;
 	int                     minimum = INT_MAX;
-	int                     size = g_biographies.size();
+	int                     size = g_default_heroes.size();
 	int                     best;
 	int                     i;
 
 	for (i = 0; i < size; i++)
 	{
-		t_hero_biography const& candidate = g_biographies[i];
+		t_hero_biography const& candidate = g_default_heroes[i];
 
 		if (candidate.is_male != is_male)
 			continue;
@@ -173,7 +173,7 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 		best = i;
 	}
 
-	t_hero_biography const& biography = g_biographies[best];
+	t_hero_biography const& biography = g_default_heroes[best];
 	t_default_hero          result;
 
 	result.biography = biography.text;
@@ -196,9 +196,9 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	int                         minimum = INT_MAX;
 	int                         i;
 
-	for (i = 0; i < g_biographies.size(); i++)
+	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		t_hero_biography const& biography = g_biographies[i];
+		t_hero_biography const& biography = g_default_heroes[i];
 
 		if (biography.hero_class != hero_class || biography.is_male != is_male || biography.is_generic)
 			continue;
@@ -212,9 +212,9 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 		if (m_portrait_use_counts[biography.portrait_id] < minimum)
 			minimum = m_portrait_use_counts[biography.portrait_id];
 	}
-	for (i = 0; i < g_biographies.size(); i++)
+	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		t_hero_biography const& biography = g_biographies[i];
+		t_hero_biography const& biography = g_default_heroes[i];
 
 		if (biography.hero_class != hero_class || biography.is_male != is_male || biography.is_generic)
 			continue;
@@ -243,9 +243,9 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	std::vector<int> generic;
 	int              next;
 
-	for (i = 0; i < g_biographies.size(); i++)
+	for (i = 0; i < g_default_heroes.size(); i++)
 	{
-		t_hero_biography const& biography = g_biographies[i];
+		t_hero_biography const& biography = g_default_heroes[i];
 
 		if (biography.is_male != is_male || !biography.is_generic)
 			continue;
@@ -260,7 +260,7 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 	next = 0;
 	for (i = 0; i < result.size(); i++)
 	{
-		t_hero_biography const& biography = g_biographies[generic[next]];
+		t_hero_biography const& biography = g_default_heroes[generic[next]];
 
 		result[i].biography_id = generic[next];
 		result[i].name = biography.name;
@@ -302,17 +302,17 @@ VA(0x00668c00, 0x30)
 int get_default_biography_id_from_portrait_id(int portrait_id)
 {
 	read_table();
-	assert(portrait_id >= 0 && portrait_id < g_portrait_biographies.size());
-	return g_portrait_biographies[portrait_id];
+	assert(portrait_id >= 0 && portrait_id < g_portrait_to_biography_id_table.size());
+	return g_portrait_to_biography_id_table[portrait_id];
 }
 
 VA(0x00668c30, 0x252)
 t_default_hero get_default_hero(int biography_id)
 {
 	read_table();
-	assert(biography_id >= 0 && biography_id < g_biographies.size());
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
 
-	t_hero_biography const& biography = g_biographies[biography_id];
+	t_hero_biography const& biography = g_default_heroes[biography_id];
 	t_default_hero          result;
 
 	result.biography = biography.text;
@@ -330,8 +330,8 @@ VA(0x00668e90, 0x149)
 std::string get_default_name(int biography_id)
 {
 	read_table();
-	assert(biography_id >= 0 && biography_id < g_biographies.size());
-	return g_biographies[biography_id].name;
+	assert(biography_id >= 0 && biography_id < g_default_heroes.size());
+	return g_default_heroes[biography_id].name;
 }
 
 VA(0x00668fe0, 0x61)
@@ -339,9 +339,9 @@ bool hero_allowed_by_default(int portrait_id)
 {
 	read_table();
 
-	int biography_id = g_portrait_biographies[portrait_id];
+	int biography_id = g_portrait_to_biography_id_table[portrait_id];
 
-	if (biography_id < 0 || biography_id >= g_biographies.size())
+	if (biography_id < 0 || biography_id >= g_default_heroes.size())
 		return false;
-	return g_biographies[biography_id].is_allowed;
+	return g_default_heroes[biography_id].is_allowed;
 }

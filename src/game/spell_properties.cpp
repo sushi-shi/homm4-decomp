@@ -345,8 +345,11 @@ t_spell_properties::t_spell_properties()
 	properties = 0;
 }
 
-DATA(0x00ace9f8)
-static t_pointer_cache<t_table> g_spell_table("spells");
+namespace
+{
+	DATA(0x00ace9f8)
+	t_pointer_cache<t_table> g_spell_table("spells");
+}
 
 VA(0x00864a70, 0x42)
 static t_enum_map<t_spell> const& get_spell_map()

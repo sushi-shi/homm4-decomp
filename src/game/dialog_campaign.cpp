@@ -38,7 +38,7 @@ namespace
 {
 
 DATA(0x00ab82e8)
-int g_old_music_volume; // before the dialog has made the music quieter
+int g_old_music_volume = 0; // before the dialog has made the music quieter
 
 DATA(0x00a659fc)
 char const* k_map_size_keywords[] = {"small_map", "medium_map", "large_map", "extra_large_map"};

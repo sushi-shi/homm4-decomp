@@ -888,7 +888,7 @@ private:
 	std::vector<t_object_node>                      m_objects;
 	t_spell_ai_importance_map                       m_parchment_importance; // by the spell on it
 	bool                                            m_is_password_protected;
-	std::vector<t_counted_ptr<t_path_arrow> >       m_path_arrows; // of the path that is shown
+	std::vector<t_counted_ptr<t_adventure_object> > m_path_arrows; // of the path that is shown
 	t_placed_event_vector                           m_placed_events;
 	std::vector<t_counted_ptr<t_player> >           m_players;
 	t_difficulty                                    m_difficulty;

@@ -3645,6 +3645,7 @@ bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* 
 
 	t_abstract_combat_object const* object = target->get_object();
 	t_map_point_3d                  position = object->get_footprint_center();
+	t_screen_point                  screen_position = object->get_screen_position(); // Dead in retail (never used)
 	t_screen_point                  center = subcell_to_screen_point(position);
 	int                             y = (center.y - point.y) / 2;
 	int                             x = center.x - point.x;

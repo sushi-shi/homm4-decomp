@@ -1137,16 +1137,16 @@ void t_town::set_terrain()
 	if (m_terrain >= k_terrain_grass && m_terrain <= k_terrain_subterranean)
 		return;
 
-	t_level_map_point_2d corner = get_position();
 	t_map_point_2d       delta;
+	t_level_map_point_2d corner = get_position();
+	t_level_map_point_2d cell;
 	int                  best_distance = 1000;
 
 	for (delta.row = 0; delta.row < size.row; delta.row++)
 	{
 		for (delta.column = 0; delta.column < size.column; delta.column++)
 		{
-			t_level_map_point_2d cell = corner + delta;
-
+			cell = corner + delta;
 			if (!m_map->is_valid(cell))
 				continue;
 

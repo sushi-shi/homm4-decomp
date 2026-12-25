@@ -3164,7 +3164,7 @@ void t_combat_window::net_cast_spell(t_network_message* message)
 
 	if (from_artifact)
 	{
-		slot = t_artifact_slot(get<char>(*message));
+		slot = t_artifact_slot(get<signed char>(*message));
 		backpack_index = get<int>(*message);
 	}
 

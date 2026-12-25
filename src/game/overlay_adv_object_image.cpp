@@ -71,7 +71,7 @@ bool t_overlay_adv_object_image_base_base::read_version(std::streambuf& stream, 
 {
 	try
 	{
-		int             count = get<int>(stream);
+		int             count = get<unsigned long>(stream);
 		std::deque<int> column_depth_offsets(count);
 
 		for (std::deque<int>::iterator offset = column_depth_offsets.begin(); offset != column_depth_offsets.end(); ++offset)
@@ -109,7 +109,7 @@ bool t_overlay_adv_object_image_base_base::write(std::streambuf& stream) const
 {
 	try
 	{
-		put<int>(stream, m_column_depth_offsets.size());
+		put<unsigned long>(stream, m_column_depth_offsets.size());
 		for (std::deque<int>::const_iterator offset = m_column_depth_offsets.begin(); offset != m_column_depth_offsets.end(); ++offset)
 			put<short>(stream, *offset);
 	}

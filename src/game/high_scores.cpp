@@ -24,46 +24,46 @@ namespace
 
 	std::string const k_file_name("data\\high_scores.dat");
 
-	t_external_string const k_text_player_name_1("player_name_1.high_score");
-	t_external_string const k_text_player_name_2("player_name_2.high_score");
-	t_external_string const k_text_player_name_3("player_name_3.high_score");
-	t_external_string const k_text_player_name_4("player_name_4.high_score");
-	t_external_string const k_text_player_name_5("player_name_5.high_score");
-	t_external_string const k_text_player_name_6("player_name_6.high_score");
-	t_external_string const k_text_player_name_7("player_name_7.high_score");
-	t_external_string const k_text_player_name_8("player_name_8.high_score");
-	t_external_string const k_text_player_name_9("player_name_9.high_score");
-	t_external_string const k_text_player_name_10("player_name_10.high_score");
-	t_external_string const k_text_campaign_player_name_1("player_name_campaign_1.high_score");
-	t_external_string const k_text_campaign_player_name_2("player_name_campaign_2.high_score");
-	t_external_string const k_text_campaign_player_name_3("player_name_campaign_3.high_score");
-	t_external_string const k_text_campaign_player_name_4("player_name_campaign_4.high_score");
-	t_external_string const k_text_campaign_player_name_5("player_name_campaign_5.high_score");
-	t_external_string const k_text_campaign_player_name_6("player_name_campaign_6.high_score");
-	t_external_string const k_text_campaign_player_name_7("player_name_campaign_7.high_score");
-	t_external_string const k_text_campaign_player_name_8("player_name_campaign_8.high_score");
-	t_external_string const k_text_campaign_player_name_9("player_name_campaign_9.high_score");
-	t_external_string const k_text_campaign_player_name_10("player_name_campaign_10.high_score");
-	t_external_string const k_text_map_name_1("map_name_1.high_score");
-	t_external_string const k_text_map_name_2("map_name_2.high_score");
-	t_external_string const k_text_map_name_3("map_name_3.high_score");
-	t_external_string const k_text_map_name_4("map_name_4.high_score");
-	t_external_string const k_text_map_name_5("map_name_5.high_score");
-	t_external_string const k_text_map_name_6("map_name_6.high_score");
-	t_external_string const k_text_map_name_7("map_name_7.high_score");
-	t_external_string const k_text_map_name_8("map_name_8.high_score");
-	t_external_string const k_text_map_name_9("map_name_9.high_score");
-	t_external_string const k_text_map_name_10("map_name_10.high_score");
-	t_external_string const k_text_campaign_name_1("campaign_name_1.high_score");
-	t_external_string const k_text_campaign_name_2("campaign_name_2.high_score");
-	t_external_string const k_text_campaign_name_3("campaign_name_3.high_score");
-	t_external_string const k_text_campaign_name_4("campaign_name_4.high_score");
-	t_external_string const k_text_campaign_name_5("campaign_name_5.high_score");
-	t_external_string const k_text_campaign_name_6("campaign_name_6.high_score");
-	t_external_string const k_text_campaign_name_7("campaign_name_7.high_score");
-	t_external_string const k_text_campaign_name_8("campaign_name_8.high_score");
-	t_external_string const k_text_campaign_name_9("campaign_name_9.high_score");
-	t_external_string const k_text_campaign_name_10("campaign_name_10.high_score");
+	t_external_string const k_player_name_1("player_name_1.high_score");
+	t_external_string const k_player_name_2("player_name_2.high_score");
+	t_external_string const k_player_name_3("player_name_3.high_score");
+	t_external_string const k_player_name_4("player_name_4.high_score");
+	t_external_string const k_player_name_5("player_name_5.high_score");
+	t_external_string const k_player_name_6("player_name_6.high_score");
+	t_external_string const k_player_name_7("player_name_7.high_score");
+	t_external_string const k_player_name_8("player_name_8.high_score");
+	t_external_string const k_player_name_9("player_name_9.high_score");
+	t_external_string const k_player_name_10("player_name_10.high_score");
+	t_external_string const k_player_name_campaign_1("player_name_campaign_1.high_score");
+	t_external_string const k_player_name_campaign_2("player_name_campaign_2.high_score");
+	t_external_string const k_player_name_campaign_3("player_name_campaign_3.high_score");
+	t_external_string const k_player_name_campaign_4("player_name_campaign_4.high_score");
+	t_external_string const k_player_name_campaign_5("player_name_campaign_5.high_score");
+	t_external_string const k_player_name_campaign_6("player_name_campaign_6.high_score");
+	t_external_string const k_player_name_campaign_7("player_name_campaign_7.high_score");
+	t_external_string const k_player_name_campaign_8("player_name_campaign_8.high_score");
+	t_external_string const k_player_name_campaign_9("player_name_campaign_9.high_score");
+	t_external_string const k_player_name_campaign_10("player_name_campaign_10.high_score");
+	t_external_string const k_map_name_1("map_name_1.high_score");
+	t_external_string const k_map_name_2("map_name_2.high_score");
+	t_external_string const k_map_name_3("map_name_3.high_score");
+	t_external_string const k_map_name_4("map_name_4.high_score");
+	t_external_string const k_map_name_5("map_name_5.high_score");
+	t_external_string const k_map_name_6("map_name_6.high_score");
+	t_external_string const k_map_name_7("map_name_7.high_score");
+	t_external_string const k_map_name_8("map_name_8.high_score");
+	t_external_string const k_map_name_9("map_name_9.high_score");
+	t_external_string const k_map_name_10("map_name_10.high_score");
+	t_external_string const k_campaign_name_1("campaign_name_1.high_score");
+	t_external_string const k_campaign_name_2("campaign_name_2.high_score");
+	t_external_string const k_campaign_name_3("campaign_name_3.high_score");
+	t_external_string const k_campaign_name_4("campaign_name_4.high_score");
+	t_external_string const k_campaign_name_5("campaign_name_5.high_score");
+	t_external_string const k_campaign_name_6("campaign_name_6.high_score");
+	t_external_string const k_campaign_name_7("campaign_name_7.high_score");
+	t_external_string const k_campaign_name_8("campaign_name_8.high_score");
+	t_external_string const k_campaign_name_9("campaign_name_9.high_score");
+	t_external_string const k_campaign_name_10("campaign_name_10.high_score");
 
 	int k_initial_days[] = { 15, 22, 21, 37, 41, 29, 51, 44, 38, 55 };
 	int k_initial_score[] = { 294, 278, 249, 228, 215, 186, 177, 156, 130, 118 };
@@ -109,7 +109,7 @@ namespace
 
 	bool write_score_entry(std::streambuf& stream, t_high_score_entry const* entry)
 	{
-		put<int>(stream, entry->get_portrait_type());
+		put(stream, entry->get_portrait_type());
 		if (!write_string16(stream, entry->get_days()))
 			return false;
 		if (!write_string16(stream, entry->get_score()))
@@ -138,68 +138,68 @@ void t_high_scores::build_default_scores_table()
 	std::string days = format_string("%d", k_initial_days[0]);
 	std::string score = format_string("%d", k_initial_score[0]);
 
-	set_standard_entry(0, days, k_text_map_name_1, k_text_player_name_1, portraits[0], score);
+	set_standard_entry(0, days, k_map_name_1, k_player_name_1, portraits[0], score);
 	days = format_string("%d", k_initial_days[1]);
 	score = format_string("%d", k_initial_score[1]);
-	set_standard_entry(1, days, k_text_map_name_2, k_text_player_name_2, portraits[1], score);
+	set_standard_entry(1, days, k_map_name_2, k_player_name_2, portraits[1], score);
 	days = format_string("%d", k_initial_days[2]);
 	score = format_string("%d", k_initial_score[2]);
-	set_standard_entry(2, days, k_text_map_name_3, k_text_player_name_3, portraits[2], score);
+	set_standard_entry(2, days, k_map_name_3, k_player_name_3, portraits[2], score);
 	days = format_string("%d", k_initial_days[3]);
 	score = format_string("%d", k_initial_score[3]);
-	set_standard_entry(3, days, k_text_map_name_4, k_text_player_name_4, portraits[3], score);
+	set_standard_entry(3, days, k_map_name_4, k_player_name_4, portraits[3], score);
 	days = format_string("%d", k_initial_days[4]);
 	score = format_string("%d", k_initial_score[4]);
-	set_standard_entry(4, days, k_text_map_name_5, k_text_player_name_5, portraits[4], score);
+	set_standard_entry(4, days, k_map_name_5, k_player_name_5, portraits[4], score);
 	days = format_string("%d", k_initial_days[5]);
 	score = format_string("%d", k_initial_score[5]);
-	set_standard_entry(5, days, k_text_map_name_6, k_text_player_name_6, portraits[5], score);
+	set_standard_entry(5, days, k_map_name_6, k_player_name_6, portraits[5], score);
 	days = format_string("%d", k_initial_days[6]);
 	score = format_string("%d", k_initial_score[6]);
-	set_standard_entry(6, days, k_text_map_name_7, k_text_player_name_7, portraits[6], score);
+	set_standard_entry(6, days, k_map_name_7, k_player_name_7, portraits[6], score);
 	days = format_string("%d", k_initial_days[7]);
 	score = format_string("%d", k_initial_score[7]);
-	set_standard_entry(7, days, k_text_map_name_8, k_text_player_name_8, portraits[7], score);
+	set_standard_entry(7, days, k_map_name_8, k_player_name_8, portraits[7], score);
 	days = format_string("%d", k_initial_days[8]);
 	score = format_string("%d", k_initial_score[8]);
-	set_standard_entry(8, days, k_text_map_name_9, k_text_player_name_9, portraits[8], score);
+	set_standard_entry(8, days, k_map_name_9, k_player_name_9, portraits[8], score);
 	days = format_string("%d", k_initial_days[9]);
 	score = format_string("%d", k_initial_score[9]);
-	set_standard_entry(9, days, k_text_map_name_10, k_text_player_name_10, portraits[9], score);
+	set_standard_entry(9, days, k_map_name_10, k_player_name_10, portraits[9], score);
 
 	for (i = k_entry_count - 1; i >= 0; i--)
 		portraits[i] = get_rank_creature(k_initial_camp_score[i], k_max_campaign_score);
 
 	days = format_string("%d", k_initial_camp_days[0]);
 	score = format_string("%d", k_initial_camp_score[0]);
-	set_campaign_entry(0, days, k_text_campaign_name_1, k_text_campaign_player_name_1, portraits[0], score);
+	set_campaign_entry(0, days, k_campaign_name_1, k_player_name_campaign_1, portraits[0], score);
 	days = format_string("%d", k_initial_camp_days[1]);
 	score = format_string("%d", k_initial_camp_score[1]);
-	set_campaign_entry(1, days, k_text_campaign_name_2, k_text_campaign_player_name_2, portraits[1], score);
+	set_campaign_entry(1, days, k_campaign_name_2, k_player_name_campaign_2, portraits[1], score);
 	days = format_string("%d", k_initial_camp_days[2]);
 	score = format_string("%d", k_initial_camp_score[2]);
-	set_campaign_entry(2, days, k_text_campaign_name_3, k_text_campaign_player_name_3, portraits[2], score);
+	set_campaign_entry(2, days, k_campaign_name_3, k_player_name_campaign_3, portraits[2], score);
 	days = format_string("%d", k_initial_camp_days[3]);
 	score = format_string("%d", k_initial_camp_score[3]);
-	set_campaign_entry(3, days, k_text_campaign_name_4, k_text_campaign_player_name_4, portraits[3], score);
+	set_campaign_entry(3, days, k_campaign_name_4, k_player_name_campaign_4, portraits[3], score);
 	days = format_string("%d", k_initial_camp_days[4]);
 	score = format_string("%d", k_initial_camp_score[4]);
-	set_campaign_entry(4, days, k_text_campaign_name_5, k_text_campaign_player_name_5, portraits[4], score);
+	set_campaign_entry(4, days, k_campaign_name_5, k_player_name_campaign_5, portraits[4], score);
 	days = format_string("%d", k_initial_camp_days[5]);
 	score = format_string("%d", k_initial_camp_score[5]);
-	set_campaign_entry(5, days, k_text_campaign_name_6, k_text_campaign_player_name_6, portraits[5], score);
+	set_campaign_entry(5, days, k_campaign_name_6, k_player_name_campaign_6, portraits[5], score);
 	days = format_string("%d", k_initial_camp_days[6]);
 	score = format_string("%d", k_initial_camp_score[6]);
-	set_campaign_entry(6, days, k_text_campaign_name_7, k_text_campaign_player_name_7, portraits[6], score);
+	set_campaign_entry(6, days, k_campaign_name_7, k_player_name_campaign_7, portraits[6], score);
 	days = format_string("%d", k_initial_camp_days[7]);
 	score = format_string("%d", k_initial_camp_score[7]);
-	set_campaign_entry(7, days, k_text_campaign_name_8, k_text_campaign_player_name_8, portraits[7], score);
+	set_campaign_entry(7, days, k_campaign_name_8, k_player_name_campaign_8, portraits[7], score);
 	days = format_string("%d", k_initial_camp_days[8]);
 	score = format_string("%d", k_initial_camp_score[8]);
-	set_campaign_entry(8, days, k_text_campaign_name_9, k_text_campaign_player_name_9, portraits[8], score);
+	set_campaign_entry(8, days, k_campaign_name_9, k_player_name_campaign_9, portraits[8], score);
 	days = format_string("%d", k_initial_camp_days[9]);
 	score = format_string("%d", k_initial_camp_score[9]);
-	set_campaign_entry(9, days, k_text_campaign_name_10, k_text_campaign_player_name_10, portraits[9], score);
+	set_campaign_entry(9, days, k_campaign_name_10, k_player_name_campaign_10, portraits[9], score);
 }
 
 // Version 0, then the ten entries of the single maps and the ten of the campaigns.
@@ -336,7 +336,7 @@ bool t_high_scores::write(std::streambuf& stream) const
 {
 	int i;
 
-	put<short>(stream, 0);
+	put<unsigned short>(stream, 0);
 	for (i = 0; i < ELEMENTS_OF(m_standard_entries); i++)
 	{
 		if (!write_score_entry(stream, &m_standard_entries[i]))
@@ -381,6 +381,8 @@ namespace
 	t_external_string const k_text_read_problem("high_score_read_problem.misc");
 }
 
+// Retail bug: an empty or cut file makes get() throw, and nobody catches it: the game ends. A full
+// disk leaves such a file behind, see write_high_scores_file().
 t_counted_ptr<t_high_scores> read_high_scores_file()
 {
 	std::filebuf                 file;
@@ -398,6 +400,8 @@ t_counted_ptr<t_high_scores> read_high_scores_file()
 	return result;
 }
 
+// Retail bug: the file is emptied first, and the failure on a full disk happens in the destructor
+// of the packed stream, which swallows it. So nobody is told.
 bool write_high_scores_file(t_counted_ptr<t_high_scores> scores)
 {
 	std::filebuf file;

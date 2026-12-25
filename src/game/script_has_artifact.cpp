@@ -59,7 +59,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_army const& context) c
 	return do_evaluate(army);
 }
 
-bool t_script_has_artifact::evaluate(t_expression_context_object const& context) const
+bool t_script_has_artifact::evaluate(t_expression_context_global const& context) const
 {
 	if (m_is_player_target)
 	{
@@ -71,7 +71,7 @@ bool t_script_has_artifact::evaluate(t_expression_context_object const& context)
 	return false;
 }
 
-bool t_script_has_artifact::evaluate(t_expression_context_global const& context) const
+bool t_script_has_artifact::evaluate(t_expression_context_object const& context) const
 {
 	if (m_is_player_target)
 	{
@@ -95,7 +95,7 @@ bool t_script_has_artifact::do_evaluate(t_creature_stack const* stack) const
 		if (stack->get_backpack_slot(i).get_icon() == m_artifact.get_icon())
 			return true;
 	}
-	for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const& artifact = stack->get_artifact(slot);
 

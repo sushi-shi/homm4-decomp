@@ -68,7 +68,7 @@ static int const k_oldest_map_version = 8;
 static int const k_archery_shots = 12;
 static int const k_skill_choice_count = 3; // after a new level
 static int const k_mining_divisor = 200;   // of k_mining_income
-static int const k_last_backpack_place = 32000;
+static int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
 
 t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);
 t_level_map_point_2d const t_hero::k_nobility_town_position_not_in_use(-2, -3, -4); // the town of the hero is known already
@@ -117,6 +117,8 @@ static int const k_seamanship_move_bonus[k_skill_mastery_count + 1] = {100, 125,
 static int const k_pathfinding_move_bonus[k_skill_mastery_count + 1] = {100, 100, 100, 100, 125, 150};
 static int const k_pathfinding_cost_reduction[k_skill_mastery_count + 1] = {0, 25, 50, 100, 100, 100};
 static float const k_toughness_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
+// Retail bug: the text of Grandmaster Melee says 4. Only the Megadragon has a defense that
+// shows it.
 static float const k_combat_defense_reduction[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 static float const k_archery_defense_reduction[k_skill_mastery_count + 1] = {1, 1, 1.5, 2, 2, 2};
 static float const k_combat_offense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 4};
@@ -134,7 +136,7 @@ namespace
 // The events of the oldest saved games: a script without conditions and effects.
 bool read_old_built_in_event(std::streambuf& stream, int script_version, t_ownable_built_in_event& event)
 {
-	if (!get<bool>(stream))
+	if (!get<unsigned char>(stream))
 		return true;
 
 	t_counted_ptr<t_abstract_script_action> script = t_abstract_script_action::reconstruct(stream, script_version);
@@ -244,7 +246,7 @@ bool t_level_up_listener::process_message(t_counted_ptr<t_network_message> messa
 
 void t_hero::initialize()
 {
-	m_unknown_9c = -1;
+	m_ai_player_number = -1;
 	m_ai_spell_offense = -1;
 	m_alignment = k_town_none;
 	m_biography_id = -1;
@@ -299,10 +301,13 @@ t_hero::t_hero(t_default_hero const& hero, t_town_type alignment)
 			learn_skill(skills[i]);
 	}
 	m_spell_points = get_maximum_spell_points();
-	m_unknown_9c = -1;
+	m_ai_player_number = -1;
 	m_ai_spell_offense = 0;
 }
 
+// Retail bug: unlike equip(), remove() and the two that read a hero, it does not call
+// update_artifact_spells(). So the spells of a book or a scroll that a hero wears into the next map
+// of a campaign are missing until the hero puts something on or takes something off.
 t_hero::t_hero(t_hero_carryover_data const& data)
 {
 	initialize();
@@ -330,18 +335,19 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 		m_ranged_model_name.erase();
 		m_model_name.erase();
 	}
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		m_artifacts[slot] = data.get_artifact(slot);
 
 	std::vector<t_artifact> const&          backpack = data.get_backpack();
 	std::vector<t_artifact>::const_iterator end = backpack.end();
 	std::vector<t_artifact>::const_iterator artifact = backpack.begin();
 
+	// This turns the order around.
 	for (; artifact != end; ++artifact)
-		add_to_backpack(*artifact, k_last_backpack_place);
+		add_to_backpack(*artifact, k_front_of_backpack);
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		m_skills[skill] = data.get_mastery(skill);
-	for (t_stat_type stat = t_stat_type(0); stat < k_stat_count; enum_incr(stat))
+	for (t_stat_type stat = t_stat_type(0); stat < k_stat_type_count; enum_incr(stat))
 	{
 		int bonus = data.get_bonus(stat);
 
@@ -574,7 +580,7 @@ bool t_hero::equip(t_artifact const& artifact)
 {
 	t_artifact_slot slot = get_slot(artifact.get_icon());
 
-	if (slot < k_artifact_slot_count)
+	if (slot < k_artifact_slot_hero_count)
 		return equip(artifact, slot);
 
 	switch (slot)
@@ -762,28 +768,29 @@ static bool increase_existing_skills(t_hero const& hero, std::vector<t_skill>& c
 	return true;
 }
 
-// Three skills if there are as many: levels of the skills that the hero has, or
-// a new primary skill.
+// Up to three skills: levels of the skills that the hero has, or a new primary skill. If the hero
+// has few levels for its primary skills and only two such skills can grow, the game offers these
+// two and does not look for a new one.
 std::vector<t_skill> t_hero::get_skill_choices(t_adventure_map const& map)
 {
 	std::vector<t_skill> choices;
 	std::vector<t_skill> skills;
 	t_skill              skill;
 	bool                 has_new_skill = false;
+	int                  primary_skill_count = 0;
 	t_skill_set const&   allowed_skills = map.get_allowed_skills();
 	bool                 chosen[k_skill_type_count];
 
 	memset(chosen, 0, sizeof(chosen));
 
-	int primary_skill_count = get_primary_skill_count();
-
+	primary_skill_count = get_primary_skill_count();
 	increase_existing_skills(*this, choices, map, chosen);
 	increase_existing_skills(*this, choices, map, chosen);
 	if (primary_skill_count == k_primary_skill_limit)
 		increase_existing_skills(*this, choices, map, chosen);
 	if (choices.size() < k_skill_choice_count && !chosen[k_skill_toughness])
 	{
-		// Toughness comes back every third level.
+		// Combat (toughness here) comes back every third level.
 		if (m_skills[k_skill_toughness] < k_mastery_grandmaster
 		    && (primary_skill_count < k_primary_skill_limit || get_skill(k_skill_toughness) > k_mastery_none)
 		    && m_level >= m_last_toughness_offer + 3 && allowed_skills[k_skill_toughness])
@@ -1017,6 +1024,9 @@ static inline t_skill ai_choose_skill(t_hero const& hero, std::vector<t_skill> c
 	return choices[random(choices.size())];
 }
 
+// Retail bug: the health is kept in whole percent. A hero who comes out of a combat with less than
+// one percent of the hit points and gains a level there has none left: it is not dead, but takes
+// part in no combat until the next day.
 void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventure_frame* frame, t_player* player)
 {
 	int level = get_level(m_experience);
@@ -1452,7 +1462,7 @@ bool t_hero::write(std::streambuf& stream) const
 
 	write_header(stream);
 	put(stream, m_alignment);
-	for (i = 0; i < k_artifact_slot_count; i++)
+	for (i = 0; i < k_artifact_slot_hero_count; i++)
 		m_artifacts[i].write(stream);
 	write_string16(stream, m_biography);
 	put<short>(stream, m_biography_id);
@@ -1508,7 +1518,7 @@ bool t_hero::read(std::streambuf& stream)
 	if (!read_header(stream, version))
 		return false;
 	m_alignment = get<t_town_type>(stream);
-	for (int i = 0; i < k_artifact_slot_count; i++)
+	for (int i = 0; i < k_artifact_slot_hero_count; i++)
 	{
 		if (!m_artifacts[i].read(stream))
 			return false;
@@ -1708,10 +1718,10 @@ bool t_hero::read_name_from_map(std::streambuf& stream, int version)
 
 bool t_hero::read_artifacts_from_map(std::streambuf& stream, int version)
 {
-	std::fill(m_artifacts, m_artifacts + k_artifact_slot_count, t_artifact());
+	std::fill(m_artifacts, m_artifacts + k_artifact_slot_hero_count, t_artifact());
 	if (version < k_map_version_artifacts)
 		return true;
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		if (get<bool>(stream) && !::read_from_map(stream, m_artifacts[slot]))
 			return false;
@@ -2007,6 +2017,8 @@ int t_hero::ai_get_total_defense() const
 	return (t_creature_stack::ai_get_total_defense(true) + t_creature_stack::ai_get_total_defense(false)) / 2;
 }
 
+// Retail bug: nothing works out the number for the spells, see m_ai_spell_offense. So a hero counts
+// for the computer players by weapons alone.
 int t_hero::ai_get_total_offense(t_offense_type type) const
 {
 	switch (type)
@@ -2039,6 +2051,14 @@ int t_hero::ai_get_total_offense() const
 	if (result < spell)
 		result = spell;
 	return result;
+}
+
+// Never called: a new turn of the computer player. The offense of the spells
+// has to be computed again.
+void t_hero::ai_start_turn(t_creature_array const* army)
+{
+	m_ai_spell_offense = -1;
+	m_ai_player_number = get_player_number(*army);
 }
 
 void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
@@ -2143,7 +2163,6 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
-		assert(get_nobility_priority() == (m_nobility_town_location != k_nobility_town_position_not_in_use ? 1 : 0));
 		if (pass == 0)
 		{
 			t_default_hero hero;
@@ -2165,6 +2184,7 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 	return false;
 }
 
+// Retail bug: if the map forbids all heroes of the class and sex, random(0) divides by 0.
 void t_hero::derandomize(t_adventure_map& map, t_player* player)
 {
 	if (m_portrait_id >= 0)
@@ -2394,6 +2414,7 @@ static bool accept_combined_effects(t_artifact_set_map& sets, t_artifact const& 
 			= sets.insert(t_artifact_set_map::value_type(combined->get_set(), std::vector<t_artifact_type>()));
 		std::vector<t_artifact_type>&                 artifacts = result.first->second;
 
+		// Unreachable: nothing empties the list of a complete set.
 		if (!result.second && artifacts.empty())
 			continue;
 
@@ -2412,7 +2433,7 @@ bool t_hero::accept(t_artifact_effect_visitor& visitor) const
 {
 	t_artifact_set_map sets;
 
-	for (int i = 0; i < k_artifact_slot_count; i++)
+	for (int i = 0; i < k_artifact_slot_hero_count; i++)
 	{
 		t_artifact const& artifact = m_artifacts[i];
 
@@ -2786,17 +2807,17 @@ int t_hero::get_magic_resistance(int percentage, t_spell spell) const
 namespace
 {
 template <class t_bonus>
-void subtract_temporary_bonuses(int (&bonuses)[k_stat_count], std::vector<t_bonus> const& temporary_bonuses)
+void subtract_temporary_bonuses(int (&bonuses)[k_stat_type_count], std::vector<t_bonus> const& temporary_bonuses)
 {
 	std::vector<t_bonus>::const_iterator end = temporary_bonuses.end();
 	std::vector<t_bonus>::const_iterator bonus = temporary_bonuses.begin();
 
 	for (; bonus != end; ++bonus)
 	{
-		t_stat_type stat = bonus->stat;
+		t_stat_type stat_type = bonus->stat;
 
-		assert(stat >= 0 && stat < k_stat_count);
-		bonuses[stat] -= bonus->amount;
+		assert(stat_type >= 0 && stat_type < k_stat_type_count);
+		bonuses[stat_type] -= bonus->amount;
 	}
 }
 } // namespace
@@ -2817,7 +2838,7 @@ void t_hero::store(t_hero_carryover_data& data) const
 	data.set_is_male(m_gender == k_gender_male);
 	data.set_spellbook(m_known_spells);
 	data.set_use_spellcaster_model(m_uses_spellcaster_model);
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		data.set_artifact(slot, m_artifacts[slot]);
 
 	int                     count = get_backpack_count();
@@ -2830,9 +2851,9 @@ void t_hero::store(t_hero_carryover_data& data) const
 	for (t_skill_type skill = t_skill_type(0); skill < k_skill_type_count; enum_incr(skill))
 		data.set_mastery(skill, m_skills[skill]);
 
-	int bonuses[k_stat_count];
+	int bonuses[k_stat_type_count];
 
-	std::copy(m_bonuses, m_bonuses + k_stat_count, bonuses);
+	std::copy(m_bonuses, m_bonuses + k_stat_type_count, bonuses);
 	subtract_temporary_bonuses(bonuses, m_temporary_bonuses);
 	subtract_temporary_bonuses(bonuses, m_timed_bonuses);
 	data.set_bonuses(bonuses);
@@ -2858,10 +2879,11 @@ void t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_trigger
 	m_triggerable_events.swap(events);
 }
 
-// The hero wears first what it wore before.
+// What the hero wears goes to the front of the backpack, so whoever gets the things tries these on
+// first.
 void t_hero::redistribute_artifacts(t_creature_array& army, t_artifact_list& artifacts)
 {
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact artifact = remove(slot);
 

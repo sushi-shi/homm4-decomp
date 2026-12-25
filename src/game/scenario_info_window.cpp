@@ -36,6 +36,8 @@ namespace
 	t_bitmap_group_cache k_scenario_info_bitmaps("dialog.scenario_information");
 }
 
+// Retail bug: the goals are those of the player whose turn it is. In a network game the window
+// opens during the turns of the others too, and then shows how the opponent wins and loses.
 t_scenario_info_window::t_scenario_info_window(t_adventure_frame* frame, t_adventure_map* map)
 	: t_window(k_invisible, frame), t_adventure_frame_listener(frame)
 {

@@ -9,21 +9,6 @@
 #include "player.h"
 #include "streambuf_operators.h"
 
-inline bool t_password_entry_listener::is_finished()
-{
-	if (m_is_cancelled)
-		return true;
-
-	t_entry_map::iterator entry;
-
-	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
-	{
-		if (!entry->second.is_done)
-			return false;
-	}
-	return true;
-}
-
 t_password_entry_listener::t_password_entry_listener()
 {
 	m_is_cancelled = false;
@@ -47,6 +32,21 @@ void t_password_entry_listener::add_player(t_player* player, t_player_color colo
 void t_password_entry_listener::remove_player(t_player_color color)
 {
 	m_entries.erase(color);
+}
+
+bool t_password_entry_listener::is_finished()
+{
+	if (m_is_cancelled)
+		return true;
+
+	t_entry_map::iterator entry;
+
+	for (entry = m_entries.begin(); entry != m_entries.end(); entry++)
+	{
+		if (!entry->second.is_done)
+			return false;
+	}
+	return true;
 }
 
 bool t_password_entry_listener::wait_for_passwords()

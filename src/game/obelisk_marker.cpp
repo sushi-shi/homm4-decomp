@@ -40,8 +40,8 @@ bool t_obelisk_marker::read(std::streambuf& stream)
 
 	if (version < 0 || version > 0)
 		return false;
-	m_position.row = get<int>(stream);
-	m_position.column = get<int>(stream);
+	m_position.row = get<unsigned long>(stream);
+	m_position.column = get<unsigned long>(stream);
 	m_position.level = get<unsigned char>(stream);
 	m_radius = get<unsigned short>(stream);
 	return true;
@@ -50,8 +50,8 @@ bool t_obelisk_marker::read(std::streambuf& stream)
 bool t_obelisk_marker::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, 0);
-	put<long>(stream, m_position.row);
-	put<long>(stream, m_position.column);
+	put<unsigned long>(stream, m_position.row);
+	put<unsigned long>(stream, m_position.column);
 	put<unsigned char>(stream, m_position.level);
 	put<unsigned short>(stream, m_radius);
 	return true;

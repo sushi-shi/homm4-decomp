@@ -27,7 +27,7 @@ t_campaign_file::~t_campaign_file()
 
 bool t_campaign_file::read(std::streambuf& stream)
 {
-	int version = get<int>(stream); // nobody looks at the version
+	int version = get<long>(stream); // nobody looks at the version
 
 	m_data_buffer->read(stream);
 	return true;

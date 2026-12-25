@@ -71,13 +71,13 @@ bool t_combat_header_table::read(std::streambuf& stream)
 {
 	try
 	{
-		m_month = get<long>(stream);
-		m_day = get<long>(stream);
-		m_year = get<long>(stream);
-		m_hour = get<long>(stream);
-		m_minute = get<long>(stream);
+		m_month = get<unsigned long>(stream);
+		m_day = get<unsigned long>(stream);
+		m_year = get<unsigned long>(stream);
+		m_hour = get<unsigned long>(stream);
+		m_minute = get<unsigned long>(stream);
 
-		long count = get<long>(stream);
+		long count = get<unsigned long>(stream);
 
 		m_obstacles.resize(count);
 
@@ -98,7 +98,7 @@ bool t_combat_header_table::read(std::streambuf& stream)
 
 void t_combat_header_table::read_string(std::streambuf& stream, std::string& text)
 {
-	long length = get<long>(stream);
+	long length = get<unsigned long>(stream);
 
 	text.resize(length);
 

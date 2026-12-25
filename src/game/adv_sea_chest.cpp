@@ -60,6 +60,8 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 			t_basic_dialog*                            dialog = new t_basic_dialog(0);
 
 			text = get_text("Artifact");
+			// Retail bug: the name comes without its article, unlike in the other chests: "you
+			// find Ring of Speed inside".
 			text = replace_keywords(text, "%an_artifact", artifact.get_name(false));
 			dialog->set_text(text);
 			window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), dialog, false);
@@ -138,17 +140,17 @@ void t_adv_sea_chest::initialize(t_adventure_map& map)
 	}
 }
 
-bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
-{
-	m_artifact = get<t_artifact_type>(stream);
-	m_gold = get<int>(stream);
-	return true;
-}
-
 bool t_adv_sea_chest::write(std::streambuf& stream) const
 {
 	put<t_artifact_type>(stream, m_artifact);
 	put<int>(stream, m_gold);
+	return true;
+}
+
+bool t_adv_sea_chest::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
+{
+	m_artifact = get<t_artifact_type>(stream);
+	m_gold = get<int>(stream);
 	return true;
 }
 

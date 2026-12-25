@@ -11,48 +11,51 @@
 static int const k_width = 300;
 static int const k_height = 50;
 
-static t_external_string const k_text_free_materials("free_materials.cheats");
-static t_external_string const k_text_auto_play("auto_play.cheats");
-static t_external_string const k_text_win_combat("win_combat.cheats");
-static t_external_string const k_text_lose_combat("lose_combat.cheats");
-static t_external_string const k_text_elven_chainmail("elven_chainmail.cheats");
-static t_external_string const k_text_dagger_of_despair("dagger_of_despair.cheats");
-static t_external_string const k_text_sword_of_the_gods("sword_of_the_gods.cheats");
-static t_external_string const k_text_ring_of_greater_negation("ring_of_greater_negation.cheats");
-static t_external_string const k_text_crusaders("crusaders.cheats");
-static t_external_string const k_text_champions("champions.cheats");
-static t_external_string const k_text_minotaur("minotaur.cheats");
-static t_external_string const k_text_angels("angels.cheats");
-static t_external_string const k_text_dwarves("dwarves.cheats");
-static t_external_string const k_text_magi("magi.cheats");
-static t_external_string const k_text_titans("titans.cheats");
-static t_external_string const k_text_vampires("vampires.cheats");
-static t_external_string const k_text_devils("devils.cheats");
-static t_external_string const k_text_trolls("trolls.cheats");
-static t_external_string const k_text_nightmares("nightmares.cheats");
-static t_external_string const k_text_black_dragons("black_dragons.cheats");
-static t_external_string const k_text_sprites("sprites.cheats");
-static t_external_string const k_text_wolves("wolves.cheats");
-static t_external_string const k_text_elves("elves.cheats");
-static t_external_string const k_text_unicorn("unicorn.cheats");
-static t_external_string const k_text_phoenix("phoenix.cheats");
-static t_external_string const k_text_ogre_magi("ogre_magi.cheats");
-static t_external_string const k_text_behemoth("behemoth.cheats");
-static t_external_string const k_text_sea_monster("sea_monster.cheats");
-static t_external_string const k_text_shroud_fow("shroud_fow.cheats");
-static t_external_string const k_text_gain_skill("gain_skill.cheats");
-static t_external_string const k_text_increase_level("increase_level.cheats");
-static t_external_string const k_text_learn_spells("learn_spells.cheats");
-static t_external_string const k_text_lose_scenario("lose_scenario.cheats");
-static t_external_string const k_text_unlimited_movement("unlimited_movement.cheats");
-static t_external_string const k_text_win_scenario("win_scenario.cheats");
-static t_external_string const k_text_max_luck("max_luck.cheats");
-static t_external_string const k_text_max_morale("max_morale.cheats");
-static t_external_string const k_text_reveal_puzzle_map("reveal_puzzle_map.cheats");
-static t_external_string const k_text_tatooed_white_trash("tatooed_white_trash.cheats");
-static t_external_string const k_text_build_all_buildings("build_all_buildings.cheats");
-static t_external_string const k_text_access_cheat_menu("access_cheat_menu.cheats");
-static t_external_string const k_text_old_man_jack("old_man_jack.cheats");
+namespace
+{
+t_external_string const k_text_free_materials("free_materials.cheats");
+t_external_string const k_text_auto_play("auto_play.cheats");
+t_external_string const k_text_win_combat("win_combat.cheats");
+t_external_string const k_text_lose_combat("lose_combat.cheats");
+t_external_string const k_text_elven_chainmail("elven_chainmail.cheats");
+t_external_string const k_text_dagger_of_despair("dagger_of_despair.cheats");
+t_external_string const k_text_sword_of_the_gods("sword_of_the_gods.cheats");
+t_external_string const k_text_ring_of_greater_negation("ring_of_greater_negation.cheats");
+t_external_string const k_text_crusaders("crusaders.cheats");
+t_external_string const k_text_champions("champions.cheats");
+t_external_string const k_text_minotaur("minotaur.cheats");
+t_external_string const k_text_angels("angels.cheats");
+t_external_string const k_text_dwarves("dwarves.cheats");
+t_external_string const k_text_magi("magi.cheats");
+t_external_string const k_text_titans("titans.cheats");
+t_external_string const k_text_vampires("vampires.cheats");
+t_external_string const k_text_devils("devils.cheats");
+t_external_string const k_text_trolls("trolls.cheats");
+t_external_string const k_text_nightmares("nightmares.cheats");
+t_external_string const k_text_black_dragons("black_dragons.cheats");
+t_external_string const k_text_sprites("sprites.cheats");
+t_external_string const k_text_wolves("wolves.cheats");
+t_external_string const k_text_elves("elves.cheats");
+t_external_string const k_text_unicorn("unicorn.cheats");
+t_external_string const k_text_phoenix("phoenix.cheats");
+t_external_string const k_text_ogre_magi("ogre_magi.cheats");
+t_external_string const k_text_behemoth("behemoth.cheats");
+t_external_string const k_text_sea_monster("sea_monster.cheats");
+t_external_string const k_text_shroud_fow("shroud_fow.cheats");
+t_external_string const k_text_gain_skill("gain_skill.cheats");
+t_external_string const k_text_increase_level("increase_level.cheats");
+t_external_string const k_text_learn_spells("learn_spells.cheats");
+t_external_string const k_text_lose_scenario("lose_scenario.cheats");
+t_external_string const k_text_unlimited_movement("unlimited_movement.cheats");
+t_external_string const k_text_win_scenario("win_scenario.cheats");
+t_external_string const k_text_max_luck("max_luck.cheats");
+t_external_string const k_text_max_morale("max_morale.cheats");
+t_external_string const k_text_reveal_puzzle_map("reveal_puzzle_map.cheats");
+t_external_string const k_text_tattooed_white_trash("tatooed_white_trash.cheats");
+t_external_string const k_text_build_all_buildings("build_all_buildings.cheats");
+t_external_string const k_text_access_cheat_menu("access_cheat_menu.cheats");
+t_external_string const k_text_old_man_jack("old_man_jack.cheats");
+}
 
 t_dialog_cheat::t_dialog_cheat(t_window* window, t_adventure_map* map)
 	: t_window(k_invisible, window), m_window(window), m_map(map)
@@ -173,7 +176,7 @@ void t_dialog_cheat::cheat_input_finished(t_text_edit_window* window)
 		do_cheat(k_cheat_max_morale);
 	else if (string_insensitive_compare(text, k_text_reveal_puzzle_map) == 0)
 		do_cheat(k_cheat_reveal_puzzle_map);
-	else if (string_insensitive_compare(text, k_text_tatooed_white_trash) == 0)
+	else if (string_insensitive_compare(text, k_text_tattooed_white_trash) == 0)
 		do_cheat(k_cheat_tatooed_white_trash);
 	else if (string_insensitive_compare(text, k_text_build_all_buildings) == 0)
 		do_cheat(k_cheat_build_all_buildings);

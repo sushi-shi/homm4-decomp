@@ -44,16 +44,16 @@ void t_button_group::select(int index)
 	m_buttons[index]->set_pressed(true);
 }
 
+// Never called.
+void t_button_group::set_visible(int index, bool visible)
+{
+	m_buttons[index]->set_visible(visible);
+}
+
 void t_button_group::set_visible(bool visible)
 {
 	std::vector<t_counted_ptr<t_toggle_button> >::iterator current;
 
 	for (current = m_buttons.begin(); current != m_buttons.end(); current++)
 		(*current)->set_visible(visible);
-}
-
-// Never called.
-void t_button_group::set_visible(int index, bool visible)
-{
-	m_buttons[index]->set_visible(visible);
 }

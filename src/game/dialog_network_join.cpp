@@ -107,6 +107,7 @@ namespace
 	{
 		bool operator()(t_server_info const& left, t_server_info const& right) const
 		{
+			// Right only with the strcmp of Visual C++ 6, which returns -1, 0 or 1.
 			return strcmp(left.map_name.c_str(), right.map_name.c_str()) == -1;
 		}
 	};
@@ -131,6 +132,7 @@ namespace
 	{
 		bool operator()(t_server_info const& left, t_server_info const& right) const
 		{
+			// As with the names of the maps: any number below 0 is meant.
 			return strcmp(left.server_name.c_str(), right.server_name.c_str()) == -1;
 		}
 	};
@@ -292,6 +294,9 @@ void t_network_join::lan_clicked(t_button* button)
 	enumerate_servers();
 }
 
+// Retail bug: m_is_tcp_ip stays set when the player cancels the dialog. Who then joins a game of
+// the local network reads 450 bytes of each piece of a message, but the host puts up to 65,536 into
+// one. Long messages, such as the game itself at the start, never become complete.
 void t_network_join::specific_ip_clicked(t_button* button)
 {
 	m_is_tcp_ip = true;
@@ -397,6 +402,8 @@ void t_network_join::show_password(bool is_visible)
 	m_password_edit->set_visible(is_visible);
 }
 
+// Retail bug: show_password empties the field also if the game was selected before. The first click
+// of a double click does that, so whoever has typed the password can join only with "Go".
 void t_network_join::select_server(int row)
 {
 	m_selection->move(m_row_positions[row]);
@@ -756,7 +763,7 @@ void t_network_join::create_server_rows()
 
 bool t_network_join::process_message(t_counted_ptr<t_network_message> message)
 {
-	if (get<int>(*message) == k_message_host_found)
+	if (get<t_network_message_type>(*message) == k_message_host_found)
 		update_servers();
 	return false;
 }

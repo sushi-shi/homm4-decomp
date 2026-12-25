@@ -14,7 +14,18 @@ struct t_attack_angle
 	int            path_cost; // of the way to the position, 0 if the creature stands there
 };
 
-bool operator<(t_attack_angle const& left, t_attack_angle const& right);
+inline bool operator<(t_attack_angle const& left, t_attack_angle const& right)
+{
+	if (left.angle < right.angle)
+		return true;
+	if (left.angle > right.angle)
+		return false;
+	if (left.position.row < right.position.row)
+		return true;
+	if (left.position.row > right.position.row)
+		return false;
+	return left.position.column < right.position.column;
+}
 
 class t_attack_angle_list : public std::vector<t_attack_angle>
 {

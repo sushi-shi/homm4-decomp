@@ -20,7 +20,7 @@ enum t_stat_type
 	k_stat_sand_mastery,
 	k_stat_dirt_mastery,
 	k_stat_unknown_15,
-	k_stat_count
+	k_stat_type_count
 };
 
 int const k_max_luck = 10; // the least is -10, for the morale too

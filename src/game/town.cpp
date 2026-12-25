@@ -1460,6 +1460,10 @@ void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 static t_external_string const k_lost_town("town_lost_town.misc");
 static t_external_string const k_captured_town("town_captured_town.misc");
 
+// The town changes hands before the script for a lost combat runs, so the owner in it is the new
+// one. In a mine and a garrison the script runs first and sees the old one.
+//
+// Retail bug: in a hot seat game the one who takes the town reads the message for the loser, too.
 void t_town::captured(t_army* army, t_adventure_frame* frame)
 {
 	t_player*                      old_owner = get_owner();
@@ -1758,6 +1762,8 @@ t_army_array* t_town::get_adjacent_armies()
 	return result;
 }
 
+// Retail bug: the grail building of Might promises more growth for the player's other Strongholds.
+// It gives it to the player's towns of every kind.
 int t_town::get_growth(t_town_building building) const
 {
 	t_player* owner = get_owner(); // Never read
@@ -2242,8 +2248,8 @@ void t_town::destroy()
 	t_abstract_town::destroy();
 }
 
-// Retail bug: the loop goes one hall too far, so a town that can come to a city hall
-// counts as little as a village.
+// Retail bug: the loop ends one hall behind the best one. So a town that can come to a city hall
+// counts as a village, one that can come to a town hall as a city, and a village as a town.
 void t_town::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_owned_adv_object::place(map, point);
@@ -2575,12 +2581,11 @@ void t_town::create_spells(std::bitset<k_spell_count> const& required_spells,
 
 			for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 			{
-				if (required_spells[spell] && get_spell_alignment(spell) == alignment && get_spell_level(spell) == level)
-				{
-					add_spell(spell, spells, chosen_spells, map);
-					if (--count == 0)
-						break;
-				}
+				if (!required_spells[spell] || get_spell_alignment(spell) != alignment || get_spell_level(spell) != level)
+					continue;
+				add_spell(spell, spells, chosen_spells, map);
+				if (--count == 0)
+					break;
 			}
 			assert(count >= 0);
 
@@ -2636,6 +2641,9 @@ void t_town::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 	run_army_info_window(this, frame);
 }
 
+// Retail bug: the Great Library, the grail building of Order, opens all levels in every town of
+// Order that the player has, but it is asked only here, and only create_building() and initialize()
+// come here. So another town gets its spells no sooner than something is built there.
 void t_town::update_spells()
 {
 	bool has_library[k_town_type_count];
@@ -2806,7 +2814,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		m_portal_creature = static_cast<t_creature_type>(get<short>(stream));
-		m_portal_experience = get<long>(stream);
+		m_portal_experience = get<int>(stream);
 	}
 	if (version < 2)
 	{
@@ -2900,9 +2908,9 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	else
 	{
 		if (has(k_building_grove) || has(k_building_arena) || has(k_building_academy))
-			m_single_use_id = get<long>(stream);
+			m_single_use_id = get<int>(stream);
 		if (has(k_building_training_grounds))
-			m_training_grounds_id = get<long>(stream);
+			m_training_grounds_id = get<int>(stream);
 	}
 	if (version == 8 || version == 9)
 	{
@@ -2922,7 +2930,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 			t_hero*         hero = new t_hero;
 
 			prisoner.hero = hero;
-			prisoner.player_number = get<long>(stream);
+			prisoner.player_number = get<int>(stream);
 			prisoner.hero->read(stream);
 			m_prisoners.push_back(prisoner);
 		}
@@ -2988,6 +2996,8 @@ void t_town::execute_script(t_town_scriptable_event event, t_army* army)
 	frame->update();
 }
 
+// Retail bug: the owner must be the player whose day begins, so the events for "no player" of a
+// town that nobody owns never run.
 bool t_town::process_timed_events(t_adventure_map& map, bool new_day)
 {
 	bool result = false;
@@ -3189,6 +3199,9 @@ static void add_pathing_destinations(t_adventure_map const* map, int level, t_ad
 
 // An army can go on by ship from a town with a shipyard. The computer also thinks of the ships that
 // it could build after it has taken the town.
+//
+// Retail bug: it does so for an army without a hero, too, which cannot take a town. A shipyard asks
+// for the hero (t_adv_shipyard::pathing_destination_query).
 void t_town::pathing_destination_query(t_adventure_path_point const& point, t_adventure_path_finder& finder) const
 {
 	if (!has(k_building_shipyard))
@@ -3243,6 +3256,7 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	}
 }
 
+// Retail bug: the player whose turn it is gets the ship, which can be an ally of the owner.
 bool t_town::build_ship() const
 {
 	t_adv_map_point position;
@@ -3670,9 +3684,9 @@ void t_town::on_end_turn()
 
 float t_town::ai_activation_value_drop(t_creature_array const& army) const
 {
-	if (!same_team(get_owner(), army.get_owner()) && !empty())
-		return value_lost_in_combat(&army, this, true);
-	return 0;
+	if (same_team(get_owner(), army.get_owner()) || empty())
+		return 0;
+	return value_lost_in_combat(&army, this, true);
 }
 
 void t_town::apply_building_delay()

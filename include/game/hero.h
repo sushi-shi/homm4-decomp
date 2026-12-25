@@ -162,6 +162,7 @@ public:
 		m_scroll_spells.set(spell);
 	}
 	int         ai_get_total_offense(t_offense_type type) const;
+	void        ai_start_turn(t_creature_array const* army);
 	bool        can_add_experience(t_player* player) const; // not above the highest level of the map
 	bool        can_learn(t_skill const& skill) const;
 	bool        can_learn(t_spell spell) const;
@@ -346,19 +347,18 @@ private:
 	bool read_triggerable_events_from_map(std::streambuf& stream, int version);
 	bool write_events(std::streambuf& stream) const;
 
-	// Never read: always -1. The members stand in the order of the alphabet, so its name
-	// begins with "ai" as well.
-	int                                                     m_unknown_9c;
-	int                                                     m_ai_spell_offense; // less than 0 until it is computed
+	// Never read: always -1. Only ai_start_turn() sets it, which nobody calls.
+	int                                                     m_ai_player_number;
+	int                                                     m_ai_spell_offense; // always 0 or -1, nothing computes it
 	int                                                     m_ai_importance;
 	t_town_type                                             m_alignment;
-	t_artifact                                              m_artifacts[k_artifact_slot_count]; // what the hero wears
+	t_artifact                                              m_artifacts[k_artifact_slot_hero_count]; // what the hero wears
 	std::string                                             m_biography;
 	int                                                     m_biography_id;
 	std::bitset<k_spell_count>                              m_book_spells; // of the books that the hero wears
 	t_counted_ptr<t_ownable_built_in_event>                 m_built_in_events[k_hero_scriptable_event_count];
 	std::vector<t_counted_ptr<t_ownable_continuous_event> > m_continuous_events;
-	std::string                                             m_model_name; // empty for the model of the town
+	std::string                                             m_model_name; // without a file of this name: like others of the town
 	std::string                                             m_ranged_model_name;
 	bool                                                    m_is_dead;
 	std::set<int>                                           m_eluded_armies;

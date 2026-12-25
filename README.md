@@ -21,12 +21,16 @@ This branch is generated. To change something, see
 | [vendor](vendor) | zlib and the headers of Bink and Miles |
 
 - [Errors in the original game](docs/bugs.md)
+- [How the computer plays, and what goes wrong](docs/computer-players.md)
+- [Quick combat, and what it leaves out](docs/quick-combat.md)
+- [What the texts promise and what the game does](docs/texts-and-effects.md)
+- [What stays when the turn passes](docs/turn-change.md)
 - [Cheats, hidden things and cut features](docs/cut-features.md)
 - [What the archives still remember of older versions](docs/old-members.md)
 - [What came from Heroes III](docs/heroes3.md)
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
-- [File formats](docs/formats/README.md)
+- [File formats](docs/formats/README.md), [what goes along in a campaign](docs/formats/campaigns.md) and the [messages of the network game](docs/formats/network.md)
 - [How to build the closest version to the original](docs/exact-build.md)
 
 The names of classes, functions and global variables are nearly all the
@@ -78,6 +82,9 @@ cmake -S . -B build -G Ninja \
   -DHOMM4_DIRECTX_DIR=/path/to/homm4-toolchain-directx-8.0/directx
 cmake --build build
 ```
+
+Linking comes last and can take some minutes without a word. Wine uses its
+normal folder, `~/.wine`, unless you set `WINEPREFIX`.
 
 On Windows, run this in a Visual C++ 6.0 command prompt with the DirectX SDK
 in front on `INCLUDE` and `LIB`, and leave out the two folders.

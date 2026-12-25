@@ -38,7 +38,7 @@ unsigned short t_caravan_memory_cache::get_version() const
 	return m_version;
 }
 
-inline bool t_caravan_memory_cache::read(std::streambuf& stream)
+bool t_caravan_memory_cache::read(std::streambuf& stream)
 {
 	bool has_data = get<bool>(stream);
 
@@ -54,7 +54,7 @@ inline bool t_caravan_memory_cache::read(std::streambuf& stream)
 	return true;
 }
 
-inline bool t_caravan_memory_cache::write(std::streambuf& stream)
+bool t_caravan_memory_cache::write(std::streambuf& stream)
 {
 	if (m_data == 0)
 		put<bool>(stream, false);

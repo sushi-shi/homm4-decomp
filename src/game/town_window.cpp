@@ -122,14 +122,14 @@ static t_external_string const k_hotkeys_marketplace("marketplace.hot_keys");
 namespace
 {
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
-	t_sound_cache g_current_music; // that played before the town was opened
+	t_sound_cache g_current_music; // Never read: what played before the music of the town
 
 	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
 	int const    k_highlight_brightness = 384;   // in parts of 256
 	int const    k_mage_guild_count = 5;
 	int const    k_library_count = 2;
 
-	// Remembers the music that plays and begins that of the town.
+	// Begins the music of the town.
 	void set_town_music(t_town_type type)
 	{
 		static t_sound_cache const k_music[k_town_type_count] = {
@@ -295,6 +295,11 @@ namespace
 	};
 }
 
+double const get_scale_factor()
+{
+	return get_main_window_rect().width() * k_scale_per_pixel;
+}
+
 t_backdrop_caches::t_backdrop_caches(double scale)
 {
 	std::string    name;
@@ -365,6 +370,7 @@ t_town_animation_array::t_town_animation_array(double scale)
 	}
 }
 
+// The name has to be there: a missing one gets the place of the next layer.
 t_screen_point t_layout_cache_data::get_unscaled_origin(std::string const& name) const
 {
 	std::vector<t_layer_origin>::const_iterator origin = std::lower_bound(m_origins.begin(), m_origins.end(), name,
@@ -458,11 +464,6 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
 			return;
 		}
 	}
-}
-
-double const get_scale_factor()
-{
-	return get_main_window_rect().width() * k_scale_per_pixel;
 }
 
 // The images for the size of the main window, which are made when a town is first shown with it.
@@ -702,6 +703,7 @@ void t_town_window::create_buttons()
 	create_dwelling_icons();
 }
 
+// The height is not used.
 void t_town_window::create_building_image(t_town_building building, int height)
 {
 	t_town_type              type = m_town->get_type();
@@ -1082,6 +1084,8 @@ void t_town_window::creature_double_click(t_creature_array_window* window, int s
 	}
 }
 
+// Retail bug: without an army beside the town the button is hidden, but a hidden button still hears
+// its key. So the arrow down ends the program in a town whose owner has eight armies elsewhere.
 void t_town_window::move_down_click(t_button* button)
 {
 	assert(m_garrison_window != 0);
@@ -1843,6 +1847,7 @@ void t_town_window::create_dwelling_icons()
 	layer = m_bitmaps->find("creature_portrait_rings");
 	if (layer != 0)
 	{
+		// The parent keeps it.
 		t_bitmap_layer_window* rings = new t_bitmap_layer_window(layer, -origin, m_background);
 	}
 	for (i = 0; i < k_dwelling_icon_count; i++)
@@ -1996,6 +2001,8 @@ void t_town_window::display_growth_breakdown_window(t_button* button, t_town_bui
 	m_town->display_growth_breakdown_window(building, this);
 }
 
+// Retail bug: unlike the other buttons of the town it does not ask can_act(). In the turn of
+// another player of a network game it seems to work, and with the next map all is as before.
 void t_town_window::skeleton_transformer(t_button* button)
 {
 	t_counted_ptr<t_skeleton_transformer_window> window
@@ -2013,6 +2020,8 @@ void t_town_window::on_close()
 	g_cheats_window = 0;
 }
 
+// Retail bug: a freed hero goes into the garrison, and nothing draws the garrison anew. The hero
+// is seen there only after the next change of the garrison or when the town is opened again.
 void t_town_window::prison(t_button* button)
 {
 	if (m_frame->can_act() && same_team(m_town->get_owner(), &m_town->get_map()->get_local_player()))
@@ -2310,7 +2319,7 @@ void t_town_window::check_for_grail()
 					slot = k;
 				}
 			}
-			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_count;
+			for (t_artifact_slot worn_slot = t_artifact_slot(0); artifact == 0 && worn_slot < k_artifact_slot_hero_count;
 			     enum_incr(worn_slot))
 			{
 				t_artifact const& worn_artifact = stack.get_artifact(worn_slot);
@@ -2403,6 +2412,9 @@ void t_town_window::update_nobility_display()
 
 static t_external_string const k_no_lords("town.no_lords");
 static t_external_string const k_choose_lord_not_owner("town.choose_lord_not_owner");
+
+// Retail bug: the growth of the creatures can be another one now, but the balloons of the dwellings
+// keep the old number, because nothing calls set_dwelling_icons().
 void t_town_window::choose_lord()
 {
 	if (!m_frame->can_act())
@@ -2425,7 +2437,7 @@ void t_town_window::choose_lord()
 		armies[1] = &m_army->get_creatures();
 	else
 		armies[1] = 0;
-	for (i = 0; i < 2; i++)
+	for (i = 0; i < ELEMENTS_OF(armies); i++)
 	{
 		if (armies[i] == 0 || armies[i]->get_owner_number() != m_town->get_owner_number())
 			continue;
@@ -2552,6 +2564,8 @@ void t_town_window::caravan_view()
 		dialog->run_modal();
 }
 
+// Retail bug: the arrows to the left and right do not know which row the mouse has chosen. After a
+// click on a creature of the visiting army they go on in the garrison.
 bool t_town_window::key_down(t_key_event event)
 {
 	assert(m_town != 0);

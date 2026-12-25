@@ -99,61 +99,6 @@ static inline int find_next_color(bool const* is_present, int color)
 	return -1;
 }
 
-// The host can begin when all persons are ready.
-inline void t_network_setup::update_begin_button()
-{
-	if (!m_is_host)
-		return;
-	if (m_local_panel == 0)
-	{
-		m_begin_button->enable(false);
-		return;
-	}
-	for (int i = 1; i < k_panel_count; i++)
-	{
-		t_player_panel& panel = m_panels[i];
-
-		if (panel.is_taken() && !panel.is_ready())
-		{
-			m_begin_button->enable(false);
-			return;
-		}
-	}
-	m_begin_button->enable(true);
-}
-
-inline void t_network_setup::add_chat_message(std::string const& name, std::string const& text)
-{
-	if (name.size() != 0 || text.size() != 0)
-		add_chat_line(format_string("%s : %s\n", name.c_str(), text.c_str()));
-}
-
-inline void t_network_setup::lock_free_panels(bool locked)
-{
-	for (int i = 1; i <= k_last_panel; i++)
-	{
-		t_player_panel& panel = m_panels[i];
-
-		if (panel.can_be_human() && !panel.is_taken())
-		{
-			panel.get_human_button()->set_locked(locked);
-			panel.set_name_dimmed(locked);
-		}
-	}
-}
-
-inline t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
-{
-	for (int i = 0; i < m_player_count; i++)
-	{
-		t_player_panel& panel = m_panels[i + 1];
-
-		if (panel.get_network_id() == id)
-			return &panel;
-	}
-	return 0;
-}
-
 t_network_setup::t_network_setup(t_window* parent)
 	: t_window(k_invisible, parent), m_is_host(false), m_is_saved_game(false), m_shows_address(false)
 {
@@ -689,7 +634,7 @@ void t_network_setup::guards_clicked(t_button* button)
 
 void t_network_setup::password_clicked(t_button* button)
 {
-	t_counted_ptr<t_network_message> message = new t_network_message(k_message_password);
+	t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_protection);
 
 	put(*message, button->is_pressed());
 	get_network_manager()->send(0, message);
@@ -701,6 +646,9 @@ void t_network_setup::kick_clicked(int index, t_button* button)
 }
 
 // A player without a name gets that of the color.
+//
+// Retail bug: this is called only at the enter key. A name that is typed without it is never sent,
+// and the game begins with the old one, because it takes the names that the host has.
 void t_network_setup::name_edited(int index, t_text_edit_window* window)
 {
 	std::string name = window->get_text();
@@ -726,6 +674,29 @@ void t_network_setup::name_edited(int index, t_text_edit_window* window)
 	get_network_manager()->send(0, message);
 }
 
+// The host can begin when all persons are ready.
+void t_network_setup::update_begin_button()
+{
+	if (!m_is_host)
+		return;
+	if (m_local_panel == 0)
+	{
+		m_begin_button->enable(false);
+		return;
+	}
+	for (int i = 1; i < k_panel_count; i++)
+	{
+		t_player_panel& panel = m_panels[i];
+
+		if (panel.is_taken() && !panel.is_ready())
+		{
+			m_begin_button->enable(false);
+			return;
+		}
+	}
+	m_begin_button->enable(true);
+}
+
 void t_network_setup::ready_clicked(int index, t_button* button)
 {
 	bool is_ready = button->is_pressed();
@@ -738,6 +709,20 @@ void t_network_setup::ready_clicked(int index, t_button* button)
 	*message << is_ready;
 	get_network_manager()->send(0, message);
 	update_begin_button();
+}
+
+void t_network_setup::lock_free_panels(bool locked)
+{
+	for (int i = 1; i <= k_last_panel; i++)
+	{
+		t_player_panel& panel = m_panels[i];
+
+		if (panel.can_be_human() && !panel.is_taken())
+		{
+			panel.get_human_button()->set_locked(locked);
+			panel.set_name_dimmed(locked);
+		}
+	}
 }
 
 // The host decides who gets a line; the others have to ask.
@@ -895,6 +880,12 @@ void t_network_setup::add_chat_line(std::string const& line)
 	m_chat_window->set_text(text);
 	if (m_chat_lines.size() > m_visible_chat_lines)
 		m_chat_window->set_scroll_position(m_chat_window->get_row_count() - m_visible_chat_lines);
+}
+
+void t_network_setup::add_chat_message(std::string const& name, std::string const& text)
+{
+	if (name.size() != 0 || text.size() != 0)
+		add_chat_line(format_string("%s : %s\n", name.c_str(), text.c_str()));
 }
 
 void t_network_setup::chat_entered(t_text_edit_window* window)
@@ -1065,7 +1056,7 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 		set_guards_move(get<bool>(*message));
 		return true;
 
-	case k_message_password:
+	case k_message_password_protection:
 		m_password_button->set_pressed(get<bool>(*message));
 		return true;
 
@@ -1089,6 +1080,18 @@ bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 	default:
 		return false;
 	}
+}
+
+t_network_setup::t_player_panel* t_network_setup::find_panel(unsigned long id)
+{
+	for (int i = 0; i < m_player_count; i++)
+	{
+		t_player_panel& panel = m_panels[i + 1];
+
+		if (panel.get_network_id() == id)
+			return &panel;
+	}
+	return 0;
 }
 
 void t_network_setup::receive_name(t_counted_ptr<t_network_message> message)
@@ -1283,6 +1286,9 @@ bool t_network_setup::receive_setup(t_counted_ptr<t_network_message> message_ptr
 }
 
 // Only the host gets these.
+//
+// Retail bug: nobody asks whether the sender has a line already. Who clicks on a second one before
+// the answer for the first has come gets both, and the game cannot begin until both are ready.
 void t_network_setup::receive_position_request(t_counted_ptr<t_network_message> message)
 {
 	int  index;

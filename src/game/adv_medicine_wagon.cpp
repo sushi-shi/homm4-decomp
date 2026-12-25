@@ -97,6 +97,7 @@ void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const&
 	}
 }
 
+// The help text speaks of "a potion or two"; there are two or three.
 void t_adv_medicine_wagon::initialize(t_adventure_map& map)
 {
 	int count = random(2, 3);

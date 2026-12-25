@@ -1,7 +1,7 @@
 // What a search for a path over the adventure map is for. It decides which armies and
 // objects stand in the way.
 //
-// Where no armies are named, only those of the own team block.
+// The names say who searches. Where no armies are named, only those of the own team block.
 #ifndef PATH_SEARCH_TYPE_H
 #define PATH_SEARCH_TYPE_H
 

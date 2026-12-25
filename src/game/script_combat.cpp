@@ -14,7 +14,7 @@
 
 namespace
 {
-	int const k_last_backpack_place = 32000;
+	int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
 }
 
 // The combat between the creatures of the script, which attack, and the army.
@@ -187,7 +187,7 @@ bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_
 		int                             backpack_count = stack.get_backpack_count();
 
 		for (int j = 0; j < backpack_count; j++)
-			creature->add_to_backpack(stack.get_backpack_slot(j), k_last_backpack_place);
+			creature->add_to_backpack(stack.get_backpack_slot(j), k_front_of_backpack);
 		opponents.swap(creature, i);
 	}
 

@@ -129,6 +129,11 @@ void t_adventure_map_window::left_button_down(t_mouse_event const& event)
 	}
 }
 
+// Retail bug: the end of a drag counts as a click, too. The army gets a way to that cell, or a
+// spell that waits for its target is cast there or put away.
+//
+// Retail bug: it does not ask whether the button was pressed here. The release after a double click
+// in the overview of the kingdom gives the army that was just selected a new way.
 void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 {
 	assert(m_frame != 0);
@@ -840,7 +845,7 @@ void t_adventure_map_window::clear_spell_targeter()
 
 void t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter> targeter)
 {
-	assert(targeter);
+	assert(targeter.get());
 	assert(m_adventure_map);
 	m_spell_targeter = targeter;
 	update_cursor();

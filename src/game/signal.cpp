@@ -48,7 +48,7 @@ bool t_signal::wait_for_message(int milliseconds)
 	if (PeekMessage(&message, 0, 0, 0, PM_NOREMOVE))
 		return false;
 
-	DWORD result = MsgWaitForMultipleObjects(1, &m_data->m_event, FALSE, milliseconds, QS_ALLINPUT);
+	DWORD result = MsgWaitForMultipleObjects(1, &m_data->m_event, FALSE, milliseconds, QS_ALLEVENTS);
 
 	return result == WAIT_OBJECT_0;
 }

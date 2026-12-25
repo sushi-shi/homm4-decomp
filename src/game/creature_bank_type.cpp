@@ -36,13 +36,13 @@ namespace
 		k_keywords, k_keywords + k_keyword_count, k_bank_type_count, t_creature_bank_type(-1));
 }
 
-t_creature_bank_type get_creature_bank_type(std::string const& keyword)
-{
-	return k_bank_map[keyword];
-}
-
 // Never called.
 std::string get_keyword(t_creature_bank_type type)
 {
 	return k_bank_map[type];
+}
+
+t_creature_bank_type get_creature_bank_type(std::string const& keyword)
+{
+	return k_bank_map[keyword];
 }

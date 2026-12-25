@@ -21,26 +21,34 @@ namespace
 
 		double m_scale;
 	};
+}
 
-	t_combat_object_model_cache_data::t_combat_object_model_cache_data(std::string const& name, double scale)
-		: t_abstract_resource_cache_data<t_compound_object_model>(name), m_scale(scale)
-	{
-	}
+t_combat_object_model_cache::t_combat_object_model_cache(std::string const& name, double scale)
+{
+	set(new t_combat_object_model_cache_data(name, scale));
+}
 
-	char const* t_combat_object_model_cache_data::get_prefix() const
-	{
-		return t_resource_traits<t_combat_object_model_24>::prefix;
-	}
+t_combat_object_model_cache_data::t_combat_object_model_cache_data(std::string const& name, double scale)
+	: t_abstract_resource_cache_data<t_compound_object_model>(name), m_scale(scale)
+{
+}
 
-	t_compound_object_model* t_combat_object_model_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
-	{
-		t_combat_object_model_24 model;
+char const* t_combat_object_model_cache_data::get_prefix() const
+{
+	return t_resource_traits<t_combat_object_model_24>::prefix;
+}
 
-		if (!model.read(stream))
-			return 0;
-		return new t_compound_object_model(model, m_scale);
-	}
+t_compound_object_model* t_combat_object_model_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
+{
+	t_combat_object_model_24 model;
 
+	if (!model.read(stream))
+		return 0;
+	return new t_compound_object_model(model, m_scale);
+}
+
+namespace
+{
 	struct t_key
 	{
 		bool operator<(t_key const& other) const
@@ -59,11 +67,6 @@ namespace
 	};
 
 	typedef std::map<t_key, t_combat_object_model_cache> t_cache_map;
-}
-
-t_combat_object_model_cache::t_combat_object_model_cache(std::string const& name, double scale)
-{
-	set(new t_combat_object_model_cache_data(name, scale));
 }
 
 t_combat_object_model_cache get_combat_object_model_cache(std::string const& name, double scale)

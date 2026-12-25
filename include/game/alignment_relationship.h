@@ -8,7 +8,7 @@
 enum t_alignment_relationship
 {
 	k_alignment_same,
-	k_alignment_adjacent, // neighbours in the circle
+	k_alignment_adjacent, // neighbors in the circle
 	k_alignment_might,    // one of the two is might
 	k_alignment_opposed
 };

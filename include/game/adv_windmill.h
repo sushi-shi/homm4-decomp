@@ -1,4 +1,4 @@
-// A windmill gives some material of chance to its owner each week.
+// A windmill gives its owner some units of a random material each week.
 #ifndef ADV_WINDMILL_H
 #define ADV_WINDMILL_H
 

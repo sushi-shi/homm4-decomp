@@ -695,6 +695,8 @@ void t_creature_bank::add_value(int days, t_adventure_map& map)
 		set_reward();
 }
 
+// Retail bug: a lair and a pyramid have no materials at the start, only artifacts. What the
+// artifacts leave of the value of the start is lost: 1560 of 4060 gold in a new lair.
 void t_creature_bank::set_reward()
 {
 	int                  start_shares = 0;
@@ -820,6 +822,11 @@ bool t_creature_bank::read(std::streambuf& stream, t_qualified_adv_object_type c
 
 // Retail bug: this is the reward of the start and not m_value, so the computer player does not see
 // that a bank has grown.
+//
+// Retail bug: the guards get the owner of the army and not no owner. So the estimate takes them for
+// the army of another player, not for a neutral one: the defender has the advantage, and the bonus
+// of the computer players against neutral armies is left out. The combat itself counts it. The
+// magic dampeners of the attacker's towns protect the guards here, too.
 float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	if (empty())
@@ -843,6 +850,7 @@ float t_creature_bank::ai_value(t_adventure_ai const& ai, t_creature_array const
 	}
 }
 
+// Retail bug: the same wrong owner as in ai_value().
 float t_creature_bank::ai_activation_value_drop(t_creature_array const& army) const
 {
 	if (empty())

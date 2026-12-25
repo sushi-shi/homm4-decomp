@@ -171,6 +171,7 @@ long t_network_manager::handle_message(unsigned long message_id, void* message)
 	case DPN_MSGID_ASYNC_OP_COMPLETE:
 		if (static_cast<DPNMSG_ASYNC_OP_COMPLETE*>(message)->hAsyncOp == m_host_search)
 		{
+			// Never read: neither the member nor the message.
 			m_host_search_finished = true;
 			m_host_search = 0;
 			add_message(new t_network_message(k_message_host_search_finished));

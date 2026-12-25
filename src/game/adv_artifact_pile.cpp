@@ -152,7 +152,7 @@ bool t_adv_artifact_pile::is_good_creation_point(t_adv_map_point point, t_counte
 	if (!map->is_valid(point))
 		return false;
 
-	t_adventure_tile const& tile = map->get_adv_tile(point);
+	t_adventure_tile const& tile = (*map)[point];
 	int                     count = tile.get_intersecting_object_count();
 
 	for (int i = 0; i < count; i++)

@@ -802,6 +802,7 @@ t_combat_creature_list t_sacrifice::get_targets(t_screen_point const& point) con
 	return targets;
 }
 
+// Never called.
 int t_sacrifice::get_value(t_combat_creature* creature) const
 {
 	return 0;

@@ -23,7 +23,7 @@ namespace
 	void strip_invalid_artifacts(t_hero_carryover_data& hero, t_carryover_data& data, t_artifact_set const& allowed,
 	                             t_player_color color)
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact const& artifact = hero.get_artifact(slot);
 
@@ -60,6 +60,10 @@ t_carryover_hero::t_carryover_hero(std::string const& model_name)
 	            t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
 }
 
+// Without a hero of this name, or without any hero left, the place stays empty and nobody says so.
+//
+// Retail bug: nobody calls record_hero_usage() for the hero, as initialize() does for those of a
+// map. So a hero from a tavern who came along can stand in a tavern of this map once more.
 void t_carryover_hero::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_carryover_data* data = map.build_carry_out_data().get();

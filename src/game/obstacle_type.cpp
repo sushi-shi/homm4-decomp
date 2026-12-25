@@ -4,7 +4,6 @@
 
 #include "elements_of.h"
 #include "enum_map.h"
-#include "screen_point.h"
 
 namespace
 {

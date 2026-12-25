@@ -319,6 +319,9 @@ void t_recruit_dialog::create_text()
 }
 
 // The movement in cells of the battlefield. The window of a creature in combat shows a third of it.
+// Retail bug: attack and defense are cut off, and most tenths are a little too small as a float. So
+// 31 of the 74 creatures show one less here than in the window of the castle, which rounds: the
+// bandit has 8 and 8, not 9 and 9.
 void t_recruit_dialog::set_stats()
 {
 	m_damage_text->set_text(format_string("%i-%i", m_traits->damage_low, m_traits->damage_high));
@@ -399,7 +402,7 @@ void t_recruit_dialog::set_cost_windows(std::vector<t_text_window*>& texts, t_ma
 }
 
 static t_external_string const k_text_recruit_creatures("recruit_creatures.recruit");
-static t_external_string const k_text_cost_per("cost_per.recruit");
+static t_external_string const k_text_cost_per("cost_per.recruit"); // Never read
 
 void t_recruit_dialog::set_creature(t_creature_type type, int available, int cost)
 {

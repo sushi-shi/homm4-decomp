@@ -200,6 +200,8 @@ void t_spell_sparks::cast(t_counted_ptr<t_combat_creature> caster, t_direction d
 	}
 }
 
+// Retail bug: a creature with Magic Mirror throws the spell of its own hero back at the hero, as in
+// t_area_spell::execute.
 void t_spell_sparks::execute(t_combat_creature& target)
 {
 	t_counted_ptr<t_combat_spell> hold = this; // the battlefield forgets the spell now
@@ -223,6 +225,7 @@ void t_spell_sparks::execute(t_combat_creature& target)
 	}
 }
 
+// Never called.
 int t_spell_sparks::get_value(t_combat_creature*) const
 {
 	return 100;

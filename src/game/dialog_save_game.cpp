@@ -76,6 +76,16 @@ void t_dialog_save_game::name_change(t_text_edit_window* window)
 	m_save_button->enable(enabled);
 }
 
+void t_dialog_save_game::name_finished(t_text_edit_window* window)
+{
+	finish();
+}
+
+void t_dialog_save_game::save_click(t_button* button)
+{
+	finish();
+}
+
 static t_external_string const k_text_overwrite("overwrite.dialog");
 
 void t_dialog_save_game::finish()
@@ -97,14 +107,4 @@ void t_dialog_save_game::finish()
 	}
 	m_modal_result = 1;
 	close();
-}
-
-void t_dialog_save_game::save_click(t_button* button)
-{
-	finish();
-}
-
-void t_dialog_save_game::name_finished(t_text_edit_window* window)
-{
-	finish();
 }

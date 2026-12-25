@@ -30,12 +30,14 @@ enum t_town_scriptable_event
 
 class t_external_string;
 class t_hero;
-class t_ownable_built_in_event;
-class t_ownable_continuous_event;
-class t_ownable_timed_event;
-class t_ownable_triggerable_event;
 class t_progress_handler;
 class t_skill_set;
+
+// The events that a player gives a town, in the order in which they are read and written.
+class t_ownable_built_in_event;
+class t_ownable_timed_event;
+class t_ownable_triggerable_event;
+class t_ownable_continuous_event;
 
 extern t_external_string const k_named_object_balloon_help; // "%name" and "%type" of a town
 

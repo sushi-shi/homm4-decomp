@@ -284,6 +284,9 @@ bool t_divine_intervention::cast_on(t_counted_ptr<t_combat_creature> caster, t_c
 
 // Retail bug: with more power than needed only the wounds count. So the hit points of a dead hero
 // count nothing, and what regeneration would heal anyway counts.
+//
+// The prediction of the combat leaves out the dead, so a dead hero keeps the losses that were
+// predicted for it while it lived. If it was expected to live, the spell is worth nothing.
 double t_divine_intervention::ai_weight(t_combat_creature const& target) const
 {
 	t_battlefield&          battlefield = m_battlefield;
@@ -711,7 +714,7 @@ double t_spell_mana_flare::get_cancel_weight(t_combat_creature const& target) co
 
 namespace
 {
-// The game calls the spell Sacred Ground.
+// The game shows the spell as Necromancy Ward. Its keyword in the table is "sacred ground".
 class t_spell_necromancy_ward : public t_mass_only_spell
 {
 public:
@@ -862,14 +865,15 @@ bool t_life_drain::cast_on(t_counted_ptr<t_combat_creature> caster, t_counted_pt
 	return true;
 }
 
-double t_life_drain::get_cancel_weight(t_combat_creature const&) const
-{
-	return 0.0;
-}
-
+// Never called.
 int t_life_drain::get_value(t_combat_creature*) const
 {
 	return 10;
+}
+
+double t_life_drain::get_cancel_weight(t_combat_creature const&) const
+{
+	return 0.0;
 }
 
 void t_life_drain::receive_life(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_combat_action_message message)

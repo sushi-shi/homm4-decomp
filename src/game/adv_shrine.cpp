@@ -56,6 +56,7 @@ namespace
 		return result;
 	}
 
+	// If the map forbids all spells of the shrine, it teaches a forbidden one.
 	t_spell pick_spell(t_town_type alignment, int level, std::bitset<k_spell_count> const& allowed_spells, t_adventure_map& map)
 	{
 		assert(alignment >= 0 && alignment < k_town_type_count);
@@ -283,6 +284,7 @@ void t_adv_shrine::right_click(t_mouse_event const& event, t_adventure_frame* fr
 float t_adv_shrine::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	float value = 0;
+
 	if (m_visited[get_player_number(army)])
 	{
 		// Retail bug: this sum is lost, so a computer player sees no value in a shrine that it has
@@ -363,9 +365,8 @@ bool t_random_adv_shrine::preplacement(t_adventure_map& map, int pass)
 	case t_linkage_data::k_link_not_ready:
 		return true;
 	default:
-		// k_link_random, the answer for every object without a link, comes here too, so a debug build
-		// stops at every ordinary random shrine.
 		assert(false);
+	case t_linkage_data::k_link_random:
 		m_alignment = random(k_town_might);
 		break;
 	}

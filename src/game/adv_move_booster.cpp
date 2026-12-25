@@ -136,6 +136,7 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 	int days;
 
 	get_bonus(army, amount, days);
+	// A longer time counts as a week.
 	if (days > k_days_in_week)
 		days = k_days_in_week;
 
@@ -234,6 +235,7 @@ void t_adv_pathfinder::get_bonus(t_creature_array const& army, int& amount, int&
 	float steps_in_a_day = army.get_max_movement() / cost;
 	int   steps = army.get_map()->get_ai().get_rough_coverage() * steps_in_a_day; // on such terrain
 
+	// The army crosses at least two cells of it.
 	if (steps < 2)
 		steps = 2;
 	amount = (cost - 100) * steps;

@@ -295,6 +295,10 @@ void t_castle_gate::remove(t_battlefield& battlefield)
 		battlefield.remove_gate(*it);
 }
 
+// Retail bug: apply_damage takes at most 50 off the gate, but nobody has told add_damage. So a
+// blow of 100 or more against the whole gate of a citadel plays the sound of the destruction, and
+// the gate stands on with half of its points. In the same way 150 or more against the gate of a
+// castle.
 void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_message const& message)
 {
 	static t_gate_sound_set const flinch_sounds("flinch");

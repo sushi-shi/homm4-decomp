@@ -165,6 +165,7 @@ t_external_string const k_text_campaign("main_menu_campaign.misc");
 t_external_string const k_text_tutorial("main_menu_tutorial.misc");
 t_external_string const k_text_loading("loading.dialog");
 t_external_string const k_text_receiving("receiving.dialog");
+// Retail bug: the game has no text of this name, so the player reads the name.
 t_external_string const k_text_general_failure("multiplayer_msg_general_failure");
 t_external_string const k_text_multiplayer_message("main_menu_multiplayer_message.misc"); // Unused
 t_external_string const k_text_host_game("main_menu_host_game");
@@ -178,17 +179,19 @@ t_external_string const k_text_tcpip("main_menu_tcpip");
 t_external_string const k_text_lan("main_menu_lan");
 t_external_string const k_text_establishing("multiplayer_msg_establishing");
 t_external_string const k_text_failed_connection("multiplayer_msg_failed_connection");
+// Retail bug: the game has no text of this name, so the player reads the name.
 t_external_string const k_text_no_connection("multiplayer_join_no_connection_selected");
 t_external_string const k_text_failed_listening("multiplayer_host_failed_start_listening");
 t_external_string const k_text_awaiting_state("multiplayer_awaiting_state");
+// Retail bug: the game has no text of this name, so the player reads the name.
 t_external_string const k_text_creation_failure("multiplayer_creation_failure");
 t_external_string const k_text_settings("main_menu_settings.misc");
 t_external_string const k_text_high_score("main_menu_high_score.misc");
 t_external_string const k_text_replay_intro("main_menu_replay_intro.misc");
 t_external_string const k_text_replay_storm_intro("main_menu_replay_intro.storm_misc");
 t_external_string const k_text_replay_x2_intro("main_menu_replay_intro.x2_misc");
-t_external_string const k_text_credits_item("main_menu_credits.misc");
-t_external_string const k_text_credits("credits.main_menu");
+t_external_string const k_text_credits("main_menu_credits.misc");
+t_external_string const k_text_game_credits("credits.main_menu");
 t_external_string const k_text_invalid_password("multiplayer_invalid_password");
 t_external_string const k_text_old_version("multiplayer_load_old_version");
 }
@@ -1152,6 +1155,8 @@ t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure
 	                      map->get_turn_duration_index(), map->get_carry_in_data(), map->guards_can_move(), false);
 }
 
+// The map after the one that was won. Unset after the last one, and also after "Cancel" in the
+// window of the next map. Then the victory is lost, for nothing has saved it.
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished)
 {
 	assert(map.is_multi_scenario());
@@ -1561,6 +1566,8 @@ void t_main_menu::net_host(bool is_new_game)
 			t_network_player_map           players(setups);
 			t_counted_ptr<t_adventure_map> map = read_saved_game_file(this, header, dialog->get_full_name(), &players);
 
+			// Retail bug: only here the connection stays open. The other players wait at a message
+			// without a button until the host begins or loads another game.
 			if (map == 0)
 				return;
 			else
@@ -1613,7 +1620,7 @@ void t_main_menu::options_clicked(t_button* button)
 	if (expansion >= k_winds_of_war && cinematic_exists(k_intro_names[k_winds_of_war]))
 		menu->add_item(k_text_replay_x2_intro,
 		               add_argument(bound_handler(*this, &t_main_menu::replay_intro_clicked), k_winds_of_war));
-	menu->add_item(k_text_credits_item, bound_handler(*this, &t_main_menu::credits_clicked));
+	menu->add_item(k_text_credits, bound_handler(*this, &t_main_menu::credits_clicked));
 	menu->open(to_client(button->get_screen_rect()).top_left());
 }
 
@@ -1662,7 +1669,7 @@ void t_main_menu::credits_clicked()
 	t_cinematic_window*  window = new t_cinematic_window(this);
 	int                  i;
 
-	window->init_text_only(k_text_credits, rect, 90000, t_pixel_24(255, 255, 255), true, t_pixel_24(0, 0, 0));
+	window->init_text_only(k_text_game_credits, rect, 90000, t_pixel_24(255, 255, 255), true, t_pixel_24(0, 0, 0));
 	for (i = 0; i < k_item_count; i++)
 		m_items[i].set_visible(false);
 
@@ -1755,7 +1762,7 @@ void t_main_menu::net_wrong_password(t_network_message* message)
 
 bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 {
-	switch (get<int>(*message))
+	switch (get<t_network_message_type>(*message))
 	{
 	case k_message_connected:
 		net_async_connected(get<int>(*message));
@@ -1779,7 +1786,7 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 	case k_message_wrong_password:
 		net_wrong_password(message.get());
 		return true;
-	case k_message_password_canceled:
+	case k_message_password_cancelled:
 		net_password_cancelled(message.get());
 		return true;
 	default:
@@ -1787,6 +1794,9 @@ bool t_main_menu::process_message(t_counted_ptr<t_network_message> message)
 	}
 }
 
+// Retail bug: this runs inside the handling of a message, and until it returns no other one is
+// handled. If the game begins with a computer player of this computer who attacks a human
+// elsewhere, the answer never comes.
 void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> message)
 {
 	DEBUG_MESSAGE("net_start_receive_game\n");
@@ -1801,6 +1811,7 @@ void t_main_menu::net_start_receive_game(t_counted_ptr<t_network_message> messag
 	if (map == 0)
 	{
 		get_network_manager()->terminate();
+		// Retail bug: read_network_game has shown this message already, so it comes twice.
 		ok_dialog(k_text_general_failure);
 		return;
 	}
@@ -1842,7 +1853,7 @@ void t_main_menu::net_enter_password(t_network_message* message)
 
 	if (result == 0)
 	{
-		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_canceled);
+		t_counted_ptr<t_network_message> answer = new t_network_message(k_message_password_cancelled);
 
 		put(*answer, static_cast<unsigned char>(color));
 		get_network_manager()->send(0, answer);

@@ -31,7 +31,7 @@ public:
 	}
 	t_artifact const& get_artifact(t_artifact_slot slot) const
 	{
-		assert(slot >= 0 && slot < k_artifact_slot_count);
+		assert(slot >= 0 && slot < k_artifact_slot_hero_count);
 		return m_artifacts[slot];
 	}
 	std::vector<t_artifact> const& get_backpack() const
@@ -48,7 +48,7 @@ public:
 	}
 	int get_bonus(t_stat_type stat_type) const
 	{
-		assert(stat_type >= 0 && stat_type < k_stat_count);
+		assert(stat_type >= 0 && stat_type < k_stat_type_count);
 		return m_bonuses[stat_type];
 	}
 	int get_experience() const
@@ -95,7 +95,7 @@ public:
 	}
 	void set_artifact(t_artifact_slot slot, t_artifact const& artifact)
 	{
-		assert(slot >= 0 && slot < k_artifact_slot_count);
+		assert(slot >= 0 && slot < k_artifact_slot_hero_count);
 		m_artifacts[slot] = artifact;
 	}
 	void set_backpack(std::vector<t_artifact> const& backpack)
@@ -110,9 +110,9 @@ public:
 	{
 		m_biography_id = biography_id;
 	}
-	void set_bonuses(int const (&bonuses)[k_stat_count])
+	void set_bonuses(int const (&bonuses)[k_stat_type_count])
 	{
-		std::copy(bonuses, bonuses + k_stat_count, m_bonuses);
+		std::copy(bonuses, bonuses + k_stat_type_count, m_bonuses);
 	}
 	void set_experience(int experience)
 	{
@@ -164,11 +164,11 @@ public:
 
 private:
 	t_town_type                m_alignment;
-	t_artifact                 m_artifacts[k_artifact_slot_count];
+	t_artifact                 m_artifacts[k_artifact_slot_hero_count];
 	std::vector<t_artifact>    m_backpack;
 	std::string                m_biography;
 	int                        m_biography_id;
-	int                        m_bonuses[k_stat_count];
+	int                        m_bonuses[k_stat_type_count];
 	int                        m_experience;
 	t_hero_class               m_class;
 	bool                       m_is_male;

@@ -235,6 +235,11 @@ bool t_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_handler* h
 	return true;
 }
 
+int t_adv_dwelling::get_version() const
+{
+	return k_version;
+}
+
 bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	if (version < 1)
@@ -266,11 +271,6 @@ bool t_adv_dwelling::read(std::streambuf& stream, t_qualified_adv_object_type co
 	if (version < 5)
 		m_population = m_population * k_population_unit / k_old_population_unit;
 	return true;
-}
-
-int t_adv_dwelling::get_version() const
-{
-	return k_version;
 }
 
 // Retail bug: who has visited the dwelling is not saved, as it is for the blacksmith, the mine and
@@ -317,9 +317,10 @@ namespace
 	t_external_string const k_text_no_room("no_room.dwelling");
 }
 
-// Retail bug: the music that is stopped here comes back only after an ally is refused or the guards
-// are attacked. If the player recruits, or does not want to fight, it is silent until an army or a
-// town is selected. In front of a guarded dwelling the sound of recruiting is played twice.
+// Retail bug: in front of a guarded dwelling the sound of recruiting is played twice.
+//
+// Where this function returns without play_music, the music still comes back:
+// t_adventure_map::post_trigger plays that of the ground after every visit.
 void t_adv_dwelling::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)
 {
@@ -587,6 +588,9 @@ void t_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 		get_owner()->add(this);
 }
 
+// Retail bug: a week brings half of the growth in creatures, but `count` is that in the units of
+// the population, 14 for a creature. So a dwelling that is not the player's own is worth what it
+// gives in 14 weeks. A mine counts for three days.
 float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	t_player* player = army.get_owner();
@@ -672,6 +676,8 @@ bool t_random_adv_dwelling::read_from_map(std::streambuf& stream, t_progress_han
 	return true;
 }
 
+// Retail bug: a dwelling that belongs to a player from the start has no guards, but a random one
+// keeps them. They let the owner in and fight the other players.
 void t_random_adv_dwelling::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_counted_ptr<t_adv_dwelling> dwelling = new t_adv_dwelling(m_creature_type, get_player_color());

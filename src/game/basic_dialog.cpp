@@ -43,7 +43,7 @@ static t_dialog_box_cache k_large_text_background("text_background.large");
 
 extern t_bitmap_group_cache const k_frame_52("button.frame_52");
 
-extern t_bitmap_group_cache const k_spell_frames("icons.spell_frames");
+extern t_bitmap_group_cache const k_spell_frames("icons.spell_frames"); // Never read
 
 t_basic_dialog::t_basic_dialog(t_window* parent)
 	: t_dialog_box(parent), m_color(0, 0, 0)

@@ -38,6 +38,8 @@ std::string const& get_road_type_name(t_road_type type);
 std::string const& get_rock_terrain_type_description(t_rock_terrain_type type);
 std::string const& get_rock_terrain_type_name(t_rock_terrain_type type);
 
+int const k_terrain_subtype_max = 2;
+
 // The first nine terrains have two variants, for example dry and lush grass, or snow and ice.
 inline int get_terrain_subtype_count(t_terrain_type terrain)
 {

@@ -246,6 +246,9 @@ bool t_network_peer::get_player_info(unsigned long player_id, t_network_player_i
 
 // Retail bug: an answer from a game that has started removes the first game of
 // the list, not that game.
+//
+// Retail bug: each answer adds two references to the address of its sender, one in
+// t_network_address::set and one here, and nobody gives them back.
 void t_network_peer::add_host(DPNMSG_ENUM_HOSTS_RESPONSE const* message)
 {
 	DPN_APPLICATION_DESC const* description = message->pApplicationDescription;
@@ -324,6 +327,8 @@ bool t_network_peer::enumerate_hosts(t_network_address const& address, unsigned 
 	return result == DPNSUCCESS_PENDING || result == DPN_OK;
 }
 
+// Retail bug: the name is that of the moment of joining. Nobody handles DPN_MSGID_PEER_INFO, so who
+// takes another name in the setup keeps the old one in the list for kicking and in the chat menu.
 t_network_player_info t_network_peer::add_player(unsigned long player_id)
 {
 	t_network_player_info info;

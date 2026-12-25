@@ -61,10 +61,13 @@ namespace
 
 	t_object_factory<t_stationary_adventure_object> const k_default_factory;
 
+	// Never called: no class registers itself for a minor subtype. Retail bug: the operands of the
+	// difference stand the wrong way round. That is right for the next free minor subtype alone;
+	// for a later one the count is zero or less.
 	void t_subtype_table::add(int minor_subtype, t_object_factory_base const* factory)
 	{
 		if (minor_subtype >= m_factories.size())
-			m_factories.insert(m_factories.end(), minor_subtype - m_factories.size() + 1, 0);
+			m_factories.insert(m_factories.end(), m_factories.size() - minor_subtype + 1, 0);
 		m_factories[minor_subtype] = factory;
 	}
 

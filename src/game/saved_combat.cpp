@@ -127,6 +127,13 @@ bool t_saved_combat::write(std::streambuf& stream) const
 	return m_battlefield->write(stream);
 }
 
+// Goes on with the combat, and then with the turn.
+//
+// Retail bug: a combat of an army without a player, at the end of the day, is followed by the new
+// day alone (t_adventure_map::resume_turn). What do_end_turn does for the first player is left out:
+// a human gets no message and no automatic save, caravans come a day later, and the timed events of
+// the day never happen. The armies that had moved before the combat may move once more, too, with
+// what they have left of their movement.
 bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 {
 	t_turn_duration_timer_suspender   suspender(frame->get_turn_duration_timer());

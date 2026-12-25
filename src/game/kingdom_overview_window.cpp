@@ -445,6 +445,14 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 	set_bar_height(value, maximum, experience_bar, experience_image, experience_window);
 }
 
+void t_kingdom_overview_window::clear_army_list()
+{
+	m_army_list_window->close();
+	m_army_list_window = 0;
+	m_army_highlight = 0;
+	m_army_frames.clear();
+}
+
 // Retail bug: the frame around the selected army stays where it is when the list moves.
 void t_kingdom_overview_window::show_army_list_screen(int position)
 {
@@ -495,6 +503,8 @@ void t_kingdom_overview_window::army_list_scrollbar_move(t_scrollbar* scrollbar,
 	show_army_list_screen(position);
 }
 
+// Retail bug: the click on the first hero at the end also moves the map to that hero. So the map
+// stands elsewhere after the window has been opened and closed.
 void t_kingdom_overview_window::create_hero_list_screen()
 {
 	t_screen_rect          rect = m_layout->find("views")->get_rect();
@@ -1078,6 +1088,13 @@ void t_kingdom_overview_window::create_town_frame(t_town* town)
 	window = new t_town_creature_window(rect.top_left(), creatures, frame);
 }
 
+void t_kingdom_overview_window::clear_town_list()
+{
+	m_town_list_window->close();
+	m_town_list_window = 0;
+	m_town_frames.clear();
+}
+
 void t_kingdom_overview_window::show_town_list_screen(int position)
 {
 	t_screen_point point(0, 0);
@@ -1127,6 +1144,9 @@ void t_kingdom_overview_window::hide_town_list_screen()
 	m_town_list_window->set_visible(false);
 }
 
+// Retail bug: a list that needs no scrollbar leaves the handler of the list before in it. If that
+// one was scrolled down, set_position(0) calls the handler, which shows the old list again, over
+// the new one. The same in the two functions below.
 void t_kingdom_overview_window::hero_list_click(t_button* button)
 {
 	hide_army_list_screen();

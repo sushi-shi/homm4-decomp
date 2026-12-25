@@ -139,6 +139,21 @@ The order of the objects changes when a creature moves, and these numbers with i
 
 A creature of an army has its side and place there, and not its own number; one that was summoned has kind and number.
 
+## What a campaign keeps
+
+A saved game of a campaign has it twice: what came into the map, and what will go out of it. For other campaigns it stands in
+`Data/carryover.dat`, an [archive](archives.md) that the game makes itself. Each campaign that is won gets a member with its
+name (`t_multi_scenario_campaign_file_header::save_carryover_data`), also one that gives nothing away:
+
+```text
+cross_campaign_carryover.internal.<name of the campaign>.h4d
+    version 1(2)  1(1)  buffer { artifacts, heroes, 0 scores }     others may take its heroes
+    version 1(2)  0(1)                                             it is only won
+```
+
+    homm4-oracle list Data/carryover.dat
+    homm4-oracle show Data/carryover.dat "cross_campaign_carryover.internal.<name>.h4d"
+
 ## What is written without being set
 
 Two saved games of the same moment differ in their bytes. Two runs with the same moves and the same random numbers saved
@@ -158,6 +173,117 @@ Two saved games of the same moment differ in their bytes. Two runs with the same
 
 They come again in the packed parts. The random numbers are not among them: the header has their state, and the game goes on
 from there. Games with other random numbers differ in much more.
+
+## What a saved game forgets
+
+A field that `write` leaves out has the value after loading that the constructor or `place` gives it. All 241 classes that
+write themselves were compared with their members: 955 members, of which about 350 are not in the file. For most of them that
+is right, because they are worked out again or belong to the screen. The tables say what happens to the others.
+
+**In a network game all of this happens at every change of the turn**, because the computer whose turn begins takes the
+whole map from an image in the form of a saved game (`net_map_replace`, `net_map_delta`).
+
+### Lost, and one can notice it
+
+| Class and `write` | Member | What follows |
+| --- | --- | --- |
+| `t_player` | `m_battle_score`, `m_battles_won`, `m_quests_completed` | the score at the end counts only what came after the last loading |
+| `t_adventure_map` | `m_is_cheater` | who has cheated is an honest player again |
+| `t_army` | `m_sleeping` | sleeping armies are awake |
+| `t_army` | `m_trigger_location`, where the army has set off the events last | `read` takes `m_position` for it, but only `place` sets that, afterwards. So closing the window of the army sets off a placed event or a quest gate under it once more |
+| `t_adv_dwelling` | `m_visited` | a right click no longer tells how many creatures wait there |
+| `t_weekly_generator` | `m_production` | what the next week brings is drawn again. The same file always draws the same, because the state of the random numbers is in it; a game that is loaded and saved again draws anew |
+| `t_adv_windmill` | none: material and amount are in the file | `place` draws them again all the same. Only the days until it has something again survive |
+| `t_adventure_ai` | `m_rough_coverage` | Pathfinding is worth nothing to computer players |
+| `t_abstract_combat_creature` | `m_influence_immunities` | the creature's own immunities stand in their place, so the Helm of Seeing protects only the one who wears it |
+| `t_combat_creature` | who gives an influence and who receives it, `m_in_water`, `m_terrain_bonus` | bonuses stay when the hero who gives them dies, and go wrong when one moves; moat and brush count only from the next step |
+| `t_battlefield` | `m_used_town_gate`, `m_removed_creatures` | an army that has left by Town Gate is lost with the combat |
+| `t_saved_combat` | how far the end of the day had come | see below |
+
+A combat can also begin when all players have ended their turns, because an army without a player attacks. If that one is
+saved, the map knows only that it is the turn of these armies (`m_is_neutral_turn`). After the combat
+`t_adventure_map::resume_turn` ends the day:
+
+```text
+without loading                              after loading
+the armies that are left move                all of them, also those that had moved, with what they have left
+new day, next player                         the same
+Mire halves the movement of a hero           -    it does a day later
+message of the month, days to victory        -
+timed events of the new day                  -    they never come
+caravans arrive                              -    they come a day later
+automatic save                               -
+```
+
+### Saved, but too short
+
+| Where | In the file | What follows |
+| --- | --- | --- |
+| variables of the scripts | 16 bits of 32 | 100,000 is -31,072 after loading |
+| script that takes creatures from a dwelling | 16 bits without a sign | a loss of 5 becomes a gain of 65,531 |
+| script that takes luck or morale | 8 bits without a sign | a loss of 1 becomes a gain of 255 |
+| script for attributes of heroes | 8 bits | only -128 to 127 survive |
+| combat in a coliseum | two armies without their players | the game breaks off when it loads this |
+
+### Lost, and hardly anybody will notice
+
+| Class | Member | What follows |
+| --- | --- | --- |
+| `t_player` | `m_fractional_funds` | less than one gold piece |
+| `t_town` | `m_last_visiting_army` | the window of the town chooses the army itself |
+| `t_adventure_map` | `m_spell_counts` | how often each spell was handed out: a creature bank that fills up can give one that came before |
+| `t_continuous_event` | `m_name` | nobody asks for it once the map is read |
+| shrines, universities, Beastmaster's Huts, schools of magic | the skills and spells that the map allows, prefers or demands | what they teach is drawn already, and is saved |
+| `t_magi_hut`, `t_mine`, `t_adv_idol_of_fortune` | `m_guards_text`, `m_gives_luck` | they are set at each visit |
+| `t_battlefield` | the order of `m_creatures` | of two stacks of one side with the same speed the other one can come first, if both stand equally far down on the screen |
+| `t_battlefield_cell` | `m_has_gate`: the bridge of an open gate lies here | the cell counts as moat, and to go over a moat costs what grass does |
+| `t_combat_creature` | `m_cheating_state` | a hero whom a cheat has changed looks and fights like before |
+| `t_battlefield` | `m_auto_combat`, a spell being aimed | nothing: both are off whenever one can save |
+| `t_combat_creature_ai_data` | `is_nudged`: the creature was asked to make way | it can be asked again |
+
+### Worked out again
+
+| When | What |
+| --- | --- |
+| `read` | class of a hero, spells from the artifacts of a hero, set of a combined artifact, kind of a script |
+| `place` of each object | all lists by player, by team and by map (armies, towns, mines, garrisons, dwellings, sanctuaries, lighthouses, obelisks, gateways, whirlpools, shipyards); what lies on a cell, and the height of a bridge; color of border guards and keymasters; income |
+| `read_postplacement`, when all are placed | what points to another object: the town of a hero with Nobility, places with a name, partners of subterranean gates |
+| `update_state` | picture and range of sight of an army |
+| when needed | the way of an army, from its destination |
+| `t_adventure_ai::start_turn` | all that the computer player thinks about the map, but for the two fields that it saves and `m_rough_coverage` |
+| `t_battlefield::read` | the objects on each cell, walls and gate, creatures by side; the stack of a creature by side and place, or by kind and number |
+| `t_combat_window` | labels, models, active spells, what threatens what |
+
+Cursors, windows, pictures, sounds, shaders and marks belong to the screen and are not in the file. The one exception is the
+kind of cursor in a combat, `m_cursor_mode`: it is saved, and then `set_acting` sets the usual one of the creature.
+
+### In the file, but nobody asks for it
+
+| Class | Member |
+| --- | --- |
+| `t_player`, `t_hero`, `t_abstract_town`, `t_adventure_map` | `m_ai_importance` of a player, a hero, a town; `m_artifact_importance`, `m_parchment_importance`, `m_scroll_importance`. The author of a map can choose them, but only the importance of an army has an effect: the computer player does not divide its creatures among others (`build_initial_armies`) |
+| `t_adv_windmill` | material and amount, see above |
+| `t_battlefield`, `t_saved_combat` | `m_cursor_mode`, see above; `m_seed`, which `choose_action` draws again outside of network games |
+| `t_castle_gate` | hit points: `read` takes those of its level |
+| `t_combat_creature` | `m_unused_values` |
+| `t_army`, `t_respawn_point` | `m_initial_growth`, `m_growth`: the experience that the army should gain in a day |
+| `t_ownable_timed_event` | `m_has_executed` |
+| `t_adv_tree_of_knowledge`, `t_adventure_object_memory_cache` | `m_unused_flags`, `m_unused_flag` |
+| `t_fragment`, `t_aligned_bonus_base` | what the pieces of the Statue of Legion belong to, and what the five supreme artifacts give to the creatures of an alignment |
+
+### Older versions
+
+The readers follow the version of the file, so an older order or size does no harm. These parts lose something:
+
+- 21 and 22 have the events of the replay in front of the copies of the objects, from 23 on it is the other way round.
+- Before 30 the start and the destination of a way in the replay, and the origin of a Teleport, are read and lost: the game
+  writes them into a copy.
+- Before 38 what goes on to the next map is what came from the one before.
+- 44 alone has the scores of a campaign in the map. Their days count as 0.
+- Before 53 the turn begins with its full time.
+- Combats: before version 2 of `t_saved_combat` the random numbers are drawn anew. Before version 2 of `t_battlefield` the
+  inside of a castle begins 3 rows behind the wall, before 5 the objects get new numbers, and before 6 the game takes the
+  sides that have a creature under Sanctuary for those that have cast it.
 
 ## What the game makes of odd files
 

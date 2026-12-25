@@ -477,6 +477,7 @@ void t_creature_array::learn_spells(t_town const* town)
 		m_stacks[i]->learn_spells(town);
 }
 
+// Retail bug: a dead hero counts for the mixture, too, also in combat.
 int t_creature_array::get_morale(t_town_type alignment) const
 {
 	static int k_adjustments[] = { 0, -1, -2, -5 };
@@ -572,8 +573,8 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	}
 	if (version >= 1)
 	{
-		m_initial_location.row = get<int>(stream);
-		m_initial_location.column = get<int>(stream);
+		m_initial_location.row = get<long>(stream);
+		m_initial_location.column = get<long>(stream);
 		m_initial_location.level = get<signed char>(stream);
 		m_initial_location.on_bridge = get<unsigned char>(stream) != 0;
 		m_patrol_type = t_patrol_type(get<unsigned char>(stream));
@@ -709,6 +710,8 @@ int t_creature_array::get_experience_value() const
 
 static t_external_string const k_max_level_reached_multiple("max_level_reached_multiple.misc");
 
+// A hero above the limit loses what is too much, and the others get it. That happens only if a map
+// sets such a hero, or a hero brings a higher level from the map before.
 void t_creature_array::add_experience(int experience, t_adventure_frame* frame, bool equally)
 {
 	int weights[k_size];
@@ -1391,6 +1394,8 @@ bool t_creature_array::is_alive() const
 	return false;
 }
 
+// Retail bug: a dead hero still sees hidden armies. get_stealth_level() and the scouting range
+// leave the dead out.
 t_skill_mastery t_creature_array::get_anti_stealth_level() const
 {
 	t_skill_mastery result = k_mastery_none;
@@ -1486,7 +1491,15 @@ void t_creature_array::check_hero_levels(bool show_dialogs)
 static int const k_ranged_slots[] = { 3, 1, 5 };
 static int const k_melee_slots[] = { 2, 4, 0, 6 };
 
-static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count);
+static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
+{
+	for (int i = 0; i < count; i++)
+	{
+		if (army[slots[i]].can_add(type))
+			return slots[i];
+	}
+	return -1;
+}
 
 void add_start_creature(t_creature_array& army, t_town_type town, t_town_building building)
 {
@@ -1512,12 +1525,3 @@ void add_start_creature(t_creature_array& army, t_town_type town, t_town_buildin
 		army.add(type, count, slot);
 }
 
-static int choose_slot(t_creature_array const& army, t_creature_type type, int const* slots, int count)
-{
-	for (int i = 0; i < count; i++)
-	{
-		if (army[slots[i]].can_add(type))
-			return slots[i];
-	}
-	return -1;
-}

@@ -28,16 +28,16 @@ namespace
 {
 	t_bitmap_group_cache g_layout_cache("dialog.high_score");
 	t_bitmap_group_cache g_difficulty_icons("icons.difficulty_60"); // Unused
-}
 
-static t_external_string const k_text_reset("reset.high_score");
-static t_external_string const k_text_standard("standard.high_score");
-static t_external_string const k_text_campaign("campaign.high_score");
-static t_external_string const k_text_next("next.high_score");
-static t_external_string const k_text_title("title.high_score");
-static t_external_string const k_text_score("score.high_score");
-static t_external_string const k_text_days("days.high_score");
-static t_external_string const k_text_confirm_reset("confirm_reset.high_score");
+	t_external_string const k_text_reset("reset.high_score");
+	t_external_string const k_text_standard("standard.high_score");
+	t_external_string const k_text_campaign("campaign.high_score");
+	t_external_string const k_text_next("next.high_score");
+	t_external_string const k_text_title("title.high_score");
+	t_external_string const k_text_score("score.high_score");
+	t_external_string const k_text_days("days.high_score");
+	t_external_string const k_text_confirm_reset("confirm_reset.high_score");
+}
 
 class t_high_score_dialog::t_impl
 {

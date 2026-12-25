@@ -51,11 +51,11 @@ struct t_resource_dir_entry
 	}
 
 	int         m_offset;
-	int         m_date;
+	long        m_date;
 	std::string m_name;
 	std::string m_directory;
 	std::string m_alias;                 // of an entry that has no data of its own: the name of the one it stands for
-	int         m_compression;
+	long        m_compression;
 
 private:
 	int           m_length;

@@ -22,7 +22,6 @@
 #include "spell_properties.h"
 
 // How much of the enemy army belongs to the town, from 0 to 1.
-static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment);
 
 bool t_combat_spell_single_target::begin_casting()
 {
@@ -579,6 +578,8 @@ public:
 t_combat_spell_registration<t_spell_bloodlust> k_bloodlust_registration(k_spell_bloodlust);
 }
 
+// Retail bug: the damage of shots counts too, though the spell helps only in hand to hand combat.
+// So the computer casts it on shooters, who have nothing of it. For Precision only shots count.
 double t_spell_bloodlust::ai_weight(t_combat_creature const& target) const
 {
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
@@ -977,10 +978,15 @@ double t_spell_curse::get_cancel_weight(t_combat_creature const& target) const
 	if (get_approximate_lifespan(m_battlefield, target) < 2)
 		return 0.0;
 
+	// Retail bug: the creature is under the curse already, so that its average is the low damage
+	// itself and nothing is left of the difference, as in Bless. The computer player sees no value
+	// in the end of the spell.
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
 	double loss = average - stack->get_damage_low();
 	double value = target.get_damage_increase_ai_value(loss);
 
+	// Retail bug: the wrong way round, copied from Bless: for a curse the end is good on a friend.
+	// It shows only if a spell like Strength leaves a difference.
 	if (target.get_controller() == m_caster->get_controller())
 		value = -value;
 	return value;
@@ -3336,6 +3342,8 @@ public:
 t_combat_spell_registration<t_spell_reflexes> const k_reflexes_registration(k_spell_reflexes);
 }
 
+// Retail bug: only the blows count, though the spell gives a further shot too (get_attacks). For
+// most shooters the value is 0.
 double t_spell_reflexes::ai_weight(t_combat_creature const& target) const
 {
 	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
@@ -3587,22 +3595,6 @@ t_combat_spell* t_ward_factory::create(t_battlefield& battlefield, t_spell spell
 	return new t_spell_ward(battlefield, spell, m_alignment);
 }
 
-double t_spell_ward::ai_weight(t_combat_creature const& target) const
-{
-	if (target.belongs_to_defender() != m_caster->get_controller())
-		return 0.0;
-	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
-		return 0.0;
-	if (get_approximate_lifespan(m_battlefield, target) < 2)
-		return 0.0;
-
-	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
-
-	value *= get_enemy_alignment_ratio(m_battlefield, target.belongs_to_defender(), m_alignment);
-	value += get_spell_protection(target);
-	return value;
-}
-
 static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defender, t_town_type alignment)
 {
 	t_combat_creature_list::iterator iterator = battlefield.creatures_begin();
@@ -3629,6 +3621,22 @@ static double get_enemy_alignment_ratio(t_battlefield& battlefield, bool defende
 	if (total > 0.0)
 		return matching / total;
 	return 0.0;
+}
+
+double t_spell_ward::ai_weight(t_combat_creature const& target) const
+{
+	if (target.belongs_to_defender() != m_caster->get_controller())
+		return 0.0;
+	if (!spellcasting_is_worthwhile(m_battlefield, m_caster->get_controller()))
+		return 0.0;
+	if (get_approximate_lifespan(m_battlefield, target) < 2)
+		return 0.0;
+
+	double value = target.get_defense_increase_ai_value(0.5, true) + target.get_defense_increase_ai_value(0.5, false);
+
+	value *= get_enemy_alignment_ratio(m_battlefield, target.belongs_to_defender(), m_alignment);
+	value += get_spell_protection(target);
+	return value;
 }
 
 double t_spell_ward::get_cancel_weight(t_combat_creature const& target) const

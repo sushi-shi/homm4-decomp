@@ -157,6 +157,9 @@ protected:
 	int              m_move_count;
 };
 
+// Retail bug, or never finished: a computer player goes only where this is more than 0, and many
+// kinds of objects have no function of their own: temples, the Tree of Knowledge, magic wells,
+// coliseums, taverns, trading posts, sanctuaries, seer's huts, Pandora's Boxes, piles of artifacts.
 inline float t_adventure_object::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
 	return 0;

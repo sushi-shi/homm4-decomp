@@ -105,6 +105,8 @@ void t_mine::process_new_day()
 	get_owner()->gain(get_material(), get_production());
 }
 
+// Retail bug: nobody asks behind the events whether the game is over, as t_adv_garrison does. If
+// the event of an attack ends it, the combat still opens.
 void t_mine::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	if (army->is_boat())
@@ -363,6 +365,12 @@ t_adv_vein::t_adv_vein(std::string const& model_name)
 	}
 }
 
+// Retail bug: the vein has added its income to the total of the map, and the new mine adds it once
+// more. So the bars of the thieves' guild are too short until the game is loaded again. An
+// abandoned mine that is cleared does the same.
+//
+// Retail bug: the text for a Sulfur Vein that is too dear says 20 wood. It costs 10, as the other
+// texts say.
 void t_adv_vein::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	t_player*                     player = army->get_owner();

@@ -57,14 +57,14 @@ public:
 	void                   clear();
 	t_adventure_path_data& get(t_adv_map_point const& point, bool mark_enemies)
 	{
-		int index = calculate_data_index(point);
+		int index = calculate_data_index(point); // Never read
 
 		return get_sector(point, mark_enemies)->get(point.row & (t_adv_path_sector::k_size - 1),
 		                                            point.column & (t_adv_path_sector::k_size - 1));
 	}
 	t_adventure_path_data const& get(t_adv_map_point const& point, bool mark_enemies) const
 	{
-		int index = calculate_data_index(point);
+		int index = calculate_data_index(point); // Never read
 
 		return get_sector(point, mark_enemies)->get(point.row & (t_adv_path_sector::k_size - 1),
 		                                            point.column & (t_adv_path_sector::k_size - 1));

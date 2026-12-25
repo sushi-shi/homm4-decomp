@@ -1,6 +1,6 @@
 # File formats
 
-[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [Scripts](scripts.md) | [Saved games](saved-games.md)
+[Source guide](../README.md) | [Archives](archives.md) | [Maps and campaigns](maps.md) | [From one scenario to the next](campaigns.md) | [Scripts](scripts.md) | [Saved games](saved-games.md) | [Network messages](network.md)
 
 Which files the game reads, and the function that reads each. The [archives](archives.md) (`*.h4r`) lie in the folder `Data`:
 
@@ -47,3 +47,6 @@ Outside the archives:
 | `maps/*.h4c`, `maps/Contest Maps/*.h4c` | as `game_maps`, without the [blocks](maps.md) around the file |
 | `high_scores.dat` | `read_high_scores_file` |
 | `*.h4s`, [saved games](saved-games.md) | `t_adventure_map::read` |
+| `data/carryover.dat`, [heroes for later campaigns](campaigns.md#datacarryoverdat) | `create_carryover_data` |
+
+What the computers of a network game send each other is no file, but it is read and written the same way: [messages](network.md).

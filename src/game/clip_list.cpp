@@ -420,7 +420,7 @@ void t_clip_list::intersect(t_clip_list const& other)
 		other_rect = *other_position;
 		for (position = m_rects.begin(); position != m_rects.end(); position++)
 		{
-			if (rect_overlap(other_rect, *position))
+			if (rect_overlap(other_rect, *position) == true)
 			{
 				piece = intersection(other_rect, *position);
 				if (piece.width() > 0 && piece.height() > 0)
@@ -433,6 +433,7 @@ void t_clip_list::intersect(t_clip_list const& other)
 	update_extent();
 }
 
+// Unlike the member intersect, this keeps an empty rectangle for each one that only touches.
 t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect)
 {
 	if (rect_contains(rect, list.m_extent))
@@ -448,7 +449,7 @@ t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect)
 
 	for (; position != end; ++position)
 	{
-		if (rect_overlap(*position, rect))
+		if (rect_overlap(*position, rect) == true)
 			list.m_free_rects->push_back_use_free_list(result.m_rects, intersection(*position, rect));
 	}
 	result.update_extent();
@@ -458,6 +459,8 @@ t_clip_list intersection(t_clip_list const& list, t_screen_rect const& rect)
 // Never called: the same for a list that is already there.
 void intersection_cached(t_clip_list& result, t_clip_list& list, t_screen_rect const& rect)
 {
+	if (&result == &list)
+		return;
 	result.clear();
 	if (rect_contains(rect, list.m_extent))
 	{
@@ -467,20 +470,20 @@ void intersection_cached(t_clip_list& result, t_clip_list& list, t_screen_rect c
 			result.m_free_rects->push_back_use_free_list(result.m_rects, *position);
 		return;
 	}
-	if (rect_overlap(rect, list.m_extent))
+	if (!rect_overlap(rect, list.m_extent))
+		return;
+
+	std::list<t_screen_rect>::const_iterator position = list.m_rects.begin();
+	std::list<t_screen_rect>::const_iterator end = list.m_rects.end();
+
+	for (; position != end; ++position)
 	{
-		std::list<t_screen_rect>::const_iterator position = list.m_rects.begin();
-		std::list<t_screen_rect>::const_iterator end = list.m_rects.end();
-
-		for (; position != end; ++position)
+		if (rect_overlap(*position, rect))
 		{
-			if (rect_overlap(*position, rect))
-			{
-				t_screen_rect overlap = intersection(*position, rect);
+			t_screen_rect overlap = intersection(*position, rect);
 
-				list.m_free_rects->push_back_use_free_list(result.m_rects, overlap);
-			}
+			list.m_free_rects->push_back_use_free_list(result.m_rects, overlap);
 		}
-		result.update_extent();
 	}
+	result.update_extent();
 }

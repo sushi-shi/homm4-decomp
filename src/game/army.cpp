@@ -622,8 +622,9 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 
 	t_creature_array& army_creatures = army->get_creatures();
 	int               experience = army_creatures.get_experience_value();
+	int               own_experience = get_experience_value();
 
-	if (experience < get_experience_value() * 3)
+	if (experience < own_experience * 3)
 		return;
 
 	t_creature_array creatures;
@@ -684,8 +685,9 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 		if (!charmed_creatures.empty())
 		{
 			float experience_value = ai_value_of_xp(army, charmed_creatures.get_experience_value());
+			float gain = charm_builder.shuffle_armies();
 
-			charm_value = charm_builder.shuffle_armies() - experience_value;
+			charm_value = gain - experience_value;
 		}
 		if (charm_value <= 0.0 && diplomacy_value <= 0.0)
 			return;
@@ -726,6 +728,12 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 	{
 	case t_dialog_charm::k_result_close:
 		return;
+	case t_dialog_charm::k_result_ok:
+		if (get_owner() != 0 && !get_owner()->is_local())
+			show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
+		::remove(*this, charmed_creatures);
+		merge(army_creatures, charmed_creatures);
+		break;
 	case t_dialog_charm::k_result_buy:
 		if (get_owner() != 0 && !get_owner()->is_local())
 			show_enemy_charm_result(get_owner(), false, diplomacy_hero, diplomacy_creatures, get_adventure_frame());
@@ -734,12 +742,6 @@ void t_army::do_charm(t_army* army, t_adventure_frame* frame)
 		merge(army_creatures, diplomacy_creatures);
 		charmed_creatures.clear();
 		merge(charmed_creatures, diplomacy_creatures);
-		break;
-	case t_dialog_charm::k_result_ok:
-		if (get_owner() != 0 && !get_owner()->is_local())
-			show_enemy_charm_result(get_owner(), true, charm_hero, charmed_creatures, get_adventure_frame());
-		::remove(*this, charmed_creatures);
-		merge(army_creatures, charmed_creatures);
 		break;
 	}
 	if (!charmed_creatures.empty())
@@ -959,6 +961,7 @@ int t_army::get_version() const
 	return k_version;
 }
 
+// Retail bug: that the army sleeps is not saved, so it is awake after a game is loaded.
 bool t_army::write_object(std::streambuf& stream) const
 {
 	t_actor::write_object(stream);
@@ -1039,6 +1042,8 @@ bool t_army::read(std::streambuf& stream, int version)
 	return true;
 }
 
+// They belong to the army and not to its creatures and heroes. An army that goes into a town or a
+// sanctuary comes out as a new one, without events.
 void t_army::take_events(t_events& events)
 {
 	std::swap_ranges(events.m_built_in_events, events.m_built_in_events + k_army_scriptable_event_count, m_built_in_events);
@@ -1212,9 +1217,7 @@ void t_army::initialize(t_adventure_map& map)
 	else
 		set_direction(k_direction_southwest);
 
-	t_level_map_point_2d const& point = t_level_map_point_2d(get_position());
-
-	if (map.get_adv_tile(point).has_ramp())
+	if (map[get_position()].has_ramp())
 	{
 		t_adv_map_point position = get_position();
 
@@ -1713,7 +1716,7 @@ bool t_army::is_visible_to(int team) const
 	if (owner != 0 && owner->get_team() == team)
 		return true;
 
-	t_adventure_tile const& tile = get_map()->get_adv_tile(t_level_map_point_2d(get_position()));
+	t_adventure_tile const& tile = (*get_map())[get_position()];
 
 	if (tile.get_visibility(team) != k_tile_visible)
 		return false;
@@ -1782,7 +1785,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 	}
 
 	t_adventure_map const*  map = get_map();
-	t_adventure_tile const& tile = map->get_adv_tile(t_level_map_point_2d(get_position()));
+	t_adventure_tile const& tile = (*map)[get_position()];
 	int                     team;
 
 	if (army.get_owner() == 0)

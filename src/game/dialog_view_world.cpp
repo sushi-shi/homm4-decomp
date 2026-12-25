@@ -871,15 +871,15 @@ namespace
 		return m_back_buffer;
 	}
 
-	void t_mini_map_pane::on_rect_dirtied(t_screen_rect const& rect)
-	{
-		invalidate(rect);
-	}
-
 	// The view goes to where the mouse is.
 	void t_mini_map_pane::drag(t_screen_point const& point)
 	{
 		m_move_handler(m_renderer->mini_to_view(point) - m_renderer->get_viewport_rect().size() / 2);
+	}
+
+	void t_mini_map_pane::on_rect_dirtied(t_screen_rect const& rect)
+	{
+		invalidate(rect);
 	}
 
 	char const* get_text_layout_name(t_adv_object_icon_type type)
@@ -912,6 +912,19 @@ namespace
 		return texts[type];
 	}
 
+	char const* get_icon_layout_name(t_adv_object_icon_type type)
+	{
+		assert(type >= 0 && type < k_icon_type_count);
+
+		static char const* const icon_layout_names[k_icon_type_count] = {
+			"alchemist's_lab", "armies", "artifacts", "dwellings", "crystal", "crystal_mine", "gem_mine", "gems",
+			"gold", "gold_mine", "mercury", "ore", "ore_mine", "sawmill", "gates", "sulfur", "sulfur_mine",
+			"teleporters", "towns", "wood",
+		};
+
+		return icon_layout_names[type];
+	}
+
 	// Keeps the view on the map, or in the middle of it if the map is smaller.
 	void clamp_map_viewport_pos(t_screen_point& point, t_screen_point const& size, t_screen_rect const& map_rect)
 	{
@@ -936,19 +949,6 @@ namespace
 		else
 			point.y = map_rect.top + (map_size.y - size.y) / 2;
 	}
-
-	char const* get_icon_layout_name(t_adv_object_icon_type type)
-	{
-		assert(type >= 0 && type < k_icon_type_count);
-
-		static char const* const icon_layout_names[k_icon_type_count] = {
-			"alchemist's_lab", "armies", "artifacts", "dwellings", "crystal", "crystal_mine", "gem_mine", "gems",
-			"gold", "gold_mine", "mercury", "ore", "ore_mine", "sawmill", "gates", "sulfur", "sulfur_mine",
-			"teleporters", "towns", "wood",
-		};
-
-		return icon_layout_names[type];
-	}
 }
 
 class t_view_world_dialog::t_impl
@@ -958,11 +958,7 @@ public:
 	       int team);
 
 	void clamp_viewport_pos(t_screen_point& point, t_map_pane::t_zoom_level zoom_level) const;
-	void close_dialog()
-	{
-		if (m_dialog.is_open())
-			m_dialog.close();
-	}
+	void close_dialog();
 	void create_close_button(t_help_block const& help);
 	void create_legend();
 	void create_legend_icon(t_adv_object_icon_type type);
@@ -1019,6 +1015,12 @@ void t_view_world_dialog::t_impl::clamp_viewport_pos(t_screen_point& point, t_ma
 	t_screen_point size = m_map_pane->get_viewport_size(zoom_level);
 
 	clamp_map_viewport_pos(point, size, map_rect);
+}
+
+void t_view_world_dialog::t_impl::close_dialog()
+{
+	if (m_dialog.is_open())
+		m_dialog.close();
 }
 
 void t_view_world_dialog::t_impl::create_close_button(t_help_block const& help)

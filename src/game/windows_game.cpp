@@ -70,11 +70,11 @@ static bool g_full_screen = false;
 
 static bool g_changing_resolutions = false;
 
-static bool g_was_inactive = false;
+static bool g_was_inactive = false; // another program was in front of the full screen
 
 static bool g_desktop_has_changed = false; // the surfaces have to be made again
 
-static bool g_left_button_is_down = false;
+static bool g_drag_may_begin = false; // the left button went down and the mouse has not moved since
 
 static t_shared_ptr<t_dib_section<unsigned short> > g_paint_buffer;
 
@@ -622,9 +622,9 @@ static void mouse_move(HWND window_handle, UINT keys, LPARAM position)
 		}
 	}
 	g_windows_game->mouse_move(window, event);
-	if (g_left_button_is_down && window != 0)
+	if (g_drag_may_begin && window != 0)
 		window->drag_event(event);
-	g_left_button_is_down = false;
+	g_drag_may_begin = false;
 }
 
 static void left_button_down(HWND window_handle, UINT keys, LPARAM position)
@@ -641,7 +641,7 @@ static void left_button_down(HWND window_handle, UINT keys, LPARAM position)
 		return;
 	if (window != 0)
 		window->left_button_down(event);
-	g_left_button_is_down = true;
+	g_drag_may_begin = true;
 }
 
 static void left_button_up(HWND window_handle, UINT keys, LPARAM position)
@@ -649,7 +649,7 @@ static void left_button_up(HWND window_handle, UINT keys, LPARAM position)
 	t_mouse_event           event;
 	t_counted_ptr<t_window> window = create_mouse_event(window_handle, keys, position, event);
 
-	g_left_button_is_down = false;
+	g_drag_may_begin = false;
 	t_game_application::close_help_balloon();
 
 	bool handled = false;
@@ -1009,6 +1009,9 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 			}
 			break;
 
+		// Retail bug: the new size and colors of the desktop are noted only after
+		// set_resolution has looked at the old ones, so a window that is too large for the
+		// new desktop stays a window.
 		case WM_DISPLAYCHANGE:
 			if (!g_full_screen && g_primary_surface != 0)
 			{
@@ -1337,10 +1340,11 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 	}
 }
 
-// Gives back what create_window took. The game leaves by
-// t_game_application::exit instead. Never called.
+// Never called: the game leaves by t_game_application::exit. Takes the window out of the full
+// screen and gives back the surfaces, DirectDraw and COM.
 void shut_down()
 {
+	SetWindowLong(g_main_window, GWL_EXSTYLE, 0);
 	if (g_clipper != 0)
 	{
 		g_clipper->Release();

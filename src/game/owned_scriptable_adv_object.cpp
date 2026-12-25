@@ -99,8 +99,8 @@ bool t_owned_scriptable_adv_object::read_events_from_map(std::streambuf& stream,
 
 bool t_owned_scriptable_adv_object::write_events(std::streambuf& stream) const
 {
-	put<short>(stream, t_abstract_script_action::get_version());
-	put<short>(stream, m_events.size());
+	put<unsigned short>(stream, t_abstract_script_action::get_version());
+	put<unsigned short>(stream, m_events.size());
 
 	t_event_vector::const_iterator i;
 	t_event_vector::const_iterator end = m_events.end();

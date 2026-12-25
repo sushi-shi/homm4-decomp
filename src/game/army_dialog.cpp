@@ -80,7 +80,7 @@ void t_army_dialog::army_up_clicked(t_button* button)
 // An army that stands alone gets an empty one next to it, if there is space on the map.
 void t_army_dialog::setup_temp_army()
 {
-	assert(m_main_army != 0);
+	assert(!m_is_closing);
 	if (m_army != 0)
 		return;
 	if (m_main_army->get_owner() == 0 || !m_main_army->get_owner()->can_create_army() || m_main_army->is_graveyard())

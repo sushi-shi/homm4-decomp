@@ -74,10 +74,10 @@ t_string_table::t_string_table(t_string_table const& other)
 t_string_table::t_string_table(t_string_table const& other, std::string const& suffix)
 	: m_table(other.m_table)
 {
-	t_table::iterator row = m_table.begin();
 	t_table::iterator last = m_table.end();
+	t_table::iterator row;
 
-	for (; row != last; row++)
+	for (row = m_table.begin(); row != last; row++)
 	{
 		if (is_table_entry(*row))
 		{

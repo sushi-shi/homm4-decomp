@@ -182,6 +182,9 @@ static bool is_character_part_of_word(char character)
 
 std::string t_keyword_replacer::operator()(std::string const& text) const
 {
+	for (int i = 0; i < k_capitalize.size(); i++)
+		assert(is_character_part_of_word(k_capitalize[i]));
+
 	std::string                 result;
 	std::string::const_iterator character = text.begin();
 	std::string::const_iterator end = text.end();

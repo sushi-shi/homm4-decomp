@@ -120,7 +120,7 @@ t_hire_hero_dialog::t_hire_hero_dialog(int const* costs, int gold, t_adventure_m
 	t_button* button = new t_button(k_close_button.get(), layer->get_rect().top_left(), this, "");
 
 	add_close_button(button, 0);
-	set_help(button, help, "cancel");
+	set_help(button, help, "cancel"); // Retail bug: the table has only a row "ok", so the button has no help
 	button->add_hotkey(t_key_event(k_key_escape));
 	layer = m_bitmaps->find("might_highlight");
 	m_highlight_offset = m_bitmaps->find("knight_portrait")->get_rect().top_left() - layer->get_rect().top_left();

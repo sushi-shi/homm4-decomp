@@ -1,4 +1,4 @@
-// Lets the player choose the exit of a teleporter on small maps. Three exits are seen at a time.
+// Lets the player choose the exit of a teleporter on mini maps. Three exits are seen at a time.
 #ifndef DIALOG_TELEPORTER_ENTRANCE_H
 #define DIALOG_TELEPORTER_ENTRANCE_H
 

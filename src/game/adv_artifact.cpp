@@ -297,6 +297,9 @@ static void set_model_names(std::string* names, char const* prefix, t_char_ptr_p
 	}
 }
 
+// Retail bug: the Nomad Blackbow, the Horned Bow and the relics of The Gathering Storm are missing,
+// though there are models for them. A map allows them only if its author says so. If a random
+// artifact becomes one of them then, it has no model and the game crashes when the map starts.
 static std::string get_artifact_model_name(t_artifact_type type)
 {
 	static std::string names[k_artifact_type_count];
@@ -476,6 +479,7 @@ t_random_artifact::t_random_artifact(std::string const& model_name)
 {
 }
 
+// The Grail is a relic like the others here: a random relic can be the Grail.
 void t_random_artifact::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_counted_ptr<t_adv_artifact> artifact;

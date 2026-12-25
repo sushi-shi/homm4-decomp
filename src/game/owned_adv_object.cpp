@@ -47,7 +47,7 @@ bool t_owned_adv_object::read(std::streambuf& stream, t_qualified_adv_object_typ
 
 void t_owned_adv_object::initialize(t_adventure_map& map)
 {
-	assert(m_map == 0);
+	assert(m_map != 0);
 	t_stationary_adventure_object::initialize(map);
 	if (m_initial_color != k_player_gray)
 	{

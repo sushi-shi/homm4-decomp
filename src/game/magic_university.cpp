@@ -176,11 +176,6 @@ void t_magic_university::select_heroes_dialog(std::vector<t_hero*> const& heroes
 	window->run_modal();
 }
 
-int t_magic_university::get_version() const
-{
-	return k_version;
-}
-
 bool t_magic_university::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {
 	int i;
@@ -252,6 +247,11 @@ bool t_magic_university::write(std::streambuf& stream) const
 	for (i = 0; i < m_skills.size(); i++)
 		put<unsigned char>(stream, m_skills[i]);
 	return m_visited_players.write(stream);
+}
+
+int t_magic_university::get_version() const
+{
+	return k_version;
 }
 
 // After a visit the four skills count. Before it, all secondary skills of magic count that a hero

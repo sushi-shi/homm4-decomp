@@ -61,9 +61,9 @@ namespace
 	bool write_path_data(std::streambuf& stream, t_adventure_path_data const& data)
 	{
 		put<unsigned short>(stream, k_path_data_version);
-		put<int>(stream, data.direction);
-		put<int>(stream, data.enemy_direction);
-		put<int>(stream, data.visible_enemy_direction);
+		put<t_direction>(stream, data.direction);
+		put<t_direction>(stream, data.enemy_direction);
+		put<t_direction>(stream, data.visible_enemy_direction);
 		put(stream, data.previous);
 		put(stream, data.state);
 		put(stream, data.barrier);
@@ -89,9 +89,9 @@ namespace
 	{
 		unsigned short version = get<unsigned short>(stream); // nobody looks at the version
 
-		data.direction = t_direction(get<int>(stream));
-		data.enemy_direction = t_direction(get<int>(stream));
-		data.visible_enemy_direction = t_direction(get<int>(stream));
+		data.direction = get<t_direction>(stream);
+		data.enemy_direction = get<t_direction>(stream);
+		data.visible_enemy_direction = get<t_direction>(stream);
 		data.previous = get<t_adv_map_point>(stream);
 		data.state = get<t_army_path_state>(stream);
 		data.barrier = get<float>(stream);
@@ -249,12 +249,15 @@ void t_adventure_path_finder::initialize()
 	point.barrier = 0;
 	point.blocked_by_enemy = false;
 	point.step_count = 0;
+
+	float value = 0;
+
 	if (m_path_type == k_path_search_destinations)
 	{
 		point.enemy = find_enemy(*m_map, *this, m_start, *m_army, 0);
 		if (point.enemy != 0)
 		{
-			float value = m_map->get_ai().get_cache().value_lost_in_combat(*m_army, *point.enemy, false);
+			value = m_map->get_ai().get_cache().value_lost_in_combat(*m_army, *point.enemy, false);
 
 			if (value > 0)
 				point.danger = value;
@@ -357,6 +360,12 @@ t_adventure_object* t_adventure_path_finder::check_trigger(t_path_step& step) co
 		step.trigger = m_map->get_trigger_object(step.from, step.direction, m_army);
 	}
 	return step.trigger;
+}
+
+// Never called: every step on water is allowed.
+bool t_adventure_path_finder::validate_water_step(t_path_step const& step) const
+{
+	return true;
 }
 
 // Whether the step may lead over water or ashore. It gets the state behind it, and what a ship
@@ -471,6 +480,7 @@ bool t_adventure_path_finder::check_danger(t_path_step& step) const
 	float danger = (*m_danger_map)[get_map_index(*m_map, step.to)];
 
 	step.to.is_dangerous = danger > 0;
+	// Redundant: both branches below set it again.
 	if (step.from.is_dangerous == false && step.to.is_dangerous == true)
 		step.to.movement_left = m_max_movement[step.to.state == k_army_path_at_sea];
 	if (check_trigger(step) != 0)
@@ -778,6 +788,8 @@ void t_adventure_path_finder::handler_based_search(t_handler_2<t_adventure_path_
 	search_to(0, std::numeric_limits<unsigned int>::max(), handler);
 }
 
+// Retail bug: an enemy at the place adds to the danger, but unlike check_danger() this does not
+// make the way longer and does not forbid it, and the danger of the cell itself is not asked.
 bool t_adventure_path_finder::push(t_adv_map_point const& place, t_adventure_path_point const& point, unsigned int move_cost,
                                    unsigned int penalty, float barrier, t_army_path_state state)
 {

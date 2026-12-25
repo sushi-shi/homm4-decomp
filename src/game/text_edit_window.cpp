@@ -252,6 +252,9 @@ void t_text_edit_window::build_caret_window()
 	m_caret_window = new t_caret_window(rect, this, m_caret_color);
 }
 
+// Retail bug: the caret keeps its place in the text. If the program sets a shorter text while the
+// player types, as the tavern does for another hero, the caret stands behind the end, and the
+// backspace key does nothing until it has come back to the text.
 void t_text_edit_window::on_text_change()
 {
 	m_max_rows = get_client_rect().height() / m_font->get_height();

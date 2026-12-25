@@ -55,6 +55,12 @@ struct t_compare_creature_array_pair
 class t_adv_ai_data_cache
 {
 public:
+	struct t_distance_point
+	{
+		int index; // get_map_index() of the cell
+		int distance;
+	};
+
 	t_adv_ai_data_cache();
 
 	float                                 get_ai_value(t_creature_array const* army);
@@ -62,6 +68,10 @@ public:
 	float                                 get_ai_value(t_town const* town);
 	int                                   get_alignment_modifier(t_creature_array const* army, t_town_type alignment);
 	t_int_array<k_town_type_count> const& get_alignment_modifiers(t_creature_array const* army);
+	// The cells that the army comes to and how far they are. They are computed again if the army
+	// has moved.
+	std::vector<t_distance_point> const& get_distance_points(t_adventure_map* map, t_adv_map_point const& position,
+	                                                         int movement, t_creature_array* army);
 	// The places that the army can attack in its next turn.
 	std::list<t_adv_map_point> const& get_danger_points(t_adventure_map* map, t_creature_array* army);
 	// The places near the object.
@@ -77,21 +87,18 @@ public:
 	float                             value_of_combat(t_creature_array const& attacker, t_creature_array const& defender);
 	float value_of_creature_swap(t_adventure_ai const& ai, t_creature_array const& left, t_creature_array const& right);
 
-private:
-	struct t_distance_point
-	{
-		int unknown_0; // Unused
-		int unknown_4; // Unused
-	};
-
-	// Nothing puts one into the map any more.
+protected:
 	struct t_distance_map_info
 	{
 		std::vector<t_distance_point> points;
-		t_adv_map_point               position;
-		int                           unknown_20; // Unused
+		t_adv_map_point               position; // where the army stood,
+		int                           movement; // and what it could still move
 	};
 
+	void build_distance_points(t_adventure_map& map, t_distance_map_info& info, t_adv_map_point const& position,
+	                           int movement, t_creature_array* army);
+
+private:
 	typedef std::pair<t_creature_array const*, t_creature_array const*>                     t_creature_array_pair;
 	typedef std::map<t_creature_array_pair, float, t_compare_creature_array_pair>           t_pair_value_map;
 
@@ -119,6 +126,7 @@ public:
 		return m_cache;
 	}
 	int                         get_buildable_mage_guild_level() const;
+	int                         get_mage_guild_level() const;
 	t_adventure_path const&     get_current_path() const; // of the army that it moves
 	void                        set_current_path(t_adventure_path const& path);
 	std::vector<t_spell> const& get_damage_spells() const;
@@ -161,8 +169,10 @@ protected:
 	void            apply_trim(int step, int last_step, t_adv_map_point const& destination);
 	void            attempt_move(t_adv_map_point const& destination, bool can_change);
 	void            build_danger_map();
+	void            build_distance_map();
 	void            build_damage_spell_list();
 	void            calculate_land_coverage();
+	void            calculate_mage_guild_level();
 	void            calculate_spell_immunity_levels();
 	void            calculate_threat();
 	int             calculate_value_of_alt_location(t_adv_map_point const& point, float& value);
@@ -171,6 +181,7 @@ protected:
 	bool            choose_alternate_destination(t_adv_map_point& destination, float& value);
 	bool            choose_destination(int movement, t_adv_map_point& destination, float& value);
 	void            clear_danger_map();
+	void            clear_distance_map();
 	void            clear_shipyards();
 	void            clear_value_map();
 	void            consider_army_creation();
@@ -188,6 +199,7 @@ protected:
 	void            apply_value_of_building_prerequisites(t_town* town, float* values);
 	void            log_path(int trimmed_step);
 	void            mark_army_on_danger_map(t_creature_array* army, bool count_bounty);
+	void            mark_army_on_distance_map(t_army* army);
 	void            mark_object_on_value_map(t_adventure_object const& object, float value);
 	void            mark_shipyards();
 	void            move_current_army();
@@ -202,6 +214,7 @@ protected:
 	bool            skip_danger_validation(t_creature_array* army) const;
 	void            start_turn();
 	void            trim_path(t_adv_map_point const& destination);
+	void            update_invalidated_threat();
 
 private:
 	t_adv_map_point                   m_alternate_destination;
@@ -225,7 +238,9 @@ private:
 	std::vector<t_spell>              m_damage_spells;
 	t_counted_ptr<t_danger_map>       m_danger_map;
 	mutable t_adv_ai_data_cache       m_cache;
-	std::vector<t_adv_map_point>      m_alternate_destinations;
+	// Unused: how far the nearest of the player's other armies is from each
+	// cell, by get_map_index().
+	std::vector<unsigned short>       m_distance_map;
 	std::vector<t_adv_map_point>      m_urgent_destinations; // whoever goes there does not mind the danger
 	bool                              m_has_explored;
 	bool                              m_has_alternate_destination;

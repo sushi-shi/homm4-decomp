@@ -87,6 +87,7 @@ t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* fram
 		frame_count = k_frame_count;
 	rect = m_bitmaps->find("imprisoned_heroes")->get_rect();
 	create_frames(rect.top_left(), frame_count, this);
+
 	int limit = 0;
 
 	if (m_prisoners.size() > k_frame_count)
@@ -254,11 +255,6 @@ void t_town_prison_window::set_highlight(int frame)
 	m_flag->set_bitmap(m_banners->find(k_player_color_keyword[color]), false);
 }
 
-void t_town_prison_window::close_click(t_button* button)
-{
-	close();
-}
-
 void t_town_prison_window::close_dialog()
 {
 	if (is_open())
@@ -276,4 +272,9 @@ void t_town_prison_window::scrollbar_move(t_scrollbar* scrollbar, int position)
 	update_frames(position);
 	m_selected_prisoner = m_first_prisoner + m_highlighted_frame;
 	set_highlight(m_highlighted_frame);
+}
+
+void t_town_prison_window::close_click(t_button* button)
+{
+	close();
 }

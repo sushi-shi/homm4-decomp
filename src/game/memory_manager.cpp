@@ -6,7 +6,6 @@
 #include <windows.h>
 
 #ifndef _DEBUG
-// Only g_unused_function points to it.
 int return_zero()
 {
 	return 0;

@@ -179,7 +179,7 @@ namespace
 		if (::read(stream, signature, sizeof(signature)) != sizeof(signature)
 		    || memcmp(signature, k_signature, sizeof(signature)) != 0)
 			return false;
-		version = get<int>(stream);
+		version = get<long>(stream);
 		return version >= k_minimum_version && version <= k_current_version;
 	}
 
@@ -541,7 +541,8 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 }
 
 // Writes what this campaign leaves for others into the archive data/carryover.dat, in the place of
-// an older entry. The entry of a campaign that leaves nothing says only that it has been won.
+// an older entry, without asking. The entry of a campaign that leaves nothing says only that it has
+// been won.
 void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data> data) const
 {
 	t_keyword_replacer replacer;

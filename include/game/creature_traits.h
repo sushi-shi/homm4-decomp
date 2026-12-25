@@ -68,6 +68,7 @@ t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int siz
 t_spell                      get_default_spell(t_creature_type type); // k_spell_none if it casts none
 t_missile_type               get_missile_type(t_creature_type type);
 t_creature_traits const&     get_traits(t_creature_type type);
+bool                         is_ownable(t_creature_type type); // false for those that only a neutral army has
 bool                         is_sea_creature(t_creature_type type);
 bool                         knows_spell(t_creature_type type, t_spell spell);
 

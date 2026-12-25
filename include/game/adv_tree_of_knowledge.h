@@ -25,7 +25,7 @@ protected:
 
 private:
 	int          m_cost_type;    // 0 for gold, 1 for gems
-	t_bool_array m_unused_flags; // read and saved, but nothing puts a value in or asks for one
+	t_bool_array m_unused_flags; // Unused: only read and saved
 };
 
 #endif

@@ -70,14 +70,14 @@ public:
 	virtual bool          menu_click(int item);
 	virtual bool          process_message(t_counted_ptr<t_network_message> message);
 	void                  set_trading_army(t_town* town, t_counted_ptr<t_army> army);
-	void                  trigger_temporary_army_events(); // of the armies that have left the town
+	void                  trigger_temporary_army_events(); // of all armies that visited a town while the window was open
 	void                  update_creature_windows();
 	void                  update_materials();
 	void                  update_nobility_display();
 
 	virtual void close_dialog();
-	virtual void on_materials_changed(); // the materials have changed
-	virtual void on_towns_changed();     // the towns have changed
+	virtual void on_materials_changed();
+	virtual void on_towns_changed();
 
 protected:
 	enum
@@ -152,7 +152,7 @@ protected:
 	t_counted_ptr<t_blended_bitmap_window>            m_shadows[k_town_building_count];
 	t_counted_ptr<t_blended_bitmap_window>            m_building_images[k_town_building_count];
 	t_counted_ptr<t_chat_window>                      m_chat_window;
-	std::set<t_town*>                                 m_grail_towns; // where the player was asked to build the grail
+	std::set<t_town*>                                 m_grail_towns; // where the player has read about the grail that he carries
 	t_timed_callback                                  m_close_callback;
 	t_creature_detail_display                         m_creature_detail;
 	t_bitmap_layer_window*                            m_icon_detail;

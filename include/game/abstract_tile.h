@@ -48,7 +48,7 @@ public:
 	}
 	void set_terrain_subtype(int new_subtype)
 	{
-		assert(new_subtype >= 0 && new_subtype < 2);
+		assert(new_subtype >= 0 && new_subtype < k_terrain_subtype_max);
 		m_terrain_subtype = new_subtype;
 	}
 	void set_id(unsigned id)
@@ -179,11 +179,11 @@ public:
 	}
 	void set_terrain_subtype(int new_subtype)
 	{
-		assert(new_subtype >= 0 && new_subtype < 2);
+		assert(new_subtype >= 0 && new_subtype < k_terrain_subtype_max);
 		m_terrain_subtype = new_subtype;
 	}
 	void set_visibility(int team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth);
-	// The vectors get the old transitions, or stay empty.
+	// Takes the transitions out of the vectors, which are empty afterwards.
 	void swap_transition_vectors(std::vector<t_terrain_transition>& terrain_transitions,
 	                             std::vector<t_road_transition>&    road_transitions);
 	bool write(std::streambuf& stream) const;
@@ -230,6 +230,8 @@ inline void t_abstract_tile::swap_transition_vectors(std::vector<t_terrain_trans
 
 int compute_edge_light(int left_height, int right_height);
 
+int const k_max_tile_vertex_height = USHRT_MAX;
+
 class t_abstract_tile_vertex
 {
 public:
@@ -251,7 +253,7 @@ public:
 	}
 	void set_height(int new_height)
 	{
-		assert(new_height >= 0 && new_height <= USHRT_MAX);
+		assert(new_height >= 0 && new_height <= k_max_tile_vertex_height);
 		m_height = new_height;
 	}
 	void set_light(int light)

@@ -40,7 +40,7 @@ bool write(std::streambuf& stream, t_string_vector const& value)
 	{
 		length = value[i].length();
 		stream << length;
-		stream.sputn(value[i].c_str(), length);
+		stream.sputn(value[i].begin(), length);
 	}
 	return true;
 }

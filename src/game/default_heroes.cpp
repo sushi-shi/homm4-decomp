@@ -189,6 +189,9 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 // The heroes of this class and sex that the map has used least, among those that it allows. Once
 // every one of them has been used, they come again under the names of generic heroes, first those
 // that were used least.
+//
+// Retail bug: a map can forbid all heroes of a class and sex. Then the list is empty, and the
+// callers choose one of it at random all the same, which divides by 0.
 std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_class, bool is_male) const
 {
 	std::vector<t_default_hero> result;

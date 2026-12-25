@@ -1,10 +1,11 @@
 #include "precompiled.h"
 
-#include "campaign_position_choice.h"
+#include "campaign_position_choice_dialog.h"
 
 #include <list>
 
 #include "basic_dialog.h"
+#include "campaign_position_choice.h"
 #include "create_creature_button.h"
 #include "creature_select_window.h"
 #include "default_heroes.h"

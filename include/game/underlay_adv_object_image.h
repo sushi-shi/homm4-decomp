@@ -3,6 +3,7 @@
 #ifndef UNDERLAY_ADV_OBJECT_IMAGE_H
 #define UNDERLAY_ADV_OBJECT_IMAGE_H
 
+#include "adv_object_image_visitor.h"
 #include "simple_adv_object_image.h"
 #include "uncopyable.h"
 
@@ -58,9 +59,6 @@ bool t_underlay_adv_object_subimage_base<t_base, t_image>::is_underlay() const
 {
 	return true;
 }
-
-class t_underlay_adv_object_image;
-class t_underlay_adv_object_image_24;
 
 class t_underlay_adv_object_subimage_24
 	: public t_underlay_adv_object_subimage_base<t_adv_object_subimage_24, t_underlay_adv_object_image_24>

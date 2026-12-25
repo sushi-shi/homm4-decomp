@@ -332,6 +332,10 @@ public:
 	{
 		return m_preferred_action;
 	}
+	// Retail bug: get_edge_distance has divided by 16 already, so the distance is much too small
+	// and never reaches the 20 or 40 cells from which on a shot does less. The computer player
+	// groups the points that it can aim at by this factor, and for a human player it only must not
+	// be 0. The damage has the right one.
 	int                      get_range_factor(t_map_point_2d const& target) const
 	{
 		int distance = get_edge_distance(target) >> 4;
@@ -344,7 +348,10 @@ public:
 	{
 		return m_ai_retaliation_weight_reduction[ranged];
 	}
-	t_counted_ptr<t_spell_effect_window> get_spell_animation() const;
+	t_counted_ptr<t_spell_effect_window> get_spell_animation() const
+	{
+		return m_spell_animation;
+	}
 	int                                  get_spell_chance(t_combat_creature const& target, t_spell spell) const;
 	int                                  get_spell_damage(t_combat_creature const& target, t_spell spell) const;
 	int                                  get_spell_damage(t_combat_creature const& target, t_spell spell, int power) const;
@@ -556,7 +563,11 @@ public:
 		m_is_selected = selected;
 	}
 	void                           set_selection_shadow(bool enabled);
-	void                           set_spell_animation(t_counted_ptr<t_spell_effect_window> window);
+	void set_spell_animation(t_counted_ptr<t_spell_effect_window> window)
+	{
+		m_spell_animation = window;
+		change_active_spell_effect();
+	}
 	void                           set_underlay(bool underlay);
 	void                           set_wait_animation();
 	void                           set_waiting(bool waiting)
@@ -572,7 +583,7 @@ private:
 
 	void         add_influence(t_combat_creature* target, t_creature_influence_bonus const& bonus);
 	void         begin_rebirth();
-	void clear_spells(t_town_type alignment, t_combat_action_message const& message);
+	void         clear_spells(t_town_type alignment, t_combat_action_message const& message);
 	// Whether the spell would be active with one spell more and one less.
 	bool consider_active(t_spell spell, t_spell added, t_spell removed) const
 	{
@@ -636,7 +647,7 @@ private:
 	int                                     m_movement_bonus;
 	bool                                    m_new_damage_is_permanent;
 	int                                     m_new_poison;
-	t_counted_ptr<t_combat_creature>        m_new_poison_attacker;
+	t_counted_const_ptr<t_combat_creature>  m_new_poison_attacker;
 	int                                     m_normal_alpha;
 	bool                                    m_own_abilities[k_ability_count]; // without the influence of others
 	int                                     m_offense_bonus;

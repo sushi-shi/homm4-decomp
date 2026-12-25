@@ -133,7 +133,6 @@ t_button* create_dialog_button(std::string const& name, t_cached_ptr<t_bitmap_gr
 t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army, t_adventure_frame* frame, int selected_slot)
 	: t_bitmap_layer_window(0, t_screen_point(0, 0), frame), t_adventure_frame_listener(frame)
 {
-	assert(creatures != 0);
 	m_bitmaps = g_army_layout.get();
 	m_creatures = creatures;
 	m_army = army;
@@ -167,7 +166,7 @@ t_army_dialog_base::t_army_dialog_base(t_creature_array* creatures, t_army* army
 	m_creature_windows.push_back(m_creature_background.get());
 	rect = m_bitmaps->find("creature_box")->get_rect() - position;
 	m_model_window = new t_combat_model_window(rect, m_creature_background);
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		m_artifact_windows[slot] = 0;
 }
 
@@ -566,7 +565,7 @@ void t_army_dialog_base::create_hero_artifact_icons()
 
 	highlight_offset = highlight->get_rect().top_left() - m_inventory_bitmaps->find("head")->get_rect().top_left();
 	offset = to_client(m_hero_inventory->get_screen_rect().top_left());
-	for (slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_screen_rect rect;
 		std::string   name = get_keyword(slot);
@@ -1119,7 +1118,7 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 	}
 	if (hero != 0)
 	{
-		for (slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 			m_artifact_windows[slot]->set(hero->get_artifact(slot), hero, -1);
 	}
 	highlight_artifact_slots();
@@ -1284,12 +1283,12 @@ void t_army_dialog_base::highlight_artifact_slots()
 		hero = stack->get_hero();
 	if (drag != 0 && hero != 0)
 	{
-		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 			m_slot_highlights[slot]->set_visible(can_accept(drag, m_artifact_windows[slot]));
 	}
 	else
 	{
-		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			if (m_slot_highlights[slot].get() != 0)
 				m_slot_highlights[slot]->set_visible(false);
@@ -1334,7 +1333,7 @@ bool t_army_dialog_base::can_accept(t_drag_artifact* drag, t_drag_artifact_sourc
 				return false;
 		}
 	}
-	if (artifact_slot < k_artifact_slot_count)
+	if (artifact_slot < k_artifact_slot_hero_count)
 		return artifact_slot == slot;
 	switch (artifact_slot)
 	{
@@ -1393,6 +1392,17 @@ void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, int position)
 	update_artifacts();
 }
 
+// Retail bug: only the arrow keys set m_army_is_active. After a click in the other row, or if the
+// dialog opened with a creature of the army, the first arrow key goes on in the wrong row, and
+// behind its first creature.
+//
+// Retail bug: a row without creatures is not passed over. A single army has an empty one below it,
+// so at its last creature the key selects nothing, and the page goes blank until the key is pressed
+// again.
+//
+// Retail bug: the keys work while a creature hangs on the mouse. If the space key, or the key of a
+// button that moves the creatures, fills the place that it came from, it is lost when it is dropped
+// where it cannot stay.
 bool t_army_dialog_base::key_down(t_key_event event)
 {
 	if (event.check_key_event(' '))
@@ -1498,6 +1508,8 @@ void t_army_dialog_base::hide_potions(t_button* button)
 
 static t_external_string const k_text_dismiss_creature("dismiss_creature.misc");
 
+// Retail bug: the button is hidden while a hero is selected, but a hidden button still hears its
+// key. So the key dismisses the hero, after the question about "these creatures".
 void t_army_dialog_base::dismiss_creature(t_button* button)
 {
 	if (!yes_no_dialog(k_text_dismiss_creature, true, false))

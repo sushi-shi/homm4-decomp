@@ -9,6 +9,7 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "creature_icon_window.h"
+#include "elements_of.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero.h"
@@ -76,6 +77,8 @@ static void show_bonus(t_hero* hero, int bonus, t_basic_dialog* dialog)
 	dialog->add_display_window(window, hero->get_name(false));
 }
 
+// Retail bug: the help says that the spell points rise to this share of the maximum. They rise by
+// it: a hero with half of his points has 85 percent of them after a Magic Well (35 percent).
 void t_mana_source::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                      t_adventure_frame* frame)
 {
@@ -161,7 +164,7 @@ int t_mana_source::get_charge_rate() const
 {
 	int type = get_major_subtype();
 
-	assert(type < sizeof(k_charge_rates) / sizeof(k_charge_rates[0]));
+	assert(type < ELEMENTS_OF(k_charge_rates));
 	return k_charge_rates[type];
 }
 

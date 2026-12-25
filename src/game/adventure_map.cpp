@@ -163,7 +163,8 @@ namespace
 		return 0;
 	}
 
-	// Of the saved games before the events had a version of their own.
+	// Unreachable: the game refuses saved games from before version 12. This is for those in which
+	// the events had no version of their own yet.
 	bool read_old_timed_event(std::streambuf& stream, int version, t_global_timed_event& event)
 	{
 		int  first_occurrence = get<unsigned short>(stream);
@@ -293,7 +294,7 @@ namespace
 	// Leaves the hero only with the artifacts that go on to the next map.
 	void strip_extra_artifacts(t_hero_carryover_data& hero, t_artifact_set const& allowed)
 	{
-		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+		for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 		{
 			t_artifact_type artifact = hero.get_artifact(slot).get_icon();
 
@@ -374,7 +375,8 @@ namespace
 	// Gives the artifacts of the map before to the best hero of each player, or
 	// to its best creatures.
 	//
-	// by_color: each player gets those that its color had. Else the first human player gets all.
+	// by_color: each player gets those that its color had. Else the first human player gets all,
+	// and if that one has neither hero nor creature, nobody gets them.
 	void distribute_artifacts(t_carryover_data& carryover_data, t_adventure_map& map, bool by_color)
 	{
 		carryover_data.take_artifacts_from_heroes(map.get_carry_in_artifacts());
@@ -541,6 +543,7 @@ t_adventure_map::t_adventure_map()
 	initialize();
 }
 
+// guards_can_move is not used: read_from_map and read set the member.
 t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
                                  bool guards_can_move, int expansion)
 {
@@ -1252,18 +1255,6 @@ bool t_adventure_map::read_cut_scene_info_from_map(std::streambuf& stream, t_map
 	return true;
 }
 
-bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
-{
-	if (header.version < 23)
-	{
-		m_artifact_importance.clear();
-		m_parchment_importance.clear();
-		m_scroll_importance.clear();
-		return true;
-	}
-	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
-}
-
 void t_adventure_map::read_tile(std::streambuf& stream, t_adventure_tile& tile, t_level_map_point_2d const& point,
                                 t_map_header const& header)
 {
@@ -1429,6 +1420,8 @@ void t_adventure_map::clear_saved_combat()
 	m_saved_combat = 0;
 }
 
+// Retail bug: m_is_cheater is not saved. After loading, the player has the full points and a name
+// again.
 void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
                             t_counted_ptr<t_saved_combat> combat)
 {
@@ -1844,7 +1837,7 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 
 				if (!dialog->run_modal())
 				{
-					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_canceled);
+					t_counted_ptr<t_network_message> message = new t_network_message(k_message_password_cancelled);
 
 					put<unsigned char>(*message, color);
 					get_network_manager()->send(0, message);
@@ -2022,6 +2015,8 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		m_saved_combat = 0;
 	if (header.version < 35)
 	{
+		// Retail bug: the wrong way round. A new map has this victory while no team owns all towns.
+		// No released game that we have writes a version so old.
 		m_standard_victory_condition = which_team_owns_all_towns() != -1;
 		m_victory_timer = -1;
 		m_winning_team = -1;
@@ -2152,7 +2147,7 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 	return true;
 }
 
-// Ours, not proven: the "else" behind the first return.
+// That an "else" stands behind the first return is ours, not proven.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -2348,11 +2343,12 @@ void t_adventure_map::stamp_object(int object_id)
 }
 
 // Retail bug: an object on a bridge does not block the ground when it is stamped, but the count of
-// the ground is taken back here nevertheless. Retail bug: the counts of the open ends of a ramp on
-// the far sides are raised once more here instead of taken back. The edge stays open for ever.
-// Nobody notices it while no ramp is there, because is_ramp_open asks for a ramp on one of the two
-// cells first; but if another ramp comes to the same edge, armies go up and down over it even
-// where that ramp is closed.
+// the ground is taken back here nevertheless.
+//
+// Retail bug: the counts of the open ends of a ramp on the far sides are raised once more here
+// instead of taken back. The edge stays open for ever. Nobody notices it while no ramp is there,
+// because is_ramp_open asks for a ramp on one of the two cells first; but if another ramp comes to
+// the same edge, armies go up and down over it even where that ramp is closed.
 void t_adventure_map::unstamp_object(int object_id)
 {
 	t_abstract_adventure_map::unstamp_object(object_id);
@@ -2894,7 +2890,6 @@ int t_adventure_map::which_team_owns_all_towns() const
 	return team;
 }
 
-// The game has only the copy in set_players.
 void t_adventure_map::initialize_players(t_difficulty difficulty)
 {
 	for (int i = 0; i < m_players.size(); i++)
@@ -4048,6 +4043,8 @@ bool t_adventure_map::write_events(std::streambuf& stream) const
 	return true;
 }
 
+// What it has for versions below 8 is never reached: the game refuses saved games from before
+// version 12.
 bool t_adventure_map::read_events(std::streambuf& stream, int version)
 {
 	if (version < 6)
@@ -4223,6 +4220,9 @@ bool t_adventure_map::get_boolean_script_variable(std::string const& name, bool&
 	return true;
 }
 
+// Retail bug: the number of the next object is taken before the script of an object runs. If the
+// script removes just that one, as remove_by_deletion_marker does at once, the loop goes on with an
+// object that is not there. The same in the two functions below.
 void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 {
 	t_counted_ptr<t_adventure_map> self = this; // a script may end the game
@@ -4269,6 +4269,8 @@ void t_adventure_map::process_timed_events(t_adventure_frame* frame)
 	process_continuous_events(frame);
 }
 
+// The loop over the objects does not ask is_game_over(), as the one above does, so the events of
+// the other objects still run after the end of the game. The same in the function below.
 void t_adventure_map::process_continuous_events(t_adventure_frame* frame)
 {
 	int count = m_continuous_events.size();
@@ -4399,8 +4401,10 @@ bool t_adventure_map::is_permanently_blocked(t_adv_map_point const& point) const
 }
 
 // A boat needs land beside it, and a way from there over the water.
-// Retail bug: for a cell beside the edge of the map the tile is read all the same.
 //
+// Retail bug: an "else" is missing behind the test of the edge. For a cell at the edge of the map
+// the game asks for the terrain of tiles that are not there, and what it finds in their place
+// decides whether that side is free.
 bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool ignore_objects) const
 {
 	bool                         has_land = false;
@@ -4459,6 +4463,8 @@ bool t_adventure_map::can_place_new_boat(t_adv_map_point const& point, bool igno
 	return false;
 }
 
+// Retail bug: the numbers of the scripts lose their upper 16 bits: 100,000 is -31,072 after the
+// game is loaded.
 bool t_adventure_map::write_script_variable_maps(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, m_numeric_script_variables.size());
@@ -4886,20 +4892,6 @@ bool t_adventure_map::write_carryover_artifacts(std::streambuf& stream) const
 	return m_carry_in_artifacts.write(stream) && m_carry_out_artifacts.write(stream);
 }
 
-bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
-{
-	if (m_carry_in_data.get() != 0)
-	{
-		assert(m_carry_out_data.get() != 0);
-		put<bool>(stream, true);
-		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
-			return false;
-	}
-	else
-		put<bool>(stream, false);
-	return true;
-}
-
 bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 {
 	if (version >= 32 && get<signed char>(stream))
@@ -4925,6 +4917,20 @@ bool t_adventure_map::read_carryover_data(std::streambuf& stream, int version)
 		m_carry_in_data = 0;
 		m_carry_out_data = 0;
 	}
+	return true;
+}
+
+bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
+{
+	if (m_carry_in_data.get() != 0)
+	{
+		assert(m_carry_out_data.get() != 0);
+		put<bool>(stream, true);
+		if (!m_carry_in_data->write(stream) || !m_carry_out_data->write(stream))
+			return false;
+	}
+	else
+		put<bool>(stream, false);
 	return true;
 }
 
@@ -5179,7 +5185,6 @@ void t_adventure_map::rebuild_shroud_transitions(int team)
 	}
 }
 
-// The game has only the copy in read_shroud_transition_maps.
 void t_adventure_map::rebuild_shroud_transitions()
 {
 	create_shroud_transition_maps();
@@ -5470,10 +5475,11 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	map->use_replay_shroud();
 	map->set_is_replay_map(true);
 
-	std::list<t_counted_ptr<t_army> >::iterator army;
+	// The armies of this map, not those of the copy.
+	std::list<t_counted_ptr<t_army> >::iterator i;
 
-	for (army = m_armies.begin(); army != m_armies.end(); army++)
-		(*army)->update_state();
+	for (i = m_armies.begin(); i != m_armies.end(); i++)
+		(*i)->update_state();
 	return map;
 }
 
@@ -5568,7 +5574,7 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 	return true;
 }
 
-// Ours, not proven: the "else" behind the return.
+// That an "else" stands behind the return is ours, not proven.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)
@@ -5828,6 +5834,11 @@ void t_adventure_map::stop_event_record()
 	m_is_recording_events = false;
 }
 
+void t_adventure_map::increment_event_tick()
+{
+	m_event_tick++;
+}
+
 // Takes all recorded events back, the last one first. The number of the player is not used.
 void t_adventure_map::rollback_replay_events(int player_number)
 {
@@ -5842,26 +5853,9 @@ void t_adventure_map::rollback_replay_events(int player_number)
 	}
 }
 
-void t_adventure_map::increment_event_tick()
-{
-	m_event_tick++;
-}
-
 unsigned int t_adventure_map::get_event_tick() const
 {
 	return m_event_tick;
-}
-
-bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
-{
-	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
-	{
-		if (!write_string16(stream, m_loss_condition_strings[color]))
-			return false;
-		if (!write_string16(stream, m_victory_condition_strings[color]))
-			return false;
-	}
-	return true;
 }
 
 bool t_adventure_map::write_terrain_map(std::streambuf& stream) const
@@ -5885,6 +5879,18 @@ bool t_adventure_map::write_terrain_map(std::streambuf& stream) const
 				tile++;
 			}
 		}
+	}
+	return true;
+}
+
+bool t_adventure_map::write_winloss_strings(std::streambuf& stream) const
+{
+	for (t_player_color color = k_player_red; color < k_max_players; enum_incr(color))
+	{
+		if (!write_string16(stream, m_loss_condition_strings[color]))
+			return false;
+		if (!write_string16(stream, m_victory_condition_strings[color]))
+			return false;
 	}
 	return true;
 }
@@ -6032,6 +6038,18 @@ bool t_adventure_map::read_ai_importance_maps(std::streambuf& stream, int versio
 	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
 }
 
+bool t_adventure_map::read_ai_importance_maps_from_map(std::streambuf& stream, t_map_header const& header)
+{
+	if (header.version < 23)
+	{
+		m_artifact_importance.clear();
+		m_parchment_importance.clear();
+		m_scroll_importance.clear();
+		return true;
+	}
+	return m_artifact_importance.read(stream) && m_parchment_importance.read(stream) && m_scroll_importance.read(stream);
+}
+
 bool t_adventure_map::write_ai_importance_maps(std::streambuf& stream) const
 {
 	return m_artifact_importance.write(stream) && m_parchment_importance.write(stream) && m_scroll_importance.write(stream);
@@ -6101,10 +6119,10 @@ void t_adventure_map::store_carry_out_data()
 				hero_data->set_player_color(player.get_color());
 				hero.store(*hero_data);
 				strip_extra_artifacts(*hero_data, m_carry_out_artifacts);
-				if (!is_first_human && !m_can_choose_position)
-					m_carry_out_data->add(hero_data, player.get_color());
-				else
+				if (is_first_human || m_can_choose_position)
 					m_carry_out_data->add_for_human(hero_data);
+				else
+					m_carry_out_data->add(hero_data, player.get_color());
 			}
 			else if (is_first_human || m_can_choose_position)
 			{

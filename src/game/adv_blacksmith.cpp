@@ -218,6 +218,7 @@ static std::vector<t_artifact_type> get_potion_vector()
 	return result;
 }
 
+// If the map allows fewer than five potions or three items, the rest are forbidden ones.
 void t_adv_blacksmith::create_items_list()
 {
 	static t_artifact_type items[] = {
@@ -383,6 +384,8 @@ void t_adv_conservatory::create_items_list()
 
 		while (count < k_conservatory_spell_counts[i])
 		{
+			// Retail bug: if the map allows fewer spells of a level than there are places,
+			// remaining is 0 and random(0) divides by 0.
 			int number = random(remaining);
 
 			for (spell = static_cast<t_spell>(0); spell < k_spell_count; enum_incr(spell))

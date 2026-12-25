@@ -129,6 +129,8 @@ void t_army_list_window::inserted(int index)
 	set_scrollbar();
 }
 
+// On the adventure map the page keys never get here: the list of towns stands in front and always
+// takes them.
 bool t_army_list_window::key_down(t_key_event event)
 {
 	int selected = m_selected; // Never read
@@ -313,6 +315,8 @@ void t_army_list_window::on_scroll(t_scrollbar* scrollbar, int position)
 	update();
 }
 
+// Retail bug: for an army that is not in the list, and for 0, the list jumps to its top, because i
+// is -1 then. t_town_list_window::select_town() asks first.
 void t_army_list_window::select_army(t_army* army)
 {
 	if (m_selected >= 0 && (*m_armies)[m_selected].get() == army)

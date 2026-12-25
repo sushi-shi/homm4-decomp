@@ -446,7 +446,7 @@ heroes4_compile(Heroes4 FLAGS /O2 /Ob2 /GX /GR /MT /DNDEBUG /Yuprecompiled.h
     network_manager.cpp
     network_message.cpp
     network_peer.cpp
-    network_session.cpp
+    new_class_dialog.cpp
     new_game_details.cpp
     new_map_dialog.cpp
     new_map_options_dialog.cpp

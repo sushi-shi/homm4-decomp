@@ -205,6 +205,11 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 	update_booty_display();
 }
 
+void t_dialog_booty::on_close()
+{
+	cancel_drag();
+}
+
 void t_dialog_booty::ok_clicked()
 {
 	if (m_artifacts->size() > 0)
@@ -318,11 +323,6 @@ void t_dialog_booty::artifact_accepted(t_drag_artifact_source* source, t_window*
 	}
 }
 
-void t_dialog_booty::on_close()
-{
-	cancel_drag();
-}
-
 bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& artifacts, t_adventure_frame* frame)
 {
 	try
@@ -350,6 +350,8 @@ bool send_booty(t_player* player, t_creature_array& creatures, t_artifact_list& 
 	return true;
 }
 
+// Retail bug: a hero who governs a town by Nobility is no longer its governor after this. The
+// number of the town is read, but nobody looks for the town, so the answer goes back without it.
 void receive_booty(t_adventure_frame* frame, t_adventure_map* map, t_network_message* message)
 {
 	try

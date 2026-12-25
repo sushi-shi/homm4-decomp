@@ -22,7 +22,7 @@ not played through. The code that the game never runs has a comment that starts 
 ## Cheats and hidden menus
 
 The cheats are typed after the Tab key, on the adventure map, in a town or in combat. The player counts as a cheater from
-then on.
+then on, until a game is loaded or the next map of a campaign begins: that is not saved.
 
 | Text | What it does |
 | --- | --- |

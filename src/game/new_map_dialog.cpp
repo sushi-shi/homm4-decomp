@@ -8,7 +8,7 @@
 #include "button_cache.h"
 #include "campaign_file_header.h"
 #include "campaign_file_ref.h"
-#include "campaign_position_choice.h"
+#include "campaign_position_choice_dialog.h"
 #include "carryover_data.h"
 #include "dialog_campaign.h"
 #include "difficulty.h"
@@ -524,13 +524,15 @@ void t_new_map_item::set_columns(int name_width, int size_x, int players_x, int 
 	                          difficulty_x + offset, map_type_x + offset, column_width);
 	m_highlighted_line.set_columns(name_width, size_x + offset, players_x + offset, humans_x + offset, allies_x + offset,
 	                               difficulty_x + offset, map_type_x + offset, column_width);
+	// Retail bug: this shows the pictures of the empty lines as well. After a folder with more maps
+	// they are those of the maps that stood there.
 	move_column(m_difficulty_window.get(), difficulty_x, column_width, true);
 	move_column(m_map_type_window.get(), map_type_x, column_width, true);
 }
 
 extern t_external_string const k_text_parent_folder("parent_folder");
 
-inline t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header const& header) const
+t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header const& header) const
 {
 	std::string name = k_map_type_names[header.expansion];
 
@@ -716,7 +718,11 @@ void t_new_map_dialog::create_controls()
 	m_grid = new t_bitmap_layer_window(layer, origin, m_background.get());
 	m_line_rect = m_bitmaps->find("line_width")->get_rect() - layer->get_rect().top_left();
 	point = m_bitmaps->find("map_title")->get_rect().top_left() - layer->get_rect().top_left();
+	// Retail bug: nothing else writes it. So each folder is sorted by the type of the map again,
+	// while the button that the player has pressed stays pressed.
 	m_sort_order = k_sort_map_type;
+	// Retail bug: this button stays pressed, unlike those of the other columns, so a second click
+	// does not turn the order round.
 	m_name_button = new t_toggle_button(point, m_grid.get(), true);
 
 	t_text_window* title = new t_text_window(get_font(40), t_screen_rect(0, 0, layer->get_width() - 8, 44),
@@ -840,6 +846,8 @@ void t_new_map_dialog::read_directory(std::string const& path)
 					if (extension == 0 || stricmp(extension, ".h4c") != 0)
 						continue;
 
+					// Retail bug: a map that breaks off inside its header throws a
+					// t_streambuf_read_failure here, and nothing catches it.
 					t_counted_ptr<t_campaign_file_header> header = create_campaign_file_header(std::string(data.name), 0);
 
 					if (header.get() != 0)
@@ -974,6 +982,9 @@ void t_new_map_dialog::set_highlight(int line)
 	int old_selected = m_selected_item;
 
 	m_selected_item = m_top_line + line;
+	// Retail bug: read_directory selects the first line before it presses it, and this
+	// finds no change. If "maps" holds only folders, the button to go on stays enabled for
+	// "..", and begin crashes.
 	if (m_selected_item == old_selected)
 		return;
 	if (m_selected_item < 0 || m_selected_item >= m_folder_entries.size())

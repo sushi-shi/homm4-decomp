@@ -46,13 +46,6 @@
 #include "stationary_combat_object.h"
 #include "threat_footprint.h"
 
-static double get_damage_spell_value(t_battlefield& battlefield, bool defender, t_spell spell, int damage);
-static double get_estimated_enchantment_value(t_battlefield& battlefield, bool defender, t_spell spell);
-static double get_estimated_hand_of_death_value(t_combat_creature const& caster, t_spell spell);
-static int    get_damage_bonus(t_combat_creature const& creature, int damage, bool round_up);
-static int    adjust_projected_damage(t_combat_creature const& attacker, int number, t_attackable_object const& target,
-                                      int previous_damage, int damage);
-
 t_abstract_combat_creature::t_spell_effect::t_spell_effect()
 {
 	power = 0;
@@ -93,22 +86,6 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield)
 	initialize();
 }
 
-// Takes over the spells that work on the stack; only the guardian angel stays there.
-void t_combat_creature::transfer_spells(t_creature_stack* stack)
-{
-	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
-	{
-		if (!spell_is(spell, k_spell_property_combat, true))
-			continue;
-		if (stack->is_spell_active(spell))
-		{
-			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
-			if (spell != k_spell_guardian_angel)
-				stack->set_spell(spell, false);
-		}
-	}
-}
-
 t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stack* stack, int place, t_creature_array const* army,
                                      double scale, bool defender)
 	: t_combat_actor(&battlefield, stack->get_combat_model(scale), k_combat_actor_action_wait, k_direction_northeast),
@@ -138,11 +115,11 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	t_creature_type type = stack->get_creature_type();
 
 	if (has_ability(k_ability_ranged))
-		m_preferred_action = t_combat_cursor_mode(0);
+		m_preferred_action = k_combat_cursor_mode_ranged;
 	else if (has_ability(k_ability_strike_and_return))
-		m_preferred_action = t_combat_cursor_mode(1);
+		m_preferred_action = k_combat_cursor_mode_strike_and_return;
 	else
-		m_preferred_action = t_combat_cursor_mode(2);
+		m_preferred_action = k_combat_cursor_mode_melee;
 	m_default_spell = k_spell_none;
 	if (type != k_creature_none)
 	{
@@ -448,48 +425,6 @@ double get_estimated_healing_value(t_combat_creature const& caster, t_spell spel
 	return result;
 }
 
-double t_combat_creature::get_ai_estimated_value(t_spell spell) const
-{
-	int number = get_number();
-
-	if (number < 1)
-		number = 1;
-	if (is_damage(spell))
-	{
-		int power = get_spell_power(spell, number) * get_ai_spell_value(spell);
-
-		return get_damage_spell_value(m_battlefield, !get_controller(), spell, power);
-	}
-	if (is_summoning(spell))
-	{
-		int             power = get_spell_power(spell, number);
-		t_creature_type type = get_summoned_creature(spell);
-
-		if (type == k_creature_none)
-			return get_damage_spell_value(m_battlefield, !get_controller(), spell, power);
-
-		t_creature_traits const& traits = get_traits(type);
-
-		return (traits.damage_low + traits.damage_high) * 0.5 * traits.offense * power * 3.0;
-	}
-	t_ai_spell_type type = get_ai_spell_type(spell);
-
-	switch (type)
-	{
-	case k_ai_spell_blessing:
-		return get_estimated_enchantment_value(m_battlefield, get_controller(), spell);
-	case k_ai_spell_curse:
-		return get_estimated_enchantment_value(m_battlefield, !get_controller(), spell);
-	case k_ai_spell_hand_of_death:
-		return get_estimated_hand_of_death_value(*this, spell);
-	case k_ai_spell_healing:
-		return get_estimated_healing_value(*this, spell, true);
-	case k_ai_spell_resurrection:
-		return get_estimated_healing_value(*this, spell, false);
-	}
-	return 0.0;
-}
-
 static double get_damage_spell_value(t_battlefield& battlefield, bool defender, t_spell spell, int damage)
 {
 	double                           result = 0.0;
@@ -594,6 +529,48 @@ static double get_estimated_hand_of_death_value(t_combat_creature const& caster,
 	return result;
 }
 
+double t_combat_creature::get_ai_estimated_value(t_spell spell) const
+{
+	int number = get_number();
+
+	if (number < 1)
+		number = 1;
+	if (is_damage(spell))
+	{
+		int power = get_spell_power(spell, number) * get_ai_spell_value(spell);
+
+		return get_damage_spell_value(m_battlefield, !get_controller(), spell, power);
+	}
+	if (is_summoning(spell))
+	{
+		int             power = get_spell_power(spell, number);
+		t_creature_type type = get_summoned_creature(spell);
+
+		if (type == k_creature_none)
+			return get_damage_spell_value(m_battlefield, !get_controller(), spell, power);
+
+		t_creature_traits const& traits = get_traits(type);
+
+		return (traits.damage_low + traits.damage_high) * 0.5 * traits.offense * power * 3.0;
+	}
+	t_ai_spell_type type = get_ai_spell_type(spell);
+
+	switch (type)
+	{
+	case k_ai_spell_blessing:
+		return get_estimated_enchantment_value(m_battlefield, get_controller(), spell);
+	case k_ai_spell_curse:
+		return get_estimated_enchantment_value(m_battlefield, !get_controller(), spell);
+	case k_ai_spell_hand_of_death:
+		return get_estimated_hand_of_death_value(*this, spell);
+	case k_ai_spell_healing:
+		return get_estimated_healing_value(*this, spell, true);
+	case k_ai_spell_resurrection:
+		return get_estimated_healing_value(*this, spell, false);
+	}
+	return 0.0;
+}
+
 double t_combat_creature::get_ai_spellcasting_value_per_hit() const
 {
 	if (m_ai_data->spellcasting_value_per_hit < 0.0)
@@ -627,6 +604,8 @@ double t_combat_creature::get_ai_spellcasting_value_per_hit() const
 	return m_ai_data->spellcasting_value_per_hit;
 }
 
+// What the bonuses are worth that the creature gives to its friends, for each of its hit points.
+// Those that enemies get from it count against it.
 double t_combat_creature::get_ai_tactics_value_per_hit() const
 {
 	if (m_ai_data->tactics_value_per_hit < 0.0)
@@ -708,6 +687,8 @@ double t_combat_creature::get_ai_value(int damage) const
 
 	int losses = damage / hit_points;
 
+	// Retail bug: the losses can fall below 0. Then a small hit is worth less than none, down to a
+	// quarter of the hit points that the angel brings back.
 	if (is_active(k_spell_guardian_angel))
 		losses -= m_spell_effects[k_spell_guardian_angel].power;
 	if (losses > m_number)
@@ -726,7 +707,7 @@ typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artif
 
 static void recharge_wands(t_combat_creature& creature)
 {
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const&                      artifact = creature.get_artifact(slot);
 		t_artifact_effect_list const&          effects = artifact.get_effects();
@@ -898,6 +879,8 @@ void t_combat_creature::on_moved(bool cell_changed)
 	}
 }
 
+// What the creature can do by itself or by the influence of others, and what spells, the tower and
+// the cheats add.
 bool t_combat_creature::has_ability(t_creature_ability ability) const
 {
 	switch (ability)
@@ -971,11 +954,6 @@ bool t_combat_creature::has_ability(t_creature_ability ability) const
 	return m_abilities[ability];
 }
 
-int t_combat_creature::get_damage_low() const
-{
-	return get_damage_low(k_spell_none, k_spell_none);
-}
-
 static int get_damage_bonus(t_combat_creature const& creature, int damage, bool round_up)
 {
 	if (creature.is_active(k_spell_dragon_strength))
@@ -995,6 +973,11 @@ static int get_damage_bonus(t_combat_creature const& creature, int damage, bool 
 			damage += damage / 4;
 	}
 	return damage;
+}
+
+int t_combat_creature::get_damage_low() const
+{
+	return get_damage_low(k_spell_none, k_spell_none);
 }
 
 int t_combat_creature::get_damage_low(t_spell added, t_spell removed) const
@@ -1076,6 +1059,8 @@ float t_combat_creature::get_offense(bool ranged) const
 	return offense;
 }
 
+// What is left of the damage when it reaches this target. It depends on the strength of both, the
+// wall between them and the protections of the target, and is never less than 1.
 int t_combat_creature::adjust_attack_damage(int damage, t_attackable_object const& target, bool ranged, int distance,
                                             t_wall_bonus wall_bonus) const
 {
@@ -1210,19 +1195,6 @@ int t_combat_creature::get_adjusted_number(int damage) const
 	return number > 0 ? number : 0;
 }
 
-int t_combat_creature::get_melee_damage(t_attackable_object const& target, int distance) const
-{
-	int low = get_damage_low();
-	int high = get_damage_high();
-	int damage = (low + high) * m_number / 2;
-
-	if (distance < 0)
-		distance = get_combat_movement();
-	damage = adjust_attack_damage(damage, target, false, distance, k_wall_bonus_none);
-	damage = adjust_projected_damage(*this, m_number, target, 0, damage);
-	return damage;
-}
-
 static int adjust_projected_damage(t_combat_creature const& attacker, int number, t_attackable_object const& target, int previous_damage,
                                    int damage)
 {
@@ -1253,6 +1225,19 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 		damage = remaining;
 	if (target.has_ability(k_ability_block))
 		damage = (damage * 7 + 5) / 10;
+	return damage;
+}
+
+int t_combat_creature::get_melee_damage(t_attackable_object const& target, int distance) const
+{
+	int low = get_damage_low();
+	int high = get_damage_high();
+	int damage = (low + high) * m_number / 2;
+
+	if (distance < 0)
+		distance = get_combat_movement();
+	damage = adjust_attack_damage(damage, target, false, distance, k_wall_bonus_none);
+	damage = adjust_projected_damage(*this, m_number, target, 0, damage);
 	return damage;
 }
 
@@ -1352,6 +1337,15 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 	return damage;
 }
 
+// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
+// the spell active the number went down again, by the power of the spell or by `count`,
+// whichever is less. This version counts them all, so the angel finds no bodies of creatures
+// that were killed for good.
+void t_combat_creature::increase_permanent_death_count(int count)
+{
+	m_permanent_deaths += count;
+}
+
 int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
 {
 	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
@@ -1373,7 +1367,7 @@ bool t_combat_creature::is_incapacitated() const
 void t_combat_creature::resolve_damage()
 {
 	int                     damage = m_new_damage;
-	std::string             text = format_string("-%i", m_new_damage);
+	std::string             text = format_string("-%i", m_new_damage); // Never read
 	int                     poison = get_new_poison();
 	t_battlefield&          battlefield = m_battlefield;
 	t_combat_action_message message = m_damage_message;
@@ -1609,11 +1603,6 @@ double t_combat_creature::get_combat_value() const
 	return sqrt(value * defense);
 }
 
-int t_combat_creature::get_hit_points() const
-{
-	return get_hit_points(k_spell_none);
-}
-
 int t_combat_creature::get_hit_points(t_spell ignored_spell) const
 {
 	int hit_points = m_creature_stack->get_hit_points();
@@ -1627,6 +1616,11 @@ int t_combat_creature::get_hit_points(t_spell ignored_spell) const
 	if (consider_active(k_spell_dragon_strength, k_spell_none, ignored_spell))
 		hit_points += hit_points;
 	return hit_points;
+}
+
+int t_combat_creature::get_hit_points() const
+{
+	return get_hit_points(k_spell_none);
 }
 
 int t_combat_creature::get_base_luck() const
@@ -1666,6 +1660,11 @@ int t_combat_creature::get_morale_without_spells() const
 	return morale;
 }
 
+// Retail bug: Sorrow is asked first, while get_luck asks for Fortune first. A Crusader, or a hero
+// with the Harmonic Chainmail, has Mirth all the time and Sorrow cannot take it away, but then
+// both are active and the morale is the least one. The text of the class says "always has maximum
+// morale". Another Mirth does not help, it is already there. The Bard, with Fortune all the time,
+// does keep it under Misfortune.
 int t_combat_creature::get_morale() const
 {
 	if (is_active(k_spell_sorrow))
@@ -1769,6 +1768,9 @@ static void cast_cancellation(t_combat_creature* creature, t_combat_action_messa
 	}
 }
 
+// Some spells end their opposites, others only work at once and leave nothing behind. The duration
+// counts turns, 0 for as long as nothing ends the spell. The turn that the creature has at the
+// moment does not count.
 void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& message, int power, t_spell_source source)
 {
 	t_spell_effect& effect = m_spell_effects[spell];
@@ -1835,6 +1837,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 		clear_spell(k_spell_order_slow, message);
 		break;
 	case k_spell_hypnotize:
+		// The second one gives the creature back to its owner.
 		if (is_active(k_spell_hypnotize) || is_active(k_spell_short_hypnotism))
 		{
 			clear_spell(k_spell_hypnotize, message);
@@ -1854,6 +1857,9 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 	case k_spell_misfortune:
 		clear_spell(k_spell_fortune, message);
 		break;
+	// Retail bug: Despair ends Mirth, but Mirth does not end Despair, it only covers it. Until
+	// Mirth is gone nobody sees it, but another Cloud of Despair finds the old one and does
+	// nothing.
 	case k_spell_morale:
 	case k_spell_spiritual_fervor:
 		clear_spell(k_spell_sorrow, message);
@@ -1912,6 +1918,22 @@ void t_combat_creature::do_update_original_army(t_creature_array** armies)
 {
 	clear_all_spells(t_combat_action_message());
 	t_abstract_combat_creature::do_update_original_army(armies);
+}
+
+// Takes over the spells that work on the stack; only the guardian angel stays there.
+void t_combat_creature::transfer_spells(t_creature_stack* stack)
+{
+	for (t_spell spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
+	{
+		if (!spell_is(spell, k_spell_property_combat, true))
+			continue;
+		if (stack->is_spell_active(spell))
+		{
+			set_spell(spell, t_combat_action_message(), get_spell_power(spell), k_spell_source_cast);
+			if (spell != k_spell_guardian_angel)
+				stack->set_spell(spell, false);
+		}
+	}
 }
 
 t_creature_influence_bonus::t_creature_influence_bonus()
@@ -1983,6 +2005,8 @@ bool t_combat_creature::check_influence(t_combat_creature* target)
 	return false;
 }
 
+// Works out anew what the creature gets from the others. Of each number only the highest counts
+// that the artifacts of one hero give, and to it comes the highest from the skills of a hero.
 void t_combat_creature::check_influences()
 {
 	t_influence_list::iterator it = m_influences_received.begin();
@@ -2462,7 +2486,7 @@ namespace
 		t_handler_1<t_combat_creature&> m_second;
 	};
 
-	// Gives a part of the damage back to the attacker.
+	// Gives half of the damage back to the attacker.
 	class t_pain_mirror_action : public t_delayed_effect
 	{
 	public:
@@ -2481,6 +2505,8 @@ namespace
 	};
 }
 
+// Notes damage that apply_damage will take off, and returns how much it is. Luck of the creature
+// makes it smaller, bad luck greater. A protector takes as much of it as it can bear.
 int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool luck_applies, bool is_permanent,
                                   t_combat_action_message const& message)
 {
@@ -2705,15 +2731,6 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 	return true;
 }
 
-// Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
-// the spell active the number went down again, by the power of the spell or by `count`,
-// whichever is less. This version counts them all, so the angel finds no bodies of creatures
-// that were killed for good.
-void t_combat_creature::increase_permanent_death_count(int count)
-{
-	m_permanent_deaths += count;
-}
-
 void t_combat_creature::kill(int count)
 {
 	if (count > m_number)
@@ -2747,8 +2764,9 @@ void t_combat_creature::kill_permanently(int count, t_combat_action_message cons
 	increase_permanent_death_count(count);
 	m_number -= count;
 	battlefield.add_text(*this, format_string("-%i", count), get_message_color(), k_message_icon_killed);
-	// Retail bug: this is what remains, not what was lost; the guardian angel
-	// brings back up to that many.
+	// Retail bug: this is what remains, not what was lost; the guardian angel brings
+	// back up to that many. If nobody remains, it brings back 0, and with older dead
+	// there an empty group stands up.
 	m_last_losses = m_number;
 	if (m_number > 0)
 	{
@@ -2828,13 +2846,6 @@ void t_combat_creature::set_alpha(t_battlefield& battlefield, int alpha)
 		label->set_alpha(m_battlefield, alpha);
 }
 
-static void set_shadow(bool enabled, char const* model_name, t_counted_ptr<t_abstract_combat_object>& shadow, t_combat_creature& creature);
-
-void t_combat_creature::set_selection_shadow(bool enabled)
-{
-	set_shadow(enabled, "target_shadow", m_selection_shadow, *this);
-}
-
 static void set_shadow(bool enabled, char const* model_name, t_counted_ptr<t_abstract_combat_object>& shadow, t_combat_creature& creature)
 {
 	t_battlefield& battlefield = creature.get_battlefield();
@@ -2860,6 +2871,11 @@ static void set_shadow(bool enabled, char const* model_name, t_counted_ptr<t_abs
 	shadow = new t_stationary_combat_object(battlefield, model, false);
 	battlefield.place_object(shadow, creature.get_position());
 	battlefield.invalidate(*shadow);
+}
+
+void t_combat_creature::set_selection_shadow(bool enabled)
+{
+	set_shadow(enabled, "target_shadow", m_selection_shadow, *this);
 }
 
 void t_combat_creature::set_active_shadow(bool enabled)
@@ -3240,17 +3256,6 @@ bool t_combat_creature::can_be_attacked() const
 	return m_number > 0;
 }
 
-static t_combat_actor_action_id get_action(t_combat_creature const& attacker, t_combat_creature const& target, t_direction& direction);
-
-void t_combat_creature::preload_flinch(t_combat_creature const& attacker)
-{
-	t_direction              direction;
-	t_combat_actor_action_id action = get_action(attacker, *this, direction);
-
-	if (action != k_combat_actor_action_wait)
-		m_battlefield.preload(*this, action, direction);
-}
-
 // How the target of an attack moves.
 static t_combat_actor_action_id get_action(t_combat_creature const& attacker, t_combat_creature const& target, t_direction& direction)
 {
@@ -3277,6 +3282,15 @@ static t_combat_actor_action_id get_action(t_combat_creature const& attacker, t_
 		action = k_combat_actor_action_flinch;
 	}
 	return action;
+}
+
+void t_combat_creature::preload_flinch(t_combat_creature const& attacker)
+{
+	t_direction              direction;
+	t_combat_actor_action_id action = get_action(attacker, *this, direction);
+
+	if (action != k_combat_actor_action_wait)
+		m_battlefield.preload(*this, action, direction);
 }
 
 void t_combat_creature::flinch(t_combat_creature const& attacker, t_combat_action_message const& message)
@@ -3511,6 +3525,7 @@ t_combat_object_list t_combat_creature::get_objects() const
 	return result;
 }
 
+// That one attacking creature turns one of the target into stone, in thousandths.
 int t_combat_creature::get_stoning_chance(t_combat_creature const& target) const
 {
 	if (!can_affect(*this, k_spell_stone_gaze, target))
@@ -3706,6 +3721,7 @@ void t_combat_creature::get_melee_exchange_effect(t_combat_creature const& targe
 			attacker_first = true;
 			target_first = false;
 		}
+		// One step costs 100, so the attacker stood beside the target already.
 		if (!attacker_first && distance < 4)
 			target_first = false;
 	}
@@ -4163,8 +4179,9 @@ double t_combat_creature::get_ai_move_value(int movement) const
 	return new_value - old_value;
 }
 
-// What it is worth to act before others: the part of the friends that the creature overtakes. A
-// point of morale counts like 100 of speed. Below 0 if it falls behind.
+// What it is worth to act before others: the part of the friends that the creature overtakes, and
+// it counts itself among them. A point of morale counts like 100 of speed. Below 0 if it falls
+// behind.
 double t_combat_creature::get_ai_speed_value(int speed, int morale) const
 {
 	t_battlefield&                   battlefield = m_battlefield;
@@ -4309,6 +4326,11 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_got_good_morale = get<unsigned char>(stream) != 0;
 	m_has_leeched = get<unsigned char>(stream) != 0;
 	m_has_regenerated = get<unsigned char>(stream) != 0;
+	// Retail bug: a saved game has the bonuses from others, but not who gives them, and
+	// nobody asks again: set_influences() belongs to the beginning of a combat. So the
+	// bonuses of a hero who dies remain. When one hero moves, the others lose what they have
+	// from a second one, until that one moves, too. Water and brush count again only after
+	// the next step of the creature itself.
 	assert(!m_in_water);
 	assert(!m_influence_set);
 	m_last_losses = 0;
@@ -4500,7 +4522,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 
 void t_combat_creature::add_poison(int damage, t_combat_creature const& attacker)
 {
-	m_new_poison_attacker = const_cast<t_combat_creature*>(&attacker);
+	m_new_poison_attacker = &attacker;
 	m_new_poison += damage;
 }
 

@@ -388,6 +388,8 @@ int t_ownable_garrisonable_adv_object::compute_scouting_range() const
 	return result;
 }
 
+// Retail bug: the script does not get the object, which those of the other events get. So "change
+// owner" does nothing in the four standard events of a mine or a garrison. In a town it works.
 void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_event event, t_army* army)
 {
 	assert(event >= 0 && event < k_garrison_scriptable_event_count && m_built_in_events[event] != 0);
@@ -424,6 +426,13 @@ void t_ownable_garrisonable_adv_object::execute_script(t_garrison_scriptable_eve
 	frame->update();
 }
 
+// Retail bug: here and in the next two the heroes of the garrison are forgotten. An army and a town
+// ask each of their heroes for events, too. So the timed, continuous and triggerable events of a
+// hero do not happen while he or she stands in a mine or a garrison.
+//
+// Retail bug: the day also has to be that of the owner. So the timed events for "no player" of a
+// place that belongs to nobody never happen, though ownership_test() has an answer for them. The
+// abandoned mine has the same.
 bool t_ownable_garrisonable_adv_object::process_timed_events(t_adventure_map& map, bool new_day)
 {
 	bool result = false;

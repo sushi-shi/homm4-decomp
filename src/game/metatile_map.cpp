@@ -136,6 +136,9 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 // A metatile can only reach into the squares around its own, so for each tile the eight neighbors
 // of its square are asked. Those that are higher than the own metatile and reach the tile are
 // candidates; what lies below the highest one that covers the tile completely is not needed.
+//
+// In front of each neighbor stands a test whether it could reach the tile with any shift. With a
+// shift of 0 to 2 tiles and an edge of 2 it always can.
 void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 {
 	t_random_number_generator random_number_generator(seed);

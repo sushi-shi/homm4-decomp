@@ -139,7 +139,7 @@ bool read(std::streambuf& stream, t_map_header& header, t_progress_handler* hand
 	else
 		header.victory_condition = k_default_victory_condition;
 	if (header.version >= k_version_with_standard_victory_condition)
-		header.standard_victory_condition = get<unsigned char>(stream) != 0;
+		header.standard_victory_condition = get<signed char>(stream) != 0;
 	else
 		header.standard_victory_condition = true;
 	if (header.version >= k_version_with_cut_scenes)

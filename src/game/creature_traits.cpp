@@ -462,7 +462,12 @@ std::string get_creature_name(t_creature_type type, int count, bool with_article
 	return name;
 }
 
-static t_bitmap_pool& get_portraits_82();
+static t_bitmap_pool& get_portraits_82()
+{
+	static t_bitmap_pool s_portraits_82(&k_portraits_82, get_definitions().begin(), get_definitions().end());
+
+	return s_portraits_82;
+}
 
 t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int size)
 {
@@ -471,13 +476,6 @@ t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int siz
 	if (size < k_large_portrait_size)
 		return get_portraits_52().get(k_creature_traits[type].portrait);
 	return get_portraits_82().get(k_creature_traits[type].portrait);
-}
-
-static t_bitmap_pool& get_portraits_82()
-{
-	static t_bitmap_pool s_portraits_82(&k_portraits_82, get_definitions().begin(), get_definitions().end());
-
-	return s_portraits_82;
 }
 
 t_creature_spell_library::t_creature_spell_library()
@@ -533,6 +531,12 @@ t_creature_spell_library::t_creature_spell_library()
 		if (m_default_spells[creature] == k_spell_none && is_single_target(spell))
 			m_default_spells[creature] = spell;
 	}
+}
+
+// Never called: the creatures that a player can have.
+bool is_ownable(t_creature_type type)
+{
+	return type != k_creature_mermaid && type != k_creature_sea_monster;
 }
 
 // Never called: only the editor calls it.

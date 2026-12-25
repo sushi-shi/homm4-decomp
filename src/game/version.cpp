@@ -4,5 +4,5 @@
 
 int get_installed_expansion()
 {
-	return 2;
+	return 2; // Winds of War
 }

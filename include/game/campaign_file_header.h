@@ -18,6 +18,7 @@
 #include "string_vector.h"
 #include "uncopyable.h"
 
+class t_campaign_file_header;
 class t_campaign_file_ref;
 class t_multi_scenario_campaign_file_header;
 class t_progress_handler;

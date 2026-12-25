@@ -64,7 +64,14 @@ t_adv_fountain::t_adv_fountain(std::string const& model_name)
 {
 }
 
+// Retail bug: the spell is meant to last until the next combat, but only a combat that is played
+// ends it (t_combat_creature::transfer_spells). After a quick combat the hero keeps it, though the
+// bonus of a temple is taken away there.
+//
 // Retail bug: only the last hero decides whether the text says that nobody got anything.
+//
+// Retail bug: the dialog shows 20 percent more damage or hit points and 2 points of speed. The
+// spells give 25 percent and 3 points.
 void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                       t_adventure_frame* frame)
 {

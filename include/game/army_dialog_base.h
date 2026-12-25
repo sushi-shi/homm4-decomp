@@ -122,7 +122,7 @@ protected:
 	t_counted_ptr<t_creature_array_window> m_creature_window;
 	std::vector<t_bitmap_layer_window*>    m_unknown_f4;  // Unused: nothing names it
 	std::vector<t_bitmap_layer_window*>    m_unknown_104; // Unused: nothing names it
-	t_drag_artifact_source*                m_artifact_windows[k_artifact_slot_count];
+	t_drag_artifact_source*                m_artifact_windows[k_artifact_slot_hero_count];
 	t_drag_artifact_source*                m_backpack_windows[k_backpack_size];
 	t_counted_ptr<t_window>                m_unknown_174; // Unused
 	t_counted_ptr<t_window>                m_unknown_178; // Unused
@@ -152,7 +152,7 @@ protected:
 	t_window_list                          m_hero_windows; // seen while a hero is selected
 	t_counted_ptr<t_button>                m_hide_potions_button;
 	t_counted_ptr<t_button>                m_show_potions_button;
-	t_counted_ptr<t_bitmap_layer_window>   m_slot_highlights[k_artifact_slot_count];
+	t_counted_ptr<t_bitmap_layer_window>   m_slot_highlights[k_artifact_slot_hero_count];
 	bool                                   m_army_is_active; // the arrow keys move in the row of the army
 	t_cached_ptr<t_bitmap_group>           m_bitmaps;
 	t_counted_ptr<t_text_window>           m_melee_attack_text;

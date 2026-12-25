@@ -48,7 +48,7 @@ struct t_guild_spell
 struct t_town_prisoner
 {
 	t_counted_ptr<t_hero> hero;
-	long                  player_number; // whom the hero belongs to
+	int                   player_number; // whom the hero belongs to
 };
 
 void ai_distribute_value_to_requirements(t_town* town, t_town_building building, float const* values, float* result);
@@ -219,16 +219,16 @@ private:
 	unsigned long                          m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
 	unsigned char                          m_mana_vortex_delay;
 	long                                   m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
-	long                                   m_portal_experience; // for the creatures of the portal, 100 more each day
+	int                                    m_portal_experience; // for the creatures of the portal, 100 more each day
 	t_creature_type                        m_portal_creature;
 	std::vector<t_town_prisoner>           m_prisoners;
-	long                                   m_single_use_id; // of the academy, the grove or the arena
+	int                                    m_single_use_id; // of the academy, the grove or the arena
 	std::vector<t_guild_spell>             m_spells;
 	std::vector<t_skill_type>              m_school_skills;
 	int                                    m_tavern_delay;
 	t_owned_ptr<t_temp_read_from_map_data> m_temp_read_from_map_data;
 	t_terrain_type                         m_terrain;
-	long                                   m_training_grounds_id;
+	int                                    m_training_grounds_id;
 };
 
 // Messages about towns from the players at other computers.

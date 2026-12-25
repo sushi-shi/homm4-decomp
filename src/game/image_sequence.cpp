@@ -535,14 +535,9 @@ bool t_image_sequence_24::write(std::streambuf& stream) const
 		put<short>(stream, m_base_frame);
 		put<short>(stream, m_base_shadow);
 
-		t_screen_point size; // Unused
-
-		if (!m_frames.write(stream))
+		if (!get_frames().write(stream))
 			return false;
-
-		t_screen_point offset; // Unused
-
-		stream << m_offset;
+		stream << get_offset();
 	}
 	catch (t_streambuf_write_failure const&)
 	{

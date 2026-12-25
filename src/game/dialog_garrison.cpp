@@ -92,7 +92,7 @@ void t_dialog_garrison::create_garrison_window()
 	t_creature_array_window::t_layout layout;
 
 	position = rect.top_left();
-	position.y += 72;
+	position.y += 72; // the garrison stands above it
 	m_army_window = 0;
 	if (m_army.get())
 		m_army_is_new = false;

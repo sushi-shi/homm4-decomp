@@ -33,6 +33,13 @@ static float const k_value_of_defeat = -500000.0f;
 // What the walls of the defender's town are worth: none, fort, citadel, castle.
 static double const k_castle_bonus[k_town_image_level_count] = { 1.0, 1.25, 1.5, 2.0 };
 
+// Retail bug: t_combat_creature::transfer_spells takes over the spells that work on the stack and
+// ends them there; here nobody does. A hero who has drunk a Potion of Immortality on the map dies
+// like any other. The boost of a fountain counts, because the getters of the hero ask for it, but
+// it stays until a combat is played.
+//
+// Retail bug: the range of the Catapult has a penalty here. It has k_ability_no_ranged_penalties,
+// and only t_combat_creature::has_ability knows that k_ability_long_range is a part of that.
 t_simulated_combat_creature::t_simulated_combat_creature(t_creature_stack* stack, int place, bool defender, double effectiveness,
                                                          t_abstract_grail_data_source const& grail_data, int magic_dampener)
 	: t_abstract_combat_creature(stack, place, defender, magic_dampener), m_grail_data(grail_data)
@@ -181,6 +188,9 @@ void t_simulated_combat_creature::do_attack(t_simulated_combat_creature& target,
 	}
 }
 
+// Retail bug: an artifact that gives a further attack does nothing here, and in do_ranged_attack
+// neither (the Sword of Swiftness, the Bow of the Elf King). t_combat_creature::get_attacks asks
+// for k_ability_extra_melee_attack and k_ability_extra_ranged_attack too.
 void t_simulated_combat_creature::do_melee(t_simulated_combat_creature& target, int time)
 {
 	bool first_strike = has_ability(k_ability_first_strike) && !target.has_ability(k_ability_first_strike_immunity);
@@ -206,10 +216,11 @@ void t_simulated_combat_creature::do_ranged_attack(t_simulated_combat_creature& 
 	m_shots -= attacks;
 }
 
-// Retail bug: the defense factor of walls, Tactics and spells is taken from the creature that
-// strikes, and that of the target is not read. So Tactics and spells for the defense protect nobody
-// here and lower the damage of their own side. A castle raises both factors of its side alike and
-// changes nothing. What does count is the defense of the target itself, in get_damage_modifier().
+// Retail bug: the defense factor of walls, the skill Defense and spells is taken from the creature
+// that strikes, and that of the target is not read. So the skill and spells for the defense protect
+// nobody here and lower the damage of their own side, and Misfortune, Disrupting Ray and Acid make
+// the enemy strike harder. A castle raises both factors of its side alike and changes nothing. What
+// does count is the defense of the target itself, in get_damage_modifier().
 int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& target) const
 {
 	int    distance = abs(get_position() - target.get_position());
@@ -217,7 +228,7 @@ int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& t
 	double damage = get_damage_low() + get_damage_high();
 	double defense = m_defense;
 
-	damage *= m_offense * m_effectiveness * get_number();
+	damage *= get_number() * m_offense * m_effectiveness;
 	if (ranged)
 		defense = get_range_effect(distance, false) * defense;
 	damage = damage * 0.5 / defense;
@@ -458,6 +469,9 @@ inline int get_spell_damage(t_simulated_combat_creature const& caster, t_spell s
 
 // The value of a damage spell is the number of creatures that it hits: two for Fireball and Chain
 // Lightning, three for Inferno. The others behind the target are the first ones in the list.
+//
+// Retail bug: for Poison and Retribution the value means turns, and here they strike three enemies.
+// Nobody casts Fire Aura, whose value is 3 as well: it works on friends only.
 void t_simulated_combat::cast_damage(t_simulated_combat_creature& caster, t_spell spell, t_simulated_combat_creature& target)
 {
 	int count = get_ai_spell_value(spell) - 1;
@@ -828,6 +842,9 @@ int t_simulated_combat::choose_spell(t_simulated_combat_creature const& caster, 
 	return best;
 }
 
+// Retail bug: Rebirth is cast like Resurrection, on any friend who has lost somebody. In
+// a combat that is played t_rebirth_spell always works on its caster. And here no
+// phoenix rises when it dies.
 int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& caster, t_spell spell,
                                             t_simulated_combat_creature*& target)
 {
@@ -889,8 +906,11 @@ int t_simulated_combat::choose_spell_target(t_simulated_combat_creature const& c
 // Everybody whom the spell can affect gets it, friend and foe. It is worth casting if one's own
 // side comes off better, both in all and for each hit point.
 //
-// Retail bug: all that is no blessing counts as harm, the healing of all friends too. So nobody
-// casts Mass Healing or Divine Intervention in a quick combat.
+// Retail bug: only creatures that the spell can affect are counted. If it works on one side alone,
+// both products below are 0 and the spell is given up. So nobody casts Mass Bless, Mass Slow or any
+// other mass spell for friends or for enemies alone in a quick combat.
+//
+// Retail bug: all that is no blessing counts as harm, the healing of all friends too.
 int t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& caster, t_spell spell) const
 {
 	t_simulated_combat_creature_list::const_iterator creature;
@@ -934,6 +954,9 @@ int t_simulated_combat::get_mass_spell_value(t_simulated_combat_creature const& 
 }
 
 // `has_casters` tells for each side whether it has a caster.
+//
+// Retail bug: Mass Curse and Defender have neither the mark "Offense" nor "Defense" in the table
+// of the spells, so they are worth 0 and nobody casts them in a quick combat. Curse has the first.
 static int get_enchantment_value(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
                                  int value, bool const* has_casters)
 {

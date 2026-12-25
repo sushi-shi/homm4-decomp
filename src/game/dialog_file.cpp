@@ -152,6 +152,9 @@ void t_dialog_file::cancel_click(t_button* button)
 	close();
 }
 
+// Retail bug: while the selected file is in sight, each step of the scrollbar releases its button
+// and presses it again, and that selects the file anew. So the name that the player has typed for a
+// saved game is replaced by the one of the selected file (t_dialog_save_game::select_file).
 void t_dialog_file::file_scroll(t_scrollbar* scrollbar, int position)
 {
 	int i;
@@ -343,14 +346,14 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	read(stream, signature, sizeof(signature));
 	if (memcmp(signature, k_signature, sizeof(signature)) != 0)
 		return false;
-	header.version = get<long>(stream);
+	header.version = get<int>(stream);
 	if (header.version < k_oldest_version || header.version > k_current_version)
 		return false;
 	if (header.version >= 57)
-		header.expansion = get<long>(stream);
+		header.expansion = get<int>(stream);
 	else
 		header.expansion = 0;
-	header.id = get<long>(stream);
+	header.id = get<int>(stream);
 	if (header.version >= 30)
 	{
 		if (!header.campaign.read(stream))
@@ -413,7 +416,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 	else
 	{
 		header.is_network_game = get<bool>(stream);
-		count = get<int>(stream);
+		count = get<t_player_color>(stream);
 		for (color = k_player_red; color < count; enum_incr(color))
 			header.is_present[color] = get<bool>(stream);
 		for (color = k_player_red; color < count; enum_incr(color))
@@ -458,7 +461,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 
 	write(stream, k_signature, sizeof(k_signature));
 	put(stream, k_current_version);
-	put<long>(stream, header.expansion);
+	put<int>(stream, header.expansion);
 	put(stream, header.id);
 	if (!header.campaign.write(stream))
 		return false;
@@ -474,7 +477,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	put<unsigned long>(stream, header.turn_duration);
 	put<unsigned char>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);
-	put<int>(stream, k_max_players);
+	put(stream, k_max_players);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))
 		put(stream, header.is_present[color]);
 	for (color = k_player_red; color < k_max_players; enum_incr(color))

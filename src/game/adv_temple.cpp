@@ -54,9 +54,6 @@ namespace
 	t_object_registration<t_random_temple> k_random_registration(k_adv_object_random_temple);
 }
 
-static void            show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_object_type const& type, t_basic_dialog* dialog);
-static t_temple_result get_result(t_army const* army, t_town_type alignment, t_qualified_adv_object_type const& type);
-
 t_adv_temple::t_adv_temple(std::string const& model_name)
 	: t_stationary_adventure_object(model_name)
 {
@@ -67,6 +64,52 @@ t_adv_temple::t_adv_temple(t_town_type alignment)
 {
 }
 
+static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_object_type const& type, t_basic_dialog* dialog)
+{
+	t_screen_rect  rect;
+	t_screen_point center;
+
+	stack.add_bonus(k_stat_morale, amount, type);
+
+	t_window*              window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
+	t_morale_icon_display* icon = new t_morale_icon_display(t_screen_rect(0, 0, 34, 34), window, 0);
+
+	icon->set_value(amount);
+
+	center.x = icon->get_width() / 2;
+	center.y = icon->get_height() + 5;
+
+	int const     k_text_width = 34;
+	int const     k_text_height = 18;
+	std::string   text;
+	t_screen_rect text_rect(-k_text_width / 2, 0, k_text_width / 2, k_text_height);
+
+	text_rect += center;
+
+	text = format_string("+%i", amount);
+
+	t_text_window* text_window =
+		new t_text_window(get_font(text_rect.height()), text_rect, window, text, t_pixel_24(0, 0, 0));
+
+	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
+	text_window->set_center_horizontal();
+	center.y = text_rect.bottom + 5;
+
+	rect = t_screen_rect(0, 0, 52, 52);
+
+	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, &stack, false);
+
+	rect = portrait->get_client_rect();
+	rect -= t_screen_point(rect.width() / 2, 0);
+	rect += center;
+	portrait->move(rect);
+	window->set_size_from_children();
+	dialog->add_display_window(window, stack.get_name(false));
+}
+
+// Retail bug: undead and mechanical creatures of a fitting alignment get nothing and
+// are not refused either, so an army of skeletons reads at the Temple of Death that it
+// has prayed today already.
 void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                     t_adventure_frame* frame)
 {
@@ -127,79 +170,6 @@ void t_adv_temple::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	}
 }
 
-static void show_bonus(t_creature_stack& stack, int amount, t_qualified_adv_object_type const& type, t_basic_dialog* dialog)
-{
-	t_screen_rect  rect;
-	t_screen_point center;
-
-	stack.add_bonus(k_stat_morale, amount, type);
-
-	t_window*              window = new t_window(t_screen_rect(0, 0, 0, 0), t_window::k_invisible, dialog);
-	t_morale_icon_display* icon = new t_morale_icon_display(t_screen_rect(0, 0, 34, 34), window, 0);
-
-	icon->set_value(amount);
-
-	center.x = icon->get_width() / 2;
-	center.y = icon->get_height() + 5;
-
-	int const     k_text_width = 34;
-	int const     k_text_height = 18;
-	std::string   text;
-	t_screen_rect text_rect(-k_text_width / 2, 0, k_text_width / 2, k_text_height);
-
-	text_rect += center;
-
-	text = format_string("+%i", amount);
-
-	t_text_window* text_window =
-		new t_text_window(get_font(text_rect.height()), text_rect, window, text, t_pixel_24(0, 0, 0));
-
-	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
-	text_window->set_center_horizontal();
-	center.y = text_rect.bottom + 5;
-
-	rect = t_screen_rect(0, 0, 52, 52);
-
-	t_creature_icon_window* portrait = new t_creature_icon_window(rect, window, &stack, false);
-
-	rect = portrait->get_client_rect();
-	rect -= t_screen_point(rect.width() / 2, 0);
-	rect += center;
-	portrait->move(rect);
-	window->set_size_from_children();
-	dialog->add_display_window(window, stack.get_name(false));
-}
-
-void t_adv_temple::right_click(t_mouse_event const& event, t_adventure_frame* frame)
-{
-	t_army*     army = frame->get_selected_army();
-	std::string text;
-
-	if (army == 0)
-		text = get_text("help.pray.some");
-	else
-	{
-		t_temple_result result = get_result(army, get_alignment(), get_type());
-
-		switch (result)
-		{
-		case k_temple_negative:
-			text = get_text("help.pray.negative");
-			break;
-		case k_temple_empty:
-			text = get_text("help.pray.empty");
-			break;
-		case k_temple_some:
-			text = get_text("help.pray.some");
-			break;
-		default:
-			text = get_text("help.pray.positive");
-			break;
-		}
-	}
-	show_popup_text(text, event.screen_point);
-}
-
 static t_temple_result get_result(t_army const* army, t_town_type alignment, t_qualified_adv_object_type const& type)
 {
 	bool                    has_effect = false;
@@ -232,6 +202,36 @@ static t_temple_result get_result(t_army const* army, t_town_type alignment, t_q
 	if (has_unaffected)
 		return k_temple_some;
 	return k_temple_positive;
+}
+
+void t_adv_temple::right_click(t_mouse_event const& event, t_adventure_frame* frame)
+{
+	t_army*     army = frame->get_selected_army();
+	std::string text;
+
+	if (army == 0)
+		text = get_text("help.pray.some");
+	else
+	{
+		t_temple_result result = get_result(army, get_alignment(), get_type());
+
+		switch (result)
+		{
+		case k_temple_negative:
+			text = get_text("help.pray.negative");
+			break;
+		case k_temple_empty:
+			text = get_text("help.pray.empty");
+			break;
+		case k_temple_some:
+			text = get_text("help.pray.some");
+			break;
+		default:
+			text = get_text("help.pray.positive");
+			break;
+		}
+	}
+	show_popup_text(text, event.screen_point);
 }
 
 std::string t_adv_temple::get_balloon_help() const
@@ -299,9 +299,8 @@ bool t_random_temple::preplacement(t_adventure_map& map, int pass)
 	case t_linkage_data::k_link_not_ready:
 		return true;
 	default:
-		// k_link_random, the answer for every object without a link, comes here too, so a debug build
-		// stops at every ordinary random temple.
 		assert(false);
+	case t_linkage_data::k_link_random:
 		m_alignment = random(k_town_might);
 		break;
 	}

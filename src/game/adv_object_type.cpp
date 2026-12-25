@@ -1,5 +1,10 @@
 // The keywords of all objects of the adventure map, and the reading and writing
 // of what an object is.
+//
+// A keyword's place in its array is the number of the subtype, and the class of the object takes
+// that number for a t_material, a t_town_type, a t_creature_type and so on. Files and the tables of
+// the game have the keywords in just this spelling, also where it is wrong: pot_of_mecury,
+// saytr_dwelling, forest_glenn, ice_flow, lillypad.
 #include "precompiled.h"
 
 #include "adv_object_type_properties.h"
@@ -12,6 +17,7 @@
 #include "streambuf_operators.h"
 #include "town_type.h"
 
+// A random artifact on the map is at most a major one.
 int const k_random_artifact_level_count = k_artifact_major + 1;
 
 namespace

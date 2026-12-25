@@ -41,40 +41,43 @@
 #include <algorithm>
 #include <assert.h>
 
-static t_external_string const k_text_no_other_locations("caravan.no_other_locations");
-static t_external_string const k_text_no_other_locations_allied("caravan.no_other_locations_allied");
-static t_external_string const k_text_no_owned_troops("caravan.no_owned_troops");
-static t_external_string const k_text_title("caravan.title");
-static t_external_string const k_text_source_title("caravan.source_title");
-static t_external_string const k_text_destination_title("caravan.destination_title");
-static t_external_string const k_text_location_title("caravan.location_title");
-static t_external_string const k_text_from_town("caravan.from_town_text");
-static t_external_string const k_text_to_town("caravan.to_town_text");
-static t_external_string const k_text_unreachable_location_title("caravan.unreachable_location_title");
-static t_external_string const k_text_garrison_title("caravan.garrison_title");
-static t_external_string const k_text_new_caravan_title("caravan.new_caravan_title");
-static t_external_string const k_text_buy_none_1_day("caravan.buy_none_1_day");
-static t_external_string const k_text_buy_none_multiple_days("caravan.buy_none_multiple_days");
-static t_external_string const k_text_buy_none_permanently_blocked("caravan.buy_none_permenantly_blocked");
-static t_external_string const k_text_buy_none_blocked_by_enemy("caravan.buy_none_blocked_by_enemy");
-static t_external_string const k_text_buy_one_1_day("caravan.buy_one_1_day");
-static t_external_string const k_text_buy_one_multiple_days("caravan.buy_one_multiple_days");
-static t_external_string const k_text_buy_one_permanently_blocked("caravan.buy_one_permenantly_blocked");
-static t_external_string const k_text_buy_one_blocked_by_enemy("caravan.buy_one_blocked_by_enemy");
-static t_external_string const k_text_buy_multiple_1_day("caravan.buy_multiple_1_day");
-static t_external_string const k_text_buy_multiple_multiple_days("caravan.buy_multiple_multiple_days");
-static t_external_string const k_text_buy_multiple_permanently_blocked("caravan.buy_multiple_permenantly_blocked");
-static t_external_string const k_text_buy_multiple_blocked_by_enemy("caravan.buy_multiple_blocked_by_enemy");
-static t_external_string const k_text_reachable_1_day("caravan.reachable_1_day_text");
-static t_external_string const k_text_reachable_multiple_days("caravan.reachable_multiple_days_text");
-static t_external_string const k_text_permanently_blocked("caravan.permenantly_blocked_text");
-static t_external_string const k_text_blocked_by_enemy("caravan.blocked_by_enemy_text");
-static t_external_string const k_text_change_without_sending("caravan.change_without_sending_text");
-static t_external_string const k_text_cancel_without_sending("caravan.cancel_without_sending_text");
-static t_external_string const k_text_merge_failure("caravan.merge_failure");
-static t_external_string const k_text_dwelling_caravan_sent_1_day("caravan.dwelling_caravan_sent_1_day");
-static t_external_string const k_text_dwelling_caravan_sent_multiple_days("caravan.dwelling_caravan_sent_multiple_days");
-static t_bitmap_group_cache k_create_bitmaps("dialog.caravan_create");
+namespace
+{
+t_external_string const k_caravan_no_other_locations("caravan.no_other_locations");
+t_external_string const k_caravan_no_other_locations_allied("caravan.no_other_locations_allied");
+t_external_string const k_caravan_no_owned_troops("caravan.no_owned_troops");
+t_external_string const k_caravan_title("caravan.title");
+t_external_string const k_caravan_source_title("caravan.source_title"); // Never read
+t_external_string const k_caravan_destination_title("caravan.destination_title"); // Never read
+t_external_string const k_caravan_location_title("caravan.location_title");
+t_external_string const k_caravan_from_town_text("caravan.from_town_text");
+t_external_string const k_caravan_to_town_text("caravan.to_town_text");
+t_external_string const k_caravan_unreachable_location_title("caravan.unreachable_location_title");
+t_external_string const k_caravan_garrison_title("caravan.garrison_title");
+t_external_string const k_caravan_new_caravan_title("caravan.new_caravan_title");
+t_external_string const k_caravan_buy_none_1_day("caravan.buy_none_1_day");
+t_external_string const k_caravan_buy_none_multiple_days("caravan.buy_none_multiple_days");
+t_external_string const k_caravan_buy_none_permenantly_blocked("caravan.buy_none_permenantly_blocked");
+t_external_string const k_caravan_buy_none_blocked_by_enemy("caravan.buy_none_blocked_by_enemy");
+t_external_string const k_caravan_buy_one_1_day("caravan.buy_one_1_day");
+t_external_string const k_caravan_buy_one_multiple_days("caravan.buy_one_multiple_days");
+t_external_string const k_caravan_buy_one_permenantly_blocked("caravan.buy_one_permenantly_blocked");
+t_external_string const k_caravan_buy_one_blocked_by_enemy("caravan.buy_one_blocked_by_enemy");
+t_external_string const k_caravan_buy_multiple_1_day("caravan.buy_multiple_1_day");
+t_external_string const k_caravan_buy_multiple_multiple_days("caravan.buy_multiple_multiple_days");
+t_external_string const k_caravan_buy_multiple_permenantly_blocked("caravan.buy_multiple_permenantly_blocked");
+t_external_string const k_caravan_buy_multiple_blocked_by_enemy("caravan.buy_multiple_blocked_by_enemy");
+t_external_string const k_caravan_reachable_1_day_text("caravan.reachable_1_day_text");
+t_external_string const k_text_reachable_multiple_days("caravan.reachable_multiple_days_text");
+t_external_string const k_caravan_permenantly_blocked_text("caravan.permenantly_blocked_text");
+t_external_string const k_caravan_blocked_by_enemy_text("caravan.blocked_by_enemy_text");
+t_external_string const k_caravan_change_without_sending_text("caravan.change_without_sending_text");
+t_external_string const k_text_cancel_without_sending("caravan.cancel_without_sending_text");
+t_external_string const k_caravan_merge_failure("caravan.merge_failure");
+t_external_string const k_dwelling_caravan_sent_1_day("caravan.dwelling_caravan_sent_1_day");
+t_external_string const k_dwelling_caravan_sent_multiple_days("caravan.dwelling_caravan_sent_multiple_days");
+t_bitmap_group_cache k_bitmaps("dialog.caravan_create");
+}
 
 t_dialog_caravan_creation::t_location_ptr::operator t_adventure_object*()
 {
@@ -144,7 +147,7 @@ bool t_dialog_caravan_creation::init_dialog()
 
 		if (army == 0 || army->get_owner_number() != player_number)
 		{
-			ok_dialog(k_text_no_owned_troops, true, "", true);
+			ok_dialog(k_caravan_no_owned_troops, true, "", true);
 			return false;
 		}
 	}
@@ -174,9 +177,9 @@ bool t_dialog_caravan_creation::init_dialog()
 	if (m_locations[k_to_town].size() == 0 && m_locations[k_from_town].size() == 0)
 	{
 		if (m_town->get_owner_number() != player_number)
-			ok_dialog(k_text_no_other_locations_allied, true, "", true);
+			ok_dialog(k_caravan_no_other_locations_allied, true, "", true);
 		else
-			ok_dialog(k_text_no_other_locations, true, "", true);
+			ok_dialog(k_caravan_no_other_locations, true, "", true);
 		return false;
 	}
 	std::stable_sort(m_locations[k_to_town].begin(), m_locations[k_to_town].end(), is_location_before);
@@ -191,7 +194,7 @@ bool t_dialog_caravan_creation::init_dialog()
 		m_unreachable_origins.push_back(!setup_pathfinder(*location, *finder));
 	}
 	m_is_enclosed = !setup_pathfinder(m_town, m_path_finder);
-	m_bitmaps = k_create_bitmaps.get();
+	m_bitmaps = k_bitmaps.get();
 
 	t_help_block const& help = get_help_block("caravan_create");
 	t_keyword_replacer  replacer;
@@ -203,7 +206,7 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	layer = m_bitmaps->find("title");
 
-	t_text_window* text = new t_text_window(get_font(20), layer->get_rect(), background, k_text_title,
+	t_text_window* text = new t_text_window(get_font(20), layer->get_rect(), background, k_caravan_title,
 	                                        t_pixel_24(0, 0, 0));
 
 	text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
@@ -251,14 +254,14 @@ bool t_dialog_caravan_creation::init_dialog()
 	layer = m_bitmaps->find("garrison_text_background");
 	m_garrison_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("garrison_text");
-	m_garrison_text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_garrison_title,
+	m_garrison_text = new t_text_window(get_font(16), layer->get_rect(), background, k_caravan_garrison_title,
 	                                    t_pixel_24(0, 0, 0));
 	m_garrison_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_garrison_text->set_center_horizontal();
 	layer = m_bitmaps->find("caravan_text_background");
 	m_caravan_text_background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), background);
 	layer = m_bitmaps->find("caravan_text");
-	m_caravan_text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_new_caravan_title,
+	m_caravan_text = new t_text_window(get_font(16), layer->get_rect(), background, k_caravan_new_caravan_title,
 	                                   t_pixel_24(0, 0, 0));
 	m_caravan_text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_caravan_text->set_center_horizontal();
@@ -318,7 +321,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_from_town_button->set_help_balloon_text(replacer(item->name));
 	m_from_town_button->set_right_click_text(replacer(item->help));
 	layer = m_bitmaps->find("from_town_text");
-	text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_from_town, t_pixel_24(0, 0, 0));
+	text = new t_text_window(get_font(16), layer->get_rect(), background, k_caravan_from_town_text, t_pixel_24(0, 0, 0));
 	text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text->set_justification(k_justify_center);
 	layer = m_bitmaps->find("to_town_released");
@@ -331,7 +334,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	m_to_town_button->set_help_balloon_text(replacer(item->name));
 	m_to_town_button->set_right_click_text(replacer(item->help));
 	layer = m_bitmaps->find("to_town_text");
-	text = new t_text_window(get_font(16), layer->get_rect(), background, k_text_to_town, t_pixel_24(0, 0, 0));
+	text = new t_text_window(get_font(16), layer->get_rect(), background, k_caravan_to_town_text, t_pixel_24(0, 0, 0));
 	text->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text->set_justification(k_justify_center);
 	layer = m_bitmaps->find("caravan");
@@ -438,7 +441,7 @@ bool t_dialog_caravan_creation::init_dialog()
 	return true;
 }
 
-inline void t_dialog_caravan_creation::cancel()
+void t_dialog_caravan_creation::cancel()
 {
 	if (!m_caravan.empty() && !remerge_caravan())
 		return;
@@ -491,9 +494,9 @@ void t_dialog_caravan_creation::buy_clicked(t_button* button)
 		send_caravan(caravan);
 		dwelling->update_state();
 		if (days == 1)
-			ok_dialog(replace_keywords(k_text_dwelling_caravan_sent_1_day, "%destination", m_town->get_name()));
+			ok_dialog(replace_keywords(k_dwelling_caravan_sent_1_day, "%destination", m_town->get_name()));
 		else
-			ok_dialog(replace_keywords(k_text_dwelling_caravan_sent_multiple_days, "%days", format_string("%d", days),
+			ok_dialog(replace_keywords(k_dwelling_caravan_sent_multiple_days, "%days", format_string("%d", days),
 			                           "%destination", m_town->get_name()));
 	}
 	update_text_and_creators();
@@ -871,7 +874,7 @@ bool t_dialog_caravan_creation::remerge_caravan()
 			return true;
 	}
 	assert(false);
-	ok_dialog(k_text_merge_failure);
+	ok_dialog(k_caravan_merge_failure);
 	return false;
 }
 
@@ -980,7 +983,7 @@ bool t_dialog_caravan_creation::unselect()
 {
 	if (!m_caravan.empty())
 	{
-		if (!yes_no_dialog(k_text_change_without_sending, true, true))
+		if (!yes_no_dialog(k_caravan_change_without_sending_text, true, true))
 			return false;
 		if (!remerge_caravan())
 			return false;
@@ -1027,9 +1030,9 @@ void t_dialog_caravan_creation::update_location(int index)
 	std::string text;
 
 	if (result == k_reachable)
-		text = replace_keywords(k_text_location_title, "%name", location->get_name(), "%days", format_string("%d", days));
+		text = replace_keywords(k_caravan_location_title, "%name", location->get_name(), "%days", format_string("%d", days));
 	else
-		text = replace_keywords(k_text_unreachable_location_title, "%name", location->get_name());
+		text = replace_keywords(k_caravan_unreachable_location_title, "%name", location->get_name());
 	m_visible_locations[index].name->set_text(text);
 	if (location.is_town)
 		m_image.set_town(location.town);
@@ -1078,7 +1081,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 			case k_reachable:
 				if (days == 1)
 				{
-					m_text->set_text(replace_keywords(k_text_reachable_1_day, "%origin", origin->get_name(), "%destination",
+					m_text->set_text(replace_keywords(k_caravan_reachable_1_day_text, "%origin", origin->get_name(), "%destination",
 					                                  destination->get_name()));
 				}
 				else
@@ -1090,12 +1093,12 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				is_reachable = true;
 				break;
 			case k_blocked_by_enemy:
-				m_text->set_text(replace_keywords(k_text_blocked_by_enemy, "%origin", origin->get_name(), "%destination",
+				m_text->set_text(replace_keywords(k_caravan_blocked_by_enemy_text, "%origin", origin->get_name(), "%destination",
 				                                  destination->get_name()));
 				is_reachable = false;
 				break;
 			case k_unreachable:
-				m_text->set_text(replace_keywords(k_text_permanently_blocked, "%origin", origin->get_name(), "%destination",
+				m_text->set_text(replace_keywords(k_caravan_permenantly_blocked_text, "%origin", origin->get_name(), "%destination",
 				                                  destination->get_name()));
 				is_reachable = false;
 				break;
@@ -1113,6 +1116,8 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		t_player* player = &m_map->get_local_player();
 		int       player_number = m_map->get_local_player_number();
 
+		// An empty army waits beside the town for creatures that shall leave it. unselect takes it
+		// off the map again if none came.
 		if (m_visiting_army.get() == 0 && player->can_create_army())
 		{
 			t_adv_map_point point;
@@ -1167,6 +1172,7 @@ void t_dialog_caravan_creation::update_text_and_creators()
 		m_move_caravan_button->set_visible(is_reachable);
 		m_text_background->set_visible(true);
 		m_text->set_visible(true);
+		// check_bonus_buildings wakes the heroes, too, but without a window it does not say so.
 		resurrect_heroes(*origin, k_text_resurrect_heroes, this);
 		if (m_visiting_army.get() != 0)
 		{
@@ -1205,11 +1211,11 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				{
 					if (days == 1)
 					{
-						m_buy_text->set_text(replacer(k_text_buy_none_1_day));
+						m_buy_text->set_text(replacer(k_caravan_buy_none_1_day));
 					}
 					else
 					{
-						m_buy_text->set_text(replacer(k_text_buy_none_multiple_days));
+						m_buy_text->set_text(replacer(k_caravan_buy_none_multiple_days));
 					}
 					can_buy = false;
 				}
@@ -1217,11 +1223,11 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				{
 					if (days == 1)
 					{
-						m_buy_text->set_text(replacer(k_text_buy_one_1_day));
+						m_buy_text->set_text(replacer(k_caravan_buy_one_1_day));
 					}
 					else
 					{
-						m_buy_text->set_text(replacer(k_text_buy_one_multiple_days));
+						m_buy_text->set_text(replacer(k_caravan_buy_one_multiple_days));
 					}
 					can_buy = true;
 				}
@@ -1229,11 +1235,11 @@ void t_dialog_caravan_creation::update_text_and_creators()
 				{
 					if (days == 1)
 					{
-						m_buy_text->set_text(replacer(k_text_buy_multiple_1_day));
+						m_buy_text->set_text(replacer(k_caravan_buy_multiple_1_day));
 					}
 					else
 					{
-						m_buy_text->set_text(replacer(k_text_buy_multiple_multiple_days));
+						m_buy_text->set_text(replacer(k_caravan_buy_multiple_multiple_days));
 					}
 					can_buy = true;
 				}
@@ -1241,30 +1247,30 @@ void t_dialog_caravan_creation::update_text_and_creators()
 			case k_blocked_by_enemy:
 				if (population <= 0)
 				{
-					m_buy_text->set_text(replacer(k_text_buy_none_blocked_by_enemy));
+					m_buy_text->set_text(replacer(k_caravan_buy_none_blocked_by_enemy));
 				}
 				else if (population == 1)
 				{
-					m_buy_text->set_text(replacer(k_text_buy_one_blocked_by_enemy));
+					m_buy_text->set_text(replacer(k_caravan_buy_one_blocked_by_enemy));
 				}
 				else
 				{
-					m_buy_text->set_text(replacer(k_text_buy_multiple_blocked_by_enemy));
+					m_buy_text->set_text(replacer(k_caravan_buy_multiple_blocked_by_enemy));
 				}
 				can_buy = false;
 				break;
 			case k_unreachable:
 				if (population <= 0)
 				{
-					m_buy_text->set_text(replacer(k_text_buy_none_permanently_blocked));
+					m_buy_text->set_text(replacer(k_caravan_buy_none_permenantly_blocked));
 				}
 				else if (population == 1)
 				{
-					m_buy_text->set_text(replacer(k_text_buy_one_permanently_blocked));
+					m_buy_text->set_text(replacer(k_caravan_buy_one_permenantly_blocked));
 				}
 				else
 				{
-					m_buy_text->set_text(replacer(k_text_buy_multiple_permanently_blocked));
+					m_buy_text->set_text(replacer(k_caravan_buy_multiple_permenantly_blocked));
 				}
 				can_buy = false;
 				break;

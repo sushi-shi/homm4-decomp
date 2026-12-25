@@ -76,6 +76,7 @@ float const k_hero_bonus = 2000.0f; // what hiring a hero is worth beside the va
 float const k_attacker_effectiveness = 0.85f;
 float const k_defender_effectiveness = 1.15f;
 
+// Unused.
 float const k_forbidden_limit = k_forbidden_value * 0.5f;
 int const k_unlimited_movement = std::numeric_limits<int>::max();
 double const k_half_pi = k_pi * 0.5;
@@ -84,7 +85,8 @@ double const k_three_quarters_pi = k_pi * 0.75;
 double const k_two_pi = k_pi * 2;
 double const k_wander_angle = k_pi * 0.49f;
 
-// Of the directions, from the first row on.
+// The angle of each direction as offset_to_direction measures it: 0 is down the map and a positive
+// one to the right. Nothing reads the last one, which is the first direction again.
 double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
 	                                  -k_three_quarters_pi, -k_pi };
 
@@ -124,21 +126,21 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 
 		switch (map->get_player_difficulty())
 		{
-			case k_difficulty_novice:
-				effectiveness = 1.0f;
-				break;
-			case k_difficulty_intermediate:
-				effectiveness = 1.3f;
-				break;
-			case k_difficulty_advanced:
-				effectiveness = 1.37f;
-				break;
-			case k_difficulty_expert:
-				effectiveness = 1.44f;
-				break;
-			case k_difficulty_champion:
-				effectiveness = 1.5f;
-				break;
+		case k_difficulty_novice:
+			effectiveness = 1.0f;
+			break;
+		case k_difficulty_intermediate:
+			effectiveness = 1.3f;
+			break;
+		case k_difficulty_advanced:
+			effectiveness = 1.37f;
+			break;
+		case k_difficulty_expert:
+			effectiveness = 1.44f;
+			break;
+		case k_difficulty_champion:
+			effectiveness = 1.5f;
+			break;
 		}
 		if (attacking_player == 0)
 		{
@@ -161,7 +163,8 @@ void set_combat_effectiveness(t_simulated_combat& combat, t_creature_array const
 namespace
 {
 
-// Unreachable: only swap_artifacts calls it. Takes all artifacts from the stack.
+// Unreachable: only swap_artifacts calls it. Takes the artifacts from the stack, but would leave
+// every second one of the backpack, because it counts on while they move up.
 void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 {
 	int count = stack.get_backpack_count();
@@ -176,7 +179,7 @@ void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 
 	if (hero == 0)
 		return;
-	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_hero_count; enum_incr(slot))
 	{
 		t_artifact const& artifact = hero->get_artifact(slot);
 
@@ -689,6 +692,8 @@ void t_adventure_ai::consider_army_creation()
 	{
 		t_creation_info& info = *info_iter++;
 
+		// Retail bug: no army is made if there is just as much as the cost of one material,
+		// even if both are zero.
 		if (m_player->ai_get_discretionary_funds() > info.purchaser->get_cost())
 		{
 			info.town->get_garrison().swap_creatures(*info.army);
@@ -947,6 +952,26 @@ void t_adventure_ai::calculate_threat()
 	}
 }
 
+// Never called, and not finished: it looks for the armies that threaten a town and those that
+// have moved since, but does nothing with them.
+void t_adventure_ai::update_invalidated_threat()
+{
+	t_town_list*          towns = m_player->get_towns();
+	t_town_list::iterator iter = towns->begin();
+	t_town_list::iterator end = towns->end();
+
+	iter = towns->begin();
+	while (iter != end)
+	{
+		t_counted_ptr<t_town>        town = *iter++;
+		t_ai_town_data_cache*        town_data = town->get_ai_town_data_cache();
+		std::list<t_creature_array*> threats;
+		std::list<t_creature_array*> moved;
+
+		town_data->get_threat_list(threats, &moved);
+	}
+}
+
 namespace
 {
 
@@ -1096,43 +1121,44 @@ void t_adventure_ai::process_garrisoned_army()
 
 	t_town* town = m_army->get_town();
 
-	if (town == 0)
-		return;
-	if (town->get_ai_town_data_cache()->is_threatened())
+	if (town != 0)
 	{
-		m_town_is_threatened = true;
-
-		t_ai_town_data_cache::t_threat_map const& threats = town->get_ai_town_data_cache()->get_threat_map();
-
-		m_has_single_threat = threats.size() == 1;
-		if (m_has_single_threat)
-			m_threat = threats.begin()->first;
-		else
-			m_army_data->set_sleeping(true);
-	}
-
-	t_adv_map_point point;
-
-	if (town->find_adjacent_space(point, *m_army))
-	{
-		t_ai_army new_army(town->get_map(), town->get_owner());
-
-		supplement_army(*town, town->get_garrison(), new_army);
-		if (!new_army.empty())
+		if (town->get_ai_town_data_cache()->is_threatened())
 		{
-			t_counted_ptr<t_army> army = new t_army(&new_army);
+			m_town_is_threatened = true;
 
-			army->set_owner(m_map.get_player_number(m_player->get_color()));
-			army->place(m_map, point);
-			army->trigger_events();
+			t_ai_town_data_cache::t_threat_map const& threats = town->get_ai_town_data_cache()->get_threat_map();
+
+			m_has_single_threat = threats.size() == 1;
+			if (m_has_single_threat)
+				m_threat = threats.begin()->first;
+			else
+				m_army_data->set_sleeping(true);
 		}
-	}
-	else
-	{
-		t_creature_purchaser purchaser(*town, town->get_garrison(), 0, true, true);
 
-		purchaser.go_shopping(*town, town->get_garrison(), 0, false);
-		m_army_data->set_sleeping(true);
+		t_adv_map_point point;
+
+		if (town->find_adjacent_space(point, *m_army))
+		{
+			t_ai_army new_army(town->get_map(), town->get_owner());
+
+			supplement_army(*town, town->get_garrison(), new_army);
+			if (!new_army.empty())
+			{
+				t_counted_ptr<t_army> army = new t_army(&new_army);
+
+				army->set_owner(m_map.get_player_number(m_player->get_color()));
+				army->place(m_map, point);
+				army->trigger_events();
+			}
+		}
+		else
+		{
+			t_creature_purchaser purchaser(*town, town->get_garrison(), 0, true, true);
+
+			purchaser.go_shopping(*town, town->get_garrison(), 0, false);
+			m_army_data->set_sleeping(true);
+		}
 	}
 }
 
@@ -1166,6 +1192,12 @@ t_army* t_adventure_ai::get_army()
 		return 0;
 	}
 	return army;
+}
+
+// Never called but by build_distance_map().
+void t_adventure_ai::clear_distance_map()
+{
+	m_distance_map.assign(m_cell_count, std::numeric_limits<unsigned short>::max());
 }
 
 // Empties the danger map.
@@ -1444,6 +1476,45 @@ void t_adventure_ai::find_potential_destinations(std::vector<t_adv_map_point>& d
 	}
 }
 
+// Never called.
+void t_adventure_ai::build_distance_map()
+{
+	clear_distance_map();
+
+	t_army_array*          armies = m_player->get_armies();
+	t_army_array::iterator iter = armies->begin();
+	t_army_array::iterator end = armies->end();
+
+	while (iter != end)
+	{
+		clear_pending_messages();
+
+		t_army* army = *iter++;
+
+		if (army == m_army)
+			continue;
+		mark_army_on_distance_map(army);
+	}
+}
+
+// Never called but by build_distance_map().
+void t_adventure_ai::mark_army_on_distance_map(t_army* army)
+{
+	typedef std::vector<t_adv_ai_data_cache::t_distance_point> t_point_list;
+
+	t_point_list const& points =
+		get_cache().get_distance_points(&m_map, army->get_position(), army->get_movement(), army);
+
+	for (t_point_list::const_iterator iter = points.begin(); iter != points.end(); ++iter)
+	{
+		t_adv_ai_data_cache::t_distance_point const& point = *iter;
+		unsigned short&                              distance = m_distance_map[point.index];
+
+		if (point.distance < distance)
+			distance = point.distance;
+	}
+}
+
 void t_adventure_ai::build_danger_map()
 {
 #line 1636
@@ -1532,13 +1603,17 @@ void t_adventure_ai::mark_army_on_danger_map(t_creature_array* army, bool count_
 		int index = ((point.on_bridge * m_level_count + point.level) * m_map_size + point.row) * m_map_size + point.column;
 
 		(*m_danger_map)[index] += loss;
-		if (!count_bounty)
-			continue;
+		if (count_bounty)
+		{
+			t_adventure_object* object = m_map.get_trigger_object(point, army);
 
-		t_adventure_object* object = m_map.get_trigger_object(point, army);
+			if (object != 0 && object->get_owner() == m_player && army->get_owner() != 0)
+			{
+				float value = object->ai_value(*this, *army, 1);
 
-		if (object != 0 && object->get_owner() == m_player && army->get_owner() != 0)
-			army->get_ai_data_cache()->increment_bounty(object->ai_value(*this, *army, 1));
+				army->get_ai_data_cache()->increment_bounty(value);
+			}
+		}
 	}
 }
 
@@ -1593,6 +1668,8 @@ void t_adventure_ai::mark_shipyards()
 
 			if (!has_shipyard)
 				cost += traits.cost;
+			// Retail bug: this leaves out the town if there is just as much as the cost of one
+			// material, even if both are zero.
 			if (player->get_funds() <= cost)
 				continue;
 
@@ -1701,25 +1778,26 @@ void t_adventure_ai::apply_trim(int step, int last_step, t_adv_map_point const& 
 
 void t_adventure_ai::log_path(int trimmed_step)
 {
-	if (!m_is_logging)
-		return;
-	m_log << "Path: ";
-
-	int count = m_path.size();
-
-	for (int i = 0; i < count; i++)
+	if (m_is_logging)
 	{
-		t_adventure_path_point const& step = m_path[i];
-		int                           index = get_map_index(m_map, step);
-		float                         danger = (*m_danger_map)[index];
+		m_log << "Path: ";
 
-		m_log << format_string("[(%d,%d,%d) MC:%u AMC:%u MR:%u DV:%.2f MDV:%.2f)] ", step.row, step.column, step.level,
-		                       step.move_cost, step.adjusted_move_cost, step.movement_left, danger, step.danger);
+		int count = m_path.size();
+
+		for (int i = 0; i < count; i++)
+		{
+			t_adventure_path_point const& step = m_path[i];
+			int                           index = get_map_index(m_map, step);
+			float                         danger = (*m_danger_map)[index];
+
+			m_log << format_string("[(%d,%d,%d) MC:%u AMC:%u MR:%u DV:%.2f MDV:%.2f)] ", step.row, step.column, step.level,
+			                       step.move_cost, step.adjusted_move_cost, step.movement_left, danger, step.danger);
+		}
+		m_log << '\n';
+		if (trimmed_step != -1)
+			m_log << format_string("Triming path: %d\n", trimmed_step);
+		m_log.flush();
 	}
-	m_log << '\n';
-	if (trimmed_step != -1)
-		m_log << format_string("Triming path: %d\n", trimmed_step);
-	m_log.flush();
 }
 
 void t_adventure_ai::halt_movement()
@@ -1865,6 +1943,8 @@ void t_adventure_ai::calculate_land_coverage()
 	m_rough_coverage = rough_count / count;
 }
 
+// Retail bug: how much of the map is slow ground (m_rough_coverage) is neither saved nor worked out
+// again. After loading it is 0, and Pathfinding is worth nothing to the computer players.
 bool t_adventure_ai::read(std::streambuf& stream, int version)
 {
 	if (version < 15)
@@ -1910,7 +1990,7 @@ void t_adventure_ai::build_damage_spell_list()
 	}
 }
 
-// Never called.
+// Never called but by ai_get_best_spell(), which is dead as well.
 std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 {
 	return m_damage_spells;
@@ -1920,6 +2000,39 @@ std::vector<t_spell> const& t_adventure_ai::get_damage_spells() const
 int t_adventure_ai::get_buildable_mage_guild_level() const
 {
 	return m_buildable_mage_guild_level;
+}
+
+// Never called.
+//
+// The level below the one that can be built next.
+int t_adventure_ai::get_mage_guild_level() const
+{
+	return m_buildable_mage_guild_level > 0 ? m_buildable_mage_guild_level - 1 : 0;
+}
+
+// Never called: the best mage guild that a town of the player can build now, from 1 to 5, or 0.
+void t_adventure_ai::calculate_mage_guild_level()
+{
+	int          highest = -1;
+	t_town_list* towns = m_player->get_towns();
+
+	if (towns == 0)
+		return;
+
+	int count = towns->size();
+
+	m_buildable_mage_guild_level = 0;
+	for (int i = 0; i < count; i++)
+	{
+		t_counted_ptr<t_town> town = (*towns)[i];
+
+		for (int level = 4; level > highest; level--)
+		{
+			if (town->can_build(enum_add(k_building_mage_guild_1, level)))
+				highest = level;
+		}
+	}
+	m_buildable_mage_guild_level = highest + 1;
 }
 
 // The armies that belong to nobody.
@@ -2437,6 +2550,8 @@ void t_adventure_ai::consider_building_options()
 	t_material_values const&        material_values = m_player->get_material_values();
 	std::vector<float>              town_values(town_count, 0.0f);
 	int                             town_index = -1;
+	float                           costs[k_town_building_count];
+	float                           values[k_town_building_count];
 
 	while (iter != end)
 	{
@@ -2447,8 +2562,6 @@ void t_adventure_ai::consider_building_options()
 		if (town->has_built())
 			continue;
 
-		float           costs[k_town_building_count];
-		float           values[k_town_building_count];
 		t_town_building building;
 
 		std::fill(costs, costs + k_town_building_count, 0.0f);
@@ -2506,21 +2619,23 @@ void t_adventure_ai::consider_building_options()
 		sorted_options.insert(position, option);
 	}
 
-	t_material_array funds = m_player->ai_get_discretionary_funds();
+	t_material_array discretionary_funds = m_player->ai_get_discretionary_funds();
 
 	for (i = 0; i < option_count; i++)
 	{
 		t_building_option&      option = sorted_options[i];
 		t_material_array const& cost = get_traits(option.town->get_type(), option.building).cost;
 
-		if (funds > cost && !option.town->has_built() && option.town->can_build(option.building)
+		// Retail bug: nothing is built if there is just as much as the cost of one material, even
+		// if both are zero.
+		if (discretionary_funds > cost && !option.town->has_built() && option.town->can_build(option.building)
 		    && option.town->is_enabled(option.building))
 		{
 			option.town->buy_building(option.building);
-			funds -= cost;
+			discretionary_funds -= cost;
 		}
 	}
-	m_player->ai_set_discretionary_funds(funds);
+	m_player->ai_set_discretionary_funds(discretionary_funds);
 }
 
 // 1 for the town with the least value and 1.5 for the one with the greatest.
@@ -2555,37 +2670,37 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 
 	switch (building)
 	{
-		case k_building_town_hall:
-			result = m_player->get_material_value(k_gold) * 1750;
-			break;
-		case k_building_city_hall:
-			result = m_player->get_material_value(k_gold) * 3500;
-			// no break: the City Hall gets the value of the walls, too
-		case k_building_fort:
-		case k_building_citadel:
-		case k_building_castle:
-			result += town->ai_value(true) / 100.0f;
-			break;
-		case k_building_dwelling_1:
-		case k_building_dwelling_2:
-		case k_building_dwelling_3:
-		case k_building_dwelling_4:
-		case k_building_dwelling_5:
-		case k_building_dwelling_6:
-		case k_building_dwelling_7:
-		case k_building_dwelling_8:
-		{
-			t_creature_type type = get_traits(town->get_type(), building).creature;
-			int             count = get_traits(type).growth;
-			t_creature      creature(type, count);
+	case k_building_town_hall:
+		result = m_player->get_material_value(k_gold) * 1750;
+		break;
+	case k_building_city_hall:
+		result = m_player->get_material_value(k_gold) * 3500;
+		// no break: the City Hall gets the value of the walls, too
+	case k_building_fort:
+	case k_building_citadel:
+	case k_building_castle:
+		result += town->ai_value(true) / 100.0f;
+		break;
+	case k_building_dwelling_1:
+	case k_building_dwelling_2:
+	case k_building_dwelling_3:
+	case k_building_dwelling_4:
+	case k_building_dwelling_5:
+	case k_building_dwelling_6:
+	case k_building_dwelling_7:
+	case k_building_dwelling_8:
+	{
+		t_creature_type type = get_traits(town->get_type(), building).creature;
+		int             count = get_traits(type).growth;
+		t_creature      creature(type, count);
 
-			result = creature.ai_value();
-			break;
-		}
-		case k_building_treasury:
-			// Retail bug: the 1 should be taken from the power.
-			result = m_player->get_material_value(k_gold) * pow(1.1, 1.0 / 7.0) - 1.0;
-			break;
+		result = creature.ai_value();
+		break;
+	}
+	case k_building_treasury:
+		// Retail bug: the 1 should be taken from the power.
+		result = m_player->get_material_value(k_gold) * pow(1.1, 1.0 / 7.0) - 1.0;
+		break;
 	}
 	return result;
 }
@@ -2594,15 +2709,15 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 // Retail bug: the new values are not used.
 void t_adventure_ai::apply_value_of_building_prerequisites(t_town* town, float* values)
 {
-	float           new_values[k_town_building_count];
+	float           adjusted_values[k_town_building_count];
 	t_town_building building;
 	int             i;
 
 	for (i = 0; i < k_town_building_count; i++)
-		new_values[i] = values[i];
+		adjusted_values[i] = values[i];
 
 	for (building = t_town_building(0); building < k_town_building_count; enum_incr(building))
-		ai_distribute_value_to_requirements(town, building, values, new_values);
+		ai_distribute_value_to_requirements(town, building, values, adjusted_values);
 }
 
 bool t_adventure_ai::consider_alternate_destinations(bool clear_paths)
@@ -2793,7 +2908,7 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 
 		caravan->swap(town->get_garrison());
 		m_map.add_caravan(caravan);
-		m_player->add(caravan);
+		m_player->add(caravan.get());
 		town->update_state();
 	}
 }
@@ -2855,7 +2970,7 @@ void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwe
 
 		caravan->add(dwelling->get_creature_type(), count);
 		m_map.add_caravan(caravan);
-		m_player->add(caravan);
+		m_player->add(caravan.get());
 	}
 }
 
@@ -2942,19 +3057,19 @@ bool t_adventure_ai::can_create_army() const
 	}
 	switch (m_map.get_map_size_type())
 	{
-		case k_map_size_small:
-			if (count >= 2)
-				return false;
-			break;
-		case k_map_size_medium:
-			if (count >= 3)
-				return false;
-			break;
-		case k_map_size_large:
-		case k_map_size_extra_large:
-			if (count >= 4)
-				return false;
-			break;
+	case k_map_size_small:
+		if (count >= 2)
+			return false;
+		break;
+	case k_map_size_medium:
+		if (count >= 3)
+			return false;
+		break;
+	case k_map_size_large:
+	case k_map_size_extra_large:
+		if (count >= 4)
+			return false;
+		break;
 	}
 	return true;
 }
@@ -2989,32 +3104,6 @@ t_ai_army_builder::t_ai_army_builder(t_adventure_ai const& ai, t_creature_array 
 {
 	init(army, other);
 	build_initial_armies(army, other);
-}
-
-// Finds out which of the two armies gets the best creatures.
-void t_ai_army_builder::init(t_creature_array const& army, t_creature_array const& other)
-{
-	if (m_prefers_first)
-	{
-		m_old_value = army.ai_value();
-		m_is_target_stronger = true;
-	}
-	else
-	{
-		float value = army.ai_value_including_dead();
-		float other_value = other.ai_value_including_dead();
-
-		if (value > other_value)
-		{
-			m_is_target_stronger = true;
-			m_old_value = value;
-		}
-		else
-		{
-			m_old_value = other_value;
-			m_is_target_stronger = false;
-		}
-	}
 }
 
 void t_ai_army_builder::build_initial_armies(t_creature_array const& army, t_creature_array const& other)
@@ -3111,6 +3200,32 @@ void t_ai_army_builder::transfer_armies(t_creature_array const& army, t_creature
 	}
 }
 
+// Finds out which of the two armies gets the best creatures.
+void t_ai_army_builder::init(t_creature_array const& army, t_creature_array const& other)
+{
+	if (m_prefers_first)
+	{
+		m_old_value = army.ai_value();
+		m_is_target_stronger = true;
+	}
+	else
+	{
+		float value = army.ai_value_including_dead();
+		float other_value = other.ai_value_including_dead();
+
+		if (value > other_value)
+		{
+			m_is_target_stronger = true;
+			m_old_value = value;
+		}
+		else
+		{
+			m_old_value = other_value;
+			m_is_target_stronger = false;
+		}
+	}
+}
+
 void t_ai_army_builder::add_army(t_creature_array const& army)
 {
 	for (int i = 0; i < t_creature_array::k_size; i++)
@@ -3119,20 +3234,20 @@ void t_ai_army_builder::add_army(t_creature_array const& army)
 
 void t_ai_army_builder::add_creature(t_creature_stack const& stack)
 {
-	if (merge_with_existing_data(stack))
-		return;
+	if (!merge_with_existing_data(stack))
+	{
+		t_counted_ptr<t_creature_stack> copy;
 
-	t_counted_ptr<t_creature_stack> copy;
+		if (stack.get_const_hero() != 0)
+			copy = const_cast<t_hero*>(stack.get_const_hero());
+		else
+			copy = stack.clone();
 
-	if (stack.get_const_hero() != 0)
-		copy = const_cast<t_hero*>(stack.get_const_hero());
-	else
-		copy = stack.clone();
+		t_creature_list::iterator position =
+			std::lower_bound(m_creatures.begin(), m_creatures.end(), copy, t_compare_creature_value(m_ai));
 
-	t_compare_creature_value  order(m_ai);
-	t_creature_list::iterator position = std::lower_bound(m_creatures.begin(), m_creatures.end(), copy, order);
-
-	m_creatures.insert(position, copy);
+		m_creatures.insert(position, copy);
+	}
 }
 
 // Adds the creatures to a stack of the same ones. An empty stack needs no place either.
@@ -3157,9 +3272,8 @@ bool t_ai_army_builder::merge_with_existing_data(t_creature_stack const& stack)
 				creature->add(*new_creature);
 				m_creatures.erase(iter);
 
-				t_compare_creature_value  order(m_ai);
 				t_creature_list::iterator position =
-					std::lower_bound(m_creatures.begin(), m_creatures.end(), other, order);
+					std::lower_bound(m_creatures.begin(), m_creatures.end(), other, t_compare_creature_value(m_ai));
 
 				m_creatures.insert(position, other);
 				return true;
@@ -3329,6 +3443,55 @@ float t_adv_ai_data_cache::get_ai_value(t_creature_stack const* stack)
 	if (result.second)
 		result.first->second = stack->ai_value();
 	return result.first->second;
+}
+
+// Never called but by get_distance_points().
+void t_adv_ai_data_cache::build_distance_points(t_adventure_map& map, t_distance_map_info& info,
+                                                t_adv_map_point const& position, int movement, t_creature_array* army)
+{
+	info.points.clear();
+	info.position = position;
+	info.movement = movement;
+
+	int                        max_movement = army->get_max_movement();
+	int                        max_distance = max_movement * 2;
+	std::list<t_adv_map_point> cells;
+	t_adventure_path_finder    finder(map);
+
+	finder.set_army(army);
+	finder.set_path_type(k_path_search_10);
+	finder.seed_position(cells, max_distance);
+	info.points.resize(cells.size());
+
+	int i = 0;
+
+	for (std::list<t_adv_map_point>::iterator iter = cells.begin(); iter != cells.end(); ++iter)
+	{
+		t_adv_map_point const&       cell = *iter;
+		t_adventure_path_data const& data = finder.get_data(cell);
+		t_distance_point&            point = info.points[i++];
+
+		point.index = get_map_index(map, cell);
+		point.distance = data.move_cost;
+	}
+}
+
+// Never called but by mark_army_on_distance_map().
+std::vector<t_adv_ai_data_cache::t_distance_point> const&
+t_adv_ai_data_cache::get_distance_points(t_adventure_map* map, t_adv_map_point const& position, int movement,
+                                         t_creature_array* army)
+{
+	typedef std::map<t_creature_array const*, t_distance_map_info> t_info_map;
+
+	t_info_map::value_type                value(army, t_distance_map_info());
+	std::pair<t_info_map::iterator, bool> result = m_distance_maps.insert(value);
+	t_distance_map_info&                  info = result.first->second;
+
+	if (result.second)
+		build_distance_points(*map, info, position, movement, army);
+	else if (info.position != position || info.movement != movement)
+		build_distance_points(*map, result.first->second, position, movement, army);
+	return result.first->second.points;
 }
 
 std::list<t_adv_map_point> const& t_adv_ai_data_cache::get_danger_points(t_adventure_map* map, t_creature_array* army)
@@ -3798,6 +3961,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	if (m_army->get_hero_count() != 0)
 		return;
 
+	// Two heroes in the first week, one more each week, four at most.
 	int max_hero_count = (town.get_map()->get_day() + 1) / k_days_in_week + 2;
 
 	if (max_hero_count > 4)
@@ -3833,10 +3997,12 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 			if (cost == 0 || m_funds[k_gold] < cost)
 				continue;
 
+			// Retail bug: if the map allows no hero of this class and sex, the list is empty
+			// and the choice divides by zero.
 			std::vector<t_default_hero> heroes =
 				random(0, 1) == 0 ? m_map->get_unused_heroes(hero_class, true) : m_map->get_unused_heroes(hero_class, false);
-			int                         index = random(0, heroes.size() - 1);
-			t_default_hero const&       default_hero = heroes[index];
+			int                         selected = random(0, heroes.size() - 1);
+			t_default_hero const&       default_hero = heroes[selected];
 			t_counted_ptr<t_hero>       hero = m_map->create_hero(default_hero, get_alignment(hero_class));
 			t_production_option         option;
 
@@ -3855,24 +4021,17 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 	}
 }
 
-void t_creature_purchaser::save_cost()
-{
-	if (m_uses_discretionary_funds)
-		m_cost = m_player->ai_get_discretionary_funds() - m_funds;
-	else
-		m_cost = m_player->get_funds() - m_funds;
-}
-
 // Retail bug: apply_charges pays before save_cost knows the cost. So what the computer buys at once
 // in a town is free: for a garrison, for an army that is there and for a town's caravan. What it
 // buys with pay_later and in dwellings is paid.
 void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_creature_array* other, bool pay_later)
 {
-	while (true)
+	float value = 0;
+
+	do
 	{
-		if (do_best_purchase() <= 0)
-			break;
-	}
+		value = do_best_purchase();
+	} while (value > 0);
 	army.swap_creatures(*m_army);
 	if (other != 0)
 		other->swap_creatures(*m_other);
@@ -3884,6 +4043,14 @@ void t_creature_purchaser::go_shopping(t_town& town, t_creature_array& army, t_c
 		army.get_adventure_object()->update_state();
 	if (other != 0 && other->get_adventure_object() != 0)
 		other->get_adventure_object()->update_state();
+}
+
+void t_creature_purchaser::save_cost()
+{
+	if (m_uses_discretionary_funds)
+		m_cost = m_player->ai_get_discretionary_funds() - m_funds;
+	else
+		m_cost = m_player->get_funds() - m_funds;
 }
 
 void t_creature_purchaser::apply_charges(t_town& town)
@@ -3917,11 +4084,12 @@ void t_creature_purchaser::apply_charges(t_town& town)
 
 void t_creature_purchaser::go_shopping(t_adv_dwelling& dwelling, t_creature_array& army)
 {
-	while (true)
+	float value = 0;
+
+	do
 	{
-		if (do_best_purchase() <= 0)
-			break;
-	}
+		value = do_best_purchase();
+	} while (value > 0);
 	army.swap_creatures(*m_army);
 	m_player->set_funds(m_funds);
 
@@ -3932,7 +4100,7 @@ void t_creature_purchaser::go_shopping(t_adv_dwelling& dwelling, t_creature_arra
 	{
 		dwelling.set_fractional_population(dwelling.get_fractional_population()
 		                                   - iter->second * t_adv_dwelling::k_population_unit);
-		iter++;
+		*iter++;
 	}
 	save_cost();
 	dwelling.update_state();
@@ -3944,14 +4112,15 @@ float t_creature_purchaser::query_shopping_value()
 {
 	float result = 0;
 
-	while (true)
+	do
 	{
 		float value = do_best_purchase();
 
-		if (value <= 0)
+		if (value > 0)
+			result += value;
+		else
 			break;
-		result += value;
-	}
+	} while (true);
 	return result;
 }
 
@@ -4141,23 +4310,23 @@ void t_creature_purchaser::execute_best_purchase(std::vector<t_production_option
 
 float value_of_reinforcement(t_town const* town, t_creature_array const& army, t_creature_array const& other)
 {
-	t_ai_army first(town->get_map(), town->get_owner());
-	t_ai_army second(town->get_map(), town->get_owner());
+	t_ai_army left(town->get_map(), town->get_owner());
+	t_ai_army right(town->get_map(), town->get_owner());
 
-	first.copy_extra_properties(army);
-	second.copy_extra_properties(other);
+	left.copy_extra_properties(army);
+	right.copy_extra_properties(other);
 	assert(town != 0);
 
 	t_ai_army_builder builder(town->get_map()->get_ai(), army, other, true);
 	float             value = builder.shuffle_armies();
 
-	builder.build_armies(first, second);
+	builder.build_armies(left, right);
 
-	t_creature_purchaser purchaser(*town, first, &second, true, true);
+	t_creature_purchaser purchaser(*town, left, &right, true, true);
 
-	float result = value + purchaser.query_shopping_value();
+	float gain = value + purchaser.query_shopping_value();
 
-	return result;
+	return gain;
 }
 
 void supplement_army(t_town& town, t_creature_array& army, t_creature_array& other)
@@ -4200,6 +4369,9 @@ float value_lost_in_combat(t_creature_array const* attacker, t_creature_array co
 	return combat.query_value_drop();
 }
 
+// It does not call set_combat_effectiveness as the two functions above do, so what
+// t_simulated_combat draws by chance stays: each side fights with 85 to 115 percent of its
+// strength, and a town has no advantage. With the same threat a town may hire creatures or not.
 bool survives_combat_series(t_creature_array* army, std::list<t_creature_array*>* enemies, float& value)
 {
 	std::list<t_creature_array*>::iterator iter = enemies->begin();

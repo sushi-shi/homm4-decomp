@@ -185,6 +185,9 @@ t_attack::t_attack(t_battlefield& battlefield, t_combat_creature* attacker, t_ab
 }
 
 // Casts one of the curses that the target does not have yet.
+//
+// Retail bug: the text of the evil eye names Magic Leech, which is not here. That of the ability
+// says Chaos or Death, but Cowardice and Forgetfulness are spells of Order.
 void t_attack::check_random_curse()
 {
 	if (!m_attacker->has_ability(k_ability_random_curse))

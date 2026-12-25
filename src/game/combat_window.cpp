@@ -153,7 +153,7 @@ namespace
 			case k_town_might:
 				result += "Might.";
 				break;
-			default:
+			default: // no ship is neutral; the files for one have the name "neutral", spelled right
 				result += "netural.";
 				break;
 		}
@@ -285,7 +285,7 @@ namespace
 	}
 
 	t_counted_ptr<t_battlefield> t_normal_battlefield_creator::create(
-		t_screen_point const&                                               view_size, t_battlefield_terrain_map& map,
+		t_screen_point const& view_size, t_battlefield_terrain_map& map,
 		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, int seed)
 	{
 		return new t_battlefield(*m_context, view_size, map, m_window, preset_maps, is_sea_battle, m_escape_data, seed);
@@ -308,7 +308,7 @@ namespace
 	}
 
 	t_counted_ptr<t_battlefield> t_remote_battlefield_creator::create(
-		t_screen_point const&                                               view_size, t_battlefield_terrain_map& map,
+		t_screen_point const& view_size, t_battlefield_terrain_map& map,
 		std::vector<t_cached_ptr<t_battlefield_preset_map_in_game> > const& preset_maps, bool is_sea_battle, int seed)
 	{
 		return new t_battlefield(*m_context, view_size, map, m_window, preset_maps, is_sea_battle, m_dampener_bonuses,
@@ -471,6 +471,7 @@ t_cached_ptr<t_battlefield_preset_map_in_game> get_battlefield_preset_map_resour
 	return result;
 }
 
+// Nothing asks for the evil bridge.
 t_cached_ptr<t_battlefield_preset_map_in_game> get_battlefield_preset_map_resource_bridge(t_combat_type type)
 {
 	t_cached_ptr<t_battlefield_preset_map_in_game> result;
@@ -494,7 +495,7 @@ static t_bitmap_group_cache const k_layout_800("combat.0800");
 static t_bitmap_group_cache const k_layout_1024("combat.1024");
 static t_bitmap_group_cache const k_layout_1280("combat.1280");
 
-// Unused.
+// Unused
 static t_sound_cache const k_start_sound("combat.start");
 
 static t_sound_cache const k_combat_music[] = {t_sound_cache("combat.music.1"), t_sound_cache("combat.music.2"),
@@ -616,7 +617,7 @@ void t_combat_window::initialize()
 	t_player*         attacker = attacking_army->get_owner();
 	t_player*         defender = defending_army->get_owner();
 
-	t_adventure_map*  map = m_context->get_adventure_map(); // Never read
+	t_adventure_map* map = m_context->get_adventure_map(); // Never read
 
 	t_adventure_frame*    frame = m_context->get_adventure_frame();
 	t_screen_rect         rect = get_parent()->get_client_rect();
@@ -654,7 +655,7 @@ void t_combat_window::initialize()
 	t_game_application::set_cursor_visible(false);
 	::paint_windows();
 	play_music(k_combat_music[random(ELEMENTS_OF(k_combat_music))]);
-	m_result = t_combat_result(-1);
+	m_result = k_combat_result_none;
 	switch (rect.width())
 	{
 		case 800:
@@ -700,13 +701,19 @@ void t_combat_window::start()
 	m_battlefield->update_state();
 }
 
+void t_combat_window::quit()
+{
+	if (yes_no_dialog(k_text_do_you_want_to_quit))
+		m_context->get_adventure_frame()->do_quit(0);
+}
+
 t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 {
 	return m_terrain_map;
 }
 
 int const k_normal_height = 30;
-int const k_height_shift = 4; // neighbouring corners differ by 16 at the most
+int const k_height_shift = 4; // neighboring corners differ by 16 at the most
 
 // Gives the corner halfway between two others their average height. Near the edge of
 // the map everything is flat.
@@ -777,9 +784,9 @@ static int get_preferred_texture(t_terrain_type terrain)
 static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& point, t_map_point_2d const& size,
                           t_terrain_type terrain, int texture)
 {
-	int            map_size = map.get_size();
-	int            start_row = point.row;
-	int            end_row = point.row + size.row;
+	int map_size = map.get_size();
+	int start_row = point.row;
+	int end_row = point.row + size.row;
 
 	if (start_row < 0)
 		start_row = 0;
@@ -862,8 +869,6 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 // of the nearest land has.
 static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_2d const& location)
 {
-	int const terrain_count = k_terrain_subterranean + 1;
-
 	if (map.is_valid(location))
 	{
 		t_terrain_type terrain = map.get_tile(location).get_terrain();
@@ -876,7 +881,7 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 	t_map_point_2d       offset;
 	int                  radius = 1;
 	int                  count = 0;
-	int                  counts[terrain_count];
+	int                  counts[k_basic_terrain_count];
 
 	memset(counts, 0, sizeof(counts));
 	while (count == 0)
@@ -904,7 +909,7 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 
 	t_terrain_type best = k_terrain_grass;
 
-	for (t_terrain_type terrain = k_terrain_grass; terrain < terrain_count; enum_incr(terrain))
+	for (t_terrain_type terrain = k_terrain_grass; terrain < k_basic_terrain_count; enum_incr(terrain))
 	{
 		if (counts[terrain] > counts[best])
 			best = terrain;
@@ -965,6 +970,8 @@ static void get_terrain_weights(t_adventure_map const& map, int* weights, t_leve
 	}
 }
 
+int const k_cells_per_adventure_tile = 80; // so wide is a cell of the adventure map on the battlefield
+
 // Moves the middle of the battlefield to a border between two terrains if there is one near
 // the place of the combat.
 static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_map_point_2d const& location,
@@ -998,7 +1005,8 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 							break;
 					}
 					if (i < k_basic_terrain_count)
-						points.push_back(get_direction_offset(direction) * 25 + adventure_offset * 80);
+						points.push_back(get_direction_offset(direction) * 25
+						                 + adventure_offset * k_cells_per_adventure_tile);
 				}
 			}
 		}
@@ -1294,6 +1302,8 @@ static bool is_river(t_adventure_map const& map, t_level_map_point_2d const& loc
 	return true;
 }
 
+// Covers the battlefield with the terrain of the adventure map around the combat. Two cells of the
+// adventure map meet halfway between their middles, where their terrains mix over 10 cells.
 static void choose_terrain(t_adventure_map const& adventure_map, t_battlefield_terrain_map& map,
                            t_level_map_point_2d const& location, t_combat_random_number_generator& random)
 {
@@ -1323,7 +1333,7 @@ static void choose_terrain(t_adventure_map const& adventure_map, t_battlefield_t
 			position = point << shift;
 			position -= half_size;
 			position += origin;
-			position /= 80;
+			position /= k_cells_per_adventure_tile;
 			position.row += location.row << shift;
 			position.column += location.column << shift;
 			adventure_point.row = position.row >> shift;
@@ -1351,6 +1361,7 @@ static void choose_terrain(t_adventure_map const& adventure_map, t_battlefield_t
 	}
 }
 
+// Gives 15 of 100 cells the other texture of their terrain.
 static void place_alternate_texture(t_battlefield_terrain_map& map, t_combat_random_number_generator& random)
 {
 	t_map_point_2d point;
@@ -1375,6 +1386,7 @@ static void place_alternate_texture(t_battlefield_terrain_map& map, t_combat_ran
 	}
 }
 
+// Whether there is a river at the place of the combat or next to it.
 static bool river_is_adjacent(t_adventure_map const& map, t_level_map_point_2d const& location)
 {
 	t_level_map_point_2d point;
@@ -1465,6 +1477,7 @@ void t_combat_window::create_battlefield(t_battlefield_creator& creator, bool in
 	m_battlefield_window->move_to_back();
 }
 
+// Whether a stack fights from behind: heroes, and creatures that shoot or have a spell for damage.
 static bool back_row_creature(t_creature_stack const& stack)
 {
 	if (stack.has_ability(k_ability_ranged))
@@ -1514,7 +1527,7 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 		army.add(&old_army[i], slot);
 	}
 
-	int living_count = 0;
+	int living_count = 0; // as many as own_stacks, for no number is below 0
 	int own_stacks = 0;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -1625,7 +1638,7 @@ namespace
 	{
 		t_combat_action_message message;
 
-		m_creature->set_spell(effect.get_spell(), message, effect.get_amount(), t_spell_source(0));
+		m_creature->set_spell(effect.get_spell(), message, effect.get_amount(), k_spell_source_cast);
 		return false;
 	}
 }
@@ -1672,6 +1685,8 @@ static bool shift_toward(t_battlefield& battlefield, t_combat_creature* creature
 	return shift_creature(battlefield, *creature, offset, count);
 }
 
+// Those who do not shoot stand four rows behind the shooters at the wall, or as far as there is
+// room.
 static void move_away_from_wall(t_battlefield& battlefield, t_combat_creature& creature)
 {
 	t_map_point_2d start;
@@ -1749,6 +1764,7 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 
 		if (frame_count > 1)
 			battlefield.set_current_frame_num(*creature, random(frame_count));
+
 		t_stationary_combat_object* tower = battlefield.get_tower(creature->get_cell_position(), creature->get_footprint());
 
 		if (tower != 0)
@@ -1840,6 +1856,8 @@ static t_button_cache const k_retreat_button("button.combat.retreat");
 static t_button_cache const k_surrender_button("button.combat.surrender");
 static t_button_cache const k_wait_button("button.combat.wait");
 
+// Retail bug: two of the buttons have no help. The table has no row "cancel_spell" for this window,
+// and its row for the other is called "strike_and_return".
 void t_combat_window::create_buttons(t_window* background)
 {
 	t_screen_point      origin = background->get_screen_rect().top_left();
@@ -2200,6 +2218,8 @@ void t_combat_window::new_game()
 	launch_new_game(map);
 }
 
+// Retail bug: in a network game the others get the loaded map in place of theirs. Nobody asks them,
+// or whether it is a game of the same players. The same goes for t_adventure_frame::load_game.
 void t_combat_window::load_game()
 {
 	if (m_battlefield->get_state() != k_combat_state_player_turn)
@@ -2265,12 +2285,6 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 	}
 	creature->set_cheating(state);
 	battlefield.change_model(*creature, model);
-}
-
-void t_combat_window::quit()
-{
-	if (yes_no_dialog(k_text_do_you_want_to_quit))
-		m_context->get_adventure_frame()->do_quit(0);
 }
 
 bool t_combat_window::menu_click(int item)
@@ -2347,6 +2361,10 @@ void t_combat_window::options_click(t_button*)
 	}
 }
 
+// Retail bug: options_click asks after its dialog whether the window is still open, this function
+// and surrender_click do not. If the attacker leaves a network game while the defender still has
+// the question before him, net_drop_player closes the window and there is no battlefield any more;
+// "yes" then uses it all the same.
 void t_combat_window::retreat_click(t_button*)
 {
 	bool        is_defender = m_battlefield->get_acting_side();
@@ -2590,6 +2608,9 @@ void t_combat_window::show_communications_failure()
 	ok_dialog(k_text_communications_failure, false);
 }
 
+// Retail bug: k_message_skip_creature_id is not among the messages, so process_action_messages
+// never sees one. If a summoned creature finds no room, the two computers number the creatures
+// differently from then on, and get different random numbers.
 bool t_combat_window::process_message(t_counted_ptr<t_network_message> message)
 {
 	int type = message->get_type();
@@ -3102,6 +3123,10 @@ bool t_combat_window::net_request_surrender()
 	return true;
 }
 
+// Retail bug: the other player may leave the game while the question stands here. For the defender
+// the window is closed then, as in retreat_click. For the attacker the computer plays on for the
+// one who left, and "yes" means the side whose turn it is by then: that can be the attacker
+// himself, who then surrenders and pays.
 void t_combat_window::net_surrender_requested(t_network_message* message)
 {
 	bool is_defender = !m_is_defender;

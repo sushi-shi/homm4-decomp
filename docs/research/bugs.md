@@ -15,7 +15,7 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 
 ## The short version
 
-- **[crash] A game saved during a fight in a coliseum cannot be loaded.**
+- **A game saved during a fight in a coliseum is lost**: the game says that the file is bad.
 - **[crash] "Pause" and "Replay" in front of a scenario without a prologue** end the game. Seen in play.
 - **Creatures vanish when a group is divided between two armies.** Seen in play.
 - **In quick combat the walls of a town are worth nothing**, the skill Defense weakens the own side, nobody casts Mass Bless or Mass
@@ -26,8 +26,8 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 - **The difficulty often does nothing for the computer players.** The game looks at the wrong team, so it works only while all
   humans are in the first team. In the whole Chaos campaign it does nothing.
 - **Whoever rests in a Sanctuary when a map of a campaign is won is gone** for the rest of it, with all artifacts.
-- **[crash] Four maps of the game can end it at the start**: "Bandits of the Rifen Maze", "Dannte", "Internal Conflict" and "The Four
-  Horsemen", each time with a small chance.
+- **Four maps of the game do not always start**: "Bandits of the Rifen Maze", "Dannte", "Internal Conflict" and "The Four
+  Horsemen". The game says that the file is bad. It is not; start again.
 - **The computer gets part of its creatures and buildings for nothing**, takes every map for one without land, and never exchanges an
   artifact for a better one.
 - **In combat the computer has no surprises**, and 16 of the spells that a hero can learn it never casts.
@@ -37,9 +37,9 @@ What was cut from the game, what is hidden in it, and the cheats are on [another
 
 ## Combat
 
-- **[crash] A game saved during a fight in a coliseum cannot be loaded.** The game lets you save there, but the saved combat forgets
-  its two armies, and loading it breaks off. Enter a Coliseum of Might or Magic with a hero, save in the options of the combat,
-  load. (read, `0x005EA8B0`)
+- **A game saved during a fight in a coliseum cannot be loaded.** The game lets you save there, but the saved combat forgets its two
+  armies. When you load it you read "File ... is bad.", and nothing brings that game back. Enter a Coliseum of Might or Magic with a
+  hero, save in the options of the combat, load. (read, `0x005EA8B0`, `0x0076FFE0`)
 - **Crusaders, wolves and berserkers strike a stunned or frozen enemy only once.** The game waits for the answer to the first
   strike, and since the enemy cannot give one, the second strike is dropped. It is the same if the first strike itself stuns, and
   for a hero with Grandmaster Melee. Cast Stun on a big group and attack it with wolves. (read, `0x0056F290`)
@@ -681,17 +681,17 @@ What the screen keeps from one player to the next is in [a table](turn-change.md
 
 ## Maps and campaigns
 
-### What ends the game
+### What ends the game, or keeps it from starting
 
 - **[crash] "Pause" and "Replay" in front of a scenario without a prologue.** The two buttons beside the picture use the window of
   the story, and without a story there is none. It takes a campaign made by players whose map has no prologue; all 70 maps of the
   game's campaigns have one. (seen, `0x0067C6E0`, `0x0067C7A0`)
-- **[crash] Four maps of the game can end it when they start.** The Nomad Blackbow has no picture for the map, though the picture
-  exists. No map has the bow unless its maker allows it, and these four allow it and have random artifacts of its level. If one of
-  them becomes the bow, the game crashes. That is about one start in 12 of "Bandits of the Rifen Maze", one in 16 of "Internal
-  Conflict", one in 20 of "Dannte" and one in 30 of "The Four Horsemen". If it happens, start again. The Horned Bow and the 16
-  relics of The Gathering Storm lack the picture, too, but no map of the game has a random relic. (measured in the maps,
-  `0x0042F930`, `0x00411D60`)
+- **Four maps of the game do not always start.** The Nomad Blackbow has no picture for the map, though the picture exists. No map
+  has the bow unless its maker allows it, and these four allow it and have random artifacts of its level. If one of them becomes
+  the bow, you read "File ... is bad." and are back in the menu, though nothing is wrong with the file. That is about one start in
+  12 of "Bandits of the Rifen Maze", one in 16 of "Internal Conflict", one in 20 of "Dannte" and one in 30 of "The Four Horsemen".
+  If it happens, start again. The Horned Bow and the 16 relics of The Gathering Storm lack the picture, too, but no map of the
+  game has a random relic. (measured in the maps, `0x0042F930`, `0x00411D60`)
 - **[crash] A damaged campaign**, or a damaged tutorial. The game says that it cannot be read, and then goes on without it.
   (read, `0x0076F320`, `0x0076EC60`)
 - **[crash] A map file that breaks off inside its header** ends the game as soon as the window for a new scenario lists its folder.
@@ -705,7 +705,7 @@ What the screen keeps from one player to the next is in [a table](turn-change.md
   | --- | --- | --- |
   | needs 0 Oracles of a color | the first player who visits one of them ends the game | `0x007EA5B0` |
   | forbids all heroes of a class and sex | the tavern does it, for the computer players too | `0x00747750`, `0x00746610` |
-  | allows a conservatory fewer than two spells of the levels 1 to 4, or none of level 5 | the start of the map does it | `0x00437830` |
+  | allows a conservatory fewer than two spells of the levels 1 to 4, or none of level 5 | the map does not start: "File ... is bad." | `0x00437830` |
   | forbids Axe, Chain Mail, Crossbow and Leather, and allows a weapon that a Blacksmith sells | the start of the map hangs | `0x00436940` |
 
 - **A Blacksmith can sell a weapon that the map forbids.** For its weapon the game asks about another item. So one can get a

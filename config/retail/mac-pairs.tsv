@@ -296,7 +296,7 @@ mac	rva	name	how
 0x29630	0x36940	?create_items_list@t_adv_blacksmith@@MAEXXZ	unit
 0x2a070	0x36760	??0t_adv_blacksmith@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	calls
 0x2a140	0x37070	?get_potion_vector@@YA?AV?$vector@W4t_artifact_type@@V?$allocator@W4t_artifact_type@@@std@@@std@@XZ	unit
-0x2a230	-	?calculate_purchase_options@t_adv_blacksmith_base@@IBEXAAV?$map@MHU?$less@M@std@@V?$allocator@H@2@@std@@ABVt_creature_array@@@Z	unit
+0x2a230	0x36630	??1t_artifact_value_query@@QAE@XZ	read
 0x2a300	0x36180	?right_click@t_adv_blacksmith_base@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z	unit
 0x2a650	0x36100	?write@t_adv_blacksmith_base@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	unit
 0x2a730	0x360d0	?place@t_adv_blacksmith_base@@UAEXAAVt_adventure_map@@ABUt_adv_map_point@@@Z	unit
@@ -1131,6 +1131,7 @@ mac	rva	name	how
 0xd1560	-	?adjust_ai_income@@YAXAAVt_player@@W4t_difficulty@@H@Z	unit
 0xd16e0	0xd88c0	?add_free_materials@t_adventure_map@@QAEXXZ	calls
 0xd17a0	0xd87d0	?which_team_owns_all_towns@t_adventure_map@@QBEHXZ	calls
+0xd1860	0xd8740	?get_current_player@t_adventure_map@@QBEABVt_player@@XZ	read
 0xd1880	-	?get_current_player@t_adventure_map@@QAEAAVt_player@@XZ	calls
 0xd18a0	0xd8730	?get_current_player_number@t_adventure_map@@QBEHXZ	calls
 0xd18b0	0xd8710	?is_floating@t_adventure_map@@UBE_NH@Z	table
@@ -2091,7 +2092,7 @@ mac	rva	name	how
 0x18efa0	0x168680	?get_direction@@YA?AW4t_direction@@ABVt_combat_object_base@@Ut_map_point_2d@@01@Z	unit
 0x18f060	0x167ef0	?set_acting@t_battlefield@@IAE_NPAVt_combat_creature@@@Z	unit
 0x18fa00	-	??4?$t_counted_ptr@Vt_combat_ai_melee_action@@@@QAEAAV0@ABV0@@Z	calls
-0x18fb20	0x167d00	?remote_action_started@t_battlefield@@QAEXI@Z	calls
+0x18fb20	0x167d00	?remote_action_started@t_battlefield@@QAEXK@Z	calls
 0x18fdd0	0x167ca0	?animation_ended@t_battlefield@@QAEXPAVt_counted_animation@@@Z	calls
 0x18fe20	0x167c30	?animation_started@t_battlefield@@QAEXPAVt_counted_animation@@@Z	calls
 0x18fe70	0x1679f0	?check_regeneration@t_battlefield@@IAE_NAAVt_combat_creature@@@Z	unit
@@ -2267,7 +2268,7 @@ mac	rva	name	how
 0x1b01f0	0x185da0	?get_tile@t_battlefield_terrain_map@@QAEAAVt_battlefield_terrain_tile@@ABUt_map_point_2d@@@Z	calls
 0x1b0260	0x185d90	?get_size@t_battlefield_terrain_map@@QBEHXZ	calls
 0x1b02c0	0x185c80	?establish_transitions@t_battlefield_terrain_map@@QAEXXZ	unit
-0x1b0420	-	??0t_battlefield_terrain_map@@QAE@ABV0@@Z	unit
+0x1b0420	0x185ba0	??1t_battlefield_terrain_map@@UAE@XZ	read
 0x1b05c0	0x185b00	??0t_battlefield_terrain_map@@QAE@XZ	calls
 0x1b0630	0x185ae0	?get_view_size@t_battlefield_terrain_map@@SA?AUt_screen_point@@XZ	unit
 0x1b0650	0x185ab0	?get_row_bounds@t_impl@t_battlefield_terrain_map@@UBEXHAAH0@Z	table
@@ -2736,7 +2737,7 @@ mac	rva	name	how
 0x207970	0x1f6d40	?get_depth@t_combat_creature@@UBEHXZ	unit
 0x207a20	0x1f6c50	?remove_from_tower@t_combat_creature@@QAEXXZ	calls
 0x207bd0	0x1f6c00	?place_in_tower@t_combat_creature@@QAEXXZ	calls
-0x207c70	-	?place_in_tower@t_combat_creature@@QAEXABUt_map_point_2d@@@Z	unit
+0x207c70	0x1f6ac0	?place_in_tower@t_combat_creature@@AAEXPAVt_stationary_combat_object@@@Z	read
 0x207e20	-	?is_flying@t_combat_creature@@QBE_NXZ	calls
 0x207ed0	0x1f6910	?get_interfered_by_list@t_combat_creature@@QBEXAAVt_combat_creature_list@@ABUt_map_point_2d@@@Z	calls
 0x208050	0x1f67d0	?get_interfere_with_list@t_combat_creature@@QBEXAAVt_combat_creature_list@@ABUt_map_point_2d@@W4t_direction@@@Z	calls
@@ -3323,7 +3324,7 @@ mac	rva	name	how
 0x250f10	0x2353f0	?net_send_begin_ranged_attack@t_combat_window@@QAEXABVt_combat_target@@@Z	calls
 0x251190	0x235190	?net_send_begin_move@t_combat_window@@QAEXABUt_map_point_2d@@@Z	unit
 0x2513c0	0x234f70	?net_send_first_action_received@t_combat_window@@AAEXXZ	unit
-0x2515e0	0x234c80	?net_send_action_started@t_combat_window@@QAEXI@Z	unit
+0x2515e0	0x234c80	?net_send_action_started@t_combat_window@@QAEXK@Z	unit
 0x2518a0	0x234a10	?net_drop_player@t_combat_window@@AAEXPAVt_network_message@@@Z	unit
 0x251a70	0x234610	?process_retreat_messages@t_combat_window@@QAEXXZ	unit
 0x251d80	0x234140	?process_action_messages@t_combat_window@@QAEXXZ	unit
@@ -6400,6 +6401,7 @@ mac	rva	name	how
 0x4a2980	0x4760f0	?get_dialog_bottom@t_stationary_adventure_object@@QBE?AUt_screen_point@@ABUt_level_map_point_2d@@@Z	calls
 0x4a2a80	0x475ec0	?right_click@t_stationary_adventure_object@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z	calls
 0x4a2be0	0x475cd0	?get_text@t_stationary_adventure_object@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV23@@Z	calls
+0x4a2ce0	0x475ca0	?get_model_type@t_stationary_adventure_object@@QBEABVt_qualified_adv_object_type@@XZ	read
 0x4a2d10	0x475cc0	?get_minor_subtype@t_stationary_adventure_object@@QBEHXZ	calls
 0x4a2d40	0x475cb0	?get_major_subtype@t_stationary_adventure_object@@QBEHXZ	calls
 0x4a2d70	0x475ca0	?get_type@t_stationary_adventure_object@@QBEABVt_qualified_adv_object_type@@XZ	calls
@@ -7134,7 +7136,9 @@ mac	rva	name	how
 0x54b9e0	0x39eb40	?get_map_data_map_ptr@?%C:\Work\game\mini_map_renderer.cpp1461324839@@YA?AV?$t_counted_ptr@Vt_map_data_map@?%C:\Work\game\mini_map_renderer.cpp1461324839@@@@XZ	calls
 0x54bab0	0x3a0a80	?on_visibility_changed@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@HHABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@@Z	calls
 0x54bb90	-	?on_removing_adv_object@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@H@Z	calls
+0x54bc50	0x3a0990	?on_moving_adv_object@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@H@Z	read
 0x54bd10	-	?on_adv_object_placed@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@H@Z	calls
+0x54bdd0	0x3a0990	?on_adv_object_moved@t_mini_map_renderer@@SAXABVt_abstract_adventure_map@@H@Z	read
 0x54be90	-	?on_visibility_changed@t_internal_map_data@mini_map_renderer_details@@QAEXHHABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@@Z	calls
 0x54bf00	-	?on_removing_adv_object@t_internal_map_data@mini_map_renderer_details@@QAEXH@Z	calls
 0x54bfe0	-	?on_adv_object_placed@t_internal_map_data@mini_map_renderer_details@@QAEXH@Z	calls
@@ -7442,7 +7446,8 @@ mac	rva	name	how
 0x590c20	0x14390	?compute_edge_light@@YAHHH@Z	calls
 0x590de0	-	?compute_object_shadow_extent@t_abstract_adventure_map@@ABE?AUt_screen_rect@@H@Z	calls
 0x590f70	-	?on_removing_object@t_abstract_adventure_map@@IAEXH@Z	calls
-0x590fa0	0x6790	?on_object_placed@t_abstract_adventure_map@@IAEXH@Z	calls
+0x590fa0	0x6790	?on_object_sunk@t_abstract_adventure_map@@IAEXH@Z	read
+0x591150	0x6790	?on_object_placed@t_abstract_adventure_map@@IAEXH@Z	read
 0x591330	0x6610	?unstamp_object@t_abstract_adventure_map@@MAEXH@Z	table
 0x5914c0	0x6360	?stamp_object@t_abstract_adventure_map@@MAEXH@Z	table
 0x591780	0x61f0	?get_screen_point@t_abstract_adventure_map@@QBE?AUt_screen_point@@Ut_map_point_2d@@@Z	calls
@@ -8327,7 +8332,7 @@ mac	rva	name	how
 0x639f20	0x3a4f10	?get_network_manager@@YA?AV?$t_counted_ptr@Vt_network_manager@@@@XZ	calls
 0x639fe0	0x3aa460	?set_sender_id@t_network_message@@QAEXK@Z	calls
 0x639ff0	0x3aa450	?get_sender_id@t_network_message@@QBEKXZ	calls
-0x63a030	0x3aa370	??0t_network_message@@QAE@H@Z	calls
+0x63a030	0x3aa370	??0t_network_message@@QAE@W4t_network_message_type@@@Z	calls
 0x63a0a0	0x3aa290	??0t_network_message@@QAE@PBXH@Z	calls
 0x63a220	0x3db710	?contains@t_network_player_map@@QBE_NW4t_player_color@@@Z	calls
 0x63a2e0	0x3db510	??0t_network_player_map@@QAE@PBUt_player_setup@@@Z	unit

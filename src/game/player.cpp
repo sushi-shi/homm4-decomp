@@ -35,7 +35,7 @@
 #include "va.h"
 
 #include <algorithm>
-#include <iostream>
+#include "debug_message.h"
 #include <limits>
 #include <string.h>
 
@@ -374,6 +374,10 @@ void t_player::add(t_mine* mine)
 	m_mines.insert(m_mines.begin(), mine);
 }
 
+// All that belongs to the player, for the choice of those who go on to the next map of a campaign.
+//
+// Retail bug: the sanctuaries are missing. So a hero who is in one when a map is won does not go
+// along to the next.
 VA(0x007e0d50, 0x298)
 t_player::t_creature_stack_set t_player::build_creature_stack_set() const
 {
@@ -485,9 +489,9 @@ static void add_creature_array_income(t_creature_array const& army, t_material_a
 }
 
 // Retail bug: this leaves out what the heroes and peasants in towns, caravans and sanctuaries bring
-// in, though the player gets it on each day. So the kingdom window shows too little while a hero
-// with Estates governs a town, and the share that a computer player gets or loses by the difficulty
-// is worked out without it.
+// in, and the interest of a treasury, though the player gets it on each day. So the kingdom window
+// shows too little while a hero with Estates governs a town, and the share that a computer player
+// gets or loses by the difficulty is worked out without it.
 VA(0x007e10f0, 0x163)
 t_material_array t_player::get_income(int day) const
 {
@@ -1404,6 +1408,7 @@ void t_player::net_send_funds()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -1419,6 +1424,7 @@ void receive_player_funds(t_adventure_frame* frame, t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

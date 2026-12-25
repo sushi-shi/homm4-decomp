@@ -11,6 +11,9 @@ target/release/homm4-oracle test-map --campaign "MAPS/A A Test Campaign.h4c"
 target/release/homm4-oracle test-map --eight-armies "MAPS/A A Eight Armies.h4c"
 ```
 
+The map itself was played. **Not played:** the campaign, the map with eight armies, and any map with `--artifact`. They only
+passed our own reader.
+
 MAPS is the folder `Maps` of an installed game. The names of the maps begin so that they are the first ones in the lists.
 
 What can go wrong in the game stands on one screen, and everything can be reached on the first day. Nothing is random:

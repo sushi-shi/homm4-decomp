@@ -215,40 +215,40 @@ VA(0x0081a270, 0x1f7)
 void t_school_of_magic::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_single_use_object::place(map, point);
-	if (m_first_skill != k_skill_none)
-		return;
-
-	t_skill_set skills = m_allowed_skills & map.get_allowed_skills();
-
-	if (skills.none())
+	if (m_first_skill == k_skill_none)
 	{
-		skills = m_allowed_skills;
+		t_skill_set skills = m_allowed_skills & map.get_allowed_skills();
+
 		if (skills.none())
 		{
-			skills = map.get_allowed_skills();
+			skills = m_allowed_skills;
 			if (skills.none())
-				skills = get_default_available_skill_set();
+			{
+				skills = map.get_allowed_skills();
+				if (skills.none())
+					skills = get_default_available_skill_set();
+			}
 		}
-	}
-	m_first_skill = select_skill_from_set(skills, m_preferred_skills);
-	skills[m_first_skill] = false;
-	m_preferred_skills[m_first_skill] = false;
-	if (skills.none())
-	{
-		skills = m_allowed_skills;
+		m_first_skill = select_skill_from_set(skills, m_preferred_skills);
 		skills[m_first_skill] = false;
+		m_preferred_skills[m_first_skill] = false;
 		if (skills.none())
 		{
-			skills = map.get_allowed_skills();
+			skills = m_allowed_skills;
 			skills[m_first_skill] = false;
 			if (skills.none())
 			{
-				skills = get_default_available_skill_set();
+				skills = map.get_allowed_skills();
 				skills[m_first_skill] = false;
+				if (skills.none())
+				{
+					skills = get_default_available_skill_set();
+					skills[m_first_skill] = false;
+				}
 			}
 		}
+		m_second_skill = select_skill_from_set(skills, m_preferred_skills);
 	}
-	m_second_skill = select_skill_from_set(skills, m_preferred_skills);
 }
 
 VA(0x0081a470, 0xc8)

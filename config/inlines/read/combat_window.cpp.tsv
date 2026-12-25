@@ -83,7 +83,7 @@ t_combat_window::net_first_action_received(t_network_message *)	fc565329725b	Com
 t_combat_window::net_move_to_attack(t_network_message *)	6166ffc5850b	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_request_surrender()	6ddd0c6d2b7e	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_retreat(t_network_message *)	6a484cf71656	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
-t_combat_window::net_send_action_started(unsigned int)	2960c59a5736	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
+t_combat_window::net_send_action_started(unsigned long)	2960c59a5736	the number of the action is an unsigned long, as in the Mac program; before: Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions
 t_combat_window::net_send_auto_combat()	11238d383bf5	the body of 2002 is the test of m_is_network_game and a message of the old network library, none of whose functions Complete has, and no show_communications_failure; two calls more (3a 18) in front of the message; Complete's version read beside the Mac 2.2.2, same calls and conditions
 t_combat_window::net_send_begin_move(const t_map_point_2d &)	2ac4da93fd5f	the body of 2002 is the test of m_is_network_game and a message of the old network library, none of whose functions Complete has, and no show_communications_failure; Complete's version read beside the Mac 2.2.2, same calls and conditions
 t_combat_window::net_send_begin_ranged_attack(const t_combat_target &)	d72b03b2f1e5	Complete's own, not in 2002; read beside the Mac 2.2.2, same calls, order and conditions

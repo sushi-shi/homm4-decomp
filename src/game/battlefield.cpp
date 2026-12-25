@@ -8,7 +8,7 @@
 #include <string.h>
 
 #include <algorithm>
-#include <iostream>
+#include "debug_message.h"
 
 #include "abstract_combat_ai_action.h"
 #include "abstract_grail_data_source.h"
@@ -2103,7 +2103,7 @@ void t_battlefield::animation_ended(t_counted_animation* animation)
 }
 
 VA(0x00567d00, 0x1ed)
-void t_battlefield::remote_action_started(unsigned int action_id)
+void t_battlefield::remote_action_started(unsigned long action_id)
 {
 	t_counted_ptr<t_battlefield> reference = this;
 
@@ -4626,9 +4626,10 @@ void t_battlefield::end_combat()
 			}
 			catch (std::exception& error)
 			{
-				std::string text("send_remote_combat_completed threw exception "); // Dead in retail (never read)
+				std::string text("send_remote_combat_completed threw exception ");
 
 				text += error.what();
+				DEBUG_MESSAGE(text.c_str());
 			}
 		}
 	}

@@ -1312,16 +1312,16 @@ void t_adventure_frame::create_buttons()
 		set_help(m_end_turn_button, help, "end_turn");
 		m_end_turn_button->set_click_handler(bound_handler(*this, &t_adventure_frame::end_turn_click));
 		m_end_turn_button->add_hotkey(t_key_event(k_hotkeys_end_turn.c_str()[0]));
-
-		t_screen_rect  hourglass_rect = m_hourglass->front()->get_rect();
-		t_screen_point position = rect.top_left() - hourglass_rect.top_left() - origin;
-
-		m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
-		m_hourglass_window->set_visible(false);
-		m_hourglass_window->enable_animation(false);
-		m_hourglass_window->set_range(0, m_hourglass->size(), false);
-		m_hourglass_window->set_end_handler(bound_handler(*this, &t_adventure_frame::end_turn_animation_finished));
 	}
+
+	t_screen_rect  hourglass_rect = m_hourglass->front()->get_rect();
+	t_screen_point position = rect.top_left() - hourglass_rect.top_left() - origin;
+
+	m_hourglass_window = new t_animated_window(m_hourglass, position, 100, m_right_window);
+	m_hourglass_window->set_visible(false);
+	m_hourglass_window->enable_animation(false);
+	m_hourglass_window->set_range(0, m_hourglass->size(), false);
+	m_hourglass_window->set_end_handler(bound_handler(*this, &t_adventure_frame::end_turn_animation_finished));
 }
 
 DATA(0x00a98ab0)

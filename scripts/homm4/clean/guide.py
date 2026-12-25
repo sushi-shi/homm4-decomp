@@ -18,6 +18,8 @@ ADDRESS = r"(?:from )?`?0x00[0-9A-Fa-f]{6}`?"
 SEVERAL = rf"{ADDRESS}(?:(?:,\s|\sand\s|\sto\s)\s*{ADDRESS})*"
 #: The places in the executable, with what belongs to them: brackets, a comma in front, the space.
 PLACES = (re.compile(rf"\s*\((?:{SEVERAL})\)"), re.compile(rf"(?:,?\s+|(?<=\| )){SEVERAL}"))
+#: One in front of other words in the same brackets or cell.
+LEADING = re.compile(rf"(\(|\| )(?:{SEVERAL})[;,]\s+")
 LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)\s]+)\)")
 WORD = re.compile(r"[A-Za-z]{2,}")
 HEADING = re.compile(r"^(#{2,6}) (.+)$", re.M)
@@ -82,6 +84,9 @@ The branch of the decompilation has a program that writes [small maps](https://g
 on which some of these errors show themselves on the first or second day.
 """, leave=("Where it comes from",)),
     "docs/computer-players.md": Page("docs/research/computer-players.md", "", drop=("The number at the end is the",)),
+    "docs/heroes.md": Page("docs/research/heroes.md", "", drop=("The number in parentheses is the",)),
+    "docs/places.md": Page("docs/research/places.md", "", columns=("Where",), drop=("The number at the end is the",)),
+    "docs/towns.md": Page("docs/research/towns.md", "", drop=("The number at the end is the",)),
     "docs/quick-combat.md": Page("docs/research/quick-combat.md", "", columns=("Function",),
                                  drop=("The number at the end is the", "the debug build of 2002", "So\nnothing was lost")),
     "docs/texts-and-effects.md": Page("docs/research/texts-and-effects.md", "", columns=("Where",),
@@ -209,6 +214,7 @@ def cut_table(text: str, page: Page) -> str:
 
 
 def without_places(text: str) -> str:
+    text = LEADING.sub(r"\1", text)
     for pattern in PLACES:
         text = pattern.sub("", text)
     return re.sub(r"[ \t]+(?=[.,;:](?:\s|$))", "", text)

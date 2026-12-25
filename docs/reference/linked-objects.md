@@ -118,6 +118,10 @@ first C object names `SmartHeap_malloc`, then the game names, in this order, ope
   functions in the program, and no code stands between them that nothing reaches. Objects that LINK takes as a whole would have
   left some. How many is not known: the published interface of version 5.0 has 57 functions, and 42 of them are not in the
   program, but a part of those stood in objects that LINK never took, and the inner functions are not in that count.
+- **GameSpy and SmartHeap together lack about 222 functions**, 15 more or fewer. LINK looks for equal functions along a list, and its
+  [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show how long the list was: behind the middle the original has one block that is longer than ours by that number, with
+  SmartHeap's 142 functions of the program already in place. The block holds GameSpy's functions and the ones that LINK dropped from
+  SmartHeap, and nothing in it separates the two. If GameSpy's seven files have 47 to 110 functions, SmartHeap lost 175 to 112.
 
 ## The header
 

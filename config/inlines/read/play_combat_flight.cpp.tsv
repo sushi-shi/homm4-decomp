@@ -2,7 +2,7 @@
 name	hash	note
 t_play_combat_flight::advance()	e41a7143e533	equal to 2002
 t_play_combat_flight::compute_distances(int)	f6c208955476	equal to 2002
-t_play_combat_flight::compute_next_waypoint()	feaed3a47ac9	2002: 3 points built by default, const_iterators in place, an int 0, waypoint_step before sign_of; 36 of 37 distances then, 12 bytes open in the sums; release 64 to 95
+t_play_combat_flight::compute_next_waypoint()	feaed3a47ac9	only listed on 25 December, nothing compiled; untried: which locals of the sums lie near and far in 2002 (the 12 bytes are four times 3); before: 2002: 3 points built by default, const_iterators in place, an int 0, waypoint_step before sign_of; 36 of 37 distances then, 12 bytes open in the sums; release 64 to 95
 t_play_combat_flight::get_tallest_object(const t_map_point_2d &) const	e75689046a16	equal to 2002, with two asserts
 t_play_combat_flight::on_idle()	3d88fdb4edec	the bool of the shadow's constructor is Complete's (2 bytes less there); the 3 bytes in front of the assert are its line, above 127 in 2002 and 97 here. Compiled without the bool: 79 calls, nothing else differs
 t_play_combat_flight::t_play_combat_flight(t_combat_creature &, const t_map_point_3d &, t_handler_1<t_combat_creature &>)	028097257c1c	equal to 2002, where t_counted_idle_processor took one number

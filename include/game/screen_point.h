@@ -6,9 +6,11 @@
 
 static double const k_pi = 3.14159265358979323846;
 
+// Dead in retail (never called).
+//
 // Evidence: the original has k_pi in every unit that includes this header, also where no code uses
-// it. VC6 keeps such a constant only when a function names it; this one is never called, so its
-// name and what it computes are not known.
+// it. VC6 keeps such a constant only when a function names it. The name of the function and what it
+// computes are ours.
 inline double to_radians(double degrees)
 {
 	return degrees * k_pi / 180.0;

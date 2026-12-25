@@ -5,7 +5,6 @@
 #include "combat_spell.h"
 #include "counted_ptr.h"
 #include "external_string.h"
-#include "town_type.h"
 
 // Why the town gate does not work, on the adventure map and in combat.
 extern t_external_string const k_text_spells_no_town;

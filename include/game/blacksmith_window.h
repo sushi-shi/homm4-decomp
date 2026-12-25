@@ -12,7 +12,6 @@
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "external_string.h"
-#include "handler.h"
 #include "window.h"
 
 #include <string>

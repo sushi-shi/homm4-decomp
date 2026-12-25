@@ -150,6 +150,7 @@ commands are those of homm3-decomp wherever both projects have them.
 
 - [Documentation index](docs/README.md), the
   [open functions](docs/todos/open-functions.md), the
+  [forms of 2002](docs/todos/debug-forms.md), the [leads](docs/todos/leads.md), the
   [reconstruction-debt checklist](docs/todos/reconstruction_debt.md) and the
   [source cleanup review](docs/cleanup/README.md)
 - [File formats](docs/formats/README.md) and

@@ -309,10 +309,22 @@ Complete changed it. [The page of open forms](../todos/debug-forms.md) says for 
 Complete, and open, and for each open one what was compiled already. Read it before you try a form:
 
 ```sh
-homm4 sema open sound                    # what is left in a unit, with the last note of each function
-homm4 sema open                          # the number of open functions of each unit
-homm4 sema open --write-readme           # the page again, after notes or sources have changed
+homm4 sema open sound                           # what is left in a unit, with the last note of each function
+homm4 sema open                                 # the number of open functions of each unit
+homm4 sema open --clue param                    # the open functions with one of the lengths that had a known cause elsewhere
+homm4 sema open --write-readme                  # the page again, after notes or sources have changed
 ```
+
+**Trying forms.** Two commands do the work, and neither changes `src/` or `include/`:
+
+```sh
+homm4 sema forms get_value > /tmp/value.forms   # the definition as the first form of a file; write more behind lines `//// NAME`
+homm4 sema forms get_value /tmp/value.forms     # hundreds of forms in one compile: how far each is from 2002, and which are exact, too
+homm4 sema frame get_value                      # which locals lay within 0x80 bytes of EBP in 2002, by the mentions between two calls
+```
+
+`sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
+other side: another name, another scope, or a variable used twice.
 
 **The note.** Whoever looks at an open function leaves a note, also when nothing came out. The newest part stands first:
 

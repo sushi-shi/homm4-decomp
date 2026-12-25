@@ -33,6 +33,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from functools import cache
+from pathlib import Path
 from typing import NamedTuple
 
 from homm4.build import debug_link
@@ -111,7 +112,7 @@ def forms(unit: str) -> list[Form]:
     if (nearest := debug_link.nearest(unit)) is None:
         return []
     object_, changed = nearest
-    key = shared.digest([scan.key(unit, shape.__file__, thumb.__file__, clues.__file__).encode(), inspect.getsource(compared).encode(), shapes_key(),
+    key = shared.digest([scan.key(unit).encode(), CODE, shapes_key(),
                          object_.with_name(object_.name + ".key").read_bytes(), " ".join(sorted(changed)).encode()])
     return [Form(*one) for one in shared.kept("forms", unit, key, lambda: compared(unit, changed))]
 
@@ -149,6 +150,10 @@ def compared(unit: str, changed: set[str]) -> list[Form]:
     return found
 
 
+#: Taken when the program starts, since somebody can change the files while it runs.
+CODE = shared.digest([inspect.getsource(compared).encode(), *(Path(module.__file__).read_bytes() for module in (shape, thumb, clues))]).encode()
+
+
 @cache
 def titled() -> dict[str, list[tuple[str, str]]]:
     """`class::name` without arguments of templates -> (file, title) of the functions of our source."""
@@ -177,7 +182,7 @@ def outline(signature: str) -> tuple[int, bool]:
 
 def place(form: Form, spelling: str) -> tuple[str, str]:
     """(file, title) of a function whose object does not say it, as its source has changed since; ("", spelling) if several fit."""
-    spelling = re.sub(r"^\w+::", "", spelling) if "%" in form.name else spelling
+    spelling = re.sub(r"^\??\w+::", "", spelling) if "%" in form.name else spelling
     found = titled().get(inlines.without_arguments(spelling), [])
     if form.file and (own := [one for one in found if one[0] == form.file]):
         found = own
@@ -230,6 +235,11 @@ def unchanged(form: Form) -> str:
     if code is None:
         return "no address"             # copied into every caller, folded with another, or left out
     return " and ".join(f"{'offsets in ' if one == 'offsets' else ''}{version}" for version, one in zip(("1.1", "2.2"), code) if one != "-") or "-"
+
+
+def doubtful(one: Function) -> bool:
+    """Whether it is called a change of Complete, although 1.1 of July 2002 has Complete's code to the byte."""
+    return one.state == CHANGED and one.form.rule != clues.LISTENER and unchanged(one.form).startswith("1.1")
 
 
 def lacking() -> list[tuple[str, str, str]]:
@@ -313,6 +323,8 @@ def write() -> int:
         f"| equal to 2002: the size and every call | {count[EQUAL]:,} |",
         f"| changed by Complete: compiled without the change, it was equal | {count[CHANGED]:,} |",
         *(f"| open: {meaning} | {count[what]:,} |" for what, meaning in MEANING.items()),
+        f"| of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) "
+        f"| {sum(doubtful(one) for own in known.values() for one in own):,} |",
         f"| of all these, with other parameters or another result in 2002: {other[EQUAL]} equal, {other[CHANGED]} changed by Complete, "
         f"{sum(other[what] for what in MEANING)} open ({other[NEVER]} never looked at) | {other.total():,} |",
         f"| made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | {count[CLASS]:,} |",
@@ -336,6 +348,12 @@ def write() -> int:
         lines += ["", f"## {unit}", ""]
         for one in own:
             lines += [f"- **{one.state}** `{one.title}`<br>{cell(line(one))}" + (f"<br>{cell(one.newest)}" if one.newest not in ("", "-") else "")]
+    if doubt := sorted((one for own in known.values() for one in own if doubtful(one)), key=lambda one: (unit_of(one), one.title)):
+        lines += ["", "## Doubt: called a change of Complete, but 1.1 has the code", "",
+                  f"In {len(doubt)} of the {count[CHANGED]:,} functions that Complete changed by their notes, the program of July 2002 has Complete's code to the byte. "
+                  "So the release did not change. Either the difference leaves no trace in a release, as an assertion or a test that the call makes "
+                  "itself, or the branch of 2002 changed the function and Complete does not descend from that, or the form is ours to find.", "",
+                  *(f"- `{one.title}` ({unit_of(one)}): {cell(one.newest)}" for one in doubt)]
     if made := sorted((one for own in known.values() for one in own if one.state == CLASS), key=lambda one: one.title):
         lines += ["", "## Made by the compiler", "", "Destructors, copies and `=` have no text. A member or a base that Complete has more, or fewer, "
                   "changes them; the reason goes into `config/reviews/debug_map.tsv`, cause `calls` or `size`.", "",

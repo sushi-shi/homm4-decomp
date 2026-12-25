@@ -190,7 +190,9 @@ void t_new_map_options_dialog::set_color(int player, t_player_color color)
 	int team_number = m_team_numbers[m_header->team[color]];
 
 	m_setups[player].color = color;
-	m_controls[player].color_banner->set_frame(k_player_color_keyword[color]);
+	char const* keyword = k_player_color_keyword[color];
+
+	m_controls[player].color_banner->set_frame(keyword);
 	m_controls[player].team_banner->set_frame(k_player_color_keyword[color]);
 	m_controls[player].team_number->set_frame(format_string("team_%d", team_number + 1));
 

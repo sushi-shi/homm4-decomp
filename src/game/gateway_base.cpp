@@ -273,6 +273,9 @@ void t_gateway_base::teleport_army(t_gateway_base const& exit, t_army* army, t_a
 			if (map->get_local_player_number() == army->get_owner_number()
 			    || map->get_local_player_number() == blocking_army->get_owner_number())
 			{
+				// Evidence: the debug build has an assert here, on a bool that three getters give. That
+				// it is this question is our reading.
+				assert(!map->get_local_player().is_computer());
 				get_adventure_sound(k_adventure_sound_teleport_out)->play(get_sound_volume());
 				if (!same_team(army->get_owner(), blocking_army->get_owner()))
 				{

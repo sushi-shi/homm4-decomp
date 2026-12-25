@@ -246,6 +246,7 @@ device for the inliner	src/game/adventure_ai.cpp	t_material_array*total_cost*=*o
 device for the inliner	src/game/sorted_clip_list.cpp	bool*is_equal*=*false;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
 device for the inliner	src/game/sorted_clip_list.cpp	int*next*=*count*1;*	Nobody reads it. The debug build of 2002 has bytes for statements like these in two functions that the game never calls; which variables they set is a guess.
 warning of clang:conditional-uninitialized	src/game/adv_move_booster.cpp	stack.add_timed_bonus(stat,*	Never happens: this object has five kinds, and the switch has a case for each.
+warning of clang:conditional-uninitialized	src/game/adventure_ai.cpp	execute_best_purchase(best_option, best_index, *	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*resources_layer->*	Not read before it has a value: the same test stands in front of the place that sets it.
 warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	*gold_layer->*	Not read before it has a value: the same test stands in front of the place that sets it.
 warning of clang:conditional-uninitialized	src/game/adventure_frame.cpp	if (is_blocked)	Never happens: the first caravan sets it, because a town is never 0.
@@ -265,6 +266,9 @@ warning of clang:conditional-uninitialized	src/game/chain_lightning.cpp	*best_di
 warning of clang:uninitialized	src/game/combat_ai.cpp	remaining*	Retail bug, with a remark there.
 warning of clang:conditional-uninitialized	src/game/combat_ai_melee_action.cpp	*best_distance)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/combat_ai_move_action.cpp	*best_*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_creature.cpp	*best_time <= time)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_creature.cpp	*difference > nearest_difference)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
+warning of clang:conditional-uninitialized	src/game/combat_creature.cpp	*distance > nearest_distance)	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/combat_obstruction_finder.cpp	*best_cost*	Not read before it has a value: the test in front of it asks whether the search has found something, and the value is set with that.
 warning of clang:conditional-uninitialized	src/game/combat_sounds.cpp	*combat_action);	Retail bug, with a remark there.
 warning of clang:conditional-uninitialized	src/game/combat_spell_single_target.cpp	value ?= chance;	Never happens: the function has returned for every other type.
@@ -301,6 +305,7 @@ warning of clang:overloaded-virtual	include/game/own*_adv_object.h	bool *	A help
 warning of clang:overloaded-virtual	include/game/replay_mover.h	*expend_movement(*	It was meant to replace the function of the base, but has other parameters. The source says so.
 warning of clang:shadow	src/game/adv_dwelling.cpp	*music = *	Harmless: get_music_playing() still names the music that was stopped.
 warning of clang:shadow	src/game/adv_shrine.cpp	float value = 0;	Retail bug, with a remark there.
+warning of clang:shadow	src/game/carryover_data.cpp	int count = *	Harmless: the count outside is that of the artifacts, and they are read by then.
 warning of clang:shadow	src/game/combat_creature.cpp	*creatures;	Retail bug, with a remark there.
 warning of clang:shadow	src/game/adv_treasure_chest.cpp	*player = *	The same player as outside.
 warning of clang:shadow	src/game/*	PROFILE_BLOCK(*	The macro has the same names each time, and one block lies in the other.
@@ -314,6 +319,7 @@ warning of clang:shadow	src/game/run_combat.cpp	*armies[[]2] = *	The game makes 
 warning of clang:parentheses	src/game/ai_value.cpp	m_value += *	Retail bug, with a remark there.
 warning of clang:tautological-constant-out-of-range-compare	src/game/adventure_ai.cpp	*get_patrol_type() == -1*	Retail bug, with a remark there.
 warning of clang:enum-compare	src/game/hero.cpp	if (skill.type == k_mastery_basic)	Retail bug, with a remark there.
+warning of clang:implicit-fallthrough	src/game/adventure_ai.cpp	case k_building_fort:	May be meant: the next case adds to the result, so the computer counts for a City Hall what a fort is worth, too.
 warning of clang:implicit-fallthrough	src/game/windows_game.cpp	case WM_LBUTTONDBLCLK:	Retail bug, with a remark there.
 warning of clang:implicit-fallthrough	src/game/adventure_frame.cpp	case k_message_disconnected:	Meant so: the message that the game is over is kept as well.
 warning of clang:return-stack-address	src/game/artifact_keyword.cpp	*	The string dies, but its letters live on in the map. The source says so.
@@ -361,7 +367,9 @@ same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_fo
 same function twice	src/game/dialog_network_join.cpp	*t_simple_hidden_button::is_contained *	Two classes, each in the unnamed namespace of its file.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*bottom_rect*	The debug build of 2002 constructs it: without it one call is missing there.
 device for the inliner	src/game/window_background.cpp	t_screen_rect*right_rect*	The debug build of 2002 constructs it: without it one call is missing there.
+said to be unused	src/game/dialog_combat_results.cpp	*k_text_enemy_surrenders is never used.	The words of a Retail bug: it names the text that should be shown.
 said to be unused	src/game/new_map_options_dialog.cpp	*five unused ones are ours*	Each of them says so for itself below.
+said to be unused	src/game/simulated_combat.cpp	*and that of the target is not read. *	The words of a Retail bug: they speak of a factor that the function should have read.
 device for the inliner	src/game/ai_value.cpp	t_skill_mastery offense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/ai_value.cpp	t_skill_mastery defense_tactics = k_mastery_none;*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.
 device for the inliner	src/game/castle_window.cpp	t_material_array const&*funds = m_player->get_funds();*	Nobody reads it, but the debug build of 2002 has its code: the calls around it stand as far apart there.

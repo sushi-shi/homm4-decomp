@@ -738,7 +738,6 @@ void t_combat_window::initialize()
 	move_memory_window_to_front();
 }
 
-
 VA(0x0062bbb0, 0x26c)
 t_combat_window::~t_combat_window()
 {
@@ -766,7 +765,6 @@ t_battlefield_terrain_map* t_combat_window::get_terrain_map()
 
 int const k_normal_height = 30;
 int const k_height_shift = 4; // neighbouring corners differ by 16 at the most
-
 
 // Gives the corner halfway between two others their average height. Near the edge of
 // the map everything is flat.

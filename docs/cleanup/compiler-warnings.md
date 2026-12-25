@@ -34,10 +34,16 @@ value and hides the same name. The question left is what it does to a player:
 | `t_artifact_value_visitor::visit_combat` | The same for every shield and for armor below 200, which it divides by 200 |
 | `t_artifact_value_visitor::visit_spell_list` | The same for every protection from spells: a part of the spells divided by all of them |
 | `t_player`, growth of the creatures | The computer does not count the bonus of a noble |
+| `t_abstract_combat_ai_action::set_weight` | A comparison with NaN says "equal" for every number, so the random part of what the computer does in combat is always 0 |
+| `ai_give_artifact_to_army` | `remove(slot)` reaches the function that takes away creatures, which does nothing for a hero: a better artifact never replaces the one that is worn |
 
 Each has a remark `Retail bug:` in the source. The other variables that clang calls uninitialized are read only behind the
-test that set them (37 places), or in a case that cannot occur (20): the verdict then says why it cannot, such as the levels
+test that set them (41 places), or in a case that cannot occur (20): the verdict then says why it cannot, such as the levels
 in the table of the creatures or the walls of the nineteen castles.
+
+No warning finds the last two. They came from three lists made once: comparisons with NaN, arguments whose type or name fits
+another function or another parameter, and virtual functions that do nothing in one class of a family. The rest of the lists is
+right.
 
 ## How we write
 

@@ -1,0 +1,4 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_artifact_prop::t_combined_effect::get_artifacts() const	5739e5cefd0e	returns the member; not in 2002, which has no sets of artifacts
+t_artifact_prop::t_combined_effect::get_set() const	3c5735318a08	returns the member; not in 2002, which has no sets of artifacts

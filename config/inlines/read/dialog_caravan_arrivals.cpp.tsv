@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_dialog_caravan_arrivals::close_dialog()	c2530bb06cdf	read beside 2002, nothing lost
+t_dialog_caravan_arrivals::init_dialog(t_creature_array *)	73d2d29e7c90	compiled with the town as a parameter, without can_act() and without the arguments that Complete added: equal, with read_only as the name of is_foreign (its place in the frame); a pointer of its own for the background of the armies, names of the locals by their places; before: accounted for: empty(), the three windows without a variable and the two points in the loop came back from 2002; what is left is Complete's: the town as a member (there a parameter), can_act four times, one argument more of ok_dialog and of t_creature_array_window; the rest are near and far locals; before: read beside 2002, nothing lost
 t_dialog_caravan_arrivals::move_garrison_clicked()	f0061f43163f	read beside 2002, nothing lost
 t_dialog_caravan_arrivals::move_to_garrison_clicked(int)	d832098610f2	read beside 2002, nothing lost
 t_dialog_caravan_arrivals::move_to_visiting_clicked(int)	8e7dbb0543a3	read beside 2002, nothing lost
 t_dialog_caravan_arrivals::move_visiting_clicked()	b9c1c50bb241	read beside 2002, nothing lost
 t_dialog_caravan_arrivals::ok_clicked(t_button *)	8f12b5fe3bbf	read beside 2002, nothing lost
 t_dialog_caravan_arrivals::scroll(t_scrollbar *, int)	7d544b56ce28	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::init_dialog(t_creature_array *)	d171726cee03	accounted for: empty(), the three windows without a variable and the two points in the loop came back from 2002; what is left is Complete's: the town as a member (there a parameter), can_act four times, one argument more of ok_dialog and of t_creature_array_window; the rest are near and far locals; before: read beside 2002, nothing lost
 t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window *, t_town *, t_adventure_map *)	a871b5cc29ce	accounted for: the listener, the frame of the town window and the member m_town are Complete's (init_dialog had the town as a parameter in 2002)

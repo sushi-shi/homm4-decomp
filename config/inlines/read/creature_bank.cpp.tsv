@@ -4,7 +4,7 @@ name	hash	note
 -::t_bank_traits_table::t_bank_traits_table()	791f8dc8bee7	equal to 2002
 get_artifact_type(const t_artifact &, bool)	7f05f1cc8045	equal to 2002, with the star of the counted pointer
 get_traits(t_creature_bank_type)	276b8a9f6fb6	equal to 2002
-t_creature_bank::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	074f121e0f47	Complete: ok_dialog has one parameter more, the dialog gets a default result; the rest is equal to 2002
+t_creature_bank::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	074f121e0f47	compiled without the default result and the fourth parameter of ok_dialog: equal
 t_creature_bank::add_value(int, t_adventure_map &)	f88625d38381	equal to 2002
 t_creature_bank::ai_activation_value_drop(const t_creature_array &) const	4d0169b518a8	equal to 2002
 t_creature_bank::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	e5c3ac08f2df	equal to 2002

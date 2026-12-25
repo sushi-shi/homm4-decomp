@@ -41,6 +41,7 @@ GROUPS = (
         ("link-diff",      "build.link_diff",          "our image against the original",                  "-"),
         ("projects",       "build.projects",           "the game as a workspace of Visual C++ 6",         "--write: src/"),
         ("link-view",      "core.post_link",           "undo the edits made after linking",               "build/gen/"),
+        ("clean",          "clean",                    "the source branch: ordinary C++ with its build",  "build/clean/; --publish: a branch"),
     )),
     ("Steps of a build", (
         ("cc",             "compile.cc",               "compile one unit",                                "build/objdiff/base/"),

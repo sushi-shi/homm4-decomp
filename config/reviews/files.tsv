@@ -397,14 +397,14 @@ include/game/cached_grail_data_source.h	1	0	-
 src/game/cached_grail_data_source.cpp	1	0	-
 include/game/cached_ptr.h	25	0	-
 include/game/campaign_file.h	1	0	-
-src/game/campaign_file.cpp	8	0	comments
+src/game/campaign_file.cpp	8	0	comments; read twice
 include/game/campaign_file_header.h	2	0	-
 src/game/campaign_file_header.cpp	49	0	five headings "Dead in retail" and one "never used" ended with a colon; read twice
 include/game/campaign_file_ref.h	3	0	-
-src/game/campaign_file_ref.cpp	14	0	-
+src/game/campaign_file_ref.cpp	14	0	read twice
 include/game/campaign_position_choice.h	8	0	-
-src/game/campaign_position_choice.cpp	4	0	-
-src/game/campaign_position_choice_dialog.cpp	2	0	layout: the namespace indented; the right click shows the name, not the story of the hero: said there
+src/game/campaign_position_choice.cpp	4	0	read twice
+src/game/campaign_position_choice_dialog.cpp	2	0	layout: the namespace indented; the right click shows the name, not the story of the hero: said there; read twice
 include/game/campfire.h	0	0	-
 src/game/campfire.cpp	5	0	-
 include/game/can_cast.h	0	0	-
@@ -418,7 +418,7 @@ src/game/caravan_set.cpp	8	0	-
 include/game/carryover_data.h	5	0	the hero lists are heaps: said at the members
 src/game/carryover_data.cpp	37	1	new Retail bug: append and distribute_human_heroes break the heaps; k_town_none and k_hero_class_none for -1; read twice
 include/game/carryover_hero.h	0	0	-
-src/game/carryover_hero.cpp	5	0	-
+src/game/carryover_hero.cpp	5	0	new Retail bug in place(): the hero is not recorded as used; read twice
 include/game/castle_gate.h	1	0	-
 src/game/castle_gate.cpp	22	0	layout: the namespace indented
 include/game/castle_window.h	0	0	read twice
@@ -610,7 +610,7 @@ src/game/creature_stack.cpp	126	0	-
 include/game/creature_type.h	0	0	-
 src/game/creature_type.cpp	2	0	-
 include/game/cross_campaign_carryover.h	2	0	-
-src/game/cross_campaign_carryover.cpp	6	0	load_carryover_file is ours, only a file stream is known
+src/game/cross_campaign_carryover.cpp	6	0	load_carryover_file is ours, only a file stream is known; read twice
 include/game/damage_type.h	0	0	two kinds of damage that no artifact has
 include/game/danger_map.h	0	0	-
 include/game/data_lock.h	2	0	-
@@ -652,9 +652,9 @@ include/game/dialog_box_cache.h	1	0	-
 include/game/dialog_campaign.h	2	0	-
 src/game/dialog_campaign.cpp	34	0	-
 include/game/dialog_campaign_score.h	0	0	-
-src/game/dialog_campaign_score.cpp	6	0	-
+src/game/dialog_campaign_score.cpp	6	0	read twice
 include/game/dialog_campaign_selection.h	5	0	three members that nothing uses have no name
-src/game/dialog_campaign_selection.cpp	9	0	-
+src/game/dialog_campaign_selection.cpp	9	0	read twice
 include/game/dialog_caravan_arrivals.h	0	0	-
 src/game/dialog_caravan_arrivals.cpp	9	0	the place of `point` and `offset` in init_dialog: the Chinese edition speaks against that of the debug build
 include/game/dialog_caravan_initial.h	0	0	-
@@ -1232,7 +1232,7 @@ src/game/respawn_point.cpp	6	0	-
 src/game/resurrect_heroes.cpp	1	0	-
 src/game/resurrection_spell.cpp	59	0	-
 src/game/run_combat.cpp	10	0	-
-src/game/sanctuary.cpp	30	0	-
+src/game/sanctuary.cpp	30	0	new Retail bug: who is inside does not go along in a campaign
 src/game/saved_combat.cpp	26	0	-
 src/game/scale_bitmap.cpp	6	0	-
 src/game/scaled_adventure_map_drawer.cpp	17	0	-
@@ -1322,7 +1322,7 @@ include/game/square.h	1	0	-
 include/game/standard_c_file.h	0	0	-
 src/game/standard_c_file.cpp	9	0	-
 include/game/standard_campaign_id.h	0	0	-
-src/game/standard_campaign_id.cpp	2	0	-
+src/game/standard_campaign_id.cpp	2	0	read twice
 include/game/standard_fonts.h	0	0	-
 src/game/standard_fonts.cpp	2	0	-
 include/game/stat_type.h	0	0	-

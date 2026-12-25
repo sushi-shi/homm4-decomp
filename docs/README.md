@@ -27,6 +27,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [Data flow](tooling/data-flow.md) through the tools
 - [The tables in `config`](../config/README.md)
 - [Versions of the game](reference/retail-versions.md)
+- [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
 - [Vendor dependencies](../vendor/README.md)
 
 ## Outstanding work

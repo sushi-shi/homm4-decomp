@@ -81,6 +81,7 @@ length is another one, with the cause:
 ```
  link/heroes4.exe  link/heroes4.map -------------+
  gen/link_view.exe  link-order.tsv --------------+
+ gaps.tsv ------------------------------------+
  gen/symbol_names.tsv  functions.tsv ------------+--> link-diff ----> text
 ```
 

@@ -88,6 +88,10 @@ class Tokens:
         text = self.text[self.items[start].start:self.items[end].end]
         return Definition(claims, self.lines[start], cpp_tokens.fingerprint(text))
 
+    def names(self, word: str, first: int, last: int) -> bool:
+        """Whether the word is a token on the lines `first` to `last`."""
+        return any(item.text == word for item in self.items[bisect_right(self.lines, first - 1):bisect_right(self.lines, last)])
+
     def closing(self, brace: int) -> int:
         depth = 0
         for at in range(brace, len(self.items)):
@@ -134,20 +138,16 @@ def functions(object_: coff.Coff) -> list[tuple[coff.Symbol, Path | None, int]]:
 
 
 def opening(path: Path, number: int, symbol: str) -> int | None:
-    """The line of the opening brace to which the compiler gives this number, if a function begins there. Behind a `#line` that goes back,
-    two functions can have the same number: then the one that SYMBOL names."""
+    """The line of the opening brace to which the compiler gives this number, if a function begins there. Behind `#line` two functions
+    can open on lines with one number: then it is the one that has the name of the symbol."""
     lines = line_numbers.lines(path, number)
     if len(lines) == 1:
         return lines[0]
     text = tokens(path)
-    begins = {line: found for line in lines if (found := text.definition(line))}
-    if len(begins) > 1:
-        name = symbol.lstrip("?").partition("@")[0]
-        at = {line: bisect_right(text.lines, line) for line in begins}
-        head = {line: [token.text for token, place in zip(text.items[max(0, at[line] - 400):at[line]], text.lines[max(0, at[line] - 400):at[line]])
-                       if place >= begins[line].line] for line in begins}
-        begins = {line: found for line, found in begins.items() if name in head[line]} or begins
-    return next(iter(begins), None)
+    found = {line: definition for line in lines if (definition := text.definition(line))}
+    if len(found) > 1 and (name := re.match(r"\?(\w+)@", symbol)):
+        return next((line for line, definition in found.items() if text.names(name[1], definition.line, line)), next(iter(found)))
+    return next(iter(found), None)
 
 
 def brace(path: Path, line: int) -> int:
@@ -230,7 +230,6 @@ def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
 def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[list[object]]:
     """DATA(address) above a variable: the object's symbol with that identifier.
     A static of a function is called _?s_instance@?1??get@...: the name, then the function's.
-    In a constructor it is _?s_instance@?1???0t_table@...: ?0 and the class, in a destructor ?1.
     `files` have functions in the object. Of a header that is only `reached` every inline function may be expanded, and its
     static is in the object all the same: there the function that the symbol names has to stand above the claim."""
     names, private = defaultdict(set), set()
@@ -253,7 +252,7 @@ def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[
                 words.append(token)
             found = names.get(words[-1].text, set())
             if len(found) > 1 or path not in files: # statics of functions: the function is the last one named above
-                owners = {match[1]: symbol for symbol in found if (match := re.search(r"\?\?(?:\?[01])?(\w+)@", symbol))}
+                owners = {match[1]: symbol for symbol in found if (match := re.search(r"\?\?(\w+)@", symbol))}
                 named = [token.text for token in text.items[:at] if token.text in owners]
                 found = {owners[named[-1]]} if named else found if path in files else set()
             if len(found) > 1:              # t_traits<t_table>::prefix and t_traits<t_font>::prefix: the names in front of ::

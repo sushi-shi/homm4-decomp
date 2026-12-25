@@ -5493,6 +5493,10 @@ SOURCE=..\..\include\game\simulated_combat.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\simulated_combat_creature.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\single_use_object.h
 # End Source File
 # Begin Source File

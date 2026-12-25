@@ -32,10 +32,12 @@ public:
 		: t_abstract_cache<t_bitmap_group>(0)
 	{
 	}
-	t_adjusted_bitmap_cache(t_abstract_cache<t_bitmap_group> const& source, int brightness)
-		: t_abstract_cache<t_bitmap_group>(new t_adjusted_bitmap_cache_data(source, brightness))
-	{
-	}
+	t_adjusted_bitmap_cache(t_abstract_cache<t_bitmap_group> const& source, int brightness);
 }; // SIZE(t_adjusted_bitmap_cache, 0x8)
+
+inline t_adjusted_bitmap_cache::t_adjusted_bitmap_cache(t_abstract_cache<t_bitmap_group> const& source, int brightness)
+	: t_abstract_cache<t_bitmap_group>(new t_adjusted_bitmap_cache_data(source, brightness))
+{
+}
 
 #endif

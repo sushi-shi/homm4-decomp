@@ -181,6 +181,7 @@ Often a sister of the function is what the unit did use: another way out of a co
 "call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
 score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
 then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
+A file that has changed since its debug object was made is not in the list; `homm4 cc --debug UNIT` renews the object.
 
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.

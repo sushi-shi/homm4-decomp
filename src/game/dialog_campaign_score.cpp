@@ -220,7 +220,7 @@ void t_dialog_campaign_score::close_click(t_button* button)
 
 		t_counted_ptr<t_high_score_dialog> dialog;
 
-		dialog = new t_high_score_dialog(parent.get(), *scores, false);
+		dialog = new t_high_score_dialog(parent, *scores, false);
 		dialog->run_modal();
 	}
 }

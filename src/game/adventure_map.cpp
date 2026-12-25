@@ -2095,15 +2095,19 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		m_obelisk_treasures_placed = get_bitset<k_obelisk_color_count>(stream);
 	if (header.version >= 43)
 		m_obelisk_completed = get_bitset<k_obelisk_color_count>(stream);
-	if (header.version == 44 && m_is_multi_scenario)
+	if (header.version == 44 && is_multi_scenario())
 	{
-		for (i = 0; i < get_map_number(); i++)
+		int map_number = get_map_number();
+
+		for (i = 0; i < map_number; i++)
 		{
 			int score = get<int>(stream);
 
 			if (m_carry_in_data != 0)
 			{
 				assert(m_carry_out_data != 0);
+				// 2002 adds the score to m_carry_in_data as well; Complete does not.
+				assert(m_carry_out_data->get_scenario_score_count() == i);
 				m_carry_out_data->add_scenario_score(score, 0);
 			}
 		}

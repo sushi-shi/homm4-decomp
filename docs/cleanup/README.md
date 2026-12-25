@@ -39,7 +39,15 @@ A place that was read and stays gets a row in [config/reviews/debt.tsv](../../co
 witness of the debug build or a rule of a library. "It is exact this way" is no reason alone. A row that covers nothing any more
 is reported as spent.
 
-Tabs, braces, the order of a file and the width of comments: [the form of the code](code-form.md).
+## One page for each kind
+
+- [The form of the code](code-form.md): tabs, braces, the order of a file and the width of comments
+- [`bool`, `true` and `false`](boolean-types.md)
+- [Enumerations and constants](enums-constants.md)
+- [Casts](casts.md)
+- [Control flow](control-flow.md): `goto`, bare blocks, loops, assignments in conditions
+- [Members](members.md): order, size, and those without a meaning
+- [Null pointer constants](null-constants.md)
 
 ## Two forms that both are original
 

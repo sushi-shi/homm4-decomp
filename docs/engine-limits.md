@@ -13,7 +13,7 @@ change the program. Read in the source; the link behind a number is the file tha
 | Groups in an army or a garrison | 7 | [creature_array.h](../include/game/creature_array.h) |
 | Level of a hero | 70 | [hero.cpp](../src/game/hero.cpp) |
 | Primary skills of a hero | 5 of 9, with three secondary skills each | [skill.h](../include/game/skill.h) |
-| Places for artifacts on a hero | 14; the backpack has no limit | [artifact_slot.h](../include/game/artifact_slot.h) |
+| Places for artifacts on a hero | 14; the backpack has no limit | [artifact_type.h](../include/game/artifact_type.h) |
 | Dwellings of a town | 8, two for each level of creatures | [town.h](../include/game/town.h) |
 | Luck and morale | -10 to 10 | [stat_type.h](../include/game/stat_type.h) |
 | Colors of keymasters | 6 | [player.h](../include/game/player.h) |

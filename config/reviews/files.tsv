@@ -268,9 +268,6 @@ src/game/artifact_cost.cpp	4	0	-
 include/game/artifact_effect.h	5	0	read twice
 include/game/artifact_effect_type.h	0	0	19 numbers that no artifact has and nothing names
 src/game/artifact_effect.cpp	61	0	read twice
-include/game/artifact_effect.h	5	0	-
-src/game/artifact_effect.cpp	61	0	-
-include/game/artifact_effect_type.h	0	0	19 numbers that no artifact has and nothing names
 include/game/artifact_effect_visitor.h	3	0	-
 src/game/artifact_effect_visitor.cpp	16	0	-
 include/game/artifact_icon.h	0	0	-
@@ -288,18 +285,13 @@ src/game/artifact_spell_icon.cpp	3	0	-
 include/game/artifact_spell_immunity.h	0	0	-
 include/game/artifact_type.h	0	0	-
 include/game/adventure_sounds.h	7	0	-
-src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build
+src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build; read twice: the sounds of the mines
 include/game/ai_value.h	1	0	read twice
 src/game/ai_value.cpp	100	2	read twice; ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
-src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build; read twice: the sounds of the mines
-include/game/ai_value.h	1	0	-
-src/game/ai_value.cpp	100	2	ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
 include/game/army.h	10	0	-
 src/game/army.cpp	103	0	-
 include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names; read twice
-src/game/army_dialog_base.cpp	54	0	read twice
-include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
-src/game/army_dialog_base.cpp	54	1	-
+src/game/army_dialog_base.cpp	54	1	read twice
 include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
 src/game/army_list_window.cpp	21	0	-
 include/game/artifact_props.h	57	0	-
@@ -862,12 +854,9 @@ include/game/list_viewer.h	0	0
 include/game/luck_icon_window.h	1	0	
 src/game/luck_icon_window.cpp	5	0	
 include/game/luck_object.h	3	0	
-src/game/luck_object.cpp	25	0	
+src/game/luck_object.cpp	25	0	read twice
 include/game/mage_guild_window.h	0	0	read twice
 src/game/mage_guild_window.cpp	22	0	create_labels: 2002 has one int more in the loop, not known; create_spell_icons: the text for the developers is a guess; read twice
-src/game/luck_object.cpp	25	0	read twice
-include/game/mage_guild_window.h	0	0	
-src/game/mage_guild_window.cpp	22	0	create_labels: 2002 has one int more in the loop, not known; create_spell_icons: the text for the developers is a guess
 include/game/magic_mirror.h	0	0	
 src/game/magic_mirror.cpp	6	1	
 include/game/magic_university.h	0	0	
@@ -1405,8 +1394,6 @@ include/game/town_type_set.h	2	0	-
 src/game/town_type_set.cpp	2	0	-
 include/game/town_window.h	1	0	a member that nothing uses has no name
 src/game/town_window.cpp	106	1	creature_double_click, trigger_temporary_army_events, build_all: 4 to 10 bytes of the debug build are not explained
-include/game/transition_calculator.h	12	0	-
-src/game/transition_calculator.cpp	70	5	clamp_to_map(): 2002 has five int locals more; which ones is not to be seen
 include/game/transition_calculator.h	12	0	read twice
 src/game/transition_calculator.cpp	70	5	read twice; clamp_to_map(): 2002 has five int locals more; which ones is not to be seen
 include/game/transition_coordinates.h	0	0	-
@@ -1452,19 +1439,13 @@ include/game/window_rect.h	1	0	-
 include/game/windows_game.h	0	0	-
 src/game/windows_game.cpp	75	0	paint_windows, WinMain, set_resolution, window_handler: a few bytes and calls of the debug build are not known
 include/game/windows_rect.h	2	0	-
-include/game/town.h	13	0	-
-src/game/town.cpp	150	1	read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
+include/game/town.h	13	0	read twice
+src/game/town.cpp	150	1	read twice; read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
 include/game/obstacle_brush_layer_colors.h	0	0	-
 src/game/obstacle_brush_layer_colors.cpp	3	0	-
 include/game/obstacle_brush_layer_map.h	4	0	the constructor and set_layer are read from the campaign editor; where they stood is not proven
 src/game/obstacle_brush_layer_map.cpp	1	0	-
 src/game/version.cpp	1	0	-
-include/game/town.h	13	0	read twice
-src/game/town.cpp	150	1	read twice; read(): braces chosen for the match; t_town(), initialize() and right_click(): 2002 has calls that are not known
-include/game/tile_color_table.h	0	0	-
-src/game/tile_color_table.cpp	3	0	-
-src/game/unit_3c87d0.cpp	0	0	-
-src/game/unit_4c9ac0.cpp	0	0	-
 include/game/vector_set.h	15	0	-
 include/game/combat_window.h	12	0	names marked as guesses in the header stay so; nothing shows a better one
 src/game/combat_window.cpp	119	0	auto_arrange: living_count is never different from own_stacks, what it was for is not known

@@ -110,7 +110,6 @@ true or false as number	src/game/mp3_stream.cpp	*g_Miles_is_initialized == true*
 said to be unused	*	*[Tt]he * is not used*	A parameter that the function does not read, or an enumerator.
 said to be unused	*/cache_base.*	*unused*	Objects of a cache that nobody holds now.
 said to be unused	src/game/compressed_filter.cpp	*read from the other stream and not used*	What is left over goes back to the stream.
-said to be unused	include/game/ai_combat_data_cache.h	*never read in this unit*	Other units may read them.
 bare number:array size	*	*unknown_*	What the member is for is not known; its size is what the executable leaves room for.
 bare number:array size	src/game/*	char *name?128?;	Room for the text that sprintf puts together there.
 bare number:array size	src/game/campaign_file.cpp	char buffer?4097? = "";	The 4096 of size, and a zero behind them.

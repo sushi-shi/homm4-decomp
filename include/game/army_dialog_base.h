@@ -118,18 +118,18 @@ protected:
 	t_army*                                m_army;
 	t_counted_ptr<t_creature_array_window> m_army_window;
 	t_counted_ptr<t_bitmap_layer_window>   m_shots_icon;
-	std::vector<int>                       m_unknown_e0;
+	std::vector<int>                       m_unknown_e0; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_creature_array_window> m_creature_window;
-	std::vector<int>                       m_unknown_f4;
-	std::vector<int>                       m_unknown_104;
+	std::vector<int>                       m_unknown_f4;  // Dead in retail (never used): neither 2002 nor Complete names it
+	std::vector<int>                       m_unknown_104; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_drag_artifact_source*                m_artifact_windows[k_artifact_slot_count];
 	t_drag_artifact_source*                m_backpack_windows[k_backpack_size];
-	t_counted_ptr<t_window>                m_unknown_174;
-	t_counted_ptr<t_window>                m_unknown_178;
+	t_counted_ptr<t_window>                m_unknown_174; // Dead in retail (never used): neither 2002 nor Complete names it
+	t_counted_ptr<t_window>                m_unknown_178; // Dead in retail (never used): neither 2002 nor Complete names it
 	int                                    m_backpack_offset;
 	t_scrollbar*                           m_scrollbar;
 	bool                                   m_potions_are_hidden; // they stand behind the other artifacts
-	t_counted_ptr<t_window>                m_unknown_188;
+	t_counted_ptr<t_window>                m_unknown_188;        // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_text_window>           m_class_text;
 	t_combat_model_window*                 m_model_window;
 	t_creature_array*                      m_creatures;
@@ -177,7 +177,7 @@ protected:
 	t_creature_array_window*               m_selected_window;
 	int                                    m_selected_slot;
 	t_counted_ptr<t_text_window>           m_shots_text;
-	t_counted_ptr<t_window>                m_unknown_2a0;
+	t_counted_ptr<t_window>                m_unknown_2a0; // Dead in retail (never used): neither 2002 nor Complete names it
 	t_counted_ptr<t_skill_icon>            m_skill_icons[k_skill_rows][k_skill_columns];
 	t_counted_ptr<t_text_window>           m_speed_text;
 	t_counted_ptr<t_text_window>           m_spell_points_text;

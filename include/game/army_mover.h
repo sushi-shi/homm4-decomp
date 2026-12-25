@@ -90,7 +90,7 @@ protected:
 	t_screen_point                        m_offset;
 	t_adv_map_point                       m_start;
 	t_adventure_path                      m_path;
-	t_counted_ptr<t_counted_object>       m_unknown_98; // is never set
+	t_counted_ptr<t_counted_object>       m_unknown_98; // Dead in retail (never read): nothing sets it; neither 2002 nor Complete names it
 	std::vector<t_stealth_experience>     m_stealth_experience;
 	int                                   m_path_index;
 	t_adventure_path_point                m_trigger_point;

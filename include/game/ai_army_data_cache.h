@@ -108,7 +108,7 @@ private:
 	bool               m_has_moved_once;
 	t_town*            m_nearest_town;
 	int                m_nearest_town_distance;
-	bool               m_unknown_18;
+	bool               m_unknown_18; // Dead in retail (never read): always false; neither 2002 nor Complete names it
 	t_adv_map_point    m_target;
 	int                m_target_move_cost;
 	float              m_target_value;

@@ -50,7 +50,7 @@ from typing import NamedTuple
 from homm4 import model
 from homm4.build import vendor
 from homm4.build.beside import EQUAL, UNKNOWN, Beside
-from homm4.build.link import CALLED, IMAGE
+from homm4.build.link import IMAGE
 from homm4.build.steps import CAUSES as STEP_CAUSES
 from homm4.build.steps import Walk
 from homm4.census.link_order import in_order
@@ -210,8 +210,7 @@ def whole(images: Images) -> None:
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
     cut = sum(end - start for rows in vendor.cut_out().values() for start, end in rows)
     print(f"[link-diff] stand-ins, not recovered: {cut:,} bytes "
-          f"cut out of the original ({vendor.STAND_INS.name}); 1 object without code or data that names {', '.join(CALLED)}, for C files "
-          "of GameSpy that we do not have")
+          f"cut out of the original ({vendor.STAND_INS.name}); C files stand for GameSpy's library (docs/cleanup/levers.md)")
     for gap in tables.gaps():
         print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
               f"{gap.before} and {gap.after}: {gap.conclusion}")

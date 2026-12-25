@@ -444,12 +444,19 @@ nothing else. So:
 | `<vector>`, `<list>`, `<map>`, `<set>`, `<deque>`, `<bitset>`, `<algorithm>`, `<memory>`, `<functional>`, `<limits>`, `<fstream>`, `<sstream>`, `<streambuf>`, `<windows.h>`, `<ddraw.h>`, `<assert.h>`, `<math.h>`, `<stdio.h>` | cannot be told | in front of `<string>` or behind it, each leaves the `/Yc` object, all functions of the units with source and their order as they are (tried on the 37 units where a function of the header or the frame before a function matters). Over all 175 units with source at that time, `<windows.h>` in front of `<string>` or behind it, and up to 15,000 more declarations, changed no exact function |
 | other headers of the game | cannot be told | a header without an initializer whose functions are templates or always expanded leaves no trace |
 
-**It did not hold the Windows headers, as far as the functions tell.** Which of two calls of equal cost comes first depends on
-the number of symbols in front ([regalloc.md](../vc6/regalloc.md#the-order-of-operands)), and `homm4 vc6 symbols` measures for
-which numbers each function is the original's. In the units that still have open functions, 15 functions are witnesses. All of them
-hold with 0 to 3,446 symbols more than ours, or with 58,676 to 68,983. `<windows.h>` adds 40,955 to 45,758, and what else the game
-needs (`<dsound.h>` with `<ddraw.h>`, the containers) 8,237: that lies between the two. The function that once asked for these
-headers, `set_abilities` at `0x00655f90`, only had another type of the loop variable.
+**It did not hold the Windows headers.** Which of two calls of equal cost comes first depends on the number of symbols in front
+([regalloc.md](../vc6/regalloc.md#the-order-of-operands)). Three larger common headers were tried on all units:
+
+| in the common header | exact functions that it breaks | functions that it makes exact |
+|:---|:---|:---|
+| `<windows.h>`, `<string>` | 15, such as `0x00555ef0`, `0x00631d80` and `0x00842f80` | none |
+| the same with `<ddraw.h>` and `<dsound.h>` of DirectX 8.0 and the containers | 13 of the 15 | none |
+| `<string>`, `<vector>`, `<list>`, `<map>`, `<set>`, `<algorithm>` | none | none |
+
+With `<windows.h>` in front `network_manager` does not compile either, since `<winsock2.h>` has to come first. The containers
+cannot be told. A function that seems to ask for more symbols in front lacks an include of its unit: `army.h` in
+`combat_spell_single_target` and `adventure_map_window.h` in `dialog_view_world.h` were found so, each with the numbers of 2002
+as the second witness.
 
 - One witness is no evidence: first try other forms of its source, and the order of the unit's own includes.
 - The standard headers at the front of `image_sequence.h` are not explained: with the headers of the game in front,

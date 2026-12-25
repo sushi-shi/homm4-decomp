@@ -9,7 +9,6 @@
 #include <string>
 
 #include "abstract_town.h"
-#include "adventure_map.h"
 #include "bitmap_group.h"
 #include "buffer_window.h"
 #include "cached_ptr.h"
@@ -19,6 +18,7 @@
 #include "town_building.h"
 
 class t_adv_dwelling;
+class t_adventure_map;
 class t_adventure_object;
 class t_town;
 

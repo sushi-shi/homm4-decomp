@@ -3689,7 +3689,6 @@ void t_adventure_map::calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry,
 		assert(number->second == group_number);
 }
 
-// Not exact: about 20 tuples are missing before the last call of calculate_ferry_groups_push.
 VA(0x004daff0, 0x806)
 void t_adventure_map::calculate_ferry_groups() const
 {
@@ -3706,10 +3705,10 @@ void t_adventure_map::calculate_ferry_groups() const
 	{
 		ferry->second = -1;
 
-		t_level_map_point_2d      position = ferry->first->get_position();
+		t_level_map_point_2d      position(ferry->first->get_position());
 		t_footprint const&        footprint = ferry->first->get_footprint();
 		t_map_point_2d            point;
-		t_map_point_2d            size = footprint.get_size();
+		t_map_point_2d            size(footprint.get_size());
 		t_level_map_point_2d_list points;
 
 		for (point.row = 0; point.row < size.row; point.row++)
@@ -3718,13 +3717,13 @@ void t_adventure_map::calculate_ferry_groups() const
 			{
 				if (footprint.is_cell_impassable(point))
 				{
-					t_level_map_point_2d center = position + point;
+					t_level_map_point_2d center(position + point);
 
 					if (is_valid(center) && is_ocean(center))
 						points.push_back(center);
 					for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 					{
-						t_level_map_point_2d neighbor = center + get_direction_offset(direction);
+						t_level_map_point_2d neighbor(center + get_direction_offset(direction));
 
 						if (is_valid(neighbor) && is_ocean(neighbor))
 							points.push_back(neighbor);
@@ -3762,7 +3761,7 @@ void t_adventure_map::calculate_ferry_groups() const
 		calculate_ferry_groups_add_ferry(ferry->first.get(), points, tested, group_number, group, ferry_points);
 		while (!points.empty())
 		{
-			t_level_map_point_2d point = points.front();
+			t_level_map_point_2d point(points.front());
 
 			points.pop_front();
 			assert(is_valid(point) && is_ocean(point));
@@ -3778,7 +3777,7 @@ void t_adventure_map::calculate_ferry_groups() const
 			}
 			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
-				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
+				t_level_map_point_2d neighbor(point + get_direction_offset(direction));
 
 				calculate_ferry_groups_push(neighbor, points, tested);
 			}

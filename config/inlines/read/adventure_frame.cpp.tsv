@@ -139,7 +139,7 @@ t_adventure_frame::select_army(t_army *)	bbc6aad4e8eb	h4-leaf2	exact; 2002 passe
 t_adventure_frame::select_creature(t_creature_array_window *, int)	6e03f09ff4ad	h4-leaf2	size and calls equal to 2002
 t_adventure_frame::select_first_item()	6a24d4ff471c	h4-leaf2	exact; the argument of select_town is Complete's
 t_adventure_frame::select_town(t_town *, bool)	15aec03f734a	h4-leaf2	compared with 2002 and the Mac version: the point for the sounds has a name in Complete
-t_adventure_frame::set_army_mode(bool)	f3d56169837a	h4-leaf2	form of 2002: get_creatures() of the army; one call without arguments behind m_army_mode is not in Complete
+t_adventure_frame::set_army_mode(bool)	f3d56169837a	h4-townwin	form of 2002: get_creatures() of the army. +11 there: a getter of the frame without arguments behind m_army_mode, its 4 bytes stored in a local that nobody uses; get_map, get_map_window and get_selected_army fit alike, so it is not written
 t_adventure_frame::set_day(int)	976222b034d6	h4-leaf2	exact; one more call in Complete
 t_adventure_frame::set_in_combat(bool)	5905570e9d71	h4-leaf2	read: one store
 t_adventure_frame::set_resolution(int)	e4e852675a13	h4-leaf2	compared with 2002: push_back stands in it, not add_to_non_permanent_windows_list

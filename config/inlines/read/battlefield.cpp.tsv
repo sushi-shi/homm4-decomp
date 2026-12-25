@@ -129,7 +129,7 @@ t_battlefield::get_area_range_target(t_combat_creature *, t_map_point_2d &, int)
 t_battlefield::get_area_targets(const t_map_point_2d &, const t_combat_creature &) const	f071a60cab7c	codecs2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_area_targets(const t_map_point_2d &, int, bool) const	4c133e45dec8	codecs2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_army(bool) const	bd559686296d	codecs2	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::get_attack_angle(t_screen_point, t_attackable_object *, t_attack_angle &) const	16026188e5ca	codecs2	end_combat: creature outside of the loops, armies and players as locals
+t_battlefield::get_attack_angle(t_screen_point, t_attackable_object *, t_attack_angle &) const	572edbb2c0b4	h4-townwin	2002 has a local that is never used, from object->get_screen_position() (a call without arguments, then a copy of 8 bytes; the map has this getter first in this unit); put in, exact with both. 2 bytes more behind the angle there, not explained; before: end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_attack_angles(const t_combat_creature &, const t_attackable_object &, t_attack_angle_list &) const	7fe68d33dbc1	codecs2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_berserk_targets(const t_combat_creature &, t_combat_creature_list &) const	aa960f997f45	codecs2	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::get_blocked_cursor() const	3f142237b3bf	codecs2	end_combat: creature outside of the loops, armies and players as locals

@@ -7,5 +7,5 @@ name	hash	note
 -::t_game::menu_click(int)	d5aa0f6369a1	size and calls equal to 2002
 -::t_game::t_game()	b4f911769096	size and calls equal to 2002
 -::t_game::~t_game()	b4f911769096	size and calls equal to 2002
--::t_gray_window::paint(t_paint_surface &)	9bd635b119cb	form of 2002 up to get_data_ptr: a black pixel of its own; behind it 2002 has another loop, not found
+-::t_gray_window::paint(t_paint_surface &)	e3da55dc848b	equal to 2002: both loops go upwards and ask rect for its size, and byte_increment is called through the bitmap; before: form of 2002 up to get_data_ptr: a black pixel of its own; behind it 2002 has another loop, not found
 -::t_gray_window::t_gray_window(const t_screen_rect &, t_window *)	7433cfc8b0ac	size and calls equal to 2002

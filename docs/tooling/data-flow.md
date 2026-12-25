@@ -34,7 +34,7 @@ and it is the only writer of its output.
                                    report -----> objdiff/report/UNIT.json
                                                       |
  match_baseline.tsv  <------------ status update <----+
- docs/scores.md      <-------------------+
+ README.md (scores)  <-------------------+--- link_state.tsv <--- link-diff --write
 ```
 
 Beside it, and only when `homm4 sema shape` asks for it:

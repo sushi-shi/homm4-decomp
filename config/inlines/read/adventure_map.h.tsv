@@ -11,8 +11,7 @@ t_adventure_map::get_players() const	779704e8671c	the getter of 2002, there with
 t_adventure_map::get_saved_combat() const	7735104da422	2002 returns the plain pointer; Complete keeps a copy at 0x4a8ef0 that returns the counted one
 t_adventure_map::get_saved_game_version() const	2d5db7d53fb0	a getter, not in 2002
 t_adventure_map::get_turn_time() const	dda89e8bde56	a getter, not in 2002
-t_adventure_map::has_standard_victory_condition() const	c7216dd36830	the same as get_standard_victory_condition, which is the name of 2002: to be replaced in adventure_frame.cpp and removed
-t_adventure_map::is_land(const t_level_map_point_2d &) const	7ab05ac15d1d	2002 asserts something first and has one call more; its callers are exact with this body
+t_adventure_map::is_land(const t_level_map_point_2d &) const	7ab05ac15d1d	all accounted for: in 2002 the body of t_abstract_adventure_tile::is_land stands here (get_adv_tile, get_terrain, the two comparisons, sum_land_transitions, is_land_transition_code); Complete moved it into the tile
 t_adventure_map::is_ocean(const t_level_map_point_2d &) const	313e2fdbd05d	decided: the comment in the header says what follows from each body
 t_adventure_map::is_replay_map() const	b6f57be58223	a getter, not in 2002, where set_is_replay_map is
 t_adventure_map::set_day(int)	97c5d79fcd96	not in 2002

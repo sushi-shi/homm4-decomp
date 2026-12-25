@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::t_ability_presence_visitor::t_ability_presence_visitor(t_creature_ability)	52ec35c1d747	2002 has no body for it (expanded or never needed there); read, trivial
+-::t_ability_presence_visitor::t_ability_presence_visitor(t_creature_ability)	52ec35c1d747	one line on its members; nothing written out
 -::t_ability_presence_visitor::visit_ability(t_artifact_prop::t_give_ability &)	165c67eeee89	equal to 2002
 -::t_artifact_armor_visitor::t_artifact_armor_visitor(bool, t_artifact_target)	409d5882b37b	equal to 2002
 -::t_artifact_armor_visitor::visit_combat(t_artifact_prop::t_combat &)	a868a5e5549a	equal to 2002
@@ -8,9 +8,9 @@ name	hash	note
 -::t_artifact_weapon_visitor::t_artifact_weapon_visitor(bool)	ad4dcb0d5a91	equal to 2002
 -::t_artifact_weapon_visitor::visit_combat(t_artifact_prop::t_combat &)	47e6d633397e	equal to 2002
 -::t_discount_visitor::get_result() const	35b05a6519d2	equal to 2002
--::t_discount_visitor::t_discount_visitor()	f3a73c04fa81	2002 has no body for it (expanded or never needed there); read, trivial
+-::t_discount_visitor::t_discount_visitor()	f3a73c04fa81	one line on its members; nothing written out
 -::t_discount_visitor::visit(t_artifact_effect &)	50eaccc234f6	equal to 2002
--::t_effect_presence_visitor::t_effect_presence_visitor(t_artifact_effect_type)	be70efd03688	2002 has no body for it (expanded or never needed there); read, trivial
+-::t_effect_presence_visitor::t_effect_presence_visitor(t_artifact_effect_type)	be70efd03688	one line on its members; nothing written out
 -::t_effect_presence_visitor::visit(t_artifact_effect &)	a25daf8f7bb0	equal to 2002
 -::t_income_visitor::t_income_visitor(t_material_array &)	2e524aedece7	equal to 2002
 -::t_income_visitor::visit_income(t_artifact_prop::t_income &)	a1f344c78682	equal to 2002
@@ -41,7 +41,7 @@ name	hash	note
 -::t_spell_power_visitor::t_spell_power_visitor(t_spell)	ba34f8c64e86	equal to 2002
 -::t_spell_power_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect &)	bf4cbbbf96df	equal to 2002
 -::t_sum_visitor::get_modifier() const	276c66b8879c	equal to 2002
--::t_sum_visitor::t_sum_visitor(t_artifact_effect_type, t_artifact_target)	dde3a74572ab	2002 has no body for it (expanded or never needed there); read, trivial
+-::t_sum_visitor::t_sum_visitor(t_artifact_effect_type, t_artifact_target)	dde3a74572ab	one line on its members; nothing written out
 -::t_sum_visitor::visit(t_artifact_effect &)	3de5b1849f56	equal to 2002
 -::t_terrain_visitor::t_terrain_visitor(t_terrain_type)	cb361c4e87dc	equal to 2002
 -::t_terrain_visitor::visit(t_artifact_effect &)	0b3f8df33141	equal to 2002
@@ -51,7 +51,7 @@ get_artifact_armor_value(const t_hero &, bool)	99bd49d8f6fa	equal to 2002
 get_artifact_creature_attack_bonus(const t_hero &)	94638b8f5536	equal to 2002
 get_artifact_creature_defense_bonus(const t_hero &, bool)	bfc6177b52a1	equal to 2002
 get_artifact_damage(const t_creature_stack &, bool)	6a1fb0a9d191	equal to 2002
-get_artifact_damage(const t_hero &, bool, std::vector<int> &)	38fafadd9a12	2002 is 7 longer, same calls: as long as one store of a constant; not found what it was
+get_artifact_damage(const t_hero &, bool, std::vector<int> &)	38fafadd9a12	not explained: 7 bytes more in 2002 between the constructor of the visitor and accept, as long as one store of a constant
 get_artifact_damage_modifier(const t_hero &, bool)	f04f609c2687	equal to 2002
 get_artifact_health_bonus(const t_hero &)	777c6cbff470	equal to 2002
 get_artifact_income(const t_hero &, t_material_array &)	d85734c6de56	equal to 2002

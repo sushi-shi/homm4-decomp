@@ -30,6 +30,7 @@ t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_is_open(false)
 {
 	int   level;
+	int   strategy;
 	char* buffer;
 
 	m_compression = compression;
@@ -37,18 +38,23 @@ t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
 	{
 	case k_uncompressed:
 		level = Z_NO_COMPRESSION;
+		strategy = Z_DEFAULT_STRATEGY;
 		break;
 	case k_fastest_compression:
 		level = Z_BEST_SPEED;
+		strategy = Z_DEFAULT_STRATEGY;
 		break;
 	case k_default_compression:
 		level = Z_DEFAULT_COMPRESSION;
+		strategy = Z_DEFAULT_STRATEGY;
 		break;
 	case k_best_compression:
 		level = Z_BEST_COMPRESSION;
+		strategy = Z_DEFAULT_STRATEGY;
 		break;
 	default:
 		level = Z_DEFAULT_COMPRESSION;
+		strategy = Z_DEFAULT_STRATEGY;
 		break;
 	}
 	buffer = get_input_buffer();
@@ -68,7 +74,7 @@ t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
 		m_zlib.zalloc = 0;
 		m_zlib.zfree = 0;
 
-		int result = deflateInit2(&m_zlib, level, Z_DEFLATED, -MAX_WBITS, DEF_MEM_LEVEL, Z_DEFAULT_STRATEGY);
+		int result = deflateInit2(&m_zlib, level, Z_DEFLATED, -MAX_WBITS, DEF_MEM_LEVEL, strategy);
 
 		if (result != Z_OK)
 			throw t_constructor_failure<t_deflate_filter>();

@@ -125,6 +125,8 @@ VA(0x004136f0, 0x4d)
 void t_abstract_tile::set_visibility(int team_num, t_tile_visibility visibility, t_skill_mastery anti_stealth)
 {
 	assert(team_num < k_max_players);
+	assert(visibility >= 0 && visibility < k_tile_visibility_count);
+	assert(anti_stealth >= k_mastery_none && anti_stealth < k_skill_mastery_count);
 	if (team_num < 0)
 		team_num = k_max_players;
 

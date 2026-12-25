@@ -3,7 +3,7 @@
 #define BUTTON_CACHE_H
 
 #include "abstract_resource_cache.h"
-#include "bitmap_group_24.h"
+#include "bitmap_group.h"
 #include "button_bitmaps.h"
 
 class t_button_cache : public t_conversion_cache<t_bitmap_group_24, t_button_bitmaps>

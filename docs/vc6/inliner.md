@@ -84,6 +84,7 @@ reason to write what nobody would write.
 | `else if` | 0 | `else { if ... }` | +2 |
 | a last `case` without `break` | 0 | with `break` | +1 |
 | no `default` | 0 | `default: break;` | +3 |
+| `int i; for (i = 0; ...)` | 0 | `for (int i = 0; ...)` | +3 |
 | `a.set(d = n)` | 0 | `d = n; a.set(d)` | +3 |
 | `bool b = f() == 0` | 0 | `bool b = !f()` | +1 |
 | `P& q = *p` | 0 | `P const& q = *p` | +2 |
@@ -207,6 +208,19 @@ for a returned object, which it builds directly in its place:
 
 `list::begin()` costs 43 instead of 45, `end()` 38 instead of 40. Compiled by SP3, 19 of 787 functions of 35 units of this game
 get another set of copies.
+
+Where the limit of 40 lies between the two numbers, the same call is free with SP5 and paid with the older build (RTM, build 8168, counts
+like SP3), and every call behind it has that much less left:
+
+| Source | SP5 | SP3, RTM |
+|---|---:|---:|
+| `end()` of a const list or map (38 and 40 if it is not const: free with both) | 39 | 41 |
+| `bitset::operator[]` | 39 | 41 |
+
+So when a function is exact with SP5, and with RTM some call behind a loop is made that ours copies, ask whether the container is const.
+The debug build does not show it. `t_adventure_map::remove_by_deletion_marker` 0x004df4b0 was solved like that. A member called through its
+base class is the other case that nothing shows: `t_abstract_tile&` for `t_abstract_adventure_tile&` makes six calls cheaper by 2 each (the reference itself costs 3),
+and `t_adventure_map::remove_visibility` 0x004e0a60 is exact with both compilers.
 
 SP5's second pass has one new reason to refuse a callee, a mark on functions that take `...`. The first pass keeps no
 such body in either build, so it changes nothing.

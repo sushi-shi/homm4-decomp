@@ -7,7 +7,7 @@ description: Integrate parallel HoMM4 matching lanes while preserving proven sou
 
 Read `AGENTS.md` and the active branch's worktree status first. Each lane keeps its
 own build directory. A lane commits source, never `config/match_baseline.tsv` or
-`docs/scores.md`: those have one writer, `homm4 status update`.
+the scores in `README.md`: those have one writer, `homm4 status update`.
 
 Before the merge, read the lane's changes against these questions:
 

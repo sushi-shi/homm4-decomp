@@ -21,6 +21,7 @@
 class t_bitmap_layer;
 
 // The article in front of the name of a crowd: none, "a" or "the".
+//
 // Evidence: the keywords in get_army_size_name (0x00657d00) in this order.
 enum t_article_type
 {

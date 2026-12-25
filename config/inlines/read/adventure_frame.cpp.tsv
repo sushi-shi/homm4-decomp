@@ -155,7 +155,7 @@ t_adventure_frame::show_town_dialog(t_town *)	cf4aa19fdda3	size and calls equal 
 t_adventure_frame::sleep_selected_army(bool)	2e970908575f	compared with 2002: +2 at each of the two messages is the fourth argument of ok_dialog, which 2002 does not have
 t_adventure_frame::spellbook_click(t_button *)	065545768b34	compiled without the test for can_act and with one argument less for the spellbook's constructor: equal
 t_adventure_frame::start_army_moving(t_army *)	5a0e5a237f90	size and calls equal to 2002
-t_adventure_frame::start_human_turn()	ab20ff83efb2	compiled without network, sound, timer and the second test for the network, with the body of show_local_player at its beginning instead of set_turn_time, and without clearing m_player_window: equal; show_local_player is therefore a function of Complete
+t_adventure_frame::start_human_turn()	ab20ff83efb2	compiled without network, sound, timer and the second test for the network, with the body of show_local_player at its beginning instead of set_turn_time, without clearing m_player_window and with ok_dialog of three arguments (2 bytes less at each of seven calls): equal, 91 calls; show_local_player is therefore a function of Complete
 t_adventure_frame::start_network_game(t_counted_ptr<t_adventure_map>)	cb81350ebcc3	compared with the Mac version: same calls
 t_adventure_frame::start_new_game(t_counted_ptr<t_adventure_map>)	c44362ffabde	compiled without stop_music, the first update, the full update over the network and the test for the end of the game: equal
 t_adventure_frame::start_saved_game()	bbf407828004	compiled as initialize, set_day, then either the saved combat (tested and started) or update: equal; the battle over the network and the test for the end of the game are Complete's (the names of the two calls for the combat are by fit)
@@ -175,7 +175,7 @@ t_adventure_frame::update_funds()	09a543f6c168	exact; call_listeners is Complete
 t_adventure_frame::update_towns()	653747eb4e7d	exact; call_listeners is Complete's
 t_adventure_frame::view_caravan()	0983476d88d1	compared with 2002 and the Mac version: +4 the dialog takes the frame too, which 2002 does not have (its constructor names a window and the map)
 t_adventure_frame::view_world()	416dd7df5f67	size and calls equal to 2002
-t_adventure_frame::~t_adventure_frame()	e030f09fc25a	the body of 2002 clears the frame of the map window and takes the callback out of the session: compiled so, equal up to the members; behind it Complete destroys eight members (18 bytes each) and a second base class more
+t_adventure_frame::~t_adventure_frame()	e030f09fc25a	the body of 2002 clears the frame of the map window (if (m_map_window != 0) set_frame(0)) and takes the callback out of the session: compiled so, equal up to the members; behind it Complete destroys seven members (18 bytes each) and a second base class (13 bytes) more, 45 destructor calls against 38
 t_win_lose_window::cancel()	e5fd7603d17d	size and calls equal to 2002
 t_win_lose_window::end(t_window *)	8581e53119fe	form of 2002: one call, cancel()
 t_win_lose_window::get_bink_pos()	e2f504317785	size and calls equal to 2002

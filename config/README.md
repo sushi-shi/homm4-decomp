@@ -32,7 +32,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/unit-names.tsv` | units that no symbol names | hand |
 | `retail/names.tsv` | names that no source line can claim | hand |
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
-| `retail/vendor-imports.tsv` | what the DLLs of Bink and Miles supply: `dll name hint symbol compiler` | hand, from the import table |
+| `retail/vendor-imports.tsv` | what the DLLs of Bink and Miles supply: `dll name hint symbol compiler` | hand, from the import table; one hint from the DLL |
 | `retail/stand-ins.tsv` | ranges of the executable that stand for vendor libraries we do not have | hand |
 | `retail/gaps.tsv` | data of the executable for which our source has no variable: `section start end before after read conclusion` | hand |
 | `retail/second-pairs.tsv` | functions of the Chinese edition whose pair the two programs do not tell by themselves: `rva there what` | hand |

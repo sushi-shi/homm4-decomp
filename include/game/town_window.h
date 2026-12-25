@@ -164,7 +164,7 @@ protected:
 	std::set<t_town_building>                         m_appearing_buildings;
 	std::set<t_town_building>                         m_vanishing_buildings;
 	t_cached_ptr<t_bitmap_group>                      m_bitmaps;
-	t_bitmap_layer_window*                            m_background;
+	t_window*                                         m_background;
 	bool                                              m_army_is_selected; // not the garrison
 	t_cached_ptr<t_bitmap_group>                      m_layout;
 	t_counted_ptr<t_window>                           m_lord_border;

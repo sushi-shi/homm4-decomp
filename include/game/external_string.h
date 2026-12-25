@@ -18,8 +18,8 @@ public:
 	~t_external_string();
 #endif
 
-	// Loads the texts of the whole program and returns how many of them no table has. Only the debug
-	// build has a body for it.
+	// Loads the texts of the whole program and returns how many of them no table has. Only the
+	// debug build has a body for it.
 	static int load_all();
 
 	static void add_table(t_string_table const& table);
@@ -53,9 +53,9 @@ private:
 	//
 	// Chosen for the match, not proven: Complete declares it and load_all too.
 	//
-	// Evidence: Complete has no variable for the list, so it has neither body. The Chinese edition's
-	// two functions with tables of skills ask for 7, 8 or 32 names more in front, and these
-	// declarations are 7.
+	// Evidence: Complete has no variable for the list, so it has neither body. The Chinese
+	// edition's two functions with tables of skills ask for 7, 8 or 32 names more in front, and
+	// these declarations are 7.
 	static t_shared_ptr<t_list> get_list();
 	void load_string();
 

@@ -192,13 +192,12 @@ void t_dialog_school_of_magic::choose_skill(t_button* button, int index)
 			m_hero_window->set_help_text(i, m_object->get_text("help.already_knows"));
 			continue;
 		}
-		if (hero->get_primary_skill_count() < k_primary_skill_limit)
-		{
-			m_hero_window->enable(i, true);
-			m_hero_window->set_help_text(i, hero->get_name(false));
-			if (m_hero_window->is_selected(i))
-				m_price += k_price;
-		}
+		if (hero->get_primary_skill_count() >= k_primary_skill_limit)
+			continue;
+		m_hero_window->enable(i, true);
+		m_hero_window->set_help_text(i, hero->get_name(false));
+		if (m_hero_window->is_selected(i))
+			m_price += k_price;
 	}
 	m_price_window->set_text(format_string("%i", m_price));
 	m_hero_window->select_all();

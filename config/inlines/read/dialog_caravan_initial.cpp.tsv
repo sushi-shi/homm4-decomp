@@ -2,4 +2,4 @@
 name	hash	note
 t_dialog_caravan_initial::close_dialog()	623be587df50	Complete's own, for the listener
 t_dialog_caravan_initial::on_button(t_button *, t_result)	acefb9ddd64e	read beside 2002, nothing lost
-t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window *, t_town *)	ded7c05cd6c5	compiled with t_window* as the only argument, without the listener base and without m_town: equal
+t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window *, t_town *)	ded7c05cd6c5	compiled with t_window* as the only argument, without the listener base and without m_town: equal; the destructor too

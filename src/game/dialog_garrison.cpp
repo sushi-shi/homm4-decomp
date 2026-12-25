@@ -35,8 +35,12 @@
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.
 
-DATA(0x00ab9210)
-static t_external_string const k_hotkey_split("split_creatures.hot_keys");
+namespace
+{
+	DATA(0x00ab9210)
+	t_external_string const k_hot_key_split_creatures("split_creatures.hot_keys");
+}
+
 DATA(0x00ab9208)
 t_bitmap_group_cache k_garrison_bitmaps("dialog.garrison");
 
@@ -131,7 +135,7 @@ void t_dialog_garrison::create_garrison_window()
 		t_screen_rect button_rect = m_bitmaps->find("split_button")->get_rect();
 
 		m_split_button = new t_toggle_button(g_divide_button.get(), button_rect.top_left(), this, false, "");
-		m_split_button->add_hotkey(t_key_event(k_hotkey_split.c_str()[0]));
+		m_split_button->add_hotkey(t_key_event(k_hot_key_split_creatures.c_str()[0]));
 		button_rect = m_bitmaps->find("move_up")->get_rect();
 		move_up_button = new t_button(k_move_up_button.get(), button_rect.top_left(), this, "");
 		move_up_button->set_click_handler(bound_handler(*this, &t_dialog_garrison::move_up_clicked));

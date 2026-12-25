@@ -144,10 +144,9 @@ namespace
 	DATA(0x00ad08a8)
 	t_sound_cache g_current_music; // Dead in retail (never read): what played before the music of the town
 
-	double const k_scale_per_pixel = 1.0 / 1280; // the pictures of the towns are made for the widest screen
-	int const    k_highlight_brightness = 384;   // in parts of 256
-	int const    k_mage_guild_count = 5;
-	int const    k_library_count = 2;
+	int const k_highlight_brightness = 384; // in parts of 256
+	int const k_mage_guild_count = 5;
+	int const k_library_count = 2;
 
 	// Begins the music of the town.
 	VA(0x008aad20, 0x38b)
@@ -318,9 +317,10 @@ namespace
 	};
 }
 
+// The pictures of the towns are made for the widest screen.
 double const get_scale_factor()
 {
-	return get_main_window_rect().width() * k_scale_per_pixel;
+	return get_main_window_rect().width() / 1280.0;
 }
 
 VA(0x008ab0d0, 0x270)
@@ -1981,7 +1981,23 @@ void t_town_window::create_dwelling_icons()
 DATA(0x00ad0650)
 static t_external_string const k_purchase_creature("purchase_creature.town");
 
-static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population);
+VA(0x008b79f0, 0x2c2)
+static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population)
+{
+	if (icon.portrait == 0)
+		return;
+	icon.creature = type;
+	icon.portrait->set_bitmap(get_creature_portrait(icon.creature, k_small_portrait_size), false);
+
+	std::string text;
+
+	text = format_string("%i", (growth + k_population_scale / 2) / k_population_scale);
+	text = replace_keywords(k_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
+	                        "%growth", text);
+	icon.portrait->set_help_balloon_text(text);
+	icon.inset->set_visible(true);
+	icon.text->set_text(abbreviate_number(population, *icon.text->get_font(), icon.text->get_width()));
+}
 
 VA(0x008b7620, 0x3d0)
 void t_town_window::set_dwelling_icons()
@@ -2031,24 +2047,6 @@ void t_town_window::set_dwelling_icons()
 	icon.button->set_right_click_handler(add_2nd_argument(
 		bound_handler(*this, &t_town_window::display_growth_breakdown_window), k_building_creature_portal));
 	icon.button->set_visible(true);
-}
-
-VA(0x008b79f0, 0x2c2)
-static void add_creature_icon(t_town_window::t_dwelling_icon& icon, t_creature_type type, int growth, int population)
-{
-	if (icon.portrait == 0)
-		return;
-	icon.creature = type;
-	icon.portrait->set_bitmap(get_creature_portrait(icon.creature, k_small_portrait_size), false);
-
-	std::string text;
-
-	text = format_string("%i", (growth + k_population_scale / 2) / k_population_scale);
-	text = replace_keywords(k_purchase_creature, "%creature_name", get_creature_name(icon.creature, 2, false, false),
-	                        "%growth", text);
-	icon.portrait->set_help_balloon_text(text);
-	icon.inset->set_visible(true);
-	icon.text->set_text(abbreviate_number(population, *icon.text->get_font(), icon.text->get_width()));
 }
 
 DATA(0x00ad0638)

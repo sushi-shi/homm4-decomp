@@ -132,7 +132,7 @@ void t_cartographer::do_logic(t_army* army, t_adv_map_point const& point, t_dire
 
 	if (map != 0)
 	{
-		t_map_point_2d size = get_footprint().get_size();
+		t_map_point_2d const& size = get_footprint().get_size();
 
 		if (owner != 0)
 		{
@@ -349,7 +349,7 @@ void t_tower::do_logic(t_army* army, t_adv_map_point const& point, t_direction d
 
 	if (map != 0)
 	{
-		t_map_point_2d size = get_footprint().get_size();
+		t_map_point_2d const& size = get_footprint().get_size();
 
 		if (owner != 0)
 		{

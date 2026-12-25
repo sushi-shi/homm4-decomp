@@ -7,6 +7,9 @@
                                length and a checksum of the whole, which proves the rest of a guess
     homm4 debug-map --numbers UNIT...
                                which headers stood in front of which, by the numbers of the initializers (debug_numbers.py)
+    homm4 debug-map --versions
+                               writes config/retail/older-versions.tsv: what Complete has with the code of the two older programs.
+                               `homm4 sema open` needs it: the functions that 2002 has in another form, and what was tried with each
     homm4 debug-map --renew    in the checkout with the main branch, after a merge: compile every debug object that is out of date
 
     symbols/heroes4_debug.map --> config/symbols/shapes.tsv, places.tsv --+
@@ -41,7 +44,10 @@ the link that needs it, and in the order of the first use:
     initializers  another number of `_$E` than Complete has: other variables with constructors, or other headers
     variable      a variable of 2002 that we lack or name otherwise, one of ours that 2002 lacks, or another section
     table         a virtual table with more or fewer entries than Complete's, or one that Complete lacks
-    string        a text of an inline function, most often of an assert
+    string        a text of an inline function, most often of an assert: only one side has it, or it has another first unit although the
+                  function has not, so that this function has another text there, or another function has this one
+    constant      a real number that no source of 2002 had at this place of the link, or one of 2002 that ours lacks there. The release
+                  hides it: `/ 200.0f` is a product with 0.005f. With each number stand the forms that 2002 can have had (debug_constants.py)
     unnamed       the length of the statics and texts without a name between two names
 
 The debug build is two months older than Complete. A difference is a mistake of ours only where the code of Complete does not
@@ -67,8 +73,9 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import build, configure, debug_link, debug_numbers
+from homm4.build import build, configure, debug_constants, debug_link, debug_numbers
 from homm4.build.debug_link import MAP
+from homm4.census import older
 from homm4.compare import order
 from homm4.compile import cc
 from homm4.core import coff, hold, linker_map, tables, tsv
@@ -76,7 +83,7 @@ from homm4.core.project import ROOT, sources
 from homm4.core.tables import Place, Shape
 
 CAUSES = ("spelling", "types", "inline", "name", "missing", "use", "too early", "callee", "extra", "calls", "size", "order",
-          "initializers", "variable", "table", "string", "unnamed")
+          "initializers", "variable", "table", "string", "constant", "unnamed")
 QUALIFIED = re.compile(r"(?:\?\?_?[0-9A-Z]|\?).*?@@")
 UNNAMED = re.compile(r"\?%c:\\[^@]*@")
 STRING = re.compile(r"\?\?_C@_0(([A-P]+@|[0-9])(?:[A-P]*@|[0-9]))(.*)$")
@@ -115,6 +122,7 @@ class Object:
     texts: dict[str, str] = field(default_factory=dict)         # name of a literal -> its text
     entries: list[str] = field(default_factory=list)            # the initializers that .CRT$XCU lists
     tables: dict[str, int] = field(default_factory=dict)        # virtual table -> its entries
+    needs: dict[str, list[str]] = field(default_factory=lambda: defaultdict(list))  # name of a real number or a literal -> its functions
 
 
 def plain(name: str) -> str:
@@ -185,6 +193,8 @@ def read_object(path: Path) -> Object:
             if symbol.value <= fixup.offset < end:
                 if fixup.symbol.type == coff.FUNCTION_TYPE:
                     found.calls[plain(fixup.symbol.name)].add(name)
+                if fixup.symbol.name.startswith(("__real@", "??_C@")) and name not in found.needs[fixup.symbol.name]:
+                    found.needs[fixup.symbol.name].append(name)
                 needed = [fixup.symbol]
                 if fixup.symbol.section in tables_:
                     needed = [entry.symbol for entry in object_.sections[fixup.symbol.section - 1].relocations]
@@ -542,15 +552,23 @@ class Maps:
         for place in self.places:
             if text := STRING.match(place.name):
                 there.setdefault(text[1], place)
-        first: dict[str, str] = {}
+        first: dict[str, tuple[str, list[str]]] = {}        # text -> our first unit, its functions there
         for unit in sorted(objects(), key=lambda unit: self.rank.get(unit, 0)):
-            for text in objects()[unit].texts.values():
-                first.setdefault(text.rstrip("\0"), unit)
+            for name, text in objects()[unit].texts.items():
+                first.setdefault(text.rstrip("\0"), (unit, objects()[unit].needs.get(name, [])))
+        functions = {plain(shape.name): shape.unit for shape in self.there}
         found = set()
-        for text, unit in first.items():
+        for text, (unit, users) in first.items():
             paths = {HEADERS.sub(lambda _, path=path: path, text) for path in ("C:\\work\\game\\", "C:\\Work\\game\\")}
             if same := {sums(way) for path in paths for way in ways(path)} & there.keys():
                 found |= same
+                other = there[min(same, key=lambda name: self.rank[there[name].unit])].unit
+                if other != unit and unit not in self.new and any(functions.get(user) == unit for user in users):
+                    self.total["strings whose function 2002 has in that unit, but not the string"] += 1
+                    early = self.rank[unit] < self.rank[other]
+                    self.add("string", unit if early else other, as_there(text)[1] if HEADERS.search(text) else text,
+                             f"needed by {', '.join(users)}" + (f", which has another text in 2002: there it stands first in {other}" if early
+                             else f" of {unit} with us; 2002 has another inline function here that needs it"))
             else:
                 self.total["strings that 2002 lacks" if unit not in self.new else "strings in units that 2002 lacks"] += 1
                 if unit not in self.new:
@@ -562,6 +580,33 @@ class Maps:
                 self.total["strings that we lack"] += 1
                 length, start = literal(place.name)
                 self.add("string", place.unit, start.rstrip("\0"), f"not with us; {length - 1} characters, {text}")
+
+    def constants(self) -> None:
+        """Each object of ours against the numbers that 2002 has up to that unit, and the numbers of 2002 against that object of ours."""
+        there = {place.name: place.unit for place in self.places if debug_constants.real(place.name)}
+        first: dict[str, str] = {}
+        for unit in sorted(objects(), key=lambda unit: self.rank[unit]):
+            known = [name for name, other in there.items() if self.rank[other] <= self.rank[unit]]
+            for name, users in objects()[unit].needs.items():
+                if debug_constants.real(name) is None:
+                    continue
+                first.setdefault(name, unit)
+                if name in known or unit in self.new:
+                    self.total["real numbers, by unit, that 2002 can have" if name in known else "real numbers in units that 2002 lacks"] += 1
+                    continue
+                could = debug_constants.forms(name, known)
+                self.add("constant", unit, name, f"{debug_constants.real(name).text()}, "
+                         + (f"in 2002 first in {there[name]}" if name in there else "nowhere in 2002")
+                         + f"; needed by {', '.join(user + self.score(user) for user in users[:4])}{' ...' * (len(users) > 4)}"
+                         + (f"; could be {', or '.join(could)}" if could else ""))
+        for name, unit in there.items():
+            if unit not in objects() or name in first and self.rank[first[name]] <= self.rank[unit]:
+                continue
+            could = [f"{debug_constants.real(ours).text()} of {users[0]}" for ours, users in objects()[unit].needs.items()
+                     if debug_constants.real(ours) and debug_constants.forms(ours, [name])]
+            self.add("constant", unit, name, f"{debug_constants.real(name).text()}, needed here in 2002; "
+                     + (f"ours first in {first[name]}" if name in first else "not with us")
+                     + (f"; could stand for {', or '.join(could)}" if could else ""))
 
     def unnamed(self) -> None:
         """The distances between the names that both maps have in the same order."""
@@ -598,6 +643,7 @@ class Maps:
         self.initializers()
         self.data()
         self.strings()
+        self.constants()
         self.unnamed()
         self.review()
 
@@ -660,9 +706,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--text", metavar="TEXT", help="whether 2002 has this text in an inline function, by its length and checksum")
     parser.add_argument("--numbers", action="store_true", help="where the numbers of the initializers leave those of 2002")
     parser.add_argument("--renew", action="store_true", help="compile the debug objects that all checkouts share")
+    parser.add_argument("--versions", action="store_true", help="config/retail/older-versions.tsv from the programs 1.1 and 2.2")
     args = parser.parse_args(argv)
     if args.renew:
         return renew()
+    if args.versions:
+        return older.write()
     if args.text:
         known = {match[1]: place for place in tables.places() if (match := STRING.match(place.name))}
         found = [known[sums(way)] for way in ways(args.text) if sums(way) in known]

@@ -5,6 +5,7 @@
     config/symbols/data.tsv         vftables, RTTI                      symbols
     config/retail/runtime-map.tsv   the C and C++ runtime               runtime
     config/retail/names.tsv         vendor code and data, by hand       retail
+    config/retail/smartheap.tsv     SmartHeap, where the map is silent  retail
     config/retail/folds.tsv         functions folded by the linker      retail
                  |
                  v
@@ -206,6 +207,7 @@ def main(argv: list[str] | None = None) -> int:
     rows += [(rva, "function", tables.unit_of(rva) if rva in statics else "-", "symbols", name)
              for rva, name in imported.items() if rva in functions and rva not in taken]
     taken |= imported.keys()
+    rows += [(rva, "function", "-", "retail", name) for rva, name in tables.smartheap().items() if rva not in taken]
     rows += [(rva, "function", "-", "runtime", name) for rva, name in tables.runtime().items() if rva not in taken]
     rows += [(rva, "data", "-", "symbols", name) for rva, name in tables.data_names().items() if rva not in taken]
     places = defaultdict(set)

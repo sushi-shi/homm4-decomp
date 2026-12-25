@@ -5,6 +5,9 @@ These notes follow the English Complete 3.0 for Windows.
 | Question | Where to start |
 | --- | --- |
 | Which mistakes does the original game make? | [Errors in the original game](bugs.md) |
+| How do heroes get their class and their skills? | [How a hero grows](heroes.md) |
+| What does a place on the map give, to whom, and how often? | [What the places on the map give](places.md) |
+| How fast do creatures and money grow? | [What a town brings, and what it costs](towns.md) |
 | How does the computer decide, and why does it leave a bank alone? | [How the computer plays, and what goes wrong](computer-players.md) |
 | What is different in quick combat? | [Quick combat, and what it leaves out](quick-combat.md) |
 | Which texts of skills, artifacts and spells are wrong? | [What the texts promise and what the game does](texts-and-effects.md) |
@@ -28,7 +31,7 @@ The [project README](../README.md) covers building and running the game.
 | `Retail bug:` | The original does this, although it is wrong. |
 | `Never called`, `Never read`, `Unreachable`, `Unused`, `Redundant` | The original has this code or data, but the game does not use it. |
 | `Debug only` | Only a build with `_DEBUG` has it. |
-| `Ours, not proven:` | Without this form the compiler writes other code than the original has. How it really was written is not known. |
+| `Ours, not proven` | Without this form the compiler writes other code than the original has. How it really was written is not known. |
 | `A placeholder:` | Something of the original is missing here, and this only stands in its place. |
 
 A number in a `#line` belongs to the function behind it: the original keeps

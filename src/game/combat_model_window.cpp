@@ -122,6 +122,7 @@ void t_combat_actor_display::on_idle()
 	int                      frame = get_current_frame_num() + 1;
 	int                      frame_count = get_frame_count();
 	t_combat_actor_action_id action = get_current_action();
+	t_combat_actor_action_id next_action;
 
 	if (frame < frame_count)
 	{
@@ -159,35 +160,35 @@ void t_combat_actor_display::on_idle()
 	switch (random(1, 10))
 	{
 	case 1:
-		action = k_combat_actor_action_block;
+		next_action = k_combat_actor_action_block;
 		break;
 	case 2:
-		action = k_combat_actor_action_cast_spell;
+		next_action = k_combat_actor_action_cast_spell;
 		break;
 	case 3:
-		action = k_combat_actor_action_fidget;
+		next_action = k_combat_actor_action_fidget;
 		break;
 	case 4:
-		action = k_combat_actor_action_flinch;
+		next_action = k_combat_actor_action_flinch;
 		break;
 	case 5:
-		action = k_combat_actor_action_melee;
+		next_action = k_combat_actor_action_melee;
 		break;
 	case 6:
-		action = k_combat_actor_action_ranged;
+		next_action = k_combat_actor_action_ranged;
 		break;
 	case 7:
-		action = k_combat_actor_action_wait;
+		next_action = k_combat_actor_action_wait;
 		break;
 	default:
-		action = k_combat_actor_action_prewalk;
+		next_action = k_combat_actor_action_prewalk;
 		break;
 	}
 	if (m_action != k_combat_actor_action_wait)
-		action = k_combat_actor_action_wait;
-	if (!has_action(action))
-		action = k_combat_actor_action_wait;
-	set_action(action);
+		next_action = k_combat_actor_action_wait;
+	if (!has_action(next_action))
+		next_action = k_combat_actor_action_wait;
+	set_action(next_action);
 }
 
 void t_combat_actor_display::invalidate()

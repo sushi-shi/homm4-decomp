@@ -124,9 +124,9 @@ functions with 65,880 calls:
 
 | The pair | What the Mac shows | Other than ours |
 | --- | --- | --- |
-| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions: 38 changed, 6 in units in work |
-| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write`, changed; `t_adventure_frame::game_over` |
-| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three; two changed, `t_adventure_frame::dig` is not exact with it |
+| `get<T>` and `put` for types of one size: `int`, `long`, `unsigned long`, an enum | the type: 65 functions, 1,995 calls in 551 of ours. `0x56c7c0` is `int`, `0x56c9a0` is `long` | 44 functions, all changed |
+| `stream << value` and `put(stream, value)`, also for reading | the operator. For `bool` and `unsigned char` it is copied and no call stands there | `t_resource_file_dir::write` and `t_adventure_frame::game_over`, both changed |
+| a virtual function through a second base class or through the derived class: `get_hero()` and `get_const_hero()` | the place of the table: `4:0x20` and `0:0xfc`. 14,784 calls in 3,549 functions | three, all changed. `t_adventure_frame::dig` also turns with the number of symbols in front of it |
 | the same, if the second base class only hands on to one table: `get_creature()`, `get_attack_range()` | nothing | |
 | `get()`, the conversion, `->` and `*` of a counted or cached pointer | nothing: both compilers copy them, one load is left | |
 | a const and a plain getter, or a twin in the base class, each with its own address | which one is called | none |
@@ -192,7 +192,8 @@ The command adds a word where the length of a difference fits such a cause:
 |---|---|
 | `the signature` | 2002 has the callee with other parameters: a push more or less, 1 to 7 bytes |
 | `the class` | the class was smaller there: 3 bytes for each offset of a member or a virtual function from 0x80 on |
-| `the frame` | the function had fewer or smaller locals, or others lie near EBP: 3 bytes for each mention |
+| `the frame` | the function had fewer or smaller locals, or others lie near EBP: 3 bytes for each mention. In front of the first call: [the prologue](#forms-of-2002) with another number of locals |
+| `the constant` | in front of the first call: one local more that is set to a number |
 | `the registers` | 1 or 2 bytes behind an earlier difference |
 
 ```
@@ -299,47 +300,81 @@ line.
 the code looks the same either way (only [the choice among equal functions](#what-the-choice-among-equal-functions-says) does not).
 It only says that we cannot write the body without guessing, and a guessed body does not go into the source. A dead function whose body the size and calls do settle is in the source, under `Dead in retail (never called).`
 
-## How far the reading beside the debug build has come
+## Forms of 2002
 
-1,355 functions of the source do not have the size and the call distances that the debug build has. All that the debug build has too
-have been read, and the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the
-frame, or a difference that nobody could explain. At the end of 25 December 2026:
+A function that is exact in Complete and differs from the debug build of 2002 has a form that the developers did not write, or
+Complete changed it. [The page of open forms](../todos/debug-forms.md) says for each unit how many functions are equal, changed by
+Complete, and open, and for each open one what was compiled already. Read it before you try a form:
 
-| How the note came about | Functions |
-|:---|---:|
-| by trial | 1,097 |
-| only read | 15 |
-| the body is another one in Complete | 6 |
-| one local more that nothing reads, not compiled | 14 |
-| Complete wrote the part anew, only the cause is known | 18 |
-| the difference is not explained | 173 |
-| the debug build does not have the function | 32 |
+```sh
+homm4 sema open sound                    # what is left in a unit, with the last note of each function
+homm4 sema open                          # the number of open functions of each unit
+homm4 sema open --write-readme           # the page again, after notes or sources have changed
+```
 
-"By trial" means: a copy of the source without what the note names was compiled without optimization. Then either the size and all
-distances agreed with the debug build, or the note says how many bytes were left and where. The debug build gives sizes and distances,
-not the names of the called functions. So a trial shows that the note is enough to explain the difference. It does not show that the
-source of 2002 read like this.
+**The note.** Whoever looks at an open function leaves a note, also when nothing came out. The newest part stands first:
 
-The local that nothing reads shows as 3 bytes in the prologue or 7 where it is set; its name and its use are lost. In the 18 the
-whole part is another one: Complete wrote the network game, the retreat and two functions of the sound anew. The order of the
-calls shows that, but single bytes and calls of the old part have no name, and nothing of it belongs into the source.
+```sh
+homm4 sema inlines --read --again --note 'tried 2026-12-25: two locals more (+6), the loop from the back (one call too many);
+untried: the point as a temporary in the call' 't_x::f(int)'
+```
 
-Of the 173 unexplained ones 64 have been compiled in part, and their notes say what is left and what has been ruled out.
+| The newest part of the note | State |
+|---|---|
+| `tried DATE: without the question for the expansion: equal` | changed by Complete. A copy without the change was compiled and has the size and the calls of 2002 |
+| `tried DATE: ...; untried: ...`, or words without a trial | open, with an idea that nobody compiled |
+| `tried DATE: ...` | open, and no idea is left |
+| `not looked at`, `-`, or no note | open, and nobody looked |
 
-"Only read" means that nobody has compiled it. Do not add these numbers up as "explained". Earlier that day 50 of
-the notes were drawn by chance and compiled again by somebody who had written none of them:
+An idea without a trial is the most valuable line. "Only read" is no answer: of 25 notes that were only read, 4 were wrong and 4
+incomplete when somebody else compiled them; of 25 by trial, 1 and 4. A trial shows that the note is enough to explain the
+difference. It does not show that the source of 2002 read like this.
 
-| | complete | incomplete | wrong |
-|:---|---:|---:|---:|
-| 25 by trial | 20 | 4 | 1 |
-| 25 only read | 17 | 4 | 4 |
+**What can be wrong at all.** The last word of a row, "unchanged in", names the older programs that have Complete's code of the
+function (`config/retail/older-versions.tsv`). The source of the debug build is that of the 1.x versions. So a function that stands
+in 1.1 of July 2002 and in Complete with one code had one text in between, and its difference is ours to find. If only 2.2 has it,
+the change can have come with the add-on. "No address" means that Complete copies the function into every caller. Then several forms
+can be equal to 2002, and the callers decide between them: compile the whole unit.
 
-The 13 bad ones have been corrected. A wrong note had the right kind of difference as a rule and a wrong detail, such as a wrong
-number of members that are destroyed. As the sample is small, it only says roughly that one note of three or four that were only
-read is not quite right, and one of five by trial.
+**Four witnesses.** The size and the calls are not all that the map says.
 
-That is why nearly all of the 604 notes that had no trial then have been compiled since. In a share of 168 of them 103 notes were complete, 54 had to be
-corrected and 11 stay open.
+| Witness | What it decides | Command |
+|---|---|---|
+| the bytes between two calls | statements, locals, types, the order of two calls | `homm4 sema shape FUNCTION` |
+| the bytes in front of the first call | the number of locals, see below | the same; it says `the frame` or `the constant` |
+| the real constants | `x / 200.0f` or `x * 0.005f`. The release has a product for both, and both have one length in the debug build. But 2002 lists each number under the first object that needs it, so no object in front of that one has it | `homm4 debug-map --cause constant` |
+| the texts of inline functions | the words of an assertion, and which header holds it | `homm4 debug-map --cause string`, `--text` |
+
+And two judges for a form that is equal to 2002: Complete's code, and the Traditional Chinese program, which another compiler made from
+the same source (`homm4 second-target`).
+
+**The prologue.** It reserves the frame and fills it with 0xcc. Measured on our own debug objects:
+
+| Dwords of the frame | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 and more |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Bytes | 8 | 17 | 24 | 20 | 23 | 26 | 29 | 32 | 35 | 21, or 19 without a `this`; 6 more from 32 dwords on |
+
+A fourth dword makes the function 4 bytes shorter, and from the tenth on another local does not show there. So "3 bytes more in front
+of the first call" is a local that nothing reads if our frame has 4 to 8 dwords. With 3 dwords it cannot be one. There it is a
+constant, `int const k = 5;`, which takes 7 bytes and a dword: `compute_edge_light` had been noted as "one local more" and was equal
+with `int const k_light_range = k_maximum_light - k_minimum_light;`.
+
+**Forms that worked.** Each was found at a function that is now equal to 2002 and exact in Complete:
+
+| What differs | The form of 2002 | Found at |
+|---|---|---|
+| 6 bytes for each product of real numbers | several factors, `x * 1500.0f * 0.9f`. The release folds them into one | `t_adv_treasure_chest::ai_value` |
+| the calls of an expression with real numbers have another order | one expression in place of two statements. The optimizer calls the functions in another order than `/Od` | `t_lighthouse::ai_value` |
+| 7 bytes and a dword of the frame, no call | `int const k = 5;` in the function | `t_freeze_animation::on_idle` |
+| 2 bytes at a call without arguments | the object is a global one | `operator()` of `keyword_replacer` |
+| calls that leave no code in the release | a loop of assertions over a global object | the same |
+| 3 or 6 bytes in front of the first call, the rest is equal | a second variable where ours changes the first in its place | `get_depth` |
+| some bytes between a constructor and the call that takes the object | the object is a temporary in the call, `f(a, b, t_x(new t_y))` | constructor of `t_abstract_town` |
+| two distances of the same length at different calls | two declarations change places. Compare what stands at one distance, not what has one name | `t_minor_type_strings::get_string` |
+| several forms are equal | the caller that has a copy of the function decides | `number_needs_decimal` |
+
+If only the name of a constant differs in Complete after such a change, look into `config/retail/names.tsv`: we named the constant after
+our spelling, and the name is ours to change (`homm4 delink --unit` after it).
 
 ## The flags
 
@@ -409,8 +444,38 @@ What this decided about headers:
 - A function that only calls `replace_keywords` or `get_mouse_position` does not see the classes `t_keyword_replacer` and
   `t_windows_game`. 27 units and about ten said so, against four that did.
 - 43 units include `<iostream>` in the debug build and 43 in Complete, but only 24 are the same.
-- `debug_message.h` reads `<iostream>`: the four sources that send such a message and its own source all have the initializers.
+- `debug_message.h` reads `<iostream>`: every source that sends such a message and its own source have the initializers.
+- In the debug build `adv_object_model.h` itself had `<iostream>`, as its first include. All 14 units that include it have the
+  initializers there, and with the line all 14 have as many as in the debug build. Every header that it reads is also read by units
+  without them. `adv_mages_chest` and `adv_medicine_wagon` included it, too, by the same numbers. `adv_border_gate`,
+  `adv_border_guard` and `adv_keymaster_tent` read `<iostream>` between `army.h` and the end of `basic_dialog.h`, and `mine` and
+  `town` later than their `adv_object_model.h` stands with us: which header brought it there is not known.
 - `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
+
+### `<iostream>` without a use
+
+Nothing in our text prints to a stream of `<iostream>`. Where the initializers are, the header is left over from something that
+the release dropped, or that somebody had taken out:
+
+| units | what explains the header |
+|:---|:---|
+| the 18 with a `catch (std::exception& error)` | most likely a message with the exception in it. All 43 handlers for `std::exception` have a place on the stack for the object. The compiler gives one only to a named object (measured; without a name it writes 0), but only the handler in `t_battlefield::end_combat` reads it. That one still builds the text "send_remote_combat_completed threw exception " and what the exception says, and nothing reads the text |
+| `windows_game`, `sorted_clip_list`, `main_menu`, `mage_guild_window`, `dialog_garrison` | their messages: the debug build has the three calls of each |
+| `adventure_frame` | `net_async_disconnected`: the debug build has the three calls of one message more than ours |
+| `campaign_file`, `campaign_file_header` | not explained. The debug build reads it in front of the header of the class |
+| `combat_ai_defend_action`, `combat_ai_move_action`, `combat_ai_ranged_area_action`, `combat_ai_ranged_single_action`, `combat_ai_spell_single_action`, `combat_ai_wait_action` | not explained. The debug build reads it behind all others, in each of the six under the same number, 59 |
+| `blacksmith_window`, `dialog_score`, `heroes4`, `high_scores`, `score_computer`, `stationary_combat_object` | not explained |
+| `combat_grid_colors`, `cross_campaign_carryover`, `network_peer`, `turn_duration_timer` | not explained. Only Complete has it, so the debug build cannot say |
+
+In the units that are not explained no function of the debug build has the calls of a message. The 39 units
+whose calls look like it were compared function by function, too: outside the network code all of them are ordinary calls.
+
+The functions of `combat_window` and `adventure_frame` that send to the other computer are longer in the debug build and send two
+messages each, but they are older code: that build has no `t_network_message` and no `t_network_manager`, it sent a
+`CommMsgBuffer` through `t_network_session`. They say nothing about the text of Complete.
+
+Most other headers of the library would not show if nothing used them. Only those with static objects leave initializers, such as
+`<iostream>`, `<locale>` and `<fstream>` (see the table of `precompiled.h` below).
 
 **Complete decides, 2002 only proposes.** Before an include goes because of a number, build the unit and ask
 `homm4 order UNIT`: a line "missing" or "initializers" says that Complete's unit has the constants of that header.
@@ -475,6 +540,7 @@ the names. A namespace has a table of its own with 256 places, which stands at t
 that of the locals in the debug build: `h = (h >> 4) + 4 * h + c` over the characters of the bare name, then
 `((h >> 16) ^ (h & 0xffff))` modulo 1,024 or 256. The name of an unnamed namespace is `?%C:\Work\game\main_menu.cpp231449081`, and
 its number stands in the executable. So the place of each variable can be calculated, and all those of our two objects are right.
+Of two names with the same place the one declared later comes first.
 
 ### Names and scopes from the programs without `/Yu`
 
@@ -507,6 +573,9 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
 - **The scope shows itself.** The number in the name of an unnamed namespace differs from build to build, so its block moves
   among the global variables. In `dialog_score`, `k_bitmaps`, `k_text_save_problem`, the icons and `k_text_title` stand in front of
   the block in 1.0 and behind it in 1.1: they are global. In 1.x the texts of `main_menu` are global, in Complete they are not.
+  Every program holds the numbers of its namespaces, so the place of the block is known in each: that of `main_menu` stands at 377,
+  989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
+  front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
 
@@ -735,11 +804,11 @@ campaign editor shows 65 functions that no version of the game has ([how](second
 
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
-56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 51 constants
-of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)): 41 of the 51 are
-in order, and random names give 8 to 17. So at least ten others have wrong names, and so have `k_text_human` and
-`k_text_carryin_data_not_available`, and `k_frame` of `dialog_booty`. The parts of the keys contain 30 of 33 names that
-fit, but for the wrong ones they give no more hits than chance, except for `k_text_credits`.
+56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 52 constants
+of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)). In `main_menu`
+12 names of 56 do not fit, and `k_frame` of `dialog_booty`. One of them is `k_text_human`: the text is "Player", and
+`k_text_default_player_name` fits all three windows that the programs give. With one fitting name for each of the 13, all variables of both
+units stand at the distances of the original, so nothing else is wrong there. But most of these names are choices, no findings.
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:
@@ -849,6 +918,10 @@ the second row. A `typedef`, a reference or a pointer does not complete a class;
 by value in a definition or an inline function that uses it does. So when `homm4 order` says `read order` for a member
 of a template, first ask where its members are defined.
 
+Two more programs show such an order where Complete's own does not, because LINK took a member from another unit there:
+`homm4 debug-map UNIT` (`order`) for October 2002, and `homm4 second-target --editor --order UNIT` for the campaign editor of
+Complete ([what they agree in](second-target.md#the-order-of-its-functions)).
+
 **A member that comes too late tells of a function that we do not have.** What functions outside of templates ask for comes in the
 first round, what only a function template or a member of the second row asks for comes a round later. When a member stands in the
 first round of the original and in our second, something there asked for it that we lack. This need not be a function that LINK dropped.
@@ -913,15 +986,24 @@ copy, and the function moved to its next user. In the original it is a call, so 
   The pairs of deferred handlers turn in the seven editions as often as the calculated memory says, at every distance: 22 of 426
   signs below 1 KB, where 21 are expected, and 83 of 359 at 2 to 3 KB, where 91 are. So their templates and the order of their first
   uses are right, and what is wrong in those units is only where the memory starts.
+  In a unit with many thunks the place of a class among them is its address in the table, so distances can be read, too. In 26 units
+  885 distances between classes made one after the other differ from the calculated ones by 89 bytes on the average, 104 more or less.
+  So the templates of the handlers take what they took in the original, to about 2%.
+  Rules of style for all headers at once have few witnesses: only 54 pairs in 16 units hold a class that is named first by a forward
+  declaration. Refuted are the order of need, declarations directly in front of their use, and a typedef of `t_pointer_cache<T>` or
+  `t_abstract_cache<T>` in every header of a T. The 24-bit twin of a class comes first. Typedefs of pointers and vectors, friends and
+  the order of includes leave no trace that the editions could show.
   Three places are open. One class of each pair was named much earlier, and it is not known in which header:
   `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
   `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
   `t_memory_bitmap<t_pixel_24>` in `bitmap_raw`.
-  The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, the first one of the walk gets
-  5 ("ambiguous") and the others get 1. This held for all 36 units that write two or more such classes and have the 5. Where none
-  has it, the first one of the walk is a class that is not written, as in all 6 such units (often `t_bitmap_group_cache_data`). So
-  the 5 says of the original which class had the lowest place, also between functions, where the order says nothing: in
-  `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is at another class.
+  The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, at most one of a unit gets 5
+  ("ambiguous") and the others get 1. Among `t_abstract_resource_cache_data<T>` and the classes derived from it that is the first one
+  of the walk, whether it is written or not: 36 units have the 5 there, and in 6 no class has it, since one that is not written comes
+  first (often `t_bitmap_group_cache_data`). So the 5 says of the original which class had the lowest place, also between functions,
+  where the order says nothing: in `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is
+  at another class. For the windows with two such bases (`t_window` and `t_map_renderer`) this is not so: in 4 of 7 units a class that
+  is not written stands lower, and the one that is written has the 5 all the same. All of them are right.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In

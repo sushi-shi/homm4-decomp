@@ -8,4 +8,4 @@ t_dialog_caravan_arrivals::move_to_visiting_clicked(int)	8e7dbb0543a3	read besid
 t_dialog_caravan_arrivals::move_visiting_clicked()	b9c1c50bb241	read beside 2002, nothing lost
 t_dialog_caravan_arrivals::ok_clicked(t_button *)	8f12b5fe3bbf	read beside 2002, nothing lost
 t_dialog_caravan_arrivals::scroll(t_scrollbar *, int)	7d544b56ce28	read beside 2002, nothing lost
-t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window *, t_town *, t_adventure_map *)	a871b5cc29ce	compiled with the arguments t_window* parent, t_adventure_map& map, without the listener base and with m_town as a plain pointer that is not set: equal
+t_dialog_caravan_arrivals::t_dialog_caravan_arrivals(t_town_window *, t_town *, t_adventure_map *)	a871b5cc29ce	compiled with the arguments t_window* parent, t_adventure_map& map, without the listener base and with m_town as a plain pointer that is not set: equal; the destructor too

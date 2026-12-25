@@ -3,7 +3,7 @@
 
 #include "hero_messages.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 #include "player.h"
 #include "adventure_sounds.h"
@@ -66,6 +66,7 @@ void send_new_class(t_player* player, t_hero* hero)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -82,5 +83,6 @@ void receive_new_class(std::streambuf& stream)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

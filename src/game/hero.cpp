@@ -60,7 +60,7 @@
 #include "turn_duration_timer.h"
 #include "va.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 static int const k_map_version = 10;
 static int const k_map_version_artifacts = 2;
@@ -975,10 +975,10 @@ int t_hero::get_experience(int level)
 		int count = k_experience_table.size();
 		int last = k_experience_table[count - 1];
 		int difference = last - k_experience_table[count - 2];
-		int step = int(difference * -0.012); // negative, in hundreds
+		int step = int(difference * 0.012);
 
 		step *= 100;
-		k_experience_table.push_back(last - step);
+		k_experience_table.push_back(last + step);
 	}
 	return k_experience_table[level];
 }
@@ -1076,6 +1076,7 @@ void receive_max_level_reached(t_network_message* message, t_window* window)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -1427,7 +1428,7 @@ void t_hero::process_new_day(t_player* player, bool creatures_grow, t_creature_a
 	assert(m_nobility_town == 0 || m_nobility_town->is_hero_in_nobility_list(this));
 	if (m_is_dead)
 		return;
-	get_hit_points(); // Dead in retail (never used)
+	int hit_points = get_hit_points(); // Dead in retail (never used)
 	m_wounds = 0;
 	if (player != 0)
 	{
@@ -2320,14 +2321,12 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 				hero = get_default_hero(get_default_biography_id_from_portrait_id(m_portrait_id));
 			initialize(map, hero);
 		}
+		return false;
 	}
-	else
-	{
-		if (pass < 1)
-			return true;
-		if (pass == 1)
-			derandomize(map, player);
-	}
+	if (pass < 1)
+		return true;
+	if (pass == 1)
+		derandomize(map, player);
 	return false;
 }
 
@@ -2337,40 +2336,41 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 VA(0x00731260, 0x36b)
 void t_hero::derandomize(t_adventure_map& map, t_player* player)
 {
-	if (m_portrait_id >= 0)
-		return;
-	if (get_class() == k_hero_class_none)
+	if (m_portrait_id < 0)
 	{
-		if (player != 0)
+		if (get_class() == k_hero_class_none)
 		{
-			t_town_type alignment = player->get_alignment();
-
-			assert(alignment >= 0 && alignment < k_town_type_count);
-
-			std::vector<t_hero_class> classes;
-
-			for (t_hero_class i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
+			if (player != 0)
 			{
-				if (::get_alignment(i) == alignment)
-					classes.push_back(i);
+				t_town_type alignment = player->get_alignment();
+
+				assert(alignment >= 0 && alignment < k_town_type_count);
+
+				std::vector<t_hero_class> classes;
+
+				for (t_hero_class i = t_hero_class(0); i < k_hero_class_basic_count; enum_incr(i))
+				{
+					if (::get_alignment(i) == alignment)
+						classes.push_back(i);
+				}
+				assert(!classes.empty());
+				set_class(classes[random(classes.size())]);
 			}
-			assert(!classes.empty());
-			set_class(classes[random(classes.size())]);
+			else
+				set_class(random(k_hero_class_basic_count));
 		}
-		else
-			set_class(random(k_hero_class_basic_count));
-	}
-	if (m_gender == k_gender_unknown)
-		m_gender = t_gender(random(2));
+		if (m_gender == k_gender_unknown)
+			m_gender = t_gender(random(2));
 
-	t_default_hero hero;
-	{
-		std::vector<t_default_hero> heroes;
+		t_default_hero hero;
+		{
+			std::vector<t_default_hero> heroes;
 
-		map.get_unused_heroes(get_class(), is_male()).swap(heroes);
-		hero = heroes[random(heroes.size())];
+			map.get_unused_heroes(get_class(), is_male()).swap(heroes);
+			hero = heroes[random(heroes.size())];
+		}
+		initialize(map, hero);
 	}
-	initialize(map, hero);
 }
 
 VA(0x007315d0, 0x2f7)

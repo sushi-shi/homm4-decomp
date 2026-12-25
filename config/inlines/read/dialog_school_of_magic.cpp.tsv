@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_dialog_school_of_magic::buy_clicked(t_button *)	36be91076fb5	compiled with a bool as the last parameter of learn_skill: equal
-t_dialog_school_of_magic::choose_skill(t_button *, int)	f9c4ba646f24	one byte (a register) of 2002; compiled: the 34 calls agree, left one byte, another register
+t_dialog_school_of_magic::choose_skill(t_button *, int)	31f79f016434	put in: >= limit with continue, like the two tests above it (one byte more than the nested block): equal to 2002, the same code in Complete with both compilers; before: one byte (a register) of 2002; compiled: the 34 calls agree, left one byte, another register
 t_dialog_school_of_magic::close_clicked(t_button *)	146806225c3a	read beside 2002, nothing lost
 t_dialog_school_of_magic::close_dialog()	7b70fd3f066f	not in 2002: belongs to the frame listener
 t_dialog_school_of_magic::create_skill_toggle_buttons(t_screen_rect, t_skill, t_window *, int)	7e8dd0bc7e74	read beside 2002, nothing lost

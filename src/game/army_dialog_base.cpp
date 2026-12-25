@@ -77,23 +77,24 @@ DATA(0x00a99da8)
 t_external_string const k_text_not_applicable("not_applicable.dialog");
 DATA(0x00a99da0)
 t_bitmap_group_cache g_hide_potion_button("button.hide_potion");
-DATA(0x00a99d88)
-static t_external_string const k_hotkey_cast_spell("cast_spell_army.hot_keys");
-DATA(0x00a99d70)
-static t_external_string const k_hotkey_dismiss("dismiss_creatures.hot_keys");
-DATA(0x00a99d58)
-static t_external_string const k_hotkey_split("split_creatures_army.hot_keys");
-DATA(0x00a99d40)
-static t_external_string const k_hotkey_loose("loose_formation.hot_keys");
-DATA(0x00a99d28)
-static t_external_string const k_hotkey_tight("tight_formation.hot_keys");
-DATA(0x00a99d10)
-static t_external_string const k_hotkey_square("square_formation.hot_keys");
-DATA(0x00a99cf8)
-static t_external_string const k_hotkey_biography("biography.hot_keys");
 
 namespace
 {
+DATA(0x00a99d88)
+t_external_string const k_hot_key_cast_spell("cast_spell_army.hot_keys");
+DATA(0x00a99d70)
+t_external_string const k_hot_key_dismiss_creatures("dismiss_creatures.hot_keys");
+DATA(0x00a99d58)
+t_external_string const k_hot_key_split_creatures_army("split_creatures_army.hot_keys");
+DATA(0x00a99d40)
+t_external_string const k_hot_key_loose_formation("loose_formation.hot_keys");
+DATA(0x00a99d28)
+t_external_string const k_hot_key_tight_formation("tight_formation.hot_keys");
+DATA(0x00a99d10)
+t_external_string const k_hot_key_square_formation("square_formation.hot_keys");
+DATA(0x00a99cf8)
+t_external_string const k_hot_key_biography("biography.hot_keys");
+
 // An artifact of the backpack with its place there.
 struct t_sorted_artifacts_index
 {
@@ -233,7 +234,7 @@ void t_army_dialog_base::create_creature_windows()
 		m_split_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::divide_clicked));
 	}
 	m_ring_background->move_to_back();
-	m_split_button->add_hotkey(t_key_event(k_hotkey_split.c_str()[0]));
+	m_split_button->add_hotkey(t_key_event(k_hot_key_split_creatures_army.c_str()[0]));
 
 	int creature_cost = 0;
 	int army_cost = 0;
@@ -438,25 +439,25 @@ void t_army_dialog_base::create_buttons()
 	toggle_button->set_click_handler(handler);
 	m_formation_buttons.add(toggle_button);
 	set_help(toggle_button, help, "spread");
-	toggle_button->add_hotkey(t_key_event(k_hotkey_loose.c_str()[0]));
+	toggle_button->add_hotkey(t_key_event(k_hot_key_loose_formation.c_str()[0]));
 	toggle_button = create_toggle_button("tight");
 	handler = bound_handler(*this, &t_army_dialog_base::formation_tight);
 	toggle_button->set_click_handler(handler);
 	m_formation_buttons.add(toggle_button);
 	set_help(toggle_button, help, "tight");
-	toggle_button->add_hotkey(t_key_event(k_hotkey_tight.c_str()[0]));
+	toggle_button->add_hotkey(t_key_event(k_hot_key_tight_formation.c_str()[0]));
 	toggle_button = create_toggle_button("square");
 	handler = bound_handler(*this, &t_army_dialog_base::formation_square);
 	toggle_button->set_click_handler(handler);
 	m_formation_buttons.add(toggle_button);
 	set_help(toggle_button, help, "square");
-	toggle_button->add_hotkey(t_key_event(k_hotkey_square.c_str()[0]));
+	toggle_button->add_hotkey(t_key_event(k_hot_key_square_formation.c_str()[0]));
 	rect = m_bitmaps->find("dismiss")->get_rect();
 	m_dismiss_button = new t_button(g_dismiss_button.get(), rect.top_left(), this, "");
 	set_help(m_dismiss_button, help, "dismiss");
 	m_dismiss_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::dismiss_creature));
 	m_creature_windows.push_back(m_dismiss_button.get());
-	m_dismiss_button->add_hotkey(t_key_event(k_hotkey_dismiss.c_str()[0]));
+	m_dismiss_button->add_hotkey(t_key_event(k_hot_key_dismiss_creatures.c_str()[0]));
 	rect = m_bitmaps->find("hide_potions_button")->get_rect();
 	m_hide_potions_button = create_dialog_button("hide_potions", g_hide_potion_button.get(), this, rect.top_left());
 	m_hide_potions_button->set_visible(m_potions_are_hidden);
@@ -470,7 +471,7 @@ void t_army_dialog_base::create_buttons()
 	set_help(m_spellbook_button, help, "spellbook");
 	m_spellbook_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::spellbook_click));
 	m_hero_windows.push_back(m_spellbook_button.get());
-	m_spellbook_button->add_hotkey(t_key_event(k_hotkey_cast_spell.c_str()[0]));
+	m_spellbook_button->add_hotkey(t_key_event(k_hot_key_cast_spell.c_str()[0]));
 
 	t_screen_point position(0, 0);
 
@@ -968,7 +969,7 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 				m_portrait_button->set_click_handler(bound_handler(*this, &t_army_dialog_base::biography_click));
 				m_portrait_button->set_right_click_text(hero->get_biography());
 				create_hero_artifact_icons();
-				m_portrait_button->add_hotkey(t_key_event(k_hotkey_biography.c_str()[0]));
+				m_portrait_button->add_hotkey(t_key_event(k_hot_key_biography.c_str()[0]));
 			}
 			else
 			{
@@ -1699,19 +1700,21 @@ bool t_army_dialog_base::check_for_allied()
 		if (m_creature_window)
 			setup_foreign_creature_array_window_controls(*map, m_creature_window);
 
-		bool enabled = !is_restricted(true);
+		bool can_move_up = !is_restricted(true);
 
 		if (m_move_up_button != 0)
-			m_move_up_button->enable(enabled);
+			m_move_up_button->enable(can_move_up);
 		if (m_move_tombstone_up_button != 0)
-			m_move_tombstone_up_button->enable(enabled);
-		enabled = !is_restricted(false);
+			m_move_tombstone_up_button->enable(can_move_up);
+
+		bool can_move_down = !is_restricted(false);
+
 		if (m_move_down_button != 0)
-			m_move_down_button->enable(enabled);
+			m_move_down_button->enable(can_move_down);
 		if (m_move_tombstone_down_button != 0)
-			m_move_tombstone_down_button->enable(enabled);
+			m_move_tombstone_down_button->enable(can_move_down);
 		if (m_move_garrison_down_button != 0)
-			m_move_garrison_down_button->enable(enabled);
+			m_move_garrison_down_button->enable(can_move_down);
 		return true;
 	}
 	if (m_army_window)

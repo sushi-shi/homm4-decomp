@@ -1,14 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::create_model_name(t_creature_type)	59685b0dcf57	2002 asserts that the name of the model is not empty, Complete returns an empty string for it; compiled so: all 6 calls, left 3 bytes at the assert of the type, not known
+-::create_model_name(t_creature_type)	59685b0dcf57	the 3 bytes at the assert of the type are very likely its line: below 128 in 2002, 141 here (push of one byte or of four); not compiled with #line; before: not looked at again on 25 December; untried: nothing beyond the note; before: 2002 asserts that the name of the model is not empty, Complete returns an empty string for it; compiled so: all 6 calls, left 3 bytes at the assert of the type, not known; before: tried 25 December: the 3 bytes are a word more in the frame that nothing uses, or both bounds in the assert and a word less; untried: a local for the name of the model that the assert does not read; compiled before: 2002 asserts that the name of the model is not empty, Complete returns an empty string for it; compiled so: all 6 calls, left 3 bytes at the assert of the type, not known
 -::get_dwelling_expansion(t_creature_type)	3f79fad34f1d	Complete's own, not in 2002; read, nothing written out
--::pick_creature_type(int)	ffad7549f8d3	exact with both; compiled with three creatures passed over by one condition of three || in place of create_model_name, the pirate and the expansions, which are Complete's: equal in all 13 calls. Which three creatures is not known
+-::pick_creature_type(int)	ffad7549f8d3	the three creatures are mermaid, pirate and sea monster: the 1.1 and the 1.x of January 2003 compare 0x26, 0x32 and 0x34; compiled so: equal; before: exact with both; compiled with three creatures passed over by one condition of three || in place of create_model_name, the pirate and the expansions, which are Complete's: equal in all 13 calls. Which three creatures is not known
 -::random_to_base_class_map_format_version(int)	85a42f5bec5e	equal to 2002
 -::to_base_class_map_format_version(int)	bae4695ca920	equal to 2002
 -::to_base_class_save_format_version(int)	85a42f5bec5e	equal to 2002
 t_adv_dwelling::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	a7162bf9be32	Complete added set_default_result(0); 2 bytes at an ok_dialog, which has a parameter more in Complete. The rest is equal; compiled so: equal
 t_adv_dwelling::ai_activation_value_drop(const t_creature_array &) const	6053fe4e0420	equal to 2002
-t_adv_dwelling::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	e0833fe87b55	equal to 2002
+t_adv_dwelling::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	6dc11affd7bb	the map of 2002 lists the real constants with the first object that needs each: 4.0f first in adv_dwelling.obj, 0.25f only from ai_value.obj on; compiled with / 4.0f, put in: equal to 2002; exact; before: equal to 2002
 t_adv_dwelling::destroy()	7c18b370be55	equal to 2002
 t_adv_dwelling::get_anti_stealth_level() const	37937863151d	equal to 2002
 t_adv_dwelling::get_version() const	e8bbd2f875d0	equal to 2002

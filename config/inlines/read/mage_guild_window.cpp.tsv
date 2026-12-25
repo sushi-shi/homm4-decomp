@@ -1,0 +1,24 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+-::t_sort_spells::operator()(t_spell, t_spell) const	92c9e4681966	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+get_last_spell(t_spell, const std::vector<t_spell> &)	b6f7d6259e50	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+get_next_spell(t_spell, const std::vector<t_spell> &)	45801b1f534f	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::change_spell_set_visibility(bool)	57b8cc76b1e6	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::close_click(t_button *)	48e0dd101c95	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::close_dialog()	0463f25eaa46	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::create_buttons(t_screen_point)	6ba5bdfa3024	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::create_detail_page()	b4f911769096	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::create_hero_icons()	33fd2fc8e9ca	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::create_labels()	eb7384699cd6	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::create_spell_icons()	7d8e7d3355d3	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::index_click(t_button *)	cde895e0a634	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::last_hero_click(t_button *)	e509a27347f7	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::last_page_click(t_button *)	05205102fea1	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::last_spell_click(t_button *)	3cc03db92d81	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::next_hero_click(t_button *)	9f0a82a7e1e7	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::next_page_click(t_button *)	6b73cf3c2045	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::next_spell_click(t_button *)	c100108446ae	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::scroll_hero_list(int)	29748b784d7f	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::set_hero_list(const t_creature_array &)	5c1d5b101457	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::spell_click(t_button *, t_spell)	a20bebb5aaba	leaf5	read with the distances of 2002; create_spell_icons has more calls there
+t_mage_guild_window::t_mage_guild_window(const t_town *, const t_army *, t_window *, t_adventure_frame *)	32bbb00fca90	leaf5	read with the distances of 2002; create_spell_icons has more calls there

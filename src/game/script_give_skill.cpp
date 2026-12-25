@@ -67,7 +67,7 @@ bool t_script_give_skill::read(std::streambuf& stream, int version)
 	return m_skill.mastery >= 0 && m_skill.mastery < k_skill_mastery_count;
 }
 
-VA(0x0082AA40, 0xa7)
+VA(0x0082aa40, 0xa7)
 bool t_script_give_skill::write(std::streambuf& stream) const
 {
 	if (!t_script_hero_action::write(stream))
@@ -77,7 +77,7 @@ bool t_script_give_skill::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x0082AAF0, 0x98)
+VA(0x0082aaf0, 0x98)
 void t_script_give_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_skill_execution_context const* context = dynamic_cast<t_skill_execution_context const*>(execution.get());
@@ -88,7 +88,7 @@ void t_script_give_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_scri
 }
 
 // The hero gets what the skill requires too.
-VA(0x0082AB90, 0x26d)
+VA(0x0082ab90, 0x26d)
 void t_script_give_skill::do_action(t_hero* hero, t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	if (hero == 0)
@@ -124,7 +124,7 @@ void t_script_give_skill::do_action(t_hero* hero, t_counted_ptr<t_script_action_
 	}
 }
 
-VA(0x0082AEA0, 0x39)
+VA(0x0082aea0, 0x39)
 bool t_script_can_give_skill::evaluate(t_expression_context_hero const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), 0, context.hero, context.army, context.other_army);
@@ -132,7 +132,7 @@ bool t_script_can_give_skill::evaluate(t_expression_context_hero const& context)
 	return do_evaluate(hero);
 }
 
-VA(0x0082AEE0, 0x37)
+VA(0x0082aee0, 0x37)
 bool t_script_can_give_skill::evaluate(t_expression_context_town const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), context.army, 0, 0, context.other_army);
@@ -146,7 +146,7 @@ bool t_script_can_give_skill::evaluate(t_expression_context_object const& contex
 	return false;
 }
 
-VA(0x0082AF20, 0x37)
+VA(0x0082af20, 0x37)
 bool t_script_can_give_skill::evaluate(t_expression_context_army const& context) const
 {
 	t_hero const* hero = select_hero_by_target(get_target(), 0, 0, context.army, context.other_army);
@@ -167,7 +167,7 @@ bool t_script_can_give_skill::do_evaluate(t_hero const* hero) const
 	return hero->can_learn(get_skill());
 }
 
-VA(0x0082AF60, 0xee)
+VA(0x0082af60, 0xee)
 bool t_script_can_give_skill::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_targeted_boolean_expression<t_script_hero_target>::read_from_map(stream, version))
@@ -179,7 +179,7 @@ bool t_script_can_give_skill::read_from_map(std::streambuf& stream, int version)
 	return m_skill.mastery >= 0 && m_skill.mastery < k_skill_mastery_count;
 }
 
-VA(0x0082B050, 0xd4)
+VA(0x0082b050, 0xd4)
 bool t_script_can_give_skill::read(std::streambuf& stream, int version)
 {
 	if (!t_script_targeted_boolean_expression<t_script_hero_target>::read(stream, version))
@@ -191,7 +191,7 @@ bool t_script_can_give_skill::read(std::streambuf& stream, int version)
 	return m_skill.mastery >= 0 && m_skill.mastery < k_skill_mastery_count;
 }
 
-VA(0x0082B130, 0xf6)
+VA(0x0082b130, 0xf6)
 bool t_script_can_give_skill::write(std::streambuf& stream) const
 {
 	if (!t_script_targeted_boolean_expression<t_script_hero_target>::write(stream))
@@ -201,7 +201,7 @@ bool t_script_can_give_skill::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x0082B230, 0xdf)
+VA(0x0082b230, 0xdf)
 bool t_script_increase_skill::read_from_map(std::streambuf& stream, int version)
 {
 	if (!t_script_hero_adjustment_action<unsigned char>::read_from_map(stream, version))
@@ -210,7 +210,7 @@ bool t_script_increase_skill::read_from_map(std::streambuf& stream, int version)
 	return m_skill_type >= 0 && m_skill_type < k_skill_type_count;
 }
 
-VA(0x0082B310, 0xc7)
+VA(0x0082b310, 0xc7)
 bool t_script_increase_skill::read(std::streambuf& stream, int version)
 {
 	if (!t_script_hero_adjustment_action<unsigned char>::read(stream, version))
@@ -219,7 +219,7 @@ bool t_script_increase_skill::read(std::streambuf& stream, int version)
 	return m_skill_type >= 0 && m_skill_type < k_skill_type_count;
 }
 
-VA(0x0082B3E0, 0xaf)
+VA(0x0082b3e0, 0xaf)
 bool t_script_increase_skill::write(std::streambuf& stream) const
 {
 	if (!t_script_hero_adjustment_action<unsigned char>::write(stream))
@@ -228,7 +228,7 @@ bool t_script_increase_skill::write(std::streambuf& stream) const
 	return true;
 }
 
-VA(0x0082B490, 0x98)
+VA(0x0082b490, 0x98)
 void t_script_increase_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_skill_execution_context const* context = dynamic_cast<t_skill_execution_context const*>(execution.get());
@@ -240,7 +240,7 @@ void t_script_increase_skill::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_
 
 static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_execution_context* context);
 
-VA(0x0082B530, 0x143)
+VA(0x0082b530, 0x143)
 void t_script_increase_skill::make_adjustment(t_adventure_map* map, t_hero* hero,
                                               t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -262,7 +262,7 @@ void t_script_increase_skill::make_adjustment(t_adventure_map* map, t_hero* hero
 }
 
 // Raises the skill by one level, or in its place a skill that this level requires.
-VA(0x0082B680, 0x105)
+VA(0x0082b680, 0x105)
 static void recursive_increase_skill(t_hero* hero, t_skill_type type, t_skill_execution_context* context)
 {
 	if (hero == 0)

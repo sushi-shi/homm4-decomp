@@ -3,7 +3,7 @@
     homm4 data                 one line for each unit that differs, then the sums by cause and by kind
     homm4 data UNIT...         everything that differs, with the address, the cause and both sides
 
-Nothing names most data, so an address comes from what refers to it, and never from the order:
+Nothing names most data, so an address comes from what refers to it:
 
     our function        mov eax, _k_table     push ??_C@_04@gold@      a pair with its relocations at the same offsets
     the executable      mov eax, 0x9a1234     push 0x9b5678            gives both addresses
@@ -13,12 +13,19 @@ Nothing names most data, so an address comes from what refers to it, and never f
     at 0x9a1234         | 5 | 0x9b5680      |                          strings, virtual tables, type information
                                  |
                                  v
-    a name of symbol_names.tsv, where nothing refers to it; then the other variables of its section, or a gap between our pieces,
-    if the executable has the same bytes there
+    a name of symbol_names.tsv, where nothing refers to it
 
 LINK copies the sections of an object one behind the other. A string, a real number, a virtual table and type information have a
-section of their own, taken from the first object that holds it; the variables of a source share one in each of .rdata, .data and
-.bss.
+section of their own, taken from the first object that holds it and dropped if nothing refers to it; the variables of a source
+share one in each of .rdata, .data and .bss, and LINK keeps it whole. So a variable that nothing refers to, like k_pi in most
+units, lies with the others of its section, and a section of such variables fills the gap between its neighbours, or it has no
+address:
+
+    ours             | table of actor |  k_pi  | table of adv_altar |
+    the executable   | table of actor | 3.1415 | table of adv_altar |      the same length and the same bytes
+
+Where the sections do not fit into the gap, one of ours has a variable too many or too few. Then each variable for itself takes the
+last place in the gap that has its bytes.
 
     cause       meaning
     contents    the executable has other bytes there
@@ -73,7 +80,8 @@ class Field(NamedTuple):
     offset: int
     name: str
     rva: int | None             # of what it points to, with what is added to it
-    doubts: tuple = ()          # what nothing proves: a sentence, or (name, RVA) of a function that another object may have
+    doubts: tuple = ()          # what nothing proves: a sentence, or (name, RVA) of a function that another object may have; the
+                                # RVA is None where only the whole tree gives the pointer itself an address
 
 
 class Piece(NamedTuple):
@@ -183,25 +191,6 @@ class Places:
         for symbol in literals.values():
             if (rva := comparison.address(symbol)) is not None:
                 self.settle(symbol, rva)
-        for number, symbols in self.symbols.items():
-            self.fill(number, symbols)
-
-    def fill(self, number: int, symbols: list[coff.Symbol]) -> None:
-        """Place the variables that nothing names by the others of their section, if the executable has the same bytes there."""
-        starts = Counter(self.found[symbol] - symbol.value for symbol in symbols if symbol in self.found)
-        section = self.object.sections[number - 1]
-        if section.flags & coff.COMDAT or section.name == ".bss" or not starts:
-            return
-        start = starts.most_common(1)[0][0]
-        for symbol in symbols:
-            end = self.end(symbol)
-            if symbol not in self.found and is_home(section.name, start + symbol.value):
-                ours = bytearray(section.data[symbol.value:end])
-                there = image().read(start + symbol.value, len(ours))
-                for at in [fixup.offset - symbol.value for fixup in section.relocations if symbol.value <= fixup.offset < end]:
-                    ours[at:at + 4] = there[at:at + 4]
-                if ours == there:
-                    self.settle(symbol, start + symbol.value)
 
     def end(self, symbol: coff.Symbol) -> int:
         """The offset behind the last byte of a variable."""
@@ -243,7 +232,8 @@ class Places:
         """A pointer of ours that the executable has at `at`."""
         symbol, rva = fixup.symbol, self.address(fixup.symbol)
         if at is None:
-            return Field(fixup.offset, symbol.name, None if rva is None else rva + addend, ("nothing gives its own address",))
+            return Field(fixup.offset, symbol.name, None, ((symbol.name, None),)) if rva is None else \
+                Field(fixup.offset, symbol.name, rva + addend)
         if rva is not None:
             alone = self.first.get(symbol) == at and (symbol.common or self.object.sections[symbol.section - 1].name == ".bss")
             return Field(fixup.offset, symbol.name, rva + addend, ("only this pointer gives it an address",) if alone else ())
@@ -281,7 +271,8 @@ class Places:
                 more = self.doubts(target, place, (*open_, (symbol.name, rva)))
             elif (content := self.comparison.ours.content(target)) and any(content):
                 section = image().section_at(place)
-                more = [] if section and place + len(content) <= section.end and content == image().read(place, len(content)) else None
+                fits = section is not None and place + len(content) <= section.end
+                more = [] if fits and content == image().read(place, len(content)) else None
             else:
                 more = [f"{target.name} has no address"]
             if more is None:
@@ -354,7 +345,8 @@ class Data:
                     taken.add(piece.name)
         self.rank = {unit: at for at, unit in enumerate(units)}
         self.findings: list[Finding] = []
-        self.fill()
+        for members, start in self.place():
+            self.put(members, start, sure=False)
         for piece in self.pieces:
             if piece.rva is None:
                 self.note("unplaced", piece, "nothing gives its address")
@@ -369,6 +361,88 @@ class Data:
                       and is_home(section, piece.rva)]
             self.order(placed)
             self.missing(section)
+
+    def place(self) -> list[tuple[list[int], int]]:
+        """Give an address to the variables that nothing refers to. The sections whose place is known, for what remains."""
+        result = []
+        for name in SECTIONS:
+            sections = defaultdict(list)
+            for at, piece in enumerate(self.pieces):
+                if piece.section == name and (piece.shared or piece.rva is not None):
+                    sections[self.rank[piece.unit], piece.number].append(at)
+            starts = {}
+            for key, members in sections.items():
+                votes = Counter(self.pieces[at].rva - self.pieces[at].offset for at in members if self.pieces[at].rva is not None)
+                if votes:
+                    starts[key] = votes.most_common(1)[0][0]
+                    self.put(members, starts[key])
+                    result.append((members, starts[key]))
+            known = sorted(starts)
+            borders = {known[at] for at in in_order([starts[key] for key in known])}     # what stands elsewhere is no neighbour
+            end, open_ = None, []
+            for key, members in sorted(sections.items()):
+                if key in borders:
+                    if end is not None:
+                        self.fill(open_, end, starts[key], self.pieces[members[0]].align)
+                    last = self.pieces[members[-1]]
+                    end, open_ = starts[key] + last.offset + last.size, []
+                elif key not in starts:
+                    open_.append(members)
+        self.place_alone()
+        return result
+
+    def fill(self, sections: list[list[int]], low: int, high: int, align: int) -> None:
+        """Lay sections one behind the other from `low` on, if they reach to `high` and the executable has the same bytes."""
+        starts = []
+        for members in sections:
+            pieces = [self.pieces[at] for at in members]
+            starts.append(low := -(-low // pieces[0].align) * pieces[0].align)
+            if not all(self.agrees(piece, low + piece.offset) for piece in pieces):
+                return
+            low += pieces[-1].offset + pieces[-1].size
+        if 0 <= high - low < align:
+            for members, start in zip(sections, starts):
+                self.put(members, start)
+
+    def put(self, members: list[int], start: int, sure: bool = True) -> None:
+        for at in members:
+            piece = self.pieces[at]
+            if piece.rva is None and (not sure or self.agrees(piece, start + piece.offset)):
+                self.pieces[at] = piece._replace(rva=start + piece.offset)
+
+    def place_alone(self) -> None:
+        """Give an address to single variables of the sections that do not fit into their gap.
+
+        In a gap stand the variables of the units behind the first piece up to that of the second one, the last ones at its end.
+        """
+        for section in (".rdata", ".data"):
+            loose = defaultdict(list)
+            for at, piece in enumerate(self.pieces):
+                if piece.section == section and piece.rva is None and piece.shared and any(piece.data) and not piece.fields:
+                    loose[self.rank[piece.unit]].append(at)
+            for before, after in list(self.gaps(section)):
+                end = after.rva
+                for rank in range(self.rank[after.unit], self.rank[before.unit] - 1, -1):
+                    for at in [at for at in reversed(loose[rank]) if self.pieces[at].rva is None]:
+                        piece = self.pieces[at]
+                        step = 1 if piece.size % 4 else 4
+                        place = (end - piece.size) // step * step
+                        while place >= before.end and not any(image().read(place + piece.size, end - place - piece.size)):
+                            if image().read(place, piece.size) == piece.data:
+                                self.pieces[at], end = piece._replace(rva=place), place
+                                break
+                            place -= step
+
+    @staticmethod
+    def agrees(piece: Piece, rva: int) -> bool:
+        """Whether the executable has the bytes of a piece there, but for its pointers."""
+        section = image().section_at(rva)
+        if section is None or rva + piece.size > section.end:
+            return False
+        there, ours = bytearray(image().read(rva, len(piece.data))), bytearray(piece.data)
+        for field in piece.fields:
+            ours[field.offset:field.offset + 4] = there[field.offset:field.offset + 4]
+        return ours == there
 
     def note(self, cause: str, piece: Piece, text: str, size: int | None = None) -> None:
         self.findings.append(Finding(cause, piece, text, piece.size if size is None else size))
@@ -401,7 +475,7 @@ class Data:
         for field in piece.fields:
             target = dword(there, field.offset) - image().base
             text = f"+{field.offset:#x} there {self.title(target)}, here {field.name}"
-            doubts = self.doubts(field.doubts)
+            doubts = self.doubts(tuple((doubt[0], target) if doubt[1:] == (None,) else doubt for doubt in field.doubts))
             if doubts is None or field.rva != target and (field.rva is not None or not doubts):
                 self.note("pointer", piece, text, 4)
             elif doubts and model.plain(self.names.main(target) or "") != model.plain(field.name):
@@ -425,29 +499,6 @@ class Data:
                 yield last, piece
             if last is None or piece.end > last.end:
                 last = piece
-
-    def fill(self) -> None:
-        """Place what nothing names in a gap between the units around its own, if the executable has the same bytes there.
-
-        In a gap stand the variables of the units behind the first piece up to that of the second one, the last ones at its end.
-        """
-        for section in (".rdata", ".data"):
-            loose = defaultdict(list)
-            for at, piece in enumerate(self.pieces):
-                if piece.section == section and piece.rva is None and piece.shared and any(piece.data) and not piece.fields:
-                    loose[self.rank[piece.unit]].append(at)
-            for before, after in list(self.gaps(section)):
-                end = after.rva
-                for rank in range(self.rank[after.unit], self.rank[before.unit] - 1, -1):
-                    for at in [at for at in reversed(loose[rank]) if self.pieces[at].rva is None]:
-                        piece = self.pieces[at]
-                        step = 1 if piece.size % 4 else 4
-                        place = (end - piece.size) // step * step
-                        while place >= before.end and not any(image().read(place + piece.size, end - place - piece.size)):
-                            if image().read(place, piece.size) == piece.data:
-                                self.pieces[at], end = piece._replace(rva=place), place
-                                break
-                            place -= step
 
     def order(self, pieces: list[Piece]) -> None:
         """What does not stand where LINK would put it."""

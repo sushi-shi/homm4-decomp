@@ -18,7 +18,7 @@ namespace player_filtered_event_details
 
 int const k_map_format_version = 0;
 
-} // namespace player_filtered_event_details
+}
 
 namespace timed_event_details
 {
@@ -35,7 +35,7 @@ inline int to_player_filtered_map_format_version(int)
 	return 0;
 }
 
-} // namespace timed_event_details
+}
 
 namespace triggerable_event_details
 {
@@ -47,7 +47,7 @@ inline int to_base_map_format_version(int)
 	return 0;
 }
 
-} // namespace triggerable_event_details
+}
 
 namespace continuous_event_details
 {
@@ -59,7 +59,7 @@ inline int to_base_map_format_version(int)
 	return 0;
 }
 
-} // namespace continuous_event_details
+}
 
 namespace placed_event_details
 {
@@ -78,9 +78,9 @@ inline int to_player_filtered_map_format_version(int)
 	return 0;
 }
 
-} // namespace placed_event_details
+}
 
-} // namespace
+}
 
 // Evidence: the callers of the next three functions have them inline, so the linker dropped their own copies.
 bool t_global_player_filtered_event::read(std::streambuf& stream, int version)

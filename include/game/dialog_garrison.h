@@ -15,6 +15,7 @@
 #include <string>
 
 class t_adventure_frame;
+class t_bitmap_group_cache;
 
 class t_dialog_garrison : public t_window, public t_adventure_frame_listener
 {
@@ -47,5 +48,7 @@ protected:
 	t_counted_ptr<t_army>                            m_army;
 	t_counted_ptr<t_creature_array_window>           m_army_window;
 };
+
+extern t_bitmap_group_cache k_garrison_bitmaps;
 
 #endif

@@ -26,8 +26,8 @@ protected:
 	                                  t_adventure_frame* frame, t_army* army);
 
 private:
-	int          m_cost_type; // 0 for gold, 1 for gems
-	t_bool_array m_unknown_50; // written, but used by nothing here
+	int          m_cost_type;    // 0 for gold, 1 for gems
+	t_bool_array m_unused_flags; // read and saved, but nothing puts a value in or asks for one
 };
 
 #endif

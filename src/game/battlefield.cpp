@@ -334,18 +334,17 @@ static void flatten_castle(t_combat_castle const& castle, std::vector<t_cached_p
 // The first row before the castle.
 static int find_castle_row(t_combat_castle const& castle, std::vector<t_cached_ptr<t_compound_object_model> > const& models)
 {
-	int                                      result = 0;
 	std::vector<t_combat_castle_item> const& items = castle.get_objects();
 	t_map_point_2d                           position;
-	int                                      row = 0;
 	t_cached_ptr<t_compound_object_model>    model;
+	int                                      result = 0;
 
 	for (int i = 0; i < items.size(); i++)
 	{
 		model = models[i];
 
 		position = items[i].position;
-		row = model->get_footprint_size().row + (position.row >> 4);
+		int row = model->get_footprint_size().row + (position.row >> 4);
 		if (row > result)
 			result = row;
 	}
@@ -5151,11 +5150,10 @@ static void check_transparency(t_abstract_combat_object& object, t_battlefield& 
 VA(0x005764b0, 0x1ac)
 void t_battlefield::set_transparency()
 {
+	t_combat_creature_list::const_iterator    selected;
+	t_combat_creature_list::const_iterator    selected_stop = m_selected_creatures.end();
 	t_combat_creature_list::iterator          position = m_creatures.begin();
 	t_combat_creature_list::iterator          stop = m_creatures.end();
-	t_combat_creature_list::iterator          selected;
-	t_combat_creature_list::iterator          selected_stop = m_selected_creatures.end();
-	t_stationary_combat_object_list::iterator object;
 	t_screen_rect                             rect;
 	std::vector<t_screen_rect>                rects;
 	std::vector<int>                          depths;
@@ -5169,9 +5167,10 @@ void t_battlefield::set_transparency()
 	for (; position != stop; position++)
 		check_transparency(**position, *this, rects, depths);
 
+	t_stationary_combat_object_list::iterator object = m_stationary_objects.begin();
 	t_stationary_combat_object_list::iterator object_stop = m_stationary_objects.end();
 
-	for (object = m_stationary_objects.begin(); object != object_stop; object++)
+	for (; object != object_stop; object++)
 		check_transparency(**object, *this, rects, depths);
 }
 
@@ -5793,9 +5792,9 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 	m_is_sea_battle = get<char>(stream) != 0;
 	m_is_town_battle = context->get_town() != 0;
 	m_last_side_is_defender = get<char>(stream) != 0;
-	stream.sgetn((char*)m_morale_changes, sizeof(m_morale_changes));
+	::read(stream, m_morale_changes, sizeof(m_morale_changes));
 	if (version >= 1)
-		stream.sgetn((char*)m_retreat_checked, sizeof(m_retreat_checked));
+		::read(stream, m_retreat_checked, sizeof(m_retreat_checked));
 	else
 		memset(m_retreat_checked, 0, sizeof(m_retreat_checked));
 	if (version < 5)
@@ -5833,7 +5832,7 @@ bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 		m_attackable_obstacles.push_back(obstacle);
 	}
 	m_gate = reader.read_gate();
-	stream.sgetn((char*)m_initial_hits, sizeof(m_initial_hits));
+	::read(stream, m_initial_hits, sizeof(m_initial_hits));
 	count = get<unsigned int>(stream);
 	while (count-- != 0)
 	{
@@ -5959,8 +5958,8 @@ bool t_battlefield::write(std::streambuf& stream) const
 	put<char>(stream, m_cursor_mode);
 	put<char>(stream, m_is_sea_battle);
 	put<char>(stream, m_last_side_is_defender);
-	stream.sputn((char const*)m_morale_changes, sizeof(m_morale_changes));
-	stream.sputn((char const*)m_retreat_checked, sizeof(m_retreat_checked));
+	::write(stream, m_morale_changes, sizeof(m_morale_changes));
+	::write(stream, m_retreat_checked, sizeof(m_retreat_checked));
 	put<long>(stream, m_next_battlefield_id);
 	put<long>(stream, m_next_stationary_object_id);
 	put<unsigned short>(stream, t_abstract_combat_object::get_version());
@@ -5991,7 +5990,7 @@ bool t_battlefield::write(std::streambuf& stream) const
 	for (; obstacle != m_attackable_obstacles.end(); ++obstacle)
 		writer.write(*obstacle);
 	writer.write(m_gate);
-	stream.sputn((char const*)m_initial_hits, sizeof(m_initial_hits));
+	::write(stream, m_initial_hits, sizeof(m_initial_hits));
 
 	t_combat_creature_list::const_iterator creature = m_selected_creatures.begin();
 

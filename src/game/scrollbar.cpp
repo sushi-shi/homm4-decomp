@@ -119,18 +119,19 @@ void t_scrollbar::mouse_leaving(t_window* old_window, t_window* new_window, t_mo
 VA(0x0083b050, 0x82)
 void t_scrollbar::mouse_move(t_mouse_event const& event)
 {
-	if (!m_is_dragging)
-		return;
-	if (!event.left_button)
+	if (m_is_dragging)
 	{
-		m_is_dragging = false;
-		return;
+		if (!event.left_button)
+		{
+			m_is_dragging = false;
+			return;
+		}
+		if (event.point != get_mouse_position(this))
+			return;
+		if (!is_point_in_rect(event.point, m_rect))
+			return;
+		drag(event.point);
 	}
-	if (event.point != get_mouse_position(this))
-		return;
-	if (!is_point_in_rect(event.point, m_rect))
-		return;
-	drag(event.point);
 }
 
 VA(0x0083b0e0, 0x2d)

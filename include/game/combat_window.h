@@ -160,6 +160,7 @@ private:
 	void create_displays(t_window* background);
 	void defend_click(t_button* button);
 	void initialize();
+	void melee_click(t_button* button);
 	void net_action_started(t_network_message* message);
 	void net_auto_combat_off(t_network_message* message);
 	void net_begin_move(t_network_message* message);

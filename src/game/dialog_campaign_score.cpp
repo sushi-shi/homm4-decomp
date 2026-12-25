@@ -158,7 +158,7 @@ void t_dialog_campaign_score::create_buttons()
 	{
 		t_bitmap_layer const& layer = (*m_bitmaps)[i];
 
-		if (_strnicmp(layer.get_name().c_str(), "line_", 5) != 0)
+		if (strnicmp(layer.get_name().c_str(), "line_", 5) != 0)
 			continue;
 
 		t_line_display display;

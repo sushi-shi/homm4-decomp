@@ -122,7 +122,7 @@ namespace
 	};
 
 	DATA(0x00a4cc28)
-	int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
+	static int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
 
 	DATA(0x00a8eff0)
 	t_register_with_type<t_adv_dwelling> g_dwelling_registration(k_adv_object_creature_dwelling);

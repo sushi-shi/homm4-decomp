@@ -14,6 +14,7 @@
 class t_adventure_frame;
 class t_bitmap_layer_window;
 class t_button;
+class t_external_string;
 class t_scrollbar;
 class t_text_window;
 
@@ -52,5 +53,7 @@ private:
 	t_scrollbar*                        m_scrollbar;
 	t_counted_ptr<t_town>               m_town;
 };
+
+extern t_external_string const k_text_class_level;
 
 #endif

@@ -31,6 +31,8 @@ namespace t_adventure_event_functions
 	VA(0x00499020, 0x22d)
 	t_counted_ptr<t_memory_buffer_counted> create_event_buffer(t_adventure_object* object)
 	{
+		assert(object != 0);
+
 		t_counted_ptr<t_memory_buffer_counted> buffer = new t_memory_buffer_counted(k_memory_event_buffer_size);
 
 		{
@@ -69,6 +71,8 @@ namespace t_adventure_event_functions
 	VA(0x00499570, 0x300)
 	void read_object_from_state_cache(t_adventure_object* object, t_counted_ptr<t_memory_buffer_counted> buffer)
 	{
+		assert(object != 0);
+
 		t_inflate_filter filter(*buffer, k_compression);
 		int              version = object->get_version();
 		t_army*          army = dynamic_cast<t_army*>(object);
@@ -202,7 +206,9 @@ bool t_adventure_event_base::write(std::streambuf& stream)
 VA(0x00499be0, 0x1d)
 void t_adventure_event_base::update()
 {
-	if (!m_is_finished && m_end_time < get_time())
+	if (m_is_finished)
+		return;
+	if (m_end_time < get_time())
 		finished();
 }
 

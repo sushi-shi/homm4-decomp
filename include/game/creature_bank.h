@@ -17,14 +17,6 @@
 
 struct t_creature_pair
 {
-	t_creature_pair()
-	{
-	}
-	t_creature_pair(t_creature_type new_type, int new_amount)
-		: type(new_type), amount(new_amount)
-	{
-	}
-
 	t_creature_type type;
 	int             amount;
 };

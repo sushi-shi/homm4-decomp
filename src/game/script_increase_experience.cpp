@@ -62,7 +62,7 @@ static bool is_in_army(t_hero const* hero, t_creature_array const* army)
 	return false;
 }
 
-VA(0x0082D570, 0x51)
+VA(0x0082d570, 0x51)
 t_player* get_hero_owner(t_hero const* hero, t_creature_array const* army, t_player* player,
                          t_creature_array const* other_army, t_player* other_player)
 {
@@ -75,7 +75,7 @@ t_player* get_hero_owner(t_hero const* hero, t_creature_array const* army, t_pla
 	return owner;
 }
 
-VA(0x0082D5D0, 0x1a2)
+VA(0x0082d5d0, 0x1a2)
 void t_script_increase_experience::execute(t_script_context_hero const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -93,7 +93,7 @@ void t_script_increase_experience::execute(t_script_context_hero const& context,
 	}
 }
 
-VA(0x0082D820, 0x14a)
+VA(0x0082d820, 0x14a)
 void t_script_increase_experience::execute(t_script_context_town const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -110,7 +110,7 @@ void t_script_increase_experience::execute(t_script_context_town const& context,
 	}
 }
 
-VA(0x0082D970, 0x12c)
+VA(0x0082d970, 0x12c)
 void t_script_increase_experience::execute(t_script_context_army const& context,
                                            t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -123,7 +123,7 @@ void t_script_increase_experience::execute(t_script_context_army const& context,
 		                                              context.other_army, context.other_player));
 }
 
-VA(0x0082DAA0, 0xe3)
+VA(0x0082daa0, 0xe3)
 void t_script_increase_experience::make_adjustment(t_adventure_map* map, t_hero* hero,
                                                    t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -132,7 +132,7 @@ void t_script_increase_experience::make_adjustment(t_adventure_map* map, t_hero*
 		hero->add_experience(get_adjustment());
 }
 
-VA(0x0082DCF0, 0xec)
+VA(0x0082dcf0, 0xec)
 void t_script_increase_experience::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_increase_experience_execution_context const* context = dynamic_cast<t_increase_experience_execution_context const*>(execution.get());
@@ -141,7 +141,7 @@ void t_script_increase_experience::add_icons(t_basic_dialog* dialog, t_counted_p
 		dialog->add_experience(context->get_experience(), context->get_hero().get());
 }
 
-VA(0x0082DDE0, 0x288)
+VA(0x0082dde0, 0x288)
 void t_script_increase_experience::finish_execute(t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_increase_experience_execution_context const* context = dynamic_cast<t_increase_experience_execution_context const*>(execution.get());
@@ -162,7 +162,7 @@ void t_script_increase_experience::finish_execute(t_counted_ptr<t_script_action_
 	}
 }
 
-VA(0x0082E0B0, 0xda)
+VA(0x0082e0b0, 0xda)
 void t_script_increase_experience_level::make_adjustment(t_adventure_map* map, t_hero* hero,
                                                          t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -177,7 +177,7 @@ void t_script_increase_experience_level::make_adjustment(t_adventure_map* map, t
 	execution = new t_increase_experience_execution_context(hero, experience, map);
 }
 
-VA(0x0082E190, 0xec)
+VA(0x0082e190, 0xec)
 void t_script_increase_experience_level::add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_increase_experience_execution_context const* context = dynamic_cast<t_increase_experience_execution_context const*>(execution.get());
@@ -186,7 +186,7 @@ void t_script_increase_experience_level::add_icons(t_basic_dialog* dialog, t_cou
 		dialog->add_experience(context->get_experience(), context->get_hero().get());
 }
 
-VA(0x0082E280, 0x1a2)
+VA(0x0082e280, 0x1a2)
 void t_script_increase_experience_level::execute(t_script_context_hero const& context,
                                                  t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -204,7 +204,7 @@ void t_script_increase_experience_level::execute(t_script_context_hero const& co
 	}
 }
 
-VA(0x0082E430, 0x14a)
+VA(0x0082e430, 0x14a)
 void t_script_increase_experience_level::execute(t_script_context_town const& context,
                                                  t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -221,7 +221,7 @@ void t_script_increase_experience_level::execute(t_script_context_town const& co
 	}
 }
 
-VA(0x0082E580, 0x12c)
+VA(0x0082e580, 0x12c)
 void t_script_increase_experience_level::execute(t_script_context_army const& context,
                                                  t_counted_ptr<t_script_action_execution_context>& execution) const
 {
@@ -234,7 +234,7 @@ void t_script_increase_experience_level::execute(t_script_context_army const& co
 		                                              context.other_army, context.other_player));
 }
 
-VA(0x0082E6B0, 0x283)
+VA(0x0082e6b0, 0x283)
 void t_script_increase_experience_level::finish_execute(t_counted_ptr<t_script_action_execution_context> execution) const
 {
 	t_increase_experience_execution_context const* context = dynamic_cast<t_increase_experience_execution_context const*>(execution.get());

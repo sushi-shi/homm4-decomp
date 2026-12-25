@@ -4,7 +4,6 @@
 #include "battlefield_cell.h"
 
 #include "abstract_tile.h"
-#include "attackable_object.h"
 #include "battlefield_size.h"
 #include "combat_creature.h"
 #include "stationary_combat_object.h"

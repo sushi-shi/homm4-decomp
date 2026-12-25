@@ -1,6 +1,6 @@
 // Angles in degrees, and the eight directions of the isometric map.
 //
-// Evidence: get_direction (0x0051EDD0) rounds an angle to a multiple of 45.
+// Evidence: get_direction (0x0051edd0) rounds an angle to a multiple of 45.
 #ifndef ANGLE_H
 #define ANGLE_H
 

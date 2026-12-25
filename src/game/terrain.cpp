@@ -179,7 +179,7 @@ t_terrain_type get_terrain_type(std::string const& keyword)
 {
 	for (int terrain = 0; terrain < k_terrain_count; terrain++)
 	{
-		if (_strcmpi(keyword.c_str(), k_terrain_keyword[terrain]) == 0)
+		if (stricmp(keyword.c_str(), k_terrain_keyword[terrain]) == 0)
 			return static_cast<t_terrain_type>(terrain);
 	}
 	return k_terrain_count;

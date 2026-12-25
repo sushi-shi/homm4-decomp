@@ -6,9 +6,11 @@
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
+#include "army_dialog_base.h"
 #include "basic_dialog.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
+#include "blacksmith_window.h"
 #include "building_traits.h"
 #include "button.h"
 #include "button_cache.h"
@@ -40,10 +42,6 @@
 
 #include "va.h"
 
-
-extern t_external_string const k_hotkey_buy;
-extern t_external_string const k_text_infinity_abbreviation;
-extern t_external_string const k_text_not_applicable;
 
 DATA(0x00aa62d0)
 t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");

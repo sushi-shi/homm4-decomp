@@ -174,8 +174,6 @@ def forms(owner: object, body: list, reference: bool = False, constructor: bool 
                 found.append(("value", [negate(tail)]))
     elif tail is not None and len(guards) == len(lead) and all(value for _, value in guards):
         found += chosen(guards, tail)
-        if weight(tail) >= 5:
-            found.append(("value", [tail]))
     elif not any(map(has_return, lead)):
         found.append(("statements", lead))
         # T x; x = f; return g(x);  is  g(f)

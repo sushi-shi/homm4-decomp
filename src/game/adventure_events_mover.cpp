@@ -30,7 +30,7 @@ t_adventure_event_mover::t_adventure_event_mover(t_army* army, t_adventure_path 
 	else if (m_path.size() >= 1)
 	{
 		m_start = start;
-		m_destination = m_path.front();
+		m_destination = m_path[0];
 		m_direction = army->get_direction();
 		m_first_direction = m_path[m_path.size() - 1].direction;
 	}

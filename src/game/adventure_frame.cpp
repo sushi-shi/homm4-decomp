@@ -124,12 +124,6 @@
 
 #include "va.h"
 
-struct t_creature_cheat
-{
-	int             menu_item;
-	t_creature_type type;
-};
-
 extern t_animation_cache g_sample_cursor;
 static void        execute_learn_skill_cheat(std::pair<t_army*, t_hero*> army_and_hero, t_skill skill);
 static bool        possible_skill_cheat(t_hero* hero, t_skill_type primary_skill);
@@ -3415,9 +3409,12 @@ void t_adventure_frame::replay_turn()
 	}
 }
 
-// The creatures that the menu of the cheats has.
+DATA(0x009793f8)
+static unsigned long const k_no_sender = 0; // the messages of the connection itself
+
+// The creatures of the cheat menu. Rows of command and t_creature_type: VC6 would put an array of structures at a multiple of 8.
 DATA(0x009793fc)
-static t_creature_cheat const k_creature_cheats[] = {
+static int const k_creature_cheats[][2] = {
 	{ 0x801b, k_creature_peasant },
 	{ 0x801c, k_creature_crossbowman },
 	{ 0x801d, k_creature_squire },
@@ -3543,10 +3540,10 @@ void disable_newer_creature_cheats()
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		t_creature_type type = k_creature_cheats[i].type;
+		t_creature_type type = (t_creature_type)k_creature_cheats[i][1];
 
 		if (get_traits(type).expansion > get_installed_expansion())
-			enable_menu_item(k_creature_cheats[i].menu_item, false);
+			enable_menu_item(k_creature_cheats[i][0], false);
 	}
 }
 
@@ -3684,9 +3681,9 @@ bool create_creature_cheat(int command, t_creature_array& army)
 {
 	for (int i = 0; i < k_creature_cheat_count; i++)
 	{
-		if (k_creature_cheats[i].menu_item == command)
+		if (k_creature_cheats[i][0] == command)
 		{
-			t_creature_type type = k_creature_cheats[i].type;
+			t_creature_type type = (t_creature_type)k_creature_cheats[i][1];
 
 			if (get_traits(type).expansion <= get_installed_expansion())
 				army.add(type, 20, -1);
@@ -4435,9 +4432,6 @@ void t_adventure_frame::view_world()
 
 	dialog->run_modal(false);
 }
-
-DATA(0x009793f8)
-static unsigned long const k_no_sender = 0; // the messages of the connection itself
 
 VA(0x004c0920, 0x524)
 bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message)
@@ -5580,7 +5574,7 @@ struct t_saved_player
 };
 
 DATA(0x00a98420)
-static t_saved_player s_saved_players[k_max_players];
+static t_saved_player s_saved_players[k_player_color_count];
 
 VA(0x004c6500, 0x11c)
 void t_adventure_frame::toggle_players_as_ai(bool enabled)

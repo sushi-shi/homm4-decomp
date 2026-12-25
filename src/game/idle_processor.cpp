@@ -52,6 +52,7 @@ unsigned long t_idle_processor::run()
 
 	if (delay > 0)
 	{
+		// The timer of Windows comes late.
 		delay -= 5;
 		if (delay < 0)
 			delay = 0;
@@ -90,7 +91,8 @@ t_idle_processor::t_idle_processor(unsigned long suspend_count, unsigned long de
 	insert();
 }
 
-// Dead in retail (never called): it forgets the list of the running processors.
+// Dead in retail (never called): it forgets m_running_processors, which the
+// destructor uses.
 t_idle_processor::t_idle_processor(t_idle_processor const& other)
 	: m_suspend_count(other.m_suspend_count)
 {

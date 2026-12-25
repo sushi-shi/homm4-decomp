@@ -2685,7 +2685,7 @@ int t_hero::get_skill_power(t_skill_type skill) const
 
 // Retail bug: an event that removes itself is replaced only in the copy of the pointer. The hero
 // keeps it, and it runs again at the next combat. The other three kinds of events had the same
-// error in 2002; there Complete has a reference.
+// error in the debug build; there Complete has a reference.
 VA(0x00732280, 0x18e)
 void t_hero::execute_script(t_hero_scriptable_event event_type, t_script_context_hero const& context)
 {

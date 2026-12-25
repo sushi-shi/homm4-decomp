@@ -23,8 +23,8 @@
 
 class t_map_header;
 
-extern t_external_string const k_text_difficulty_names[k_difficulty_count];
-extern t_external_string const k_text_difficulty_help[k_difficulty_count];
+extern t_external_string const k_difficult_balloon_help[k_difficulty_count];
+extern t_external_string const k_difficulty_help[k_difficulty_count];
 
 // The pictures of a button, which have the color of a player.
 struct t_color_button_images

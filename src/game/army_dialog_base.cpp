@@ -1303,14 +1303,20 @@ void t_army_dialog_base::begin_artifact_drag(t_drag_artifact_source* window)
 	t_artifact_slot   slot = window->get_slot();
 	t_creature_stack* stack = window->get_stack();
 
-	if (m_selected_army != 0 && is_restricted(m_selected_army))
+	t_creature_array* army = get_selected_army();
+
+	assert(army != 0);
+	if (army != 0 && is_restricted(army))
 		return;
 	if (slot == k_artifact_slot_none)
 		artifact = stack->remove_backpack(window->get_backpack_slot());
 	else
 		artifact = stack->get_hero()->remove(slot);
 	update_artifacts();
-	begin_drag(new t_drag_artifact(artifact, window));
+
+	t_drag_artifact* drag = new t_drag_artifact(artifact, window);
+
+	begin_drag(drag);
 	highlight_artifact_slots();
 }
 
@@ -1320,21 +1326,20 @@ void t_army_dialog_base::highlight_artifact_slots()
 	t_drag_artifact*       drag = dynamic_cast<t_drag_artifact*>(get_drag_object());
 	t_stack_with_backpack* stack = get_selected_stack();
 	t_hero*                hero = 0;
-	int                    i;
 
 	if (stack != 0)
 		hero = stack->get_hero();
 	if (drag != 0 && hero != 0)
 	{
-		for (i = 0; i < k_artifact_slot_count; i++)
-			m_slot_highlights[i]->set_visible(can_accept(drag, m_artifact_windows[i]));
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
+			m_slot_highlights[slot]->set_visible(can_accept(drag, m_artifact_windows[slot]));
 	}
 	else
 	{
-		for (i = 0; i < k_artifact_slot_count; i++)
+		for (t_artifact_slot slot = k_artifact_slot_bow; slot < k_artifact_slot_count; enum_incr(slot))
 		{
-			if (m_slot_highlights[i] != 0)
-				m_slot_highlights[i]->set_visible(false);
+			if (m_slot_highlights[slot].get() != 0)
+				m_slot_highlights[slot]->set_visible(false);
 		}
 	}
 }
@@ -1352,9 +1357,13 @@ bool t_army_dialog_base::can_accept(t_drag_artifact* drag, t_drag_artifact_sourc
 		return true;
 
 	t_hero*         hero = window->get_stack()->get_hero();
-	t_artifact_slot artifact_slot = get_slot(drag->get_artifact().get_icon());
+	t_artifact&     artifact = drag->get_artifact();
+	t_artifact_slot artifact_slot = get_slot(artifact.get_icon());
 
-	if (m_selected_army != 0 && is_restricted(m_selected_army))
+	t_creature_array* army = get_selected_army();
+
+	assert(army != 0);
+	if (army != 0 && is_restricted(army))
 	{
 		if (hero->get_artifact(slot).get_icon() != k_artifact_none)
 			return false;
@@ -1438,16 +1447,36 @@ bool t_army_dialog_base::key_down(t_key_event event)
 {
 	if (event.check_key_event(' ', 0))
 	{
-		m_frame->get_map();
-		if (m_creature_window != 0 && m_creature_window->get_army() != 0 && m_army_window != 0
+		t_adventure_map* map = m_frame->get_map();
+		int              player_number = map->get_local_player_number();
+
+		if (m_creature_window.get() != 0 && m_creature_window->get_army() != 0 && m_army_window.get() != 0
 		    && m_army_window->get_army() != 0 && !is_restricted(false) && !is_restricted(true))
 			m_creature_window->swap(m_army_window);
 		return true;
 	}
-	if (event.code != k_key_right && event.code != k_keypad_6)
+	if (event.code == k_key_right || event.code == k_keypad_6)
 	{
-		if (event.code != k_key_left && event.code != k_keypad_4)
-			return t_window::key_down(event);
+		if (g_game_keys[k_game_key_right])
+		{
+			if (m_army_is_active && m_army_window != 0)
+			{
+				if (m_army_window->select_next())
+				{
+					m_army_is_active = false;
+					m_creature_window->select_first_valid(0, false);
+				}
+			}
+			else if (m_creature_window->select_next() && m_army_window != 0)
+			{
+				m_army_is_active = true;
+				m_army_window->select_first_valid(0, false);
+			}
+		}
+		return true;
+	}
+	if (event.code == k_key_left || event.code == k_keypad_4)
+	{
 		if (g_game_keys[k_game_key_left])
 		{
 			if (m_army_is_active && m_army_window != 0)
@@ -1466,23 +1495,7 @@ bool t_army_dialog_base::key_down(t_key_event event)
 		}
 		return true;
 	}
-	if (g_game_keys[k_game_key_right])
-	{
-		if (m_army_is_active && m_army_window != 0)
-		{
-			if (m_army_window->select_next())
-			{
-				m_army_is_active = false;
-				m_creature_window->select_first_valid(0, false);
-			}
-		}
-		else if (m_creature_window->select_next() && m_army_window != 0)
-		{
-			m_army_is_active = true;
-			m_army_window->select_first_valid(0, false);
-		}
-	}
-	return true;
+	return t_window::key_down(event);
 }
 
 VA(0x00538090, 0x3d)

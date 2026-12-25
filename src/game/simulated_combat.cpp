@@ -214,7 +214,7 @@ int t_simulated_combat_creature::get_damage(t_simulated_combat_creature const& t
 	damage *= get_damage_modifier(target, ranged);
 	if (damage < 1.0)
 		damage = 1.0;
-	return (int)damage;
+	return static_cast<int>(damage);
 }
 
 void t_simulated_combat_creature::process_new_turn()
@@ -300,19 +300,19 @@ void t_simulated_combat_creature::set_spell(t_spell spell, t_combat_action_messa
 	switch (type)
 	{
 	case k_ai_spell_blessing:
-		set_enchantment(spell, (int)(value + 100.0), 100);
+		set_enchantment(spell, static_cast<int>(value + 100.0), 100);
 		break;
 	case k_ai_spell_curse:
-		set_enchantment(spell, 100, (int)(value + 100.0));
+		set_enchantment(spell, 100, static_cast<int>(value + 100.0));
 		break;
 	case k_ai_spell_healing:
-		heal((int)value);
+		heal(static_cast<int>(value));
 		return;
 	case k_ai_spell_resurrection:
-		resurrect((int)value);
+		resurrect(static_cast<int>(value));
 		return;
 	}
-	effect.power = (int)value;
+	effect.power = static_cast<int>(value);
 	effect.is_active = true;
 }
 
@@ -354,7 +354,7 @@ void t_simulated_combat_creature::cast_spell_on(t_spell spell, t_simulated_comba
 		power *= m_spell_offense;
 		break;
 	}
-	target.set_spell(spell, (int)power, k_spell_source_cast);
+	target.set_spell(spell, static_cast<int>(power), k_spell_source_cast);
 }
 
 VA(0x008462f0, 0x342)
@@ -385,7 +385,7 @@ t_simulated_combat::t_simulated_combat(t_creature_array& attacker, t_player* att
 	add_creatures(defender, m_creatures, true, random(85, 115) * 0.01, *m_grail_data[1], defender_magic_dampener);
 	m_leaders[0] = &attacker.get_leader();
 	m_leaders[1] = &defender.get_leader();
-	m_result = (t_combat_result)-1;
+	m_result = k_combat_result_none;
 	m_location = location;
 	m_town = town;
 	m_at_sea = false;
@@ -418,7 +418,7 @@ t_simulated_combat::t_simulated_combat(t_creature_array** armies, t_player** pla
 		m_players[i] = players[i];
 		m_leaders[i] = &armies[i]->get_leader();
 	}
-	m_result = (t_combat_result)-1;
+	m_result = k_combat_result_none;
 	m_location = location;
 	m_town = town;
 	m_at_sea = at_sea;
@@ -439,7 +439,7 @@ VA(0x00846e90, 0x91)
 static int get_spell_damage(t_simulated_combat_creature const& caster, t_spell spell, t_simulated_combat_creature const& target,
                             int power)
 {
-	int damage = (int)(power * caster.get_spell_offense() * (100 - target.get_magic_resistance(spell))
+	int damage = static_cast<int>(power * caster.get_spell_offense() * (100 - target.get_magic_resistance(spell))
 	                   / (target.get_spell_defense() * 100.0));
 	int hits = target.get_total_hits();
 
@@ -528,7 +528,7 @@ void t_simulated_combat::cast_spell(t_simulated_combat_creature& caster, t_spell
 		double damage = caster.get_spell_power(spell, -1) * caster.get_spell_offense() * target->get_hit_points();
 
 		damage = damage * (100 - target->get_magic_resistance(spell)) / (target->get_spell_defense() * 100.0);
-		target->add_wounds((int)damage, m_turns);
+		target->add_wounds(static_cast<int>(damage), m_turns);
 		break;
 	}
 	default:
@@ -773,7 +773,7 @@ static int get_summoning_value(t_simulated_combat_creature const& caster, t_spel
 {
 	t_creature_type type = get_summoned_creature(spell);
 	double          offense = caster.get_spell_offense();
-	int             count = (int)(caster.get_spell_power(spell, -1) * offense);
+	int             count = static_cast<int>(caster.get_spell_power(spell, -1) * offense);
 
 	if (type == k_creature_none)
 	{
@@ -798,7 +798,7 @@ int t_simulated_combat::choose_spell(t_simulated_combat_creature const& caster, 
 	spell = k_spell_none;
 	target = 0;
 	second_target = 0;
-	for (t_spell new_spell = (t_spell)0; new_spell < k_spell_count; enum_incr(new_spell))
+	for (t_spell new_spell = t_spell(0); new_spell < k_spell_count; enum_incr(new_spell))
 	{
 		if (!caster.can_cast(new_spell))
 			continue;
@@ -934,14 +934,14 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	switch (get_ai_spell_type(spell))
 	{
 	case k_ai_spell_blessing:
-		return get_enchantment_value(caster, spell, target, (int)(target.get_total_hits() * get_ai_spell_value(spell) * 0.005),
-		                             m_has_casters);
+		return get_enchantment_value(caster, spell, target,
+		                             static_cast<int>(target.get_total_hits() * get_ai_spell_value(spell) * 0.005), m_has_casters);
 	case k_ai_spell_curse:
 	{
 		int strength = get_ai_spell_value(spell);
 
 		if (!affects_magic(spell))
-			strength = (int)(strength / target.get_spell_defense());
+			strength = static_cast<int>(strength / target.get_spell_defense());
 
 		int value = (target.get_total_hits() - target.get_total_hits() * 100 / (strength + 100)) / 2;
 
@@ -954,7 +954,7 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	case k_ai_spell_healing:
 	{
 		double offense = caster.get_spell_offense();
-		int    value = (int)(caster.get_spell_power(spell, -1) * offense);
+		int    value = static_cast<int>(caster.get_spell_power(spell, -1) * offense);
 
 		if (value > target.get_wounds())
 			value = target.get_wounds();
@@ -963,7 +963,7 @@ int t_simulated_combat::get_spell_target_value(t_simulated_combat_creature const
 	case k_ai_spell_resurrection:
 	{
 		double offense = caster.get_spell_offense();
-		int    value = (int)(caster.get_spell_power(spell, -1) * offense);
+		int    value = static_cast<int>(caster.get_spell_power(spell, -1) * offense);
 		int    missing = target.get_original_number() * target.get_hit_points() - target.get_total_hits();
 
 		if (missing < value)
@@ -985,7 +985,7 @@ static int get_enchantment_value(t_simulated_combat_creature const& caster, t_sp
 	if (affects_defense(spell) && (!affects_magic(spell) || has_casters[!target.belongs_to_defender()]))
 		result += value;
 	if (!affects_magic(spell))
-		result = (int)(caster.get_spell_offense() * result);
+		result = static_cast<int>(caster.get_spell_offense() * result);
 	return result;
 }
 
@@ -997,7 +997,7 @@ void t_simulated_combat::initialize()
 	t_town_image_level                         level;
 	bool                                       defender;
 
-	m_result = (t_combat_result)-1;
+	m_result = k_combat_result_none;
 	m_turns = 1;
 	memset(m_has_casters, 0, sizeof(m_has_casters));
 	for (i = 0; i < 2; i++)

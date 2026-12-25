@@ -1125,7 +1125,7 @@ namespace
 		g_water_color = convert_to_16_bit(0, 0, 255);
 	}
 
-	inline unsigned short get_passability_color(int color)
+	inline unsigned short get_passability_color(t_passability_color color)
 	{
 		switch (color)
 		{
@@ -1151,13 +1151,13 @@ namespace
 
 		compute_tile_passability_info(adventure_map, point, info);
 
-		int color = info.is_impassable ? k_passability_color_impassable
-		          : info.is_water      ? k_passability_color_water
-		                               : k_passability_color_none;
-		int top_left_color = info.top_left_edge_trigger ? k_passability_color_trigger : color;
-		int top_right_color = info.top_right_edge_trigger ? k_passability_color_trigger : color;
-		int bottom_left_color = info.bottom_left_edge_trigger ? k_passability_color_trigger : color;
-		int bottom_right_color = info.bottom_right_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color color = info.is_impassable ? k_passability_color_impassable
+		                          : info.is_water      ? k_passability_color_water
+		                                               : k_passability_color_none;
+		t_passability_color top_left_color = info.top_left_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color top_right_color = info.top_right_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color bottom_left_color = info.bottom_left_edge_trigger ? k_passability_color_trigger : color;
+		t_passability_color bottom_right_color = info.bottom_right_edge_trigger ? k_passability_color_trigger : color;
 
 		if (top_left_color == k_passability_color_none && top_right_color == k_passability_color_none
 		    && bottom_left_color == k_passability_color_none && bottom_right_color == k_passability_color_none)
@@ -4826,16 +4826,15 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 		side_y = next_side_y;
 		if (point.x >= tile_pos.x)
 		{
-			tile_pos.x += half_width;
 			tile_point.column++;
-			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x += half_width;
 		}
 		else
 		{
-			tile_pos.x -= half_width;
 			tile_point.row++;
-			tile_pos.y += k_adventure_tile_height / 2;
+			tile_pos.x -= half_width;
 		}
+		tile_pos.y += k_adventure_tile_height / 2;
 	}
 }
 

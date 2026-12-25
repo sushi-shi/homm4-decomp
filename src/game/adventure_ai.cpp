@@ -101,7 +101,7 @@ int const k_caravan_movement = 3000; // of a caravan in a day
 
 bool is_fixed_army(t_creature_array const& army)
 {
-	return army.get_patrol_radius() != -1 || army.get_importance() != 0;
+	return army.get_patrol_radius() != -1 || army.get_importance() != k_ai_importance_normal;
 }
 
 void apply_locks(t_creature_array const& army, std::bitset<t_creature_array::k_size>& locks)
@@ -188,7 +188,7 @@ void build_artifact_list(t_creature_stack& stack, t_artifact_list& artifacts)
 
 	if (hero == 0)
 		return;
-	for (t_artifact_slot slot = (t_artifact_slot)0; slot < k_artifact_slot_count; enum_incr(slot))
+	for (t_artifact_slot slot = t_artifact_slot(0); slot < k_artifact_slot_count; enum_incr(slot))
 	{
 		t_artifact const& artifact = hero->get_artifact(slot);
 
@@ -218,7 +218,7 @@ int offset_to_direction(int row_offset, int column_offset, double& angle)
 
 	double value = (angle + k_pi) / k_two_pi * k_direction_count;
 	double fraction = modf(value, &whole);
-	int    result = (int)whole;
+	int    result = static_cast<int>(whole);
 
 	if (fraction > 0.5)
 		result++;
@@ -901,7 +901,8 @@ void t_adventure_ai::calculate_threat()
 		t_player*             owner = army->get_owner();
 
 		// Retail bug: the last condition is never true, because it compares the kind of the patrol and not its radius.
-		if ((t_army*)army == m_army || owner != 0 && (owner->get_team() == m_player->get_team() || owner->is_eliminated())
+		if (army.get() == m_army
+		    || owner != 0 && (owner->get_team() == m_player->get_team() || owner->is_eliminated())
 		    || army->empty() || army->is_graveyard() || owner == 0 && army->get_patrol_type() == -1)
 			continue;
 
@@ -2809,7 +2810,7 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 	{
 		t_counted_ptr<t_town> town = *iter++;
 
-		if ((t_town*)town == destination || town->get_ai_town_data_cache()->is_threatened() || town->empty())
+		if (town.get() == destination || town->get_ai_town_data_cache()->is_threatened() || town->empty())
 			continue;
 
 		t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
@@ -3571,14 +3572,14 @@ t_int_array<6> const& t_adv_ai_data_cache::get_alignment_modifiers(t_creature_ar
 			if (stack.is_undead())
 				has_undead = true;
 		}
-		for (town = (t_town_type)0; town < k_town_type_count; enum_incr(town))
+		for (town = t_town_type(0); town < k_town_type_count; enum_incr(town))
 		{
 			if (alignments[town])
 			{
 				int         modifier = 1;
 				t_town_type other;
 
-				for (other = (t_town_type)0; other < k_town_type_count; enum_incr(other))
+				for (other = t_town_type(0); other < k_town_type_count; enum_incr(other))
 				{
 					if (alignments[other])
 						modifier += k_relationship_modifiers[get_alignment_relationship(town, other)];
@@ -3879,7 +3880,7 @@ void t_creature_purchaser::calculate_tavern_options(t_town const& town)
 		int costs[k_hero_class_basic_count];
 
 		get_hero_hiring_cost(town.get_town_type(), costs);
-		for (t_hero_class hero_class = (t_hero_class)0; hero_class < k_hero_class_basic_count; enum_incr(hero_class))
+		for (t_hero_class hero_class = t_hero_class(0); hero_class < k_hero_class_basic_count; enum_incr(hero_class))
 		{
 			int const& cost = costs[hero_class];
 

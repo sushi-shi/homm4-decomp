@@ -72,7 +72,7 @@ public:
 	t_gdi_selector(HDC dc, t_object object)
 	{
 		m_dc = dc;
-		m_old_object = reinterpret_cast<t_object>(SelectObject(dc, object));
+		m_old_object = static_cast<t_object>(SelectObject(dc, object));
 	}
 	~t_gdi_selector()
 	{

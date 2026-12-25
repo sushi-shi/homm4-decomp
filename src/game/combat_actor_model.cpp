@@ -5,7 +5,7 @@
 #include <assert.h>
 
 #include "battlefield_size.h"
-#include "actor_model_functions.h"
+#include "actor_model_impl.h"
 #include "actor_sequence.h"
 #include "actor_sequence_cache.h"
 #include "va.h"

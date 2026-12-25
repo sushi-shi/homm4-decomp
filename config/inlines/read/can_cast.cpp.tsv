@@ -1,0 +1,37 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+can_affect(const t_combat_creature &, t_spell, const t_combat_creature &)	cf32b3cc925d	h4-townwin	read beside 2002, nothing lost
+can_affect(const t_combat_creature *, t_spell, const t_combat_creature &, std::string *)	0c36aa7db22d	h4-townwin	read beside 2002, nothing lost
+can_affect(t_spell, const t_combat_creature &)	7ec27ebc7cd4	h4-townwin	read beside 2002, nothing lost
+can_affect_target(const t_abstract_combat_creature &, t_spell, const t_abstract_combat_creature &)	d6f1d0ffee6e	h4-townwin	read beside 2002, nothing lost
+can_affect_target(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	0c6089cbebf1	h4-townwin	read beside 2002, nothing lost
+can_cast(const t_combat_creature &, t_spell, const t_combat_creature &, std::string *)	3a2a9a3caa8b	h4-townwin	read beside 2002, nothing lost
+can_see(const t_combat_creature &, t_spell, const t_combat_creature &, std::string *)	058ab89987f6	h4-townwin	same length, other order; not found
+check_bodies(const t_abstract_combat_creature &, std::string *)	40ea1eb033bf	h4-townwin	read beside 2002, nothing lost
+check_cancellation(const t_abstract_combat_creature &, std::string *)	acd767a935c8	h4-townwin	read beside 2002, nothing lost
+check_creature_type(t_spell, const t_abstract_combat_creature *, const t_abstract_combat_creature &, std::string *)	0a9d89d3ef89	h4-townwin	read beside 2002, nothing lost
+check_dispel(const t_abstract_combat_creature &, std::string *)	9980b845bbd9	h4-townwin	read beside 2002, nothing lost
+check_divine_intervention(const t_abstract_combat_creature &)	d24d13e17101	h4-townwin	same length, other order of the loop; not found
+check_drain_life(const t_abstract_combat_creature *, const t_abstract_combat_creature &)	9d29ed752f84	h4-townwin	one byte; the return of a condition
+check_existing(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	dcc1a47c236a	h4-townwin	22 bytes shorter in 2002; not found
+check_exorcism(const t_abstract_combat_creature &, std::string *)	7ec27a226f3b	h4-townwin	read beside 2002, nothing lost
+check_holy_water(const t_abstract_combat_creature *, const t_abstract_combat_creature &, std::string *)	749d0d728648	h4-townwin	read beside 2002, nothing lost
+check_illusion(const t_abstract_combat_creature &, t_spell, const t_abstract_combat_creature &, std::string *)	846e9ebd1d35	h4-townwin	read beside 2002, nothing lost
+check_immunity(t_spell, const t_abstract_combat_creature &, std::string *)	dd528f95aa20	h4-townwin	read beside 2002, nothing lost
+check_line_of_sight(const t_combat_creature &, t_spell, const t_combat_creature &, std::string *)	e441ee78f613	h4-townwin	read beside 2002, nothing lost
+check_line_of_sight(const t_combat_creature &, t_spell, const t_map_point_2d &, std::string *)	63c1e60587ba	h4-townwin	read beside 2002, nothing lost
+check_ownership(const t_abstract_combat_creature &, t_spell, const t_abstract_combat_creature &, std::string *)	0968410101b3	h4-townwin	one block is Complete's
+check_protection(t_spell, const t_abstract_combat_creature *, const t_abstract_combat_creature &, std::string *)	755bbefab0f7	h4-townwin	read beside 2002, nothing lost
+check_resistance(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	4fa2f0b4812d	h4-townwin	one block is Complete's
+check_resurrection(t_battlefield &, const t_combat_creature &, std::string *)	279087d6a607	h4-townwin	read beside 2002, nothing lost
+check_song_of_peace(const t_combat_creature &, t_spell, std::string *)	739e424b9a9a	h4-townwin	read beside 2002, nothing lost
+check_specific_spell(t_battlefield &, const t_combat_creature *, t_spell, const t_combat_creature &, std::string *)	bd8a64129830	h4-townwin	read beside 2002, nothing lost
+check_spell(const t_abstract_combat_creature *, t_spell, const t_abstract_combat_creature &, std::string *)	8aefeb948dd5	h4-townwin	read beside 2002, nothing lost
+check_steal_enchantment(const t_combat_creature &, const t_combat_creature &, std::string *)	efdf2fdf8595	h4-townwin	2002 has the second function written out in the loop and one assert more on the return value; not found
+check_steal_enchantment(const t_combat_creature &, t_spell)	1c07bdbec4de	h4-townwin	2002 has the second function written out in the loop and one assert more on the return value; not found
+check_target_ownership(const t_combat_creature &, t_spell, const t_combat_creature &, std::string *)	a18a28cf7612	h4-townwin	read beside 2002, nothing lost
+contains_enemies(const t_combat_creature &, t_spell, const t_combat_creature_list &, std::string *)	29609a9ed804	h4-townwin	read beside 2002, nothing lost
+protective_spell(std::string *, t_spell, const std::string &)	f90d58c85e44	h4-townwin	read beside 2002, nothing lost
+replace_spell_keywords(const std::string &, const t_combat_creature &, t_spell, const t_combat_creature *)	0fbaee9d315c	h4-townwin	read beside 2002, nothing lost
+set_help(std::string *, const std::string &)	94289e710df3	h4-townwin	same length, other order; not found
+set_help(std::string *, const t_abstract_combat_creature &, const std::string &, const std::string &)	f7818969a2e6	h4-townwin	same length, other order; not found

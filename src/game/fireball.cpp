@@ -480,7 +480,7 @@ void t_area_spell::place_spell(t_cached_ptr<t_combat_actor_model> model, t_map_p
 
 	position.row -= half_size;
 	position.column -= half_size;
-	if (m_battlefield.off_map(*actor, position >> 4))
+	if (m_battlefield.off_map(*actor, get_cell(position)))
 		return;
 	m_battlefield.place_object(actor, position);
 

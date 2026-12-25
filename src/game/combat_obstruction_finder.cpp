@@ -12,6 +12,7 @@
 
 #include <assert.h>
 
+int const k_small_footprint_size = 4;
 int const k_large_footprint_size = 7;
 int const k_wall_row = 54;
 
@@ -155,7 +156,7 @@ t_map_point_2d t_combat_obstruction_finder::find_closest_point(t_map_point_2d co
 	bool                      found = false;
 	t_map_point_2d            start;
 	t_map_point_2d            result;
-	t_combat_footprint const& footprint = get_combat_footprint(4);
+	t_combat_footprint const& footprint = get_combat_footprint(k_small_footprint_size);
 	t_map_point_2d            offset;
 	t_map_point_2d            position;
 	t_map_point_2d            closest;
@@ -165,9 +166,9 @@ t_map_point_2d t_combat_obstruction_finder::find_closest_point(t_map_point_2d co
 	start.column = point.column - 1;
 	start.row = point.row - 1;
 	result = point;
-	for (offset.row = 0; offset.row < 4; offset.row++)
+	for (offset.row = 0; offset.row < k_small_footprint_size; offset.row++)
 	{
-		for (offset.column = 0; offset.column < 4; offset.column++)
+		for (offset.column = 0; offset.column < k_small_footprint_size; offset.column++)
 		{
 			if (!*cells++)
 				continue;

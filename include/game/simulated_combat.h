@@ -61,7 +61,7 @@ public:
 	}
 	int get_position() const
 	{
-		return (int)m_position;
+		return static_cast<int>(m_position);
 	}
 	double get_spell_defense() const
 	{

@@ -1,6 +1,6 @@
 // An action that changes a number of one army, which its target chooses.
-#ifndef SCRIPT_ARMY_ADJUSTMENT_H
-#define SCRIPT_ARMY_ADJUSTMENT_H
+#ifndef SCRIPT_ARMY_ADJUSTMENT_ACTION_H
+#define SCRIPT_ARMY_ADJUSTMENT_ACTION_H
 
 #include "script_context.h"
 #include "script_simple_adjustment.h"

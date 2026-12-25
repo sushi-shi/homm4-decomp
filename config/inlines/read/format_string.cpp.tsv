@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	by	note
+format_string(const char *, ...)	ffe6d889555a	names1	equal to 2002
+format_string(std::string, ...)	0608d3d0c197	names1	equal to 2002
+format_string_va_list(const char *, va_list)	422b6a3b34cd	names1	equal to 2002

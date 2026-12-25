@@ -42,7 +42,7 @@ namespace
 		t_artifact_level level;
 		std::string      help_text;
 		std::string      pickup_text;
-		std::string      history_text; // read, but nothing asks for it: get_history_text is only in the debug build
+		std::string      history_text; // Dead in retail (never read): only get_history_text() asks for it
 		bool             allowed_by_default;
 		bool             is_cut;
 		int              expansion; // 0: the first game, 1: The Gathering Storm
@@ -310,6 +310,13 @@ std::string get_pickup_text(t_artifact_type artifact)
 {
 	assert(!is_cut(artifact));
 	return get_properties(artifact).pickup_text;
+}
+
+// Dead in retail (never called).
+std::string get_history_text(t_artifact_type artifact)
+{
+	assert(!is_cut(artifact));
+	return get_properties(artifact).history_text;
 }
 
 VA(0x00550eb0, 0x11)

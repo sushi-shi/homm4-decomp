@@ -53,8 +53,9 @@ adventure_path_finder; `selected` in army_list_window; `is_visible`, `is_equal` 
 
 ## LINK and the functions that it dropped
 
-LINK chooses among equal functions by an order that the dropped ones take part in. So a function that no program shows can still be
-proven, by the choices that it explains. [`config/reviews/link-candidates.tsv`](../../config/reviews/link-candidates.tsv) has every
+[LINK chooses among equal functions](../matching/README.md#what-the-choice-among-equal-functions-says) by an order that the dropped
+ones take part in. So a function that no program shows can still be proven, by the choices that it explains. What the choices show so
+far is only [a difference between the front and the back of the list](../reference/linked-objects.md). [`config/reviews/link-candidates.tsv`](../../config/reviews/link-candidates.tsv) has every
 candidate with its size, its relocations, its place and an estimate.
 
 | What | Why it is worth it | Tried | Next step |

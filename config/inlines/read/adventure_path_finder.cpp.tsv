@@ -25,7 +25,7 @@ t_adventure_path_finder::handler_based_search(t_handler_2<const t_adventure_path
 t_adventure_path_finder::initialize()	d2e951064352	2002 stores one dword more, 7 bytes, before find_enemy: point.value = 0 has the length; the code of Complete is exact without it; compiled so: equal
 t_adventure_path_finder::push(const t_adv_map_point &, const t_adventure_path_point &, unsigned int, unsigned int, float, t_army_path_state)	d1218d6abf25	equal to 2002
 t_adventure_path_finder::push(t_path_step &)	b23c0db2ee06	+2: the second assert of 2002 calls a member function with step.to and 10 bytes more of arguments and compares its result with a member of step beyond 0x80; which one is open, our text is a guess
-t_adventure_path_finder::search_to(const t_adv_map_point *, unsigned int, t_handler_2<const t_adventure_path_point &, bool &>)	4f23b4058569	all calls equal; in 2002 beyond_limit lies beyond 0x80 and destination_data within it (other names or order of the locals); +2 and -2 around push() and three times -1 are open
+t_adventure_path_finder::search_to(const t_adv_map_point *, unsigned int, t_handler_2<const t_adventure_path_point &, bool &>)	991a3b3bf508	all calls equal; in 2002 beyond_limit lies beyond 0x80 and destination_data within it (other names or order of the locals); +2 and -2 around push() and three times -1 are open
 t_adventure_path_finder::seed_position(std::list<t_adv_map_point> &, unsigned int)	e64266e37d8b	equal to 2002
 t_adventure_path_finder::t_adventure_path_finder(t_adventure_map &)	c5f534f4323a	equal to 2002
 t_adventure_path_finder::validate_danger(const t_adventure_path_point &)	6e0c573c2389	equal to 2002: two ifs, no else

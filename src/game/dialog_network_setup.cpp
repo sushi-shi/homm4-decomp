@@ -1050,10 +1050,23 @@ void t_network_setup::create_text()
 // of this function too, not among those of its inline functions.
 //
 // No other version says more: the English 2.2, the Polish and the Chinese 3.0 have the same 552
-// instructions. Tried in vain: a constructor or a destructor written out for the failure
-// (the cost stays 54), the turn limit read with get, other forms of add_chat_message and
-// drop_player, the last return behind the switch. Inline functions for the alignment, the password
-// and a player who joins take 123 together, and nothing else speaks for them.
+// instructions, and the compiler of the Chinese edition counts the same cost. The readers in front
+// of the difficulty are as many as the values that the senders write.
+//
+// Several forms leave the statements alone and only cost more, 132 to 176 are needed: add_player
+// like drop_player for a player who joins (37), set_alignment with the panel (72),
+// set_password_protected (14), the id (8) and the difficulty (4) declared at the top. All five
+// together are exact, and so are the three functions with the turn limit read by get. The Mac
+// reads the turn limit into a local, so that one is wrong. Nothing speaks for the three functions:
+// the class of the new map has a set_alignment, but it is another class and no inline function.
+// The Mac version does not tell. CodeWarrior Pro 6 makes the same code of add_player as of
+// is_local_player, and a reference like the panel leaves no place in the frame, as
+// receive_position shows. So none of them is used here.
+//
+// These change the code: the last return behind the switch, a second is_local_player for the test
+// of the host, the type read in the switch itself. These cost nothing more: a constructor or a
+// destructor written out for the failure (it stays 54), a flag for the test of the host, an early
+// return in add_chat_message.
 VA(0x006e48e0, 0x76c)
 bool t_network_setup::process_message(t_counted_ptr<t_network_message> message)
 {

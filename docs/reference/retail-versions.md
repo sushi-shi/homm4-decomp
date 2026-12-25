@@ -38,6 +38,7 @@ What they are good for:
 - **1.0 and 1.1** show the game before the expansions. 1.0 comes from Complete's own compiler, with `/Gr`:
   [how to use it](../matching/second-target.md#the-10-of-march-2002). They are close to the branch of the debug build of October 2002, so
   they tell apart what Complete changed and what we have wrong. `homm4 init --chs-exe` stages 1.1.
+  What a player meets of the changes stands in [a page of its own](../versions/first-release-to-complete.md).
 - **The other localized versions** answer single questions, mostly whether a constant is the localizer's.
 
 ## The debug build of October 2002

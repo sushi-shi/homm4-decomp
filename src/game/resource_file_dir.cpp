@@ -236,7 +236,7 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 
 	t_memory_buffer buffer;
 
-	put<int>(buffer, m_entries.size());
+	put<unsigned long>(buffer, m_entries.size());
 	for (unsigned int index = 0; index < m_entries.size(); index++)
 	{
 		put(buffer, m_entries[index].m_offset);

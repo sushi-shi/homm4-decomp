@@ -149,6 +149,8 @@ void t_adventure_map_window::left_button_down(t_mouse_event const& event)
 VA(0x004f5c80, 0x3d3)
 void t_adventure_map_window::left_button_up(t_mouse_event const& event)
 {
+	// Evidence: place and length of the assertion are those of the debug build, the words are ours.
+	assert(m_frame != 0);
 	if (m_is_dragging)
 	{
 		drag(event.screen_point);

@@ -8,8 +8,9 @@
 #include <windows.h>
 
 #ifndef _DEBUG
-// Folded with t_abstract_combat_object::get_compound_object. Only g_unused_function points to it.
-static int return_zero()
+// Folded with t_abstract_combat_object::get_compound_object. LINK merges a static function only
+// with another static one, so this one is not static. Only g_unused_function points to it.
+int return_zero()
 {
 	return 0;
 }

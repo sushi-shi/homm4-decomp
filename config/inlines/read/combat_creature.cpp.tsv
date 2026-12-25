@@ -191,7 +191,7 @@ t_combat_creature::preload_flinch(const t_combat_creature &)	96fb3c2a6eb4	equal 
 t_combat_creature::process_new_turn()	c17446ab28bf	equal to 2002
 t_combat_creature::project_interference_bonus(int) const	5a2dd3c755b4	equal to 2002
 t_combat_creature::project_ranged_damage(const t_combat_creature &, int &, const t_combat_creature *&) const	1bf6f77b3536	equal to 2002
-t_combat_creature::read(t_combat_reader &)	638a2f94b14c	compiled without the creature id and without the repair of the sanctuary for old saved games, both of Complete: equal
+t_combat_creature::read(t_combat_reader &)	ed5d0e48de83	compiled without the creature id and without the repair of the sanctuary for old saved games, both of Complete: equal
 t_combat_creature::refresh_label_position(bool)	2f324a44fe02	equal to 2002
 t_combat_creature::remove_from_map()	667765811ee0	equal to 2002
 t_combat_creature::remove_from_tower()	f82fb0a7c5c1	equal to 2002
@@ -222,7 +222,7 @@ t_combat_creature::t_combat_creature(t_battlefield &, t_creature_stack *, int, c
 t_combat_creature::transfer_spells(t_creature_stack *)	a9af69e426eb	equal to 2002
 t_combat_creature::update_retaliation(int)	79e7b7c051e7	equal to 2002
 t_combat_creature::use_guardian_angel()	217a25129f99	equal to 2002
-t_combat_creature::write(t_combat_writer &) const	7e61ae89e04f	the creature's id is Complete's; compiled without it: equal, 73 calls
+t_combat_creature::write(t_combat_writer &) const	6d15fe9b6045	the creature's id is Complete's; compiled without it: equal, 73 calls
 t_combat_creature_ai_data::clear()	c391fcfdb9fa	equal to 2002
 t_combat_creature_ai_data::t_combat_creature_ai_data()	260165dd344e	equal to 2002
 t_creature_influence::t_creature_influence(const t_creature_influence_bonus &, t_combat_creature *)	c518177f4d3b	equal to 2002

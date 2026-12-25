@@ -2935,7 +2935,8 @@ int t_town::get_version() const
 // differs only by the call of remove_mage_guilds(), and nothing shows what they are. 30 tuples
 // more make both programs equal. Braces round the arms of each if with else would cost 30, but
 // three exact functions of this file have none, and five readers with such arms neither. Too few
-// by themselves: a `const` version (14), `count-- != 0` (10), two calls under `if (false)` (28).
+// by themselves: a `const` version (14), `count-- != 0` (10), other integer types (4). A call
+// under `if (false)` is out: the debug build keeps it, and its calls and distances are ours.
 VA(0x0089bf40, 0xb83)
 bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
 {

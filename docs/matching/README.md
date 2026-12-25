@@ -251,26 +251,33 @@ It only says that we cannot write the body without guessing, and a guessed body 
 
 ## How far the reading beside the debug build has come
 
-1,342 functions of the source do not have the size and the call distances that the debug build has. All of them have been read, and
-the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the frame, or a
-difference that nobody could explain. On 25 December 2026:
+1,355 functions of the source do not have the size and the call distances that the debug build has. All that the debug build has too
+have been read, and the ledger `config/inlines/read` has a note for each: a change of Complete, a variable at another place of the
+frame, or a difference that nobody could explain. At the end of 25 December 2026:
 
 | How the note came about | Functions |
 |:---|---:|
-| by trial | 737 |
-| only read | 405 |
+| by trial | 1,097 |
+| only read | 15 |
 | the body is another one in Complete | 6 |
+| one local more that nothing reads, not compiled | 14 |
+| Complete wrote the part anew, only the cause is known | 18 |
 | the difference is not explained | 173 |
-| still in work | 17 |
-| the debug build does not have the function | 4 |
+| the debug build does not have the function | 32 |
 
 "By trial" means: a copy of the source without what the note names was compiled without optimization. Then either the size and all
 distances agreed with the debug build, or the note says how many bytes were left and where. The debug build gives sizes and distances,
 not the names of the called functions. So a trial shows that the note is enough to explain the difference. It does not show that the
 source of 2002 read like this.
 
-"Only read" means that nobody has compiled it. Do not add the two numbers up as "explained". 50 of the notes were drawn by chance
-and compiled again by somebody who had written none of them:
+The local that nothing reads shows as 3 bytes in the prologue or 7 where it is set; its name and its use are lost. In the 18 the
+whole part is another one: Complete wrote the network game, the retreat and two functions of the sound anew. The order of the
+calls shows that, but single bytes and calls of the old part have no name, and nothing of it belongs into the source.
+
+Of the 173 unexplained ones 64 have been compiled in part, and their notes say what is left and what has been ruled out.
+
+"Only read" means that nobody has compiled it. Do not add these numbers up as "explained". Earlier that day 50 of
+the notes were drawn by chance and compiled again by somebody who had written none of them:
 
 | | complete | incomplete | wrong |
 |:---|---:|---:|---:|
@@ -280,6 +287,9 @@ and compiled again by somebody who had written none of them:
 The 13 bad ones have been corrected. A wrong note had the right kind of difference as a rule and a wrong detail, such as a wrong
 number of members that are destroyed. As the sample is small, it only says roughly that one note of three or four that were only
 read is not quite right, and one of five by trial.
+
+That is why nearly all of the 604 notes that had no trial then have been compiled since. In a share of 168 of them 103 notes were complete, 54 had to be
+corrected and 11 stay open.
 
 ## The flags
 
@@ -502,6 +512,11 @@ groups with every copy in LINK's order:
 - It sorts this list by size (as the section has it, so usually rounded up to 16) and number of relocations, and by nothing else,
   neither contents nor name. The `qsort` of MSVCRT does it, which does not keep the order of equal entries.
 - The first copy in the sorted list stays.
+- **LINK merges a function only with one of its kind**: ordinary, inline or static. In our link all pairs of equal functions without
+  relocations came together if both are ordinary (9,523) or both inline (115,565), and none of the 57 pairs with one static function
+  did. The two static `get_icons` of `luck_icon_window` and `morale_icon_window` are one in Complete and in ours. So a function whose
+  address in the executable is that of an ordinary one was ordinary, too. At the 547 addresses of Complete where several functions of
+  ours belong, they are of one kind.
 - **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
   of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
   number of relocations have part in every choice, though not in a way that names it.
@@ -516,7 +531,18 @@ What one change does to the 889 groups of our image, 200 samples of each kind:
 | one relocation more | 0 | 64% |
 | two neighbours in one object swapped | 0 | 72% |
 
-So the choice is right in all groups or, but for chance, in none. In 724 groups the original's copy can be told from the others, and
+So one wrong entry is enough to change most groups, but the entries do not count alike. The same calculation with our eleventh image as
+the truth, where 888 groups are right and a list that does not fit gives 350 to 370:
+
+| what is known of the functions that LINK dropped | 1 of them | 20 of them | 300 of them |
+|---|---:|---:|---:|
+| the unit and the size, but not the place in it | 878 | 634 | 503 |
+| the place, but not the size | 567 | 469 | 455 |
+| the unit, but neither the place in it nor the size | 537 | 477 | 458 |
+| only that they are there | 385 | 361 | 363 |
+
+So the number of functions in each unit must be right before anything shows. A wrong size moves some groups and leaves a trace of the right
+ones, a function too many or too few moves all that stands behind it. In 724 groups the original's copy can be told from the others, and
 chance alone gives 254 of them. Our fifth image has 225, and the calculation 292 with the original's size and relocations for each
 function that is not exact. With all else that the executable shows (the inline functions in the objects where they stand there, the
 order inside the units, the functions that we lack) it gives 262. What is still wrong does not show in the code: functions that LINK
@@ -530,9 +556,9 @@ So no single wrong choice is worth a look, and none of them points at its cause.
 (and the same two numbers of its exception part, if it has one), its object, and its place among the functions there. Its body is
 not needed. The best source is the debug map: LINK dropped nothing from that build, so it lists the dead functions, too, between
 the neighbours that tell their place, with a size and the calls, a lower bound of the relocations. The functions that Complete
-added and nobody calls are in no list. The calculation tells within milliseconds whether a set of guesses fits, but only the whole
-set shows: with one function missing the choice looks as wrong as with a hundred. Until it is decided whether such functions may
-be filled in at all, no function is written for this.
+added and nobody calls are in no list. The calculation tells within milliseconds whether a set of guesses fits. It shows when
+the number in each unit is right, although sizes are still wrong; with a few functions missing it looks as wrong as with a hundred.
+Until it is decided whether such functions may be filled in at all, no function is written for this.
 
 ## The precompiled header
 
@@ -732,6 +758,10 @@ of a template, first ask where its members are defined.
 - **Two inline functions of a header in the reverse order** name the one that is defined behind its class.
 - **`bitset::test`** in the round of its first user is a call in the source, and in the next round it comes from `operator[]`.
   In the same way `any` a round too early means that the source asks `none()` (`town`).
+- **`bitset::operator&=`** stands in the round of its first user if ordinary code calls it, and a round later if only `&` does.
+  `set(n, b)` stands in the first of the two whether the source writes `set(n)`, `[n] = b` or `reset(n)`. So `set` in front of
+  `&=`, where the original has it behind, means that some ordinary code of the unit wrote `&=`. `adv_blacksmith` is open here:
+  its one user of both has `&` by its code, and no other function shows a `&=`.
 - **`_Inc` of a `const_iterator`** of `std::set` or `std::map` a round too early means `++it` where the original has `it++`. An
   `iterator::operator++(int)` behind it, and none of ours, means that the loop has the other of the two iterators.
 - **`_Tree::_Init`** stands a round behind the constructor that it belongs to. Beside it, some ordinary code or an inline function of

@@ -112,6 +112,7 @@ A form is better proven if it gives the code of both programs. What it has decid
 | `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | open; older than the add-ons |
 | `t_battlefield::open_gate`, `check_gate_close` | the calls of Complete | open; `mark_gate` was too large to be copied then, too |
 | `t_town::read` 0x89bf40 | the same gap in the budget, and a narrower one: 29 to 34 tuples where Complete allows 27 to 46 | open; the missing text is older than the add-ons. `window.h` in `town.h` gives both programs the order of the two `size()` |
+| `t_dialog_caravan_creation::update_text_and_creators` 0x68f1f0 | without `can_act()` the same size and the same row of 241 calls, with 0 to 47 tuples more; the registers and the frame differ | open; `get()` at the twelve texts costs 48 and is too much for it |
 | `t_adventure_map::use_replay_shroud` 0x4e2690 | the two buffers as members of the map | the members that the debug build constructs and Complete does not |
 
 **What it does not prove.** Where both programs agree, any text that gives this code will do for both, as with Complete alone. A
@@ -123,19 +124,25 @@ There is no map editor beside the campaign editor: one program edits both. But 1
 (July 2002) are the whole game, compiled with `/Gr` like the campaign editor of Complete (December 2002), and all three with
 Complete's own compiler. On 25 December 2026 all units were compiled with `/Gr` and every function was searched in the three,
 addresses left out. Of 22,016 functions that are exact in Complete (thunks not counted) 16,903 stand byte for byte in at least
-one of them: 6,371 in the editor, 10,532 more in the two old games only. 1,050 more differ from the old games in nothing but
+one of them: 6,371 in the editor, 10,532 more in the two old games only. 1,775 more differ from the old games in nothing but
 offsets of members and constants. Many of them are initializers, short, or from templates. Of the 4,360 ordinary functions of
-100 bytes and more, 2,029 stand there byte for byte and 658 but for offsets. **What it shows:** other flags mean other
+100 bytes and more, 2,029 stand there byte for byte and 1,137 but for offsets. **What it shows:** other flags mean other
 registers, another order and another budget for copies, so a text that is exact only by chance falls here. It found one:
 `is_transparent` stood in front of `count` in `draw_adventure_tile` 0x0070a4d0. One more is left: in `draw_adventure_tile`
 0x0070a280 all three programs load two registers in another order than ours. A function that is open in Complete and differs in
 the same place here has a fault in its text, as `get_class_name` 0x00737750 had. If only one program differs, it is the state of
 the compiler as a rule: in about twenty functions 1.1 has another order of a few loads or other registers where 1.0 has our
-code. **What it cannot show:** 951 functions have other code in the old games and 2,363 have none that we could find, since the
+code. **What it cannot show:** 1,816 functions have other code in the old games and 759 have none that we could find, since the
 text changed up to Complete (`t_default_hero_list::get_generic` 0x00667f10: in 1.0, at 0x00633700, the heroes have no names of
 models yet, and the editor does not have the function); 733 are too short to be searched. For these Complete stays the only
 witness of the machine code. And texts that are the same for the compiler under both flags stay the same here: names, braces,
 `i++` or `++i` are not proven.
+
+30 functions have the same instructions as ours in another order, in other registers or with another frame. The frame is
+larger as a rule because a class has grown. The others are the places to look for a text that is exact by chance. Those
+that differ in both old games are worked through below. `t_map_renderer::t_impl::dirty` 0x0077ed10 (registers) and
+`draw_adventure_tile` 0x0070a280 are not among them. What changed in the game itself between the programs stands in
+[a page for players](../versions/first-release-to-complete.md).
 
 ### Only registers or the order are different
 

@@ -122,6 +122,7 @@ public:
 	void net_send_retreat();
 	void new_game();
 	void process_retreat_messages();
+	void quit();
 	void remove_termination_listener(t_combat_termination_listener* listener);
 	bool save_game(); // false if the player has canceled it
 	void show_communications_failure();

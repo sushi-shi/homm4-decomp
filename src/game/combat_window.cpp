@@ -567,13 +567,13 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 	}
 	if (attacker_boat_type != k_town_none && defender_boat_type == k_town_none)
 		attacker_map = get_battlefield_preset_map_resource_single(attacker_boat_type);
-	if (attacker_boat_type == k_town_none && defender_boat_type != k_town_none)
+	else if (attacker_boat_type == k_town_none && defender_boat_type != k_town_none)
 		defender_map = get_battlefield_preset_map_resource_single(defender_boat_type);
 	if (defender_map)
 		preset_maps.push_back(defender_map);
 	if (attacker_map)
 		preset_maps.push_back(attacker_map);
-	if (!preset_maps.empty())
+	if (preset_maps.size() != 0)
 		return;
 
 	t_cached_ptr<t_battlefield_preset_map_in_game> bridge_map;
@@ -1006,7 +1006,13 @@ static void get_terrain_weights(t_adventure_map const& map, int* weights, t_leve
 
 		for (point.column = rect.left(); point.column < rect.right(); point.column++)
 		{
-			weights[get_terrain(map, point)] += width * height;
+			t_terrain_type terrain = get_terrain(map, point);
+
+			assert(terrain >= 0 && terrain < k_basic_terrain_count);
+
+			int weight = width * height;
+
+			weights[terrain] += weight;
 			if (point.column + 2 == rect.right())
 				width = cell_size - (first_width & cell_mask);
 			else
@@ -1024,35 +1030,35 @@ VA(0x0062cc00, 0x27c)
 static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_map_point_2d const& location,
                                           t_combat_random_number_generator& random)
 {
-	t_map_point_2d       offset(0, 0);
+	t_map_point_2d       adventure_offset(0, 0);
 	t_level_map_point_2d point;
-	t_map_point_2d       direction_offset(0, 0);
+	t_map_point_2d       offset(0, 0);
 	t_map_point_2d_list  points;
-	int                  weights[k_basic_terrain_count];
+	int                  center_weights[k_basic_terrain_count];
 	int                  other_weights[k_basic_terrain_count];
 	int                  radius;
 	t_direction          direction;
 	int                  i;
 
-	get_terrain_weights(map, weights, location, t_map_point_2d(0, 0));
+	get_terrain_weights(map, center_weights, location, t_map_point_2d(0, 0));
 	for (radius = 0; radius <= 1 && points.empty(); radius++)
 	{
-		for (offset.row = -radius; offset.row <= radius; offset.row++)
+		for (adventure_offset.row = -radius; adventure_offset.row <= radius; adventure_offset.row++)
 		{
-			for (offset.column = -radius; offset.column <= radius; offset.column++)
+			for (adventure_offset.column = -radius; adventure_offset.column <= radius; adventure_offset.column++)
 			{
-				point = location + offset;
+				point = location + adventure_offset;
 				for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 				{
-					direction_offset = get_direction_offset(direction) * 8;
-					get_terrain_weights(map, other_weights, point, direction_offset);
+					offset = get_direction_offset(direction) * 8;
+					get_terrain_weights(map, other_weights, point, offset);
 					for (i = k_terrain_grass; i < k_basic_terrain_count; i++)
 					{
-						if (weights[i] != other_weights[i])
+						if (center_weights[i] != other_weights[i])
 							break;
 					}
 					if (i < k_basic_terrain_count)
-						points.push_back(get_direction_offset(direction) * 25 + offset * 80);
+						points.push_back(get_direction_offset(direction) * 25 + adventure_offset * 80);
 				}
 			}
 		}
@@ -1060,12 +1066,12 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 	if (points.empty())
 		return t_map_point_2d(0, 0);
 
-	unsigned int                  index = random(points.size(), 0, 0, 0x25);
-	t_map_point_2d_list::iterator it = points.begin();
+	unsigned int                  choice = random(points.size(), 0, 0, 0x25);
+	t_map_point_2d_list::iterator iter = points.begin();
 
-	while (index-- != 0)
-		++it;
-	return *it;
+	while (choice-- != 0)
+		iter++;
+	return *iter;
 }
 
 // Each part of a rectangle gets this much of its range.
@@ -2368,6 +2374,12 @@ static void hero_model_cheat(t_battlefield& battlefield, t_cheating_state state)
 	battlefield.change_model(*creature, model);
 }
 
+void t_combat_window::quit()
+{
+	if (yes_no_dialog(k_text_do_you_want_to_quit, false))
+		m_context->get_adventure_frame()->do_quit(0);
+}
+
 VA(0x006326d0, 0x230)
 bool t_combat_window::menu_click(int item)
 {
@@ -2385,8 +2397,7 @@ bool t_combat_window::menu_click(int item)
 			save_game();
 			return true;
 		case k_menu_quit:
-			if (yes_no_dialog(k_text_do_you_want_to_quit, false))
-				m_context->get_adventure_frame()->do_quit(0);
+			quit();
 			return true;
 	}
 	if (!m_context->get_adventure_map()->is_network())
@@ -2571,9 +2582,9 @@ void t_combat_window::force_combat_termination(t_combat_result result)
 {
 	if (result == k_combat_result_attacker_defeated)
 		kill_creatures(*m_battlefield, false);
-	else if (result == k_combat_result_defender_defeated)
+	if (result == k_combat_result_defender_defeated)
 		kill_creatures(*m_battlefield, true);
-	m_result = result;
+	set_result(result);
 	m_battlefield->end_combat();
 
 	t_termination_listener_list::iterator it;

@@ -22,6 +22,7 @@
 #include "handler.h"
 #include "interface_help.h"
 #include "player.h"
+#include "portrait_size.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "town_type.h"
@@ -138,8 +139,8 @@ void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact
 VA(0x006721c0, 0x352)
 void t_dialog_blacksmith::create_creature_windows()
 {
-	t_screen_point point;
 	t_screen_rect  rect = m_bitmaps->find("army_display")->get_rect();
+	t_screen_point point;
 
 	point = rect.top_left();
 	point.y += rect.height() / 2;
@@ -315,7 +316,7 @@ void t_dialog_blacksmith::show_current_creature()
 		return;
 	if (stack->get_number() == 0)
 		return;
-	m_portrait->set_bitmap(stack->get_portrait(82, false), false);
+	m_portrait->set_bitmap(stack->get_portrait(k_large_portrait_size, false), false);
 	m_portrait->set_help_balloon_text(stack->get_name(false, -1));
 }
 

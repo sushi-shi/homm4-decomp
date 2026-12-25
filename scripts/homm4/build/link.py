@@ -167,10 +167,10 @@ def run(force: bool) -> tuple[int, str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 link", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--force", action="store_true", help="write the executable although symbols are missing")
-    parser.add_argument("--debug", nargs="?", const=cc.DEBUG, type=Path, metavar="FOLDER", help="link the debug objects (of FOLDER)")
+    parser.add_argument("--debug", nargs="?", const="", metavar="FOLDER", help="link the debug objects, those that this checkout lacks from FOLDER")
     args = parser.parse_args(argv)
-    if args.debug:
-        return debug_link.run(args.debug)
+    if args.debug is not None:
+        return debug_link.run(Path(args.debug) if args.debug else None)
     if absent := [unit for unit in sources() if not (cc.BASE / f"{unit}.obj").is_file()]:
         raise SystemExit(f"[link] {len(absent)} units were never compiled: {' '.join(absent[:12])}")
     if old := stale():

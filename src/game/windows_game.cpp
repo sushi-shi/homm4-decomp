@@ -11,6 +11,7 @@
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
 #include "elements_of.h"
+#include "menu_commands.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
 #include "owned_array.h"
@@ -44,56 +45,53 @@ struct t_key_code_pair
 	t_key_code code;
 };
 
-DATA(0x00ad2557)
-static bool g_ignore_input; // while the pending messages are cleared
-
-DATA(0x00ad2555)
-static bool g_left_button_is_down;
-
-DATA(0x00ad2554)
-static bool g_desktop_has_changed; // the surfaces have to be made again
-
-DATA(0x00ad2553)
-static bool g_was_inactive;
-
-DATA(0x00ad2552)
-static bool g_changing_resolutions;
-
-DATA(0x00ad2551)
-static bool g_full_screen;
-
-DATA(0x00ad2550)
-static bool g_paint_directly; // the pixels of the screen have 15 or 16 bits
-
-DATA(0x00ad254c)
-static IDirectDrawSurface7* g_back_buffer;
-
-DATA(0x00ad2548)
-static IDirectDrawSurface7* g_primary_surface;
-
-DATA(0x00ad2544)
-static IDirectDraw7* g_direct_draw;
-
-DATA(0x00ad2540)
-static IDirectDrawClipper* g_clipper;
-
-DATA(0x00ad253c)
-static bool g_mouse_is_captured;
-
-DATA(0x00ad2538)
-static int g_show_command;
-
-DATA(0x00ad2534)
-static HACCEL g_accelerators;
-
-DATA(0x00ad2530)
-static HWND g_main_window;
+DATA(0x00ad2528)
+static t_windows_game* g_windows_game = 0;
 
 DATA(0x00ad252c)
-static HINSTANCE g_instance;
+static HINSTANCE g_instance = 0;
 
-DATA(0x00ad2528)
-static t_windows_game* g_windows_game;
+DATA(0x00ad2530)
+static HWND g_main_window = 0;
+
+DATA(0x00ad2534)
+static HACCEL g_accelerators = 0;
+
+DATA(0x00ad2538)
+static int g_show_command = 0;
+
+DATA(0x00ad253c)
+static bool g_mouse_is_captured = false;
+
+DATA(0x00ad2540)
+static IDirectDrawClipper* g_clipper = 0;
+
+DATA(0x00ad2544)
+static IDirectDraw7* g_direct_draw = 0;
+
+DATA(0x00ad2548)
+static IDirectDrawSurface7* g_primary_surface = 0;
+
+DATA(0x00ad254c)
+static IDirectDrawSurface7* g_back_buffer = 0;
+
+DATA(0x00ad2550)
+static bool g_paint_directly = false; // the pixels of the screen have 15 or 16 bits
+
+DATA(0x00ad2551)
+static bool g_full_screen = false;
+
+DATA(0x00ad2552)
+static bool g_changing_resolutions = false;
+
+DATA(0x00ad2553)
+static bool g_was_inactive = false;
+
+DATA(0x00ad2554)
+static bool g_desktop_has_changed = false; // the surfaces have to be made again
+
+DATA(0x00ad2555)
+static bool g_left_button_is_down = false;
 
 DATA(0x00ad2518)
 static t_shared_ptr<t_dib_section<unsigned short> > g_paint_buffer;
@@ -376,6 +374,9 @@ static bool process_one_windows_message()
 	return false;
 }
 
+// Evidence: the variable lies in .bss between those of translate_key_code and create_surfaces, so its definition does, too.
+extern bool g_ignore_input;
+
 VA(0x008d0f20, 0xc2)
 void clear_pending_messages()
 {
@@ -428,9 +429,6 @@ void enable_menu_item(int id, bool enabled)
 	else
 		EnableMenuItem(menu, id, MF_GRAYED);
 }
-
-int const k_menu_without_cheats = 133;
-int const k_menu_with_cheats = 109;
 
 VA(0x008d1270, 0x46)
 void load_cheat_menu()
@@ -843,6 +841,9 @@ static t_key_code translate_key_code(int windows_key)
 	}
 	return key_codes[windows_key];
 }
+
+DATA(0x00ad2557)
+bool g_ignore_input = false; // while the pending messages are cleared
 
 VA(0x008d2440, 0xf9)
 static void get_game_keys()

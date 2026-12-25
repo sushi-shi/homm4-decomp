@@ -28,7 +28,7 @@ namespace
 	};
 
 	DATA(0x00a8f018)
-	t_object_registration<t_adv_fountain> k_registration(k_adv_object_fountain);
+	t_object_registration<t_adv_fountain> const k_registration(k_adv_object_fountain);
 
 	float ai_additional_hit_point_value(t_hero const* hero)
 	{

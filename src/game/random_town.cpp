@@ -70,7 +70,7 @@ bool t_random_town::preplacement(t_adventure_map& map, int pass)
 
 		set_model(get_town_model_name(m_type, level, facing));
 		m_town = new t_town(this);
-		m_town->create_spells(k_no_spells, k_all_spells, map);
+		m_town->create_spells(k_town_default_required_spells, k_town_default_potential_spells, map);
 		if (!m_has_custom_buildings)
 			m_town->set_start_buildings();
 		if (!m_has_custom_garrison)

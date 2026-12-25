@@ -206,9 +206,9 @@ public:
 	}
 	int             get_or_add_player_number(t_player_color color);
 	std::string     get_random_name(t_qualified_adv_object_type const& type); // for an object of the type
-	t_creature_type get_month_creature() const
+	t_creature_type get_previous_month_creature() // the one that came with the present month
 	{
-		return m_month_creature;
+		return m_previous_month_creature;
 	}
 	t_creature_type get_next_month_creature()
 	{
@@ -672,6 +672,14 @@ protected:
 	void rebuild_shroud_transitions(int team);
 	bool write_shroud_transition_maps(std::streambuf& stream) const;
 	void do_new_month();
+	void float_object(int object_id)
+	{
+		on_floating_object(object_id);
+	}
+	void sink_object(int object_id)
+	{
+		on_object_placed(object_id);
+	}
 	void calculate_ferry_groups() const; // again, after a ferry has been added or removed
 	void calculate_ferry_groups_add_ferry(t_adv_ferry const* ferry, t_level_map_point_2d_list& points, t_bool_array& tested,
 	                                      int group_number, std::vector<t_counted_const_ptr<t_adv_ferry> >& group,
@@ -749,11 +757,11 @@ protected:
 	void store_carry_out_data();
 	virtual void unstamp_object(int object_id);
 
-private:
 	friend class t_adventure_object;
 
 	int place_object(t_adventure_object* object, t_adv_map_point point); // returns its number
 
+private:
 	class t_town_list : public std::list<t_counted_ptr<t_town> >
 	{
 	};
@@ -784,6 +792,9 @@ private:
 	t_skill_set                           m_allowed_skills;
 	std::bitset<k_spell_count>            m_allowed_spells;
 	std::list<t_counted_ptr<t_army> >     m_armies;
+	// How much the computer players want an artifact, from the campaign editor. The game reads and saves the three tables and does
+	// not use them. Evidence: the editor of Complete fills them on one page, t_artifact_ai_importance_page; the second belongs to
+	// artifact 0x7c, the parchment (0x004eac96), the third to 0xa6, the scroll (0x004eaef2).
 	t_artifact_ai_importance_map          m_artifact_importance;
 	t_caravan_set                         m_caravans;
 	t_artifact_set                        m_carry_in_artifacts; // that the heroes of the map before may keep
@@ -849,13 +860,13 @@ private:
 	std::list<t_obelisk_marker>           m_obelisk_markers[k_obelisk_color_count];
 	std::bitset<k_obelisk_color_count>    m_obelisk_treasures_placed;
 	std::vector<t_object_node>            m_objects;
-	t_spell_ai_importance_map             m_spell_importance;
+	t_spell_ai_importance_map             m_parchment_importance; // by the spell on it
 	bool                                  m_is_password_protected;
 	std::vector<t_counted_ptr<t_path_arrow> > m_path_arrows; // of the path that is shown
 	t_placed_event_vector                 m_placed_events;
 	std::vector<t_counted_ptr<t_player> > m_players;
 	t_difficulty                          m_difficulty;
-	t_creature_type                       m_month_creature; // the wandering armies of this month
+	t_creature_type                       m_previous_month_creature; // the wandering armies of this month
 	t_scenario_cut_scene_info             m_prologue;
 	bool                                  m_is_recording_events;
 	t_counted_ptr<t_caravan_cache_manager> m_caravan_caches;
@@ -866,7 +877,7 @@ private:
 	std::list<t_counted_ptr<t_adv_shipyard> > m_shipyards;
 	t_owned_ptr<t_shroud_transition_map>  m_shroud_transition_maps[k_max_players]; // by team; 0 for the computer's
 	int                                   m_next_single_use_id; // at 0x6b0
-	t_spell_ai_importance_map             m_unknown_6b4;
+	t_spell_ai_importance_map             m_scroll_importance; // by the spell on it
 	int                                   m_spell_counts[k_spell_count]; // how often a mage guild, a shrine or a parchment got it
 	bool                                  m_standard_victory_condition;
 	std::vector<t_counted_ptr<t_adv_subterranean_gate> > m_subterranean_gates;

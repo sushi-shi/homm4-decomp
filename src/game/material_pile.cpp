@@ -64,9 +64,9 @@ namespace
 	}
 
 	DATA(0x00abe860)
-	t_object_registration<t_material_pile> k_registration(k_adv_object_material_pile);
+	t_object_registration<t_material_pile> const k_registration(k_adv_object_material_pile);
 	DATA(0x00abe85c)
-	t_object_registration<t_random_material_pile> k_random_registration(k_adv_object_random_material_pile);
+	t_object_registration<t_random_material_pile> const k_random_registration(k_adv_object_random_material_pile);
 }
 
 VA(0x00790fc0, 0x25c)

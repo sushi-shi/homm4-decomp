@@ -334,6 +334,9 @@ public:
 	}
 
 protected:
+	static t_level_map_point_2d const k_nobility_town_position_none;
+	static t_level_map_point_2d const k_nobility_town_position_not_in_use;
+
 	t_skill choose_skill(std::vector<t_skill> const& choices) const;
 	void    do_summoning(t_creature_array& army);
 	void    initialize();

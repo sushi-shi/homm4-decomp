@@ -1074,19 +1074,31 @@ void t_player::ai_calculate_artifact_values()
 	std::fill(m_ai_artifact_values, m_ai_artifact_values + k_ai_artifact_level_count, 0);
 	std::fill(counts, counts + k_ai_artifact_level_count, 0);
 	while (army != army_end)
-		ai_calculate_artifact_values((*army++)->get_creatures(), counts);
+	{
+		t_creature_array& creatures = (*army++)->get_creatures();
+
+		ai_calculate_artifact_values(creatures, counts);
+	}
 
 	t_town_list::iterator town = m_towns->begin();
 	t_town_list::iterator town_end = m_towns->end();
 
 	while (town != town_end)
-		ai_calculate_artifact_values((*town++)->get_garrison(), counts);
+	{
+		t_creature_array& creatures = (*town++)->get_garrison();
 
-	t_garrison_list::iterator garrison;
-	t_garrison_list::iterator garrison_end = m_garrisons.end();
+		ai_calculate_artifact_values(creatures, counts);
+	}
 
-	for (garrison = m_garrisons.begin(); garrison != garrison_end; )
-		ai_calculate_artifact_values((*garrison++)->get_garrison(), counts);
+	t_garrison_list::const_iterator garrison = m_garrisons.begin();
+	t_garrison_list::const_iterator garrison_end = m_garrisons.end();
+
+	while (garrison != garrison_end)
+	{
+		t_creature_array& creatures = (*garrison++)->get_garrison();
+
+		ai_calculate_artifact_values(creatures, counts);
+	}
 	for (level = 0; level < k_ai_artifact_level_count; level++)
 	{
 		if (counts[level] != 0)
@@ -1106,7 +1118,7 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 
 		if (hero == 0 || hero->is_dead())
 			continue;
-		for (artifact = t_artifact_type(0); artifact < k_artifact_type_count; enum_incr(artifact))
+		for (artifact = enum_add(k_artifact_none, 1); artifact < k_artifact_type_count; enum_incr(artifact))
 		{
 			if (is_cut(artifact))
 				continue;
@@ -1152,6 +1164,12 @@ VA(0x007e3960, 0xb)
 int t_player::ai_get_discretionary_amount(int material) const
 {
 	return m_ai_discretionary_funds[material];
+}
+
+// Dead in retail (never called).
+void t_player::set_material_values(t_material_values const& values)
+{
+	m_material_values = values;
 }
 
 VA(0x007e3970, 0x81)

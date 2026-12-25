@@ -47,10 +47,7 @@ std::string get_outcome_text(t_creature_array& defender)
 	if (attacker == 0)
 		return "";
 
-	t_player* defending_player = defender.get_owner();
-	t_player* attacking_player = attacker->get_owner();
-
-	if (same_team(attacking_player, defending_player))
+	if (same_team(attacker->get_owner(), defender.get_owner()))
 		return "";
 
 	std::string result = k_text_outcome[estimate_outcome(*attacker, defender)];

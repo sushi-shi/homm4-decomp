@@ -2136,7 +2136,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	int length = sqrt(delta.row + delta.column) + 0.5;
 
 	length -= get_footprint_size() << 3;
-	length += 8 - (object.get_footprint_size() << 3);
+	length -= object.get_footprint_size() << 3;
+	length += 8;
 	return length >> 4;
 }
 
@@ -2735,7 +2736,7 @@ bool t_combat_creature::check_flinch(t_combat_action_message const& message)
 		return false;
 	if (m_new_damage >= get_total_hits(false, k_spell_none))
 		return false;
-	set_animation(k_combat_actor_action_flinch, get_current_direction(), message);
+	set_animation(k_combat_actor_action_flinch, message);
 	return true;
 }
 
@@ -2911,7 +2912,11 @@ int t_combat_creature::get_edge_subcell_distance(t_map_point_2d const& position)
 	t_map_point_2d delta;
 
 	delta = position - get_footprint_center();
-	return int(sqrt(double(delta.row * delta.row + delta.column * delta.column)) + 0.5) - (get_footprint_size() << 3);
+
+	int length = sqrt(delta.row * delta.row + delta.column * delta.column) + 0.5;
+
+	length -= get_footprint_size() << 3;
+	return length;
 }
 
 VA(0x005f45b0, 0x53)

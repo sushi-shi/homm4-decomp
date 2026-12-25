@@ -247,6 +247,7 @@ public:
 	{
 		m_is_local = is_local;
 	}
+	void set_material_values(t_material_values const& values);
 	void set_max_level(unsigned short level)
 	{
 		m_has_max_level = true;

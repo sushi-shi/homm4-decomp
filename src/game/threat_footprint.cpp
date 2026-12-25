@@ -68,6 +68,7 @@ t_threat_footprint::t_threat_footprint(int size, t_direction direction, int arc)
 					is_threatened = false;
 			}
 			*cell++ = is_threatened;
+			// With an arc of 360 the direction was never set. Nobody uses it: add_threat() only counts along.
 			if (is_threatened)
 				*cell_direction++ = current_direction;
 			else

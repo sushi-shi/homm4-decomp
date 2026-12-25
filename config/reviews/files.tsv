@@ -225,6 +225,17 @@ include/game/artifact_spell_icon.h	0	0	-
 src/game/artifact_spell_icon.cpp	3	0	-
 include/game/artifact_spell_immunity.h	0	0	-
 include/game/artifact_type.h	0	0	-
+include/game/adventure_sounds.h	7	0	-
+src/game/adventure_sounds.cpp	17	1	handle_adventure_sound_minimization is 8 bytes longer in the debug build
+include/game/ai_value.h	1	0	-
+src/game/ai_value.cpp	100	2	ai_value_of_magic_skill_increase calls one function more in the debug build, which nothing names
+include/game/army.h	10	0	-
+src/game/army.cpp	103	0	-
+include/game/army_dialog_base.h	2	0	seven members that nothing uses and nothing names
+src/game/army_dialog_base.cpp	54	0	-
+include/game/army_list_window.h	7	0	which images of an item are pointers to t_bitmap_layer_window: frame and highlight are a guess
+src/game/army_list_window.cpp	21	0	-
+include/game/artifact_props.h	57	0	-
 include/game/attack.h	0	0	-
 src/game/attack.cpp	19	0	resolve names the ids of the creatures in front of three rolls and not of the fourth
 include/game/attack_angle.h	0	0	-

@@ -88,7 +88,8 @@ float ai_value_of_generic_damage_spell_amount(t_hero const* hero, int amount);
 float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army, t_town_type alignment, int level);
 float ai_value_of_spell(t_hero const* hero, t_spell spell, t_creature_array const* army, bool ignore_requirements);
 
-// The value for the hero, less than 0 if the hero should keep what is worn.
+// The value for the hero, less than 0 if the hero should keep what is worn: only for both hands,
+// the rings and the miscellaneous places.
 float ai_value_of_artifact(t_artifact_value_query& query);
 float ai_value_of_artifact_simple(t_creature_array const& army, t_artifact_type type);
 

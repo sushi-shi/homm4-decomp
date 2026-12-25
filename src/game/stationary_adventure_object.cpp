@@ -66,7 +66,6 @@ t_screen_point t_stationary_adventure_object::get_dialog_bottom(t_level_map_poin
 	t_adventure_map_window*      window = map->get_map_window();
 	t_level_map_point_2d         position;
 	t_screen_point               result;
-	t_abstract_adv_object const* object; // not used
 
 	position = get_position();
 	result = map->get_screen_point(point) - window->get_view_pos();

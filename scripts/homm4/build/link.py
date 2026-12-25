@@ -1,6 +1,7 @@
 """homm4 link - link our objects as the original was linked.
 
     homm4 link              LINK's unresolved symbols, sorted by cause
+    homm4 link --debug      the debug objects, for the map that `homm4 debug-map` compares: debug_link.py
     homm4 link --force      write the executable although symbols are missing (LINK /FORCE:UNRESOLVED): only to look at it
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
@@ -54,7 +55,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from homm4 import model
-from homm4.build import vendor
+from homm4.build import debug_link, vendor
 from homm4.compile import cc
 from homm4.core import coff, resources, tables, tsv, wine
 from homm4.core.pe import Pe
@@ -164,7 +165,10 @@ def run(force: bool) -> tuple[int, str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 link", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--force", action="store_true", help="write the executable although symbols are missing")
+    parser.add_argument("--debug", nargs="?", const=cc.DEBUG, type=Path, metavar="FOLDER", help="link the debug objects (of FOLDER)")
     args = parser.parse_args(argv)
+    if args.debug:
+        return debug_link.run(args.debug)
     if absent := [unit for unit in sources() if not (cc.BASE / f"{unit}.obj").is_file()]:
         raise SystemExit(f"[link] {len(absent)} units were never compiled: {' '.join(absent[:12])}")
     if old := stale():

@@ -11,6 +11,9 @@
 
 #include <assert.h>
 
+static int const k_step_distance = 16;          // from a cell to the next one
+static int const k_diagonal_step_distance = 24; // the same if the direction has an odd number
+
 VA(0x007de960, 0x1f4)
 t_play_combat_walk::t_play_combat_walk(t_combat_creature& creature, t_combat_path const& path,
                                        t_handler_1<t_combat_creature&> handler)
@@ -55,9 +58,9 @@ void t_play_combat_walk::begin_move()
 	for (int i = 0; i <= m_path_index; i++)
 	{
 		if (m_path[i].direction & 1)
-			m_path_distance += 24;
+			m_path_distance += k_diagonal_step_distance;
 		else
-			m_path_distance += 16;
+			m_path_distance += k_step_distance;
 	}
 	m_walk_count = (m_path_distance - prewalk_distance - postwalk_distance + walk_distance / 2) / walk_distance;
 	if (m_walk_count < 0)
@@ -76,7 +79,7 @@ void t_play_combat_walk::begin_move()
 	int distance = m_remainder / m_threshold;
 
 	m_remainder %= m_threshold;
-	m_cell_distance = 16 - distance;
+	m_cell_distance = k_step_distance - distance;
 	battlefield.move_object(m_creature, m_creature.get_position() + get_direction_offset(direction) * distance);
 }
 
@@ -186,7 +189,7 @@ void t_play_combat_walk::on_idle()
 			if (point.direction != direction)
 			{
 				m_battlefield.set_current_direction(m_creature, static_cast<t_direction>(point.direction));
-				m_cell_distance = 16;
+				m_cell_distance = k_step_distance;
 				calculate_threshold(m_creature.get_current_action());
 				return;
 			}
@@ -207,7 +210,7 @@ void t_play_combat_walk::on_idle()
 			while (m_cell_distance <= 0)
 			{
 				m_path_index--;
-				m_cell_distance += 16;
+				m_cell_distance += k_step_distance;
 				if (m_path_index < 0)
 				{
 					position = point;
@@ -219,7 +222,7 @@ void t_play_combat_walk::on_idle()
 				{
 					position = point;
 					position <<= 4;
-					m_cell_distance = 16;
+					m_cell_distance = k_step_distance;
 				}
 			}
 			m_battlefield.move_object(m_creature, position);

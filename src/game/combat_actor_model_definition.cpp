@@ -78,9 +78,9 @@ bool read(std::streambuf& stream, t_combat_actor_model_definition& definition)
 		}
 		else
 		{
-			prewalk_length = 16;
-			walk_length = 64;
-			postwalk_length = 16;
+			prewalk_length = t_combat_actor_model_definition::k_default_prewalk_length;
+			walk_length = t_combat_actor_model_definition::k_default_walk_length;
+			postwalk_length = t_combat_actor_model_definition::k_default_postwalk_length;
 		}
 		definition.set_height(height);
 		definition.set_prewalk_length(prewalk_length);

@@ -277,7 +277,7 @@ void set_button_state(t_button_info* buttons, t_town const* town, t_button_map c
 	}
 }
 
-// Not exact: the loop over the rows keeps its index in a register, ours steps a pointer.
+// Evidence: not exact, the loop over the rows keeps its index in a register, ours steps a pointer.
 VA(0x005a67a0, 0x11a0)
 void t_buy_building_window::create_buttons(t_window* parent)
 {

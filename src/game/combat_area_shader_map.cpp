@@ -10,7 +10,7 @@ t_map_rect_2d const t_combat_area_shader_map::k_no_bounds(-1, -1, -1, -1);
 
 VA(0x005e8940, 0x128)
 t_combat_area_shader_map::t_combat_area_shader_map(int size)
-	: m_bounds(k_no_bounds), m_cells(size, 16, k_battlefield_size, 0)
+	: m_bounds(k_no_bounds), m_cells(size, k_combat_tile_height, k_battlefield_size, 0)
 {
 	m_colors.push_back(0);
 }

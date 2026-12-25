@@ -4750,7 +4750,8 @@ void t_battlefield::choose_berserk_melee_action()
 	count = targets.size();
 
 	t_combat_creature_list::iterator position;
-	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(), 0x19);
+	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(),
+	                                                     k_combat_random_berserk_melee);
 
 	for (position = targets.begin(); position != targets.end(); position++)
 	{
@@ -4809,7 +4810,7 @@ void t_battlefield::choose_berserk_ranged_action()
 		return;
 	}
 
-	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_creature_id(), 0x1a);
+	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_creature_id(), k_combat_random_berserk_ranged);
 
 	for (position = targets.begin(); position != targets.end(); position++)
 	{
@@ -5238,7 +5239,8 @@ bool t_battlefield::check_resistance(t_combat_creature const& caster, t_combat_c
 	else
 		may_resist = false;
 
-	int roll = (*m_random)(100, target.get_creature_id(), caster.get_creature_id(), 1);
+	int roll = (*m_random)(100, target.get_creature_id(), caster.get_creature_id(),
+	                       k_combat_random_magic_resistance);
 
 	if (may_resist && roll >= caster.get_spell_chance(target, spell))
 	{

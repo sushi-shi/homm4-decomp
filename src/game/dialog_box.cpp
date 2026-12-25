@@ -3,8 +3,8 @@
 #include "dialog_box.h"
 
 #include "dialog_box_cache.h"
+#include "main_window.h"
 #include "mouse_event.h"
-#include "windows_game.h"
 
 #include "va.h"
 

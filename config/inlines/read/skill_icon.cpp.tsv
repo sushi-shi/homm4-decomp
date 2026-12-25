@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_skill_icon::initialize()	02298d8d4550	names1	read beside 2002, nothing lost
-t_skill_icon::right_button_up(const t_mouse_event &)	abc621754264	names1	read beside 2002, nothing lost
-t_skill_icon::set_ability(t_creature_ability)	083730764c2e	names1	read beside 2002, nothing lost
-t_skill_icon::set_skill(const t_skill &)	d1e6afc06d10	names1	read beside 2002, nothing lost
-t_skill_icon::t_skill_icon(const t_screen_rect &, t_window *)	56e351efb60a	names1	read beside 2002, nothing lost
-t_skill_icon::t_skill_icon(const t_skill &, const t_screen_rect &, t_window *)	a37b8347b810	names1	read beside 2002, nothing lost
+name	hash	note
+t_skill_icon::initialize()	02298d8d4550	read beside 2002, nothing lost
+t_skill_icon::right_button_up(const t_mouse_event &)	abc621754264	read beside 2002, nothing lost
+t_skill_icon::set_ability(t_creature_ability)	083730764c2e	read beside 2002, nothing lost
+t_skill_icon::set_skill(const t_skill &)	d1e6afc06d10	read beside 2002, nothing lost
+t_skill_icon::t_skill_icon(const t_screen_rect &, t_window *)	56e351efb60a	read beside 2002, nothing lost
+t_skill_icon::t_skill_icon(const t_skill &, const t_screen_rect &, t_window *)	a37b8347b810	read beside 2002, nothing lost

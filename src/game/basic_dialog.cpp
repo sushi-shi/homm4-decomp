@@ -15,6 +15,7 @@
 #include "creature_traits.h"
 #include "dialog_box_cache.h"
 #include "external_string.h"
+#include "font.h"
 #include "format_string.h"
 #include "hero.h"
 #include "interface_help.h"
@@ -206,7 +207,7 @@ static void arrange_display_windows(t_window_list::iterator begin, t_window_list
 					if (caption != captions_begin)
 						--caption;
 					line_rect = rect;
-					arrange_display_window_line(begin, line_end, captions_begin, caption, line_rect, with_sizes);
+					width = arrange_display_window_line(begin, line_end, captions_begin, caption, line_rect, with_sizes);
 				}
 			}
 			break;

@@ -1,12 +1,12 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::get_empty_string()	6ae4286c1cde	names1	equal to 2002
--::get_properties(t_scenario_cut_scene_image_id)	d48d282940cb	names1	the table is longer in Complete, for two more expansions
--::get_properties(t_scenario_cut_scene_voice_over_id)	fb47ff75c2e2	names1	the table is longer in Complete, for two more expansions
--::t_properties::t_properties(const std::string &, const std::string &, int)	ef8a0ef98cc7	names1	2002 had no expansion argument; read, trivial
-get_keyword(t_scenario_cut_scene_image_id)	6f7f1b20d370	names1	equal to 2002
-get_keyword(t_scenario_cut_scene_voice_over_id)	6f7f1b20d370	names1	equal to 2002
-get_resource_name(t_scenario_cut_scene_image_id)	1ada736debbc	names1	equal to 2002
-get_resource_name(t_scenario_cut_scene_voice_over_id)	1ada736debbc	names1	equal to 2002
-is_available(t_scenario_cut_scene_image_id)	d011955934bc	names1	Complete's own, not in 2002; read, nothing written out
-is_available(t_scenario_cut_scene_voice_over_id)	d011955934bc	names1	Complete's own, not in 2002; read, nothing written out
+name	hash	note
+-::get_empty_string()	6ae4286c1cde	equal to 2002
+-::get_properties(t_scenario_cut_scene_image_id)	d48d282940cb	the table is longer in Complete, for two more expansions
+-::get_properties(t_scenario_cut_scene_voice_over_id)	fb47ff75c2e2	the table is longer in Complete, for two more expansions
+-::t_properties::t_properties(const std::string &, const std::string &, int)	ef8a0ef98cc7	2002 had no expansion argument; read, trivial
+get_keyword(t_scenario_cut_scene_image_id)	6f7f1b20d370	equal to 2002
+get_keyword(t_scenario_cut_scene_voice_over_id)	6f7f1b20d370	equal to 2002
+get_resource_name(t_scenario_cut_scene_image_id)	1ada736debbc	equal to 2002
+get_resource_name(t_scenario_cut_scene_voice_over_id)	1ada736debbc	equal to 2002
+is_available(t_scenario_cut_scene_image_id)	d011955934bc	Complete's own, not in 2002; read, nothing written out
+is_available(t_scenario_cut_scene_voice_over_id)	d011955934bc	Complete's own, not in 2002; read, nothing written out

@@ -8,6 +8,7 @@
 #include "bitmap_layer_window.h"
 #include "blacksmith_window.h"
 #include "button_cache.h"
+#include "caravan.h"
 #include "creature.h"
 #include "creature_traits.h"
 #include "external_string.h"
@@ -19,6 +20,7 @@
 #include "interface_help.h"
 #include "minimum_maximum.h"
 #include "player.h"
+#include "replace_keywords.h"
 #include "resurrect_heroes.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
@@ -30,8 +32,6 @@
 #include <assert.h>
 
 #include "va.h"
-
-int const k_movement_per_day = 3000; // of a caravan
 
 DATA(0x00ab8978)
 static t_external_string const k_text_no_other_locations("caravan.no_other_locations");
@@ -389,8 +389,8 @@ bool t_dialog_caravan_creation::init_dialog()
 
 	t_screen_point single_point(layer->get_rect().top_left());
 
-	single_point.y += (m_garrison_window->get_frame_height() - m_single_window->get_frame_height()
-	                   + m_visiting_window->get_frame_height()) / 2;
+	single_point.y += (m_garrison_window->get_frame_height() + m_visiting_window->get_frame_height()
+	                   - m_single_window->get_frame_height()) / 2;
 	m_single_window->move(single_point);
 	m_single_window->set_allow_drags(m_frame->can_act());
 	m_visiting_window->set_allow_drags(m_frame->can_act());
@@ -619,8 +619,9 @@ void t_dialog_caravan_creation::move_visiting_to_caravan_clicked(t_button* butto
 }
 
 // Takes the places out of the lists that do not belong to the player any more.
-// Not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator. The Mac has these
-// statements in this order. With a result for each arm (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16
+//
+// Evidence: not exact: our loop keeps a second pointer for the target of erase, the game takes it from the iterator. The Mac has
+// these statements in this order. With a result for each arm (`next = i` or `next = i - 1`) and `i = next + 1` as the step 16
 // instructions differ, because the result has a register of its own. None of the forms tried with one iterator comes near.
 VA(0x0068d570, 0x4dd)
 void t_dialog_caravan_creation::on_towns_changed()
@@ -748,6 +749,7 @@ void t_dialog_caravan_creation::send_clicked(t_button* button)
 		ok_dialog(m_frame->get_cannot_act_text(), true, "", true);
 		return;
 	}
+	assert(!m_caravan.empty());
 	if (!m_caravan.empty())
 		send_current_caravan();
 	m_transport_button->enable(false);
@@ -817,7 +819,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 		return k_unreachable;
 	if (best->blocked_by_enemy)
 		return k_blocked_by_enemy;
-	days = (best->move_cost + k_movement_per_day - 1) / k_movement_per_day;
+	days = (best->move_cost + k_caravan_movement - 1) / k_caravan_movement;
 	if (days < 1)
 		days = 1;
 	return k_reachable;
@@ -854,7 +856,7 @@ t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_trav
 		return k_unreachable;
 	if (best->blocked_by_enemy)
 		return k_blocked_by_enemy;
-	days = (best->move_cost + k_movement_per_day - 1) / k_movement_per_day;
+	days = (best->move_cost + k_caravan_movement - 1) / k_caravan_movement;
 	if (days < 1)
 		days = 1;
 	return k_reachable;
@@ -1009,7 +1011,7 @@ VA(0x0068e990, 0x165)
 bool t_dialog_caravan_creation::setup_pathfinder(t_adventure_object* origin, t_adventure_path_finder& finder)
 {
 	m_path_armies.push_back(
-		new t_creature_array_wrapper(m_map, m_map->get_local_player_number(), k_movement_per_day));
+		new t_creature_array_wrapper(m_map, m_map->get_local_player_number(), k_caravan_movement));
 
 	t_counted_ptr<t_creature_array_wrapper> army = m_path_armies.back();
 
@@ -1104,9 +1106,9 @@ void t_dialog_caravan_creation::update_location(int index)
 	m_visible_locations[index].highlighted_frame->set_visible(m_visible_locations[index].index == m_selection[m_location_type]);
 }
 
-// Open: the original copies the destructor of the last text for several creatures. The function itself costs 17 to 57 tuples
-// more there, by this build and by the Chinese one. Only the argument of m_buy_button->enable is not in 1.x, and it is
-// one expression (its value is an int). Style alone would do it: braces round the single statements of the second half.
+// Evidence: not exact. The original copies the destructor of the last text for several creatures; that needs 152 of the
+// budget and gets 151 here, with both compilers (17 to 57 tuples more in the function would do). All calls stand where
+// they stand in 2002 but for the argument of m_buy_button->enable, so what is missing leaves no trace there.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

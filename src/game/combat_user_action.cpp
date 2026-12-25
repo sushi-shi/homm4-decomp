@@ -12,8 +12,8 @@
 #include "combat_window.h"
 #include "creature_ability.h"
 #include "external_string.h"
-#include "keyword_replacer.h"
 #include "mouse_window.h"
+#include "replace_keywords.h"
 #include "va.h"
 
 namespace

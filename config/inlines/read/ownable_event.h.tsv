@@ -1,15 +1,15 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_ownable_built_in_event::read(std::streambuf &, int)	e2dc2a8acae2	names1	equal to 2002
-t_ownable_built_in_event::write(std::streambuf &) const	fba4d3efbae6	names1	equal to 2002
-t_ownable_continuous_event::get_run_only_during_owners_turn() const	32a9a7967ac3	names1	equal to 2002
-t_ownable_continuous_event::set_run_only_during_owners_turn(bool)	54bc92cbcceb	names1	equal to 2002
-t_ownable_continuous_event::t_ownable_continuous_event()	63712e251528	names1	equal to 2002
-t_ownable_event::t_ownable_event()	9a0db26a3d7a	names1	2002 has no body for it (expanded or never needed there); read, trivial
-t_ownable_event::~t_ownable_event()	b4f911769096	names1	equal to 2002
-t_ownable_timed_event::clear_execution_flag()	f985963f182c	names1	equal to 2002
-t_ownable_timed_event::has_executed() const	4997b5e77a70	names1	equal to 2002
-t_ownable_timed_event::set_execution_flag()	d2ce150b27c5	names1	equal to 2002
-t_ownable_timed_event::t_ownable_timed_event()	f985963f182c	names1	equal to 2002
-t_ownable_triggerable_event::read(std::streambuf &, int)	217b9ee84422	names1	equal to 2002
-t_ownable_triggerable_event::write(std::streambuf &) const	22cbfc1ece38	names1	equal to 2002
+name	hash	note
+t_ownable_built_in_event::read(std::streambuf &, int)	e2dc2a8acae2	equal to 2002
+t_ownable_built_in_event::write(std::streambuf &) const	fba4d3efbae6	equal to 2002
+t_ownable_continuous_event::get_run_only_during_owners_turn() const	32a9a7967ac3	equal to 2002
+t_ownable_continuous_event::set_run_only_during_owners_turn(bool)	54bc92cbcceb	equal to 2002
+t_ownable_continuous_event::t_ownable_continuous_event()	63712e251528	equal to 2002
+t_ownable_event::t_ownable_event()	9a0db26a3d7a	2002 has no body for it (expanded or never needed there); read, trivial
+t_ownable_event::~t_ownable_event()	b4f911769096	equal to 2002
+t_ownable_timed_event::clear_execution_flag()	f985963f182c	equal to 2002
+t_ownable_timed_event::has_executed() const	4997b5e77a70	equal to 2002
+t_ownable_timed_event::set_execution_flag()	d2ce150b27c5	equal to 2002
+t_ownable_timed_event::t_ownable_timed_event()	f985963f182c	equal to 2002
+t_ownable_triggerable_event::read(std::streambuf &, int)	217b9ee84422	equal to 2002
+t_ownable_triggerable_event::write(std::streambuf &) const	22cbfc1ece38	equal to 2002

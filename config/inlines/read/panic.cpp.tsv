@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_panic_move::operator()(t_window *)	c17584f8a6f2	h4-clean	4 bytes: begin_move takes the destination by reference in 2002, by value in Complete; the rest is equal
--::t_panic_move::t_panic_move(t_combat_creature *, const t_combat_path &, const t_combat_action_message &)	00ff3cfd81bb	names1	equal to 2002
-find_panic_destination(t_battlefield &, const t_combat_creature &, const t_combat_creature &, t_combat_path_finder &, int, const t_map_point_2d &, t_map_point_2d &)	5eff624e257c	h4-clean	the costs were numbers of 16 bits in 2002 (5 and 3 bytes), and the index was drawn by random(points.size()); the rest is equal
-t_combat_creature::begin_panic(const t_combat_creature &)	4503636e3d80	h4-clean	Complete gives the battlefield, the attacker and the creature to find_panic_destination (4 parameters in 2002, 7 here); 1 byte at t_panic_move follows from the turn of the registers. The rest is equal
+name	hash	note
+-::t_panic_move::t_panic_move(t_combat_creature *, const t_combat_path &, const t_combat_action_message &)	00ff3cfd81bb	equal to 2002
+-::t_panic_move::operator()(t_window *)	c17584f8a6f2	4 bytes: begin_move takes the destination by reference in 2002, by value in Complete; the rest is equal
+find_panic_destination(t_battlefield &, const t_combat_creature &, const t_combat_creature &, t_combat_path_finder &, int, const t_map_point_2d &, t_map_point_2d &)	5eff624e257c	the costs were numbers of 16 bits in 2002 (5 and 3 bytes), and the index was drawn by random(points.size()); the rest is equal
+t_combat_creature::begin_panic(const t_combat_creature &)	4503636e3d80	Complete gives the battlefield, the attacker and the creature to find_panic_destination (4 parameters in 2002, 7 here); 1 byte at t_panic_move follows from the turn of the registers. The rest is equal

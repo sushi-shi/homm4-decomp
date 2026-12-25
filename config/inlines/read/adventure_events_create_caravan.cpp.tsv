@@ -1,9 +1,9 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_adventure_events_create_caravan::execute_event(t_adventure_map *, const t_saved_game_header &)	8ea43894c5a7	tidy0	Complete's; read, nothing that is a helper elsewhere
-t_adventure_events_create_caravan::read(std::streambuf &, int)	2e46d70ce100	tidy0	Complete's; read, nothing that is a helper elsewhere
-t_adventure_events_create_caravan::t_adventure_events_create_caravan()	3d52081ffda1	tidy0	Complete's; read, nothing that is a helper elsewhere
-t_adventure_events_create_caravan::t_adventure_events_create_caravan(t_caravan *)	ed73c5875dba	tidy0	Complete's; read, nothing that is a helper elsewhere
-t_adventure_events_create_caravan::undo_event(t_adventure_map *, const t_saved_game_header &)	e65c599c00c1	tidy0	Complete's; read, nothing that is a helper elsewhere
-t_adventure_events_create_caravan::write(std::streambuf &)	81cc0d9da9f9	tidy0	Complete's; read, nothing that is a helper elsewhere
-t_adventure_events_create_caravan::~t_adventure_events_create_caravan()	b4f911769096	tidy0	Complete's; read, nothing that is a helper elsewhere
+name	hash	note
+t_adventure_events_create_caravan::execute_event(t_adventure_map *, const t_saved_game_header &)	8ea43894c5a7	Complete's; read, nothing that is a helper elsewhere
+t_adventure_events_create_caravan::read(std::streambuf &, int)	2e46d70ce100	Complete's; read, nothing that is a helper elsewhere
+t_adventure_events_create_caravan::t_adventure_events_create_caravan()	3d52081ffda1	Complete's; read, nothing that is a helper elsewhere
+t_adventure_events_create_caravan::t_adventure_events_create_caravan(t_caravan *)	ed73c5875dba	Complete's; read, nothing that is a helper elsewhere
+t_adventure_events_create_caravan::undo_event(t_adventure_map *, const t_saved_game_header &)	e65c599c00c1	Complete's; read, nothing that is a helper elsewhere
+t_adventure_events_create_caravan::write(std::streambuf &)	81cc0d9da9f9	Complete's; read, nothing that is a helper elsewhere
+t_adventure_events_create_caravan::~t_adventure_events_create_caravan()	b4f911769096	Complete's; read, nothing that is a helper elsewhere

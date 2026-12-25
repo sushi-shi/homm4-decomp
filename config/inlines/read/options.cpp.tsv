@@ -1,39 +1,39 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-army_movement_reminder()	fd1354bd46f3	names2	read beside 2002, nothing lost
-get_army_animation_speed()	0e46086dba90	names2	read beside 2002, nothing lost
-get_combat_animation_speed()	4962f021faec	names2	read beside 2002, nothing lost
-get_enable_auto_play()	3c924f602b47	names2	read beside 2002, nothing lost
-get_enable_shroud()	b411ca51f0ee	names2	read beside 2002, nothing lost
-get_enemy_animation_speed()	2422da5cfdca	names2	read beside 2002, nothing lost
-get_guard_move_preference()	e383e70c34ca	names2	read beside 2002, nothing lost
-get_show_combat_damage()	6ce814296676	names2	read beside 2002, nothing lost
-get_show_combat_deaths()	b6308788848d	names2	read beside 2002, nothing lost
-get_show_combat_grid()	f30d7ea987b3	names2	Complete's own
-get_show_combat_movement_shading()	55206d6a8cf7	names2	Complete's own
-get_show_other_combat_text()	b2f77b09c47e	names2	read beside 2002, nothing lost
-load_options()	4e7f987ccc2c	names2	the options for the combat's grid and shading are Complete's additions; rest equal
-set_army_animation_speed(int)	0b839af43c9c	names2	read beside 2002, nothing lost
-set_army_movement_reminder(bool)	2364d44136d2	names2	read beside 2002, nothing lost
-set_combat_animation_speed(int)	2e8ff535fc6e	names2	read beside 2002, nothing lost
-set_enable_auto_play(bool)	813c311954cb	names2	read beside 2002, nothing lost
-set_enable_shroud(bool)	b861ad94b07c	names2	read beside 2002, nothing lost
-set_enemy_animation_speed(int)	ed368c1373e9	names2	read beside 2002, nothing lost
-set_guard_move_preference(bool)	4eb69500dd79	names2	read beside 2002, nothing lost
-set_quick_combat(bool)	ca0e98a22f35	names2	read beside 2002, nothing lost
-set_show_adventure_animations(bool)	27ce8144074e	names2	read beside 2002, nothing lost
-set_show_adventure_coordinates(bool)	09af5ed76bbf	names2	read beside 2002, nothing lost
-set_show_cheat_menus(bool)	a8d276099a8a	names2	read beside 2002, nothing lost
-set_show_combat_damage(bool)	8614d9c2abaf	names2	read beside 2002, nothing lost
-set_show_combat_deaths(bool)	513295b13dca	names2	read beside 2002, nothing lost
-set_show_combat_grid(bool)	517736aa0cac	names2	Complete's own
-set_show_combat_movement_shading(bool)	70e357f590e7	names2	Complete's own
-set_show_enemy_moves(bool)	73f00517a506	names2	read beside 2002, nothing lost
-set_show_move_path(bool)	8c051e9aa5a0	names2	read beside 2002, nothing lost
-set_show_other_combat_text(bool)	4c0809f5fcda	names2	read beside 2002, nothing lost
-show_adventure_animations()	403a0e139d06	names2	read beside 2002, nothing lost
-show_adventure_coordinates()	b49822924b82	names2	read beside 2002, nothing lost
-show_cheat_menus()	fe9b9aad699d	names2	read beside 2002, nothing lost
-show_enemy_moves()	42323286e0b3	names2	read beside 2002, nothing lost
-show_move_path()	f9f031dd5d74	names2	read beside 2002, nothing lost
-use_quick_combat()	8367c4a933a5	names2	read beside 2002, nothing lost
+name	hash	note
+army_movement_reminder()	fd1354bd46f3	read beside 2002, nothing lost
+get_army_animation_speed()	0e46086dba90	read beside 2002, nothing lost
+get_combat_animation_speed()	4962f021faec	read beside 2002, nothing lost
+get_enable_auto_play()	3c924f602b47	read beside 2002, nothing lost
+get_enable_shroud()	b411ca51f0ee	read beside 2002, nothing lost
+get_enemy_animation_speed()	2422da5cfdca	read beside 2002, nothing lost
+get_guard_move_preference()	e383e70c34ca	read beside 2002, nothing lost
+get_show_combat_damage()	6ce814296676	read beside 2002, nothing lost
+get_show_combat_deaths()	b6308788848d	read beside 2002, nothing lost
+get_show_combat_grid()	f30d7ea987b3	Complete's own
+get_show_combat_movement_shading()	55206d6a8cf7	Complete's own
+get_show_other_combat_text()	b2f77b09c47e	read beside 2002, nothing lost
+load_options()	4e7f987ccc2c	the options for the combat's grid and shading are Complete's additions; rest equal
+set_army_animation_speed(int)	0b839af43c9c	read beside 2002, nothing lost
+set_army_movement_reminder(bool)	2364d44136d2	read beside 2002, nothing lost
+set_combat_animation_speed(int)	2e8ff535fc6e	read beside 2002, nothing lost
+set_enable_auto_play(bool)	813c311954cb	read beside 2002, nothing lost
+set_enable_shroud(bool)	b861ad94b07c	read beside 2002, nothing lost
+set_enemy_animation_speed(int)	ed368c1373e9	read beside 2002, nothing lost
+set_guard_move_preference(bool)	4eb69500dd79	read beside 2002, nothing lost
+set_quick_combat(bool)	ca0e98a22f35	read beside 2002, nothing lost
+set_show_adventure_animations(bool)	27ce8144074e	read beside 2002, nothing lost
+set_show_adventure_coordinates(bool)	09af5ed76bbf	read beside 2002, nothing lost
+set_show_cheat_menus(bool)	a8d276099a8a	read beside 2002, nothing lost
+set_show_combat_damage(bool)	8614d9c2abaf	read beside 2002, nothing lost
+set_show_combat_deaths(bool)	513295b13dca	read beside 2002, nothing lost
+set_show_combat_grid(bool)	517736aa0cac	Complete's own
+set_show_combat_movement_shading(bool)	70e357f590e7	Complete's own
+set_show_enemy_moves(bool)	73f00517a506	read beside 2002, nothing lost
+set_show_move_path(bool)	8c051e9aa5a0	read beside 2002, nothing lost
+set_show_other_combat_text(bool)	4c0809f5fcda	read beside 2002, nothing lost
+show_adventure_animations()	403a0e139d06	read beside 2002, nothing lost
+show_adventure_coordinates()	b49822924b82	read beside 2002, nothing lost
+show_cheat_menus()	fe9b9aad699d	read beside 2002, nothing lost
+show_enemy_moves()	42323286e0b3	read beside 2002, nothing lost
+show_move_path()	f9f031dd5d74	read beside 2002, nothing lost
+use_quick_combat()	8367c4a933a5	read beside 2002, nothing lost

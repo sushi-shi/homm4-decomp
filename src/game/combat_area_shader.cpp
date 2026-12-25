@@ -24,10 +24,37 @@ t_combat_area_shader::~t_combat_area_shader()
 {
 }
 
+VA(0x005e85a0, 0xb8)
 static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned char color, t_screen_point upper_left,
-                           t_screen_point upper_right, t_screen_point lower_left, t_screen_point lower_right);
+                           t_screen_point upper_right, t_screen_point lower_left, t_screen_point lower_right)
+{
+	// The numbers have 16 bits behind the point.
+	int upper_step = ((upper_left.y - upper_right.y) << 16) / (upper_left.x - upper_right.x);
+	int lower_step = ((lower_left.y - lower_right.y) << 16) / (lower_left.x - lower_right.x);
+	int upper = upper_left.y << 16;
+	int lower = lower_left.y << 16;
 
-// Evidence: 93 %, only places in the frame differ: the temporaries for the left and the right edge share theirs in the original.
+	for (int x = upper_left.x; x <= upper_right.x; x++)
+	{
+		if (x >= 0 && x < width)
+		{
+			for (int y = upper >> 16; y <= lower >> 16; y++)
+			{
+				if (y >= 0 && y < height)
+					mask[y * width + x] = color;
+			}
+		}
+		upper += upper_step;
+		lower += lower_step;
+	}
+}
+
+// Lays a shade over the cells of the map: draws them into a mask, and makes a layer of the rows of it that are not empty.
+//
+// Evidence: 94.7 %. The four edges are members of one rectangle: only then do the temporaries of the left and the right edge end
+// with their blocks, and the frame has the size and the places of the original, in Complete and in the Chinese program alike.
+// One exchange of registers is left, from the array of the data on: the original keeps no 0 in EBX through the loop over the
+// rows, so EBX holds row.left there and EDI the pointer of the data up to the return.
 VA(0x005e7ad0, 0xa5d)
 void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battlefield& battlefield)
 {
@@ -40,48 +67,45 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 
 	t_battlefield_window* window = battlefield.get_combat_window()->get_battlefield_window();
 	t_map_point_2d        point;
-	int                   top;
-	int                   bottom;
-	int                   left;
-	int                   right;
+	t_screen_rect         area;
 
 	// The part of the window that the cells cover.
 	if (battlefield.is_valid(map.get_bounds().top_left))
 	{
-		top = battlefield.cell_to_screen_point(map.get_bounds().top_left).y;
-		if (top < 0)
-			top = 0;
+		area.top = battlefield.cell_to_screen_point(map.get_bounds().top_left).y;
+		if (area.top < 0)
+			area.top = 0;
 	}
 	else
-		top = 0;
+		area.top = 0;
 	if (battlefield.is_valid(map.get_bounds().bottom_right))
 	{
-		bottom = battlefield.cell_to_screen_point(map.get_bounds().bottom_right + t_map_point_2d(1, 1)).y;
-		if (bottom >= window->get_height())
-			bottom = window->get_height() - 1;
+		area.bottom = battlefield.cell_to_screen_point(map.get_bounds().bottom_right + t_map_point_2d(1, 1)).y;
+		if (area.bottom >= window->get_height())
+			area.bottom = window->get_height() - 1;
 	}
 	else
-		bottom = window->get_height() - 1;
+		area.bottom = window->get_height() - 1;
 	if (battlefield.is_valid(map.get_bounds().bottom_left()))
 	{
-		left = battlefield.cell_to_screen_point(map.get_bounds().bottom_left() + t_map_point_2d(0, 1)).x;
-		if (left < 0)
-			left = 0;
+		area.left = battlefield.cell_to_screen_point(map.get_bounds().bottom_left() + t_map_point_2d(0, 1)).x;
+		if (area.left < 0)
+			area.left = 0;
 	}
 	else
-		left = 0;
+		area.left = 0;
 	if (battlefield.is_valid(map.get_bounds().top_right()))
 	{
-		right = battlefield.cell_to_screen_point(map.get_bounds().top_right() + t_map_point_2d(1, 0)).x;
-		if (right >= window->get_width())
-			right = window->get_width() - 1;
+		area.right = battlefield.cell_to_screen_point(map.get_bounds().top_right() + t_map_point_2d(1, 0)).x;
+		if (area.right >= window->get_width())
+			area.right = window->get_width() - 1;
 	}
 	else
-		right = window->get_width() - 1;
+		area.right = window->get_width() - 1;
 
-	int                          height = bottom - top;
-	int                          width = right - left;
-	int                          size = width * height;
+	int                          height = area.height();
+	int                          width = area.width();
+	int                          size = height * width;
 	t_owned_array<unsigned char> mask(new unsigned char[size]);
 
 	memset(mask.get(), 0, size);
@@ -102,18 +126,18 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 			t_screen_point right_corner = battlefield.cell_to_screen_point(point + t_map_point_2d(0, 1));
 			t_screen_point lower = battlefield.cell_to_screen_point(point + t_map_point_2d(1, 1));
 
-			upper -= t_screen_point(left, top);
-			left_corner -= t_screen_point(left, top);
-			right_corner -= t_screen_point(left, top);
-			lower -= t_screen_point(left, top);
+			upper -= area.top_left();
+			left_corner -= area.top_left();
+			right_corner -= area.top_left();
+			lower -= area.top_left();
 			fill_trapezoid(mask.get(), width, height, color, left_corner, upper, left_corner, lower);
 			fill_trapezoid(mask.get(), width, height, color, upper, right_corner, lower, right_corner);
 		}
 	}
 
-	t_owned_array<t_bitmap_row>   rows(new t_bitmap_row[bottom - top]);
+	t_owned_array<t_bitmap_row>   rows(new t_bitmap_row[area.height()]);
 	t_shared_array<unsigned char> data(new unsigned char[size]);
-	t_screen_rect                 rect(left, top, right, bottom);
+	t_screen_rect                 rect(area);
 	int                           row_count = 0;
 	int                           offset = 0;
 
@@ -124,7 +148,7 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 
 		row.offset = offset;
 		row.left = 0;
-		row.right = right - left;
+		row.right = area.width();
 		while (row.left < width && mask[y * width + row.left] == 0)
 			row.left++;
 		if (row.left == width)
@@ -165,31 +189,6 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 		battlefield.invalidate(*this);
 }
 
-VA(0x005e85a0, 0xb8)
-static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned char color, t_screen_point upper_left,
-                           t_screen_point upper_right, t_screen_point lower_left, t_screen_point lower_right)
-{
-	// The numbers have 16 bits behind the point.
-	int upper_step = ((upper_left.y - upper_right.y) << 16) / (upper_left.x - upper_right.x);
-	int lower_step = ((lower_left.y - lower_right.y) << 16) / (lower_left.x - lower_right.x);
-	int upper = upper_left.y << 16;
-	int lower = lower_left.y << 16;
-
-	for (int x = upper_left.x; x <= upper_right.x; x++)
-	{
-		if (x >= 0 && x < width)
-		{
-			for (int y = upper >> 16; y <= lower >> 16; y++)
-			{
-				if (y >= 0 && y < height)
-					mask[y * width + x] = color;
-			}
-		}
-		upper += upper_step;
-		lower += lower_step;
-	}
-}
-
 VA(0x005e8660, 0x32)
 void t_combat_area_shader::clear(t_battlefield& battlefield)
 {
@@ -197,6 +196,11 @@ void t_combat_area_shader::clear(t_battlefield& battlefield)
 		battlefield.invalidate(*this);
 	if (m_layer.get() != 0)
 		m_layer.reset();
+}
+
+bool t_combat_area_shader::blocks_movement() const
+{
+	return false;
 }
 
 void t_combat_area_shader::draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
@@ -229,11 +233,6 @@ VA(0x005e87c0, 0x6)
 int t_combat_area_shader::get_depth() const
 {
 	return 10000;
-}
-
-bool t_combat_area_shader::blocks_movement() const
-{
-	return false;
 }
 
 int t_combat_area_shader::get_footprint_size() const
@@ -295,7 +294,15 @@ bool t_combat_area_shader::needs_redrawing(unsigned long old_time, unsigned long
 	return false;
 }
 
-// Folded with other empty functions.
+// The next three are folded with other empty functions.
+void t_combat_area_shader::on_placed()
+{
+}
+
+void t_combat_area_shader::on_removed()
+{
+}
+
 void t_combat_area_shader::place_during_read(t_battlefield& battlefield)
 {
 }

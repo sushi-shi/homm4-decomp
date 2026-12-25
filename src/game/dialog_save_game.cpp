@@ -7,7 +7,7 @@
 #include "button_cache.h"
 #include "external_string.h"
 #include "interface_help.h"
-#include "keyword_replacer.h"
+#include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_edit_window.h"

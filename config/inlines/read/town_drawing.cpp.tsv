@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::t_replacement_array::operator[](t_town_building) const	a72ebfe31c07	h4-combatwin	nothing proposed, nothing found
--::t_replacement_array::t_replacement_array()	5b40f28880cf	h4-combatwin	operator[] proposed three times: wrong, 2002 has no such call. Found instead: bitset::set where we had [i] = true (2002 has one call there), with int i = 0 the same as 2002
-get_drawing_order(t_town_type)	200fb594b67c	h4-combatwin	nothing proposed, nothing found
-get_replaced_buildings(t_town_building)	cfaa8aff38de	h4-combatwin	nothing proposed, nothing found
+name	hash	note
+-::t_replacement_array::operator[](t_town_building) const	a72ebfe31c07	nothing proposed, nothing found
+-::t_replacement_array::t_replacement_array()	5b40f28880cf	operator[] proposed three times: wrong, 2002 has no such call. Found instead: bitset::set where we had [i] = true (2002 has one call there), with int i = 0 the same as 2002
+get_drawing_order(t_town_type)	200fb594b67c	nothing proposed, nothing found
+get_replaced_buildings(t_town_building)	cfaa8aff38de	nothing proposed, nothing found

@@ -20,8 +20,8 @@
 #include "hero_keyword_replacer.h"
 #include "interface_help.h"
 #include "key_code.h"
-#include "keyword_replacer.h"
 #include "portrait_size.h"
+#include "replace_keywords.h"
 #include "sound_cache.h"
 #include "standard_fonts.h"
 #include "text_window.h"
@@ -327,6 +327,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 			break;
 
 		default:
+			assert(false);
 			return;
 	}
 	if (m_in_town)

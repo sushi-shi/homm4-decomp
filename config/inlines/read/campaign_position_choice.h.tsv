@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_campaign_position_choice::get_biography(t_player_color) const	97314cafb652	names2	new in Complete, read without 2002
-t_campaign_position_choice::get_maximum_count() const	3198c35e5d21	names2	new in Complete, read without 2002
-t_campaign_position_choice::get_name(t_player_color) const	0723e0fd9c27	names2	new in Complete, read without 2002
-t_campaign_position_choice::get_portrait(t_player_color) const	f4555a873384	names2	new in Complete, read without 2002
-t_campaign_position_choice::get_text() const	fcd5befee417	names2	new in Complete, read without 2002
-t_campaign_position_choice::has_custom_text(t_player_color) const	78100fb3a607	names2	new in Complete, read without 2002
-t_campaign_position_choice::is_enabled() const	42bc44bb9f94	names2	new in Complete, read without 2002
-t_campaign_position_choice::is_enabled(t_player_color) const	a6e454448877	names2	new in Complete, read without 2002
+name	hash	note
+t_campaign_position_choice::get_biography(t_player_color) const	97314cafb652	new in Complete, read without 2002
+t_campaign_position_choice::get_maximum_count() const	3198c35e5d21	new in Complete, read without 2002
+t_campaign_position_choice::get_name(t_player_color) const	0723e0fd9c27	new in Complete, read without 2002
+t_campaign_position_choice::get_portrait(t_player_color) const	f4555a873384	new in Complete, read without 2002
+t_campaign_position_choice::get_text() const	fcd5befee417	new in Complete, read without 2002
+t_campaign_position_choice::has_custom_text(t_player_color) const	78100fb3a607	new in Complete, read without 2002
+t_campaign_position_choice::is_enabled() const	42bc44bb9f94	new in Complete, read without 2002
+t_campaign_position_choice::is_enabled(t_player_color) const	a6e454448877	new in Complete, read without 2002

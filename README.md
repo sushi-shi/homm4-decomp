@@ -1,55 +1,137 @@
 # homm4-decomp
 
-This repository reconstructs the C++ source of Heroes of Might and Magic IV Complete from the released Windows
-program. Each function is compiled with the original compiler, Microsoft Visual C++ 6.0, and compared with the
-English GOG release byte for byte. [Current scores](docs/scores.md)
+> **Work in progress.** Nearly every function of `heroes4.exe` matches; the
+> remaining functions, the data and the link are being reconstructed.
 
-It works like [homm3-decomp](https://github.com/sushi-shi/homm3-decomp) and uses the same commands.
+C++ reconstruction of **Heroes of Might and Magic IV Complete**
+(`heroes4.exe`, New World Computing, 2002), built with the original Visual C++
+6.0 SP5 toolchain under Wine. The linker map of a debug build of October 2002
+is the reference for names and source structure. Retail bytes are
+authoritative. Supply your own executables.
 
-You need your own copy of the game. The repository contains no game files.
+## Match status
 
-## Getting started
+<!-- match-score:start -->
 
-You need [Nix](https://nixos.org/download) with flakes enabled and `heroes4.exe` of the English GOG release
-(6,885,376 bytes).
+**Windows `heroes4.exe`: 99.96% matched (MAX)**
+
+- Functions exact: 23,543 / 23,570 (99.88%), 99.08% of the code by size
+- Linked executable: 10.32% of the file identical to the original at the same offsets (710,976 / 6,885,376 bytes; sizes differ: `.text`, `.rdata`, `.data`), linked 2026-12-25
+
+<details><summary>Details</summary>
+
+Weighted by size over 4,898,594 bytes of code. A function that is not exact counts with the part of it that is equal.
+
+| Score | Functions exact | Weighted | Meaning                                        |
+| :---- | --------------: | -------: | :--------------------------------------------- |
+| CUR   |          23,540 |   99.96% | last measured score                            |
+| MAX   |          23,543 |   99.96% | best result for each function's current source |
+
+**Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
+function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
+original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was
+changed in the file later. GOG also wrote `.rsrc` anew, so that section cannot become equal.
+
+| Section    |     Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
+| :--------- | ------------------: | --------: | ---------------------------------: | -------------------------------: |
+| headers    |       3,939 / 4,096 |    96.16% |                      4,096 / 4,096 |                                  |
+| `.text`    | 270,819 / 5,697,536 |     4.75% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,050 (differs) |
+| `.rdata`   |   383,330 / 876,544 |    43.73% |                  876,544 / 876,544 |      873,721 / 873,628 (differs) |
+| `.data`    |    49,205 / 294,912 |    16.68% |                  294,912 / 294,912 |      587,557 / 580,069 (differs) |
+| `.rsrc`    |      3,683 / 12,288 |    29.97% |                    12,288 / 12,288 |                  11,128 / 11,128 |
+| whole file | 710,976 / 6,885,376 |    10.32% |              6,885,376 / 6,885,376 |                                  |
+
+| Module       | Units |      Functions exact MAX | Fuzzy MAX |
+| :----------- | ----: | -----------------------: | --------: |
+| `game`       |   643 | 23,485 / 23,512 (99.88%) |    99.96% |
+| `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
+
+Libraries (outside the scores):
+
+| Library            | Functions | Code (B) | Where it comes from                                         |
+| :----------------- | --------: | -------: | :---------------------------------------------------------- |
+| C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB` |
+| SmartHeap 6.01     |       142 |   23,281 | not on the compiler's disc: cut out of the program          |
+| Miles Sound System |         6 |       45 | one object, cut out of the program                          |
+| DirectX 8          |         2 |       12 | identifiers, cut out of the program                         |
+
+The scores of each function are in [config/match_baseline.tsv](config/match_baseline.tsv).
+
+</details>
+
+<!-- match-score:end -->
+
+## Branches
+
+```text
+decomp-complete-3.0 (you are here)
+```
+
+- [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#branches) — Complete 3.0 `heroes4.exe` (Dec 2002), VC6 SP5
+
+The other branches will follow those of
+[homm3-decomp](https://github.com/sushi-shi/homm3-decomp#branches): the same
+source without the tools, small improvements to it, and ports to other systems.
+
+## Pinned executables
+
+`heroes4.exe` of the English release is the target; the others are evidence and
+optional. Supply your own copies; sizes and SHA-256 hashes are pinned in
+[config/project.toml](config/project.toml).
+
+- `heroes4.exe`: English Complete 3.0 from GOG (VC6 SP5, zlib with SP3, Dec 2002)
+- `heroes4.exe`: Traditional Chinese Complete 3.0 (VC6 without a service pack), a [second target](docs/matching/second-target.md)
+- `heroes4.exe`: Simplified Chinese 1.1 (VC6)
+
+## Quickstart
+
+With [Nix](https://nixos.org/download) flakes enabled and the English
+executable, run from the repository root. `homm4 init` verifies the input and
+both compilers and sets up Wine; `homm4 build --fast` compiles one source file
+and compares it. The project does not yet produce a playable game.
 
 ```sh
 nix develop .#build
-homm4 init --exe /path/to/heroes4.exe
-homm4 build
+HOMM4_EXE=/absolute/path/to/heroes4.exe homm4 init
+homm4 build --fast abbreviate_number
 ```
 
-`homm4 init` checks the executable, makes a Wine prefix and compiles a small file with both compilers. `homm4 build`
-compiles every unit that has source, compares it with the game and prints the scores. Everything it writes is in
-`build/`, which Git ignores.
+The first `nix develop` downloads the original compilers from this
+repository's [releases](https://github.com/sushi-shi/homm4-decomp/releases).
+Retail inputs, the toolchain, Wine state and generated reports stay in ignored
+`build/`. `homm4 build` alone compiles everything and runs the checks; it
+refuses to start for now, because [matching comes first](AGENTS.md#the-order-of-the-work).
 
-For now `homm4 build` without `--fast` refuses to start, like the tests and the other checks: first we match as many
-functions as possible ([AGENTS.md](AGENTS.md#the-order-of-the-work)). A fresh checkout needs that first build once:
-`HOMM4_ALLOW_CHECKS=1 homm4 build`.
+## Improve a function
 
-## Working on a function
+Pick a function whose MAX is below 100%, read the retail assembly and what the
+debug build shows, edit the C++, and rebuild its unit. The example uses
+`0x00401450` from `src/game/abbreviate_number.cpp`:
 
 ```sh
-homm4 sema find abbreviate                  # its address
-homm4 sema read 0x00401450                  # the original machine code in short form; `disasm` for all of it
-homm4 sema c 0x00401450                     # Ghidra's C of it
-homm4 build --fast abbreviate_number        # compile src/game/abbreviate_number.cpp and score it
+homm4 status functions --non-exact
+homm4 sema find abbreviate                  # addresses by name
+homm4 sema read 0x00401450                  # the original machine code in short form
+homm4 sema shape abbreviate_number          # the same file in the debug build of 2002
+homm4 build --fast abbreviate_number
 homm4 sema diff 0x00401450 --summary        # what still differs
-homm4 status functions --non-exact          # what is not finished
 ```
 
-[Matching one function](docs/matching/README.md) goes through an example. The rules are in [AGENTS.md](AGENTS.md).
+[Matching one function](docs/matching/README.md) goes through an example. The
+commands are those of homm3-decomp wherever both projects have them.
 
-## Where things are
+## Documentation
 
-| Folder | Contents |
-| --- | --- |
-| `src/game`, `include/game` | the reconstructed source |
-| `vendor` | library sources that the game contains |
-| `config` | facts about the executable, imported names, compiler flags, scores: [config/README.md](config/README.md) |
-| `scripts/homm4` | the tools: [how data flows through them](docs/tooling/data-flow.md) |
-| `tools/` | readers of the [file formats](docs/formats/README.md) in Rust |
-| `docs` | documentation |
-| `nix`, `flake.nix` | the compilers and other programs |
+- [Documentation index](docs/README.md), the
+  [open functions](docs/todos/open-functions.md), the
+  [reconstruction-debt checklist](docs/todos/reconstruction_debt.md) and the
+  [source cleanup review](docs/cleanup/README.md)
+- [File formats](docs/formats/README.md) and
+  [how data flows through the tools](docs/tooling/data-flow.md)
+- Contributor rules and the full method are in [AGENTS.md](AGENTS.md)
 
-Function names come from the linker map of a debug build of October 2002, through the homm4-symbols project.
+## License
+
+Project-authored source and tooling use [CC0 1.0](LICENSE). Files with their
+own notices, notably everything under `vendor/`, keep their terms; retail
+inputs, compiler binaries and game assets are excluded.

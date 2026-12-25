@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_combat_path_blockage_map::can_place(const t_map_point_2d &, const t_combat_footprint &) const	4e5e56be33e5	names5	equal to 2002
-t_combat_path_blockage_map::mark(const t_map_point_2d &, const t_combat_footprint &, t_combat_path_blockage)	4a54e84f27f7	names5	equal to 2002
-t_combat_path_blockage_map::mark_obstacles(t_battlefield &)	eac4b20f2fcc	names5	equal to 2002
-t_combat_path_finder_base::get_path(t_map_point_2d, t_combat_path &)	2dbe0956a687	names5	2002 has two calls more behind get() in the loop (0x1e, 0x12); not in the game, perhaps the direction that Complete keeps in the path data
-t_combat_path_finder_base::mark_reachable_points(const t_combat_footprint &)	15665841b5b5	names5	13 bytes: the costs were bit fields in 2002; 7 of them are a store of a constant that the game does not show
-t_combat_path_finder_base::push(const t_combat_path_point &)	118a735d6ef9	names5	8 bytes: the costs were bit fields in 2002
-t_combat_path_finder_base::push_first_point(const t_map_point_2d &)	a8c1fa783f4b	names5	8 bytes: the costs were bit fields in 2002
-t_combat_path_finder_base::t_combat_path_finder_base(int)	ae5fb3412d2f	names5	equal to 2002
-t_combat_path_map::init_map(const t_battlefield &, const t_combat_path_blockage_map &, const t_combat_footprint &)	ff736f4614d5	names5	equal to 2002
-t_combat_path_map::mark_obstacle(const t_combat_object_base &, const t_combat_path_blockage &)	ec760c106777	names5	2002 has one point more and a call behind it (0x22); not in the game
-t_combat_path_map::t_combat_path_map(int)	5b8d4d32bc8d	names5	equal to 2002
+name	hash	note
+t_combat_path_blockage_map::can_place(const t_map_point_2d &, const t_combat_footprint &) const	4e5e56be33e5	equal to 2002
+t_combat_path_blockage_map::mark(const t_map_point_2d &, const t_combat_footprint &, t_combat_path_blockage)	4a54e84f27f7	equal to 2002
+t_combat_path_blockage_map::mark_obstacles(t_battlefield &)	b217b15c2f78	equal to 2002
+t_combat_path_finder_base::get_path(t_map_point_2d, t_combat_path &)	2dbe0956a687	2002 has two calls more in the loop: get() of the next point and, 25 bytes later, what fits an assert that it is reached (its test, three pushed values, and add esp,0xc behind it); 9 bytes in front of that get() are not explained, int cost = data.cost has this length
+t_combat_path_finder_base::mark_reachable_points(const t_combat_footprint &)	15665841b5b5	the cost has 16 bits in 2002 (+3 at each read); +7 in front of the inner loops not explained, as a store of a constant to a local
+t_combat_path_finder_base::push(const t_combat_path_point &)	118a735d6ef9	equal to 2002 but for the cost, 16 bits there
+t_combat_path_finder_base::push_first_point(const t_map_point_2d &)	a8c1fa783f4b	equal to 2002 but for the cost, 16 bits there
+t_combat_path_finder_base::t_combat_path_finder_base(int)	ae5fb3412d2f	equal to 2002
+t_combat_path_map::init_map(const t_battlefield &, const t_combat_path_blockage_map &, const t_combat_footprint &)	ff736f4614d5	equal to 2002
+t_combat_path_map::mark_obstacle(const t_combat_object_base &, const t_combat_path_blockage &)	ec760c106777	2002 has one point more in front of the loops and a call 29 bytes behind it, +3 after the call; neither is in the game
+t_combat_path_map::t_combat_path_map(int)	5b8d4d32bc8d	equal to 2002

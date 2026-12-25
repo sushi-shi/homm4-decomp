@@ -154,27 +154,27 @@ void t_combat_actor_display::on_idle()
 		set_action(k_combat_actor_action_postwalk);
 		return;
 	}
-	switch (random(0, 9))
+	switch (random(1, 10))
 	{
-	case 0:
+	case 1:
 		action = k_combat_actor_action_block;
 		break;
-	case 1:
+	case 2:
 		action = k_combat_actor_action_cast_spell;
 		break;
-	case 2:
+	case 3:
 		action = k_combat_actor_action_fidget;
 		break;
-	case 3:
+	case 4:
 		action = k_combat_actor_action_flinch;
 		break;
-	case 4:
+	case 5:
 		action = k_combat_actor_action_melee;
 		break;
-	case 5:
+	case 6:
 		action = k_combat_actor_action_ranged;
 		break;
-	case 6:
+	case 7:
 		action = k_combat_actor_action_wait;
 		break;
 	default:
@@ -258,12 +258,12 @@ void t_combat_model_window::initialize()
 
 	m_layout = layout_cache.get(0);
 	rect = m_layout->find("1_of_1")->get_rect();
-	double        scale_x = double(get_width()) / rect.width();
-	double        scale_y = double(get_height()) / rect.height();
 
-	m_scale = scale_y;
-	if (scale_x < scale_y)
-		m_scale = scale_x;
+	double scale = double(get_width()) / rect.width();
+
+	m_scale = double(get_height()) / rect.height();
+	if (scale < m_scale)
+		m_scale = scale;
 	if (m_scale > 1.0)
 		m_scale = 1.0;
 }
@@ -275,16 +275,16 @@ void t_combat_model_window::set(t_creature_type type)
 	set(get_combat_actor_model(type, m_scale), 3);
 }
 
-void t_combat_model_window::set(t_hero const& hero)
-{
-	m_backdrop = get_backdrop(hero.get_alignment(), m_scale);
-	set(hero.get_combat_model(m_scale), 1);
-}
-
 VA(0x006057c0, 0x123)
 void t_combat_model_window::set(t_town_type town_type)
 {
 	m_backdrop = get_backdrop(town_type, m_scale);
+}
+
+void t_combat_model_window::set(t_hero const& hero)
+{
+	m_backdrop = get_backdrop(hero.get_alignment(), m_scale);
+	set(hero.get_combat_model(m_scale), 1);
 }
 
 VA(0x006058f0, 0x577)
@@ -337,7 +337,7 @@ void t_combat_model_window::set(t_cached_ptr<t_combat_actor_model> model, int co
 		m_actors.push_back(new t_combat_actor_display(model, position, this));
 	}
 
-	m_backdrop_origin = (get_screen_rect().size() - m_backdrop->get_rect().size()) / 2;
+	m_backdrop_origin = (get_client_rect().size() - m_backdrop->get_rect().size()) / 2;
 	invalidate();
 }
 

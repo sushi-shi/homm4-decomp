@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_move_missile::on_idle()	fe1364744f63	tidy1	equal to 2002
-t_move_missile::t_move_missile(t_combat_actor &, t_combat_creature &, const t_map_point_3d &, bool, t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d>)	cae23a87fffa	tidy1	equal to 2002
+name	hash	note
+t_move_missile::on_idle()	fe1364744f63	equal to 2002
+t_move_missile::t_move_missile(t_combat_actor &, t_combat_creature &, const t_map_point_3d &, bool, t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d>)	cae23a87fffa	equal to 2002

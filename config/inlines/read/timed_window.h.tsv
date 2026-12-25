@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_timed_window::get_drift() const	5d4a83f5fc97	h4-combatwin	no difference to 2002
-t_timed_window::get_total_drift() const	69ea5f95c2a2	h4-combatwin	no difference to 2002
-t_timed_window::set_drift(const t_screen_point &)	a6b80e7160c1	h4-combatwin	no difference to 2002
-t_timed_window::set_end_handler(t_handler_1<t_window *>)	9eb8dbf45ac3	h4-combatwin	no difference to 2002
+name	hash	note
+t_timed_window::get_drift() const	5d4a83f5fc97	no difference to 2002
+t_timed_window::get_total_drift() const	69ea5f95c2a2	no difference to 2002
+t_timed_window::set_drift(const t_screen_point &)	a6b80e7160c1	no difference to 2002
+t_timed_window::set_end_handler(t_handler_1<t_window *>)	9eb8dbf45ac3	no difference to 2002

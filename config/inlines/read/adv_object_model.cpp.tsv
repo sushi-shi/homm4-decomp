@@ -1,35 +1,35 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
--::reconstruct_adv_object_image(std::streambuf &, int)	4a611757d34c	h4-inline	read beside 2002, nothing lost
--::t_adv_object_image_writer::operator()(std::streambuf &, const t_adv_object_image_24 &)	f7700cfcbc03	h4-inline	read beside 2002, nothing lost
--::t_adv_object_image_writer::visit(const t_overlay_adv_object_image_24 &)	c47b390a5260	h4-inline	read beside 2002, nothing lost
--::t_adv_object_image_writer::visit(const t_underlay_adv_object_image_24 &)	485df18b1461	h4-inline	read beside 2002, nothing lost
-read_bool_array(std::streambuf &, std::vector<bool> &)	fb79d60a0d94	h4-inline	read beside 2002, nothing lost
-t_adv_object_model::t_adv_object_model(const t_adv_object_model_24 &)	b4f911769096	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_24::read(std::streambuf &)	6f458d208210	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_24::write(std::streambuf &) const	169fafd9be00	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::are_any_cells_flat() const	f2a8ba9d9cdd	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::are_any_cells_impassable() const	d27c754f999a	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::are_any_cells_impassable_impl() const	5401a80827b1	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::get_blocked_left_edge_index(const t_map_point_2d &, bool) const	3e79c17a43a1	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::get_blocked_right_edge_index(const t_map_point_2d &, bool) const	108ccebba151	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::get_size() const	0bf9f7b460ab	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::get_vertex_height(const t_map_point_2d &) const	34b71c9fa142	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_cell_flat(const t_map_point_2d &) const	d1ec526c965a	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_cell_impassable(const t_map_point_2d &) const	0be13ee68fcd	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_cell_impassable_impl(const t_map_point_2d &) const	1726892d1d40	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_left_edge_blocked(const t_map_point_2d &, bool) const	97b3af9a8ab3	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_left_edge_trigger(const t_map_point_2d &) const	865b7cf56505	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_left_edge_trigger_impl(const t_map_point_2d &) const	7c4c13ab390c	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_right_edge_blocked(const t_map_point_2d &, bool) const	d9717c9949d3	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_right_edge_trigger(const t_map_point_2d &) const	e3239b57b3e9	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_right_edge_trigger_impl(const t_map_point_2d &) const	0aa8264b7af1	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::is_trigger_cell(const t_map_point_2d &) const	93849718f0ef	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::read(std::streambuf &, int)	964c482a3b6f	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::resize(const t_map_point_2d &)	f06bc5a3d382	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::set_left_edge_blocked(const t_map_point_2d &, bool, bool)	763c8913a6e4	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::set_right_edge_blocked(const t_map_point_2d &, bool, bool)	108ebab8f6fe	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::set_vertex_height(const t_map_point_2d &, int)	0ae51baf1a1a	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::write(std::streambuf &) const	ccb07b97e4f5	h4-inline	read beside 2002, nothing lost
-t_adv_object_model_base_base::write_footprint(std::streambuf &) const	fe1001b093ba	h4-inline	read beside 2002, nothing lost
-write_bool_array(std::streambuf &, const std::vector<bool> &)	dab7a6844ebd	h4-inline	read beside 2002, nothing lost
+name	hash	note
+-::reconstruct_adv_object_image(std::streambuf &, int)	4a611757d34c	read beside 2002, nothing lost
+-::t_adv_object_image_writer::operator()(std::streambuf &, const t_adv_object_image_24 &)	f7700cfcbc03	read beside 2002, nothing lost
+-::t_adv_object_image_writer::visit(const t_overlay_adv_object_image_24 &)	c47b390a5260	read beside 2002, nothing lost
+-::t_adv_object_image_writer::visit(const t_underlay_adv_object_image_24 &)	485df18b1461	read beside 2002, nothing lost
+read_bool_array(std::streambuf &, std::vector<bool> &)	fb79d60a0d94	read beside 2002, nothing lost
+t_adv_object_model::t_adv_object_model(const t_adv_object_model_24 &)	b4f911769096	read beside 2002, nothing lost
+t_adv_object_model_24::read(std::streambuf &)	6f458d208210	read beside 2002, nothing lost
+t_adv_object_model_24::write(std::streambuf &) const	169fafd9be00	read beside 2002, nothing lost
+t_adv_object_model_base_base::are_any_cells_flat() const	f2a8ba9d9cdd	read beside 2002, nothing lost
+t_adv_object_model_base_base::are_any_cells_impassable() const	d27c754f999a	read beside 2002, nothing lost
+t_adv_object_model_base_base::are_any_cells_impassable_impl() const	5401a80827b1	read beside 2002, nothing lost
+t_adv_object_model_base_base::get_blocked_left_edge_index(const t_map_point_2d &, bool) const	3e79c17a43a1	read beside 2002, nothing lost
+t_adv_object_model_base_base::get_blocked_right_edge_index(const t_map_point_2d &, bool) const	108ccebba151	read beside 2002, nothing lost
+t_adv_object_model_base_base::get_size() const	0bf9f7b460ab	read beside 2002, nothing lost
+t_adv_object_model_base_base::get_vertex_height(const t_map_point_2d &) const	34b71c9fa142	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_cell_flat(const t_map_point_2d &) const	d1ec526c965a	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_cell_impassable(const t_map_point_2d &) const	0be13ee68fcd	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_cell_impassable_impl(const t_map_point_2d &) const	1726892d1d40	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_left_edge_blocked(const t_map_point_2d &, bool) const	97b3af9a8ab3	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_left_edge_trigger(const t_map_point_2d &) const	865b7cf56505	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_left_edge_trigger_impl(const t_map_point_2d &) const	7c4c13ab390c	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_right_edge_blocked(const t_map_point_2d &, bool) const	d9717c9949d3	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_right_edge_trigger(const t_map_point_2d &) const	e3239b57b3e9	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_right_edge_trigger_impl(const t_map_point_2d &) const	0aa8264b7af1	read beside 2002, nothing lost
+t_adv_object_model_base_base::is_trigger_cell(const t_map_point_2d &) const	93849718f0ef	read beside 2002, nothing lost
+t_adv_object_model_base_base::read(std::streambuf &, int)	964c482a3b6f	read beside 2002, nothing lost
+t_adv_object_model_base_base::resize(const t_map_point_2d &)	f06bc5a3d382	read beside 2002, nothing lost
+t_adv_object_model_base_base::set_left_edge_blocked(const t_map_point_2d &, bool, bool)	763c8913a6e4	read beside 2002, nothing lost
+t_adv_object_model_base_base::set_right_edge_blocked(const t_map_point_2d &, bool, bool)	108ebab8f6fe	read beside 2002, nothing lost
+t_adv_object_model_base_base::set_vertex_height(const t_map_point_2d &, int)	0ae51baf1a1a	read beside 2002, nothing lost
+t_adv_object_model_base_base::write(std::streambuf &) const	ccb07b97e4f5	read beside 2002, nothing lost
+write_bool_array(std::streambuf &, const std::vector<bool> &)	dab7a6844ebd	read beside 2002, nothing lost
+t_adv_object_model_base_base::write_footprint(std::streambuf &) const	fe1001b093ba	+7 behind the third put is an int set to a constant and not read; its name and value are not known, so it is left out; every other distance is equal

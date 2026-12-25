@@ -5,6 +5,7 @@
 #include <windows.h>
 
 #include "abstract_bitmap.h"
+#include "font.h"
 #include "key_event.h"
 #include "mouse_event.h"
 #include "paint_surface.h"

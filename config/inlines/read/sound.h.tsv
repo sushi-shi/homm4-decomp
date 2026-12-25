@@ -1,8 +1,8 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_playing_sound::is_playing() const	a499bf39b496	names2	equal to 2002, or differs in one register
-t_sound::t_sound(t_abstract_sound *)	14b93dd82479	names2	equal to 2002, or differs in one register
-t_sound_header::get_bits_per_sample() const	a94e5460752a	names2	equal to 2002, or differs in one register
-t_sound_header::get_channels() const	955b41e43a5c	names2	equal to 2002, or differs in one register
-t_sound_header::get_samples_per_second() const	60c6bf3a22b0	names2	equal to 2002, or differs in one register
-t_sound_header::get_size() const	86c853bd7ad9	names2	equal to 2002, or differs in one register
+name	hash	note
+t_playing_sound::is_playing() const	a499bf39b496	equal to 2002, or differs in one register
+t_sound::t_sound(t_abstract_sound *)	14b93dd82479	equal to 2002, or differs in one register
+t_sound_header::get_bits_per_sample() const	a94e5460752a	equal to 2002, or differs in one register
+t_sound_header::get_channels() const	955b41e43a5c	equal to 2002, or differs in one register
+t_sound_header::get_samples_per_second() const	60c6bf3a22b0	equal to 2002, or differs in one register
+t_sound_header::get_size() const	86c853bd7ad9	equal to 2002, or differs in one register

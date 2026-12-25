@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_stationary_combat_object::get_frame() const	bb59eb6402d4	codecs2	equal to 2002
-t_stationary_combat_object::get_id() const	b84ebf6c9232	codecs2	only in Complete, no helper fits
-t_stationary_combat_object::set_segment(t_counted_ptr<t_object_segment>)	81ec3a407d7d	codecs2	equal to 2002
-t_stationary_combat_object::t_stationary_combat_object(t_battlefield &)	bccb785d0612	codecs2	Complete: the object has an id
+name	hash	note
+t_stationary_combat_object::get_frame() const	bb59eb6402d4	equal to 2002
+t_stationary_combat_object::get_id() const	b84ebf6c9232	Complete's own
+t_stationary_combat_object::set_segment(t_counted_ptr<t_object_segment>)	81ec3a407d7d	equal to 2002
+t_stationary_combat_object::t_stationary_combat_object(t_battlefield &)	bccb785d0612	sets members only; the id is Complete's

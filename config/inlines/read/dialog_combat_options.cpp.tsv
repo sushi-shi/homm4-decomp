@@ -1,10 +1,10 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	by	note
-t_dialog_combat_options::load_game_clicked(t_button *)	902062663149	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_combat_options::new_game_clicked(t_button *)	4f57e73a3bd5	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_combat_options::ok_clicked(t_button *)	ee815aab575e	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_combat_options::quit_clicked(t_basic_dialog *, t_button *)	b5234c6d90be	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_combat_options::quit_game_clicked(t_button *)	1d7070f5098b	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_combat_options::save_and_quit_clicked(t_basic_dialog *, t_button *)	2d34cbfcb7ba	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_combat_options::save_game_clicked(t_button *)	33109b6e56d8	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
-t_dialog_combat_options::t_dialog_combat_options(t_combat_window *)	b9dc76861cb2	h4-spells	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+name	hash	note
+t_dialog_combat_options::load_game_clicked(t_button *)	902062663149	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_combat_options::new_game_clicked(t_button *)	4f57e73a3bd5	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_combat_options::quit_clicked(t_basic_dialog *, t_button *)	b5234c6d90be	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_combat_options::save_and_quit_clicked(t_basic_dialog *, t_button *)	2d34cbfcb7ba	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_combat_options::save_game_clicked(t_button *)	33109b6e56d8	read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_combat_options::ok_clicked(t_button *)	ee815aab575e	accounted for: movement shading and grid (4 calls) are Complete's
+t_dialog_combat_options::quit_game_clicked(t_button *)	7fcc25cb1957	not in 2002; read beside the Mac: the same calls in the same order; before: read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact
+t_dialog_combat_options::t_dialog_combat_options(t_combat_window *)	0ca284799dc1	accounted for: three buttons (save and quit, quit the game and their hotkeys) with 18 calls, the boxes of movement shading and the grid with 12 and the last argument of add_checkbox (2 bytes each) are Complete's; the rest is equal; before: read whole; where 2002 is some bytes longer or shorter no function of the database has that length, and Complete is exact

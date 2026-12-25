@@ -26,7 +26,7 @@ public:
 	{
 		return m_show_human_players;
 	}
-	bool number_of_maps_checked() const
+	bool number_of_maps_checked() const // in spite of the name: the box for the type of the maps
 	{
 		return m_show_map_type;
 	}

@@ -730,8 +730,8 @@ void t_main_menu::select(int index)
 
 // Dead in retail (never called): clicks a line of the menu.
 //
-// Evidence: size and calls are those of the debug build, with an assert behind the negative numbers.
-// Chosen for the match, not proven: what it asserts. `index == -1` has the same length.
+// Evidence: size and calls are those of the debug build, with an assert behind the negative
+// numbers. Chosen for the match, not proven: what it asserts. `index == -1` has the same length.
 void t_main_menu::click(int index)
 {
 	if (index >= 0)

@@ -182,10 +182,10 @@ For 64 of them more than one random state in ten would do.
 
 | Unit | Conditions | What is known |
 |:--|--:|:--|
-| `mana_leech` | 13 | solved on the copy by a row of typedefs |
+| `mana_leech` | 13 | in the source since 26 December: a flagged row of typedefs |
 | `army_dialog` | 12 | the same |
 | `town_window` | 14 | the same, with two plain names |
-| `kingdom_overview_window` | 15 | the same, with eleven plain names |
+| `kingdom_overview_window` | 15 | the same; the row in front of `abstract_adventure_map.h` needs no plain names |
 | `attack` | 23 | the same, with twelve plain names |
 | `adventure_frame` | 51 | open. A row at the end of the `#include`s leaves the ten classes that headers name earlier |
 | `battlefield` | 56 | open |
@@ -237,3 +237,5 @@ So that nobody does it again:
   forms, one thing wrong at best. Its five classes of the cache are made in one line, and their distances allow the original's order
   with no shift of the whole. `spellbook_window`: about 2,000 such forms; eight classes that the bodies of templates make at the end of
   the file have to stand in one order. Both have a flagged state now ([the list](../cleanup/levers.md)).
+- **For `abstract_adv_actor`, `campaign_file_header` and `dialog_network_setup`** the same forms of includes and class names (26 December 2026);
+  the first two have a flagged row of names now, in the order that the original shows, the third a calculated state of five plain names.

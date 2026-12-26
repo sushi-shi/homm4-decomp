@@ -203,3 +203,12 @@ So that nobody does it again:
 - A set of includes with the numbers of initializers of 2002 that brings the order nearer.
 - Habits of the authors that hold in all headers: the order of need, declarations directly in front of their use, typedefs of
   caches, friends.
+- **GameSpy's four files as they are published**, for LINK's choice among equal functions (26 December 2026). `darray.c`, `hashtable.c`, `gserver.c` and
+  `gserverlist.c` in all 300 combinations of their versions and in all 840 orders with the three known files give at most 393 of 758 choices,
+  one to three of them or none 384. A list that is right gives 758, and the same calculation finds it when we hide it ourselves. This holds for
+  the list of main bd5e080c2 with the original's order inside the objects; it was not combined with the open dropped functions.
+- **An option of the stock LINK that changes only the choice among equal functions.** Tried on a small program
+  of 5 objects with 16 groups of equal functions. `/OPT:REF` with `ICF` and 1 to 9 passes, `/ORDER` with the program's own order or with the names
+  of the other copies, a `.def` file, `/MERGE`, `/FORCE`, `/VERBOSE` and others leave all 16 choices as they are. The order of the objects changes them, and the program shows that order. `/OPT:NOREF`
+  changes them, but keeps what nobody uses. `/INCLUDE` with a dropped function changed one: its copy takes part then. So it can only help
+  where the original kept a copy that we drop.

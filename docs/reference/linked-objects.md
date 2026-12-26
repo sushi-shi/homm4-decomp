@@ -242,6 +242,22 @@ name; what that object needs goes to the end of the list. That gives the same or
   list makes, it is 613. These two searches were not tried on shuffled choices, so how much of that is mere fitting is not known. The list
   with 428 is cut first at 160/0 and not at 16/0, so it is no support for the table. We stopped there on 26 December 2026; whether a
   complete list exists is open.
+- **The order inside the objects is not what is wrong.** With the list of image 23 and the original's order inside each object the search for the
+  cuts finds the same first five again, and 485 of 758 choices (lead of all cuts together 168 instead of 161). A list that is right would have
+  about 515 and 200, one with 100 to 200 missing entries what we see.
+- **How near one gets says little before the end.** Right choices of 752, average of 24 tries, with entries missing at random places:
+
+  | missing entries | 0 | 1 | 2 | 10 | 100 | 400 |
+  |---|---:|---:|---:|---:|---:|---:|
+  | nothing else known | 752 | 302 | 300 | 285 | 276 | 278 |
+  | the 80 largest cuts given | 752 | 622 | 579 | 548 | 529 | 498 |
+
+  So with the cuts there is a slope, but a flat one: it shows whether a whole block is right, not a single function. Where all is right but the
+  number of functions at one place, the slope is steep: the true number gives 525 of 758 on average, one more or less 445, three 420, seven 330.
+- **How many functions GameSpy's four files had is open, and here is the test for it.** Put 0 to 260 functions beside the 47, 150 random fillings for each
+  number, and count the right choices. With 98 hidden there and 5 elsewhere the number stands out: 375 at 98, all others up to 338. In steps of 8
+  the original's curve looks like that of 0 or 98 more functions (329 at 96, 332 at 124) and not like that of 30, 50, 75, 145 or 200. One case each
+  was tried, so this is a lead and not proven. In steps of 1 the original has not been counted.
 - **The libraries and the kinds of entry are complete.** LINK's own log of our eleventh image names every choice it made, and our
   calculation gives 882 of 882. With one entry of a library left out it gives 362 to 378. So LINK's list holds sections of code only:
   no strings, tables of virtual functions or type descriptions, and nothing for the 204 imports of Windows' libraries.

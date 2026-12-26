@@ -247,7 +247,7 @@ t_battlefield::set_current_direction_and_action(t_combat_actor &, t_direction, t
 t_battlefield::set_current_frame_num(t_combat_actor &, int)	94145154bd07	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_cursor_frame(const t_map_point_2d &, t_bitmap_cursor &) const	a113fe7baa0e	compiled with the lines of get_turns_to_reach in it and a cost of 16 bits: equal
 t_battlefield::set_cursor_mode(t_combat_cursor_mode)	0fb1bb70d688	end_combat: creature outside of the loops, armies and players as locals
-t_battlefield::set_drawing_order(t_abstract_combat_object &)	3c3edda42506	tried 2026-12-25: place-- and place++ behind in the two loops 87.58 in Complete, with one int that nobody reads equal to 2002; its own cost moved by -90 to +60 changes no copy, so no missing statement explains it; untried: the postfix steps together with another way to compare the two objects
+t_battlefield::set_drawing_order(t_abstract_combat_object &)	f243954779ad	equal to 2002, and exact with SP5 and RTM: the depth of the other object has a name in both loops, so the answer of get_depth() is stored and loaded again, 6 bytes each. One variable for the two loops is equal, too
 t_battlefield::set_forbidden_cells()	0a90e8cbb7eb	end_combat: creature outside of the loops, armies and players as locals
 t_battlefield::set_influences()	06fa6c05c26e	creatures_begin()/creatures_end() and position++ as in 2002
 t_battlefield::set_passability(const t_battlefield_preset_map_in_game *)	b4f911769096	end_combat: creature outside of the loops, armies and players as locals

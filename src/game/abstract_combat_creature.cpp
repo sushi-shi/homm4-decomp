@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-// Chosen for the match, not proven: the place of this line among the others.
-#include "abstract_grail_data_source.h"
 #include "abstract_combat_creature.h"
 #include "artifact.h"
 #include "battlefield_size.h"

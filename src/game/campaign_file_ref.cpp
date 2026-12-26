@@ -1,8 +1,7 @@
 #include "precompiled.h"
 
-// Chosen for the match, not proven: the place of this line among the others.
-#include "streambuf_operators.h"
 #include "campaign_file_ref.h"
+#include "streambuf_operators.h"
 
 namespace
 {

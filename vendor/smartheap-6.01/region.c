@@ -218,8 +218,9 @@ int __fastcall _shi_sysFree(void* block)
 VA(0x008de2e0, 0x267)
 int __fastcall _shi_sysFreePool(t_pool* pool, void* block)
 {
-	t_segment* segment = (t_segment*)block - 1;
+	unsigned long size;
 	int done = 1;
+	t_segment* segment = (t_segment*)block - 1;
 	unsigned long joined = 0;
 	t_extent* extent = 0;
 
@@ -231,12 +232,11 @@ int __fastcall _shi_sysFreePool(t_pool* pool, void* block)
 		done = shi_decommitAndRelease(pool, segment, USED_SIZE(segment), REGION_TOP_DOWN, 0);
 	else
 	{
-		unsigned long committed = segment->committed;
-		unsigned long size;
+		unsigned long committed;
 		t_segment* next;
 
-		shi_freeBytes += committed;
 		size = USED_SIZE(segment);
+		shi_freeBytes += committed = segment->committed;
 		next = SEGMENT_AFTER(segment, size);
 		if (segment->previous)
 		{
@@ -356,9 +356,10 @@ int __fastcall _shi_sysResizePool(t_pool* pool, void* block, unsigned long size,
 	{
 		if (length < total)
 		{
-			t_segment* rest = SEGMENT_AT(segment, length);
+			t_segment* rest;
 
 			segment->is.size = length | SEGMENT_USED;
+			rest = SEGMENT_AT(segment, length);
 			if (segment->region)
 				MOVE_REGION(segment, rest)
 			else
@@ -385,13 +386,15 @@ int __fastcall _shi_sysResizePool(t_pool* pool, void* block, unsigned long size,
 		{
 			if (segment->committed == total)
 			{
-				t_segment* next = SEGMENT_AFTER(segment, total);
+				t_segment* resized = segment;
+				t_extent** region = &segment->region;
 				t_extent* extent;
 
-				if (next)
-					extent = FREE_EXTENT(next);
+				segment = SEGMENT_AFTER(segment, total);
+				if (segment)
+					extent = FREE_EXTENT(segment);
 				else
-					extent = shi_growRegion(pool, SEGMENT_AT(segment, total), segment->region, size - total, 0);
+					extent = shi_growRegion(pool, SEGMENT_AT(resized, total), *region, size - total, 0);
 				if (extent && extent->size >= length - total)
 				{
 					t_segment* more = _shi_sysAllocPool1(pool, &extent, size - total - SEGMENT_HEADER, flags, 1);
@@ -399,10 +402,14 @@ int __fastcall _shi_sysResizePool(t_pool* pool, void* block, unsigned long size,
 					if (more)
 					{
 						more--;
-						segment->is.size += USED_SIZE(more);
-						segment->committed += more->committed;
+						resized->is.size += USED_SIZE(more);
+						resized->committed += more->committed;
 						if (more->region)
-							MOVE_REGION(more, segment)
+						{
+							*region = more->region;
+							more->region = 0;
+							(*region)->segment = resized;
+						}
 						if (flags & REGION_ZERO)
 							memset(more, 0, sizeof *more);
 						done = 1;

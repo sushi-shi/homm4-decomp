@@ -14,7 +14,7 @@ table and not a parameter or a local is the original one. The rules for choosing
 | values of enumerations | 2,557 | 6 | 1,523 | 1,028 |
 | constants and tables | 2,396 | 301 | 0 | 2,095 |
 | global variables | 327 | 190 | 0 | 137 |
-| members | 5,040 | 34 | 804 | 4,202 |
+| members | 5,040 | 33 | 804 | 4,203 |
 <!-- names:end -->
 
 ## What the table says

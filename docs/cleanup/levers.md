@@ -70,6 +70,7 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `abbreviate_number.h` | `combat_actor_model_cache` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `abstract_file.h` | `chain_lightning` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `abstract_adv_object_visitor.h` | `dialog_marketplace` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `adv_actor_action.h` | `campaign_position_choice_dialog` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 
 ## Placeholders of the link
 

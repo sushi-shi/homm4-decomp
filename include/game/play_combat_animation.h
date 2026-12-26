@@ -6,13 +6,13 @@
 #define PLAY_COMBAT_ANIMATION_H
 
 #include "combat_actor_action.h"
+#include "combat_creature.h"
 #include "counted_animation.h"
 #include "counted_idle_processor.h"
 #include "counted_ptr.h"
 #include "direction.h"
 #include "handler.h"
 
-class t_combat_creature;
 
 class t_play_combat_animation : public t_counted_idle_processor, public t_counted_animation
 {

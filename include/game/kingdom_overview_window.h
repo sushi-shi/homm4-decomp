@@ -12,6 +12,7 @@
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "skill_icon.h"
+#include "text_window.h"
 #include "window.h"
 
 #include <vector>
@@ -26,7 +27,6 @@ class t_luck_icon_window;
 class t_morale_icon_window;
 class t_player;
 class t_scrollbar;
-class t_text_window;
 class t_toggle_button;
 class t_town;
 

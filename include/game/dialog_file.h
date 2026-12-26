@@ -10,10 +10,10 @@
 #include "button_group.h"
 #include "cached_ptr.h"
 #include "saved_game_header.h"
+#include "text_window.h"
 #include "window.h"
 
 class t_scrollbar;
-class t_text_window;
 
 struct t_file_dialog_data
 {

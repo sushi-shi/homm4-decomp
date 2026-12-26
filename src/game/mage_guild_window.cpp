@@ -2,6 +2,10 @@
 
 #include "mage_guild_window.h"
 
+// Chosen for the match, not proven: the header of t_adventure_frame, which the constructor names
+// and hands on. With it the type information calls no class of this file ambiguous, as in the
+// original.
+#include "adventure_frame.h"
 #include "army.h"
 #include "bitmap_layer_cache_window.h"
 #include "bitmap_layer_window.h"
@@ -15,9 +19,6 @@
 #include "interface_help.h"
 #include "portrait_size.h"
 #include "replace_keywords.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): other headers read this one already. With it here the
-// type information calls no class of this file ambiguous, as in the original.
-#include "skill_set.h"
 #include "spell_icon.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"

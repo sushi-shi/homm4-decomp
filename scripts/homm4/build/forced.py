@@ -1,0 +1,450 @@
+"""homm4 link --forced [KINDS] - our objects, linked with the decisions of the original.
+
+This is an option for as long as the source does not give the order by itself. The link that counts is `homm4 link`: the stock LINK.
+
+    build/link/*                  the objects, libraries and resources of the last `homm4 link`
+        |  a copy of each object that a decision is about, with other numbers in its tables; all others are links
+    build/link/forced/            and a copy of LINK.EXE that can read one of them
+        |  LINK merges, lays out, pads and fills in the addresses
+    build/link/forced/heroes4.exe     `homm4 link-diff --image build/link/forced` compares it with the original
+
+This step takes no byte from the original; the stand-ins for SmartHeap and Miles that `homm4 link` cuts out of it are in both images.
+What the copies have otherwise is only in the tables of the objects:
+
+    fold        LINK keeps one of several equal functions: the first one of a list that it sorts by length and number of relocations.
+                The sort is not stable, so one function more or fewer anywhere in the program changes the choice everywhere. The
+                section of the copy that the original kept (config/forced/fold.tsv) gets MARK as its number of source lines, of which
+                our objects have none, and LINK's copy sorts what is equal by that number, too.
+                To drop it: every function that LINK saw in the original and dropped (docs/reference/linked-objects.md)
+    checksum    LINK merges equal functions only if the compiler wrote the same checksum for them, and for an adjustor that depends on
+                the one behind it in the object. The adjustors of config/forced/checksum.tsv get their place in the original as checksum:
+                one place, one number.
+                To drop it: the order of the adjustors in castle_gate, adventure_ai and actor, which follows from where the compiler
+                had the classes in its memory (docs/matching/README.md)
+    text        LINK lays the sections of an object as they stand in it. Those functions that stand elsewhere in the original go behind
+                another one of the same object (config/forced/order.tsv), with their exception parts.
+                To drop it: the source of the unit. A function of its own stands where it is defined, an inline one where the unit first
+                needs it.
+    data        The same for strings, tables, type information and the records of the exceptions.
+                To drop it: mostly the same reasons, since these follow the functions that need them
+
+docs/todos/order-of-sections.md has the last two by unit, with what stands in front there and in ours. docs/reference/forced-link.md says
+more.
+"""
+from __future__ import annotations
+
+import hashlib
+import shutil
+import struct
+from bisect import bisect_right
+from collections import defaultdict
+from collections.abc import Iterator
+from pathlib import Path
+from typing import NamedTuple
+
+from homm4 import model
+from homm4.build import forced_page, link_diff, merged, vendor
+from homm4.build.beside import Beside
+from homm4.build.laid import Laid
+from homm4.census.link_order import in_order
+from homm4.compile import cc
+from homm4.core import coff, tables, tsv, wine
+from homm4.core.pe import Pe
+from homm4.core.post_link import VIEW
+from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
+
+KINDS = ("fold", "checksum", "text", "data")
+SHOWN = 40                                      # lines about doubts
+LIMIT = 1800                                    # seconds, as in homm4.build.link
+PARTS = ("mspdb60.dll", "msobj10.dll", "cvtres.exe")    # what LINK.EXE loads and starts
+FOLDER = ROOT / "build/link/forced"
+FOLD = ROOT / "config/forced/fold.tsv"
+CHECKSUMS = ROOT / "config/forced/checksum.tsv"
+HEAD = ("GENERATED: `homm4 link --forced --write` makes it again. For the forced link alone, and it goes away with it "
+        "(homm4.build.forced).\n")
+FOLD_HEAD = HEAD + """Which one of several equal functions the original kept: rva is its place there, unit and name are the copy of ours."""
+ORDER = ROOT / "config/forced/order.tsv"
+ORDER_HEAD = HEAD + """What stands at another place inside its object than in the original: rva is the place there, and
+`name` goes behind `behind`, - for the front, row by row. In ours it stands behind `was`."""
+CHECKSUM_HEAD = HEAD + "The functions at the places where LINK merges more or less of ours than in the original: rva is the place there."
+#: Where LINK 6.00.8447 compares two functions for its sort, in the file, and what stands there.
+COMPARE, LENGTH = 0x337F0, 144
+COMPARE_SHA256 = "1146ab8302aec6067f6d6261c2629f97a543eceaa66f4a99918ac063bc68d183"
+#: Ours: LINK's comparison, and what is equal after it goes by the number of source lines:
+#:     a, b                         nothing there, or no section: as LINK has it
+#:     length                       the size without the padding
+#:     number of relocations        0 for what LINK made itself
+#:     lines(b) + 1 >> 16  -  lines(a) + 1 >> 16       1 for MARK and 0 for any other, since some objects of the runtime have lines
+WITH_LINES = bytes.fromhex(
+    "56578b4c240c8b098b5424108b1285c9745585d2745a8b491c8b521c85c9744785d2744c8b41082b41148b72082b721429f075308b3d001048003979"
+    "1874040fb7412431f6397a1874040fb7722429f075120fb7422640c1e8100fb7712646c1ee1029f05f5ec331c085d20f95c0ebf483c8ffebef")
+MARK = 0xFFFF
+RUNTIME = ("libcmt", "libcpmt")
+INITIALIZER = "_$E"                             # of a variable: LINK never merges these
+CHECKSUM = 8                                    # its offset in what the symbol of a section says of it
+LINES_AT, LINES = 28, 34                        # the offsets of the place and the number of the lines in the header of a section
+
+
+Key = tuple[str, str]                           # the unit of a static or `-`, and the name as in symbol_names.tsv
+
+
+class Entry(NamedTuple):
+    """A function in a section of its own, as LINK lists it."""
+    unit: str
+    section: int                                # from 1
+    name: str                                   # as in symbol_names.tsv
+    static: bool
+    own: tuple                                  # what must agree with another one: the flags, the kind, the checksum, the bytes
+    refers: tuple[tuple[int, str, str], ...]    # (offset, and the key of what stands there)
+
+
+def linker() -> bytes:
+    """LINK.EXE with the other comparison."""
+    data = find_ci(toolchain(SPEC["toolchain"]["default"]) / "bin", "link.exe").read_bytes()
+    if hashlib.sha256(data[COMPARE:COMPARE + LENGTH]).hexdigest() != COMPARE_SHA256:
+        raise SystemExit("[forced] this LINK.EXE is not version 6.00.8447")
+    return data[:COMPARE] + WITH_LINES.ljust(LENGTH, b"\xCC") + data[COMPARE + LENGTH:]
+
+
+def key_of(unit: str, symbol: coff.Symbol) -> Key:
+    if symbol.storage == coff.WEAK:             # a deleting destructor for arrays, which nobody has written: LINK takes the usual one
+        return "-", model.plain(symbol.name.replace("??_E", "??_G", 1))
+    return "-" if symbol.storage == coff.EXTERNAL else unit, model.plain(symbol.name)
+
+
+def entries(unit: str, object_: coff.Coff) -> list[Entry]:
+    names, records, found = {}, {}, []
+    for symbol in object_.symbols:
+        if symbol.section > 0 and symbol.name == ".text" and symbol.aux:
+            records[symbol.section] = struct.unpack_from("<IhB", symbol.aux, CHECKSUM)
+        elif symbol.section > 0 and symbol.storage in (coff.EXTERNAL, coff.STATIC):
+            names.setdefault(symbol.section, symbol)
+    for number, section in enumerate(object_.sections, 1):
+        if section.name != ".text" or not section.once or number not in names or names[number].name.startswith(INITIALIZER):
+            continue
+        static, (checksum, _, kind) = names[number].storage == coff.STATIC, records[number]
+        refers = tuple((fixup.offset, *key_of(unit, fixup.symbol)) for fixup in section.relocations)
+        found.append(Entry(unit, number, model.plain(names[number].name), static,
+                           (section.flags, 0 if static else kind, checksum, section.data), refers))
+    return found
+
+
+def runtime() -> dict[str, Path]:
+    """The libraries that have several equal functions of their own."""
+    return {name: find_ci(toolchain(SPEC["toolchain"]["default"]) / "lib", f"{name}.lib") for name in RUNTIME}
+
+
+def objects(images: link_diff.Images) -> Iterator[tuple[str, coff.Coff]]:
+    """What LINK reads: the units, and `libcmt/throw` for a member of the runtime's libraries that it loaded."""
+    for unit in tables.link_order():
+        if unit.unit in sources() and unit.lib != "zlib":
+            yield unit.unit, coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
+    loaded, names = ({(symbol.library.lower(), getattr(symbol, what)) for symbol in images.symbols} for what in ("object", "name"))
+    for library, path in runtime().items():
+        for name, body in coff.members(path):
+            object_, short = coff.Coff.parse(body, name), name.removesuffix(".obj")
+            own = [symbol.name for symbol in object_.symbols if symbol.section > 0 and symbol.storage == coff.EXTERNAL]
+            if (library, short) in loaded or own and all((library, other) in names for other in own):      # all merged into others
+                yield f"{library}/{short}", object_
+
+
+def stands_in(unit: str, rva: int) -> bool:
+    """Whether the original's function there can be one of this object."""
+    return tables.unit_of(rva) == ("runtime" if "/" in unit else unit)
+
+
+def original_places(images: link_diff.Images) -> tuple[dict[Key, int], dict[Key, int], set[int]]:
+    """Where the original has each function: by our tables of names, then what only the virtual tables of the last `homm4 link` say, since
+    a slot of ours leads to the same function there. And the places of all that is one in one image and several in the other."""
+    known = {(row["scope"], model.plain(row["name"])): int(row["rva"], 16) for row in tsv.read(model.OUTPUT)
+             if row["kind"] in ("function", "fold")}
+    there, here = defaultdict(set), defaultdict(set)
+    for original, ours in merged.slots(images):
+        there[ours].add(original)
+        here[original].add(ours)
+    wrong = {rva for rva, places in here.items() if len(places) > 1}
+    wrong |= {rva for places in there.values() if len(places) > 1 for rva in places}
+    shown = {}
+    for symbol in images.symbols:
+        key = symbol.object if symbol.static else "-", model.plain(symbol.name)
+        if symbol.function and key not in known and len(there[symbol.rva]) == 1:
+            shown[key], = there[symbol.rva]
+    return known, shown, wrong
+
+
+def decide() -> tuple[list[tuple], list[tuple]]:
+    """The rows of fold.tsv, each function of the original that was several in our objects, or to which another one of ours is equal as far
+    as LINK can see; and those of checksum.tsv, all functions at the places where LINK merged more or less than in the original."""
+    images = link_diff.Images(FOLDER.parent)
+    written, shown, wrong = original_places(images)
+    known: dict[Key, object] = shown | written          # later also the first of its equals, for what has no place there
+
+    def one(scope: str, name: str) -> object:
+        return known.get((scope, name), known.get(("-", name), (scope, name)))
+
+    everything: dict[Key, Entry] = {}
+    for unit, object_ in objects(images):
+        for entry in entries(unit, object_):
+            everything.setdefault((unit if entry.static else "-", entry.name), entry)       # LINK takes the first of a name
+    places = {key: place for key in everything if isinstance(place := one(*key), int)}
+    while True:                                 # until nothing more becomes equal by what it calls
+        like, learned = defaultdict(list), False
+        for key, entry in everything.items():
+            like[entry.own, tuple((offset, one(*target)) for offset, *target in entry.refers)].append(key)
+        for equal in like.values():
+            first = min((places[key] for key in equal if key in places), default=equal[0])
+            for key in equal:
+                if key not in places and one(*key) != first:
+                    known[key], learned = first, True
+        if not learned:
+            break
+    at = defaultdict(list)
+    for key, entry in everything.items():
+        at[one(*key)].append((key not in written, entry))
+    alone = defaultdict(list)                   # what no other is equal to: (section, place)
+    for rva, equal in at.items():
+        if isinstance(rva, int) and len(equal) == 1 and stands_in((entry := equal[0][1]).unit, rva):
+            alone[entry.unit].append((entry.section, rva))
+
+    def strange(entry: Entry, rva: int) -> tuple[int, int]:
+        """How many functions of its object stand on the other side of it there, and how far the next one is."""
+        others = alone[entry.unit]
+        return (sum((section < entry.section) != (other < rva) for section, other in others),
+                min((abs(other - rva) for _, other in others), default=len(images.theirs.data)))
+
+    #: Which copy the stock link kept of the runtime's functions, and the places there of what stands around it in ours.
+    kept_by_stock, line = {}, sorted({(symbol.rva, model.plain(symbol.name), symbol.library.lower(), symbol.object)
+                                      for symbol in images.symbols if symbol.function and symbol.library.lower() in RUNTIME})
+    fixed = [(here, written["-", name]) for here, name, *_ in line if ("-", name) in written and len(at.get(written["-", name], ())) < 2]
+    for here, name, library, object_ in line:
+        after = bisect_right(fixed, (here, 0))
+        low, high = fixed[after - 1][1] if after else 0, fixed[after][1] if after < len(fixed) else len(images.theirs.data)
+        kept_by_stock[name] = f"{library}/{object_}", low, high
+
+    def not_there(entry: Entry, rva: int) -> int:
+        """For an object of the runtime in which nothing else stands: 0 if the stock link has this copy, and between the functions that
+        surround the place there, 2 if it has it between others, 1 if it has another copy."""
+        unit, low, high = kept_by_stock.get(entry.name, ("", 0, 0))
+        return 1 if unit != entry.unit else 0 if low < rva < high else 2
+
+    fold = []
+    for rva, equal in at.items():
+        if isinstance(rva, int) and len(equal) > 1 and (near := [pair for pair in equal if stands_in(pair[1].unit, rva)]):
+            _, kept = min(near, key=lambda pair: (pair[0] and "/" not in pair[1].unit,          # the tables have one name of the runtime's
+                                                  *strange(pair[1], rva), not_there(pair[1], rva), pair[1].section))
+            fold.append((rva, kept.unit, kept.name))
+    checksum = [(rva, entry.unit, entry.name) for rva in wrong for _, entry in at[rva]]
+    return *([(f"{rva:#x}", unit, name) for rva, unit, name in sorted(rows)] for rows in (fold, checksum)),
+
+
+def parts(object_: coff.Coff) -> tuple[list[tuple[int, str, str]], dict[int, int]]:
+    """(number, section, first name) of the sections that LINK lays one behind the other, and which section another one belongs to: the
+    exception parts and the frame of a function, which LINK takes only behind the function itself."""
+    names, owner = {}, {}
+    for symbol in object_.symbols:
+        if symbol.section <= 0:
+            continue
+        section = object_.sections[symbol.section - 1]
+        if symbol.name != section.name:
+            names.setdefault(symbol.section, symbol.name)
+        elif section.once and symbol.aux:
+            _, number, kind = struct.unpack_from("<IhB", symbol.aux, CHECKSUM)
+            if kind == merged.ASSOCIATIVE:
+                owner[symbol.section] = number
+    return [(number, section.name, model.plain(names.get(number, "-"))) for number, section in enumerate(object_.sections, 1)
+            if number not in owner], owner
+
+
+def order() -> list[tuple[str, ...]]:
+    """The rows of order.tsv, from the last forced link: as few as possible."""
+    laid, rows = Laid(Beside(link_diff.Images(FOLDER))), []
+    mine = laid.beside.mine
+    where = {key: here for here, names in mine.names.items() for key in names}
+    kept = {(row["unit"], row["name"]): int(row["rva"], 16) for row in tsv.read(FOLD)}
+    for unit in laid.beside.images.units:
+        object_ = coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
+        found = defaultdict(list)
+        for number, section, name in parts(object_)[0]:
+            here = next((where[key] for key in ((unit.unit, name), ("-", name)) if key in where), None)
+            if section == ".text":                      # LINK's map has the unit of a name, not of the copy that it kept
+                there = {kept[unit.unit, name]} if (unit.unit, name) in kept else laid.places.get(here, ())
+                mine_too = [rva for rva in there if tables.unit_of(rva) == unit.unit]
+            else:
+                mine_too = [laid.data.moved[here]] if here in laid.data.moved and mine.sections[here][0] == unit.unit else ()
+            if len(mine_too) == 1:
+                found[section].append((*mine_too, name))
+        for section, equal in found.items():
+            taken = {there: name for there, name in reversed(equal)}            # LINK drops the other copies, wherever they stand
+            taken |= {there: name for there, name in equal if section == ".text" and (unit.unit, name) in kept}
+            placed = [(there, name) for there, name in equal if taken[there] == name]
+            stay = {placed[index] for index in in_order([there for there, _ in placed])}
+            wanted, was = sorted(placed), dict(zip(placed, [(0, "-"), *placed]))
+            rows += [(f"{pair[0]:#x}", unit.unit, section, pair[1], before, was[pair][1]) for pair, (_, before)
+                     in zip(wanted, [(0, "-"), *wanted]) if pair not in stay]
+    return rows
+
+
+class Doubts:
+    """What the tables say and the objects do not bear out: shown behind the link, since every change of a source can bring one."""
+
+    def __init__(self):
+        self.lines: list[str] = []
+
+    def add(self, what: str, table: Path, unit: str, name: str) -> None:
+        self.lines.append(f"{what}: {table.name} {unit} {name}")
+
+    def show(self) -> None:
+        for line in self.lines[:SHOWN]:
+            print(f"[forced] {line}")
+        if self.lines:
+            print(f"[forced] {len(self.lines)} decisions are in doubt; `homm4 link --forced --write` renews the tables")
+
+
+def reorder(unit: str, data: bytes, rows: list[dict[str, str]], doubts: Doubts) -> bytes:
+    """An object with its sections in the order of the original."""
+    object_ = coff.Coff.parse(data, unit)
+    sections, owner = parts(object_)
+    numbers, places = list(range(1, len(object_.sections) + 1)), {}
+    for number, *place in sections:
+        places.setdefault(tuple(place), number)
+    belongs = defaultdict(list)
+    for number, parent in owner.items():
+        belongs[parent].append(number)
+    before, gone = {}, set()                                # what stands in front of a section among those of its name, in ours
+    for (number, section, _), (last, other, _) in zip(sorted(sections, key=lambda part: part[1])[1:],
+                                                      sorted(sections, key=lambda part: part[1])):
+        before[number] = last if section == other else None
+    for row in rows:
+        moved, behind = (places.get((row["section"], name)) for name in (row["name"], row["behind"]))
+        if moved is None or behind is None and row["behind"] != "-":
+            doubts.add("stale, not in the object", ORDER, unit, row["name"] if moved is None else row["behind"])
+            continue
+        if before.get(moved) == behind and behind not in gone:          # what follows another one that moves is needed
+            doubts.add("not needed, it stands there by itself", ORDER, unit, row["name"])
+        gone.add(moved)
+        together = [moved, *sorted(belongs[moved])]
+        numbers = [number for number in numbers if number not in together]
+        at = max(map(numbers.index, (behind, *belongs[behind]))) + 1 if behind else 0
+        numbers[at:at] = together
+    new = {old: at for at, old in enumerate(numbers, 1)}
+    object_.sections = [object_.sections[number - 1] for number in numbers]
+    for symbol in object_.symbols:
+        if symbol.section > 0:
+            if symbol.section in owner and symbol.aux and symbol.storage == coff.STATIC:
+                aux = bytearray(symbol.aux)
+                struct.pack_into("<h", aux, CHECKSUM + 4, new[owner[symbol.section]])
+                symbol.aux = bytes(aux)
+            symbol.section = new[symbol.section]
+    return object_.write()
+
+
+def told(unit: str, data: bytes, kept: set[str], merged_: dict[str, int], doubts: Doubts) -> bytes:
+    """An object with the decisions about its functions in its tables: MARK as the number of lines, and the checksums."""
+    out, object_ = bytearray(data), coff.Coff.parse(data, unit)
+    numbers = {entry.name: entry.section for entry in reversed(entries(unit, object_))}
+    for table, names in ((FOLD, kept), (CHECKSUMS, set(merged_))):
+        for name in sorted(names - numbers.keys()):
+            doubts.add("stale, not in the object", table, unit, name)
+    start = 20 + struct.unpack_from("<H", data, 16)[0]
+    for name in kept & numbers.keys():
+        header = start + 40 * (numbers[name] - 1)
+        struct.pack_into("<I", out, header + LINES_AT, 0)
+        struct.pack_into("<H", out, header + LINES, MARK)
+    table, at = struct.unpack_from("<I", data, 8)[0], 0
+    records = {numbers[name]: checksum for name, checksum in merged_.items() if name in numbers}
+    for symbol in object_.symbols:
+        if symbol.name == ".text" and symbol.aux and symbol.section in records:
+            struct.pack_into("<I", out, table + 18 * (at + 1) + CHECKSUM, records[symbol.section])
+        at += 1 + len(symbol.aux) // 18
+    return bytes(out)
+
+
+def came_true(doubts: Doubts) -> None:
+    """Hold the image against the decisions: each function and table stands where the original has it. A choice among equal functions that
+    is no longer needed does not show: LINK's map does not have the static functions that it merged."""
+    where = {(symbol.object if symbol.static else "-", model.plain(symbol.name)): symbol.rva for symbol in link_diff.Images(FOLDER).symbols}
+    for table in (FOLD, CHECKSUMS, ORDER):
+        for row in tsv.read(table):
+            rva = where.get((row["unit"].rpartition("/")[2], row["name"]), where.get(("-", row["name"])))
+            if rva is not None and rva != int(row["rva"], 16):
+                doubts.add(f"stands at {rva:#x} and not at {row['rva']}", table, row["unit"], row["name"])
+
+
+def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
+    """The folder that LINK runs in: links to what the last `homm4 link` read, and the copies in which a decision is written."""
+    given = FOLDER.parent
+    if not (given / "heroes4.rsp").is_file():
+        raise SystemExit("[forced] run `homm4 link` first: this link reads the same files")
+    shutil.rmtree(FOLDER, ignore_errors=True)
+    (FOLDER / "base").mkdir(parents=True)
+    for path in given.iterdir():
+        if path.suffix in (".obj", ".lib", ".res"):
+            (FOLDER / path.name).symlink_to(path)
+    (FOLDER / model.OUTPUT.name).symlink_to(model.OUTPUT)
+    kept, merged_ = defaultdict(set), defaultdict(dict)
+    for row in tsv.read(FOLD) if "fold" in kinds else ():
+        kept[row["unit"]].add(row["name"])
+    for row in tsv.read(CHECKSUMS) if "checksum" in kinds else ():
+        merged_[row["unit"]][row["name"]] = int(row["rva"], 16)
+    moved = defaultdict(list)
+    for row in tsv.read(ORDER):
+        if ("text" if row["section"] == ".text" else "data") in kinds:
+            moved[row["unit"]].append(row)
+    lines = []
+    for library, path in runtime().items():
+        data = bytearray(path.read_bytes())
+        for name, body in coff.members(path):
+            if names := kept.get(f"{library}/{name.removesuffix('.obj')}"):
+                at = data.index(body)
+                data[at:at + len(body)] = told(name, body, names, {}, doubts)
+        (FOLDER / path.name).write_bytes(data)
+    for line in (given / "heroes4.rsp").read_text().splitlines():
+        if line.startswith("..\\"):
+            unit = Path(line.replace("\\", "/")).stem
+            source, copy, line = cc.BASE / f"{unit}.obj", FOLDER / f"base/{unit}.obj", f"base\\{unit}.obj"
+            if unit in kept or unit in merged_ or unit in moved:
+                data = source.read_bytes()
+                data = reorder(unit, data, moved[unit], doubts) if unit in moved else data
+                copy.write_bytes(told(unit, data, kept[unit], merged_[unit], doubts))
+            else:
+                copy.symlink_to(source)
+        lines.append(line)
+    (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
+    print(f"[forced] fold: {sum(map(len, kept.values())):,} functions, the original's copy goes first; "
+          f"checksum: {sum(map(len, merged_.values()))}; order: {sum(map(len, moved.values())):,} sections")
+
+
+def link() -> tuple[int, str]:
+    """Start the copy of LINK, as homm4.build.link starts LINK."""
+    tree, image = toolchain(SPEC["toolchain"]["default"]) / "bin", FOLDER / "heroes4.exe"
+    for name in PARTS:
+        shutil.copyfile(find_ci(tree, name), FOLDER / name)
+    (FOLDER / "link.exe").write_bytes(linker())
+    return wine.run([str(FOLDER / "link.exe"), "@heroes4.rsp"], cwd=FOLDER, outputs=[image], clock=Pe(VIEW).stamp, limit=LIMIT,
+                    native=True, LIB=wine.windows(FOLDER) + ";" + vendor.folders())
+
+
+def run(names: str, write: bool) -> int:
+    kinds = tuple(filter(None, names.split(","))) or KINDS
+    if strangers := set(kinds) - set(KINDS):
+        raise SystemExit(f"[forced] no kind {' '.join(sorted(strangers))}; there are {' '.join(KINDS)}")
+    if write:                                   # the order needs an image that has every function where the original has it
+        for path, rows, head in zip((FOLD, CHECKSUMS), decide(), (FOLD_HEAD, CHECKSUM_HEAD)):
+            tsv.write(path, ["rva", "unit", "name"], rows, head)
+        prepare(("fold", "checksum"), Doubts())
+        if link()[0]:
+            raise SystemExit("[forced] LINK failed")
+        tsv.write(ORDER, ["rva", "unit", "section", "name", "behind", "was"], order(), ORDER_HEAD)
+        forced_page.write(list(tsv.read(ORDER)))
+    doubts = Doubts()
+    prepare(kinds, doubts)
+    code, said = link()
+    (FOLDER / "heroes4.log").write_text(said + "\n")
+    for line in said.splitlines()[:40]:
+        print(f"[forced] {line}")
+    if not code:
+        if set(kinds) == set(KINDS):
+            came_true(doubts)
+        doubts.show()
+        print(f"[forced] {(FOLDER / 'heroes4.exe').relative_to(ROOT)}; `homm4 link-diff --image {FOLDER.relative_to(ROOT)}` compares it")
+    return code

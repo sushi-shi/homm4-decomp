@@ -81,6 +81,15 @@ prints how many bytes that is:
  the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```
 
+`homm4 link --forced` links the same objects a second time and tells a copy of LINK what the original decided. [It is an
+option](../reference/forced-link.md) for as long as the source does not give the order by itself:
+
+```
+ link/heroes4.rsp and what it names --+
+ objdiff/base/ -----------------------+--> copies --> LINK, a copy --> link/forced/heroes4.exe  link/forced/heroes4.map
+ config/forced/*.tsv -----------------+
+```
+
 `homm4 link-diff` compares the two images: the sections, the imports, the objects by compiler, and one line for each unit whose
 length is another one, with the cause:
 

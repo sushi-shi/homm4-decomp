@@ -7,6 +7,10 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `project.toml` | the executable and the compiler media: sizes, hashes, paths | hand |
 | `units.toml` | the units that have source: file, compiler, flags; the flags of the debug build | hand |
 | `link_state.tsv` | how much of the linked program is the original, section by section | `homm4 link-diff --write` |
+| `forced/fold.tsv` | which of several equal functions the original kept, for `homm4 link --forced` alone: `rva unit name` | `homm4 link --forced --write` |
+| `forced/checksum.tsv` | the adjustors of which LINK merges more or less than in the original, for the same: `rva unit name` | the same |
+| `forced/order.tsv` | functions, tables and type information that stand elsewhere in their object than in the original, for the same: `rva unit section name behind was` | the same |
+| `forced/link_state.tsv` | `link_state.tsv` of the forced link | `homm4 link-diff --write --image build/link/forced` |
 | `match_baseline.tsv` | the banked scores, one row for each address | `homm4 status update` |
 | `symbols/functions.tsv` | names from the debug map: `rva tier kind unit name` | `homm4 import-symbols` |
 | `symbols/data.tsv` | vftables, RTTI records and other data from the debug map | `homm4 import-symbols` |

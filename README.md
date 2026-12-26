@@ -21,6 +21,7 @@ authoritative. Supply your own executables.
 - Functions exact: 23,570 / 23,570 (100.00%), 100.00% of the code by size
 - Not solved: 3 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
 - Linked executable: 15.54% of the file identical to the original at the same offsets (1,070,338 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-26
+- Forced link: the same objects with [the original's order and choices told to a copy of LINK](docs/reference/forced-link.md), an option until the source gives them by itself (921 choices among equal functions, 9 checksums, 842 sections moved inside their objects): no byte is wrong, linked 2026-12-26. 25,632 bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy
 
 <details><summary>Details</summary>
 

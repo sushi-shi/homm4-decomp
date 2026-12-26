@@ -101,6 +101,12 @@ void t_basic_dialog::add_display_window(t_window* window, std::string const& cap
 
 		rect.left = 0;
 		rect.top = 0;
+
+		// Dead in retail (never read).
+		// Evidence: the debug build calls it here as set_text does, then sets a local to one of two
+		// numbers, `if (length > a) width = b; else width = c;`. The three numbers are not known.
+		int length = caption.length();
+
 		rect.right = m_font->wrap_text(rows, caption.c_str(), 40, 160);
 		rect.bottom = rows.size() * m_font->get_height();
 
@@ -502,6 +508,7 @@ void t_basic_dialog::set_text(std::string const& text, t_justification justifica
 	{
 		t_string_vector rows;
 		t_screen_rect   rect;
+		int             length = text.length(); // Dead in retail (never read)
 		int             max_width = get_main_window()->get_width() - 150;
 		int             max_height = get_main_window()->get_height() - 200;
 

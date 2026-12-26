@@ -11,7 +11,8 @@ In short:
 1. The place of type information, adjustors and marks follows from how much memory the compiler had used when it met each class.
    So it depends on every name that stands in front, in the source and in all headers that it reads.
 2. Of 640 units 369 have such an order that the original shows. 240 of them are right as they are. For 121 of the other 129 a
-   small change is known that gives everything at once, compiled and compared. 8 are open.
+   small change is known that gives everything at once, compiled and compared. 8 are open; for five of these a
+   larger change was found later.
 3. All these changes are choices and no findings, and any change of a header breaks them again. So they are made last, in one
    go, after everything else has stopped moving.
 
@@ -101,6 +102,11 @@ calculated and compiled again: one unit for a name in one source, nearly all for
 
 A name with a witness is never touched, and no helper, type or call goes for an order.
 
+**Tried on a copy, 26 December 2026.** Steps 2 to 4 were begun for one state of the source and then left, because a forced link can
+give the order for now. For 47 of the 127 wrong units one of the first 40 `#include`s that were tried gives everything, so choice
+2 of the list above carries far. For five of the open units there is a change, too (below). None of it holds for a later source: only
+the way does.
+
 ## The units
 
 | Units | |
@@ -124,30 +130,33 @@ For 64 of them more than one random state in ten would do.
 
 | Unit | Conditions | What is known |
 |:--|--:|:--|
-| `mana_leech` | 13 | nothing in 60 seconds. For an earlier source 300 seconds gave a state of five changes |
-| `army_dialog` | 12 | up to 10 conditions hold together |
-| `town_window` | 14 | up to 10 |
-| `kingdom_overview_window` | 15 | up to 11 |
-| `attack` | 23 | up to 18 |
-| `adventure_frame` | 51 | up to 14 from the front |
-| `battlefield` | 56 | up to 22 from the front |
+| `mana_leech` | 13 | solved on the copy by a row of typedefs |
+| `army_dialog` | 12 | the same |
+| `town_window` | 14 | the same, with two plain names |
+| `kingdom_overview_window` | 15 | the same, with eleven plain names |
+| `attack` | 23 | the same, with twelve plain names |
+| `adventure_frame` | 51 | open. A row at the end of the `#include`s leaves the ten classes that headers name earlier |
+| `battlefield` | 56 | open |
 | `adventure_ai` | 7 | see below |
 
 In `army_dialog` and the six behind it nearly all classes are made together at the end of the file, by the bodies of templates.
-No declaration can stand between them, so one state has to put 12 to 56 pairs right at once. That says nothing against the
-source: these groups were compared with seven editions of the game and are right. What helps is every handler of these units
-that is proven or refuted, and a search that also changes names between the functions.
+No declaration can stand between them there, so chance has to put 12 to 56 pairs right at once. That says nothing against the
+source: these groups were compared with seven editions of the game and are right.
+
+What solves them is one typedef for each class of the conditions, in one place behind the `#include`s and in the order that the
+original shows: `typedef t_bound_handler_1<t_army_dialog, t_button*> t_named_class_1;`. Such a row takes 1,200 to 3,200 of the 4,096
+keys, so it fits. In `army_dialog` the row alone is enough. It is a lever, 10 to 20 lines that nobody would write; but it says what to
+look for: something in the original that names all these classes once, in this order, before the functions use them.
 
 **`adventure_ai`** has two pairs of classes that lie in the precompiled header, and they are wrong. They stand as with us in six
 of the seven other editions, so this does not refute `<string>` as the only header there. For Complete `basic_ios` has to lie
 13,100 to 16,072 bytes into the 16 KB that the key covers; with us it lies at 252. Six or seven typedefs in front of `<string>`
-do that, and so do `<functional>`, `<limits>`, `<math.h>`, `<memory>` or `<utility>` there. A header makes names known and moves
-nearly all units; typedefs that nobody uses move no other unit. Up to 24 `#define`s, some `#pragma`s and 55 lists of `/D` do not
-do it.
+do that. So does one of `<functional>`, `<iosfwd>`, `<limits>`, `<math.h>`, `<memory>`, `<stddef.h>` or `<utility>` there. `<stddef.h>`,
+`<iosfwd>` and `<utility>` are read by `<string>` anyway: they add no name and move no other unit. Up to 24 `#define`s, some
+`#pragma`s and 55 lists of `/D` do not do it.
 
-**A proposed lever, not decided:** six typedefs in front of `<string>` in `precompiled.h`. With them, and three small changes in
-its own source, `adventure_ai` has everything (compiled). It would be the only invented text in a header, for one unit. It stays
-out until the owner of the project has seen the list of all levers of this step, and until then the unit counts as open.
+**The choice for the last step:** `#include <stddef.h>` in front of `<string>` in `precompiled.h`. On the copy it puts the two
+pairs right and changes no function of any unit. The rest of the unit, eight pairs, needs small changes in its own source.
 
 ## Looked for, and not there
 

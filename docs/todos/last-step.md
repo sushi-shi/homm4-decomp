@@ -235,6 +235,13 @@ In all of these units the natural forms were compiled first and gave nothing: th
 the others, forward declarations of the classes that the own header uses, includes of headers whose names the source uses, pairs of
 them, and neighbours exchanged.
 
+**Chosen places went the same way.** Of 70 lines marked `Chosen for the match, not proven` that only served this order, 45 are gone:
+23 classes named in front of a header, 8 pairs of includes against the alphabet, 6 own headers at a place that was neither first nor
+alphabetical, 4 headers that nothing needs and 4 that now stand in the alphabet. Every function of their units is as before. 25 stay:
+21 own headers at their place in the alphabet, as a developer could have put them; `combat_ai`, whose own header went to its place in
+the alphabet because as the first line one inline function leaves the order of 2002; and three lines without which a mark of the type
+information is wrong, which no table can put right (`adv_object_model_cache`, `bitmap_raw_cache`, `combat_obstacle_placer`).
+
 **The rows of handlers have no source behind them.** The compiler makes these classes at the end of the file, in the order of their
 first use, 3 to 14 KB apart; in a table of 16 KB that is an order of chance. Read in the order of the original, their places in the
 order of first use fall and rise equally often (11 and 9 in `adventure_frame`, 5 and 4 in `town_window`), so no header and no order

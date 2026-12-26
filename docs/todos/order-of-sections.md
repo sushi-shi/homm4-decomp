@@ -19,6 +19,43 @@ What is likely the cause:
 - **Follows the functions**: a string or a table comes behind the first function that names it. It goes right with the functions.
 - **Equal copies**: `homm4 order` finds nothing wrong. Mostly another copy of the same bytes stands in its place.
 
+<!-- leads: written by hand, kept when the page is made again -->
+## The twenty longest blocks as leads
+
+Read on 26 December 2026, nothing compiled and nothing changed in the source. All twenty are adjustors or type information, so
+all follow [the keys of the classes](../matching/README.md#what-the-order-of-code-and-data-says): a block stands where the
+record of its class lay in the compiler's table of 16 KB. A source says something about that only where two classes are made
+close together, or where another build agrees with the original against ours. "2002" is the debug object of the same unit in
+the map of October 2002; it has the adjustors and the descriptors (`??_R0`), not the other type information. "Apart" is the
+distance of the two records in a compile of ours that was recorded in the afternoon of the same day, as a place in the table; a
+border of the table between two classes that far apart is chance in a third to a half of all cases.
+
+| Block | Unit | Sections | Cause | Evidence | What to try |
+| :-- | :-- | --: | :-- | :-- | :-- |
+| the adjustors of `t_adventure_spell_effect` behind those of its three derived classes | adventure_spell_effect | 27 | The four classes stand as `t_adventure_spell_effect`, `t_adv_magic_resistance_effect`, `t_adv_mire_effect`, `t_adventure_animation_spell_effect` in the original, and ours begin with the animation effect | **2002 has exactly the original's order of the four** (chance 1 in 24). Recorded: the resistance effect lies 16,408 bytes behind the animation effect, 24 bytes past a whole table, so in ours the two are neighbours in the table with the animation effect first. The original's order needs the resistance effect below it: more between the two classes than ours has, up to 12 KB | What `adventure_spell_effect.h` has inside `t_adventure_animation_spell_effect` and between it and `t_adv_magic_resistance_effect`: a declaration, a member or an inline body that ours lacks. No change in front of the header can do it. `class t_adventure_spell_effect;` in front of the header put all but one adjustor right before; that one is an equal copy and no fault |
+| five adjustors, `t_creature_array::get_creature_array` to a bound handler, in front of `t_ai_army::get_owner_number` | adventure_ai | 5 | They stand in the block of the class that needed them first, and that class lies elsewhere | **2002 has all 24 pairs with what they pass as the original, none as ours** | 2002's adjustors of this unit stand as the original's: hold the two lists against ours block by block (`config/symbols/shapes.tsv`) to see which class the five belong to there. [The last step](last-step.md) names one of them, the adjustor that LINK merges otherwise |
+| the adjustors of `t_placed_event_base` in front of those of `t_placed_event_trigger` | placed_event_trigger | 5 | The base's record below the trigger's | 2002 has base, trigger, Pandora's box as the original (chance 1 in 6); ours has the trigger first. Apart 5,684 bytes | A border of the table lies between the two in ours, and neither in the original nor in 2002. What is read in front of the header decides it |
+| the adjustors of `t_random_adv_shrine` behind those of `t_adv_shrine` | adv_shrine | 33 | The two classes of one header the other way round | 2002 has them as the original (chance 1 in 2). Apart 5,556 bytes, declared in the original's order | Nothing in the header: a border of the table falls between the two in ours. What is read in front of `adv_shrine.h` decides it |
+| the adjustors of `t_quest_site` in front of the unit's other classes | quest_site | 33 | `t_quest_site` and `t_quest_guard` stand first in the original, last in ours | 2002 has `t_quest_site` in front of the gate and the origin site as the original, but behind the seer's hut and the guard last, as ours. Apart about 5 KB each | No single thing: the pairs disagree among themselves |
+| the adjustors of `t_adv_artifact` behind the tome's and the staff's | adv_artifact | 33 | One class, first in ours and third in the original | 2002 has it behind the tome as the original and in front of the staff as ours. Apart 20 and 32 KB | Chance of the table |
+| the adjustors of `t_stationary_adventure_object` behind those of `t_owned_adv_object` | abstract_town | 33 | The two bases the other way round | 2002 has a third order, with the owned object behind `t_abstract_town`. Apart 6,208 bytes | Chance of the table |
+| the adjustors of `t_adv_blacksmith` in front of all others | adv_blacksmith | 31 | The six blocks are the original's turned by one: the border of the table lies in front of `t_adv_blacksmith` there and behind it in ours | 2002 has only this class in the unit. Apart 3,896 bytes to the next class | Chance of the table; it also decides LINK's first cut ([linked objects](../reference/linked-objects.md)) |
+| the caches of an animation behind their data: `t_conversion_cache`, `t_abstract_cache`, `t_resource_cache`, `t_animation_cache` | abstract_adv_actor | 10 and 4 | **The cache of a T and the data of that cache stand the other way round**, as in the five rows below | 2002 has the four descriptors as ours (32 pairs, none as the original). Apart 9 KB and more | The open lead of [leads.md](leads.md): `t_pointer_cache<T>` or its base named earlier, with what was tried there |
+| `t_ptr_cache_data<t_string_table>` and its two bases in front of the cache | heroes4 | 7 | the same | Not in 2002's map. `t_abstract_cache<t_string_table>` and its data lie 1,724 bytes apart, the closest pair of the twenty | The only pair near enough to say which of the two the original named first; a record of today's compile of the unit says which way |
+| the three data classes of the scrollbar's pictures in front of their caches | scrollbar | 6 | the same | Not in 2002's map. Apart 9 KB and more | as above |
+| `t_abstract_cache<t_combat_castle>` and `t_pointer_cache` in front of their data | battlefield | 5 | the same, the other way round | Not in 2002's map. Apart several KB | as above; Complete has both orders, as leads.md says |
+| `t_abstract_resource_cache_data<t_bitmap_raw_16>` and `t_bitmap_raw_cache_data` behind the cache | bitmap_raw_cache | 5 | the same | Not in 2002's map. Apart 6 to 8 KB | as above |
+| `t_abstract_cache<t_combat_actor_model_definition>` and `t_pointer_cache` in front of their data | combat_actor_model_cache | 5 | the same, the other way round | Not in 2002's map | as above |
+| `t_abstract_creature` and `t_has_defense` in front of the unit's own class | abstract_combat_creature | 7 | The type information of a base in front of that of the class that the unit defines | Not in 2002's map. Apart 22.8 KB | Chance of the table |
+| `t_abstract_adv_object` in front of `t_abstract_adv_actor` | abstract_adv_actor | 4 | the same | Not in 2002's map. Apart 35.2 KB | Chance of the table |
+| `t_script_event`, `t_discrete_event`, `t_ownable_built_in_event` in front of the town's own classes | abstract_town | 6 | The events of `abstract_town.h` against the classes behind them | Not in 2002's map. Far apart | Known of this header: `t_ownable_continuous_event` was named behind the timed and the triggerable event. Nothing more by reading |
+| `vector<float>` and `t_danger_map` in front of the path and the streams | adventure_ai | 5 | A class of the unit against those of the headers read before | Not in 2002's map. Far apart | Chance of the table |
+| `t_thread` and `t_sequence_loader` behind `t_battlefield` | battlefield | 5 | the same | Not in 2002's map. Far apart | Chance of the table |
+
+So three of the twenty have a second witness (the first three rows). Seven are the open question of the caches, one of them
+(heroes4) near enough to speak. The other ten are where the border of the table happened to fall, or reading cannot tell.
+<!-- end of the leads -->
+
 | Unit | Moved | Functions | Type information | Strings and tables | Likely causes of the functions |
 | :-- | --: | --: | --: | --: | :-- |
 | [battlefield](#battlefield) | 71 | 27 | 44 | - | the keys of the classes 27 |

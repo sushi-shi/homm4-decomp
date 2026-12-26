@@ -20,6 +20,7 @@ from homm4.core.undname import spelled
 PAGE = ROOT / "docs/todos/order-of-sections.md"
 FUNCTIONS, TYPES, DATA = "functions", "type information", "strings and tables"
 KEYS = "the keys of the classes"
+LEADS, LEADS_END = "<!-- leads: written by hand, kept when the page is made again -->", "<!-- end of the leads -->"
 #: What `homm4 order` calls the cause -> what to look at.
 CAUSES = {"definition": "the order of definitions", "first user": "the first use of an inline function",
           "read order": "the order in which bodies are read", "no user there": "it was no inline function, or its first user is lost",
@@ -80,7 +81,10 @@ def cause(row: dict[str, str], known: list[tuple[int, int, str]]) -> str:
 
 
 def write(rows: list[dict[str, str]], marks: list[dict[str, str]]) -> None:
+    """The page. What stands between LEADS and LEADS_END on the page of before was written by hand and is kept."""
     units, base = defaultdict(list), Pe(VIEW).base
+    before = PAGE.read_text() if PAGE.is_file() else ""
+    leads = before[before.index(LEADS):before.index(LEADS_END) + len(LEADS_END)] if LEADS in before and LEADS_END in before else ""
     for row in rows:
         units[row["unit"]].append(row)
     names = titles({row[column] for row in rows for column in ("name", "behind", "was")} | {name for row in rows for name in row["names"]})
@@ -88,6 +92,7 @@ def write(rows: list[dict[str, str]], marks: list[dict[str, str]]) -> None:
         known = dict(zip(units, pool.map(causes, units)))
     ranked = sorted(units.items(), key=lambda item: (-len(item[1]), item[0]))
     text = [HEAD.format(blocks=f"{len(rows):,}", sections=f"{sum(len(row['names']) for row in rows):,}", units=len(units), marks=len(marks)),
+            *([leads, ""] if leads else []),
             "| Unit | Moved | Functions | Type information | Strings and tables | Likely causes of the functions |",
             "| :-- | --: | --: | --: | --: | :-- |"]
     for unit, moved in ranked:

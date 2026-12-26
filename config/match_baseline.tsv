@@ -3027,7 +3027,7 @@ adventure_ai	_$E114	100.0000	100.0000	0x794a0	-
 adventure_ai	fn_4794c0	100.0000	100.0000	0x794c0	-
 adventure_ai	fn_4795a0	100.0000	100.0000	0x795a0	-
 adventure_ai	?get_adjacent_space@?%c:\work\game\adventure_ai.cpp@@YA_NAAVt_adventure_map@@PBVt_adventure_object@@AAUt_adv_map_point@@@Z	100.0000	100.0000	0x795b0	tokens1:320866c0e8bb
-adventure_ai	?request_player@@YAXAAVt_adventure_map@@PBVt_player@@_N@Z	100.0000	100.0000	0x79710	tokens1:73fc44235cee
+adventure_ai	?request_player@@YAXAAVt_adventure_map@@PBVt_player@@_N@Z	100.0000	100.0000	0x79710	tokens1:e3e87cc6be14
 adventure_ai	??1t_player_info_hider@@QAE@XZ	100.0000	100.0000	0x79990	tokens1:3dec48629261
 adventure_ai	??_Gt_value_pathfinding_subject@@UAEPAXI@Z	100.0000	100.0000	0x799a0	-
 adventure_ai	?get_map@t_value_pathfinding_subject@@UBEPAVt_adventure_map@@XZ	100.0000	100.0000	0x799d0	tokens1:b2b5baa9ebe9
@@ -3123,8 +3123,8 @@ adventure_ai	?get_rough_coverage@t_adventure_ai@@QBEMXZ	100.0000	100.0000	0x80e4
 adventure_ai	?get_spell_immunity_levels@t_adventure_ai@@QBEHXZ	100.0000	100.0000	0x80e50	tokens1:5529b8f427d6
 adventure_ai	?do_neutral_player@t_adventure_ai@@QAEXXZ	100.0000	100.0000	0x80e60	tokens1:bc4b9fa02950
 adventure_ai	?process_wandering_army@t_adventure_ai@@IAEXAAVt_army@@@Z	100.0000	100.0000	0x810c0	tokens1:7f4a75433d18
-adventure_ai	?select_wandering_destination@t_adventure_ai@@IAE?AW4t_wander_target@1@AAVt_army@@HH_N1AAH@Z	100.0000	100.0000	0x814b0	tokens1:eec82eccd8ca
-adventure_ai	?process_guarding_army@t_adventure_ai@@IAEXAAVt_army@@@Z	100.0000	100.0000	0x822d0	tokens1:1f013634d5d6
+adventure_ai	?select_wandering_destination@t_adventure_ai@@IAE?AW4t_wander_target@1@AAVt_army@@HH_N1AAH@Z	100.0000	100.0000	0x814b0	tokens1:229b5a4cc135
+adventure_ai	?process_guarding_army@t_adventure_ai@@IAEXAAVt_army@@@Z	100.0000	100.0000	0x822d0	tokens1:d9d8f01285aa
 adventure_ai	?get_current_path@t_adventure_ai@@QBEABVt_adventure_path@@XZ	100.0000	100.0000	0x82ba0	tokens1:506ceb9fb8d9
 adventure_ai	?get_ship_construction_barrier@t_adventure_ai@@QBEMXZ	100.0000	100.0000	0x82bb0	tokens1:25a64cb587ad
 adventure_ai	?visit_town@t_adventure_ai@@QAEXAAVt_town@@AAVt_creature_array@@@Z	100.0000	100.0000	0x82bc0	tokens1:4bc9cbdb58d2
@@ -4120,7 +4120,7 @@ adventure_frame	fn_4b44a0	100.0000	100.0000	0xb44a0	-
 adventure_frame	_$E732	100.0000	100.0000	0xb44b0	-
 adventure_frame	fn_4b44d0	100.0000	100.0000	0xb44d0	-
 adventure_frame	fn_4b45b0	100.0000	100.0000	0xb45b0	-
-adventure_frame	?write_saved_game@@YA_NPAVt_window@@PAVt_adventure_map@@PAVt_saved_combat@@@Z	100.0000	100.0000	0xb45c0	tokens1:9de94fe9d6e6
+adventure_frame	?write_saved_game@@YA_NPAVt_window@@PAVt_adventure_map@@PAVt_saved_combat@@@Z	100.0000	100.0000	0xb45c0	tokens1:46418092c0a4
 adventure_frame	?save_game@t_adventure_frame@@IAE_NXZ	100.0000	100.0000	0xb4ab0	tokens1:5e9d9bd40b63
 adventure_frame	?save_handler@t_adventure_frame@@IAEXXZ	100.0000	100.0000	0xb4c10	tokens1:36ffdbb8f76e
 adventure_frame	_$E737	100.0000	100.0000	0xb4c20	-
@@ -4135,7 +4135,7 @@ adventure_frame	fn_4b4f40	100.0000	100.0000	0xb4f40	-
 adventure_frame	_$E752	100.0000	100.0000	0xb4f50	-
 adventure_frame	fn_4b4f70	100.0000	100.0000	0xb4f70	-
 adventure_frame	fn_4b5050	100.0000	100.0000	0xb5050	-
-adventure_frame	?autosave_game@t_adventure_frame@@IAEXXZ	100.0000	100.0000	0xb5060	tokens1:1ddc1c2f781f
+adventure_frame	?autosave_game@t_adventure_frame@@IAEXXZ	100.0000	100.0000	0xb5060	tokens1:833f509655ff
 adventure_frame	?options@t_adventure_frame@@IAEXXZ	100.0000	100.0000	0xb5630	tokens1:f8bec229640e
 adventure_frame	?get_selected_creatures@t_adventure_frame@@QBEPAVt_creature_array@@XZ	100.0000	100.0000	0xb5960	tokens1:897915653f27
 adventure_frame	?update_buttons@t_adventure_frame@@QAEXXZ	100.0000	100.0000	0xb59a0	tokens1:ff7c3aaaa50e
@@ -9555,7 +9555,7 @@ combat_ai	?get_best_of_list@t_combat_ai@@AAE?AV?$t_counted_ptr@Vt_abstract_comba
 combat_ai	?get_best_action@t_combat_ai@@QAE?AV?$t_counted_ptr@Vt_abstract_combat_ai_action@@@@XZ	100.0000	100.0000	0x1e0f00	tokens1:5afab68cf912
 combat_ai	?area_effect_point_is_better@t_combat_ai@@ABE_NABVt_area_effect_point@@0@Z	100.0000	100.0000	0x1e1080	tokens1:70c6bc81ce02
 combat_ai	?would_interfere@t_combat_ai@@SANABVt_combat_creature@@0H_N@Z	100.0000	100.0000	0x1e1220	tokens1:b8a023bcb2d5
-combat_ai	?get_zoc_change_weight@t_combat_ai@@SANHABVt_combat_creature@@_NH@Z	100.0000	100.0000	0x1e13f0	tokens1:8cabbcafe495
+combat_ai	?get_zoc_change_weight@t_combat_ai@@SANHABVt_combat_creature@@_NH@Z	100.0000	100.0000	0x1e13f0	tokens1:53ddd923c69f
 combat_ai	?threatens_enemies@@YA_NABVt_combat_creature@@@Z	100.0000	100.0000	0x1e1530	tokens1:f250346a0026
 combat_ai	_$E108	100.0000	100.0000	0x1e1650	-
 combat_ai	fn_5e1670	100.0000	100.0000	0x1e1670	-
@@ -10365,7 +10365,7 @@ combat_obstacle_placer	?cut_paths@t_combat_obstacle_placer@@IAEXXZ	100.0000	100.
 combat_obstacle_placer	?push_points@t_combat_obstacle_placer@@IAEXABUt_map_rect_2d@@H@Z	100.0000	100.0000	0x209bd0	tokens1:f09a54c7468c
 combat_obstacle_placer	?get_weight@t_combat_obstacle_placer@@IBEHABVt_combat_object_model_base@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x209d10	tokens1:b47bf0702415
 combat_obstacle_placer	?place_obstacle@t_combat_obstacle_placer@@IAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x209f50	tokens1:64128ad65bbb
-combat_obstacle_placer	?examine@t_combat_obstacle_placer@@IAEXABUt_map_point_2d@@@Z	100.0000	100.0000	0x20a3b0	tokens1:09de88c75ca4
+combat_obstacle_placer	?examine@t_combat_obstacle_placer@@IAEXABUt_map_point_2d@@@Z	100.0000	100.0000	0x20a3b0	tokens1:6b8ec899a8d5
 combat_obstacle_placer	?execute@t_combat_obstacle_placer@@QAEXXZ	100.0000	100.0000	0x20a680	tokens1:0fd6c2f714b1
 combat_obstacle_placer	fn_60aaf0	100.0000	100.0000	0x20aaf0	-
 combat_obstacle_placer	??1t_combat_obstruction_finder@@QAE@XZ	100.0000	100.0000	0x20ab00	-
@@ -17736,7 +17736,7 @@ new_map_dialog	fn_7b2a10	100.0000	100.0000	0x3b2a10	-
 new_map_dialog	_$E132	100.0000	100.0000	0x3b2a20	-
 new_map_dialog	fn_7b2a40	100.0000	100.0000	0x3b2a40	-
 new_map_dialog	fn_7b2b20	100.0000	100.0000	0x3b2b20	-
-new_map_dialog	??0t_new_map_dialog@@QAE@PAVt_window@@_N@Z	100.0000	100.0000	0x3b2b30	tokens1:755499090c12
+new_map_dialog	??0t_new_map_dialog@@QAE@PAVt_window@@_N@Z	100.0000	100.0000	0x3b2b30	tokens1:ec22701c0d5a
 new_map_dialog	??_Gt_new_map_dialog@@UAEPAXI@Z	100.0000	100.0000	0x3b3450	-
 new_map_dialog	??1t_new_map_dialog@@UAE@XZ	100.0000	100.0000	0x3b3470	-
 new_map_dialog	?find_location@t_new_map_dialog@@IBE?AUt_screen_point@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	100.0000	100.0000	0x3b37a0	tokens1:5adfe4ee1391
@@ -17951,7 +17951,7 @@ new_map_options_dialog	fn_7c1d00	100.0000	100.0000	0x3c1d00	-
 new_map_options_dialog	_$E180	100.0000	100.0000	0x3c1d10	-
 new_map_options_dialog	fn_7c1d30	100.0000	100.0000	0x3c1d30	-
 new_map_options_dialog	fn_7c1e10	100.0000	100.0000	0x3c1e10	-
-new_map_options_dialog	?create_controls@t_new_map_options_dialog@@AAEXXZ	100.0000	100.0000	0x3c1e20	tokens1:1f2e87d998d9
+new_map_options_dialog	?create_controls@t_new_map_options_dialog@@AAEXXZ	100.0000	100.0000	0x3c1e20	tokens1:b721e6807d64
 new_map_options_dialog	?create_color_button@@YAPAVt_button@@Ut_screen_point@@PAVt_window@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_cached_ptr@Vt_bitmap_group@@@@PAUt_color_button_images@@@Z	100.0000	100.0000	0x3c4f80	tokens1:33af1cb077b3
 new_map_options_dialog	?bound_handler@@YA?AV?$t_handler_1@PAVt_button@@@@AAVt_new_map_options_dialog@@P82@AEXPAVt_button@@@Z@Z	100.0000	100.0000	0x3c5300	tokens1:93413a86b0e8
 new_map_options_dialog	?bound_handler@@YA?AV?$t_handler_3@PAVt_button@@HH@@AAVt_new_map_options_dialog@@P82@AEXPAVt_button@@HH@Z@Z	100.0000	100.0000	0x3c5360	tokens1:e68b01ffcb4b

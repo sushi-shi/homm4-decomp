@@ -1540,13 +1540,13 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_resources_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::resources_bar_clicked));
 		resources_layer = m_bitmaps->find("resources_background");
 		m_resources_bar->set_released_image(
-			new t_bitmap_layer_window(resources_layer, origin, m_resources_bar.get()));
+			new t_bitmap_layer_window(resources_layer, origin, m_resources_bar));
 		m_resources_bar->set_visible(false);
 		m_non_permanent_windows.push_back(m_resources_bar);
 		m_gold_bar = new t_button(origin, this);
 		m_gold_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::gold_bar_clicked));
 		gold_layer = m_bitmaps->find("gold_background");
-		m_gold_bar->set_released_image(new t_bitmap_layer_window(gold_layer, origin, m_gold_bar.get()));
+		m_gold_bar->set_released_image(new t_bitmap_layer_window(gold_layer, origin, m_gold_bar));
 		m_non_permanent_windows.push_back(m_gold_bar);
 	}
 	window = new t_bitmap_layer_window(m_bitmaps->find("top"), origin, this);
@@ -1596,9 +1596,9 @@ void t_adventure_frame::set_resolution(int resolution)
 	if (resolution == 800)
 	{
 		set_visible_materials(m_materials, false);
-		m_materials.init(m_bitmaps, &m_map->get_local_player(), resources_layer->get_rect().top_left(), m_resources_bar.get());
+		m_materials.init(m_bitmaps, &m_map->get_local_player(), resources_layer->get_rect().top_left(), m_resources_bar);
 		set_visible_materials(m_gold, true);
-		m_gold.init(m_bitmaps, &m_map->get_local_player(), gold_layer->get_rect().top_left(), m_gold_bar.get());
+		m_gold.init(m_bitmaps, &m_map->get_local_player(), gold_layer->get_rect().top_left(), m_gold_bar);
 	}
 	else
 		m_materials.init(m_bitmaps, &m_map->get_local_player(), right_layer->get_rect().top_left(), m_right_window);

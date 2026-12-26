@@ -88,7 +88,9 @@ public:
 		int object_id;
 		int subimage;
 	};
-	typedef std::vector<t_object_subimage_info>::const_reverse_iterator t_const_reverse_iterator;
+	typedef std::reverse_iterator<t_object_subimage_info const*, t_object_subimage_info, t_object_subimage_info const&,
+	                              t_object_subimage_info const*, int>
+		t_const_reverse_iterator;
 
 	virtual ~t_adventure_map_view_cell()
 	{
@@ -102,13 +104,6 @@ public:
 	t_object_subimage_info const* object_subimage_end() const
 	{
 		return m_object_subimages->end();
-	}
-	// Evidence: nothing calls it. In the debug build the vector's size() comes a round earlier than
-	// insert() alone asks for it; an inline function here that asks empty() gives that place. The name
-	// is ours, after its neighbours.
-	bool object_subimage_empty() const
-	{
-		return m_object_subimages->empty();
 	}
 	t_const_reverse_iterator object_subimage_rbegin() const
 	{
@@ -212,13 +207,6 @@ public:
 	t_abstract_adventure_tile_vertex const& get_const_tile_vertex(t_level_map_point_2d point) const
 	{
 		return get_tile_vertex(point);
-	}
-	// Evidence: nothing calls it. The debug map has the other four of these functions. In
-	// abstract_adventure_map it has the constructor of this quad in front of that of the other one, where
-	// only an inline function read before apply_height_map() can ask for it.
-	t_quad<t_abstract_adventure_tile_vertex const&> get_const_tile_vertex_quad(t_level_map_point_2d point) const
-	{
-		return get_tile_vertex_quad(point);
 	}
 	t_apply_height_map_result        apply_height_map(int level, std::map<t_map_point_2d, int> const& heights);
 	void                             apply_height_map(t_isometric_vertex_map<int> const& heights);

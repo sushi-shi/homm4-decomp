@@ -11,12 +11,7 @@ public:
 	                   t_pixel_24 const& color);
 
 	virtual void begin_edit();
-	void         enable(bool enabled)
-	{
-		m_is_enabled = enabled;
-		if (m_is_editing && !enabled)
-			on_keyboard_focus_lost();
-	}
+	void         enable(bool enabled);
 	virtual bool key_down(t_key_event event);
 	virtual bool key_press(char character);
 	virtual void left_button_down(t_mouse_event const& event);
@@ -24,15 +19,9 @@ public:
 	virtual void on_keyboard_focus_lost();
 	virtual void on_size_change(t_screen_rect const& rect);
 	// Called after each change by the user.
-	void set_change_handler(t_handler_1<t_text_edit_window*> handler)
-	{
-		m_change_handler = handler;
-	}
+	void set_change_handler(t_handler_1<t_text_edit_window*> handler);
 	// Called when the user presses the enter key.
-	void set_end_edit_handler(t_handler_1<t_text_edit_window*> handler)
-	{
-		m_end_edit_handler = handler;
-	}
+	void set_end_edit_handler(t_handler_1<t_text_edit_window*> handler);
 
 protected:
 	void         build_caret_window();
@@ -51,5 +40,22 @@ protected:
 	t_handler_1<t_text_edit_window*> m_end_edit_handler;
 	int                              m_max_rows; // that fit into the window
 }; // SIZE(t_text_edit_window, 0x144)
+
+inline void t_text_edit_window::enable(bool enabled)
+{
+	m_is_enabled = enabled;
+	if (m_is_editing && !enabled)
+		on_keyboard_focus_lost();
+}
+
+inline void t_text_edit_window::set_change_handler(t_handler_1<t_text_edit_window*> handler)
+{
+	m_change_handler = handler;
+}
+
+inline void t_text_edit_window::set_end_edit_handler(t_handler_1<t_text_edit_window*> handler)
+{
+	m_end_edit_handler = handler;
+}
 
 #endif

@@ -2504,15 +2504,15 @@ struct t_compare_option_values
 VA(0x004822d0, 0x8c2)
 void t_adventure_ai::process_guarding_army(t_army& army)
 {
-	t_adventure_path_finder    path_finder(m_map);
+	t_adventure_path_finder    finder(m_map);
 	std::list<t_adv_map_point> points;
 
-	path_finder.set_army(&army);
-	path_finder.set_path_type(k_path_search_guarding);
-	path_finder.seed_position(points, army.get_movement() / 2);
+	finder.set_army(&army);
+	finder.set_path_type(k_path_search_guarding);
+	finder.seed_position(points, army.get_movement() / 2);
 
 	bool                                 is_attacking = false;
-	t_player*                            enemy_player = 0;
+	t_player*                            player = 0;
 	std::list<t_adv_map_point>::iterator iter;
 
 	for (iter = points.begin(); iter != points.end(); ++iter)
@@ -2542,14 +2542,14 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 					continue;
 
 				t_adventure_path path;
-				bool             is_reached = path_finder.get_path(point, path);
+				bool             is_reached = finder.get_path(point, path);
 
 				if (!is_reached)
 				{
 					assert(false);
 					continue;
 				}
-				enemy_player = enemy->get_owner();
+				player = enemy->get_owner();
 				is_attacking = true;
 				army.set_path(path);
 				break;
@@ -2563,36 +2563,38 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 
 				if ((garrison != 0 && army.get_living_hero_count() != 0 && !garrison->empty()
 				        && !should_neutral_army_attack(army, *garrison))
-				    || path_finder.get_existing_data(point).enemy_near)
+				    || finder.get_existing_data(point).enemy_near)
 					continue;
 				if (dynamic_cast<t_owned_adv_object*>(object) != 0)
 				{
 					t_adventure_path path;
-					bool             is_reached = path_finder.get_path(point, path);
+					bool             is_reached = finder.get_path(point, path);
 
 					if (!is_reached)
 					{
 						assert(false);
 						continue;
 					}
-					enemy_player = object->get_owner();
+					player = object->get_owner();
 					is_attacking = true;
 					army.set_path(path);
 					break;
 				}
+				else
+					assert(false);
 			}
 		}
 	}
 	if (is_attacking)
 	{
-		if (enemy_player != 0)
-			request_player(m_map, enemy_player, false);
+		if (player != 0)
+			request_player(m_map, player, false);
 
 		t_counted_ptr<t_army_mover> mover = new t_army_mover(army.get_map_window(), &army, true, 0);
 
 		while (!mover->is_done())
 			process_message();
-		path_finder.clear();
+		finder.clear();
 		if (m_map.is_game_over() || army.is_graveyard() || army.empty())
 			return;
 		else
@@ -2601,7 +2603,7 @@ void t_adventure_ai::process_guarding_army(t_army& army)
 			t_adventure_path       path;
 			t_adv_map_point const& start = army.get_initial_location();
 
-			if (path_finder.get_path(start, path))
+			if (finder.get_path(start, path))
 			{
 				army.set_path(path);
 

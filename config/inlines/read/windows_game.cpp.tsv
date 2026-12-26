@@ -43,7 +43,7 @@ paint_transparency(t_window *, t_paint_surface &, t_window_rect &)	b351db3169d4	
 paint_window(t_window *, t_paint_surface &, const t_screen_rect &)	7d7a7d1b2c49	read beside 2002, nothing lost
 paint_window(t_window *, t_screen_point, const t_screen_rect &)	b2cc9eec7a09	read beside 2002, nothing lost
 paint_window_transparency(t_window *, t_screen_point, t_window_rect &)	905a2a73aab4	read beside 2002, nothing lost
-paint_windows()	4125ed4f27bf	read 2026-12-25: left: 8 bytes behind the second Restore, in front of the rect, not known; everything else equal; untried: every form
+paint_windows()	4125ed4f27bf	tried 2026-12-26: 1.0, 1.1 and Complete have one code. Left: 8 bytes behind the second Restore, in front of the rect; everything else equal. A copy of a global into a local has the 8 bytes but turns the registers of later loads (three places, 4 bytes too many in all); result = 0; is 1 short, the same in an else is 1 long; untried: 8 bytes that use no register, or a block under #ifdef _DEBUG
 process_message()	a9eebd2cf14c	read beside 2002, nothing lost
 process_one_windows_message()	e032ce300201	compiled with a branch for WM_APP that gives wParam to handle_network_event, everything else in its else: equal; Complete has no such events
 read_product_version()	8fffe3975694	not in 2002 with this signature; read, no helper is written out

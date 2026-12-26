@@ -310,10 +310,16 @@ static t_trait_base get_supreme_artifact(t_town_type alignment, t_spell spell_1,
 
 	result << new t_effect<t_aligned_bonus_base, k_artifact_effect_aligned_bonus>(
 		alignment, 50, 50, 2, k_artifact_target_all);
-	for (t_town_type other = t_town_type(0); other != k_town_type_count; enum_incr(other))
-		if (get_alignment_relationship(alignment, other) == k_alignment_opposed)
-			result << new t_effect<t_aligned_bonus_base, k_artifact_effect_aligned_bonus>(
-				other, -33, -33, -2, k_artifact_target_all);
+
+	t_town_type other;
+
+	for (other = t_town_type(0); other != k_town_type_count; enum_incr(other))
+	{
+		if (get_alignment_relationship(alignment, other) != k_alignment_opposed)
+			continue;
+		result << new t_effect<t_aligned_bonus_base, k_artifact_effect_aligned_bonus>(
+			other, -33, -33, -2, k_artifact_target_all);
+	}
 	result << new t_effect<t_single_spell, k_artifact_effect_spell>(spell_1, k_artifact_target_all, 0);
 	result << new t_effect<t_single_spell, k_artifact_effect_spell>(spell_2, k_artifact_target_all, 0);
 

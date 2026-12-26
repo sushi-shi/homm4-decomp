@@ -7,7 +7,6 @@
 #include "combat_creature.h"
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <assert.h>
 

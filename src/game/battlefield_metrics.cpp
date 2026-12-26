@@ -2,8 +2,6 @@
 
 #include "battlefield_metrics.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 t_battlefield_view_size::t_battlefield_view_size(t_screen_point const& new_size)

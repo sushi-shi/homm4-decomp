@@ -2,8 +2,6 @@
 
 #include "timed_window.h"
 
-#include "va.h"
-
 int const k_idle_delay = 20;
 
 VA(0x0088c930, 0xd4)

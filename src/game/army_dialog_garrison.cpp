@@ -6,8 +6,6 @@
 #include "creature_array_window.h"
 #include "ownable_garrisonable_adv_object.h"
 
-#include "va.h"
-
 VA(0x005398a0, 0x103)
 t_army_dialog_garrison::t_army_dialog_garrison(t_ownable_garrisonable_adv_object* garrison, t_army* army,
                                                t_adventure_frame* frame, t_creature_array* creatures, int slot)

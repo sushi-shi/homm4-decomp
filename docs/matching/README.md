@@ -959,8 +959,15 @@ as the second witness.
   hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
-Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
-state before it as the reason, a further header is one possible cause: it moves the places of the header's functions.
+Our `precompiled.h` holds only what is proven, and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
+memory in the compiler, which writes the type information and the thunks
+[in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
+original had nothing. In the precompiled header they take nothing of a unit's memory: the source branch is compiled without `va.h` and gives
+the same objects. No other file includes it. `main_menu` and `dialog_booty` read it as text, in front of everything, and no code of theirs
+changes by it.
+
+If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the state before it as the reason, a further header is one
+possible cause: it moves the places of the header's functions.
 
 ## The folder of the headers
 

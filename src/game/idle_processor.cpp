@@ -3,7 +3,6 @@
 #include "idle_processor.h"
 
 #include "counted_object.h"
-#include "va.h"
 
 #include <algorithm>
 #include <assert.h>

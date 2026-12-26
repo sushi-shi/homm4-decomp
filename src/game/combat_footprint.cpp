@@ -7,7 +7,6 @@
 
 #include "map_point_2d.h"
 #include "map_rect_2d.h"
-#include "va.h"
 
 VA(0x005fc750, 0x17)
 t_combat_footprint::t_combat_footprint()

@@ -24,7 +24,6 @@
 #include "external_string.h"
 #include "map_point_2d_list.h"
 #include "options.h"
-#include "va.h"
 
 VA(0x007f1670, 0x11a)
 static t_cached_ptr<t_combat_actor_model> get_quicksand_model(double scale)

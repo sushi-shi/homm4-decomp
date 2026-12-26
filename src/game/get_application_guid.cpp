@@ -6,7 +6,6 @@
 #include <string>
 #include <windows.h>
 
-#include "va.h"
 #include "windows_game.h"
 
 // Only the same version of the game can join: the version is added to the first part of the number.

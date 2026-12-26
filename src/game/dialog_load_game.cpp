@@ -9,8 +9,6 @@
 #include "interface_help.h"
 #include "key_code.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 DATA(0x00ab9388)

@@ -11,7 +11,6 @@
 #include "run_combat.h"
 #include "script_context.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

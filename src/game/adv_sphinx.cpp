@@ -10,7 +10,6 @@
 #include "keyword_replacer.h"
 #include "object_registration.h"
 #include "replace_keywords.h"
-#include "va.h"
 
 namespace
 {

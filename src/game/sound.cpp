@@ -19,7 +19,6 @@
 #include "operating_system_interface.h"
 #include "streambuf_operators.h"
 #include "thread.h"
-#include "va.h"
 
 DATA(0x00994708)
 char const t_resource_traits<t_sound>::prefix[] = "sound";

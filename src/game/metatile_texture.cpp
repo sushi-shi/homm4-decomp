@@ -8,7 +8,6 @@
 #include "elements_of.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0098c830)
 char const t_resource_traits<t_metatile_texture_24>::prefix[] = "terrain";

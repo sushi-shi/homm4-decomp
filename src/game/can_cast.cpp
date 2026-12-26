@@ -12,7 +12,6 @@
 #include "replace_keywords.h"
 #include "spell_properties.h"
 #include "town_properties.h"
-#include "va.h"
 
 DATA(0x00aa60c8)
 static t_external_string const k_text_spell_protects("spell_protects.spell_name");

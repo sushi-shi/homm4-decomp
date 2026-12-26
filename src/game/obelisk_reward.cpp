@@ -8,7 +8,6 @@
 #include "obelisk_reward_type.h"
 #include "player.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

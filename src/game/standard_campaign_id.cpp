@@ -5,7 +5,6 @@
 #include <assert.h>
 
 #include "enum_operators.h"
-#include "va.h"
 
 VA(0x00874500, 0x3bc)
 std::string const& get_keyword(t_standard_campaign_id id)

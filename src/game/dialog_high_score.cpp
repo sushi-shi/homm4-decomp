@@ -21,8 +21,6 @@
 #include "text_edit_window.h"
 #include "text_window.h"
 
-#include "va.h"
-
 static int const k_entry_count = 10;
 static int const k_line_count = 5;
 

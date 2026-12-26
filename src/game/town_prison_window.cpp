@@ -25,8 +25,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 int const k_frame_count = 7;
 
 DATA(0x00ad0238)

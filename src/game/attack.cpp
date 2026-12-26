@@ -22,8 +22,6 @@
 #include "spell_properties.h"
 #include "stoning_animation.h"
 
-#include "va.h"
-
 DATA(0x00aa0b70)
 t_external_string const k_combat_action_cause_effect("combat_action.cause_effect");
 DATA(0x00aa0b58)

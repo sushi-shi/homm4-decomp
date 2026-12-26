@@ -7,8 +7,6 @@
 #include "cached_ptr.h"
 #include "creature_stack.h"
 
-#include "va.h"
-
 VA(0x00705fa0, 0x212)
 t_drag_artifact_source::t_drag_artifact_source(t_screen_rect const& rect, t_artifact_slot slot,
                                                t_drag_artifact_source_holder* holder, t_window* parent)

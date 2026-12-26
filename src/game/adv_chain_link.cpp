@@ -3,7 +3,6 @@
 #include "adv_chain_link.h"
 
 #include "object_registration.h"
-#include "va.h"
 
 namespace
 {

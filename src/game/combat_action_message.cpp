@@ -2,7 +2,6 @@
 #include "combat_action_message.h"
 
 #include "combat_creature.h"
-#include "va.h"
 
 VA(0x005d4680, 0x136)
 t_combat_action_message::t_combat_action_message()

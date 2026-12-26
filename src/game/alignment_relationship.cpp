@@ -2,8 +2,6 @@
 
 #include "alignment_relationship.h"
 
-#include "va.h"
-
 //      life
 //  nature  order
 //   chaos death

@@ -5,8 +5,6 @@
 #include "pixel_format.h"
 #include "surface_description.h"
 
-#include "va.h"
-
 VA(0x00705540, 0xb8)
 t_direct_surface_16::t_direct_surface_16(int width, int height, IDirectDraw7* direct_draw, int red_mask, int green_mask,
                                          int blue_mask)

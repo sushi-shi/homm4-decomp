@@ -4,7 +4,6 @@
 
 #include <windows.h>
 
-#include "va.h"
 #include "windows_game.h"
 
 VA(0x007d24e0, 0x42)

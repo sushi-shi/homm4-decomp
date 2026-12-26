@@ -16,7 +16,6 @@
 #include "sound.h"
 #include "sound_configurations.h"
 #include "town.h"
-#include "va.h"
 
 namespace
 {

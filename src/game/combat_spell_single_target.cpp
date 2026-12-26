@@ -20,7 +20,6 @@
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
-#include "va.h"
 
 // How much of the enemy army belongs to the town, from 0 to 1.
 

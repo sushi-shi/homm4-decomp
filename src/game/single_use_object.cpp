@@ -13,7 +13,6 @@
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 t_external_string const k_text_dead_heroes_ineligible("dead_heroes_ineligible.misc");
 

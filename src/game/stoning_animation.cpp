@@ -9,7 +9,6 @@
 #include "options.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "va.h"
 
 VA(0x00878d90, 0x100)
 t_stoning_animation::t_stoning_animation(t_combat_creature& creature, int count)

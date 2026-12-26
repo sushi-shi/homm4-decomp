@@ -8,8 +8,6 @@
 #include "army.h"
 #include "tile_size.h"
 
-#include "va.h"
-
 VA(0x007fb160, 0x2a1)
 t_replay_mover::t_replay_mover(t_adventure_map_window* window, t_army* army, t_adventure_path const& path, bool only_today)
 {

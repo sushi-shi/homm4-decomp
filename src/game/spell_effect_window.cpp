@@ -8,8 +8,6 @@
 #include "scaled_animation_cache.h"
 #include "spell_properties.h"
 
-#include "va.h"
-
 namespace
 {
 	// The animations of all spells in one size.

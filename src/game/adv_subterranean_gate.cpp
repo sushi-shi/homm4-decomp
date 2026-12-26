@@ -17,7 +17,6 @@
 #include "simple_dialog.h"
 #include "square.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

@@ -2,8 +2,6 @@
 
 #include "standard_c_file.h"
 
-#include "va.h"
-
 VA(0x00874290, 0x2a)
 t_standard_c_file::t_standard_c_file()
 {

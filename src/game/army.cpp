@@ -44,7 +44,6 @@
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 // Evidence: the debug build has it among the public names.
 DATA(0x00a99b60)

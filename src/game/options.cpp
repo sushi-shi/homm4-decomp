@@ -6,8 +6,6 @@
 #include "music.h"
 #include "sound_configurations.h"
 
-#include "va.h"
-
 // The speeds are in percent.
 int const k_default_army_speed = 150;
 int const k_default_combat_speed = 150;

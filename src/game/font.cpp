@@ -8,7 +8,6 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "string_vector.h"
-#include "va.h"
 
 DATA(0x00988780)
 char const t_resource_traits<t_font>::prefix[] = "font";

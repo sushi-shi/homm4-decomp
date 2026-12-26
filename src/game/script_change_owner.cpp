@@ -7,7 +7,6 @@
 #include "creature_array.h"
 #include "owned_adv_object.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00823bd0, 0x5b)
 bool t_script_change_owner::read_from_map(std::streambuf& stream, int version)

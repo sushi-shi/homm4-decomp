@@ -2,8 +2,6 @@
 
 #include "circle_calculator.h"
 
-#include "va.h"
-
 // The points of an eighth of the circle, the nearest to its middle first.
 DATA(0x0097f1f0)
 t_circle_calculator::t_offset const t_circle_calculator::k_offsets[] =

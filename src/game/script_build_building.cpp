@@ -4,7 +4,6 @@
 
 #include "owned_adv_object.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00823980, 0x5e)
 bool t_script_build_building::read(std::streambuf& stream, int version)

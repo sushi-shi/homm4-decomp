@@ -9,7 +9,6 @@
 #include "object_registration.h"
 #include "player.h"
 #include "replace_keywords.h"
-#include "va.h"
 
 namespace
 {

@@ -133,8 +133,6 @@
 
 #include "debug_message.h"
 
-#include "va.h"
-
 extern t_animation_cache g_sample_cursor;
 
 // Dead in retail (never read).

@@ -17,7 +17,6 @@
 #include "spell_properties.h"
 #include "string_pair.h"
 #include "table.h"
-#include "va.h"
 
 namespace
 {

@@ -6,8 +6,6 @@
 #include "button.h"
 #include "key_event.h"
 
-#include "va.h"
-
 VA(0x008cd330, 0x117)
 t_window_background::t_window_background(t_cached_ptr<t_dialog_box_bitmaps> const& bitmaps, t_window* parent)
 	: t_window(k_invisible, parent)

@@ -5,7 +5,6 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 #include "strip_resource_name.h"
-#include "va.h"
 
 DATA(0x00982348)
 char const t_resource_traits<t_combat_castle>::prefix[] = "castle";

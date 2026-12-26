@@ -4,8 +4,6 @@
 
 #include <algorithm>
 
-#include "va.h"
-
 // Evidence: both functions were folded into this one.
 VA(0x00879410, 0x6)
 char const* t_streambuf_read_failure::what() const

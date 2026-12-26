@@ -2,7 +2,6 @@
 #include "combat_area_shader_map.h"
 
 #include "battlefield_size.h"
-#include "va.h"
 
 DATA(0x00aa6d00)
 t_map_rect_2d const t_combat_area_shader_map::k_no_bounds(-1, -1, -1, -1);

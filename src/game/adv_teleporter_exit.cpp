@@ -5,7 +5,6 @@
 #include "adventure_map.h"
 #include "object_registration.h"
 #include "simple_dialog.h"
-#include "va.h"
 
 namespace
 {

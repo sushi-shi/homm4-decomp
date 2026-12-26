@@ -13,7 +13,6 @@
 
 #include "copy_on_write_ptr.h"
 #include "terrain.h"
-#include "va.h"
 
 enum t_skill_mastery;
 

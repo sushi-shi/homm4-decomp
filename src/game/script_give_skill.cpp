@@ -10,7 +10,6 @@
 #include "script_targeting.h"
 #include "skill_properties.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <list>
 

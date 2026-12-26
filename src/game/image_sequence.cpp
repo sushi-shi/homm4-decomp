@@ -10,7 +10,6 @@
 #include "scale_bitmap.h"
 #include "screen_point.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x00abdca0)
 bool g_disable_base_frames_drawing = false;

@@ -22,7 +22,6 @@
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x00a5df8c)
 t_key_code g_chat_key = k_key_f2;

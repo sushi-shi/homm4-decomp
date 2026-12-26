@@ -2,8 +2,6 @@
 
 #include "dialog_box_bitmaps.h"
 
-#include "va.h"
-
 VA(0x006774d0, 0x417)
 t_dialog_box_bitmaps::t_dialog_box_bitmaps(t_bitmap_group_24 const& group)
 	: t_bitmap_group(group)

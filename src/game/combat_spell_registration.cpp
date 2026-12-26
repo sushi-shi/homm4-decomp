@@ -5,8 +5,6 @@
 #include <assert.h>
 #include <string.h>
 
-#include "va.h"
-
 // The factories are registered before main, in any order, so the table is cleared
 // by whoever needs it first.
 static t_spell_factory_base** get_create_functions()

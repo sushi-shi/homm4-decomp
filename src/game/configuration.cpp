@@ -2,8 +2,6 @@
 
 #include "configuration.h"
 
-#include "va.h"
-
 #include <string.h>
 #include <windows.h>
 

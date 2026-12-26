@@ -32,7 +32,6 @@
 #include "spell_properties.h"
 #include "spell_set.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

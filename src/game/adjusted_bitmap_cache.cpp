@@ -4,7 +4,6 @@
 
 #include "bitmap_layer.h"
 #include "profile.h"
-#include "va.h"
 
 VA(0x00422b80, 0x7b)
 t_adjusted_bitmap_cache_data::t_adjusted_bitmap_cache_data(t_abstract_cache<t_bitmap_group> const& source, int brightness)

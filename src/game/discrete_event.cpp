@@ -8,7 +8,6 @@
 #include "enum_operators.h"
 #include "player.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

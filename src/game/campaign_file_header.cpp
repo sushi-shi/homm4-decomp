@@ -21,7 +21,6 @@
 #include "resource_directory.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 #include "windows_game.h"
 
 namespace

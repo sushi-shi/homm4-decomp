@@ -13,7 +13,6 @@
 #include "enum_operators.h"
 #include "hero.h"
 #include "terrain.h"
-#include "va.h"
 
 struct t_terrain_bit_data
 {

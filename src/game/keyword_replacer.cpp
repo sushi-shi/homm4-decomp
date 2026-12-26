@@ -14,7 +14,6 @@
 #include "replace_keywords.h"
 #include "skill.h"
 #include "skill_properties.h"
-#include "va.h"
 
 DATA(0x00abdd28)
 t_external_string const k_text_and("and.dialog");

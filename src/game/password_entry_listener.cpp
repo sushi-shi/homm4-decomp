@@ -8,7 +8,6 @@
 #include "network_message.h"
 #include "player.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x007da1a0, 0x120)
 t_password_entry_listener::t_password_entry_listener()

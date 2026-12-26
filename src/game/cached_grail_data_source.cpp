@@ -1,7 +1,6 @@
 #include "precompiled.h"
 
 #include "cached_grail_data_source.h"
-#include "va.h"
 
 VA(0x005a83b0, 0xb4)
 bool t_cached_grail_data_source::gets_global_grail_effects(t_town_type town_type) const

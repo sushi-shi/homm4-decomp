@@ -21,8 +21,6 @@
 #include "tile_size.h"
 #include "visibility_point.h"
 
-#include "va.h"
-
 namespace
 {
 	float const k_ai_value = 750.0f;

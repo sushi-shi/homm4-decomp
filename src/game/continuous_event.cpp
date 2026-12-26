@@ -2,7 +2,6 @@
 
 #include "continuous_event.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

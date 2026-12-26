@@ -32,8 +32,6 @@
 #include "town.h"
 #include "town_list.h"
 
-#include "va.h"
-
 #include "debug_message.h"
 
 // Gives the artifacts to a hero who lives, or to any hero, or to anybody who can carry them.

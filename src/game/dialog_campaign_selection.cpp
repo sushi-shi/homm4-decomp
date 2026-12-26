@@ -19,8 +19,6 @@
 #include "text_window.h"
 #include "tile_size.h"
 
-#include "va.h"
-
 static int const k_campaign_count = 6; // of each version
 
 DATA(0x00ab85c0)

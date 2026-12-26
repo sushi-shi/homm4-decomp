@@ -16,8 +16,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 DATA(0x00ac12a8)
 t_external_string const k_text_ok("Ok");
 

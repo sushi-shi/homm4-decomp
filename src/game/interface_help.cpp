@@ -4,7 +4,6 @@
 
 #include "pointer_cache.h"
 #include "table.h"
-#include "va.h"
 #include "window.h"
 
 DATA(0x00abdcc0)

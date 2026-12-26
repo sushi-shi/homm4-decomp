@@ -22,7 +22,6 @@
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include "debug_message.h"
 

@@ -3,7 +3,6 @@
 #include "abstract_resource_cache.h"
 
 #include "resource_directory.h"
-#include "va.h"
 
 int t_abstract_cache_base::get_load_cost()
 {

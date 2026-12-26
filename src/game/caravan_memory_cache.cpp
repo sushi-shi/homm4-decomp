@@ -6,7 +6,6 @@
 #include "caravan.h"
 #include "caravan_set.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 static int const k_version = 0;
 

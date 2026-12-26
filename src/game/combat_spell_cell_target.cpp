@@ -9,7 +9,6 @@
 #include "replace_keywords.h"
 #include "spell_properties.h"
 #include "stationary_combat_object.h"
-#include "va.h"
 
 extern t_external_string const k_text_cast_spell; // stands in can_cast
 

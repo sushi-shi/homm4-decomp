@@ -5,7 +5,6 @@
 #include "battlefield.h"
 #include "combat_creature.h"
 #include "options.h"
-#include "va.h"
 
 VA(0x0087e0c0, 0x181)
 t_teleport_ability::t_teleport_ability(t_combat_creature& creature, t_map_point_3d const& destination,

@@ -27,8 +27,6 @@
 #include "stationary_adventure_object.h"
 #include "tile_size.h"
 
-#include "va.h"
-
 static int const k_price = 2000;
 
 DATA(0x00ac3ba8)

@@ -19,7 +19,6 @@
 #include "player_color.h"
 #include "streambuf_operators.h"
 #include "town_type.h"
-#include "va.h"
 
 // A random artifact on the map is at most a major one.
 int const k_random_artifact_level_count = k_artifact_major + 1;

@@ -8,7 +8,6 @@
 #include "sound.h"
 #include "sound_configurations.h"
 #include "terrain.h"
-#include "va.h"
 
 namespace
 {

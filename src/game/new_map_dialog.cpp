@@ -34,7 +34,6 @@
 #include "standard_fonts.h"
 #include "string_insensitive_compare.h"
 #include "string_vector.h"
-#include "va.h"
 #include "windows_game.h"
 
 #include <algorithm>

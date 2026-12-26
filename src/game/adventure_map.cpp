@@ -101,7 +101,6 @@
 #include "town.h"
 #include "transition_calculator.h"
 #include "visibility_point.h"
-#include "va.h"
 
 inline int square(int const& value)
 {

@@ -2,8 +2,6 @@
 
 #include "random.h"
 
-#include "va.h"
-
 #include <time.h>
 
 DATA(0x00ac16fc)

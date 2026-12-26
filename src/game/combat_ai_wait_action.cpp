@@ -3,7 +3,6 @@
 #include "combat_ai_wait_action.h"
 
 #include "battlefield.h"
-#include "va.h"
 
 #include <iostream>
 

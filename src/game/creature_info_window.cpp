@@ -12,8 +12,6 @@
 #include "portrait_size.h"
 #include "standard_fonts.h"
 
-#include "va.h"
-
 #include <string>
 
 namespace

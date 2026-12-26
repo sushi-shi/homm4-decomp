@@ -14,7 +14,6 @@
 #include "sound.h"
 #include "sound_cache.h"
 #include "spell_properties.h"
-#include "va.h"
 
 VA(0x00610c90, 0x2f1)
 static t_cached_ptr<t_sound> get_sound(t_creature_type type, t_combat_actor_action_id action)

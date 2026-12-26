@@ -29,8 +29,6 @@
 #include "town.h"
 #include "town_list.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 namespace

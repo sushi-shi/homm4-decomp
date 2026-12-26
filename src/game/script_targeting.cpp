@@ -8,7 +8,6 @@
 #include "creature_array.h"
 #include "owned_adv_object.h"
 #include "player.h"
-#include "va.h"
 
 #include <assert.h>
 

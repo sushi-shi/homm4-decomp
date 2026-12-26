@@ -16,7 +16,6 @@
 #include "idle_processor.h"
 #include "paint_surface.h"
 #include "random.h"
-#include "va.h"
 
 // One creature of the window.
 class t_combat_actor_display : public t_unsaved_combat_actor, public t_idle_processor

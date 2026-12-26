@@ -9,7 +9,6 @@
 #include "metatile_texture_cache.h"
 #include "random.h"
 #include "static_vector.h"
-#include "va.h"
 
 class t_metatile_map::t_impl
 {

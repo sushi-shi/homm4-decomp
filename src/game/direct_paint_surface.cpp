@@ -10,8 +10,6 @@
 #include "shared_ptr.h"
 #include "windows_rect.h"
 
-#include "va.h"
-
 VA(0x007052a0, 0x3b)
 t_direct_paint_surface::t_direct_paint_surface(t_screen_point surface_origin, IDirectDrawSurface7* surface,
                                                IDirectDrawSurface7* buffer, t_screen_point window_origin,

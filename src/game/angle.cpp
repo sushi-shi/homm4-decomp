@@ -4,7 +4,6 @@
 
 #include "map_point_2d.h"
 #include "screen_point.h"
-#include "va.h"
 
 #include <assert.h>
 #include <math.h>

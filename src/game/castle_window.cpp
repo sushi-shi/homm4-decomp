@@ -40,8 +40,6 @@
 #include "town.h"
 #include "town_window.h"
 
-#include "va.h"
-
 DATA(0x00aa62d0)
 t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");
 // Dead in retail (never read).

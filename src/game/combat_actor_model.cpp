@@ -8,7 +8,6 @@
 #include "actor_model_impl.h"
 #include "actor_sequence.h"
 #include "actor_sequence_cache.h"
-#include "va.h"
 
 // Dead in retail (never called).
 t_combat_actor_model::t_combat_actor_model(t_combat_actor_model const& other)

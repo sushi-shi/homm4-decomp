@@ -2,8 +2,6 @@
 
 #include "script_logical_expression.h"
 
-#include "va.h"
-
 bool t_script_binary_logical_expression::evaluate(t_expression_context_hero const& context) const
 {
 	return do_evaluation(get_left_subexpression().evaluate(context), get_right_subexpression().evaluate(context));

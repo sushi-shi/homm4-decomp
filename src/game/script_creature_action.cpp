@@ -12,7 +12,6 @@
 #include "player.h"
 #include "script_action_execution_context.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

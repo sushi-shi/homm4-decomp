@@ -9,7 +9,6 @@
 #include "script_context.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 static int const k_version = 2;
 

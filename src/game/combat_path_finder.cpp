@@ -14,7 +14,6 @@
 #include "enum_operators.h"
 #include "map_rect_2d.h"
 #include "stationary_combat_object.h"
-#include "va.h"
 
 int const k_tower_cost = 400;       // to climb onto a tower or down from it
 int const k_attack_only_cost = 500; // of a step that only an attack can make

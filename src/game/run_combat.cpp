@@ -28,8 +28,6 @@
 #include "town.h"
 #include "turn_duration_timer.h"
 
-#include "va.h"
-
 #include "debug_message.h"
 
 namespace

@@ -25,8 +25,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 static int const k_version = 3;
 static int const k_cost = 200; // in gold, for each day
 

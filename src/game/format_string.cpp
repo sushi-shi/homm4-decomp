@@ -2,8 +2,6 @@
 
 #include "format_string.h"
 
-#include "va.h"
-
 #include <stdio.h>
 
 DATA(0x00aba8b0)

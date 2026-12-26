@@ -5,7 +5,6 @@
 #include "elements_of.h"
 #include "enum_operators.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 #include <assert.h>
 #include <bitset>

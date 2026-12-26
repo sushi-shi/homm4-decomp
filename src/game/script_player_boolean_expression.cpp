@@ -10,7 +10,6 @@
 #include "script_targeting.h"
 #include "streambuf_operators.h"
 #include "town.h"
-#include "va.h"
 
 VA(0x00830e40, 0x33)
 bool t_script_player_boolean_expression::evaluate(t_expression_context_hero const& context) const

@@ -85,7 +85,7 @@ add_custom_target(heroes4_libraries DEPENDS ${HEROES4_PICTURES} ${_heroes4_libra
 
 # What an object of the exact build depends on besides its source.
 if(HOMM4_EXACT)
-  set(HEROES4_EXACT_INPUTS vc6-wine.py exact-lines.tsv va.h build-times.tsv)
+  set(HEROES4_EXACT_INPUTS vc6-wine.py exact-lines.tsv build-times.tsv)
   list(TRANSFORM HEROES4_EXACT_INPUTS PREPEND "${PROJECT_SOURCE_DIR}/cmake/")
   # The sources of heroes4_exact_only() stand for vendors' files, and get functions without code (cmake/vc6-wine.py).
   set(HEROES4_DROPPED cmake/stand-ins/gamespy.tsv tools/heroes4/placeholders.py)

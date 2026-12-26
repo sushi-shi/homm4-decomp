@@ -24,7 +24,6 @@
 #include "single_use_object.h"
 #include "skill_properties.h"
 #include "spell_properties.h"
-#include "va.h"
 
 #include <assert.h>
 #include <math.h>

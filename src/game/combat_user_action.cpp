@@ -13,7 +13,6 @@
 #include "external_string.h"
 #include "mouse_window.h"
 #include "replace_keywords.h"
-#include "va.h"
 
 int const k_same_place_distance = 5; // in pixels
 

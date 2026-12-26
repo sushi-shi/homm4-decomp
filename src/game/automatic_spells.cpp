@@ -5,8 +5,6 @@
 #include "elements_of.h"
 #include "spell_properties.h"
 
-#include "va.h"
-
 DATA(0x0097c9dc)
 static t_spell const k_chaos_spells[] =
 {

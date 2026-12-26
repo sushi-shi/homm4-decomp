@@ -207,11 +207,11 @@ def pictures() -> bytes:
                  "The pictures that src/game/heroes4.rc names. Without your heroes4.exe tools/retail_inputs.py makes grey ones of this size.")
 
 
-def lines(moved: list[tuple[str, int, str]]) -> bytes:
-    return table(["file", "line", "insert"], moved,
-                 "What the exact build puts in front of a line of its copy of a file: empty lines, or the include of va.h. The compiler gives the\n"
-                 "same code without them, but some functions in another order. It needs one byte for the number of a line up to 127 and three from\n"
-                 "128 on, and names of macros take memory. The source that this one was made from has more comments, and va.h.")
+def lines(moved: list[tuple[str, int, int]]) -> bytes:
+    return table(["file", "line", "empty"], moved,
+                 "How many empty lines the exact build puts in front of a line of its copy of a file. The compiler gives the same code without\n"
+                 "them, but can write some functions in another order: it needs one byte for the number of a line up to 127 and three from 128 on.\n"
+                 "The source that this one was made from has more comments.")
 
 
 def imported() -> dict[str, str]:

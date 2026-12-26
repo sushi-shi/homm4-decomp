@@ -7,8 +7,6 @@
 #include "format_string.h"
 #include "morale_icon_window.h"
 
-#include "va.h"
-
 DATA(0x00abde88)
 static t_external_string const k_luck_text("luck.dialog");
 DATA(0x00abde70)

@@ -9,7 +9,6 @@
 
 #include "string_insensitive_compare.h"
 #include "string_table.h"
-#include "va.h"
 
 namespace
 {

@@ -14,7 +14,6 @@
 #include "convert_16_bit.h"
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 int const k_label_height = 52;    // above the creature
 int const k_label_depth = 10000;  // in front of all that stands on the battlefield

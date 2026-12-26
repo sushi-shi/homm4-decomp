@@ -13,8 +13,6 @@
 #include "sound.h"
 #include "sound_configurations.h"
 
-#include "va.h"
-
 class t_scrollbar_cache : public t_conversion_cache<t_bitmap_group_24, t_scrollbar_bitmaps>
 {
 public:

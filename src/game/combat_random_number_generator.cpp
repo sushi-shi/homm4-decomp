@@ -4,7 +4,6 @@
 
 #include "battlefield.h"
 #include "random.h"
-#include "va.h"
 
 // How many numbers follow each seed that is kept.
 int const k_numbers_per_seed = 128;

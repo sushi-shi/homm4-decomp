@@ -2,8 +2,6 @@
 
 #include "script_arithmetic_expression.h"
 
-#include "va.h"
-
 VA(0x0081fac0, 0x2e)
 int t_script_binary_arithmetic_expression::evaluate(t_expression_context_hero const& context) const
 {

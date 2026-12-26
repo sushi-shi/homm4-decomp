@@ -23,8 +23,6 @@
 #include "toggle_button.h"
 #include "windows_game.h"
 
-#include "va.h"
-
 #include <algorithm>
 #include <direct.h>
 #include <fstream>

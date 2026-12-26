@@ -15,7 +15,6 @@
 #include "handler.h"
 #include "replace_keywords.h"
 #include "spell_properties.h"
-#include "va.h"
 
 namespace
 {

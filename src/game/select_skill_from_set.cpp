@@ -4,7 +4,6 @@
 
 #include "enum_operators.h"
 #include "random.h"
-#include "va.h"
 
 #include <assert.h>
 

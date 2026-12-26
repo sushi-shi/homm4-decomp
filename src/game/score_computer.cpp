@@ -29,8 +29,6 @@
 
 #include <iostream>
 
-#include "va.h"
-
 // By the size of the map and the difficulty that the player chose.
 DATA(0x009910c0)
 static int const k_player_difficulty_percent[k_map_size_count][k_difficulty_count] =

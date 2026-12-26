@@ -18,7 +18,6 @@
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "va.h"
 
 namespace
 {

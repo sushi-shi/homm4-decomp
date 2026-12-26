@@ -2,8 +2,6 @@
 
 #include "memory_manager.h"
 
-#include "va.h"
-
 #include <smrtheap.h>
 #include <windows.h>
 

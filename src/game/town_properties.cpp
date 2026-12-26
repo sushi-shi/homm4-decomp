@@ -4,7 +4,6 @@
 
 #include "bitmap_group_cache.h"
 #include "external_string.h"
-#include "va.h"
 
 namespace
 {

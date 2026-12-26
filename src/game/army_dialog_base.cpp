@@ -49,8 +49,6 @@
 #include "toggle_button.h"
 #include "town.h"
 
-#include "va.h"
-
 #include <algorithm>
 #include <assert.h>
 #include <memory.h>

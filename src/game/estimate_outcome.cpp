@@ -13,8 +13,6 @@
 #include "simulated_combat.h"
 #include "town.h"
 
-#include "va.h"
-
 enum t_estimated_outcome
 {
 	k_outcome_severe_loss,

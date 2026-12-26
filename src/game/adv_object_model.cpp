@@ -8,7 +8,6 @@
 #include "screen_point.h"
 #include "streambuf_operators.h"
 #include "underlay_adv_object_image.h"
-#include "va.h"
 
 #include <algorithm>
 #include <assert.h>

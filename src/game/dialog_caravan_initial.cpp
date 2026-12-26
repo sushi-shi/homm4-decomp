@@ -13,8 +13,6 @@
 #include "text_window.h"
 #include "town_window.h"
 
-#include "va.h"
-
 namespace
 {
 	DATA(0x00ab8a48)

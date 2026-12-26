@@ -30,7 +30,6 @@
 #include "spell_set.h"
 #include "streambuf_operators.h"
 #include "town_properties.h"
-#include "va.h"
 
 #include <assert.h>
 

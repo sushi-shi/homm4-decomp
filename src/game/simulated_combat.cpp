@@ -25,7 +25,6 @@
 #include "report_combat_results.h"
 #include "spell_properties.h"
 #include "town.h"
-#include "va.h"
 
 #include <stdlib.h>
 #include <string.h>

@@ -22,8 +22,6 @@
 #include "toggle_button.h"
 #include "town_properties.h"
 
-#include "va.h"
-
 DATA(0x00abdc80)
 static t_bitmap_group_cache    k_hire_hero_bitmaps("dialog.hire_hero");
 DATA(0x00abdc68)

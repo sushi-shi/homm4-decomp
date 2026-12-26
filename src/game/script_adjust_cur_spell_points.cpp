@@ -5,7 +5,6 @@
 #include "basic_dialog.h"
 #include "hero.h"
 #include "script_action_execution_context.h"
-#include "va.h"
 
 namespace
 {

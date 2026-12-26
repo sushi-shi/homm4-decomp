@@ -11,7 +11,6 @@
 #include "owned_ptr.h"
 #include "pointer_cache.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 namespace
 {

@@ -29,8 +29,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 #include <algorithm>
 
 extern t_pointer_cache<t_font> k_script_font;

@@ -4,7 +4,6 @@
 
 #include "enum_operators.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 DATA(0x00ac08c0)
 extern std::string const k_obelisk_reward_keywords[k_obelisk_reward_type_count] = {

@@ -5,7 +5,6 @@
 #include <assert.h>
 
 #include "map_point_2d.h"
-#include "va.h"
 
 namespace
 {

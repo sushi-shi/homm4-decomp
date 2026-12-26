@@ -4,7 +4,6 @@
 
 #include "creature_array.h"
 #include "script_targeting.h"
-#include "va.h"
 
 VA(0x008308c0, 0x3c)
 void t_script_player_action::execute(t_script_context_hero const& context,

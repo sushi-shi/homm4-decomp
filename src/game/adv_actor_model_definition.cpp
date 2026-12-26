@@ -7,7 +7,6 @@
 #include "screen_point.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 DATA(0x00971d30)
 char const t_resource_traits<t_adv_actor_model_definition>::prefix[] = "adv_actor";

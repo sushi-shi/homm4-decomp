@@ -3,7 +3,6 @@
 #include "bitmap_layer_cache.h"
 
 #include "bitmap_group.h"
-#include "va.h"
 
 VA(0x00597800, 0xb0)
 t_bitmap_layer_cache_data::t_bitmap_layer_cache_data(t_abstract_cache<t_bitmap_group> const& group,

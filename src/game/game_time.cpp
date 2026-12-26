@@ -6,7 +6,6 @@
 #include <mmsystem.h>
 
 #include "signal.h"
-#include "va.h"
 
 VA(0x0071e180, 0x6)
 unsigned long get_time()

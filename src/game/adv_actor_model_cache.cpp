@@ -7,6 +7,10 @@
 #include "adv_actor_model.h"
 #include "cache_base.h"
 #include "enum_operators.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information calls t_abstract_resource_cache_data<t_adv_actor_model_definition> ambiguous, as
+// the original does.
+#include "external_resource.h"
 #include "hero_class_properties.h"
 #include "owned_ptr.h"
 #include "pointer_cache.h"

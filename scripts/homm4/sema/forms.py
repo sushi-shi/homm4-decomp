@@ -1,6 +1,7 @@
 """homm4 sema forms - many forms of one function in one compile, against the debug build of 2002 and then against Complete.
 
     homm4 sema forms FUNCTION                 prints the definition, as the first form of a file
+    homm4 sema forms FUNCTION --climb         looks for the form of 2002 by itself: homm4.sema.climb
     homm4 sema forms FUNCTION FILE            tries every form in the file. In front of each stands a line `//// NAME`; a form is a
                                               whole definition of the function, with its own name
 
@@ -23,10 +24,11 @@ from __future__ import annotations
 
 import argparse
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+from homm4.build import build
 from homm4.cleanliness import scan
 from homm4.compare import normalize
 from homm4.compile import cc
@@ -35,7 +37,7 @@ from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 from homm4.model import plain
-from homm4.sema import inlines, shape
+from homm4.sema import climb, inlines, shape
 from homm4.sema.function import die
 
 FOLDER = ROOT / "build/forms"
@@ -145,10 +147,11 @@ def other_head(one: Target, text: str) -> bool:
     return ours != form
 
 
-def with_copies(one: Target, texts: list[str]) -> dict[str, str]:
-    """File name -> its text with a copy of the function for each form."""
+def with_copies(one: Target, texts: list[str], numbers: Sequence[int] = ()) -> dict[str, str]:
+    """File name -> its text with a copy of the function for each form. `numbers`: the first line of each, if it is not that of the function."""
     lines = one.path.read_text("latin-1").splitlines(keepends=True)
-    copies = [f"#line {one.first}\n{renamed(re.sub(r'^static\s+', '', text), one.word, number)}" for number, text in enumerate(texts, 1)]
+    copies = [f"#line {line}\n{renamed(re.sub(r'^static\s+', '', text), one.word, number)}"
+              for number, (text, line) in enumerate(zip(texts, numbers or [one.first] * len(texts)), 1)]
     changed = {one.path: "".join([*lines[:one.last], *copies, f"#line {one.last + 1}\n", *lines[one.last:]])}
     if one.class_:
         path, at, text = declared(one)
@@ -168,7 +171,7 @@ def in_place(one: Target, text: str) -> dict[str, str]:
     return {one.path.name: "".join([*lines[:one.first - 1], text, f"#line {one.last + 1}\n", *lines[one.last:]])}
 
 
-def compiled(unit: str, texts: dict[str, str], debug: bool, names: bool = False) -> coff.Coff | str:
+def compiled(unit: str, texts: dict[str, str], debug: bool, names: bool = False, all_errors: bool = False) -> coff.Coff | str:
     """The object of a unit with these texts in place of its files, or what the compiler says. `names`: with those of the locals."""
     files, out = FOLDER / "files", FOLDER / f"{unit}{'-names' if names else ''}.obj"
     files.mkdir(parents=True, exist_ok=True)
@@ -178,7 +181,7 @@ def compiled(unit: str, texts: dict[str, str], debug: bool, names: bool = False)
     try:
         cc.compile_to(out, unit, ["/Z7" if names and flag == "/Zd" else flag for flag in cc.flags_of(unit, debug)])
     except SystemExit as error:
-        return "\n".join([line for line in str(error).splitlines() if "error" in line][:4] or [str(error)[:300]])
+        return str(error) if all_errors else "\n".join([line for line in str(error).splitlines() if "error" in line][:4] or [str(error)[:300]])
     finally:
         wine.INSTEAD.clear()
         wine.gather()
@@ -247,12 +250,14 @@ def exact(unit: str, object_: coff.Coff) -> dict[str, bool]:
 
 
 def against_complete(one: Target, texts: dict[str, str]) -> None:
+    build.make([one.unit])  # the names of the addresses are those of the source as it is now
     now = compiled(one.unit, {}, False)
     if isinstance(now, str):
         die(now)
     before = exact(one.unit, now)
     if other := [name for name, same_code in before.items() if not same_code and re.match(rf"\?{one.word}@", name)]:
-        print(f"  (now not exact, so no form is judged for it: {', '.join(other)})")
+        print(f"  {', '.join(other)}: not exact as it is now, so no form can be judged")
+        return
     for form, text in texts.items():
         object_ = compiled(one.unit, in_place(one, text), False)
         if isinstance(object_, str):
@@ -266,6 +271,20 @@ def against_complete(one: Target, texts: dict[str, str]) -> None:
 
 def run(args: argparse.Namespace) -> int:
     one = target(args.function)
+    if args.climb:
+        texts = climb.climb(one, args.rounds, args.width)
+        if not texts:
+            print(f"[{one.title}: no form is equal to 2002]")
+            return 0
+        # In the place of the function, where it will stand.
+        one = replace(one, copyable=False)
+        texts = dict(list(texts.items())[:JUDGED])
+        result = against_2002(one, texts)
+        found = ROOT / f"build/forms/{re.sub(r'\W+', '_', one.title)[:60]}.forms"
+        found.write_text("".join(f"//// {name}\n{text}" for name, text in texts.items()), "latin-1")
+        print(f"[{one.title}: {sum(not verdict for verdict in result.values())} forms are equal to 2002, now in {found.relative_to(ROOT)}]")
+        against_complete(one, {name: text for name, text in texts.items() if not result[name]})
+        return 0
     if args.file is None:
         print(f"//// now\n{one.text}", end="")
         return 0
@@ -287,3 +306,6 @@ def options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("function")
     parser.add_argument("file", nargs="?")
     parser.add_argument("--debug-only", action="store_true", help="2002 alone")
+    parser.add_argument("--climb", action="store_true", help="look for the form: single changes of the function, and joins of them")
+    parser.add_argument("--rounds", type=int, default=3, help="of --climb, each from the nearest forms of the one before")
+    parser.add_argument("--width", type=int, default=4, help="so many forms go into the next round")

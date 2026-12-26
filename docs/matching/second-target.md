@@ -53,6 +53,7 @@ it is wrong.
 | the same number in several functions of a class | `t_font` has 0x1c bytes there, 0x18 in Complete |
 | the line number of an assert, one less | five functions of `army_mover` |
 | a call that neither Complete nor the debug build has | `get_direction_offset` in `check_water` |
+| a text is larger or has no shadow | `t_spellbook_window::create_spell_icons`: with a font 4 higher for the name of the spell and `set_drop_shadow(false, ...)` for it our text is the same there |
 
 The rest of such a function can still be judged. Write the change into a copy that is thrown away and compare again. In
 `t_game::initialize` 0x73ce40 the localizer loads one more file, `data/x2t.h4r`, when `data/storm.h4r` is missing. With these lines

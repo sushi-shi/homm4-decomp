@@ -125,7 +125,7 @@ def anchor(title: str) -> str:
 #: What the pages say as long as it is so -> whether it still is.
 CLAIMS = {
     "Every function compiles": lambda: all(readme.exact(row.cur) for row in ledger.read().values()),
-    "**Two blocks of ours**": lambda: [row.name for row in levers.rows() if row.exact] == ["do_turn"],
+    "**Two blocks of ours**": lambda: [row.name for row in levers.rows() if row.address and row.exact] == ["do_turn"],
     "is not identical to it yet": lambda: (state := link_state.read()) is None or state.parts[-1].same < state.parts[-1].bytes,
     "`heroes4.exe` yet": lambda: (state := link_state.read()) is None or state.parts[-1].same < state.parts[-1].bytes,
 }

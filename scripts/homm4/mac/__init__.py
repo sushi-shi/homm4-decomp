@@ -3,6 +3,7 @@
     homm4 mac calls UNIT|0xVA|FUNCTION     the calls of the Mac function beside all that ours calls, helpers in helpers too
     homm4 mac leads [UNIT...] [--top N]    remake the lists and print the first rows, of all units or of these
     homm4 mac pairs [--write]              pair the functions of both programs anew; three minutes
+    homm4 mac folded [UNIT...]             calls of ours by another name than the Mac's, of functions that Complete has in one
 
 CodeWarrior left many calls of small functions standing that Visual C++ copied into the caller, and our debug objects name every helper
 that our source calls. So a call there that ours reaches nowhere can be a helper that we wrote out. It proves nothing:
@@ -56,6 +57,8 @@ def main(argv: list[str]) -> int:
     leads = verbs.add_parser("leads", help="calls there that our source does not make")
     leads.add_argument("units", nargs="*", metavar="UNIT")
     leads.add_argument("--top", type=int, default=30, metavar="N", help="how many rows to print (30)")
+    folded = verbs.add_parser("folded", help="calls of a folded function by another name than the Mac's")
+    folded.add_argument("units", nargs="*", metavar="UNIT")
     pairs = verbs.add_parser("pairs", help="pair the functions of both programs")
     pairs.add_argument("--write", action="store_true", help="write config/retail/mac-pairs.tsv")
     args = parser.parse_args(argv)
@@ -65,6 +68,9 @@ def main(argv: list[str]) -> int:
     if args.verb == "calls":
         from homm4.mac import calls
         return calls.show(args.target)
+    if args.verb == "folded":
+        from homm4.mac import calls
+        return calls.folded(args.units)
     if args.verb == "leads":
         from homm4.mac import leads
         return leads.run(args.units, args.top)

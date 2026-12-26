@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+from homm4.core import tables, tsv
 from homm4.mac import leads, ours, tree
 from homm4.sema.function import selects
 
@@ -78,6 +79,39 @@ def lines(name: str, reader: leads.Leads) -> list[tuple[str, str]]:
         a, i = index + 1, here[at].end
     between(a, len(events), i, len(here))
     return found
+
+
+def folded(units: list[str]) -> int:
+    """Calls of ours whose name the Mac program contradicts although Complete cannot: LINK kept one copy of equal functions there, so a
+    caller that names the wrong one of them has the same bytes. The Mac program has each of them and calls the right one.
+
+    A row is a question, no finding. Instances of one template for types of one size (get and put of bool and char, of int and long) are
+    equal in the Mac program, too, so which of them a Mac function is was a choice of the pairing; the debug map of 2002 decides where it
+    has one of the two names in the unit. Names of the library are left out: there one function has two."""
+    reader, source = leads.Leads(), ours.source()
+    places = {row["name"]: int(row["rva"], 16) for row in tsv.read(tables.FOLDS)} | reader.address
+    together: dict[int, set[str]] = {}
+    for name, place in places.items():
+        together.setdefault(place, set()).add(name)
+    found = []
+    for name, start in sorted(reader.pairing.taken.items(), key=lambda item: item[1]):
+        function = source.functions.get(name)
+        if function is None or units and function.unit not in units:
+            continue
+        keys, _ = reader.pairing.keys(start)
+        there = {key[5:] for key in keys if key and key.startswith("call ")}
+        inside = leads.Reach(name).inside
+        for called in sorted(name for name in there - inside if name.startswith("?")):
+            place = places.get(called)
+            others = sorted(together.get(place, set()) & inside) if place is not None else []
+            if others:
+                found.append((function.unit, name, called, others, reader.pairing.how.get(reader.pairing.taken.get(called), "the library")))
+    text = leads.titles({word for row in found for word in (row[1], row[2], *row[3])})
+    for unit, name, called, others, how in found:
+        print(f"{unit}: {text.get(name, name)}\n    the Mac calls {text.get(called, called)} (known by `{how}`)\n    ours calls    "
+              + "; ".join(text.get(other, other) for other in others))
+    print(f"[mac] {len(reader.pairing.taken)} pairs: {len(found)} calls of a function that Complete has in one with the one that the Mac calls")
+    return 0
 
 
 def show(target: str) -> int:

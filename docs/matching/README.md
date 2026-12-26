@@ -506,7 +506,8 @@ object with two small numbers are equal to 2002, a function of the army is not, 
 A constructor needs more, since 2002's class has other members: write a class of its own behind the source of the unit, with 2002's
 base classes and one member of the right kind for each constructor call of 2002 (a counted pointer for a plain one, a list where the
 distance is 4 longer for the allocator, a member that takes a parameter where a parameter is pushed), and its constructor with the
-body. The names do not matter, the distances do. The constructor of the adventure frame came out so with its size and all 74 calls;
+body. `homm4 sema forms FUNCTION --behind FILE --as NAME` compiles such a text behind the source and compares its function with
+2002's. The names do not matter, the distances do. The constructor of the adventure frame came out so with its size and all 74 calls;
 only then the 13 bytes behind one `new` showed as a local that keeps its answer. For a long function with many calls compare call by
 call, not by a diff of the distances, which slips where a statement repeats: `set_resolution` of the frame (369 calls) had seven
 changes of Complete and two spellings of ours, and each showed as the first place where the two rows part. Read such a place by its

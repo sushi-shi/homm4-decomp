@@ -32,12 +32,12 @@ from pathlib import Path
 from homm4.compile import cc
 from homm4.compile.claims import CLAIMS
 from homm4.core import tables, tsv
+from homm4.core.exact_link import plain  # noqa: F401  the exact link of the source branch needs it, too
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 
 OUTPUT = ROOT / "build/gen/symbol_names.tsv"
-UNNAMED = re.compile(r"(\?%[^@]*?\.[a-z]+)\d+@", re.I)
 #: A deleting destructor, and what only one for arrays has: test bl, 2.
 DELETING = re.compile(r"\?\?_E.*@@[A-Z]AEPAXI@Z$")
 ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)
@@ -45,12 +45,6 @@ ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)
 ACCESS = re.compile(r"@@([EMU])(?=[A-D]E)")
 #: How a DLL names a __stdcall function that it exports without a .def file: _AIL_startup@0.
 DECORATED = re.compile(r"^_(\w+)@\d+$")
-
-
-def plain(name: str) -> str:
-    """The name without what changes from build to build: the number behind the source's
-    path in an unnamed namespace, `?%C:\\Work\\game\\x.cpp1234@`, and the case of that path."""
-    return UNNAMED.sub(lambda match: match[1].lower() + "@", name)
 
 
 def encoded(number: int) -> str:

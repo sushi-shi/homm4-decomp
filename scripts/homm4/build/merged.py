@@ -23,12 +23,12 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Iterator, NamedTuple
 
 from homm4.core import coff, tsv
+from homm4.core.exact_link import ASSOCIATIVE
 
 if TYPE_CHECKING:
     from homm4.build.link_diff import Images
 
 CHECKSUM, SELECTION = 8, 14             # in the auxiliary record of a section symbol
-ASSOCIATIVE = 5
 SHOWN = 4                               # functions of one place
 
 

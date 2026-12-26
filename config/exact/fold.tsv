@@ -1,4 +1,4 @@
-# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it (homm4.build.exact).
+# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK (homm4.build.exact, homm4.core.exact_link); `homm4 clean` copies it for the source branch, and no other step reads it.
 # Which one of several equal functions the original kept, where the stock LINK keeps another one of ours: rva is
 # its place there, unit and name are the copy of ours. A choice that LINK makes right by itself has no row.
 rva	unit	name

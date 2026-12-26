@@ -26,14 +26,13 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4.core import coff
+from homm4.core.exact_link import ASSOCIATIVE, INITIALIZER
 from homm4.core.project import SPEC, directx, find_ci, toolchain
 
 DEFAULT = ("LIBCMT.LIB", "OLDNAMES.LIB", "LIBCPMT.LIB")     # what the objects name themselves, behind those of the command line
 ENTRY = "_WinMainCRTStartup"                    # LINK looks for the entry point last
 IMPORT = b"\0\0\xff\xff"                        # the short form of an import: it defines the name and `__imp_` of it
 INCLUDE = re.compile(rb"[/-]include:(\S+)", re.I)
-INITIALIZER = "_$E"                             # of a variable: LINK never merges these, and does not list them
-ASSOCIATIVE = 5                                 # a section that follows another one: the exception parts of a function
 EXECUTE = 0x20000000
 SMALL = 8                                       # up to so many entries MSVCRT's qsort sorts by selection
 

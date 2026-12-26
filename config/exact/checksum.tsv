@@ -1,4 +1,4 @@
-# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it (homm4.build.exact).
+# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK (homm4.build.exact, homm4.core.exact_link); `homm4 clean` copies it for the source branch, and no other step reads it.
 # The functions at the places where LINK merges more or less of ours than in the original: rva is the place there.
 rva	unit	name
 0x19d50	abstract_town	?get_adventure_object@t_adventure_object@@$4PPPPPPPM@7AEPAV1@XZ

@@ -32,6 +32,7 @@
 #include "delay_effect.h"
 #include "elements_of.h"
 #include "enum_operators.h"
+#include "external_string.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "martyr.h"

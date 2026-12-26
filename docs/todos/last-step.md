@@ -20,6 +20,26 @@ length and number that occurs (best 331). So it takes more than one correction, 
 closed. Four files of GameSpy's library are not known either, so the list cannot be completed from what is published, and [the
 forced link](../reference/forced-link.md) keeps telling LINK this choice.
 
+**The order of the inline functions does not bring the exe nearer.** The debug map of 2002 has 336 inline functions of 66 units in
+another place than our objects (26 December 2026, 16:38). They are put right because 2002 proves them, not for the exe. For the
+objects of main 8ad804945 the forced link has to put 824 sections elsewhere ([by unit](order-of-sections.md)):
+
+| Sections | What decides their place |
+| --: | :-- |
+| 810 | the addresses of the classes in the compiler's memory: 463 of type information, 345 adjustors, and two functions of `abstract_town` that move with them |
+| 13 | probably equal copies: `homm4 order` finds nothing wrong in front of them |
+| 1 | the order in which the bodies are read: `bitset<188>::set` in `adv_blacksmith` |
+
+An inline function in the wrong place acts on the 810 only as everything in front of a class does: it moves the address. So the
+number does not fall with the functions that are put right, it jumps:
+
+- 460 of the 824 sections are in 100 units that have none of the 336 functions, 364 in 30 units that have some. 99 of the 336 are
+  in units in which no section has to move.
+- From 8ad804945 to bd5e080c2, with changes in several sources and headers, `abstract_town` went from 69 sections to 40, `quest_site`
+  from 7 to 47, and all units together from 824 to 949. Which change did what was not looked for.
+
+So one unit that gets better says nothing, and the 810 wait for the freeze.
+
 In short:
 
 1. The place of type information, adjustors and marks follows from how much memory the compiler had used when it met each class.

@@ -113,7 +113,8 @@ namespace
 	// Whether the tile is one of those at the upper or the lower border.
 	//
 	// Evidence: in on_terrain_changed_helper, which only the editor has kept, a copy of this has to
-	// cost 4 to 14 more than without the else. Chosen for that, not proven.
+	// cost 4 to 14 more than without the else. Chosen for that, not proven: with a second `else` it
+	// fits, too, and no release of the game can tell.
 	t_map_margin_type compute_tile_point_margin_type(t_abstract_adventure_map const& adventure_map, t_map_point_2d const& point)
 	{
 		int size = adventure_map.get_size();

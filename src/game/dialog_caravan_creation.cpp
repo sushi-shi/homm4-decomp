@@ -173,6 +173,8 @@ namespace
 
 // Chosen for the match, not proven: which texts are centered by set_center_horizontal. With two of
 // the first six, both builds of Complete expand the same calls as the game; not with one or three.
+// Complete, the Chinese edition and 2.2 all refuse none, four, six, all eight and the last two
+// alone. Braces round the single statements in place of the `const` fit none of them.
 //
 // Evidence: `const` at the four layers makes no code, but costs the 26 tuples that the usual
 // `x = layer->get_rect()` lacks. The debug build has the same calls, and only slots of locals
@@ -1137,8 +1139,10 @@ void t_dialog_caravan_creation::update_location(int index)
 // the size and the calls of the debug build, and it is the program 1.0 in every instruction but the
 // offsets, once get_local_player takes the pointer as the 1.0 does.
 //
-// Evidence: get() at the twelve texts would cost 48, one too many for the 1.0. `const` at every
-// local that does not change costs 23 and would do as well.
+// `const` at every local that does not change costs 21 and fits as well: Complete and the Chinese
+// edition take both forms and refuse the text without either. The older programs have other text.
+//
+// Evidence: get() at the twelve texts would cost 48, one too many for the 1.0.
 VA(0x0068f1f0, 0x184f)
 void t_dialog_caravan_creation::update_text_and_creators()
 {

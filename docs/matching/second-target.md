@@ -302,7 +302,8 @@ debug build. The Polish edition (Service Pack 4) has Complete's own code at ever
 `give_hero_gem_bonus`, `do_apply_lighting`, `t_town::read`, `update_text_and_creators`, `t_dialog_caravan_creation::init_dialog`,
 `t_player::read`, `create_artifacts` of the creature banks, `assign_global_id`, `record_placement_event`, `should_retreat`,
 `t_battlefield::initialize`, `choose_skill`, `buy_clicked` of the seminary, `display_skill`, `create_spell_icons`,
-`t_adventure_tile::is_blocked`, `t_vector_set::insert` and `compute_tile_point_margin_type`.
+`t_adventure_tile::is_blocked`, `t_vector_set::insert`, `compute_tile_point_margin_type`, the carry-over of a campaign 0x5aa960,
+the options of a new map 0x7c1e20 and the four edges of the border (`draw_bottom_edge` and its neighbours).
 
 **No release has the function**, not even one of the editors, so only the size in the debug build speaks: `t_hero::ai_start_turn`,
 `calculate_mage_guild_level`, `build_distance_points`, `ai_value_of_additional_hit_points`, `is_ownable`, `contains_water`,
@@ -311,9 +312,9 @@ debug build. The Polish edition (Service Pack 4) has Complete's own code at ever
 
 What helped:
 
-- **Begin with the text that is equal to the debug build** and ask how many tuples the releases want on top (`homm4 vc6 predict-inline`). Then
-  look for a type or a conversion. All four changed forms were found so, and in three of them the chosen form had moved away from the debug
-  build to win those tuples.
+- **Begin with the text that is equal to the debug build** and ask how many tuples the releases want on top
+  (`homm4 vc6 predict-inline`). Then look for a type or a conversion. The progress bar and both functions of the map renderer were
+  found so: their chosen forms had moved away from the debug build to win those tuples.
 - **A variable of the base class is a cause worth trying first.** `t_window* window = new t_bitmap_layer_window(...)` costs 2 to 3 tuples for
   each assignment and leaves no trace, and it was right in the progress bar and in the dialog of a new map.
 - **Braces round single statements are not the common cause.** With them at every `if` of ten units 28 of 660 functions lose a call.

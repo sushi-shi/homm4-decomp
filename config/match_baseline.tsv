@@ -4019,7 +4019,7 @@ adventure_frame	fn_4ac040	100.0000	100.0000	0xac040	-
 adventure_frame	_$E620	100.0000	100.0000	0xac050	-
 adventure_frame	fn_4ac070	100.0000	100.0000	0xac070	-
 adventure_frame	fn_4ac150	100.0000	100.0000	0xac150	-
-adventure_frame	?dig@t_adventure_frame@@IAEXXZ	99.9805	100.0000	0xac160	tokens1:630b832f63ac
+adventure_frame	?dig@t_adventure_frame@@IAEXXZ	100.0000	100.0000	0xac160	tokens1:630b832f63ac
 adventure_frame	?spellbook_click@t_adventure_frame@@IAEXPAVt_button@@@Z	100.0000	100.0000	0xac930	tokens1:253a226fce7c
 adventure_frame	?set_resolution@t_adventure_frame@@IAEXH@Z	100.0000	100.0000	0xacbb0	tokens1:693bf5af22c0
 adventure_frame	?get_rect@t_bitmap_layer@@QBE?AUt_screen_rect@@XZ	100.0000	100.0000	0xaed10	tokens1:3b9a61d6b6a0

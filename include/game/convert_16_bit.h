@@ -81,10 +81,9 @@ inline t_pixel_24 convert_to_24_bit(unsigned short color)
 // Evidence: the variables above lie in the .bss of convert_16_bit.cpp in the reverse order of their
 // first use, and an inline function of this header is a use. Between blue_channel() and alpha_4()
 // the original uses g_blue_, g_green_ and g_red_16_bit_mask_shifted in this order, then
-// g_alpha_16th_mask, then g_alpha_8th_mask. No program holds a copy of a function there and the debug
-// build lists none, so nobody called them.
-// Chosen for the match, not proven: the name and the body. A form with 5 to 13 variables less costs
-// t_map_renderer::t_impl::dirty() its exact code.
+// g_alpha_16th_mask, then g_alpha_8th_mask. No program holds a copy of a function there and the
+// debug build lists none, so nobody called them. Chosen for the match, not proven: the name and the
+// body. A form with 5 to 13 variables less costs t_map_renderer::t_impl::dirty() its exact code.
 inline int alpha_blend16_by_channel(int background, int color, int opacity)
 {
 	int blue = background & g_blue_16_bit_mask;
@@ -110,8 +109,8 @@ inline int multiply_alpha16(int left, int right)
 //
 // Dead in retail (never called).
 //
-// Evidence: the use of g_alpha_16th_mask, see alpha_blend16_by_channel. The name and the shift complete
-// the row of alpha_4() and alpha_8().
+// Evidence: the use of g_alpha_16th_mask, see alpha_blend16_by_channel. The name and the shift
+// complete the row of alpha_4() and alpha_8().
 inline int alpha_1(int color)
 {
 	return (color & g_alpha_16th_mask) >> 4;

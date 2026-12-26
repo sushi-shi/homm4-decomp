@@ -1929,10 +1929,10 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 	return true;
 }
 
-// Evidence: without Complete's additions it has the length and all 142 calls of the debug build. How
-// vertex_count is put together is one of four spellings that fit there.
-// Chosen for the match, not proven: object_id and color are declared in front of their loops. Two other
-// pairs of small changes fit as well.
+// Evidence: without Complete's additions it has the length and all 142 calls of the debug build.
+// How vertex_count is put together is one of four spellings that fit there. Chosen for the
+// match, not proven: object_id and color are declared in front of their loops. Two other pairs
+// of small changes fit as well.
 VA(0x004d44a0, 0x1732)
 bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players)
 {

@@ -64,13 +64,16 @@ void* __fastcall _shi_allocExternal(t_pool* pool, unsigned int flags, unsigned l
 void __fastcall _shi_freeExternal(void* block, int* page_freed);
 unsigned short __fastcall _shi_initPageFS(t_pool* pool, t_page* page, unsigned long length);
 void __fastcall _shi_initLinksFS(t_page* page, unsigned short size, unsigned long length);
+void* __fastcall _shi_allocFS(t_pool* pool);
 void __fastcall _shi_freeFS(void* block, int* page_freed);
 unsigned short __fastcall _shi_initPageVariable(t_page* page, unsigned short length);
 unsigned short __fastcall shi_initPageSmall(t_page* page, unsigned long length);
 unsigned short __fastcall shi_initPageSmallSize(t_page* page, unsigned long length, unsigned long size);
+void* __fastcall shi_allocSmall(t_pool* pool, unsigned int flags, unsigned long size);
+void __fastcall shi_freeSmall(void* block, int* page_freed);
 static void __fastcall shi_freeNothing(void* block, int* page_freed);
 void __fastcall shi_freeSmallSize(void* block, int* page_freed);
-void* __fastcall _shi_allocVar(t_pool* pool, unsigned int flags, unsigned short size);
+void* __fastcall _shi_allocVar(t_pool* pool, unsigned int flags, unsigned long size);
 void* __fastcall _shi_allocBlock(t_page* page, unsigned short length, unsigned int flags);
 void __fastcall _shi_freeVar(void* block, int* page_freed);
 unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsigned long size, unsigned int flags);
@@ -197,27 +200,30 @@ int __fastcall _shi_initPageHeaders(t_pool* pool)
 {
 	t_page_header* end = 0;
 	unsigned long before = 0;
-	unsigned long length = 0;
+	unsigned long length;
 	t_page_header* header = 0;
 	void** block = 0;
+	t_page_header* free;
 
-	if (!pool->first_header.page)
-	{
-		length = _shi_sysSize(pool);
-		header = &pool->first_header;
-		pool->size -= length;
-	}
-	else
+	if (pool->first_header.page)
 	{
 		before = _shi_sysSize(pool);
 		if (before < LARGEST_PAGE)
 		{
-			if (_shi_sysResizePool(pool, pool, min(before + (before & 0xffff), LARGEST_PAGE), pool->flags | REGION_ONE_PAGE))
+			length = before + (before & 0xffff);
+			length = min(length, LARGEST_PAGE);
+			if (_shi_sysResizePool(pool, pool, length, pool->flags | REGION_ONE_PAGE))
 			{
 				header = &pool->first_header + 1 + HEADERS_IN_POOL(before);
 				pool->size -= before;
 			}
 		}
+	}
+	else
+	{
+		length = _shi_sysSize(pool);
+		header = &pool->first_header;
+		pool->size -= length;
 	}
 	if (header)
 	{
@@ -227,19 +233,10 @@ int __fastcall _shi_initPageHeaders(t_pool* pool)
 	else
 	{
 		block = pool->header_blocks;
-		if (block)
-		{
-			before = _shi_sysSize(block);
-			if (before < LARGEST_PAGE)
-			{
-				length = before + (before & 0xffff);
-				if (_shi_sysResizePool(pool, block, length, pool->flags | REGION_ONE_PAGE))
-					header = (t_page_header*)((char*)block + 0x14) + HEADERS_IN_BLOCK(before);
-				else
-					length = 0;
-			}
-		}
-		if (!header)
+		if (block && (before = length = _shi_sysSize(block)) < LARGEST_PAGE
+			&& _shi_sysResizePool(pool, block, length = before + (before & 0xffff), pool->flags | REGION_ONE_PAGE))
+			header = (t_page_header*)((char*)block + 0x14) + HEADERS_IN_BLOCK(before);
+		else
 		{
 			before = 0;
 			length = SMALLEST_PAGE;
@@ -258,13 +255,15 @@ int __fastcall _shi_initPageHeaders(t_pool* pool)
 		end = (t_page_header*)(block + 1) + HEADERS_IN_BLOCK(length);
 	}
 	pool->size += length;
+	free = pool->free_headers;
 	do
 	{
 		header->flags |= 0x7000;
-		header->next = pool->free_headers;
-		pool->free_headers = header;
+		header->next = free;
+		free = header;
 	}
 	while (header++ < end);
+	pool->free_headers = free;
 	return 1;
 }
 
@@ -502,6 +501,96 @@ void __fastcall _shi_initLinksFS(t_page* page, unsigned short size, unsigned lon
 	*(void**)at = 0;
 }
 
+/* Dropped: nothing in the program calls it. */
+void* __stdcall MemAllocFS(t_pool* pool)
+{
+	void* block;
+
+	CHECK_POOL(pool, 0);
+	LOCK_POOL(pool, 0);
+	block = _shi_allocFS(pool);
+	UNLOCK_POOL(pool);
+	return block;
+}
+
+/* Dropped: only MemAllocFS calls it. */
+static __inline void* take_fixed(t_page* page)
+{
+	void* block = page->free;
+
+	if (block)
+	{
+		page->free = *(void**)block;
+		page->used++;
+	}
+	return block;
+}
+
+void* __fastcall _shi_allocFS(t_pool* pool)
+{
+	t_page_header* header = pool->pages[PAGE_FIXED_SIZE];
+	t_page_header* first = header;
+	unsigned short size;
+	void* block;
+
+	if (!header)
+		goto grow;
+again:
+	if (header->largest)
+	{
+		block = take_fixed(header->page);
+		if (block)
+		{
+			pool->pages[PAGE_FIXED_SIZE] = header;
+			return block;
+		}
+		header->largest = 0;
+	}
+	header = header->next;
+	if (header != first)
+		goto again;
+grow:
+	if (!pool->fixed_size)
+	{
+		_shi_invokeErrorHandler1(pool, ERROR_ALLOC_ZERO);
+		return 0;
+	}
+	size = pool->page_size;
+	while (!_shi_newPage(pool, PAGE_FIXED_SIZE, size, 0, 0))
+		if (pool->size + size > pool->ceiling || !_shi_invokeErrorHandler1(pool, ERROR_OUT_OF_MEMORY))
+			return 0;
+	header = pool->pages[PAGE_FIXED_SIZE];
+	first = header->next;
+	goto again;
+}
+
+/* Dropped: nothing in the program calls it. */
+int __stdcall MemFreeFS(void* block)
+{
+	t_page* page;
+	t_pool* pool;
+	int page_freed;
+
+	if (PAGE_OF(block)->magic != (PAGE_MAGIC | PAGE_FIXED_SIZE))
+	{
+		_shi_invokeErrorHandler1(block, ERROR_BAD_POINTER);
+		return 0;
+	}
+	page = PAGE_OF(block);
+	pool = page->pool;
+	page_freed = 0;
+	LOCK_POOL(pool, 0);
+	if (!page->free)
+		page->header->largest = 1;
+	*(void**)block = page->free;
+	page->free = block;
+	if (!--page->used)
+		page_freed = _shi_deletePage(page, 0);
+	if (!page_freed)
+		UNLOCK_POOL(pool);
+	return 1;
+}
+
 VA(0x008da3d0, 0x3c)
 void __fastcall _shi_freeFS(void* block, int* page_freed)
 {
@@ -577,6 +666,104 @@ void* __stdcall MemAllocPtr(t_pool* pool, unsigned long size, unsigned int flags
 		block = _shi_allocExternal(pool, flags & ~BLOCK_MOVEABLE, size);
 	UNLOCK_POOL(pool);
 	return block;
+}
+
+/*
+ * Dropped: only MemPoolSetSmallBlockAllocator knows it. A small block with its size in the byte in front, 4 * n + 3 bytes long. What
+ * is left of a page that is full becomes a free block.
+ */
+void* __fastcall shi_allocSmall(t_pool* pool, unsigned int flags, unsigned long size)
+{
+	unsigned long units;
+	unsigned short length;
+	t_page_header* header;
+	t_page* page;
+	void* block;
+
+	if ((unsigned short)size < 4)
+		size = 4;
+	units = (unsigned short)size >> 2;
+	block = pool->small_free[units];
+	if (block)
+	{
+		page = PAGE_OF(block);
+		pool->small_free[units] = *(void**)block;
+		page->used++;
+		if (flags & BLOCK_ZERO)
+			memset(block, 0, units * 4 + 3);
+		return block;
+	}
+	length = units * 4 + 4;
+	header = pool->pages[PAGE_SMALL];
+	if (header)
+	{
+		page = header->page;
+		if ((unsigned short)(page->end - page->unused) >= length)
+			goto found;
+	}
+	if (header && header->largest && page->unused != page->end)
+	{
+		if (page->end - page->unused >= 8U)
+		{
+			int page_freed = 0;
+			int rest = page->end - page->unused - 4 >> 2;
+
+			block = page->unused;
+			((unsigned char*)block)[-1] = rest;
+			page->used++;
+			shi_freeSmall(block, &page_freed);
+			page->unused += rest * 4 + 4;
+		}
+		header->largest = 0;
+	}
+	if (!(flags & BLOCK_NO_GROW) && _shi_newPage(pool, PAGE_SMALL, LARGEST_PAGE, 0, 0))
+	{
+		page = pool->pages[PAGE_SMALL]->page;
+found:
+		block = page->unused;
+		((unsigned char*)block)[-1] = units;
+		page->unused += length;
+		page->used++;
+		if (flags & BLOCK_ZERO)
+			memset(block, 0, units * 4 + 3);
+		return block;
+	}
+	return _shi_allocVar(pool, flags & ~BLOCK_MOVEABLE, size);
+}
+
+/* Dropped: only shi_allocSmall and MemPoolSetSmallBlockAllocator know it. */
+void __fastcall shi_freeSmall(void* block, int* page_freed)
+{
+	unsigned int units = ((unsigned char*)block)[-1];
+	t_page* page = PAGE_OF(block);
+	void** first = &page->pool->small_free[units];
+
+	*(void**)block = *first;
+	*first = block;
+	page->used--;
+}
+
+/* Dropped: nothing in the program calls it. */
+int __stdcall MemPoolSetSmallBlockAllocator(t_pool* pool, int allocator)
+{
+	switch (allocator)
+	{
+	case 0:
+		return MemPoolSetSmallBlockSize(pool, 0);
+	case 1:
+		if (pool->allocate_small == shi_allocSmall)
+			return 1;
+	case 2:
+		if (pool->allocate_small == shi_allocSmallSize)
+			return 1;
+	}
+	return 0;
+}
+
+/* Dropped: nothing in the program calls it. */
+void __stdcall MemPoolSetHighThreads(t_pool* pool, int high)
+{
+	shi_highThreads = high;
 }
 
 VA(0x008da5c0, 0x1)

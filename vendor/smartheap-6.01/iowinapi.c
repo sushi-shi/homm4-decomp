@@ -1,4 +1,5 @@
 /* The message box that reports an error. */
+#include <windows.h>
 #include <stdlib.h>
 
 #include "shi.h"

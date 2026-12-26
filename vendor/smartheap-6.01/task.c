@@ -4,11 +4,15 @@
 DATA_AT(0x00a89020)
 t_task _shi_TaskRecord = { MemDefaultErrorHandler };
 
+/* Dropped here: MemRegisterTask, MemUnregisterTask. */
+
 /* In the library for several processors this may turn that support off; here there is nothing to turn off. */
 VA(0x008dda40, 0x1)
 void __cdecl shi_notSMP(void)
 {
 }
+
+/* Dropped here: _shi_expungeTaskRec. */
 
 VA(0x008dda50, 0x98)
 void __fastcall _shi_taskRemovePool(t_pool* pool)
@@ -29,6 +33,8 @@ void __fastcall _shi_taskRemovePool(t_pool* pool)
 			return;
 		}
 }
+
+/* Dropped here: _shi_isTaskRegistered, a name of ours. */
 
 /* The record of the running thread, a new one if `create` says so and a place is left. */
 VA(0x008ddaf0, 0x55)

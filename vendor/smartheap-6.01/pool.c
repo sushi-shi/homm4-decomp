@@ -15,6 +15,11 @@ t_pool* __stdcall MemPoolInit(unsigned int flags)
 	return _shi_initPool(0x10, 0, 0, flags, 0, 0, 0, 0, 0);
 }
 
+/*
+ * Dropped here: MemPoolInitFS, MemPoolInitRegion, MemPoolInitRegionEx, MemPoolInitNamedShared,
+ * MemPoolInitNamedSharedEx, MemPoolAttachShared.
+ */
+
 /* Makes a pool that another process shares one of this task. */
 VA(0x008dd270, 0x8e)
 t_pool* shi_attachPool(t_pool* pool, char const* name)
@@ -155,6 +160,8 @@ unsigned int __stdcall MemPoolSetPageSize(t_pool* pool, unsigned int size)
 	return previous;
 }
 
+/* Dropped here: _shi_getThreadPool. */
+
 /* One, two, four... pages of the processor, but no more than fits in a segment. */
 VA(0x008dd720, 0x71)
 unsigned long __fastcall _shi_normalizePageSize(unsigned long size)
@@ -194,6 +201,32 @@ int __stdcall MemPoolSetBlockSizeFS(t_pool* pool, unsigned short size)
 	UNLOCK_POOL(pool);
 	return done;
 }
+
+/*
+ * Dropped: in the program only MemPoolSetSmallBlockAllocator names it, which is dropped too. The body is that of the DLL of 6.00.3,
+ * which locks a pool as the program does; nothing in the program can be held against it.
+ */
+int __stdcall MemPoolSetSmallBlockSize(t_pool* pool, unsigned short size)
+{
+	int done;
+
+	CHECK_POOL(pool, 0);
+	LOCK_POOL(pool, 0);
+	if (size > LARGEST_SMALL_BLOCK)
+	{
+		_shi_invokeErrorHandler1(pool, ERROR_BLOCK_TOO_BIG);
+		done = 0;
+	}
+	else
+	{
+		pool->small_size = size;
+		done = 1;
+	}
+	UNLOCK_POOL(pool);
+	return done;
+}
+
+/* Dropped here: MemPoolSetFloor, MemPoolSetGrowIncrement, MemPoolSetFreeBytes, MemPoolSetCeiling, MemPoolFree. */
 
 /* Frees a pool, and those that had to wait while another thread was busy. */
 VA(0x008dd890, 0x1b0)
@@ -273,3 +306,5 @@ int __fastcall _shi_poolFree(t_pool* pool, int unknown)
 	shi_leavePoolInitMutexWriter();
 	return 1;
 }
+
+/* Dropped here: MemPoolLock, MemPoolUnlock. */

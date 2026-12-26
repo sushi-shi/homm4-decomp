@@ -157,6 +157,8 @@ char const* __fastcall _shi_getString(int code)
 	return code == ERROR_OUT_OF_MEMORY ? szOutMem : _shi_errorMessages[code].text;
 }
 
+/* Dropped here: MemSetErrorHandler. */
+
 /* Whether this thread is in the handler already, but for one error in memory that may come from within another's report. */
 VA(0x008ddee0, 0xa1)
 int __fastcall _shi_detectErrorRecursion(t_task* task, t_error* error, int depth)

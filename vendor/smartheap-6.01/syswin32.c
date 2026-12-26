@@ -1,4 +1,5 @@
 /* What SmartHeap asks of Windows: memory, locks, and pools that several processes share. */
+#include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -57,6 +58,19 @@ VA(0x008dbf70, 0x11)
 void* __fastcall _shi_sysAllocNear(unsigned long size)
 {
 	return HeapAlloc(GetProcessHeap(), HEAP_ZERO_MEMORY, size);
+}
+
+/* Dropped: nothing in the program calls it. The name is ours. */
+void* __fastcall shi_sysReallocNear(void* block, unsigned long size)
+{
+	if (!block)
+		return _shi_sysAllocNear(size);
+	if (!size)
+	{
+		_shi_sysFreeNear(block);
+		return 0;
+	}
+	return HeapReAlloc(GetProcessHeap(), 0, block, size);
 }
 
 VA(0x008dbf90, 0x11)
@@ -665,6 +679,12 @@ t_shared* __fastcall shi_findSharedPool(t_pool* pool)
 	return 0;
 }
 
+/* Dropped: nothing in the program calls it. */
+unsigned long __fastcall _shi_getCurrentProcessID(void)
+{
+	return GetCurrentProcessId();
+}
+
 VA(0x008dcda0, 0x35)
 int __fastcall shi_createAndEnterMutexShr(HANDLE* mutex, char const* name, int* initialized)
 {
@@ -841,6 +861,8 @@ void __cdecl shi_leavePoolInitMutexWriter(void)
 {
 	SetEvent(shi_mutexPoolInit);
 }
+
+/* Dropped here: _shi_closePoolInitMutex, a name of ours. */
 
 VA(0x008dd220, 0x6)
 unsigned long __fastcall _shi_getCurrentThreadID(void)

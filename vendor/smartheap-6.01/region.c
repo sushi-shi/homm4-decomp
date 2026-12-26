@@ -83,6 +83,10 @@ unsigned long shi_systemPage = 0;
 /* Only a shared pool has its memory in a region of its own. */
 #define HAS_REGION(pool) ((pool)->flags & (POOL_SHARED | POOL_NAMED))
 
+/*
+ * Dropped here: MemProcessSetGrowIncrement, MemProcessSetFreeBytes, MemProcessSetLargeBlockThreshold, _shi_sysAlloc.
+ */
+
 VA(0x008ddfe0, 0x7a)
 void* __fastcall _shi_sysAllocPool(t_pool* pool, unsigned long size, unsigned long flags)
 {
@@ -324,6 +328,8 @@ void* __fastcall _shi_sysReallocPool(t_pool* pool, void* block, unsigned long si
 	}
 	return moved;
 }
+
+/* Dropped here: _shi_sysResize. */
 
 /* Changes the size of a block where it is. */
 VA(0x008de5d0, 0x304)

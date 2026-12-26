@@ -27,3 +27,5 @@ t_pool* __stdcall MemInitDefaultPool(void)
 	_shi_leaveCriticalSection();
 	return MemDefaultPool;
 }
+
+/* Dropped here: MemFreeDefaultPool. */

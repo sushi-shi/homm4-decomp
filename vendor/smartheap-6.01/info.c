@@ -10,12 +10,16 @@ int __fastcall shi_walkPoolSmallSize(t_page* page, t_pool_entry* entry, int chec
 int __fastcall _shi_walkPoolVar(t_page* page, t_pool_entry* entry);
 int __fastcall _shi_walkPoolFS(t_page* page, t_pool_entry* entry, int check);
 
+/* Dropped here: MemVersion. */
+
 VA(0x008db3d0, 0x24)
 unsigned long __stdcall MemPoolSize(t_pool* pool)
 {
 	CHECK_POOL(pool, -1);
 	return pool->size;
 }
+
+/* Dropped here: MemPoolCount, _shi_poolCount. */
 
 VA(0x008db400, 0xae)
 int __stdcall MemPoolWalk(t_pool* pool, t_pool_entry* entry)
@@ -345,3 +349,5 @@ int __fastcall _shi_isBlockInUseFS(t_page* page, t_pool* pool, void* block)
 	}
 	return 1;
 }
+
+/* Dropped here: MemPoolInfo, MemPoolFirst, MemPoolNext, _shi_setPoolInfo. */

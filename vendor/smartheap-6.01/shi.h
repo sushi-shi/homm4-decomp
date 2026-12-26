@@ -5,6 +5,8 @@
  * The names of the functions are the maker's, as its libraries and DLLs show them, and so are most of the variables' names. The
  * types (but for the tag _SHI_Pool), the fields, the constants and the macros have names of ours.
  *
+ * "Dropped here" names the functions that the maker's file has in that place and the program lacks, since nothing in it calls them.
+ *
  * A pool hands out blocks from pages. A page lies in a segment, which begins at a multiple of 64 KB, so the address of a block
  * gives its page:
  *
@@ -17,9 +19,11 @@
 #ifndef SHI_H
 #define SHI_H
 
+#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
 #include "../../include/game/va.h"
+#include "smartheap.h"
 
 /* Kinds of pages: places in t_pool.pages, and the last three bits of t_page.magic. */
 #define PAGE_VARIABLE 0             /* blocks of any size */
@@ -61,6 +65,7 @@
 #define BLOCK_NO_COMPACT 0x40
 
 #define SMALL_SIZES 251
+#define LARGEST_SMALL_BLOCK 1000    /* bytes: (SMALL_SIZES - 1) * 4 */
 
 /* What a walk finds. */
 #define WALK_END 0
@@ -85,7 +90,6 @@
 extern "C" {
 #endif
 
-typedef struct _SHI_Pool t_pool;
 typedef struct t_page t_page;
 typedef struct t_page_header t_page_header;
 typedef struct t_segment t_segment;
@@ -141,12 +145,12 @@ struct t_page
 	unsigned long small_size;       /* in units of four bytes */
 };
 
-typedef struct t_error
+struct t_error
 {
 	int code;
 	t_pool* pool;
 	char unknown_8[0x8c];
-} t_error;
+};
 
 typedef struct t_thread_context
 {
@@ -158,7 +162,7 @@ typedef struct t_thread_context
 
 typedef struct t_task
 {
-	int (__stdcall* handler)(t_error* error);
+	t_error_handler handler;
 	t_pool* pools;
 	unsigned long unknown_8;
 	unsigned long unknown_c;
@@ -212,13 +216,13 @@ struct _SHI_Pool
 };
 
 /* A moveable block is found through its handle. */
-typedef struct t_handle
+struct t_handle
 {
 	void* block;
 	unsigned short unknown_4;
 	unsigned char locks;
 	unsigned char unknown_7;
-} t_handle;
+};
 
 /*
  * The word in front of a block of any size: its length with this word, a multiple of four, and what the other bits say. A used
@@ -257,7 +261,7 @@ typedef struct t_variable
 	((length) <= 0xffff && _shi_sysValidatePtr(page, length, 0x1002) && _shi_sysSize(page) - 1 >= (length))
 
 /* What the walk through a pool shows of a block. */
-typedef struct t_pool_entry
+struct t_pool_entry
 {
 	void* entry;
 	t_pool* pool;
@@ -268,7 +272,7 @@ typedef struct t_pool_entry
 	unsigned long locks;
 	t_page_header* page;
 	t_pool* walked;
-} t_pool_entry;
+};
 
 /* What a process keeps of a pool that it shares with others, in memory of its own. */
 typedef struct t_shared
@@ -304,47 +308,32 @@ typedef struct t_shared
 /* shmaljmp */
 extern int SmartHeap_malloc;
 
-/* defpool */
-extern t_pool* MemDefaultPool;
-t_pool* __stdcall MemInitDefaultPool(void);
-
-/* defsizfs, defpagsz, defflags */
-extern unsigned short MemDefaultPoolBlockSizeFS;
-extern unsigned long MemDefaultPoolPageSize;
-extern unsigned long MemDefaultPoolFlags;
-
 /* shnewhnd */
 int __cdecl shi_call_new_handler_msc(size_t size, int from_malloc);
 
 /* heap */
-unsigned long __stdcall MemPoolShrink(t_pool* pool);
 unsigned long __fastcall _shi_shrinkPool(t_pool* pool);
-unsigned long __stdcall MemPoolPreAllocate(t_pool* pool, unsigned long size, int kind);
-void* __stdcall MemAllocPtr(t_pool* pool, unsigned long size, unsigned int flags);
-int __stdcall MemFreePtr(void* block);
-void* __stdcall MemReAllocPtr(void* block, unsigned long size, unsigned int flags);
-unsigned long __stdcall MemSizePtr(void* block);
 
 /* info */
-unsigned long __stdcall MemPoolSize(t_pool* pool);
-int __stdcall MemPoolWalk(t_pool* pool, t_pool_entry* entry);
 int __fastcall _shi_walkPool(t_pool* pool, t_pool_entry* entry, int check, int from_page);
 int __fastcall shi_isBlockInUseSmall(t_pool* pool, void* block);
 int __fastcall _shi_isBlockInUseFS(t_page* page, t_pool* pool, void* block);
+unsigned long __fastcall _shi_poolCount(t_pool* pool);
+int __fastcall _shi_setPoolInfo(t_pool* pool, t_pool_info* info);
 
 void* __fastcall shi_allocSmallSize(t_pool* pool, unsigned int flags, unsigned long size);
 
 /* pool */
-t_pool* __stdcall MemPoolInit(unsigned int flags);
-unsigned int __stdcall MemPoolSetPageSize(t_pool* pool, unsigned int size);
-int __stdcall MemPoolSetBlockSizeFS(t_pool* pool, unsigned short size);
 t_pool* __fastcall _shi_initPool(unsigned short fixed_size, unsigned long count, unsigned long reserve, unsigned long flags,
 	void* address, unsigned long processes, unsigned long* process_ids, SECURITY_ATTRIBUTES* security, char const* name);
 unsigned long __fastcall _shi_normalizePageSize(unsigned long size);
 int __fastcall _shi_poolFree(t_pool* pool, int unknown);
+t_pool* __stdcall _shi_getThreadPool(void);
 
 /* region */
 extern unsigned long shi_systemPage;
+void* __fastcall _shi_sysAlloc(unsigned long size, unsigned long flags);
+int __fastcall _shi_sysResize(void* block, unsigned long size, unsigned long flags);
 void shi_initRegion(void* segment, unsigned long reserved, unsigned long committed);
 void* __fastcall _shi_sysAllocPool(t_pool* pool, unsigned long size, unsigned long flags);
 t_pool* __fastcall shi_initPoolRegion(unsigned long size, unsigned long reserve, unsigned long flags, void* address,
@@ -366,6 +355,7 @@ extern HANDLE _shi_mutexMov;
 extern t_pool* shi_poolsToFree;
 
 void* __fastcall _shi_sysAllocNear(unsigned long size);
+void* __fastcall shi_sysReallocNear(void* block, unsigned long size);
 int __fastcall _shi_sysFreeNear(void* block);
 void* shi_commitOrReserve(t_pool* pool, void* address, unsigned long minimum, unsigned long* size, unsigned long flags);
 int shi_decommitAndRelease(t_pool* pool, void* address, unsigned long size, unsigned long how, int committed);
@@ -398,27 +388,27 @@ int __cdecl shi_enterPoolInitMutexReader(void);
 void __cdecl shi_leavePoolInitMutexReader(void);
 int __cdecl shi_enterPoolInitMutexWriter(t_pool* pool);
 void __cdecl shi_leavePoolInitMutexWriter(void);
+void __cdecl _shi_closePoolInitMutex(void);
+unsigned long __fastcall _shi_getCurrentProcessID(void);
 unsigned long __fastcall _shi_getCurrentThreadID(void);
 int __cdecl shi_isNT(void);
 
 /* task */
 extern t_task _shi_TaskRecord;
 void __cdecl shi_notSMP(void);
+int __fastcall _shi_expungeTaskRec(t_task* task, int unregister);
+int __cdecl _shi_isTaskRegistered(void);
 void __fastcall _shi_taskRemovePool(t_pool* pool);
 t_thread_context* __fastcall _shi_getCurrentThreadContext(t_task* task, int create);
 void __fastcall _shi_deleteThreadContext(t_task* task, t_thread_context* context);
 
 /* error */
 int __fastcall _shi_invokeErrorHandler1(t_pool* pool, int code);
-int __stdcall MemDefaultErrorHandler(t_error* error);
 char const* __fastcall _shi_getString(int code);
 int __fastcall _shi_detectErrorRecursion(t_task* task, t_error* error, int depth);
-void __stdcall MemErrorUnwind(void);
 
 /* check */
 int __fastcall _shi_validateFreeLists(t_pool* pool);
-int __stdcall MemPoolCheck(t_pool* pool);
-int __stdcall MemCheckPtr(t_pool* pool, void* block);
 
 /* iowinapi */
 int __fastcall _shi_sysReportError(char const* text, int can_retry, t_task* task, t_error* error);

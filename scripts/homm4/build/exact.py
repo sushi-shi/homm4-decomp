@@ -25,7 +25,8 @@ What the copies have otherwise is only in the tables of the objects:
                 To drop it: the order of the adjustors in adventure_ai, actor and their neighbours, which follows from where the compiler
                 had the classes in its memory (docs/matching/README.md)
     text        LINK lays the sections of an object as they stand in it. Those functions that stand elsewhere in the original go behind
-                another one of the same object (config/exact/order.tsv), with their exception parts.
+                another one of the same object (config/exact/order.tsv), with their exception parts; a row moves a whole block of
+                functions that stand side by side in ours and there.
                 To drop it: the source of the unit. A function of its own stands where it is defined, an inline one where the unit first
                 needs it.
     data        The same for strings, tables, type information and the records of the exceptions.
@@ -78,8 +79,9 @@ HEAD = ("GENERATED: `homm4 link --exact --write` makes it again. What the exact 
 FOLD_HEAD = HEAD + """Which one of several equal functions the original kept, where the stock LINK keeps another one of ours: rva is
 its place there, unit and name are the copy of ours. A choice that LINK makes right by itself has no row."""
 ORDER = ROOT / "config/exact/order.tsv"
-ORDER_HEAD = HEAD + """What stands at another place inside its object than in the original: rva is the place there, and
-`name` goes behind `behind`, - for the front, row by row. In ours it stands behind `was`."""
+ORDER_HEAD = HEAD + """What stands at another place inside its object than in the original, by blocks: sections that stand side by
+side in ours and in the original, in the same order. rva is the place of the first one there. The block from `name` through `last`
+(empty for a block of one) goes behind `behind`, - for the front, row by row. In ours it stands behind `was`."""
 CHECKSUM_HEAD = HEAD + "The functions at the places where LINK merges more or less of ours than in the original: rva is the place there."
 MARKS = ROOT / "config/exact/mark.tsv"
 MARK_HEAD = HEAD + """The descriptors (??_R3) whose attributes in our object are not the original's: this kind changes a byte in the copy of
@@ -430,16 +432,20 @@ def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tu
     return found
 
 
-def order() -> list[tuple[str, ...]]:
-    """The rows of order.tsv, from the last exact link: as few as possible. An adjustor without a place of its own has 0x0 as rva."""
-    laid, rows = Laid(Beside(link_diff.Images(FOLDER))), []
+def order() -> tuple[list[tuple[str, ...]], dict[tuple[str, str, str], list[str]]]:
+    """The rows of order.tsv, from the last exact link, and for the page the names of each row's block by (unit, section, name). A block
+    is a run of sections of one name that stand side by side in the object and in the original, in the same order. The sections
+    that make a longest row in order already stay, as few move as possible, and what moves is a row for each block of it. An adjustor
+    without a place of its own has 0x0 as rva."""
+    laid, rows, members = Laid(Beside(link_diff.Images(FOLDER))), [], {}
     mine = laid.beside.mine
     where = {key: here for here, names in mine.names.items() for key in names}
     kept = {(row["unit"], row["name"]): int(row["rva"], 16) for row in tsv.read(FOLD)}
     for unit in laid.beside.images.units:
         object_ = coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
-        found, functions = defaultdict(list), []
+        found, functions, beside = defaultdict(list), [], defaultdict(dict)
         for number, section, name in parts(object_)[0]:
+            beside[section].setdefault(name, len(beside[section]))      # its place among the sections of this name
             if section == ".text":
                 functions.append(name)
             here = next((where[key] for key in ((unit.unit, name), ("-", name)) if key in where), None)
@@ -457,10 +463,20 @@ def order() -> list[tuple[str, ...]]:
             keyed = with_merged(placed, functions) if section == ".text" else [((there, 0), name) for there, name in placed]
             rank = {key: at for at, key in enumerate(sorted(key for key, _ in keyed))}
             stay = {keyed[index] for index in in_order([rank[key] for key, _ in keyed])}
+            blocks_: list[list[tuple]] = []             # of what does not stay
+            for pair, last in zip(keyed, [None, *keyed]):
+                if pair not in stay:
+                    together = last and last not in stay and rank[pair[0]] == rank[last[0]] + 1 and \
+                        beside[section][pair[1]] == beside[section][last[1]] + 1
+                    blocks_[-1].append(pair) if together else blocks_.append([pair])
             wanted, was = sorted(keyed), dict(zip(keyed, [((0, 0), "-"), *keyed]))
-            rows += [(f"{pair[0][0] if not pair[0][1] else 0:#x}", unit.unit, section, pair[1], before, was[pair][1]) for pair, (_, before)
-                     in zip(wanted, [((0, 0), "-"), *wanted]) if pair not in stay]
-    return rows
+            before = dict(zip(wanted, [((0, 0), "-"), *wanted]))
+            for block in sorted(blocks_):
+                (place, apart), name = block[0]
+                rows.append((f"{0 if apart else place:#x}", unit.unit, section, name, block[-1][1] if len(block) > 1 else "",
+                             before[block[0]][1], was[block[0]][1]))
+                members[unit.unit, section, name] = [other for _, other in block]
+    return sorted(rows, key=itemgetter(1)), members             # by unit; inside a unit the rows keep their order
 
 
 class Doubts:
@@ -486,9 +502,10 @@ def reorder(unit: str, data: bytes, rows: list[dict[str, str]], doubts: Doubts) 
     """An object with its sections in the order of the original."""
     object_ = coff.Coff.parse(data, unit)
     sections, owner = parts(object_)
-    numbers, places = list(range(1, len(object_.sections) + 1)), {}
+    numbers, places, row_of = list(range(1, len(object_.sections) + 1)), {}, defaultdict(list)
     for number, *place in sections:
         places.setdefault(tuple(place), number)
+        row_of[place[0]].append(number)                     # the sections of one name, as they stand in ours
     belongs = defaultdict(list)
     for number, parent in owner.items():
         belongs[parent].append(number)
@@ -503,11 +520,20 @@ def reorder(unit: str, data: bytes, rows: list[dict[str, str]], doubts: Doubts) 
             continue
         if before.get(moved) == behind and behind not in gone:          # what follows another one that moves is needed
             doubts.add("not needed, it stands there by itself", ORDER, unit, row["name"])
-        gone.add(moved)
-        together = [moved, *sorted(belongs[moved])]
-        numbers = [number for number in numbers if number not in together]
-        at = max(map(numbers.index, (behind, *belongs[behind]))) + 1 if behind else 0
-        numbers[at:at] = together
+        block, last = [moved], places.get((row["section"], row.get("last") or row["name"]))
+        if last is None or last < moved:
+            doubts.add("stale, not in the object", ORDER, unit, row.get("last") or row["name"])
+            continue
+        if last != moved:                                   # everything of this name from `name` through `last`
+            line = row_of[row["section"]]
+            block = line[line.index(moved):line.index(last) + 1]
+        for moved in block:                                 # one behind the other, as a row for each would do it
+            gone.add(moved)
+            together = [moved, *sorted(belongs[moved])]
+            numbers = [number for number in numbers if number not in together]
+            at = max(map(numbers.index, (behind, *belongs[behind]))) + 1 if behind else 0
+            numbers[at:at] = together
+            behind = moved
     new = {old: at for at, old in enumerate(numbers, 1)}
     object_.sections = [object_.sections[number - 1] for number in numbers]
     for symbol in object_.symbols:
@@ -613,7 +639,7 @@ def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
         lines.append(line)
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
     print(f"[exact] fold: {sum(map(len, kept.values())):,} functions where LINK would keep another copy, the original's goes first; "
-          f"checksum: {sum(map(len, merged_.values()))}; order: {sum(map(len, moved.values())):,} sections; "
+          f"checksum: {sum(map(len, merged_.values()))}; order: {sum(map(len, moved.values())):,} blocks of sections; "
           f"mark: {sum(map(len, attributes.values()))} descriptors")
 
 
@@ -660,8 +686,10 @@ def run(names: str, write: bool) -> int:
         if code or again or not write:
             break
         with timed("order"):
-            changed = tsv.write(ORDER, ["rva", "unit", "section", "name", "behind", "was"], order(), ORDER_HEAD)
-            exact_page.write(list(tsv.read(ORDER)), list(tsv.read(MARKS)) if MARKS.is_file() else [])
+            rows, members = order()
+            changed = tsv.write(ORDER, ["rva", "unit", "section", "name", "last", "behind", "was"], rows, ORDER_HEAD)
+            exact_page.write([row | {"names": members[row["unit"], row["section"], row["name"]]} for row in tsv.read(ORDER)],
+                             list(tsv.read(MARKS)) if MARKS.is_file() else [])
             if not changed:
                 break
     (FOLDER / "heroes4.log").write_text(said + "\n")

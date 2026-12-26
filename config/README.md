@@ -9,7 +9,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `link_state.tsv` | how much of the linked program is the original, section by section | `homm4 link-diff --write` |
 | `exact/fold.tsv` | which of several equal functions the original kept, where the stock LINK keeps another one, for `homm4 link --exact` alone: `rva unit name` | `homm4 link --exact --write` |
 | `exact/checksum.tsv` | the adjustors of which LINK merges more or less than in the original, for the same: `rva unit name` | the same |
-| `exact/order.tsv` | functions, tables and type information that stand elsewhere in their object than in the original, for the same: `rva unit section name behind was` | the same |
+| `exact/order.tsv` | functions, tables and type information that stand elsewhere in their object than in the original, for the same, a row for each block of them that stands together: `rva unit section name last behind was` | the same |
 | `exact/mark.tsv` | the descriptors `??_R3` whose attributes in our object are not the original's, for the same: `rva unit name ours original`. This kind changes a byte in the copy of an object, no order | `homm4 link --exact --write` |
 | `exact/link_state.tsv` | `link_state.tsv` of the exact link | `homm4 link-diff --write --image build/link/exact` |
 | `match_baseline.tsv` | the banked scores, one row for each address | `homm4 status update` |

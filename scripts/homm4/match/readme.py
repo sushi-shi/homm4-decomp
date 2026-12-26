@@ -130,7 +130,7 @@ def exact_link(state: link_state.State | None) -> list[str]:
                                         for name in ("fold", "checksum", "order", "mark"))
     return [f"- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered "
             f"structure goes into the source and shortens its tables ({choices:,} choices among equal functions, {checksums} checksums, "
-            f"{moved:,} sections moved inside their objects, {marks} marks of the type information): "
+            f"{moved:,} blocks of sections moved inside their objects, {marks} marks of the type information): "
             f"{'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.linked}. "
             f"{whole.cut:,} bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy"]
 

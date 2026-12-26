@@ -4,11 +4,8 @@
 
 #include <map>
 
-// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
-// In its order the type information calls t_conversion_cache_data<t_adv_object_model_24,
-// t_adv_object_model> ambiguous and not its base, and no table of the link can put that right.
-#include "string_insensitive_compare.h"
 #include "adv_object_model.h"
+#include "string_insensitive_compare.h"
 
 namespace
 {

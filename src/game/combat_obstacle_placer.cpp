@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+#include "combat_obstacle_placer.h"
+
 #include <assert.h>
 #include <math.h>
 #include <string.h>
@@ -8,10 +10,6 @@
 #include <list>
 
 #include "battlefield.h"
-// Chosen for the match, not proven: the place of this line among the others. As the first one or
-// at its place in the alphabet the type information calls t_ptr_cache_data<t_combat_header_table>
-// ambiguous, which the original does not, and no table of the link can put that right.
-#include "combat_obstacle_placer.h"
 #include "battlefield_size.h"
 #include "combat_context.h"
 #include "combat_header_table.h"

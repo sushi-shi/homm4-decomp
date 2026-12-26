@@ -67,9 +67,9 @@ executable has between our pieces, for example another row of a table:
 
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
 LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
-SmartHeap comes from our source in `vendor/smartheap-6.01`: `homm4.build.rebuilt` puts placeholders for the functions that LINK
-dropped into its objects (`smartheap.tsv`). A function that is not exact is cut out of the executable, and so is one object of Miles
-(`stand-ins.tsv`). The command prints how many bytes that is, and which functions:
+SmartHeap comes from our source in `vendor/smartheap-6.01`: LIB makes `haw32m.lib` of its 18 objects as the compiler wrote them.
+Only for a function that is not exact `homm4.build.rebuilt` puts the original's bytes into the object, and one object of Miles is
+cut out of the executable (`stand-ins.tsv`). The command prints how many bytes that is, and which functions:
 
 ```
  objdiff/base/  link-order.tsv --------------------------+

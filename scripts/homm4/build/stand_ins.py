@@ -12,8 +12,8 @@ objects use:
                               v          v                  v      `--> operator delete, which LINK folded into it
                        shnew.obj     defpool.obj     shmalloc.obj
 
-`homm4 link` takes SmartHeap from our source and only Miles' object from here (homm4.build.rebuilt). `homm4 clean` still writes how to
-cut out all of both.
+`homm4 link` takes SmartHeap from our source, as the compiler wrote it, and only Miles' object from here (homm4.build.rebuilt). What
+follows about SmartHeap holds for `homm4 clean` alone, which still writes how to cut out all of both.
 
 Each function has a section of its own, as a compiler makes them that packs functions (/Gy). LINK folds only such sections, and the
 Polish 3.0 kept the other copy of operator delete. It also drops them one by one, and the program lacks what nothing reaches. But

@@ -1,14 +1,12 @@
 """homm4.build.rebuilt - SmartHeap's objects for LINK, from our source in vendor/smartheap-6.01.
 
-    objdiff/base/heap.obj    | .data | .bss | .text MemPoolShrink | .text ...                   | .text _shi_newPage | ...
-    in haw32m.lib            | .data | .bss | .text MemPoolShrink | .text dropped: cc cc cc ... | .text _shi_newPage | ...
+    vendor/smartheap-6.01/heap.c  --CL of Visual C++ 5.0-->  objdiff/base/heap.obj  --LIB-->  haw32m.lib  --LINK-->
 
-Two things are done to what the compiler wrote:
+That is all for an object whose functions are exact: LIB gets it as the compiler wrote it. In the others the original's bytes stand in
+for each function that is not exact, with its exception table: CUT OUT, NOT RECONSTRUCTED. `homm4 link` names these functions.
 
-    dropped functions    PLACEHOLDERS stand where the maker's object had them, since each function that LINK meets has a part in its
-                         choices. homm4.build.stand_ins tells more; config/retail/smartheap.tsv has the names, lengths and places
-    functions not exact  the original's bytes stand in for ours, with the function's exception table: CUT OUT, NOT RECONSTRUCTED.
-                         Each of the others comes from the source
+    objdiff/base/heap.obj    | .data | .bss | .text MemPoolShrink | .text _shi_resizeVar          | ...
+    in haw32m.lib            | .data | .bss | .text MemPoolShrink | .text of the original: 459 B  | ...
 
 A function is exact if its section has the original's bytes but for the relocated fields. Whether these lead to the right place, and
 whether the data is right, shows `homm4 link-diff`.
@@ -22,14 +20,14 @@ from typing import NamedTuple
 
 from homm4 import model
 from homm4.build import stand_ins
-from homm4.build.stand_ins import Placeholder, Range
+from homm4.build.stand_ins import Range
 from homm4.compile import cc
-from homm4.core import coff, placeholders, tables, tsv
+from homm4.core import coff, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 
-#: What a COMDAT section says of itself (homm4.core.placeholders.about): where the number of the section stands that it belongs to, and
-#: how LINK chooses.
+#: What a COMDAT section says of itself in the symbol table: where the number of the section stands that it belongs to, and how LINK
+#: chooses.
 PARENT, SELECTION, BELONGS = 12, 14, 5
 
 
@@ -131,54 +129,26 @@ def cut(names: Names, image: Pe, part: Range) -> list[Range]:
     return ranges
 
 
-def insert(names: Names, dropped: Placeholder, before: int) -> None:
-    """A dropped function in front of the section `before`. LINK loads what an object needs in the order of its names, and in a C object
-    these stand behind the first function that has them."""
-    object_ = names.object
-    place = object_.symbols.index(anchor_of(object_, before)) if before <= len(object_.sections) else len(object_.symbols)
-    for symbol in object_.symbols:
-        if symbol.storage == coff.STATIC and symbol.aux and symbol.section > 0 and (owner := parent(symbol)) >= before:
-            symbol.aux = symbol.aux[:PARENT] + struct.pack("<H", owner + 1) + symbol.aux[PARENT + 2:]
-    for symbol in object_.symbols:
-        symbol.section += symbol.section >= before
-    section = coff.Section(".text", stand_ins.FLAGS[".text"] | coff.COMDAT, b"", dropped.size)
-    anchor = coff.Symbol(".text", 0, before, 0, coff.STATIC)
-    group = [anchor, coff.Symbol(dropped.name, 0, before, coff.FUNCTION_TYPE, coff.EXTERNAL)]
-    object_.sections.insert(before - 1, section)
-    leads = [names.target(int(text, 16), group) if text.startswith("0x") else (names.symbol(text, group), 0) for text in dropped.needs]
-    placeholders.fill(section, dropped.relocations, leads, anchor)
-    anchor.aux = placeholders.about(section)
-    first = [symbol for symbol in dict.fromkeys(symbol for symbol, _ in leads)
-             if symbol in object_.symbols[place:] and symbol.section == 0 and not symbol.common]
-    object_.symbols = [*object_.symbols[:place], *group, *first, *(symbol for symbol in object_.symbols[place:] if symbol not in first)]
-
-
-def rebuild(unit: str, functions: list[stand_ins.Piece], image: Pe) -> Rebuilt:
+def rebuild(unit: str, functions: list[Range], image: Pe) -> Rebuilt:
     path = cc.BASE / f"{unit}.obj"
     if not path.is_file():
         raise SystemExit(f"[link] {path} is missing: homm4 build --fast {unit}")
-    object_ = coff.Coff.read(path)
+    data = path.read_bytes()
+    object_ = coff.Coff.parse(data, unit)
     names, cuts = Names(unit, object_, image), []
-    functions = [part._replace(function=names.called(part.start)) if isinstance(part, Range) else part for part in functions]
     for part in functions:
-        if isinstance(part, Range):
-            number = section_of(object_, part.function)
-            if not number:
-                raise SystemExit(f"[link] {unit}: the source has no {part.function}")
-            if not is_exact(object_.sections[number - 1], image, part):
-                cuts += cut(names, image, part)
-    before = len(object_.sections) + 1
-    for part in reversed(functions):
-        if isinstance(part, Range):
-            before = section_of(object_, part.function)
-        elif not section_of(object_, part.name):
-            insert(names, part, before)
-    return Rebuilt(path.name, object_.write(), cuts)
+        part = part._replace(function=names.called(part.start))
+        number = section_of(object_, part.function)
+        if not number:
+            raise SystemExit(f"[link] {unit}: the source has no {part.function}")
+        if not is_exact(object_.sections[number - 1], image, part):
+            cuts += cut(names, image, part)
+    return Rebuilt(path.name, object_.write() if cuts else data, cuts)
 
 
 @cache
 def objects() -> list[Rebuilt]:
     """The objects of haw32m.lib in the maker's order."""
     image, code = Pe(VIEW), {part.object: part for part in stand_ins.ranges()["haw32m"] if part.section == ".text"}
-    return [rebuild(unit, stand_ins.by_function(code[str(number)]) if str(number) in code else [], image)
-            for number, unit in enumerate(tables.smartheap_units(), 1)]
+    kept = {number: [piece for piece in stand_ins.by_function(part) if isinstance(piece, Range)] for number, part in code.items()}
+    return [rebuild(unit, kept.get(str(number), []), image) for number, unit in enumerate(tables.smartheap_units(), 1)]

@@ -83,6 +83,7 @@ WITH_LINES = bytes.fromhex(
     "1874040fb7412431f6397a1874040fb7722429f075120fb7422640c1e8100fb7712646c1ee1029f05f5ec331c085d20f95c0ebf483c8ffebef")
 MARK = 0xFFFF
 RUNTIME = ("libcmt", "libcpmt")
+SMARTHEAP = "haw32m"
 INITIALIZER = "_$E"                             # of a variable: LINK never merges these
 CHECKSUM = 8                                    # its offset in what the symbol of a section says of it
 LINES_AT, LINES = 28, 34                        # the offsets of the place and the number of the lines in the header of a section
@@ -140,8 +141,9 @@ def timed(what: str) -> Iterator[None]:
 
 
 def runtime() -> dict[str, Path]:
-    """The libraries that have several equal functions of their own."""
-    return {name: find_ci(toolchain(SPEC["toolchain"]["default"]) / "lib", f"{name}.lib") for name in RUNTIME}
+    """The libraries that have several equal functions of their own: Microsoft's, and SmartHeap, which `homm4 link` builds."""
+    found = {name: find_ci(toolchain(SPEC["toolchain"]["default"]) / "lib", f"{name}.lib") for name in RUNTIME}
+    return found | ({path.stem: path} if (path := FOLDER.parent / f"{SMARTHEAP}.lib").is_file() else {})
 
 
 def objects(images: link_diff.Images) -> Iterator[tuple[str, coff.Coff]]:
@@ -160,7 +162,8 @@ def objects(images: link_diff.Images) -> Iterator[tuple[str, coff.Coff]]:
 
 def stands_in(unit: str, rva: int) -> bool:
     """Whether the original's function there can be one of this object."""
-    return tables.unit_of(rva) == ("runtime" if "/" in unit else unit)
+    library, _, name = unit.rpartition("/")
+    return tables.unit_of(rva) == ("runtime" if library in RUNTIME else name)
 
 
 def original_places(images: link_diff.Images) -> tuple[dict[Key, int], dict[Key, int], set[int]]:

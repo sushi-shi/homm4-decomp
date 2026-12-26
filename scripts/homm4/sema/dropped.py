@@ -114,8 +114,8 @@ def collect() -> tuple[Counter[str], list[Dropped]]:
 
 
 def placeholders() -> dict[str, int]:
-    return {"GameSpy": len(tsv.read(RETAIL / "gamespy.tsv")),
-            "SmartHeap": sum(row["rva"] == "-" for row in tsv.read(RETAIL / "smartheap.tsv"))}
+    """SmartHeap has none: what of its dropped functions is known stands in vendor/smartheap-6.01 as source."""
+    return {"GameSpy": len(tsv.read(RETAIL / "gamespy.tsv"))}
 
 
 def lines(found: list[Dropped], witness: str) -> list[str]:

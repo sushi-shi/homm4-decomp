@@ -51,7 +51,7 @@ What follows from the lines that are missing:
 - **Which seven files** is known for three, by their data: `gqueryreporting.c`, `md5c.c` and `nonport.c`, in this order. They have
   24, 10 and 13 functions in a version of 2000 whose data the program has, and 27, 10 and 14 in one of May 2002. For the other
   four, published files were compiled with our compiler and held against what the program shows: nothing of the four is in .data,
-  together they have 1,809 to 1,820 bytes of .bss, the runtime's functions that they name stand no later than `clock`, one more
+  together they have 1,821 to 1,824 bytes of .bss (SmartHeap's first variable stands right behind, on a multiple of four), the runtime's functions that they name stand no later than `clock`, one more
   object of the runtime was dropped, and three more names of WSOCK32. LINK must find every name, also those in functions that it
   drops, so the seven files need no other of the library.
   - **No set fits.** 866 sets of four are closed in this way, and none shows all of it. So one of the files is a version that
@@ -155,10 +155,12 @@ name; what that object needs goes to the end of the list. That gives the same or
   object of GameSpy above. We name `qsort`, which has three functions and which the published
   `darray.c` calls. The objects by compiler and the order of the runtime's objects are the original's with it, but they are with
   `strlwr`, too, which has one function.
-- **43 of SmartHeap's 44 dropped functions are placeholders** in the objects of our source: sections with their length, their
-  relocations and the names that they are known to refer to, without code. Operator delete has its source. LINK drops them again, but they stand in the list from which it chooses
-  among equal functions. 38 have their lengths from two builds of version 6.0, operator delete from the Polish 3.0, and five are
-  estimated; [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) says which.
+- **Eleven of SmartHeap's 44 dropped functions stand in [our source](../../vendor/smartheap-6.01/README.md#what-is-dropped)**, as
+  C: operator delete, whose bytes the Polish 3.0 kept, and ten whose bodies say what the maker's DLLs do. The compiler makes their
+  sections and LINK drops them again. The other 33 are named in comments, and nothing stands for them in an object: until 26
+  December 2026 sections without code did, with the lengths of [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv).
+  They stood in the list from which LINK chooses among equal functions, but that list is not the original's with them either, and
+  the forced link gives the same image without them.
 - **GameSpy's 47 functions of the three certain files are placeholders** of the same kind, in the objects of our C files that hold
   their data. [config/retail/gamespy.tsv](../../config/retail/gamespy.tsv) has their names, lengths and relocations.
 - **What a stand-in only names stands in directives, not in a function.** `gamespy_rest_1.c` asks for its nine names with

@@ -17,7 +17,6 @@ right to the last function. Until then nothing gets visibly better on the way.
 | - [2002 does not have them](#not-in-2002) | 78 |
 | [2002 has them, and we do not](#in-2002-and-not-with-us), with a body that is not known | 11 |
 | placeholders for dropped functions of GameSpy | 47 |
-| placeholders for dropped functions of SmartHeap | 44 |
 
 "The same size and calls" is the size of the unoptimized build and the places of its calls, not the code. 160/4 behind a name means
 160 bytes and 4 relocations in our object, and LINK sorts by these two.

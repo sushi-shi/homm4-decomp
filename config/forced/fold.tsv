@@ -888,6 +888,7 @@ rva	unit	name
 0x4ccd70	weekly_generator	?read_from_map@t_weekly_generator@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z
 0x4d0470	windows_game	?get_game_windows_handle@t_operating_system_interface@@SAPAUHWND__@@XZ
 0x4d3df0	windows_game	??R?$t_handler_2@PAUt_mouse_event@@PA_N@@QBEXPAUt_mouse_event@@PA_N@Z
+0x4dbd90	haw32m/shmalloc	_free
 0x4df7e4	libcmt/trnsctrl	?_CallMemberFunction0@@YGXPAX0@Z
 0x4e030d	libcmt/rtti	??_G__non_rtti_object@@UAEPAXI@Z
 0x4e0488	libcmt/rtti	??1bad_cast@@UAE@XZ

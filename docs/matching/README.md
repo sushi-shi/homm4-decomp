@@ -1102,8 +1102,9 @@ copy, and the function moved to its next user. In the original it is a call, so 
   So the templates of the handlers take what they took in the original, to about 2%.
   Taken out of our text one after the other, 50 of 136 handler classes are missed at 1 in 100, where one is expected by chance, and the
   size of the hole is right to 1.6 KB in half of them. So it was found that `adventure_frame` needed `t_counted_ptr<t_adventure_frame>`
-  too early: four pointers that keep the frame alive are `t_counted_ptr<t_window>`. With them both open steps of that unit fit. In the
-  nine units with such steps 7 of 116 are off at 1 in 100 now, where one is expected.
+  too early: four pointers that keep the frame alive are `t_counted_ptr<t_window>`. The map of 2002 proves it for `end_turn_click`,
+  the thunks make it likely for the other three, and with all four both open steps of that unit fit. In the nine units with such steps
+  7 of 116 are off at 1 in 100 now, where one is expected.
   A deferred template stands in the order of its first use, so what is missing is used between these two lines of our text:
 
   | Unit | Between | The original has |

@@ -511,7 +511,7 @@ void t_creature_array::learn_spells(t_town const* town)
 VA(0x00640310, 0x9f)
 int t_creature_array::get_morale(t_town_type alignment) const
 {
-	DATA(0x00a643f8)
+	DATA_AT(0x00a643f8)
 	static int k_adjustments[] = { 0, -1, -2, -5 };
 
 	bool present[k_town_type_count];
@@ -750,7 +750,7 @@ int t_creature_array::get_experience_value() const
 	return result;
 }
 
-DATA(0x00aafc60)
+DATA_AT(0x00aafc60)
 static t_external_string const k_max_level_reached_multiple("max_level_reached_multiple.misc");
 
 // A hero above the limit loses what is too much, and the others get it. That happens only if a map
@@ -1578,9 +1578,9 @@ bool t_creature_array::select_on_map()
 
 // The best places first: who shoots stands behind in the loose formation, the others in front, both
 // from the middle outwards.
-DATA(0x00984aa8)
+DATA_AT(0x00984aa8)
 static int const k_ranged_slots[] = { 3, 1, 5 };
-DATA(0x00984ab4)
+DATA_AT(0x00984ab4)
 static int const k_melee_slots[] = { 2, 4, 0, 6 };
 
 VA(0x00642af0, 0x46)

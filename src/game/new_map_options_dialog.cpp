@@ -21,33 +21,33 @@
 
 #include <algorithm>
 
-DATA(0x00ac08a0) t_bitmap_group_cache g_banners_38("icons.flags.38");
-DATA(0x00ac0898) static t_bitmap_group_cache const k_arrow_bitmaps("button.arrows");
-DATA(0x00ac0880) extern t_external_string const k_text_back_button("back.shared");
-DATA(0x00ac0868) static t_external_string const k_text_turn_length_1("new_map_turn_length_1.misc");
-DATA(0x00ac0850) static t_external_string const k_text_turn_length_2("new_map_turn_length_2.misc");
-DATA(0x00ac0838) static t_external_string const k_text_turn_length_3("new_map_turn_length_3.misc");
-DATA(0x00ac0820) static t_external_string const k_text_turn_length_4("new_map_turn_length_4.misc");
-DATA(0x00ac0808) static t_external_string const k_text_turn_length_5("new_map_turn_length_5.misc");
-DATA(0x00ac07f0) static t_external_string const k_text_turn_length_6("new_map_turn_length_6.misc");
-DATA(0x00ac07d8) static t_external_string const k_text_turn_length_7("new_map_turn_length_7.misc");
-DATA(0x00ac07c0) static t_external_string const k_text_turn_length_8("new_map_turn_length_8.misc");
-DATA(0x00ac07a8) static t_external_string const k_text_turn_length_9("new_map_turn_length_9.misc");
-DATA(0x00ac0790) static t_external_string const k_text_turn_length_10("new_map_turn_length_10.misc");
-DATA(0x00ac0778) static t_external_string const k_text_turn_length_11("new_map_turn_length_11.misc");
+DATA_AT(0x00ac08a0) t_bitmap_group_cache g_banners_38("icons.flags.38");
+DATA_AT(0x00ac0898) static t_bitmap_group_cache const k_arrow_bitmaps("button.arrows");
+DATA_AT(0x00ac0880) extern t_external_string const k_text_back_button("back.shared");
+DATA_AT(0x00ac0868) static t_external_string const k_text_turn_length_1("new_map_turn_length_1.misc");
+DATA_AT(0x00ac0850) static t_external_string const k_text_turn_length_2("new_map_turn_length_2.misc");
+DATA_AT(0x00ac0838) static t_external_string const k_text_turn_length_3("new_map_turn_length_3.misc");
+DATA_AT(0x00ac0820) static t_external_string const k_text_turn_length_4("new_map_turn_length_4.misc");
+DATA_AT(0x00ac0808) static t_external_string const k_text_turn_length_5("new_map_turn_length_5.misc");
+DATA_AT(0x00ac07f0) static t_external_string const k_text_turn_length_6("new_map_turn_length_6.misc");
+DATA_AT(0x00ac07d8) static t_external_string const k_text_turn_length_7("new_map_turn_length_7.misc");
+DATA_AT(0x00ac07c0) static t_external_string const k_text_turn_length_8("new_map_turn_length_8.misc");
+DATA_AT(0x00ac07a8) static t_external_string const k_text_turn_length_9("new_map_turn_length_9.misc");
+DATA_AT(0x00ac0790) static t_external_string const k_text_turn_length_10("new_map_turn_length_10.misc");
+DATA_AT(0x00ac0778) static t_external_string const k_text_turn_length_11("new_map_turn_length_11.misc");
 
 // Dead in retail (never used): its constructor shows it, as those of the next constants show them.
-DATA(0x00ac0698)
+DATA_AT(0x00ac0698)
 static t_external_string const k_text_turn_lengths[] = {
 	k_text_turn_length_1, k_text_turn_length_2, k_text_turn_length_3,  k_text_turn_length_4,
 	k_text_turn_length_5, k_text_turn_length_6, k_text_turn_length_7,  k_text_turn_length_8,
 	k_text_turn_length_9, k_text_turn_length_10, k_text_turn_length_11,
 };
 
-DATA(0x00ac0690) static t_bitmap_group_cache const k_banners_16("icons.flags.16"); // Dead in retail (never used)
-DATA(0x00ac0688) static t_bitmap_group_cache const k_options_bitmaps("dialog.new_game_options");
-DATA(0x00ac0670) extern t_external_string const k_text_player("Player.new_game");
-DATA(0x00ac0658) extern t_external_string const k_text_begin("begin");
+DATA_AT(0x00ac0690) static t_bitmap_group_cache const k_banners_16("icons.flags.16"); // Dead in retail (never used)
+DATA_AT(0x00ac0688) static t_bitmap_group_cache const k_options_bitmaps("dialog.new_game_options");
+DATA_AT(0x00ac0670) extern t_external_string const k_text_player("Player.new_game");
+DATA_AT(0x00ac0658) extern t_external_string const k_text_begin("begin");
 
 static int const k_drop_shadow_size = 5;
 static int const k_turn_duration_unlimited = 10;
@@ -108,7 +108,7 @@ int t_new_map_options_dialog::get_turn_duration() const
 	return get_turn_time_limit(m_turn_duration_index);
 }
 
-DATA(0x00ac0640)
+DATA_AT(0x00ac0640)
 extern t_external_string const k_text_computer_player("Computer.new_game");
 
 VA(0x007bf6d0, 0x341)
@@ -217,7 +217,7 @@ void t_new_map_options_dialog::set_color(int player, t_player_color color)
 	images->highlighted->set_bitmap(layer, false);
 }
 
-DATA(0x00ac0628)
+DATA_AT(0x00ac0628)
 static t_external_string const k_text_random_alignment("new_map_random_alignment.misc");
 
 VA(0x007bff90, 0x264)
@@ -241,7 +241,7 @@ void t_new_map_options_dialog::set_alignment(int player, t_town_type alignment)
 	banner->set_right_click_text(name);
 }
 
-DATA(0x00ac05c0)
+DATA_AT(0x00ac05c0)
 extern t_external_string const k_difficult_balloon_help[k_difficulty_count] = {
 	t_external_string("new_map_difficulty_balloon_help_easy.misc"),
 	t_external_string("new_map_difficulty_balloon_help_normal.misc"),
@@ -249,7 +249,7 @@ extern t_external_string const k_difficult_balloon_help[k_difficulty_count] = {
 	t_external_string("new_map_difficulty_balloon_help_expert.misc"),
 	t_external_string("new_map_difficulty_balloon_help_impossible.misc"),
 };
-DATA(0x00ac0558)
+DATA_AT(0x00ac0558)
 extern t_external_string const k_difficulty_help[k_difficulty_count] = {
 	t_external_string("new_map_difficulty_help_easy.misc"),
 	t_external_string("new_map_difficulty_help_normal.misc"),
@@ -414,9 +414,9 @@ bool t_compare_setups::operator()(t_player_setup const& left, t_player_setup con
 
 } // namespace
 
-DATA(0x00ac0540)
+DATA_AT(0x00ac0540)
 static t_external_string const k_text_win_condition("new_map_win_condition.misc");
-DATA(0x00ac0528)
+DATA_AT(0x00ac0528)
 static t_external_string const k_text_loss_condition("new_map_loss_condition.misc");
 
 // Gives each color of the map a line, in the order of t_compare_setups, and numbers the teams in
@@ -547,12 +547,12 @@ void t_new_map_options_dialog::guard_clicked(t_button* button)
 	}
 }
 
-DATA(0x00ac0510) static t_external_string const k_text_name("Name.new_game");
-DATA(0x00ac04f8) static t_external_string const k_text_human("Human.new_game"); // Dead in retail (never used)
-DATA(0x00ac04e0) static t_external_string const k_text_color("Color.new_game");
-DATA(0x00ac04c8) static t_external_string const k_text_team("new_map_team.misc");
-DATA(0x00ac04b0) static t_external_string const k_text_difficulty("new_map_difficulty.misc");
-DATA(0x00ac0498) static t_external_string const k_text_alignment("Alignment.new_game");
+DATA_AT(0x00ac0510) static t_external_string const k_text_name("Name.new_game");
+DATA_AT(0x00ac04f8) static t_external_string const k_text_human("Human.new_game"); // Dead in retail (never used)
+DATA_AT(0x00ac04e0) static t_external_string const k_text_color("Color.new_game");
+DATA_AT(0x00ac04c8) static t_external_string const k_text_team("new_map_team.misc");
+DATA_AT(0x00ac04b0) static t_external_string const k_text_difficulty("new_map_difficulty.misc");
+DATA_AT(0x00ac0498) static t_external_string const k_text_alignment("Alignment.new_game");
 
 VA(0x007c4f80, 0x37c)
 static t_button* create_color_button(t_screen_point origin, t_window* parent, std::string name,

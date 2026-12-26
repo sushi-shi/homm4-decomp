@@ -13,27 +13,27 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-DATA(0x00ac0330)
+DATA_AT(0x00ac0330)
 static t_bitmap_group_cache const k_bitmaps("new_game_details");
-DATA(0x00ac0318)
+DATA_AT(0x00ac0318)
 static t_external_string const k_text_title("details_title");
-DATA(0x00ac0300)
+DATA_AT(0x00ac0300)
 static t_external_string const k_text_size("size");
-DATA(0x00ac02e8)
+DATA_AT(0x00ac02e8)
 static t_external_string const k_text_difficulty("difficulty");
-DATA(0x00ac02d0)
+DATA_AT(0x00ac02d0)
 static t_external_string const k_text_players("players");
-DATA(0x00ac02b8)
+DATA_AT(0x00ac02b8)
 static t_external_string const k_text_human_players("human_players");
-DATA(0x00ac02a0)
+DATA_AT(0x00ac02a0)
 static t_external_string const k_text_allies("allies");
 // Dead in retail (never used).
-DATA(0x00ac0288)
+DATA_AT(0x00ac0288)
 static t_external_string const k_text_victory_conditions("victory_conditions");
 // Dead in retail (never used).
-DATA(0x00ac0270)
+DATA_AT(0x00ac0270)
 static t_external_string const k_text_loss_conditions("loss_conditions");
-DATA(0x00ac0258)
+DATA_AT(0x00ac0258)
 static t_external_string const k_text_map_type("map_type.misc");
 
 VA(0x007ae290, 0x946)

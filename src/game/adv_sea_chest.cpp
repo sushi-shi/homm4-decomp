@@ -27,7 +27,7 @@
 
 namespace
 {
-	DATA(0x00a97e94)
+	DATA_AT(0x00a97e94)
 	t_object_registration<t_adv_sea_chest> const k_registration(k_adv_object_treasure, 3);
 }
 

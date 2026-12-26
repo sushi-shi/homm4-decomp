@@ -36,7 +36,7 @@ namespace
 	VA(0x00828000, 0x3e6)
 	t_numeric_keyword_table& get_numeric_keyword_table()
 	{
-		DATA(0x00ac3888)
+		DATA_AT(0x00ac3888)
 		static t_numeric_keyword_table s_numeric_keyword_table =
 		{
 			"creatures",
@@ -68,9 +68,9 @@ namespace
 	VA(0x00828410, 0x189)
 	t_numeric_type_map const& get_numeric_type_map()
 	{
-		DATA(0x00ac3870)
+		DATA_AT(0x00ac3870)
 		static t_numeric_type_map s_numeric_type_map;
-		DATA(0x00ac39d9)
+		DATA_AT(0x00ac39d9)
 		static bool s_numeric_map_is_initialized = false;
 
 		if (!s_numeric_map_is_initialized)
@@ -91,7 +91,7 @@ namespace
 	VA(0x008286b0, 0x422)
 	t_boolean_keyword_table& get_boolean_keyword_table()
 	{
-		DATA(0x00ac36e8)
+		DATA_AT(0x00ac36e8)
 		static t_boolean_keyword_table s_boolean_keyword_table =
 		{
 			"and",
@@ -126,9 +126,9 @@ namespace
 	VA(0x00828b00, 0x189)
 	t_boolean_type_map const& get_boolean_type_map()
 	{
-		DATA(0x00ac36d0)
+		DATA_AT(0x00ac36d0)
 		static t_boolean_type_map s_boolean_type_map;
-		DATA(0x00ac39da)
+		DATA_AT(0x00ac39da)
 		static bool s_boolean_map_is_initialized = false;
 
 		if (!s_boolean_map_is_initialized)
@@ -149,7 +149,7 @@ std::string const& get_keyword(t_script_numeric_expression_type type)
 {
 	assert(type >= 0 && type < k_script_numeric_expression_type_count);
 
-	DATA(0x00ac36c8)
+	DATA_AT(0x00ac36c8)
 	static t_numeric_keyword_table& s_numeric_table = get_numeric_keyword_table();
 
 	return s_numeric_table[type];
@@ -158,7 +158,7 @@ std::string const& get_keyword(t_script_numeric_expression_type type)
 VA(0x00828dd0, 0x7c)
 t_script_numeric_expression_type get_script_numeric_expression_type(std::string const& keyword)
 {
-	DATA(0x00ac36c0)
+	DATA_AT(0x00ac36c0)
 	static t_numeric_type_map const&   s_numeric_map = get_numeric_type_map();
 	t_numeric_type_map::const_iterator type = s_numeric_map.find(keyword);
 
@@ -212,7 +212,7 @@ std::string const& get_keyword(t_script_boolean_expression_type type)
 {
 	assert(type >= 0 && type < k_script_boolean_expression_type_count);
 
-	DATA(0x00ac36b0)
+	DATA_AT(0x00ac36b0)
 	static t_boolean_keyword_table& s_boolean_table = get_boolean_keyword_table();
 
 	return s_boolean_table[type];
@@ -221,7 +221,7 @@ std::string const& get_keyword(t_script_boolean_expression_type type)
 VA(0x00828e80, 0x7c)
 t_script_boolean_expression_type get_script_boolean_expression_type(std::string const& keyword)
 {
-	DATA(0x00ac36a8)
+	DATA_AT(0x00ac36a8)
 	static t_boolean_type_map const&   s_boolean_map = get_boolean_type_map();
 	t_boolean_type_map::const_iterator type = s_boolean_map.find(keyword);
 

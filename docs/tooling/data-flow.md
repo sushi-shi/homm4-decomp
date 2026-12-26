@@ -46,6 +46,7 @@ Beside it, and only when `homm4 sema shape` asks for it:
                                                       |
  symbols/shapes.tsv  symbols/units.tsv ----------> sema shape ----> text
                                                       +----------> sema first ----> build/sema/first-users.tsv
+                                                                      with --lost: text
 ```
 
 The order of the functions is compared without a link, by `homm4 order`:
@@ -179,7 +180,7 @@ a record that nobody has asked for in a week goes away. `homm4 inlines` keeps th
 `homm4 name-review` reads the declarations of the same scan and `config/symbols`, and writes the names that no witness has into
 `config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md).
 
-`homm4 name-guess` reads the `DATA` lines of the source, `retail/bss-order.tsv` and `symbols/variables.tsv`, and prints names that fit the
+`homm4 name-guess` reads the `DATA_AT` lines of the source, `retail/bss-order.tsv` and `symbols/variables.tsv`, and prints names that fit the
 place of a variable. It writes nothing: [looking for a name](../matching/README.md#looking-for-a-name).
 
 The sizes of the classes, `homm4 sizes`. The executable gives them in its type information, in front of each `new` and in the functions of

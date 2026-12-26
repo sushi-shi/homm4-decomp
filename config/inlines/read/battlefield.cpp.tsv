@@ -22,7 +22,7 @@ get_castle_objects(t_combat_castle &, std::vector<t_combat_object_model_cache> &
 get_charm(t_battlefield &, bool, t_skill &)	a44dfdc25cb9	equal to 2002, which has it in combat_ai: the size and all 17 calls
 get_direction(const t_combat_object_base &, t_map_point_2d, const t_combat_object_base &, t_map_point_2d)	11fe83290ae1	size and offset reused as in 2002
 get_message_icon(double)	ab1deb6d85d1	end_combat: creature outside of the loops, armies and players as locals
-get_next_waypoint_index(const t_combat_path &, int)	e2d395fa1a29	tried 2026-12-26: the cost of a point is a number of 16 bits there, as in 1.1: all 4 calls, equal; the 32 bits are those of Complete; before: reference to the point and assert(false) at the end as in 2002
+get_next_waypoint_index(const t_combat_path &, int)	e2d395fa1a29	changed: the cost of a path point has 16 bits in 2002 and 32 in Complete; compiled with that in combat_path.h: equal; before: reference to the point and assert(false) at the end as in 2002; before: tried 2026-12-26: the cost of a point is a number of 16 bits there, as in 1.1: all 4 calls, equal; the 32 bits are those of Complete; before: reference to the point and assert(false) at the end as in 2002
 get_spell_direction(const t_combat_creature &, const t_map_point_2d &)	a2270121fa1c	end_combat: creature outside of the loops, armies and players as locals
 get_spell_direction(const t_combat_creature *, const t_combat_creature *)	d2c9df40ebf3	end_combat: creature outside of the loops, armies and players as locals
 is_hero_or_catapult(const t_combat_creature &)	f5349b624c12	end_combat: creature outside of the loops, armies and players as locals

@@ -13,9 +13,9 @@
 #include <assert.h>
 #include <memory>
 
-DATA(0x00976698)
+DATA_AT(0x00976698)
 char const t_resource_traits<t_adv_object_model_24>::prefix[] = "adv_object";
-DATA(0x009766a4)
+DATA_AT(0x009766a4)
 char const t_resource_traits<t_adv_object_model_24>::extension[] = "psd";
 
 namespace

@@ -15,7 +15,7 @@
 
 namespace
 {
-	DATA(0x00ac18b8)
+	DATA_AT(0x00ac18b8)
 	t_pointer_cache<t_table> g_random_names_table("random_names");
 
 	struct t_type_string
@@ -32,7 +32,7 @@ namespace
 	};
 }
 
-DATA(0x00ac17c8)
+DATA_AT(0x00ac17c8)
 static t_type_string const k_type_strings[] =
 {
 	t_type_string(k_adv_object_town, k_town_life, "life_town"),
@@ -65,9 +65,9 @@ int get_random_name_list_index(t_qualified_adv_object_type const& type)
 VA(0x007f4e20, 0x1bb)
 t_string_vector const& get_random_name_list(int index)
 {
-	DATA(0x00ac1720)
+	DATA_AT(0x00ac1720)
 	static t_string_vector s_lists[k_type_string_count];
-	DATA(0x00ac18c0)
+	DATA_AT(0x00ac18c0)
 	static bool            s_initialized = false;
 
 	if (!s_initialized)

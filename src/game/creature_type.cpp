@@ -7,7 +7,7 @@
 
 namespace
 {
-	DATA(0x00985570)
+	DATA_AT(0x00985570)
 	t_char_ptr_pair const k_creature_keywords[] = {
 		{ k_creature_air_elemental, "air elemental" },
 		{ k_creature_archangel, "archangel" },
@@ -86,7 +86,7 @@ namespace
 	};
 	int const k_creature_keyword_count = ELEMENTS_OF(k_creature_keywords);
 
-	DATA(0x00ab5ff8)
+	DATA_AT(0x00ab5ff8)
 	t_enum_map<t_creature_type> k_creature_keyword_map(
 		k_creature_keywords, k_creature_keywords + k_creature_keyword_count, k_creature_count, k_creature_none);
 }

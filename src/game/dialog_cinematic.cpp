@@ -13,23 +13,23 @@
 
 static int const k_line_height = 28;
 
-DATA(0x00ab8d90)
+DATA_AT(0x00ab8d90)
 static t_bitmap_group_cache k_prologue_800("dialog.win_lose.prologue_800");
-DATA(0x00ab8d88)
+DATA_AT(0x00ab8d88)
 static t_bitmap_group_cache k_prologue_1024("dialog.win_lose.prologue_1024");
-DATA(0x00ab8d80)
+DATA_AT(0x00ab8d80)
 static t_bitmap_group_cache k_prologue_1280("dialog.win_lose.prologue_1280");
-DATA(0x00ab8d78)
+DATA_AT(0x00ab8d78)
 static t_bitmap_group_cache k_gathering_storm_prologue_800("dialog.win_lose.gs_prologue_x800");
-DATA(0x00ab8d70)
+DATA_AT(0x00ab8d70)
 static t_bitmap_group_cache k_gathering_storm_prologue_1024("dialog.win_lose.gs_prologue_x1024");
-DATA(0x00ab8d68)
+DATA_AT(0x00ab8d68)
 static t_bitmap_group_cache k_gathering_storm_prologue_1280("dialog.win_lose.gs_prologue_x1280");
-DATA(0x00ab8d60)
+DATA_AT(0x00ab8d60)
 static t_bitmap_group_cache k_logo_800("dialog.win_lose.logo_800");
-DATA(0x00ab8d58)
+DATA_AT(0x00ab8d58)
 static t_bitmap_group_cache k_logo_1024("dialog.win_lose.logo_1024");
-DATA(0x00ab8d50)
+DATA_AT(0x00ab8d50)
 static t_bitmap_group_cache k_logo_1280("dialog.win_lose.logo_1280");
 
 VA(0x0069f8b0, 0x173)

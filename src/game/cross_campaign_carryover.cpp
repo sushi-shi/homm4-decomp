@@ -9,15 +9,15 @@
 #include <fstream>
 #include <iostream>
 
-DATA(0x009857c0)
+DATA_AT(0x009857c0)
 char const t_resource_traits<t_cross_campaign_carryover>::prefix[] = "cross_campaign_carryover";
-DATA(0x009857dc)
+DATA_AT(0x009857dc)
 char const t_resource_traits<t_cross_campaign_carryover>::extension[] = "ccc";
 
-DATA(0x009857e0)
+DATA_AT(0x009857e0)
 long const k_carryover_compression = k_default_compression;
 
-DATA(0x00a65034)
+DATA_AT(0x00a65034)
 static unsigned short g_version = 1;
 
 VA(0x00658610, 0x79)

@@ -13,11 +13,11 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-DATA(0x00ab9c20)
+DATA_AT(0x00ab9c20)
 static t_external_string const k_text_new_password("new_password_instructions");
-DATA(0x00ab9c08)
+DATA_AT(0x00ab9c08)
 static t_external_string const k_text_enter_password("enter_password_instructions");
-DATA(0x00ab9c00)
+DATA_AT(0x00ab9c00)
 static t_bitmap_group_cache const k_bitmaps("dialog.password");
 
 VA(0x006ed2f0, 0xd22)

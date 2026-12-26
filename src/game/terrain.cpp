@@ -8,7 +8,7 @@
 #include "external_string.h"
 
 // The words of the terrains in the tables of the game.
-DATA(0x009958d8)
+DATA_AT(0x009958d8)
 char const* const k_terrain_keyword[k_terrain_count] = {
 	"water",
 	"grass",
@@ -31,145 +31,145 @@ char const* const k_terrain_keyword[k_terrain_count] = {
 	"special_combat"
 };
 
-DATA(0x00acf810)
+DATA_AT(0x00acf810)
 static t_external_string const k_water_1_name_str("water_1");
-DATA(0x00acf7f8)
+DATA_AT(0x00acf7f8)
 static t_external_string const k_water_2_name_str("water_2");
-DATA(0x00acf7e0)
+DATA_AT(0x00acf7e0)
 static t_external_string const k_grass_1_name_str("grass_1");
-DATA(0x00acf7c8)
+DATA_AT(0x00acf7c8)
 static t_external_string const k_grass_2_name_str("grass_2");
-DATA(0x00acf7b0)
+DATA_AT(0x00acf7b0)
 static t_external_string const k_rough_1_name_str("rough_1");
-DATA(0x00acf798)
+DATA_AT(0x00acf798)
 static t_external_string const k_rough_2_name_str("rough_2");
-DATA(0x00acf780)
+DATA_AT(0x00acf780)
 static t_external_string const k_swamp_1_name_str("swamp_1");
-DATA(0x00acf768)
+DATA_AT(0x00acf768)
 static t_external_string const k_swamp_2_name_str("swamp_2");
-DATA(0x00acf750)
+DATA_AT(0x00acf750)
 static t_external_string const k_lava_1_name_str("volcanic_1");
-DATA(0x00acf738)
+DATA_AT(0x00acf738)
 static t_external_string const k_lava_2_name_str("volcanic_2");
-DATA(0x00acf720)
+DATA_AT(0x00acf720)
 static t_external_string const k_snow_1_name_str("snow_1");
-DATA(0x00acf708)
+DATA_AT(0x00acf708)
 static t_external_string const k_snow_2_name_str("snow_2");
-DATA(0x00acf6f0)
+DATA_AT(0x00acf6f0)
 static t_external_string const k_sand_1_name_str("sand_1");
-DATA(0x00acf6d8)
+DATA_AT(0x00acf6d8)
 static t_external_string const k_sand_2_name_str("sand_2");
-DATA(0x00acf6c0)
+DATA_AT(0x00acf6c0)
 static t_external_string const k_dirt_1_name_str("dirt_1");
-DATA(0x00acf6a8)
+DATA_AT(0x00acf6a8)
 static t_external_string const k_dirt_2_name_str("dirt_2");
-DATA(0x00acf690)
+DATA_AT(0x00acf690)
 static t_external_string const k_subterranean_1_name_str("subterranean_1");
-DATA(0x00acf678)
+DATA_AT(0x00acf678)
 static t_external_string const k_subterranean_2_name_str("subterranean_2");
-DATA(0x00acf660)
+DATA_AT(0x00acf660)
 static t_external_string const k_water_river_name_str("water_river");
-DATA(0x00acf648)
+DATA_AT(0x00acf648)
 static t_external_string const k_lava_river_name_str("lava_river");
-DATA(0x00acf630)
+DATA_AT(0x00acf630)
 static t_external_string const k_ice_river_name_str("ice_river");
-DATA(0x00acf618)
+DATA_AT(0x00acf618)
 static t_external_string const k_magic_all_name_str("all.special");
-DATA(0x00acf600)
+DATA_AT(0x00acf600)
 static t_external_string const k_magic_life_name_str("life.special");
-DATA(0x00acf5e8)
+DATA_AT(0x00acf5e8)
 static t_external_string const k_magic_order_name_str("order.special");
-DATA(0x00acf5d0)
+DATA_AT(0x00acf5d0)
 static t_external_string const k_magic_death_name_str("death.special");
-DATA(0x00acf5b8)
+DATA_AT(0x00acf5b8)
 static t_external_string const k_magic_chaos_name_str("chaos.special");
-DATA(0x00acf5a0)
+DATA_AT(0x00acf5a0)
 static t_external_string const k_magic_nature_name_str("nature.special");
-DATA(0x00acf588)
+DATA_AT(0x00acf588)
 static t_external_string const k_might_name_str("combat.special");
-DATA(0x00acf570)
+DATA_AT(0x00acf570)
 static t_external_string const k_water_1_description_str("water_1.description");
-DATA(0x00acf558)
+DATA_AT(0x00acf558)
 static t_external_string const k_water_2_description_str("water_2.description");
-DATA(0x00acf540)
+DATA_AT(0x00acf540)
 static t_external_string const k_grass_1_description_str("grass_1.description");
-DATA(0x00acf528)
+DATA_AT(0x00acf528)
 static t_external_string const k_grass_2_description_str("grass_2.description");
-DATA(0x00acf510)
+DATA_AT(0x00acf510)
 static t_external_string const k_rough_1_description_str("rough_1.description");
-DATA(0x00acf4f8)
+DATA_AT(0x00acf4f8)
 static t_external_string const k_rough_2_description_str("rough_2.description");
-DATA(0x00acf4e0)
+DATA_AT(0x00acf4e0)
 static t_external_string const k_swamp_1_description_str("swamp_1.description");
-DATA(0x00acf4c8)
+DATA_AT(0x00acf4c8)
 static t_external_string const k_swamp_2_description_str("swamp_2.description");
-DATA(0x00acf4b0)
+DATA_AT(0x00acf4b0)
 static t_external_string const k_lava_1_description_str("volcanic_1.description");
-DATA(0x00acf498)
+DATA_AT(0x00acf498)
 static t_external_string const k_lava_2_description_str("volcanic_2.description");
-DATA(0x00acf480)
+DATA_AT(0x00acf480)
 static t_external_string const k_snow_1_description_str("snow_1.description");
-DATA(0x00acf468)
+DATA_AT(0x00acf468)
 static t_external_string const k_snow_2_description_str("snow_2.description");
-DATA(0x00acf450)
+DATA_AT(0x00acf450)
 static t_external_string const k_sand_1_description_str("sand_1.description");
-DATA(0x00acf438)
+DATA_AT(0x00acf438)
 static t_external_string const k_sand_2_description_str("sand_2.description");
-DATA(0x00acf420)
+DATA_AT(0x00acf420)
 static t_external_string const k_dirt_1_description_str("dirt_1.description");
-DATA(0x00acf408)
+DATA_AT(0x00acf408)
 static t_external_string const k_dirt_2_description_str("dirt_2.description");
-DATA(0x00acf3f0)
+DATA_AT(0x00acf3f0)
 static t_external_string const k_subterranean_1_description_str("subterranean_1.description");
-DATA(0x00acf3d8)
+DATA_AT(0x00acf3d8)
 static t_external_string const k_subterranean_2_description_str("subterranean_2.description");
-DATA(0x00acf3c0)
+DATA_AT(0x00acf3c0)
 static t_external_string const k_water_river_description_str("water_river.description");
-DATA(0x00acf3a8)
+DATA_AT(0x00acf3a8)
 static t_external_string const k_lava_river_description_str("lava_river.description");
-DATA(0x00acf390)
+DATA_AT(0x00acf390)
 static t_external_string const k_ice_river_description_str("ice_river.description");
-DATA(0x00acf378)
+DATA_AT(0x00acf378)
 static t_external_string const k_magic_all_description_str("all.special.description");
-DATA(0x00acf360)
+DATA_AT(0x00acf360)
 static t_external_string const k_magic_life_description_str("life.special.description");
-DATA(0x00acf348)
+DATA_AT(0x00acf348)
 static t_external_string const k_magic_order_description_str("order.special.description");
-DATA(0x00acf330)
+DATA_AT(0x00acf330)
 static t_external_string const k_magic_death_description_str("death.special.description");
-DATA(0x00acf318)
+DATA_AT(0x00acf318)
 static t_external_string const k_magic_chaos_description_str("chaos.special.description");
-DATA(0x00acf300)
+DATA_AT(0x00acf300)
 static t_external_string const k_magic_nature_description_str("nature.special.description");
-DATA(0x00acf2e8)
+DATA_AT(0x00acf2e8)
 static t_external_string const k_might_description_str("combat.special.description");
-DATA(0x00acf2d0)
+DATA_AT(0x00acf2d0)
 static t_external_string const k_road_none_name_str("road.none.terrain");
-DATA(0x00acf2b8)
+DATA_AT(0x00acf2b8)
 static t_external_string const k_road_1_name_str("Road_1");
-DATA(0x00acf2a0)
+DATA_AT(0x00acf2a0)
 static t_external_string const k_road_2_name_str("Road_2");
-DATA(0x00acf288)
+DATA_AT(0x00acf288)
 static t_external_string const k_road_3_name_str("Road_3");
-DATA(0x00acf270)
+DATA_AT(0x00acf270)
 static t_external_string const k_road_none_description_str("road.none.terrain.description");
-DATA(0x00acf258)
+DATA_AT(0x00acf258)
 static t_external_string const k_road_1_description_str("Road_1.description");
-DATA(0x00acf240)
+DATA_AT(0x00acf240)
 static t_external_string const k_road_2_description_str("Road_2.description");
-DATA(0x00acf228)
+DATA_AT(0x00acf228)
 static t_external_string const k_road_3_description_str("Road_3.description");
-DATA(0x00acf210)
+DATA_AT(0x00acf210)
 static t_external_string const k_rock_terrain_none_name_str("rock.none.terrain");
-DATA(0x00acf1f8)
+DATA_AT(0x00acf1f8)
 static t_external_string const k_rock_terrain_cave_name_str("rock.cave.terrain");
-DATA(0x00acf1e0)
+DATA_AT(0x00acf1e0)
 static t_external_string const k_rock_terrain_stone_name_str("rock.Stone.terrain");
-DATA(0x00acf1c8)
+DATA_AT(0x00acf1c8)
 static t_external_string const k_rock_terrain_none_description_str("rock.none.terrain.description");
-DATA(0x00acf1b0)
+DATA_AT(0x00acf1b0)
 static t_external_string const k_rock_terrain_cave_description_str("rock.cave.terrain.description");
-DATA(0x00acf198)
+DATA_AT(0x00acf198)
 static t_external_string const k_rock_terrain_stone_description_str("rock.Stone.terrain.description");
 
 VA(0x00884080, 0x45)
@@ -212,92 +212,92 @@ namespace
 	VA(0x008840d0, 0x620)
 	t_terrain_type_properties_array& get_terrain_type_properties_array()
 	{
-		DATA(0x00acf180)
+		DATA_AT(0x00acf180)
 		static t_terrain_type_properties_base const k_water_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_water_1_name_str, k_water_1_description_str),
 			t_terrain_type_properties_base(k_water_2_name_str, k_water_2_description_str)
 		};
-		DATA(0x00acf170)
+		DATA_AT(0x00acf170)
 		static t_terrain_type_properties_base const k_grass_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_grass_1_name_str, k_grass_1_description_str),
 			t_terrain_type_properties_base(k_grass_2_name_str, k_grass_2_description_str)
 		};
-		DATA(0x00acf160)
+		DATA_AT(0x00acf160)
 		static t_terrain_type_properties_base const k_rough_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_rough_1_name_str, k_rough_1_description_str),
 			t_terrain_type_properties_base(k_rough_2_name_str, k_rough_2_description_str)
 		};
-		DATA(0x00acf150)
+		DATA_AT(0x00acf150)
 		static t_terrain_type_properties_base const k_swamp_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_swamp_1_name_str, k_swamp_1_description_str),
 			t_terrain_type_properties_base(k_swamp_2_name_str, k_swamp_2_description_str)
 		};
-		DATA(0x00acf140)
+		DATA_AT(0x00acf140)
 		static t_terrain_type_properties_base const k_lava_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_lava_1_name_str, k_lava_1_description_str),
 			t_terrain_type_properties_base(k_lava_2_name_str, k_lava_2_description_str)
 		};
-		DATA(0x00acf130)
+		DATA_AT(0x00acf130)
 		static t_terrain_type_properties_base const k_snow_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_snow_1_name_str, k_snow_1_description_str),
 			t_terrain_type_properties_base(k_snow_2_name_str, k_snow_2_description_str)
 		};
-		DATA(0x00acf120)
+		DATA_AT(0x00acf120)
 		static t_terrain_type_properties_base const k_sand_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_sand_1_name_str, k_sand_1_description_str),
 			t_terrain_type_properties_base(k_sand_2_name_str, k_sand_2_description_str)
 		};
-		DATA(0x00acf110)
+		DATA_AT(0x00acf110)
 		static t_terrain_type_properties_base const k_dirt_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_dirt_1_name_str, k_dirt_1_description_str),
 			t_terrain_type_properties_base(k_dirt_2_name_str, k_dirt_2_description_str)
 		};
-		DATA(0x00acf0f8)
+		DATA_AT(0x00acf0f8)
 		static t_terrain_type_properties_base const k_subterranean_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_subterranean_1_name_str, k_subterranean_1_description_str),
 			t_terrain_type_properties_base(k_subterranean_2_name_str, k_subterranean_2_description_str)
 		};
-		DATA(0x00acf0f0)
+		DATA_AT(0x00acf0f0)
 		static t_terrain_type_properties_base const k_water_river_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_water_river_name_str, k_water_river_description_str)
 		};
-		DATA(0x00acf0e8)
+		DATA_AT(0x00acf0e8)
 		static t_terrain_type_properties_base const k_lava_river_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_lava_river_name_str, k_lava_river_description_str)
 		};
-		DATA(0x00acf0e0)
+		DATA_AT(0x00acf0e0)
 		static t_terrain_type_properties_base const k_ice_river_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_ice_river_name_str, k_ice_river_description_str)
 		};
-		DATA(0x00acf0d8)
+		DATA_AT(0x00acf0d8)
 		static t_terrain_type_properties_base const k_magic_all_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_all_name_str, k_magic_all_description_str)
 		};
-		DATA(0x00acf0d0)
+		DATA_AT(0x00acf0d0)
 		static t_terrain_type_properties_base const k_magic_life_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_life_name_str, k_magic_life_description_str)
 		};
-		DATA(0x00acf0c8)
+		DATA_AT(0x00acf0c8)
 		static t_terrain_type_properties_base const k_magic_order_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_order_name_str, k_magic_order_description_str)
 		};
-		DATA(0x00acf0c0)
+		DATA_AT(0x00acf0c0)
 		static t_terrain_type_properties_base const k_magic_death_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_death_name_str, k_magic_death_description_str)
 		};
-		DATA(0x00acf0b0)
+		DATA_AT(0x00acf0b0)
 		static t_terrain_type_properties_base const k_magic_chaos_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_chaos_name_str, k_magic_chaos_description_str)
 		};
-		DATA(0x00acf0a8)
+		DATA_AT(0x00acf0a8)
 		static t_terrain_type_properties_base const k_magic_nature_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_nature_name_str, k_magic_nature_description_str)
 		};
-		DATA(0x00acf0a0)
+		DATA_AT(0x00acf0a0)
 		static t_terrain_type_properties_base const k_might_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_might_name_str, k_might_description_str)
 		};
-		DATA(0x00acf008)
+		DATA_AT(0x00acf008)
 		static t_terrain_type_properties const k_terrain_type_properties_array[k_terrain_count] = {
 			t_terrain_type_properties(k_terrain_water, k_water_subtype_properties_array),
 			t_terrain_type_properties(k_terrain_grass, k_grass_subtype_properties_array),
@@ -327,7 +327,7 @@ namespace
 	{
 		assert(terrain >= 0 && terrain < k_terrain_count);
 
-		DATA(0x00ad3a88)
+		DATA_AT(0x00ad3a88)
 		static t_terrain_type_properties_array& k_properties_array = get_terrain_type_properties_array();
 
 		return k_properties_array[terrain];
@@ -362,7 +362,7 @@ namespace
 	{
 		assert(type >= 0 && type < k_road_type_count);
 
-		DATA(0x00acf828)
+		DATA_AT(0x00acf828)
 		static t_terrain_type_properties_base const k_properties_array[k_road_type_count] = {
 			t_terrain_type_properties_base(k_road_none_name_str, k_road_none_description_str),
 			t_terrain_type_properties_base(k_road_1_name_str, k_road_1_description_str),
@@ -392,7 +392,7 @@ namespace
 	{
 		assert(type >= 0 && type < k_rock_terrain_type_count);
 
-		DATA(0x00acf848)
+		DATA_AT(0x00acf848)
 		static t_terrain_type_properties_base const k_properties_array[k_rock_terrain_type_count] = {
 			t_terrain_type_properties_base(k_rock_terrain_none_name_str, k_rock_terrain_none_description_str),
 			t_terrain_type_properties_base(k_rock_terrain_cave_name_str, k_rock_terrain_cave_description_str),

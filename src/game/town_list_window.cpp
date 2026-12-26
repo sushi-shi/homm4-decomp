@@ -14,15 +14,15 @@
 #include "town_list_bitmaps.h"
 
 t_bitmap_group_cache g_small_town_list_bitmaps("town.small_list");
-DATA(0x00ad01d8)
+DATA_AT(0x00ad01d8)
 t_bitmap_layer_cache g_small_town_marker(g_small_town_list_bitmaps, "marker");
 t_bitmap_group_cache g_town_list_bitmaps("town.list");
-DATA(0x00ad01c0)
+DATA_AT(0x00ad01c0)
 t_bitmap_layer_cache g_town_marker(g_town_list_bitmaps, "marker");
 
 namespace
 {
-	DATA(0x00ad01a8)
+	DATA_AT(0x00ad01a8)
 	t_external_string k_micro_map_help("location.town");
 }
 

@@ -24,7 +24,7 @@ namespace
 	int const k_days_until_full = 7;
 	int const k_version = 1;
 
-	DATA(0x00a8f08c)
+	DATA_AT(0x00a8f08c)
 	t_object_registration<t_adv_mana_vortex> k_registration(k_adv_object_mana_recharger, 5);
 }
 

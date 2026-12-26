@@ -8,10 +8,10 @@
 #include <vector>
 
 // Evidence: the debug map has this table here, as k_material_keyword.
-DATA(0x00a73074)
+DATA_AT(0x00a73074)
 char const* k_material_keyword[] = { "gold", "wood", "ore", "crystal", "sulfur", "mercury", "gems" };
 
-DATA(0x00abe7c0)
+DATA_AT(0x00abe7c0)
 t_bitmap_group_cache g_material_icons("materials");
 
 namespace
@@ -40,7 +40,7 @@ namespace
 VA(0x007906d0, 0x176)
 t_cached_ptr<t_bitmap_layer> get_material_icon(t_material material)
 {
-	DATA(0x00abe7a8)
+	DATA_AT(0x00abe7a8)
 	static t_material_cache const s_icons;
 
 	return s_icons[material].get();

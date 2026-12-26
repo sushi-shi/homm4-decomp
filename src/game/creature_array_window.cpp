@@ -22,9 +22,9 @@
 #include "split_creatures_dialog.h"
 #include "standard_fonts.h"
 
-DATA(0x00aafcb8)
+DATA_AT(0x00aafcb8)
 t_bitmap_group_cache g_divide_cursor("cursor.split");
-DATA(0x00aafcb0)
+DATA_AT(0x00aafcb0)
 t_bitmap_group_cache g_creature_rings("creature_rings");
 
 namespace
@@ -235,7 +235,7 @@ void t_creature_array_window::t_linked_windows::unselect_all_linked(t_creature_a
 	}
 }
 
-DATA(0x00a64428)
+DATA_AT(0x00a64428)
 static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 	{ "top_left", "top", "top_right" },
 	{ "left", "middle", "right" },
@@ -249,7 +249,7 @@ static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 //   columns                 0 2 4 6
 //                           1 3 5
 //
-DATA(0x00984b50)
+DATA_AT(0x00984b50)
 static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{ { 1, 0 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 1 }, { 1, 2 } },
 	{ { 0, 0 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 1 }, { 0, 2 } },
@@ -688,9 +688,9 @@ void t_creature_array_window::double_click(int slot)
 	m_double_click_handler(this, slot);
 }
 
-DATA(0x00aafc98)
+DATA_AT(0x00aafc98)
 static t_external_string const k_text_needs_movement_one("needs_movement.does.dialog");
-DATA(0x00aafc80)
+DATA_AT(0x00aafc80)
 static t_external_string const k_text_needs_movement_many("needs_movement.do.dialog");
 
 VA(0x00646380, 0x2f1)

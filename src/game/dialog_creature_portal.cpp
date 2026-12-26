@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-DATA(0x00ab9110)
+DATA_AT(0x00ab9110)
 static t_bitmap_group_cache const k_bitmaps("dialog.creature_portal");
 
 static int get_discount_price(t_creature_type type, int discount)

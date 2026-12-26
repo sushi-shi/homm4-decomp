@@ -42,10 +42,10 @@
 #include <io.h>
 #include <string.h>
 
-DATA(0x00ac0488) extern t_bitmap_group_cache const k_new_map_bitmaps("dialog.new_game");
-DATA(0x00ac0480) t_bitmap_group_cache g_difficulty_icons("difficulty_icons");
-DATA(0x00ac0478) static t_bitmap_group_cache const k_map_type_icons("icons.map_type");
-DATA(0x00ac0460) extern t_external_string const k_map_needs_second_addition("x2_required_error");
+DATA_AT(0x00ac0488) extern t_bitmap_group_cache const k_new_map_bitmaps("dialog.new_game");
+DATA_AT(0x00ac0480) t_bitmap_group_cache g_difficulty_icons("difficulty_icons");
+DATA_AT(0x00ac0478) static t_bitmap_group_cache const k_map_type_icons("icons.map_type");
+DATA_AT(0x00ac0460) extern t_external_string const k_map_needs_second_addition("x2_required_error");
 
 static int const k_line_count = 10;
 static int const k_drop_shadow_size = 5;
@@ -381,13 +381,13 @@ t_counted_ptr<t_adventure_map> do_adventure_map_dialogs(t_new_map_dialog* const&
 
 } // namespace
 
-DATA(0x00ac0448)
+DATA_AT(0x00ac0448)
 static t_external_string const k_text_map_name("map_name");
 
 // The names of the pictures, for the expansion that a map needs.
-DATA(0x00ac0418)
+DATA_AT(0x00ac0418)
 static std::string const k_map_type_names[] = {"original", "expansion", "expansion_2"};
-DATA(0x00ac0408)
+DATA_AT(0x00ac0408)
 static std::string const k_multiplayer_suffix = "_multiplayer";
 
 VA(0x007b04b0, 0x1c5)
@@ -552,7 +552,7 @@ void t_new_map_item::set_columns(int name_width, int size_x, int players_x, int 
 	move_column(m_map_type_window.get(), map_type_x, column_width, true);
 }
 
-DATA(0x00ac03f0)
+DATA_AT(0x00ac03f0)
 extern t_external_string const k_text_parent_folder("parent_folder");
 
 t_bitmap_layer const* t_new_map_item::get_map_type_icon(t_map_header const& header) const
@@ -656,11 +656,11 @@ void t_new_map_item::set_visible(bool visible)
 	m_map_type_window->set_visible(visible && m_dialog->showing_map_type());
 }
 
-DATA(0x00ac03d8) extern t_external_string const k_text_cancel("cancel");
-DATA(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
-DATA(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map"); // Dead in retail (never read)
-DATA(0x00ac0390) static t_external_string const k_text_choose_map("choose_map");  // Dead in retail (never read)
-DATA(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");     // Dead in retail (never read)
+DATA_AT(0x00ac03d8) extern t_external_string const k_text_cancel("cancel");
+DATA_AT(0x00ac03c0) extern t_external_string const k_text_next("new_map_next.misc");
+DATA_AT(0x00ac03a8) extern t_external_string const k_text_play_this_map("play_map"); // Dead in retail (never read)
+DATA_AT(0x00ac0390) static t_external_string const k_text_choose_map("choose_map");  // Dead in retail (never read)
+DATA_AT(0x00ac0378) extern t_external_string const k_text_cancel_help("cancel");     // Dead in retail (never read)
 
 VA(0x007b2b30, 0x91c)
 t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
@@ -732,9 +732,9 @@ t_toggle_button* t_new_map_dialog::create_toggle_button(std::string const& name,
 static t_screen_point const k_title_margin(8, 4);
 static int const            k_title_height = k_title_margin.y + 44;
 
-DATA(0x00ac0358)
+DATA_AT(0x00ac0358)
 static t_external_string const k_text_details("details");
-DATA(0x00ac0340)
+DATA_AT(0x00ac0340)
 static t_external_string const k_text_details_help("details_help"); // Dead in retail (never read)
 
 VA(0x007b3ce0, 0x17d1)

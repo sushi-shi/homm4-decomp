@@ -9,9 +9,9 @@
 #include "streambuf_operators.h"
 #include "string_vector.h"
 
-DATA(0x00988780)
+DATA_AT(0x00988780)
 char const t_resource_traits<t_font>::prefix[] = "font";
-DATA(0x00988788)
+DATA_AT(0x00988788)
 char const t_resource_traits<t_font>::extension[] = "fnt";
 
 // Dead in retail (never called).

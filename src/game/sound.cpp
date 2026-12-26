@@ -20,24 +20,24 @@
 #include "streambuf_operators.h"
 #include "thread.h"
 
-DATA(0x00994708)
+DATA_AT(0x00994708)
 char const t_resource_traits<t_sound>::prefix[] = "sound";
 // Dead in retail (never read): the readers of the two formats have texts of their own.
-DATA(0x00994710)
+DATA_AT(0x00994710)
 char const t_resource_traits<t_sound>::wave_extension[] = "wav";
-DATA(0x00994714)
+DATA_AT(0x00994714)
 char const t_resource_traits<t_sound>::mp3_extension[] = "mp3";
 
 // Dead in retail (never read): the format of the main buffer, below, has numbers of its own.
 namespace
 {
-	DATA(0x00a81d88)
+	DATA_AT(0x00a81d88)
 	int k_sample_rate = 44100;
-	DATA(0x00a81d8c)
+	DATA_AT(0x00a81d8c)
 	int k_bit_per_sample = 16;
-	DATA(0x00a81d90)
+	DATA_AT(0x00a81d90)
 	int k_number_of_channels = 2;
-	DATA(0x00a81d94)
+	DATA_AT(0x00a81d94)
 	int k_miles_open_ditital_driver_flags = 1;
 }
 
@@ -297,7 +297,7 @@ IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, i
 VA(0x0085b5d0, 0x7c)
 static t_direct_sound_object& get_direct_sound()
 {
-	DATA(0x00ac7068)
+	DATA_AT(0x00ac7068)
 	static t_counted_ptr<t_direct_sound_object> direct_sound = new t_direct_sound_object;
 
 	return *direct_sound;
@@ -807,7 +807,7 @@ t_counted_ptr<t_playing_sound> t_sound::play(int volume, bool loop, bool fade_in
 
 namespace
 {
-	DATA(0x00994718)
+	DATA_AT(0x00994718)
 	double const k_log_2 = 0.69314718055994530942;
 }
 

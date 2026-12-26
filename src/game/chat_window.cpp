@@ -23,18 +23,18 @@
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
 
-DATA(0x00a5df8c)
+DATA_AT(0x00a5df8c)
 t_key_code g_chat_key = k_key_f2;
 
 namespace
 {
-	DATA(0x00aa6360)
+	DATA_AT(0x00aa6360)
 	t_bitmap_group_cache const k_bitmaps("dialog.multiplayer.chat");
-	DATA(0x00aa6348)
+	DATA_AT(0x00aa6348)
 	t_external_string const k_text_everyone("multiplayer_chat_everyone");
-	DATA(0x00aa6330)
+	DATA_AT(0x00aa6330)
 	t_external_string const k_text_send_to("multiplayer_chat_send_to");
-	DATA(0x00aa6318)
+	DATA_AT(0x00aa6318)
 	t_external_string const k_text_whispering("multiplayer_chat_whispering");
 
 	// A part of the background that can be clicked.

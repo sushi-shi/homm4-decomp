@@ -46,7 +46,7 @@
 #include "string_insensitive_compare.h"
 
 // Evidence: the debug build has it among the public names.
-DATA(0x00a99b60)
+DATA_AT(0x00a99b60)
 extern t_external_string const k_text_empty_ship_name("empty_ship_name.misc");
 
 static int const k_map_version = 9;
@@ -522,9 +522,9 @@ namespace
 {
 	// How many experience points of creatures a hero of the first level charms or, for gold, wins
 	// over; the first place is for no skill.
-	DATA(0x0097aa68)
+	DATA_AT(0x0097aa68)
 	int const k_charm_experience[k_skill_mastery_count + 1] = {60, 60, 120, 180, 240, 300};
-	DATA(0x0097aa80)
+	DATA_AT(0x0097aa80)
 	int const k_diplomacy_experience[k_skill_mastery_count + 1] = {120, 120, 240, 360, 480, 600};
 }
 
@@ -892,7 +892,7 @@ void t_army::touch_armies(t_army* army, t_adv_map_point const& point, t_directio
 	}
 	if (!get_map()->is_open(get_position(), *this) || !get_map()->is_open(army->get_position(), *army))
 	{
-		DATA(0x00a99b48)
+		DATA_AT(0x00a99b48)
 		static t_external_string const k_text_gate_present("gate_present.army");
 
 		ok_dialog(k_text_gate_present);
@@ -1390,7 +1390,7 @@ t_footprint const& t_army::get_footprint() const
 {
 	if (m_is_graveyard)
 	{
-		DATA(0x00a99b3c)
+		DATA_AT(0x00a99b3c)
 		static t_graveyard_footprint const footprint;
 
 		return footprint;

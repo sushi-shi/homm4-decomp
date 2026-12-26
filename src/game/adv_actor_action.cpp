@@ -24,7 +24,7 @@ namespace
 	{
 		assert(action_id >= 0 && action_id < k_adv_actor_action_count);
 
-		DATA(0x00a8dae8)
+		DATA_AT(0x00a8dae8)
 		static t_adv_actor_action_properties const k_adv_actor_action_properties_array[k_adv_actor_action_count] = {
 			t_adv_actor_action_properties("wait"),
 			t_adv_actor_action_properties("wait_and_base"),

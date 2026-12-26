@@ -13,16 +13,16 @@ namespace
 {
 	// The bits just above each color, where the sum of two colors runs over. A color that ran
 	// over is set to its maximum.
-	DATA(0x00aba610) int g_blue_overflow_mask;
-	DATA(0x00aba60c) int g_inverted_blue_overflow_mask;
-	DATA(0x00aba608) int g_green_overflow_mask;
-	DATA(0x00aba604) int g_inverted_green_overflow_mask;
-	DATA(0x00aba600) int g_red_overflow_mask;
-	DATA(0x00aba5fc) int g_inverted_red_overflow_mask;
-	DATA(0x00aba5f8) int g_overflow_mask;
+	DATA_AT(0x00aba610) int g_blue_overflow_mask;
+	DATA_AT(0x00aba60c) int g_inverted_blue_overflow_mask;
+	DATA_AT(0x00aba608) int g_green_overflow_mask;
+	DATA_AT(0x00aba604) int g_inverted_green_overflow_mask;
+	DATA_AT(0x00aba600) int g_red_overflow_mask;
+	DATA_AT(0x00aba5fc) int g_inverted_red_overflow_mask;
+	DATA_AT(0x00aba5f8) int g_overflow_mask;
 	// The lowest bit of each color.
-	DATA(0x00aba5f4) int g_low_bit_mask;
-	DATA(0x00aba5f0) int g_inverted_low_bit_mask;
+	DATA_AT(0x00aba5f4) int g_low_bit_mask;
+	DATA_AT(0x00aba5f0) int g_inverted_low_bit_mask;
 
 	class t_local_pixel_mask_viewer : public t_pixel_mask_viewer
 	{
@@ -64,7 +64,7 @@ namespace
 		g_inverted_low_bit_mask = ~g_low_bit_mask;
 	}
 
-	DATA(0x00aba5ec)
+	DATA_AT(0x00aba5ec)
 	t_local_pixel_mask_viewer g_pixel_mask_viewer;
 
 	VA(0x00707550, 0x28d)
@@ -838,9 +838,9 @@ namespace
 VA(0x00709740, 0x6e)
 t_composite_tile_texture::t_column_offset_array& t_composite_tile_texture::get_column_offset_array()
 {
-	DATA(0x00a6ccd8)
+	DATA_AT(0x00a6ccd8)
 	static bool is_first_call = true;
-	DATA(0x00aba4ec)
+	DATA_AT(0x00aba4ec)
 	static int column_offsets[k_adventure_tile_width];
 
 	if (is_first_call)

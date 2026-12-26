@@ -50,26 +50,26 @@ enum t_frequency_type
 	k_frequency_count
 };
 
-DATA(0x00982a90)
+DATA_AT(0x00982a90)
 t_char_ptr_pair const k_frequency_keywords[] = {
 	{k_frequency_never, "never"},   {k_frequency_rare, "rare"},       {k_frequency_seldom, "seldom"},
 	{k_frequency_common, "common"}, {k_frequency_usually, "usually"},
 };
 
-DATA(0x00aaa3c8)
+DATA_AT(0x00aaa3c8)
 t_enum_map<t_frequency_type> k_frequency_keyword_map(
 	k_frequency_keywords, k_frequency_keywords + ELEMENTS_OF(k_frequency_keywords), k_frequency_count,
 	k_frequency_none);
 
 } // namespace
 
-DATA(0x00a5f830)
+DATA_AT(0x00a5f830)
 static char const* k_section_keywords[] = {"terrain", "adjacent", "overlap"};
-DATA(0x00982ab8)
+DATA_AT(0x00982ab8)
 static int const k_terrain_weights[k_frequency_count] = {0, 5, 10, 20, 30};
-DATA(0x00982acc)
+DATA_AT(0x00982acc)
 static int const k_adjacent_weights[k_frequency_count] = {k_never, 0, 10, 30, 100};
-DATA(0x00982ae0)
+DATA_AT(0x00982ae0)
 static int const k_overlap_weights[k_frequency_count] = {k_never, 0, 10, 30, 30};
 
 enum t_weight_section
@@ -93,14 +93,14 @@ t_obstacle_placer_data::t_obstacle_placer_data()
 VA(0x00608a70, 0x28d)
 std::vector<t_combat_header_obstacle_data> const& get_obstacle_data()
 {
-	DATA(0x00aaa3b0)
+	DATA_AT(0x00aaa3b0)
 	static std::vector<t_combat_header_obstacle_data> s_obstacles;
-	DATA(0x00aaa420)
+	DATA_AT(0x00aaa420)
 	static bool                                       s_is_read = false;
 
 	if (!s_is_read)
 	{
-		DATA(0x00aaa388)
+		DATA_AT(0x00aaa388)
 #line 113
 		static t_profile_marker                s_browse_marker("Browse resource file", format_string("%s(%d)", __FILE__, __LINE__));
 		t_profile_timer                        timer(s_browse_marker, true);
@@ -241,9 +241,9 @@ static void read_weights(t_obstacle_weighting* weights)
 VA(0x00608d60, 0x43)
 t_obstacle_weighting const& get_weighting(t_obstacle_type type)
 {
-	DATA(0x00aa7110)
+	DATA_AT(0x00aa7110)
 	static t_obstacle_weighting s_weights[k_obstacle_type_count];
-	DATA(0x00aaa421)
+	DATA_AT(0x00aaa421)
 	static bool                 s_weights_read = false;
 
 	if (!s_weights_read)
@@ -694,7 +694,7 @@ VA(0x0060a680, 0x469)
 void t_combat_obstacle_placer::execute()
 {
 	t_map_point_2d point;
-	DATA(0x00aa70e0)
+	DATA_AT(0x00aa70e0)
 #line 760
 	static t_profile_marker s_place_marker("Place obstacles", format_string("%s(%d)", __FILE__, __LINE__));
 	t_profile_timer         timer(s_place_marker, true);

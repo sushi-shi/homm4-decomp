@@ -242,7 +242,7 @@ public:
 	t_abstract_tile_vertex()
 		: m_height(0)
 	{
-		DATA(0x00ad4174)
+		DATA_AT(0x00ad4174)
 		static int const k_default_light = compute_default_light();
 
 		m_light = k_default_light;

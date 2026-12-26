@@ -21,7 +21,7 @@
 
 namespace
 {
-	DATA(0x00a97f14)
+	DATA_AT(0x00a97f14)
 	t_object_registration<t_adv_tavern> const k_registration(k_adv_object_tavern);
 }
 

@@ -3,7 +3,7 @@
 #include "path_arrow.h"
 
 // By the color, the turn to the next direction and the first direction.
-DATA(0x00a76430)
+DATA_AT(0x00a76430)
 static char const* k_model_names[k_path_arrow_color_count][k_direction_count][k_direction_count + 1] =
 {
 	{

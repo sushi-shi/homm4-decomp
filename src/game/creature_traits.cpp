@@ -73,7 +73,7 @@ namespace
 	};
 
 	// The creatures of the six kinds of towns.
-	DATA(0x009853d0)
+	DATA_AT(0x009853d0)
 	t_dwelling_creature const k_dwelling_creatures[] = {
 		{ k_building_dwelling_1, k_creature_squire },
 		{ k_building_dwelling_2, k_creature_crossbowman },
@@ -126,7 +126,7 @@ namespace
 	};
 	int const                 k_dwelling_creature_count = ELEMENTS_OF(k_dwelling_creatures);
 
-	DATA(0x00985550)
+	DATA_AT(0x00985550)
 	t_creature_type const k_gathering_storm_creatures[] = {
 		k_creature_goblin_knight,
 		k_creature_evil_sorceress,
@@ -135,7 +135,7 @@ namespace
 	};
 	int const             k_gathering_storm_count = ELEMENTS_OF(k_gathering_storm_creatures);
 
-	DATA(0x00985560)
+	DATA_AT(0x00985560)
 	t_creature_type const k_winds_of_war_creatures[] = {
 		k_creature_catapult,
 		k_creature_frenzied_gnasher,
@@ -143,14 +143,14 @@ namespace
 	};
 	int const             k_winds_of_war_count = ELEMENTS_OF(k_winds_of_war_creatures);
 
-	DATA(0x00ab1f30)
+	DATA_AT(0x00ab1f30)
 	t_creature_traits k_creature_traits[k_creature_count];
 
-	DATA(0x00ab1f28)
+	DATA_AT(0x00ab1f28)
 	t_pointer_cache<t_table> g_creature_table("creatures");
 }
 
-DATA(0x00ab1960)
+DATA_AT(0x00ab1960)
 static t_abilities const k_abilities[] = {
 	t_abilities(k_creature_air_elemental, k_ability_flying, k_ability_elemental, k_ability_insubstantial),
 	t_abilities(k_creature_archangel, k_ability_flying, k_ability_resurrection),
@@ -228,19 +228,19 @@ static t_abilities const k_abilities[] = {
 	t_abilities(k_creature_mega_dragon, k_ability_arc_breath_attack, k_ability_magic_resistance),
 };
 
-DATA(0x00ab1958)
+DATA_AT(0x00ab1958)
 static t_bitmap_group_cache const k_portraits_52("icons.creatures.52");
 
-DATA(0x00ab1950)
+DATA_AT(0x00ab1950)
 static t_bitmap_group_cache const k_portraits_82("icons.creatures.82");
 
 // The keywords of the creatures are the names of their portraits.
 VA(0x00656250, 0x209)
 static std::vector<t_string_pair> const& get_definitions()
 {
-	DATA(0x00ab1938)
+	DATA_AT(0x00ab1938)
 	static std::vector<t_string_pair> s_definitions;
-	DATA(0x00ab5ff0)
+	DATA_AT(0x00ab5ff0)
 	static bool s_definitions_made = false;
 
 	t_string_pair pair;
@@ -325,7 +325,7 @@ static void set_creature_dwellings()
 
 static t_bitmap_pool& get_portraits_52()
 {
-	DATA(0x00ab1910)
+	DATA_AT(0x00ab1910)
 	static t_bitmap_pool s_portraits_52(&k_portraits_52, get_definitions().begin(), get_definitions().end());
 
 	return s_portraits_52;
@@ -341,7 +341,7 @@ static void set_portraits()
 VA(0x006555c0, 0x9cf)
 static void read_traits()
 {
-	DATA(0x00ab5ff1)
+	DATA_AT(0x00ab5ff1)
 	static bool s_creatures_read = false;
 
 	if (s_creatures_read)
@@ -467,7 +467,7 @@ std::string get_creature_name(t_creature_type type, int count, bool with_article
 
 static t_bitmap_pool& get_portraits_82()
 {
-	DATA(0x00ab18e8)
+	DATA_AT(0x00ab18e8)
 	static t_bitmap_pool s_portraits_82(&k_portraits_82, get_definitions().begin(), get_definitions().end());
 
 	return s_portraits_82;
@@ -580,7 +580,7 @@ bool is_sea_creature(t_creature_type type)
 
 static t_creature_spell_library const& get_creature_spells()
 {
-	DATA(0x00ab10c8)
+	DATA_AT(0x00ab10c8)
 	static t_creature_spell_library const s_creature_spells;
 
 	return s_creature_spells;
@@ -601,9 +601,9 @@ t_spell get_default_spell(t_creature_type type)
 VA(0x00656fc0, 0x17a)
 t_missile_type get_missile_type(t_creature_type type)
 {
-	DATA(0x00ab0fa0)
+	DATA_AT(0x00ab0fa0)
 	static t_missile_type s_missiles[k_creature_count];
-	DATA(0x00ab5ff2)
+	DATA_AT(0x00ab5ff2)
 	static bool s_missiles_set = false;
 
 	if (!s_missiles_set)
@@ -643,7 +643,7 @@ t_missile_type get_missile_type(t_creature_type type)
 	return s_missiles[type];
 }
 
-DATA(0x00ab0d48)
+DATA_AT(0x00ab0d48)
 static t_external_string const k_army_size_names[][k_article_type_count] = {
 	{ t_external_string("few.creatures"), t_external_string("few.a.creatures"), t_external_string("few.the.creatures") },
 	{ t_external_string("several.creatures"), t_external_string("several.a.creatures"), t_external_string("several.the.creatures") },

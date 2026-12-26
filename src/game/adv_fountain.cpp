@@ -27,7 +27,7 @@ namespace
 		k_pool_of_power
 	};
 
-	DATA(0x00a8f018)
+	DATA_AT(0x00a8f018)
 	t_object_registration<t_adv_fountain> const k_registration(k_adv_object_fountain);
 
 	// Retail bug: here, below and in the dialog the two spells count as 20 percent more. They give

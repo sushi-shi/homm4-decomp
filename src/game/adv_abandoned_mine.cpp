@@ -40,7 +40,7 @@ namespace
 	int const k_map_version = 1;
 	int const k_version = 4;
 
-	DATA(0x00971968)
+	DATA_AT(0x00971968)
 	float const k_maximum_loss = 0.95f;
 
 	t_object_registration<t_adv_abandoned_mine> registration(k_adv_object_abandoned_mine);

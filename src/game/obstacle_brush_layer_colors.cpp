@@ -16,9 +16,9 @@ enum t_color_channel
 
 // Red, green and blue. The first color itself is not used: layer i of `count` layers gets what lies
 // (i + 1) / count of the way to the last one.
-DATA(0x0098d940)
+DATA_AT(0x0098d940)
 static int const k_first_color[k_color_channel_count] = { 0, 99, 100 };
-DATA(0x0098d94c)
+DATA_AT(0x0098d94c)
 static int const k_last_color[k_color_channel_count] = { 0, 253, 255 };
 
 // Evidence: the calls that the game keeps show that three small functions stood in the

@@ -19,10 +19,10 @@
 
 namespace
 {
-	DATA(0x00974e18)
+	DATA_AT(0x00974e18)
 	float const k_ai_value = 3000.0f;
 
-	DATA(0x00a8f030)
+	DATA_AT(0x00a8f030)
 	t_register_with_type<t_adv_keymaster_tent> const k_registration(k_adv_object_keymaster_tent);
 }
 

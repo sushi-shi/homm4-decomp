@@ -47,12 +47,12 @@ namespace
 		int              expansion; // 0: the first game, 1: The Gathering Storm
 	}; // SIZE(t_artifact_properties, 0x68)
 
-	DATA(0x00a58038)
+	DATA_AT(0x00a58038)
 	char const* k_file_keywords[k_file_count] = { "armor", "item", "special", "weapon" };
 }
 
 // Artifacts that have a name, but are no part of the finished game.
-DATA(0x0097c608)
+DATA_AT(0x0097c608)
 static t_artifact_type const k_cut_artifacts[] =
 {
 	k_artifact_holy_crown,
@@ -96,7 +96,7 @@ static t_artifact_type const k_cut_artifacts[] =
 	k_artifact_victory_banner,
 	k_artifact_boots_of_levitation,
 };
-DATA(0x0097c6a8)
+DATA_AT(0x0097c6a8)
 static t_artifact_type const k_gathering_storm_artifacts[] =
 {
 	k_artifact_cloak_of_darkness,
@@ -119,9 +119,9 @@ static t_artifact_type const k_gathering_storm_artifacts[] =
 
 // The table has the names of a scroll and a parchment with a spell. These two are
 // for the kinds of artifacts.
-DATA(0x00aa0af8)
+DATA_AT(0x00aa0af8)
 static t_external_string const k_scroll_text("scroll.artifact");
-DATA(0x00aa0ae0)
+DATA_AT(0x00aa0ae0)
 static t_external_string const k_parchment_text("parchment.artifact");
 
 VA(0x00550820, 0x8b)
@@ -140,9 +140,9 @@ static t_artifact_properties const& get_properties(t_artifact_type artifact)
 {
 	assert(artifact >= 0 && artifact < k_artifact_type_count);
 
-	DATA(0x00a9a618)
+	DATA_AT(0x00a9a618)
 	static t_artifact_properties s_properties[k_artifact_type_count];
-	DATA(0x00aa0b0c)
+	DATA_AT(0x00aa0b0c)
 	static bool                  s_properties_read = false;
 
 	if (!s_properties_read)
@@ -228,9 +228,9 @@ t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 {
 	assert(!is_cut(artifact));
 
-	DATA(0x00a9a5f0)
+	DATA_AT(0x00a9a5f0)
 	static t_bitmap_pool        s_icons;
-	DATA(0x00a9a5d0)
+	DATA_AT(0x00a9a5d0)
 	static t_bitmap_group_cache s_icon_groups[k_file_count] =
 	{
 		t_bitmap_group_cache("icons.artifacts.armor"),
@@ -238,7 +238,7 @@ t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 		t_bitmap_group_cache("icons.artifacts.special"),
 		t_bitmap_group_cache("icons.artifacts.weapon")
 	};
-	DATA(0x00aa0b0d)
+	DATA_AT(0x00aa0b0d)
 	static bool s_icons_ready = false;
 
 	if (!s_icons_ready)
@@ -350,9 +350,9 @@ t_spell get_potion_effect(t_artifact_type artifact)
 		t_spell         effect;
 	};
 
-	DATA(0x00a9a1f0)
+	DATA_AT(0x00a9a1f0)
 	static t_spell s_effects[k_artifact_type_count];
-	DATA(0x00aa0b0e)
+	DATA_AT(0x00aa0b0e)
 	static bool    s_effects_ready = false;
 
 	if (!s_effects_ready)

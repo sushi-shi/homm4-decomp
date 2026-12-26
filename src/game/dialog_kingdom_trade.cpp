@@ -22,7 +22,7 @@
 #include "text_window.h"
 
 t_bitmap_group_cache k_kingdom_trade_bitmaps("dialog.kindom_trade");
-DATA(0x00ab9318)
+DATA_AT(0x00ab9318)
 static t_external_string const k_text_allies("allies.kingdom_trade");
 
 VA(0x006bc4c0, 0xbc)

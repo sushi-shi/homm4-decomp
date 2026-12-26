@@ -25,7 +25,6 @@
 #include <vector>
 
 #include "adv_map_point.h"
-#include "owned_array.h"
 #include "owned_ptr.h"
 #include "terrain.h"
 

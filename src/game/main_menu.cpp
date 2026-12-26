@@ -59,7 +59,6 @@
 #include "new_map_dialog.h"
 #include "new_map_options_dialog.h"
 #include "options_dialog.h"
-#include "owned_array.h"
 #include "owned_ptr.h"
 #include "password_entry_listener.h"
 #include "player.h"

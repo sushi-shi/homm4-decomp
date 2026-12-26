@@ -16,7 +16,6 @@
 #include "menu_commands.h"
 #include "operating_system_interface.h"
 #include "override_input_handler.h"
-#include "owned_array.h"
 #include "owned_ptr.h"
 #include "screen_resolution.h"
 #include "shared_ptr.h"

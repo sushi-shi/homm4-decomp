@@ -1,4 +1,0 @@
-# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
-name	hash	note
-t_hero_carryover_data::get_player_color() const	11ccde1f16de	new in Complete: a carryover holds the heroes of several players
-t_hero_carryover_data::set_player_color(t_player_color)	7bbdab4ae8d6	new in Complete: a carryover holds the heroes of several players

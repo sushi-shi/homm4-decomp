@@ -7,3 +7,5 @@ t_carryover_data::clear()	c26439029e0b	0x5bcb20: reference to the element of m_a
 t_carryover_data::get_scenario_score(int) const	84d498aa9cc1	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::get_scenario_score_count() const	2870cb3f294c	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::t_carryover_data()	b4f911769096	0x5bcb20: reference to the element of m_artifacts
+t_hero_carryover_data::get_player_color() const	11ccde1f16de	new in Complete: a carryover holds the heroes of several players
+t_hero_carryover_data::set_player_color(t_player_color)	7bbdab4ae8d6	new in Complete: a carryover holds the heroes of several players

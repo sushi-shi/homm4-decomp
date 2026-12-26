@@ -2,7 +2,7 @@
 name	hash	note
 t_owned_array::get() const	618b4fe1fb8a	equal to 2002
 t_owned_array::operator[](int) const	4c7f2e93aa2e	equal to 2002
-t_owned_array::reset(t_type *)	25657a74a647	open; not looked at again on 25 December; untried: nothing beyond the note; before: open: 3 bytes in front of the assert, which stands behind line 127 of its file in 2002; t_owned_ptr::reset has a line before 128 there. Perhaps the class stood behind t_owned_ptr in owned_ptr.h
+t_owned_array::reset(t_type *)	25657a74a647	equal to 2002, also the line of the assertion, since it stands behind t_owned_ptr in owned_ptr.h: the debug build has no path of an owned_array.h
 t_owned_array::swap(t_owned_array<t_type> &)	a6e8cb8bf3c7	equal to 2002
 t_owned_array::t_owned_array<t_type>(t_type *)	020f139a580d	equal to 2002
 t_owned_array::~t_owned_array<t_type>()	23b5822e428a	equal to 2002

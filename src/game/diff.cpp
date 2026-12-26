@@ -3,7 +3,7 @@
 #include "diff.h"
 
 #include "memory_buffer.h"
-#include "owned_array.h"
+#include "owned_ptr.h"
 #include "streambuf_operators.h"
 #include "va.h"
 

@@ -5,7 +5,6 @@
 #include <algorithm>
 
 #include "enum_operators.h"
-#include "hero_carryover_data.h"
 #include "hero_class_properties.h"
 #include "spell_set.h"
 #include "streambuf_operators.h"

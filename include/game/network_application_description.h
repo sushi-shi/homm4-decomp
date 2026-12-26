@@ -7,7 +7,7 @@
 
 #include <string>
 
-#include "owned_array.h"
+#include "owned_ptr.h"
 
 struct _DPN_APPLICATION_DESC;
 

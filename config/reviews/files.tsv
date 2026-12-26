@@ -8,12 +8,11 @@ include/game/abbreviate_number.h	0	0
 src/game/abstract_adv_object.cpp	10	0	
 include/game/abstract_adv_object.h	0	0	
 src/game/abstract_adventure_map.cpp	83	5	stamp_object_image: other_object_pos stands in front of the loop, against the debug build
-include/game/abstract_adventure_map.h	5	0	
+include/game/abstract_adventure_map.h	8	0	
 src/game/abstract_bitmap.cpp	6	0	
 include/game/abstract_bitmap.h	20	0	
 src/game/abstract_adv_actor.cpp	48	1	
 include/game/abstract_adv_object_visitor.h	1	0	
-include/game/abstract_adventure_tile.h	3	0	
 include/game/abstract_combat_ai_action.h	5	0	read twice
 src/game/abstract_combat_ai_spell_action.cpp	4	0	read twice
 include/game/abstract_combat_ai_spell_action.h	6	0	read twice
@@ -409,7 +408,7 @@ include/game/caravan_memory_cache.h	0	0	-
 src/game/caravan_memory_cache.cpp	16	0	read twice
 include/game/caravan_set.h	1	0	-
 src/game/caravan_set.cpp	8	0	read twice
-include/game/carryover_data.h	5	0	the hero lists are heaps: said at the members
+include/game/carryover_data.h	37	0	the hero lists are heaps: said at the members
 src/game/carryover_data.cpp	37	1	new Retail bug: append and distribute_human_heroes break the heaps; k_town_none and k_hero_class_none for -1; read twice
 include/game/carryover_hero.h	0	0	-
 src/game/carryover_hero.cpp	5	0	new Retail bug in place(): the hero is not recorded as used; read twice
@@ -807,7 +806,6 @@ src/game/help_balloon.cpp	4	0	-
 # 6: hero to new_map_dialog
 include/game/hero.h	30	0	read twice
 src/game/hero.cpp	169	7	read twice; preplacement: which function the assertion of 2002 asks is not known; check_level, learn_skill and update_class have other parameters in 2002 and are not compiled in its form
-include/game/hero_carryover_data.h	32	0	
 include/game/hero_class.h	0	0	
 include/game/hero_class_properties.h	0	0	
 src/game/hero_class_properties.cpp	22	2	read twice
@@ -975,7 +973,6 @@ include/game/obelisk_reward_type.h	0	0	-
 include/game/object_registration.h	6	0	-
 include/game/obstacle_type.h	0	0	-
 include/game/offense_type.h	0	0	-
-include/game/old_terrain_type.h	1	0	-
 include/game/open_gate_animation.h	0	0	-
 include/game/operating_system_interface.h	0	0	-
 include/game/options.h	0	0	-
@@ -986,8 +983,7 @@ include/game/override_input_handler.h	1	0	-
 include/game/ownable_event.h	13	0	-
 include/game/ownable_garrisonable_adv_object.h	4	0	-
 include/game/owned_adv_object.h	3	0	-
-include/game/owned_array.h	6	0	-
-include/game/owned_ptr.h	10	0	-
+include/game/owned_ptr.h	16	0	-
 include/game/owned_scriptable_adv_object.h	1	0	-
 include/game/paint_surface.h	6	0	-
 include/game/palette_creator.h	0	0	-
@@ -1357,9 +1353,9 @@ src/game/table.cpp	3	0	-
 include/game/teleport_ability.h	0	0	-
 src/game/teleport_ability.cpp	2	0	-
 src/game/teleport_spell.cpp	10	0	-
-include/game/terrain.h	1	0	-
+include/game/terrain.h	3	0	-
 src/game/terrain.cpp	14	0	-
-include/game/terrain_type.h	1	0	-
+include/game/terrain_type.h	0	0	-
 include/game/text_edit_window.h	3	0	-
 src/game/text_edit_window.cpp	16	0	-
 include/game/text_window.h	12	0	-

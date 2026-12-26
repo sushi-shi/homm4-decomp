@@ -7,7 +7,7 @@
 #include "battlefield_window.h"
 #include "combat_area_shader_map.h"
 #include "combat_window.h"
-#include "owned_array.h"
+#include "owned_ptr.h"
 #include "shared_array.h"
 #include "va.h"
 

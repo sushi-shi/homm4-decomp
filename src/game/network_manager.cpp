@@ -13,7 +13,7 @@
 #include "game_time.h"
 #include "main_window.h"
 #include "network_message_processor.h"
-#include "owned_array.h"
+#include "owned_ptr.h"
 #include "streambuf_operators.h"
 #include "va.h"
 #include "zlib.h"

@@ -33,7 +33,7 @@
 #include "enum_operators.h"
 #include "external_string.h"
 #include "get_artifact_damage_modifier.h"
-#include "hero_carryover_data.h"
+#include "carryover_data.h"
 #include "hero_class_properties.h"
 #include "hero_events.h"
 #include "hero_messages.h"

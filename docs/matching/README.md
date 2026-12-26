@@ -509,8 +509,8 @@ What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`
 `cross_campaign_carryover.h`.
 
 `abstract_adventure_map.h` had two causes at once, which hid each other. It only names `t_apply_height_map_result`, whose
-`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `abstract_adventure_tile.h` and
-`adventure_map_view_cell.h` behind all others, 1 each. With both, 299 units have all numbers of 2002, with one of them 257 at
+`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `isometric_map.h` and
+`adventure_map_view_cell.h` behind all others. With both, 299 units have all numbers of 2002, with one of them 257 at
 most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
 
 Two differences can cancel each other. Six units had all numbers of 2002 without `ai_town_data_cache.h` in `adventure_path_finder.h`,

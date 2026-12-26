@@ -1,6 +1,6 @@
 # Written by `homm4 name-review --write`; do not edit. The names that no witness of the original has: docs/cleanup/name-review.md.
 kind	name	file	hint
-function	t_abstract_adventure_tile::is_ocean	include/game/abstract_adventure_tile.h	-
+function	t_abstract_adventure_tile::is_ocean	include/game/abstract_adventure_map.h	-
 function	t_adv_conservatory::set_allowed_spells	include/game/adv_blacksmith.h	-
 function	t_adv_conservatory::set_required_spells	include/game/adv_blacksmith.h	-
 function	t_adventure_frame::can_act	include/game/adventure_frame.h	-
@@ -40,6 +40,8 @@ function	t_campaign_position_choice::get_text	include/game/campaign_position_cho
 function	t_campaign_position_choice::has_custom_text	include/game/campaign_position_choice.h	-
 function	t_campaign_position_choice::is_enabled	include/game/campaign_position_choice.h	-
 function	t_caravan::get_id	include/game/caravan.h	-
+function	t_hero_carryover_data::get_player_color	include/game/carryover_data.h	-
+function	t_hero_carryover_data::set_player_color	include/game/carryover_data.h	-
 function	t_chat_processor::add_window	include/game/chat_window.h	-
 function	t_chat_processor::get_text	include/game/chat_window.h	-
 function	t_chat_processor::remove_window	include/game/chat_window.h	-
@@ -77,8 +79,6 @@ function	t_dialog_password::get_password	include/game/dialog_password.h	-
 function	t_external_string::is_found	include/game/external_string.h	-
 function	t_flag_guard::release	include/game/flag_guard.h	-
 function	discard_1st_argument	include/game/handler.h	-
-function	t_hero_carryover_data::get_player_color	include/game/hero_carryover_data.h	-
-function	t_hero_carryover_data::set_player_color	include/game/hero_carryover_data.h	-
 function	t_network_manager::get_local_player_id	include/game/network_manager.h	-
 function	t_network_manager::get_max_payload	include/game/network_manager.h	-
 function	t_network_manager::set_max_payload	include/game/network_manager.h	-
@@ -2695,7 +2695,6 @@ enumerator	t_obstacle_type::k_obstacle_type_count	include/game/obstacle_type.h	-
 enumerator	t_offense_type::k_offense_melee	include/game/offense_type.h	text: melee
 enumerator	t_offense_type::k_offense_ranged	include/game/offense_type.h	text: ranged
 enumerator	t_offense_type::k_offense_spell	include/game/offense_type.h	-
-enumerator	t_old_terrain_type::k_old_terrain_count	include/game/old_terrain_type.h	-
 enumerator	-::k_column_width	include/game/overlay_adv_object_image.h	text: column_width
 enumerator	t_garrison_scriptable_event::k_garrison_event_begin_combat	include/game/ownable_garrisonable_adv_object.h	-
 enumerator	t_garrison_scriptable_event::k_garrison_event_entered	include/game/ownable_garrisonable_adv_object.h	-
@@ -3383,6 +3382,7 @@ enumerator	t_stat_type::k_stat_type_count	include/game/stat_type.h	-
 enumerator	t_stat_type::k_stat_unknown_15	include/game/stat_type.h	-
 enumerator	t_stat_type::k_stat_unknown_3	include/game/stat_type.h	-
 enumerator	t_stat_type::k_stat_volcanic_mastery	include/game/stat_type.h	-
+enumerator	t_old_terrain_type::k_old_terrain_count	include/game/terrain.h	-
 enumerator	t_road_type::k_road_cobblestone	include/game/terrain.h	-
 enumerator	t_road_type::k_road_dirt	include/game/terrain.h	text: dirt
 enumerator	t_road_type::k_road_gravel	include/game/terrain.h	-
@@ -5963,7 +5963,7 @@ member	t_abstract_adventure_map::t_apply_height_map_result::height_changes	inclu
 member	t_abstract_adventure_map::t_apply_height_map_result::points	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::num_levels	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::terrain_random_seed	include/game/abstract_adventure_map.h	-
-member	t_abstract_adventure_tile::m_intersecting_object_ids	include/game/abstract_adventure_tile.h	-
+member	t_abstract_adventure_tile::m_intersecting_object_ids	include/game/abstract_adventure_map.h	-
 member	t_abstract_bitmap::m_data_ptr	include/game/abstract_bitmap.h	get_data_ptr
 member	t_abstract_bitmap::m_height	include/game/abstract_bitmap.h	get_height
 member	t_abstract_bitmap::m_pitch	include/game/abstract_bitmap.h	get_pitch
@@ -7228,6 +7228,22 @@ member	t_carryover_data::m_artifacts	include/game/carryover_data.h	-
 member	t_carryover_data::m_heroes	include/game/carryover_data.h	-
 member	t_carryover_data::m_human_heroes	include/game/carryover_data.h	-
 member	t_carryover_data::m_scenario_scores	include/game/carryover_data.h	-
+member	t_hero_carryover_data::m_alignment	include/game/carryover_data.h	get_alignment
+member	t_hero_carryover_data::m_artifacts	include/game/carryover_data.h	-
+member	t_hero_carryover_data::m_backpack	include/game/carryover_data.h	get_backpack
+member	t_hero_carryover_data::m_biography	include/game/carryover_data.h	get_biography
+member	t_hero_carryover_data::m_biography_id	include/game/carryover_data.h	get_biography_id
+member	t_hero_carryover_data::m_bonuses	include/game/carryover_data.h	set_bonuses
+member	t_hero_carryover_data::m_class	include/game/carryover_data.h	get_class
+member	t_hero_carryover_data::m_experience	include/game/carryover_data.h	get_experience
+member	t_hero_carryover_data::m_is_male	include/game/carryover_data.h	is_male
+member	t_hero_carryover_data::m_is_named_by_map	include/game/carryover_data.h	is_named_by_map
+member	t_hero_carryover_data::m_name	include/game/carryover_data.h	get_name
+member	t_hero_carryover_data::m_player_color	include/game/carryover_data.h	-
+member	t_hero_carryover_data::m_portrait_id	include/game/carryover_data.h	get_portrait_id
+member	t_hero_carryover_data::m_skills	include/game/carryover_data.h	-
+member	t_hero_carryover_data::m_spellbook	include/game/carryover_data.h	get_spellbook
+member	t_hero_carryover_data::m_use_spellcaster_model	include/game/carryover_data.h	use_spellcaster_model
 member	t_scenario_score::days	include/game/carryover_data.h	-
 member	t_scenario_score::score	include/game/carryover_data.h	-
 member	t_carryover_hero::m_built_in_events	include/game/carryover_hero.h	-
@@ -8504,22 +8520,6 @@ member	t_hero::m_visited	include/game/hero.h	has_visited
 member	t_hero::m_was_named_by_map	include/game/hero.h	was_named_by_map
 member	t_hero::m_well_recharge_level	include/game/hero.h	get_well_recharge_level
 member	t_hero::m_wounds	include/game/hero.h	get_wounds
-member	t_hero_carryover_data::m_alignment	include/game/hero_carryover_data.h	get_alignment
-member	t_hero_carryover_data::m_artifacts	include/game/hero_carryover_data.h	-
-member	t_hero_carryover_data::m_backpack	include/game/hero_carryover_data.h	get_backpack
-member	t_hero_carryover_data::m_biography	include/game/hero_carryover_data.h	get_biography
-member	t_hero_carryover_data::m_biography_id	include/game/hero_carryover_data.h	get_biography_id
-member	t_hero_carryover_data::m_bonuses	include/game/hero_carryover_data.h	set_bonuses
-member	t_hero_carryover_data::m_class	include/game/hero_carryover_data.h	get_class
-member	t_hero_carryover_data::m_experience	include/game/hero_carryover_data.h	get_experience
-member	t_hero_carryover_data::m_is_male	include/game/hero_carryover_data.h	is_male
-member	t_hero_carryover_data::m_is_named_by_map	include/game/hero_carryover_data.h	is_named_by_map
-member	t_hero_carryover_data::m_name	include/game/hero_carryover_data.h	get_name
-member	t_hero_carryover_data::m_player_color	include/game/hero_carryover_data.h	-
-member	t_hero_carryover_data::m_portrait_id	include/game/hero_carryover_data.h	get_portrait_id
-member	t_hero_carryover_data::m_skills	include/game/hero_carryover_data.h	-
-member	t_hero_carryover_data::m_spellbook	include/game/hero_carryover_data.h	get_spellbook
-member	t_hero_carryover_data::m_use_spellcaster_model	include/game/hero_carryover_data.h	use_spellcaster_model
 member	t_hero_keyword_replacer::m_artifact_count	include/game/hero_keyword_replacer.h	-
 member	t_hero_keyword_replacer::m_hero_count	include/game/hero_keyword_replacer.h	-
 member	t_hero_keyword_replacer::m_skill_count	include/game/hero_keyword_replacer.h	-
@@ -9101,7 +9101,7 @@ member	t_ownable_garrisonable_adv_object::m_timed_events	include/game/ownable_ga
 member	t_ownable_garrisonable_adv_object::m_triggerable_events	include/game/ownable_garrisonable_adv_object.h	-
 member	t_owned_adv_object::m_initial_color	include/game/owned_adv_object.h	-
 member	t_owned_adv_object::m_scouting_range	include/game/owned_adv_object.h	get_scouting_range
-member	t_owned_array::m_array	include/game/owned_array.h	-
+member	t_owned_array::m_array	include/game/owned_ptr.h	-
 member	t_owned_ptr::m_ptr	include/game/owned_ptr.h	-
 member	t_owned_scriptable_adv_object::m_events	include/game/owned_scriptable_adv_object.h	-
 member	t_paint_surface::m_is_changed	include/game/paint_surface.h	-

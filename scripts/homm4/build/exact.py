@@ -430,12 +430,14 @@ def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tu
     return found
 
 
-def order() -> list[tuple[str, ...]]:
-    """The rows of order.tsv, from the last exact link: as few as possible. An adjustor without a place of its own has 0x0 as rva."""
+def order(fold: list[tuple]) -> list[tuple[str, ...]]:
+    """The rows of order.tsv, from the last exact link: as few as possible. An adjustor without a place of its own has 0x0 as rva.
+    `fold`: every choice among equal functions, also those that fold.tsv leaves out because the stock LINK makes them by itself: each
+    says which copy of a unit stands where, and LINK's map does not."""
     laid, rows = Laid(Beside(link_diff.Images(FOLDER))), []
     mine = laid.beside.mine
     where = {key: here for here, names in mine.names.items() for key in names}
-    kept = {(row["unit"], row["name"]): int(row["rva"], 16) for row in tsv.read(FOLD)}
+    kept = {(unit, name): int(rva, 16) for rva, unit, name in fold}
     for unit in laid.beside.images.units:
         object_ = coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
         found, functions = defaultdict(list), []
@@ -660,7 +662,7 @@ def run(names: str, write: bool) -> int:
         if code or again or not write:
             break
         with timed("order"):
-            changed = tsv.write(ORDER, ["rva", "unit", "section", "name", "behind", "was"], order(), ORDER_HEAD)
+            changed = tsv.write(ORDER, ["rva", "unit", "section", "name", "behind", "was"], order(fold), ORDER_HEAD)
             exact_page.write(list(tsv.read(ORDER)), list(tsv.read(MARKS)) if MARKS.is_file() else [])
             if not changed:
                 break

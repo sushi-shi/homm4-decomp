@@ -35,6 +35,8 @@ EQUAL, SIZE, CALLS, UNUSED, NEW, ABSENT = VERDICTS = (
 #: Said of the two initializers of <locale>'s statics in a unit whose debug object lacks them.
 HEADER = "precompiled.h came after the debug build"
 OTHER = "other parameters there"
+#: So many lines at most does Complete have in front of an assertion that stood before line 128 in 2002.
+FEW = 32
 #: A function of a class or of its own, constructors too: not the templates, whose arguments are a part of the name.
 SCOPED = re.compile(r"\?(?:\?[01])?[a-z_]\w*@(?:[\w%:.\\?]+@)*@", re.I)
 
@@ -46,6 +48,13 @@ class Compiled:
     kind: str
     size: int
     calls: tuple[tuple[int, str], ...]      # offset of the relative field, the name it refers to
+    lines: tuple[tuple[int, int], ...] = () # offset of the call of an assertion, the line it hands over
+
+    def renumbers(self, at: int, more: int) -> bool:
+        """Whether the line of the assertion at `at` can make it `more` bytes longer in 2002: the push of a number
+        above 127 takes 3 bytes more. The sources of 2002 are those of today but for some lines: 540 was never below 128."""
+        line = dict(self.lines).get(at)
+        return line is not None and (more == 3 and line < 128 or more == -3 and 128 <= line < 128 + FEW)
 
 
 @dataclass(frozen=True, slots=True)
@@ -86,7 +95,7 @@ def renumbered(ours: Compiled, debug: Shape) -> Compiled:
         return ours
     moved, shift = [], 0
     for (at, name), there in zip(ours.calls, debug.calls):
-        if name == "__assert" and abs(there - at - shift) == 3:
+        if ours.renumbers(at, there - at - shift):
             shift = there - at
         moved.append((at + shift, name))
     return replace(ours, size=ours.size + shift, calls=tuple(moved))
@@ -115,8 +124,16 @@ def compiled(object_: coff.Coff) -> list[Compiled]:
                     else "static" if symbol.storage == coff.STATIC else "ordinary")
             found.append(Compiled(symbol.name, kind, end - symbol.value, tuple(sorted(
                 (fixup.offset - symbol.value, fixup.symbol.name) for fixup in section.relocations
-                if fixup.kind == coff.REL32 and symbol.value <= fixup.offset < end))))
+                if fixup.kind == coff.REL32 and symbol.value <= fixup.offset < end)), tuple(
+                    (fixup.offset - symbol.value, pushed_line(section.data, fixup.offset)) for fixup in section.relocations
+                    if fixup.symbol.name == "__assert" and symbol.value <= fixup.offset < end)))
     return found
+
+
+def pushed_line(code: bytes, call: int) -> int:
+    """The line that the assertion whose call has its field at `call` hands over, in front of two pushes of an address."""
+    push = call - 1 - 10
+    return code[push - 1] if code[push - 2] == 0x6A else int.from_bytes(code[push - 4:push], "little")
 
 
 @cache
@@ -445,18 +462,18 @@ def apart(row: Row) -> list[Stretch]:
     for i, a, j, b in aligned(here, there):
         ours, theirs = tuple(here[i:i + a]), tuple(there[j:j + b])
         more = sum(theirs) - sum(at for at, _ in ours)
-        if a != b or more and not (abs(more) == 3 and ours[0][1] == "__assert"):
+        if a != b or more and not row.ours.renumbers(places[i + a], more):
             found.append(Stretch(places[i], places[i + a], ours, theirs, more))
     return found
 
 
 def lines(row: Row) -> list[tuple[int, int]]:
-    """The assertions whose stretch is 3 bytes longer or shorter there, which `apart` leaves out: our call, and the bytes more."""
+    """The assertions that stand on another line there, which `apart` leaves out: our call, and the bytes more."""
     ours, debug = [at for at, _ in row.ours.calls], list(row.debug.calls)
     if len(ours) != len(debug):
         return []
-    return [(at, more) for (at, name), before, there, front in zip(row.ours.calls, [0, *ours], debug, [0, *debug])
-            if name == "__assert" and (more := there - front - at + before)]
+    return [(at, more) for at, before, there, front in zip(ours, [0, *ours], debug, [0, *debug])
+            if (more := there - front - at + before) and row.ours.renumbers(at, more)]
 
 
 def code_of(row: Row, object_: coff.Coff | None = None) -> bytes:

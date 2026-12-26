@@ -56,4 +56,4 @@ t_abstract_combat_creature::write(std::streambuf &) const	69ef8bada80a	equal to 
 t_abstract_target::belongs_to(bool) const	471923a36e09	equal to 2002
 t_abstract_target::controlled_by(bool) const	471923a36e09	equal to 2002
 t_abstract_target::is_active(t_spell) const	471923a36e09	equal to 2002
-write_immunity_map(std::streambuf &, const t_abstract_combat_creature::t_immunity_map &)	3380d1135d00	equal to 2002
+write_immunity_map(std::streambuf &, const t_abstract_combat_creature::t_immunity_map &)	3380d1135d00	stands in front of read(), behind read_immunity_map(): 2002 has put<unsigned short> and put<short> of this function in front of the get and put of read() and write(); with this order all get and put of the unit stand as there, and Complete stays exact; before: equal to 2002; before: equal to 2002

@@ -213,6 +213,9 @@ t_buy_building_window::t_buy_building_window(t_town* town, t_window* parent, t_a
 	t_screen_rect         rect;
 	t_text_window*        text_window;
 	t_button*             button;
+	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
+	// name is ours.
+	int                   i;
 
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(rect.height()), rect, this, "", t_pixel_24(0, 0, 0));

@@ -59,6 +59,9 @@ void t_magic_university::activate_trigger(t_army* army, t_adv_map_point const& p
 	int const            price = k_price;
 	t_hero*              hero;
 	int                  i;
+	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
+	// name is ours.
+	int                  count;
 
 	if (army->get_owner_number() >= 0)
 		m_visited_players[army->get_owner_number()] = true;

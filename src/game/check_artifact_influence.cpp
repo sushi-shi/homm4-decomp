@@ -10,6 +10,7 @@
 #include "battlefield.h"
 #include "can_cast.h"
 #include "combat_creature.h"
+#include "external_string.h"
 #include "hero.h"
 #include "magic_mirror.h"
 #include "replace_keywords.h"

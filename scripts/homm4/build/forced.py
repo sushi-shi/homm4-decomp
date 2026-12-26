@@ -37,7 +37,7 @@ import hashlib
 import shutil
 import struct
 from bisect import bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterator
 from pathlib import Path
 from typing import NamedTuple
@@ -289,15 +289,18 @@ class Doubts:
 
     def __init__(self):
         self.lines: list[str] = []
+        self.units: Counter[str] = Counter()
 
     def add(self, what: str, table: Path, unit: str, name: str) -> None:
+        self.units[unit] += 1
         self.lines.append(f"{what}: {table.name} {unit} {name}")
 
     def show(self) -> None:
         for line in self.lines[:SHOWN]:
             print(f"[forced] {line}")
         if self.lines:
-            print(f"[forced] {len(self.lines)} decisions are in doubt; `homm4 link --forced --write` renews the tables")
+            print(f"[forced] {len(self.lines)} decisions are in doubt, " + ", ".join(f"{unit} {n}" for unit, n in self.units.most_common(20))
+                  + f"{' ...' if len(self.units) > 20 else ''}; `homm4 link --forced --write` renews the tables")
 
 
 def reorder(unit: str, data: bytes, rows: list[dict[str, str]], doubts: Doubts) -> bytes:

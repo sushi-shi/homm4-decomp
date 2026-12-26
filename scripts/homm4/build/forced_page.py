@@ -15,7 +15,7 @@ from homm4.core import tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT
-from homm4.sema.brief import spelled
+from homm4.core.undname import spelled
 
 PAGE = ROOT / "docs/todos/order-of-sections.md"
 FUNCTIONS, TYPES, DATA = "functions", "type information", "strings and tables"

@@ -346,7 +346,7 @@ void paint_windows()
 	g_paint_origin.x = 0;
 	g_paint_origin.y = 0;
 
-	t_screen_rect rect;
+	t_screen_rect rect(0, 0, 0, 0);
 
 	if (g_primary_surface->IsLost() != DD_OK)
 		result = g_primary_surface->Restore();
@@ -772,10 +772,11 @@ static void create_back_buffer()
 	}
 	else
 	{
-		GetClientRect(g_main_window, &rect);
-		// The text is ours.
-		DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
-		                            rect.bottom).c_str());
+		// The debug build tests the answer and sends a message with four numbers. The text is ours,
+		// and that the message stands for success is a guess: the test for failure is as long.
+		if (GetClientRect(g_main_window, &rect))
+			DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
+			                            rect.bottom).c_str());
 	}
 	set_capabilities(description, DDSCAPS_OFFSCREENPLAIN | DDSCAPS_VIDEOMEMORY);
 	set_size(description, rect.right, rect.bottom);
@@ -942,6 +943,8 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 		// Retail bug: the break is missing, so each released key also counts as a double click of
 		// the left button. The place that the flags of the key give lies below the screen: only a
 		// window that holds the mouse, and t_override_input, get it.
+		//
+		// Evidence: the debug build has five bytes more behind this block, the jump of a break.
 		case WM_KEYUP:
 		case WM_SYSKEYUP:
 		{
@@ -1057,11 +1060,12 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 				g_desktop_has_changed = false;
 				t_window::get_main_window()->invalidate();
 			}
-			if (g_changing_resolutions)
-				break;
-			g_desktop_color_bits = w_param;
-			g_desktop_size.x = LOWORD(l_param);
-			g_desktop_size.y = HIWORD(l_param);
+			if (!g_changing_resolutions)
+			{
+				g_desktop_size.x = LOWORD(l_param);
+				g_desktop_size.y = HIWORD(l_param);
+				g_desktop_color_bits = w_param;
+			}
 			break;
 	}
 	return DefWindowProc(window, message, w_param, l_param);

@@ -4855,8 +4855,8 @@ void t_battlefield::choose_action()
 {
 	if (m_state != k_combat_state_turn_start || m_animation_count > 0)
 		return;
-	// Evidence: the debug build has both assertions. The words fit their lengths, has_moved()
-	// could be another question of the same class.
+	// Evidence: the debug build has both assertions. The words fit their lengths, has_moved() could
+	// be another question of the same class.
 	assert(m_acting_creature);
 	assert(!m_acting_creature->has_moved());
 	hide_movement_shading();

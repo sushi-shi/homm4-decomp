@@ -32,7 +32,7 @@ from capstone import x86
 
 from homm4.core import coff
 from homm4.sema import shape
-from homm4.sema.forms import compiled, forms, in_place, of_2002, target
+from homm4.sema.forms import compiled, forms, in_place, of_2002, target, with_copies
 from homm4.sema.function import die
 
 DECODER = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
@@ -175,12 +175,16 @@ class Search:
 def show(selector: str, form: str | None = None) -> None:
     """What 2002 says of the frame of a function, or of a form of it."""
     one = target(selector)
-    object_ = compiled(one.unit, in_place(one, form) if form else {}, debug=True, names=True)
+    copy = form is not None and one.copyable
+    texts = {} if form is None else with_copies(one, [form]) if copy else in_place(one, form)
+    object_ = compiled(one.unit, texts, debug=True, names=True)
     if isinstance(object_, str):
         print(object_)
         return
     functions = {function.name: function for function in shape.compiled(object_)}
-    name, there = of_2002(one, list(functions))
+    name, there = of_2002(one, [name for name in functions if f"{one.word}__1@" not in name])
+    if copy:
+        name = next((name for name in functions if f"{one.word}__1@" in name), name)
     ours, known = functions[name], locals_of(object_, name)
     if len(ours.calls) != len(there.calls):
         print(f"{one.title}: {len(ours.calls)} calls, and {len(there.calls)} in 2002. Only the same calls can be compared")

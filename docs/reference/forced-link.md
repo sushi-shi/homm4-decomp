@@ -33,6 +33,10 @@ make a decision wrong. So the command says which ones are in doubt:
   the static functions that it merged; only making the tables again drops such a row.
 - **stands at another address**: the decision had no effect, or something in front of it has another length.
 
+No table can put right the mark of a class that has a base twice, since it is a byte inside a descriptor (`??_R3`). `homm4 build --fast`
+compares these marks with the original's, by `config/retail/marks.tsv`, which the same command writes. A mark that differs does not say
+that the source is wrong: it also turns with where the compiler's memory lies.
+
 [The order inside the objects](../todos/order-of-sections.md) is the third table by unit, with undecorated names and a likely cause for
 each line. The same command writes it.
 

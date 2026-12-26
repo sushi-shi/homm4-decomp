@@ -1,12 +1,12 @@
 // Everything that stands on a battlefield.
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): twelve names that nothing uses. They move the classes of
-// the header in the memory of the compiler, so that type information and adjustors stand as in
-// the original.
-extern int q_1_name, q_2_name, q_3_name, q_4_name;
-class t_name_1; class t_name_2; class t_name_3; class t_name_4;
-class t_name_5; class t_name_6; class t_name_7; class t_name_8;
+// FLAGGED FOR CLEANUP (accepted for 100%): the two classes are named here so that they lie close
+// together in the memory of the compiler, in the order of the original's adjustors, and the plain
+// name in front moves them to where the handlers of the unit fit. Nothing uses the plain name.
+extern int q_1_name;
+class t_abstract_combat_object;
+class t_handler_base;
 #include "abstract_combat_object.h"
 
 #include "attackable_object.h"

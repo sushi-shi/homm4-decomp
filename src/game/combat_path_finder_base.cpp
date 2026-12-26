@@ -82,6 +82,7 @@ void t_combat_path_map::mark_obstacle(t_combat_object_base const& object, t_comb
 	t_map_point_2d            offset;
 	t_map_point_2d            point;
 
+	assert(footprint.get_size() == size + m_footprint_size - 1);
 	for (offset.row = 1 - m_footprint_size; offset.row < size; offset.row++)
 	{
 		for (offset.column = 1 - m_footprint_size; offset.column < size; offset.column++)

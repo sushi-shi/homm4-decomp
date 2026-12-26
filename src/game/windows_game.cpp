@@ -944,8 +944,7 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 		// the left button. The place that the flags of the key give lies below the screen: only a
 		// window that holds the mouse, and t_override_input, get it.
 		//
-		// Evidence: the debug build of October 2002 has five bytes more behind this block, the
-		// jump of a break.
+		// Evidence: the debug build has five bytes more behind this block, the jump of a break.
 		case WM_KEYUP:
 		case WM_SYSKEYUP:
 		{

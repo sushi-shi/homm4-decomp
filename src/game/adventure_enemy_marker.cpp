@@ -218,9 +218,9 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
                                           t_skill_mastery stealth)
 {
 	t_adventure_path_point point = enemy->get_position();
-	t_adv_map_point        position;
+	t_adv_map_point        start;
 
-	position = point;
+	start = point;
 
 	// Retail bug: the direction of this first point is never set, and set_point copies it for the
 	// cell of the enemy itself. t_army_mover::initialize asks get_direction_offset for it when an
@@ -246,12 +246,21 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	t_adv_map_point                     new_position; // Dead in retail (never used): the debug build has it
 	bool                                blocked[k_direction_count];
 	bool                                valid[k_direction_count];
-	t_adventure_path_data               data[k_size][k_size];
+	t_adventure_path_data               local_map[k_size][k_size];
 	std::vector<t_adventure_path_point> stack;
 	bool                                at_sea = !m_map->is_land(point) && !point.on_bridge;
+	t_direction                         direction;
+	int                                 distance;
+	int                                 data_column;
+	int                                 data_row;
+	int                                 new_distance;
+	bool                                enemy_can_attack;
 
-	memset(data, 0, sizeof(data));
-	data[k_distance][k_distance] = point;
+	// Evidence: in the debug build of 2002 these six and new_position, at_sea and stack lie nearest
+	// in the frame, in front of the big locals, so they are of the whole function. The names start,
+	// local_map and enemy_can_attack are chosen: they give each local the distance of 2002.
+	memset(local_map, 0, sizeof(local_map));
+	local_map[k_distance][k_distance] = point;
 	stack.push_back(point);
 	while (!stack.empty())
 	{
@@ -259,34 +268,34 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 		stack.pop_back();
 		find_blocked_directions(point, *enemy, at_sea, points, blocked, valid);
 
-		int distance = abs(point.column - position.column) + abs(point.row - position.row);
+		distance = abs(point.column - start.column) + abs(point.row - start.row);
 
-		for (t_direction direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
+		for (direction = k_direction_northeast; direction < k_direction_count; enum_incr(direction))
 		{
 			if (!valid[direction])
 				continue;
 
 			t_adventure_path_point new_point = points[direction];
-			bool                   can_attack = true;
 
+			enemy_can_attack = true;
 			if (blocked[direction])
 			{
 				if (m_map->corners_block(point, new_point, direction))
-					can_attack = false;
+					enemy_can_attack = false;
 				if (m_map->get_trigger_object(point, direction, enemy) == 0 && !(direction & 1))
 					continue;
 			}
 
-			int data_column = new_point.column - position.column + k_distance;
-			int data_row = new_point.row - position.row + k_distance;
+			data_column = new_point.column - start.column + k_distance;
+			data_row = new_point.row - start.row + k_distance;
 
 			if (data_column < 0 || data_column >= k_size || data_row < 0 || data_row >= k_size)
 				continue;
 
-			int column = abs(new_point.column - position.column);
-			int row = abs(new_point.row - position.row);
+			int column = abs(new_point.column - start.column);
+			int row = abs(new_point.row - start.row);
 
-			int new_distance = column + row;
+			new_distance = column + row;
 
 			if (new_distance < distance)
 				continue;
@@ -298,18 +307,21 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 			if (is_diagonal)
 				move_cost = 3;
 			new_point.move_cost = point.move_cost + move_cost;
+
+			t_adv_map_point next_position; // Dead in retail (never used): the debug build has it
+
 			new_point.is_reached = true;
-			new_point.visible_enemy_can_attack = can_attack;
+			new_point.visible_enemy_can_attack = enemy_can_attack;
 			new_point.previous = point;
 			new_point.direction = new_direction;
 
-			t_adventure_path_data& old_data = data[data_row][data_column];
+			t_adventure_path_data& old_data = local_map[data_row][data_column];
 
 			if (old_data.is_reached)
 			{
-				if (old_data.visible_enemy_can_attack && !can_attack)
+				if (old_data.visible_enemy_can_attack && !enemy_can_attack)
 					continue;
-				if ((old_data.visible_enemy_can_attack || !can_attack) && old_data.move_cost <= new_point.move_cost)
+				if ((old_data.visible_enemy_can_attack || !enemy_can_attack) && old_data.move_cost <= new_point.move_cost)
 					continue;
 			}
 
@@ -324,12 +336,12 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 				continue;
 
 			// Two straight steps around a corner are one diagonal step.
-			if (can_attack && column <= 1 && row <= 1 && point != position && point.previous == position && !is_diagonal
-			    && position.on_bridge == new_point.on_bridge
+			if (enemy_can_attack && column <= 1 && row <= 1 && point != start && point.previous == start && !is_diagonal
+			    && start.on_bridge == new_point.on_bridge
 			    && (clockwise(new_point.direction, 2) == point.direction
 			        || counter_clockwise(new_point.direction, 2) == point.direction))
 			{
-				new_point.previous = position;
+				new_point.previous = start;
 				new_point.move_cost = 3;
 				if (counter_clockwise(new_point.direction, 2) == point.direction)
 					new_point.direction = counter_clockwise(new_point.direction, 1);

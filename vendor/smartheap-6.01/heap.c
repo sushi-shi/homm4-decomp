@@ -863,10 +863,12 @@ static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsig
 	if (!size)
 	{
 		_shi_invokeErrorHandler1(page->pool, ERROR_ALLOC_ZERO);
-		if (!moved)
-			return 1;
-		*moved = 0;
-		return 0;
+		if (moved)
+		{
+			*moved = 0;
+			return 0;
+		}
+		return 1;
 	}
 	switch (page->magic & PAGE_KIND_MASK)
 	{
@@ -882,15 +884,14 @@ static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsig
 		{
 			units = ((unsigned char*)block)[-1];
 			before = (unsigned short)(units * 4 + 3);
-			wanted = max(size, 4);
+			wanted = max(size, 4) >> 2;
 		}
 		else
 		{
 			units = page->small_size;
-			wanted = (unsigned short)(size + 3);
 			before = (unsigned short)(units * 4);
+			wanted = (unsigned short)(size + 3) >> 2;
 		}
-		wanted >>= 2;
 		if (flags & BLOCK_IN_PLACE)
 			fits = before >= size;
 		else
@@ -899,7 +900,7 @@ static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsig
 		{
 			if (flags & BLOCK_ZERO && (unsigned short)size < before)
 				memset((char*)block + (unsigned short)size, 0, before - (unsigned short)size);
-			return 0;
+			break;
 		}
 		return (unsigned short)min(size, before);
 	}
@@ -911,7 +912,9 @@ static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsig
 
 		if (at->word & VARIABLE_MOVEABLE)
 			before -= 6;
-		if ((size > before && size > page->pool->page_size >> 2) || !_shi_resizeVar(at, (unsigned short)size))
+		if (size > before && size > page->pool->page_size >> 2)
+			return before;
+		if (!_shi_resizeVar(at, (unsigned short)size))
 			return before;
 		if (flags & BLOCK_ZERO)
 		{
@@ -922,7 +925,7 @@ static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsig
 			else if ((unsigned short)size < length)
 				memset((char*)block + (unsigned short)size, 0, length - (unsigned short)size);
 		}
-		return 0;
+		break;
 	}
 	case PAGE_FIXED_SIZE:
 	{
@@ -932,7 +935,7 @@ static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsig
 			return before;
 		if (flags & BLOCK_ZERO && (unsigned short)size < before)
 			memset((char*)block + (unsigned short)size, 0, before - (unsigned short)size);
-		return 0;
+		break;
 	}
 	case PAGE_EXTERNAL:
 		if (moved && size <= page->pool->page_size >> 2)
@@ -943,13 +946,11 @@ static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsig
 		}
 		if (!_shi_resizeExternal(page, moved, size, flags) && !moved)
 			return 1;
-		return 0;
+		break;
 	default:
-		if (!moved)
-			return 1;
-		*moved = 0;
-		return 0;
+		return moved ? (*moved = 0, 0) : 1;
 	}
+	return 0;
 }
 
 VA(0x008db050, 0xf7)

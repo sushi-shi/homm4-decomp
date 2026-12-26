@@ -214,6 +214,34 @@ do that. So does one of `<functional>`, `<iosfwd>`, `<limits>`, `<math.h>`, `<me
 **The choice for the last step:** `#include <stddef.h>` in front of `<string>` in `precompiled.h`. On the copy it puts the two
 pairs right and changes no function of any unit. The rest of the unit, eight pairs, needs small changes in its own source.
 
+## Tried in the source, and left to the table
+
+Decided on 26 December 2026: source that only fits an order goes out of the source, and the order of type information and adjustors
+inside an object stays with [the table of the forced link](../reference/forced-link.md). All of the forms below were in the source
+for some hours, each with every function of its unit exact and no section left to move. They are listed so that nobody finds them
+again: each one is a choice among many states of the compiler's memory, and none says anything about the text of 2002.
+
+| What stood in the source | Units | What was tried beside it |
+| --- | --- | --- |
+| one small header that the unit does not read | `adv_actor_model_cache`, `adv_object_strings`, `bitmap_group_cache`, `campaign_position_choice_dialog`, `chain_lightning`, `combat_actor_model_cache`, `combat_creature`, `dialog_caravan_view`, `dialog_marketplace`, `heroes4`, `new_map_dialog`, `new_map_options_dialog`, `override_input_handler`, `puzzle_window`, `sanctuary`; in front of the own header in `overlay_adv_object_image` and `quest_site` | every small header that the unit does not read, one after the other; the first that fits was taken. In `overlay_adv_object_image` one of 207 fits, in `quest_site` any of many |
+| one class named in front of an include | `actor_sequence_cache`, `adv_blacksmith`, `adv_ferry`, `adv_shrine`, `basic_dialog`, `cloud_animation`, `combat_window`, `compound_object_model`, `creature`, `dialog_blacksmith`, `dialog_caravan_creation`, `dialog_coliseum`, `dialog_school_of_magic`, `dialog_view_world`, `mage_guild_window`; with two headers behind it in `abstract_town` and `adventure_ai`; `adventure_spell_effect` (25 of 26 sections; the last is the adjustor of `get_subimage_rect(int)`, which is equal to another function) | calculated by `homm4 order --states`; other classes do the same. A state that the command calls solved has to be compiled: in `abstract_combat_object` its three plain names left six sections |
+| the classes of the unit's own header named in front of it, in the order of the original's adjustors | `abstract_adv_actor`, `abstract_combat_object` (with one plain name), `actor_sequence`, `adv_mages_chest`, `magic_mirror` | their records then lie a few hundred bytes apart, whatever the header takes between them. In `magic_mirror.h` the original may name `t_mirror_spell_handler` in front of `t_mirror_spell_action`: a close pair, not changed since seven units read the header |
+| plain names that nothing uses | `adv_artifact_pile`, `army_dialog_base`, `chat_window`, `combat_spell`, `dialog_garrison`, `dialog_network_setup`, `hire_hero_dialog`, `scrollbar` | the conditions stand between classes of handlers and a class of a header, so no class name can do it |
+| a row of typedefs that names each class of a handler once, in the order of the original | `adventure_frame` (43 and one class), `army_dialog` (11), `attack` (14), `campaign_file_header` (10), `kingdom_overview_window` (13), `mana_leech` (13), `spellbook_window` (8), `town_window` (10) | see below |
+| an inline function that nobody calls | `adv_blacksmith` (`keep_allowed`: `bitset<188>::set` behind `operator&=`) | the order in which the bodies are read; in the original something that is no template names `&=` in this unit |
+| a header that the unit does not read, for 8 bytes of `.bss` | `main_menu` (`abstract_town.h`) | the last guard needs a number of 400 to 418 or 422 to 424 and has 398 |
+
+In all of these units the natural forms were compiled first and gave nothing: the own header at its place in the alphabet or behind
+the others, forward declarations of the classes that the own header uses, includes of headers whose names the source uses, pairs of
+them, and neighbours exchanged.
+
+**The rows of handlers have no source behind them.** The compiler makes these classes at the end of the file, in the order of their
+first use, 3 to 14 KB apart; in a table of 16 KB that is an order of chance. Read in the order of the original, their places in the
+order of first use fall and rise equally often (11 and 9 in `adventure_frame`, 5 and 4 in `town_window`), so no header and no order
+of functions names them so. Another start of the memory gives 31 of the 50 conditions of `adventure_frame` at best and 8 of the 13 of
+`town_window`; one piece more between two of the classes gives 36 and 12 (5.2 to 6.4 KB in front of the handler with
+`t_creature_type` in `town_window`). A row works only because it makes the classes close together.
+
 ## Looked for, and not there
 
 So that nobody does it again:

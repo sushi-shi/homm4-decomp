@@ -10,7 +10,6 @@
 #include <map>
 #include <string>
 
-#include "adventure_event_playback_base.h"
 // Nothing here names a sound.
 //
 // Evidence: in adv_abandoned_mine the destructor of t_sound_cache stands in front of the functions
@@ -20,7 +19,6 @@
 #include "bitmap_group.h"
 #include "bitmap_layer_cache_window.h"
 #include "cached_ptr.h"
-#include "chat_window.h"
 #include "counted_ptr.h"
 #include "creature_detail_display.h"
 #include "day_scroll_window.h"
@@ -41,6 +39,7 @@
 #include "window.h"
 
 class t_mini_map_window;
+class t_adventure_event_playback_base;
 class t_adventure_frame_listener;
 class t_adventure_map;
 class t_saved_combat;
@@ -55,6 +54,8 @@ class t_army_list_window;
 class t_bink_window;
 class t_button;
 class t_button_cache;
+class t_chat_processor;
+class t_chat_window;
 class t_creature_array;
 class t_creature_array_window;
 class t_creature_stack;

@@ -1198,10 +1198,8 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	std::string text = get_spellbook_text(data.spell);
 
 	text = replace_keywords(text, "%spell_name", "");
-	int length = text.size();
 
-	if (length != 0)
-
+	if (!text.empty())
 		help += "\n" + replace_keywords(text, m_creature, data.spell, m_grail_data, 0);
 
 	t_cached_ptr<t_font> const& font = m_help_text->get_font();

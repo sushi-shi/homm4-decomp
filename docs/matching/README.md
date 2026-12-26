@@ -1131,6 +1131,8 @@ copy, and the function moved to its next user. In the original it is a call, so 
   group of merged thunks tells the order of the blocks, also of those that LINK took from an earlier object and that do not show in
   this unit. In the original `castle_gate` the block of `t_attackable_obstacle` stood in front of that of `t_castle_gate`, and in
   `adv_artifact_pile` and `placed_event_trigger` that of `t_stationary_adventure_object` in front of those of the unit's own classes.
+  In `castle_gate` it does in four of seven editions. That fits our text, which makes the two classes 6 KB apart since
+  `attackable_obstacle.h` begins with `abstract_combat_object.h`: so the order that is wrong with us is the place of the border of 16 KB.
   A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
   derived class. The classes that a deferred body of a template needs come at the end, in the order of the first uses.
   All records come from one heap that only grows. What is read in front moves them, but not evenly: ten pools of small pieces take
@@ -1198,6 +1200,18 @@ copy, and the function moved to its next user. In the original it is a call, so 
   where the order says nothing: in `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is
   at another class. For the windows with two such bases (`t_window` and `t_map_renderer`) this is not so: in 4 of 7 units a class that
   is not written stands lower, and the one that is written has the 5 all the same. All of them are right.
+  The mark is a witness of its own, because the editions have it, too, and a random state of the compiler's memory can be calculated:
+  how often would our text give what seven editions, Complete among them, show? In 20 of 23 units it is what one expects. Where our mark
+  is wrong in one of those, it is chance, and nothing in the text speaks against it. Three units differ:
+  - `scrollbar`: in four of the seven no class of the unit has the 5, where our text could never do that. So the original knew one more
+    class of this kind, from a header that ours did not read. Any header with such a cache fits. `button_cache.h` is chosen.
+  - `battlefield`: `t_ptr_cache_data<t_combat_castle>` or its base has it in six of the seven, where our text expects two (1 in 1,000).
+    So the original read other amounts than we do between the headers of the other caches and the caches of the castles.
+  - `adv_actor_model_cache`: the base `t_abstract_resource_cache_data<T>` comes in front of `t_ptr_cache_data<T>` in two of the seven,
+    where our text expects 0.2. That is 1 in 100, and among 23 units it proves little.
+
+  Refuted is a declaration in the class `t_pointer_cache<T>` that names `t_ptr_cache_data<T>` or its base, as `t_conversion_cache` has one:
+  in `adv_object_strings` and `transitions` the base would come first in half of the editions, and it does in none.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In

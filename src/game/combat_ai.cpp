@@ -485,7 +485,11 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 			t_combat_creature const* other_creature = *other;
 
 			if (other_creature != &target)
-				remaining += other_creature->get_total_hits();
+			{
+				int other_hits = other_creature->get_total_hits();
+
+				remaining += other_hits;
+			}
 		}
 
 		int total = remaining + hits;

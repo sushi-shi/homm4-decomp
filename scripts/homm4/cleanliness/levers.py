@@ -40,7 +40,8 @@ class Row(NamedTuple):
     address: int | None
     name: str               # what the first column names, without the class in front
     unit: str
-    exact: int              # so many functions are exact by it: the one under the flag and those with an address in the third column
+    exact: int              # so many functions are exact by it: the one under the flag and those with an address in the third column.
+    #                         0 for an #include that only puts a mark of the type information right
 
     def covers(self, flag: Flag) -> bool:
         if flag.address is not None:
@@ -80,7 +81,7 @@ def rows() -> list[Row]:
     for line in PAGE.read_text().split("\n"):
         if match := re.match(r"\| (none in Complete: )?(?:`(0x[0-9a-fA-F]+)` )?`([^`]+)` \| `(\w+)` \| ([^|]*)", line):
             lost, address, name, unit, what = match.groups()
-            exact = 0 if lost else len({address, *re.findall(r"`(0x[0-9a-fA-F]{8})`", what)})
+            exact = 0 if lost else len({address, *re.findall(r"`(0x[0-9a-fA-F]{8})`", what)} - {None})
             found.append(Row(int(address, 16) if address else None, name.rpartition("::")[2], unit, exact))
     return found
 

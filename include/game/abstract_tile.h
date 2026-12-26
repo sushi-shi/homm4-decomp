@@ -243,9 +243,10 @@ public:
 	t_abstract_tile_vertex()
 		: m_height(0)
 	{
-		static int light = compute_default_light();
+		DATA(0x00ad4174)
+		static int const k_default_light = compute_default_light();
 
-		m_light = light;
+		m_light = k_default_light;
 	}
 
 	int get_height() const

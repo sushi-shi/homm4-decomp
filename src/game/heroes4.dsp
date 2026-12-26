@@ -3753,6 +3753,10 @@ SOURCE=..\..\include\game\combat_grid_colors.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\combat_header_obstacle_data.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\combat_header_table.h
 # End Source File
 # Begin Source File
@@ -3802,6 +3806,10 @@ SOURCE=..\..\include\game\combat_obstacle_placer.h
 # Begin Source File
 
 SOURCE=..\..\include\game\combat_obstruction_finder.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\combat_path.h
 # End Source File
 # Begin Source File
 

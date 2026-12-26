@@ -11,6 +11,7 @@
 #include "can_cast.h"
 #include "combat_action_message.h"
 #include "combat_path_finder.h"
+#include "external_string.h"
 #include "handler.h"
 #include "replace_keywords.h"
 #include "spell_properties.h"

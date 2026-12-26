@@ -5,12 +5,12 @@
 #include "adv_map_point.h"
 #include "army.h"
 #include "army_dialog_base.h"
-#include "army_list_window.h"
 #include "counted_ptr.h"
 #include "handler.h"
 
 #include <map>
 
+class t_army_list_window;
 class t_army_dialog : public t_army_dialog_base
 {
 public:

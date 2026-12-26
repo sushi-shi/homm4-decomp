@@ -10,7 +10,7 @@ get_icon(t_artifact_type)	be23c0b7592e	tried 2026-12-25: 34 calls agree, 6 bytes
 get_level(t_artifact_type)	122594f40ee0	equal to 2002
 get_name(t_artifact_type, bool)	ab854d7e5c83	equal to 2002
 get_pickup_text(t_artifact_type)	930cf66a983e	equal to 2002
-get_potion_effect(t_artifact_type)	564083611fba	2002 had one potion more in the table (+20); compiled so: equal
+get_potion_effect(t_artifact_type)	564083611fba	tried 25 December by the search tool: 23 bytes more in 2002; two changes together fill them and are exact in Complete: the test of s_effects_ready in a bool that is compared with true, or the number of the potions in an int first and the result in a local. None is proven, so none is put in; one potion more in the table (+20) fits, too; before: 2002 had one potion more in the table (+20); compiled so: equal
 get_properties(t_artifact_type)	e9270908fae4	compiled without the expansion, which is Complete's: equal; the type is one variable for both loops, as in 2002; before: the check behind the reading is a loop with one assert on a bool and a number of each row (under NDEBUG, an ordinary loop would leave 22 bytes in Complete)
 get_slot(t_artifact_type)	d8c2dfa97433	equal to 2002
 is_cut(t_artifact_type)	ec253594d1ac	equal to 2002

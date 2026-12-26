@@ -266,17 +266,17 @@ void t_game::initialize()
 		disable_newer_creature_cheats();
 	}
 
-	// That desktop_size has brackets and no `=` is chosen, not proven: the function costs 3 to
-	// 16 tuples more than with `=`, and four other forms would do.
-	t_screen_point desktop_size(get_desktop_size());
+	t_screen_point desktop_size = get_desktop_size();
 
 	s_window = new t_gray_window(t_screen_rect(0, 0, 1024, 768), 0);
 	m_window = s_window;
 
 	t_mouse_window* cursor = new t_mouse_window(t_screen_point(0, 0));
 
-	// the parent keeps it
-	t_animated_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
+	// The parent keeps it. That animation is a t_window is chosen, not proven: the function costs
+	// 3 to 16 tuples more than with a t_animated_window, and brackets for desktop_size would do,
+	// too. The local for the edges of t_progress_bar is a t_window for certain.
+	t_window* animation = new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, cursor);
 	m_window->set_cursor(cursor);
 
 	int width;

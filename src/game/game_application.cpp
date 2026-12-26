@@ -16,16 +16,16 @@
 // The mouse has to rest for so many milliseconds before the help balloon appears.
 int const k_help_balloon_delay = 1000;
 
-DATA(0x00abacb8)
+DATA_AT(0x00abacb8)
 static t_counted_ptr<t_mouse_window> g_cursor;
 
-DATA(0x00a6db28)
+DATA_AT(0x00a6db28)
 static bool g_cursor_is_visible = true;
 
-DATA(0x00abacbc)
+DATA_AT(0x00abacbc)
 static t_game_application* g_application = 0;
 
-DATA(0x00abacc0)
+DATA_AT(0x00abacc0)
 static unsigned long g_help_balloon_time = 0; // the last time that no help balloon was wanted
 
 VA(0x0071d660, 0xb5)
@@ -104,7 +104,7 @@ void t_game_application::update_cursor(t_window* window, t_screen_point const& p
 VA(0x0071da80, 0x147)
 void t_game_application::mouse_move(t_window* window, t_mouse_event& event)
 {
-	DATA(0x00abacb0)
+	DATA_AT(0x00abacb0)
 	static t_counted_ptr<t_window> old_window = 0;
 
 	if (window != old_window)

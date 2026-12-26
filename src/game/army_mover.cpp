@@ -596,7 +596,7 @@ void t_army_mover::play_walking_sound()
 
 	if (m_army->is_boat())
 	{
-		DATA(0x00a99f60)
+		DATA_AT(0x00a99f60)
 		static t_sound_cache ship_sound("hero ship.walk");
 
 		sound = ship_sound.get();
@@ -745,9 +745,9 @@ void t_army_mover::mark_eluded_armies()
 		}
 }
 
-DATA(0x00a99f18)
+DATA_AT(0x00a99f18)
 static t_external_string const k_stealth_singular("stealth_use_singular.misc");
-DATA(0x00a99f00)
+DATA_AT(0x00a99f00)
 static t_external_string const k_stealth_plural("stealth_use_plural.misc");
 
 VA(0x00546720, 0x2aa)

@@ -22,11 +22,11 @@
 #include "spell_properties.h"
 #include "stoning_animation.h"
 
-DATA(0x00aa0b70)
+DATA_AT(0x00aa0b70)
 t_external_string const k_combat_action_cause_effect("combat_action.cause_effect");
-DATA(0x00aa0b58)
+DATA_AT(0x00aa0b58)
 static t_external_string const k_text_devour("combat_action.devour");
-DATA(0x00aa0b40)
+DATA_AT(0x00aa0b40)
 static t_external_string const k_text_freeze("combat_action.freeze_enemy");
 
 VA(0x00554320, 0x12d)
@@ -231,9 +231,9 @@ void t_attack::check_random_curse()
 	if (candidates.empty())
 		return;
 
+	std::list<t_spell>::iterator spell;
 	int                          choice
 		= m_battlefield->get_random()(count, target->get_battlefield_id(), m_attacker->get_battlefield_id(), k_combat_random_curse);
-	std::list<t_spell>::iterator spell;
 
 	for (spell = candidates.begin(); spell != candidates.end(); spell++)
 	{
@@ -243,7 +243,7 @@ void t_attack::check_random_curse()
 	cast_and_mirror(m_attacker, target, *spell, "");
 }
 
-DATA(0x00aa0b28)
+DATA_AT(0x00aa0b28)
 static t_external_string const k_text_stone_gaze("combat_action.stone_gaze");
 
 VA(0x005532c0, 0x179)
@@ -378,9 +378,9 @@ void t_attack::resolve()
 		}
 		if (target->is_active(k_spell_holy_retribution) && can_affect(k_spell_holy_retribution, *m_attacker))
 		{
-			int power = target->get_effect_power(k_spell_holy_retribution);
-			int damage = m_attacker->modify_spell_damage(0, power, k_spell_holy_retribution);
+			int damage = target->get_effect_power(k_spell_holy_retribution);
 
+			damage = m_attacker->modify_spell_damage(0, damage, k_spell_holy_retribution);
 			if (damage > 0)
 				m_battlefield->add_action(new t_fire_shield(*m_battlefield, m_attacker, target, damage, k_spell_holy_retribution),
 				                          true);
@@ -494,9 +494,9 @@ void t_attack::resolve()
 		}
 		if (m_attacker->is_active(k_spell_firebreathing) && can_affect(k_spell_fire_aura_effect, *target))
 		{
-			int power = m_attacker->get_effect_power(k_spell_firebreathing);
-			int damage = target->modify_spell_damage(0, power, k_spell_fire_aura_effect);
+			int damage = m_attacker->get_effect_power(k_spell_firebreathing);
 
+			damage = target->modify_spell_damage(0, damage, k_spell_fire_aura_effect);
 			m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
 		}
 	}
@@ -528,7 +528,7 @@ namespace
 	}
 }
 
-DATA(0x00aa0b10)
+DATA_AT(0x00aa0b10)
 static t_external_string const k_text_vampirism("combat_action.vampirism");
 
 // Half of the damage heals the attacker and brings its dead back to life, a quarter if the target

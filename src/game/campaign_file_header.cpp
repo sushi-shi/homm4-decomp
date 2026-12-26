@@ -1,11 +1,11 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: <assert.h> for the assert() below. With it the type
+// information calls t_ptr_cache_data<t_campaign_file> ambiguous, as the original does.
+//
 // Evidence: in the debug build <iostream> is read in front of the header of the class.
-#include <fstream>
-// FLAGGED FOR CLEANUP (accepted for 100%): the source uses assert(), but nothing proves the line.
-// With it the type information calls t_ptr_cache_data<t_campaign_file> ambiguous, as the original
-// does.
 #include <assert.h>
+#include <fstream>
 #include <iostream>
 #include <string.h>
 #include <time.h>
@@ -29,22 +29,22 @@
 
 namespace
 {
-	DATA(0x00aa5b08)
+	DATA_AT(0x00aa5b08)
 	t_external_string const k_text_retry_carryout_save = "campaign.retry_carryout_save_text";
-	DATA(0x00aa5af0)
+	DATA_AT(0x00aa5af0)
 	t_external_string const k_text_carryout_data_save_failed = "campaign.carryout_data_save_failed";
 
 	// Between the name of the folder and the name of the campaign, in the names of the
 	// resources of carryover.dat.
-	DATA(0x00aa5ae0)
+	DATA_AT(0x00aa5ae0)
 	std::string const k_internal_prefix = "internal.";
 	// Dead in retail (never used).
-	DATA(0x00aa5ad0)
+	DATA_AT(0x00aa5ad0)
 	std::string const k_external_prefix = "external.";
 
-	DATA(0x0097e550)
+	DATA_AT(0x0097e550)
 	char const k_carryover_file_name[] = "data/carryover.dat";
-	DATA(0x0097e564)
+	DATA_AT(0x0097e564)
 	char const k_signature[] = "H4CAMPAIGN";
 
 	int const k_signature_length = sizeof(k_signature) - 1;

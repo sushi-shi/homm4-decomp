@@ -25,7 +25,7 @@
 
 namespace
 {
-	DATA(0x00a8f048)
+	DATA_AT(0x00a8f048)
 	t_object_registration<t_adv_mages_chest> const k_registration(k_adv_object_treasure, 1);
 }
 
@@ -121,7 +121,7 @@ float t_adv_mages_chest::ai_value(t_adventure_ai const& ai, t_creature_array con
 
 namespace
 {
-	DATA(0x00a8f044)
+	DATA_AT(0x00a8f044)
 	t_object_registration<t_adv_shipwreck_survivor> const k_survivor_registration(k_adv_object_shipwreck_survivor);
 }
 
@@ -145,7 +145,7 @@ bool t_adv_shipwreck_survivor::read(std::streambuf& stream, t_qualified_adv_obje
 
 namespace
 {
-	DATA(0x00a8f040)
+	DATA_AT(0x00a8f040)
 	t_object_registration<t_adv_travelers_backpack> const k_backpack_registration(k_adv_object_treasure, 0);
 }
 
@@ -157,7 +157,7 @@ void t_adv_travelers_backpack::initialize(t_adventure_map& map)
 
 namespace
 {
-	DATA(0x00a8f03c)
+	DATA_AT(0x00a8f03c)
 	t_object_registration<t_adv_skeleton> const k_skeleton_registration(k_adv_object_corpse);
 }
 

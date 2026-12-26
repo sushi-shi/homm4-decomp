@@ -70,43 +70,43 @@ static int const k_skill_choice_count = 3; // after a new level
 static int const k_mining_divisor = 200;   // of k_mining_income
 static int const k_front_of_backpack = 32000; // what lies behind the end goes to the front
 
-DATA(0x00abaeb0)
+DATA_AT(0x00abaeb0)
 t_level_map_point_2d const t_hero::k_nobility_town_position_none(-1, -1, -1);
-DATA(0x00abaea0)
+DATA_AT(0x00abaea0)
 t_level_map_point_2d const t_hero::k_nobility_town_position_not_in_use(-2, -3, -4); // the town of the hero is known already
 
 // For the choice of a skill, while a player at another computer chooses.
-DATA(0x00abae88)
+DATA_AT(0x00abae88)
 t_external_string const k_waiting_for_remote_player("waiting_for_remote_player");
 
 // By the mastery of the skill, from none.
-DATA(0x00988f70)
+DATA_AT(0x00988f70)
 extern int const k_tactics_defense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
-DATA(0x00988f88)
+DATA_AT(0x00988f88)
 extern int const k_tactics_offense_bonus[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
-DATA(0x00988fa0)
+DATA_AT(0x00988fa0)
 extern int const k_tactics_speed[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
-DATA(0x00988fb8)
+DATA_AT(0x00988fb8)
 extern int const k_leadership_morale_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
-DATA(0x00988fd0)
+DATA_AT(0x00988fd0)
 extern int const k_tactics_move_bonus[k_skill_mastery_count + 1] = {0, 300, 450, 600, 750, 900};
-DATA(0x00988fe8)
+DATA_AT(0x00988fe8)
 extern int const k_leadership_luck_bonus[k_skill_mastery_count + 1] = {0, 1, 2, 3, 4, 5};
 
 // The skills that give spell points.
-DATA(0x00989000)
+DATA_AT(0x00989000)
 static t_skill_type const k_spell_point_skills[] = {k_skill_healing, k_skill_enchantment, k_skill_black,
                                                     k_skill_conjuration, k_skill_herbalism};
 static int const          k_spell_point_skill_count = ELEMENTS_OF(k_spell_point_skills);
 
 // The skills that make the spells of an alignment stronger.
-DATA(0x00989014)
+DATA_AT(0x00989014)
 static t_skill_type const k_spell_power_skills[] = {k_skill_spirit, k_skill_mind, k_skill_demonology, k_skill_pyromancy,
                                                     k_skill_meditation};
 
-DATA(0x00989028)
+DATA_AT(0x00989028)
 static int const k_estates_income[k_skill_mastery_count + 1] = {0, 100, 200, 300, 400, 500};
-DATA(0x00989040)
+DATA_AT(0x00989040)
 static int const k_mining_income[k_material_count][k_skill_mastery_count + 1] = {
 	{0, 0, 0,  0,  0,  0 },
 	{0, 8, 8,  8,  12, 16},
@@ -117,50 +117,50 @@ static int const k_mining_income[k_material_count][k_skill_mastery_count + 1] = 
 	{0, 0, 2,  4,  5,  6 }
 };
 
-DATA(0x009890e8)
+DATA_AT(0x009890e8)
 static t_creature_type const k_summoned_creatures_1[] = {k_creature_leprechaun, k_creature_sprite, k_creature_wolf};
-DATA(0x009890f4)
+DATA_AT(0x009890f4)
 static t_creature_type const k_summoned_creatures_2[] = {k_creature_elf, k_creature_satyr, k_creature_white_tiger};
-DATA(0x00989100)
+DATA_AT(0x00989100)
 static t_creature_type const k_summoned_creatures_3[] = {k_creature_air_elemental, k_creature_earth_elemental,
                                                          k_creature_fire_elemental, k_creature_water_elemental};
-DATA(0x00a6e330)
+DATA_AT(0x00a6e330)
 static t_creature_type const* k_summoned_creatures[] = {k_summoned_creatures_1, k_summoned_creatures_2,
                                                         k_summoned_creatures_3};
-DATA(0x00a6e33c)
+DATA_AT(0x00a6e33c)
 static int k_summoned_creature_counts[] = {3, 3, 4};
 
-DATA(0x00989110)
+DATA_AT(0x00989110)
 static int const k_sorcery_bonus[k_skill_mastery_count + 1] = {0, 20, 40, 60, 80, 100};
-DATA(0x00989128)
+DATA_AT(0x00989128)
 static int const k_seamanship_move_bonus[k_skill_mastery_count + 1] = {100, 125, 150, 200, 250, 300};
-DATA(0x00989140)
+DATA_AT(0x00989140)
 static int const k_pathfinding_move_bonus[k_skill_mastery_count + 1] = {100, 100, 100, 100, 125, 150};
-DATA(0x00989158)
+DATA_AT(0x00989158)
 static int const k_pathfinding_cost_reduction[k_skill_mastery_count + 1] = {0, 25, 50, 100, 100, 100};
-DATA(0x00989170)
+DATA_AT(0x00989170)
 static float const k_toughness_defense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
 // Retail bug: the text of Grandmaster Melee says 4. Only the Megadragon has a defense that
 // shows it.
-DATA(0x00989188)
+DATA_AT(0x00989188)
 static float const k_combat_defense_reduction[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 6};
-DATA(0x009891a0)
+DATA_AT(0x009891a0)
 static float const k_archery_defense_reduction[k_skill_mastery_count + 1] = {1, 1, 1.5, 2, 2, 2};
-DATA(0x009891b8)
+DATA_AT(0x009891b8)
 static float const k_combat_offense[k_skill_mastery_count + 1] = {1, 1.5, 2, 3, 4, 4};
-DATA(0x009891d0)
+DATA_AT(0x009891d0)
 static float const k_archery_offense[k_skill_mastery_count + 1] = {0.7f, 1, 1.5, 2, 3, 3};
-DATA(0x009891e8)
+DATA_AT(0x009891e8)
 static int const k_charm_power[k_skill_mastery_count + 1] = {0, 15, 20, 25, 30, 35};
-DATA(0x00989200)
+DATA_AT(0x00989200)
 static int const k_necromancy_power[k_skill_mastery_count + 1] = {0, 10, 15, 20, 25, 30};
-DATA(0x00989218)
+DATA_AT(0x00989218)
 static int const k_summoning_power[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
-DATA(0x00989230)
+DATA_AT(0x00989230)
 static int const k_resurrection_power[k_skill_mastery_count + 1] = {0, 20, 30, 40, 45, 50};
-DATA(0x00989248)
+DATA_AT(0x00989248)
 static int const k_nobility_power[k_skill_mastery_count + 1] = {0, 10, 20, 30, 40, 50};
-DATA(0x00989260)
+DATA_AT(0x00989260)
 static int const k_magic_resistance[k_skill_mastery_count + 1] = {0, 30, 50, 70, 80, 100};
 
 namespace
@@ -441,7 +441,7 @@ std::vector<t_skill> t_hero::get_skills() const
 VA(0x00729c00, 0x113)
 t_cached_ptr<t_sound> t_hero::get_sound(t_adv_actor_action_id)
 {
-	DATA(0x00abae78)
+	DATA_AT(0x00abae78)
 	static t_sound_cache sound("hero horse.walk");
 
 	return sound.get();
@@ -952,7 +952,7 @@ std::string t_hero::get_class_name() const
 	return ::get_class_name(get_class());
 }
 
-DATA(0x00abae68)
+DATA_AT(0x00abae68)
 static std::vector<int> k_experience_table;
 
 VA(0x0072b4e0, 0xee)
@@ -1043,9 +1043,9 @@ bool t_hero::update_class(t_player* player)
 	return true;
 }
 
-DATA(0x00abae50)
+DATA_AT(0x00abae50)
 t_external_string const k_max_level_reached("hero_max_level_reached.misc");
-DATA(0x00abae38)
+DATA_AT(0x00abae38)
 t_external_string const k_max_level_reached_title("hero_max_level_reached_title.misc");
 
 VA(0x0072ba80, 0x131)
@@ -1280,9 +1280,9 @@ void t_hero::set_visited(int number, bool visited)
 	m_visited[number] = visited;
 }
 
-DATA(0x00abae20)
+DATA_AT(0x00abae20)
 static t_external_string const k_he("he.hero");
-DATA(0x00abae08)
+DATA_AT(0x00abae08)
 static t_external_string const k_she("she.hero");
 
 VA(0x0072cb10, 0x155)
@@ -1293,9 +1293,9 @@ std::string t_hero::get_pronoun() const
 	return k_she;
 }
 
-DATA(0x00abadf0)
+DATA_AT(0x00abadf0)
 static t_external_string const k_his("his.hero");
-DATA(0x00abadd8)
+DATA_AT(0x00abadd8)
 static t_external_string const k_her("her.hero");
 
 VA(0x0072ce90, 0x155)
@@ -1306,9 +1306,9 @@ std::string t_hero::get_possessive_pronoun() const
 	return k_her;
 }
 
-DATA(0x00abadc0)
+DATA_AT(0x00abadc0)
 static t_external_string const k_him("him.hero");
-DATA(0x00abada8)
+DATA_AT(0x00abada8)
 static t_external_string const k_accusative_her("her.accusative.hero");
 
 // Retail bug: it answers with the possessive form, and k_accusative_her is never used.
@@ -1321,9 +1321,9 @@ std::string t_hero::get_accusative_pronoun() const
 	return k_her;
 }
 
-DATA(0x00abad90)
+DATA_AT(0x00abad90)
 static t_external_string const k_himself("himself.hero");
-DATA(0x00abad78)
+DATA_AT(0x00abad78)
 static t_external_string const k_herself("herself.hero");
 
 VA(0x0072d590, 0x155)
@@ -2310,10 +2310,8 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
-		// Evidence: the debug build has an assertion here: it compares a number that a function
-		// of the hero gives with 1 or 0, and operator!= of a place in the hero and a constant one
-		// chooses between them. What it asks is not known. It is not the priority of nobility: a
-		// hero in the garrison of a town has -1 there before the first pass.
+		// Evidence: the debug build has an assertion here, with two calls in it. What it asks is
+		// not known.
 		if (pass == 0)
 		{
 			t_default_hero hero;
@@ -2857,7 +2855,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 {
 	if (m_was_named_by_map)
 		map.add_mapped_name(get_name(false), this);
-	assert(!(m_nobility_town_location == k_nobility_town_position_not_in_use));
+	assert(m_nobility_town_location != k_nobility_town_position_not_in_use);
 	if (m_nobility_town_id != 0)
 	{
 		t_adventure_object* object = map.get_object_by_global_id(m_nobility_town_id);
@@ -2870,7 +2868,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 		if (town != 0)
 			town->add_hero_to_nobility_list(this);
 	}
-	else if (!(m_nobility_town_location == k_nobility_town_position_none))
+	else if (m_nobility_town_location != k_nobility_town_position_none)
 	{
 		// Older games have the place of the town.
 		t_level_map_point_2d location = m_nobility_town_location;
@@ -2915,7 +2913,7 @@ void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
 	bool should_move;
 
-	if (!(m_nobility_town_location == k_nobility_town_position_not_in_use) || m_nobility_town_id != 0)
+	if (m_nobility_town_location != k_nobility_town_position_not_in_use || m_nobility_town_id != 0)
 		should_move = false;
 	else if (town->get_owner_number() != army.get_owner_number())
 		should_move = false;

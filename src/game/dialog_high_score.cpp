@@ -27,26 +27,26 @@ static int const k_line_count = 5;
 
 namespace
 {
-	DATA(0x00ab9300)
+	DATA_AT(0x00ab9300)
 	t_bitmap_group_cache g_layout_cache("dialog.high_score");
-	DATA(0x00ab92f8)
+	DATA_AT(0x00ab92f8)
 	t_bitmap_group_cache g_difficulty_icons("icons.difficulty_60"); // Dead in retail (never used)
 
-	DATA(0x00ab92e0)
+	DATA_AT(0x00ab92e0)
 	t_external_string const k_text_reset("reset.high_score");
-	DATA(0x00ab92c8)
+	DATA_AT(0x00ab92c8)
 	t_external_string const k_text_standard("standard.high_score");
-	DATA(0x00ab92b0)
+	DATA_AT(0x00ab92b0)
 	t_external_string const k_text_campaign("campaign.high_score");
-	DATA(0x00ab9298)
+	DATA_AT(0x00ab9298)
 	t_external_string const k_text_next("next.high_score");
-	DATA(0x00ab9280)
+	DATA_AT(0x00ab9280)
 	t_external_string const k_text_title("title.high_score");
-	DATA(0x00ab9268)
+	DATA_AT(0x00ab9268)
 	t_external_string const k_text_score("score.high_score");
-	DATA(0x00ab9250)
+	DATA_AT(0x00ab9250)
 	t_external_string const k_text_days("days.high_score");
-	DATA(0x00ab9238)
+	DATA_AT(0x00ab9238)
 	t_external_string const k_text_confirm_reset("confirm_reset.high_score");
 }
 
@@ -94,7 +94,12 @@ private:
 	bool                         m_show_standard;
 	t_window*                    m_standard_window;
 	t_line                       m_standard_lines[k_line_count];
-	std::vector<t_text_window*>  m_text_windows; // Dead in retail (never used)
+	// Dead in retail (never used). The element type is chosen, not proven.
+	//
+	// Evidence: it is a pointer or a plain value, by the destructor. The debug build has the
+	// vectors of t_text_window*, t_window* and t_button* first in objects behind this one, so it is
+	// none of them; that of t_bitmap_layer_window* stands in army_dialog, in front of it.
+	std::vector<t_bitmap_layer_window*> m_windows;
 }; // SIZE(t_impl, 0x154)
 
 VA(0x006b9970, 0x18c)

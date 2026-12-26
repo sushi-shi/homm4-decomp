@@ -18,7 +18,7 @@
 
 namespace
 {
-	DATA(0x00a8ef30)
+	DATA_AT(0x00a8ef30)
 	t_object_registration<t_adv_border_gate> const k_registration(k_adv_object_border_gate);
 }
 

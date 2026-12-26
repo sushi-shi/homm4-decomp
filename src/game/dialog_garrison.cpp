@@ -35,11 +35,11 @@
 
 namespace
 {
-	DATA(0x00ab9210)
+	DATA_AT(0x00ab9210)
 	t_external_string const k_hot_key_split_creatures("split_creatures.hot_keys");
 }
 
-DATA(0x00ab9208)
+DATA_AT(0x00ab9208)
 t_bitmap_group_cache k_garrison_bitmaps("dialog.garrison");
 
 VA(0x006b6a60, 0x9f)

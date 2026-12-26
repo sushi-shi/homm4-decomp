@@ -212,7 +212,7 @@ void t_dialog_mana_vortex::close_dialog()
 		cancel_click(0);
 }
 
-DATA(0x00ab9390)
+DATA_AT(0x00ab9390)
 static t_external_string const k_text_gain("mana_vortex_dialog.icon_text");
 
 VA(0x006c3430, 0x2c3)

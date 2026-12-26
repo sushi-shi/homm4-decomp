@@ -9,7 +9,7 @@
 
 namespace
 {
-	DATA(0x00a97f34)
+	DATA_AT(0x00a97f34)
 	t_object_registration<t_adv_teleporter_exit> const k_registration(k_adv_object_teleporter_exit);
 }
 

@@ -21,26 +21,26 @@
 #include "text_window.h"
 #include "town.h"
 
-DATA(0x00aa5ab0)
+DATA_AT(0x00aa5ab0)
 static t_bitmap_group_cache const k_bitmaps("dialog.buy_building");
-DATA(0x00aa5aa8)
+DATA_AT(0x00aa5aa8)
 static t_bitmap_group_cache       k_life_icons("town.life.thumbnails");
-DATA(0x00aa5aa0)
+DATA_AT(0x00aa5aa0)
 static t_bitmap_group_cache       k_order_icons("town.order.thumbnails");
-DATA(0x00aa5a98)
+DATA_AT(0x00aa5a98)
 static t_bitmap_group_cache       k_death_icons("town.death.thumbnails");
-DATA(0x00aa5a90)
+DATA_AT(0x00aa5a90)
 static t_bitmap_group_cache       k_chaos_icons("town.chaos.thumbnails");
-DATA(0x00aa5a88)
+DATA_AT(0x00aa5a88)
 static t_bitmap_group_cache       k_nature_icons("town.nature.thumbnails");
-DATA(0x00aa5a80)
+DATA_AT(0x00aa5a80)
 static t_bitmap_group_cache       k_might_icons("town.might.thumbnails");
-DATA(0x00aa5a68)
+DATA_AT(0x00aa5a68)
 static t_external_string const    k_text_title("town_hall.title");
-DATA(0x00aa5a50)
+DATA_AT(0x00aa5a50)
 static t_external_string const    k_text_disabled_building("disabled_building.dialog");
 
-DATA(0x00a5c348)
+DATA_AT(0x00a5c348)
 t_bitmap_group_cache* g_building_thumbnails[] =
 {
 	&k_life_icons,
@@ -90,7 +90,7 @@ namespace
 		int                 size;
 	};
 
-	DATA(0x0097e210)
+	DATA_AT(0x0097e210)
 	t_button_map const k_common_buttons[] =
 	{
 		{k_building_village_hall,  0},
@@ -112,7 +112,7 @@ namespace
 		{k_building_caravan,      16},
 		{k_building_shipyard,     17}
 	};
-	DATA(0x0097e2a0)
+	DATA_AT(0x0097e2a0)
 	t_button_map const k_life_buttons[] =
 	{
 		{k_building_mage_guild_1, 12},
@@ -126,7 +126,7 @@ namespace
 		{k_building_abbey,        18},
 		{k_building_seminary,     19}
 	};
-	DATA(0x0097e2f0)
+	DATA_AT(0x0097e2f0)
 	t_button_map const k_order_buttons[] =
 	{
 		{k_building_mage_guild_1, 12},
@@ -139,7 +139,7 @@ namespace
 		{k_building_treasury,     18},
 		{k_building_university,   19}
 	};
-	DATA(0x0097e338)
+	DATA_AT(0x0097e338)
 	t_button_map const k_death_buttons[] =
 	{
 		{k_building_mage_guild_1,          12},
@@ -152,7 +152,7 @@ namespace
 		{k_building_necromancy_amplifier,  15},
 		{k_building_skeleton_transformer,  18}
 	};
-	DATA(0x0097e380)
+	DATA_AT(0x0097e380)
 	t_button_map const k_chaos_buttons[] =
 	{
 		{k_building_mage_guild_1,     12},
@@ -166,7 +166,7 @@ namespace
 		{k_building_academy,          18},
 		{k_building_training_grounds, 19}
 	};
-	DATA(0x0097e3d0)
+	DATA_AT(0x0097e3d0)
 	t_button_map const k_nature_buttons[] =
 	{
 		{k_building_mage_guild_1,    12},
@@ -180,7 +180,7 @@ namespace
 		{k_building_rainbow,         18},
 		{k_building_grove,           19}
 	};
-	DATA(0x0097e420)
+	DATA_AT(0x0097e420)
 	t_button_map const k_might_buttons[] =
 	{
 		{k_building_breeding_pit,     15},
@@ -189,7 +189,7 @@ namespace
 		{k_building_training_grounds, 12}
 	};
 
-	DATA(0x0097e440)
+	DATA_AT(0x0097e440)
 	t_button_map_list const k_town_buttons[k_town_type_count] =
 	{
 		{k_life_buttons,   ELEMENTS_OF(k_life_buttons)},

@@ -16,9 +16,9 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-DATA(0x00ad2048)
+DATA_AT(0x00ad2048)
 t_external_string                 k_text_gold("gold");
-DATA(0x00ad2040)
+DATA_AT(0x00ad2040)
 static t_bitmap_group_cache const k_treasure_chest_bitmaps("dialog.treasure_chest");
 
 VA(0x008c7260, 0x8d6)

@@ -128,9 +128,9 @@ class Names:
 
 @cache
 def claims_of(source: Path) -> set[int]:
-    """The addresses that the VA and DATA lines of a file claim."""
+    """The addresses that the VA and DATA_AT lines of a file claim."""
     text = source.read_text(encoding="utf-8", errors="replace") if source.is_file() else ""
-    return {int(address, 16) - 0x400000 for address in re.findall(r"\b(?:VA|DATA)\((0x[0-9a-fA-F]+)", text)}
+    return {int(address, 16) - 0x400000 for address in re.findall(r"\b(?:VA|DATA_AT)\((0x[0-9a-fA-F]+)", text)}
 
 
 @cache

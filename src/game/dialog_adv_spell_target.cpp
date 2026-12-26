@@ -16,13 +16,13 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-DATA(0x00ab7fc0)
+DATA_AT(0x00ab7fc0)
 static t_bitmap_group_cache const k_bitmaps("dialog.healing_target");
-DATA(0x00ab7fa8)
+DATA_AT(0x00ab7fa8)
 static t_external_string const k_text_title("cast_spell.misc");
-DATA(0x00ab7f90)
+DATA_AT(0x00ab7f90)
 static t_external_string const k_text_health("current_health.misc");
-DATA(0x00ab7f78)
+DATA_AT(0x00ab7f78)
 static t_external_string const k_text_spell_points("current_spell_points.misc");
 
 // The heroes stand in two columns, each with a portrait, the name and what get_status_text() says

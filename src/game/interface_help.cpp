@@ -6,7 +6,7 @@
 #include "table.h"
 #include "window.h"
 
-DATA(0x00abdcc0)
+DATA_AT(0x00abdcc0)
 static t_item_help const k_no_help("", "");
 
 namespace
@@ -97,7 +97,7 @@ t_help_table::t_help_table()
 VA(0x0074bc40, 0x7e)
 t_help_block const& get_help_block(std::string const& name)
 {
-	DATA(0x00abdca8)
+	DATA_AT(0x00abdca8)
 	static t_help_table table;
 
 	return table[name];

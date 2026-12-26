@@ -38,51 +38,51 @@
 #include "text_edit_window.h"
 #include "text_window.h"
 
-DATA(0x00ab97e8)
+DATA_AT(0x00ab97e8)
 static t_bitmap_group_cache const k_bitmaps("dialog.multiplayer.join");
-DATA(0x00ab97e0)
+DATA_AT(0x00ab97e0)
 static t_bitmap_group_cache const k_difficulty_icons("icons.difficulty");
-DATA(0x00ab97d0)
+DATA_AT(0x00ab97d0)
 static t_button_cache const k_large_button("large_button");
-DATA(0x00ab97c0)
+DATA_AT(0x00ab97c0)
 static t_button_cache const k_difficulty_button("button.multiplayer.join.difficulty");
-DATA(0x00ab97b0)
+DATA_AT(0x00ab97b0)
 static t_button_cache const k_players_button("button.multiplayer.join.players");
-DATA(0x00ab9798)
+DATA_AT(0x00ab9798)
 static t_external_string const k_text_description("join_game_description");
-DATA(0x00ab9780)
+DATA_AT(0x00ab9780)
 static t_external_string const k_text_back("join_game_back");
-DATA(0x00ab9768)
+DATA_AT(0x00ab9768)
 static t_external_string const k_text_go("join_game_go");
-DATA(0x00ab9750)
+DATA_AT(0x00ab9750)
 static t_external_string const k_text_refresh("join_game_refresh");
-DATA(0x00ab9738)
+DATA_AT(0x00ab9738)
 static t_external_string const k_text_player_name("join_game_player_name");
 // Dead in retail (never used).
-DATA(0x00ab9720)
+DATA_AT(0x00ab9720)
 static t_external_string const k_text_internet("join_game_internet");
-DATA(0x00ab9708)
+DATA_AT(0x00ab9708)
 static t_external_string const k_text_lan("join_game_lan");
 // Dead in retail (never used).
-DATA(0x00ab96f0)
+DATA_AT(0x00ab96f0)
 static t_external_string const k_text_direct_connect("join_game_direct_connect");
-DATA(0x00ab96d8)
+DATA_AT(0x00ab96d8)
 static t_external_string const k_text_ping("join_game_ping");
-DATA(0x00ab96c0)
+DATA_AT(0x00ab96c0)
 static t_external_string const k_text_server("join_game_server");
-DATA(0x00ab96a8)
+DATA_AT(0x00ab96a8)
 static t_external_string const k_text_map("join_game_map");
-DATA(0x00ab9690)
+DATA_AT(0x00ab9690)
 static t_external_string const k_text_tcp_ip("join_game_tcpip");
-DATA(0x00ab9678)
+DATA_AT(0x00ab9678)
 static t_external_string const k_text_gamespy("join_game_gamespy");
-DATA(0x00ab9660)
+DATA_AT(0x00ab9660)
 static t_external_string const k_text_no_selection("join_no_selection");
-DATA(0x00ab9648)
+DATA_AT(0x00ab9648)
 static t_external_string const k_text_enumeration_failed("join_enumeration_failed");
-DATA(0x00ab9630)
+DATA_AT(0x00ab9630)
 static t_external_string const k_text_password("host_game_server_password");
-DATA(0x00ab9618)
+DATA_AT(0x00ab9618)
 static t_external_string const k_text_title("main_menu_join_game");
 
 namespace
@@ -208,7 +208,7 @@ namespace
 // inline function. One of the file would stand beside k_player_name_value.
 inline t_server_info::t_server_info() // expansion is not set
 {
-	DATA(0x00a6a830)
+	DATA_AT(0x00a6a830)
 	static int next_id = 1;
 
 	players = 0;
@@ -313,7 +313,7 @@ void t_network_join::internet_clicked(t_button* button)
 }
 
 // Retail bug: the game has no text of this name, so the player reads the name.
-DATA(0x00ab9600)
+DATA_AT(0x00ab9600)
 static t_external_string const k_text_creation_failure("multiplayer_creation_failure");
 
 VA(0x006d0380, 0x146)

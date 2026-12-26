@@ -129,7 +129,9 @@ t_creature_array const* select_army_by_target(t_script_army_target target, t_cre
 	case k_script_army_target_this:
 		if (army != 0)
 			return army;
-		return garrison != 0 ? other_army : 0;
+		if (garrison != 0)
+			return other_army;
+		return 0;
 	case k_script_army_target_garrison:
 		return garrison;
 	case k_script_army_target_opposing:

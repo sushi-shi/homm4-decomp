@@ -791,7 +791,7 @@ bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& 
 	while (data.previous.column >= 0)
 	{
 		path.push_back(t_adventure_path_point(point, data));
-		assert(!(data.previous == point));
+		assert(data.previous != point);
 		if (data.previous == point)
 			return false;
 		point = data.previous;

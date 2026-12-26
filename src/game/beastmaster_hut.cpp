@@ -33,9 +33,9 @@ namespace
 	int const k_beastmaster_hut_subtype = 7;
 	int const k_version = 1;
 
-	DATA(0x00aa1448)
+	DATA_AT(0x00aa1448)
 	t_object_registration<t_beastmaster_hut> k_registration(k_adv_object_school, k_beastmaster_hut_subtype);
-	DATA(0x00aa1444)
+	DATA_AT(0x00aa1444)
 	t_object_registration<t_witch_hut>       k_witch_registration(k_adv_object_school, k_witch_hut_subtype);
 }
 

@@ -43,7 +43,7 @@ namespace
 		}
 	};
 
-	DATA(0x00994500)
+	DATA_AT(0x00994500)
 	t_char_ptr_pair const k_skill_keywords[] = {
 		{ k_skill_tactics, "tactics" },
 		{ k_skill_toughness, "toughness" },
@@ -84,7 +84,7 @@ namespace
 	};
 	int const             k_skill_keyword_count = ELEMENTS_OF(k_skill_keywords);
 
-	DATA(0x00994620)
+	DATA_AT(0x00994620)
 	t_char_ptr_pair const k_mastery_keywords[] = {
 		{ k_mastery_basic, "basic" },
 		{ k_mastery_advanced, "advanced" },
@@ -95,10 +95,10 @@ namespace
 	int const             k_mastery_keyword_count = ELEMENTS_OF(k_mastery_keywords);
 
 	// The mastery of another skill that a hero must have for each mastery of a skill.
-	DATA(0x00994648)
+	DATA_AT(0x00994648)
 	t_skill_mastery const k_secondary_masteries[k_skill_mastery_count] =
 		{ k_mastery_basic, k_mastery_basic, k_mastery_advanced, k_mastery_advanced, k_mastery_expert };
-	DATA(0x0099465c)
+	DATA_AT(0x0099465c)
 	t_skill_mastery const k_stealth_masteries[k_skill_mastery_count] =
 		{ k_mastery_basic, k_mastery_advanced, k_mastery_expert, k_mastery_master, k_mastery_grandmaster };
 
@@ -109,36 +109,36 @@ namespace
 	// four that Advanced of the second skill is enough for a Master. That of Expert Pathfinding is
 	// one mastery too low for Grandmaster Scouting, too, and that of Master Combat one too high
 	// for Grandmaster Melee.
-	DATA(0x00994670)
+	DATA_AT(0x00994670)
 	t_skill_mastery const k_primary_magic_masteries[k_required_magic_count][k_skill_mastery_count] = {
 		{ k_mastery_none, k_mastery_basic, k_mastery_advanced, k_mastery_expert, k_mastery_grandmaster },
 		{ k_mastery_none, k_mastery_none, k_mastery_basic, k_mastery_expert, k_mastery_grandmaster },
 	};
-	DATA(0x00994698)
+	DATA_AT(0x00994698)
 	t_skill_mastery const k_secondary_magic_masteries[k_required_magic_count][k_skill_mastery_count] = {
 		{ k_mastery_basic, k_mastery_advanced, k_mastery_expert, k_mastery_master, k_mastery_master },
 		{ k_mastery_advanced, k_mastery_expert, k_mastery_expert, k_mastery_master, k_mastery_master },
 	};
 
 	// What a hero pays to surrender, in percent; the first number is for a hero without the skill.
-	DATA(0x009946c0)
+	DATA_AT(0x009946c0)
 	int const k_charm_surrender_percentages[k_skill_mastery_count + 1] = { 100, 90, 80, 75, 70, 65 };
-	DATA(0x009946d8)
+	DATA_AT(0x009946d8)
 	int const k_diplomacy_surrender_percentages[k_skill_mastery_count + 1] = { 100, 80, 70, 60, 55, 50 };
 
-	DATA(0x00ac6fb0)
+	DATA_AT(0x00ac6fb0)
 	t_enum_map<t_skill_type> k_skill_type_keywords(k_skill_keywords, k_skill_keywords + k_skill_keyword_count,
 	                                                  k_skill_type_count, k_skill_none);
-	DATA(0x00ac6f88)
+	DATA_AT(0x00ac6f88)
 	t_enum_map<t_skill_mastery> k_skill_mastery_keywords(k_mastery_keywords, k_mastery_keywords + k_mastery_keyword_count,
 	                                                       k_skill_mastery_count, k_mastery_none);
-	DATA(0x00ac4288)
+	DATA_AT(0x00ac4288)
 	t_skill_properties k_skill_properties[k_skill_type_count][k_skill_mastery_count];
 
-	DATA(0x00ac4280)
+	DATA_AT(0x00ac4280)
 	t_pointer_cache<t_table> g_skill_table("skills");
 
-	DATA(0x00ac4238)
+	DATA_AT(0x00ac4238)
 	t_bitmap_group_cache g_skill_82_image_caches[k_primary_skill_count] =
 	{
 		t_bitmap_group_cache("icons.skills.tactics.82"),
@@ -151,7 +151,7 @@ namespace
 		t_bitmap_group_cache("icons.skills.chaos.82"),
 		t_bitmap_group_cache("icons.skills.nature.82"),
 	};
-	DATA(0x00ac41f0)
+	DATA_AT(0x00ac41f0)
 	t_bitmap_group_cache g_skill_52_image_caches[k_primary_skill_count] =
 	{
 		t_bitmap_group_cache("icons.skills.tactics.52"),
@@ -164,7 +164,7 @@ namespace
 		t_bitmap_group_cache("icons.skills.chaos.52"),
 		t_bitmap_group_cache("icons.skills.nature.52"),
 	};
-	DATA(0x00ac41a8)
+	DATA_AT(0x00ac41a8)
 	t_bitmap_group_cache g_skill_27_image_caches[k_primary_skill_count] =
 	{
 		t_bitmap_group_cache("icons.skills.tactics.27"),
@@ -178,11 +178,11 @@ namespace
 		t_bitmap_group_cache("icons.skills.nature.27"),
 	};
 
-	DATA(0x00ac4118)
+	DATA_AT(0x00ac4118)
 	t_skill_type k_primary_skill[k_skill_type_count];
-	DATA(0x00ac40f4)
+	DATA_AT(0x00ac40f4)
 	bool         k_is_magic_skill[k_skill_type_count];
-	DATA(0x00ac4064)
+	DATA_AT(0x00ac4064)
 	t_town_type  k_skill_alignments[k_skill_type_count];
 }
 
@@ -334,7 +334,7 @@ static void read_table()
 
 static void read_data()
 {
-	DATA(0x00ac6fd4)
+	DATA_AT(0x00ac6fd4)
 	static bool s_data_read = false;
 
 	if (s_data_read)
@@ -400,7 +400,7 @@ std::string get_name(t_skill_type skill)
 {
 	assert(skill >= 0 && skill < k_skill_type_count);
 
-	DATA(0x00ac3d90)
+	DATA_AT(0x00ac3d90)
 	static t_external_string const k_names[k_skill_type_count] =
 	{
 		t_external_string("Tactics.skill"),

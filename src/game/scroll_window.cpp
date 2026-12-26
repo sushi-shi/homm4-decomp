@@ -7,7 +7,7 @@
 #include "main_window.h"
 #include "standard_fonts.h"
 
-DATA(0x00ac3b30)
+DATA_AT(0x00ac3b30)
 static t_bitmap_group_cache const k_scroll_bitmaps("adventure.day_scroll");
 
 static int const k_step = 20;

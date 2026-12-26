@@ -26,7 +26,7 @@
 
 namespace
 {
-	DATA(0x00a7309c)
+	DATA_AT(0x00a7309c)
 	static char const* k_model_names[k_material_count] =
 	{
 		"resources.gold",
@@ -67,9 +67,9 @@ namespace
 		return result;
 	}
 
-	DATA(0x00abe860)
+	DATA_AT(0x00abe860)
 	t_object_registration<t_material_pile> const k_registration(k_adv_object_material_pile);
-	DATA(0x00abe85c)
+	DATA_AT(0x00abe85c)
 	t_object_registration<t_random_material_pile> const k_random_registration(k_adv_object_random_material_pile);
 }
 

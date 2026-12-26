@@ -66,7 +66,7 @@ def readers(unit: str, name: str) -> tuple[str, ...]:
     found, now = Counter(), ""
     for line in sources()[unit].path.read_text(encoding="latin-1").split("\n"):
         if line[:1].isalpha() or line[:1] == "_":
-            if (match := re.search(r"([\w:~]+)\(", line)) and not re.match(r"(VA|DATA|VA_\w+|PROFILE)\(|extern|typedef", line):
+            if (match := re.search(r"([\w:~]+)\(", line)) and not re.match(r"(VA|DATA_AT|VA_\w+|PROFILE)\(|extern|typedef", line):
                 now = match[1]
         elif line[:1] == "\t" and re.search(rf"\b{name}\b", line):
             found[now] += 1

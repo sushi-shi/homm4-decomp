@@ -43,7 +43,7 @@ int const k_terrain_subtype_max = 2;
 // The first nine terrains have two variants, for example dry and lush grass, or snow and ice.
 inline int get_terrain_subtype_count(t_terrain_type terrain)
 {
-	DATA(0x009709d8)
+	DATA_AT(0x009709d8)
 	static int const k_subtype_count_array[k_terrain_count] = { 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1 };
 
 	assert(terrain >= 0 && terrain < k_terrain_count);
@@ -70,7 +70,7 @@ enum t_old_terrain_type
 
 inline t_terrain_type translate(t_old_terrain_type old_type)
 {
-	DATA(0x00970a24)
+	DATA_AT(0x00970a24)
 	static t_terrain_type const k_old_to_new_map[k_old_terrain_count] = {
 		k_terrain_water,
 		k_terrain_grass,

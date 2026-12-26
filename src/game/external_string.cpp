@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <assert.h>
+#include <fstream>
 #include <utility>
 #include <vector>
 
@@ -30,7 +31,7 @@ namespace
 	// The texts of all tables in the order of their names.
 	t_key_and_text_vector& get_string_vector()
 	{
-		DATA(0x00aba728)
+		DATA_AT(0x00aba728)
 		static t_key_and_text_vector s_strings;
 
 		return s_strings;
@@ -47,6 +48,15 @@ void t_external_string::add_table(t_string_table const& table)
 	merged.swap(strings);
 }
 
+#ifdef _DEBUG
+t_shared_ptr<t_external_string::t_list> t_external_string::get_list()
+{
+	static t_shared_ptr<t_list> s_list(new t_list);
+
+	return s_list;
+}
+#endif
+
 VA(0x00713ab0, 0x135)
 t_external_string::t_external_string(std::string const& name)
 	: m_text(name), m_is_loaded(false)
@@ -57,43 +67,6 @@ t_external_string::t_external_string(std::string const& name)
 	m_list->push_front(this);
 #endif
 }
-
-#ifdef _DEBUG
-t_shared_ptr<t_external_string::t_list> t_external_string::get_list()
-{
-	static t_shared_ptr<t_list> s_list(new t_list);
-
-	return s_list;
-}
-
-t_external_string::~t_external_string()
-{
-	m_list->remove(this);
-}
-
-// The body is ours. The debug build has a std::fstream here as well and writes something to it,
-// most likely the names of the texts that are missing.
-//
-// Evidence: 0x1be bytes and 19 calls. The first eight are those of this loop, with the list and the
-// iterators beyond 0x80; the file is made at 0xe9 behind the loop, three texts are written to it at
-// 0x154, 0x15d and 0x166, and it goes at 0x186. is_found is in no unit of the debug build. Tried:
-// load_string in the loop alone, with a local pointer and with a copy of the name. Open: 0xb2, 0xc4
-// and 0xdc.
-int t_external_string::load_all()
-{
-	t_shared_ptr<t_list>   list = get_list();
-	t_list::const_iterator i = list->begin();
-	int                    missing_count = 0;
-
-	while (i != list->end())
-	{
-		if (!(*i)->is_found())
-			missing_count++;
-		++i;
-	}
-	return missing_count;
-}
-#endif
 
 VA(0x00713bf0, 0x1dc)
 void t_external_string::load_string()
@@ -110,3 +83,38 @@ void t_external_string::load_string()
 	}
 	m_is_loaded = true;
 }
+
+#ifdef _DEBUG
+t_external_string::~t_external_string()
+{
+	m_list->remove(this);
+}
+
+// Writes the names of the texts that no table has into a file.
+//
+// Evidence: equal to the debug build, 0x1be bytes and 19 calls. The words, the name of the file and
+// the names of the locals are ours, the flags of open() may be others. get() has the length of
+// load_string(), which would stop at the assertion for a text that is loaded already.
+int t_external_string::load_all()
+{
+	t_shared_ptr<t_list>   list = get_list();
+	t_list::const_iterator i = list->begin();
+	t_list::const_iterator end = list->end();
+	int                    result = 0;
+	std::fstream           stream;
+	t_external_string*     string;
+
+	for (; i != end; ++i)
+	{
+		string = *i;
+		string->get();
+		if (string->m_is_found)
+			continue;
+		if (result == 0)
+			stream.open("missing_strings.txt", std::ios::out);
+		result++;
+		stream << "External string " << string->m_text << " is missing.\n";
+	}
+	return result;
+}
+#endif

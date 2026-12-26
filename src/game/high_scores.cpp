@@ -22,97 +22,97 @@
 namespace
 {
 
-	DATA(0x00abdc10)
+	DATA_AT(0x00abdc10)
 	std::string const k_file_name("data\\high_scores.dat");
 
-	DATA(0x00abdbf8)
+	DATA_AT(0x00abdbf8)
 	t_external_string const k_player_name_1("player_name_1.high_score");
-	DATA(0x00abdbe0)
+	DATA_AT(0x00abdbe0)
 	t_external_string const k_player_name_2("player_name_2.high_score");
-	DATA(0x00abdbc8)
+	DATA_AT(0x00abdbc8)
 	t_external_string const k_player_name_3("player_name_3.high_score");
-	DATA(0x00abdbb0)
+	DATA_AT(0x00abdbb0)
 	t_external_string const k_player_name_4("player_name_4.high_score");
-	DATA(0x00abdb98)
+	DATA_AT(0x00abdb98)
 	t_external_string const k_player_name_5("player_name_5.high_score");
-	DATA(0x00abdb80)
+	DATA_AT(0x00abdb80)
 	t_external_string const k_player_name_6("player_name_6.high_score");
-	DATA(0x00abdb68)
+	DATA_AT(0x00abdb68)
 	t_external_string const k_player_name_7("player_name_7.high_score");
-	DATA(0x00abdb50)
+	DATA_AT(0x00abdb50)
 	t_external_string const k_player_name_8("player_name_8.high_score");
-	DATA(0x00abdb38)
+	DATA_AT(0x00abdb38)
 	t_external_string const k_player_name_9("player_name_9.high_score");
-	DATA(0x00abdb20)
+	DATA_AT(0x00abdb20)
 	t_external_string const k_player_name_10("player_name_10.high_score");
-	DATA(0x00abdb08)
+	DATA_AT(0x00abdb08)
 	t_external_string const k_player_name_campaign_1("player_name_campaign_1.high_score");
-	DATA(0x00abdaf0)
+	DATA_AT(0x00abdaf0)
 	t_external_string const k_player_name_campaign_2("player_name_campaign_2.high_score");
-	DATA(0x00abdad8)
+	DATA_AT(0x00abdad8)
 	t_external_string const k_player_name_campaign_3("player_name_campaign_3.high_score");
-	DATA(0x00abdac0)
+	DATA_AT(0x00abdac0)
 	t_external_string const k_player_name_campaign_4("player_name_campaign_4.high_score");
-	DATA(0x00abdaa8)
+	DATA_AT(0x00abdaa8)
 	t_external_string const k_player_name_campaign_5("player_name_campaign_5.high_score");
-	DATA(0x00abda90)
+	DATA_AT(0x00abda90)
 	t_external_string const k_player_name_campaign_6("player_name_campaign_6.high_score");
-	DATA(0x00abda78)
+	DATA_AT(0x00abda78)
 	t_external_string const k_player_name_campaign_7("player_name_campaign_7.high_score");
-	DATA(0x00abda60)
+	DATA_AT(0x00abda60)
 	t_external_string const k_player_name_campaign_8("player_name_campaign_8.high_score");
-	DATA(0x00abda48)
+	DATA_AT(0x00abda48)
 	t_external_string const k_player_name_campaign_9("player_name_campaign_9.high_score");
-	DATA(0x00abda30)
+	DATA_AT(0x00abda30)
 	t_external_string const k_player_name_campaign_10("player_name_campaign_10.high_score");
-	DATA(0x00abda18)
+	DATA_AT(0x00abda18)
 	t_external_string const k_map_name_1("map_name_1.high_score");
-	DATA(0x00abda00)
+	DATA_AT(0x00abda00)
 	t_external_string const k_map_name_2("map_name_2.high_score");
-	DATA(0x00abd9e8)
+	DATA_AT(0x00abd9e8)
 	t_external_string const k_map_name_3("map_name_3.high_score");
-	DATA(0x00abd9d0)
+	DATA_AT(0x00abd9d0)
 	t_external_string const k_map_name_4("map_name_4.high_score");
-	DATA(0x00abd9b8)
+	DATA_AT(0x00abd9b8)
 	t_external_string const k_map_name_5("map_name_5.high_score");
-	DATA(0x00abd9a0)
+	DATA_AT(0x00abd9a0)
 	t_external_string const k_map_name_6("map_name_6.high_score");
-	DATA(0x00abd988)
+	DATA_AT(0x00abd988)
 	t_external_string const k_map_name_7("map_name_7.high_score");
-	DATA(0x00abd970)
+	DATA_AT(0x00abd970)
 	t_external_string const k_map_name_8("map_name_8.high_score");
-	DATA(0x00abd958)
+	DATA_AT(0x00abd958)
 	t_external_string const k_map_name_9("map_name_9.high_score");
-	DATA(0x00abd940)
+	DATA_AT(0x00abd940)
 	t_external_string const k_map_name_10("map_name_10.high_score");
-	DATA(0x00abd928)
+	DATA_AT(0x00abd928)
 	t_external_string const k_campaign_name_1("campaign_name_1.high_score");
-	DATA(0x00abd910)
+	DATA_AT(0x00abd910)
 	t_external_string const k_campaign_name_2("campaign_name_2.high_score");
-	DATA(0x00abd8f8)
+	DATA_AT(0x00abd8f8)
 	t_external_string const k_campaign_name_3("campaign_name_3.high_score");
-	DATA(0x00abd8e0)
+	DATA_AT(0x00abd8e0)
 	t_external_string const k_campaign_name_4("campaign_name_4.high_score");
-	DATA(0x00abd8c8)
+	DATA_AT(0x00abd8c8)
 	t_external_string const k_campaign_name_5("campaign_name_5.high_score");
-	DATA(0x00abd8b0)
+	DATA_AT(0x00abd8b0)
 	t_external_string const k_campaign_name_6("campaign_name_6.high_score");
-	DATA(0x00abd898)
+	DATA_AT(0x00abd898)
 	t_external_string const k_campaign_name_7("campaign_name_7.high_score");
-	DATA(0x00abd880)
+	DATA_AT(0x00abd880)
 	t_external_string const k_campaign_name_8("campaign_name_8.high_score");
-	DATA(0x00abd868)
+	DATA_AT(0x00abd868)
 	t_external_string const k_campaign_name_9("campaign_name_9.high_score");
-	DATA(0x00abd850)
+	DATA_AT(0x00abd850)
 	t_external_string const k_campaign_name_10("campaign_name_10.high_score");
 
-	DATA(0x00a6f810)
+	DATA_AT(0x00a6f810)
 	int k_initial_days[] = { 15, 22, 21, 37, 41, 29, 51, 44, 38, 55 };
-	DATA(0x00a6f838)
+	DATA_AT(0x00a6f838)
 	int k_initial_score[] = { 294, 278, 249, 228, 215, 186, 177, 156, 130, 118 };
-	DATA(0x00a6f860)
+	DATA_AT(0x00a6f860)
 	int k_initial_camp_days[] = { 23, 27, 29, 31, 51, 28, 31, 52, 12, 57 };
-	DATA(0x00a6f888)
+	DATA_AT(0x00a6f888)
 	int k_initial_camp_score[] = { 1455, 1380, 1265, 1185, 1070, 975, 845, 765, 685, 555 };
 
 	VA(0x007413e0, 0x19f)
@@ -436,7 +436,7 @@ bool t_high_scores::check_high_scores(std::string const& map_name, int days, int
 }
 
 // Dead in retail (never used):
-DATA(0x00abd838)
+DATA_AT(0x00abd838)
 static t_external_string const k_text_read_problem("high_score_read_problem.misc");
 
 // Retail bug: an empty or cut file makes get() throw, and nobody catches it: the game ends. A full

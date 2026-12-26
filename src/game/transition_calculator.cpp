@@ -68,7 +68,7 @@ namespace
 {
 
 // In the order of the terrain list of the map editor.
-DATA(0x00996828)
+DATA_AT(0x00996828)
 t_terrain_type const k_evaluation_order[k_terrain_count] = {
 	k_terrain_river,          k_terrain_lava,          k_terrain_ice,           k_terrain_water,
 	k_terrain_grass,          k_terrain_rough,         k_terrain_swamp,         k_terrain_volcanic,
@@ -478,7 +478,7 @@ t_shroud_tile t_shroud_transition_traits::get_tile(t_shroud_map const& map, t_le
 VA(0x008c2300, 0x16)
 inline int get_edge_priority(t_full_terrain_type type)
 {
-	DATA(0x00996884)
+	DATA_AT(0x00996884)
 	static int const k_edge_priority[k_terrain_count] =
 	{
 		4, 6, 7, 5, 8, 9, 10, 11, 12, 1, 2, 3, 13, 14, 15, 16, 17, 18, 19
@@ -504,7 +504,7 @@ inline int get_edge_priority(t_tile_visibility visibility)
 VA(0x008c2320, 0x16)
 inline int get_diagonal_priority(t_full_terrain_type type)
 {
-	DATA(0x009968d0)
+	DATA_AT(0x009968d0)
 	static int const k_diagonal_priority[k_terrain_count] =
 	{
 		1, 3, 4, 2, 5, 6, 7, 8, 9, 17, 18, 19, 10, 11, 12, 13, 14, 15, 16

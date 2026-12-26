@@ -6,14 +6,14 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
-DATA(0x0097d8f8)
+DATA_AT(0x0097d8f8)
 char const t_resource_traits<t_bitmap_raw_24>::prefix[] = "bitmap_raw";
-DATA(0x0097d904)
+DATA_AT(0x0097d904)
 char const t_resource_traits<t_bitmap_raw_24>::extension[] = "tga";
 
 namespace
 {
-	DATA(0x00a5adac)
+	DATA_AT(0x00a5adac)
 	unsigned short k_bitmap_24_version = 1;
 }
 

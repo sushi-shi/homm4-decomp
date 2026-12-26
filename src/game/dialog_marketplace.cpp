@@ -287,7 +287,7 @@ void t_dialog_marketplace::show_exchange_items()
 	}
 }
 
-DATA(0x00ab93b8)
+DATA_AT(0x00ab93b8)
 static t_external_string const k_text_not_applicable("not_applicable.misc");
 
 VA(0x006c6280, 0x21b)

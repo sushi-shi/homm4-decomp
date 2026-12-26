@@ -12,7 +12,7 @@
 #include "constructor_failure.h"
 
 // The header of a .gz file, as in gzio.c of zlib.
-DATA(0x00984508)
+DATA_AT(0x00984508)
 static int const gz_magic[2] = { 0x1f, 0x8b };
 
 enum
@@ -187,7 +187,8 @@ int t_deflate_filter::sync_compressed()
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
-	int   result; // Dead in retail (never read): an error of zlib is not noticed
+	// Dead in retail (never read): an error of zlib is not noticed
+	int   result;
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
@@ -244,7 +245,8 @@ int t_deflate_filter::overflow_compress(int c)
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
-	int   result; // Dead in retail (never read, but by the assertion): an error of zlib is not noticed
+	// Dead in retail (never read): only the assertion of the debug build looks at it, so an error of zlib is not noticed
+	int   result;
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);

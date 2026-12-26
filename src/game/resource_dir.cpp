@@ -15,10 +15,10 @@
 
 namespace
 {
-	DATA(0x00a78cb4)
+	DATA_AT(0x00a78cb4)
 	static char g_read_mode[] = "rb"; // not the string of add_resource_file
 
-	DATA(0x00ac1a00)
+	DATA_AT(0x00ac1a00)
 	static t_resource_directory g_directory;
 }
 

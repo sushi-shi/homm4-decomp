@@ -36,7 +36,7 @@ static bool is_skill_of_type(t_skill_type skill, bool primary, bool secondary, b
 VA(0x00857cf0, 0x1b8)
 t_skill_set const& get_skill_set(bool primary, bool secondary, bool magic, bool might)
 {
-	DATA(0x00ac6fd8)
+	DATA_AT(0x00ac6fd8)
 	static t_skill_set s_sets[2][2][2][2];
 
 	// Retail bug: this is not static, so the sets are made again with each call.

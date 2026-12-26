@@ -3,7 +3,7 @@
 #include "circle_calculator.h"
 
 // The points of an eighth of the circle, the nearest to its middle first.
-DATA(0x0097f1f0)
+DATA_AT(0x0097f1f0)
 t_circle_calculator::t_offset const t_circle_calculator::k_offsets[] =
 {
 	{ 0, 0 }, { 1, 0 }, { 1, 1 }, { 2, 0 }, { 2, 1 }, { 2, 2 }, { 3, 0 }, { 3, 1 }, { 3, 2 }, { 4, 0 }, { 4, 1 }, { 3, 3 },
@@ -527,7 +527,7 @@ t_circle_calculator::t_offset const t_circle_calculator::k_offsets[] =
 	{ 101, 101 }, { 102, 100 }, { 102, 101 }, { 102, 102 },
 };
 
-DATA(0x00981bc8)
+DATA_AT(0x00981bc8)
 short const t_ring_calculator::k_start_points[] =
 {
 	0, 1, 1, 3, 3, 5, 6, 8, 9, 13, 13, 17, 19, 23, 24, 29, 31, 36, 39, 45, 47, 53, 56, 63, 65, 72, 76, 84, 88, 96, 100, 107, 113,
@@ -541,7 +541,7 @@ short const t_ring_calculator::k_start_points[] =
 	3663, 3696, 3739, 3772, 3816, 3852, 3900, 3929, 3975, 4010, 4056, 4087, 4131, 4171, 4215,
 };
 
-DATA(0x00981d64)
+DATA_AT(0x00981d64)
 short const t_ring_calculator::k_stop_points[] =
 {
 	1, 1, 2, 3, 4, 5, 7, 8, 10, 13, 15, 17, 20, 23, 25, 29, 32, 36, 40, 45, 49, 53, 57, 63, 66, 72, 78, 84, 89, 96, 102, 107, 114,

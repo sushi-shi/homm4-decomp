@@ -10,7 +10,7 @@
 
 namespace
 {
-	DATA(0x00a63c80)
+	DATA_AT(0x00a63c80)
 	t_char_ptr_pair k_ability_keywords[] = {
 		{ k_ability_3_headed_attack, "3_headed_attack" },
 		{ k_ability_aging, "aging" },
@@ -101,11 +101,11 @@ namespace
 	};
 	int const k_ability_keyword_count = ELEMENTS_OF(k_ability_keywords);
 
-	DATA(0x00aafc30)
+	DATA_AT(0x00aafc30)
 	t_enum_map<t_creature_ability> const k_ability_map(
 		k_ability_keywords, k_ability_keywords + k_ability_keyword_count, k_ability_count, k_ability_none);
 
-	DATA(0x00aafc28)
+	DATA_AT(0x00aafc28)
 	t_bitmap_group_cache const k_ability_icons("icons.skills.creature.52");
 
 	struct t_ability_property
@@ -162,7 +162,7 @@ namespace
 
 static t_ability_property const& get_properties(t_creature_ability ability)
 {
-	DATA(0x00aaf160)
+	DATA_AT(0x00aaf160)
 	static t_property_table const table;
 
 	return table[ability];

@@ -2,6 +2,8 @@
 
     homm4 link              LINK's unresolved symbols, sorted by cause
     homm4 link --debug      the debug objects, for the map that `homm4 debug-map` compares: debug_link.py
+    homm4 link --forced     a second link of the same objects, in which a copy of LINK is told the original's decisions: forced.py.
+                            KINDS, `fold,text` and so on, takes some of them, and --write renews their tables
     homm4 link --force      write the executable although symbols are missing (LINK /FORCE:UNRESOLVED): only to look at it
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
@@ -190,7 +192,12 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="homm4 link", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--force", action="store_true", help="write the executable although symbols are missing")
     parser.add_argument("--debug", nargs="?", const="", metavar="FOLDER", help="link the debug objects, those that this checkout lacks from FOLDER")
+    parser.add_argument("--forced", nargs="?", const="", metavar="KINDS", help="tell a copy of LINK the original's decisions")
+    parser.add_argument("--write", action="store_true", help="renew the tables of the forced link")
     args = parser.parse_args(argv)
+    if args.forced is not None:
+        from homm4.build import forced              # it reads the image of this link, by link_diff, which imports this module
+        return forced.run(args.forced, args.write)
     if args.debug is not None:
         return debug_link.run(Path(args.debug) if args.debug else None)
     if absent := [unit for unit in sources() if not (cc.BASE / f"{unit}.obj").is_file()]:

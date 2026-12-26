@@ -23,7 +23,7 @@
 #include "spell_properties.h"
 #include "translation_animation.h"
 
-DATA(0x00995730)
+DATA_AT(0x00995730)
 static t_spell const k_summoning_spells[] = {
 	k_spell_summon_elf,
 	k_spell_summon_tiger,
@@ -51,10 +51,10 @@ static t_spell const k_summoning_spells[] = {
 
 int const k_summoning_spell_count = ELEMENTS_OF(k_summoning_spells);
 
-DATA(0x00acef1c)
+DATA_AT(0x00acef1c)
 static t_combat_spell_registration<t_summoning_spell> const k_summoning_registration(k_summoning_spells, k_summoning_spell_count);
 
-DATA(0x00acef08)
+DATA_AT(0x00acef08)
 static t_external_string const k_text_no_room("summoning_no_room.spell");
 
 // Retail bug: north and northeast are neighbors, but their numbers differ by 7. So if a caster
@@ -325,10 +325,10 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 }; // SIZE(t_summon_phantom, 0x3c)
 
-DATA(0x00acef04)
+DATA_AT(0x00acef04)
 t_combat_spell_registration<t_summon_phantom> const k_phantom_registration(k_spell_illusionary_ally);
 
-DATA(0x00acef00)
+DATA_AT(0x00acef00)
 t_combat_spell_registration<t_summon_phantom> const k_clone_registration(k_spell_clone);
 }
 

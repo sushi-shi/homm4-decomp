@@ -1183,21 +1183,21 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 					offset += count;
 
-					DATA(0x00aa1460)
+					DATA_AT(0x00aa1460)
 					static unsigned long        background;
-					DATA(0x00aa1464)
+					DATA_AT(0x00aa1464)
 					static unsigned long        source_high;
-					DATA(0x00aa1468)
+					DATA_AT(0x00aa1468)
 					static unsigned long        source_low;
-					DATA(0x00aa146c)
+					DATA_AT(0x00aa146c)
 					static unsigned long        alpha;
-					DATA(0x00aa1470)
+					DATA_AT(0x00aa1470)
 					static unsigned long        pixels;
-					DATA(0x00aa1474)
+					DATA_AT(0x00aa1474)
 					static unsigned long*       dest_pair;
-					DATA(0x00aa1478)
+					DATA_AT(0x00aa1478)
 					static unsigned long const* source_long;
-					DATA(0x00aa147c)
+					DATA_AT(0x00aa147c)
 					static unsigned long const* alpha_long;
 
 					int odd = count & 1;

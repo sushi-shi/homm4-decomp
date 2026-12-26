@@ -7,16 +7,16 @@
 #include "external_string.h"
 #include "format_string.h"
 
-DATA(0x00abfff8)
+DATA_AT(0x00abfff8)
 extern t_bitmap_group_cache const k_morale_icons_44("icons.morale.44");
-DATA(0x00abfff0)
+DATA_AT(0x00abfff0)
 extern t_bitmap_group_cache const k_morale_icons_34("icons.morale.34");
 
-DATA(0x00abffd8)
+DATA_AT(0x00abffd8)
 static t_external_string const k_text_morale("morale.dialog");
-DATA(0x00abffc0)
+DATA_AT(0x00abffc0)
 static t_external_string const k_neutral_morale_text("neutral_morale.dialog");
-DATA(0x00abffa8)
+DATA_AT(0x00abffa8)
 static t_external_string const k_morale_help("morale.help");
 
 VA(0x007a2fb0, 0x2e)

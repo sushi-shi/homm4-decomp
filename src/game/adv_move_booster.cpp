@@ -39,9 +39,9 @@ namespace
 		k_wet_log_inn
 	};
 
-	DATA(0x00a8f0b8)
+	DATA_AT(0x00a8f0b8)
 	t_object_registration<t_adv_move_booster> const k_registration(k_adv_object_movement_booster);
-	DATA(0x00a8f0b4)
+	DATA_AT(0x00a8f0b4)
 	t_object_registration<t_adv_pathfinder> const k_pathfinder_registration(k_adv_object_pathfinder);
 }
 

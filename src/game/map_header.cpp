@@ -27,9 +27,9 @@ namespace
 	int const k_progress = 12;
 }
 
-DATA(0x00abe5c0)
+DATA_AT(0x00abe5c0)
 t_external_string const k_default_loss_condition("default_loss_condition");
-DATA(0x00abe5a8)
+DATA_AT(0x00abe5a8)
 t_external_string const k_default_victory_condition("default_victory_condition");
 
 VA(0x0077a420, 0x884)

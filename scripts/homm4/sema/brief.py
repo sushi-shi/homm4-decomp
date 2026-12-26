@@ -4,18 +4,16 @@ from __future__ import annotations
 import argparse
 import mmap
 import re
-import subprocess
 
 from homm4.core import tables, tsv
 from homm4.core.project import ROOT
+from homm4.core.undname import short, spelled, undecorated  # noqa: F401 - the other readers of functions take them from here
 from homm4.sema import listing
 from homm4.sema.function import Function, Index, die
 
 #: Ghidra's text of every function of Complete, `//// <rva>` in front of each. It is made in homm4-symbols, beside this checkout.
 GHIDRA = ROOT.parent / "homm4-symbols/work/complete-3.0/all.c"
 NAME = re.compile(r"\?[^\s,\]]+")
-STRING = "std::basic_string<char, std::char_traits<char>, std::allocator<char>>"
-STREAM = "std::basic_streambuf<char, std::char_traits<char>>"
 
 #: Inlined code of the library that comes again and again, in the notation of `condensed`.
 IDIOMS = (
@@ -28,33 +26,6 @@ IDIOMS = (
     (r"call string::_Grow\(unsigned int, bool\)\ntest al,al; je (\w+)\n[^\n]*rep movsd[^\n]*(?:\n\1:;)?", "string::_Grow and copy"),
     (r"or ecx,-0x1; (.*?)repne scasb al,Bes:\[edi\]; not ecx; dec ecx;", r"\1ecx=strlen(edi);"),
 )
-
-
-def short(name: str) -> str:
-    """A name as undname spells it, without what every name of the library repeats."""
-    name = re.sub(r"\b(class|struct|enum) |[`']", "", name).replace("anonymous namespace::", "")
-    name = name.replace(STRING, "string").replace(STREAM, "streambuf").replace("(void)", "()")
-    before = None
-    while before != name:
-        before = name
-        name = re.sub(r", std::(allocator|less)<[^<>]*(<[^<>]*(<[^<>]*(<[^<>]*>)?[^<>]*>)?[^<>]*>)?[^<>]*>", "", name)
-    return name.replace("std::", "")
-
-
-def undecorated(names: list[str], returns: bool = False) -> dict[str, str]:
-    """Decorated name -> name and parameters, if wanted with the type in front, all in one run of llvm-undname."""
-    if not names:
-        return {}
-    done = subprocess.run(["llvm-undname", "--no-access-specifier", "--no-calling-convention", "--no-member-type",
-                           *(() if returns else ("--no-return-type", "--no-variable-type"))], capture_output=True, text=True,
-                          input="".join(re.sub(r"%[cC]:\\[Ww]ork\\game\\(\w+)\.cpp\d*", r"\1", name) + "\n" for name in names))
-    blocks = (block.strip("\n").split("\n") for block in done.stdout.split("\n\n"))
-    return {name: block[-1] if len(block) > 1 else name for name, block in zip(names, blocks)}
-
-
-def spelled(names: list[str]) -> dict[str, str]:
-    """Decorated name -> short name."""
-    return {name: short(text) for name, text in undecorated(names).items()}
 
 
 def condensed(function: Function, sites: frozenset[int]) -> str:

@@ -8,9 +8,9 @@
 #include "screen_point.h"
 #include "streambuf_operators.h"
 
-DATA(0x00982170)
+DATA_AT(0x00982170)
 char const t_resource_traits<t_combat_actor_model_definition>::prefix[] = "combat_actor";
-DATA(0x00982180)
+DATA_AT(0x00982180)
 char const t_resource_traits<t_combat_actor_model_definition>::extension[] = "cac";
 
 // Gives an action the pictures of another one whose name stands in the names of the sequences.

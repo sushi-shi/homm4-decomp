@@ -24,8 +24,8 @@ from homm4.core.project import ROOT, sources
 ORDERS = ROOT / "config/retail/bss-order.tsv"
 REVIEW = ROOT / "config/reviews/bss-names.tsv"
 OUTSIDE, INSIDE = 1024, 256             # the sizes of the two tables of the compiler
-#: DATA(0x...) type name; or type name("key" ...); or type name[size];
-CLAIM = re.compile(r"DATA\(0x([0-9a-fA-F]+)\)\s*([^;{}=(]*?)\b(\w+)\s*(?:\[[^;{}=(]*\])?\s*(?:;|\((?:\s*\"([^\"]*)\")?)")
+#: DATA_AT(0x...) type name; or type name("key" ...); or type name[size];
+CLAIM = re.compile(r"DATA_AT\(0x([0-9a-fA-F]+)\)\s*([^;{}=(]*?)\b(\w+)\s*(?:\[[^;{}=(]*\])?\s*(?:;|\((?:\s*\"([^\"]*)\")?)")
 PROVEN, KNOWN = 5, 1                    # what a name counts when two of them contradict each other
 
 
@@ -97,7 +97,7 @@ def variables(unit: str) -> dict[int, Variable]:
             opened.append(tokens[at - 1].text == "namespace")
         elif token.text == "}" and opened:
             opened.pop()
-        elif token.text == "DATA" and all(opened) and (
+        elif token.text == "DATA_AT" and all(opened) and (
                 match := CLAIM.match(text, token.start)):
             address, type_, name, key = match.groups()
             found[int(address, 16)] = Variable(unit, int(address, 16), name, bool(opened), kind(type_), key or "")

@@ -65,13 +65,13 @@ void t_hero_keyword_replacer::add_creatures(t_creature_array const& army, bool a
 	}
 }
 
-DATA(0x00abd5e8)
+DATA_AT(0x00abd5e8)
 static t_external_string const k_text_creature("creature.hero");
-DATA(0x00abd5d0)
+DATA_AT(0x00abd5d0)
 static t_external_string const k_text_creatures("creatures.hero");
-DATA(0x00abd5b8)
+DATA_AT(0x00abd5b8)
 static t_external_string const k_text_life("life.hero");
-DATA(0x00abd5a0)
+DATA_AT(0x00abd5a0)
 static t_external_string const k_text_lives("lives.hero");
 
 VA(0x00739cb0, 0x53b)

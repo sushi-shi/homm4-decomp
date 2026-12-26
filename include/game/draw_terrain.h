@@ -33,7 +33,7 @@ namespace draw_terrain_details
 	// Whether the metatiles of the terrain overlap at random. The others lie side by side.
 	inline bool is_terrain_type_overlapped(t_terrain_type terrain)
 	{
-		DATA(0x0097d224)
+		DATA_AT(0x0097d224)
 		static bool const k_terrain_type_overlapped_array[k_terrain_count] = {
 			true,  true,  true,  true,  true, true, true, true, true, true, true, true,
 			false, false, false, true,  true, true, true

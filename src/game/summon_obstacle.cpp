@@ -33,14 +33,14 @@ protected:
 	virtual int  get_footprint_size() const;
 }; // SIZE(t_summon_obstacle, 0x44)
 
-DATA(0x00aceecc)
+DATA_AT(0x00aceecc)
 static t_combat_spell_registration<t_summon_obstacle> const k_rock_growth_registration(k_spell_rock_growth);
 
 t_summon_obstacle::t_summon_obstacle(t_battlefield& battlefield, t_spell spell) : t_combat_spell_cell_target(battlefield, spell)
 {
 }
 
-DATA(0x00aceeb8)
+DATA_AT(0x00aceeb8)
 static t_external_string const k_text_too_close("too_close.spells");
 
 // Retail bug: `cell` is the middle of the rock, but can_place takes it for the corner at the back.
@@ -232,7 +232,7 @@ protected:
 	t_cached_ptr<t_compound_object_model> m_model;
 }; // SIZE(t_summon_smoke, 0x58)
 
-DATA(0x00aceeb4)
+DATA_AT(0x00aceeb4)
 t_combat_spell_registration<t_summon_smoke> const k_smoke_registration(k_spell_smoke);
 
 VA(0x0087ac70, 0x1af)

@@ -18,9 +18,9 @@
 VA(0x00610c90, 0x2f1)
 static t_cached_ptr<t_sound> get_sound(t_creature_type type, t_combat_actor_action_id action)
 {
-	DATA(0x00aabdf8)
+	DATA_AT(0x00aabdf8)
 	static t_sound_cache creature_sounds[k_creature_count][k_combat_actor_action_count];
-	DATA(0x00aae2f9)
+	DATA_AT(0x00aae2f9)
 	static bool creature_sounds_are_set = false;
 
 	if (!creature_sounds_are_set)
@@ -49,9 +49,9 @@ VA(0x00610fb0, 0x3a0)
 static t_cached_ptr<t_sound> get_sound(t_town_type alignment, bool is_mage, bool is_archer, bool is_male,
                                        t_combat_actor_action_id action)
 {
-	DATA(0x00aaabf0)
+	DATA_AT(0x00aaabf0)
 	static t_sound_cache hero_sounds[k_town_type_count][k_hero_model_count][2][k_combat_actor_action_count];
-	DATA(0x00aae2fa)
+	DATA_AT(0x00aae2fa)
 	static bool hero_sounds_are_set = false;
 
 	t_town_type              i;
@@ -140,9 +140,9 @@ t_cached_ptr<t_sound> get_combat_sound(t_creature_stack const& stack, t_adv_acto
 VA(0x00611400, 0x251)
 t_cached_ptr<t_sound> get_combat_sound(t_spell spell)
 {
-	DATA(0x00aaa518)
+	DATA_AT(0x00aaa518)
 	static t_sound_cache spell_sounds[k_spell_effect_count];
-	DATA(0x00aae2fb)
+	DATA_AT(0x00aae2fb)
 	static bool spell_sounds_are_set = false;
 
 	if (!spell_sounds_are_set)

@@ -21,29 +21,29 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-DATA(0x00ab8cd8)
+DATA_AT(0x00ab8cd8)
 static t_bitmap_group_cache const k_bitmaps_one("dialog.charm_or_diplomacy");
-DATA(0x00ab8cd0)
+DATA_AT(0x00ab8cd0)
 static t_bitmap_group_cache const k_bitmaps_both("dialog.charm_and_diplomacy");
-DATA(0x00ab8cb8)
+DATA_AT(0x00ab8cb8)
 static t_external_string const k_text_charm_title("charm_title.charmdialog");
-DATA(0x00ab8ca0)
+DATA_AT(0x00ab8ca0)
 static t_external_string const k_text_diplomacy_title("diplomacy_title.charmdialog");
-DATA(0x00ab8c88)
+DATA_AT(0x00ab8c88)
 static t_external_string const k_text_diplomacy("diplomacy.charmdialog");
-DATA(0x00ab8c70)
+DATA_AT(0x00ab8c70)
 static t_external_string const k_text_charm("charm.charmdialog");
-DATA(0x00ab8c58)
+DATA_AT(0x00ab8c58)
 static t_external_string const k_text_charm_and_diplomacy("charm_and_diplomacy.charmdialog");
-DATA(0x00ab8c40)
+DATA_AT(0x00ab8c40)
 static t_external_string const k_text_diplomacy_help("diplomacy_help.misc");
-DATA(0x00ab8c28)
+DATA_AT(0x00ab8c28)
 static t_external_string const k_text_diplomacy_button_help("diplomacy_button_help.misc");
-DATA(0x00ab8c10)
+DATA_AT(0x00ab8c10)
 static t_external_string const k_text_diplomacy_and_charm_help("diplomacy_and_charm_help.misc");
-DATA(0x00ab8bf8)
+DATA_AT(0x00ab8bf8)
 static t_external_string const k_text_charm_but_not_diplomacy("charm_but_not_diplomacy.misc");
-DATA(0x00ab8be0)
+DATA_AT(0x00ab8be0)
 static t_external_string const k_text_close_help("close_help.misc");
 
 VA(0x00699960, 0xb0a)
@@ -219,7 +219,7 @@ void t_dialog_charm::set_diplomacy(t_window* parent, t_screen_point const& origi
 		button->enable(false);
 }
 
-DATA(0x00ab8bc8)
+DATA_AT(0x00ab8bc8)
 static t_external_string const k_text_charm_help("charm_help.misc");
 
 VA(0x0069b400, 0x420)

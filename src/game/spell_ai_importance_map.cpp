@@ -4,7 +4,7 @@
 
 #include "streambuf_operators.h"
 
-DATA(0x009948d4)
+DATA_AT(0x009948d4)
 static unsigned short const k_spell_map_version = 0;
 
 VA(0x0085e790, 0x213)

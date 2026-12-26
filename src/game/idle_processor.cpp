@@ -20,7 +20,7 @@ unsigned long const k_wait_without_processors = 10;
 VA(0x00748740, 0xb7)
 t_counted_ptr<t_idle_list> get_active_idle_processor_ptrs()
 {
-	DATA(0x00abdc98)
+	DATA_AT(0x00abdc98)
 	static t_counted_ptr<t_idle_list> s_active_processors = new t_idle_list;
 
 	return s_active_processors;
@@ -29,7 +29,7 @@ t_counted_ptr<t_idle_list> get_active_idle_processor_ptrs()
 VA(0x007488a0, 0xb7)
 t_counted_ptr<t_idle_list> get_running_processors()
 {
-	DATA(0x00abdc90)
+	DATA_AT(0x00abdc90)
 	static t_counted_ptr<t_idle_list> s_running_processors = new t_idle_list;
 
 	return s_running_processors;

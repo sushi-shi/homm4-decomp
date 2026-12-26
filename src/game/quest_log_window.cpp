@@ -23,11 +23,11 @@
 
 namespace
 {
-	DATA(0x00ac1638)
+	DATA_AT(0x00ac1638)
 	t_bitmap_group_cache k_quest_log_bitmaps("dialog.quest_log");
 }
 
-DATA(0x00ac1620)
+DATA_AT(0x00ac1620)
 static t_external_string const k_text_quest_log("quest_log_title.misc");
 
 static int const k_visible_quests = 3;

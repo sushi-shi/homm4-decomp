@@ -23,7 +23,7 @@
 
 namespace
 {
-	DATA(0x00a97ea4)
+	DATA_AT(0x00a97ea4)
 	t_object_registration<t_adv_shipyard> g_shipyard_registration(k_adv_object_shipyard);
 
 	int const k_map_version = 2;

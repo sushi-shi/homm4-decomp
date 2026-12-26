@@ -99,11 +99,11 @@ t_dialog_full_army::t_dialog_full_army(t_window* parent, t_adventure_frame* fram
 {
 }
 
-DATA(0x00ab91e0)
+DATA_AT(0x00ab91e0)
 static t_external_string const k_text_title("title.full_army");
-DATA(0x00ab91c8)
+DATA_AT(0x00ab91c8)
 static t_external_string const k_text_description("description.full_army");
-DATA(0x00ab91b0)
+DATA_AT(0x00ab91b0)
 static t_external_string const k_text_new_army_allowed("new_army_allowed.full_army");
 
 VA(0x006b4c30, 0x808)

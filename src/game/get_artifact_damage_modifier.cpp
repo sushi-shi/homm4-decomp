@@ -675,11 +675,11 @@ namespace
 	}
 }
 
-DATA(0x00abad58)
+DATA_AT(0x00abad58)
 static t_external_string const k_already_known("damage_modifier_already_known.misc");
-DATA(0x00abad40)
+DATA_AT(0x00abad40)
 static t_external_string const k_insufficient_skill("damage_modifier_insufficient_skill.misc");
-DATA(0x00abad28)
+DATA_AT(0x00abad28)
 static t_external_string const k_learned("damage_modifier_learned.misc");
 
 VA(0x007260a0, 0x2fb)

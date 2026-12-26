@@ -66,7 +66,7 @@ This prints each function whose score moved, and then what could not be compared
 ```
 
 The proposal comes from the place where the original has its reference. Check that the address holds what you
-think (`homm4 sema rva`), then write `DATA(0x00970358)` above the variable. Vendor data and what the compiler
+think (`homm4 sema rva`), then write `DATA_AT(0x00970358)` above the variable. Vendor data and what the compiler
 makes on its own get a row in `config/retail/names.tsv` instead.
 
 Then look at the first difference:
@@ -155,6 +155,7 @@ homm4 sema shape get_grail_spell_bonus          # one function: where it differs
 homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances. The first time it compiles every unit with one
 homm4 sema shape --helpers adv_shrine           # inline functions that its first user no longer calls, and shorter functions
 homm4 sema first                                # inline functions that a unit of ours uses before their first user of 2002
+homm4 sema first --lost                         # the other direction: inline functions of 2002's object that ours never calls
 ```
 
 Use it when a unit is written, also when all its functions are exact, and for each new class or template in a header. It
@@ -223,7 +224,22 @@ Often a sister of the function is what the unit did use: another way out of a co
 "call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
 score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
 then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
-A file that has changed since its debug object was made is not in the list; `homm4 cc --debug UNIT` renews the object.
+A file that has changed since its debug object was made is not in the list. With the names of units the command compiles them first.
+
+**A lost call.** The other direction names calls that no release shows, since the inline function has no effect there: an assertion, a
+local that nothing reads, `a != b` where ours has `!(a == b)`. `homm4 sema first --lost` lists the inline functions that the object of 2002
+holds and nothing of ours calls, and where the caller must be. Behind its ordinary functions an object has the inline ones in the order of
+their first use, so the caller stands between the callers of the neighbours. Members of a class template say nothing about the place: they
+stand together, in the order of the class.
+
+```
+adventure_path_finder: t_adventure_enemy_marker::get_army() const
+    called there by one of 1 that differ: find_enemy
+```
+
+A row with `every function there counts as equal` is a wrong call in one of them, or in an inline function that is lost, too. In the other rows Complete's change can explain it. A
+type that only 2002 has gets one line for the unit: a container of another length, a pointer of another kind.
+
 
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.
@@ -470,7 +486,11 @@ missing.
 A function of 2002 with other parameters, or of a class that Complete dropped, can be compiled all the same: declare a stand-in inside
 the form, `extern bool start_new_campaign_of_2002(t_counted_ptr<t_adventure_map>& map);`, and use a member of the same kind for a
 member that is gone (a counted pointer beyond 0x80 for `m_session`). `net_drop` and `new_campaign` of the adventure frame were read
-from their distances and were equal at the first compile so.
+from their distances and were equal at the first compile so. A member function with other parameters needs a class: a form may have
+types in front of its definition, so `struct t_probe { void game_over(t_game_over_result result, int team); };` there and
+`((t_probe*)this)->game_over(k_game_over_lost, -1)` in the body give the call of 2002 (`evaluate_victory_condition`, `do_end_turn`).
+Such a stand-in also tells the shape of a call whose name is lost: in `dig` a member of the frame with two addresses and a member
+object with two small numbers are equal to 2002, a function of the army is not, although all three have the same lengths.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:
@@ -651,8 +671,8 @@ What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`
 `cross_campaign_carryover.h`.
 
 `abstract_adventure_map.h` had two causes at once, which hid each other. It only names `t_apply_height_map_result`, whose
-`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `isometric_map.h` and
-`adventure_map_view_cell.h` behind all others. With both, 299 units have all numbers of 2002, with one of them 257 at
+`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `isometric_map.h` behind
+all others and has the view cell itself, behind the tile. With both, 299 units have all numbers of 2002, with one of them 257 at
 most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
 
 Two differences can cancel each other. Six units had all numbers of 2002 without `ai_town_data_cache.h` in `adventure_path_finder.h`,
@@ -832,7 +852,7 @@ homm4 name-guess --control                                 # how good is the sea
 ```
 
 The names are built from the key, the words of the functions that read the variable and the usual words of the game, and stand in the
-order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA`
+order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA_AT`
 line. Constants of headers, variables with `= 0` and those inside functions it does not know.
 
 **How often is the first name the right one?** Each name of the debug build is hidden in turn, and the search has to find it again in
@@ -1149,7 +1169,7 @@ as the second witness.
   hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
-Our `precompiled.h` holds only what is proven, and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
+Our `precompiled.h` holds what is proven, `<stddef.h>` (below), and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
 memory in the compiler, which writes the type information and the thunks
 [in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
 original had nothing. In the precompiled header they move less, but not nothing: without the two macros 91 of the 656 objects have thunks
@@ -1157,10 +1177,16 @@ and type information in another order, and in nine of these one byte of the attr
 to the original the pairs of classes do not say: of the 1,900 pairs of thunks 937 stand right with `va.h` and 939 without, of the 321 of type
 information 214 and 208. No other file includes it. `main_menu` and `dialog_booty` read it as text, in front of everything.
 
-The cause is one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
-of the 91 units, all that were tried, are the same as without `va.h`. The compiler makes a name `DATA` itself at the first class of
+The cause was one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
+of the 91 units, all that were tried, are the same as without `va.h`, so the macro is called `DATA_AT` since 26 December 2026. The compiler makes a name `DATA` itself at the first class of
 a unit that needs it, and with our macro it is there already. That this is its own name of a segment is only a reading: `C1XX.DLL`
-has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`. The macro is renamed [at the freeze](../todos/last-step.md#the-steps).
+has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`.
+
+`<stddef.h>` in front of `<string>` is chosen, not proven. In `adventure_ai` the type information of `basic_ofstream` stands behind that of
+`ios_base` in the original, and that of `basic_filebuf` behind `basic_streambuf`. The two bases are classes of `<string>`, so only their
+own place in the compiler's memory decides it: `basic_ios` has to begin 13,100 to 16,072 bytes behind the start, and `<string>` alone puts it in front of
+that. `<string>` reads `<stddef.h>` in any case; read first it brings no name and moves the rest by some hundred bytes. `<utility>`,
+`<iosfwd>`, `<math.h>`, `<memory>`, `<limits>` and `<functional>` do the same.
 
 That the header reads a file more is another matter, whatever the file contains: two functions have other code then. Compiled were 369 units,
 with `DATA_AT` and without any `va.h`; an empty file is enough for it.
@@ -1519,7 +1545,7 @@ kinds, and the unit's own source is the only file that they would stand in:
 | a few plain names that nobody uses: `#define`, `typedef`, `extern` | `#define q_1_name` | 29 of 31 times |
 | the same with a name that opens a scope, if nothing else helps: class, enum, template | `enum q_1_enum { q_1_value };` | 1 of 9 times: such a name also turns requests behind it |
 
-What does not move a class: comments, empty lines, `VA(...)` and `DATA(...)`, the length of a name (hardly), a header read again, a name
+What does not move a class: comments, empty lines, `VA(...)` and `DATA_AT(...)`, the length of a name (hardly), a header read again, a name
 that the unit knows already, a name in `precompiled.h` that neither the unit nor the compiler itself uses, and of the options `/W3`,
 `/FD`, `/Fd`, `/FR`, `/FAs` and `/Gy`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
 in another place; the folders of `INCLUDE`; `/MD` and `/Zi`; and a macro that `/D` defines, which is a name like another: one `/DCUT=0` moved the mark of

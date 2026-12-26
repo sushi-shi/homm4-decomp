@@ -79,11 +79,11 @@ void auto_distribute_booty(t_creature_array& creatures, t_artifact_list& artifac
 	artifacts.clear();
 }
 
-DATA(0x00ac19e0)
+DATA_AT(0x00ac19e0)
 t_external_string const k_text_booty_title("post_combat_booty_title");
-DATA(0x00ac19c8)
+DATA_AT(0x00ac19c8)
 t_external_string const k_text_booty_singular("post_combat_booty_text_singular");
-DATA(0x00ac19b0)
+DATA_AT(0x00ac19b0)
 t_external_string const k_text_booty_plural("post_combat_booty_text_plural");
 
 // Brings a part of the living creatures back that the army has lost.
@@ -120,10 +120,10 @@ t_hero* do_resurrection(t_creature_array& army, t_creature_array const& losses, 
 // The experience that a hero of the first level raises, by mastery, from none on.
 //
 // Evidence: the code reads from the second number on, 0x0099039c.
-DATA(0x00990398)
+DATA_AT(0x00990398)
 static int const k_necromancy_limits[] = {40, 40, 80, 120, 160, 200};
 
-DATA(0x00a78bf8)
+DATA_AT(0x00a78bf8)
 static t_creature_type k_necromancy_creatures[] = {k_creature_skeleton, k_creature_skeleton, k_creature_skeleton,
                                                    k_creature_ghost,    k_creature_ghost,    k_creature_vampire};
 
@@ -200,7 +200,7 @@ void do_necromancy(t_creature_array& army, t_player* player, t_creature_array co
 	raised.add(type, count);
 }
 
-DATA(0x00ac1998)
+DATA_AT(0x00ac1998)
 static t_external_string const k_text_prisoner("combat_results_prisoner.misc");
 
 VA(0x007fbe40, 0x1e8)
@@ -377,7 +377,7 @@ void receive_combat_report(t_adventure_frame* frame, t_adventure_map* map, std::
 	}
 }
 
-DATA(0x00ac1980)
+DATA_AT(0x00ac1980)
 static t_external_string const k_text_retreat("resurrect_heroes_post_retreat.misc");
 
 // The creatures are gone, and the heroes are dead.

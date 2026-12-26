@@ -59,7 +59,7 @@ namespace
 		t_function_entry m_entries[k_adv_object_type_count];
 	};
 
-	DATA(0x00ac1118)
+	DATA_AT(0x00ac1118)
 	t_object_factory<t_stationary_adventure_object> const k_default_factory;
 
 	// Dead in retail (never called): no class registers itself for a minor subtype.
@@ -151,7 +151,7 @@ namespace
 // made for the first of them.
 static t_object_creator& get_object_creator()
 {
-	DATA(0x00ac08e0)
+	DATA_AT(0x00ac08e0)
 	static t_object_creator s_creator;
 
 	return s_creator;

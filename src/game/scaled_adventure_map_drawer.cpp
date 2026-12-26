@@ -17,7 +17,7 @@ namespace
 	};
 }
 
-DATA(0x00990c20)
+DATA_AT(0x00990c20)
 static t_scale_info const k_scale_info[t_scaled_adventure_map_drawer::k_scale_count] = {
 	{ 1, 0 },
 	{ 2, 1 },

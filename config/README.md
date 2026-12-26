@@ -7,6 +7,10 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `project.toml` | the executable and the compiler media: sizes, hashes, paths | hand |
 | `units.toml` | the units that have source: file, compiler, flags; the flags of the debug build | hand |
 | `link_state.tsv` | how much of the linked program is the original, section by section | `homm4 link-diff --write` |
+| `forced/fold.tsv` | which of several equal functions the original kept, for `homm4 link --forced` alone: `rva unit name` | `homm4 link --forced --write` |
+| `forced/checksum.tsv` | the adjustors of which LINK merges more or less than in the original, for the same: `rva unit name` | the same |
+| `forced/order.tsv` | functions, tables and type information that stand elsewhere in their object than in the original, for the same: `rva unit section name behind was` | the same |
+| `forced/link_state.tsv` | `link_state.tsv` of the forced link | `homm4 link-diff --write --image build/link/forced` |
 | `match_baseline.tsv` | the banked scores, one row for each address | `homm4 status update` |
 | `symbols/functions.tsv` | names from the debug map: `rva tier kind unit name` | `homm4 import-symbols` |
 | `symbols/data.tsv` | vftables, RTTI records and other data from the debug map | `homm4 import-symbols` |
@@ -27,6 +31,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `reviews/name-review.tsv` | names of the source that no witness of the original has: `kind name file hint` | `homm4 name-review --write` |
 | `reviews/debug_map.tsv` | what Complete does otherwise than the debug build, with the reason: `cause unit name reason` | hand |
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |
+| `retail/marks.tsv` | the descriptors of the classes that have a base twice, with the unit whose copy the original has: `rva unit name` | `homm4 link --forced --write` |
 | `retail/functions.tsv` | start and size of every function | `homm4 census --write` |
 | `retail/relocs.tsv` | every absolute address in `.text` | `homm4 census --write` |
 | `retail/class-sizes.tsv` | the sizes of classes that the executable proves, each with its strongest proof: `class source size proof named_by address places` | `homm4 sizes --write` |
@@ -51,7 +56,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `vc6/tuples.tsv` | names of the operations in the compiler's intermediate files | hand |
 | `vc6/adjustor-blocks.tsv` | which of two blocks of adjustors came first in the original, where no name tells it | hand |
 
-Tables use RVAs. `VA()` and `DATA()` in the source use virtual addresses, which are `0x400000` higher.
+Tables use RVAs. `VA()` and `DATA_AT()` in the source use virtual addresses, which are `0x400000` higher.
 
 ## A new import of names
 

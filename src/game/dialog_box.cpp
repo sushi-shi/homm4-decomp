@@ -6,7 +6,7 @@
 #include "main_window.h"
 #include "mouse_event.h"
 
-DATA(0x00ab8078)
+DATA_AT(0x00ab8078)
 static t_dialog_box_cache dialog_box_cache("dialog.generic");
 
 VA(0x00676fb0, 0xbf)

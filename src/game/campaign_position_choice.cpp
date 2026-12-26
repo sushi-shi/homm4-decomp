@@ -8,7 +8,7 @@
 // Evidence: Complete has a 1 here that no code reads. The compiler does not keep a constant of the
 // file that is only compared. It keeps one whose address is needed, as in put() of write(). The
 // campaign editor passes two bytes of it there. The name is ours.
-DATA(0x0097e780)
+DATA_AT(0x0097e780)
 static unsigned short const k_version = 1;
 
 VA(0x005ad520, 0x19b)

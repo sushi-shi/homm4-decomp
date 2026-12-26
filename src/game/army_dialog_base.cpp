@@ -56,40 +56,40 @@
 namespace
 {
 	// Dead in retail (never read).
-	DATA(0x00a54a44)
+	DATA_AT(0x00a54a44)
 	int k_max_army_windows = 5;
 }
 
-DATA(0x00a99e00)
+DATA_AT(0x00a99e00)
 t_bitmap_group_cache g_army_layout("dialog.army.layout");
-DATA(0x00a99df0)
+DATA_AT(0x00a99df0)
 t_button_cache g_dismiss_button("button.dismiss");
-DATA(0x00a99de0)
+DATA_AT(0x00a99de0)
 static t_button_cache g_move_down_button("button.move_down");
-DATA(0x00a99dd0)
+DATA_AT(0x00a99dd0)
 static t_button_cache g_move_tombstone_down_button("button.move_tombstone_down");
-DATA(0x00a99dc0)
+DATA_AT(0x00a99dc0)
 static t_button_cache g_move_tombstone_up_button("button.move_tombstone_up");
-DATA(0x00a99da8)
+DATA_AT(0x00a99da8)
 t_external_string const k_text_not_applicable("not_applicable.dialog");
-DATA(0x00a99da0)
+DATA_AT(0x00a99da0)
 t_bitmap_group_cache g_hide_potion_button("button.hide_potion");
 
 namespace
 {
-DATA(0x00a99d88)
+DATA_AT(0x00a99d88)
 t_external_string const k_hot_key_cast_spell("cast_spell_army.hot_keys");
-DATA(0x00a99d70)
+DATA_AT(0x00a99d70)
 t_external_string const k_hot_key_dismiss_creatures("dismiss_creatures.hot_keys");
-DATA(0x00a99d58)
+DATA_AT(0x00a99d58)
 t_external_string const k_hot_key_split_creatures_army("split_creatures_army.hot_keys");
-DATA(0x00a99d40)
+DATA_AT(0x00a99d40)
 t_external_string const k_hot_key_loose_formation("loose_formation.hot_keys");
-DATA(0x00a99d28)
+DATA_AT(0x00a99d28)
 t_external_string const k_hot_key_tight_formation("tight_formation.hot_keys");
-DATA(0x00a99d10)
+DATA_AT(0x00a99d10)
 t_external_string const k_hot_key_square_formation("square_formation.hot_keys");
-DATA(0x00a99cf8)
+DATA_AT(0x00a99cf8)
 t_external_string const k_hot_key_biography("biography.hot_keys");
 
 // An artifact of the backpack with its place there.
@@ -756,9 +756,9 @@ void t_army_dialog_base::close_click(t_button* button)
 VA(0x00535670, 0x247)
 static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
 {
-	DATA(0x00a99c30)
+	DATA_AT(0x00a99c30)
 	static t_bitmap_group_cache bitmaps[k_town_type_count][2][2];
-	DATA(0x00a99e10)
+	DATA_AT(0x00a99e10)
 	static bool is_initialized = false;
 
 	if (!is_initialized)
@@ -783,7 +783,7 @@ static t_cached_ptr<t_bitmap_group> get_inventory_bitmap(t_hero const* hero)
 	return bitmaps[hero->get_alignment()][hero->is_male()][hero->uses_spellcaster_model()].get();
 }
 
-DATA(0x00a99c18)
+DATA_AT(0x00a99c18)
 t_external_string const k_text_infinity_abbreviation("infinity_abbreviation.misc");
 
 VA(0x00533c50, 0x9e5)
@@ -997,11 +997,11 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 	}
 }
 
-DATA(0x00a99c00)
+DATA_AT(0x00a99c00)
 static t_external_string const k_nobility_string_no_town("nobility_string_no_town.misc");
-DATA(0x00a99be8)
+DATA_AT(0x00a99be8)
 static t_external_string const k_nobility_string_ruling("nobility_string_ruling.misc");
-DATA(0x00a99bd0)
+DATA_AT(0x00a99bd0)
 static t_external_string const k_nobility_string_overruled("nobility_string_overruled.misc");
 
 // Every primary skill gets a row of its own, with its secondary skills behind it.
@@ -1568,7 +1568,7 @@ void t_army_dialog_base::hide_potions(t_button* button)
 	update_artifacts();
 }
 
-DATA(0x00a99bb8)
+DATA_AT(0x00a99bb8)
 static t_external_string const k_text_dismiss_creature("dismiss_creature.misc");
 
 // Retail bug: the button is hidden while a hero is selected, but a hidden button still hears its

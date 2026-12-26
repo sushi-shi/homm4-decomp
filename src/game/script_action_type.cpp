@@ -36,7 +36,7 @@ namespace
 	VA(0x0081bb00, 0x862)
 	t_keyword_table& get_keyword_table()
 	{
-		DATA(0x00ac3288)
+		DATA_AT(0x00ac3288)
 		static t_keyword_table s_keyword_table =
 		{
 			"build",
@@ -101,9 +101,9 @@ namespace
 	VA(0x0081c390, 0x189)
 	t_type_map const& get_type_map()
 	{
-		DATA(0x00ac3270)
+		DATA_AT(0x00ac3270)
 		static t_type_map s_type_map;
-		DATA(0x00ac35e9)
+		DATA_AT(0x00ac35e9)
 		static bool s_is_initialized = false;
 
 		if (!s_is_initialized)
@@ -124,7 +124,7 @@ std::string const& get_keyword(t_script_action_type type)
 {
 	assert(type >= 0 && type < k_script_action_type_count);
 
-	DATA(0x00ac3264)
+	DATA_AT(0x00ac3264)
 	static t_keyword_table& s_table = get_keyword_table();
 
 	return s_table[type];
@@ -133,7 +133,7 @@ std::string const& get_keyword(t_script_action_type type)
 VA(0x0081c660, 0x7c)
 t_script_action_type get_script_action_type(std::string const& keyword)
 {
-	DATA(0x00ac325c)
+	DATA_AT(0x00ac325c)
 	static t_type_map const&   s_map = get_type_map();
 	t_type_map::const_iterator type = s_map.find(keyword);
 

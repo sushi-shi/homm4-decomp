@@ -6,7 +6,7 @@
 
 namespace
 {
-	DATA(0x00a8ef48)
+	DATA_AT(0x00a8ef48)
 	t_object_registration<t_adv_chain_link> const k_registration(k_adv_object_chain);
 }
 

@@ -5,7 +5,7 @@
     the tables of the build  --build_files-->                  build/clean/{src/CMakeLists.txt, src/game/heroes4.dsp, cmake/*.tsv, ...}
     docs/                  --------- guide -------------->     build/clean/docs/
 
-A file loses its claims (`VA`, `DATA`), the include of va.h and the comments about the work (homm4.clean.comments). No other line of code
+A file loses its claims (`VA`, `DATA_AT`), the include of va.h and the comments about the work (homm4.clean.comments). No other line of code
 changes: `#line` stays, because the numbers behind it stand in the program.
 """
 from __future__ import annotations
@@ -33,7 +33,7 @@ IMPORTS = {str(path.relative_to(ROOT)): f"src/libraries/{path.name}" for path in
 LEFT_OUT = {"include/game/va.h", "src/heroes4.dsw", "src/game/heroes4.dsp", "vendor/README.md"}
 CODE = (".cpp", ".c", ".h", ".rc")
 #: Nothing of it may be left in the text of a file.
-RESIDUE = re.compile(r"\b(?:VA|DATA|SIZE)\(|\bva\.h\b|\bEvidence\b|\bhomm4 |(?<!complete-[34]\.0/)\bdocs/|FLAGGED|\bDead in retail\b|\b0x00[4-9a]\w{5}\b"
+RESIDUE = re.compile(r"\b(?:VA|DATA_AT|SIZE)\(|\bva\.h\b|\bEvidence\b|\bhomm4 |(?<!complete-[34]\.0/)\bdocs/|FLAGGED|\bDead in retail\b|\b0x00[4-9a]\w{5}\b"
                      r"|/home/|/tmp/|\b[Tt]he debug (?:build|map)\b|\btuples?\b")
 
 

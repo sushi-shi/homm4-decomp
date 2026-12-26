@@ -15,7 +15,7 @@ namespace
 {
 	int const k_sphinx_experience = 500;
 
-	DATA(0x00a97ef0)
+	DATA_AT(0x00a97ef0)
 	t_object_registration<t_adv_sphinx> const k_registration(k_adv_object_sphinx);
 }
 

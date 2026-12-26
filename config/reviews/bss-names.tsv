@@ -1,6 +1,6 @@
 # Variables whose name of ours does not fit the place that the variable has in .bss of 1.0, 1.1, January 2003, 2.2 or Complete,
 # and that no form for a whole group explains. See "Looking for a name" in docs/matching/README.md: `homm4 name-guess UNIT` shows the present
-# state of a unit, but not constants of headers and variables without a DATA line. A row goes away when a witness settles the name.
+# state of a unit, but not constants of headers and variables without a DATA_AT line. A row goes away when a witness settles the name.
 # Nothing here is proven: a window of 10 places lets every hundredth name through. window = the places left, of 1,024 for a global,
 # of 256 inside the unnamed namespace. "namespace" is proven by the place: no place of a global fits all programs. The forms found for whole
 # groups in adventure_frame, battlefield, can_cast, town and town_window count as neighbours, so a window is wrong if one of them is.

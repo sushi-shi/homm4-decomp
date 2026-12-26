@@ -31,7 +31,7 @@ namespace
 	// The texts of all tables in the order of their names.
 	t_key_and_text_vector& get_string_vector()
 	{
-		DATA(0x00aba728)
+		DATA_AT(0x00aba728)
 		static t_key_and_text_vector s_strings;
 
 		return s_strings;

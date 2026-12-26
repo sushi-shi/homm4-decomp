@@ -34,11 +34,11 @@
 
 #include "debug_message.h"
 
-DATA(0x00ac3d78)
+DATA_AT(0x00ac3d78)
 static t_bitmap_group_cache k_skill_choice_bitmaps("dialog.choose_skill");
-DATA(0x00ac3d60)
+DATA_AT(0x00ac3d60)
 static t_external_string const k_text_choose_skill("skill_choice_choose_skill.misc");
-DATA(0x00ac3d48)
+DATA_AT(0x00ac3d48)
 static t_external_string const k_text_new_class("skill_choice_new_class.misc");
 
 VA(0x0084e780, 0x22e6)

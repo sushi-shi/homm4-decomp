@@ -21,10 +21,11 @@ include/game/adventure_map.h	123	5
 include/game/adventure_map_window.h	122	6
 include/game/adventure_object.h	123	5
 include/game/adventure_sounds.h	122	6
-include/game/adventure_tile.h	120	8
+include/game/adventure_tile.h	117	11
 include/game/ai_combat_data_cache.h	123	5
 include/game/army.h	125	3
 include/game/army_dialog_base.h	126	2
+include/game/army_list_window.h	124	4
 include/game/artifact.h	123	5
 include/game/artifact_props.h	117	11
 include/game/artifact_type.h	125	3
@@ -53,7 +54,7 @@ include/game/font.h	124	4
 include/game/handler.h	123	5
 include/game/hero.h	121	7
 include/game/hero_carryover_data.h	125	3
-include/game/image_sequence.h	126	2
+include/game/image_sequence.h	125	3
 include/game/int_array.h	122	6
 include/game/isometric_map.h	125	3
 include/game/main_menu.h	125	4
@@ -76,7 +77,7 @@ include/game/static_vector.h	124	4
 include/game/terrain.h	10	va.h
 include/game/town.h	122	6
 include/game/underlay_adv_object_image.h	126	3
-include/game/vector_set.h	125	3
+include/game/vector_set.h	123	5
 include/game/window.h	126	2
 src/game/abbreviate_number.cpp	9	va.h
 src/game/abstract_adv_actor.cpp	16	va.h
@@ -132,8 +133,8 @@ src/game/adv_border_guard.cpp	121	7
 src/game/adv_chain_link.cpp	7	va.h
 src/game/adv_coliseum.cpp	26	va.h
 src/game/adv_coliseum.cpp	122	5
-src/game/adv_dwelling.cpp	37	va.h
-src/game/adv_dwelling.cpp	123	4
+src/game/adv_dwelling.cpp	36	va.h
+src/game/adv_dwelling.cpp	124	5
 src/game/adv_ferry.cpp	22	va.h
 src/game/adv_fountain.cpp	16	va.h
 src/game/adv_fountain.cpp	122	5
@@ -197,8 +198,8 @@ src/game/adv_whirlpool.cpp	19	va.h
 src/game/adv_whirlpool.cpp	123	4
 src/game/adv_windmill.cpp	19	va.h
 src/game/adv_windmill.cpp	122	5
-src/game/adventure_ai.cpp	64	va.h
-src/game/adventure_ai.cpp	113	14
+src/game/adventure_ai.cpp	62	va.h
+src/game/adventure_ai.cpp	114	14
 src/game/adventure_enemy_marker.cpp	18	va.h
 src/game/adventure_enemy_marker.cpp	122	7
 src/game/adventure_event_playback_base.cpp	9	va.h
@@ -221,7 +222,7 @@ src/game/adventure_events_update.cpp	11	va.h
 src/game/adventure_events_update_caravan.cpp	13	va.h
 src/game/adventure_events_visiblity.cpp	14	va.h
 src/game/adventure_frame.cpp	125	3
-src/game/adventure_frame.cpp	134	va.h
+src/game/adventure_frame.cpp	133	va.h
 src/game/adventure_frame_listener.cpp	7	va.h
 src/game/adventure_map.cpp	105	va.h
 src/game/adventure_map.cpp	125	3
@@ -251,7 +252,7 @@ src/game/alignment_relationship.cpp	8	va.h
 src/game/angle.cpp	8	va.h
 src/game/animated_window.cpp	7	va.h
 src/game/animation.cpp	8	va.h
-src/game/army.cpp	49	va.h
+src/game/army.cpp	48	va.h
 src/game/army.cpp	119	8
 src/game/army_dialog.cpp	21	va.h
 src/game/army_dialog.cpp	118	9
@@ -362,7 +363,7 @@ src/game/carryover_data.cpp	14	va.h
 src/game/carryover_data.cpp	126	1
 src/game/carryover_hero.cpp	18	va.h
 src/game/carryover_hero.cpp	123	4
-src/game/castle_gate.cpp	20	va.h
+src/game/castle_gate.cpp	21	va.h
 src/game/castle_gate.cpp	116	11
 src/game/castle_window.cpp	43	va.h
 src/game/castle_window.cpp	118	9
@@ -441,7 +442,7 @@ src/game/combat_random_number_generator.cpp	9	va.h
 src/game/combat_reader.cpp	15	va.h
 src/game/combat_reader.cpp	117	10
 src/game/combat_results_listener.cpp	13	va.h
-src/game/combat_results_listener.cpp	119	8
+src/game/combat_results_listener.cpp	118	9
 src/game/combat_sounds.cpp	18	va.h
 src/game/combat_sounds.cpp	119	8
 src/game/combat_spell.cpp	27	va.h
@@ -478,8 +479,8 @@ src/game/creature_ability_properties.cpp	11	va.h
 src/game/creature_ability_properties.cpp	124	3
 src/game/creature_array.cpp	29	va.h
 src/game/creature_array.cpp	120	9
-src/game/creature_array_window.cpp	26	va.h
-src/game/creature_array_window.cpp	122	6
+src/game/creature_array_window.cpp	25	va.h
+src/game/creature_array_window.cpp	121	6
 src/game/creature_array_wrapper.cpp	6	va.h
 src/game/creature_bank.cpp	38	va.h
 src/game/creature_bank.cpp	124	3
@@ -534,7 +535,7 @@ src/game/dialog_caravan_view.cpp	106	22
 src/game/dialog_charm.cpp	24	va.h
 src/game/dialog_charm.cpp	112	15
 src/game/dialog_choose_lord.cpp	28	va.h
-src/game/dialog_choose_lord.cpp	119	8
+src/game/dialog_choose_lord.cpp	120	8
 src/game/dialog_cinematic.cpp	14	va.h
 src/game/dialog_cinematic.cpp	114	13
 src/game/dialog_coliseum.cpp	20	va.h
@@ -560,8 +561,8 @@ src/game/dialog_kingdom_trade.cpp	123	5
 src/game/dialog_learned_spells.cpp	18	va.h
 src/game/dialog_load_game.cpp	12	va.h
 src/game/dialog_magic_gem.cpp	19	va.h
-src/game/dialog_magic_gem.cpp	119	8
-src/game/dialog_magic_university.cpp	12	va.h
+src/game/dialog_magic_gem.cpp	117	10
+src/game/dialog_magic_university.cpp	14	va.h
 src/game/dialog_mana_vortex.cpp	20	va.h
 src/game/dialog_mana_vortex.cpp	125	3
 src/game/dialog_marketplace.cpp	25	va.h
@@ -618,7 +619,7 @@ src/game/external_string.cpp	13	va.h
 src/game/fire_ring.cpp	15	va.h
 src/game/fire_ring.cpp	122	5
 src/game/fireball.cpp	24	va.h
-src/game/fireball.cpp	123	6
+src/game/fireball.cpp	122	5
 src/game/flotsam.cpp	19	va.h
 src/game/font.cpp	12	va.h
 src/game/font.cpp	123	5
@@ -653,8 +654,8 @@ src/game/heroes4.cpp	123	6
 src/game/heroes4.rc	123	5
 src/game/high_scores.cpp	20	va.h
 src/game/high_scores.cpp	81	46
-src/game/hire_hero_dialog.cpp	26	va.h
-src/game/hire_hero_dialog.cpp	122	6
+src/game/hire_hero_dialog.cpp	25	va.h
+src/game/hire_hero_dialog.cpp	121	6
 src/game/hue_pixel.cpp	7	va.h
 src/game/hue_pixel.cpp	121	6
 src/game/idle_processor.cpp	7	va.h
@@ -691,7 +692,7 @@ src/game/mana_source.cpp	122	5
 src/game/map_header.cpp	15	va.h
 src/game/map_header.cpp	124	3
 src/game/map_renderer.cpp	48	va.h
-src/game/map_renderer.cpp	122	5
+src/game/map_renderer.cpp	121	6
 src/game/martyr.cpp	19	va.h
 src/game/martyr.cpp	118	9
 src/game/mass_spell.cpp	26	va.h
@@ -741,7 +742,8 @@ src/game/network_peer.cpp	118	10
 src/game/network_player_map.cpp	8	va.h
 src/game/new_class_dialog.cpp	21	va.h
 src/game/new_game_details.cpp	16	va.h
-src/game/new_map_dialog.cpp	33	va.h
+src/game/new_map_dialog.cpp	35	va.h
+src/game/new_map_dialog.cpp	124	3
 src/game/new_map_options_dialog.cpp	22	va.h
 src/game/new_map_options_dialog.cpp	121	6
 src/game/null_grail_data_source.cpp	5	va.h
@@ -770,7 +772,7 @@ src/game/ownable_event.cpp	120	7
 src/game/ownable_garrisonable_adv_object.cpp	23	va.h
 src/game/ownable_garrisonable_adv_object.cpp	119	8
 src/game/owned_adv_object.cpp	11	va.h
-src/game/owned_adv_object.cpp	113	14
+src/game/owned_adv_object.cpp	114	14
 src/game/owned_scriptable_adv_object.cpp	13	va.h
 src/game/owned_scriptable_adv_object.cpp	120	7
 src/game/paint_surface.cpp	11	va.h
@@ -985,7 +987,7 @@ src/game/string_table.cpp	11	va.h
 src/game/string_table.cpp	123	4
 src/game/string_vector.cpp	9	va.h
 src/game/strip_resource_name.cpp	5	va.h
-src/game/summon_obstacle.cpp	21	va.h
+src/game/summon_obstacle.cpp	22	va.h
 src/game/summon_obstacle.cpp	124	3
 src/game/summoning_spell.cpp	26	va.h
 src/game/summoning_spell.cpp	124	4

@@ -2,6 +2,7 @@
 #ifndef ATTACKABLE_OBSTACLE_H
 #define ATTACKABLE_OBSTACLE_H
 
+#include "abstract_combat_object.h"
 #include "attackable_object.h"
 #include "combat_object_list.h"
 #include "compound_object.h"

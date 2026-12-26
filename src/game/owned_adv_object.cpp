@@ -91,16 +91,9 @@ int t_owned_adv_object::get_scouting_range() const
 // Half of the longer side of the object, and three cells more.
 int t_owned_adv_object::compute_scouting_range() const
 {
-	t_map_point_2d size = get_footprint().get_size();
-	int const      k_extra_range = 2;
-	int            result;
+	t_map_point_2d const& size = get_footprint().get_size();
 
-	if (size.row > size.column)
-		result = size.row;
-	else
-		result = size.column;
-	result = result / 2 + 1;
-	return result + k_extra_range;
+	return __max(size.row, size.column) / 2 + 3;
 }
 
 void t_owned_adv_object::update_state()

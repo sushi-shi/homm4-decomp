@@ -27,7 +27,7 @@ namespace
 }
 
 // Unused.
-static t_external_string const k_text_army_right_click("army_right_click_text.misc");
+static t_external_string const k_text_army_right_click_text("army_right_click_text.misc");
 
 t_army_dialog::t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame* frame, int slot)
 	: t_army_dialog_base(army, other_army, frame, slot)

@@ -26,13 +26,13 @@
 
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 
-static t_external_string const k_combat_action_cast_spell("combat_action.cast_spell");
-
-static t_external_string const k_combat_action_mirror_spell("combat_action.mirror_spell");
-
-static t_external_string const k_combat_action_use_artifact("combat_action.use_artifact");
-
-static t_external_string const k_combat_action_mirror_artifact("combat_action.mirror_artifact");
+namespace
+{
+	t_external_string const k_combat_action_cast_spell("combat_action.cast_spell");
+	t_external_string const k_combat_action_mirror_spell("combat_action.mirror_spell");
+	t_external_string const k_combat_action_use_artifact("combat_action.use_artifact");
+	t_external_string const k_combat_action_mirror_artifact("combat_action.mirror_artifact");
+}
 
 t_combat_spell::t_combat_spell(t_battlefield& battlefield, t_spell spell) : m_battlefield(battlefield)
 {
@@ -260,7 +260,7 @@ void t_combat_spell::net_send_spell(t_combat_target_list const& targets)
 	net_send_spell(m_spell, targets);
 }
 
-static t_external_string const k_combat_action_mana_leech_spell("combat_action.mana_leech_spell");
+static t_external_string const k_combat_action_mana_leech("combat_action.mana_leech_spell");
 
 t_magic_leech_action::t_magic_leech_action(t_counted_ptr<t_combat_creature> caster, int power)
 {
@@ -277,7 +277,7 @@ void t_magic_leech_action::operator()()
 	t_battlefield&                                                battlefield = m_client->get_battlefield();
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler;
 	t_handler                                                     self = this;
-	t_combat_action_message message(*m_client, k_combat_action_mana_leech_spell, k_combat_action_message_priority_2);
+	t_combat_action_message message(*m_client, k_combat_action_mana_leech, k_combat_action_message_priority_2);
 
 	battlefield.start_animation(*m_caster, k_spell_magic_leech, message);
 	handler = add_3rd_argument(bound_handler(*this, &t_magic_leech_action::receive_power), self);

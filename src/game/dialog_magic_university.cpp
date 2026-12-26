@@ -9,6 +9,8 @@
 #include "text_window.h"
 
 // The dialog stands above the main window. The width of the parent and the point are not used.
+//
+// The class t_screen_point and width are ours, not proven.
 void display_skill(t_skill const& skill, t_window* parent, std::vector<t_hero*> const& heroes, std::string const& text)
 {
 	t_screen_rect  rect;

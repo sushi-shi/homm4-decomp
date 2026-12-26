@@ -40,16 +40,10 @@ public:
 	virtual void removed(int index);
 	void         select_town(t_town* town);
 	void         set_map(t_adventure_map const& map);
-	void         set_select_handler(t_handler_1<t_town*> handler)
-	{
-		m_select_handler = handler;
-	}
-	void set_double_click_handler(t_handler_1<t_town*> handler)
-	{
-		m_double_click_handler = handler;
-	}
-	void set_town_list(t_town_list* towns, int team);
-	void update();
+	void         set_select_handler(t_handler_1<t_town*> handler);
+	void         set_double_click_handler(t_handler_1<t_town*> handler);
+	void         set_town_list(t_town_list* towns, int team);
+	void         update();
 
 protected:
 	// The windows of a town.
@@ -85,6 +79,16 @@ protected:
 	int                                  m_team; // that sees the maps
 	t_screen_point                       m_map_size;
 };
+
+inline void t_town_list_window::set_select_handler(t_handler_1<t_town*> handler)
+{
+	m_select_handler = handler;
+}
+
+inline void t_town_list_window::set_double_click_handler(t_handler_1<t_town*> handler)
+{
+	m_double_click_handler = handler;
+}
 
 extern t_bitmap_group_cache g_small_town_list_bitmaps;
 

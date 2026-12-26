@@ -544,7 +544,7 @@ t_adventure_map::t_adventure_map()
 
 // guards_can_move is not used: read_from_map and read set the member.
 t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-                                 bool guards_can_move, int expansion)
+                                 bool guards_can_move, long expansion)
 {
 	initialize();
 	initialize(size, level_count, terrain_random_seed, difficulty, turn_duration, expansion);
@@ -610,7 +610,7 @@ float t_adventure_map::get_percent_explored(int team) const
 }
 
 void t_adventure_map::initialize(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-                                 int expansion)
+                                 long expansion)
 {
 	t_params params;
 
@@ -4516,6 +4516,8 @@ bool t_adventure_map::write_deletion_marker_map(std::streambuf& stream) const
 	return true;
 }
 
+// Only the numeric variables are emptied first, not the boolean ones. insert() keeps a value that
+// is there already.
 bool t_adventure_map::read_script_variable_maps(std::streambuf& stream, int version)
 {
 	if (version > 5)
@@ -4597,7 +4599,6 @@ void t_adventure_map::add_deletion_marker(std::string const& name, t_adv_map_poi
 		i->second.push_back(point);
 }
 
-// That the list of points is const is ours, not proven.
 void t_adventure_map::remove_by_deletion_marker(std::string const& name)
 {
 	t_deletion_marker_map::iterator i = m_deletion_markers.find(name);
@@ -4941,7 +4942,6 @@ bool t_adventure_map::write_carryover_data(std::streambuf& stream) const
 	return true;
 }
 
-// The type of `tile` is ours, not proven.
 void t_adventure_map::remove_visibility(int team, t_level_map_point_2d const& point, t_map_point_2d const& size, int scouting_range,
                                         t_vector_set<t_visibility_point>& changes)
 {
@@ -5482,7 +5482,8 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	map->use_replay_shroud();
 	map->set_is_replay_map(true);
 
-	// The armies of this map, not those of the copy.
+	// Retail bug: these are the armies of this map, not those of the copy. Nothing comes of it: an
+	// army of the copy that an undone event changed has had its update_state there.
 	std::list<t_counted_ptr<t_army> >::iterator i;
 
 	for (i = m_armies.begin(); i != m_armies.end(); i++)

@@ -10,7 +10,6 @@
 #include "adv_actor_model_cache.h"
 #include "adv_object_icon_type.h"
 #include "adventure_ai.h"
-#include "ai_army_builder.h"
 #include "ai_army_data_cache.h"
 #include "ai_value.h"
 #include "alignment_relationship.h"

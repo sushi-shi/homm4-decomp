@@ -2925,8 +2925,6 @@ void t_sequence_actions::operator()(t_combat_creature& creature)
 }
 
 // The handler is called at the end of the animation, after the handler that is already there.
-//
-// Ours, not proven: the closing `return;`.
 void t_combat_creature::append_handler(t_handler_1<t_combat_creature&> handler)
 {
 	t_play_combat_animation*        animation = dynamic_cast<t_play_combat_animation*>(get_animation().get());

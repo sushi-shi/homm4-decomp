@@ -5,7 +5,6 @@
 #ifndef IMAGE_SEQUENCE_H
 #define IMAGE_SEQUENCE_H
 
-// These stand first.
 #include <assert.h>
 #include <list>
 #include <limits>

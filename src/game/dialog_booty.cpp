@@ -30,7 +30,7 @@
 
 #include "debug_message.h"
 
-static t_button_cache k_frame("button.frame_44");
+static t_button_cache k_item_frame("button.frame_44");
 
 namespace
 {
@@ -167,7 +167,7 @@ t_dialog_booty::t_dialog_booty(t_window* parent, t_adventure_frame* frame, t_cre
 	m_creature_window->set_allow_drags(false);
 
 	int                            count = minimum<int>(k_max_display, m_artifacts->size());
-	t_cached_ptr<t_button_bitmaps> frame_bitmaps = k_frame.get();
+	t_cached_ptr<t_button_bitmaps> frame_bitmaps = k_item_frame.get();
 	t_screen_rect                  icon_rect = frame_bitmaps->find("icon")->get_rect();
 	t_bitmap_layer const*          released = frame_bitmaps->find("released");
 	t_bitmap_layer const*          highlighted = frame_bitmaps->find("highlighted");

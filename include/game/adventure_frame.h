@@ -29,6 +29,7 @@
 #include "player_color.h"
 #include "player_scroll_window.h"
 #include "shared_ptr.h"
+#include "stationary_adventure_object.h"
 #include "timed_callback.h"
 #include "turn_duration_timer.h"
 #include "window.h"

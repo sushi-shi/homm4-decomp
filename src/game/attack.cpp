@@ -330,9 +330,6 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 //
 // Retail bug: the damage of a fire shield is halved when the owner of the shield is protected from
 // Chaos, not when the attacker is, who gets it. So a Titan that strikes an Efreet takes all of it.
-//
-// Ours, not proven: the ids of the two creatures have names in front of the rolls for stunning,
-// blinding and devouring, and stand in the call for hypnotizing.
 void t_attack::resolve()
 {
 	t_combat_creature* target = dynamic_cast<t_combat_creature*>(m_target.get());

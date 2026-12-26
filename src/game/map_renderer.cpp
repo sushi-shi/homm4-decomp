@@ -3659,12 +3659,11 @@ void t_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector
 // Adds the objects that move, if the rectangle shows a part of them or of their shadow and the team
 // sees them now: what the darkness covers stands still.
 //
-// Ours, not proven: two tests at the head.
+// Ours, not proven: that the parentheses stand at `pos`, as they do in on_idle, where the
+// Chinese edition asks for them.
 void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect const& rect)
 {
-	if (rect.width() <= 0)
-		return;
-	if (rect.height() <= 0)
+	if (rect.width() <= 0 || rect.height() <= 0)
 		return;
 
 	t_screen_point map_view_size = m_map.get_view_size();
@@ -3702,7 +3701,7 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 				if (!object.animates() || is_under_fog_of_war(object_id))
 					continue;
 
-				t_screen_point pos = get_adv_object_screen_point(object_id);
+				t_screen_point pos(get_adv_object_screen_point(object_id));
 				t_screen_rect  object_rect = pos + object.get_rect();
 
 				if (intersect(object_rect, visible_rect))
@@ -3720,10 +3719,10 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 				if (!object.animates() || is_under_fog_of_war(object_id))
 					continue;
 
-				t_screen_point pos = get_adv_object_screen_point(object_id);
-				t_screen_rect  object_rect = pos + object.get_shadow_rect();
+				t_screen_point shadow_pos = get_adv_object_screen_point(object_id);
+				t_screen_rect  shadow_rect = shadow_pos + object.get_shadow_rect();
 
-				if (intersect(object_rect, visible_rect))
+				if (intersect(shadow_rect, visible_rect))
 					add_animating_object_id(object_id);
 			}
 		}
@@ -4999,7 +4998,7 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 
 // The tile that is drawn at the point of the view. False outside of the map.
 //
-// Ours, not proven: the last line of the loop.
+// Ours, not proven: that the statement moves y.
 bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const
 {
 	t_impl const&  impl = *m_impl;
@@ -5071,6 +5070,7 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 			tile_pos.x -= half_width;
 		}
 		tile_pos.y += k_adventure_tile_height / 2;
+		y += k_adventure_tile_height / 2; // Never read
 	}
 }
 

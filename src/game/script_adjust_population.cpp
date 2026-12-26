@@ -43,8 +43,12 @@ void t_script_adjust_population::execute(t_script_context_hero const& context,
 void t_script_adjust_population::execute(t_script_context_town const& context,
                                          t_counted_ptr<t_script_action_execution_context>& execution) const
 {
-	if (context.town != 0)
-		context.town->adjust_population(get_dwelling_number(), get_adjustment());
+	if (context.town == 0)
+	{
+		assert(false);
+		return;
+	}
+	context.town->adjust_population(get_dwelling_number(), get_adjustment());
 }
 
 void t_script_adjust_population::execute(t_script_context_object const& context,

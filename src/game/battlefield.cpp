@@ -1117,6 +1117,7 @@ void t_battlefield::stamp(t_abstract_combat_object* object, t_combat_footprint c
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
+		offset.column = 0;
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (!*stamp++)
@@ -1137,6 +1138,7 @@ void t_battlefield::unstamp(t_abstract_combat_object* object, t_combat_footprint
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
+		offset.column = 0;
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (!*stamp++)
@@ -1672,7 +1674,7 @@ void t_battlefield::set_cursor_mode(t_combat_cursor_mode mode)
 static t_external_string const k_text_melee("melee.combat");
 static t_external_string const k_text_ranged("ranged.combat");
 static t_external_string const k_text_move("move.combat");
-static t_external_string const k_text_mode_cast_spell("cast_spell.combat");
+static t_external_string const k_text_cast_spell("cast_spell.combat");
 static t_external_string const k_text_strike_and_return("strike_and_return.misc");
 
 void t_battlefield::cursor_mode_menu(t_button* button)
@@ -1682,7 +1684,7 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 
 	handler = bound_handler(*this, &t_battlefield::set_cursor_mode);
 	if (m_acting_creature->get_spell_points() > 0)
-		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell));
+		menu->add_item(k_text_cast_spell, add_argument(handler, k_combat_cursor_mode_spell));
 	menu->add_item(k_text_melee, add_argument(handler, k_combat_cursor_mode_melee));
 	menu->add_item(k_text_move, add_argument(handler, k_combat_cursor_mode_move));
 	if (can_shoot(*m_acting_creature))

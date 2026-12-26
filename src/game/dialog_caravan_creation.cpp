@@ -1053,6 +1053,9 @@ void t_dialog_caravan_creation::update_location(int index)
 }
 
 // Ours, not proven: braces round both arms of each `if` with `else`.
+//
+// `const` at every local that does not change costs 21 and fits as well. The older
+// programs have other text.
 void t_dialog_caravan_creation::update_text_and_creators()
 {
 	t_location_ptr    location = m_locations[m_location_type][m_selection[m_location_type]];

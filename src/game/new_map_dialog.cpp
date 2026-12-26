@@ -2,6 +2,8 @@
 
 #include "new_map_dialog.h"
 
+#include "sound.h"
+
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "blend_window.h"

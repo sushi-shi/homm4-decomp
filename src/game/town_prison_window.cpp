@@ -28,10 +28,11 @@
 int const k_frame_count = 7;
 
 extern t_external_string const k_text_class_level("class_level.dialog");
-static t_external_string const k_text_title("town_prison_prison_title.misc");
-static t_external_string const k_text_no_prisoners("town_prison_no_prisoners.misc");
+
 namespace
 {
+	t_external_string const k_text_title("town_prison_prison_title.misc");
+	t_external_string const k_text_no_prisoners("town_prison_no_prisoners.misc");
 	t_bitmap_group_cache k_prison_bitmaps("dialog.prison");
 }
 

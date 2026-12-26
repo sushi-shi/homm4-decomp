@@ -27,29 +27,34 @@ bool t_script_delete_adv_objects::write(std::streambuf& stream) const
 void t_script_delete_adv_objects::execute(t_script_context_hero const& context,
                                           t_counted_ptr<t_script_action_execution_context>& execution) const
 {
+	assert(context.adventure_map != 0);
 	context.adventure_map->remove_by_deletion_marker(get_marker_name());
 }
 
 void t_script_delete_adv_objects::execute(t_script_context_town const& context,
                                           t_counted_ptr<t_script_action_execution_context>& execution) const
 {
+	assert(context.adventure_map != 0);
 	context.adventure_map->remove_by_deletion_marker(get_marker_name());
 }
 
 void t_script_delete_adv_objects::execute(t_script_context_object const& context,
                                           t_counted_ptr<t_script_action_execution_context>& execution) const
 {
+	assert(context.adventure_map != 0);
 	context.adventure_map->remove_by_deletion_marker(get_marker_name());
 }
 
 void t_script_delete_adv_objects::execute(t_script_context_army const& context,
                                           t_counted_ptr<t_script_action_execution_context>& execution) const
 {
+	assert(context.adventure_map != 0);
 	context.adventure_map->remove_by_deletion_marker(get_marker_name());
 }
 
 void t_script_delete_adv_objects::execute(t_script_context_global const& context,
                                           t_counted_ptr<t_script_action_execution_context>& execution) const
 {
+	assert(context.adventure_map != 0);
 	context.adventure_map->remove_by_deletion_marker(get_marker_name());
 }

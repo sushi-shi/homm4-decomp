@@ -77,7 +77,7 @@ Level 70 is the last. Nothing happens beyond it.
 A map can set a highest level for each player. It is a limit for experience, not only for the level: a hero gets just as much as the
 level needs, and a message says so once. The rest is gone, or after a fight or from a chest it goes to the others in the army.
 
-- Of 105 single maps only "Seven Steps To Glory" has one, 99, and that is no limit at all. (counted)
+- Of the 106 single maps only "Seven Steps To Glory" has one, 99, and that is no limit at all. (counted)
 - Of the 70 maps of the campaigns 57 have one, always for the human player and never for the enemies. (counted)
 
 | Campaign | Highest level on its maps, in their order |

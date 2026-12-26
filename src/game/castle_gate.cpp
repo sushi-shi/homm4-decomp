@@ -16,6 +16,7 @@
 #include "sound_configurations.h"
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
+#include "town.h"
 
 static int const k_file_version = 0;
 

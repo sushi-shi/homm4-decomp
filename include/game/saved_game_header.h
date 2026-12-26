@@ -37,7 +37,7 @@ struct t_saved_game_header
 	int                 teams[k_max_players];         // from 49, else 1
 	int                 turn_duration;                // from 51: in milliseconds, 0 without a limit
 	long                version;                      // from 12 to 58
-	// Ours, not proven: long, of which put<int> makes a copy.
+	// That it is long like the version is ours, not proven.
 	long                expansion;                    // from 57
 };
 

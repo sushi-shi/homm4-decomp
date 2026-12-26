@@ -1,8 +1,6 @@
 #include "precompiled.h"
 
 #include "adventure_ai.h"
-#include "ai_army_builder.h"
-#include "creature_purchaser.h"
 
 #include <algorithm>
 #include <bitset>
@@ -76,19 +74,24 @@ float const k_hero_bonus = 2000.0f; // what hiring a hero is worth beside the va
 float const k_attacker_effectiveness = 0.85f;
 float const k_defender_effectiveness = 1.15f;
 
+}
+
 // Unused.
-float const k_forbidden_limit = k_forbidden_value / 2.0f;
-int const k_unlimited_movement = std::numeric_limits<int>::max();
-double const k_half_pi = k_pi / 2.0;
-double const k_quarter_pi = k_pi / 4.0;
-double const k_three_quarters_pi = k_pi * 0.75;
-double const k_two_pi = k_pi * 2;
-double const k_wander_angle = k_pi * 0.49f;
+static float const k_forbidden_limit = k_forbidden_value / 2.0f;
+static int const k_unlimited_movement = std::numeric_limits<int>::max();
+static double const k_half_pi = k_pi / 2.0;
+static double const k_quarter_pi = k_pi / 4.0;
+static double const k_three_quarters_pi = k_pi * 0.75;
+static double const k_two_pi = k_pi * 2;
+static double const k_wander_angle = k_pi * 0.49f;
 
 // The angle of each direction as offset_to_direction measures it: 0 is down the map and a positive
 // one to the right. Nothing reads the last one, which is the first direction again.
-double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
-	                                  -k_three_quarters_pi, -k_pi };
+static double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
+	                                         -k_three_quarters_pi, -k_pi };
+
+namespace
+{
 
 bool is_fixed_army(t_creature_array const& army)
 {

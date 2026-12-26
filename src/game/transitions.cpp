@@ -27,7 +27,7 @@ namespace
 
 t_transition_set_group g_transition_masks;
 
-static t_pointer_cache<t_transition_set_array> g_cache("transitions");
+static t_pointer_cache<t_transition_set_array> g_transitions("transitions");
 
 t_transition_set_group::t_transition_set_group()
 {
@@ -36,7 +36,7 @@ t_transition_set_group::t_transition_set_group()
 
 void t_transition_set_group::initialize() const
 {
-	t_cached_ptr<t_transition_set_array> sets = g_cache.get();
+	t_cached_ptr<t_transition_set_array> sets = g_transitions.get();
 
 	for (int i = 0; i < k_transition_set_count; i++)
 	{

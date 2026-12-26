@@ -22,6 +22,8 @@
 #include "magic_mirror.h"
 #include "spell_actor_animation.h"
 
+extern t_external_string const k_text_no_enemies; // stands in can_cast
+
 t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_direction direction)
 {
 	int                       range = 3; // cells on each side

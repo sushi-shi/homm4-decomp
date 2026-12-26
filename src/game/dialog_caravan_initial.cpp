@@ -24,9 +24,8 @@ namespace
 	t_external_string const k_caravan_initial_create_text("caravan_initial.create_text");
 	t_external_string const k_caravan_initial_view_text("caravan_initial.view_text");
 	t_external_string const k_caravan_initial_arrived_text("caravan_initial.arrived_text");
+	t_bitmap_group_cache k_bitmaps("dialog.caravan_initial");
 }
-
-static t_bitmap_group_cache k_initial_bitmaps("dialog.caravan_initial");
 
 static int const k_text_font_size = 18; // of all texts but the title
 
@@ -35,7 +34,7 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 {
 	t_help_block const& help = get_help_block("caravan_initial");
 
-	m_bitmaps = k_initial_bitmaps.get();
+	m_bitmaps = k_bitmaps.get();
 
 	t_bitmap_layer* layer = m_bitmaps->find("background");
 	t_window*       background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);

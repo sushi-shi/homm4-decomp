@@ -21,7 +21,6 @@
 #include "animated_window.h"
 #include "animation_cache.h"
 #include "army.h"
-#include "army_array.h"
 #include "army_dialog.h"
 #include "army_list_window.h"
 #include "army_mover.h"
@@ -3298,7 +3297,6 @@ unsigned int const k_creature_cheat_count = ELEMENTS_OF(k_creature_cheats);
 
 void t_adventure_frame::replay_turn_finish()
 {
-	// Ours, not proven: the last test without `!= 0`.
 	if (m_is_replaying && m_replay_map != 0 && dynamic_cast<t_adventure_event_playback*>(m_playback.get()))
 	{
 		m_playback->stop();
@@ -3492,7 +3490,6 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 	return false;
 }
 
-// Ours, not proven: the local is_network.
 bool t_adventure_frame::menu_click(int item)
 {
 	if (!is_visible())
@@ -4975,7 +4972,7 @@ static t_external_string const k_and("and.combat");
 static t_external_string const k_victory_initiated("victory_initiated.adventure_map");
 static t_external_string const k_victory_terminated("victory_terminated.adventure_map");
 
-// Ours, not proven: the place of i and j among the locals.
+// Where i stands among the locals, and that j stands beside it, is ours, not proven.
 void t_adventure_frame::evaluate_victory_condition()
 {
 	int         i;

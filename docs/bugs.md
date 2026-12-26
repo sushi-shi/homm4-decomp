@@ -539,8 +539,8 @@ An army of yours that fights by itself does as the computer does.
 
 ## Several people at one computer
 
-What the screen keeps from one player to the next is in [a table](turn-change.md). Of the 107 single maps 56 let two or more
-people play.
+What the screen keeps from one player to the next is in [a table](turn-change.md). Of the 106 single maps, the
+tutorial among them, 55 let two or more people play.
 
 - **After "Please have X take the hotseat" the screen still has the gold, the materials and both lists of the player before.**
   That is the message when a computer player attacks somebody who does not sit there. It lasts until the next turn of a human. Two

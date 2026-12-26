@@ -402,6 +402,8 @@ void t_seminary_window::hero_selection_change(t_creature_array_window* window, i
 }
 
 // A button that is released again changes nothing. The first variable is not used.
+//
+// The class t_skill is ours, not proven.
 void t_seminary_window::choose_skill(t_button* button, int index)
 {
 	t_skill skill;
@@ -418,6 +420,9 @@ void t_seminary_window::choose_skill(t_button* button, int index)
 }
 
 // The width of the window is asked for in front of the new dialog and not used.
+//
+// Of the inline functions of that build only get_client_rect with width or height does this;
+// width is ours, not proven.
 void t_seminary_window::buy_clicked(t_button* button)
 {
 	if (!m_frame->can_act())

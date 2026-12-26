@@ -539,7 +539,7 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 	return yes_no_dialog(text, true);
 }
 
-// That 100 and 50 are written as `long` is ours, not proven.
+// Ours, not proven: the L behind 50.
 static bool should_retreat(t_battlefield& battlefield, bool defender)
 {
 	t_player* player = battlefield.get_player(defender);

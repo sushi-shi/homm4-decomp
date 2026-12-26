@@ -561,8 +561,8 @@ static t_button* create_color_button(t_screen_point origin, t_window* parent, st
 // the player with the sign of the alignment on it, arrows to change both, and the flag of
 // the team with its number.
 //
-// Ours, not proven: the two texts with set_justification, and that player_box and background are
-// both t_window (one of them would do).
+// Ours, not proven: the two texts with set_justification, for any of the four titles would do,
+// and that player_box and background are both t_window (one of them would do).
 void t_new_map_options_dialog::create_controls()
 {
 	t_screen_point          origin = -m_background->get_screen_rect().top_left();

@@ -18,20 +18,20 @@
 
 t_external_string const k_text_ok("Ok");
 
+static t_bitmap_group_cache const k_options_bitmaps("dialog.options");
+
 namespace
 {
-	t_bitmap_group_cache const k_options_bitmaps("dialog.options");
+	t_external_string const k_text_screen_resolution("screen_resolution");
+	t_external_string const k_text_full_screen("full_screen");
+	t_external_string const k_text_quick_combat("options_quick_combat.misc");
+	t_external_string const k_text_show_coordinates("options_show_coordinates.misc");
+	t_external_string const k_text_army_reminder("options_army_reminder.misc");
+	t_external_string const k_text_movement_path("options_movement_path.misc");
+	t_external_string const k_text_options_title("options_title.misc");
+	t_external_string const k_text_right_options("options_right_options.misc");
+	t_external_string const k_text_adventure_animations("options_adventure_animations.misc");
 }
-
-static t_external_string const k_text_screen_resolution("screen_resolution");
-static t_external_string const k_text_full_screen("full_screen");
-static t_external_string const k_text_quick_combat("options_quick_combat.misc");
-static t_external_string const k_text_show_coordinates("options_show_coordinates.misc");
-static t_external_string const k_text_army_reminder("options_army_reminder.misc");
-static t_external_string const k_text_movement_path("options_movement_path.misc");
-static t_external_string const k_text_options_title("options_title.misc");
-static t_external_string const k_text_right_options("options_right_options.misc");
-static t_external_string const k_text_adventure_animations("options_adventure_animations.misc");
 
 static int const k_enemy_speed_off = 800; // the end of the scroll bar: the moves of others are not shown
 
@@ -119,12 +119,9 @@ void t_options_dialog::create_checkboxes()
 	set_help(button, help, "animation");
 }
 
-namespace
-{
-	t_external_string const k_text_your_armies("Your_armies.options");
-	t_external_string const k_text_other_armies("Other_armies.options");
-	t_external_string const k_text_speed_off("speed_off.options");
-}
+static t_external_string const k_text_your_armies("Your_armies.options");
+static t_external_string const k_text_other_armies("Other_armies.options");
+static t_external_string const k_text_speed_off("speed_off.options");
 
 void t_options_dialog::create_scrollbars()
 {

@@ -1181,19 +1181,19 @@ void t_player::ai_calculate_artifact_values(t_creature_array const& army, int* c
 
 			t_artifact_level level = get_level(artifact);
 
-			if (level < k_artifact_item || level > k_artifact_relic)
-				continue;
-
-			t_artifact_value_query query(&army, hero, artifact);
-
-			ai_value_of_artifact(query);
-
-			float value = query.value - query.replaced_value;
-
-			if (value > 0.0f)
+			if (level >= k_artifact_item && level <= k_artifact_relic)
 			{
-				m_ai_artifact_values[level] += value;
-				counts[level]++;
+				t_artifact_value_query query(&army, hero, artifact);
+
+				ai_value_of_artifact(query);
+
+				float value = query.value - query.replaced_value;
+
+				if (value > 0.0f)
+				{
+					m_ai_artifact_values[level] += value;
+					counts[level]++;
+				}
 			}
 		}
 	}

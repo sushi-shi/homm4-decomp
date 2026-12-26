@@ -50,7 +50,7 @@ namespace
 	t_bitmap_group_cache k_skeleton_transformer_bitmaps("dialog.skeleton_transformer");
 }
 
-static t_external_string const k_text_title("skeleton_transformer_title.misc");
+static t_external_string const k_text_skeleton_transformer_title("skeleton_transformer_title.misc");
 static t_external_string const k_text_introduction("skeleton_transformer_text.misc");
 static t_external_string const k_text_transform_denied("skeleton_transformer_transform_denied.misc");
 static t_external_string const k_text_transform_button("skeleton_transformer_transform_button.misc");
@@ -243,7 +243,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0));
-	text_window->set_text(k_text_title);
+	text_window->set_text(k_text_skeleton_transformer_title);
 	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("text")->get_rect();

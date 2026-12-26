@@ -21,6 +21,8 @@
 #include "simple_dialog.h"
 #include "spell_properties.h"
 
+extern t_external_string const k_text_cannot_see_cell; // stands in can_cast
+
 namespace
 {
 t_combat_spell_registration<t_fireball> const k_fireball_registration(k_spell_fireball);

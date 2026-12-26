@@ -1,0 +1,53 @@
+# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
+# Functions of three C files of the GameSpy library that the linker dropped, and that we do not have. The exact build puts them
+# without code behind the data of gamespy_query.c, gamespy_md5.c and gamespy_platform.c: tools/heroes4/placeholders.py. Until the
+# linker drops them again they stand in the list from which it chooses among equal functions, and it loads what they name.
+# length and relocs, the number of the relocations: measured on the published library, compiled with this compiler.
+object	position	name	state	length	relocs	refers_to
+gamespy_query	1	_qr_init	-	544	27	_malloc _ntohs@4 _getsockname@12 _bind@12 _htonl@4 _socket@12 _SocketStartUp
+gamespy_query	2	_qr_process_queries	-	32	3	-
+gamespy_query	3	_qr_process_queries_no_heartbeat	-	32	2	-
+gamespy_query	4	_qr_check_queries	-	160	6	_recvfrom@24 _select@20
+gamespy_query	5	_qr_check_send_heartbeat	-	128	3	_current_time
+gamespy_query	6	_qr_send_statechanged	-	32	2	-
+gamespy_query	7	_qr_shutdown	-	96	6	_SocketShutDown _free _closesocket@4
+gamespy_query	8	_do_connect	static	32	2	-
+gamespy_query	9	_get_sockaddrin	static	160	4	_gethostbyname@4 _inet_addr@4 _htons@4
+gamespy_query	10	_gs_encode	-	176	1	-
+gamespy_query	11	_encode_ct	static	48	0	-
+gamespy_query	12	_gs_encrypt	-	368	2	-
+gamespy_query	13	_swap_byte	static	32	0	-
+gamespy_query	14	_parse_query	static	608	29	-
+gamespy_query	15	_value_for_key	static	256	9	_strstr
+gamespy_query	16	_packet_send	static	160	3	_sendto@24 _sprintf
+gamespy_query	17	_send_basic	static	112	2	-
+gamespy_query	18	_buffer_send	static	320	2	-
+gamespy_query	19	_send_info	static	112	2	-
+gamespy_query	20	_send_rules	static	112	2	-
+gamespy_query	21	_send_players	static	112	2	-
+gamespy_query	22	_send_echo	static	96	3	_sprintf
+gamespy_query	23	_send_final	static	272	9	_sprintf
+gamespy_query	24	_send_heartbeat	static	176	6	_current_time _sendto@24 _sprintf
+gamespy_md5	1	_MD5Init	-	48	0	-
+gamespy_md5	2	_MD5Update	-	176	4	-
+gamespy_md5	3	_MD5Final	-	112	6	-
+gamespy_md5	4	_MD5Transform	static	2384	2	-
+gamespy_md5	5	_Encode	static	80	0	-
+gamespy_md5	6	_Decode	static	80	0	-
+gamespy_md5	7	_MD5_memcpy	static	32	0	-
+gamespy_md5	8	_MD5_memset	static	48	0	-
+gamespy_md5	9	_MD5Print	-	48	2	_sprintf
+gamespy_md5	10	_MD5Digest	-	80	4	-
+gamespy_platform	1	_current_time	-	16	1	__imp__GetTickCount@0
+gamespy_platform	2	_msleep	-	16	1	__imp__Sleep@4
+gamespy_platform	3	_SocketStartUp	-	32	1	_WSAStartup@8
+gamespy_platform	4	_SocketShutDown	-	16	1	_WSACleanup@0
+gamespy_platform	5	_SetSockBlocking	-	48	1	_ioctlsocket@12
+gamespy_platform	6	_DisableNagle	-	48	1	_setsockopt@20
+gamespy_platform	7	_SetReceiveBufferSize	-	48	1	_setsockopt@20
+gamespy_platform	8	_GOAGetUniqueID	-	304	26	_memmove __imp__RegCloseKey@4 __imp__RegSetValueExA@24 __imp__RegCreateKeyExA@36 __imp__RegQueryValueExA@24 __imp__RegOpenKeyExA@20
+gamespy_platform	9	_GenerateID	static	160	7	__imp__GetTickCount@0 _clock _time __imp__QueryPerformanceCounter@4
+gamespy_platform	10	_Util_RandSeed	static	32	2	-
+gamespy_platform	11	_Util_RandInt	static	32	1	-
+gamespy_platform	12	_longrand	static	32	3	-
+gamespy_platform	13	_nextlongrand	static	128	0	-

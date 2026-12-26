@@ -28,40 +28,20 @@ public:
 
 	void         attach(t_scrollbar* scrollbar);
 	virtual void detach();
-	int          get_num_rings()
-	{
-		return m_items.size();
-	}
-	int          get_num_armies()
-	{
-		if (m_armies)
-			return m_armies->size();
-		return 0;
-	}
+	int          get_num_rings();
+	int          get_num_armies();
 	virtual void inserted(int index);
 	virtual bool key_down(t_key_event event);
-	void         move_list(int distance)
-	{
-		set_first_visible(m_first_visible + distance);
-	}
+	void         move_list(int distance);
 	t_army*      move_selection(int distance, bool wrap); // the army that is selected then
 	void         move_selection_over_sleepers(int distance, bool wrap);
 	virtual void removed(int index);
 	void         select_army(t_army* army);
 	void         set_army_array(t_army_array* armies);
-	void         set_limit_handler(t_handler_1<int> handler)
-	{
-		m_limit_handler = handler;
-	}
-	void set_select_handler(t_handler_1<t_army*> handler)
-	{
-		m_select_handler = handler;
-	}
-	void set_double_click_handler(t_handler_1<t_army*> handler)
-	{
-		m_double_click_handler = handler;
-	}
-	void update();
+	void         set_limit_handler(t_handler_1<int> handler);
+	void         set_select_handler(t_handler_1<t_army*> handler);
+	void         set_double_click_handler(t_handler_1<t_army*> handler);
+	void         update();
 
 protected:
 	// The windows of a ring.
@@ -84,15 +64,8 @@ protected:
 	void add_item(t_screen_point point, t_bitmap_layer const* move_image, t_bitmap_layer const* strength_image,
 	              t_screen_point portrait_point, t_bitmap_layer const* frame, t_bitmap_layer const* highlight,
 	              t_bitmap_layer const* background);
-	void double_click(t_button* button, int index);
-	int  get_max_index()
-	{
-		int result = get_num_armies() - get_num_rings();
-
-		if (result < 0)
-			return 0;
-		return result;
-	}
+	void         double_click(t_button* button, int index);
+	int          get_max_index();
 	void         on_scroll(t_scrollbar* scrollbar, int position);
 	virtual void on_visibility_change();
 	void         select(t_button* button, int index);
@@ -111,6 +84,47 @@ protected:
 	t_handler_1<t_army*>         m_double_click_handler;
 	t_counted_ptr<t_scrollbar>   m_scrollbar; // 0 if there is none
 };
+
+inline int t_army_list_window::get_num_rings()
+{
+	return m_items.size();
+}
+
+inline int t_army_list_window::get_num_armies()
+{
+	if (m_armies)
+		return m_armies->size();
+	return 0;
+}
+
+inline void t_army_list_window::move_list(int distance)
+{
+	set_first_visible(m_first_visible + distance);
+}
+
+inline void t_army_list_window::set_limit_handler(t_handler_1<int> handler)
+{
+	m_limit_handler = handler;
+}
+
+inline void t_army_list_window::set_select_handler(t_handler_1<t_army*> handler)
+{
+	m_select_handler = handler;
+}
+
+inline void t_army_list_window::set_double_click_handler(t_handler_1<t_army*> handler)
+{
+	m_double_click_handler = handler;
+}
+
+inline int t_army_list_window::get_max_index()
+{
+	int result = get_num_armies() - get_num_rings();
+
+	if (result < 0)
+		return 0;
+	return result;
+}
 
 extern t_bitmap_group_cache g_army_rings;
 

@@ -1,7 +1,6 @@
 #include "precompiled.h"
 #include "creature_array_window.h"
 #include "abbreviate_number.h"
-#include "adventure_frame.h"
 #include "artifact.h"
 #include "basic_dialog.h"
 #include "bitmap_group_cache.h"

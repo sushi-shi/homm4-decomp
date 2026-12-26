@@ -69,6 +69,7 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `abstract_town.h` | `main_menu` | `.bss` has the 1,244 bytes of the original instead of 1,236, and the last guard its place | the guard needs a number of 400 to 418 or 422 to 424, and has 398: two static variables of inline functions are missing in the headers. Four more headers of the game that bring no initializer do the same |
 | `abbreviate_number.h` | `combat_actor_model_cache` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `abstract_file.h` | `chain_lightning` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `abstract_adv_object_visitor.h` | `dialog_marketplace` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 
 ## Placeholders of the link
 

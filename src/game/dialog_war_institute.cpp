@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "dialog_war_institute.h"
-
 #include <algorithm>
 
 #include "adventure_frame.h"
@@ -11,6 +9,8 @@
 #include "blacksmith_window.h"
 #include "button_cache.h"
 #include "creature_select_window.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "dialog_war_institute.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "hero.h"

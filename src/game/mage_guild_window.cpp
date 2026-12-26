@@ -316,7 +316,7 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {
-	t_town_type     town_type = m_town->get_type(); // Dead in retail (never read)
+	t_town_type     town_type = m_town->get_type(); // Dead in retail (never read): for the message below
 	std::string     layer_name;
 	int             column_counts[k_spell_level_count][k_guild_column_count];
 	t_screen_rect   rect;
@@ -357,9 +357,12 @@ void t_mage_guild_window::create_spell_icons()
 		layer = m_bitmaps->find(layer_name);
 		if (layer == 0)
 		{
-			// Evidence: the debug build has these calls here; the text is a guess.
+			// Evidence: the debug build has these calls here: one with three constants, as an
+			// assertion has, then the message, with room for a name and two keywords, one of
+			// them by a local that lies deeper in the frame. The text is a guess.
+			assert(false);
 			DEBUG_MESSAGE(format_string("Could not find layer %s for a spell of %s in a town of %s\n",
-			                            layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[m_town->get_type()]).c_str());
+			                            layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[town_type]).c_str());
 			continue;
 		}
 		rect = layer->get_rect();

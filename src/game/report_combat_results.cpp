@@ -568,7 +568,8 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
                                 t_player* loser_player, t_adv_map_point const& location, t_town* town,
                                 t_artifact_list& artifacts, bool keeps_artifacts)
 {
-	int i;
+	int     i;
+	t_hero* hero;
 
 	if (!keeps_artifacts)
 	{
@@ -584,7 +585,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 	{
 		for (i = 0; i < t_creature_array::k_size; i++)
 		{
-			t_hero* hero = loser[i].get_hero();
+			hero = loser[i].get_hero();
 
 			if (hero != 0)
 				loser.clear(i);
@@ -600,7 +601,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 
 		t_town_list* towns = winner_player->get_towns();
 
-		if (towns->empty())
+		if (towns->size() == 0)
 			return;
 
 		double nearest_distance = 99999999.0;
@@ -628,7 +629,7 @@ static void check_for_prisoners(t_creature_array& winner, t_player* winner_playe
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
-		t_hero* hero = loser[i].get_hero();
+		hero = loser[i].get_hero();
 
 		if (hero == 0)
 			continue;

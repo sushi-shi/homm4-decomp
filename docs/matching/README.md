@@ -457,6 +457,37 @@ kind in `config/symbols/shapes.tsv`. Five functions of combat were settled so on
 statement had found nothing: it cannot invent a call. More than one form can have the length, so write beside the assertion
 when the words are ours.
 
+**The registers as a count.** Without optimization the compiler hands out EAX, ECX and EDX in turn, through the whole function and
+across calls and statements. Each value that is loaded for an expression takes the next one: a local, a parameter, a member, a global,
+also the constant of `if (false)` or `while (true)`. The `this` that goes into ECX for a call does not count, nor does a number that is
+pushed or stored directly. Some instructions are a byte shorter with EAX (`and eax, 0xff`, `add eax, 0x170`, loads and stores of a
+global), so a row of places that are 1 longer here and 1 shorter there, behind a place that is already known, says how many loads the
+debug build has more or less up to there, modulo 3. Work it out for each place before you compile:
+
+| What is seen | What it says |
+|---|---|
+| the same +1, -1 pattern at every place behind one point | one load more or less in front of that point: an argument that is a variable where ours has a number, a test of a constant, a copy |
+| the pattern stops at a point | a second difference there, which brings the count back |
+| a place fits with the count of the place in front, and the next one does not | the load stands between the two, although no length differs there |
+| the end of the function is 2 longer | `ret 4` for `ret`: a parameter more (`t_adventure_frame::do_end_turn`) |
+| a jump behind a test is short where ours is long | the block ends within 127 bytes: less stands inside it. A long one where ours is short: the rest of the function stands inside |
+| the last distance, to `__chkesp`, is 1 or 3 shorter | no `pop esi`: the function has no virtual call and none through a pointer; `add esp` with one byte: the frame is below 0x80 |
+
+In `window_handler` two arguments that are `g_full_screen` in 2002 and `false` in Complete left 3 bytes at the end. The count said that
+the last block needs as many loads as ours and is 3 shorter with two more in front: only `if (!g_changing_resolutions) { ... }` with
+the size in front of the colors has that. In `set_resolution` of `windows_game` the same count refuted a reading that had every call at
+its place.
+
+A form that is equal to 2002 and exact in Complete still needs the second judge: `homm4 second-target UNIT`. That block of
+`window_handler` is both, and the program of the Chinese edition falls to 89.9 with it, so Complete's text has the early `break` and
+the block is a change of Complete. The command needs the Chinese program and its compiler in `build/`; without them it says what is
+missing.
+
+A function of 2002 with other parameters, or of a class that Complete dropped, can be compiled all the same: declare a stand-in inside
+the form, `extern bool start_new_campaign_of_2002(t_counted_ptr<t_adventure_map>& map);`, and use a member of the same kind for a
+member that is gone (a counted pointer beyond 0x80 for `m_session`). `net_drop` and `new_campaign` of the adventure frame were read
+from their distances and were equal at the first compile so.
+
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:
 an `else` behind a branch that always returns (`t_army::ai_value`), the variable of a loop declared in front of it (`get_supreme_artifact`),

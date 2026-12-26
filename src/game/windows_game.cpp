@@ -944,8 +944,7 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 		// the left button. The place that the flags of the key give lies below the screen: only a
 		// window that holds the mouse, and t_override_input, get it.
 		//
-		// Evidence: the debug build of October 2002 has five bytes more behind this block, the
-		// jump of a break.
+		// Evidence: the debug build has five bytes more behind this block, the jump of a break.
 		case WM_KEYUP:
 		case WM_SYSKEYUP:
 		{
@@ -1061,12 +1060,14 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 				g_desktop_has_changed = false;
 				t_window::get_main_window()->invalidate();
 			}
-			if (!g_changing_resolutions)
-			{
-				g_desktop_size.x = LOWORD(l_param);
-				g_desktop_size.y = HIWORD(l_param);
-				g_desktop_color_bits = w_param;
-			}
+			// Evidence: the debug build has the size in front of the colors, and the three in a
+			// block under if (!g_changing_resolutions). The program of the Chinese edition has
+			// other code with that block, so the early break is Complete's.
+			if (g_changing_resolutions)
+				break;
+			g_desktop_size.x = LOWORD(l_param);
+			g_desktop_size.y = HIWORD(l_param);
+			g_desktop_color_bits = w_param;
 			break;
 	}
 	return DefWindowProc(window, message, w_param, l_param);

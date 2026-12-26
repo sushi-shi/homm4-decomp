@@ -5,9 +5,9 @@
 #ifndef IMAGE_SEQUENCE_H
 #define IMAGE_SEQUENCE_H
 
-// The library's headers stand first because in copy_backward of t_bitmap_layer_24 the compiler evaluates
-// size() before capacity() only if at least 1452 more symbols come before them than with the headers of
-// the game in front (docs/vc6/regalloc.md).
+// The library's headers stand first because in copy_backward of t_bitmap_layer_24 the compiler
+// evaluates size() before capacity() only if at least 1452 more symbols come before them than with
+// the headers of the game in front (docs/vc6/regalloc.md).
 #include <assert.h>
 #include <list>
 #include <limits>

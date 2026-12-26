@@ -2,6 +2,9 @@
 
 #include "scrollbar.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information calls no class of this file ambiguous, as in the original.
+#include "abstract_bitmap.h"
 #include "abstract_resource_cache.h"
 #include "adventure_sounds.h"
 #include "bitmap_group.h"

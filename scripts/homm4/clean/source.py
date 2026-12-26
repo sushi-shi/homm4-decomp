@@ -19,6 +19,7 @@ from pathlib import Path
 
 from homm4.build import vendor
 from homm4.clean import build_files, comments, exact_lines, guide
+from homm4.cleanliness import levers
 from homm4.core import tsv
 from homm4.core.project import ROOT
 from homm4.match import ledger, link_state, readme
@@ -122,9 +123,9 @@ def anchor(title: str) -> str:
 
 
 #: What the pages say as long as it is so -> whether it still is.
-UNFINISHED = {
-    "Nearly every function": lambda: any(not readme.exact(row.cur) for row in ledger.read().values()),
-    "**A few functions**": lambda: any(not readme.exact(row.cur) for row in ledger.read().values()),
+CLAIMS = {
+    "Every function compiles": lambda: all(readme.exact(row.cur) for row in ledger.read().values()),
+    "**Two blocks of ours**": lambda: [row.name for row in levers.rows() if row.exact] == ["do_turn"],
     "is not identical to it yet": lambda: (state := link_state.read()) is None or state.parts[-1].same < state.parts[-1].bytes,
     "`heroes4.exe` yet": lambda: (state := link_state.read()) is None or state.parts[-1].same < state.parts[-1].bytes,
 }
@@ -133,9 +134,9 @@ UNFINISHED = {
 def outdated(tree: dict[str, bytes]) -> list[str]:
     """Sentences about the state of the work that our own figures refute. The pages have no figures: tools/compare.py measures them."""
     pages = {name: tree[name].decode() for name in ("README.md", "docs/exact-build.md")}
-    if missing := [words for words in UNFINISHED if not any(words in text for text in pages.values())]:
-        return [f"UNFINISHED in clean/source.py: no page says {words}" for words in missing]
-    return [f"{name}: \"{words}\" is no longer so" for name, text in pages.items() for words, holds in UNFINISHED.items()
+    if missing := [words for words in CLAIMS if not any(words in text for text in pages.values())]:
+        return [f"CLAIMS in clean/source.py: no page says {words}" for words in missing]
+    return [f"{name}: \"{words}\" is no longer so" for name, text in pages.items() for words, holds in CLAIMS.items()
             if words in text and not holds()]
 
 

@@ -3725,19 +3725,26 @@ t_mouse_window* t_battlefield::get_melee_cursor(t_screen_point point, t_attackab
 
 	assert(angle.angle >= 0);
 
-	int            index = (angle.angle * 4 + 45) / 90 & k_melee_cursor_count - 1;
-	t_map_point_2d target_position = target->get_object()->get_cell_position(); // Dead in retail (never read)
+	int index = (angle.angle * 4 + 45) / 90;
+
+	index &= k_melee_cursor_count - 1;
+
+	t_map_point_2d offset = target->get_object()->get_cell_position() - angle.position; // Dead in retail (never read)
 	t_wall_bonus   wall_bonus = crosses_wall(*m_acting_creature, *target);
-	int            distance = angle.path_cost > m_acting_creature->get_combat_movement() ? 0 : angle.path_cost;
-	int            low = m_acting_creature->get_total_damage_low(*target, false, distance, wall_bonus);
-	int            high = m_acting_creature->get_total_damage_high(*target, false, distance, wall_bonus);
+	int            distance;
+
+	if (angle.path_cost > m_acting_creature->get_combat_movement())
+		distance = 0;
+	else
+		distance = angle.path_cost;
+
+	int low = m_acting_creature->get_total_damage_low(*target, false, distance, wall_bonus);
+	int high = m_acting_creature->get_total_damage_high(*target, false, distance, wall_bonus);
 
 	text = replace_keywords(k_text_attack, "%creature_name", target->get_object_name(), "%damage", damage_range_text(low, high));
 
-	int turns = get_turns_to_reach(m_acting_creature, angle.position);
-
-	if (turns != -1)
-		m_melee_cursors[index].set_frame(format_string("%i", turns));
+	assert(m_melee_cursors[index].window != 0);
+	set_cursor_frame(angle.position, m_melee_cursors[index]);
 	return m_melee_cursors[index].window;
 }
 

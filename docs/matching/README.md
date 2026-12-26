@@ -470,7 +470,11 @@ missing.
 A function of 2002 with other parameters, or of a class that Complete dropped, can be compiled all the same: declare a stand-in inside
 the form, `extern bool start_new_campaign_of_2002(t_counted_ptr<t_adventure_map>& map);`, and use a member of the same kind for a
 member that is gone (a counted pointer beyond 0x80 for `m_session`). `net_drop` and `new_campaign` of the adventure frame were read
-from their distances and were equal at the first compile so.
+from their distances and were equal at the first compile so. A member function with other parameters needs a class: a form may have
+types in front of its definition, so `struct t_probe { void game_over(t_game_over_result result, int team); };` there and
+`((t_probe*)this)->game_over(k_game_over_lost, -1)` in the body give the call of 2002 (`evaluate_victory_condition`, `do_end_turn`).
+Such a stand-in also tells the shape of a call whose name is lost: in `dig` a member of the frame with two addresses and a member
+object with two small numbers are equal to 2002, a function of the army is not, although all three have the same lengths.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:

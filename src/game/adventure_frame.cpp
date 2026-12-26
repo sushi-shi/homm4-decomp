@@ -1739,7 +1739,7 @@ void t_adventure_frame::process_arriving_caravans_move_to_garrisons()
 
 		if (town->get_owner_number() == player_number && (*i)->add_caravan_to_army(*town))
 		{
-			player.remove((*i).get());
+			player.remove(i->get());
 			map->remove_caravan(*i);
 			town->t_creature_array::visit_town(town);
 			town->check_bonus_buildings(0, 0, true);
@@ -1844,9 +1844,9 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 			else
 				can_create_army = true;
 
-			if (place_outside_town(*map, (*i).get(), town, player_number, army, can_create_army, cannot_make_army, armies))
+			if (place_outside_town(*map, i->get(), town, player_number, army, can_create_army, cannot_make_army, armies))
 			{
-				player.remove((*i).get());
+				player.remove(i->get());
 				map->remove_caravan(*i);
 				(*count)++;
 				if (!is_listed)

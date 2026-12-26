@@ -47,7 +47,7 @@ paint_windows()	c39fe375bcef	tried 2026-12-26: t_screen_rect rect(0, 0, 0, 0) fo
 process_message()	a9eebd2cf14c	read beside 2002, nothing lost
 process_one_windows_message()	e032ce300201	compiled with a branch for WM_APP that gives wParam to handle_network_event, everything else in its else: equal; Complete has no such events
 read_product_version()	8fffe3975694	not in 2002 with this signature; read, no helper is written out
-register_window_class(HINSTANCE, const char *, int, int)	bea5dc962818	tried 2026-12-26: void* message = 0 and 0 for the language in the call of FormatMessage: equal, exact in Complete (a block of the debug build). A bool local with a constant has the same 4 bytes: equal; before: tried 2026-12-25: compiled with the message of Windows about the cursor, all 16 calls equal; left: 4 bytes in front of GetLastError, not known; the texts are ours; untried: none
+register_window_class(HINSTANCE, const char *, int, int)	bea5dc962818	equal to 2002 since 2026-12-26: void* message = 0 (7 bytes) and the language 0 (3 less than MAKELANGID); the texts are ours, and all of it is in the debug build alone; before: tried 2026-12-26: void* message = 0 and 0 for the language in the call of FormatMessage: equal, exact in Complete (a block of the debug build). A bool local with a constant has the same 4 bytes: equal; before: tried 2026-12-25: compiled with the message of Windows about the cursor, all 16 calls equal; left: 4 bytes in front of GetLastError, not known; the texts are ours; untried: none
 release_surfaces()	de7f25a7e95e	read beside 2002, nothing lost
 right_button_down(HWND, UINT, LPARAM)	7071b71129f4	read beside 2002, nothing lost
 right_button_up(HWND, UINT, LPARAM)	ac3b04ca35b5	read beside 2002, nothing lost

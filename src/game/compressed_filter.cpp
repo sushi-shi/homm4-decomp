@@ -245,7 +245,8 @@ int t_deflate_filter::overflow_compress(int c)
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
-	// Dead in retail (never read): only the assertion of the debug build looks at it, so an error of zlib is not noticed
+	// Dead in retail (never read): only the assertion of the debug build looks at it, so an
+	// error of zlib is not noticed
 	int   result;
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);

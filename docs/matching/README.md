@@ -342,7 +342,7 @@ homm4 sema frame get_value                      # which locals lay within 0x80 b
 
 `--climb` takes a minute and finds what is one or two spellings away: a name for a part, an early `return`, a loop of another kind, a local that
 nothing reads. It cannot invent a call that we do not know or two changes that only fit together, so read the distances
-as a sentence as well, see below. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
+as a sentence as well, see below. A constructor or destructor takes one compile for each form. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
 
 `sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
 other side: another name, another scope, or a variable used twice. With what it says about all locals the names can be worked out
@@ -450,6 +450,11 @@ bytes more for each use.
 | 16 | `index-- > 0` with its jump; 18 as `if (index-- <= 0) break;`, a loop ends 2 bytes later with the jump back |
 | 8 at the start, and the frame 4 larger | the constructor of a local that nothing uses: `std::list<...>::iterator i;` (`t_adventure_frame::set_army_mode`) |
 | 18 | the four constants of a `dynamic_cast` and a local pointer |
+| 4, 7 | the address of a temporary, near or far: the function returns an object by value (`get_client_rect()`, not a member that is a rectangle) |
+| 19 | `continue` or `return` while one object with a destructor lives: the test, its jump, the state, `this` for the destructor; 2 or 5 for a jump stand behind the call. It looks like an assertion, but no `add esp` follows |
+| 21, 18 | `if`/`else` that stores one of two numbers in a local; the same as `?:` |
+| 9 | a question about a global: `cmp [global], 0` and its jump |
+| 3 more | `limit *= 8;` as a statement of its own; in one expression with the sum in front the factor goes into its `lea` |
 
 An assertion is found from its end: 15 bytes and a question in front of a call, and 3 of `add esp` in front of the next. The test says of
 which kind the answer is, and the bytes in front of the call before say on what it was asked. With that, look for the functions of that
@@ -1283,17 +1288,19 @@ No executable and no map can show such a function, not even that of a debug buil
 Before you conclude this, look at two simpler reasons. LINK may have kept another copy of the same bytes (`config/retail/folds.tsv`;
 the virtual tables of both classes show it). Or a copy that LINK dropped here, because an earlier unit has it, expanded less than ours.
 
-Three members stand elsewhere for this reason. The functions are not in the source, because only one thing about each is known:
+`caravan_set.h` has one: a constructor from the base. The copy of the set of caravans in `adventure_map` (0x4e7d20) and the
+destructor in `adventure_frame` (0x4af640) stand where they belong since, and `choose_next_month_creature` needs no header more in
+front. The debug build chose between two forms that Complete does not tell apart: a copy constructor of the class itself would be
+an inline function that is called, and stand in front of `get_caravans`.
 
-| unit | member | what the function does |
-|---|---|---|
-| `adventure_map` | `_Init` of the set of caravans, 0x4e7d20 | copies a `t_caravan_set`. An assignment or an empty set is not enough |
-| `adv_blacksmith` | `bitset<188>::set`, 0x4381e0, behind `operator&=` | has `&=` between two sets of spells. `&` is not enough |
-| `combat_ai` | `t_combat_spell::get_caster`, 0x5dfde0 | needs the destructor of `t_abstract_combat_ai_spell_action` |
+One member stands elsewhere for this reason, and the function is not in the source, because only one thing about it is known. In
+`adv_blacksmith` `bitset<188>::set` (0x4381e0) stands behind `operator&=`, so some function has `&=` between two sets of spells; `&` is
+not enough. It is not `create_items_list`: that copies each set twice, as `&` does, and is not exact with `&=`. Nor can `set` be the
+one that comes later: `hero.h` names it in two inline functions, as the debug build proves.
 
-Two more units show such a function, and it is in the source of neither. `combat_ai` has the destructor of
-`t_abstract_combat_ai_spell_action` too early for our text: an inline constructor of that class was there, with parameters that
-nothing tells. In `adv_blacksmith` some function wrote `&=` for two sets of spells.
+`abstract_combat_ai_spell_action.h` has another: `combat_ai` has the destructor of `t_abstract_combat_ai_spell_action` in front of
+`get_caster` (0x5dfde0). An inline constructor of the class gives that order. Its parameters are chosen: battlefield and spell, as the
+base class has one for a plan that nobody has weighed yet.
 
 **`no user there` can also be our copy of a dropped function.** `homm4 order` names a function in front that needs the body here. If
 LINK dropped that function, no address shows whether the original had a call there or a copy, but the place of the body does.

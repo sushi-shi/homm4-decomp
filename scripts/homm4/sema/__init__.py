@@ -38,6 +38,7 @@ when only one function has it.
                      ledger of what somebody has read: `homm4 sema inlines --help`
   forms FUNCTION FILE   many forms of one function in one compile, against the debug build of 2002 and then against Complete
   open [UNIT...]        the functions that 2002 has in another form, and what was tried with each; --write-readme makes a page
+  dropped [UNIT...]     the functions of ours that LINK drops and that no other program confirms; --write-readme makes a page
   frame FUNCTION...     which locals lay within 0x80 bytes of EBP in 2002, worked out from the distances between the calls
 
 rc: 0 = answered or equal, 1 = differs, 2 = error.
@@ -48,7 +49,7 @@ import argparse
 
 
 def main(argv: list[str] | None = None) -> int:
-    from homm4.sema import brief, diff, first, forms, frame, inlines, open_forms, read, shape
+    from homm4.sema import brief, diff, dropped, first, forms, frame, inlines, open_forms, read, shape
     parser = argparse.ArgumentParser(prog="homm4 sema", description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -107,6 +108,7 @@ def main(argv: list[str] | None = None) -> int:
     forms.options(commands.add_parser("forms", description=forms.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
     frame.options(commands.add_parser("frame", description=frame.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
 
+    dropped.options(commands.add_parser("dropped", description=dropped.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
     open_forms.options(commands.add_parser("open", description=open_forms.__doc__, formatter_class=argparse.RawDescriptionHelpFormatter))
 
     args = parser.parse_args(argv)

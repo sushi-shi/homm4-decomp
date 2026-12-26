@@ -6,6 +6,13 @@ unit. The law behind it is explained in [What the order of code and data
 says](../matching/README.md#what-the-order-of-code-and-data-says) and [A state of the
 compiler](../matching/README.md#a-state-of-the-compiler).
 
+**The order is not all that is left.** With all functions, tables and variables in the original's order inside of their
+objects, LINK's own choice among equal functions is still right for only 475 of 919 (26 December 2026, `homm4 link --forced
+checksum,text,data`); pure chance gives 474. The list that LINK sorts for it is not the original's, and [functions that LINK
+dropped](dropped-functions.md) stand in that list, too. One wrong entry changes more than half of the choices, among shorter
+and longer functions alike, and with ten wrong entries no trace of the right order is left at any length. So nothing gets
+visibly better on the way: the choices come right with the last correction, not before.
+
 In short:
 
 1. The place of type information, adjustors and marks follows from how much memory the compiler had used when it met each class.

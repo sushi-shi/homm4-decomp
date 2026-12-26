@@ -10506,7 +10506,7 @@ member	t_high_score_dialog::t_impl::m_show_standard	src/game/dialog_high_score.c
 member	t_high_score_dialog::t_impl::m_standard_button	src/game/dialog_high_score.cpp	-
 member	t_high_score_dialog::t_impl::m_standard_lines	src/game/dialog_high_score.cpp	-
 member	t_high_score_dialog::t_impl::m_standard_window	src/game/dialog_high_score.cpp	-
-member	t_high_score_dialog::t_impl::m_text_windows	src/game/dialog_high_score.cpp	-
+member	t_high_score_dialog::t_impl::m_windows	src/game/dialog_high_score.cpp	-
 member	t_high_score_dialog::t_impl::t_line::days	src/game/dialog_high_score.cpp	-
 member	t_high_score_dialog::t_impl::t_line::highlight	src/game/dialog_high_score.cpp	-
 member	t_high_score_dialog::t_impl::t_line::map_name	src/game/dialog_high_score.cpp	-

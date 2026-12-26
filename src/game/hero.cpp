@@ -2310,10 +2310,8 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
-		// Evidence: the debug build has an assertion here: it compares a number that a function
-		// of the hero gives with 1 or 0, and operator!= of a place in the hero and a constant one
-		// chooses between them. What it asks is not known. It is not the priority of nobility: a
-		// hero in the garrison of a town has -1 there before the first pass.
+		// Evidence: the debug build has an assertion here, with two calls in it. What it asks is
+		// not known.
 		if (pass == 0)
 		{
 			t_default_hero hero;
@@ -2857,7 +2855,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 {
 	if (m_was_named_by_map)
 		map.add_mapped_name(get_name(false), this);
-	assert(!(m_nobility_town_location == k_nobility_town_position_not_in_use));
+	assert(m_nobility_town_location != k_nobility_town_position_not_in_use);
 	if (m_nobility_town_id != 0)
 	{
 		t_adventure_object* object = map.get_object_by_global_id(m_nobility_town_id);
@@ -2870,7 +2868,7 @@ void t_hero::read_postplacement(t_adventure_map& map)
 		if (town != 0)
 			town->add_hero_to_nobility_list(this);
 	}
-	else if (!(m_nobility_town_location == k_nobility_town_position_none))
+	else if (m_nobility_town_location != k_nobility_town_position_none)
 	{
 		// Older games have the place of the town.
 		t_level_map_point_2d location = m_nobility_town_location;
@@ -2915,7 +2913,7 @@ void t_hero::visit_town(t_abstract_town* town, t_creature_array const& army)
 {
 	bool should_move;
 
-	if (!(m_nobility_town_location == k_nobility_town_position_not_in_use) || m_nobility_town_id != 0)
+	if (m_nobility_town_location != k_nobility_town_position_not_in_use || m_nobility_town_id != 0)
 		should_move = false;
 	else if (town->get_owner_number() != army.get_owner_number())
 		should_move = false;

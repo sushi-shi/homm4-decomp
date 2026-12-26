@@ -1179,22 +1179,22 @@ static void read_product_version()
 VA(0x008d2b60, 0xb2)
 static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* context)
 {
-	if ((mode->dwWidth == 800 && mode->dwHeight == 600) || (mode->dwWidth == 1024 && mode->dwHeight == 768)
-	    || (mode->dwWidth == 1280 && mode->dwHeight == 1024))
+	if ((mode->dwWidth != 800 || mode->dwHeight != 600) && (mode->dwWidth != 1024 || mode->dwHeight != 768)
+	    && (mode->dwWidth != 1280 || mode->dwHeight != 1024))
+		return DDENUMRET_OK;
+
+	DDPIXELFORMAT format = mode->ddpfPixelFormat;
+
+	if (format.dwRGBBitCount != 16)
+		return DDENUMRET_OK;
+
+	int i;
+
+	set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
+	for (i = 0; i < k_game_graphics_mode_count; i++)
 	{
-		DDPIXELFORMAT format = mode->ddpfPixelFormat;
-
-		if (format.dwRGBBitCount == 16)
-		{
-			int i;
-
-			set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
-			for (i = 0; i < k_game_graphics_mode_count; i++)
-			{
-				if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
-					g_game_graphics_modes[i].is_available = true;
-			}
-		}
+		if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
+			g_game_graphics_modes[i].is_available = true;
 	}
 	return DDENUMRET_OK;
 }

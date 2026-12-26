@@ -82,6 +82,7 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `t_adventure_tile_vertex` | `dialog_view_world` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 7: class t_adventure_tile_vertex; |
 | `t_timed_bonus` | `mage_guild_window` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: struct t_timed_bonus; |
 | `foreign_creature_array_window_controls.h` | `adv_actor_model_cache` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `q_1_name` | `adv_artifact_pile` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 3 |
 
 ## Placeholders of the link
 

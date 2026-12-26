@@ -159,12 +159,16 @@ void t_play_combat_flight::on_idle()
 VA(0x007dde60, 0x437)
 void t_play_combat_flight::compute_next_waypoint()
 {
+	t_map_point_3d              point;
 	std::vector<t_map_point_3d> points;
+	t_map_point_3d              start(0, 0, 0);
 	t_abstract_combat_object*   obstacle = 0;
-	t_map_point_3d              position = m_creature.get_position();
-	t_map_point_3d              start = position;
+	int                         waypoint_step = 0;
 	int                         first_step;
+	t_map_point_3d              waypoint; // nothing reads it
+	t_map_point_3d              position = m_creature.get_position();
 
+	start = position;
 	m_distance = m_end - position;
 	m_sign = sign_of(m_distance);
 	m_distance = abs(m_distance);
@@ -173,8 +177,8 @@ void t_play_combat_flight::compute_next_waypoint()
 		m_steps = m_distance.row;
 
 	int step_count = m_steps >> 4;
-	int waypoint_step = step_count;
 
+	waypoint_step = step_count;
 	m_waypoint = m_end;
 	m_distance <<= 4;
 	points.push_back(position);
@@ -201,8 +205,8 @@ void t_play_combat_flight::compute_next_waypoint()
 
 		if (tallest != obstacle || i + 1 == step_count)
 		{
-			std::list<t_counted_ptr<t_abstract_combat_object> >::iterator iterator = m_passed_obstacles.begin();
-			std::list<t_counted_ptr<t_abstract_combat_object> >::iterator end = m_passed_obstacles.end();
+			std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator iterator = m_passed_obstacles.begin();
+			std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator end = m_passed_obstacles.end();
 
 			for (; iterator != end; iterator++)
 			{
@@ -218,19 +222,20 @@ void t_play_combat_flight::compute_next_waypoint()
 				else
 					middle = (i + 1 + first_step) >> 1;
 
-				t_map_point_3d point = points[middle];
-				int            top = obstacle->get_position().height + obstacle->get_height();
-				int            rise = top - start.height;
+				point = points[middle];
+
+				int top = obstacle->get_position().height + obstacle->get_height();
+				int rise = top - start.height;
 
 				if (rise * waypoint_step / middle + start.height > m_waypoint.height)
 				{
 					m_distance.height = (top - start.height) * m_steps / middle;
-					position.height = m_distance.height * (i + 1) / m_steps + start.height;
-					m_sign.height = sign_of(m_distance.height);
-					waypoint_step = middle;
-					m_distance.height = abs(m_distance.height);
+					position.height = (top - start.height) * m_steps / middle * (i + 1) / m_steps + start.height;
 					point.height = top;
+					m_sign.height = sign_of(m_distance.height);
+					m_distance.height = abs(m_distance.height);
 					m_waypoint = point;
+					waypoint_step = middle;
 					m_obstacle = obstacle;
 				}
 			}

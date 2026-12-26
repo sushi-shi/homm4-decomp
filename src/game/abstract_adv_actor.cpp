@@ -7,10 +7,6 @@
 #include <stdlib.h>
 
 #include "abstract_adv_object_visitor.h"
-// Chosen for the match, not proven: the header of t_abstract_bitmap, which the functions below
-// name and hand on. With it the type information calls
-// t_conversion_cache_data<t_animation_24, t_animation> ambiguous, as the original does.
-#include "abstract_bitmap.h"
 #include "adv_actor_model.h"
 #include "adv_object_flag.h"
 #include "animation_cache.h"

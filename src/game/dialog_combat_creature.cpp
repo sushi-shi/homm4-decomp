@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "dialog_combat_creature.h"
-
 #include <string>
 #include <vector>
 
@@ -18,6 +16,8 @@
 #include "creature.h"
 #include "creature_stack.h"
 #include "creature_traits.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "dialog_combat_creature.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "format_string.h"

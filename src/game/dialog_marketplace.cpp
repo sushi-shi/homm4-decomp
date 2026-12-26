@@ -1,9 +1,6 @@
 #include "precompiled.h"
 #include "dialog_marketplace.h"
 #include "abbreviate_number.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information and the adjustors of this file stand in the original's order.
-#include "abstract_adv_object_visitor.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"

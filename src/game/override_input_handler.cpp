@@ -4,9 +4,6 @@
 
 #include <windows.h>
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information and the adjustors of this file stand in the original's order.
-#include "campaign_position_choice_dialog.h"
 #include "windows_game.h"
 
 VA(0x007d24e0, 0x42)

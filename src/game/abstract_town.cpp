@@ -1,8 +1,5 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this name and these two headers.
-// With the three lines the type information and the adjustors stand in the order of the original.
-class t_abstract_town;
 #include "map_point_2d_list.h"
 #include "adv_object_model_cache.h"
 #include "abstract_town.h"

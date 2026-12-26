@@ -2,9 +2,6 @@
 
 #include "puzzle_window.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information and the adjustors of this file stand in the original's order.
-#include "adventure_event_functions.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_treasure_map.h"

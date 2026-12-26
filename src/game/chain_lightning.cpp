@@ -4,9 +4,6 @@
 
 #include <algorithm>
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information and the adjustors of this file stand in the original's order.
-#include "abstract_file.h"
 #include "battlefield.h"
 #include "can_cast.h"
 #include "combat_ai.h"

@@ -182,10 +182,10 @@ For 64 of them more than one random state in ten would do.
 
 | Unit | Conditions | What is known |
 |:--|--:|:--|
-| `mana_leech` | 13 | solved on the copy by a row of typedefs |
+| `mana_leech` | 13 | in the source since 26 December: a flagged row of typedefs |
 | `army_dialog` | 12 | the same |
 | `town_window` | 14 | the same, with two plain names |
-| `kingdom_overview_window` | 15 | the same, with eleven plain names |
+| `kingdom_overview_window` | 15 | the same; the row in front of `abstract_adventure_map.h` needs no plain names |
 | `attack` | 23 | the same, with twelve plain names |
 | `adventure_frame` | 51 | open. A row at the end of the `#include`s leaves the ten classes that headers name earlier |
 | `battlefield` | 56 | open: left to the table of the forced link, see below |
@@ -254,3 +254,10 @@ So that nobody does it again:
   of the other copies, a `.def` file, `/MERGE`, `/FORCE`, `/VERBOSE` and others leave all 16 choices as they are. The order of the objects changes them, and the program shows that order. `/OPT:NOREF`
   changes them, but keeps what nobody uses. `/INCLUDE` with a dropped function changed one: its copy takes part then. So it can only help
   where the original kept a copy that we drop.
+- **A form of the includes that puts `scrollbar` or `spellbook_window` right** (26 December 2026). `scrollbar`: the own header in each
+  place, each header in front of it, one or two classes named in front of any include, one header moved, 60 small headers more: about 660
+  forms, one thing wrong at best. Its five classes of the cache are made in one line, and their distances allow the original's order
+  with no shift of the whole. `spellbook_window`: about 2,000 such forms; eight classes that the bodies of templates make at the end of
+  the file have to stand in one order. Both have a flagged state now ([the list](../cleanup/levers.md)).
+- **For `abstract_adv_actor`, `campaign_file_header` and `dialog_network_setup`** the same forms of includes and class names (26 December 2026);
+  the first two have a flagged row of names now, in the order that the original shows, the third a calculated state of five plain names.

@@ -74,10 +74,12 @@ zlib_o2_mt_fastcall_c = [
 ]
 
 # SmartHeap: Visual C++ 5.0, which stamps no object. vendor/smartheap-6.01/README.md says what proves the compiler and the flags.
-smartheap_o2_mt = [
+# /O2 is /Ox /Gy /Gf. With /Gf the two texts of error.c would stand the other way round.
+smartheap_ox_gy_mt = [
   "/nologo",
   "/c",
-  "/O2",
+  "/Ox",
+  "/Gy",
   "/MT",
 ]
 
@@ -101,7 +103,7 @@ game_o2_ob2_mt_gx_gr_no_yu = "game_od_gz_mtd_gx_gr"
 game_o2_ob1_mt_gx_gr = "game_od_gz_mtd_gx_gr"
 game_o2_ob2_mt_gx_gr_yc = "game_od_gz_mtd_gx_gr"
 zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
-smartheap_o2_mt = "smartheap_o2_mt"
+smartheap_ox_gy_mt = "smartheap_ox_gy_mt"
 
 [[unit]]
 unit = "deflate"
@@ -172,109 +174,109 @@ compiler = "msvc6-sp3"
 [[unit]]
 unit = "shmaljmp"
 source = "vendor/smartheap-6.01/shmaljmp.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "shnew"
 source = "vendor/smartheap-6.01/shnew.cpp"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "defpool"
 source = "vendor/smartheap-6.01/defpool.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "heap"
 source = "vendor/smartheap-6.01/heap.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "info"
 source = "vendor/smartheap-6.01/info.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "shmalloc"
 source = "vendor/smartheap-6.01/shmalloc.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "shi_new"
 source = "vendor/smartheap-6.01/shi_new.cpp"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "syswin32"
 source = "vendor/smartheap-6.01/syswin32.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "pool"
 source = "vendor/smartheap-6.01/pool.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "defsizfs"
 source = "vendor/smartheap-6.01/defsizfs.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "defpagsz"
 source = "vendor/smartheap-6.01/defpagsz.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "defflags"
 source = "vendor/smartheap-6.01/defflags.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "task"
 source = "vendor/smartheap-6.01/task.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "error"
 source = "vendor/smartheap-6.01/error.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "region"
 source = "vendor/smartheap-6.01/region.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "shnewhnd"
 source = "vendor/smartheap-6.01/shnewhnd.cpp"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "check"
 source = "vendor/smartheap-6.01/check.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]
 unit = "iowinapi"
 source = "vendor/smartheap-6.01/iowinapi.c"
-flags = "smartheap_o2_mt"
+flags = "smartheap_ox_gy_mt"
 compiler = "msvc5.0"
 
 [[unit]]

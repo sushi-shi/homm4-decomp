@@ -2,7 +2,7 @@
  * The data of GameSpy's query and reporting code. The game never calls the functions of that library, so the linker kept only
  * this. Written from the bytes of the program; the names of the variables are ours.
  *
- * PLACEHOLDER (docs/cleanup/levers.md): the buffers. Their size was measured on the published files of GameSpy's kit; for this game
+ * PLACEHOLDER (docs/cleanup/levers.md): the size of the buffers. It was measured on the published files of GameSpy's kit; for this game
  * only the size of all buffers of the library together is proven. The functions, which the linker dropped, are in
  * config/retail/gamespy.tsv: `homm4 link` puts sections of their length into this object.
  */

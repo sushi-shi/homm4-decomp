@@ -117,7 +117,7 @@ protected:
 	t_cached_ptr<t_font>                      m_font;
 	t_window_list                             m_captions;
 	t_counted_ptr<t_text_window>              m_title;
-	t_counted_ptr<t_bitmap_layer_window>      m_title_window;
+	t_counted_ptr<t_window>                   m_title_window;
 	t_cached_ptr<t_bitmap_group>              m_title_bitmaps;
 	t_counted_ptr<t_window_background>        m_text_background;
 	t_counted_ptr<t_text_window>              m_text;

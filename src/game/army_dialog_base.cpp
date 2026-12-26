@@ -24,7 +24,6 @@
 #include "drag_artifact.h"
 #include "enum_operators.h"
 #include "external_string.h"
-#include "font.h"
 #include "foreign_creature_array_window_controls.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"

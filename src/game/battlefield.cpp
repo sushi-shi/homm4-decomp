@@ -3590,8 +3590,8 @@ void t_battlefield::select_next_creature()
 {
 	t_combat_creature*               creature = 0;
 	t_combat_creature_list::iterator position;
-	// Evidence: the debug build sets two bools here and four in the loop, so two of them are declared
-	// out here. Which two is our reading.
+	// Evidence: the debug build sets two bools here and four in the loop, so two of them are
+	// declared out here. Which two is our reading.
 	bool                             attacker_lives = false;
 	bool                             defender_lives = false;
 

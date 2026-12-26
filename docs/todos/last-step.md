@@ -153,6 +153,12 @@ give the order for now. For 47 of the 127 wrong units one of the first 40 `#incl
 2 of the list above carries far. For five of the open units there is a change, too (below). None of it holds for a later source: only
 the way does.
 
+**Where the unit's own header makes all classes that decide**, only a line in front of that `#include` helps: so in `adventure_ai`,
+`quest_site` and `abstract_town`. An `#include` of a header that is read already takes nothing from the memory and never changes an order.
+Tried without success, in all three: the own header at its place in the alphabet, and one class named earlier. In `quest_site` and
+`abstract_town`: each of the unit's other headers and 28 library headers in front. In `adventure_ai`: all its library headers in front,
+and `creature.h` in front of `creature_array_wrapper.h`. What stands there now is flagged.
+
 ## The units
 
 | Units | |

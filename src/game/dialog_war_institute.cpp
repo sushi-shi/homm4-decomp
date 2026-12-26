@@ -46,6 +46,9 @@ void t_dialog_war_institute::init_dialog(std::vector<t_hero*> const& heroes, std
 	t_window*                    window; // the parent keeps each of them
 	t_text_window*               text_window;
 	t_button*                    button;
+	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
+	// name is ours.
+	int                          count;
 	std::vector<t_hero*>         rejected_heroes; // Dead in retail (never used)
 	t_cached_ptr<t_bitmap_group> materials = k_material_icons.get();
 	t_help_block const&          help = get_help_block("shared");

@@ -47,11 +47,15 @@ t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std:
 	t_screen_point               origin(0, 0);
 	t_screen_point               position;
 	t_bitmap_layer const*        layer;
-	t_bitmap_layer const*        material_layer;
+	t_bitmap_layer const*        resource_layer;
 	t_window*                    background;
 	t_window*                    window;
 	t_text_window*               text_window;
 	t_button*                    button;
+	// Chosen for the match, not proven: 2002 has 8 bytes in its frame here that nothing reads; the
+	// names are ours.
+	int                          row;
+	int                          column;
 	t_cached_ptr<t_bitmap_group> materials = k_large_material_bitmaps.get();
 	t_help_block const&          material_help = get_help_block("material_display");
 	t_help_block const&          help = get_help_block("shared");
@@ -80,12 +84,12 @@ t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std:
 
 	position = m_bitmaps->find("icon_1")->get_rect().top_left() + origin;
 	if (m_price_type == 0)
-		material_layer = materials->find("gold");
+		resource_layer = materials->find("gold");
 	else
-		material_layer = materials->find("gems");
+		resource_layer = materials->find("gems");
 	rect = m_bitmaps->find("icon_1")->get_rect() + origin;
-	position.x = position.x + abs(rect.width() / 2 - material_layer->get_width() / 2);
-	window = new t_bitmap_layer_window(material_layer, position, background);
+	position.x = position.x + abs(rect.width() / 2 - resource_layer->get_width() / 2);
+	window = new t_bitmap_layer_window(resource_layer, position, background);
 	if (m_price_type == 0)
 		set_help(window, material_help, "gold");
 	else

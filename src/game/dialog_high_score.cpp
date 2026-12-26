@@ -317,8 +317,8 @@ VA(0x006bb620, 0x416)
 void t_high_score_dialog::t_impl::show_scores(bool edit_name)
 {
 	t_screen_point               first_position;
-	// Chosen for the match, not proven: 2002 has two objects with a constructor and 7 bytes here
-	// that nothing reads; types and names are ours.
+	// Chosen for the match, not proven: the debug build has two objects with a constructor and 7
+	// bytes here that nothing reads; types and names are ours.
 	t_screen_point               position;
 	t_screen_point               offset;
 	t_text_window*               window = 0;

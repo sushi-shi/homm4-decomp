@@ -40,8 +40,8 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 	t_window*             window; // the parent keeps each of them
 	t_button*             button;
 	t_text_window*        text_window;
-	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
-	// name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
 	int                   i;
 
 	m_map = frame->get_map();

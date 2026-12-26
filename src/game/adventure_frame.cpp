@@ -2966,10 +2966,7 @@ void t_adventure_frame::do_save_and_quit(t_button* button)
 {
 	g_quit_dialog->close();
 	if (save_game())
-	{
-		net_drop(0);
-		t_game_application::exit(0);
-	}
+		do_quit(0);
 }
 
 VA(0x004b6e00, 0x4af)

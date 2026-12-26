@@ -188,7 +188,7 @@ For 64 of them more than one random state in ten would do.
 | `kingdom_overview_window` | 15 | the same, with eleven plain names |
 | `attack` | 23 | the same, with twelve plain names |
 | `adventure_frame` | 51 | open. A row at the end of the `#include`s leaves the ten classes that headers name earlier |
-| `battlefield` | 56 | open |
+| `battlefield` | 56 | open: left to the table of the forced link, see below |
 | `adventure_ai` | 7 | see below |
 
 In `army_dialog` and the six behind it nearly all classes are made together at the end of the file, by the bodies of templates.
@@ -203,6 +203,24 @@ look for: something in the original that names all these classes once, in this o
 **`battlefield`**: `_Construct` of a `t_screen_rect` stood behind `copy_backward` of the castle's models, since only `set_transparency`
 asked for it. With `#include "rect_list_cache.h"` it stands where the original has it, and no function changes. Tried without success:
 `rects.insert(rects.end(), rect)` for `push_back` (the compiler expands `insert` then, and two functions of the object are gone).
+
+Its type information and adjustors are left to the table of the forced link: 71 sections stand elsewhere (44 and 27; 66 before the
+include), and no natural form was found. Tried, 26 December 2026, so that nobody does it again:
+
+- the own header at its place in the alphabet: two functions of the object are gone, three stand elsewhere, 54 sections;
+- each of 20,371 classes named once more in front of an `#include`, calculated: at best 17 of the 56 conditions stay broken, 25 in
+  the middle, as chance gives; `homm4 order --states` finds no state either;
+- one amount more in front of all classes that the templates make at the end, or two amounts with a border anywhere: 13 and 10
+  of the 33 conditions among them stay broken. So it is not one step that is missing there: the blocks of the pools fall elsewhere;
+- a row of typedefs behind the `#include`s, calculated and recorded (the calculation gives the recorded key of each class of the row):
+  44 typedefs take 85 keys each, and four classes that `battlefield.h` makes itself (`t_combat_flinch`, `t_handler_base_1<t_combat_creature&>`,
+  `t_battlefield`, `t_handler_base_2<t_counted_ptr<t_combat_creature>, t_map_point_2d>`) have to lie between its parts, 454, 1,140, 260,
+  273 and 314 keys apart at least. Of 60,585 sets of one to three classes named in front of the own header 4 do that, and each still needs
+  a typedef of `t_abstract_function_1<void, t_combat_creature&>` among the `#include`s. That is three stopgaps for one unit, so none was written.
+
+Two things that the calculation of a state does not know, found on the way: a table that grows by a quarter (8,008, 10,012, 12,516,
+15,648 and 19,560 bytes here) is taken right behind the 72 bytes of the class that fills it, so one class more in front moves each of
+these requests to the class before; and the first `namespace {` of a source takes seven requests of its own, its end two.
 
 **`adventure_ai`** has two pairs of classes that lie in the precompiled header, and they are wrong. They stand as with us in six
 of the seven other editions, so this does not refute `<string>` as the only header there. For Complete `basic_ios` has to lie

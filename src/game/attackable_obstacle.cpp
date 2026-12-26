@@ -100,8 +100,8 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 
 	t_compound_object::place(battlefield, position);
 	size = m_model->get_footprint_size();
-	// Chosen for the match, not proven: 2002 has 18 bytes more between here and the loop, as three
-	// numbers kept in locals have; which ones, and the names, are ours.
+	// Chosen for the match, not proven: the debug build has 18 bytes more between here and the
+	// loop, as three numbers kept in locals have; which ones, and the names, are ours.
 	int length = m_segments[0]->get_footprint_size();
 
 	segment_size = length;

@@ -1,5 +1,8 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
+class t_adventure_map;
+
 #include "quest_log_window.h"
 
 #include "adv_keymaster_tent.h"

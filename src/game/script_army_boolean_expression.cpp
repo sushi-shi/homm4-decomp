@@ -1,13 +1,13 @@
 #include "precompiled.h"
 
-#include "script_army_boolean_expression.h"
-
 #include "creature_array.h"
 #include "hero.h"
 #include "script_context.h"
 #include "script_targeting.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "script_army_boolean_expression.h"
 
 std::string const& t_script_army_has_hero::get_hero_name() const
 {

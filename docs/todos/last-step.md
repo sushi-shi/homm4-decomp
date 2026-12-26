@@ -61,7 +61,19 @@ The numbers are those of 26 December 2026, 11:00, calculated with a copy of the 
 | adjustors | .text | the class with the lowest key first |
 | marks: one byte in `??_R3` of a class | .rdata | of the classes that have `t_uncopyable` twice among their bases, the one with the lowest key is called ambiguous |
 | an adjustor too many, 16 bytes in `adventure_ai` | .text | LINK merges equal adjustors only when their checksums agree, and the checksum depends on their order in the object. In `adventure_ai` it is `get_creature_array` of `t_creature_array`, which the original has in one with `get_adventure_object` of `t_adventure_object` (0x419d50); it turned with the headers of 26 December and was right before |
-| 32 bytes of filler too many | .text | not traced. They stand behind library functions of odd length, so they should follow LINK's choice among equal functions |
+| 32 bytes of filler too many | .text | LINK's choice among equal functions. With it they are gone, with the right order alone they stay |
+| 32 bytes too few in memory | .data | type information in another order needs less filler. In main bd5e080c2 four units, 8 bytes each: `adv_abandoned_mine`, `adv_artifact_pile`, `combat_actor_model_cache`, `scrollbar` |
+
+**Nothing else is left**, but for the code of SmartHeap and Miles, which comes out of the original in every link. Forced links of main
+bd5e080c2, with one kind of decision left out after the other:
+
+| As in the original | .text | .data | Bytes wrong at the same offset |
+| :-- | --: | --: | :-- |
+| nothing: the stock link | 48 too many | 32 too few | 5,456,240 in .text |
+| the order | 32 too many | right | 5,354,232 in .text |
+| the choice among equal functions | 16 too many | 32 too few | 4,853,214 in .text |
+| both, but not the adjustor of `adventure_ai` | 16 too many | right | 4,842,682 in .text |
+| all | right | right | 6 in the whole file, all of them marks |
 
 By `homm4 link-diff --laid`, which puts each thing at its place and so leaves the order out, 27 bytes in 23 places are wrong
 (main of 26 December 2026, 09:15): 18 marks in 12 units, two bytes in a table of `castle_gate` and three in one of `adventure_ai`, and four in
@@ -203,3 +215,14 @@ So that nobody does it again:
 - A set of includes with the numbers of initializers of 2002 that brings the order nearer.
 - Habits of the authors that hold in all headers: the order of need, declarations directly in front of their use, typedefs of
   caches, friends.
+- **GameSpy's four files as they are published**, for LINK's choice among equal functions (26 December 2026). `darray.c`, `hashtable.c`, `gserver.c` and
+  `gserverlist.c` in all 300 combinations of their versions and in all 840 orders with the three known files give at most 393 of 758 choices,
+  one to three of them or none 384. A list that is right gives 758, and the same calculation finds it when we hide it ourselves. This holds for
+  the list of main bd5e080c2 with the original's order inside the objects; it was not combined with the open dropped functions.
+- **The number, the place or the kind of the entries that LINK's list lacks**, read from its choices (26 December 2026): neither the number at GameSpy's
+  place in steps of 1, nor any border between objects, nor a further library object. [Why](../reference/linked-objects.md#what-the-libraries-dropped).
+- **An option of the stock LINK that changes only the choice among equal functions.** Tried on a small program
+  of 5 objects with 16 groups of equal functions. `/OPT:REF` with `ICF` and 1 to 9 passes, `/ORDER` with the program's own order or with the names
+  of the other copies, a `.def` file, `/MERGE`, `/FORCE`, `/VERBOSE` and others leave all 16 choices as they are. The order of the objects changes them, and the program shows that order. `/OPT:NOREF`
+  changes them, but keeps what nobody uses. `/INCLUDE` with a dropped function changed one: its copy takes part then. So it can only help
+  where the original kept a copy that we drop.

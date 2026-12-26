@@ -3,6 +3,9 @@
 
 #include <assert.h>
 
+// FLAGGED FOR CLEANUP (accepted for 100%): named here for the state of the compiler, with the
+// row of names below.
+class t_bitmap_group;
 #include "town_window.h"
 
 #include "abbreviate_number.h"
@@ -100,6 +103,24 @@
 #include <string.h>
 #include <string>
 #include <vector>
+
+// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose adjustors the original has in this
+// order are named here once, in that order; nothing uses these names.
+typedef t_add_handler<t_button*> t_named_class_1;
+namespace
+{
+	class t_layout_cache_data;
+	class t_visiting_army_selector;
+}
+typedef t_bound_handler_2<t_creature_detail_display, t_creature_array_window*, int> t_named_class_2;
+typedef t_bound_handler_2<t_town_window, t_button*, t_town_building> t_named_class_3;
+typedef t_bound_handler_1<t_town_window, t_button*> t_named_class_4;
+typedef t_bound_handler_3<t_visiting_army_selector, t_adv_map_point const&, t_adv_map_point const&, bool&> t_named_class_5;
+typedef t_bound_handler<t_town_window> t_named_class_6;
+typedef t_add_2nd_handler_1<t_button*, t_town_building> t_named_class_7;
+typedef t_bound_handler_2<t_town_window, t_creature_array_window*, int> t_named_class_8;
+typedef t_bound_handler_1<t_town_window, t_town*> t_named_class_9;
+typedef t_bound_handler_2<t_town_window, t_button*, t_creature_type> t_named_class_10;
 
 DATA_AT(0x00ad09f0)
 t_button_cache g_divide_button("button.split");
@@ -588,7 +609,8 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	t_bitmap_layer const*       layer;
 	// Evidence: the debug build stores the window in a local.
 	t_bitmap_layer_window*      border;
-	// Chosen for the match, not proven: 2002 has 4 bytes here that nothing reads; the name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes here that nothing
+	// reads; the name is ours.
 	int                         i;
 
 	close_active_sounds();

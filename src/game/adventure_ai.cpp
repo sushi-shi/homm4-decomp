@@ -3002,7 +3002,7 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 	if (!get_adjacent_space(m_map, destination, destination_point))
 		return;
 
-	t_adventure_path_finder path_finder(m_map);
+	t_adventure_path_finder adventure_path_finder(m_map);
 	int                     player_number = m_map.get_player_number(m_player->get_color());
 	int                     distance = army_data->get_nearest_town_distance();
 	t_town_list::iterator   iter = towns.begin();
@@ -3019,10 +3019,10 @@ void t_adventure_ai::consider_town_caravans(t_town_list& towns)
 
 		t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
-		if (!start_object_adjacent_pathfind(path_finder, *town, *subject, k_path_search_caravan,
+		if (!start_object_adjacent_pathfind(adventure_path_finder, *town, *subject, k_path_search_caravan,
 		                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 			continue;
-		path_finder.get_path(destination_point, path);
+		adventure_path_finder.get_path(destination_point, path);
 		if (path.size() == 0)
 			continue;
 
@@ -3051,10 +3051,10 @@ VA(0x004841f0, 0x613)
 void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwelling, t_town_list& towns)
 {
 	int                                     player_number = m_map.get_player_number(m_player->get_color());
-	t_adventure_path_finder                 path_finder(m_map);
+	t_adventure_path_finder                 path_search(m_map);
 	t_counted_ptr<t_creature_array_wrapper> subject = new t_creature_array_wrapper(&m_map, player_number, k_caravan_movement);
 
-	if (!start_object_adjacent_pathfind(path_finder, *dwelling, *subject, k_path_search_caravan,
+	if (!start_object_adjacent_pathfind(path_search, *dwelling, *subject, k_path_search_caravan,
 	                                    bound_handler(*subject, &t_creature_array_wrapper::set_position)))
 		return;
 
@@ -3071,7 +3071,7 @@ void t_adventure_ai::consider_dwelling_caravan(t_counted_ptr<t_adv_dwelling> dwe
 		if (!town->get_trigger_cell(point))
 			continue;
 
-		t_adventure_path_data const& data = path_finder.get_data(point);
+		t_adventure_path_data const& data = path_search.get_data(point);
 
 		if (!data.blocked_by_enemy && best_cost > data.move_cost && data.is_reached)
 		{

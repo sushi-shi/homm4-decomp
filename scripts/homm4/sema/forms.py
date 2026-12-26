@@ -85,8 +85,11 @@ def forms(path: Path) -> dict[str, str]:
 
 def renamed(text: str, word: str, number: int) -> str:
     """The definition or declaration under the name of a copy."""
-    new, count = re.subn(rf"(?<![\w~]){re.escape(word)}(?=\s*\()", f"{word}__{number}", text, count=1)
-    return new if count else die(f"form {number} is no definition of {word}")
+    # A type in front of the definition may have a member with the same name: its lines are indented.
+    start = re.search(rf"(?m)^[^\s#/}}].*(?<![\w~]){re.escape(word)}\s*\(", text)
+    at = start.start() if start else 0
+    new, count = re.subn(rf"(?<![\w~]){re.escape(word)}(?=\s*\()", f"{word}__{number}", text[at:], count=1)
+    return text[:at] + new if count else die(f"form {number} is no definition of {word}")
 
 
 def declared(one: Target) -> tuple[Path, int, str]:
@@ -164,15 +167,15 @@ def in_place(one: Target, text: str) -> dict[str, str]:
     return {one.path.name: "".join([*lines[:one.first - 1], text, f"#line {one.last + 1}\n", *lines[one.last:]])}
 
 
-def compiled(unit: str, texts: dict[str, str], debug: bool) -> coff.Coff | str:
-    """The object of a unit with these texts in place of its files, or what the compiler says."""
-    files, out = FOLDER / "files", FOLDER / f"{unit}.obj"
+def compiled(unit: str, texts: dict[str, str], debug: bool, names: bool = False) -> coff.Coff | str:
+    """The object of a unit with these texts in place of its files, or what the compiler says. `names`: with those of the locals."""
+    files, out = FOLDER / "files", FOLDER / f"{unit}{'-names' if names else ''}.obj"
     files.mkdir(parents=True, exist_ok=True)
     for name, text in texts.items():
         (files / name).write_text(text, "latin-1")
         wine.INSTEAD[name] = str(files / name)
     try:
-        cc.compile_to(out, unit, cc.flags_of(unit, debug))
+        cc.compile_to(out, unit, ["/Z7" if names and flag == "/Zd" else flag for flag in cc.flags_of(unit, debug)])
     except SystemExit as error:
         return "\n".join([line for line in str(error).splitlines() if "error" in line][:4] or [str(error)[:300]])
     finally:
@@ -246,6 +249,8 @@ def against_complete(one: Target, texts: dict[str, str]) -> None:
     if isinstance(now, str):
         die(now)
     before = exact(one.unit, now)
+    if other := [name for name, same_code in before.items() if not same_code and re.match(rf"\?{one.word}@", name)]:
+        print(f"  (now not exact, so no form is judged for it: {', '.join(other)})")
     for form, text in texts.items():
         object_ = compiled(one.unit, in_place(one, text), False)
         if isinstance(object_, str):

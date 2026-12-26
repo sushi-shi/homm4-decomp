@@ -526,9 +526,9 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 		char hotkey;
 	};
 
-	t_screen_point      position;
+	t_screen_point      point;
 	t_help_block const& help = get_help_block("spellbook");
-	t_tab_button        tabs[k_tab_count] = {
+	t_tab_button        tab_info[k_tab_count] = {
 		{ "damage", &t_spellbook_window::damage_spells_click, has_damage, k_hot_key_damage.c_str()[0] },
 		{ "curse", &t_spellbook_window::curses_click, has_curses, k_hot_key_curses.c_str()[0] },
 		{ "blessings", &t_spellbook_window::blessings_click, has_blessings, k_hot_key_blessings.c_str()[0] },
@@ -538,26 +538,26 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 		{ "combat", &t_spellbook_window::combat_spells_click, has_combat, k_hot_key_combat.c_str()[0] },
 		{ "items", &t_spellbook_window::items_click, has_spell_items, k_hot_key_artifacts.c_str()[0] },
 	};
-	std::string         name;
+	std::string         layer_name;
 	t_toggle_button*    tab;
 	int                 i;
 
 	memset(m_has_tab, 0, sizeof(m_has_tab));
-	for (i = 0; i < ELEMENTS_OF(tabs); i++)
+	for (i = 0; i < ELEMENTS_OF(tab_info); i++)
 	{
-		t_tab_button const& data = tabs[i];
+		t_tab_button const& data = tab_info[i];
 
 		if (data.test != 0 && !data.test(m_creature))
 			continue;
-		name = data.name;
-		name += "_released";
-		position = m_bitmaps->find(name)->get_rect().top_left();
-		tab = new t_toggle_button(position, this, true);
+		layer_name = data.name;
+		layer_name += "_released";
+		point = m_bitmaps->find(layer_name)->get_rect().top_left();
+		tab = new t_toggle_button(point, this, true);
 		set_button_layers(tab, m_bitmaps, data.name);
 		tab->set_click_handler(bound_handler(*this, data.click));
-		name = data.name;
-		name += "_button";
-		set_help(tab, help, name);
+		layer_name = data.name;
+		layer_name += "_button";
+		set_help(tab, help, layer_name);
 		tab->add_hotkey(t_key_event(data.hotkey));
 		m_tabs.add(tab);
 		m_has_tab[i] = true;
@@ -574,16 +574,16 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 	{
 		if (!has_spells(m_creature, static_cast<t_town_type>(i)))
 			continue;
-		name = k_town_keyword[i];
-		name += "_released";
-		position = m_bitmaps->find(name)->get_rect().top_left();
-		tab = new t_toggle_button(position, this, true);
+		layer_name = k_town_keyword[i];
+		layer_name += "_released";
+		point = m_bitmaps->find(layer_name)->get_rect().top_left();
+		tab = new t_toggle_button(point, this, true);
 		set_button_layers(tab, m_bitmaps, k_town_keyword[i]);
 		tab->set_click_handler(
 			add_2nd_argument(bound_handler(*this, &t_spellbook_window::school_click), static_cast<t_town_type>(i)));
-		name = k_town_keyword[i];
-		name += "_button";
-		set_help(tab, help, name);
+		layer_name = k_town_keyword[i];
+		layer_name += "_button";
+		set_help(tab, help, layer_name);
 		m_tabs.add(tab);
 	}
 
@@ -597,8 +597,8 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 	set_help(m_next_button, help, "next_spell_button");
 	m_next_button->add_hotkey(t_key_event(k_key_right));
 
-	position = m_bitmaps->find("index_button")->get_rect().top_left();
-	m_index_button = new t_button(k_spellbook_index_button.get(), position, this, "");
+	point = m_bitmaps->find("index_button")->get_rect().top_left();
+	m_index_button = new t_button(k_spellbook_index_button.get(), point, this, "");
 	m_index_button->set_click_handler(bound_handler(*this, &t_spellbook_window::index_click));
 	set_help(m_index_button, help, "index_button");
 	m_index_button->add_hotkey(t_key_event(k_hot_key_index.c_str()[0]));
@@ -647,38 +647,38 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	t_screen_point position;
 	t_screen_point columns[2];
 	t_screen_point rows[k_spells_per_page / 2];
-	t_screen_rect  rect;
+	t_screen_rect  spell_rect;
 	t_screen_rect  window_rect(0, 0, 0, 0); // stays empty, the window takes its size from its children
 	t_screen_rect  name_rect;
 	t_screen_rect  cost_rect;
-	t_screen_rect  name_background_rect;
+	t_screen_rect  name_background_bounds;
 	t_screen_rect  cost_background_rect;
 	t_screen_point artifact_offset;
-	std::string    layer_name;
-	t_screen_rect  icon_rect;
+	std::string    row_name;
+	t_screen_rect  icon_bounds;
 	t_screen_rect  image_rect; // Dead in retail (never used)
 	int            i;
 	int            row;
-	int            column;
+	int            col;
 
 	t_help_block const&   help = get_help_block("spellbook");
 	t_bitmap_layer const* name_background = m_bitmaps->find("name_background");
-	t_bitmap_layer const* charges = m_bitmaps->find("charges");
+	t_bitmap_layer const* charge_background = m_bitmaps->find("charges");
 	t_bitmap_layer const* cost_background = m_bitmaps->find("cost_background");
 
 	// All places are relative to the first spell.
-	icon_rect = m_frames->find("spell_icon")->get_rect();
-	rect = m_bitmaps->find("spell_1_row_1")->get_rect();
-	position = rect.top_left();
-	artifact_offset = (rect.size() - t_screen_point(44, 44)) / 2;
-	rect -= position;
+	icon_bounds = m_frames->find("spell_icon")->get_rect();
+	spell_rect = m_bitmaps->find("spell_1_row_1")->get_rect();
+	position = spell_rect.top_left();
+	artifact_offset = (spell_rect.size() - t_screen_point(44, 44)) / 2;
+	spell_rect -= position;
 	columns[0] = t_screen_point(0, 0);
 	rows[0] = position - origin;
 	name_rect = m_bitmaps->find("name")->get_rect();
 	name_rect -= position;
 	cost_rect = m_bitmaps->find("cost")->get_rect();
 	cost_rect -= position;
-	name_background_rect = name_background->get_rect() - position;
+	name_background_bounds = name_background->get_rect() - position;
 	cost_background_rect = cost_background->get_rect() - position;
 
 	t_screen_point information_position = position;
@@ -686,31 +686,31 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	columns[1] = m_bitmaps->find("spell_2_row_1")->get_rect().top_left() - position;
 	for (i = 1; i < k_spells_per_page / 2; i++)
 	{
-		layer_name = format_string("row_%i", i + 1);
-		rows[i] = m_bitmaps->find(layer_name)->get_rect().top_left() - origin;
+		row_name = format_string("row_%i", i + 1);
+		rows[i] = m_bitmaps->find(row_name)->get_rect().top_left() - origin;
 	}
 	i = 0;
 	for (row = 0; row < k_spells_per_page / 2; row++)
 	{
-		for (column = 0; column < 2; column++)
+		for (col = 0; col < 2; col++)
 		{
 			t_spell_entry& entry = m_entries[i];
 
-			position = rows[row] + columns[column];
-			m_name_backgrounds[i] = new t_bitmap_layer_window(name_background, position + name_background_rect.top_left(),
+			position = rows[row] + columns[col];
+			m_name_backgrounds[i] = new t_bitmap_layer_window(name_background, position + name_background_bounds.top_left(),
 			                                                  m_page, false);
 			m_name_backgrounds[i]->set_visible(false);
 			m_cost_backgrounds[i] = new t_bitmap_layer_window(cost_background, position + cost_background_rect.top_left(),
 			                                                  m_page, false);
 			m_cost_backgrounds[i]->set_visible(false);
-			m_charge_windows[i] = new t_bitmap_layer_window(charges, position + cost_rect.top_left(), m_page, false);
+			m_charge_windows[i] = new t_bitmap_layer_window(charge_background, position + cost_rect.top_left(), m_page, false);
 			m_charge_windows[i]->set_visible(false);
 			m_frame_windows[i] = new t_bitmap_layer_window(0, position, m_page, false);
 			entry.window = new t_window(window_rect + position, k_invisible, m_page);
-			entry.button = new t_button(rect.top_left(), entry.window);
+			entry.button = new t_button(spell_rect.top_left(), entry.window);
 			entry.spell_icon = new t_spell_icon_window(
-				k_spell_none, rect + icon_rect.top_left(), entry.button);
-			entry.artifact_icon = new t_artifact_icon(artifact_offset + icon_rect.top_left(), entry.button);
+				k_spell_none, spell_rect + icon_bounds.top_left(), entry.button);
+			entry.artifact_icon = new t_artifact_icon(artifact_offset + icon_bounds.top_left(), entry.button);
 			entry.button->set_released_image(entry.spell_icon);
 			entry.name = new t_text_window(get_font(name_rect.height() / 4), name_rect, entry.window, "",
 			                               t_pixel_24(0, 0, 0));
@@ -1160,7 +1160,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 
 	std::string help = get_spell_help(data.spell);
 	std::string flavor_text = get_spell_flavor_text(data.spell);
-	std::string name = get_spell_name(data.spell);
+	std::string spell_name = get_spell_name(data.spell);
 
 	m_artifact_icon->set_visible(data.is_artifact);
 	m_spell_icon->set_visible(!data.is_artifact);
@@ -1173,12 +1173,12 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 		else
 			artifact = &m_creature->get_backpack_slot(data.backpack_index);
 		m_artifact_icon->set_artifact(*artifact);
-		name = artifact->get_name(false);
+		spell_name = artifact->get_name(false);
 		help = artifact->get_help_text();
 	}
 	else
 	{
-		name = get_spell_name(data.spell);
+		spell_name = get_spell_name(data.spell);
 		m_spell_icon->set_spell(data.spell);
 	}
 	m_name_background->set_visible(true);
@@ -1195,7 +1195,10 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	std::string text = get_spellbook_text(data.spell);
 
 	text = replace_keywords(text, "%spell_name", "");
-	if (text.size() != 0)
+	int length = text.size();
+
+	if (length != 0)
+
 		help += "\n" + replace_keywords(text, m_creature, data.spell, m_grail_data, 0);
 
 	t_cached_ptr<t_font> const& font = m_help_text->get_font();
@@ -1235,7 +1238,7 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 
 	m_frame->set_bitmap(frame, false);
 	m_frame->set_visible(true);
-	m_name->set_text(name);
+	m_name->set_text(spell_name);
 	m_icon = get_spell_icon(data.spell, 180);
 	m_icon_window->set_bitmap(m_icon, false);
 
@@ -1245,11 +1248,11 @@ void t_spellbook_detail_window::set_spell(t_spellbook_window_data const& data)
 	                           static_cast<t_spellbook_window_data const*>(&m_spell));
 	m_cast_button->set_click_handler(handler);
 	help = get_element_name("spellbook", "cast_spell");
-	m_cast_button->set_help_balloon_text(replace_keywords(help, "%spell_name", name));
+	m_cast_button->set_help_balloon_text(replace_keywords(help, "%spell_name", spell_name));
 	help = get_element_help("spellbook", "cast");
 
-	t_help_block const& block = get_help_block("spellbook");
-	t_item_help const&  item = block["cast"];
+	t_help_block const& help_block = get_help_block("spellbook");
+	t_item_help const&  item = help_block["cast"];
 
 	m_cast_button->set_right_click_text(item.help);
 	m_cast_button->enable(spell_points >= cost);

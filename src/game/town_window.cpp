@@ -101,47 +101,47 @@
 #include <string>
 #include <vector>
 
-DATA(0x00ad09f0)
+DATA_AT(0x00ad09f0)
 t_button_cache g_divide_button("button.split");
-DATA(0x00ad09e0)
+DATA_AT(0x00ad09e0)
 t_button_cache g_divide_single_button("button.split_single");
-DATA(0x00ad09d0)
+DATA_AT(0x00ad09d0)
 extern t_button_cache const k_move_garrison_down_button("button.move_garrison_down");
-DATA(0x00ad09c0)
+DATA_AT(0x00ad09c0)
 extern t_button_cache const k_move_up_button("button.move_up");
-DATA(0x00ad09a8)
+DATA_AT(0x00ad09a8)
 extern t_external_string const k_buy_creatures_not_owner("town.buy_creatures_not_owner");
-DATA(0x00ad0990)
+DATA_AT(0x00ad0990)
 extern t_external_string const k_buy_building_not_owner("town.buy_building_not_owner");
-DATA(0x00ad0988)
+DATA_AT(0x00ad0988)
 t_bitmap_group_cache g_interface_800("town.0800");
-DATA(0x00ad0980)
+DATA_AT(0x00ad0980)
 t_bitmap_group_cache g_interface_1024("town.1024");
-DATA(0x00ad0978)
+DATA_AT(0x00ad0978)
 t_bitmap_group_cache g_interface_1280("town.1280");
 
 namespace
 {
-	DATA(0x00ad0960)
+	DATA_AT(0x00ad0960)
 	t_external_string const k_hot_key_purchase_building("purchase_building.hot_keys");
-	DATA(0x00ad0948)
+	DATA_AT(0x00ad0948)
 	t_external_string const k_hot_key_hire_hero("hire_hero.hot_keys");
-	DATA(0x00ad0930)
+	DATA_AT(0x00ad0930)
 	t_external_string const k_hot_key_recruit_creature("recruit_creature.hot_keys");
-	DATA(0x00ad0918)
+	DATA_AT(0x00ad0918)
 	t_external_string const k_hot_key_mage_guild("mage_guild.hot_keys");
-	DATA(0x00ad0900)
+	DATA_AT(0x00ad0900)
 	t_external_string const k_hot_key_split_creatures("split_creatures.hot_keys");
-	DATA(0x00ad08e8)
+	DATA_AT(0x00ad08e8)
 	t_external_string const k_hot_key_lordship("lordship.hot_keys");
-	DATA(0x00ad08d0)
+	DATA_AT(0x00ad08d0)
 	t_external_string const k_hot_key_view_caravan("view_caravan_town.hot_keys");
-	DATA(0x00ad08b8)
+	DATA_AT(0x00ad08b8)
 	t_external_string const k_hot_key_marketplace("marketplace.hot_keys");
 
-	DATA(0x00ad08b0)
+	DATA_AT(0x00ad08b0)
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
-	DATA(0x00ad08a8)
+	DATA_AT(0x00ad08a8)
 	t_sound_cache g_current_music; // Dead in retail (never read): what played before the music of the town
 
 	int const k_highlight_brightness = 384; // in parts of 256
@@ -152,7 +152,7 @@ namespace
 	VA(0x008aad20, 0x38b)
 	void set_town_music(t_town_type type)
 	{
-		DATA(0x00ad0870)
+		DATA_AT(0x00ad0870)
 		static t_sound_cache const k_music[k_town_type_count] = {
 			t_sound_cache("town.life"),  t_sound_cache("town.order"),  t_sound_cache("town.death"),
 			t_sound_cache("town.chaos"), t_sound_cache("town.nature"), t_sound_cache("town.might"),
@@ -501,7 +501,7 @@ void t_visiting_army_selector::choose_visiting_army_helper(t_adv_map_point const
 // The images for the size of the main window, which are made when a town is first shown with it.
 static t_layout_array& get_layout_array()
 {
-	DATA(0x00ad0858)
+	DATA_AT(0x00ad0858)
 	static std::vector<t_layout_array> layout_arrays;
 	double                             scale = get_scale_factor();
 	int                                i;
@@ -531,7 +531,7 @@ inline t_cached_ptr<t_bitmap_group> get_highlight(t_town_type type)
 VA(0x008b6230, 0x164)
 static t_bitmap_group_cache& get_backdrop(t_town_type type, t_terrain_type terrain, double scale)
 {
-	DATA(0x00ad0840)
+	DATA_AT(0x00ad0840)
 	static std::vector<t_backdrop_caches> arrays;
 	int                                   i;
 
@@ -548,7 +548,7 @@ static t_bitmap_group_cache& get_backdrop(t_town_type type, t_terrain_type terra
 VA(0x008b4350, 0x185)
 static t_town_animation_array& get_animation_array()
 {
-	DATA(0x00ad0830)
+	DATA_AT(0x00ad0830)
 	static std::list<t_town_animation_array>    animation_arrays;
 	double                                      scale = get_scale_factor();
 	std::list<t_town_animation_array>::iterator array;
@@ -1169,7 +1169,7 @@ void t_town_window::move_up_click(t_button* button)
 		m_garrison_window->merge(m_army_window, true, !is_foreign, !is_foreign);
 }
 
-DATA(0x00ad0818)
+DATA_AT(0x00ad0818)
 static t_external_string const k_text_no_room("no_room.town");
 
 VA(0x008b1160, 0x249)
@@ -1295,35 +1295,35 @@ void t_town_window::cancel_divide_mode()
 		m_army_window->cancel_divide_mode();
 }
 
-DATA(0x00ad0800)
+DATA_AT(0x00ad0800)
 static t_external_string const k_text_purchase_building("town_purchase_building.misc");
-DATA(0x00ad07e8)
+DATA_AT(0x00ad07e8)
 static t_external_string const k_text_hire_creature("town_hire_creature.misc");
-DATA(0x00ad07d0)
+DATA_AT(0x00ad07d0)
 static t_external_string const k_text_hire_hero("town_hire_hero.misc");
-DATA(0x00ad07b8)
+DATA_AT(0x00ad07b8)
 static t_external_string const k_text_mage_guild("town_mage_guild.misc");
-DATA(0x00ad07a0)
+DATA_AT(0x00ad07a0)
 static t_external_string const k_text_use_blacksmith("town_use_blacksmith.misc");
-DATA(0x00ad0788)
+DATA_AT(0x00ad0788)
 static t_external_string const k_text_prison("town_prison.misc");
-DATA(0x00ad0770)
+DATA_AT(0x00ad0770)
 static t_external_string const k_text_skeleton_transformer("town_skeleton_transformer.misc");
-DATA(0x00ad0758)
+DATA_AT(0x00ad0758)
 static t_external_string const k_text_seminary("town_seminary.misc");
-DATA(0x00ad0740)
+DATA_AT(0x00ad0740)
 static t_external_string const k_text_university("town_university.misc");
-DATA(0x00ad0728)
+DATA_AT(0x00ad0728)
 static t_external_string const k_text_build_ship("town_build_ship.misc");
-DATA(0x00ad0710)
+DATA_AT(0x00ad0710)
 static t_external_string const k_text_choose_lord("town_choose_lord.misc");
-DATA(0x00ad06f8)
+DATA_AT(0x00ad06f8)
 static t_external_string const k_text_create_caravan("town_create_caravan.misc");
-DATA(0x00ad06e0)
+DATA_AT(0x00ad06e0)
 static t_external_string const k_text_view_caravans("town_view_caravans.misc");
-DATA(0x00ad06c8)
+DATA_AT(0x00ad06c8)
 static t_external_string const k_text_handle_arriving_caravans("town_handle_arriving_caravans.misc");
-DATA(0x00ad06b0)
+DATA_AT(0x00ad06b0)
 static t_external_string const k_text_build_all_buildings("town_build_all_buildings_cheat");
 
 VA(0x008b2b60, 0x10d6)
@@ -1677,11 +1677,11 @@ void t_town_window::buy_creatures(t_button* button, t_creature_type type)
 	m_garrison_window->select_creature(m_town->get_garrison().find(type));
 }
 
-DATA(0x00ad0698)
+DATA_AT(0x00ad0698)
 static t_external_string const k_text_tavern_empty("town_tavern_empty.misc");
-DATA(0x00ad0680)
+DATA_AT(0x00ad0680)
 static t_external_string const k_text_tavern_tomorrow("town_tavern_tomorrow.misc");
-DATA(0x00ad0668)
+DATA_AT(0x00ad0668)
 static t_external_string const k_buy_heroes_not_owner("town.buy_heroes_not_owner");
 
 VA(0x008b57a0, 0x6f3)
@@ -1978,7 +1978,7 @@ void t_town_window::create_dwelling_icons()
 	}
 }
 
-DATA(0x00ad0650)
+DATA_AT(0x00ad0650)
 static t_external_string const k_text_purchase_creature("purchase_creature.town");
 
 VA(0x008b79f0, 0x2c2)
@@ -2049,7 +2049,7 @@ void t_town_window::set_dwelling_icons()
 	icon.button->set_visible(true);
 }
 
-DATA(0x00ad0638)
+DATA_AT(0x00ad0638)
 static t_external_string const k_no_mage_guild("no_mage_guild.misc");
 
 VA(0x008b7dd0, 0x179)
@@ -2065,7 +2065,7 @@ void t_town_window::mage_guild(t_button* button)
 		ok_dialog(k_no_mage_guild, true, "", true);
 }
 
-DATA(0x00ad0620)
+DATA_AT(0x00ad0620)
 static t_external_string const k_text_no_armies_for_blacksmith("no_armies_for_blacksmith.text");
 
 VA(0x008b8060, 0x197)
@@ -2084,7 +2084,7 @@ void t_town_window::blacksmith(t_button* button)
 	m_material_display.update();
 }
 
-DATA(0x00ad0608)
+DATA_AT(0x00ad0608)
 static t_external_string const k_castle_no_dwellings("town.castle_no_dwellings");
 
 VA(0x008b8310, 0x229)
@@ -2186,15 +2186,15 @@ void t_town_window::university(t_button* button)
 	update_nobility_display();
 }
 
-DATA(0x00ad05f0)
+DATA_AT(0x00ad05f0)
 static t_external_string const k_text_no_place_for_boat("town_no_place_for_boat.misc");
-DATA(0x00ad05d8)
+DATA_AT(0x00ad05d8)
 static t_external_string const k_text_no_money_for_boat("town_no_money_for_boat.misc");
-DATA(0x00ad05c0)
+DATA_AT(0x00ad05c0)
 static t_external_string const k_text_buy_boat("town_buy_boat.misc");
-DATA(0x00ad05a8)
+DATA_AT(0x00ad05a8)
 static t_external_string const k_text_ship_built("town_ship_built.misc");
-DATA(0x00ad0590)
+DATA_AT(0x00ad0590)
 static t_external_string const k_cannot_build_boat_in_enemy("town_cannot_build_boat_in_enemy.misc");
 
 // Retail bug: the player whose turn it is pays and gets the ship, which can be an ally of the
@@ -2267,7 +2267,7 @@ void t_town_window::describe_building(t_button* button, t_town_building building
 	dialog->run_modal();
 }
 
-DATA(0x00ad0578)
+DATA_AT(0x00ad0578)
 static t_external_string const k_treasury_left_click("treasury_left_click.town");
 
 VA(0x008b9550, 0x162)
@@ -2286,21 +2286,21 @@ void t_town_window::describe_treasury(t_button* button)
 	dialog->run_modal();
 }
 
-DATA(0x00ad0560)
+DATA_AT(0x00ad0560)
 static t_external_string const k_town_mana_vortex_no_heroes("mana_vortex.no_heroes.town");
-DATA(0x00ad0548)
+DATA_AT(0x00ad0548)
 static t_external_string const k_town_mana_vortex_already_used_plural("mana_vortex.already_used_plural.town");
-DATA(0x00ad0530)
+DATA_AT(0x00ad0530)
 static t_external_string const k_town_mana_vortex_already_used_singular("mana_vortex.already_used_singular.town");
-DATA(0x00ad0518)
+DATA_AT(0x00ad0518)
 static t_external_string const k_town_mana_vortex_already_full_plural("mana_vortex.already_full_plural.town");
-DATA(0x00ad0500)
+DATA_AT(0x00ad0500)
 static t_external_string const k_town_mana_vortex_already_full_singular("mana_vortex.already_full_singular.town");
-DATA(0x00ad04e8)
+DATA_AT(0x00ad04e8)
 static t_external_string const k_town_mana_vortex_initial("mana_vortex.initial.town");
-DATA(0x00ad04d0)
+DATA_AT(0x00ad04d0)
 static t_external_string const k_town_mana_vortex_accepted("mana_vortex.accepted.town");
-DATA(0x00ad04b8)
+DATA_AT(0x00ad04b8)
 static t_external_string const k_town_mana_vortex_not_owner("mana_vortex.not_owner.town");
 
 VA(0x008b9f40, 0x917)
@@ -2418,17 +2418,17 @@ void t_town_window::mana_vortex(t_button* button)
 	}
 }
 
-DATA(0x00ad04a0)
+DATA_AT(0x00ad04a0)
 static t_external_string const k_grail_offer_title("grail_offer.title");
-DATA(0x00ad0488)
+DATA_AT(0x00ad0488)
 static t_external_string const k_grail_offer_text("grail_offer.text");
-DATA(0x00ad0470)
+DATA_AT(0x00ad0470)
 static t_external_string const k_grail_refused_title("grail_refused.title");
-DATA(0x00ad0458)
+DATA_AT(0x00ad0458)
 static t_external_string const k_grail_refused_text("grail_refused.text");
-DATA(0x00ad0440)
+DATA_AT(0x00ad0440)
 static t_external_string const k_grail_already_built_title("grail_already_built.title");
-DATA(0x00ad0428)
+DATA_AT(0x00ad0428)
 static t_external_string const k_grail_already_built_text("grail_already_built.text");
 
 // Offers the player to build the grail that a creature in the town carries.
@@ -2536,7 +2536,7 @@ void t_town_window::check_for_grail()
 	}
 }
 
-DATA(0x00ad0410)
+DATA_AT(0x00ad0410)
 static t_external_string const k_lord_portrait_help_balloon("town_lord_portrait_help_balloon.misc");
 
 VA(0x008bb740, 0x2ff)
@@ -2565,9 +2565,9 @@ void t_town_window::update_nobility_display()
 	m_lord_button->set_visible(true);
 }
 
-DATA(0x00ad03f8)
+DATA_AT(0x00ad03f8)
 static t_external_string const k_no_lords("town.no_lords");
-DATA(0x00ad03e0)
+DATA_AT(0x00ad03e0)
 static t_external_string const k_choose_lord_not_owner("town.choose_lord_not_owner");
 
 // Retail bug: the growth of the creatures can be another one now, but the balloons of the dwellings
@@ -2655,7 +2655,7 @@ void t_town_window::set_trading_army(t_town* town, t_counted_ptr<t_army> army)
 	}
 }
 
-DATA(0x00ad03c8)
+DATA_AT(0x00ad03c8)
 static t_external_string const k_no_caravan_building("caravan.no_caravan_building");
 
 VA(0x008bc390, 0x2e5)

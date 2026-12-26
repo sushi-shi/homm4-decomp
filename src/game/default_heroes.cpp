@@ -52,11 +52,11 @@ namespace
 		int const* m_use_counts;
 	};
 
-	DATA(0x00ab7f60)
+	DATA_AT(0x00ab7f60)
 	std::vector<t_hero_biography> g_default_heroes;
-	DATA(0x00ab7f58)
+	DATA_AT(0x00ab7f58)
 	t_pointer_cache<t_table>      g_hero_table("heroes");
-	DATA(0x00ab7f48)
+	DATA_AT(0x00ab7f48)
 	std::vector<int>              g_portrait_to_biography_id_table; // the place in the table for each portrait, or -1
 
 	// The table has a line of titles and then one for each hero: keyword, name, sex, class or
@@ -112,7 +112,7 @@ namespace
 
 	inline void read_table()
 	{
-		DATA(0x00ab7f70)
+		DATA_AT(0x00ab7f70)
 		static bool initialized = false;
 
 		if (!initialized)

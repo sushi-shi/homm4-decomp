@@ -95,7 +95,7 @@ namespace
 		int            property;
 	};
 
-	DATA(0x00994ac0)
+	DATA_AT(0x00994ac0)
 	t_char_ptr_pair const k_spell_keywords[] = {
 		{ k_spell_acid, "acid" },
 		{ k_spell_aging, "aging" },
@@ -318,7 +318,7 @@ namespace
 	};
 	int const k_spell_keyword_count = ELEMENTS_OF(k_spell_keywords);
 
-	DATA(0x00995190)
+	DATA_AT(0x00995190)
 	t_char_ptr_pair const k_ai_type_keywords[] = {
 		{ k_ai_spell_blessing, "blessing" },
 		{ k_ai_spell_curse, "curse" },
@@ -347,14 +347,14 @@ t_spell_properties::t_spell_properties()
 
 namespace
 {
-	DATA(0x00ace9f8)
+	DATA_AT(0x00ace9f8)
 	t_pointer_cache<t_table> g_spell_table("spells");
 }
 
 VA(0x00864a70, 0x42)
 static t_enum_map<t_spell> const& get_spell_map()
 {
-	DATA(0x00ace9d0)
+	DATA_AT(0x00ace9d0)
 	static t_enum_map<t_spell> const s_map(k_spell_keywords, k_spell_keywords + k_spell_keyword_count,
 	                                       k_spell_effect_count, k_spell_none);
 
@@ -366,7 +366,7 @@ static t_ai_spell_type get_ai_type(std::string const& keyword)
 	if (keyword.empty())
 		return k_ai_spell_none;
 
-	DATA(0x00ace9a8)
+	DATA_AT(0x00ace9a8)
 	static t_enum_map<t_ai_spell_type> const s_ai_type_map(k_ai_type_keywords,
 	                                                       k_ai_type_keywords + k_ai_type_keyword_count,
 	                                                       k_ai_spell_type_count, k_ai_spell_none);
@@ -377,9 +377,9 @@ static t_ai_spell_type get_ai_type(std::string const& keyword)
 VA(0x00864110, 0x95b)
 t_spell_properties const& get_properties(t_spell spell)
 {
-	DATA(0x00ac75d0)
+	DATA_AT(0x00ac75d0)
 	static t_spell_properties s_properties[k_spell_effect_count];
-	DATA(0x00acea00)
+	DATA_AT(0x00acea00)
 	static bool               s_properties_read = false;
 
 	if (!s_properties_read)
@@ -574,7 +574,7 @@ t_creature_type get_summoned_creature(t_spell spell)
 VA(0x00865520, 0x1a)
 int get_mage_guild_spell_count(int level, bool is_neighbor)
 {
-	DATA(0x009951d0)
+	DATA_AT(0x009951d0)
 	static int const k_counts[2][5] = { { 3, 3, 2, 2, 1 }, { 2, 2, 2, 1, 1 } };
 
 	assert(level >= 1 && level <= 5);
@@ -596,9 +596,9 @@ int get_ai_spell_value(t_spell spell)
 VA(0x00865580, 0x5a)
 t_spell translate_spell(t_spell spell)
 {
-	DATA(0x00ac72e0)
+	DATA_AT(0x00ac72e0)
 	static t_spell s_translations[k_spell_count];
-	DATA(0x00acea01)
+	DATA_AT(0x00acea01)
 	static bool    s_translations_ready = false;
 
 	if (!s_translations_ready)

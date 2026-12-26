@@ -128,7 +128,7 @@ void t_sparks_damage::operator()()
 	}
 }
 
-DATA(0x00acea38)
+DATA_AT(0x00acea38)
 static t_combat_actor_model_cache_set k_sparks_models("spells.sparks");
 
 namespace
@@ -244,9 +244,9 @@ int t_spell_sparks::get_value(t_combat_creature*) const
 	return 100;
 }
 
-DATA(0x00acea20)
+DATA_AT(0x00acea20)
 static t_external_string const k_text_no_angle("no_angle.sparks");
-DATA(0x00acea08)
+DATA_AT(0x00acea08)
 static t_external_string const k_text_too_far("too_far.sparks");
 
 VA(0x008674a0, 0x26b)

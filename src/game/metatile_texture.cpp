@@ -9,9 +9,9 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
-DATA(0x0098c830)
+DATA_AT(0x0098c830)
 char const t_resource_traits<t_metatile_texture_24>::prefix[] = "terrain";
-DATA(0x0098c838)
+DATA_AT(0x0098c838)
 char const t_resource_traits<t_metatile_texture_24>::extension[] = "psd";
 
 // Dead in retail (never called).

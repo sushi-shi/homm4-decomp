@@ -43,73 +43,73 @@ struct t_key_code_pair
 	t_key_code code;
 };
 
-DATA(0x00ad2528)
+DATA_AT(0x00ad2528)
 static t_windows_game* g_windows_game = 0;
 
-DATA(0x00ad252c)
+DATA_AT(0x00ad252c)
 static HINSTANCE g_instance = 0;
 
-DATA(0x00ad2530)
+DATA_AT(0x00ad2530)
 static HWND g_main_window = 0;
 
-DATA(0x00ad2534)
+DATA_AT(0x00ad2534)
 static HACCEL g_accelerators = 0;
 
-DATA(0x00ad2538)
+DATA_AT(0x00ad2538)
 static int g_show_command = 0;
 
-DATA(0x00ad253c)
+DATA_AT(0x00ad253c)
 static bool g_mouse_is_captured = false;
 
-DATA(0x00ad2540)
+DATA_AT(0x00ad2540)
 static IDirectDrawClipper* g_clipper = 0;
 
-DATA(0x00ad2544)
+DATA_AT(0x00ad2544)
 static IDirectDraw7* g_direct_draw = 0;
 
-DATA(0x00ad2548)
+DATA_AT(0x00ad2548)
 static IDirectDrawSurface7* g_primary_surface = 0;
 
-DATA(0x00ad254c)
+DATA_AT(0x00ad254c)
 static IDirectDrawSurface7* g_back_buffer = 0;
 
-DATA(0x00ad2550)
+DATA_AT(0x00ad2550)
 static bool g_paint_directly = false; // the pixels of the screen have 15 or 16 bits
 
-DATA(0x00ad2551)
+DATA_AT(0x00ad2551)
 static bool g_full_screen = false;
 
-DATA(0x00ad2552)
+DATA_AT(0x00ad2552)
 static bool g_changing_resolutions = false;
 
-DATA(0x00ad2553)
+DATA_AT(0x00ad2553)
 static bool g_was_inactive = false; // another program was in front of the full screen
 
-DATA(0x00ad2554)
+DATA_AT(0x00ad2554)
 static bool g_desktop_has_changed = false; // the surfaces have to be made again
 
-DATA(0x00ad2555)
+DATA_AT(0x00ad2555)
 static bool g_drag_may_begin = false; // the left button went down and the mouse has not moved since
 
-DATA(0x00ad2518)
+DATA_AT(0x00ad2518)
 static t_shared_ptr<t_dib_section<unsigned short> > g_paint_buffer;
 
-DATA(0x00ad2510)
+DATA_AT(0x00ad2510)
 static t_screen_point g_back_buffer_size;
 
-DATA(0x00ad2508)
+DATA_AT(0x00ad2508)
 static t_screen_point g_resolution;
 
-DATA(0x00ad2500)
+DATA_AT(0x00ad2500)
 static t_screen_point g_desktop_size;
 
-DATA(0x00a87758)
+DATA_AT(0x00a87758)
 static bool g_is_inactive = true;
 
-DATA(0x00a8775c)
+DATA_AT(0x00a8775c)
 static int g_desktop_color_bits = 16;
 
-DATA(0x00a87760)
+DATA_AT(0x00a87760)
 t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
 	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
 };
@@ -117,13 +117,13 @@ t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
 // Where the resources of the program keep its version.
 //
 // Evidence: the texts stand among the variables of the file, so they are arrays and no literals.
-DATA(0x00a87774)
+DATA_AT(0x00a87774)
 static char g_unicode_version_name[] = "\\StringFileInfo\\040904B0\\ProductVersion";
 
-DATA(0x00a8779c)
+DATA_AT(0x00a8779c)
 static char g_ansi_version_name[] = "\\StringFileInfo\\040904e4\\ProductVersion";
 
-DATA(0x00a877c8)
+DATA_AT(0x00a877c8)
 static t_key_code_pair k_key_codes[] = {
 	{ VK_BACK, k_key_backspace },
 	{ VK_TAB, k_key_tab },
@@ -168,13 +168,13 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
-DATA(0x00ad24f8)
+DATA_AT(0x00ad24f8)
 static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
 
-DATA(0x00ad24e8)
+DATA_AT(0x00ad24e8)
 static std::string g_product_version;
 
-DATA(0x00ad24dc)
+DATA_AT(0x00ad24dc)
 bool g_game_keys[k_game_key_count];
 
 VA(0x008d0470, 0x6)
@@ -191,28 +191,28 @@ HINSTANCE t_operating_system_interface::get_game_windows_instance()
 
 namespace
 {
-	DATA(0x00ad24d8)
+	DATA_AT(0x00ad24d8)
 	t_mouse_event_handler g_left_button_down_handler;
 
-	DATA(0x00ad24d4)
+	DATA_AT(0x00ad24d4)
 	t_mouse_event_handler g_left_button_up_handler;
 
-	DATA(0x00ad24d0)
+	DATA_AT(0x00ad24d0)
 	t_mouse_event_handler g_left_button_double_clicked_handler;
 
-	DATA(0x00ad24cc)
+	DATA_AT(0x00ad24cc)
 	t_mouse_event_handler g_right_button_down_handler;
 
-	DATA(0x00ad24c8)
+	DATA_AT(0x00ad24c8)
 	t_mouse_event_handler g_right_button_up_handler;
 
-	DATA(0x00ad24c4)
+	DATA_AT(0x00ad24c4)
 	t_mouse_event_handler g_right_button_double_clicked_handler;
 
-	DATA(0x00ad24c0)
+	DATA_AT(0x00ad24c0)
 	t_key_pressed_handler g_key_pressed_handler;
 
-	DATA(0x00ad24bc)
+	DATA_AT(0x00ad24bc)
 	t_char_pressed_handler g_char_pressed_handler;
 }
 
@@ -317,10 +317,10 @@ HWND get_main_window_handle()
 }
 
 // What the windows are painted on: the back buffer if there is one.
-DATA(0x00ad24b8)
+DATA_AT(0x00ad24b8)
 static IDirectDrawSurface7* g_paint_surface;
 
-DATA(0x00ad24b0)
+DATA_AT(0x00ad24b0)
 static t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
 
 VA(0x008d0c70, 0x1fe)
@@ -493,7 +493,7 @@ void enable_menu_item(int id, bool enabled)
 // nothing reads, at this place among those of the file.
 void set_hardware_cursor_visible(bool visible)
 {
-	DATA(0x00a87910)
+	DATA_AT(0x00a87910)
 	static bool is_visible = true;
 
 	if (visible == is_visible)
@@ -826,9 +826,9 @@ int const k_windows_key_count = 256;
 // a key that does not exist.
 static t_key_code translate_key_code(int windows_key)
 {
-	DATA(0x00ad20ac)
+	DATA_AT(0x00ad20ac)
 	static t_key_code key_codes[k_windows_key_count];
-	DATA(0x00ad2556)
+	DATA_AT(0x00ad2556)
 	static bool is_initialized = false;
 	int         i;
 
@@ -847,7 +847,7 @@ static t_key_code translate_key_code(int windows_key)
 	return key_codes[windows_key];
 }
 
-DATA(0x00ad2557)
+DATA_AT(0x00ad2557)
 bool g_ignore_input = false; // while the pending messages are cleared
 
 VA(0x008d2440, 0xf9)
@@ -1122,7 +1122,7 @@ void t_windows_game::create_window()
 	g_accelerators = LoadAccelerators(g_instance, reinterpret_cast<char const*>(m_menu));
 }
 
-DATA(0x00ad20a8)
+DATA_AT(0x00ad20a8)
 static t_owned_ptr<t_direct_surface_16> g_direct_paint_buffer;
 
 // Returns false if the game runs already.
@@ -1218,7 +1218,7 @@ static void set_pixel_masks(IDirectDraw7* direct_draw, IDirectDrawSurface7* surf
 VA(0x008d2c20, 0x1fa)
 static void create_surfaces()
 {
-	DATA(0x00ad2558)
+	DATA_AT(0x00ad2558)
 	static bool           desktop_is_known = false;
 	t_surface_description description;
 	HRESULT               result;

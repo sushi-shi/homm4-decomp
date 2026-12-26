@@ -28,7 +28,7 @@
 
 #include "debug_message.h"
 
-DATA(0x00ab9418)
+DATA_AT(0x00ab9418)
 static t_bitmap_group_cache const k_bitmaps("dialog.necromancy");
 
 VA(0x006c6b10, 0x13d)
@@ -166,7 +166,7 @@ void t_dialog_necromancy::create_item(t_screen_point const& origin, std::string 
 	create_item(origin, name, skill_type, hero, item_text);
 }
 
-DATA(0x00ab9400)
+DATA_AT(0x00ab9400)
 static t_external_string const k_text_necromancy("necromancy.misc");
 
 void t_dialog_necromancy::create_necromancy(t_screen_point const& origin)
@@ -174,7 +174,7 @@ void t_dialog_necromancy::create_necromancy(t_screen_point const& origin)
 	create_item(origin, "necromancy", k_skill_necromancy, m_necromancer, m_undead.get(), k_text_necromancy);
 }
 
-DATA(0x00ab93e8)
+DATA_AT(0x00ab93e8)
 static t_external_string const k_text_resurrection("resurrection.misc");
 
 VA(0x006c7fe0, 0x279)

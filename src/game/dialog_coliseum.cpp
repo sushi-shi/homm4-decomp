@@ -17,7 +17,7 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-DATA(0x00ab8da0)
+DATA_AT(0x00ab8da0)
 static t_bitmap_group_cache k_coliseum_bitmaps("dialog.coliseum");
 
 VA(0x006a0a30, 0x1276)

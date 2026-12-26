@@ -11,7 +11,7 @@
 
 #include <string>
 
-DATA(0x00ab6020)
+DATA_AT(0x00ab6020)
 static t_external_string const k_text_date("date.adventure_frame");
 
 VA(0x00658a10, 0x328)

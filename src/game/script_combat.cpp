@@ -159,7 +159,7 @@ bool t_combat_context_script::write(std::streambuf& stream) const
 VA(0x00824310, 0x6)
 bool const* t_combat_context_script::get_are_real_armies() const
 {
-	DATA(0x00991d78)
+	DATA_AT(0x00991d78)
 	static bool const k_are_real_armies[] = {false, true};
 
 	return k_are_real_armies;

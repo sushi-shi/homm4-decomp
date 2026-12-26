@@ -35,28 +35,28 @@ extern t_pointer_cache<t_font> k_script_font;
 
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 
-DATA(0x00acebc8)
+DATA_AT(0x00acebc8)
 static t_button_cache k_cast_button("button.spellbook.cast_spell");
 
 namespace
 {
-	DATA(0x00acebb0)
+	DATA_AT(0x00acebb0)
 	t_external_string const k_hot_key_damage("damage.hot_keys");
-	DATA(0x00aceb98)
+	DATA_AT(0x00aceb98)
 	t_external_string const k_hot_key_summoning("summoning.hot_keys");
-	DATA(0x00aceb80)
+	DATA_AT(0x00aceb80)
 	t_external_string const k_hot_key_curses("curses.hot_keys");
-	DATA(0x00aceb68)
+	DATA_AT(0x00aceb68)
 	t_external_string const k_hot_key_blessings("blessings.hot_keys");
-	DATA(0x00aceb50)
+	DATA_AT(0x00aceb50)
 	t_external_string const k_hot_key_all_spells("all_spells.hot_keys");
-	DATA(0x00aceb38)
+	DATA_AT(0x00aceb38)
 	t_external_string const k_hot_key_adventure("adventure.hot_keys");
-	DATA(0x00aceb20)
+	DATA_AT(0x00aceb20)
 	t_external_string const k_hot_key_combat("combat.hot_keys");
-	DATA(0x00aceb08)
+	DATA_AT(0x00aceb08)
 	t_external_string const k_hot_key_index("index.hot_keys");
-	DATA(0x00aceaf0)
+	DATA_AT(0x00aceaf0)
 	t_external_string const k_hot_key_artifacts("artifacts.hot_keys");
 }
 
@@ -125,9 +125,9 @@ namespace
 	};
 }
 
-DATA(0x00aceae8)
+DATA_AT(0x00aceae8)
 static t_bitmap_group_cache const k_bitmaps("dialog.spell_book");
-DATA(0x00aceae0)
+DATA_AT(0x00aceae0)
 static t_bitmap_group_cache const k_type_icons("icons.spells.type");
 
 VA(0x00868950, 0x27)
@@ -896,12 +896,12 @@ void t_spellbook_window::school_click(t_button* button, t_town_type school)
 	set_spell_type(k_town_keyword[school]);
 }
 
-DATA(0x00aceac8)
+DATA_AT(0x00aceac8)
 static t_external_string const k_text_potion("potion.spellbook");
-DATA(0x00aceab0)
+DATA_AT(0x00aceab0)
 static t_external_string const k_text_potions("potions.spellbook");
 // Dead in retail (never used).
-DATA(0x00acea98)
+DATA_AT(0x00acea98)
 static t_external_string const k_text_charge("charge.spellbook");
 
 static int get_spell_cost(t_spellbook_window_data const& data, t_abstract_creature const& creature)

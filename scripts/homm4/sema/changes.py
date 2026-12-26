@@ -20,7 +20,7 @@ from typing import NamedTuple
 from homm4.core.project import ROOT
 
 Change = tuple[str, str | None]
-KEYWORDS = frozenset("if for while switch return sizeof assert do else new delete static_cast const_cast reinterpret_cast dynamic_cast VA DATA "
+KEYWORDS = frozenset("if for while switch return sizeof assert do else new delete static_cast const_cast reinterpret_cast dynamic_cast VA DATA_AT "
                      "operator int bool float double unsigned char".split())
 TURNED = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}
 NEGATED = {"==": "!=", "!=": "==", "<": ">=", ">=": "<", ">": "<=", "<=": ">"}

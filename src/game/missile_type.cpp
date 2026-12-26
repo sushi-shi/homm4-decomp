@@ -9,7 +9,7 @@
 
 namespace
 {
-	DATA(0x00a73cb8)
+	DATA_AT(0x00a73cb8)
 	static t_char_ptr_pair k_missile_keywords[] = {
 		{ k_missile_armageddon, "armageddon" },
 		{ k_missile_arrow, "arrow" },
@@ -40,7 +40,7 @@ namespace
 VA(0x007a26e0, 0x64)
 std::string get_keyword(t_missile_type type)
 {
-	DATA(0x00abff80)
+	DATA_AT(0x00abff80)
 	static t_enum_map<t_missile_type> const missile_map(
 		k_missile_keywords, k_missile_keywords + k_missile_keyword_count, k_missile_type_count, k_missile_none);
 
@@ -50,9 +50,9 @@ std::string get_keyword(t_missile_type type)
 VA(0x007a2760, 0xbd)
 bool is_parabolic(t_missile_type type)
 {
-	DATA(0x00abff68)
+	DATA_AT(0x00abff68)
 	static bool s_parabolic[k_missile_type_count];
-	DATA(0x00abffa5)
+	DATA_AT(0x00abffa5)
 	static bool s_initialized = false;
 
 	if (!s_initialized)

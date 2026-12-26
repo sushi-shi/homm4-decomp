@@ -14,7 +14,7 @@
 
 namespace
 {
-	DATA(0x00a97f5c)
+	DATA_AT(0x00a97f5c)
 	t_object_registration<t_adv_trading_post> k_registration(k_adv_object_trading_post);
 }
 
@@ -24,7 +24,7 @@ t_adv_trading_post::t_adv_trading_post(std::string const& model_name)
 {
 }
 
-DATA(0x00a97f48)
+DATA_AT(0x00a97f48)
 static t_external_string const k_trading_post_help("trading_post.misc");
 
 // Retail bug: where the marketplace explains how to trade, this window has its own name once more,

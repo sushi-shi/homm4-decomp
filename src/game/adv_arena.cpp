@@ -12,7 +12,7 @@ namespace
 {
 	int const k_bonus = 3;
 
-	DATA(0x00a8df10)
+	DATA_AT(0x00a8df10)
 	t_object_registration<t_adv_arena> const k_registration(k_adv_object_arena);
 }
 

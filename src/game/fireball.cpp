@@ -918,7 +918,7 @@ void t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature> caster, t_map_p
 	impact(caster, get_cell_center(position), data);
 }
 
-DATA(0x00aba7e8)
+DATA_AT(0x00aba7e8)
 static t_combat_actor_model_cache_set s_cloud_cache("spells.cloud of confusion");
 
 VA(0x00719d10, 0x3f)

@@ -32,11 +32,11 @@
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.
 
-DATA(0x009940f8)
+DATA_AT(0x009940f8)
 static float const k_value_of_defeat = -500000.0f;
 
 // What the walls of the defender's town are worth: none, fort, citadel, castle.
-DATA(0x00994100)
+DATA_AT(0x00994100)
 static double const k_castle_bonus[k_town_image_level_count] = { 1.0, 1.25, 1.5, 2.0 };
 
 // Retail bug: t_combat_creature::transfer_spells takes over the spells that work on the stack and

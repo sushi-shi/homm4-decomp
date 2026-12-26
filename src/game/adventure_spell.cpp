@@ -266,7 +266,7 @@ bool t_mire_targeter::is_targetable(t_army const& army) const
 
 } // namespace
 
-DATA(0x00a99a40)
+DATA_AT(0x00a99a40)
 static t_external_string const k_text_no_spell_targets("no_spell_targets.misc");
 
 // All creatures of the army that are not yet under the spell can go farther today.
@@ -307,7 +307,7 @@ bool t_adventure_frame::cast_endurance(t_creature_array& army, int caster, t_spe
 	return true;
 }
 
-DATA(0x00a99a28)
+DATA_AT(0x00a99a28)
 static t_external_string const k_text_no_healing("no_healing.misc");
 
 VA(0x00506560, 0x395)
@@ -353,7 +353,7 @@ bool t_adventure_frame::cast_healing(t_creature_array& army, int caster, t_spell
 	return true;
 }
 
-DATA(0x00a99a10)
+DATA_AT(0x00a99a10)
 static t_external_string const k_text_no_mana("no_mana.misc");
 
 VA(0x00506ee0, 0x371)
@@ -443,9 +443,9 @@ bool t_adventure_frame::cast_mass_healing(t_creature_array& army, int caster, t_
 	return true;
 }
 
-DATA(0x00a999f8)
+DATA_AT(0x00a999f8)
 static t_external_string const k_text_not_adjacent_to_water("not_adjacent_to_water.misc");
-DATA(0x00a999e0)
+DATA_AT(0x00a999e0)
 static t_external_string const k_text_no_boats_available("no_boats_available.misc");
 
 VA(0x00507910, 0x450)
@@ -533,7 +533,7 @@ bool t_adventure_frame::cast_targeted_adventure_spell(t_creature_array& army, in
 	return true;
 }
 
-DATA(0x00a999c8)
+DATA_AT(0x00a999c8)
 static t_external_string const k_text_cant_cast_in_town("cant_cast_in_town.misc");
 
 VA(0x00508300, 0x1cb)
@@ -547,7 +547,7 @@ bool t_adventure_frame::cast_mire(t_creature_array& army, int caster, t_spellboo
 	return true;
 }
 
-DATA(0x00a999b0)
+DATA_AT(0x00a999b0)
 static t_external_string const k_text_too_many_armies("too_many_armies.spells");
 
 // The army goes to the nearest town, if possible to one without an enemy near it. An army that
@@ -586,7 +586,7 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spe
 
 	if (moved_army != 0)
 	{
-		moved_army->teleport(point);
+		moved_army->t_adventure_object::move(point);
 		moved_army->set_boat_type(k_town_none);
 		if (moved_army == m_selected_army)
 		{
@@ -663,7 +663,7 @@ bool t_adventure_frame::cast_visions(t_creature_array& army, int caster, t_spell
 }
 
 // Dead in retail (never read): the spell of precognition has no other trace.
-DATA(0x00a99998)
+DATA_AT(0x00a99998)
 static t_external_string const k_text_precognition_message("precognition_message.misc");
 
 VA(0x00508fd0, 0x244)

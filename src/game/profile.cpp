@@ -9,10 +9,10 @@
 #include <vector>
 #include <windows.h>
 
-DATA(0x00a7769c)
+DATA_AT(0x00a7769c)
 static bool g_profiling_is_enabled = true;
 
-DATA(0x00ac14c8)
+DATA_AT(0x00ac14c8)
 static std::vector<t_profile_marker*> g_markers; // those that were reached
 
 // Dead in retail (never called).

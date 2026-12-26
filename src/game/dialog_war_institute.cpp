@@ -23,9 +23,9 @@
 
 static int const k_price = 2000;
 
-DATA(0x00aba3c8)
+DATA_AT(0x00aba3c8)
 static t_bitmap_group_cache const k_bitmaps("dialog.war_institute");
-DATA(0x00aba3c0)
+DATA_AT(0x00aba3c0)
 static t_bitmap_group_cache const k_material_icons("icons.materials.64");
 
 VA(0x00703050, 0xc3)

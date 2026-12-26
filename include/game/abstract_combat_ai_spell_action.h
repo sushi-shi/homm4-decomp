@@ -21,10 +21,11 @@ public:
 	                                  double unknown);
 	// Chosen for the match, not proven: a constructor without a weight. Nobody calls it.
 	//
-	// Evidence: in Complete's combat_ai the destructor of this class stands in front of get_caster()
-	// of the spell, 0x005dfde0. So the class has one more inline function that needs the destructor
-	// and is read in front of combat_spell.h. This form is that of t_abstract_combat_ai_action, whose
-	// constructor for a plan that nobody has weighed yet is used by five other plans.
+	// Evidence: in Complete's combat_ai the destructor of this class stands in front of
+	// get_caster() of the spell, 0x005dfde0. So the class has one more inline function that needs
+	// the destructor and is read in front of combat_spell.h. This form is that of
+	// t_abstract_combat_ai_action, whose constructor for a plan that nobody has weighed yet is
+	// used by five other plans.
 	t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell)
 		: t_abstract_combat_ai_action(battlefield), m_spell(spell), m_unknown_28(std::numeric_limits<double>::quiet_NaN())
 	{

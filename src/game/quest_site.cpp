@@ -84,11 +84,11 @@ namespace
 		}
 	}
 
-	DATA(0x00ac165c)
+	DATA_AT(0x00ac165c)
 	t_object_registration<t_quest_gate> g_quest_gate_registration(k_adv_object_quest_gate);
-	DATA(0x00ac1658)
+	DATA_AT(0x00ac1658)
 	t_object_registration<t_quest_guard> g_quest_guard_registration(k_adv_object_quest_guard);
-	DATA(0x00ac1654)
+	DATA_AT(0x00ac1654)
 	t_object_registration<t_seers_hut> g_seers_hut_registration(k_adv_object_seers_hut);
 }
 
@@ -314,8 +314,11 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 {
 	t_counted_ptr<t_quest_origin_site> self = this;
 
+	assert(army != 0);
+
 	t_player* player = army->get_owner();
 
+	assert(player != 0);
 	if (player == 0)
 		return;
 

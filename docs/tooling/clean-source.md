@@ -22,7 +22,7 @@ homm4 clean --publish source-complete-3.0    # commit it on the local branch; no
 
 ## What changes in the code
 
-Only comments, the claims `VA(...)` and `DATA(...)`, the include of `va.h` and the blank lines round them. For each file the command
+Only comments, the claims `VA(...)` and `DATA_AT(...)`, the include of `va.h` and the blank lines round them. For each file the command
 compares the lines of code before and after, and stops if one differs. A `#line` stays: the number behind it stands in the program.
 
 Comments go by rules, one sentence at a time ([comments.py](../../scripts/homm4/clean/comments.py)):
@@ -64,13 +64,12 @@ The dropped functions of GameSpy go into the objects of three C files right afte
 ## The exact build
 
 It repeats what our build has and the sources do not show: folder names, the clock of each source, the C runtime of the linker, and
-some lines. Clean files give the same code as ours, but in some objects in another order, for two reasons:
+some lines. Clean files give almost the same code as ours, but in some objects in another order, for two reasons:
 
 - Behind line 127 the compiler needs two bytes more for the number of a line. A clean file has fewer lines. This seldom matters: of 167
   units compiled without the empty lines only `compressed_filter` was different.
-- The two macros of `va.h` take memory in the compiler, which writes some types in the order of their addresses. That holds in the
-  [precompiled header](../matching/README.md#the-precompiled-header), too: without them 91 objects are different. That they are used does
-  not matter.
+- That `precompiled.h` reads one file more, `va.h`, [changes two functions](../matching/README.md#the-precompiled-header), whatever the
+  file contains. Its macros made a difference in 91 objects as long as one was called `DATA`; as `VA` and `DATA_AT` they make none.
 
 `cmake/exact-lines.tsv` says where the exact build puts empty lines into its own copies of the files, and `#include "va.h"` into that of
 `precompiled.h`. The usual build does without.

@@ -27,18 +27,18 @@
 
 static int const k_lord_font_size = 16; // of the name, the skill and the town of a hero
 
-DATA(0x00ab8d30)
+DATA_AT(0x00ab8d30)
 t_external_string const k_choose_lord_title("choose_lord.title");
-DATA(0x00ab8d18)
+DATA_AT(0x00ab8d18)
 static t_external_string const k_choose_lord_text("choose_lord.text");
-DATA(0x00ab8d00)
+DATA_AT(0x00ab8d00)
 static t_external_string const k_text_succeeded("lord_selection_suceeded.text");
-DATA(0x00ab8ce8)
+DATA_AT(0x00ab8ce8)
 static t_external_string const k_text_failed("lord_selection_failed.text");
 
 namespace
 {
-	DATA(0x00ab8ce0)
+	DATA_AT(0x00ab8ce0)
 	t_bitmap_group_cache const k_bitmaps("dialog.choose_lord");
 
 	// The better noble first, then the one who governs the town already, then the

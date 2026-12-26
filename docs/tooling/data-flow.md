@@ -82,6 +82,15 @@ prints how many bytes that is:
  the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```
 
+`homm4 link --forced` links the same objects a second time and tells a copy of LINK what the original decided. [It is an
+option](../reference/forced-link.md) for as long as the source does not give the order by itself:
+
+```
+ link/heroes4.rsp and what it names --+
+ objdiff/base/ -----------------------+--> copies --> LINK, a copy --> link/forced/heroes4.exe  link/forced/heroes4.map
+ config/forced/*.tsv -----------------+
+```
+
 `homm4 link-diff` compares the two images: the sections, the imports, the objects by compiler, and one line for each unit whose
 length is another one, with the cause:
 
@@ -171,7 +180,7 @@ a record that nobody has asked for in a week goes away. `homm4 inlines` keeps th
 `homm4 name-review` reads the declarations of the same scan and `config/symbols`, and writes the names that no witness has into
 `config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md).
 
-`homm4 name-guess` reads the `DATA` lines of the source, `retail/bss-order.tsv` and `symbols/variables.tsv`, and prints names that fit the
+`homm4 name-guess` reads the `DATA_AT` lines of the source, `retail/bss-order.tsv` and `symbols/variables.tsv`, and prints names that fit the
 place of a variable. It writes nothing: [looking for a name](../matching/README.md#looking-for-a-name).
 
 The sizes of the classes, `homm4 sizes`. The executable gives them in its type information, in front of each `new` and in the functions of
@@ -201,6 +210,9 @@ the code is the same: a function with the length and the calls of 2002 cannot ca
 `--cause constant` compares the real numbers, whose spelling the release hides, and `homm4 sema open` lists what 2002 has in another
 form, with what was tried; `--write-readme` makes [a page](../todos/debug-forms.md) of it. The comparison of each unit is kept in
 `build/shared/forms`, so only the first run takes minutes.
+
+`homm4 sema dropped` holds the functions that LINK dropped against the same shapes, the campaign editor and the older programs. No score
+knows of them; `--write-readme` makes [their page](../todos/dropped-functions.md).
 
 ```
  debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\

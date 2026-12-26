@@ -88,30 +88,30 @@
 
 namespace
 {
-	DATA(0x00aaeff8)
+	DATA_AT(0x00aaeff8)
 	t_external_string const k_hot_key_cast_spell_combat("cast_spell_combat.hot_keys");
-	DATA(0x00aaefe0)
+	DATA_AT(0x00aaefe0)
 	t_external_string const k_hot_key_defend("defend.hot_keys");
-	DATA(0x00aaefc8)
+	DATA_AT(0x00aaefc8)
 	t_external_string const k_hot_key_wait("wait.hot_keys");
-	DATA(0x00aaefb0)
+	DATA_AT(0x00aaefb0)
 	t_external_string const k_hot_key_auto_combat("auto_combat.hot_keys");
-	DATA(0x00aaef98)
+	DATA_AT(0x00aaef98)
 	t_external_string const k_hot_key_combat_options("combat_options.hot_keys");
-	DATA(0x00aaef80)
+	DATA_AT(0x00aaef80)
 	t_external_string const k_hot_key_retreat("retreat.hot_keys");
-	DATA(0x00aaef68)
+	DATA_AT(0x00aaef68)
 	t_external_string const k_hot_key_surrender("surrender.hot_keys");
-	DATA(0x00aaef50)
+	DATA_AT(0x00aaef50)
 	t_external_string const k_hot_key_combat_grid_toggle("combat_grid_toggle.hot_keys");
 
-	DATA(0x00aaef48)
+	DATA_AT(0x00aaef48)
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
 }
 
 // The places in which an army of the computer puts its stacks, best first: those that fight at the
 // front, and those that shoot or cast spells.
-DATA(0x009842a8)
+DATA_AT(0x009842a8)
 static int const k_arrange_order[2][t_creature_array::k_size] = {{2, 4, 0, 6, 3, 1, 5}, {3, 1, 5, 2, 4, 0, 6}};
 
 namespace
@@ -133,7 +133,7 @@ namespace
 	};
 }
 
-DATA(0x009842e0)
+DATA_AT(0x009842e0)
 static t_terrain_texture const k_terrain_textures[] = {
 	{k_terrain_grass, 1, 0},    {k_terrain_rough, 0, 0}, {k_terrain_swamp, 1, 0}, {k_terrain_volcanic, 0, 0},
 	{k_terrain_snow, 0, 1},     {k_terrain_sand, 0, 0},  {k_terrain_dirt, 0, 1},  {k_terrain_subterranean, 0, 1}};
@@ -211,48 +211,48 @@ namespace
 		return result;
 	}
 
-	DATA(0x00aaef40)
+	DATA_AT(0x00aaef40)
 	t_battlefield_preset_map_cache const k_life_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_life));
-	DATA(0x00aaef38)
+	DATA_AT(0x00aaef38)
 	t_battlefield_preset_map_cache const k_order_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_order));
-	DATA(0x00aaef30)
+	DATA_AT(0x00aaef30)
 	t_battlefield_preset_map_cache const k_death_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_death));
-	DATA(0x00aaef28)
+	DATA_AT(0x00aaef28)
 	t_battlefield_preset_map_cache const k_chaos_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_chaos));
-	DATA(0x00aaef20)
+	DATA_AT(0x00aaef20)
 	t_battlefield_preset_map_cache const k_nature_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_nature));
-	DATA(0x00aaef18)
+	DATA_AT(0x00aaef18)
 	t_battlefield_preset_map_cache const k_might_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_might));
 
-	DATA(0x00aaef10)
+	DATA_AT(0x00aaef10)
 	t_battlefield_preset_map_cache const k_life_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_life));
-	DATA(0x00aaef08)
+	DATA_AT(0x00aaef08)
 	t_battlefield_preset_map_cache const k_order_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_order));
-	DATA(0x00aaef00)
+	DATA_AT(0x00aaef00)
 	t_battlefield_preset_map_cache const k_death_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_death));
-	DATA(0x00aaeef8)
+	DATA_AT(0x00aaeef8)
 	t_battlefield_preset_map_cache const k_chaos_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_chaos));
-	DATA(0x00aaeef0)
+	DATA_AT(0x00aaeef0)
 	t_battlefield_preset_map_cache const k_nature_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_nature));
-	DATA(0x00aaeee8)
+	DATA_AT(0x00aaeee8)
 	t_battlefield_preset_map_cache const k_might_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_might));
 
-	DATA(0x00aaeee0)
+	DATA_AT(0x00aaeee0)
 	t_battlefield_preset_map_cache const k_life_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_life));
-	DATA(0x00aaeed8)
+	DATA_AT(0x00aaeed8)
 	t_battlefield_preset_map_cache const k_order_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_order));
-	DATA(0x00aaeed0)
+	DATA_AT(0x00aaeed0)
 	t_battlefield_preset_map_cache const k_death_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_death));
-	DATA(0x00aaeec8)
+	DATA_AT(0x00aaeec8)
 	t_battlefield_preset_map_cache const k_chaos_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_chaos));
-	DATA(0x00aaeec0)
+	DATA_AT(0x00aaeec0)
 	t_battlefield_preset_map_cache const k_nature_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_nature));
-	DATA(0x00aaeeb8)
+	DATA_AT(0x00aaeeb8)
 	t_battlefield_preset_map_cache const k_might_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_might));
 
-	DATA(0x00aaeeb0)
+	DATA_AT(0x00aaeeb0)
 	t_battlefield_preset_map_cache const k_normal_bridge(create_bridge_resource_name(k_combat_normal_bridge));
-	DATA(0x00aaeea8)
+	DATA_AT(0x00aaeea8)
 	t_battlefield_preset_map_cache const k_evil_bridge(create_bridge_resource_name(k_combat_evil_bridge));
 }
 
@@ -356,9 +356,9 @@ namespace
 	}
 }
 
-DATA(0x00aaee90)
+DATA_AT(0x00aaee90)
 static t_external_string const k_text_wait_for_surrender_answer("wait_for_surrender_answer.combat");
-DATA(0x00aaee78)
+DATA_AT(0x00aaee78)
 static t_external_string const k_text_surrender_refused("surrender_refused.combat");
 
 namespace
@@ -539,18 +539,18 @@ t_cached_ptr<t_battlefield_preset_map_in_game> get_battlefield_preset_map_resour
 	return result;
 }
 
-DATA(0x00aaee70)
+DATA_AT(0x00aaee70)
 static t_bitmap_group_cache const k_bitmaps_800("combat.0800");
-DATA(0x00aaee68)
+DATA_AT(0x00aaee68)
 static t_bitmap_group_cache const k_bitmaps_1024("combat.1024");
-DATA(0x00aaee60)
+DATA_AT(0x00aaee60)
 static t_bitmap_group_cache const k_bitmaps_1280("combat.1280");
 
 // Dead in retail (never used)
-DATA(0x00aaee58)
+DATA_AT(0x00aaee58)
 static t_sound_cache const k_start_sound("combat.start");
 
-DATA(0x00aaee28)
+DATA_AT(0x00aaee28)
 static t_sound_cache const k_combat_music[] = {t_sound_cache("combat.music.1"), t_sound_cache("combat.music.2"),
                                                t_sound_cache("combat.music.3"), t_sound_cache("combat.music.4"),
                                                t_sound_cache("combat.music.5"), t_sound_cache("combat.music.6")};
@@ -1094,7 +1094,7 @@ static t_map_point_2d choose_center_point(t_adventure_map const& map, t_level_ma
 }
 
 // Each part of a rectangle gets this much of its range.
-DATA(0x00984340)
+DATA_AT(0x00984340)
 static double const k_elevation_factor = 0.5;
 
 namespace
@@ -1939,29 +1939,29 @@ void t_combat_window::cast_spell_click(t_button*)
 	m_battlefield->open_spellbook(this);
 }
 
-DATA(0x00aaee18)
+DATA_AT(0x00aaee18)
 static t_button_cache const k_auto_combat_button("button.combat.auto");
-DATA(0x00aaee08)
+DATA_AT(0x00aaee08)
 static t_button_cache const k_cancel_spell_button("button.combat.cancel_spell");
-DATA(0x00aaedf8)
+DATA_AT(0x00aaedf8)
 static t_button_cache const k_cast_spell_button("button.combat.cast_spell");
-DATA(0x00aaede8)
+DATA_AT(0x00aaede8)
 static t_button_cache const k_defend_button("button.combat.defend");
-DATA(0x00aaedd8)
+DATA_AT(0x00aaedd8)
 static t_button_cache const k_melee_button("button.combat.melee");
-DATA(0x00aaedc8)
+DATA_AT(0x00aaedc8)
 static t_button_cache const k_shoot_button("button.combat.shoot");
-DATA(0x00aaedb8)
+DATA_AT(0x00aaedb8)
 static t_button_cache const k_move_button("button.combat.move");
-DATA(0x00aaeda8)
+DATA_AT(0x00aaeda8)
 static t_button_cache const k_strike_and_return_button("button.combat.strike_and_return");
-DATA(0x00aaed98)
+DATA_AT(0x00aaed98)
 static t_button_cache const k_options_button("button.combat.options");
-DATA(0x00aaed88)
+DATA_AT(0x00aaed88)
 static t_button_cache const k_retreat_button("button.combat.retreat");
-DATA(0x00aaed78)
+DATA_AT(0x00aaed78)
 static t_button_cache const k_surrender_button("button.combat.surrender");
-DATA(0x00aaed68)
+DATA_AT(0x00aaed68)
 static t_button_cache const k_wait_button("button.combat.wait");
 
 // Retail bug: two of the buttons have no help. The table has no row "cancel_spell" for this window,
@@ -2357,7 +2357,7 @@ void t_combat_window::load_game()
 	launch_saved_game(map);
 }
 
-DATA(0x00aaed50)
+DATA_AT(0x00aaed50)
 static t_external_string const k_text_save_not_supported("save_not_supported.misc");
 
 VA(0x00632400, 0x1b1)
@@ -2376,7 +2376,7 @@ bool t_combat_window::save_game()
 	return write_saved_game(this, m_context->get_adventure_map(), saved_combat);
 }
 
-DATA(0x00aaed38)
+DATA_AT(0x00aaed38)
 static t_external_string const k_text_not_a_hero("not_a_hero.misc");
 
 // Lets the acting hero look and fight like one of the two cheat models.
@@ -2741,7 +2741,7 @@ bool t_combat_window::key_down(t_key_event event)
 	return t_window::key_down(event);
 }
 
-DATA(0x00aaed20)
+DATA_AT(0x00aaed20)
 static t_external_string const k_text_communications_failure("multiplayer_msg_communications_failure");
 
 VA(0x00633b20, 0xea)
@@ -2846,7 +2846,7 @@ void t_combat_window::process_action_messages()
 	try
 	{
 		t_counted_ptr<t_combat_window> self = this;
-		DATA(0x00aaf040)
+		DATA_AT(0x00aaf040)
 		static bool is_running = false;
 
 		if (is_running)
@@ -2966,9 +2966,9 @@ void t_combat_window::process_retreat_messages()
 	}
 }
 
-DATA(0x00aaed08)
+DATA_AT(0x00aaed08)
 static t_external_string const k_text_remote_opponent_dropped("remote_combat_opponent_dropped.combat");
-DATA(0x00aaecf0)
+DATA_AT(0x00aaecf0)
 static t_external_string const k_text_networked_opponent_dropped("networked_combat_opponent_dropped.combat");
 
 VA(0x00634a10, 0x26d)

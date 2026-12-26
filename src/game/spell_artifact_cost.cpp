@@ -12,18 +12,18 @@
 
 static int const k_level_count = 5;
 
-DATA(0x00ac70c8)
+DATA_AT(0x00ac70c8)
 static t_pointer_cache<t_table> g_cost_table("spell_artifact_costs");
-DATA(0x00ac70b8)
+DATA_AT(0x00ac70b8)
 static std::string const k_scroll_name("scroll");
-DATA(0x00ac70a8)
+DATA_AT(0x00ac70a8)
 static std::string const k_parchment_name("parchment");
 
-DATA(0x00ac70d0)
+DATA_AT(0x00ac70d0)
 static int  g_parchment_costs[k_level_count] = { 0 };
-DATA(0x00ac70e4)
+DATA_AT(0x00ac70e4)
 static int  g_scroll_costs[k_level_count] = { 0 };
-DATA(0x00ac70f8)
+DATA_AT(0x00ac70f8)
 static bool g_is_initialized = false;
 
 static void fill_gaps(int* costs)

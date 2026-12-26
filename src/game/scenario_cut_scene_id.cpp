@@ -23,7 +23,7 @@ namespace
 
 	std::string const& get_empty_string()
 	{
-		DATA(0x00ac30f8)
+		DATA_AT(0x00ac30f8)
 		static std::string const s_empty_string;
 
 		return s_empty_string;
@@ -34,7 +34,7 @@ namespace
 	{
 		assert(id >= 0 && id < k_scenario_cut_scene_image_count);
 
-		DATA(0x00ac2688)
+		DATA_AT(0x00ac2688)
 		static t_properties const s_image_properties[k_scenario_cut_scene_image_count] = {
 			t_properties("ambush", "ambush"),
 			t_properties("attack_castle", "attack_castle"),
@@ -120,7 +120,7 @@ namespace
 	{
 		assert(id >= 0 && id < k_scenario_cut_scene_voice_over_count);
 
-		DATA(0x00ac1c60)
+		DATA_AT(0x00ac1c60)
 		static t_properties const s_voice_over_properties[k_scenario_cut_scene_voice_over_count] = {
 			t_properties("chaos_a_prologue", "Chaos A"),
 			t_properties("chaos_b_prologue", "Chaos B"),

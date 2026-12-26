@@ -66,7 +66,7 @@ This prints each function whose score moved, and then what could not be compared
 ```
 
 The proposal comes from the place where the original has its reference. Check that the address holds what you
-think (`homm4 sema rva`), then write `DATA(0x00970358)` above the variable. Vendor data and what the compiler
+think (`homm4 sema rva`), then write `DATA_AT(0x00970358)` above the variable. Vendor data and what the compiler
 makes on its own get a row in `config/retail/names.tsv` instead.
 
 Then look at the first difference:
@@ -342,7 +342,7 @@ homm4 sema frame get_value                      # which locals lay within 0x80 b
 
 `--climb` takes a minute and finds what is one or two spellings away: a name for a part, an early `return`, a loop of another kind, a local that
 nothing reads. It cannot invent a call that we do not know or two changes that only fit together, so read the distances
-as a sentence as well, see below. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
+as a sentence as well, see below. A constructor or destructor takes one compile for each form. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
 
 `sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
 other side: another name, another scope, or a variable used twice. With what it says about all locals the names can be worked out
@@ -450,6 +450,11 @@ bytes more for each use.
 | 16 | `index-- > 0` with its jump; 18 as `if (index-- <= 0) break;`, a loop ends 2 bytes later with the jump back |
 | 8 at the start, and the frame 4 larger | the constructor of a local that nothing uses: `std::list<...>::iterator i;` (`t_adventure_frame::set_army_mode`) |
 | 18 | the four constants of a `dynamic_cast` and a local pointer |
+| 4, 7 | the address of a temporary, near or far: the function returns an object by value (`get_client_rect()`, not a member that is a rectangle) |
+| 19 | `continue` or `return` while one object with a destructor lives: the test, its jump, the state, `this` for the destructor; 2 or 5 for a jump stand behind the call. It looks like an assertion, but no `add esp` follows |
+| 21, 18 | `if`/`else` that stores one of two numbers in a local; the same as `?:` |
+| 9 | a question about a global: `cmp [global], 0` and its jump |
+| 3 more | `limit *= 8;` as a statement of its own; in one expression with the sum in front the factor goes into its `lea` |
 
 An assertion is found from its end: 15 bytes and a question in front of a call, and 3 of `add esp` in front of the next. The test says of
 which kind the answer is, and the bytes in front of the call before say on what it was asked. With that, look for the functions of that
@@ -486,7 +491,11 @@ missing.
 A function of 2002 with other parameters, or of a class that Complete dropped, can be compiled all the same: declare a stand-in inside
 the form, `extern bool start_new_campaign_of_2002(t_counted_ptr<t_adventure_map>& map);`, and use a member of the same kind for a
 member that is gone (a counted pointer beyond 0x80 for `m_session`). `net_drop` and `new_campaign` of the adventure frame were read
-from their distances and were equal at the first compile so.
+from their distances and were equal at the first compile so. A member function with other parameters needs a class: a form may have
+types in front of its definition, so `struct t_probe { void game_over(t_game_over_result result, int team); };` there and
+`((t_probe*)this)->game_over(k_game_over_lost, -1)` in the body give the call of 2002 (`evaluate_victory_condition`, `do_end_turn`).
+Such a stand-in also tells the shape of a call whose name is lost: in `dig` a member of the frame with two addresses and a member
+object with two small numbers are equal to 2002, a function of the army is not, although all three have the same lengths.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:
@@ -848,7 +857,7 @@ homm4 name-guess --control                                 # how good is the sea
 ```
 
 The names are built from the key, the words of the functions that read the variable and the usual words of the game, and stand in the
-order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA`
+order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA_AT`
 line. Constants of headers, variables with `= 0` and those inside functions it does not know.
 
 **How often is the first name the right one?** Each name of the debug build is hidden in turn, and the search has to find it again in
@@ -1165,7 +1174,7 @@ as the second witness.
   hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
-Our `precompiled.h` holds only what is proven, and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
+Our `precompiled.h` holds what is proven, `<stddef.h>` (below), and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
 memory in the compiler, which writes the type information and the thunks
 [in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
 original had nothing. In the precompiled header they move less, but not nothing: without the two macros 91 of the 656 objects have thunks
@@ -1173,10 +1182,16 @@ and type information in another order, and in nine of these one byte of the attr
 to the original the pairs of classes do not say: of the 1,900 pairs of thunks 937 stand right with `va.h` and 939 without, of the 321 of type
 information 214 and 208. No other file includes it. `main_menu` and `dialog_booty` read it as text, in front of everything.
 
-The cause is one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
-of the 91 units, all that were tried, are the same as without `va.h`. The compiler makes a name `DATA` itself at the first class of
+The cause was one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
+of the 91 units, all that were tried, are the same as without `va.h`, so the macro is called `DATA_AT` since 26 December 2026. The compiler makes a name `DATA` itself at the first class of
 a unit that needs it, and with our macro it is there already. That this is its own name of a segment is only a reading: `C1XX.DLL`
-has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`. The macro is renamed [at the freeze](../todos/last-step.md#the-steps).
+has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`.
+
+`<stddef.h>` in front of `<string>` is chosen, not proven. In `adventure_ai` the type information of `basic_ofstream` stands behind that of
+`ios_base` in the original, and that of `basic_filebuf` behind `basic_streambuf`. The two bases are classes of `<string>`, so only their
+own place in the compiler's memory decides it: `basic_ios` has to begin 13,100 to 16,072 bytes behind the start, and `<string>` alone puts it in front of
+that. `<string>` reads `<stddef.h>` in any case; read first it brings no name and moves the rest by some hundred bytes. `<utility>`,
+`<iosfwd>`, `<math.h>`, `<memory>`, `<limits>` and `<functional>` do the same.
 
 That the header reads a file more is another matter, whatever the file contains: two functions have other code then. Compiled were 369 units,
 with `DATA_AT` and without any `va.h`; an empty file is enough for it.
@@ -1537,10 +1552,11 @@ kinds, and the unit's own source is the only file that they would stand in:
 | a few plain names that nobody uses: `#define`, `typedef`, `extern` | `#define q_1_name` | 29 of 31 times |
 | the same with a name that opens a scope, if nothing else helps: class, enum, template | `enum q_1_enum { q_1_value };` | 1 of 9 times: such a name also turns requests behind it |
 
-What does not move a class: comments, empty lines, `VA(...)` and `DATA(...)`, the length of a name (hardly), a header read again, a name
+What does not move a class: comments, empty lines, `VA(...)` and `DATA_AT(...)`, the length of a name (hardly), a header read again, a name
 that the unit knows already, a name in `precompiled.h` that neither the unit nor the compiler itself uses, and of the options `/W3`,
-`/FD`, `/Fd`, `/FR`, `/FAs`, `/Gy` and `/D`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
-in another place; the folders of `INCLUDE`; `/MD` and `/Zi`.
+`/FD`, `/Fd`, `/FR`, `/FAs` and `/Gy`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
+in another place; the folders of `INCLUDE`; `/MD` and `/Zi`; and a macro that `/D` defines, which is a name like another: one `/DCUT=0` moved the mark of
+`battlefield` from one class to another.
 
 The table is `build/order/states.tsv`, a line for each unit whose order the original shows. `needs` is `right`, `solved` with the state beside
 it, `open`, or `header`: the class with the mark is none of those that the unit names, so the original read a header more. With units as

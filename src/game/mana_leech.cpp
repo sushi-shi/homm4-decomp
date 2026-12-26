@@ -14,7 +14,7 @@
 #include "handler.h"
 #include "missile_type.h"
 
-DATA(0x00abe548)
+DATA_AT(0x00abe548)
 static t_external_string const k_text_mana_leech("combat_action.mana_leech_ability");
 
 // The enemy with the least resistance, and of these the nearest one.

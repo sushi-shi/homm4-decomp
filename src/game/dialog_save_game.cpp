@@ -14,14 +14,14 @@
 
 #include <fstream>
 
-DATA(0x00ab9cb0)
+DATA_AT(0x00ab9cb0)
 static t_bitmap_group_cache const k_bitmaps("dialog.save_game");
-DATA(0x00ab9c98)
+DATA_AT(0x00ab9c98)
 static t_external_string const k_text_save_game("Save_Game.dialog");
-DATA(0x00ab9c80)
+DATA_AT(0x00ab9c80)
 static t_external_string const k_text_save("Save.dialog");
 // What cannot stand in the name of a file.
-DATA(0x00ab9c70)
+DATA_AT(0x00ab9c70)
 static std::string const k_forbidden_characters("<>*?.:|/\"'\\");
 
 VA(0x006ee9c0, 0x606)
@@ -94,7 +94,7 @@ void t_dialog_save_game::save_click(t_button* button)
 	finish();
 }
 
-DATA(0x00ab9c58)
+DATA_AT(0x00ab9c58)
 static t_external_string const k_text_overwrite("overwrite.dialog");
 
 VA(0x006ef660, 0x34f)

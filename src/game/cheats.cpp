@@ -15,89 +15,89 @@ static int const k_height = 50;
 
 namespace
 {
-DATA(0x00aa6750)
+DATA_AT(0x00aa6750)
 t_external_string const k_text_free_materials("free_materials.cheats");
-DATA(0x00aa6738)
+DATA_AT(0x00aa6738)
 t_external_string const k_text_auto_play("auto_play.cheats");
-DATA(0x00aa6720)
+DATA_AT(0x00aa6720)
 t_external_string const k_text_win_combat("win_combat.cheats");
-DATA(0x00aa6708)
+DATA_AT(0x00aa6708)
 t_external_string const k_text_lose_combat("lose_combat.cheats");
-DATA(0x00aa66f0)
+DATA_AT(0x00aa66f0)
 t_external_string const k_text_elven_chainmail("elven_chainmail.cheats");
-DATA(0x00aa66d8)
+DATA_AT(0x00aa66d8)
 t_external_string const k_text_dagger_of_despair("dagger_of_despair.cheats");
-DATA(0x00aa66c0)
+DATA_AT(0x00aa66c0)
 t_external_string const k_text_sword_of_the_gods("sword_of_the_gods.cheats");
-DATA(0x00aa66a8)
+DATA_AT(0x00aa66a8)
 t_external_string const k_text_ring_of_greater_negation("ring_of_greater_negation.cheats");
-DATA(0x00aa6690)
+DATA_AT(0x00aa6690)
 t_external_string const k_text_crusaders("crusaders.cheats");
-DATA(0x00aa6678)
+DATA_AT(0x00aa6678)
 t_external_string const k_text_champions("champions.cheats");
-DATA(0x00aa6660)
+DATA_AT(0x00aa6660)
 t_external_string const k_text_minotaur("minotaur.cheats");
-DATA(0x00aa6648)
+DATA_AT(0x00aa6648)
 t_external_string const k_text_angels("angels.cheats");
-DATA(0x00aa6630)
+DATA_AT(0x00aa6630)
 t_external_string const k_text_dwarves("dwarves.cheats");
-DATA(0x00aa6618)
+DATA_AT(0x00aa6618)
 t_external_string const k_text_magi("magi.cheats");
-DATA(0x00aa6600)
+DATA_AT(0x00aa6600)
 t_external_string const k_text_titans("titans.cheats");
-DATA(0x00aa65e8)
+DATA_AT(0x00aa65e8)
 t_external_string const k_text_vampires("vampires.cheats");
-DATA(0x00aa65d0)
+DATA_AT(0x00aa65d0)
 t_external_string const k_text_devils("devils.cheats");
-DATA(0x00aa65b8)
+DATA_AT(0x00aa65b8)
 t_external_string const k_text_trolls("trolls.cheats");
-DATA(0x00aa65a0)
+DATA_AT(0x00aa65a0)
 t_external_string const k_text_nightmares("nightmares.cheats");
-DATA(0x00aa6588)
+DATA_AT(0x00aa6588)
 t_external_string const k_text_black_dragons("black_dragons.cheats");
-DATA(0x00aa6570)
+DATA_AT(0x00aa6570)
 t_external_string const k_text_sprites("sprites.cheats");
-DATA(0x00aa6558)
+DATA_AT(0x00aa6558)
 t_external_string const k_text_wolves("wolves.cheats");
-DATA(0x00aa6540)
+DATA_AT(0x00aa6540)
 t_external_string const k_text_elves("elves.cheats");
-DATA(0x00aa6528)
+DATA_AT(0x00aa6528)
 t_external_string const k_text_unicorn("unicorn.cheats");
-DATA(0x00aa6510)
+DATA_AT(0x00aa6510)
 t_external_string const k_text_phoenix("phoenix.cheats");
-DATA(0x00aa64f8)
+DATA_AT(0x00aa64f8)
 t_external_string const k_text_ogre_magi("ogre_magi.cheats");
-DATA(0x00aa64e0)
+DATA_AT(0x00aa64e0)
 t_external_string const k_text_behemoth("behemoth.cheats");
-DATA(0x00aa64c8)
+DATA_AT(0x00aa64c8)
 t_external_string const k_text_sea_monster("sea_monster.cheats");
-DATA(0x00aa64b0)
+DATA_AT(0x00aa64b0)
 t_external_string const k_text_shroud_fow("shroud_fow.cheats");
-DATA(0x00aa6498)
+DATA_AT(0x00aa6498)
 t_external_string const k_text_gain_skill("gain_skill.cheats");
-DATA(0x00aa6480)
+DATA_AT(0x00aa6480)
 t_external_string const k_text_increase_level("increase_level.cheats");
-DATA(0x00aa6468)
+DATA_AT(0x00aa6468)
 t_external_string const k_text_learn_spells("learn_spells.cheats");
-DATA(0x00aa6450)
+DATA_AT(0x00aa6450)
 t_external_string const k_text_lose_scenario("lose_scenario.cheats");
-DATA(0x00aa6438)
+DATA_AT(0x00aa6438)
 t_external_string const k_text_unlimited_movement("unlimited_movement.cheats");
-DATA(0x00aa6420)
+DATA_AT(0x00aa6420)
 t_external_string const k_text_win_scenario("win_scenario.cheats");
-DATA(0x00aa6408)
+DATA_AT(0x00aa6408)
 t_external_string const k_text_max_luck("max_luck.cheats");
-DATA(0x00aa63f0)
+DATA_AT(0x00aa63f0)
 t_external_string const k_text_max_morale("max_morale.cheats");
-DATA(0x00aa63d8)
+DATA_AT(0x00aa63d8)
 t_external_string const k_text_reveal_puzzle_map("reveal_puzzle_map.cheats");
-DATA(0x00aa63c0)
+DATA_AT(0x00aa63c0)
 t_external_string const k_text_tattooed_white_trash("tatooed_white_trash.cheats");
-DATA(0x00aa63a8)
+DATA_AT(0x00aa63a8)
 t_external_string const k_text_build_all_buildings("build_all_buildings.cheats");
-DATA(0x00aa6390)
+DATA_AT(0x00aa6390)
 t_external_string const k_text_access_cheat_menu("access_cheat_menu.cheats");
-DATA(0x00aa6378)
+DATA_AT(0x00aa6378)
 t_external_string const k_text_old_man_jack("old_man_jack.cheats");
 }
 

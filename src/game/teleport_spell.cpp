@@ -35,10 +35,10 @@ protected:
 	t_bitmap_cursor                   m_cursor;
 }; // SIZE(t_teleport_spell, 0x54)
 
-DATA(0x00acefd0)
+DATA_AT(0x00acefd0)
 static t_combat_spell_registration<t_teleport_spell> const k_teleport_registration(k_spell_teleport);
 
-DATA(0x00acefc8)
+DATA_AT(0x00acefc8)
 static t_bitmap_group_cache const k_teleport_cursor("cursor.combat.teleport");
 
 t_teleport_spell::t_teleport_spell(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
@@ -77,13 +77,13 @@ t_combat_spell::t_action_list t_teleport_spell::generate_combat_ai_action_list(t
 	return t_action_list();
 }
 
-DATA(0x00acefb0)
+DATA_AT(0x00acefb0)
 static t_external_string const k_text_cannot_fit("cannot_fit.spells");
 
-DATA(0x00acef98)
+DATA_AT(0x00acef98)
 static t_external_string const k_text_teleport("teleport.spells");
 
-DATA(0x00acef80)
+DATA_AT(0x00acef80)
 static t_external_string const k_text_set_destination("set_destination.spells");
 
 VA(0x0087ed30, 0x1ba)

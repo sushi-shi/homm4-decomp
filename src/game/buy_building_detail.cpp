@@ -21,17 +21,17 @@
 #include "town.h"
 #include "town_window.h"
 
-DATA(0x00aa5a38)
+DATA_AT(0x00aa5a38)
 static t_bitmap_group_cache const k_bitmaps("dialog.buy_building_detail");
-DATA(0x00aa5a28)
+DATA_AT(0x00aa5a28)
 t_button_cache const              k_buy_button("button.buy");
-DATA(0x00aa5a10)
+DATA_AT(0x00aa5a10)
 static t_external_string const    k_text_title("buy_building.title");
-DATA(0x00aa59f8)
+DATA_AT(0x00aa59f8)
 static t_external_string const    k_text_built("built_building.dialog");
-DATA(0x00aa59e0)
+DATA_AT(0x00aa59e0)
 static t_external_string const    k_text_not_enough_resources("not_enough_resources_to_build.dialog");
-DATA(0x00aa59c8)
+DATA_AT(0x00aa59c8)
 static t_external_string const    k_text_already_built("already_built_for_day.dialog");
 
 VA(0x005a3620, 0x14c2)

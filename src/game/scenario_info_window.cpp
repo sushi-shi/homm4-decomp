@@ -20,30 +20,30 @@
 #include "text_window.h"
 #include "tile_size.h"
 
-DATA(0x00ac31e8)
+DATA_AT(0x00ac31e8)
 t_bitmap_group_cache g_difficulty_60_icons("icons.difficulty_60");
-DATA(0x00ac31e0)
+DATA_AT(0x00ac31e0)
 t_bitmap_group_cache g_banners_55("icons.flags.55");
-DATA(0x00ac31c8)
+DATA_AT(0x00ac31c8)
 extern t_external_string const k_text_map_description_title("scene_info_description_title.misc");
-DATA(0x00ac31b0)
+DATA_AT(0x00ac31b0)
 static t_external_string const k_text_back("scene_info_back.misc");
-DATA(0x00ac3198)
+DATA_AT(0x00ac3198)
 static t_external_string const k_text_victory_title("scene_info_victory_title.misc");
-DATA(0x00ac3180)
+DATA_AT(0x00ac3180)
 static t_external_string const k_text_loss_title("scene_info_loss_title.misc");
-DATA(0x00ac3168)
+DATA_AT(0x00ac3168)
 static t_external_string const k_text_teams("scene_info_teams.misc");
-DATA(0x00ac3150)
+DATA_AT(0x00ac3150)
 static t_external_string const k_text_difficulty("scene_info_difficulty.misc");
-DATA(0x00ac3138)
+DATA_AT(0x00ac3138)
 static t_external_string const k_text_player_difficulty("scene_info_player_difficulty.misc");
-DATA(0x00ac3120)
+DATA_AT(0x00ac3120)
 static t_external_string const k_text_map_difficulty("scene_info_map_difficulty.misc");
 
 namespace
 {
-	DATA(0x00ac3118)
+	DATA_AT(0x00ac3118)
 	t_bitmap_group_cache k_scenario_info_bitmaps("dialog.scenario_information");
 }
 

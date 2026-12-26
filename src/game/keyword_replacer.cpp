@@ -15,9 +15,9 @@
 #include "skill.h"
 #include "skill_properties.h"
 
-DATA(0x00abdd28)
+DATA_AT(0x00abdd28)
 t_external_string const k_text_and("and.dialog");
-DATA(0x00abdd10)
+DATA_AT(0x00abdd10)
 static t_external_string const k_text_the("the.dialog");
 
 VA(0x0074e590, 0xfa)
@@ -131,7 +131,7 @@ void t_keyword_replacer::add_to_list(std::string const& keyword, int count, std:
 }
 
 // "%capitalize_creatures" is "%creatures" with a capital at each word.
-DATA(0x00abdd00)
+DATA_AT(0x00abdd00)
 static std::string const k_capitalize = "%capitalize_";
 
 VA(0x0074f600, 0x1c5)

@@ -21,7 +21,7 @@
 
 static int const k_campaign_count = 6; // of each version
 
-DATA(0x00ab85c0)
+DATA_AT(0x00ab85c0)
 static t_bitmap_group_cache k_bitmaps[k_expansion_version_count] =
 {
 	t_bitmap_group_cache("dialog.campaign_selection"),
@@ -29,7 +29,7 @@ static t_bitmap_group_cache k_bitmaps[k_expansion_version_count] =
 	t_bitmap_group_cache("dialog.wow_campaign_selection")
 };
 
-DATA(0x00985f50)
+DATA_AT(0x00985f50)
 static t_standard_campaign_id const k_campaign_ids[k_expansion_version_count][k_campaign_count] =
 {
 	{
@@ -58,7 +58,7 @@ static t_standard_campaign_id const k_campaign_ids[k_expansion_version_count][k_
 	}
 };
 
-DATA(0x00ab84a0)
+DATA_AT(0x00ab84a0)
 static std::string const k_splashscreen_names[k_expansion_version_count][k_campaign_count] =
 {
 	{
@@ -231,7 +231,7 @@ void t_campaign_selection_dialog::create_icons()
 	t_window*             window = new t_bitmap_layer_window(layer, position, this);
 }
 
-DATA(0x00ab8358)
+DATA_AT(0x00ab8358)
 static t_external_string const k_text_title("title.campaign_selection");
 
 // Evidence: the debug build calls create_text at the end, which was empty (0x12 bytes). The code of

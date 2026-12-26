@@ -32,35 +32,35 @@
 
 namespace
 {
-DATA(0x00ab8ba8)
+DATA_AT(0x00ab8ba8)
 t_external_string const k_no_caravans_global("caravan_view.no_caravans_global");
-DATA(0x00ab8b90)
+DATA_AT(0x00ab8b90)
 t_external_string const k_no_caravans_town("caravan_view.no_caravans_town");
-DATA(0x00ab8b78)
+DATA_AT(0x00ab8b78)
 t_external_string const k_title_global("caravan_view.title_global");
-DATA(0x00ab8b60)
+DATA_AT(0x00ab8b60)
 t_external_string const k_title_town("caravan_view.title_town");
-DATA(0x00ab8b48)
+DATA_AT(0x00ab8b48)
 t_external_string const k_day_subtext("caravan_view.day_subtext");
-DATA(0x00ab8b30)
+DATA_AT(0x00ab8b30)
 t_external_string const k_days_subtext("caravan_view.days_subtext");
-DATA(0x00ab8b18)
+DATA_AT(0x00ab8b18)
 t_external_string const k_days_help_balloon("caravan_view.days_help_balloon");
-DATA(0x00ab8b00)
+DATA_AT(0x00ab8b00)
 t_external_string const k_days_right_click("caravan_view.days_right_click");
-DATA(0x00ab8ae8)
+DATA_AT(0x00ab8ae8)
 t_external_string const k_today_text("caravan_view.today_text");
-DATA(0x00ab8ad0)
+DATA_AT(0x00ab8ad0)
 t_external_string const k_today_right_click("caravan_view.today_right_click");
-DATA(0x00ab8ab8)
+DATA_AT(0x00ab8ab8)
 t_external_string const k_arrived_text("caravan_view.arrived_text");
-DATA(0x00ab8aa0)
+DATA_AT(0x00ab8aa0)
 t_external_string const k_arrived_right_click("caravan_view.arrived_right_click");
-DATA(0x00ab8a88)
+DATA_AT(0x00ab8a88)
 t_external_string const k_location_self("caravan_view.location_self");
-DATA(0x00ab8a70)
+DATA_AT(0x00ab8a70)
 t_external_string const k_location_other("caravan_view.location_other");
-DATA(0x00ab8a68)
+DATA_AT(0x00ab8a68)
 t_bitmap_group_cache const k_view_bitmaps("dialog.caravan_view");
 }
 

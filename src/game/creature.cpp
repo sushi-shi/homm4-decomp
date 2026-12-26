@@ -393,7 +393,7 @@ t_town_type t_creature::get_alignment() const
 VA(0x0063de70, 0x4d)
 bool t_creature::is_native_terrain(t_terrain_type terrain) const
 {
-	DATA(0x009845e8)
+	DATA_AT(0x009845e8)
 	static t_terrain_type const k_native_terrains[] = { k_terrain_grass,    k_terrain_snow,  k_terrain_volcanic,
 		                                                k_terrain_swamp, k_terrain_grass, k_terrain_rough };
 
@@ -539,7 +539,7 @@ void t_creature::process_new_day(t_player* player, bool creatures_grow, t_creatu
 VA(0x0063e3a0, 0x1a)
 int t_creature::get_stoning_chance() const
 {
-	DATA(0x00984600)
+	DATA_AT(0x00984600)
 	static int const k_chances[] = { 250, 100, 50, 20 };
 
 	int level = get_traits().level;

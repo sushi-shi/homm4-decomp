@@ -101,7 +101,7 @@ namespace
 	VA(0x0079eb40, 0x12d)
 	inline t_counted_ptr<t_map_data_map> get_map_data_map_ptr()
 	{
-		DATA(0x00ad3e14)
+		DATA_AT(0x00ad3e14)
 		static t_counted_ptr<t_map_data_map> map_data_map_ptr(new t_map_data_map);
 
 		return map_data_map_ptr;
@@ -289,7 +289,7 @@ namespace
 		static unsigned short magic_nature_color_table[1];
 		static unsigned short might_color_table[1];
 
-		DATA(0x00a73c08)
+		DATA_AT(0x00a73c08)
 		static unsigned short* color_table[k_terrain_count] =
 		{
 			water_color_table,
@@ -321,7 +321,7 @@ namespace
 	{
 		assert(color >= 0 && color < k_player_color_count);
 
-		DATA(0x00ad3dc0)
+		DATA_AT(0x00ad3dc0)
 		static unsigned short                        color_table[k_player_color_count];
 		static t_player_color_table_maintainer const k_maintainer(color_table);
 

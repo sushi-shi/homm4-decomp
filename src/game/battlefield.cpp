@@ -236,26 +236,26 @@ t_combat_action_message const& t_battlefield::t_end_damage_spell_data::get_messa
 	return m_message;
 }
 
-DATA(0x00aa12b8)
+DATA_AT(0x00aa12b8)
 extern t_animation_cache const k_spell_cursor("cursor.combat.cast_spell");
-DATA(0x00aa12b0)
+DATA_AT(0x00aa12b0)
 static t_bitmap_group_cache const k_spell_cannot_cast_cursor("cursor.combat.no_cast");
-DATA(0x00aa12a8)
+DATA_AT(0x00aa12a8)
 static t_bitmap_group_cache const k_blocked_cursor("cursor.blocked");
-DATA(0x00aa12a0)
+DATA_AT(0x00aa12a0)
 static t_bitmap_group_cache const k_info_cursor("cursor.combat.info");
-DATA(0x00aa1298)
+DATA_AT(0x00aa1298)
 static t_bitmap_group_cache const k_normal_cursor("cursor.combat.normal");
-DATA(0x00aa1290)
+DATA_AT(0x00aa1290)
 static t_bitmap_group_cache const k_walk_cursor("cursor.combat.walk");
-DATA(0x00aa1288)
+DATA_AT(0x00aa1288)
 static t_bitmap_group_cache const k_fly_cursor("cursor.combat.fly");
-DATA(0x00aa1280)
+DATA_AT(0x00aa1280)
 static t_bitmap_group_cache const k_shoot_cursor("cursor.combat.shoot");
-DATA(0x00aa1278)
+DATA_AT(0x00aa1278)
 static t_bitmap_group_cache const k_tower_cursor("cursor.combat.tower");
 
-DATA(0x00aa11f8)
+DATA_AT(0x00aa11f8)
 static t_bitmap_group_cache const k_melee_cursors[k_melee_cursor_count] =
 {
 	t_bitmap_group_cache("cursor.combat.melee.northeast"),
@@ -309,7 +309,7 @@ static t_cached_ptr<t_combat_castle> get_castle(t_town_image_level level, t_town
 	return result;
 }
 
-DATA(0x00aa1158)
+DATA_AT(0x00aa1158)
 static t_pointer_cache<t_combat_castle> const k_garrison_castle("garrison.garrison"); // for a place that is no town
 
 VA(0x00560790, 0x39)
@@ -427,18 +427,19 @@ static void draw_moat(t_battlefield_terrain_map& map, int start, int end)
 	map.set_river_height();
 }
 
-DATA(0x00aa1140)
+DATA_AT(0x00aa1140)
 static t_external_string const k_text_damage_range_1("text_damage_range_1");
-DATA(0x00aa1128)
+DATA_AT(0x00aa1128)
 static t_external_string const k_text_damage_range_2("text_damage_range_2");
 
 VA(0x0055f840, 0x4b2)
 t_battlefield::t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed)
 	: t_idle_processor(0, 20), m_escape_data(&escape_data)
 {
-	t_window* main_window = t_window::get_main_window();
+	// Chosen for the match, not proven: the name.
+	t_window* window = t_window::get_main_window();
 
-	m_view_size = compute_view_size_id(main_window->get_client_rect().bottom_right());
+	m_view_size = compute_view_size_id(window->get_client_rect().bottom_right());
 	m_armies[0] = attacker;
 	m_armies[1] = defender;
 	initialize(seed);
@@ -1457,19 +1458,18 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 		t_rational<int>                  edge = height + (bottom - height) * distance / s_half_cell_width;
 
 		if (point.y < edge)
-		{
-			result = cell;
-			return true;
-		}
+			break;
 		if (is_left)
 			cell.row++;
 		else
 			cell.column++;
-		height = bottom;
 		is_left = !is_left;
+		height = bottom;
 		distance = s_half_cell_width - distance;
 		corner.y += 8;
 	}
+	result = cell;
+	return true;
 }
 
 VA(0x00564b80, 0x180)
@@ -1763,15 +1763,15 @@ void t_battlefield::set_cursor_mode(t_combat_cursor_mode mode)
 	m_combat_window->set_cursor_mode(mode);
 }
 
-DATA(0x00aa10e8)
+DATA_AT(0x00aa10e8)
 static t_external_string const k_text_melee("melee.combat");
-DATA(0x00aa10d0)
+DATA_AT(0x00aa10d0)
 static t_external_string const k_text_ranged("ranged.combat");
-DATA(0x00aa10b8)
+DATA_AT(0x00aa10b8)
 static t_external_string const k_text_move("move.combat");
-DATA(0x00aa10a0)
+DATA_AT(0x00aa10a0)
 static t_external_string const k_text_cast_spell("cast_spell.combat");
-DATA(0x00aa1088)
+DATA_AT(0x00aa1088)
 static t_external_string const k_text_strike_and_return("strike_and_return.misc");
 
 VA(0x00565d30, 0x4bf)
@@ -1792,7 +1792,7 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
-DATA(0x00a58c44)
+DATA_AT(0x00a58c44)
 static char const* k_message_icon_names[k_message_icon_count]
 	= { "damage", "death", "heal", "stoned", "angel", "spell_points", "good_luck", "bad_luck", "shield" };
 
@@ -1860,7 +1860,7 @@ void t_battlefield::add_damage_text(t_combat_creature const& creature, int damag
 	{
 		text = format_string("-%i", damage);
 		text_window = new t_text_window(font, t_screen_point(0, 0), window, text, color);
-		size = text_window->get_screen_rect().size();
+		size = text_window->get_client_rect().size();
 		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		add_message_icon(*this, icon, text_window, window);
 	}
@@ -2054,7 +2054,7 @@ void t_battlefield::add_prompt(t_combat_creature& creature, std::string const& t
 	window->fit_to_parent_rect();
 }
 
-DATA(0x00aa1048)
+DATA_AT(0x00aa1048)
 static t_external_string const k_combat_action_regenerate_ability("combat_action.regenerate_ability");
 
 // Retail bug: the text of the ability says that all hit points come back. For the Troll with its 45
@@ -2129,7 +2129,7 @@ void t_battlefield::remote_action_started(unsigned long action_id)
 	}
 }
 
-DATA(0x00a58c68)
+DATA_AT(0x00a58c68)
 static t_spell k_incapacitating_spells[]
 	= { k_spell_blind, k_spell_stun, k_spell_terror, k_spell_confusion, k_spell_summon_stinkbug };
 
@@ -2282,9 +2282,9 @@ int t_battlefield::get_ranged_damage(t_combat_creature const& creature, t_combat
 	return damage;
 }
 
-DATA(0x00aa1030)
+DATA_AT(0x00aa1030)
 static t_external_string const k_combat_action_ranged_attack("combat_action.ranged_attack");
-DATA(0x00aa1018)
+DATA_AT(0x00aa1018)
 static t_external_string const k_combat_action_ranged_retaliation("combat_action.ranged_retaliation");
 
 VA(0x00568900, 0x2b8)
@@ -2622,7 +2622,7 @@ namespace
 
 }
 
-DATA(0x00aa1000)
+DATA_AT(0x00aa1000)
 static t_external_string const k_combat_action_block("combat_action.block");
 
 VA(0x0056a710, 0x395)
@@ -2683,7 +2683,7 @@ void t_battlefield::missile_strike(t_counted_ptr<t_combat_creature> attacker, t_
 	case k_creature_none:
 	case k_creature_catapult:
 	{
-		DATA(0x00aa0fc8)
+		DATA_AT(0x00aa0fc8)
 		static t_combat_actor_model_cache_set s_fireball_models("spells.fireball");
 
 		if (attacker->get_creature_type() != k_creature_none || attacker->has_ability(k_ability_area_effect))
@@ -3207,7 +3207,8 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	point = attacker.get_footprint_center(position);
 	start = point;
 	distance = target.get_object()->get_footprint_center(target_position) - point;
-	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + k_breath_range * 2) * 8;
+	limit = attacker.get_attack_range() * 2 + attacker.get_footprint_size() + k_breath_range * 2;
+	limit *= 8;
 	sign = sign_of(distance);
 	distance = abs(distance);
 	length = distance.column;
@@ -3254,7 +3255,7 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	return result;
 }
 
-DATA(0x00aa0fb0)
+DATA_AT(0x00aa0fb0)
 static t_external_string const k_combat_action_fire_resistance("combat_action.fire_resistance");
 
 VA(0x0056dbf0, 0x318)
@@ -3336,9 +3337,9 @@ void t_battlefield::show_multi_attack_targets(t_combat_creature& creature, t_att
 	select_targets(targets);
 }
 
-DATA(0x00aa0f98)
+DATA_AT(0x00aa0f98)
 static t_external_string const k_combat_action_melee_attack("combat_action.melee_attack");
-DATA(0x00aa0f80)
+DATA_AT(0x00aa0f80)
 static t_external_string const k_combat_action_melee_retaliation("combat_action.melee_retaliation");
 
 // Evidence: the debug build has an assert between the message and the direction: the 24 bytes
@@ -3702,7 +3703,7 @@ bool t_battlefield::get_attack_angle(t_screen_point point, t_attackable_object* 
 	return true;
 }
 
-DATA(0x00aa0f68)
+DATA_AT(0x00aa0f68)
 static t_external_string const k_text_attack("attack.combat");
 
 VA(0x0056fc20, 0x33e)
@@ -4011,7 +4012,7 @@ int t_battlefield::get_range_factor(t_combat_creature const& creature, t_combat_
 	return factor;
 }
 
-DATA(0x00aa0f50)
+DATA_AT(0x00aa0f50)
 static t_external_string const k_text_throw_boulder("throw_boulder.combat");
 
 VA(0x00570bd0, 0x31c)
@@ -4151,9 +4152,9 @@ void t_battlefield::set_cursor_frame(t_map_point_2d const& position, t_bitmap_cu
 		cursor.set_frame(format_string("%i", turns));
 }
 
-DATA(0x00aa0f38)
+DATA_AT(0x00aa0f38)
 static t_external_string const k_text_move_here("move_here.misc");
-DATA(0x00aa0f20)
+DATA_AT(0x00aa0f20)
 static t_external_string const k_text_fly_here("fly_here.misc");
 
 VA(0x005718a0, 0x197)
@@ -4486,7 +4487,7 @@ void t_battlefield::cancel_spell()
 	set_buttons();
 }
 
-DATA(0x00aa0f08)
+DATA_AT(0x00aa0f08)
 static t_external_string const k_text_adventure_only("adventure_only.spells");
 
 VA(0x00572800, 0x38e)
@@ -4521,7 +4522,7 @@ void t_battlefield::open_spellbook(t_window* window)
 		hide_movement_shading();
 }
 
-DATA(0x00aa0ef0)
+DATA_AT(0x00aa0ef0)
 static t_external_string const k_combat_action_defend("combat_action.defend");
 
 VA(0x00572ca0, 0xe7)
@@ -4536,7 +4537,7 @@ void t_battlefield::defend()
 	update_state();
 }
 
-DATA(0x00aa0ed8)
+DATA_AT(0x00aa0ed8)
 static t_external_string const k_combat_action_wait("combat_action.wait");
 
 VA(0x00572ea0, 0xe3)
@@ -5241,7 +5242,7 @@ void t_battlefield::add_action(t_handler action, bool is_first)
 		m_delayed_actions.push_back(action);
 }
 
-DATA(0x00aa0ec0)
+DATA_AT(0x00aa0ec0)
 static t_external_string const k_combat_action_magic_resistance("combat_action.magic_resistance");
 
 VA(0x00575dc0, 0x1a6)
@@ -6405,7 +6406,7 @@ void t_battlefield::surrender()
 		m_combat_window->force_combat_termination(k_combat_result_attacker_surrendered);
 }
 
-DATA(0x00aa0ea8)
+DATA_AT(0x00aa0ea8)
 static t_external_string const k_text_shackles_prevent_retreat("shackles_prevent_retreat.misc");
 
 VA(0x00579bd0, 0x15a)
@@ -6442,21 +6443,21 @@ bool t_battlefield::shackles_of_war_present(std::string* text) const
 	return false;
 }
 
-DATA(0x00aa0e90)
+DATA_AT(0x00aa0e90)
 static t_external_string const k_no_town_after_retreat("no_town_after_retreat.combat");
-DATA(0x00aa0e78)
+DATA_AT(0x00aa0e78)
 static t_external_string const k_text_no_retreat_from_town("no_retreat_from_town.combat");
-DATA(0x00aa0e60)
+DATA_AT(0x00aa0e60)
 static t_external_string const k_town_blocked_by_enemy_retreat("town_blocked_by_enemy_retreat.combat");
-DATA(0x00aa0e48)
+DATA_AT(0x00aa0e48)
 static t_external_string const k_town_blocked_retreat("town_blocked_retreat.combat");
-DATA(0x00aa0e30)
+DATA_AT(0x00aa0e30)
 static t_external_string const k_wish_to_retreat("wish_to_retreat.combat");
-DATA(0x00aa0e18)
+DATA_AT(0x00aa0e18)
 static t_external_string const k_text_concede("concede.combat"); // Dead in retail (never read)
-DATA(0x00aa0e00)
+DATA_AT(0x00aa0e00)
 static t_external_string const k_text_no_heroes("no_heroes.misc");
-DATA(0x00aa0de8)
+DATA_AT(0x00aa0de8)
 static t_external_string const k_text_town_too_close("town_too_close.combat");
 
 VA(0x0057a5b0, 0x5dc)
@@ -6530,17 +6531,17 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 	return false;
 }
 
-DATA(0x00aa0dd0)
+DATA_AT(0x00aa0dd0)
 static t_external_string const k_no_surrender_to_neutral("no_surrender_to_neutral.misc");
-DATA(0x00aa0db8)
+DATA_AT(0x00aa0db8)
 static t_external_string const k_no_town_after_surrender("no_town_after_surrender.combat");
-DATA(0x00aa0da0)
+DATA_AT(0x00aa0da0)
 static t_external_string const k_town_blocked_by_enemy_surrender("town_blocked_by_enemy_surrender.combat");
-DATA(0x00aa0d88)
+DATA_AT(0x00aa0d88)
 static t_external_string const k_town_blocked_surrender("town_blocked_surrender.combat");
-DATA(0x00aa0d70)
+DATA_AT(0x00aa0d70)
 static t_external_string const k_wish_to_surrender("wish_to_surrender.combat");
-DATA(0x00aa0d58)
+DATA_AT(0x00aa0d58)
 static t_external_string const k_text_insufficient_gold("insufficient_gold.combat");
 
 VA(0x0057b1f0, 0x5f4)
@@ -6659,7 +6660,7 @@ void t_battlefield::add_gate(t_stationary_combat_object* gate)
 
 // Whoever strikes down from the wall does so many times the damage, whoever strikes up so many
 // times less. One for each level of the castle.
-DATA(0x0097cb68)
+DATA_AT(0x0097cb68)
 static double const k_castle_wall_bonuses[] = { 1.0, 1.25, 1.5, 2.0 };
 
 VA(0x0057ba30, 0xb)

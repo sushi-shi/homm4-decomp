@@ -23,9 +23,9 @@
 #include <algorithm>
 #include <ctype.h>
 
-DATA(0x00ac1960)
+DATA_AT(0x00ac1960)
 static t_bitmap_group_cache const k_bitmaps("dialog.recruit");
-DATA(0x00ac1950)
+DATA_AT(0x00ac1950)
 t_button_cache g_max_button("button.max");
 
 VA(0x007f5b00, 0x1ce)
@@ -278,11 +278,11 @@ void t_recruit_dialog::create_icons()
 	window = new t_bitmap_layer_window(layer, origin, this);
 }
 
-DATA(0x00ac1938)
+DATA_AT(0x00ac1938)
 static t_external_string const k_text_available("Available.recruit");
-DATA(0x00ac1920)
+DATA_AT(0x00ac1920)
 static t_external_string const k_text_total_cost("Total_Cost.recruit");
-DATA(0x00ac1908)
+DATA_AT(0x00ac1908)
 static t_external_string const k_text_recruit("Recruit.recruit");
 
 static int const k_creature_font_size = 14; // of the statistics of the creature
@@ -418,9 +418,9 @@ void t_recruit_dialog::set_cost_windows(std::vector<t_text_window*>& texts, t_ma
 	}
 }
 
-DATA(0x00ac18f0)
+DATA_AT(0x00ac18f0)
 static t_external_string const k_text_recruit_creatures("recruit_creatures.recruit");
-DATA(0x00ac18d8)
+DATA_AT(0x00ac18d8)
 static t_external_string const k_text_cost_per("cost_per.recruit"); // Dead in retail (never read)
 
 VA(0x007fa510, 0x8eb)

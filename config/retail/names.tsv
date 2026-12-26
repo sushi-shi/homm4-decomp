@@ -1,6 +1,6 @@
 # Names found by hand that no source line can claim: functions and data of
 # vendor code, and compiler-generated functions that homm4-symbols does not name.
-# What stands in src/game is claimed there, with VA(address, size) or DATA(address).
+# What stands in src/game is claimed there, with VA(address, size) or DATA_AT(address).
 # unit: the unit of a static, or `-` for a name that every unit may use.
 rva	kind	unit	name
 0x49b0	function	-	?g_default_body_ref@?$t_copy_on_write_ptr@Vt_impl@abstract_adv_actor_details@@@@$E

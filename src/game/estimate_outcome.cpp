@@ -22,7 +22,7 @@ enum t_estimated_outcome
 	k_outcome_count
 };
 
-DATA(0x00aba6b8)
+DATA_AT(0x00aba6b8)
 static t_external_string const k_text_outcome[k_outcome_count] =
 {
 	t_external_string("severe_loss.outcome"),

@@ -6,39 +6,39 @@
 
 namespace
 {
-	DATA(0x00ac005c)
+	DATA_AT(0x00ac005c)
 	ASI_ERROR ASI_error;
-	DATA(0x00ac0058)
+	DATA_AT(0x00ac0058)
 	ASI_STREAM_OPEN ASI_stream_open;
-	DATA(0x00ac0054)
+	DATA_AT(0x00ac0054)
 	ASI_STREAM_PROCESS ASI_stream_process;
-	DATA(0x00ac0050)
+	DATA_AT(0x00ac0050)
 	ASI_STREAM_SEEK ASI_stream_seek;
-	DATA(0x00ac004c)
+	DATA_AT(0x00ac004c)
 	ASI_STREAM_CLOSE ASI_stream_close;
-	DATA(0x00ac0048)
+	DATA_AT(0x00ac0048)
 	ASI_STREAM_ATTRIBUTE ASI_stream_attribute;
-	DATA(0x00ac0044)
+	DATA_AT(0x00ac0044)
 	ASI_STREAM_SET_PREFERENCE ASI_stream_set_preference;
 
-	DATA(0x00ac0040)
+	DATA_AT(0x00ac0040)
 	HPROVIDER mp3_decoder;
 
-	DATA(0x00ac003c)
+	DATA_AT(0x00ac003c)
 	HATTRIB request_rate_function;
-	DATA(0x00ac0038)
+	DATA_AT(0x00ac0038)
 	HATTRIB request_sample_bits_function;
-	DATA(0x00ac0034)
+	DATA_AT(0x00ac0034)
 	HATTRIB request_channels_function;
-	DATA(0x00ac0030)
+	DATA_AT(0x00ac0030)
 	HATTRIB request_layer_function;
 
-	DATA(0x00a73ee8)
+	DATA_AT(0x00a73ee8)
 	RIB_INTERFACE_ENTRY ASICODEC[] = {
 		FN(ASI_error),
 	};
 
-	DATA(0x00a73ef8)
+	DATA_AT(0x00a73ef8)
 	RIB_INTERFACE_ENTRY miles_function_table[] = {
 		FN(ASI_stream_attribute),
 		FN(ASI_stream_open),
@@ -58,11 +58,11 @@ namespace
 // Evidence: every release from 1.0 on has one byte here that nothing refers to, in front of the two
 // flags of the class. All three lie behind the function pointers, so they were written with
 // `= false`, in this order. The map of the debug build does not list this one, so it was static.
-DATA(0x00ac0060)
+DATA_AT(0x00ac0060)
 static bool g_is_initialized = false;
-DATA(0x00ac0061)
+DATA_AT(0x00ac0061)
 bool t_mp3_stream::g_ASI_is_intitalized = false;
-DATA(0x00ac0062)
+DATA_AT(0x00ac0062)
 bool t_mp3_stream::g_Miles_is_initialized = false;
 
 VA(0x007a3db0, 0x7)

@@ -15,11 +15,11 @@
 #include "streambuf_operators.h"
 #include "zlib.h"
 
-DATA(0x00ac01a8)
+DATA_AT(0x00ac01a8)
 std::ofstream g_network_send_log;
-DATA(0x00ac0118)
+DATA_AT(0x00ac0118)
 std::ofstream g_network_receive_log;
-DATA(0x00ac0236)
+DATA_AT(0x00ac0236)
 bool g_network_log_enabled = false;
 
 VA(0x007aa580, 0x240)

@@ -144,6 +144,8 @@ are in them.
   since Winds of War its own opening film to see again. `t_campaign_file_ref::read` `0x005AD240`, `0x00773620`
 - **Heroes go on into another campaign.** What they carry is kept in a file of its own, and there are messages if it is
   missing or cannot be written (`campaign.carryin_data_not_available`, `campaign.carryout_data_save_failed`). (2.2)
+- **"Change owner" in a script of an army** takes the army from whoever has it. In the first release and in 1.1 it did
+  nothing to an army that had an owner. `t_script_change_owner::execute` `0x00823D50` (2.2)
 - **A choice of the color** in front of a scenario, for campaigns that offer it. `0x005ADC90` (Winds of War)
 - **Whether guards may move** is chosen in front of the first scenario of a campaign, and no longer in front of the
   others. (1.3)
@@ -199,6 +201,7 @@ and nearly all of the errors are there, too: no patch found them. This section h
 | the spells of the guild do not come when one learns the skill at the University | 2.0 |
 | a summoned creature that finds no room fails without a word | 2.2 |
 | the treasure of the Oracles can lie where nobody can dig | 2.2 |
+| once Enter has moved an army, each later release of the key on the map moves the army again, also when Enter only closed a window. `0x004BE660` | 2.2 |
 | a double shot with one shot left | Winds of War |
 | the illusion of a Phoenix rises | Winds of War |
 | a Guardian Angel brings back those whom Disintegrate has destroyed | Winds of War |

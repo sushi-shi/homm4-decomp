@@ -558,7 +558,11 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	init(parent->get_client_rect());
 	m_scroll_cursor.create(k_scroll_cursor.get());
 	m_sample_cursor = new t_mouse_window(t_screen_point(0, 0));
-	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
+	// Chosen for the match, not proven: the debug build keeps the answer of this new in a local
+	// of 4 bytes that nothing reads; the name is ours.
+	t_animated_window* animation =
+		new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
+
 	set_cursor(m_sample_cursor);
 	suspend_idle_processing();
 }
@@ -1535,14 +1539,15 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_resources_bar = new t_button(origin, this);
 		m_resources_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::resources_bar_clicked));
 		resources_layer = m_bitmaps->find("resources_background");
-		m_resources_bar->set_released_image(
-			new t_bitmap_layer_window(resources_layer, origin, m_resources_bar.get()));
+		window = new t_bitmap_layer_window(resources_layer, origin, m_resources_bar);
+		m_resources_bar->set_released_image(window);
 		m_resources_bar->set_visible(false);
 		m_non_permanent_windows.push_back(m_resources_bar);
 		m_gold_bar = new t_button(origin, this);
 		m_gold_bar->set_click_handler(bound_handler(*this, &t_adventure_frame::gold_bar_clicked));
 		gold_layer = m_bitmaps->find("gold_background");
-		m_gold_bar->set_released_image(new t_bitmap_layer_window(gold_layer, origin, m_gold_bar.get()));
+		window = new t_bitmap_layer_window(gold_layer, origin, m_gold_bar);
+		m_gold_bar->set_released_image(window);
 		m_non_permanent_windows.push_back(m_gold_bar);
 	}
 	window = new t_bitmap_layer_window(m_bitmaps->find("top"), origin, this);
@@ -1564,11 +1569,15 @@ void t_adventure_frame::set_resolution(int resolution)
 	m_non_permanent_windows.push_back(window);
 	create_adventure_map_window();
 
-	t_screen_point right_origin;
-
-	right_origin = to_client(m_right_window->get_screen_rect().top_left());
+	// From here on origin is that of the right window, which is why the icons below are placed
+	// with a point of their own.
+	//
+	// Evidence: the debug build has no second point: its frame is 8 bytes smaller, and the answer
+	// of to_client is copied into the local that the head declares. The code of Complete is the
+	// same with either, that of the Chinese edition is nearer with this one.
+	origin = to_client(m_right_window->get_screen_rect().top_left());
 	create_buttons();
-	m_creature_details.create(m_bitmaps, m_right_window, right_origin, m_right_window, right_origin);
+	m_creature_details.create(m_bitmaps, m_right_window, origin, m_right_window, origin);
 
 	t_help_block const& help = get_help_block("shared");
 
@@ -1592,9 +1601,9 @@ void t_adventure_frame::set_resolution(int resolution)
 	if (resolution == 800)
 	{
 		set_visible_materials(m_materials, false);
-		m_materials.init(m_bitmaps, &m_map->get_local_player(), resources_layer->get_rect().top_left(), m_resources_bar.get());
+		m_materials.init(m_bitmaps, &m_map->get_local_player(), resources_layer->get_rect().top_left(), m_resources_bar);
 		set_visible_materials(m_gold, true);
-		m_gold.init(m_bitmaps, &m_map->get_local_player(), gold_layer->get_rect().top_left(), m_gold_bar.get());
+		m_gold.init(m_bitmaps, &m_map->get_local_player(), gold_layer->get_rect().top_left(), m_gold_bar);
 	}
 	else
 		m_materials.init(m_bitmaps, &m_map->get_local_player(), right_layer->get_rect().top_left(), m_right_window);
@@ -1603,16 +1612,16 @@ void t_adventure_frame::set_resolution(int resolution)
 	t_screen_rect frame_rect;
 
 	rect = m_bitmaps->find("town_scrollbar")->get_rect();
-	m_town_scrollbar = new t_scrollbar(rect.top_left() - right_origin, rect.height(), m_right_window, 0, 0, true);
+	m_town_scrollbar = new t_scrollbar(rect.top_left() - origin, rect.height(), m_right_window, 0, 0, true);
 	rect = m_bitmaps->find("army_scrollbar")->get_rect();
-	m_army_scrollbar = new t_scrollbar(rect.top_left() - right_origin, rect.height(), m_right_window, 0, 0, true);
+	m_army_scrollbar = new t_scrollbar(rect.top_left() - origin, rect.height(), m_right_window, 0, 0, true);
 
 	t_player& player = m_map->get_local_player();
 
 	rect = m_bitmaps->find("town_list")->get_rect();
 	frame_rect = g_small_town_list_bitmaps.get()->find("frame")->get_rect();
 	rect.right = rect.left + frame_rect.width();
-	m_town_list = new t_town_list_window(rect - right_origin, m_right_window, true);
+	m_town_list = new t_town_list_window(rect - origin, m_right_window, true);
 	m_town_list->set_select_handler(add_2nd_argument(bound_handler(*this, &t_adventure_frame::select_town), true));
 	m_town_list->set_double_click_handler(bound_handler(*this, &t_adventure_frame::show_town_dialog));
 	m_town_list->set_map(*m_map);
@@ -1635,7 +1644,7 @@ void t_adventure_frame::set_resolution(int resolution)
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_adventure_frame::creature_double_click));
 		m_army_window->set_change_handler(bound_handler(*this, &t_adventure_frame::creature_array_changed));
 	}
-	m_scroll_position = m_bitmaps->find("day_scroll")->get_rect().top_left() - right_origin;
+	m_scroll_position = m_bitmaps->find("day_scroll")->get_rect().top_left() - origin;
 	m_day_window = new t_day_scroll_window;
 	m_day_window->init(m_scroll_position, m_right_window, m_map->get_day());
 	if (m_player_window != 0)
@@ -1654,7 +1663,7 @@ void t_adventure_frame::set_resolution(int resolution)
 	rect = m_bitmaps->find("hero_list")->get_rect();
 	frame_rect = g_army_rings.get()->find("army_frame")->get_rect();
 	rect.right = rect.left + frame_rect.width();
-	m_army_list = new t_army_list_window(rect - right_origin, m_right_window, false);
+	m_army_list = new t_army_list_window(rect - origin, m_right_window, false);
 	m_army_list->set_select_handler(bound_handler(*this, &t_adventure_frame::select_army));
 	m_army_list->set_double_click_handler(bound_handler(*this, &t_adventure_frame::show_army_dialog));
 	m_army_list->set_army_array(player.get_armies());

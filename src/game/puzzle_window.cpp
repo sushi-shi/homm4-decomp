@@ -80,8 +80,8 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	t_text_window*        text_window;
 	t_button*             button;
 	int                   i;
-	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
-	// name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
 	int                   index;
 	t_help_block const&   help = get_help_block("puzzle_map");
 

@@ -1,6 +1,4 @@
 /* What SmartHeap asks of Windows: memory, locks, and pools that several processes share. */
-#include "va.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -9,12 +7,12 @@
 
 #define SMALLEST_SHARED 0x40000
 
-static void* __fastcall shi_findSharedAddress(void* address, unsigned long size, unsigned long processes,
+void* __fastcall shi_findSharedAddress(void* address, unsigned long size, unsigned long processes,
 	unsigned long* process_ids);
-static void* __fastcall shi_findAddrInProcess(HANDLE process, char* at, unsigned long size, char* end, unsigned long* length);
-static int __fastcall shi_putSharedPoolMapping(char const* name, t_pool* pool, unsigned long processes,
+void* __fastcall shi_findAddrInProcess(HANDLE process, char* at, unsigned long size, char* end, unsigned long* length);
+int __fastcall shi_putSharedPoolMapping(char const* name, t_pool* pool, unsigned long processes,
 	unsigned long* process_ids);
-static void __fastcall shi_genMutexName(t_pool* pool, char* name);
+void __fastcall shi_genMutexName(t_pool* pool, char* name);
 
 DATA_AT(0x00a88fe8)
 long shi_initPoolReaders = -1;
@@ -26,25 +24,25 @@ DATA_AT(0x00ad30d0)
 static CRITICAL_SECTION _shi_mutexDefpool;
 
 DATA_AT(0x00ad30ec)
-int _shi_mutexGlobalInit;
+int _shi_mutexGlobalInit = 0;
 
 DATA_AT(0x00ad30f0)
-int _shi_mutexMovInit;
+int _shi_mutexMovInit = 0;
 
 DATA_AT(0x00ad30f4)
-long _shi_mutexMovLockCount;
+long _shi_mutexMovLockCount = 0;
 
 DATA_AT(0x00ad30f8)
-HANDLE shi_mutexPoolInit;
+HANDLE shi_mutexPoolInit = 0;
 
 DATA_AT(0x00ad30fc)
-HANDLE _shi_mutexMov;
+HANDLE _shi_mutexMov = 0;
 
 DATA_AT(0x00ad3100)
-static t_shared* shi_sharedPools;
+static t_shared* shi_sharedPools = 0;
 
 DATA_AT(0x00ad3104)
-t_pool* shi_poolsToFree;
+t_pool* shi_poolsToFree = 0;
 
 DATA_AT(0x00ad4320)
 CRITICAL_SECTION _shi_mutexGlobal;
@@ -475,7 +473,7 @@ int shi_registerRegion(t_pool* pool, unsigned long flags, SECURITY_ATTRIBUTES* s
 
 /* An address where all processes have `size` bytes free. Without a wish the search starts at a random one. */
 VA(0x008dc920, 0x1cb)
-static void* __fastcall shi_findSharedAddress(void* address, unsigned long size, unsigned long processes,
+void* __fastcall shi_findSharedAddress(void* address, unsigned long size, unsigned long processes,
 	unsigned long* process_ids)
 {
 	void* found = 0;
@@ -555,7 +553,7 @@ done:
 }
 
 VA(0x008dcaf0, 0x73)
-static void* __fastcall shi_findAddrInProcess(HANDLE process, char* at, unsigned long size, char* end, unsigned long* length)
+void* __fastcall shi_findAddrInProcess(HANDLE process, char* at, unsigned long size, char* end, unsigned long* length)
 {
 	MEMORY_BASIC_INFORMATION info;
 
@@ -573,7 +571,7 @@ static void* __fastcall shi_findAddrInProcess(HANDLE process, char* at, unsigned
 }
 
 VA(0x008dcb70, 0x8)
-static int __fastcall shi_putSharedPoolMapping(char const* name, t_pool* pool, unsigned long processes,
+int __fastcall shi_putSharedPoolMapping(char const* name, t_pool* pool, unsigned long processes,
 	unsigned long* process_ids)
 {
 	return 1;
@@ -701,7 +699,7 @@ int __fastcall shi_initPoolMutexShr(t_pool* pool, SECURITY_ATTRIBUTES* security)
 }
 
 VA(0x008dce70, 0x38)
-static void __fastcall shi_genMutexName(t_pool* pool, char* name)
+void __fastcall shi_genMutexName(t_pool* pool, char* name)
 {
 	srand(GetCurrentThreadId() ^ (unsigned long)pool);
 	sprintf(name, "SHI%lX", rand() * rand());
@@ -854,7 +852,7 @@ VA(0x008dd230, 0x1e)
 int __cdecl shi_isNT(void)
 {
 	DATA_AT(0x00ad3108)
-	static unsigned long version;
+	static unsigned long version = 0;
 
 	if (!version)
 		version = GetVersion();

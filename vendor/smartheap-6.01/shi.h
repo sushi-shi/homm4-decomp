@@ -19,6 +19,8 @@
 
 #include <windows.h>
 
+#include "../../include/game/va.h"
+
 /* Kinds of pages: places in t_pool.pages, and the last three bits of t_page.magic. */
 #define PAGE_VARIABLE 0             /* blocks of any size */
 #define PAGE_FIXED_SIZE 1           /* blocks of the one size that the pool was given */

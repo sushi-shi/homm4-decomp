@@ -1,6 +1,4 @@
 /* What happens when something goes wrong: the handler of the program is called, or ours. */
-#include "va.h"
-
 #include "shi.h"
 
 #pragma pack(push, 2)

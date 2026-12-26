@@ -12,6 +12,8 @@
 
     source --[cc-debug]--> build/debug/U.obj      only when `homm4 sema shape` asks for it
 
+A unit that is all data ends with its claims: `homm4 link` shows whether it is right.
+
 A stage is one command with its inputs and outputs here. It writes an output
 only when the bytes change, and ninja then stops there (`restat`).
 
@@ -62,7 +64,7 @@ def neighbours(units: list[str]) -> list[str]:
         return []
     owner = {rva: unit for unit, source in project.sources().items() for rva in model.claims_of(source.path)}
     found = set()
-    for unit in units:
+    for unit in filter(tables.has_code, units):
         for symbol in coff.Coff.read(targets.RAW / f"{unit}.obj").symbols:
             if match := re.fullmatch(r"(fn|data)_([0-9a-f]+)", symbol.name):
                 rva = int(match[2], 16) - 0x400000
@@ -106,6 +108,9 @@ def graph(units: list[str]) -> str:
                                     tables.LINK_ORDER, tables.RUNTIME_MAP, tables.BY_HAND, tables.SMARTHEAP, tables.FOLDS,
                                     tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv"])
     for unit in units:
+        if not tables.has_code(unit):
+            ninja.build(unit, "phony", name(claims.CLAIMS / f"{unit}.tsv"))
+            continue
         pair = [normalize.NORMALIZED / side / f"{unit}.obj" for side in ("base", "target")]
         stage("normalize", [*pair, normalize.FINDINGS / f"{unit}.tsv"],
               [cc.BASE / f"{unit}.obj", targets.RAW / f"{unit}.obj", model.OUTPUT, targets.FUNCLETS, tables.FUNCTIONS], unit)
@@ -121,14 +126,14 @@ def configure(fast: list[str] | None = None) -> Path:
     if problems := layers.back_edges():
         raise SystemExit("[configure] the packages of scripts/homm4 are out of order (layers.py):\n  "
                          + "\n  ".join(problems))
-    known = {unit.unit for unit in tables.link_order()}
+    known = {unit.unit for unit in tables.link_order()} | tables.smartheap_units().keys()
     if strangers := [unit for unit in project.sources() if unit not in known]:
         raise SystemExit(f"[configure] config/units.toml has units that link-order.tsv does not: {', '.join(strangers)}")
     if fast is None:
         units = list(project.sources())
         tsv.write_if_changed(OBJDIFF, (json.dumps({
             "build_base": False, "build_target": False, "watch_patterns": ["*.obj"], "options": report.OPTIONS,
-            "units": [report.entry(unit) for unit in units]}, indent=2) + "\n").encode())
+            "units": [report.entry(unit) for unit in units if tables.has_code(unit)]}, indent=2) + "\n").encode())
     else:
         if strangers := [unit for unit in fast if unit not in project.sources()]:
             raise SystemExit(f"[configure] config/units.toml has no unit {', '.join(strangers)}")
@@ -142,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     argparse.ArgumentParser(prog="homm4 configure", description=__doc__,
                             formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
     configure()
-    print(f"configure: {len(project.sources())} VC6 units -> {GRAPH.relative_to(ROOT)} + {OBJDIFF.relative_to(ROOT)}")
+    print(f"configure: {len(project.sources())} units -> {GRAPH.relative_to(ROOT)} + {OBJDIFF.relative_to(ROOT)}")
     return 0
 
 

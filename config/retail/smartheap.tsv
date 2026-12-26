@@ -4,7 +4,7 @@
 # 6.00.3 and 6.01.3, from the debugging DLL HA312W32.DLL, and from the decompilation of LEGO Island, which was linked with an older
 # library. Names, lengths and counts only: nothing here is the vendor's code or text.
 #
-# object, unit   the number in stand-ins.tsv and the object's name; `-` where no library has such an object
+# object, unit   the number in stand-ins.tsv and the object's name. No library has an object like shi_new, a name of ours.
 # position       in the object, the dropped ones counted in. 5.0 and 1996 keep the order that the program shows.
 # name           `-`: the vendor's name is not known
 # rva            `-`: LINK dropped the function. The length and the relocations of the others are in functions.tsv and relocs.tsv.
@@ -34,22 +34,22 @@ object	unit	position	name	rva	length	relocs	state	refers_to
 4	heap	5	@_shi_initPageHeaders@4	0x4d9bc0	-	-	certain	-
 4	heap	6	@shi_allocPageHeader@4	0x4d9db0	-	-	certain	-
 4	heap	7	@shi_freePageHeader@8	0x4d9de0	-	-	certain	-
-4	heap	8	@_shi_newPage@16	0x4d9df0	-	-	certain	-
+4	heap	8	@_shi_newPage@20	0x4d9df0	-	-	certain	-
 4	heap	9	@_shi_deletePage@8	0x4da0d0	-	-	certain	-
 4	heap	10	@_shi_initPageExternal@8	0x4da250	-	-	certain	-
 4	heap	11	@_shi_allocExternal@12	0x4da270	-	-	certain	-
-4	heap	12	@_shi_freeExternal@4	0x4da320	-	-	certain	-
+4	heap	12	@_shi_freeExternal@8	0x4da320	-	-	certain	-
 4	heap	13	@_shi_initPageFS@12	0x4da340	-	-	certain	-
 4	heap	14	@_shi_initLinksFS@12	0x4da370	-	-	certain	-
 4	heap	15	_MemAllocFS@4	-	160	6	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 @_shi_allocFS@4 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
-4	heap	16	@_shi_allocFS@4	-	208	4	6.01	@_shi_newPage@16 @_shi_invokeErrorHandler1@8
+4	heap	16	@_shi_allocFS@4	-	208	4	6.01	@_shi_newPage@20 @_shi_invokeErrorHandler1@8
 4	heap	17	_MemFreeFS@4	-	208	6	6.00	__imp__LeaveCriticalSection@4 @shi_leavePoolMutexShr@4 @_shi_deletePage@8 __imp__EnterCriticalSection@4 @shi_enterPoolMutexShr@4 @_shi_invokeErrorHandler1@8
-4	heap	18	@_shi_freeFS@4	0x4da3d0	-	-	certain	-
+4	heap	18	@_shi_freeFS@8	0x4da3d0	-	-	certain	-
 4	heap	19	@_shi_initPageVariable@8	0x4da410	-	-	certain	-
 4	heap	20	@shi_initPageSmall@8	0x4da4a0	-	-	probable	-
 4	heap	21	-	0x4da4b0	-	-	-	-
 4	heap	22	_MemAllocPtr@12	0x4da4f0	-	-	certain	-
-4	heap	23	@shi_allocSmall@12	-	400	3	6.01	@_shi_allocVar@12 @_shi_newPage@16 @shi_freeSmall@4
+4	heap	23	@shi_allocSmall@12	-	400	3	6.01	@_shi_allocVar@12 @_shi_newPage@20 @shi_freeSmall@4
 4	heap	24	@shi_freeSmall@4	-	48	0	6.01	-
 4	heap	25	_MemPoolSetSmallBlockAllocator@8	-	80	3	6.00	_MemPoolSetSmallBlockSize@8 0x4da5d0 @shi_allocSmall@12
 4	heap	26	_MemPoolSetHighThreads@8	-	16	1	6.01	0x688fc0
@@ -59,7 +59,7 @@ object	unit	position	name	rva	length	relocs	state	refers_to
 4	heap	30	@_shi_allocVar@12	0x4da790	-	-	certain	-
 4	heap	31	@_shi_allocBlock@12	0x4da8d0	-	-	certain	-
 4	heap	32	_MemFreePtr@4	0x4daaa0	-	-	certain	-
-4	heap	33	@_shi_freeVar@4	0x4dab70	-	-	certain	-
+4	heap	33	@_shi_freeVar@8	0x4dab70	-	-	certain	-
 4	heap	34	_MemReAllocPtr@12	0x4dac70	-	-	certain	-
 4	heap	35	@_shi_resizeAny@16	0x4dadb0	-	-	certain	-
 4	heap	36	@_shi_resizeExternal@16	0x4db050	-	-	certain	-
@@ -94,7 +94,7 @@ object	unit	position	name	rva	length	relocs	state	refers_to
 6	shmalloc	10	__msize	0x4dbec0	-	-	certain	-
 6	shmalloc	11	__heapchk	0x4dbed0	-	-	certain	-
 6	shmalloc	12	__heapset	0x4dbef0	-	-	certain	-
-7	-	1	?shi_New@@YAPAXKIPAU_SHI_Pool@@@Z	0x4dbf00	-	-	probable	-
+7	shi_new	1	?shi_New@@YAPAXKIPAU_SHI_Pool@@@Z	0x4dbf00	-	-	probable	-
 8	syswin32	1	@_shi_sysAllocNear@4	0x4dbf70	-	-	probable	-
 8	syswin32	2	@shi_sysReallocNear@8	-	48	4	6.01	__imp__HeapReAlloc@16 __imp__GetProcessHeap@0 @_shi_sysFreeNear@4 @_shi_sysAllocNear@4
 8	syswin32	3	@_shi_sysFreeNear@4	0x4dbf90	-	-	probable	-
@@ -120,7 +120,7 @@ object	unit	position	name	rva	length	relocs	state	refers_to
 8	syswin32	23	@shi_findSharedPool@4	0x4dcd80	-	-	certain	-
 8	syswin32	24	@_shi_getCurrentProcessID@0	-	16	1	1996	__imp__GetCurrentProcessId@0
 8	syswin32	25	@shi_createAndEnterMutexShr@12	0x4dcda0	-	-	certain	-
-8	syswin32	26	@shi_initPoolMutexShr@4	0x4dcde0	-	-	certain	-
+8	syswin32	26	@shi_initPoolMutexShr@8	0x4dcde0	-	-	certain	-
 8	syswin32	27	@shi_genMutexName@8	0x4dce70	-	-	certain	-
 8	syswin32	28	@shi_termPoolMutexShr@4	0x4dceb0	-	-	certain	-
 8	syswin32	29	@shi_enterPoolMutexShr@4	0x4dced0	-	-	certain	-

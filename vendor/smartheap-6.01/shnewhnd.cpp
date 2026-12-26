@@ -1,9 +1,11 @@
 /* The handler that Visual C++'s _set_new_handler sets. */
-#include "va.h"
-
 #include <new.h>
 
 #include "shi.h"
+
+/* The C library's variable for the handler. Nothing in the program reads it: the C library's own object has another one. */
+DATA_AT(0x00ad3120)
+_PNH _pnhHeap = 0;
 
 /* Whether the handler found memory, so that another try is worth it. */
 VA(0x008df1a0, 0x31)

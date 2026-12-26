@@ -1,6 +1,4 @@
 /* Pools: how they begin and end, and their settings. */
-#include "va.h"
-
 #include <string.h>
 
 #include "shi.h"
@@ -9,7 +7,7 @@
 #define FIRST_SIZE max(0x800, SMALLEST_PAGE)
 
 DATA_AT(0x00ad310c)
-t_pool* _shi_poolTerminating;
+t_pool* _shi_poolTerminating = 0;
 
 VA(0x008dd250, 0x20)
 t_pool* __stdcall MemPoolInit(unsigned int flags)
@@ -19,7 +17,7 @@ t_pool* __stdcall MemPoolInit(unsigned int flags)
 
 /* Makes a pool that another process shares one of this task. */
 VA(0x008dd270, 0x8e)
-static t_pool* shi_attachPool(t_pool* pool, char const* name)
+t_pool* shi_attachPool(t_pool* pool, char const* name)
 {
 	int known = 0;
 

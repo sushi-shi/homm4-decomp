@@ -228,7 +228,7 @@ def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
 
 
 def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[list[object]]:
-    """DATA_AT(address) above a variable: the object's symbol with that identifier.
+    """DATA_AT(address) above a variable: the object's symbol with that identifier. A static of a C file is called _shi_regions$S22143.
     A static of a function is called _?s_instance@?1??get@...: the name, then the function's.
     In a constructor it is _?s_instance@?1???0t_table@...: ?0 and the class, in a destructor ?1.
     `files` have functions in the object. Of a header that is only `reached` every inline function may be expanded, and its
@@ -236,7 +236,7 @@ def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[
     names, private = defaultdict(set), set()
     for symbol in object_.symbols:
         if symbol.storage in (coff.EXTERNAL, coff.STATIC) and symbol.type != coff.FUNCTION_TYPE:
-            match = re.match(r"_?\?(\w+)@|_(\w+)$", symbol.name)
+            match = re.match(r"_?\?(\w+)@|_(\w+)(?:\$S\d+)?$", symbol.name)
             if match:
                 names[match[1] or match[2]].add(symbol.name)
                 if symbol.storage == coff.STATIC:

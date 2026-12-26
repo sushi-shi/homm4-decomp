@@ -137,7 +137,7 @@ def runtime() -> dict[str, Path]:
 def objects(images: link_diff.Images) -> Iterator[tuple[str, coff.Coff]]:
     """What LINK reads: the units, and `libcmt/throw` for a member of the runtime's libraries that it loaded."""
     for unit in tables.link_order():
-        if unit.unit in sources() and unit.lib != "zlib":
+        if unit.unit in sources() and unit.lib == "-":
             yield unit.unit, coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
     loaded, names = ({(symbol.library.lower(), getattr(symbol, what)) for symbol in images.symbols} for what in ("object", "name"))
     for library, path in runtime().items():

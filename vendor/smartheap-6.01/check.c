@@ -1,14 +1,12 @@
 /* Looks for damage: in a whole pool, and around one block. */
-#include "va.h"
-
 #include "shi.h"
 
-static int shi_checkBlocks(t_pool* pool);
-static int __fastcall shi_validateFreeListPage(t_page* page, unsigned short kind);
-static int __fastcall shi_validateFreeListsSmall(t_pool* pool);
-static int __fastcall shi_validateFreeListsSmallSize(t_pool* pool);
-static int __fastcall _shi_validateFreeListVar(t_page* page);
-static int __fastcall _shi_validateFreeListFS(t_page* page);
+int shi_checkBlocks(t_pool* pool);
+int __fastcall shi_validateFreeListPage(t_page* page, unsigned short kind);
+int __fastcall shi_validateFreeListsSmall(t_pool* pool);
+int __fastcall shi_validateFreeListsSmallSize(t_pool* pool);
+int __fastcall _shi_validateFreeListVar(t_page* page);
+int __fastcall _shi_validateFreeListFS(t_page* page);
 
 VA(0x008df1e0, 0x96)
 int __stdcall MemPoolCheck(t_pool* pool)
@@ -23,7 +21,7 @@ int __stdcall MemPoolCheck(t_pool* pool)
 }
 
 VA(0x008df280, 0x60)
-static int shi_checkBlocks(t_pool* pool)
+int shi_checkBlocks(t_pool* pool)
 {
 	t_pool_entry entry;
 	int damaged = 0;
@@ -76,7 +74,7 @@ int __fastcall _shi_validateFreeLists(t_pool* pool)
 }
 
 VA(0x008df370, 0x50)
-static int __fastcall shi_validateFreeListPage(t_page* page, unsigned short kind)
+int __fastcall shi_validateFreeListPage(t_page* page, unsigned short kind)
 {
 	int valid = 0;
 
@@ -101,7 +99,7 @@ static int __fastcall shi_validateFreeListPage(t_page* page, unsigned short kind
 
 /* Lets the search for a block find a list that runs in a circle: the second block, or the first if it is the only one. */
 VA(0x008df3c0, 0x42)
-static int __fastcall shi_validateFreeListsSmall(t_pool* pool)
+int __fastcall shi_validateFreeListsSmall(t_pool* pool)
 {
 	unsigned int size;
 	void** block;
@@ -122,7 +120,7 @@ static int __fastcall shi_validateFreeListsSmall(t_pool* pool)
 
 /* Every page of small blocks stands in the ring of its size, and there are as many as the pool has. */
 VA(0x008df410, 0x7b)
-static int __fastcall shi_validateFreeListsSmallSize(t_pool* pool)
+int __fastcall shi_validateFreeListsSmallSize(t_pool* pool)
 {
 	t_page_header* header;
 	t_page* page;
@@ -154,7 +152,7 @@ static int __fastcall shi_validateFreeListsSmallSize(t_pool* pool)
 }
 
 VA(0x008df490, 0xc7)
-static int __fastcall _shi_validateFreeListVar(t_page* page)
+int __fastcall _shi_validateFreeListVar(t_page* page)
 {
 	t_variable* end = (t_variable*)page->end;
 	t_variable* at = end;
@@ -193,7 +191,7 @@ damaged:
 }
 
 VA(0x008df560, 0x34)
-static int __fastcall _shi_validateFreeListFS(t_page* page)
+int __fastcall _shi_validateFreeListFS(t_page* page)
 {
 	if (page->free && *(void**)page->free
 		&& _shi_isBlockInUseFS(page, page->pool, *(void**)page->free) == FREE_LIST_CORRUPT)

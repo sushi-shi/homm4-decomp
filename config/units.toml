@@ -1,5 +1,6 @@
 # The units that have source: which file, which compiler, which flags.
 # Every other unit of config/retail/link-order.tsv has a target only.
+# Those of SmartHeap that hold only data have no place in that table, which goes by .text: config/retail/stand-ins.tsv has them.
 
 [build]
 includes = ["include/game", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include", "vendor/miles-6.1c/include"]
@@ -72,6 +73,14 @@ zlib_o2_mt_fastcall_c = [
   "/TC",
 ]
 
+# SmartHeap: Visual C++ 5.0, which stamps no object. vendor/smartheap-6.01/README.md says what proves the compiler and the flags.
+smartheap_o2_mt = [
+  "/nologo",
+  "/c",
+  "/O2",
+  "/MT",
+]
+
 # The debug build of October 2002, whose linker map config/symbols/shapes.tsv
 # describes. Only `homm4 sema shape` compiles with it.
 game_od_gz_mtd_gx_gr = [
@@ -92,6 +101,7 @@ game_o2_ob2_mt_gx_gr_no_yu = "game_od_gz_mtd_gx_gr"
 game_o2_ob1_mt_gx_gr = "game_od_gz_mtd_gx_gr"
 game_o2_ob2_mt_gx_gr_yc = "game_od_gz_mtd_gx_gr"
 zlib_o2_mt_fastcall_c = "zlib_o2_mt_fastcall_c"
+smartheap_o2_mt = "smartheap_o2_mt"
 
 [[unit]]
 unit = "deflate"
@@ -158,6 +168,114 @@ unit = "inffast"
 source = "vendor/zlib-1.1.3/inffast.c"
 flags = "zlib_o2_mt_fastcall_c"
 compiler = "msvc6-sp3"
+
+[[unit]]
+unit = "shmaljmp"
+source = "vendor/smartheap-6.01/shmaljmp.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "shnew"
+source = "vendor/smartheap-6.01/shnew.cpp"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "defpool"
+source = "vendor/smartheap-6.01/defpool.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "heap"
+source = "vendor/smartheap-6.01/heap.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "info"
+source = "vendor/smartheap-6.01/info.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "shmalloc"
+source = "vendor/smartheap-6.01/shmalloc.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "shi_new"
+source = "vendor/smartheap-6.01/shi_new.cpp"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "syswin32"
+source = "vendor/smartheap-6.01/syswin32.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "pool"
+source = "vendor/smartheap-6.01/pool.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "defsizfs"
+source = "vendor/smartheap-6.01/defsizfs.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "defpagsz"
+source = "vendor/smartheap-6.01/defpagsz.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "defflags"
+source = "vendor/smartheap-6.01/defflags.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "task"
+source = "vendor/smartheap-6.01/task.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "error"
+source = "vendor/smartheap-6.01/error.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "region"
+source = "vendor/smartheap-6.01/region.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "shnewhnd"
+source = "vendor/smartheap-6.01/shnewhnd.cpp"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "check"
+source = "vendor/smartheap-6.01/check.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
+
+[[unit]]
+unit = "iowinapi"
+source = "vendor/smartheap-6.01/iowinapi.c"
+flags = "smartheap_o2_mt"
+compiler = "msvc5.0"
 
 [[unit]]
 unit = "uncompr"

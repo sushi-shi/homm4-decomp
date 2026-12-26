@@ -1,6 +1,4 @@
 /* operator new and delete. */
-#include "va.h"
-
 #include "shi.h"
 
 VA(0x008d98a0, 0x12)

@@ -18,6 +18,7 @@ UNIT_NAMES = RETAIL / "unit-names.tsv"
 FOLDS = RETAIL / "folds.tsv"
 BY_HAND = RETAIL / "names.tsv"
 SMARTHEAP = RETAIL / "smartheap.tsv"
+STAND_INS = RETAIL / "stand-ins.tsv"
 GAPS = RETAIL / "gaps.tsv"
 SYMBOLS = ROOT / "config/symbols"
 CHANGED = ROOT / "config/reviews/debug_map.tsv"
@@ -149,6 +150,24 @@ def by_hand() -> list[tuple[int, str, str, str]]:
 def smartheap() -> dict[int, str]:
     """The vendor's names of the functions of SmartHeap that the program kept."""
     return {int(row["rva"], 16): row["name"] for row in tsv.read(SMARTHEAP) if "-" not in (row["rva"], row["name"])}
+
+
+@cache
+def smartheap_units() -> dict[str, int | None]:
+    """The units of SmartHeap in the order in which LINK loaded their objects, and where the code of each begins: None if it is all data.
+    Those have no place in link-order.tsv."""
+    found: dict[str, int | None] = {}
+    for row in tsv.read(STAND_INS):
+        if row["library"] == "haw32m":
+            found.setdefault(row["unit"], None)
+            if row["section"] == ".text":
+                found[row["unit"]] = int(row["start"], 16)
+    return found
+
+
+def has_code(unit: str) -> bool:
+    """False for a unit that is all data: nothing of it is scored, and it has no place in link-order.tsv."""
+    return smartheap_units().get(unit, 0) is not None
 
 
 @cache

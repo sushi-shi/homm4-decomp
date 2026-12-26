@@ -17,7 +17,7 @@ from homm4.build import configure, marks
 from homm4.cleanliness import debt
 from homm4.compare import normalize
 from homm4.compile import claim_comments
-from homm4.core import hold, tsv
+from homm4.core import hold, tables, tsv
 from homm4.core.project import ROOT
 from homm4.delink import targets
 from homm4.match import status
@@ -75,6 +75,7 @@ def main(argv: list[str] | None = None) -> int:
         ninja(configure.configure(), ["all"])
         return status.summary()
     make(units)
+    units = [unit for unit in units if tables.has_code(unit)]
     status.movements(units)
     for unit in units:
         findings(unit)

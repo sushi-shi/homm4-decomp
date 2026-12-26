@@ -1,16 +1,14 @@
 /* What a pool holds: its size, and the walk through all of its blocks. */
-#include "va.h"
-
 #include "shi.h"
 
 /* How far the last byte of a page lies behind its start, with some bytes more. */
 #define LAST_OFFSET(page, more) ((unsigned short)((page)->end - (char*)(page) + (more) - 1))
 
-static int __fastcall _shi_walkPoolExternal(t_page* page, t_pool_entry* entry);
-static int __fastcall shi_walkPoolSmall(t_page* page, t_pool_entry* entry, int check);
-static int __fastcall shi_walkPoolSmallSize(t_page* page, t_pool_entry* entry, int check);
-static int __fastcall _shi_walkPoolVar(t_page* page, t_pool_entry* entry);
-static int __fastcall _shi_walkPoolFS(t_page* page, t_pool_entry* entry, int check);
+int __fastcall _shi_walkPoolExternal(t_page* page, t_pool_entry* entry);
+int __fastcall shi_walkPoolSmall(t_page* page, t_pool_entry* entry, int check);
+int __fastcall shi_walkPoolSmallSize(t_page* page, t_pool_entry* entry, int check);
+int __fastcall _shi_walkPoolVar(t_page* page, t_pool_entry* entry);
+int __fastcall _shi_walkPoolFS(t_page* page, t_pool_entry* entry, int check);
 
 VA(0x008db3d0, 0x24)
 unsigned long __stdcall MemPoolSize(t_pool* pool)
@@ -109,7 +107,7 @@ int __fastcall _shi_walkPool(t_pool* pool, t_pool_entry* entry, int check, int f
 }
 
 VA(0x008db620, 0x8d)
-static int __fastcall _shi_walkPoolExternal(t_page* page, t_pool_entry* entry)
+int __fastcall _shi_walkPoolExternal(t_page* page, t_pool_entry* entry)
 {
 	if (entry->entry)
 		return WALK_END;
@@ -135,7 +133,7 @@ static int __fastcall _shi_walkPoolExternal(t_page* page, t_pool_entry* entry)
 }
 
 VA(0x008db6b0, 0x111)
-static int __fastcall shi_walkPoolSmall(t_page* page, t_pool_entry* entry, int check)
+int __fastcall shi_walkPoolSmall(t_page* page, t_pool_entry* entry, int check)
 {
 	char* at;
 
@@ -184,7 +182,7 @@ static int __fastcall shi_walkPoolSmall(t_page* page, t_pool_entry* entry, int c
 }
 
 VA(0x008db7d0, 0x10f)
-static int __fastcall shi_walkPoolSmallSize(t_page* page, t_pool_entry* entry, int check)
+int __fastcall shi_walkPoolSmallSize(t_page* page, t_pool_entry* entry, int check)
 {
 	char* at;
 
@@ -252,7 +250,7 @@ int __fastcall shi_isBlockInUseSmall(t_pool* pool, void* block)
 }
 
 VA(0x008db940, 0x151)
-static int __fastcall _shi_walkPoolVar(t_page* page, t_pool_entry* entry)
+int __fastcall _shi_walkPoolVar(t_page* page, t_pool_entry* entry)
 {
 	unsigned short* at;
 
@@ -291,7 +289,7 @@ static int __fastcall _shi_walkPoolVar(t_page* page, t_pool_entry* entry)
 }
 
 VA(0x008dbaa0, 0xf5)
-static int __fastcall _shi_walkPoolFS(t_page* page, t_pool_entry* entry, int check)
+int __fastcall _shi_walkPoolFS(t_page* page, t_pool_entry* entry, int check)
 {
 	unsigned short size = entry->walked->fixed_size;
 	char* at;

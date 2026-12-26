@@ -1,6 +1,4 @@
 /* What SmartHeap knows of the program that it runs in: its pools, and the threads that report an error. */
-#include "va.h"
-
 #include "shi.h"
 
 DATA_AT(0x00a89020)

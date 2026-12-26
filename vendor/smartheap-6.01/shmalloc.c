@@ -1,6 +1,4 @@
 /* The heap of the C library: `malloc` and its family, from the default pool. */
-#include "va.h"
-
 #include <malloc.h>
 
 #include "shi.h"

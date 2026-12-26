@@ -1,13 +1,11 @@
 /* The pool that `malloc` and operator new use. */
-#include "va.h"
-
 #include "shi.h"
 
 DATA_AT(0x00ad3098)
-t_pool* MemDefaultPool;
+t_pool* MemDefaultPool = 0;
 
 DATA_AT(0x00a88f78)
-char const shi_copyright[] = "Copyright (C) 1991-1999 Compuware Corporation.  All Rights Reserved.";
+char shi_copyright[] = "Copyright (C) 1991-1999 Compuware Corporation.  All Rights Reserved.";
 
 VA(0x008d98c0, 0x6c)
 t_pool* __stdcall MemInitDefaultPool(void)

@@ -1,10 +1,10 @@
 /* What operator new calls. The maker's name of this file is not known. */
-#include "va.h"
-
 #include "shi.h"
 
+typedef void (__cdecl* t_new_handler)(void);
+
 DATA_AT(0x00ad30cc)
-void (__cdecl* _new_handler)(void);
+t_new_handler _new_handler = 0;
 
 /* Tries again as long as a handler finds memory: the one of Visual C++, else the one of the C++ standard. */
 VA(0x008dbf00, 0x6e)

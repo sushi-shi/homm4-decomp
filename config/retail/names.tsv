@@ -1695,7 +1695,6 @@ rva	kind	unit	name
 0x687d10	data	inftrees	_fixed_tl
 0x688d10	data	inftrees	_fixed_td
 0x688f00	data	-	_inflate_mask
-0x688f44	data	-	_SmartHeap_malloc
 0x68d738	data	-	??_C@_00A@?$AA@
 0x68d758	data	abstract_adv_actor	_k_tile_size
 0x68d7c8	data	abstract_adventure_map	_k_tile_size
@@ -2923,7 +2922,6 @@ rva	kind	unit	name
 0x6d20a0	data	weekly_generator	_k_tile_size
 0x6d2524	data	windows_game	__Wios_init
 0x6d2525	data	windows_game	__Ios_init
-0x6d3098	data	-	_MemDefaultPool
 0x6d3540	data	-	?_Global@_Locimp@locale@std@@0PAV123@A
 0x6d3544	data	-	?_Id_cnt@id@locale@std@@0HA
 0x6d354c	data	-	?id@?$codecvt@DDH@std@@2V0locale@2@A

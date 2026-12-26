@@ -1,22 +1,20 @@
 /* Regions: the memory that SmartHeap has from Windows, cut into segments. */
-#include "va.h"
-
 #include <string.h>
 
 #include "shi.h"
 
-static t_extent* __fastcall shi_addFreeSegment(t_pool* pool, t_segment* segment, unsigned long size);
-static t_extent* __fastcall shi_addExtent(t_pool* pool, t_segment* segment, unsigned long size, t_extent** ring,
+t_extent* __fastcall shi_addFreeSegment(t_pool* pool, t_segment* segment, unsigned long size);
+t_extent* __fastcall shi_addExtent(t_pool* pool, t_segment* segment, unsigned long size, t_extent** ring,
 	t_extent** unused);
-static void __fastcall shi_removeFreeSegment(t_pool* pool, t_extent* extent);
-static void __fastcall shi_removeExtent(t_pool* pool, t_extent* extent, t_extent** ring, t_extent** unused);
-static t_extent* shi_growRegion(t_pool* pool, void* address, t_extent* region, unsigned long size, unsigned long flags);
-static t_extent* __fastcall shi_addRegion(t_pool* pool, t_segment* segment, unsigned long size);
-static void shi_trimFreeSegments(t_pool* pool);
-static int shi_decommitSegment(t_pool* pool, t_segment* segment, unsigned long size, int count);
-static int shi_commitSegment(t_segment* segment, unsigned long from, unsigned long to, int count);
-static void shi_releaseSegment(t_pool* pool, t_extent* extent);
-static int shi_resizeRegion(t_pool* pool, void* address, unsigned long old_size, unsigned long* size, unsigned long flags);
+void __fastcall shi_removeFreeSegment(t_pool* pool, t_extent* extent);
+void __fastcall shi_removeExtent(t_pool* pool, t_extent* extent, t_extent** ring, t_extent** unused);
+t_extent* shi_growRegion(t_pool* pool, void* address, t_extent* region, unsigned long size, unsigned long flags);
+t_extent* __fastcall shi_addRegion(t_pool* pool, t_segment* segment, unsigned long size);
+void shi_trimFreeSegments(t_pool* pool);
+int shi_decommitSegment(t_pool* pool, t_segment* segment, unsigned long size, int count);
+int shi_commitSegment(t_segment* segment, unsigned long from, unsigned long to, int count);
+void shi_releaseSegment(t_pool* pool, t_extent* extent);
+int shi_resizeRegion(t_pool* pool, void* address, unsigned long old_size, unsigned long* size, unsigned long flags);
 
 /* The rings of the memory that is no pool's own. */
 DATA_AT(0x00a89358)
@@ -51,7 +49,7 @@ DATA_AT(0x00ad3118)
 static unsigned long shi_freeBytes;
 
 DATA_AT(0x00ad311c)
-unsigned long shi_systemPage;
+unsigned long shi_systemPage = 0;
 
 #define IS_USED(segment) ((segment)->is.size & SEGMENT_USED)
 #define USED_SIZE(segment) ((segment)->is.size & ~SEGMENT_USED)
@@ -69,6 +67,13 @@ unsigned long shi_systemPage;
 		(from)->region = 0; \
 		(to)->region->segment = (to); \
 	}
+
+#define INIT_RING(ring, end) \
+	(ring) = &(end); \
+	(ring)->size = 0; \
+	(ring)->segment = 0; \
+	(ring)->next = (ring); \
+	(ring)->previous = (ring)
 
 /* The lists of a pool, or those outside of all pools. */
 #define UNUSED_EXTENTS(pool) ((pool) ? &(pool)->unused_extents : &shi_unusedExtents)
@@ -431,14 +436,14 @@ unsigned long __fastcall _shi_sysSize(void* block)
 }
 
 VA(0x008de8f0, 0x29)
-static t_extent* __fastcall shi_addFreeSegment(t_pool* pool, t_segment* segment, unsigned long size)
+t_extent* __fastcall shi_addFreeSegment(t_pool* pool, t_segment* segment, unsigned long size)
 {
 	return shi_addExtent(pool, segment, size, FREE_SEGMENTS(pool), UNUSED_EXTENTS(pool));
 }
 
 /* Without a ring it only sees to it that there is an unused extent. */
 VA(0x008de920, 0xd2)
-static t_extent* __fastcall shi_addExtent(t_pool* pool, t_segment* segment, unsigned long size, t_extent** ring,
+t_extent* __fastcall shi_addExtent(t_pool* pool, t_segment* segment, unsigned long size, t_extent** ring,
 	t_extent** unused)
 {
 	t_extent* extent = *unused;
@@ -493,26 +498,19 @@ static t_extent* __fastcall shi_addExtent(t_pool* pool, t_segment* segment, unsi
 }
 
 VA(0x008dea00, 0x22)
-static void __fastcall shi_removeFreeSegment(t_pool* pool, t_extent* extent)
+void __fastcall shi_removeFreeSegment(t_pool* pool, t_extent* extent)
 {
 	shi_removeExtent(pool, extent, FREE_SEGMENTS(pool), UNUSED_EXTENTS(pool));
 }
 
 VA(0x008dea30, 0x20)
-static void __fastcall shi_removeExtent(t_pool* pool, t_extent* extent, t_extent** ring, t_extent** unused)
+void __fastcall shi_removeExtent(t_pool* pool, t_extent* extent, t_extent** ring, t_extent** unused)
 {
 	extent->previous->next = extent->next;
 	extent->next->previous = extent->previous;
 	extent->next = *unused;
 	*unused = extent;
 }
-
-#define INIT_RING(ring, end) \
-	(ring) = &(end); \
-	(ring)->size = 0; \
-	(ring)->segment = 0; \
-	(ring)->next = (ring); \
-	(ring)->previous = (ring)
 
 /* The first segment of a pool with a region of its own. */
 VA(0x008dea50, 0x82)
@@ -541,7 +539,7 @@ void shi_initRegion(void* address, unsigned long reserved, unsigned long committ
  * memory belongs to.
  */
 VA(0x008deae0, 0x20a)
-static t_extent* shi_growRegion(t_pool* pool, void* address, t_extent* region, unsigned long size, unsigned long flags)
+t_extent* shi_growRegion(t_pool* pool, void* address, t_extent* region, unsigned long size, unsigned long flags)
 {
 	unsigned long got;
 	t_extent** ring;
@@ -639,14 +637,14 @@ static t_extent* shi_growRegion(t_pool* pool, void* address, t_extent* region, u
 }
 
 VA(0x008decf0, 0x2c)
-static t_extent* __fastcall shi_addRegion(t_pool* pool, t_segment* segment, unsigned long size)
+t_extent* __fastcall shi_addRegion(t_pool* pool, t_segment* segment, unsigned long size)
 {
 	return shi_addExtent(pool, segment, size, REGIONS(pool), UNUSED_EXTENTS(pool));
 }
 
 /* Gives memory of free segments back until no more than the limit is left. */
 VA(0x008ded20, 0xdf)
-static void shi_trimFreeSegments(t_pool* pool)
+void shi_trimFreeSegments(t_pool* pool)
 {
 	t_extent* first = pool ? pool->free_segments : shi_freeSegments;
 	t_extent* extent = first;
@@ -679,7 +677,7 @@ static void shi_trimFreeSegments(t_pool* pool)
 
 /* Keeps `size` bytes of a segment. A free one at the end of its region is given back wholly. */
 VA(0x008dee00, 0x7e)
-static int shi_decommitSegment(t_pool* pool, t_segment* segment, unsigned long size, int count)
+int shi_decommitSegment(t_pool* pool, t_segment* segment, unsigned long size, int count)
 {
 	if (segment->committed > SYSTEM_PAGE && !shi_decommit((char*)segment + size, segment->committed - size))
 		return 0;
@@ -692,7 +690,7 @@ static int shi_decommitSegment(t_pool* pool, t_segment* segment, unsigned long s
 }
 
 VA(0x008dee80, 0x43)
-static int shi_commitSegment(t_segment* segment, unsigned long from, unsigned long to, int count)
+int shi_commitSegment(t_segment* segment, unsigned long from, unsigned long to, int count)
 {
 	unsigned long more = to - from;
 
@@ -707,7 +705,7 @@ static int shi_commitSegment(t_segment* segment, unsigned long from, unsigned lo
 }
 
 VA(0x008deed0, 0x7d)
-static void shi_releaseSegment(t_pool* pool, t_extent* extent)
+void shi_releaseSegment(t_pool* pool, t_extent* extent)
 {
 	unsigned long released = 0;
 
@@ -725,7 +723,7 @@ static void shi_releaseSegment(t_pool* pool, t_extent* extent)
 }
 
 VA(0x008def50, 0x7b)
-static int shi_resizeRegion(t_pool* pool, void* address, unsigned long old_size, unsigned long* size, unsigned long flags)
+int shi_resizeRegion(t_pool* pool, void* address, unsigned long old_size, unsigned long* size, unsigned long flags)
 {
 	if (*size <= old_size)
 	{

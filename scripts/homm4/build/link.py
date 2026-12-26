@@ -176,7 +176,7 @@ def prepare(force: bool) -> None:
     print("[link] cut out of the original: " + ", ".join(f"{name} {size:,} bytes" for name, size in own.items() if size))
     libraries = vendor.command(LIBRARIES, {"zlib", *own})
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
-             *objects([unit.unit for unit in order if unit.lib != "zlib"]), compile_script().name, *libraries]
+             *objects([unit.unit for unit in order if unit.lib == "-"]), compile_script().name, *libraries]
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
 
 

@@ -1968,103 +1968,103 @@ void t_adventure_frame::process_arriving_caravans()
 {
 	t_counted_ptr<t_adventure_map>    map = get_map();
 	t_player&                         player = map->get_current_player();
-	t_town_list                       arrived_occupied_towns;
-	t_town_list                       arrived_full_dropped_towns;
-	t_town_list                       failed_occupied_towns;
-	t_town_list                       arrived_full_towns;
-	t_town_list                       arrived_ally_towns;
-	int                               arrived_occupied_count;
-	int                               arrived_full_dropped_count;
+	t_town_list                       occupied_list;
+	t_town_list                       dropped_full_list;
+	t_town_list                       failed_occupied_list;
+	t_town_list                       full_list;
+	t_town_list                       ally_list;
+	int                               occupied_count;
+	int                               dropped_full_count;
 	int                               failed_occupied_count;
-	int                               arrived_full_count;
-	int                               arrived_ally_count;
-	std::list<t_counted_ptr<t_army> > armies;
+	int                               full_count;
+	int                               ally_count;
+	std::list<t_counted_ptr<t_army> > external_armies;
 
 	process_arriving_caravans_move_to_garrisons();
-	process_arriving_caravans_generate_external_armies(arrived_occupied_towns, arrived_occupied_count,
-	                                                   arrived_full_dropped_towns, arrived_full_dropped_count, armies);
+	process_arriving_caravans_generate_external_armies(occupied_list, occupied_count,
+	                                                   dropped_full_list, dropped_full_count, external_armies);
 	if (player.is_local() && !player.is_computer())
 	{
-		process_arriving_caravans_list_waiting_caravans(arrived_full_towns, arrived_full_count, arrived_ally_towns,
-		                                                arrived_ally_count, failed_occupied_towns, failed_occupied_count);
+		process_arriving_caravans_list_waiting_caravans(full_list, full_count, ally_list,
+		                                                ally_count, failed_occupied_list, failed_occupied_count);
 
 		std::string text;
 
-		if (!arrived_occupied_towns.empty())
+		if (!occupied_list.empty())
 		{
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < arrived_occupied_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, arrived_occupied_towns[i]->get_name());
-			replacer.add_keyword("%count", format_string("%d", arrived_occupied_count));
-			if (arrived_occupied_count == 1)
+			for (int i = 0; i < occupied_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, occupied_list[i]->get_name());
+			replacer.add_keyword("%count", format_string("%d", occupied_count));
+			if (occupied_count == 1)
 				text += replacer(k_caravan_arrived_occupied_singular);
-			else if (arrived_occupied_towns.size() == 1)
+			else if (occupied_list.size() == 1)
 				text += replacer(k_caravan_arrived_occupied_plural_1_town);
 			else
 				text += replacer(k_caravan_arrived_occupied_plural_multiple_towns);
 		}
-		if (!failed_occupied_towns.empty())
+		if (!failed_occupied_list.empty())
 		{
 			if (!text.empty())
 				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < failed_occupied_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, failed_occupied_towns[i]->get_name());
+			for (int i = 0; i < failed_occupied_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, failed_occupied_list[i]->get_name());
 			replacer.add_keyword("%count", format_string("%d", failed_occupied_count));
 			if (failed_occupied_count == 1)
 				text += replacer(k_caravan_failed_occupied_singular);
-			else if (failed_occupied_towns.size() == 1)
+			else if (failed_occupied_list.size() == 1)
 				text += replacer(k_caravan_failed_occupied_plural_1_town);
 			else
 				text += replacer(k_caravan_failed_occupied_plural_multiple_towns);
 		}
-		if (!arrived_full_dropped_towns.empty())
+		if (!dropped_full_list.empty())
 		{
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < arrived_full_dropped_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, arrived_full_dropped_towns[i]->get_name());
-			replacer.add_keyword("%count", format_string("%d", arrived_full_dropped_count));
-			if (arrived_full_dropped_count == 1)
+			for (int i = 0; i < dropped_full_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, dropped_full_list[i]->get_name());
+			replacer.add_keyword("%count", format_string("%d", dropped_full_count));
+			if (dropped_full_count == 1)
 				text += replacer(k_caravan_arrived_full_dropped_singular);
-			else if (arrived_full_dropped_towns.size() == 1)
+			else if (dropped_full_list.size() == 1)
 				text += replacer(k_caravan_arrived_full_dropped_plural_1_town);
 			else
 				text += replacer(k_caravan_arrived_full_dropped_plural_multiple_towns);
 		}
-		if (!arrived_full_towns.empty())
+		if (!full_list.empty())
 		{
 			if (!text.empty())
 				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < arrived_full_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, arrived_full_towns[i]->get_name());
-			replacer.add_keyword("%count", format_string("%d", arrived_full_count));
-			if (arrived_full_count == 1)
+			for (int i = 0; i < full_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, full_list[i]->get_name());
+			replacer.add_keyword("%count", format_string("%d", full_count));
+			if (full_count == 1)
 				text += replacer(k_caravan_arrived_full_singular);
-			else if (arrived_full_towns.size() == 1)
+			else if (full_list.size() == 1)
 				text += replacer(k_caravan_arrived_full_plural_1_town);
 			else
 				text += replacer(k_caravan_arrived_full_plural_multiple_towns);
 		}
-		if (!arrived_ally_towns.empty())
+		if (!ally_list.empty())
 		{
 			if (!text.empty())
 				text += k_caravan_arrival_separator;
 
 			t_keyword_replacer replacer;
 
-			for (int i = 0; i < arrived_ally_towns.size(); i++)
-				replacer.add_to_list("%town_list", i + 1, arrived_ally_towns[i]->get_name());
-			replacer.add_keyword("%count", format_string("%d", arrived_ally_count));
-			if (arrived_ally_count == 1)
+			for (int i = 0; i < ally_list.size(); i++)
+				replacer.add_to_list("%town_list", i + 1, ally_list[i]->get_name());
+			replacer.add_keyword("%count", format_string("%d", ally_count));
+			if (ally_count == 1)
 				text += replacer(k_caravan_arrived_occupied_by_ally_singular);
-			else if (arrived_ally_towns.size() == 1)
+			else if (ally_list.size() == 1)
 				text += replacer(k_caravan_arrived_occupied_by_ally_plural_1_town);
 			else
 				text += replacer(k_caravan_arrived_occupied_by_ally_plural_multiple_towns);
@@ -2075,7 +2075,7 @@ void t_adventure_frame::process_arriving_caravans()
 
 	std::list<t_counted_ptr<t_army> >::iterator i;
 
-	for (i = armies.begin(); i != armies.end(); i++)
+	for (i = external_armies.begin(); i != external_armies.end(); i++)
 	{
 		(*i)->trigger_events();
 		if (map->is_game_over())

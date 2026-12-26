@@ -15,6 +15,9 @@
 #include "interface_help.h"
 #include "portrait_size.h"
 #include "replace_keywords.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): other headers read this one already. With it here the
+// type information calls no class of this file ambiguous, as in the original.
+#include "skill_set.h"
 #include "spell_icon.h"
 #include "spell_icon_window.h"
 #include "spell_properties.h"

@@ -45,6 +45,10 @@ says how much.
 - **Two blocks of ours** stand under `if (false)` in `t_adventure_ai::do_turn`.
   They make no code, but without them the compiler writes other code for the
   function. What the original had there is not known.
+- **A few includes of ours.** Some files in [src/game](../src/game) read a
+  header that they do not need. Its names move what the compiler keeps in
+  memory, and there a byte of the type information or the code of a function
+  depends on it. Which names the original had in front is not known.
 - **SmartHeap 6.01**, the original's memory manager, and one function of the
   Miles Sound System. Neither is free. The exact build cuts them out of your
   executable, and [cmake/stand-ins](../cmake/stand-ins) says where they are.

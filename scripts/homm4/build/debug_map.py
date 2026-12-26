@@ -8,7 +8,7 @@
     homm4 debug-map --numbers UNIT...
                                which headers stood in front of which, by the numbers of the initializers (debug_numbers.py)
     homm4 debug-map --versions
-                               writes config/retail/older-versions.tsv: what Complete has with the code of the two older programs.
+                               writes config/retail/older-versions.tsv: which functions the programs 1.0, 1.1 and 2.2 have with the code of our text.
                                `homm4 sema open` needs it: the functions that 2002 has in another form, and what was tried with each
     homm4 debug-map --renew    in the checkout with the main branch, after a merge: compile every debug object that is out of date
 
@@ -706,7 +706,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--text", metavar="TEXT", help="whether 2002 has this text in an inline function, by its length and checksum")
     parser.add_argument("--numbers", action="store_true", help="where the numbers of the initializers leave those of 2002")
     parser.add_argument("--renew", action="store_true", help="compile the debug objects that all checkouts share")
-    parser.add_argument("--versions", action="store_true", help="config/retail/older-versions.tsv from the programs 1.1 and 2.2")
+    parser.add_argument("--versions", action="store_true", help="config/retail/older-versions.tsv from the programs 1.0, 1.1 and 2.2")
     args = parser.parse_args(argv)
     if args.renew:
         return renew()

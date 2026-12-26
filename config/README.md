@@ -44,7 +44,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/second-pairs.tsv` | functions of the Chinese edition whose pair the two programs do not tell by themselves: `rva there what` | hand |
 | `retail/editor-pairs.tsv` | functions that LINK dropped from the game and that its campaign editor has: `unit there name`; `homm4 second-target --editor --find` proposes rows | hand |
 | `retail/editor-units.tsv` | where that editor has the 102 units of the game that it compiled itself: `unit start end`; read by `homm4 second-target --editor --order` | hand |
-| `retail/older-versions.tsv` | functions of Complete that the programs 1.1 and 2.2 have with the same code, or the same but for offsets: `rva 1.1 2.2` | `homm4 debug-map --versions` |
+| `retail/older-versions.tsv` | functions of ours whose code the programs 1.0, 1.1 and 2.2 have, exactly or but for offsets: `function 1.0 1.1 2.2`, the function by its RVA in Complete or, without one, by its name | `homm4 debug-map --versions` |
 | `retail/source-times.tsv` | compile times of the units with an unnamed namespace | hand, from RTTI names |
 | `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |
 | `vc6/names.tsv` | names of places in these DLLs, with the address in one build | hand |

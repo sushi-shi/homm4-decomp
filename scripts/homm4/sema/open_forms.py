@@ -23,8 +23,8 @@ newest part of the note, in front of "; before: ", says how far it is:
                 reason stands in config/reviews/debug_map.tsv
     table       the compiler makes it for a variable with a constructor, `_$E12`: a table with other entries, as a rule. Only counted
 
-The debug build has the source of the 1.x versions. So where Complete has the code of 1.1 (July 2002), the text did not change, and the form of
-2002 is the one that our source should have. With 2.2 (October 2002) alone the add-on can have changed it, and without both Complete, too.
+The debug build has the source of the 1.x versions. So where our text gives the code of 1.0 (March) or 1.1 (July 2002), it did not change, and
+the form of 2002 is the one that it should have. With 2.2 (October 2002) alone the add-on can have changed it, and without all three Complete, too.
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ EQUAL, CHANGED, TRIED, IDEAS, NEVER, CLASS, TABLE = STATES = ("equal", "changed"
 MEANING = {IDEAS: "looked at, with an idea that nobody compiled", NEVER: "never looked at", TRIED: "tried out, no idea left"}
 BEFORE = "; before: "
 #: Of a function that Complete copies into every caller, has folded with another or has left out.
-NO_ADDRESS = "no address"
+NO_ADDRESS = "no address in Complete"
 PROVEN = "made by the compiler; Complete's code proves the members of the class"
 SOLVED = re.compile(r"(?:compiled|tried|written anew)\b.*?[:,] equal\b(?! but)|equal to the debug build in size and calls(?! but)|^equal to 2002 in size")
 LEFT = re.compile(r"\bleft\b|\bopen\b|not known|not explained|unexplained|equal but for|in size and calls but", re.I)
@@ -214,7 +214,7 @@ def collect(units: list[str]) -> list[Function]:
         old = best.get(key)
         if old is None or (form.equal, -form.more) > (old.equal, -old.more):
             best[key] = form
-    proven = {class_of(form) for form in best.values() if form.made == CLASS and unchanged(form) != NO_ADDRESS}
+    proven = {class_of(form) for form in best.values() if form.made == CLASS and plain(form.name) in addresses()}
     found = []
     for (file, title), form in best.items():
         if not file and form.equal:
@@ -238,23 +238,32 @@ def class_of(form: Form) -> str:
 
 
 @cache
-def versions() -> dict[str, tuple[str, str]]:
-    """Decorated name -> how Complete's code stands in 1.1 and in 2.2."""
-    table = {int(row["rva"], 16): (row["1.1"], row["2.2"]) for row in tsv.read(VERSIONS)}
-    return {plain(name): table.get(rva, ("-", "-")) for rva, name in Index().names.items()}
+def addresses() -> dict[str, int]:
+    """Decorated name -> where Complete has the function."""
+    return {plain(name): rva for rva, name in Index().names.items()}
+
+
+@cache
+def versions() -> dict[str, dict[str, str]]:
+    """RVA in Complete, or decorated name -> how each of the older programs has the code of our text (homm4.census.older)."""
+    return {row.pop("function"): row for row in tsv.read(VERSIONS)}
+
+
+def code_of(form: Form) -> dict[str, str]:
+    name = plain(form.name)
+    return versions().get(f"{addresses()[name]:#x}" if name in addresses() else name, {})
 
 
 def unchanged(form: Form) -> str:
-    """The programs in which Complete's code stands as it is: there 2002 has the text of ours."""
-    code = versions().get(plain(form.name))
-    if code is None:
-        return NO_ADDRESS
-    return " and ".join(f"{'offsets in ' if one == 'offsets' else ''}{version}" for version, one in zip(("1.1", "2.2"), code) if one != "-") or "-"
+    """The programs that have the code of our text: there 2002 has this text, too."""
+    words = {"same": "", "offsets": "offsets in ", "short": "perhaps "}
+    found = ", ".join(words[one] + version for version, one in code_of(form).items() if one != "-") or "-"
+    return found if plain(form.name) in addresses() else f"{found} ({NO_ADDRESS})"
 
 
 def doubtful(one: Function) -> bool:
-    """Whether it is called a change of Complete, although 1.1 of July 2002 has Complete's code to the byte."""
-    return one.state == CHANGED and one.form.rule not in ALONE and unchanged(one.form).startswith("1.1")
+    """Whether it is called a change of Complete, although 1.1 of July 2002 has the code of our text to the byte."""
+    return one.state == CHANGED and one.form.rule not in ALONE and code_of(one.form).get("1.1") == "same"
 
 
 def lacking() -> list[tuple[str, str, str]]:
@@ -346,10 +355,10 @@ def write() -> int:
         f"| initializers of variables that differ, most often tables with other entries; not looked at one by one | {count[TABLE]:,} |",
         f"| of 2002, not in our source, and not explained | {len(missing):,} |", "",
         f"{old} debug objects were older than their sources when this was written." if old else "All debug objects were made from the sources as they are.",
-        "", "\"Unchanged in\" names the older programs that have Complete's code of the function. The source of the debug build is that of the "
-        "1.x versions. So a function that stands in 1.1 of July 2002, too, has not changed, and its difference is ours to find. If only 2.2 of "
-        "October 2002 has it, the add-on can have changed it. \"offsets\": the same instructions, but a class has grown. \"no address\": Complete "
-        "has no code of its own for it.", "",
+        "", "\"Unchanged in\" names the older programs that have the code of our text. The source of the debug build is that of the 1.x versions. So "
+        "a function that stands in 1.0 of March or in 1.1 of July 2002 has not changed, and its difference is ours to find. If only 2.2 of "
+        "October 2002 has it, the add-on can have changed it. \"offsets\": the same instructions, but a class has grown. \"perhaps\": the same "
+        "code, but so short that it can be another function. \"no address\": Complete has no code of its own for it.", "",
         "A clue is a length that had one cause wherever somebody found it; `homm4 sema open --clue NAME` lists its functions:", "",
         "| Clue | What to try first | Open functions |", "| --- | --- | ---: |",
         *(f"| {name} | {text} | {hits[name]} |" for name, text in clues.TEXT.items()), "",

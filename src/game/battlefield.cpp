@@ -5069,6 +5069,9 @@ void t_battlefield::begin_spell(t_combat_creature const* target)
 		m_spell->initiate_remote_casting();
 
 	t_handler_1<t_combat_creature&> handler;
+	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
+	// name is ours.
+	t_direction                     direction;
 
 	if (m_spell->is_potion())
 	{

@@ -133,7 +133,11 @@ void t_resource_file_dir::allocate(int offset, int length)
 	std::list<t_empty_block>::iterator i = m_empty_blocks.begin();
 
 	while (i != m_empty_blocks.end() && i->m_offset <= offset)
+	{
+		t_empty_block block = *i; // Dead in retail (never read)
+
 		i++;
+	}
 	if (i != m_empty_blocks.begin())
 		i--;
 

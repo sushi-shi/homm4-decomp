@@ -353,14 +353,15 @@ static int sum_land_transitions(t_abstract_adventure_tile const& tile)
 	{
 		t_terrain_type terrain = transitions[i].get_terrain();
 
-		if (terrain != k_terrain_water && terrain != k_terrain_river)
-		{
-			int code = get_transition_code(transitions[i]);
+		if (terrain == k_terrain_water || terrain == k_terrain_river)
+			continue;
 
-			code = translate_transition_code(code);
-			if (code <= 255) // no corner
-				sides |= code;
-		}
+		int transition_code = get_transition_code(transitions[i]);
+		int code = translate_transition_code(transition_code);
+
+		if (code > 255) // a corner
+			continue;
+		sides |= code;
 	}
 	return sides;
 }

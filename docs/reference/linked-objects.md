@@ -159,6 +159,11 @@ name; what that object needs goes to the end of the list. That gives the same or
   estimated; [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) says which.
 - **GameSpy's 47 functions of the three certain files are placeholders** of the same kind, in the objects of our C files that hold
   their data. [config/retail/gamespy.tsv](../../config/retail/gamespy.tsv) has their names, lengths and relocations.
+- **What a stand-in only names stands in directives, not in a function.** `gamespy_rest_1.c` asks for its nine names with
+  `#pragma comment(linker, "/include:NAME")`. LINK looks for them in this order, loads the same 503 members of the libraries as for a
+  function that calls them, and drops what nobody uses. Until 26 December 2026 a function of ours called them. It stood in the list of
+  equal functions, although the original had none like it, and this one entry changed 124 of 752 choices. So a stand-in must hold no
+  function that the original did not have.
 - **The front and the back of our list do not balance.** LINK looks for equal functions along a list, and its
   [choices](../matching/README.md#what-the-choice-among-equal-functions-says) show where the original cut that list. The first cut
   lies behind our middle. With the known dropped functions of SmartHeap (44) and GameSpy's three certain files (47) in the list,

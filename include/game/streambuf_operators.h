@@ -6,6 +6,7 @@
 #define STREAMBUF_OPERATORS_H
 
 #include <exception>
+#include <ios>
 #include <streambuf>
 
 class t_streambuf_read_failure : public std::exception
@@ -29,6 +30,14 @@ inline int read(std::streambuf& stream, void* data, int size)
 inline int write(std::streambuf& stream, void const* data, int size)
 {
 	return stream.sputn(static_cast<char const*>(data), size);
+}
+
+// Evidence: the debug build has it, in resource_file_dir. That it stands in this header and says
+// std::ios is seen in adventure_ai, which does not call it: std::streambuf, std::ios and the
+// conversion of a std::streampos to a number are asked for there in front of std::ostream.
+inline int tell(std::streambuf& stream)
+{
+	return stream.pubseekoff(0, std::ios::cur);
 }
 
 template <class t_type>

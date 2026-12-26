@@ -213,8 +213,8 @@ t_buy_building_window::t_buy_building_window(t_town* town, t_window* parent, t_a
 	t_screen_rect         rect;
 	t_text_window*        text_window;
 	t_button*             button;
-	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
-	// name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
 	int                   i;
 
 	rect = m_bitmaps->find("title")->get_rect();

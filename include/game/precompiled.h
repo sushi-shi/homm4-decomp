@@ -11,7 +11,11 @@
 // front it moves the streams' classes in the compiler's memory to where the type information of
 // adventure_ai has them. <iosfwd> or <utility> would do the same.
 #include <stddef.h>
+// Evidence: the debug build had no common header, and in its adventure_ai other headers stand in
+// front of <string>.
+#ifndef _DEBUG
 #include <string>
+#endif
 
 // Evidence: this one is ours, not the original's. Here its macros move the
 // classes of the fewest units.

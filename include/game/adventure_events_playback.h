@@ -7,6 +7,7 @@
 #include "adventure_event_playback_base.h"
 #include "adventure_events_base.h"
 #include "counted_ptr.h"
+#include "creature_array.h"
 
 class t_adventure_event_playback : public t_adventure_event_playback_base
 {

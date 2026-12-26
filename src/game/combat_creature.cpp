@@ -1326,8 +1326,8 @@ void t_combat_creature::get_melee_effect(t_combat_creature const& target, int di
 {
 	t_battlefield const&   battlefield = m_battlefield;
 	t_combat_creature_list creatures;
-	// Chosen for the match, not proven: 2002 has 16 bytes in its frame here that nothing reads; the
-	// names are ours.
+	// Chosen for the match, not proven: the debug build has 16 bytes in its frame here that nothing
+	// reads; the names are ours.
 	int                    row;
 	int                    column;
 	int                    count;

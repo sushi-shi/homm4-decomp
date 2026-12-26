@@ -12,10 +12,11 @@
 #include <streambuf>
 #include <vector>
 
-#include "abstract_combat_object.h"
-// Evidence: t_rational<int> and t_cached_ptr<t_combat_actor_model> are completed in front of and
-// behind the maps of the next one.
+// Evidence: t_rational<int> is completed in front of the list of combat objects, and it and
+// t_cached_ptr<t_combat_actor_model> in front of and behind the maps of ai_combat_data_cache.h: in
+// the debug build of battlefield the operators of the rational stand in front of the members of that list.
 #include "battlefield_metrics.h"
+#include "abstract_combat_object.h"
 #include "ai_combat_data_cache.h"
 #include "animation.h"
 #include "attack.h"

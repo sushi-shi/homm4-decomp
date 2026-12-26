@@ -13,6 +13,7 @@
 #include "interface_help.h"
 #include "portrait_size.h"
 #include "replace_keywords.h"
+#include "scrollbar.h"
 #include "town_properties.h"
 
 #include <math.h>

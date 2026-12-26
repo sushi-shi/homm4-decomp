@@ -83,8 +83,8 @@ t_transition_mask::~t_transition_mask()
 // Dead in retail (never called): only a tool that makes masks needs it.
 void t_transition_mask::create(int bits)
 {
-	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
-	// name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
 	int size;
 
 	if (m_bits == bits && m_data != 0)

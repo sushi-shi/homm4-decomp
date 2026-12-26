@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the place of this line, in front of the own header.
+#include "music.h"
 #include "shroud_removers.h"
 
 #include "adventure_frame.h"
@@ -11,7 +13,6 @@
 #include "external_string.h"
 #include "footprint.h"
 #include "handler.h"
-#include "music.h"
 #include "object_registration.h"
 #include "player.h"
 #include "replace_keywords.h"

@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the place of this line, in front of the own header.
+#include "hero.h"
 #include "resurrection_spell.h"
 
 #include "battlefield.h"
@@ -17,7 +19,6 @@
 #include "external_string.h"
 #include "format_string.h"
 #include "game_time.h"
-#include "hero.h"
 #include "main_window.h"
 #include "missile_type.h"
 #include "replace_keywords.h"

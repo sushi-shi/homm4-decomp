@@ -244,7 +244,7 @@ int t_deflate_filter::overflow_compress(int c)
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
-	int   result; // Dead in retail (never read): an error of zlib is not noticed
+	int   result; // Dead in retail (never read, but by the assertion): an error of zlib is not noticed
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
@@ -258,7 +258,9 @@ int t_deflate_filter::overflow_compress(int c)
 		m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
 		m_zlib.avail_out = k_buffer_size;
 	}
-	assert(m_zlib.avail_out >= 0 && m_zlib.avail_out <= k_buffer_size);
+	// Evidence: in the debug build the length of the condition, and the register behind it, fit three
+	// comparisons of which one reads a member and two a local; the words are ours.
+	assert(m_zlib.avail_in == 0 && (result == Z_OK || result == Z_BUF_ERROR));
 	setp(input, input, input + k_buffer_size);
 	*input = traits_type::to_char_type(c);
 	pbump(1);
@@ -522,9 +524,10 @@ int t_inflate_filter::underflow_compress()
 						m_at_end = true;
 						break;
 					}
+					// Evidence: the debug build has no `else` in front of an assertion here; the condition,
+					// which compares a local, is our reading.
+					assert(result == Z_OK);
 				}
-				else
-					assert(0);
 			}
 			else
 			{
@@ -538,7 +541,7 @@ int t_inflate_filter::underflow_compress()
 			}
 		}
 	}
-	setg(output, output, output + k_buffer_size - m_zlib.avail_out);
+	setg(output, output, output - m_zlib.avail_out + k_buffer_size);
 	m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
 	m_zlib.avail_out = k_buffer_size;
 	return egptr() > eback() ? traits_type::to_int_type(*gptr()) : traits_type::eof();

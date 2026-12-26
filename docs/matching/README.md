@@ -315,13 +315,18 @@ homm4 sema open --clue param                    # the open functions with one of
 homm4 sema open --write-readme                  # the page again, after notes or sources have changed
 ```
 
-**Trying forms.** Two commands do the work, and neither changes `src/` or `include/`:
+**Trying forms.** These commands do the work, and none of them changes `src/` or `include/`:
 
 ```sh
 homm4 sema forms get_value > /tmp/value.forms   # the definition as the first form of a file; write more behind lines `//// NAME`
 homm4 sema forms get_value /tmp/value.forms     # hundreds of forms in one compile: how far each is from 2002, and which are exact, too
+homm4 sema forms get_value --climb              # makes the forms itself: every single change of the text, and joins of those that settle a place
 homm4 sema frame get_value                      # which locals lay within 0x80 bytes of EBP in 2002, by the mentions between two calls
 ```
+
+`--climb` takes a minute and finds what is one or two spellings away: a name for a part, an early `return`, a loop of another kind, a local that
+nothing reads. It cannot invent a call that we do not know or two changes that only fit together, so read the distances
+as a sentence as well, see below. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
 
 `sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
 other side: another name, another scope, or a variable used twice. With what it says about all locals the names can be worked out

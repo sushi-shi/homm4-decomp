@@ -140,7 +140,6 @@ None of these is part of `homm4`. Each worked for the one who wrote it.
 
 | What it does | What it gave | What is left to do |
 |---|---|---|
-| Makes every form with ONE change of a function by itself, tries all of them in one debug compile, and goes on from the nearest: nested conditions, a second variable, `== true`, names for parts, locals that nobody reads, copies, assertions, another order, a statement left out | 14 functions equal to 2002 and exact, in minutes. It went through the functions whose code an old program shares | Not run: bitmap_layer, creature_traits, default_artifacts, combat_window, and the functions that Complete changed, which need a text without the change to start from. `homm4 sema forms` has the half that compiles and compares; the half that makes the forms is missing |
 | The same for constructors and destructors, one compile for each form | Written, never run | `t_buy_building_window`, `t_blacksmith_window`, `t_castle_window` first; about 35 rows |
 | Measures the forms for each open distance alone and compiles only the sums that fit | The constructor of `t_threat_footprint` | Written for that function alone |
 | A destructor or a constructor in 2002's shape: the class without the members and bases that Complete added, in a trial header | Nine destructors explained in four lines each | `homm4 sema forms` changes one function, not a header |

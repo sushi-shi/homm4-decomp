@@ -428,10 +428,7 @@ double t_spell_berserk::get_weight(t_combat_creature const& target, bool defende
 	int                     count = 0;
 
 	battlefield.get_berserk_targets(target, targets);
-
-	int size = targets.size();
-
-	if (size == 0)
+	if (targets.empty())
 		return 0.0;
 
 	t_combat_creature_list::iterator iterator = targets.begin();

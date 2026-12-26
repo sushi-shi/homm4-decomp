@@ -19,7 +19,7 @@ t_combat_ai::generate_ranged()	3b129178e0c8	changed: the large area and is_hero_
 t_combat_ai::generate_spell()	a6724e3657dd	equal to 2002
 t_combat_ai::get_best_action()	1f71aa1df052	2002 hands (battlefield, false, NaN) to the constructors of waiting and defending, 1 call and 13 bytes each: all of the difference; Complete's constructors take the battlefield only; compiled so: equal
 t_combat_ai::get_best_of_list(t_action_list &)	020b7ca2557f	equal to 2002
-t_combat_ai::get_zoc_change_weight(int, const t_combat_creature &, bool, int)	06e601c54110	tried 2026-12-26: ratio and value as doubles put in (12 bytes behind would_interfere as in 2002, EXACT with SP5 and RTM; ratio and fraction or fraction and value are 3 longer), the names are ours. Left: 3 bytes between other_creature->get_total_hits() and would_interfere, where only `remaining +=`, `int total = remaining + hits` and `damage < hits && (!is_melee` stand: total in two statements is 6 longer, the sum turned, nested tests, remaining = remaining + hits - damage are equal in length. 3 bytes are one load or store of a local, for example a third summand; untried: a third summand of total
+t_combat_ai::get_zoc_change_weight(int, const t_combat_creature &, bool, int)	1f0973cca2f7	equal to 2002 (0x21e) and exact with both compilers with the answer of get_total_hits() in a local of its own inside of the loop, 3 bytes; its name is ours. ratio and value are doubles as before, remaining += hits - damage in one statement
 t_combat_ai::t_combat_ai(t_combat_creature &)	6c4ab2168297	equal to 2002
 t_combat_ai::would_interfere(const t_combat_creature &, const t_combat_creature &, int, bool)	433e91caacd7	equal to 2002
 threatens_enemies(const t_combat_creature &)	a9e3cd8565be	equal to 2002

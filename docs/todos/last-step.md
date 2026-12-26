@@ -232,3 +232,15 @@ So that nobody does it again:
   of the other copies, a `.def` file, `/MERGE`, `/FORCE`, `/VERBOSE` and others leave all 16 choices as they are. The order of the objects changes them, and the program shows that order. `/OPT:NOREF`
   changes them, but keeps what nobody uses. `/INCLUDE` with a dropped function changed one: its copy takes part then. So it can only help
   where the original kept a copy that we drop.
+- **Invented functions in GameSpy's four unknown files, with lengths chosen so that LINK chooses right** (26 December 2026). Their number,
+  lengths and relocations were taken as free: all at GameSpy's place, lengths in steps of 16 as the compiler writes them. No list was found.
+  A search that changes one key at a time reaches 445 of 758 choices with 100 such functions, 405 with 300, 514 with 1,000 and 490 with 3,000;
+  one that keeps the top of the sort 420 with 128; a walk through LINK's sort that leaves every new key open until a comparison needs it
+  stops in the run of the 16-byte functions. Why a few hundred are not enough:
+  - The choices hold 1,411 bits, a new function at most 12.7, so 112 are the least if every bit could be used. Most of the bits belong to
+    functions of 16, 32 and 48 bytes with no or few relocations. LINK's sort cannot cut between two neighbouring keys; it takes such a part
+    apart from both ends (16/0 and 16/1: 2,285 entries in about 600 steps), and a new function in there has one choice left, which of the
+    two keys it has. That makes about one new function for each choice to be turned: a thousand, not a hundred. An estimate, not tried.
+  - Two choices cannot be reached from GameSpy's place at all, see
+    [the first cut](../reference/linked-objects.md#what-the-libraries-dropped).
+  - Open: whether about a thousand do it. The choice stays with the table of the forced link.

@@ -235,6 +235,22 @@ name; what that object needs goes to the end of the list. That gives the same or
   middle can stand some hundred entries away. The nearest exception parts of 26 bytes with 4 relocations, for example, stand 130 entries
   before our second middle, in dialog_caravan_creation, and 79 behind it, in abstract_town. A function that is found should bring these
   cuts nearer; that is a test for it, but no search.
+- **What stands below the first cut does not depend on GameSpy, and two of its choices show errors of our list** (26 December 2026, list of
+  main bd5e080c2 with the original's order inside the objects). When the entry in the middle of the list is a 16-byte function without
+  relocation, LINK's sort puts everything shorter in front of it, together with the 16-byte functions among the first 2,329 entries. A compiled
+  C function has at least 16 bytes, so no function of GameSpy's files comes there, whatever they held. 50 choices are decided in that part,
+  and 48 are the original's: 13 of 14 among the adjustors of 8 bytes, 3 of 3 among those of 11, 32 of 33 among the 16-byte functions. With
+  another entry in the middle the part comes out by chance. That confirms the first cut of the table above. The two wrong ones are 0x41a020
+  (`clone`'s adjustors: the original kept the one of `abstract_town`, our list gives the one of `adventure_spell_effect`) and 0x4024d0 (24
+  copies: the original kept the last function of `abbreviate_number`, our list gives `k_offset` of `abstract_adv_actor`). Without that
+  `k_offset` 0x4024d0 is right and 0x41e590 wrong instead, so it is not one entry.
+- **The 16-byte functions show more of the top.** Of their 154 choices 54 to 76 are right in most lists, as chance gives, and 103 to 129 in
+  others. Which kind a list is depends on the entries that come to stand in the middle of the parts on the way down, so on how many entries
+  each part has, and not on single lengths: with only long functions at GameSpy's place it is the good kind for 0, 7, 8, 11, 12, 79, 80, 93 to 97,
+  121 to 136, 205, 206, 217, 218, 273 and 274 of them, and one to three short ones more change two or three of the 154, not half. Most of
+  the wrong ones are copies from the back of the list that our sort puts in front of the original's. No other length shows such a step; the
+  choices of 16 bytes with one relocation are right less often than chance (9 to 26 of 43). So the top of the original's sort might be
+  found part by part with one length as the measure. That was not carried further.
 - **The calculation of LINK's choices agrees with the stock LINK**, with entries that we add as well: image 21 with 22 invented functions at
   7 places, and without our own `name_rest_imports`, gave the calculated copy in 752 of 752 groups, those included that are not the
   original's. The 22 were only a test and are not in the repository.

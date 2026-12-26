@@ -784,6 +784,7 @@ void t_spellbook_window::add_artifact(t_artifact const& artifact, t_artifact_slo
 					m_spells[j].potion_count++;
 					return;
 				}
+				// The debug build has an assertion of this size here; its condition is not proven.
 				assert(slot != k_artifact_slot_none);
 				if (m_spells[j].spell_points < spell_points)
 					m_spells[j] = t_spellbook_window_data(spell, spell_points, max_spell_points, slot);

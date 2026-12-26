@@ -750,6 +750,7 @@ VA(0x008defd0, 0x1c8)
 t_pool* __fastcall shi_initPoolRegion(unsigned long size, unsigned long reserve, unsigned long flags, void* address,
 	SECURITY_ATTRIBUTES* security)
 {
+	t_segment* segment;
 	unsigned long offset;
 	unsigned long rest;
 
@@ -777,19 +778,20 @@ t_pool* __fastcall shi_initPoolRegion(unsigned long size, unsigned long reserve,
 	reserve += size;
 	if (reserve < rest)
 		return 0;
+	segment = address;
 	if (!(flags & POOL_REGION))
 	{
 		if (!LOCK_GLOBAL())
 			return 0;
-		address = shi_commitOrReserve(address, address, size, &size, 0);
+		segment = shi_commitOrReserve(address, address, size, &size, 0);
 		UNLOCK_GLOBAL();
-		if (!address)
+		if (!segment)
 			return 0;
 	}
 	if (flags & REGION_ZERO)
-		memset(address, 0, size);
-	shi_initRegion(address, reserve, size);
-	if (flags & POOL_SHARED && !shi_registerRegion((t_pool*)((t_segment*)address + 1), flags, security))
+		memset(segment, 0, size);
+	shi_initRegion(segment, reserve, size);
+	if (flags & POOL_SHARED && !shi_registerRegion((t_pool*)(segment + 1), flags, security))
 		return 0;
-	return (t_pool*)((t_segment*)address + 1);
+	return (t_pool*)(segment + 1);
 }

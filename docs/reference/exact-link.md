@@ -25,7 +25,7 @@ always. Without any decision the image is the one of the stock link, byte for by
 
 | Kind | What is told | How | What has to be found to drop it |
 | --- | --- | --- | --- |
-| `fold` | which one of several equal functions stays | the section of the copy that the original kept gets 0xFFFF as its number of source lines, and the copy of LINK looks at that number where its own comparison finds two functions equal | every function that LINK saw in the original and dropped: one more or fewer changes the choice everywhere ([objects by compiler](linked-objects.md)) |
+| `fold` | which one of several equal functions stays, where LINK alone keeps another one | the section of the copy that the original kept gets 0xFFFF as its number of source lines, and the copy of LINK moves such a function in front of the others of its length when it has sorted its list | every function that LINK saw in the original and dropped: one more or fewer changes the choice everywhere ([objects by compiler](linked-objects.md)) |
 | `checksum` | which equal adjustors become one | they get the address in the original as checksum: one place, one number. LINK merges only what has the same checksum, and that of an adjustor depends on the one behind it | the order of the adjustors in `adventure_ai`, `actor` and their neighbours, which follows from the keys of the classes ([the last step](../todos/last-step.md)) |
 | `text` | the order of the functions in an object | the sections of the object are written in another order, a function together with its exception parts | in the source of the unit: where a function is defined, and where an inline one is needed first |
 | `data` | the order of strings, tables, type information and the records of `throw` | the same | mostly the same, since these follow the functions that need them; for type information the keys of the classes |
@@ -39,7 +39,8 @@ changed by it, and the object of the build stays as it is.
 
 What shortens each table: `text` and `data` shrink with every recovered order in a source or a header; `checksum` follows the
 order of the adjustors; `mark` and the type information that follows the keys of the classes stay as long as the place of the
-compiler's memory is not known. `fold` ends only if GameSpy's library is found as the developers had it. LINK chose with the whole
+compiler's memory is not known. `fold` has a row only for a choice that the stock LINK gets wrong, so a row goes away when a
+function comes to stand where it belongs; it ends only if GameSpy's library is found as the developers had it. LINK chose with the whole
 list in hand, and four files of that library, whose functions stood in the list and were dropped, are unknown. Until then the choice
 among equal functions stays told, as in Heroes III.
 
@@ -51,7 +52,8 @@ order inside some object is another one than before. Every change of a source ca
 ones are in doubt:
 
 - **stale**: the object has no such function or table any more. The decision is left out.
-- **not needed**: the thing stands there by itself. For a choice among equal functions this does not show, since LINK's map lacks
+- **not needed**: the thing stands there by itself. For a choice among equal functions the command never writes such a row (see
+  below), and an old one does not show, since LINK's map lacks
   the static functions that it merged; only making the tables again drops such a row.
 - **stands at another address**: the decision had no effect, or something in front of it has another length.
 
@@ -80,7 +82,29 @@ same two functions as in the original, and is not if it stands between others.
 ## The change to LINK
 
 LINK 6.00.8447 sorts the functions by length and number of relocations with the `qsort` of MSVCRT.DLL, and of what is equal in
-both the first one stays. That sort does not keep the order of equal entries. The comparison is a function of 144 bytes in
-LINK.EXE. The command knows it by its SHA-256 and puts one of ours in its place, which compares the same two numbers and then
-whether the number of lines is 0xFFFF. Our objects have no line numbers; some of the runtime's do, so any other number counts as
-none. With the mark on no function the image stays the same, so the other comparison alone changes nothing.
+both the first one stays. That sort does not keep the order of equal entries. The copy sorts in the same way, with LINK's own
+comparison: where LINK calls `qsort` for this list, the copy calls 126 bytes of ours, which stand in a fourth section behind
+LINK's three. They call `qsort` as LINK does and then go through the list once: a function whose section has 0xFFFF lines changes
+places with the one in front of it as long as that one has no such number and LINK's comparison calls the two equal. So the
+marked ones come to stand in front of the others of their length, and every other order is the one of LINK's sort. Our objects have
+no line numbers; some of the runtime's do, so any other number counts as none. With the mark on no function the image is the one of
+the stock link.
+
+That is why the table is short. A choice without a row comes out as in `homm4 link`, so a row is needed only where the stock LINK
+keeps another copy than the original, and each row stands for itself: taking one out or putting one in changes no other choice.
+Until 26 December 2026 the copy had another comparison instead, which sorted a marked function in front of an unmarked one. That
+made the sort itself another one, a mark changed the choices of all functions of its length, and every choice needed its row.
+
+## Which rows the table needs
+
+`homm4 link --exact --write` first finds, as before, the copy that the original kept for every place where several of ours are
+equal. Then it asks which copy the stock LINK would keep, for the objects as they stand in the folder of this link, and writes a
+row only where that is another one. [`homm4.build.chosen`](../../scripts/homm4/build/chosen.py) answers that without a link: it
+makes LINK's list from the files of the folder (the objects of the command line, then the members of the libraries in the order
+of LINK's search, with the names that an object asks for by `/include`) and sorts it as MSVCRT's `qsort` does. Another copy of the
+same object counts as right if no function with a place of its own in the original stands between the two: the same bytes
+come to the same address. If the model is ever wrong about a choice, the function stands at another address in the image, and
+the command names it.
+
+On 26 December 2026, for the objects of trial/exact: 922 places with several copies, 523 rows; a link with these rows and the
+routine gave the image of all 922 rows byte for byte.

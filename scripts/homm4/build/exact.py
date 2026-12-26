@@ -14,9 +14,10 @@ This step takes no byte from the original; the stand-ins for SmartHeap and Miles
 What the copies have otherwise is only in the tables of the objects:
 
     fold        LINK keeps one of several equal functions: the first one of a list that it sorts by length and number of relocations.
-                The sort is not stable, so one function more or fewer anywhere in the program changes the choice everywhere. The
-                section of the copy that the original kept (config/exact/fold.tsv) gets MARK as its number of source lines, of which
-                our objects have none, and LINK's copy sorts what is equal by that number, too.
+                The sort is not stable, so one function more or fewer anywhere in the program changes the choice everywhere. Where
+                that first one is not the copy that the original kept (config/exact/fold.tsv), the section of the right copy gets
+                MARK as its number of source lines, of which our objects have none. LINK's copy sorts as LINK does and then moves
+                the marked functions in front of the others of their length; what has no row comes out as in `homm4 link`.
                 To drop it: every function that LINK saw in the original and dropped (docs/reference/linked-objects.md)
     checksum    LINK merges equal functions only if the compiler wrote the same checksum for them, and for an adjustor that depends on
                 the one behind it in the object. The adjustors of config/exact/checksum.tsv get their place in the original as checksum:
@@ -52,7 +53,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import exact_page, link_diff, marks, merged, vendor
+from homm4.build import chosen, exact_page, link_diff, marks, merged, vendor
 from homm4.build.link import name_source, stale
 from homm4.build.beside import Beside
 from homm4.build.laid import Laid
@@ -73,7 +74,8 @@ FOLD = ROOT / "config/exact/fold.tsv"
 CHECKSUMS = ROOT / "config/exact/checksum.tsv"
 HEAD = ("GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it "
         "(homm4.build.exact).\n")
-FOLD_HEAD = HEAD + """Which one of several equal functions the original kept: rva is its place there, unit and name are the copy of ours."""
+FOLD_HEAD = HEAD + """Which one of several equal functions the original kept, where the stock LINK keeps another one of ours: rva is
+its place there, unit and name are the copy of ours. A choice that LINK makes right by itself has no row."""
 ORDER = ROOT / "config/exact/order.tsv"
 ORDER_HEAD = HEAD + """What stands at another place inside its object than in the original: rva is the place there, and
 `name` goes behind `behind`, - for the front, row by row. In ours it stands behind `was`."""
@@ -81,17 +83,21 @@ CHECKSUM_HEAD = HEAD + "The functions at the places where LINK merges more or le
 MARKS = ROOT / "config/exact/mark.tsv"
 MARK_HEAD = HEAD + """The descriptors (??_R3) whose attributes in our object are not the original's: this kind changes a byte in the copy of
 the object, no order. rva is the place in the original, ours and original are the attributes: 5 calls a base ambiguous, 1 does not."""
-#: Where LINK 6.00.8447 compares two functions for its sort, in the file, and what stands there.
+#: Where LINK 6.00.8447 compares two functions for its sort, in the file, and what stands there. It tells the version and stays.
 COMPARE, LENGTH = 0x337F0, 144
 COMPARE_SHA256 = "1146ab8302aec6067f6d6261c2629f97a543eceaa66f4a99918ac063bc68d183"
-#: Ours: LINK's comparison, and what is equal after it goes by the number of source lines:
-#:     a, b                         nothing there, or no section: as LINK has it
-#:     length                       the size without the padding
-#:     number of relocations        0 for what LINK made itself
-#:     lines(b) + 1 >> 16  -  lines(a) + 1 >> 16       1 for MARK and 0 for any other, since some objects of the runtime have lines
-WITH_LINES = bytes.fromhex(
-    "56578b4c240c8b098b5424108b1285c9745585d2745a8b491c8b521c85c9744785d2744c8b41082b41148b72082b721429f075308b3d001048003979"
-    "1874040fb7412431f6397a1874040fb7722429f075120fb7422640c1e8100fb7712646c1ee1029f05f5ec331c085d20f95c0ebf483c8ffebef")
+#: Where it calls `qsort` with its list of functions, and that call.
+SORT, CALL = 0x336CB, bytes.fromhex("ff15d8114000")
+#: Ours, in a section of its own behind LINK's three; SORT calls it in the place of `qsort`:
+#:     qsort(list, number, 4, LINK's comparison)        the sort as LINK has it
+#:     for each function of the list, from the front:   if its section has MARK lines, it changes places with the one in front of it
+#:                                                      as long as that one has no MARK and the comparison calls the two equal
+#: So the marked ones stand in front of the others of their length and relocations, and every other order is the sort's.
+AFTER_SORT = bytes.fromhex(
+    "ff742410ff742410ff742410ff742410ff15d811400083c410535657558b6c2414bf010000003b7c2418733a89fe85f674318d5cb5008b03e82e000000"
+    "75248b43fce824000000741a538d43fc50ff54242883c40885c0750a8b038743fc89034eebcb47ebc05d5f5e5bc385c0740d8b401c85c0740666837826"
+    "ffc340c3")
+ROOM = 0x1000                                   # of that section, in the file and in memory
 MARK = 0xFFFF
 RUNTIME = ("libcmt", "libcpmt")
 INITIALIZER = "_$E"                             # of a variable: LINK never merges these
@@ -113,11 +119,21 @@ class Entry(NamedTuple):
 
 
 def linker() -> bytes:
-    """LINK.EXE with the other comparison."""
-    data = find_ci(toolchain(SPEC["toolchain"]["default"]) / "bin", "link.exe").read_bytes()
-    if hashlib.sha256(data[COMPARE:COMPARE + LENGTH]).hexdigest() != COMPARE_SHA256:
+    """LINK.EXE with AFTER_SORT in a fourth section, and the call of it where LINK calls `qsort` for its functions."""
+    data = bytearray(find_ci(toolchain(SPEC["toolchain"]["default"]) / "bin", "link.exe").read_bytes())
+    header = struct.unpack_from("<I", data, 0x3C)[0]
+    count, optional = (struct.unpack_from("<H", data, header + at)[0] for at in (6, 20))
+    slot, size = header + 24 + optional + 40 * count, header + 24 + 56          # the next section's header; the size of the image
+    if (hashlib.sha256(data[COMPARE:COMPARE + LENGTH]).hexdigest() != COMPARE_SHA256 or data[SORT:SORT + len(CALL)] != CALL
+            or any(data[slot:slot + 40])):
         raise SystemExit("[exact] this LINK.EXE is not version 6.00.8447")
-    return data[:COMPARE] + WITH_LINES.ljust(LENGTH, b"\xCC") + data[COMPARE + LENGTH:]
+    image = struct.unpack_from("<I", data, size)[0]
+    data += bytes(-len(data) % ROOM)
+    struct.pack_into("<8sIIIIIIHHI", data, slot, b".exact", len(AFTER_SORT), image, ROOM, len(data), 0, 0, 0, 0, 0x60000020)
+    struct.pack_into("<H", data, header + 6, count + 1)
+    struct.pack_into("<I", data, size, image + ROOM)
+    data[SORT:SORT + len(CALL)] = b"\xE8" + struct.pack("<i", image - (SORT + 5)) + b"\x90"        # file offset and address agree in .text
+    return bytes(data) + AFTER_SORT.ljust(ROOM, b"\xCC")
 
 
 def key_of(unit: str, symbol: coff.Symbol) -> Key:
@@ -241,10 +257,11 @@ def longest_row(places: dict[int, dict[int, bool]]) -> dict[int, int]:
     return found
 
 
-def decide() -> tuple[list[tuple], list[tuple]]:
+def decide() -> tuple[list[tuple], list[tuple], dict[int, tuple[Entry, list[Entry]]]]:
     """The rows of fold.tsv, each function of the original that was several in our objects, or to which another one of ours is equal as far
     as LINK can see; and those of checksum.tsv, all functions at the places where LINK merged more or less than in the original, unless the
-    objects of today are right there: the last `homm4 link` can be older than they are."""
+    objects of today are right there: the last `homm4 link` can be older than they are. For `needed`: each row's copy with all that
+    are equal to it."""
     images = link_diff.Images(FOLDER.parent)
     written, shown, wrong = original_places(images)
     known: dict[Key, object] = shown | written          # later also the first of its equals, for what has no place there
@@ -301,7 +318,7 @@ def decide() -> tuple[list[tuple], list[tuple]]:
     for rva, equal in at.items():
         if isinstance(rva, int) and len(equal) > 1 and (own := [pair for pair in equal if stands_in(pair[1].unit, rva)]):
             near[tables.unit_of(rva)][rva] = own
-    fold = []
+    fold, choices = [], {}
     for unit, there in near.items():
         row = {} if unit == "runtime" else longest_row({rva: {section: True} for section, rva in alone[unit]} | {
             rva: {entry.section: not unknown for unknown, entry in equal} for rva, equal in there.items()})
@@ -309,10 +326,46 @@ def decide() -> tuple[list[tuple], list[tuple]]:
             _, kept = min(equal, key=lambda pair: (row.get(rva) != pair[1].section, pair[0] and "/" not in pair[1].unit,    # the tables
                                                    *strange(pair[1], rva), not_there(pair[1], rva), pair[1].section))  # have one name of
             fold.append((rva, kept.unit, kept.name))                                                                    # the runtime's
+            choices[rva] = kept, [entry for _, entry in at[rva]]
     apart = {rva for equal in like.values() if len(there := {places[key] for key in equal if key in places}) > 1 for rva in there}
     checksum = [(rva, entry.unit, entry.name) for rva in wrong if rva in apart or len({entry.own for _, entry in at[rva]}) > 1
                 for _, entry in at[rva]]
-    return *([(f"{rva:#x}", unit, name) for rva, unit, name in sorted(rows)] for rows in (fold, checksum)),
+    return *([(f"{rva:#x}", unit, name) for rva, unit, name in sorted(rows)] for rows in (fold, checksum)), choices
+
+
+def needed(rows: list[tuple], choices: dict[int, tuple[Entry, list[Entry]]]) -> list[tuple]:
+    """The rows that the stock LINK does not make true by itself, for the objects as they stand in the folder. `chosen` gives LINK's
+    sorted list, and of the copies that are equal the first one of it stays. A row is left out if that one is the row's own copy, or
+    one of the same object with nothing but other copies of it between the two: then the same bytes come to stand at the same
+    address. A row whose copies the list does not have stays."""
+    places = chosen.places(FOLDER)
+    numbers: dict[str, dict[str, int]] = {}
+    functions = defaultdict(list)               # the object -> the sections of all its functions
+    for module, number in places:
+        functions[module].append(number)
+
+    def section(entry: Entry) -> int | None:
+        """Where the function stands in the folder's copy of its object, whose sections may be in another order."""
+        if "/" in entry.unit:
+            return entry.section
+        if entry.unit not in numbers:
+            numbers[entry.unit] = {other.name: other.section for other in
+                                   reversed(entries(entry.unit, coff.Coff.read(FOLDER / f"base/{entry.unit}.obj")))}
+        return numbers[entry.unit].get(entry.name)
+
+    stay = []
+    for row in rows:
+        kept, equal = choices[int(row[0], 16)]
+        listed = [(places[entry.unit, number], entry) for entry in equal
+                  if (number := section(entry)) is not None and (entry.unit, number) in places]
+        first = min(listed, key=itemgetter(0))[1] if listed else None
+        if first is not None and first is not kept and first.unit == kept.unit:
+            low, high = sorted((section(first), section(kept)))
+            copies = {section(entry) for entry in equal if entry.unit == kept.unit}
+            first = kept if all(number in copies for number in functions[kept.unit] if low < number < high) else first
+        if first is not kept:
+            stay.append(row)
+    return stay
 
 
 def parts(object_: coff.Coff) -> tuple[list[tuple[int, str, str]], dict[int, int]]:
@@ -502,7 +555,8 @@ def told(unit: str, data: bytes, kept: set[str], merged_: dict[str, int], doubts
 
 def came_true(doubts: Doubts) -> None:
     """Hold the image against the decisions: each function and table stands where the original has it. A choice among equal functions that
-    is no longer needed does not show: LINK's map does not have the static functions that it merged."""
+    is no longer needed does not show here, since LINK's map does not have the static functions that it merged; `needed` leaves it out
+    when the table is made."""
     where = {(symbol.object if symbol.static else "-", model.plain(symbol.name)): symbol.rva for symbol in link_diff.Images(FOLDER).symbols}
     for table in (FOLD, CHECKSUMS, ORDER):
         for row in tsv.read(table):
@@ -557,7 +611,7 @@ def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
                 copy.symlink_to(source)
         lines.append(line)
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
-    print(f"[exact] fold: {sum(map(len, kept.values())):,} functions, the original's copy goes first; "
+    print(f"[exact] fold: {sum(map(len, kept.values())):,} functions where LINK would keep another copy, the original's goes first; "
           f"checksum: {sum(map(len, merged_.values()))}; order: {sum(map(len, moved.values())):,} sections; "
           f"mark: {sum(map(len, attributes.values()))} descriptors")
 
@@ -580,7 +634,8 @@ def run(names: str, write: bool) -> int:
         raise SystemExit("[exact] --write needs all kinds: the order comes from an image that has every function where the original has it")
     if write:
         with timed("choices and checksums"):
-            for path, rows, head in zip((FOLD, CHECKSUMS), decide(), (FOLD_HEAD, CHECKSUM_HEAD)):
+            fold, checksums, choices = decide()
+            for path, rows, head in zip((FOLD, CHECKSUMS), (fold, checksums), (FOLD_HEAD, CHECKSUM_HEAD)):
                 tsv.write(path, ["rva", "unit", "name"], rows, head)
         if marks.MARKS.is_file():
             tsv.write(MARKS, ["rva", "unit", "name", "ours", "original"], marks.differing(), MARK_HEAD)
@@ -589,6 +644,11 @@ def run(names: str, write: bool) -> int:
     for again in (False, True) if write else (False,):          # a second link only if the first one shows another order than the table
         doubts = Doubts()
         prepare(kinds, doubts)
+        if write:                                               # the order of the folder's objects decides which rows it takes
+            with timed("the choices that the stock LINK gets wrong"):
+                tsv.write(FOLD, ["rva", "unit", "name"], needed(fold, choices), FOLD_HEAD)
+            doubts = Doubts()
+            prepare(kinds, doubts)
         name_source(FOLDER, old)
         with timed("LINK"):
             code, said = link()

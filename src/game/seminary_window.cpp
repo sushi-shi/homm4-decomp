@@ -12,7 +12,6 @@
 #include "button_cache.h"
 #include "creature_array_window.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "handler.h"
 #include "hero.h"

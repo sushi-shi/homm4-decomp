@@ -19,7 +19,6 @@
 
 #include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
-#include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
@@ -39,7 +38,7 @@
 #include "metatile_map.h"
 #include "obstacle_brush_layer_colors.h"
 #include "obstacle_brush_layer_map.h"
-#include "owned_array.h"
+#include "owned_ptr.h"
 #include "shroud_transition_map.h"
 #include "sorted_clip_list.h"
 #include "tile_size.h"

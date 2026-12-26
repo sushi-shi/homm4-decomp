@@ -5,7 +5,7 @@
 #include <assert.h>
 #include <string.h>
 
-#include "owned_array.h"
+#include "owned_ptr.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 

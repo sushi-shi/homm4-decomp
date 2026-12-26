@@ -15,7 +15,7 @@
 #include "network_host_info.h"
 #include "network_message.h"
 #include "network_player_info.h"
-#include "owned_array.h"
+#include "owned_ptr.h"
 
 struct _DPNMSG_ENUM_HOSTS_RESPONSE;
 struct IDirectPlay8Peer;

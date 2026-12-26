@@ -7,7 +7,7 @@
 #include <algorithm>
 #include <vector>
 
-#include "abstract_adventure_tile.h"
+#include "abstract_adventure_map.h"
 
 class t_adventure_map;
 class t_creature_array;

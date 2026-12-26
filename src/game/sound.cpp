@@ -482,6 +482,12 @@ namespace
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
+#ifdef _DEBUG
+		long volume;
+
+		m_buffer->GetVolume(&volume);
+		assert(volume == m_volume);
+#endif
 		return m_volume;
 	}
 

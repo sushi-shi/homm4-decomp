@@ -5,9 +5,10 @@
 #define OVERLAY_ADV_OBJECT_IMAGE_H
 
 #include "screen_rect.h"
-#include "simple_adv_object_image.h"
 #include "tile_size.h"
 #include "uncopyable.h"
+
+#include "simple_adv_object_image.h"
 
 #include <assert.h>
 #include <deque>

@@ -6,10 +6,10 @@
 #include <vector>
 
 #include "bool_array.h"
+#include "hero.h"
 #include "skill_set.h"
 #include "stationary_adventure_object.h"
 
-class t_hero;
 
 class t_magic_university : public t_stationary_adventure_object
 {

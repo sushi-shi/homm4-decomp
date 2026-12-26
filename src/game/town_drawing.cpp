@@ -2,7 +2,7 @@
 #include "town_drawing.h"
 
 #include "elements_of.h"
-#include "screen_point.h"
+#include "town.h"
 
 namespace
 {

@@ -6,7 +6,6 @@
 
 #include "abbreviate_number.h"
 #include "bitmap_layer_window.h"
-#include "font.h"
 #include "interface_help.h"
 #include "material_keywords.h"
 #include "player.h"

@@ -4,7 +4,7 @@
 
 #include <math.h>
 
-#include "old_terrain_type.h"
+#include "terrain.h"
 #include "player_color.h"
 #include "skill_type.h"
 #include "streambuf_operators.h"

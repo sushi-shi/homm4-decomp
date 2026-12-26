@@ -12,12 +12,14 @@
 #include "data_lock.h"
 #include "idle_processor.h"
 #include "memory_buffer.h"
+#include "network_host_info.h"
 #include "network_lobby.h"
 #include "network_message.h"
-#include "network_peer.h"
 #include "owned_ptr.h"
 
+class t_network_application_description;
 class t_network_message_processor;
+class t_network_peer;
 
 // Hears what happens to a connection.
 class t_notification_handler

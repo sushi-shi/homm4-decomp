@@ -7,14 +7,9 @@
 #include <string>
 #include <vector>
 
+#include "combat_header_obstacle_data.h"
 #include "combat_object_model.h"
 #include "resource_traits.h"
-
-struct t_combat_header_obstacle_data
-{
-	std::string                name;
-	t_combat_object_model_base model;
-};
 
 class t_combat_header_table
 {

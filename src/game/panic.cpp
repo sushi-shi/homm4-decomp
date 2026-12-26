@@ -1,8 +1,6 @@
 // A creature in panic runs away from its attacker.
 #include "precompiled.h"
 
-#include "combat_creature.h"
-
 #include <vector>
 
 #include "angle.h"
@@ -10,7 +8,9 @@
 #include "battlefield.h"
 #include "can_cast.h"
 #include "combat_action_message.h"
+#include "combat_creature.h"
 #include "combat_path_finder.h"
+#include "external_string.h"
 #include "handler.h"
 #include "replace_keywords.h"
 #include "spell_properties.h"

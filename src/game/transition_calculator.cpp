@@ -10,7 +10,6 @@
 #include <vector>
 
 #include "abstract_adventure_map.h"
-#include "abstract_adventure_tile.h"
 #include "abstract_tile.h"
 #include "adv_map_point.h"
 #include "direction.h"

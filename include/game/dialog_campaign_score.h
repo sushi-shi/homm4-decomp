@@ -6,11 +6,11 @@
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "creature_type.h"
+#include "text_window.h"
 
 class t_adventure_map;
 class t_button;
 class t_scrollbar;
-class t_text_window;
 
 class t_dialog_campaign_score : public t_bitmap_layer_window
 {

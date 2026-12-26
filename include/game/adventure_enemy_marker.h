@@ -9,6 +9,7 @@
 #include "adventure_path.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "uncopyable.h"
 
 class t_adventure_enemy_marker;
 class t_adventure_map;
@@ -119,7 +120,7 @@ protected:
 	}
 };
 
-class t_adventure_enemy_marker
+class t_adventure_enemy_marker : private t_uncopyable
 {
 public:
 	t_adventure_enemy_marker(t_adventure_map& map);

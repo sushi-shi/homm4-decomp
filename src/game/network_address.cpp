@@ -6,7 +6,7 @@
 #include <string.h>
 
 #include "constructor_failure.h"
-#include "owned_array.h"
+#include "owned_ptr.h"
 
 t_network_address::t_network_address()
 {

@@ -3,8 +3,6 @@
 #ifndef TERRAIN_TYPE_H
 #define TERRAIN_TYPE_H
 
-#include <assert.h>
-
 enum t_terrain_type
 {
 	k_terrain_water,
@@ -28,14 +26,5 @@ enum t_terrain_type
 	k_terrain_special_combat, // Field of Glory
 	k_terrain_count
 };
-
-// The sea and the rivers, which a cartographer shows in a wider range than the land. Where an army
-// needs a boat is another question: t_abstract_adventure_tile::is_land.
-inline bool is_water_terrain(t_terrain_type type)
-{
-	assert(type >= 0 && type < k_terrain_count);
-	return type == k_terrain_water || type == k_terrain_river || type == k_terrain_lava
-	       || type == k_terrain_ice;
-}
 
 #endif

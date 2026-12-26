@@ -19,17 +19,6 @@
 int const k_drop_shadow_distance = 5;
 int const k_drop_shadow_opacity = 8;
 
-inline t_clip_list::t_clip_list(t_screen_rect* first, t_screen_rect* last)
-{
-	m_free_rects = get_global_free_rect_list();
-	while (first != last)
-	{
-		m_free_rects->push_back_use_free_list(m_rects, *first);
-		first++;
-	}
-	update_extent();
-}
-
 int g_window_count;
 
 static t_counted_ptr<t_help_balloon> g_help_balloon;

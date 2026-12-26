@@ -2,8 +2,10 @@
 #ifndef ABSTRACT_ADVENTURE_MAP_H
 #define ABSTRACT_ADVENTURE_MAP_H
 
+#include <assert.h>
 #include <map>
 #include <string>
+#include <vector>
 
 #include "abstract_tile.h"
 #include "adv_map_point.h"
@@ -18,11 +20,43 @@
 
 // The order of the templates there puts the isometric map in front of the view cells.
 #include "isometric_map.h"
-#include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
 
 class t_abstract_adv_object;
 class t_shroud_transition_map;
+
+class t_abstract_adventure_tile_vertex : public t_abstract_tile_vertex
+{
+};
+
+// A tile with the objects that cover it.
+class t_abstract_adventure_tile : public t_abstract_tile
+{
+public:
+	bool is_land() const;
+	bool is_ocean() const
+	{
+		return !is_land();
+	}
+	bool is_river() const;
+	int  get_intersecting_object_count() const
+	{
+		return m_intersecting_object_ids->size();
+	}
+	int get_intersecting_object_id(int arg) const
+	{
+		assert(arg >= 0 && arg < get_intersecting_object_count());
+		return (*m_intersecting_object_ids)[arg];
+	}
+
+private:
+	friend class t_abstract_adventure_map;
+
+	void add_intersecting_object_id(int object_id);
+	void remove_intersecting_object_id(int object_id);
+
+	t_copy_on_write_ptr<std::vector<int> > m_intersecting_object_ids; // sorted
+};
 
 class t_abstract_adventure_map
 {

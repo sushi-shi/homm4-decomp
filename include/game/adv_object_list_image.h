@@ -7,7 +7,6 @@
 #include <string>
 
 #include "abstract_town.h"
-#include "bitmap_group.h"
 #include "buffer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
@@ -17,6 +16,7 @@
 class t_adv_dwelling;
 class t_adventure_map;
 class t_adventure_object;
+class t_bitmap_group;
 class t_micro_map_renderer;
 class t_town;
 

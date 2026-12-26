@@ -2,6 +2,7 @@
 
 #include "saved_combat.h"
 
+#include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"

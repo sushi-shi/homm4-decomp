@@ -560,7 +560,6 @@ t_image_sequence::t_image_sequence(t_image_sequence_24 const& sequence, t_screen
 	m_sequence_type = sequence.get_sequence_type();
 	m_base_frame = sequence.get_base_frame();
 	m_base_shadow = sequence.get_base_shadow();
-	caluate_frame_rect_lists();
 }
 
 // Retail bug: the rectangles hold the scaled frames only, without the base frame

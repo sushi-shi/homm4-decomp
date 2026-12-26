@@ -11,7 +11,6 @@
 #include "player.h"
 #include "replace_keywords.h"
 #include "simulated_combat.h"
-#include "town.h"
 
 enum t_estimated_outcome
 {

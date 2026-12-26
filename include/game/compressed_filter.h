@@ -9,7 +9,7 @@
 #include "zlib.h"
 
 #include "compression.h"
-#include "owned_array.h"
+#include "owned_ptr.h"
 
 class t_deflate_filter : public std::streambuf
 {

@@ -5,7 +5,6 @@
 #include <algorithm>
 #include <assert.h>
 
-#include "abstract_tile.h"
 #include "map_renderer.h"
 #include "tile_size.h"
 

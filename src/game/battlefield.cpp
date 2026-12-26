@@ -100,6 +100,7 @@
 #include "scroll_menu.h"
 #include "simple_dialog.h"
 #include "skill_properties.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "spell_effect_window.h"
 #include "spell_properties.h"
@@ -2941,10 +2942,10 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
                                                                         int range, bool hits_friends, bool ignores_fire_resistance) const
 {
 	int                             size = attacker.get_footprint_size() + range * 2;
+	t_map_point_2d                  position = angle.position;
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
 	t_attackable_object*            other;
-	t_map_point_2d                  position = angle.position;
 	int                             arc = attacker.get_arc_attack();
 	std::list<t_attackable_object*> result;
 
@@ -3416,6 +3417,8 @@ void t_battlefield::select_next_creature()
 {
 	t_combat_creature*               creature = 0;
 	t_combat_creature_list::iterator position;
+	bool                             attacker_lives = false;
+	bool                             defender_lives = false;
 
 	assert(m_delayed_actions.empty());
 	assert(m_attacks.empty());
@@ -3425,8 +3428,9 @@ void t_battlefield::select_next_creature()
 		update_morale();
 	do
 	{
-		bool attacker_lives = false;
-		bool defender_lives = false;
+		attacker_lives = false;
+		defender_lives = false;
+
 		bool attacker_has_summoned = false;
 		bool defender_has_summoned = false;
 
@@ -4238,6 +4242,7 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	set_buttons();
 	if (enabled)
 	{
+		assert(m_state == k_combat_state_player_turn || m_state == k_combat_state_remote_turn);
 		m_state = k_combat_state_turn_start;
 		choose_action();
 	}

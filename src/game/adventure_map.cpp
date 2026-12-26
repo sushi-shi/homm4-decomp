@@ -58,7 +58,6 @@
 #include "gateway.h"
 #include "global_event.h"
 #include "hero.h"
-#include "hero_carryover_data.h"
 #include "hero_portrait.h"
 #include "map_header.h"
 #include "map_rect_2d.h"
@@ -75,7 +74,7 @@
 #include "object_registration.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "owned_adv_object.h"
-#include "owned_array.h"
+#include "owned_ptr.h"
 #include "password_challenge_listener.h"
 #include "path_arrow.h"
 #include "player.h"
@@ -5686,12 +5685,15 @@ bool t_adventure_map::record_update_event(t_adventure_object* object, bool has_n
 	unsigned int         global_id = object->get_global_id();
 	t_level_map_point_2d position = object->get_position();
 
-	if (global_id == 0 || m_object_caches->is_empty(global_id))
+	if (global_id == 0)
+		return false;
+	if (m_object_caches->is_empty(global_id))
 		return false;
 
-	t_counted_ptr<t_memory_buffer_counted> const& state = m_object_caches->get_memory_cache(object)->get_data_buffer();
+	t_adventure_object_memory_cache*              cache = m_object_caches->get_memory_cache(object);
+	t_counted_ptr<t_memory_buffer_counted> const& state = cache->get_data_buffer();
 
-	if (!state)
+	if (state == 0)
 		return false;
 
 	t_counted_ptr<t_adventure_event_update> event = new t_adventure_event_update(object, position, state, has_new_model);

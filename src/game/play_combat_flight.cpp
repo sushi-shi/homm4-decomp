@@ -12,6 +12,7 @@
 #include "combat_object_model_cache.h"
 #include "format_string.h"
 #include "options.h"
+#include "sound.h"
 #include "stationary_combat_object.h"
 
 t_play_combat_flight::t_play_combat_flight(t_combat_creature& creature, t_map_point_3d const& end,

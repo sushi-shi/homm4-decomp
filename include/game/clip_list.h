@@ -17,9 +17,19 @@ class t_clip_list
 public:
 	t_clip_list();
 	t_clip_list(t_screen_rect const& rect);
-	t_clip_list(t_screen_rect* first, t_screen_rect* last);
+	// Who uses it reads rect_list_cache.h.
+	template <class t_iterator>
+	t_clip_list(t_iterator first, t_iterator last)
+	{
+		m_free_rects = get_global_free_rect_list();
+		while (first != last)
+		{
+			m_free_rects->push_back_use_free_list(m_rects, *first);
+			first++;
+		}
+		update_extent();
+	}
 	t_clip_list(t_clip_list const& other);
-	t_clip_list(std::list<t_window_rect>::const_iterator first, std::list<t_window_rect>::const_iterator last);
 	~t_clip_list();
 
 	t_clip_list& operator=(t_clip_list const& other);

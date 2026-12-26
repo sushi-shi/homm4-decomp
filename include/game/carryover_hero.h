@@ -7,7 +7,7 @@
 
 #include "counted_ptr.h"
 #include "creature_array.h"
-#include "hero_carryover_data.h"
+#include "carryover_data.h"
 #include "hero_scriptable_event.h"
 #include "ownable_event.h"
 #include "owned_adv_object.h"

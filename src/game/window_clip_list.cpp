@@ -11,18 +11,6 @@ inline t_window_rect::t_window_rect(t_screen_rect const& rect, t_window* window)
 	windows.push_back(t_counted_ptr<t_window>(window));
 }
 
-inline t_clip_list::t_clip_list(std::list<t_window_rect>::const_iterator first,
-                                std::list<t_window_rect>::const_iterator last)
-{
-	m_free_rects = get_global_free_rect_list();
-	while (first != last)
-	{
-		m_free_rects->push_back_use_free_list(m_rects, *first);
-		first++;
-	}
-	update_extent();
-}
-
 t_window_clip_list::t_window_clip_list()
 	: m_extent(0, 0, 0, 0)
 {

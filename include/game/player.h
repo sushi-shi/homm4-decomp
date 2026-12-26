@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "abstract_grail_data_source.h"
+#include "adventure_object.h"
 #include "ai_importance.h"
 #include "artifact_type.h"
 #include "caravan_set.h"

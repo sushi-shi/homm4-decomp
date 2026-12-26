@@ -2732,10 +2732,6 @@ SOURCE=..\..\include\game\abstract_adventure_map.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\include\game\abstract_adventure_tile.h
-# End Source File
-# Begin Source File
-
 SOURCE=..\..\include\game\abstract_bitmap.h
 # End Source File
 # Begin Source File
@@ -3764,6 +3760,10 @@ SOURCE=..\..\include\game\combat_grid_colors.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\combat_header_obstacle_data.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\combat_header_table.h
 # End Source File
 # Begin Source File
@@ -3813,6 +3813,10 @@ SOURCE=..\..\include\game\combat_obstacle_placer.h
 # Begin Source File
 
 SOURCE=..\..\include\game\combat_obstruction_finder.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\combat_path.h
 # End Source File
 # Begin Source File
 
@@ -4432,10 +4436,6 @@ SOURCE=..\..\include\game\hero.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\include\game\hero_carryover_data.h
-# End Source File
-# Begin Source File
-
 SOURCE=..\..\include\game\hero_class.h
 # End Source File
 # Begin Source File
@@ -4856,10 +4856,6 @@ SOURCE=..\..\include\game\offense_type.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\include\game\old_terrain_type.h
-# End Source File
-# Begin Source File
-
 SOURCE=..\..\include\game\open_gate_animation.h
 # End Source File
 # Begin Source File
@@ -4897,10 +4893,6 @@ SOURCE=..\..\include\game\ownable_garrisonable_adv_object.h
 # Begin Source File
 
 SOURCE=..\..\include\game\owned_adv_object.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\..\include\game\owned_array.h
 # End Source File
 # Begin Source File
 

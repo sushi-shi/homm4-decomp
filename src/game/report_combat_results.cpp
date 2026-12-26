@@ -856,8 +856,10 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 	t_creature_array resurrected;
 	t_creature_array undead;
 	t_hero*          necromancer = 0;
-	t_hero*          healer = do_resurrection(army, losses, resurrected, true);
+	t_hero*          healer = 0;
+	t_army*          visitor = 0;
 
+	healer = do_resurrection(army, losses, resurrected, true);
 	do_necromancy(army, player, enemy_losses, &necromancer, undead);
 	if (frame != 0 && player != 0 && !player->is_computer())
 	{
@@ -894,9 +896,9 @@ static void post_combat_victor(t_creature_array& army, t_player* player, t_creat
 	if (town != 0)
 	{
 		army.visit_town(town);
+		visitor = army.get_army();
 
-		t_army* visitor = army.get_army();
-		bool    is_garrison = &town->get_garrison() == &army;
+		bool is_garrison = &town->get_garrison() == &army;
 
 		town->check_bonus_buildings(visitor, 0, is_garrison);
 	}

@@ -8,12 +8,16 @@
 #include <limits>
 #include <math.h>
 // Evidence: its inline constructors ask for members of basic_ostream and
-// basic_streambuf that stand early here
+// basic_streambuf that stand early in Complete. The debug build has them late, so it did not read
+// this header.
 #include <strstream>
 
 #include "adv_dwelling.h"
 #include "adv_shipyard.h"
 #include "adventure_frame.h"
+// Evidence: in the debug build its class stands behind adventure_frame.h and in
+// front of adventure_map.h.
+#include "player_info_hider.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "ai_army_data_cache.h"
@@ -45,7 +49,6 @@
 #include "owned_ptr.h"
 #include "player.h"
 #include "player_color.h"
-#include "player_info_hider.h"
 #include "production_option.h"
 #include "profile.h"
 #include "progress_bar.h"
@@ -3403,6 +3406,12 @@ void t_ai_army_builder::add_creature(t_creature_stack const& stack)
 VA(0x00485430, 0x228)
 bool t_ai_army_builder::merge_with_existing_data(t_creature_stack const& stack)
 {
+	// Chosen for the match, not proven: the debug build has 15 bytes here that nothing
+	// reads; the names are ours.
+	int  index = 0;
+	bool is_hero = false;
+	bool found = false;
+
 	if (stack.get_creature_type() != k_creature_none)
 	{
 		t_creature_list::iterator iter = m_creatures.begin();
@@ -3916,7 +3925,10 @@ void get_town_production_options(t_town const* town, std::vector<t_production_op
 			t_creature_type          type = traits.creature;
 			t_creature_traits const& creature = get_traits(type);
 			t_material_array const&  cost = creature.cost;
-			int                      count;
+			int                      count = 0;
+			// Chosen for the match, not proven: the debug build has 7 bytes here that nothing
+			// reads; the names are ours.
+			int                      index = 0;
 
 			if (!has_building)
 				count = (creature.growth + 1) / 2;

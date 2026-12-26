@@ -298,8 +298,8 @@ void t_summon_smoke::impact(t_counted_ptr<t_combat_creature> caster, t_map_point
 	t_cached_ptr<t_combat_actor_model>     model;
 	// Dead in retail (never used): the constructor of a point is called here in the debug map.
 	t_map_point_2d                         cell;
-	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
-	// name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
 	int                                    count;
 	t_battlefield&                         battlefield = m_battlefield;
 	t_handler                              handler;

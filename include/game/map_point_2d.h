@@ -109,7 +109,10 @@ inline t_map_point_2d operator|(t_map_point_2d const& left, t_map_point_2d const
 	return result;
 }
 
-inline t_map_point_2d operator&(t_map_point_2d const& point, int const& mask)
+// Evidence: a template, as the reference to the mask in its name says: in the debug build of
+// battlefield it stands among the instances of function templates.
+template <class t_type>
+inline t_map_point_2d operator&(t_map_point_2d const& point, t_type const& mask)
 {
 	t_map_point_2d result(point);
 

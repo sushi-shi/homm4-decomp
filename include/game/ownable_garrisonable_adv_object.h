@@ -13,6 +13,7 @@
 #include "creature_array.h"
 #include "ownable_event.h"
 #include "owned_adv_object.h"
+#include "sound_cache.h"
 
 // The standard events of a mine or a garrison in the campaign editor: Attacked, Captured,
 // Victorious, Entered. The names follow the keywords of its texts (garrison_event.begin_combat).

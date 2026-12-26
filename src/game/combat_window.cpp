@@ -833,8 +833,8 @@ static int get_alternate_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
 	unsigned int i;
-	// Chosen for the match, not proven: 2002 has 20 bytes, as two constants and a copy have here;
-	// the names are ours.
+	// Chosen for the match, not proven: the debug build has 20 bytes, as two constants and a copy
+	// have here; the names are ours.
 	int const    size = sizeof(textures);
 	int const    count = k_terrain_texture_count;
 	int          index = terrain;
@@ -849,8 +849,8 @@ static int get_preferred_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
 	unsigned int i;
-	// Chosen for the match, not proven: 2002 has 20 bytes, as two constants and a copy have here;
-	// the names are ours.
+	// Chosen for the match, not proven: the debug build has 20 bytes, as two constants and a copy
+	// have here; the names are ours.
 	int const    size = sizeof(textures);
 	int const    count = k_terrain_texture_count;
 	int          index = terrain;

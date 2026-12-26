@@ -1,6 +1,8 @@
 # Written by `homm4 name-review --write`; do not edit. The names that no witness of the original has: docs/cleanup/name-review.md.
 kind	name	file	hint
+function	t_abstract_adventure_map::get_const_tile_vertex_quad	include/game/abstract_adventure_map.h	-
 function	t_abstract_adventure_tile::is_ocean	include/game/abstract_adventure_map.h	-
+function	t_adventure_map_view_cell::object_subimage_empty	include/game/abstract_adventure_map.h	-
 function	t_adv_conservatory::set_allowed_spells	include/game/adv_blacksmith.h	-
 function	t_adv_conservatory::set_required_spells	include/game/adv_blacksmith.h	-
 function	t_adventure_frame::can_act	include/game/adventure_frame.h	-

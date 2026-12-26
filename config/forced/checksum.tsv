@@ -8,5 +8,3 @@ rva	unit	name
 0x35560	adv_artifact_pile	?can_be_hidden@t_adv_artifact_pile@@$4PPPPPPPM@A@BE_NXZ
 0x97260	adventure_ai	?get_creature_array@t_creature_array@@$4PPPPPPPM@M@AEPAV1@XZ
 0x127af0	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
-0x1c12f0	castle_gate	?get_defense_basic@t_attackable_obstacle@@$4PPPPPPPM@CA@BEM_N@Z
-0x1c12f0	castle_gate	?get_defense_bonus@t_attackable_obstacle@@$4PPPPPPPM@CA@BEM_N@Z

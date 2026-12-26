@@ -647,38 +647,38 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	t_screen_point position;
 	t_screen_point columns[2];
 	t_screen_point rows[k_spells_per_page / 2];
-	t_screen_rect  rect;
+	t_screen_rect  spell_rect;
 	t_screen_rect  window_rect(0, 0, 0, 0); // stays empty, the window takes its size from its children
 	t_screen_rect  name_rect;
 	t_screen_rect  cost_rect;
-	t_screen_rect  name_background_rect;
+	t_screen_rect  name_background_bounds;
 	t_screen_rect  cost_background_rect;
 	t_screen_point artifact_offset;
-	std::string    layer_name;
-	t_screen_rect  icon_rect;
+	std::string    row_name;
+	t_screen_rect  icon_bounds;
 	t_screen_rect  image_rect; // Dead in retail (never used)
 	int            i;
 	int            row;
-	int            column;
+	int            col;
 
 	t_help_block const&   help = get_help_block("spellbook");
 	t_bitmap_layer const* name_background = m_bitmaps->find("name_background");
-	t_bitmap_layer const* charges = m_bitmaps->find("charges");
+	t_bitmap_layer const* charge_background = m_bitmaps->find("charges");
 	t_bitmap_layer const* cost_background = m_bitmaps->find("cost_background");
 
 	// All places are relative to the first spell.
-	icon_rect = m_frames->find("spell_icon")->get_rect();
-	rect = m_bitmaps->find("spell_1_row_1")->get_rect();
-	position = rect.top_left();
-	artifact_offset = (rect.size() - t_screen_point(44, 44)) / 2;
-	rect -= position;
+	icon_bounds = m_frames->find("spell_icon")->get_rect();
+	spell_rect = m_bitmaps->find("spell_1_row_1")->get_rect();
+	position = spell_rect.top_left();
+	artifact_offset = (spell_rect.size() - t_screen_point(44, 44)) / 2;
+	spell_rect -= position;
 	columns[0] = t_screen_point(0, 0);
 	rows[0] = position - origin;
 	name_rect = m_bitmaps->find("name")->get_rect();
 	name_rect -= position;
 	cost_rect = m_bitmaps->find("cost")->get_rect();
 	cost_rect -= position;
-	name_background_rect = name_background->get_rect() - position;
+	name_background_bounds = name_background->get_rect() - position;
 	cost_background_rect = cost_background->get_rect() - position;
 
 	t_screen_point information_position = position;
@@ -686,31 +686,31 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	columns[1] = m_bitmaps->find("spell_2_row_1")->get_rect().top_left() - position;
 	for (i = 1; i < k_spells_per_page / 2; i++)
 	{
-		layer_name = format_string("row_%i", i + 1);
-		rows[i] = m_bitmaps->find(layer_name)->get_rect().top_left() - origin;
+		row_name = format_string("row_%i", i + 1);
+		rows[i] = m_bitmaps->find(row_name)->get_rect().top_left() - origin;
 	}
 	i = 0;
 	for (row = 0; row < k_spells_per_page / 2; row++)
 	{
-		for (column = 0; column < 2; column++)
+		for (col = 0; col < 2; col++)
 		{
 			t_spell_entry& entry = m_entries[i];
 
-			position = rows[row] + columns[column];
-			m_name_backgrounds[i] = new t_bitmap_layer_window(name_background, position + name_background_rect.top_left(),
+			position = rows[row] + columns[col];
+			m_name_backgrounds[i] = new t_bitmap_layer_window(name_background, position + name_background_bounds.top_left(),
 			                                                  m_page, false);
 			m_name_backgrounds[i]->set_visible(false);
 			m_cost_backgrounds[i] = new t_bitmap_layer_window(cost_background, position + cost_background_rect.top_left(),
 			                                                  m_page, false);
 			m_cost_backgrounds[i]->set_visible(false);
-			m_charge_windows[i] = new t_bitmap_layer_window(charges, position + cost_rect.top_left(), m_page, false);
+			m_charge_windows[i] = new t_bitmap_layer_window(charge_background, position + cost_rect.top_left(), m_page, false);
 			m_charge_windows[i]->set_visible(false);
 			m_frame_windows[i] = new t_bitmap_layer_window(0, position, m_page, false);
 			entry.window = new t_window(window_rect + position, k_invisible, m_page);
-			entry.button = new t_button(rect.top_left(), entry.window);
+			entry.button = new t_button(spell_rect.top_left(), entry.window);
 			entry.spell_icon = new t_spell_icon_window(
-				k_spell_none, rect + icon_rect.top_left(), entry.button);
-			entry.artifact_icon = new t_artifact_icon(artifact_offset + icon_rect.top_left(), entry.button);
+				k_spell_none, spell_rect + icon_bounds.top_left(), entry.button);
+			entry.artifact_icon = new t_artifact_icon(artifact_offset + icon_bounds.top_left(), entry.button);
 			entry.button->set_released_image(entry.spell_icon);
 			entry.name = new t_text_window(get_font(name_rect.height() / 4), name_rect, entry.window, "",
 			                               t_pixel_24(0, 0, 0));

@@ -243,6 +243,8 @@ def against_complete(one: Target, texts: dict[str, str]) -> None:
     if isinstance(now, str):
         die(now)
     before = exact(one.unit, now)
+    if other := [name for name, same_code in before.items() if not same_code and re.match(rf"\?{one.word}@", name)]:
+        print(f"  (now not exact, so no form is judged for it: {', '.join(other)})")
     for form, text in texts.items():
         object_ = compiled(one.unit, in_place(one, text), False)
         if isinstance(object_, str):

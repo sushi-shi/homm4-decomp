@@ -1715,18 +1715,21 @@ void t_town::free_prisoners()
 	if (get_owner_number() < 0)
 		return;
 
-	t_player*                 owner = &get_map()->get_player(get_owner_number());
-	int                       team = owner->get_team();
+	t_player*                 our_player = &get_map()->get_player(get_owner_number());
+	int                       team = our_player->get_team();
 	bool                      some_freed = false;
 	bool                      some_unfreed = false;
-	t_adventure_map*          map = get_map();
-	t_adventure_frame*        frame = get_adventure_frame(); // Dead in retail (never read)
+	t_adventure_map*          adventure_map = get_map();
+	t_adventure_frame*        adventure_frame = get_adventure_frame(); // Dead in retail (never read)
 	t_counted_ptr<t_hero>     hero;
-	t_hero_keyword_replacer   freed;
+	t_hero_keyword_replacer   freed_message;
 	t_hero_keyword_replacer   unfreed;
 	t_owned_ptr<t_army_array> armies;
 	int                       army_count;
 	int                       i;
+	int                       j;
+	t_army*                   army;
+
 
 	armies.reset(get_adjacent_armies());
 	army_count = armies->size();
@@ -1759,11 +1762,12 @@ void t_town::free_prisoners()
 			if (armies->size() != 0)
 			{
 				bool found = false;
-				int  j;
+
 
 				for (j = 0; j < armies->size(); j++)
 				{
-					t_army* army = (*armies)[j].get();
+					army = (*armies)[j].get();
+
 
 					if (player_number != army->get_owner_number())
 						continue;
@@ -1779,13 +1783,13 @@ void t_town::free_prisoners()
 			else
 				is_added = false;
 			if (!is_added)
-				is_placed = create_nearby_army_with_hero(armies.get(), map, this, player_number, hero);
+				is_placed = create_nearby_army_with_hero(armies.get(), adventure_map, this, player_number, hero);
 			else
 				is_placed = true;
 		}
 		if (is_placed)
 		{
-			freed.add_hero(hero);
+			freed_message.add_hero(hero);
 			hero->set_imprisoned(false);
 			m_prisoners.erase(m_prisoners.begin() + i);
 			some_freed = true;
@@ -1796,15 +1800,15 @@ void t_town::free_prisoners()
 			some_unfreed = true;
 		}
 	}
-	if ((some_freed || some_unfreed) && !owner->is_computer() && owner->is_local())
+	if ((some_freed || some_unfreed) && !our_player->is_computer() && our_player->is_local())
 	{
 		t_counted_ptr<t_basic_dialog> dialog;
 		std::string                   text;
 
 		if (some_freed)
 		{
-			freed.add_keyword("%town_name", get_name());
-			text = freed(k_free_prisoner);
+			freed_message.add_keyword("%town_name", get_name());
+			text = freed_message(k_free_prisoner);
 		}
 		if (some_unfreed)
 		{
@@ -1958,11 +1962,11 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 {
 	bool            needs_decimal = false;
 	t_player*       owner = get_owner(); // Dead in retail (never read): the game calls get_owner() and drops the result
-	std::string     grail_name;
+	std::string     building_name;
 	t_creature_type creature;
 	t_hero const*   hero;
 	int             base_growth;
-	int             nobility_growth;
+	int             skill_growth;
 	int             breeding_growth;
 	int             grail_growth;
 	int             total_growth;
@@ -1972,7 +1976,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		creature = m_portal_creature;
 		base_growth = k_weekly_portal_experience * k_population_scale / get_traits(creature).experience;
 		needs_decimal = number_needs_decimal(base_growth);
-		nobility_growth = 0;
+		skill_growth = 0;
 		breeding_growth = 0;
 		grail_growth = 0;
 		total_growth = base_growth;
@@ -1991,14 +1995,14 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		{
 			int power = hero->get_skill_power(k_skill_nobility);
 
-			growth *= power + 100;
-			growth /= 100;
-			nobility_growth = growth - previous_growth;
-			needs_decimal = needs_decimal || number_needs_decimal(nobility_growth);
+			growth = growth * (power + 100) / 100;
+
+			skill_growth = growth - previous_growth;
+			needs_decimal = needs_decimal || number_needs_decimal(skill_growth);
 			previous_growth = growth;
 		}
 		else
-			nobility_growth = 0;
+			skill_growth = 0;
 		if (has(k_building_breeding_pit))
 		{
 			growth += base_growth / 2;
@@ -2015,7 +2019,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 			else
 				growth += base_growth / 4;
 			grail_growth = growth - previous_growth;
-			grail_name = get_traits(k_town_might, k_building_grail).name;
+			building_name = get_traits(k_town_might, k_building_grail).name;
 			needs_decimal = needs_decimal || number_needs_decimal(grail_growth);
 			previous_growth = growth;
 		}
@@ -2033,11 +2037,11 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 
 	title = replace_keywords(k_text_weekly_growth_title, "%Creature", creature_traits.name);
 	text = replace_keywords(k_text_base_growth, "%growth", format_string(format, double(base_growth) / k_population_scale));
-	if (nobility_growth != 0)
+	if (skill_growth != 0)
 	{
 		text += "\n";
 		text += replace_keywords(k_text_nobility_growth, "%growth",
-		                         format_string(format, double(nobility_growth) / k_population_scale), "%skill_name",
+		                         format_string(format, double(skill_growth) / k_population_scale), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
 		                         hero->get_name(false));
 	}
@@ -2054,7 +2058,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	{
 		text += "\n";
 		text += replace_keywords(k_text_building_growth, "%growth",
-		                         format_string(format, double(grail_growth) / k_population_scale), "%Building", grail_name);
+		                         format_string(format, double(grail_growth) / k_population_scale), "%Building", building_name);
 	}
 
 	double number = double(total_growth) / k_population_scale;

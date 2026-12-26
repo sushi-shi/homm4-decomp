@@ -44,8 +44,10 @@
 #define POOL_SERIALIZED 0x8000      /* asks for POOL_LOCKED */
 
 /* More of what is asked of a new pool or region. */
+#define REGION_ZERO 0x100
 #define REGION_ONE_PAGE 0x1000      /* no more than fits in one segment */
 #define REGION_TOP_DOWN 0x2000
+#define REGION_IN_POOL 0x4000
 
 /* What a caller asks of a block. */
 #define BLOCK_ZERO 1
@@ -67,8 +69,15 @@
 #define SEGMENT_BYTES 0x10000
 #define SEGMENT_MASK 0xffff0000
 #define SEGMENT_HEADER 0x10
+#define SEGMENT_USED 1
+#define SEGMENT_ALONE 0x10
 #define ROUND_TO_SEGMENT(size) (((size) + (SEGMENT_BYTES - 1)) & SEGMENT_MASK)
 #define LARGEST_PAGE (SEGMENT_BYTES - SEGMENT_HEADER)
+
+/* The page of the processor, asked for once. */
+#define SYSTEM_PAGE (shi_systemPage ? shi_systemPage : (shi_systemPage = shi_getPageSize()))
+#define SMALLEST_PAGE (SYSTEM_PAGE - SEGMENT_HEADER)
+#define ROUND_TO_PAGE(size) (((size) + SYSTEM_PAGE - 1) & ~(SYSTEM_PAGE - 1))
 
 #ifdef __cplusplus
 extern "C" {
@@ -77,6 +86,35 @@ extern "C" {
 typedef struct _SHI_Pool t_pool;
 typedef struct t_page t_page;
 typedef struct t_page_header t_page_header;
+typedef struct t_segment t_segment;
+typedef struct t_extent t_extent;
+
+/*
+ * Memory comes from Windows in regions, a region is cut into segments, and segments that lie side by side are free or in use:
+ *
+ *    region:  | segment, used | segment, free | segment, used | last segment |
+ *                                   ^ t_extent of its own          ^ t_extent of the region
+ */
+struct t_segment
+{
+	union
+	{
+		unsigned long size;         /* in use: its length + SEGMENT_USED */
+		t_extent* free;             /* free: its extent */
+	} is;
+	t_extent* region;               /* of the last segment in a region: the region */
+	unsigned long committed;
+	unsigned long previous;         /* the length of the segment before it, if that is free. SEGMENT_ALONE: a region of its own */
+};
+
+/* A free segment or a region, in a ring that is sorted by address. */
+struct t_extent
+{
+	t_segment* segment;             /* of a region: its last */
+	t_extent* next;
+	t_extent* previous;
+	unsigned long size;
+};
 
 struct t_page_header
 {
@@ -157,11 +195,11 @@ struct _SHI_Pool
 	char* base;                     /* of the segments: what was reserved, and what of it was committed so far */
 	unsigned long reserved;
 	unsigned long committed;
-	void* free_regions;
-	void* free_ring;
-	char free_ring_end[0x10];
-	void* region_ring;
-	char region_ring_end[0x10];
+	t_extent* unused_extents;
+	t_extent* free_segments;
+	t_extent free_end;
+	t_extent* regions;
+	t_extent region_end;
 	CRITICAL_SECTION lock;
 	unsigned long lock_count;
 	unsigned long unknown_bc;
@@ -297,10 +335,22 @@ void* __fastcall shi_allocSmallSize(t_pool* pool, unsigned long flags, unsigned 
 t_pool* __stdcall MemPoolInit(unsigned int flags);
 unsigned int __stdcall MemPoolSetPageSize(t_pool* pool, unsigned int size);
 int __stdcall MemPoolSetBlockSizeFS(t_pool* pool, unsigned short size);
+t_pool* __fastcall _shi_initPool(unsigned short fixed_size, unsigned long count, unsigned long reserve, unsigned long flags,
+	void* address, unsigned long processes, unsigned long* process_ids, SECURITY_ATTRIBUTES* security, char const* name);
+unsigned long __fastcall _shi_normalizePageSize(unsigned long size);
 int __fastcall _shi_poolFree(t_pool* pool, int unknown);
 
 /* region */
+extern unsigned long shi_systemPage;
 void shi_initRegion(void* segment, unsigned long reserved, unsigned long committed);
+void* __fastcall _shi_sysAllocPool(t_pool* pool, unsigned long size, unsigned long flags);
+t_pool* __fastcall shi_initPoolRegion(unsigned long size, unsigned long reserve, unsigned long flags, void* address,
+	SECURITY_ATTRIBUTES* security);
+int __fastcall _shi_sysFree(void* block);
+int __fastcall _shi_sysFreePool(t_pool* pool, void* block);
+void* _shi_sysAllocPool1(t_pool* pool, t_extent** ring, unsigned long size, unsigned long flags, int in_place);
+void* __fastcall _shi_sysReallocPool(t_pool* pool, void* block, unsigned long size, unsigned long flags);
+int __fastcall _shi_sysResizePool(t_pool* pool, void* block, unsigned long size, unsigned long flags);
 unsigned long __fastcall _shi_sysSize(void* block);
 
 /* syswin32 */
@@ -310,6 +360,7 @@ extern CRITICAL_SECTION _shi_mutexMovLock;
 extern int _shi_mutexMovInit;
 extern long _shi_mutexMovLockCount;
 extern HANDLE _shi_mutexMov;
+extern t_pool* shi_poolsToFree;
 
 void* __fastcall _shi_sysAllocNear(unsigned long size);
 int __fastcall _shi_sysFreeNear(void* block);

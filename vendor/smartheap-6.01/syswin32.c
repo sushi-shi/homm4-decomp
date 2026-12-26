@@ -44,7 +44,7 @@ DATA(0x00ad3100)
 static t_shared* shi_sharedPools;
 
 DATA(0x00ad3104)
-static t_pool* shi_poolsToFree;
+t_pool* shi_poolsToFree;
 
 DATA(0x00ad4320)
 CRITICAL_SECTION _shi_mutexGlobal;

@@ -1398,10 +1398,19 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 			}
 			if (building == k_building_stables)
 			{
-				if (arrays[index]->add_move_bonus(amount, type, k_days_in_week) && show)
+				// Chosen for the match, not proven: 2002 has a constant of 7 bytes here; the name
+				// is ours.
+				int const days = k_days_in_week;
+
+				if (arrays[index]->add_move_bonus(amount, type, days) && show)
 					is_shown = true;
 				continue;
 			}
+
+			// Chosen for the match, not proven: 2002 has 7 bytes here that nothing reads; the name
+			// is ours.
+			int count = 0;
+
 			for (i = 0; i < t_creature_array::k_size; i++)
 			{
 				if ((*arrays[index])[i].get_number() == 0)

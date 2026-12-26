@@ -99,8 +99,9 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	t_screen_point          point;
 	t_screen_point          position;
 	t_screen_rect           rect;
-	t_button*               button;
 	t_text_window*          text_window;
+	char                    name[128]; // of the function: in the debug build the locals behind it lie far
+	t_button*               button;
 	t_window*               window;
 	t_adventure_map*        map = m_frame->get_map();
 	t_adventure_map_window* map_window = map->get_map_window(); // Dead in retail (never used)
@@ -173,8 +174,6 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	m_buttons.clear();
 	for (int i = 0; i < k_exits_shown; i++)
 	{
-		char name[128];
-
 		sprintf(name, "mini_map_%d", i + 1);
 		rect = m_bitmaps->find(name)->get_rect();
 		point = rect.top_left();
@@ -204,11 +203,11 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	m_marker_positions.clear();
 	m_levels.clear();
 
-	t_level_map_point_2d_list::iterator exit;
+	t_level_map_point_2d_list::iterator exit_point;
 
-	for (exit = exits.begin(); exit != exits.end(); exit++)
+	for (exit_point = exits.begin(); exit_point != exits.end(); exit_point++)
 	{
-		t_level_map_point_2d exit_position = *exit;
+		t_level_map_point_2d exit_position = *exit_point;
 
 		m_levels.push_back(exit_position.level);
 		rect = mini_map->get_tile_rect(exit_position);

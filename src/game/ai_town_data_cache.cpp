@@ -2,9 +2,9 @@
 
 #include "ai_town_data_cache.h"
 
-#include "adventure_object.h"
 #include "ai_army_data_cache.h"
 #include "creature_array.h"
+#include "town.h"
 
 VA(0x00518710, 0x140)
 void t_ai_town_data_cache::inc_threat(t_town* town, t_creature_array* army)

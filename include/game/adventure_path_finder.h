@@ -4,8 +4,8 @@
 // and of the kind of search are those that t_town::pathing_destination_query (0x0089d990) reads;
 // the names of the members are ours.
 //
-// Evidence: something is missing here or in the headers in front: in adventure_ai the debug build
-// completes std::list<t_creature_array*> between adventure_enemy_marker.h and danger_map.h.
+// Evidence: adventure_ai of the debug build has the functions of std::list<t_creature_array*> in front
+// of those of t_danger_map, so this header only names t_danger_map and does not read danger_map.h.
 #ifndef ADVENTURE_PATH_FINDER_H
 #define ADVENTURE_PATH_FINDER_H
 
@@ -17,7 +17,6 @@
 #include "adventure_enemy_marker.h"
 #include "adventure_path.h"
 #include "counted_ptr.h"
-#include "danger_map.h"
 #include "handler.h"
 #include "path_search_type.h"
 
@@ -25,6 +24,7 @@ class t_adventure_map;
 class t_adventure_object;
 class t_army;
 class t_creature_array;
+class t_danger_map;
 
 enum t_direction;
 

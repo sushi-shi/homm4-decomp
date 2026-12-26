@@ -11,10 +11,6 @@
 class t_bool_array : public std::vector<bool>
 {
 public:
-	t_bool_array()
-	{
-	}
-
 	// The array grows until it has the element.
 	VA(0x00432d10, 0x1eb)
 	bool& operator[](int index)

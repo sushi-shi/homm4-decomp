@@ -13,6 +13,33 @@ dropped](dropped-functions.md) stand in that list, too. One wrong entry changes 
 and longer functions alike, and with ten wrong entries no trace of the right order is left at any length. So nothing gets
 visibly better on the way: the choices come right with the last correction, not before.
 
+**It is not a single mistake.** The right list would show all choices, a wrong one shows about 270 of the 758 that can be counted.
+All lists that differ from ours in one entry were calculated on 26 December 2026: 31,566 without one function (best 336), 352,169
+with another length or number of relocations for one (best 341), and 2,737,176 with one more function at the end of an object, of any
+length and number that occurs (best 331). So it takes more than one correction, and all pairs are too many to try: the search is
+closed. Four files of GameSpy's library are not known either, so the list cannot be completed from what is published, and [the
+forced link](../reference/forced-link.md) keeps telling LINK this choice.
+
+**The order of the inline functions does not bring the exe nearer.** The debug map of 2002 has 336 inline functions of 66 units in
+another place than our objects (26 December 2026, 16:38). They are put right because 2002 proves them, not for the exe. For the
+objects of main 8ad804945 the forced link has to put 824 sections elsewhere ([by unit](order-of-sections.md)):
+
+| Sections | What decides their place |
+| --: | :-- |
+| 810 | the addresses of the classes in the compiler's memory: 463 of type information, 345 adjustors, and two functions of `abstract_town` that move with them |
+| 13 | probably equal copies: `homm4 order` finds nothing wrong in front of them |
+| 1 | the order in which the bodies are read: `bitset<188>::set` in `adv_blacksmith` |
+
+An inline function in the wrong place acts on the 810 only as everything in front of a class does: it moves the address. So the
+number does not fall with the functions that are put right, it jumps:
+
+- 460 of the 824 sections are in 100 units that have none of the 336 functions, 364 in 30 units that have some. 99 of the 336 are
+  in units in which no section has to move.
+- From 8ad804945 to bd5e080c2, with changes in several sources and headers, `abstract_town` went from 69 sections to 40, `quest_site`
+  from 7 to 47, and all units together from 824 to 949. Which change did what was not looked for.
+
+So one unit that gets better says nothing, and the 810 wait for the freeze.
+
 In short:
 
 1. The place of type information, adjustors and marks follows from how much memory the compiler had used when it met each class.
@@ -33,7 +60,7 @@ The numbers are those of 26 December 2026, 11:00, calculated with a copy of the 
 | type information (`??_R0` to `??_R4`) | .rdata, .data | the class with the highest key first (the key: bits 2 to 13 of the address of the class) |
 | adjustors | .text | the class with the lowest key first |
 | marks: one byte in `??_R3` of a class | .rdata | of the classes that have `t_uncopyable` twice among their bases, the one with the lowest key is called ambiguous |
-| an adjustor too many, 16 bytes each in `castle_gate` and `adventure_ai` | .text | LINK merges equal adjustors only when their checksums agree, and the checksum depends on their order in the object. In `adventure_ai` it is `get_creature_array` of `t_creature_array`, which the original has in one with `get_adventure_object` of `t_adventure_object` (0x419d50); it turned with the headers of 26 December and was right before |
+| an adjustor too many, 16 bytes in `adventure_ai` | .text | LINK merges equal adjustors only when their checksums agree, and the checksum depends on their order in the object. In `adventure_ai` it is `get_creature_array` of `t_creature_array`, which the original has in one with `get_adventure_object` of `t_adventure_object` (0x419d50); it turned with the headers of 26 December and was right before |
 | 32 bytes of filler too many | .text | not traced. They stand behind library functions of odd length, so they should follow LINK's choice among equal functions |
 
 By `homm4 link-diff --laid`, which puts each thing at its place and so leaves the order out, 27 bytes in 23 places are wrong

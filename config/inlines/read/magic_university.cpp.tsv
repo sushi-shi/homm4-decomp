@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_magic_university::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	1d5da477fcc3	the constant price stands in the function in 2002 (7 bytes), put in, its name is ours; compiled with one more local of four bytes that nobody uses: equal, 71 calls; ok_dialog's parameter is Complete's
+t_magic_university::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	ad5633fd3384	changed: only the parameters of ok_dialog are left (2 bytes each), which are of Complete; the local of 4 bytes that nothing reads stands in the source now (int count;), its name and type are ours; before: the constant price stands in the function in 2002 (7 bytes), put in, its name is ours; compiled with one more local of four bytes that nobody uses: equal, 71 calls; ok_dialog's parameter is Complete's
 t_magic_university::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	b01abe84372a	equal to 2002
 t_magic_university::get_best_compatible_skill(const t_hero *, const t_creature_array *) const	4d28e62ebd57	equal to 2002: one condition with && around the rest, and the constant price stands in the function (7 bytes, its name is ours)
 t_magic_university::get_default_available_skill_set()	fa4a85976c98	equal to 2002

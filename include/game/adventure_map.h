@@ -21,7 +21,6 @@
 #include "adv_obelisk.h"
 #include "adventure_events_playback.h"
 #include "adventure_object_global_id.h"
-#include "adventure_tile.h"
 #include "artifact_ai_importance_map.h"
 #include "artifact_set.h"
 #include "bool_array.h"
@@ -50,6 +49,9 @@
 #include "string_insensitive_compare.h"
 #include "uncopyable.h"
 #include "vector_set.h"
+// Evidence: this one is behind shroud_transition_map.h, because the debug build has std::find() of
+// remove_trigger behind the functions of that map.
+#include "adventure_tile.h"
 
 class t_actor;
 class t_adv_ferry;

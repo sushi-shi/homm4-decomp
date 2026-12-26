@@ -9,7 +9,6 @@
 
 #include "abstract_grail_data_source.h"
 #include "abstract_script_action.h"
-#include "abstract_town.h"
 #include "adv_actor_model.h"
 #include "adv_actor_model_cache.h"
 #include "adventure_ai.h"

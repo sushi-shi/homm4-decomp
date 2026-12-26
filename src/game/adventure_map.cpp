@@ -90,6 +90,7 @@
 #include "stationary_adventure_object.h"
 #include "shroud_transition_map.h"
 #include "simple_dialog.h"
+#include "square.h"
 #include "static_vector.h"
 #include "streambuf_adv_map_point.h"
 #include "streambuf_bitset.h"
@@ -100,11 +101,6 @@
 #include "town.h"
 #include "transition_calculator.h"
 #include "visibility_point.h"
-
-inline int square(int const& value)
-{
-	return value * value;
-}
 
 DATA_AT(0x00a99350)
 t_external_string const k_text_password_incorrect("password_incorrect_message");
@@ -4429,6 +4425,8 @@ bool t_adventure_map::get_numeric_script_variable(std::string const& name, int& 
 	return true;
 }
 
+// Evidence: the debug build has operator* and operator-> of this iterator both named by functions that
+// are no templates. That it is written here and not in another function is chosen, not proven.
 VA(0x004ddbb0, 0x69)
 bool t_adventure_map::get_boolean_script_variable(std::string const& name, bool& value) const
 {
@@ -4436,7 +4434,7 @@ bool t_adventure_map::get_boolean_script_variable(std::string const& name, bool&
 
 	if (i == m_boolean_script_variables.end())
 		return false;
-	value = i->second;
+	value = (*i).second;
 	return true;
 }
 
@@ -4816,6 +4814,8 @@ bool t_adventure_map::read_deletion_marker_map(std::streambuf& stream, int versi
 	return true;
 }
 
+// Evidence: the debug build has operator* and operator-> of this iterator both named by functions that
+// are no templates. That it is written here and not in another function is chosen, not proven.
 VA(0x004df2f0, 0x1b4)
 void t_adventure_map::add_deletion_marker(std::string const& name, t_adv_map_point const& point)
 {
@@ -4829,7 +4829,7 @@ void t_adventure_map::add_deletion_marker(std::string const& name, t_adv_map_poi
 		m_deletion_markers.insert(t_deletion_marker_map::value_type(name, points));
 	}
 	else
-		i->second.push_back(point);
+		(*i).second.push_back(point);
 }
 
 // Evidence: the function of the Chinese edition calls list::end once, and for its compiler only

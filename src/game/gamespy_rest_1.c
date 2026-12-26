@@ -8,24 +8,18 @@
  * - strdup, the old name of _strdup, and qsort: the Rich header counts one alias of OLDNAMES.LIB and one object of the runtime more
  *   than all others need, and the object left nothing in the program. Both names are chosen; the published darray.c calls qsort.
  * - 1,820 bytes: what the two other files leave of the 2,876 between windows_game and SmartHeap. That one file has them is chosen.
+ *
+ * The names stand in directives for the linker and not in a function, because a function of ours would have a part in the choice
+ * among equal functions (docs/reference/linked-objects.md). The linker looks for them in this order and drops what nobody uses.
  */
-#include <ctype.h>
-#include <stdlib.h>
-#include <string.h>
-#include <windows.h>
+#pragma comment(linker, "/include:_strncpy")
+#pragma comment(linker, "/include:__strdup")
+#pragma comment(linker, "/include:_tolower")
+#pragma comment(linker, "/include:_strchr")
+#pragma comment(linker, "/include:_qsort")
+#pragma comment(linker, "/include:_strdup")
+#pragma comment(linker, "/include:_send@16")
+#pragma comment(linker, "/include:_recv@16")
+#pragma comment(linker, "/include:_WSAGetLastError@0")
 
-static char g_rest[1820];
-
-/* The object lists the names in reverse. */
-void name_rest_imports(void)
-{
-	WSAGetLastError();
-	recv(0, 0, 0, 0);
-	send(0, 0, 0, 0);
-	strdup(0);
-	qsort(0, 0, 0, 0);
-	strchr(0, 0);
-	tolower(0);
-	_strdup(0);
-	strncpy(g_rest, 0, 2);
-}
+char g_rest[1820] = {0};

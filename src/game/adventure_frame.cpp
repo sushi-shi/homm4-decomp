@@ -2423,14 +2423,14 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	if (dialog->run_modal() == 0)
 		return false;
 
-	std::string  file_name = dialog->get_file_name();
+	std::string  name = dialog->get_file_name();
 	std::filebuf file;
-	std::string  text;
+	std::string  message;
 
-	if (file.open(file_name.c_str(), std::ios::out | std::ios::binary) == 0)
+	if (file.open(name.c_str(), std::ios::out | std::ios::binary) == 0)
 	{
-		text = replace_keywords(k_text_open_failure, "%file_name", file_name);
-		ok_dialog(text);
+		message = replace_keywords(k_text_open_failure, "%file_name", name);
+		ok_dialog(message);
 		return false;
 	}
 	map->clear_path();
@@ -2450,7 +2450,7 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	{
 		// Retail bug: the text has the keyword %file_name, so the player reads that word and not
 		// the name.
-		ok_dialog(replace_keywords(k_text_open_failure, "%file", file_name));
+		ok_dialog(replace_keywords(k_text_open_failure, "%file", name));
 	}
 	progress->close();
 	t_game_application::set_cursor_visible(true);
@@ -2498,32 +2498,32 @@ VA(0x004b5060, 0x5c8)
 void t_adventure_frame::autosave_game()
 {
 	std::string  directory = "games/";
-	std::string  this_turn = directory + k_text_autosave_this_turn.c_str();
-	std::string  last_turn = directory + k_text_autosave_last_turn.c_str();
+	std::string  current_turn = directory + k_text_autosave_this_turn.c_str();
+	std::string  previous_turn = directory + k_text_autosave_last_turn.c_str();
 	std::filebuf file;
-	FILE*        old_file;
+	FILE*        test_file;
 
-	old_file = fopen(last_turn.c_str(), "r");
-	if (old_file != 0)
+	test_file = fopen(previous_turn.c_str(), "r");
+	if (test_file != 0)
 	{
-		fclose(old_file);
-		if (::remove(last_turn.c_str()) != 0)
+		fclose(test_file);
+		if (::remove(previous_turn.c_str()) != 0)
 		{
 			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
-	old_file = fopen(this_turn.c_str(), "r");
-	if (old_file != 0)
+	test_file = fopen(current_turn.c_str(), "r");
+	if (test_file != 0)
 	{
-		fclose(old_file);
-		if (rename(this_turn.c_str(), last_turn.c_str()) != 0)
+		fclose(test_file);
+		if (rename(current_turn.c_str(), previous_turn.c_str()) != 0)
 		{
 			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
-	if (file.open(this_turn.c_str(), std::ios::out | std::ios::binary) == 0)
+	if (file.open(current_turn.c_str(), std::ios::out | std::ios::binary) == 0)
 	{
 		ok_dialog(k_text_autosave_failure);
 		return;

@@ -2,7 +2,7 @@
 name	hash	note
 t_linkage_data::get_link_alignment(t_adventure_map &, int) const	fde450593cc1	read beside 2002, nothing lost
 t_linkage_data::link_alignment_to_town_type(t_link_alignment)	66b768de99a3	read beside 2002, nothing lost
-t_linkage_data::read_from_map(std::streambuf &)	5ae51ab69cad	tried 2026-12-26: 1.0, 1.1, January 2003 and Complete have one code. A copy of version and a test of the copy with its own return false (19 bytes) are equal to 2002; exact in Complete, too, are three of them: the copy is unsigned and < 0 in front of m_allow_town, or an int > 0 or < 0 behind both branches. A test of version itself turns the registers; untried: what the copy is
+t_linkage_data::read_from_map(std::streambuf &)	5ae51ab69cad	tried 2026-12-26: a switch (version) behind both branches with default: return false; first and case 0: break; has the 19 bytes, too, but turns the registers in Complete; with case 0 first 4 bytes too many; a loop from version to the oldest one 2 too few. What the copy is, is not known: 1.1 (0x2f6230) has the code of ours; before: tried 2026-12-26: 1.0, 1.1, January 2003 and Complete have one code. A copy of version and a test of the copy with its own return false (19 bytes) are equal to 2002; exact in Complete, too, are three of them: the copy is unsigned and < 0 in front of m_allow_town, or an int > 0 or < 0 behind both branches. A test of version itself turns the registers; untried: what the copy is
 t_linkage_data::reset()	dc1a93b7c6a6	read beside 2002, nothing lost
 t_linkage_data::t_linkage_data(bool)	b4df48e8089c	read beside 2002, nothing lost
 t_linkage_data::town_type_to_link_alignment(t_town_type)	19023047eb3f	read beside 2002, nothing lost

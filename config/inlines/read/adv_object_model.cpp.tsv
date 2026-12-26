@@ -31,5 +31,5 @@ t_adv_object_model_base_base::set_left_edge_blocked(const t_map_point_2d &, bool
 t_adv_object_model_base_base::set_right_edge_blocked(const t_map_point_2d &, bool, bool)	108ebab8f6fe	read beside 2002, nothing lost
 t_adv_object_model_base_base::set_vertex_height(const t_map_point_2d &, int)	0ae51baf1a1a	read beside 2002, nothing lost
 t_adv_object_model_base_base::write(std::streambuf &) const	ccb07b97e4f5	read beside 2002, nothing lost
-t_adv_object_model_base_base::write_footprint(std::streambuf &) const	35c182ca50ec	read 2026-12-25: +7 behind the third put is an int set to a constant and not read; its name and value are not known, so it is left out; every other distance is equal; untried: every form
+t_adv_object_model_base_base::write_footprint(std::streambuf &) const	35c182ca50ec	tried 2026-12-26: equal to 2002 with int i = 0; behind the third put, as if left over from the loops that write_bool_array has now; nothing reads it and nothing tells the name, so it is only noted (the function is not in Complete); before: read 2026-12-25: +7 behind the third put is an int set to a constant and not read; its name and value are not known, so it is left out; every other distance is equal; untried: every form
 write_bool_array(std::streambuf &, const std::vector<bool> &)	dab7a6844ebd	read beside 2002, nothing lost

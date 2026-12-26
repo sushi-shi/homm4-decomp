@@ -7,7 +7,7 @@ check_display_mode_bits(DDSURFACEDESC2 *, void *)	6ca1261d10de	equal to 2002: tw
 check_menu_item(int, bool)	cda62238cf4b	read beside 2002, nothing lost
 clear_pending_messages()	c066b9b9d6a9	read beside 2002, nothing lost
 close_game()	35ddf9b33352	read beside 2002, nothing lost
-create_back_buffer()	aad98481432b	tried 2026-12-25: compiled with a message in the branch of the window: all 12 calls; left: 8 bytes in front of format_string, not known; the text is ours; untried: none
+create_back_buffer()	aad98481432b	tried 2026-12-26: a message in the branch of the window gives all 12 calls. Its arguments are 8 bytes and as many registers short: with g_full_screen as the first argument, or with two locals more, 8 bytes are there and one load behind the message is 1 shorter, so 2002 loads 4, 7 or 1 registers for the message; int top = rect.top gives 4. All of these are EXACT; the text is ours. 8 bytes without a register are missing in paint_windows, too, behind a call of the system as here; untried: a macro that both use behind a call
 create_empty_file(const std::string &)	12f9aa1aa48d	read beside 2002, nothing lost
 create_mouse_event(HWND, UINT, LPARAM, t_mouse_event &)	9812362f89f4	read beside 2002, nothing lost
 create_mutex()	35788605c014	read beside 2002, nothing lost

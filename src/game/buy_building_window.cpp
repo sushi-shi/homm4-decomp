@@ -13,7 +13,6 @@
 #include "buy_building_detail.h"
 #include "elements_of.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "handler.h"
 #include "interface_help.h"

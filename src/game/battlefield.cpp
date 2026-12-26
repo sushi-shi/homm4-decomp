@@ -436,7 +436,9 @@ VA(0x0055f840, 0x4b2)
 t_battlefield::t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed)
 	: t_idle_processor(0, 20), m_escape_data(&escape_data)
 {
-	m_view_size = compute_view_size_id(t_window::get_main_window()->get_client_rect().bottom_right());
+	t_window* main_window = t_window::get_main_window();
+
+	m_view_size = compute_view_size_id(main_window->get_client_rect().bottom_right());
 	m_armies[0] = attacker;
 	m_armies[1] = defender;
 	initialize(seed);
@@ -618,14 +620,14 @@ void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terr
 	m_castle_row = 0;
 	m_castle_inside_row = 0;
 
-	std::vector<t_combat_object_model_cache>            caches;
+	std::vector<t_combat_object_model_cache>            castle_objects;
 	std::vector<t_cached_ptr<t_compound_object_model> > models;
 
 	if (castle.get() != 0)
 	{
-		get_castle_objects(*castle, caches, get_model_scale());
-		for (int i = 0; i < caches.size(); i++)
-			models.push_back(caches[i].get());
+		get_castle_objects(*castle, castle_objects, get_model_scale());
+		for (int i = 0; i < castle_objects.size(); i++)
+			models.push_back(castle_objects[i].get());
 		flatten_castle(*castle, models, map, m_base_height);
 		m_castle_row = find_castle_row(*castle, models);
 		m_castle_inside_row = find_castle_inside_row(*castle, models);
@@ -636,7 +638,7 @@ void t_battlefield::initialize_map(t_combat_context& context, t_battlefield_terr
 	initialize_cell_map(map);
 	initialize_cell_vertex_map(map);
 	if (castle.get() != 0)
-		place_castle(*castle, caches, town_type);
+		place_castle(*castle, castle_objects, town_type);
 	set_preset_passability_maps(preset_maps);
 	set_forbidden_cells();
 
@@ -4853,6 +4855,10 @@ void t_battlefield::choose_action()
 {
 	if (m_state != k_combat_state_turn_start || m_animation_count > 0)
 		return;
+	// Evidence: the debug build has both assertions. The words fit their lengths, has_moved() could be
+	// another question of the same class.
+	assert(m_acting_creature);
+	assert(!m_acting_creature->has_moved());
 	hide_movement_shading();
 
 	t_combat_window* combat_window = m_combat_window;

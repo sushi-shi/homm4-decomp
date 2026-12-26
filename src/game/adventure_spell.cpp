@@ -16,8 +16,9 @@
 #include "army.h"
 #include "army_array.h"
 #include "artifact_props.h"
-#include "combat_sounds.h"
+// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
 #include "dialog_adv_spell_target.h"
+#include "combat_sounds.h"
 #include "external_string.h"
 #include "hero.h"
 #include "player.h"

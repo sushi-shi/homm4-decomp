@@ -478,6 +478,10 @@ What this decided about headers:
   those of `adventure_object_memory_cache.h` and `abstract_stationary_adv_object.h`. Which header it was the numbers do not say.
 - The debug build has no `t_adventure_frame_listener`, and `t_adventure_frame` has no `can_act`, `get_displayed_day` or
   `get_displayed_player_number`. A source that needs `adventure_frame.h` only for these did not include it there, and its numbers differ.
+- A header that a source reads and does not use is tested the other way round: without it the source must compile, stay exact, and come
+  closer to the numbers of 2002. So eleven sources lost `font.h`, `town.h` or `adv_actor_model.h`: `get_font` gives a pointer that they
+  only hand on. `homm4 order` must be asked, too: `skill_choice_dialog` and `script_conditional_action` have the initializers of
+  `adventure_map.h` in Complete and not in 2002.
 
 ### `<iostream>` without a use
 

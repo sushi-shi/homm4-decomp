@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "adv_magi_eye.h"
+#include "adventure_map.h"
 #include "idle_processor.h"
 #include "override_input_handler.h"
 #include "owned_ptr.h"

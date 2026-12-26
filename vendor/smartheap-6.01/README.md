@@ -21,7 +21,7 @@ of the mutexes (`syswin32.c`). Every comment and every declaration is ours.
 
 ## What is exact
 
-138 of the 141 functions that the program has of SmartHeap, and all of its data: `.data`, `.rdata` and `.bss` of the 18 objects
+139 of the 141 functions that the program has of SmartHeap, and all of its data: `.data`, `.rdata` and `.bss` of the 18 objects
 have the original's contents and order.
 
 | # | File | Functions | Exact | Dropped, in the source | Dropped, only named | What it does |
@@ -49,22 +49,21 @@ have the original's contents and order.
 
 ### What is not exact
 
-For these three `homm4 link` puts the bytes of the original into the object, 1,584 in all, and says so each time. They are the only
+For these two `homm4 link` puts the bytes of the original into the object, 1,120 in all, and says so each time. They are the only
 bytes of SmartHeap that still come out of the original program.
 
 | Function | File | Bytes | Where it differs |
 |---|---|--:|---|
 | `_shi_initPageHeaders` | `heap.c` | 496 | four instructions: which register the size of a block is read into first |
-| `_shi_resizeVar` | `heap.c` | 464 | half of the instructions. The program compares 16-bit values through a slot of the frame where ours compares registers, has two slots where ours has one, and has the first `return 1` once where ours has it twice |
 | `_shi_sysAllocPool1` | `region.c` | 624 | the program has `ring` in a register and the rounded length in the frame, ours the other way round |
 
-In all three the statements are right and a decision of the compiler is not: which of two values gets a register, and with it the
+In both the statements are right and a decision of the compiler is not: which of two values gets a register, and with it the
 order of the blocks.
 
 Tried, so that nobody tries it twice:
 
-- All three: 0 to 512 more declarations in front of the file, in steps of 8 and 16 (see [the number of
-  declarations](#the-number-of-declarations)). With the compiler of service pack 3 none of them moved.
+- Both: 0 to 512 more declarations in front of the file, in steps of 8 and 16 (see [the number of
+  declarations](#the-number-of-declarations)). None of them moved with either compiler.
 - `_shi_initPageHeaders`. The program puts the size of the last block of headers into the register of `before`, forms `before &
   0xffff` in a scratch register of its own and adds the two into the register of `length`. Ours comes out in one of two ways only.
   If the size goes to `length` first (what stands there, or `length = _shi_sysSize(block); before = length;` as two statements),
@@ -76,11 +75,11 @@ Tried, so that nobody tries it twice:
   the limit of the first block as `min` and as `if`.
 - `_shi_sysAllocPool1`. The compiler looks at values, not at variables: the rounded length in the parameter `size` in place of a
   local, `needed` set in a statement of its own, and 40 orders of the locals, at the top or in the block, all give the same code.
-- `_shi_resizeVar`. Read from the listings, and not in the source yet because the function is not exact with it either:
-  the program reads the end of the page once and links through that, so there is a local for it; it reaches the fields of the page
-  from the start of the segment (`block & 0xffff0000`, the 16 bytes of the segment's header added in each address); the first
-  `return 1` is shared with the part that takes the whole next block. With these the first half is the program's. Left: in the
-  growing part the program reads its limit from the frame into the register that held the size and reads the size back behind it.
+
+What made `_shi_resizeVar` exact may help with them: the structure, not the spelling. The part that makes a block shorter jumps
+into the middle of the part that makes it longer (`goto split`), the segment is a local that each part sets for itself, and what
+is left is computed in the comparison with the least that may be left. Only then does the compiler read that limit into a
+register first.
 
 ## What is dropped
 

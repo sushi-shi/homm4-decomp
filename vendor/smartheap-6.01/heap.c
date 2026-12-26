@@ -9,6 +9,13 @@
 #define HEADERS_IN_POOL(length) (((length) - sizeof(t_pool)) / sizeof(t_page_header))
 
 /* The length of a block of any size without the bits. */
+/* A page stands behind the header of its segment. */
+typedef struct { char header[SEGMENT_HEADER]; t_page page; } t_page_segment;
+#define SEGMENT_OF(block) ((t_page_segment*)((unsigned long)(block) & SEGMENT_MASK))
+
+/* The least that may be left of a block as a free one: the page's own least where the block is fixed. */
+#define SHORTEST_FREE(block, page) ((block)->word & VARIABLE_MOVEABLE ? SHORTEST_BLOCK : *(unsigned short*)&(page)->unused)
+
 #define LENGTH(block) ((unsigned short)((block)->word & 0xfffc))
 #define USED_LENGTH(block) ((unsigned short)((block)->word & 0x7ffc))
 #define BLOCK_AT(block, distance) ((t_variable*)((char*)(block) + (distance)))
@@ -1191,61 +1198,64 @@ int __fastcall _shi_resizeExternal(t_page* page, void** moved, unsigned long siz
 	return done;
 }
 
+/* Makes a block shorter or longer in its place. Both parts end with cutting off what is left, unless that is too little to stand as
+ * a free block. Chosen for the match, not proven: the jump into the other part, and the sum in the comparison. */
 VA(0x008db150, 0x1cb)
 int __fastcall _shi_resizeVar(t_variable* block, unsigned short size)
 {
-	unsigned short length = size + 5 & 0xfffc;
 	unsigned short before = USED_LENGTH(block);
 	unsigned short rest;
-	int shortest = SHORTEST_BLOCK;
 	t_variable* next;
-	t_page* page;
+	t_variable* last;
+	t_page_segment* segment;
 
-	length = max(length, SHORTEST_BLOCK);
-	if (length <= before)
+	size = size + 5 & 0xfffc;
+	size = max(size, SHORTEST_BLOCK);
+	if (size <= before)
 	{
-		if (!(block->word & VARIABLE_MOVEABLE))
-			shortest = *(unsigned short*)&PAGE_OF(block)->unused;
-		rest = before - length;
-		if (rest < shortest)
-			return 1;
+		if ((rest = before - size) < SHORTEST_FREE(block, &SEGMENT_OF(block)->page))
+			goto done;
 		next = BLOCK_AT(block, before);
 		if (!(next->word & VARIABLE_USED))
 		{
 			rest += LENGTH(next);
-			if (next == PAGE_OF(block)->free)
-				PAGE_OF(block)->free = next->next;
+			if (next == SEGMENT_OF(block)->page.free)
+				SEGMENT_OF(block)->page.free = next->next;
 			UNLINK(next)
 		}
-		page = PAGE_OF(block);
-		if (rest > page->header->largest)
-			page->header->largest = rest;
+		segment = SEGMENT_OF(block);
+		if (rest > segment->page.header->largest)
+			segment->page.header->largest = rest;
+		goto split;
 	}
 	else
 	{
 		next = BLOCK_AT(block, before);
-		if (next->word & VARIABLE_USED || length > before + LENGTH(next))
+		if (next->word & VARIABLE_USED || size > before + LENGTH(next))
 			return 0;
-		page = PAGE_OF(block);
-		if (next == page->free)
-			page->free = next->next;
+		if (next == SEGMENT_OF(block)->page.free)
+			SEGMENT_OF(block)->page.free = next->next;
 		UNLINK(next)
-		shortest = block->word & VARIABLE_MOVEABLE ? SHORTEST_BLOCK : *(unsigned short*)&page->unused;
-		rest = before - length + LENGTH(next);
-		if (rest < shortest)
+		segment = SEGMENT_OF(block);
+		if ((rest = before - size + LENGTH(next)) >= SHORTEST_FREE(block, &segment->page))
+		{
+split:
+			block->word = block->word & (VARIABLE_MOVEABLE | VARIABLE_PREVIOUS_USED | VARIABLE_USED) | size;
+			next = BLOCK_AT(block, size);
+			next->word = rest | VARIABLE_PREVIOUS_USED;
+			last = (t_variable*)segment->page.end;
+			LINK(next, last)
+			next = BLOCK_AT(next, rest);
+			next->word &= ~VARIABLE_PREVIOUS_USED;
+			LENGTH_BEFORE(next) = rest;
+		}
+		else
 		{
 			block->word += LENGTH(next);
 			BLOCK_AT(next, LENGTH(next))->word |= VARIABLE_PREVIOUS_USED;
-			return 1;
 		}
 	}
-	block->word = block->word & (VARIABLE_MOVEABLE | VARIABLE_PREVIOUS_USED | VARIABLE_USED) | length;
-	block = BLOCK_AT(block, length);
-	block->word = rest | VARIABLE_PREVIOUS_USED;
-	LINK(block, (t_variable*)page->end)
-	block = BLOCK_AT(block, rest);
-	block->word &= ~VARIABLE_PREVIOUS_USED;
-	LENGTH_BEFORE(block) = rest;
+done:
 	return 1;
 }
 

@@ -56,7 +56,8 @@ SCOPE = re.compile(rb"\.\?A[^\0]*?game\\(\w+)\.\w+?\d+@[^\0]*\0", re.I)
 #: Members of zlib whose first function homm4-symbols does not name.
 ZLIB = {"deflate": 0x4D3E70, "uncompr": 0x4D5860, "compress": 0x4D58F0}
 #: What stands behind the game's objects, by the first function of each part.
-LIBRARIES = ((0x4D9850, "imports", "directx"), (0x4D9860, "mss_cleanup", "mss32"), (0x4DF7B0, "runtime", "libcmt"))
+LIBRARIES = ((0x4D9850, "imports", "directx"), (0x4D9860, "mss_cleanup", "mss32"), (0x4D9880, "mss_imports", "mss32"),
+             (0x4D9886, "version_imports", "version"), (0x4DF7B0, "runtime", "libcmt"))
 END = 0x4D3E70          # behind the last object of the game; zlib follows
 
 
@@ -263,7 +264,7 @@ def derive(image: Pe) -> list[tuple[str, int, str, str]]:
             and END <= name.rva < LIBRARIES[0][0]} | ZLIB
     rows += [(unit, start, "zlib", "name") for unit, start in zlib.items()]
     rows += [(unit, start, lib, "lib") for start, unit, lib in LIBRARIES]
-    rows += [(unit, start, "haw32m", "lib") for unit, start in tables.smartheap_units().items() if start is not None]
+    rows += [(unit, start, "haw32m", "lib") for unit, start in tables.library_units("haw32m").items() if start is not None]
     print(f"[link-order] {len(posts)} objects end with a fence post, {len(fenced)} did in the debug map")
     print(f"[link-order] {len(missing)} objects of the debug map have no function here: {', '.join(missing)}")
     return sorted(rows, key=lambda row: row[1])

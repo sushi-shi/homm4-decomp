@@ -177,8 +177,8 @@ def prepare(force: bool) -> None:
                                        for unit in order if unit.lib == "zlib"])
     own = vendor.libraries(FOLDER)
     print("[link] cut out of the original: " + ", ".join(f"{name} {size:,} bytes" for name, size in own.items() if size))
-    if functions := [part.function for part in vendor.originals()["haw32m"] if part.function]:
-        print("[link] of SmartHeap, because our source is not exact there: " + " ".join(functions))
+    if functions := [part.function for parts in vendor.originals().values() for part in parts if part.function]:
+        print("[link] because our source is not exact there: " + " ".join(functions))
     libraries = vendor.command(LIBRARIES, {"zlib", *own})
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
              *objects([unit.unit for unit in order if unit.lib == "-"]), compile_script().name, *libraries]

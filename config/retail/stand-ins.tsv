@@ -1,11 +1,11 @@
-# The objects of two vendors' libraries, which we do not have, by the ranges that the program kept of them. An object with a `unit` is
-# compiled from our source in vendor/smartheap-6.01, and `homm4 link` cuts out of the executable only those of its functions that are
-# not exact. An object without one it cuts out whole: a stand-in, nothing of it is reconstructed (homm4.build.vendor).
+# The objects of two vendors' libraries, which we do not have, by the ranges that the program kept of them. `unit` is our source in
+# vendor/smartheap-6.01 and vendor/miles-6.1c, and `homm4 link` cuts out of the executable only those of its functions that are not
+# exact (homm4.build.rebuilt).
 # `compiler` is what @comp.id says, from the Rich header: product/build, `-` for an object without one.
 # SmartHeap has 18 objects, by the Rich header. Which functions stand in one is known from other versions of the library
 # (docs/reference/linked-objects.md); smartheap.tsv has them one by one, with those that LINK dropped.
 library	object	unit	section	start	end	compiler	what
-mss32	1	-	.text	0x4d9860	0x4d9880	48/9044	MSS_auto_cleanup: shuts Miles down at the end of the program
+mss32	1	mss_cleanup	.text	0x4d9860	0x4d9880	48/9044	MSS_auto_cleanup: shuts Miles down at the end of the program
 haw32m	1	shmaljmp	.data	0x688f44	0x688f78	-	`SmartHeap_malloc` and a table of `malloc` and eleven more; `shmalimp.obj` in the map of 2002
 haw32m	2	shnew	.text	0x4d98a0	0x4d98c0	-	operator new
 haw32m	3	defpool	.text	0x4d98c0	0x4d9930	-	the default pool

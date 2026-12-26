@@ -153,26 +153,31 @@ def smartheap() -> dict[int, str]:
 
 
 @cache
-def smartheap_units() -> dict[str, int | None]:
-    """The units of SmartHeap in the order in which LINK loaded their objects, and where the code of each begins: None if it is all data.
-    Those have no place in link-order.tsv."""
+def library_units(library: str) -> dict[str, int | None]:
+    """The units of haw32m (SmartHeap) or mss32 (Miles) in the order in which LINK loaded their objects, and where the code of each
+    begins: None if it is all data. Those have no place in link-order.tsv."""
     found: dict[str, int | None] = {}
     for row in tsv.read(STAND_INS):
-        if row["library"] == "haw32m":
+        if row["library"] == library:
             found.setdefault(row["unit"], None)
             if row["section"] == ".text":
                 found[row["unit"]] = int(row["start"], 16)
     return found
 
 
+def vendor_units() -> dict[str, int | None]:
+    """The units of both."""
+    return library_units("mss32") | library_units("haw32m")
+
+
 def game_units() -> list[str]:
-    """The units with a source but for those of SmartHeap, which another compiler built and which the debug build of 2002 lacks."""
-    return [unit for unit in sources() if unit not in smartheap_units()]
+    """The units with a source but for those of SmartHeap and Miles, whose objects came to the game's makers finished."""
+    return [unit for unit in sources() if unit not in vendor_units()]
 
 
 def has_code(unit: str) -> bool:
     """False for a unit that is all data: nothing of it is scored, and it has no place in link-order.tsv."""
-    return smartheap_units().get(unit, 0) is not None
+    return vendor_units().get(unit, 0) is not None
 
 
 @cache

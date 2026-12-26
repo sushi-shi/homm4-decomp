@@ -4,8 +4,8 @@
         --> build/link/binkw32.lib, mss32.lib       import libraries, written by LINK
     vendor/smartheap-6.01              SmartHeap, reconstructed
         --> build/link/haw32m.lib                   homm4.build.rebuilt: what is not exact is cut out of the executable
-    config/retail/stand-ins.tsv        one object of Miles
-        --> build/link/mss32.lib                    homm4.build.stand_ins: cut out of the executable, NOT RECONSTRUCTED
+    vendor/miles-6.1c/cleanup.c        the one object of Miles that is no import, reconstructed
+        --> build/link/mss32.lib                    homm4.build.rebuilt, too
 
 The libraries of DirectX 8.0 are the SDK's own.
 
@@ -54,7 +54,7 @@ def import_library(dll: str, folder: Path) -> Path:
 
 def originals() -> dict[str, list[Range]]:
     """Library -> what of it is cut out of the executable."""
-    return {"mss32": stand_ins.ranges()["mss32"], "haw32m": [part for one in rebuilt.objects() for part in one.cut]}
+    return {library: [part for one in rebuilt.objects(library) for part in one.cut] for library in stand_ins.ranges()}
 
 
 def cut_out() -> dict[str, list[tuple[int, int]]]:
@@ -69,14 +69,11 @@ def cut_out() -> dict[str, list[tuple[int, int]]]:
 def libraries(folder: Path) -> dict[str, int]:
     """Write every library into `folder`; name -> how many of its bytes are the original's own."""
     imports, own = {dll.partition(".")[0]: import_library(dll, folder) for dll in DLLS}, {}
-    symbols = {short: name for library in imports.values() for short, name in stand_ins.imported(library).items()}
     for library, made in imports.items():
         shutil.copyfile(made, folder / f"{library}.lib")
-    made = {"mss32": {f"mss32_{number}.obj": data for number, data in enumerate(stand_ins.stand_in("mss32", symbols), 1)},
-            "haw32m": {one.file: one.data for one in rebuilt.objects()}}
     for library, parts in originals().items():
         own[library] = sum(part.end - part.start for part in parts if part.section not in (".bss", "common"))
-        objects = made[library]
+        objects = {one.file: one.data for one in rebuilt.objects(library)}
         for file, data in objects.items():
             (folder / file).write_bytes(data)
         both = [wine.windows(imports[library])] if library in imports else []

@@ -12,8 +12,8 @@ objects use:
                               v          v                  v      `--> operator delete, which LINK folded into it
                        shnew.obj     defpool.obj     shmalloc.obj
 
-`homm4 link` takes SmartHeap from our source, as the compiler wrote it, and only Miles' object from here (homm4.build.rebuilt). What
-follows about SmartHeap holds for `homm4 clean` alone, which still writes how to cut out all of both.
+`homm4 link` takes both libraries from our source (homm4.build.rebuilt) and from here only the ranges of the table. The rest holds for
+`homm4 clean` alone, which still writes how to cut out all of both.
 
 Each function has a section of its own, as a compiler makes them that packs functions (/Gy). LINK folds only such sections, and the
 Polish 3.0 kept the other copy of operator delete. It also drops them one by one, and the program lacks what nothing reaches. But
@@ -41,6 +41,8 @@ from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import SPEC, find_ci, toolchain
 
+#: The symbol with the number of the compiler that wrote an object.
+COMPILER = "@comp.id"
 FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss": 0xC0400080}
 ALIGNMENT, ALIGN_4 = 0xF00000, 0x300000        # flags of a section
 
@@ -139,7 +141,7 @@ def pieces(library: str) -> list[Piece]:
 
 
 def identity(compiler: tuple[int, int] | None) -> list[coff.Symbol]:
-    return [coff.Symbol("@comp.id", compiler[0] << 16 | compiler[1], -1, 0, coff.STATIC)] if compiler else []
+    return [coff.Symbol(COMPILER, compiler[0] << 16 | compiler[1], -1, 0, coff.STATIC)] if compiler else []
 
 
 def cut_out() -> dict[str, list[tuple[int, int]]]:

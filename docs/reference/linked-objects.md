@@ -25,7 +25,7 @@ compiled a part of it with Visual C++ 6.0 as it was released, and 1.3 the Englis
 | 19/8034 | 13 | 13 | 15 | 17 | 17 | 17 | | the import libraries of Windows |
 | 37/8755 | 5 | 5 | 5 | 5 | 5 | 5 | | the import libraries of DirectX |
 | 29/8830 | 1 | 1 | 1 | 1 | 1 | 1 | | the identifiers of DirectX 8 |
-| 48/9044 | 1 | 1 | 1 | 1 | 1 | 1 | | one object of Miles |
+| 48/9044 | 1 | 1 | 1 | 1 | 1 | 1 | | one object of Miles, [reconstructed](../../vendor/miles-6.1c/README.md) |
 | 6/1735, 6/1720 | 1 | 1 | 1 | 1 | 1 | 1 | | the resources |
 | together | 1,062 | 1,072 | 1,108 | 1,149 | 1,156 | 1,156 | | |
 

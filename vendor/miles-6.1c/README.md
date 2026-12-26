@@ -17,6 +17,22 @@ in the DLL 6.1c. The macros `FN`, `PR` and `RIB_request` give the tables and cal
 `AIL_startup` the call of `MSS_auto_cleanup`, which the program contains. Check any other declaration against the DLL before you
 rely on it.
 
+## The function in the program
+
+`cleanup.c` is ours: the one object of Miles that is no import. The maker's `mss32.lib` holds it beside the imports, and the macro
+`AIL_startup` calls it, so that the program shuts Miles down when it ends. It is reconstructed from the program's 32 bytes at
+`0x008d9860`, and both functions are exact.
+
+The program's Rich header counts one object of the C compiler with the number 48/9044, the one of the Processor Pack for Visual C++ 6.0.
+No other object is left for it. The compiler of Service Pack 5, which the project uses, writes the same code. So the file is compiled
+with that one, and `homm4 link` writes the maker's number into the copy of the object that goes into `mss32.lib`
+(`scripts/homm4/build/rebuilt.py`). The number changes nothing but the header of the program.
+
+It calls `AIL_shutdown` through the library's thunk and not through the import table, so the maker did not declare it there as `Mss.h`
+does, with `__declspec(dllimport)`.
+
+## The header's origin
+
 Where the copy was published: in the repository of a private project that rebuilds another game. That it is the vendor's text
 follows from the published source of Jagged Alliance 2, which has the same version: the two differ only in changes that the
 authors of Jagged Alliance 2 marked as theirs.

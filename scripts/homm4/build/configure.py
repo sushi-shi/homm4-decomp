@@ -126,7 +126,7 @@ def configure(fast: list[str] | None = None) -> Path:
     if problems := layers.back_edges():
         raise SystemExit("[configure] the packages of scripts/homm4 are out of order (layers.py):\n  "
                          + "\n  ".join(problems))
-    known = {unit.unit for unit in tables.link_order()} | tables.smartheap_units().keys()
+    known = {unit.unit for unit in tables.link_order()} | tables.vendor_units().keys()
     if strangers := [unit for unit in project.sources() if unit not in known]:
         raise SystemExit(f"[configure] config/units.toml has units that link-order.tsv does not: {', '.join(strangers)}")
     if fast is None:

@@ -659,6 +659,8 @@ infutil	0x4d9340	zlib	name
 inffast	0x4d9490	zlib	name
 imports	0x4d9850	directx	lib
 mss_cleanup	0x4d9860	mss32	lib
+mss_imports	0x4d9880	mss32	lib
+version_imports	0x4d9886	version	lib
 shnew	0x4d98a0	haw32m	lib
 defpool	0x4d98c0	haw32m	lib
 heap	0x4d9930	haw32m	lib

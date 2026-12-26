@@ -1,4 +1,4 @@
-"""homm4.build.rebuilt - SmartHeap's objects for LINK, from our source in vendor/smartheap-6.01.
+"""homm4.build.rebuilt - the objects of SmartHeap and Miles for LINK, from our source in vendor/smartheap-6.01 and vendor/miles-6.1c.
 
     vendor/smartheap-6.01/heap.c  --CL of Visual C++ 5.0-->  objdiff/base/heap.obj  --LIB-->  haw32m.lib  --LINK-->
 
@@ -7,6 +7,13 @@ for each function that is not exact, with its exception table: CUT OUT, NOT RECO
 
     objdiff/base/heap.obj    | .data | .bss | .text MemPoolShrink | .text _shi_resizeVar          | ...
     in haw32m.lib            | .data | .bss | .text MemPoolShrink | .text of the original: 459 B  | ...
+
+An object may say which compiler made it, in the symbol @comp.id, and LINK counts these numbers in the program's Rich header. Miles'
+one object came from the compiler of the Processor Pack. Ours writes the same code, so the object gets the maker's number and nothing
+else of it changes:
+
+    vendor/miles-6.1c/cleanup.c  --CL-->  mss_cleanup.obj   @comp.id 10/8966   | .text MSS_auto_cleanup | .text MSS_cleanup |
+                                          in mss32.lib      @comp.id 48/9044   | .text MSS_auto_cleanup | .text MSS_cleanup |
 
 A function is exact if its section has the original's bytes but for the relocated fields. Whether these lead to the right place, and
 whether the data is right, shows `homm4 link-diff`.
@@ -40,11 +47,11 @@ class Rebuilt(NamedTuple):
 class Names:
     """The symbols of one object by the addresses that the original's code refers to."""
 
-    def __init__(self, unit: str, object_: coff.Coff, image: Pe):
+    def __init__(self, library: str, unit: str, object_: coff.Coff, image: Pe):
         self.unit, self.object, self.slots = unit, object_, image.imports()
         self.known = {int(row["rva"], 16): row["name"] for row in tsv.read(model.OUTPUT)
                       if row["scope"] in ("-", unit) and row["kind"] != "fold"}
-        self.data = sorted(rva for rva in self.known if any(rva in part for part in stand_ins.ranges()["haw32m"] if part.section != ".text"))
+        self.data = sorted(rva for rva in self.known if any(rva in part for part in stand_ins.ranges()[library] if part.section != ".text"))
 
     def called(self, rva: int) -> str:
         if rva in self.slots:
@@ -129,13 +136,22 @@ def cut(names: Names, image: Pe, part: Range) -> list[Range]:
     return ranges
 
 
-def rebuild(unit: str, functions: list[Range], image: Pe) -> Rebuilt:
+def stamp(object_: coff.Coff, compiler: tuple[int, int] | None) -> bool:
+    """Give the object the number of the maker's compiler; whether it had another."""
+    ours, theirs = [symbol for symbol in object_.symbols if symbol.name == stand_ins.COMPILER], stand_ins.identity(compiler)
+    if [symbol.value for symbol in ours] == [symbol.value for symbol in theirs]:
+        return False
+    object_.symbols = [*theirs, *(symbol for symbol in object_.symbols if symbol not in ours)]
+    return True
+
+
+def rebuild(library: str, unit: str, functions: list[Range], compiler: tuple[int, int] | None, image: Pe) -> Rebuilt:
     path = cc.BASE / f"{unit}.obj"
     if not path.is_file():
         raise SystemExit(f"[link] {path} is missing: homm4 build --fast {unit}")
     data = path.read_bytes()
     object_ = coff.Coff.parse(data, unit)
-    names, cuts = Names(unit, object_, image), []
+    names, cuts, stamped = Names(library, unit, object_, image), [], stamp(object_, compiler)
     for part in functions:
         part = part._replace(function=names.called(part.start))
         number = section_of(object_, part.function)
@@ -143,12 +159,20 @@ def rebuild(unit: str, functions: list[Range], image: Pe) -> Rebuilt:
             raise SystemExit(f"[link] {unit}: the source has no {part.function}")
         if not is_exact(object_.sections[number - 1], image, part):
             cuts += cut(names, image, part)
-    return Rebuilt(path.name, object_.write() if cuts else data, cuts)
+    return Rebuilt(path.name, object_.write() if cuts or stamped else data, cuts)
+
+
+def functions_of(part: Range) -> list[Range]:
+    """The sections of an object's code: each function reaches to the next one, with what the compiler filled up behind it."""
+    starts = [function.rva for function in tables.functions() if function.rva in part]
+    return [part._replace(start=start, end=end) for start, end in zip(starts, [*starts[1:], part.end])]
 
 
 @cache
-def objects() -> list[Rebuilt]:
-    """The objects of haw32m.lib in the maker's order."""
-    image, code = Pe(VIEW), {part.object: part for part in stand_ins.ranges()["haw32m"] if part.section == ".text"}
-    kept = {number: [piece for piece in stand_ins.by_function(part) if isinstance(piece, Range)] for number, part in code.items()}
-    return [rebuild(unit, kept.get(str(number), []), image) for number, unit in enumerate(tables.smartheap_units(), 1)]
+def objects(library: str) -> list[Rebuilt]:
+    """The objects of haw32m.lib or mss32.lib in the maker's order."""
+    image, parts = Pe(VIEW), stand_ins.ranges()[library]
+    compilers = {part.object: part.compiler for part in parts}
+    kept = {part.object: functions_of(part) for part in parts if part.section == ".text"}
+    return [rebuild(library, unit, kept.get(str(number), []), compilers[str(number)], image)
+            for number, unit in enumerate(tables.library_units(library), 1)]

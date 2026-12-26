@@ -1281,8 +1281,8 @@ copy, and the function moved to its next user. In the original it is a call, so 
   the bodies in the class they come after all of them. Both versions of the compiler do so. Compiled with the bodies of all headers
   moved, the 546 units that 2002 has, too, put nine more functions where 2002 has them, and none elsewhere. That is proven for
   `t_button`, `t_army_list_window`, `t_town_list_window`, `t_text_edit_window`, `t_combat_creature`, `t_creature_array_window`,
-  `t_adventure_object` and `t_ownable_continuous_event`; at all other classes nothing shows the difference. Virtual functions and
-  destructors stay in the class: moved, they put functions of four classes to wrong places (`t_client_dc`,
+  `t_ownable_continuous_event` and, for `is_on_map` alone, `t_adventure_object`; at all other classes nothing shows the difference.
+  Virtual functions and destructors stay in the class: moved, they put functions of four classes to wrong places (`t_client_dc`,
   `t_compatible_dc`, `t_abstract_combat_ai_action`, `t_shroud_remover`). Constructors show nothing.
   The release build is the same with either form, but for functions that depend on the number of names in front of them.
 - **A written `~t_class() {}` in the class** puts the destructor and `??_G` at the place of the class in its header; without it they

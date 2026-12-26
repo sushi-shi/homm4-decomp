@@ -116,10 +116,7 @@ public:
 	{
 		return m_is_floating;
 	}
-	bool is_on_map() const
-	{
-		return m_map_id >= 0;
-	}
+	bool is_on_map() const;
 	t_adventure_map_window* get_map_window() const; // 0 if the object is not on a map or nobody sees it
 	// Whether the team does not see the object now, or never saw it.
 	bool hidden_by_fog_of_war(int team) const;
@@ -161,6 +158,13 @@ protected:
 	t_adv_map_point  m_position;
 	int              m_move_count;
 };
+
+// Evidence: in adv_artifact_pile the debug build has it at its first use, not behind the functions that
+// have their bodies in the class. For the other short functions of the class nothing shows the place.
+inline bool t_adventure_object::is_on_map() const
+{
+	return m_map_id >= 0;
+}
 
 // Retail bug, or never finished: a computer player goes only where this is more than 0, and many
 // kinds of objects have no function of their own: temples, the Tree of Knowledge, magic wells,

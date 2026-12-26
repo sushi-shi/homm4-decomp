@@ -8,7 +8,6 @@
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 
 #include "abstract_combat_ai_action.h"
-#include "battlefield.h"
 #include "counted_ptr.h"
 
 class t_combat_spell;
@@ -48,6 +47,13 @@ public:
 	virtual void perform_action();
 	virtual void weigh_action(t_combat_ai const& ai);
 }; // SIZE(t_combat_ai_spell_action, 0x30)
+
+// Evidence: the functions below need the battlefield, the classes above only its name. In the debug
+// build the members of t_counted_ptr<t_combat_spell> stand in front of those of
+// t_counted_ptr<t_combat_creature> in abstract_combat_ai_spell_action, so m_spell above was read
+// before battlefield.h. That the line stands here and the functions are not in a header of their
+// own is chosen.
+#include "battlefield.h"
 
 // What the end of all these spells is worth to the caster.
 double get_cancel_value(t_battlefield& battlefield, t_combat_creature const& creature, t_spell_list const& spells);

@@ -492,7 +492,11 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 
 		if (damage < hits && (!is_melee || would_interfere(target, creature, angle, true) != 0.0))
 			remaining += hits - damage;
-		weight += (1.0 - static_cast<double>(remaining) / total) * bonus;
+
+		double ratio = static_cast<double>(remaining) / total;
+		double value = (1.0 - ratio) * bonus;
+
+		weight += value;
 	}
 	return weight;
 }

@@ -41,6 +41,7 @@ from bisect import bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from contextlib import contextmanager
+from operator import itemgetter
 from pathlib import Path
 from typing import NamedTuple
 
@@ -182,6 +183,34 @@ def original_places(images: link_diff.Images) -> tuple[dict[Key, int], dict[Key,
     return known, shown, wrong
 
 
+def longest_row(places: dict[int, dict[int, bool]]) -> dict[int, int]:
+    """Each place with the sections that can stand there, and whether our tables have the name -> one section for as many places as
+    possible, all in rising order; of rows of one length the one with the most names of the tables."""
+    size = max((section for choice in places.values() for section in choice), default=0) + 1
+    best: list[tuple] = [(0, 0, None)] * (size + 1)         # a tree of the best rows that end in front of a section: (length, names, row)
+    for rva in sorted(places):
+        rows = []
+        for section, named in places[rva].items():
+            row, at = best[0], section
+            while at > 0:
+                row, at = max(row, best[at], key=itemgetter(0, 1)), at & (at - 1)
+            rows.append((section, (row[0] + 1, row[1] + named, (rva, section, row[2]))))
+        for section, row in rows:                           # behind the search, so no place comes twice into a row
+            at = section + 1
+            while at <= size:
+                best[at] = max(best[at], row, key=itemgetter(0, 1))
+                at += at & -at
+    row, at = best[0], size
+    while at > 0:
+        row, at = max(row, best[at], key=itemgetter(0, 1)), at & (at - 1)
+    found, step, behind = {}, row[2], size
+    while step:                                             # from the back: the first copy that fits, where several do
+        rva, _, step = step
+        front = step[1] if step else -1
+        found[rva] = behind = min((not named, section) for section, named in places[rva].items() if front < section < behind)[1]
+    return found
+
+
 def decide() -> tuple[list[tuple], list[tuple]]:
     """The rows of fold.tsv, each function of the original that was several in our objects, or to which another one of ours is equal as far
     as LINK can see; and those of checksum.tsv, all functions at the places where LINK merged more or less than in the original, unless the
@@ -211,7 +240,7 @@ def decide() -> tuple[list[tuple], list[tuple]]:
             break
     at = defaultdict(list)
     for key, entry in everything.items():
-        at[one(*key)].append((key not in written, entry))
+        at[one(*key)].append((key not in written and (entry.unit, entry.name) not in written, entry))
     alone = defaultdict(list)                   # what no other is equal to: (section, place)
     for rva, equal in at.items():
         if isinstance(rva, int) and len(equal) == 1 and stands_in((entry := equal[0][1]).unit, rva):
@@ -238,12 +267,18 @@ def decide() -> tuple[list[tuple], list[tuple]]:
         unit, low, high = kept_by_stock.get(entry.name, ("", 0, 0))
         return 1 if unit != entry.unit else 0 if low < rva < high else 2
 
-    fold = []
+    near = defaultdict(dict)                    # the unit of a place -> the place -> the copies that can stand there
     for rva, equal in at.items():
-        if isinstance(rva, int) and len(equal) > 1 and (near := [pair for pair in equal if stands_in(pair[1].unit, rva)]):
-            _, kept = min(near, key=lambda pair: (pair[0] and "/" not in pair[1].unit,          # the tables have one name of the runtime's
-                                                  *strange(pair[1], rva), not_there(pair[1], rva), pair[1].section))
-            fold.append((rva, kept.unit, kept.name))
+        if isinstance(rva, int) and len(equal) > 1 and (own := [pair for pair in equal if stands_in(pair[1].unit, rva)]):
+            near[tables.unit_of(rva)][rva] = own
+    fold = []
+    for unit, there in near.items():
+        row = {} if unit == "runtime" else longest_row({rva: {section: True} for section, rva in alone[unit]} | {
+            rva: {entry.section: not unknown for unknown, entry in equal} for rva, equal in there.items()})
+        for rva, equal in there.items():
+            _, kept = min(equal, key=lambda pair: (row.get(rva) != pair[1].section, pair[0] and "/" not in pair[1].unit,    # the tables
+                                                   *strange(pair[1], rva), not_there(pair[1], rva), pair[1].section))  # have one name of
+            fold.append((rva, kept.unit, kept.name))                                                                    # the runtime's
     apart = {rva for equal in like.values() if len(there := {places[key] for key in equal if key in places}) > 1 for rva in there}
     checksum = [(rva, entry.unit, entry.name) for rva in wrong if rva in apart or len({entry.own for _, entry in at[rva]}) > 1
                 for _, entry in at[rva]]

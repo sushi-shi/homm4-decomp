@@ -669,7 +669,7 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 		// Evidence: the debug build calls an ordinary function here that no release shows. Of the
 		// functions of this file only this one has no effect; nobody else calls it, and nobody else
 		// reads defense. By the length the other two arguments are a constant kept in memory and an
-		// integer; which ones they are is a guess.
+		// integer; these two are chosen, not proven.
 		float value_of_hit_points = ai_value_of_additional_hit_points(k_ai_creature_value_modifier, defense, mastery);
 		float additional_bonus = ai_get_value_of_additional_level(skill.type) + bonus;
 		float additional_power = hero->get_level() + 10 + power;

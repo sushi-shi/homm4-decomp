@@ -19,7 +19,6 @@
 
 #include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
-#include "adventure_map_view_cell.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"

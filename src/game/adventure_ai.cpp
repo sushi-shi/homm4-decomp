@@ -281,6 +281,8 @@ bool get_adjacent_space(t_adventure_map& map, t_adventure_object const* object, 
 VA(0x00479710, 0x279)
 void request_player(t_adventure_map& map, t_player const* player, bool always)
 {
+	assert(player != 0);
+
 	if (!always)
 	{
 		if (!map.is_hotseat() || !player->is_local() || player->is_computer())
@@ -2278,23 +2280,23 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 
 	new_direction = -1;
 
-	std::list<t_adv_map_point> points;
+	std::list<t_adv_map_point> reachable;
 	t_adventure_path_finder    path_finder(m_map);
 
 	path_finder.set_army(&army);
 	path_finder.set_path_type(k_path_search_wandering);
-	path_finder.seed_position(points, movement);
+	path_finder.seed_position(reachable, movement);
 
-	t_adv_map_point                      start = army.get_position();
-	t_adv_map_point                      enemy_point;
-	std::vector<t_adv_map_point>         destinations;
+	t_adv_map_point                      position = army.get_position();
+	t_adv_map_point                      enemy_destination;
+	std::vector<t_adv_map_point>         possible_destinations;
 	std::vector<t_adv_map_point>         direction_destinations[k_direction_count];
 	int                                  enemy_cost = -1;
 	t_player*                            enemy_player = 0;
 	int                                  counts[k_direction_count]; // of the cells in each direction
 
 	std::fill(counts, counts + k_direction_count, 0);
-	for (std::list<t_adv_map_point>::iterator iter = points.begin(); iter != points.end(); ++iter)
+	for (std::list<t_adv_map_point>::iterator iter = reachable.begin(); iter != reachable.end(); ++iter)
 	{
 		t_adv_map_point const&       point = *iter;
 		t_adventure_path_data const& data = path_finder.get_existing_data(point);
@@ -2303,11 +2305,11 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 			continue;
 		if (enemy_cost != -1 && enemy_cost < data.move_cost)
 			continue;
-		if (start.level != point.level)
+		if (position.level != point.level)
 			continue;
 
-		int row_offset = point.row - start.row;
-		int column_offset = point.column - start.column;
+		int row_offset = point.row - position.row;
+		int column_offset = point.column - position.column;
 
 		if (row_offset * row_offset + column_offset * column_offset > 36)
 			continue;
@@ -2333,10 +2335,9 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		counts[point_direction]++;
 		if (!tile.is_trigger(point.on_bridge))
 		{
-			if (only_enemies || enemy_cost != -1)
+			if (only_enemies || enemy_cost != -1 || data.enemy_near)
 				continue;
-			if (data.enemy_near)
-				continue;
+
 			if (direction != -1 && !any_direction)
 			{
 				double difference = k_direction_angles[direction];
@@ -2358,16 +2359,16 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 				    || neighbor.column < m_map.get_row_start(neighbor.row)
 				    || neighbor.column >= m_map.get_row_end(neighbor.row))
 					continue;
-				if (!m_map.is_trigger(neighbor))
-					continue;
+				if (m_map.is_trigger(neighbor))
+				{
+					t_adventure_object* object = m_map.get_trigger_object(neighbor, &army);
 
-				t_adventure_object* object = m_map.get_trigger_object(neighbor, &army);
-
-				if (object == 0 || dynamic_cast<t_army*>(object) == 0 || object->get_owner() == 0)
-					continue;
+					if (object == 0 || dynamic_cast<t_army*>(object) == 0 || object->get_owner() == 0)
+						continue;
+				}
 			}
 			if (direction != -1 || any_direction)
-				destinations.push_back(point);
+				possible_destinations.push_back(point);
 			else
 				direction_destinations[point_direction].push_back(point);
 			continue;
@@ -2399,15 +2400,17 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 				if (dynamic_cast<t_owned_adv_object*>(object) != 0)
 				{
 					enemy_cost = data.move_cost;
-					enemy_point = point;
+					enemy_destination = point;
 					enemy_player = object->get_owner();
 				}
+				else
+					assert(false);
 			}
 			else if (enemy != 0 && enemy->get_owner() != 0 && should_neutral_army_attack(army, *enemy)
 			         && enemy->get_stealth_level() <= army.get_anti_stealth_level() && !enemy->is_graveyard()
 			         && !enemy->is_boat())
 			{
-				enemy_point = point;
+				enemy_destination = point;
 				enemy_cost = data.move_cost;
 				enemy_player = enemy->get_owner();
 			}
@@ -2415,35 +2418,34 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 	}
 
 	// Retail bug: the greatest count stays 0 if the first direction has it.
-	int best_count = 0;
-
-	int i;
+	int greatest_count = 0;
+	int i = 0;
 
 	new_direction = 0;
 	for (i = 1; i < k_direction_count; i++)
 	{
 		if (counts[new_direction] <= counts[i])
 		{
-			best_count = counts[i];
+			greatest_count = counts[i];
 			new_direction = i;
 		}
 	}
 
-	std::vector<int> directions;
+	std::vector<int> best_directions;
 
 	for (i = 0; i < k_direction_count; i++)
 	{
-		int difference = best_count - counts[i];
+		int difference = greatest_count - counts[i];
 
 		if (difference < 0)
-			difference = -difference;
+			difference *= -1;
 		if (difference < 5)
-			directions.push_back(i);
+			best_directions.push_back(i);
 	}
-	int direction_count = directions.size();
+	int direction_choices = best_directions.size();
 
-	if (direction_count != 0)
-		new_direction = directions[direction_count > 1 ? random(0, direction_count - 1) : 0];
+	if (direction_choices != 0)
+		new_direction = best_directions[direction_choices > 1 ? random(0, direction_choices - 1) : 0];
 	else
 		new_direction = 0;
 	if (enemy_cost != -1)
@@ -2453,20 +2455,15 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 
 		t_adventure_path path;
 
-		path_finder.get_path(enemy_point, path);
+		path_finder.get_path(enemy_destination, path);
 		army.set_path(path);
 		return k_wander_enemy;
 	}
 	else
 	{
-		std::vector<t_adv_map_point>* candidates;
-
-		if (direction == -1 && !any_direction)
-			candidates = &direction_destinations[new_direction];
-		else
-			candidates = &destinations;
-
-		int count = candidates->size();
+		std::vector<t_adv_map_point>& candidates =
+			direction == -1 && !any_direction ? direction_destinations[new_direction] : possible_destinations;
+		int count = candidates.size();
 
 		if (count == 0)
 			return k_wander_nowhere;
@@ -2474,9 +2471,10 @@ t_adventure_ai::t_wander_target t_adventure_ai::select_wandering_destination(t_a
 		t_adventure_path path;
 
 		if (count == 1)
-			path_finder.get_path((*candidates)[0], path);
+			path_finder.get_path(candidates[0], path);
 		else
-			path_finder.get_path((*candidates)[random(0, count - 1)], path);
+			path_finder.get_path(candidates[random(0, count - 1)], path);
+
 		army.set_path(path);
 		return k_wander_free_cell;
 	}

@@ -934,6 +934,8 @@ static void place_terrain(t_battlefield_terrain_map& map, t_map_point_2d const& 
 // of the nearest land has.
 static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_2d const& location)
 {
+	int const terrain_count = k_basic_terrain_count;
+
 	if (map.is_valid(location))
 	{
 		t_terrain_type terrain = map.get_tile(location).get_terrain();
@@ -946,7 +948,7 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 	t_map_point_2d       offset;
 	int                  radius = 1;
 	int                  count = 0;
-	int                  counts[k_basic_terrain_count];
+	int                  counts[terrain_count];
 
 	memset(counts, 0, sizeof(counts));
 	while (count == 0)
@@ -974,7 +976,7 @@ static t_terrain_type get_terrain(t_adventure_map const& map, t_level_map_point_
 
 	t_terrain_type best = k_terrain_grass;
 
-	for (t_terrain_type terrain = k_terrain_grass; terrain < k_basic_terrain_count; enum_incr(terrain))
+	for (t_terrain_type terrain = k_terrain_grass; terrain < terrain_count; enum_incr(terrain))
 	{
 		if (counts[terrain] > counts[best])
 			best = terrain;

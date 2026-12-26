@@ -39,16 +39,16 @@ t_message _shi_errorMessages[] =
 VA(0x008ddb70, 0x2c8)
 int __fastcall _shi_invokeErrorHandler1(t_pool* pool, int code)
 {
-	t_error error;
 	int result;
-	int (__stdcall* handler)(t_error* error);
-	int pool_locks;
+	int (__stdcall* callback)(t_error* error);
+	t_error err;
 	int count;
-	int moveable_locks;
+	int pool_lock_count;
+	int mov_lock_count;
 	t_task* task = TASK;
 
-	error.pool = pool;
-	error.code = code;
+	err.pool = pool;
+	err.code = code;
 	if (!task)
 		return 0;
 	if (!LOCK_GLOBAL())
@@ -56,51 +56,51 @@ int __fastcall _shi_invokeErrorHandler1(t_pool* pool, int code)
 	if (task->handler)
 	{
 		if (_shi_sysValidateFunction(task->handler))
-			handler = task->handler;
+			callback = task->handler;
 		else
-			handler = task->handler = MemDefaultErrorHandler;
+			callback = task->handler = MemDefaultErrorHandler;
 	}
 	else
-		handler = 0;
+		callback = 0;
 	UNLOCK_GLOBAL();
-	if (!handler)
+	if (!callback)
 		return 0;
 
-	pool_locks = 0;
+	pool_lock_count = 0;
 	if (pool && _shi_sysValidatePtr(pool, sizeof(t_pool), 0x102) && pool->magic == POOL_MAGIC && pool->flags & POOL_LOCKED)
 	{
 		LOCK_POOL(pool, 0);
-		pool_locks = pool->lock_count;
+		pool_lock_count = pool->lock_count;
 	}
 	LOCK_MOVEABLE(0);
-	moveable_locks = _shi_mutexMovLockCount;
-	for (count = moveable_locks; count > 0; count--)
+	mov_lock_count = _shi_mutexMovLockCount;
+	for (count = mov_lock_count; count > 0; count--)
 	{
 		UNLOCK_MOVEABLE();
 	}
-	moveable_locks--;
-	for (count = pool_locks; count > 0; count--)
+	mov_lock_count--;
+	for (count = pool_lock_count; count > 0; count--)
 	{
 		UNLOCK_POOL(pool);
 	}
-	if (pool_locks)
-		pool_locks--;
+	if (pool_lock_count)
+		pool_lock_count--;
 
 	__try
 	{
-		if (_shi_detectErrorRecursion(task, &error, 0))
+		if (_shi_detectErrorRecursion(task, &err, 0))
 			result = 0;
 		else
-			result = handler(&error);
+			result = callback(&err);
 	}
 	__finally
 	{
 		MemErrorUnwind();
 	}
 
-	while (pool_locks-- && shi_enterPoolMutexSafely(pool))
+	while (pool_lock_count-- && shi_enterPoolMutexSafely(pool))
 		;
-	while (moveable_locks--)
+	while (mov_lock_count--)
 	{
 		LOCK_MOVEABLE(0);
 	}

@@ -43,6 +43,10 @@
 #define POOL_REGION 0x20
 #define POOL_SERIALIZED 0x8000      /* asks for POOL_LOCKED */
 
+/* More of what is asked of a new pool or region. */
+#define REGION_ONE_PAGE 0x1000      /* no more than fits in one segment */
+#define REGION_TOP_DOWN 0x2000
+
 /* What a caller asks of a block. */
 #define BLOCK_ZERO 1
 #define BLOCK_MOVEABLE 2
@@ -63,6 +67,7 @@
 #define SEGMENT_BYTES 0x10000
 #define SEGMENT_MASK 0xffff0000
 #define SEGMENT_HEADER 0x10
+#define ROUND_TO_SEGMENT(size) (((size) + (SEGMENT_BYTES - 1)) & SEGMENT_MASK)
 #define LARGEST_PAGE (SEGMENT_BYTES - SEGMENT_HEADER)
 
 #ifdef __cplusplus
@@ -143,11 +148,13 @@ struct _SHI_Pool
 	unsigned long unknown_4c;
 	unsigned long unknown_50;
 	void* (__fastcall* allocate_small)(t_pool* pool, unsigned long flags, unsigned long size);
-	t_pool* next;
-	t_task* task;                   /* a shared pool: the start of the name of its mutex */
-	unsigned long unknown_60;
-	unsigned long unknown_64;
-	char* base;
+	t_pool* next;                   /* in the list of the task */
+	union
+	{
+		t_task* task;
+		char mutex_name[12];        /* of a shared pool */
+	} owner;
+	char* base;                     /* of the segments: what was reserved, and what of it was committed so far */
 	unsigned long reserved;
 	unsigned long committed;
 	void* free_regions;
@@ -223,6 +230,17 @@ typedef struct t_pool_entry
 	t_pool* walked;
 } t_pool_entry;
 
+/* What a process keeps of a pool that it shares with others, in memory of its own. */
+typedef struct t_shared
+{
+	t_pool* pool;
+	t_pool* next_pool;              /* in the list of the task */
+	HANDLE mapping;
+	HANDLE mutex;
+	struct t_shared* next;
+	struct t_shared* previous;
+} t_shared;
+
 /* Errors, places in the table of their names. */
 #define ERROR_INTERNAL 1
 #define ERROR_OUT_OF_MEMORY 2
@@ -282,6 +300,7 @@ int __stdcall MemPoolSetBlockSizeFS(t_pool* pool, unsigned short size);
 int __fastcall _shi_poolFree(t_pool* pool, int unknown);
 
 /* region */
+void shi_initRegion(void* segment, unsigned long reserved, unsigned long committed);
 unsigned long __fastcall _shi_sysSize(void* block);
 
 /* syswin32 */
@@ -292,17 +311,41 @@ extern int _shi_mutexMovInit;
 extern long _shi_mutexMovLockCount;
 extern HANDLE _shi_mutexMov;
 
-int __fastcall _shi_sysValidatePtr(void* address, long size, int flags);
+void* __fastcall _shi_sysAllocNear(unsigned long size);
+int __fastcall _shi_sysFreeNear(void* block);
+void* shi_commitOrReserve(t_pool* pool, void* address, unsigned long minimum, unsigned long* size, unsigned long flags);
+int shi_decommitAndRelease(t_pool* pool, void* address, unsigned long size, unsigned long how, int committed);
+void* shi_commit(void* address, unsigned long size);
+int shi_decommit(void* address, unsigned long size);
+int shi_release(void* address, unsigned long size, int committed, unsigned long* released);
+unsigned long shi_getPageSize(void);
+int __fastcall _shi_sysValidatePtr(void* address, unsigned long size, int flags);
 int __fastcall _shi_sysValidateFunction(void* function);
+t_pool* __fastcall _shi_registerShared(t_pool* pool, char const* name, int registered, int* known);
+int __fastcall _shi_unregisterShared(t_pool* pool, int unknown);
+t_pool* __fastcall _shi_sysAllocNamedShared(unsigned long size, unsigned long reserve, unsigned long flags, void* address,
+	unsigned long processes, unsigned long* process_ids, SECURITY_ATTRIBUTES* security, char const* name);
+int shi_registerRegion(t_pool* pool, unsigned long flags, SECURITY_ATTRIBUTES* security);
 t_pool** __fastcall _shi_getNextPool(t_pool* pool);
 void __fastcall shi_delNextPool(t_pool* pool);
+t_shared* __fastcall shi_insertSharedPool(t_pool* pool, HANDLE mapping);
+void __fastcall shi_deleteSharedPool(t_shared* shared);
+t_shared* __fastcall shi_findSharedPool(t_pool* pool);
+int __fastcall shi_createAndEnterMutexShr(HANDLE* mutex, char const* name, int* initialized);
+int __fastcall shi_initPoolMutexShr(t_pool* pool, SECURITY_ATTRIBUTES* security);
+void __fastcall shi_termPoolMutexShr(t_pool* pool);
 int __fastcall shi_enterPoolMutexShr(t_pool* pool);
 void __fastcall shi_leavePoolMutexShr(t_pool* pool);
 int __stdcall _shi_enterCriticalSection(void);
 void __stdcall _shi_leaveCriticalSection(void);
 int __cdecl _shi_createAndEnterMutex(CRITICAL_SECTION* mutex, int* initialized);
 int __cdecl shi_enterPoolMutexSafely(t_pool* pool);
+int __cdecl shi_enterPoolInitMutexReader(void);
+void __cdecl shi_leavePoolInitMutexReader(void);
+int __cdecl shi_enterPoolInitMutexWriter(t_pool* pool);
+void __cdecl shi_leavePoolInitMutexWriter(void);
 unsigned long __fastcall _shi_getCurrentThreadID(void);
+int __cdecl shi_isNT(void);
 
 /* task */
 extern t_task _shi_TaskRecord;

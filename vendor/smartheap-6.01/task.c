@@ -16,7 +16,7 @@ VA(0x008dda50, 0x98)
 void __fastcall _shi_taskRemovePool(t_pool* pool)
 {
 	t_pool* previous = 0;
-	t_task* task = pool->flags & POOL_SHARED ? TASK : pool->task;
+	t_task* task = pool->flags & POOL_SHARED ? TASK : pool->owner.task;
 	t_pool* at;
 
 	for (at = task->pools; at; previous = at, at = *NEXT_POOL(at))

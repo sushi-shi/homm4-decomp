@@ -88,6 +88,8 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `q_1_name` | `combat_spell` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 19 |
 | `q_1_name` | `dialog_garrison` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 13 |
 | `q_1_name` | `magic_mirror` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 3 |
+| `q_2_name` | `hire_hero_dialog` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 23 |
+| `q_1_name` | `hire_hero_dialog` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 17 |
 
 ## Placeholders of the link
 

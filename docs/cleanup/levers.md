@@ -93,6 +93,7 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `t_adv_travelers_backpack` | `adv_mages_chest` | the order of type information and adjustors | the classes of the unit's own header named in front of it, in the original's order: their records lie in this order then, whatever the header takes between them |
 | `t_bitmap_layer` | `actor_sequence` | the order of type information and adjustors | the classes of the unit's own header named in front of it, in the original's order: their records lie in this order then, whatever the header takes between them |
 | `t_adventure_spell_effect` | `adventure_spell_effect` | the adjustors of its four classes stand in the original's order: 25 of the 26 sections that stood elsewhere | calculated by `homm4 order --states`. The one that is left is the adjustor of `get_subimage_rect(int)`, which has the bytes of that of `get_rect(unsigned long)`: the choice among equal functions |
+| `flag_guard.h` | `combat_creature` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 
 ## Placeholders of the link
 

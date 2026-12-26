@@ -126,9 +126,9 @@ void t_army::init()
 	m_destination.on_bridge = false;
 	m_partial_movement = 0;
 	m_owner_number = -1;
+	m_is_graveyard = false;
 	m_boat_type = k_town_none;
 	m_initial_color = k_player_gray;
-	m_is_graveyard = false;
 	m_in_owner_army_list = false;
 	m_in_owner_graveyard_list = false;
 	m_in_owner_object_list = false;

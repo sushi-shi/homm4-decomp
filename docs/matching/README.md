@@ -349,17 +349,20 @@ An idea without a trial is the most valuable line. "Only read" is no answer: of 
 incomplete when somebody else compiled them; of 25 by trial, 1 and 4. A trial shows that the note is enough to explain the
 difference. It does not show that the source of 2002 read like this.
 
-**What can be wrong at all.** The last word of a row, "unchanged in", names the older programs that have Complete's code of the
-function (`config/retail/older-versions.tsv`). The source of the debug build is that of the 1.x versions. So a function that stands
-in 1.1 of July 2002 and in Complete with one code had one text in between, and its difference is ours to find. If only 2.2 has it,
-the change can have come with the add-on. "No address" means that Complete copies the function into every caller. Then several forms
-can be equal to 2002, and the callers decide between them: compile the whole unit.
+**What can be wrong at all.** The last word of a row, "unchanged in", names the older programs that have the code of our text
+(`config/retail/older-versions.tsv`, written by `homm4 debug-map --versions`). The source of the debug build is that of the 1.x
+versions. So a function that stands in 1.0 of March or in 1.1 of July 2002 had one text from then until Complete, and its difference
+is ours to find. If only 2.2 has it, the change can have come with the add-on. "No address" means that Complete copies the function
+into every caller. Then several forms can be equal to 2002, and the callers decide between them, or an older program that still has
+the function: compile the whole unit.
 
-So a note that says "changed by Complete" at a function that 1.1 has with Complete's code contradicts itself, unless the debug branch
-had a version of its own. 1.0 and 1.1 are compiled with `/Gr`, so compare [our object with that flag](second-target.md#the-10-of-march-2002)
-with them: `older-versions.tsv` misses the functions whose code the flag changes. Of 578 rows "changed" with only 2.2 behind them,
-549 have other code in 1.1, too, so their text did change after July; 13 have Complete's code there. Of these and of eleven rows before them nine
-were source that we lacked, and each was a thing that leaves nothing in a release.
+1.0 and 1.1 were compiled with `/Gr` and without the precompiled header. So the command compiles our sources once more in this way
+and compares these objects; Complete's own bytes would miss each function whose code the flag changes, about 2,300.
+
+So a note that says "changed by Complete" at a function that 1.1 has with our code contradicts itself, unless the debug branch had a
+version of its own. Of 578 rows "changed" with only 2.2 behind them, 549 have other code in 1.1, too, so their text did change after
+July; 13 have ours there. Of these and of eleven rows before them nine were source that we lacked, and each was a thing that leaves
+nothing in a release.
 
 **What a release does not show.** Ask these in turn when 2002 has more or less than ours and 1.1 has Complete's code. The first
 column is what the debug build has more, unless it says otherwise:

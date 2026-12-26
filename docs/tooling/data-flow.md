@@ -210,7 +210,9 @@ form, with what was tried; `--write-readme` makes [a page](../todos/debug-forms.
 ```
  debug/UNIT.obj  symbols/shapes.tsv --> shared/forms/UNIT.HASH.json --\
  inlines/read/FILE.tsv  inlines/lost.tsv  reviews/absent.tsv ----------+--> sema open --> text, docs/todos/debug-forms.md
- orig/chs-1.1  orig/us-2.2 --> retail/older-versions.tsv -------------/
+ retail/older-versions.tsv --------------------------------------------/
+      ^
+      +-- debug-map --versions <-- our sources, with /Gr for the first two <--> orig/ru-1.0  orig/chs-1.1  orig/us-2.2
 ```
 
 Our source with the compiler of the Traditional Chinese edition beside that program, `homm4 second-target`

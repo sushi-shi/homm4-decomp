@@ -29,10 +29,11 @@ from bisect import bisect_left
 from functools import cache
 from pathlib import Path
 
+from homm4.build.fastcall import Function, game_name
 from homm4.core import coff, tsv
 from homm4.core.project import ROOT
 from homm4.sema import editor_target
-from homm4.sema.editor_target import Function, game_name, program
+from homm4.sema.editor_target import program
 
 UNITS = ROOT / "config/retail/editor-units.tsv"
 SHORT = 12

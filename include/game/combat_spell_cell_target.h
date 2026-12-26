@@ -3,6 +3,8 @@
 #ifndef COMBAT_SPELL_CELL_TARGET_H
 #define COMBAT_SPELL_CELL_TARGET_H
 
+#include <string>
+
 #include "abstract_combat_object.h"
 #include "combat_spell.h"
 #include "counted_ptr.h"

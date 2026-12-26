@@ -13,8 +13,6 @@
 #define ABSTRACT_COMBAT_AI_SPELL_ACTION_H
 
 #include "abstract_combat_ai_action.h"
-#include "abstract_combat_creature.h"
-#include "ai_combat_data_cache.h"
 #include "battlefield.h"
 #include "counted_ptr.h"
 

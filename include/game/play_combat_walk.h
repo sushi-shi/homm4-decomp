@@ -6,14 +6,14 @@
 #define PLAY_COMBAT_WALK_H
 
 #include "combat_actor_action.h"
-#include "combat_path_finder_base.h"
+#include "combat_path.h"
 #include "counted_animation.h"
 #include "counted_idle_processor.h"
 #include "counted_ptr.h"
 #include "handler.h"
-#include "sound.h"
 
 class t_combat_creature;
+class t_playing_sound;
 
 class t_play_combat_walk : public t_counted_idle_processor, public t_counted_animation
 {

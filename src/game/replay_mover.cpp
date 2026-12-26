@@ -2,6 +2,7 @@
 
 #include "replay_mover.h"
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_path.h"

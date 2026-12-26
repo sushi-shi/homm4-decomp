@@ -6,6 +6,7 @@
 #include <assert.h>
 #include <vector>
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_object_global_id.h"
 #include "adventure_path.h"

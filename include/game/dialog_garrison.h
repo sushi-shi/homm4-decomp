@@ -3,7 +3,6 @@
 #define DIALOG_GARRISON_H
 
 #include "adventure_frame_listener.h"
-#include "army.h"
 #include "bitmap_group.h"
 #include "button.h"
 #include "cached_ptr.h"
@@ -15,6 +14,7 @@
 #include <string>
 
 class t_adventure_frame;
+class t_army;
 class t_bitmap_group_cache;
 
 class t_dialog_garrison : public t_window, public t_adventure_frame_listener

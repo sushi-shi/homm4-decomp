@@ -138,7 +138,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 | [metatile_map](#metatile_map) | 34 | 0 | 1 | 0 | 0 | 1 |
 | [new_map_dialog](#new_map_dialog) | 38 | 21 | 1 | 1 | 0 | 0 |
 | [new_map_options_dialog](#new_map_options_dialog) | 20 | 1 | 1 | 1 | 0 | 0 |
-| [ownable_garrisonable_adv_object](#ownable_garrisonable_adv_object) | 435 | 9 | 1 | 1 | 0 | 0 |
+| [ownable_garrisonable_adv_object](#ownable_garrisonable_adv_object) | 426 | 9 | 1 | 1 | 0 | 0 |
 | [play_combat_animation](#play_combat_animation) | 2 | 1 | 1 | 1 | 0 | 0 |
 | [play_combat_flight](#play_combat_flight) | 5 | 1 | 1 | 1 | 0 | 0 |
 | [random_town](#random_town) | 3 | 0 | 1 | 1 | 0 | 0 |

@@ -145,7 +145,6 @@ None of these is part of `homm4`. Each worked for the one who wrote it.
 
 | What it does | What it gave | What is left to do |
 |---|---|---|
-| The same for constructors and destructors, one compile for each form | Written, never run | `t_buy_building_window`, `t_blacksmith_window`, `t_castle_window` first; about 35 rows |
 | Measures the forms for each open distance alone and compiles only the sums that fit | The constructor of `t_threat_footprint` | Written for that function alone |
 | A destructor or a constructor in 2002's shape: the class without the members and bases that Complete added, in a trial header | Nine destructors explained in four lines each | `homm4 sema forms` changes one function, not a header |
 | Who calls a function in an old program, and the caller's code with the names of its calls | `t_town::initialize`, the altar and `t_random_town`, where the pairing by code had found nothing | Takes the start of a function by hand |

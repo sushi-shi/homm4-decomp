@@ -2,7 +2,7 @@
 name	hash	note
 t_resource_file_dir::add(t_resource_dir_entry &)	2e1779317612	read beside 2002, nothing lost
 t_resource_file_dir::allocate(int)	a10b54aaf12d	equal to 2002
-t_resource_file_dir::allocate(int, int)	3d572feb3f95	changed: compiled with the second condition i->m_length < offset + length in the loop, which Complete no longer has, and is_used_up == true in the last test: equal, 16 calls; without the == true one byte is left
+t_resource_file_dir::allocate(int, int)	3d572feb3f95	tried 2026-12-26: a copy of the block in the loop that nothing reads (t_empty_block block = *i;) in front of i++: equal to 2002 and exact in 1.1 and Complete, without the == true; the form is S/fresh1/patch/resource_allocate.diff, the unit belongs to another worker; before: changed: compiled with the second condition i->m_length < offset + length in the loop, which Complete no longer has, and is_used_up == true in the last test: equal, 16 calls; without the == true one byte is left
 t_resource_file_dir::clear()	2e55118e091d	read beside 2002, nothing lost
 t_resource_file_dir::dispose(int, int)	7acdb30550e3	read beside 2002, nothing lost
 t_resource_file_dir::read(std::streambuf &)	3916eddd6109	the types of get and put are now those of the Mac's instances; nothing else changed; before: read beside 2002, nothing lost

@@ -373,14 +373,16 @@ def needed(rows: list[tuple], choices: dict[int, tuple[Entry, list[Entry]]]) -> 
 
 def parts(object_: coff.Coff) -> tuple[list[tuple[int, str, str]], dict[int, int]]:
     """(number, section, first name) of the sections that LINK lays one behind the other, and which section another one belongs to: the
-    exception parts and the frame of a function, which LINK takes only behind the function itself."""
-    names, owner = {}, {}
+    exception parts and the frame of a function, which LINK takes only behind the function itself. The first name is the one that
+    stands first in the section, which in a section of several variables is not always the first one in the table of names."""
+    names, starts, owner = {}, {}, {}
     for symbol in object_.symbols:
         if symbol.section <= 0:
             continue
         section = object_.sections[symbol.section - 1]
         if symbol.name != section.name:
-            names.setdefault(symbol.section, symbol.name)
+            if symbol.section not in starts or symbol.value < starts[symbol.section]:
+                names[symbol.section], starts[symbol.section] = symbol.name, symbol.value
         elif section.once and symbol.aux:
             _, number, kind = struct.unpack_from("<IhB", symbol.aux, CHECKSUM)
             if kind == merged.ASSOCIATIVE:

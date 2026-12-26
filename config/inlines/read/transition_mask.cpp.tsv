@@ -2,7 +2,7 @@
 name	hash	note
 read(std::streambuf &, t_transition_set_array &)	8f7c7e145345	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_transition_mask::copy(const t_transition_mask &)	4ffd758ad31c	read whole; the calls lie where 2002 has them, nothing of the database fits
-t_transition_mask::create(int)	c75fe763cdee	read 2026-12-25: dead in retail; -4 in front of operator delete is a frame of four places, ours has three; none of 126 forms has it; untried: every form
+t_transition_mask::create(int)	c75fe763cdee	tried 2026-12-26: equal to 2002 with one local of four bytes that is declared and never read (int size; as in read() below it). The function is not in Complete, and nothing but read() tells the name, so it is only noted; before: read 2026-12-25: dead in retail; -4 in front of operator delete is a frame of four places, ours has three; none of 126 forms has it; untried: every form
 t_transition_mask::operator=(const t_transition_mask &)	b9a8e21a938e	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_transition_mask::read(std::streambuf &)	7858be386650	read whole; the calls lie where 2002 has them, nothing of the database fits
 t_transition_mask::t_transition_mask()	1cbd60ffef5d	read whole; the calls lie where 2002 has them, nothing of the database fits

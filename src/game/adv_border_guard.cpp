@@ -5,6 +5,7 @@
 #include <list>
 
 #include "adv_object_strings.h"
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "army.h"

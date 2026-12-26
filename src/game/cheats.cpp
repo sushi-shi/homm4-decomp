@@ -2,6 +2,7 @@
 
 #include "dialog_cheat.h"
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "cheat_commands.h"
 #include "external_string.h"

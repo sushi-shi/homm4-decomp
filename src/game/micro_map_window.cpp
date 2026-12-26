@@ -2,7 +2,7 @@
 
 #include "micro_map_window.h"
 
-#include "abstract_tile.h"
+#include "abstract_adventure_map.h"
 #include "convert_16_bit.h"
 #include "map_rect_2d.h"
 #include "paint_surface.h"

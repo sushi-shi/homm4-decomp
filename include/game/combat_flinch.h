@@ -6,6 +6,7 @@
 #define COMBAT_FLINCH_H
 
 #include <list>
+#include <string>
 
 #include "abstract_combat_object.h"
 #include "combat_action_message.h"

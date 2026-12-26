@@ -27,7 +27,7 @@ t_abstract_combat_object::read_data(std::streambuf &, unsigned short)	b139cb1dda
 t_abstract_combat_object::set_alpha(t_battlefield &, int)	98875f48c31c	equal to 2002
 t_abstract_combat_object::set_screen_position(const t_screen_point &)	f8755397032b	equal to 2002
 t_abstract_combat_object::set_shadow_displacement(int, const t_battlefield &)	55cd6df9c4b9	equal to 2002
-t_abstract_combat_object::t_abstract_combat_object(t_battlefield *)	0c6172db1daa	tried 2026-12-25: compiled with m_view_rect(0, 0, 0, 0): its 8 bytes equal; left: 33 bytes at the end, one call at 1e and 30 behind it; t_screen_point(0, 0) assigned to a member gives 1b or 14 and 3 bytes of frame that 2002 has not, so it is a call on a member itself, not known; Complete has neither; untried: none
+t_abstract_combat_object::t_abstract_combat_object(t_battlefield *)	0c6172db1daa	changed: 2002 and 1.1 number every object here (get_battlefield_id of 2002; Complete numbers creatures alone); compiled with m_view_rect(0, 0, 0, 0) and `if (battlefield != 0) id = battlefield->get_new_battlefield_id(); else id = 0;`: 1.1's code to the byte, and 2002 but for 1 byte in front of that call; before: tried 2026-12-25: compiled with m_view_rect(0, 0, 0, 0): its 8 bytes equal; left: 33 bytes at the end, one call at 1e and 30 behind it; t_screen_point(0, 0) assigned to a member gives 1b or 14 and 3 bytes of frame that 2002 has not, so it is a call on a member itself, not known; Complete has neither; untried: none
 t_abstract_combat_object::write_data(std::streambuf &) const	3da985b82bc7	2002 has no version: alpha, a long, the maximum of alpha; compiled so: equal
 t_combat_object_base::can_be_attacked() const	471923a36e09	equal to 2002
 t_combat_object_base::get_cell_rect() const	b0fcc116d76a	equal to 2002

@@ -12,6 +12,7 @@
 #include "combat_object_model_cache.h"
 #include "format_string.h"
 #include "options.h"
+#include "sound.h"
 #include "stationary_combat_object.h"
 
 VA(0x007dd400, 0x281)

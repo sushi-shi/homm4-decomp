@@ -17,7 +17,7 @@ increase_existing_skills(const t_hero &, std::vector<t_skill> &, const t_adventu
 read_skills_from_map(std::streambuf &, int, std::vector<t_skill> &)	d350a9e62626	before: read beside 2002, nothing lost
 receive_max_level_reached(t_network_message *, t_window *)	1311ef01a2fc	read beside 2002, nothing lost
 show_max_level_reached(const t_hero &, t_window *)	abcfd382c646	read beside 2002, nothing lost
-t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	tried 2026-12-25: Complete has the sets of artifacts. 2002 has no loop: a free function first (22 bytes of arguments), then m_class_ability.accept(), then the result of a third call; untried: that form compiled
+t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	changed: the sets of artifacts are Complete's; 1.1 of July 2002 asks every artifact and then the ability of the class; compiled so, with a t_artifact_slot and enum_incr as the counter: equal to 2002; before: tried 2026-12-25: Complete has the sets of artifacts. 2002 has no loop: a free function first (22 bytes of arguments), then m_class_ability.accept(), then the result of a third call; untried: that form compiled
 t_hero::add(const t_artifact &, bool)	a9052cd31354	read beside 2002, nothing lost
 t_hero::add_experience_level()	ecaabc138b5e	Complete's own; read whole, nothing is written out; before: read beside 2002, nothing lost
 t_hero::add_primary_skill(std::vector<t_skill> &, const t_adventure_map &, bool *) const	96cccec5df35	read beside 2002, nothing lost

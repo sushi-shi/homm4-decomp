@@ -5,7 +5,6 @@
 #ifndef COMBAT_CONTEXT_ADV_OBJECT_H
 #define COMBAT_CONTEXT_ADV_OBJECT_H
 
-#include "army.h"
 #include "combat_context.h"
 #include "counted_ptr.h"
 

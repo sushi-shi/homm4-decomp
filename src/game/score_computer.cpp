@@ -7,6 +7,7 @@
 #include <functional>
 #include <vector>
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "army.h"
 #include "army_array.h"

@@ -169,6 +169,8 @@ These rules apply to every change in `tools/`, the readers of the game's files.
 ## Working together
 
 - One worktree for each branch that somebody works on: `homm4 worktree new PATH -b BRANCH`, on a fast disk and beside this checkout.
+- Never `git stash`: all worktrees of a repository share one list, and `pop` takes the change of another one. To build without a
+  change: `git diff > FILE`, `git checkout -- FILES`, build, `git apply FILE`.
 - A branch commits source, not the tables of scores. Who merges the branches banks the scores with `homm4 status update`, when the
   checks run.
 - Name the files you add to a commit. Scratch files belong in `build/`.

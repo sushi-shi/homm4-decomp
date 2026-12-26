@@ -9,7 +9,6 @@
 #include "button_cache.h"
 #include "combat_window.h"
 #include "external_string.h"
-#include "font.h"
 #include "game_application.h"
 #include "interface_help.h"
 #include "options.h"

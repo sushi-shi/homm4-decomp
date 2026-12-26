@@ -3,6 +3,7 @@
 
 #include "adventure_map.h"
 #include "adventure_map_window.h"
+#include "army.h"
 #include "combat_result.h"
 #include "saved_combat.h"
 #include "streambuf_operators.h"

@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import struct
+import sys
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -41,6 +42,8 @@ DECODER.detail = True
 FUNCTION, BLOCK, END, LOCAL = (0x0204, 0x0205, 0x100a, 0x100b), (0x0207, 0x1007), 0x0006, {0x0200: 10, 0x1006: 12}
 #: Seconds for one number of distances left out, and how many choices are enough.
 LIMIT, ENOUGH = 20.0, 400
+#: The search goes one call deeper for each distance and for each local in it; a big function has thousands of them.
+DEPTH = 100_000
 
 
 class Local(NamedTuple):
@@ -247,6 +250,7 @@ def show(selector: str, form: str | None = None) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
+    sys.setrecursionlimit(DEPTH)
     if not args.forms:
         for selector in args.function:
             show(selector)

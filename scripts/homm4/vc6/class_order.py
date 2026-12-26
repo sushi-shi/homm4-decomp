@@ -65,7 +65,8 @@ def own_checksums(images: Images) -> Iterator[tuple[str, str]]:
 
 
 def write_places(folder: Path) -> None:
-    """Both tables, from the image in the folder. What stands alone between things of other units is left out: its neighbours say nothing."""
+    """Both tables, from the image in the folder. Left out is what says nothing of a unit's order: a thing that stands alone between those of
+    other units, and a function that LINK merged with others, since it may be the copy of any of them."""
     files = [folder / name for name in (IMAGE, Path(IMAGE).with_suffix(".map").name)]
     record = OUT / "places.key"
     now = "".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}\n" for path in (*files, Path(__file__)))
@@ -77,14 +78,18 @@ def write_places(folder: Path) -> None:
     found = {(laid.data.where(laid.theirs, rva), rva, unit, name) for rva, unit, name in laid.names()
              if unit in sources() and not name.startswith(".")}         # .bf and .lf are marks for a debugger
     units: dict[str, dict[int, set[str]]] = defaultdict(lambda: defaultdict(set))
-    for section, rva, unit, _ in found:
+    functions = defaultdict(set)
+    for section, rva, unit, name in found:
         units[section][rva].add(unit)
+        if section == ".text" and not THUNK.search(name):
+            functions[rva].add(re.sub(r"^\?\?_E", "??_G", name))       # two names of one function
     kept = []
     for section, at in units.items():
         addresses = sorted(at)
         beside = {rva: at.get(before, set()) | at.get(after, set())
                   for before, rva, after in zip([-1, *addresses], addresses, [*addresses[1:], -1])}
-        kept += [(unit, f"{rva:#x}", name) for where, rva, unit, name in found if where == section and unit in beside[rva]]
+        kept += [(unit, f"{rva:#x}", name) for where, rva, unit, name in found if where == section and unit in beside[rva]
+                 and (len(functions[rva]) < 2 or THUNK.search(name))]
     banner = f"Made by `homm4 order --states` from {folder}: "
     tsv.write(OUT / "places.tsv", ["unit", "rva", "name"], sorted(kept), banner + "where the original has what LINK took of each unit.")
     tsv.write(OUT / "checksums.tsv", ["unit", "name"], sorted(set(own_checksums(images))),

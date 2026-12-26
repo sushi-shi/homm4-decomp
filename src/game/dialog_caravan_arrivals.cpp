@@ -24,9 +24,8 @@
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_window.h"
-// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
-#include "town_window.h"
 #include "town.h"
+#include "town_window.h"
 
 #include <assert.h>
 

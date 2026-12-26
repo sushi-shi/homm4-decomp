@@ -5,9 +5,8 @@
 #include <string.h>
 #include <string>
 
-// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
-#include "battlefield.h"
 #include "attackable_obstacle.h"
+#include "battlefield.h"
 #include "can_cast.h"
 #include "combat_actor.h"
 #include "combat_actor_model_cache.h"

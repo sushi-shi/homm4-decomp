@@ -489,8 +489,10 @@ public:
 	{
 		return *m_objects[number].object;
 	}
-	// Dead in retail (never called). Evidence: adv_subterranean_gate of the debug build has the constructor of a
-	// const_iterator of this map from a node among what a function that is no template asks for.
+	// Dead in retail (never called).
+	//
+	// Evidence: adv_subterranean_gate of the debug build has the constructor of a const_iterator of
+	// this map from a node among what a function that is no template asks for.
 	t_adventure_object const* get_object_by_global_id(unsigned int id) const
 	{
 		if (id == 0)

@@ -32,6 +32,7 @@
 #include "recruit_dialog.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"
+#include "skill_icon.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"

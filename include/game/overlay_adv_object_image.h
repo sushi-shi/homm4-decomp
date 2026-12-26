@@ -1,13 +1,16 @@
 // The picture of an object that stands on the ground. It is cut into columns as wide as half
 // a tile. Each has a depth of its own, so that an actor can stand in front of one end of a
 // wall and behind the other.
+//
+// Evidence: the debug build counts k_tile_size before what simple_adv_object_image.h reads.
 #ifndef OVERLAY_ADV_OBJECT_IMAGE_H
 #define OVERLAY_ADV_OBJECT_IMAGE_H
 
 #include "screen_rect.h"
-#include "simple_adv_object_image.h"
 #include "tile_size.h"
 #include "uncopyable.h"
+
+#include "simple_adv_object_image.h"
 
 #include <assert.h>
 #include <deque>

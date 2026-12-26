@@ -100,6 +100,7 @@
 #include "scroll_menu.h"
 #include "simple_dialog.h"
 #include "skill_properties.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "spell_effect_window.h"
 #include "spell_properties.h"

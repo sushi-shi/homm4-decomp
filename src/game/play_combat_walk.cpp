@@ -6,6 +6,7 @@
 #include "combat_creature.h"
 #include "direction.h"
 #include "options.h"
+#include "sound.h"
 #include "va.h"
 
 #include <assert.h>

@@ -960,14 +960,14 @@ static int __fastcall _shi_resizeExternal(t_page* page, void** moved, unsigned l
 	t_page_header* header = page->header;
 	t_pool* pool = page->pool;
 	unsigned long before = _shi_sysSize(page);
-	unsigned long region_flags = pool->flags | (flags & (BLOCK_ZERO | BLOCK_RESIZEABLE)) << 8;
+	unsigned long region_flags;
 	t_page* resized;
 
 	size += sizeof(t_page);
+	region_flags = pool->flags | (flags & (BLOCK_ZERO | BLOCK_RESIZEABLE)) << 8;
 	if (moved)
 	{
-		region_flags |= REGION_TOP_DOWN;
-		while ((resized = _shi_sysReallocPool(pool, page, size, region_flags)) == 0)
+		while ((resized = _shi_sysReallocPool(pool, page, size, region_flags | REGION_TOP_DOWN)) == 0)
 			if (!_shi_invokeErrorHandler1(pool, ERROR_OUT_OF_MEMORY))
 				break;
 		if (!resized)

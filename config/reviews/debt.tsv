@@ -369,7 +369,7 @@ same constant twice	src/game/*	*k_max_tile_height *	The two files share no heade
 same constant twice	src/game/*	*k_basic_terrain_count *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_drop_shadow_size *	The four dialogs share no header that is known to hold it, and a new one would change what the compiler has seen.
 same constant twice	src/game/*	*k_team_view_nothing *	The two files share no header that is known to hold it, and a new one would change what the compiler has seen.
-same constant twice	src/game/*	*k_view_cell_shift *	The adventure map and the battlefield have cells of their own; the two files of the map share adventure_map_view_cell.h, see docs/cleanup/code-review.md.
+same constant twice	src/game/*	*k_view_cell_shift *	The adventure map and the battlefield have cells of their own; the two files of the map share abstract_adventure_map.h, see docs/cleanup/code-review.md.
 same constant twice	src/game/*	*k_view_cell_size *	As k_view_cell_shift.
 same function twice	include/game/rational.h	as *	The debug build of 2002 has both names.
 same function twice	src/game/dialog_full_army.cpp	*t_full_army_listener::wait_for_answer *	Two classes, each in the unnamed namespace of its file.

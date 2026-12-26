@@ -74,6 +74,9 @@ t_mage_guild_window::t_mage_guild_window(t_town const* town, t_army const* army,
 	t_bitmap_layer* layer;
 	t_window*       window;
 	int             i;
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
+	t_button*       button;
 
 	m_page = 0;
 	m_town = town;

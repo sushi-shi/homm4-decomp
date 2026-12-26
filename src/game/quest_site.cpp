@@ -325,6 +325,9 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 	t_player_color        color = player->get_color();
 	bool                  is_visited = get_visited(color);
 	bool                  is_complete = get_completed(color);
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
+	int                   count;
 	t_script_context_army context(frame->get_map(), &army->get_creatures(), army->get_owner(), 0, 0, &point, 0);
 
 	m_triggered_script->execute(context);

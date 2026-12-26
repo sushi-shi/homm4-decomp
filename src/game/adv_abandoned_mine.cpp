@@ -159,6 +159,9 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 		mine->set_owner(army->get_owner_number());
 	if (!army->get_owner()->is_computer())
 	{
+		// Chosen for the match, not proven: the debug build has 7 bytes here that nothing
+		// reads; the name is ours.
+		int                           count = 0;
 		std::string                   text;
 		std::string                   material_text;
 		t_counted_ptr<t_basic_dialog> dialog;

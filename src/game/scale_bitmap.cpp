@@ -93,7 +93,8 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 
 		int alpha_weight = weight * alpha;
 
-		// Evidence: 2002 asserts here that one local is not negative; which one is our reading.
+		// Evidence: the debug build asserts here that one local is not negative;
+		// which one is our reading.
 		assert(alpha_weight >= 0);
 
 		int color_weight = alpha_weight / k_opaque_alpha;

@@ -320,7 +320,11 @@ bool t_adventure_object::scan_adjacent_spaces(t_handler_3<t_adv_map_point const&
 	t_adv_map_point    position;
 	t_adv_map_point    adjacent_position;
 	t_map_point_2d     point;
+	// Chosen for the match, not proven: the debug build has two points more here that nothing
+	// reads; the names are ours.
+	t_map_point_2d     cell;
 	t_map_point_2d     size = footprint.get_size();
+	t_map_point_2d     trigger;
 	t_map_point_2d     offset;
 	t_direction        direction;
 

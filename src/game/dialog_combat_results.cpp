@@ -300,6 +300,9 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	t_bitmap_layer*           layer = 0;
 	bool                      won;
 	t_combat_cinematic_result cinematic;
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
+	int                       i;
 
 	layer = m_bitmaps->find("cut_scene");
 	rect = layer->get_rect();

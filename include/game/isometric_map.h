@@ -275,7 +275,10 @@ t_basic_isometric_map<t_base, t_type>::t_basic_isometric_map(t_screen_point cons
 
 // Evidence: in ai_combat_data_cache the default constructor stands in the order of the classes,
 // in Complete (0x00517100, of the base) and in the debug build. So it has its body in the
-// class, the others do not.
+// class, the others do not. The constructor from a view size has a default for its value, here and
+// in the map of vertices: in the debug build of battlefield_terrain_map the functions that the
+// compiler makes for the tile and the vertex stand where the constructor of its t_impl needs
+// them, which a default argument gives and a temporary written there does not.
 template <class t_type>
 class t_isometric_map : public t_basic_isometric_map<t_isometric_tile_map_base, t_type>
 {
@@ -287,7 +290,7 @@ public:
 	t_isometric_map()
 	{
 	}
-	t_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value);
+	t_isometric_map(t_screen_point const& view_size, int tile_height, t_type const& value = t_type());
 };
 
 template <class t_type>
@@ -319,7 +322,7 @@ public:
 	t_isometric_vertex_map()
 	{
 	}
-	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value);
+	t_isometric_vertex_map(t_screen_point const& view_size, int tile_height, t_type const& value = t_type());
 };
 
 template <class t_type>

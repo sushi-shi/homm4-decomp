@@ -314,8 +314,11 @@ void t_quest_origin_site::activate_trigger(t_army* army, t_adv_map_point const& 
 {
 	t_counted_ptr<t_quest_origin_site> self = this;
 
+	assert(army != 0);
+
 	t_player* player = army->get_owner();
 
+	assert(player != 0);
 	if (player == 0)
 		return;
 

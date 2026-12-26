@@ -4,12 +4,12 @@
 
 #include "artifact.h"
 #include "artifact_icon.h"
-#include "bitmap_group_cache.h"
-#include "bitmap_group_window.h"
 // FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
 // information calls t_abstract_resource_cache_data<t_dialog_box_bitmaps> ambiguous, as the
 // original does.
-#include "bitmap_layer_cache.h"
+#include "artifact_spell_icon.h"
+#include "bitmap_group_cache.h"
+#include "bitmap_group_window.h"
 #include "bitmap_layer_cache_window.h"
 #include "button_cache.h"
 #include "creature.h"

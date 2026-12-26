@@ -61,7 +61,7 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | Include | Unit | What it gives | What is known |
 | --- | --- | --- | --- |
 | `external_resource.h` | `adv_actor_model_cache` | the mark is on `t_abstract_resource_cache_data<t_adv_actor_model_definition>` | chance 2% |
-| `bitmap_layer_cache.h` | `basic_dialog` | the mark is on `t_abstract_resource_cache_data<t_dialog_box_bitmaps>` | chance 25%; the original names `t_dialog_box_cache` or its base earlier than ours; the header that does it is not known |
+| `artifact_spell_icon.h` | `basic_dialog` | the mark is on `t_abstract_resource_cache_data<t_dialog_box_bitmaps>` | the mark is right in a narrow range of states only: with 12 to 108 plain names more in front it is wrong with this line, and so it was with `bitmap_layer_cache.h`, which stood here until a member of `basic_dialog.h` got another type (26 December). Of 40 small headers that the unit does not read, 10 give the mark at their place in the alphabet. The original names `t_dialog_box_cache` or its base earlier than ours; the header that does it is not known: the unit's own `dialog_box_cache.h` gives the mark at five other places of the list, and as an include of `dialog_box.h` it does not |
 | `memory_buffer.h` | `bitmap_group_cache` | the mark is on `t_bitmap_group_cache_data` | chance 60% |
 | `constructor_failure.h` | `bitmap_raw_cache` | the mark is on `t_bitmap_raw_cache_data` | chance 64%; its class with a scale, which Complete never uses, has the mark without the lever |
 | `abstract_resource_cache.h` | `combat_actor_model_cache` | the mark is on `t_ptr_cache_data<t_combat_actor_model_definition>` | chance 42%; `pointer_cache.h` reads the header already, so the line adds no name |

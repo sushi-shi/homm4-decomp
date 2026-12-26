@@ -3201,10 +3201,6 @@ SOURCE=..\..\include\game\adventure_treasure_map.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\include\game\ai_army_builder.h
-# End Source File
-# Begin Source File
-
 SOURCE=..\..\include\game\ai_army_data_cache.h
 # End Source File
 # Begin Source File
@@ -3994,10 +3990,6 @@ SOURCE=..\..\include\game\creature_icon_window.h
 # Begin Source File
 
 SOURCE=..\..\include\game\creature_info_window.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\..\include\game\creature_purchaser.h
 # End Source File
 # Begin Source File
 

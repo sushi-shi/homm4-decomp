@@ -240,7 +240,6 @@ include/game/adventure_spell_targeter.h	0	0	-
 include/game/adventure_tile.h	31	0	-
 include/game/adventure_treasure_map.h	0	0	-
 src/game/adventure_treasure_map.cpp	8	0	-
-include/game/ai_army_builder.h	0	0	read twice
 include/game/ai_army_data_cache.h	16	0	read twice; three members that nothing in Complete reads
 include/game/ai_importance.h	0	0	-
 include/game/alignment_relationship.h	0	0	-
@@ -596,7 +595,6 @@ include/game/creature_icon_window.h	0	0	-
 src/game/creature_icon_window.cpp	3	0	-
 include/game/creature_info_window.h	2	0	read twice
 src/game/creature_info_window.cpp	16	0	read twice
-include/game/creature_purchaser.h	0	0	-
 include/game/creature_rings.h	0	0	-
 include/game/creature_select_window.h	3	0	-
 src/game/creature_select_window.cpp	13	0	-

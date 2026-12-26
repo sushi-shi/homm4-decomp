@@ -471,7 +471,13 @@ What this decided about headers:
   `town` later than their `adv_object_model.h` stands with us: which header brought it there is not known.
 - A source does not always begin with its own header: `dialog_campaign` and `dialog_campaign_selection` have `tile_size.h` behind 15
   initializers, which is `adventure_map.h` with no other header in front of it. Their own headers stand in the alphabet.
-- `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
+- `adventure_ai.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`. It has the
+  classes `t_ai_army_builder` and `t_creature_purchaser`, in this order: all its readers have two numbers more in the debug build, those
+  of the map of `t_creature_purchaser`; while the class had a header of its own, only the readers of that header did not lack them.
+- `adventure_frame.h` had a header with an adventure object in front, for the units that include it first have three numbers more there:
+  those of `adventure_object_memory_cache.h` and `abstract_stationary_adv_object.h`. Which header it was the numbers do not say.
+- The debug build has no `t_adventure_frame_listener`, and `t_adventure_frame` has no `can_act`, `get_displayed_day` or
+  `get_displayed_player_number`. A source that needs `adventure_frame.h` only for these did not include it there, and its numbers differ.
 
 ### `<iostream>` without a use
 
@@ -1163,8 +1169,7 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **A list, map or vector of a header that comes too early with us**: a header of ours includes the other, where the original only
   declares its class and the sources include it. `creature_array.h` and `town.h` do not include the two caches of the computer
   player; the sources that use them do.
-- **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
-  `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **The classes that a source implements** stand in its own header, one behind the other: `adventure_ai.h` has five of them.
 - **Members of a class template that stand a round too early** are defined outside of the class in the original. This compiler takes no
   `typename t_base::t_name` in the result of such a function; a typedef in the class itself works (`t_overlay_adv_object_image_base`).
 - **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in

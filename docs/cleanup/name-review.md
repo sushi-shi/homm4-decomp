@@ -12,7 +12,7 @@ table and not a parameter or a local is the original one. The rules for choosing
 | classes | 1,711 | 1,556 | 0 | 155 |
 | enumerations | 153 | 100 | 0 | 53 |
 | values of enumerations | 2,557 | 6 | 1,523 | 1,028 |
-| constants and tables | 2,399 | 303 | 0 | 2,096 |
+| constants and tables | 2,396 | 301 | 0 | 2,095 |
 | global variables | 327 | 190 | 0 | 137 |
 | members | 5,040 | 34 | 804 | 4,202 |
 <!-- names:end -->

@@ -7085,7 +7085,7 @@ battlefield	?invalidate@t_battlefield@@QBEXAAVt_abstract_combat_object@@@Z	100.0
 battlefield	?stamp@t_battlefield@@QAEXPAVt_abstract_combat_object@@ABVt_combat_footprint@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x163a50	tokens1:54ee678e8bc6
 battlefield	?unstamp@t_battlefield@@QAEXPAVt_abstract_combat_object@@ABVt_combat_footprint@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x163af0	tokens1:b346b0c4b7cf
 battlefield	?place_object@t_battlefield@@QAEXV?$t_counted_ptr@Vt_abstract_combat_object@@@@ABUt_map_point_3d@@@Z	100.0000	100.0000	0x163b90	tokens1:c49ef5ce5c6c
-battlefield	?set_drawing_order@t_battlefield@@QAEXAAVt_abstract_combat_object@@@Z	100.0000	100.0000	0x163ce0	tokens1:7e2e657b6b96
+battlefield	?set_drawing_order@t_battlefield@@QAEXAAVt_abstract_combat_object@@@Z	100.0000	100.0000	0x163ce0	tokens1:d8e8bab9a91c
 battlefield	?change_model@t_battlefield@@QAEXAAVt_combat_creature@@V?$t_cached_ptr@Vt_combat_actor_model@@@@@Z	100.0000	100.0000	0x163e60	tokens1:9808b35290a4
 battlefield	?move_object@t_battlefield@@QAEXAAVt_abstract_combat_object@@ABUt_map_point_3d@@@Z	100.0000	100.0000	0x1640a0	tokens1:0b3dd0146e8b
 battlefield	?remove_object@t_battlefield@@QAEXV?$t_counted_ptr@Vt_abstract_combat_object@@@@@Z	100.0000	100.0000	0x164260	tokens1:3504f7059a4e
@@ -10364,7 +10364,7 @@ combat_obstacle_placer	?cut_path@t_combat_obstacle_placer@@IAEXH@Z	100.0000	100.
 combat_obstacle_placer	?cut_paths@t_combat_obstacle_placer@@IAEXXZ	100.0000	100.0000	0x209b20	tokens1:32fabbb670fc
 combat_obstacle_placer	?push_points@t_combat_obstacle_placer@@IAEXABUt_map_rect_2d@@H@Z	100.0000	100.0000	0x209bd0	tokens1:f09a54c7468c
 combat_obstacle_placer	?get_weight@t_combat_obstacle_placer@@IBEHABVt_combat_object_model_base@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x209d10	tokens1:b47bf0702415
-combat_obstacle_placer	?place_obstacle@t_combat_obstacle_placer@@IAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x209f50	tokens1:bb05a4bdf580
+combat_obstacle_placer	?place_obstacle@t_combat_obstacle_placer@@IAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x209f50	tokens1:64128ad65bbb
 combat_obstacle_placer	?examine@t_combat_obstacle_placer@@IAEXABUt_map_point_2d@@@Z	100.0000	100.0000	0x20a3b0	tokens1:09de88c75ca4
 combat_obstacle_placer	?execute@t_combat_obstacle_placer@@QAEXXZ	100.0000	100.0000	0x20a680	tokens1:5e24c0da4371
 combat_obstacle_placer	fn_60aaf0	100.0000	100.0000	0x20aaf0	-
@@ -18544,7 +18544,7 @@ play_combat_flight	??_Gt_play_combat_flight@@UAEPAXI@Z	100.0000	100.0000	0x3dd69
 play_combat_flight	??1t_play_combat_flight@@UAE@XZ	100.0000	100.0000	0x3dd6b0	tokens1:34ca1c0d8197
 play_combat_flight	?advance@t_play_combat_flight@@IAE?AUt_map_point_3d@@XZ	100.0000	100.0000	0x3dd800	tokens1:c1f6d54760c0
 play_combat_flight	?on_idle@t_play_combat_flight@@UAEXXZ	100.0000	100.0000	0x3dd8d0	tokens1:ed5260f5ae33
-play_combat_flight	?compute_next_waypoint@t_play_combat_flight@@IAEXXZ	100.0000	100.0000	0x3dde60	tokens1:9135ae82dac0
+play_combat_flight	?compute_next_waypoint@t_play_combat_flight@@IAEXXZ	100.0000	100.0000	0x3dde60	tokens1:ccec8ea3cf82
 play_combat_flight	?compute_distances@t_play_combat_flight@@IAEXH@Z	100.0000	100.0000	0x3de2a0	tokens1:012fd3630538
 play_combat_flight	?get_tallest_object@t_play_combat_flight@@IBEPAVt_abstract_combat_object@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x3de770	tokens1:6ac2f52965d9
 play_combat_flight	_$E69	100.0000	100.0000	0x3de870	-
@@ -23496,7 +23496,7 @@ windows_game	fn_8d2560	100.0000	100.0000	0x4d2560	-
 windows_game	_WinMain@16	100.0000	100.0000	0x4d2580	tokens1:b149018f7a9d
 windows_game	??0?$t_dib_section@G@@QAE@HHHHH@Z	100.0000	100.0000	0x4d2960	tokens1:2756a97eb23c
 windows_game	?register_window_class@@YAGPAUHINSTANCE__@@PBDHH@Z	100.0000	100.0000	0x4d2ab0	tokens1:3a3fc9cd7cd4
-windows_game	?check_display_mode_bits@@YGJPAU_DDSURFACEDESC2@@PAX@Z	100.0000	100.0000	0x4d2b60	tokens1:b9569e56d62e
+windows_game	?check_display_mode_bits@@YGJPAU_DDSURFACEDESC2@@PAX@Z	100.0000	100.0000	0x4d2b60	tokens1:931351a4eda0
 windows_game	?create_surfaces@@YAXXZ	100.0000	100.0000	0x4d2c20	tokens1:b6184284c0f0
 windows_game	?get_main_window_rect@@YA?AUt_screen_rect@@XZ	100.0000	100.0000	0x4d2e20	tokens1:2536ea76da4a
 windows_game	?get_main_window_visible_rects@@YAXAAV?$vector@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@Z	100.0000	100.0000	0x4d2e80	tokens1:684aa6260889

@@ -11,7 +11,6 @@
 #include "button_cache.h"
 #include "buy_building_window.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
 #include "material_icons.h"

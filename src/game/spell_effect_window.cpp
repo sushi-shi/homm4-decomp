@@ -2,7 +2,6 @@
 
 #include "spell_effect_window.h"
 
-#include "battlefield.h"
 #include "combat_creature.h"
 #include "enum_operators.h"
 #include "scaled_animation_cache.h"

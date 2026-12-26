@@ -1,11 +1,11 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: <assert.h> for the assert() below. With it the type
+// information calls t_ptr_cache_data<t_campaign_file> ambiguous, as the original does.
+//
 // Evidence: in the debug build <iostream> is read in front of the header of the class.
-#include <fstream>
-// FLAGGED FOR CLEANUP (accepted for 100%): the source uses assert(), but nothing proves the line.
-// With it the type information calls t_ptr_cache_data<t_campaign_file> ambiguous, as the original
-// does.
 #include <assert.h>
+#include <fstream>
 #include <iostream>
 #include <string.h>
 #include <time.h>

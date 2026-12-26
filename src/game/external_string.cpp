@@ -92,9 +92,9 @@ t_external_string::~t_external_string()
 
 // Writes the names of the texts that no table has into a file.
 //
-// Evidence: equal to 2002, 0x1be bytes and 19 calls. The words, the name of the file and the names
-// of the locals are ours, the flags of open() may be others. get() has the length of load_string(),
-// which would stop at the assertion for a text that is loaded already.
+// Evidence: equal to the debug build, 0x1be bytes and 19 calls. The words, the name of the file and
+// the names of the locals are ours, the flags of open() may be others. get() has the length of
+// load_string(), which would stop at the assertion for a text that is loaded already.
 int t_external_string::load_all()
 {
 	t_shared_ptr<t_list>   list = get_list();

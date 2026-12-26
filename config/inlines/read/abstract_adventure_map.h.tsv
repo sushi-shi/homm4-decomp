@@ -1,3 +1,5 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_abstract_adventure_map::get_const_tile_vertex_quad(t_level_map_point_2d) const	cb3c8649fda0	nothing calls it; the fifth of the get_const_ functions, of which 2002 has four. Reconstructed from the place of the constructor of t_quad<t_abstract_adventure_tile_vertex const&> in abstract_adventure_map of 2002, in front of what apply_height_map asks for
 t_abstract_adventure_tile::is_ocean() const	d043931ca555	name is ours: 2002 has is_ocean of the map only, whose code there has one call less
+t_adventure_map_view_cell::object_subimage_empty() const	19e8babbe2a9	nothing calls it; reconstructed from the place of vector<t_object_subimage_info>::size() in abstract_adventure_map of 2002 (a round earlier than insert() asks for it). Only a function that asks empty() gives it; one that asks size() itself would put it into the first round. The name is ours

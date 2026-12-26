@@ -25,25 +25,25 @@ of the stock link, byte for byte.
 ## Its tables
 
 `config/forced` holds names and addresses, no code: `fold.tsv`, `checksum.tsv` and `order.tsv`. All three are generated, and
-`homm4 link --forced --write` makes them again from the objects of the last build. It links twice for that. Every change of a source can
-make a decision wrong. So the command says which ones are in doubt:
+`homm4 link --forced --write` makes them again from the objects of the last build. It links twice for that. Every change of a
+source can make a decision wrong. So the command says which ones are in doubt:
 
 - **stale**: the object has no such function or table any more. The decision is left out.
 - **not needed**: the thing stands there by itself. For a choice among equal functions this does not show, since LINK's map lacks
   the static functions that it merged; only making the tables again drops such a row.
 - **stands at another address**: the decision had no effect, or something in front of it has another length.
 
-No table can put right the mark of a class that has a base twice, since it is a byte inside a descriptor (`??_R3`). `homm4 build --fast`
-compares these marks with the original's, by `config/retail/marks.tsv`, which the same command writes. A mark that differs does not say
-that the source is wrong: it also turns with where the compiler's memory lies.
+No table can put right the mark of a class that has a base twice, since it is a byte inside a descriptor (`??_R3`). `homm4 build
+--fast` compares these marks with the original's, by `config/retail/marks.tsv`, which the same command writes. A mark that differs
+does not say that the source is wrong: it also turns with where the compiler's memory lies.
 
-[The order inside the objects](../todos/order-of-sections.md) is the third table by unit, with undecorated names and a likely cause for
-each line. The same command writes it.
+[The order inside the objects](../todos/order-of-sections.md) is the third table by unit, with undecorated names and a likely
+cause for each line. The same command writes it.
 
 Where the choice comes from, for `fold`: the copy whose name the original's tables of functions have; else the one in whose object
-the fewest functions would stand on the wrong side of it. An object of the runtime may have no other function in the program. There
-the last stock link helps: the copy that it kept is the right one if it stands between the same two functions as in the original, and
-is not if it stands between others.
+the fewest functions would stand on the wrong side of it. An object of the runtime may have no other function in the program.
+There the last stock link helps: the copy that it kept is the right one if it stands between the same two functions as in the
+original, and is not if it stands between others.
 
 ## What it does not prove
 
@@ -55,8 +55,8 @@ is not if it stands between others.
 
 ## The change to LINK
 
-LINK 6.00.8447 sorts the functions by length and number of relocations with the `qsort` of MSVCRT.DLL, and of what is equal in both
-the first one stays. That sort does not keep the order of equal entries. The comparison is a function of 144 bytes in LINK.EXE. The
-command knows it by its SHA-256 and puts one of ours in its place, which compares the same two numbers and then whether the number of
-lines is 0xFFFF. Our objects have no line numbers; some of the runtime's do, so any other number counts as none. With the mark on no
-function the image stays the same, so the other comparison alone changes nothing.
+LINK 6.00.8447 sorts the functions by length and number of relocations with the `qsort` of MSVCRT.DLL, and of what is equal in
+both the first one stays. That sort does not keep the order of equal entries. The comparison is a function of 144 bytes in
+LINK.EXE. The command knows it by its SHA-256 and puts one of ours in its place, which compares the same two numbers and then
+whether the number of lines is 0xFFFF. Our objects have no line numbers; some of the runtime's do, so any other number counts as
+none. With the mark on no function the image stays the same, so the other comparison alone changes nothing.

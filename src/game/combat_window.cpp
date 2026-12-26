@@ -833,22 +833,32 @@ static int get_alternate_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
 	unsigned int i;
+	// Chosen for the match, not proven: 2002 has 20 bytes, as two constants and a copy have here;
+	// the names are ours.
+	int const    size = sizeof(textures);
+	int const    count = k_terrain_texture_count;
+	int          index = terrain;
 
-	memset(textures, 0, sizeof(textures));
-	for (i = 0; i < k_terrain_texture_count; i++)
+	memset(textures, 0, size);
+	for (i = 0; i < count; i++)
 		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].alternate;
-	return textures[terrain];
+	return textures[index];
 }
 
 static int get_preferred_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
 	unsigned int i;
+	// Chosen for the match, not proven: 2002 has 20 bytes, as two constants and a copy have here;
+	// the names are ours.
+	int const    size = sizeof(textures);
+	int const    count = k_terrain_texture_count;
+	int          index = terrain;
 
-	memset(textures, 0, sizeof(textures));
-	for (i = 0; i < k_terrain_texture_count; i++)
+	memset(textures, 0, size);
+	for (i = 0; i < count; i++)
 		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].preferred;
-	return textures[terrain];
+	return textures[index];
 }
 
 VA(0x0062c6c0, 0xd2)

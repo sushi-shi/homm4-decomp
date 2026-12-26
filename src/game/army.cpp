@@ -1649,10 +1649,14 @@ bool t_army::write_built_in_events(std::streambuf& stream) const
 VA(0x00525860, 0x2f8)
 void t_army::execute_script(t_army_scriptable_event event_type, t_army* other_army)
 {
+	// Chosen for the match, not proven: 2002 copies a parameter of 4 bytes here; which one, and the
+	// name, is ours.
+	int index = event_type;
+
 	assert(event_type >= 0);
 	assert(event_type < k_army_scriptable_event_count);
 
-	t_counted_ptr<t_ownable_built_in_event>& event = m_built_in_events[event_type];
+	t_counted_ptr<t_ownable_built_in_event>& event = m_built_in_events[index];
 
 	if (!event->ownership_test(get_owner()))
 		return;

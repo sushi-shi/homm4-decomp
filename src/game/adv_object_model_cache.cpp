@@ -4,8 +4,9 @@
 
 #include <map>
 
-#include "adv_object_model.h"
+// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
 #include "string_insensitive_compare.h"
+#include "adv_object_model.h"
 
 namespace
 {

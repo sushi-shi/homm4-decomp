@@ -84,7 +84,9 @@ prints how many bytes that is:
 
 `homm4 link --exact` links the same objects a second time and tells a copy of LINK what only chance decided in the original: [the
 byte-identical executable](../reference/exact-link.md). Recovered structure goes into the source and shortens its tables; the kind
-`mark` changes one byte in the copy of an object, the others only an order or a number in its tables:
+`mark` changes one byte in the copy of an object, the others only an order or a number in its tables. `--write` leaves out every
+choice among equal functions that the stock LINK makes right by itself; `homm4.build.chosen` calculates that from LINK's list and
+sort, without a link:
 
 ```
  link/heroes4.rsp and what it names --+

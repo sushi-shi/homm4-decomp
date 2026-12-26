@@ -318,3 +318,6 @@ So that nobody does it again:
   - What is decided below the first cut cannot be reached from GameSpy's place at all; its wrong choices are the order of adjustors, see
     [the first cut](../reference/linked-objects.md#what-the-libraries-dropped).
   - Open: whether about a thousand do it. The choice stays with the table of the exact link.
+  - These counts are of a list that was three functions short: an object that asks for names with `/include` makes LINK load their
+    members, here `qsort`'s, and the calculation did not know that. With the right list the stock LINK has 256 of 754 choices right,
+    not 346 of 758. No conclusion above changes; [the exact link](../reference/exact-link.md#which-rows-the-table-needs) has the list as it is.

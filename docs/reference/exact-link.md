@@ -110,9 +110,9 @@ equal. Then it asks which copy the stock LINK would keep, for the objects as the
 row only where that is another one. [`homm4.build.chosen`](../../scripts/homm4/build/chosen.py) answers that without a link: it
 makes LINK's list from the files of the folder (the objects of the command line, then the members of the libraries in the order
 of LINK's search, with the names that an object asks for by `/include`) and sorts it as MSVCRT's `qsort` does. Another copy of the
-same object counts as right if no function with a place of its own in the original stands between the two: the same bytes
-come to the same address. If the model is ever wrong about a choice, the function stands at another address in the image, and
+same object counts as right only if nothing but further copies of it stands between the two: then the same bytes come to the
+same address. If the model is ever wrong about a choice, the function stands at another address in the image, and
 the command names it.
 
-On 26 December 2026, for the objects of trial/exact: 922 places with several copies, 523 rows; a link with these rows and the
-routine gave the image of all 922 rows byte for byte.
+On 26 December 2026: 921 places with several copies, 539 rows, and the link with these 539 gave the image of all 921 byte for
+byte.

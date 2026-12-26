@@ -240,12 +240,13 @@ name; what that object needs goes to the end of the list. That gives the same or
   together with the 16-byte functions among the first 2,329 entries. A compiled C function has at least 16 bytes, so no function of GameSpy's
   files comes there, whatever they held. With another entry in the middle the part comes out by chance; that confirms the first cut of
   the table above. Some 50 choices are decided in that part, and the wrong ones among them have one cause each, neither a function too many
-  nor one too few:
+  nor one too few. This is measured with a 16-byte function in the middle, as the original had it. Our list has one there with four
+  more functions at GameSpy's place and not by itself, so the stock link of today cuts elsewhere and shows none of it:
   - **Our own objects** (5 of 45 wrong: 0x4024d0, 0x40c030, 0x414880, 0x415260, 0x41e590). The cut falls into the adjustors of
     `adv_blacksmith`, which stand as one block for each class. Ours come in the order `t_adv_conservatory`, `t_adv_random_conservatory`,
     `t_adv_blacksmith`; the original has `t_adv_blacksmith` first (0x438770, then 0x438980 and 0x438b90). With these three blocks in the
     original's order and nothing else changed, all 45 are right.
-  - **The objects of the forced link** (1 of 52 wrong: 0x50a440). Five
+  - **The objects of the exact link** (1 of 52 wrong: 0x50a440). Five
     adjustors of `t_adventure_spell_effect` have no address of their own, because LINK merged them with an equal one: `accept` without
     `const`, `clone`, `get_rect` with a time, `get_shadow_rect` without one, `needs_redrawing`. The table puts them behind the other
     adjustors of the unit. The compiler writes the adjustors of a class in one fixed order (the second block of the same class in that

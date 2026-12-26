@@ -613,8 +613,8 @@ float t_adventure_map::get_percent_explored(int team) const
 	t_level_map_point_2d point;
 	int                  explored_count = 0;
 	int                  tile_count = 0;
-	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
-	// name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
 	float                percent;
 
 	point.level = get_num_levels();
@@ -4425,8 +4425,8 @@ bool t_adventure_map::get_numeric_script_variable(std::string const& name, int& 
 	return true;
 }
 
-// Evidence: the debug build has operator* and operator-> of this iterator both named by functions that
-// are no templates. That it is written here and not in another function is chosen, not proven.
+// Evidence: the debug build has operator* and operator-> of this iterator both named by functions
+// that are no templates. That it is written here and not in another function is chosen, not proven.
 VA(0x004ddbb0, 0x69)
 bool t_adventure_map::get_boolean_script_variable(std::string const& name, bool& value) const
 {
@@ -4814,8 +4814,8 @@ bool t_adventure_map::read_deletion_marker_map(std::streambuf& stream, int versi
 	return true;
 }
 
-// Evidence: the debug build has operator* and operator-> of this iterator both named by functions that
-// are no templates. That it is written here and not in another function is chosen, not proven.
+// Evidence: the debug build has operator* and operator-> of this iterator both named by functions
+// that are no templates. That it is written here and not in another function is chosen, not proven.
 VA(0x004df2f0, 0x1b4)
 void t_adventure_map::add_deletion_marker(std::string const& name, t_adv_map_point const& point)
 {

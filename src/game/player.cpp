@@ -530,8 +530,8 @@ void t_player::get_income_text(int day, int material, std::string& text)
 	t_material_array creature_income;
 	t_material_array garrison_income;
 	int              i;
-	// Chosen for the match, not proven: 2002 has 8 bytes in its frame here that nothing reads; the
-	// names are ours.
+	// Chosen for the match, not proven: the debug build has 8 bytes in its frame here that nothing
+	// reads; the names are ours.
 	int              count;
 	int              total;
 
@@ -1057,8 +1057,8 @@ void t_player::ai_calculate_resource_demand(int day)
 	t_town_list::iterator                      end = m_towns->end();
 	t_town_building                            building;
 	int                                        material;
-	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
-	// name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
 	int                                        count;
 
 	while (i != end)

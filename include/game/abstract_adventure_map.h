@@ -104,8 +104,8 @@ public:
 		return m_object_subimages->end();
 	}
 	// Evidence: nothing calls it. In the debug build the vector's size() comes a round earlier than
-	// insert() alone asks for it; an inline function here that asks empty() gives that place. The name
-	// is ours, after its neighbours.
+	// insert() alone asks for it; an inline function here that asks empty() gives that place. The
+	// name is ours, after its neighbours.
 	bool object_subimage_empty() const
 	{
 		return m_object_subimages->empty();
@@ -214,8 +214,8 @@ public:
 		return get_tile_vertex(point);
 	}
 	// Evidence: nothing calls it. The debug map has the other four of these functions. In
-	// abstract_adventure_map it has the constructor of this quad in front of that of the other one, where
-	// only an inline function read before apply_height_map() can ask for it.
+	// abstract_adventure_map it has the constructor of this quad in front of that of the other one,
+	// where only an inline function read before apply_height_map() can ask for it.
 	t_quad<t_abstract_adventure_tile_vertex const&> get_const_tile_vertex_quad(t_level_map_point_2d point) const
 	{
 		return get_tile_vertex_quad(point);

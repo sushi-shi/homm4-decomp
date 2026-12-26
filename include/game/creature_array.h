@@ -243,9 +243,9 @@ protected:
 	signed char     m_patrol_radius; // -1 without a limit
 }; // SIZE(t_creature_array, 0x50)
 
-// Evidence: adventure_ai and ai_town_data_cache of the debug build have the functions of this list where
-// they read this header, so something here uses the list. What it was is not known; this type of an
-// iterator and its name are ours.
+// Evidence: adventure_ai and ai_town_data_cache of the debug build have the functions of this list
+// where they read this header, so something here uses the list. What it was is not known; this type
+// of an iterator and its name are ours.
 typedef std::list<t_creature_array*>::iterator t_creature_array_iterator;
 
 // Would the creatures of the two fit into one army?

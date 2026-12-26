@@ -4,8 +4,9 @@
 // and of the kind of search are those that t_town::pathing_destination_query (0x0089d990) reads;
 // the names of the members are ours.
 //
-// Evidence: adventure_ai of the debug build has the functions of std::list<t_creature_array*> and of
-// t_counted_ptr<t_ai_army_data_cache> in front of those of t_danger_map, so creature_array.h is read here.
+// Evidence: adventure_ai of the debug build has the functions of std::list<t_creature_array*>
+// and of t_counted_ptr<t_ai_army_data_cache> in front of those of t_danger_map, so
+// creature_array.h is read here.
 #ifndef ADVENTURE_PATH_FINDER_H
 #define ADVENTURE_PATH_FINDER_H
 

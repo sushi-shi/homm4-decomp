@@ -57,7 +57,7 @@ t_combat_creature::fade_in(const t_combat_action_message &)	fa132d7708a5	equal t
 t_combat_creature::fade_out(const t_combat_action_message &)	70058588446c	equal to 2002
 t_combat_creature::fade_out(t_handler, const t_combat_action_message &)	02ba1bac9034	equal to 2002
 t_combat_creature::flinch(const t_combat_creature &, const t_combat_action_message &)	139dd021677f	equal to 2002
-t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	tried 25 December by the search tool: an int that nothing reads is equal to 2002 and exact in Complete. Fitted, so not put in; untried: one result variable with a single return; before: tried 2026-12-25: if (damage > 0) around the two spells alone, with the second test behind it, equal to 2002, 96.92 in Complete, which has a copy of the return there; the rest inside if (damage > 0) equal too, 94.89; untried: one result variable with a single return
+t_combat_creature::get_adjusted_number(int) const	bb84174ddf93	tried 2026-12-26: a local killed in place of the changed argument: equal to 2002 and exact; in the source now; before: tried 25 December by the search tool: an int that nothing reads is equal to 2002 and exact in Complete. Fitted, so not put in; untried: one result variable with a single return; before: tried 2026-12-25: if (damage > 0) around the two spells alone, with the second test behind it, equal to 2002, 96.92 in Complete, which has a copy of the return there; the rest inside if (damage > 0) equal too, 94.89; untried: one result variable with a single return
 t_combat_creature::get_adjusted_speed() const	c3119dc45303	equal to 2002
 t_combat_creature::get_ai_estimated_value(t_spell) const	d61f4bef2ffe	equal to 2002
 t_combat_creature::get_ai_melee_reduction() const	7fed10b7ea9a	equal to 2002

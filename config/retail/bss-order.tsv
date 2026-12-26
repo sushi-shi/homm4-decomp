@@ -1,0 +1,519 @@
+# The variables of each unit in the order that they have in .bss of other programs, each by its address in Complete. A variable is paired by
+# the functions that use it. In the programs of 1.0 to January 2003 and in the campaign editors no unit has a precompiled header, in the
+# later ones `main_menu` and `dialog_booty` have none, and then the order follows from the names: `homm4 name-guess` reads it.
+# The scopes of `main_menu` were others before 2.2, so those three programs are not here for it.
+# namespace: the place of the unnamed namespace of the unit, of 1,024, by the name that it has in this program.
+unit	program	namespace	variables
+adv_object_type	1.0	991	a91bc8 a966b0 a95898 a919b8 a91b10 a92258 a97270 a95c18 a97c20 a961b0 a970b0 a96498 a972c0 a91988 a8f55c a91ba0 a95fe8 a96ee8 a96ec8 a955b8 a97e18 a97668 a960e0 a963a0 a97528 a97c78 a97100 a96258 a95c98 a92df0 a92ef0 a97120 a96e18 a956b0 a97640 a95b00 a972e8 a920b8 a95a80 a92010 a95bf0 a96ff0 a91ab8 a91ce8 a8f548 a92e98 a96540 a91b60 a91a10 a90778 a96dd8 a978c0 a96f18 a977a8 a96fd0 a97b50 a978e8 a96df8 a97080 a97a00 a921b0 a97408 a95aa8 a95990 a96db8 a8f568 a97780 a97e69 a97e6a
+adv_object_type	1.1	387	a95c18 a96fd0 a8f568 a96df8 a91ce8 a95898 a920b8 a97080 a966b0 a97640 a92ef0 a91ba0 a91988 a921b0 a978e8 a96f18 a91ab8 a97e18 a8f55c a95aa8 a963a0 a97120 a97c78 a95a80 a978c0 a956b0 a96ff0 a91a10 a96ee8 a96258 a96e18 a96498 a97b50 a970b0 a97a00 a91b60 a92010 a96dd8 a972e8 a95bf0 a96ec8 a97c20 a972c0 a961b0 a955b8 a97270 a91b10 a92e98 a97408 a95c98 a96540 a95fe8 a977a8 a95990 a95b00 a919b8 a90778 a91bc8 a97668 a960e0 a97528 a96db8 a97100 a97780 a92258 a8f548 a92df0 a97e69 a97e6a
+adv_object_type	jan-2003	500	a919b8 a95c98 a97c20 a95898 a96540 a963a0 a95b00 a91ce8 a92010 a95bf0 a960e0 a956b0 a978c0 a961b0 a96258 a97b50 a96498 a92df0 a8f548 a92ef0 a91b10 a97668 a91b60 a97780 a978e8 a97528 a8f55c a921b0 a91ab8 a92258 a97c78 a97640 a95c18 a92e98 a920b8 a97a00 a91988 a95990 a91a10 a97e18 a8f568 a972e8 a955b8 a91bc8 a90778 a91ba0 a97e69 a97e6a
+adv_object_type	editor-1.1	478	a96e18 a95fe8 a921b0 a92ef0 a97528 a92e98 a919b8 a95a80 a961b0 a91a10 a95bf0 a97780 a96dd8 a97c20 a91ba0 a95c98 a96258 a8f548 a978c0 a97e18 a97c78 a90778 a95b00 a97a00 a92258 a966b0 a97270 a978e8 a91b60 a96498 a96f18 a97668 a97120 a91988 a972e8 a91ce8 a96ff0 a92df0 a96ee8 a95898 a97408 a960e0 a92010 a91b10 a96540 a95c18 a977a8 a95aa8 a96ec8 a96df8 a955b8 a95990 a972c0 a963a0 a91bc8 a920b8 a8f568 a96fd0 a97100 a97640 a97080 a956b0 a91ab8 a970b0 a96db8 a8f55c a97e69 a97e6a
+adv_object_type	editor-2.2	-	a95a80 a92e98 a91b60 a91a10 a95aa8 a95990 a978c0 a97e18 a91ba0 a91b10 a956b0 a8f55c a977a8 a97c20 a90778
+adv_object_type	editor-3.0	416	a95c98 a97100 a97c78 a91bc8 a920b8 a95898 a97408 a972c0 a97120 a92010 a977a8 a95aa8 a96f18 a970b0 a97270 a91ab8 a90778 a955b8 a96ec8 a8f568 a97c20 a96dd8 a92df0 a91988 a97e18 a96db8 a95a80 a978c0 a91b10 a91ba0 a96ee8 a8f55c a966b0 a97080 a95fe8 a92e98 a95b00 a91ce8 a92ef0 a96fd0 a91a10 a972e8 a95bf0 a8f548 a921b0 a96e18 a91b60 a96df8 a956b0 a92258 a96ff0 a95990 a960e0 a97e69 a97e6a
+adv_trading_post	1.0	-	a97f48 a97f5c
+adv_trading_post	jan-2003	-	a97f48 a97f5c
+adventure_ai	1.0	-	a981e8 a981f8 a981e0 a981b8 a981f0 a98208
+adventure_ai	1.1	-	a981b8 a981d0 a981f8 a981d8 a98208
+adventure_ai	jan-2003	-	a981e8 a981d0 a981b8 a981f8 a981e0 a981d8 a981f0 a98208
+adventure_frame	1.0	343	a98a98 a991c8 a98a38 a98900 a985c0 a99128 a98530 a985a8 a98c40 a991b8 a985f0 a98698 a98548 a99068 a99158 a98930 a99238 a99148 a98978 a989f0 a988c0 a98bc8 a99098 a989d8 a99020 a98710 a99038 a984e8 a98758 a990c8 a984a0 a98890 a98860 a98be0 a98c58 a98848 a98fd8 a98b98 a99050 a987e8 a99228 a99168 a987b8 a990f8 a984b8 a98d50 a98ed0 a98e40 a98ca8 a98e70 a98d80 a98de0 a98df8 a98dc8 a98c90 a98d38 a98d20 a98d68 a98ee8 a98db0 a98e10 a98cf0 a98ea0 a98cc0 a98c6c a98e58 a98e88 a98c78 a98eb8 a98c70 a98cd8 a98e28 a98f00 a98d08 a98d98 a989c0 a98a50 a98f88 a99198 a98608 a99278 a988e8 a98960 a991d8 a991a8 a992a0 a98788 a98918 a98650 a98fa0 a991f8 a98578 a98500 a984d0 a98ac8 a98518 a98740 a98668 a98f50 a98f18 a98590 a98ff0 a985d8 a98620 a98728 a990e0 a986e0 a98f48 a98878 a98a20 a991e8 a986b0 a989a8 a99080 a98458 a987a0 a98488 a98470 a99288 a99138 a98fb8 a98a68 a990b0 a98a08 a98a80 a98680 a99298 a98af8 a99110 a98948 a99258 a986c8 a988a8 a98770 a98c10 a98990 a988d8 a99008 a98800 a99248 a99188 a987d0 a98f30 a98fc8 a986f8 a98830 a99268 a98638 a98818 a99178 a98c28 a98bb0 a99290 a98ab0 a992ca a992c8
+adventure_frame	1.1	127	a98a98 a991c8 a98a38 a98900 a985c0 a99128 a98530 a985a8 a98c40 a991b8 a985f0 a98698 a98548 a98d50 a98ed0 a98e40 a98ca8 a98e70 a98d80 a98de0 a98df8 a98dc8 a98c90 a98d38 a98d20 a98d68 a98ee8 a98db0 a98e10 a98cf0 a98ea0 a98cc0 a98c6c a98e58 a98e88 a98c78 a98eb8 a98c70 a98cd8 a98e28 a98f00 a98d08 a98d98 a99068 a99158 a98930 a99238 a99148 a98978 a989f0 a988c0 a98bc8 a99098 a989d8 a99020 a98710 a99038 a984e8 a98758 a990c8 a984a0 a98890 a98860 a98be0 a98c58 a98848 a98fd8 a98b98 a99050 a987e8 a99228 a99168 a987b8 a990f8 a984b8 a989c0 a98a50 a98f88 a99198 a98608 a99278 a988e8 a98960 a991d8 a991a8 a992a0 a98788 a98918 a98650 a98fa0 a991f8 a98578 a98500 a984d0 a98ac8 a98518 a98740 a98668 a98f50 a98f18 a98590 a98ff0 a985d8 a98620 a98728 a990e0 a986e0 a98f48 a98878 a98a20 a991e8 a986b0 a989a8 a99080 a98458 a987a0 a98488 a98470 a99288 a99138 a98fb8 a98a68 a990b0 a98a08 a98a80 a98680 a99298 a98af8 a99110 a98948 a99258 a986c8 a988a8 a98770 a98c10 a98990 a988d8 a99008 a98800 a99248 a99188 a987d0 a98f30 a98fc8 a986f8 a98830 a99268 a98638 a98818 a99178 a98c28 a98bb0 a99290 a98ab0 a992ca a992c8
+adventure_frame	jan-2003	761	a98a98 a991c8 a98a38 a98900 a985c0 a99128 a98530 a985a8 a98c40 a991b8 a985f0 a98698 a98548 a99068 a99158 a98930 a99238 a99148 a98978 a989f0 a988c0 a98bc8 a99098 a989d8 a99020 a98710 a99038 a984e8 a98758 a990c8 a984a0 a98890 a98860 a98be0 a98c58 a98848 a98fd8 a98b98 a99050 a987e8 a99228 a99168 a987b8 a984b8 a989c0 a98a50 a98f88 a99198 a98608 a99278 a988e8 a98960 a991d8 a991a8 a992a0 a98788 a98918 a98650 a98fa0 a991f8 a98578 a98500 a984d0 a98ac8 a98518 a98740 a98668 a98f50 a98590 a98ff0 a985d8 a98620 a98728 a986e0 a98f48 a98878 a98a20 a991e8 a986b0 a989a8 a99080 a98458 a987a0 a98488 a98470 a99288 a99138 a98d50 a98ed0 a98e40 a98ca8 a98e70 a98d80 a98de0 a98df8 a98dc8 a98c90 a98d38 a98d20 a98d68 a98ee8 a98db0 a98e10 a98cf0 a98ea0 a98cc0 a98c6c a98e58 a98e88 a98c78 a98eb8 a98c70 a98cd8 a98e28 a98f00 a98d08 a98d98 a98fb8 a98a68 a990b0 a98a08 a98a80 a98680 a99298 a98af8 a98948 a99258 a986c8 a988a8 a98770 a98c10 a98990 a988d8 a99008 a98800 a99248 a99188 a987d0 a98f30 a98fc8 a986f8 a98830 a99268 a98638 a98818 a99178 a98c28 a98bb0 a99290 a98ab0 a992ca a992c8
+adventure_map_window	1.0	-	a99458 a993f8 a99450 a99428 a99438 a99440 a99430 a993e0 a99448 a993c8 a99410
+adventure_map_window	1.1	-	a99458 a993f8 a99450 a99428 a99438 a99440 a99430 a993e0 a99448 a993c8 a99410
+adventure_map_window	jan-2003	-	a99458 a993f8 a99450 a99428 a99438 a99440 a99430 a993e0 a99448 a993c8 a99410
+adventure_sounds	1.0	-	a99640 a99500 a99510 a996a0 a996b0 a998d0 a99528 a99988 a99989 a9998a
+adventure_sounds	1.1	-	a99640 a99500 a99510 a99528 a996a0 a996b0 a998d0 a99988 a99989 a9998a
+adventure_sounds	jan-2003	-	a99640 a996a0 a996b0 a998d0 a99500 a99510 a99528 a99989 a9998a
+adventure_spell	1.0	555	a99a10 a999c8 a99a40 a999b0 a999f8 a99998 a999e0 a99a28
+adventure_spell	1.1	352	a99a10 a999c8 a99a40 a999b0 a999f8 a99998 a999e0 a99a28
+adventure_spell	jan-2003	699	a99a10 a999c8 a99a40 a999b0 a999f8 a99998 a999e0 a99a28
+army	1.0	713	a99b3c a99b48 a99b60
+army	1.1	639	a99b48 a99b60 a99b3c
+army	jan-2003	485	a99b48 a99b60 a99b3c
+army_dialog_base	1.0	-	a99c30 a99bd0 a99c00 a99df0 a99be8 a99dd0 a99da0 a99c18 a99e00 a99dc0 a99bb8 a99de0 a99da8 a99d40 a99cf8 a99d10 a99d28 a99d58 a99d88 a99d70 a99e10
+army_dialog_base	1.1	-	a99c30 a99bd0 a99c00 a99df0 a99be8 a99dd0 a99da0 a99c18 a99e00 a99dc0 a99d40 a99cf8 a99d10 a99d28 a99d58 a99d88 a99d70 a99bb8 a99de0 a99da8 a99e10
+army_dialog_base	jan-2003	-	a99c30 a99bd0 a99c00 a99df0 a99d40 a99cf8 a99d10 a99d28 a99d58 a99d88 a99d70 a99be8 a99dd0 a99da0 a99c18 a99e00 a99dc0 a99bb8 a99de0 a99da8 a99e10
+army_info_window	1.0	-	a99e70 a99e68 a99e50 a99e20 a99e38
+army_info_window	1.1	-	a99e70 a99e68 a99e50 a99e20 a99e38
+army_info_window	jan-2003	-	a99e70 a99e68 a99e50 a99e20 a99e38
+army_list_window	1.0	-	a99e90 a99ec0 a99ea8
+army_list_window	1.1	-	a99e90 a99ec0 a99ea8
+army_list_window	jan-2003	-	a99e90 a99ec0 a99ea8
+army_mover	1.0	-	a99f18 a99f00
+army_mover	1.1	-	a99f18 a99f00
+army_mover	jan-2003	-	a99f18 a99f00
+artifact_keyword	1.0	-	a9a178 a9a1c8 a9a1a0
+artifact_keyword	1.1	-	a9a178 a9a1c8 a9a1a0
+artifact_keyword	jan-2003	-	a9a178 a9a1c8 a9a1a0
+artifact_keyword	editor-1.1	-	a9a178 a9a1c8 a9a1a0
+artifact_keyword	editor-2.2	-	a9a178 a9a1c8 a9a1a0
+artifact_keyword	editor-3.0	-	a9a178 a9a1c8 a9a1a0
+artifact_properties	1.0	-	aa0ae0 a9a1f0 aa0af8 a9a5f0 a9a5d0 a9a618 aa0b0c aa0b0d aa0b0e
+artifact_properties	1.1	-	aa0ae0 a9a1f0 aa0af8 a9a618 a9a5f0 a9a5d0 aa0b0c aa0b0d aa0b0e
+artifact_properties	jan-2003	-	aa0ae0 a9a1f0 aa0af8 a9a618 a9a5f0 a9a5d0 aa0b0c aa0b0d aa0b0e
+artifact_properties	editor-1.1	-	aa0ae0 a9a618 aa0af8 aa0b0c
+attack	1.0	431	aa0b10 aa0b28 aa0b58 aa0b70 aa0b40
+attack	1.1	498	aa0b10 aa0b28 aa0b58 aa0b70 aa0b40
+attack	jan-2003	516	aa0b10 aa0b28 aa0b58 aa0b70 aa0b40
+automatic_spells	1.0	-	aa0c30 aa0c41
+automatic_spells	1.1	-	aa0c30 aa0c41
+basic_dialog	1.0	-	aa0d28 aa0d20 aa0c48 aa0d18 aa0c60 aa0c78 aa0ce8 aa0c90 aa0d08 aa0d30 aa0ca8 aa0ce0 aa0d40 aa0cd8 aa0cc0
+basic_dialog	1.1	-	aa0d28 aa0d20 aa0c48 aa0d18 aa0c60 aa0c78 aa0ce8 aa0c90 aa0d08 aa0d30 aa0ca8 aa0ce0 aa0d40 aa0cd8 aa0cc0
+basic_dialog	jan-2003	-	aa0d28 aa0d20 aa0c48 aa0d18 aa0c60 aa0c78 aa0ce8 aa0c90 aa0d30 aa0ca8 aa0ce0 aa0d40 aa0cd8 aa0cc0
+battlefield	1.0	579	aa0e18 aa0f98 aa0ed8 aa1278 aa1048 aa0f50 aa0f80 aa1298 aa1088 aa10e8 aa0d58 aa0d70 aa12b8 aa1288 aa0f38 aa0f20 aa1140 aa1128 aa0e48 aa10d0 aa0e90 aa0db8 aa1018 aa0e30 aa10a0 aa12b0 aa0f08 aa1030 aa12a0 aa0ec0 aa0dd0 aa0e00 aa1280 aa11f8 aa0da0 aa0ea8 aa0d88 aa0ef0 aa0fb0 aa1000 aa0e78 aa0f68 aa0e60 aa10b8 aa1290 aa12a8
+battlefield	1.1	528	aa0e18 aa0f98 aa0ed8 aa1278 aa1048 aa0f50 aa0f80 aa1298 aa1088 aa10e8 aa0d58 aa0d70 aa12b8 aa1288 aa0f38 aa0f20 aa1140 aa1128 aa0e48 aa10d0 aa0e90 aa0db8 aa1018 aa0e30 aa10a0 aa12b0 aa0f08 aa1030 aa12a0 aa0ec0 aa0dd0 aa0e00 aa1280 aa11f8 aa0da0 aa0ea8 aa0d88 aa0ef0 aa0fb0 aa1000 aa0e78 aa0f68 aa0e60 aa10b8 aa1290 aa12a8
+battlefield	jan-2003	787	aa0e18 aa0f98 aa0ed8 aa1278 aa1048 aa0f50 aa0f80 aa1298 aa1088 aa10e8 aa0d58 aa0d70 aa12b8 aa1288 aa0f38 aa0f20 aa1140 aa1128 aa0e48 aa10d0 aa0e90 aa0db8 aa1018 aa0e30 aa10a0 aa12b0 aa0f08 aa1030 aa12a0 aa0ec0 aa0dd0 aa0e00 aa1280 aa11f8 aa0da0 aa0ea8 aa0d88 aa0ef0 aa0fb0 aa1000 aa0e78 aa0f68 aa0e60 aa10b8 aa1290 aa12a8
+bink_wrapper	1.0	-	aa1458 aa145c
+bink_wrapper	1.1	-	aa1458 aa145c
+bink_wrapper	jan-2003	-	aa1458 aa145c
+bitmap_layer	1.0	-	aa146c aa147c aa1474 aa1464 aa1470 aa1460 aa1478 aa1468
+bitmap_layer	1.1	-	aa146c aa147c aa1474 aa1464 aa1470 aa1460 aa1478 aa1468
+bitmap_layer	jan-2003	-	aa147c aa1474 aa1470 aa1478 aa1468
+bitmap_layer	editor-1.1	-	aa146c aa147c aa1474 aa1464 aa1470 aa1460 aa1478 aa1468
+bitmap_layer	editor-3.0	-	aa146c aa147c aa1474 aa1464 aa1470 aa1460 aa1478 aa1468
+blacksmith_window	1.0	-	aa14d0 aa14c0 aa14e0 aa14f0 aa1488 aa14c8
+blacksmith_window	1.1	-	aa14d0 aa14c0 aa14e0 aa14f0 aa1488 aa14c8
+blacksmith_window	jan-2003	-	aa14d0 aa14c0 aa14e0 aa14f0 aa1488 aa14c8
+building_traits	1.0	-	aa1530 aa1510 aa59b8
+building_traits	1.1	-	aa1510 aa1530 aa59b8
+building_traits	jan-2003	-	aa1530 aa1510 aa59b8
+building_traits	editor-1.1	-	aa1530 aa1528
+building_traits	editor-3.0	-	aa1530 aa1528
+buy_building_detail	1.0	-	aa59e0 aa5a28 aa59c8 aa59f8 aa5a38 aa5a10
+buy_building_detail	1.1	-	aa59e0 aa5a28 aa59c8 aa59f8 aa5a38 aa5a10
+buy_building_detail	jan-2003	-	aa59e0 aa5a28 aa59c8 aa59f8 aa5a38 aa5a10
+buy_building_window	1.0	-	aa5a80 aa5a50 aa5aa8 aa5ab0 aa5a68 aa5a90 aa5a88 aa5a98 aa5aa0
+buy_building_window	1.1	-	aa5a80 aa5a50 aa5aa8 aa5ab0 aa5a68 aa5a90 aa5a88 aa5a98 aa5aa0
+buy_building_window	jan-2003	-	aa5a80 aa5a50 aa5aa8 aa5ab0 aa5a68 aa5a90 aa5a88 aa5a98 aa5aa0
+cache_base	1.0	-	aa5ac0 aa5ac4 aa5ac8
+cache_base	1.1	-	aa5ac0 aa5ac4 aa5ac8
+cache_base	jan-2003	-	aa5ac0 aa5ac4 aa5ac8
+cache_base	editor-1.1	-	aa5ac0 aa5ac4 aa5ac8
+cache_base	editor-2.2	-	aa5ac0 aa5ac4 aa5ac8
+cache_base	editor-3.0	-	aa5ac0 aa5ac4 aa5ac8
+can_cast	1.0	-	aa5f18 aa5ea0 aa5fa8 aa5df8 aa5f48 aa60c8 aa5fd8 aa5f00 aa5e28 aa5ba0 aa5d08 aa5f30 aa5d20 aa5b70 aa6068 aa5ed0 aa60b0 aa5c48 aa5ee8 aa6080 aa5bb8 aa5db0 aa5b40 aa5b88 aa6098 aa6050 aa5bd0 aa5cc0 aa5f78 aa5c30 aa5be8 aa5d50 aa5eb8 aa5d80 aa5d98 aa6008 aa5ff0 aa5b28 aa6020 aa5d68 aa5c18 aa5de0 aa5c90 aa5c60 aa5c00 aa5e40 aa5e10 aa5b58 aa5d38 aa5f60 aa5fc0 aa5f90 aa6038 aa5c78 aa5e58 aa5dc8 aa5cf0 aa5e70 aa5cd8 aa5ca8
+can_cast	1.1	-	aa5f18 aa5ea0 aa5fa8 aa5df8 aa5f48 aa60c8 aa5fd8 aa5f00 aa5e28 aa5ba0 aa5d08 aa5f30 aa5d20 aa5b70 aa6068 aa5ed0 aa60b0 aa5c48 aa5ee8 aa6080 aa5bb8 aa5db0 aa5b40 aa5b88 aa6098 aa6050 aa5bd0 aa5cc0 aa5f78 aa5c30 aa5be8 aa5d50 aa5eb8 aa5d80 aa5d98 aa6008 aa5ff0 aa5b28 aa6020 aa5d68 aa5c18 aa5de0 aa5c90 aa5c60 aa5c00 aa5e40 aa5e10 aa5b58 aa5d38 aa5f60 aa5fc0 aa5f90 aa6038 aa5c78 aa5e58 aa5dc8 aa5cf0 aa5e70 aa5cd8 aa5ca8
+can_cast	jan-2003	-	aa5f18 aa5ea0 aa5fa8 aa5df8 aa5f48 aa60c8 aa5fd8 aa5f00 aa5e28 aa5ba0 aa5d08 aa5f30 aa5d20 aa5b70 aa6068 aa5ed0 aa60b0 aa5c48 aa5ee8 aa6080 aa5bb8 aa5db0 aa5b40 aa5b88 aa6098 aa6050 aa5bd0 aa5cc0 aa5f78 aa5c30 aa5be8 aa5d50 aa5eb8 aa5d80 aa5d98 aa6008 aa5ff0 aa5b28 aa6020 aa5d68 aa5c18 aa5de0 aa5c90 aa5c60 aa5c00 aa5e40 aa5e10 aa5b58 aa5d38 aa5f60 aa5fc0 aa5f90 aa6038 aa5c78 aa5e58 aa5dc8 aa5cf0 aa5e70 aa5cd8 aa5ca8
+castle_gate	1.0	-	aa6160 aa6198
+castle_gate	1.1	-	aa6160 aa6198 aa61d8
+castle_gate	jan-2003	-	aa61d8 aa6160
+castle_window	1.0	-	aa62d0 aa62c8 aa6280 aa6298 aa6268 aa62b0 aa6250
+castle_window	1.1	-	aa62d0 aa62c8 aa6280 aa6298 aa6268 aa62b0 aa6250
+castle_window	jan-2003	-	aa62d0 aa62c8 aa6280 aa6298 aa6268 aa62b0 aa6250
+cheats	1.0	-	aa65b8 aa6468 aa6570 aa6738 aa66c0 aa6498 aa6648 aa6450 aa63d8 aa65a0 aa64b0 aa6588 aa66f0 aa6378 aa63a8 aa64f8 aa6630 aa6528 aa63f0 aa65e8 aa6600 aa66d8 aa6390 aa64e0 aa6510 aa6438 aa64c8 aa65d0 aa6408 aa63c0 aa6750 aa66a8 aa6660 aa6690 aa6480 aa6720 aa6420 aa6558 aa6618 aa6540 aa6678 aa6708
+cheats	1.1	-	aa65b8 aa6468 aa6570 aa6738 aa66c0 aa6498 aa6648 aa6450 aa63d8 aa65a0 aa64b0 aa6588 aa66f0 aa6378 aa63a8 aa64f8 aa6630 aa6528 aa63f0 aa65e8 aa6600 aa66d8 aa6390 aa64e0 aa6510 aa6438 aa64c8 aa65d0 aa6408 aa63c0 aa6750 aa66a8 aa6660 aa6690 aa6480 aa6720 aa6420 aa6558 aa6618 aa6540 aa6678 aa6708
+cheats	jan-2003	-	aa65b8 aa6468 aa6570 aa6738 aa66c0 aa6498 aa6648 aa6450 aa63d8 aa65a0 aa64b0 aa6588 aa66f0 aa6378 aa63a8 aa64f8 aa6630 aa6528 aa63f0 aa65e8 aa6600 aa66d8 aa6390 aa64e0 aa6510 aa6438 aa64c8 aa65d0 aa6408 aa63c0 aa6750 aa66a8 aa6660 aa6690 aa6480 aa6720 aa6420 aa6558 aa6618 aa6540 aa6678 aa6708
+combat_ai	1.0	-	aa6ad0 aa6a70 aa6a88 aa6a58 aa6ab8
+combat_ai	1.1	-	aa6ad0 aa6a70 aa6a88 aa6a58 aa6ab8
+combat_ai	jan-2003	-	aa6ad0 aa6a70 aa6a88 aa6a58 aa6ab8
+combat_creature	1.0	572	aa6d60 aa6dc0 aa6d78 aa6d30 aa6d90 aa6da8
+combat_creature	1.1	429	aa6d60 aa6dc0 aa6d78 aa6d30 aa6d90 aa6da8
+combat_creature	jan-2003	88	aa6d60 aa6dc0 aa6d78 aa6d30 aa6d90 aa6da8
+combat_header_table	1.0	-	aa6f70 aa6f60
+combat_header_table	jan-2003	-	aa6f70 aa6f60
+combat_object_registration	1.0	-	aa70bc aa70dc
+combat_object_registration	1.1	-	aa70bc aa70dc
+combat_object_registration	jan-2003	-	aa70bc aa70dc
+combat_obstacle_placer	1.0	-	aaa388 aaa3c8 aa70e0 aaa3b0 aa7110 aaa420 aaa421
+combat_obstacle_placer	1.1	-	aaa388 aaa3c8 aa70e0 aaa3b0 aa7110 aaa420 aaa421
+combat_obstacle_placer	jan-2003	-	aaa388 aa70e0 aaa3b0 aa7110 aaa420 aaa421
+combat_sounds	1.0	-	aaa518 aabdf8 aaabf0 aae2f9 aae2fa aae2fb
+combat_sounds	1.1	-	aaa518 aabdf8 aaabf0 aae2f9 aae2fa aae2fb
+combat_sounds	jan-2003	-	aabdf8 aaabf0 aae2fb aae2f9 aae2fa
+combat_spell	1.0	695	aae300 aae330 aae348 aae378 aae360 aae318
+combat_spell	1.1	10	aae330 aae348 aae378 aae360 aae300 aae318
+combat_spell	jan-2003	10	aae330 aae348 aae378 aae360 aae300 aae318
+combat_spell_registration	1.0	-	aae3f0 aae6e0
+combat_spell_registration	1.1	-	aae3f0 aae6e0
+combat_spell_registration	jan-2003	-	aae3f0 aae6e0
+combat_spell_single_target	1.0	137	aae750 aae7dc aae7d8 aae7e0 aae800 aae7c4 aae7cc aae804 aae81c aae820 aae7d0 aae7c8 aae818 aae7d4 aae768 aae738
+combat_spell_single_target	1.1	309	aae750 aae768 aae738
+combat_spell_single_target	jan-2003	779	aae750 aae738 aae7dc aae7d8 aae7e0 aae800 aae7c4 aae7cc aae804 aae81c aae820 aae7d0 aae7c8 aae818 aae7d4
+combat_window	1.0	-	aaee68 aaed68 aaee58 aaee08 aaee60 aaed88 aaedf8 aaede8 aaedd8 aaeda8 aaee28 aaedb8 aaed78 aaee18 aaedc8 aaefc8 aaeed8 aaef40 aaef98 aaeed0 aaef28 aaef18 aaeea8 aaeee8 aaeec0 aaeef8 aaeeb0 aaef80 aaeff8 aaef00 aaefb0 aaef30 aaeec8 aaeeb8 aaef48 aaeee0 aaef10 aaeef0 aaef08 aaef20 aaef68 aaef38 aaefe0 aaed50 aaed98 aaee70 aaed38
+combat_window	1.1	-	aaee68 aaed68 aaee58 aaee08 aaee60 aaed88 aaedf8 aaede8 aaedd8 aaeda8 aaee28 aaedb8 aaed78 aaefc8 aaeed8 aaef40 aaef98 aaeed0 aaef28 aaef18 aaeea8 aaeee8 aaeec0 aaeef8 aaeeb0 aaef80 aaeff8 aaef00 aaefb0 aaef30 aaeec8 aaeeb8 aaef48 aaeee0 aaef10 aaeef0 aaef08 aaef20 aaef68 aaef38 aaefe0 aaee18 aaedc8 aaed50 aaed98 aaee70 aaed38
+combat_window	jan-2003	-	aaee68 aaed68 aaee58 aaee08 aaee60 aaed88 aaedf8 aaede8 aaedd8 aaeda8 aaee28 aaedb8 aaed78 aaee18 aaedc8 aaed50 aaed98 aaee70 aaed38 aaefc8 aaeed8 aaef40 aaef98 aaeed0 aaef28 aaef18 aaeee8 aaeec0 aaeef8 aaef80 aaeff8 aaef00 aaefb0 aaef30 aaeec8 aaeeb8 aaef48 aaeee0 aaef10 aaeef0 aaef08 aaef20 aaef68 aaef38 aaefe0
+convert_16_bit	1.0	-	aaf0dc aaf108 aaf0d8 aaf0fc aaf0ec aaf10c aaf0e0 aaf0e4 aaf104 aaf0c4 aaf0c0 aaf100 aaf0e8 aaf0b8 aaf0f8 aaf110 aaf0f4
+convert_16_bit	1.1	-	aaf0dc aaf108 aaf0d8 aaf0fc aaf0ec aaf10c aaf0e0 aaf0e4 aaf104 aaf0c4 aaf0c0 aaf100 aaf0e8 aaf0b8 aaf0f8 aaf110 aaf0f4
+convert_16_bit	jan-2003	-	aaf0dc aaf108 aaf0d8 aaf0fc aaf0ec aaf10c aaf0e0 aaf0e4 aaf104 aaf0c4 aaf0c0 aaf100 aaf0e8 aaf0b8 aaf0f8 aaf110 aaf0f4
+convert_16_bit	editor-1.1	-	aaf0dc aaf108 aaf0d8 aaf0fc aaf0ec aaf10c aaf0e0 aaf0e4 aaf104 aaf0c4 aaf0c0 aaf100 aaf0e8 aaf0b8 aaf0f8 aaf110 aaf0f4
+convert_16_bit	editor-2.2	-	aaf0dc aaf108 aaf0d8 aaf0fc aaf10c aaf0e0 aaf0e4 aaf104 aaf0c4 aaf0c0 aaf100 aaf0b8 aaf0f8 aaf110 aaf0f4
+convert_16_bit	editor-3.0	-	aaf0dc aaf108 aaf0d8 aaf0fc aaf0ec aaf10c aaf0e0 aaf0e4 aaf104 aaf0c4 aaf0c0 aaf100 aaf0e8 aaf0b8 aaf0f8 aaf110 aaf0f4
+creature_ability_properties	1.0	-	aaf160 aafc28 aafc30
+creature_ability_properties	1.1	-	aaf160 aafc28 aafc30
+creature_ability_properties	jan-2003	-	aaf160 aafc28 aafc30
+creature_array_window	1.0	572	aafcb0 aafc98 aafc80 aafcb8
+creature_array_window	1.1	785	aafcb0 aafc98 aafc80 aafcb8
+creature_array_window	jan-2003	713	aafcb0 aafc98 aafc80 aafcb8
+creature_detail_display	1.0	-	ab0bd8 ab0bf0
+creature_detail_display	1.1	-	ab0bd8 ab0bf0
+creature_detail_display	jan-2003	-	ab0bd8 ab0bf0
+creature_stack	1.0	-	ab0cb8 ab0c6c ab0d45 ab0d46
+creature_stack	1.1	-	ab0cb8 ab0c10 ab0c6c ab0d45 ab0d46
+creature_stack	jan-2003	-	ab0cb8 ab0c6c ab0d45 ab0d46
+creature_traits	1.0	-	ab1960 ab1f28 ab1910 ab18e8 ab0d48 ab0fa0 ab1938 ab10c8 ab1950 ab1958 ab5ff0
+creature_traits	1.1	-	ab1960 ab1f28 ab10c8 ab0d48 ab0fa0 ab1938 ab1950 ab1958 ab5ff0
+creature_traits	jan-2003	-	ab1910 ab0d48 ab0fa0 ab18e8 ab1938 ab1950 ab1958 ab10c8 ab5ff0
+creature_traits	editor-1.1	-	ab1f30 ab1f28 ab1960 ab1910 ab0d48 ab1938 ab1950 ab1958 ab5ff0
+creature_traits	editor-2.2	-	ab1f30 ab0d48 ab1938
+creature_traits	editor-3.0	-	ab1f30 ab1f28 ab1960 ab1910 ab0d48 ab1938 ab1950 ab1958 ab5ff0
+default_artifacts	1.0	364	ab60c8 ab63d0 ab7518 ab6590 ab7f45 ab7f46
+default_artifacts	1.1	523	ab60c8 ab7518 ab63d0 ab6590 ab7f45 ab7f46
+default_artifacts	jan-2003	813	ab60c8 ab63d0 ab7518 ab6590 ab7f45 ab7f46
+default_heroes	1.0	-	ab7f58 ab7f48
+default_heroes	1.1	-	ab7f58 ab7f48
+default_heroes	jan-2003	-	ab7f58 ab7f48
+default_heroes	editor-1.1	-	ab7f58 ab7f60 ab7f48
+default_heroes	editor-2.2	-	ab7f60 ab7f48
+default_heroes	editor-3.0	-	ab7f58 ab7f60 ab7f48
+dialog_adv_spell_target	1.0	-	ab7f90 ab7fa8 ab7fc0 ab7f78
+dialog_adv_spell_target	1.1	-	ab7f90 ab7fa8 ab7fc0 ab7f78
+dialog_adv_spell_target	jan-2003	-	ab7f90 ab7fa8 ab7fc0 ab7f78
+dialog_beastmaster	1.0	-	ab8038 ab8018 ab8020
+dialog_beastmaster	1.1	-	ab8038 ab8018 ab8020
+dialog_beastmaster	jan-2003	-	ab8038 ab8018 ab8020
+dialog_booty	1.0	403	ab8060 ab8070
+dialog_booty	1.1	584	ab8060 ab8070
+dialog_booty	jan-2003	623	ab8060 ab8070
+dialog_booty	2.2	850	ab8060 ab8070
+dialog_booty	pl-3.0	401	ab8060 ab8070
+dialog_booty	cht-3.0	553	ab8060 ab8070
+dialog_booty	complete	670	ab8060 ab8070
+dialog_campaign	1.0	-	ab82c0 ab82d0 ab80c0 ab8150 ab8120 ab80a8 ab8138 ab80f0 ab8108 ab82d8 ab82a8 ab82c8 ab8290 ab80d8 ab8090 ab82e8
+dialog_campaign	1.1	-	ab82c0 ab82d0 ab80c0 ab8150 ab8120 ab80a8 ab8138 ab80f0 ab8108 ab82d8 ab82a8 ab82c8 ab8290 ab80d8 ab8090 ab82e8
+dialog_campaign	jan-2003	-	ab82c0 ab82d0 ab80c0 ab8150 ab8120 ab80a8 ab8138 ab80f0 ab8108 ab82d8 ab82a8 ab82c8 ab8290 ab80d8 ab8090 ab82e8
+dialog_campaign_score	1.0	-	ab8340 ab82f8 ab8310 ab8328
+dialog_campaign_score	1.1	-	ab8340 ab82f8 ab8310 ab8328
+dialog_campaign_score	jan-2003	-	ab8340 ab82f8 ab8310 ab8328
+dialog_campaign_selection	1.0	-	ab84a0 ab85c0 ab8358
+dialog_campaign_selection	1.1	-	ab84a0 ab85c0 ab8358
+dialog_campaign_selection	jan-2003	-	ab84a0 ab85c0 ab8358
+dialog_caravan_arrivals	1.0	-	ab8640 ab8610 ab85f8 ab85f0 ab8628 ab8650
+dialog_caravan_arrivals	1.1	-	ab8640 ab8610 ab85f8 ab85f0 ab8628 ab8650
+dialog_caravan_arrivals	jan-2003	-	ab8640 ab8610 ab85f8 ab85f0 ab8628 ab8650
+dialog_caravan_creation	1.0	-	ab8768 ab8948 ab8780 ab8738 ab87b0 ab86d8 ab8690 ab8678 ab88a0 ab86f0 ab8900 ab8840 ab8798 ab88d0 ab8750 ab8918 ab8930 ab86a8 ab86c0 ab8670 ab8858 ab87f8 ab87e0 ab88e8 ab8828 ab87c8 ab88b8 ab8960 ab8888 ab8978 ab8720 ab8708 ab8810 ab8870
+dialog_caravan_creation	1.1	-	ab8768 ab8948 ab8780 ab8738 ab87b0 ab86d8 ab8690 ab8678 ab88a0 ab86f0 ab8900 ab8840 ab8798 ab88d0 ab8750 ab8918 ab8930 ab86a8 ab86c0 ab8670 ab8858 ab87f8 ab87e0 ab88e8 ab8828 ab87c8 ab88b8 ab8960 ab8888 ab8978 ab8720 ab8708 ab8810 ab8870
+dialog_caravan_creation	jan-2003	-	ab8768 ab8948 ab8780 ab8738 ab87b0 ab86d8 ab8690 ab8678 ab88a0 ab86f0 ab8900 ab8840 ab8798 ab88d0 ab8750 ab8918 ab8930 ab86a8 ab86c0 ab8670 ab8858 ab87f8 ab87e0 ab88e8 ab8828 ab87c8 ab88b8 ab8960 ab8888 ab8978 ab8720 ab8708 ab8810 ab8870
+dialog_caravan_initial	1.0	-	ab8a48 ab89a0 ab8a30 ab89e8 ab8a00 ab8a18 ab8998 ab89d0 ab89b8
+dialog_caravan_initial	1.1	-	ab8a48 ab89a0 ab8a30 ab89e8 ab8a00 ab8a18 ab8998 ab89d0 ab89b8
+dialog_caravan_initial	jan-2003	-	ab8a48 ab89a0 ab8a30 ab89e8 ab8a00 ab8a18 ab8998 ab89d0 ab89b8
+dialog_caravan_view	1.0	-	ab8ba8 ab8b18 ab8b30 ab8b48 ab8ad0 ab8a70 ab8b60 ab8a88 ab8b90 ab8a68 ab8aa0 ab8ae8 ab8b78 ab8b00 ab8ab8
+dialog_caravan_view	1.1	-	ab8ba8 ab8b18 ab8b30 ab8b48 ab8ad0 ab8a70 ab8b60 ab8a88 ab8b90 ab8a68 ab8aa0 ab8ae8 ab8b78 ab8b00 ab8ab8
+dialog_caravan_view	jan-2003	-	ab8ba8 ab8b18 ab8b30 ab8b48 ab8ad0 ab8a70 ab8b60 ab8a88 ab8b90 ab8a68 ab8aa0 ab8ae8 ab8b78 ab8b00 ab8ab8
+dialog_charm	1.0	-	ab8c58 ab8bf8 ab8cd0 ab8c88 ab8ca0 ab8c70 ab8c10 ab8c40 ab8bc8 ab8be0 ab8cd8 ab8cb8 ab8c28
+dialog_charm	1.1	-	ab8c58 ab8bf8 ab8cd0 ab8c88 ab8ca0 ab8c70 ab8c10 ab8c40 ab8bc8 ab8be0 ab8cd8 ab8cb8 ab8c28
+dialog_charm	jan-2003	-	ab8c58 ab8bf8 ab8cd0 ab8c88 ab8ca0 ab8c70 ab8c10 ab8c40 ab8bc8 ab8be0 ab8cd8 ab8cb8 ab8c28
+dialog_choose_lord	1.0	-	ab8ce0 ab8ce8 ab8d18 ab8d30 ab8d00
+dialog_choose_lord	1.1	-	ab8ce8 ab8ce0 ab8d18 ab8d30 ab8d00
+dialog_choose_lord	jan-2003	-	ab8ce8 ab8ce0 ab8d18 ab8d30 ab8d00
+dialog_cinematic	1.0	-	ab8d90 ab8d60 ab8d80 ab8d88 ab8d58 ab8d50
+dialog_cinematic	1.1	-	ab8d90 ab8d60 ab8d80 ab8d88 ab8d58 ab8d50
+dialog_cinematic	jan-2003	-	ab8d90 ab8d60 ab8d80 ab8d88 ab8d58 ab8d50
+dialog_combat_creature	1.0	-	ab8e08 ab8e20 ab8df0 ab8dd8 ab8da8 ab8dc0
+dialog_combat_creature	1.1	-	ab8e08 ab8e20 ab8df0 ab8dd8 ab8da8 ab8dc0
+dialog_combat_creature	jan-2003	-	ab8e08 ab8e20 ab8df0 ab8dd8 ab8da8 ab8dc0
+dialog_combat_options	1.0	-	ab8f48 ab8eb8 ab8f18 ab8ee8 ab8ea0 ab8f30 ab8f00
+dialog_combat_options	1.1	-	ab8f48 ab8eb8 ab8f18 ab8ee8 ab8ea0 ab8f30 ab8f00
+dialog_combat_options	jan-2003	-	ab8f48 ab8eb8 ab8f18 ab8ee8 ab8ea0 ab8f30 ab8f00
+dialog_combat_results	1.0	-	ab8fd0 ab90d8 ab9000 ab90e8 ab90a8 ab8f88 ab90c0 ab9060 ab9090 ab9018 ab9078 ab9100 ab9030 ab8f70 ab8fe8 ab8fa0 ab90e0 ab8f58 ab8fb8 ab9048
+dialog_combat_results	1.1	-	ab8fd0 ab90d8 ab9000 ab90e8 ab90a8 ab8f88 ab90c0 ab9060 ab9090 ab9018 ab9078 ab9100 ab9030 ab8f70 ab8fe8 ab8fa0 ab90e0 ab8f58 ab8fb8 ab9048
+dialog_combat_results	jan-2003	-	ab8fd0 ab90d8 ab9000 ab90e8 ab90a8 ab8f88 ab90c0 ab9060 ab9090 ab9018 ab9078 ab9100 ab9030 ab8f70 ab8fe8 ab8fa0 ab90e0 ab8f58 ab8fb8 ab9048
+dialog_enemy_runs	1.0	-	ab9178 ab9130 ab9148 ab9160 ab9118
+dialog_enemy_runs	1.1	-	ab9178 ab9130 ab9148 ab9160 ab9118
+dialog_enemy_runs	jan-2003	-	ab9178 ab9130 ab9148 ab9160 ab9118
+dialog_full_army	1.0	-	ab91b0 ab91c8 ab91e0
+dialog_full_army	1.1	-	ab91b0 ab91c8 ab91e0
+dialog_full_army	jan-2003	-	ab91b0 ab91c8 ab91e0
+dialog_garrison	1.0	-	ab9210 ab9208
+dialog_garrison	1.1	-	ab9210 ab9208
+dialog_garrison	jan-2003	-	ab9210 ab9208
+dialog_high_score	1.0	-	ab9300 ab92f8 ab92c8 ab9280 ab9298 ab9268 ab92b0 ab9238 ab92e0 ab9250
+dialog_high_score	1.1	-	ab9300 ab92f8 ab92c8 ab9280 ab9298 ab9268 ab92b0 ab9238 ab92e0 ab9250
+dialog_high_score	jan-2003	-	ab9300 ab92f8 ab92c8 ab9280 ab9298 ab9268 ab92b0 ab9238 ab92e0 ab9250
+dialog_load_game	1.0	-	ab9388 ab9358 ab9370
+dialog_load_game	1.1	-	ab9388 ab9358 ab9370
+dialog_load_game	jan-2003	-	ab9388 ab9358 ab9370
+dialog_necromancy	1.0	-	ab93e8 ab9418 ab9400
+dialog_necromancy	1.1	-	ab93e8 ab9418 ab9400
+dialog_necromancy	jan-2003	-	ab93e8 ab9418 ab9400
+dialog_options_base	1.0	-	ab9be8 ab9bb8 ab9ba0 ab9bd0
+dialog_options_base	1.1	-	ab9be8 ab9bb8 ab9ba0 ab9bd0
+dialog_options_base	jan-2003	-	ab9be8 ab9bb8 ab9ba0 ab9bd0
+dialog_resurrect	1.0	-	ab9c38 ab9c50
+dialog_resurrect	1.1	-	ab9c38 ab9c50
+dialog_resurrect	jan-2003	-	ab9c38 ab9c50
+dialog_save_game	1.0	-	ab9c80 ab9cb0 ab9c98 ab9c70 ab9c58
+dialog_save_game	1.1	-	ab9c80 ab9cb0 ab9c98 ab9c70 ab9c58
+dialog_save_game	jan-2003	-	ab9c80 ab9cb0 ab9c98 ab9c70 ab9c58
+dialog_score	1.0	-	ab9cf8 aba020 ab9ce0 aba018 ab9cc8 ab9d90 ab9e38 ab9f10 ab9ee0 ab9d60 ab9e08 ab9df0 ab9da8 ab9dc0 ab9fd0 ab9e80 ab9fb8 ab9f40 ab9e20 ab9e98 ab9dd8 ab9fa0 ab9ec8 ab9f28 ab9fe8 ab9f88 aba000 ab9f70 ab9e68 ab9e50 ab9eb0 ab9f58 ab9ef8 ab9d78
+dialog_score	1.1	-	ab9d90 ab9e38 ab9f10 ab9ee0 ab9d60 ab9e08 ab9df0 ab9da8 ab9dc0 ab9fd0 ab9e80 ab9fb8 ab9f40 ab9e20 ab9e98 ab9dd8 ab9fa0 ab9ec8 ab9f28 ab9fe8 ab9f88 aba000 ab9f70 ab9e68 ab9e50 ab9eb0 ab9f58 ab9ef8 ab9d78 ab9cf8 aba020 ab9ce0 aba018 ab9cc8
+dialog_score	jan-2003	-	ab9d90 ab9e38 ab9f10 ab9ee0 ab9d60 ab9e08 ab9df0 ab9da8 ab9dc0 ab9fd0 ab9e80 ab9fb8 ab9f40 ab9e20 ab9e98 ab9dd8 ab9fa0 ab9ec8 ab9f28 ab9fe8 ab9f88 aba000 ab9f70 ab9e68 ab9e50 ab9eb0 ab9f58 ab9ef8 ab9d78 ab9cf8 aba020 ab9ce0 aba018 ab9cc8
+dialog_tree_of_knowledge	1.0	-	aba078 aba070
+dialog_tree_of_knowledge	1.1	-	aba058 aba078 aba070
+dialog_tree_of_knowledge	jan-2003	-	aba078 aba070
+dialog_view_world	1.0	2	aba1e8 aba3a8 aba3a0 aba1d8 aba1f0 aba238 aba228 aba1e0 aba270 aba200 aba088 aba390 aba290 aba208 aba248 aba230 aba210 aba220 aba268 aba1cc aba260 aba280 aba250 aba218 aba278 aba258 aba3b8
+dialog_view_world	1.1	911	aba280 aba088 aba290 aba230 aba390 aba200 aba1f0 aba1cc aba270 aba250 aba1d8 aba228 aba238 aba208 aba260 aba278 aba210 aba218 aba1e0 aba248 aba220 aba1e8 aba3a8 aba3a0 aba268 aba258 aba3b8
+dialog_view_world	jan-2003	753	aba290 aba258 aba218 aba390 aba220 aba278 aba1cc aba200 aba088 aba230 aba1d8 aba238 aba268 aba270 aba1e8 aba210 aba3a8 aba3a0 aba250 aba1f0 aba260 aba248 aba228 aba208 aba280 aba1e0 aba3b8
+dialog_war_institute	1.0	-	aba3c0 aba3c8
+dialog_war_institute	1.1	-	aba3c0 aba3c8
+dialog_war_institute	jan-2003	-	aba3c0 aba3c8
+draw_adventure_tile	1.0	247	aba5f8 aba600 aba5fc aba610 aba60c aba5f0 aba5f4 aba604 aba608 aba4ec aba5ec
+draw_adventure_tile	1.1	94	aba5f8 aba600 aba5fc aba610 aba60c aba5f0 aba5f4 aba604 aba608 aba4ec aba5ec
+draw_adventure_tile	jan-2003	897	aba5f8 aba600 aba5fc aba610 aba60c aba5f0 aba5f4 aba604 aba608 aba4ec aba5ec
+draw_adventure_tile	editor-1.1	821	aba5f8 aba600 aba5fc aba610 aba60c aba5f0 aba5f4 aba604 aba608 aba4ec
+draw_adventure_tile	editor-2.2	652	aba5f8 aba600 aba5fc aba610 aba60c aba5f0 aba5f4 aba604 aba608 aba4ec aba5ec
+draw_adventure_tile	editor-3.0	625	aba5f8 aba600 aba5fc aba610 aba60c aba5f0 aba5f4 aba604 aba608 aba4ec
+game_application	1.0	-	abacb8 abacb0 abacbc abacc0
+game_application	1.1	-	abacb8 abacb0 abacbc abacc0
+game_application	jan-2003	-	abacb8 abacbc abacc0
+game_window	1.0	-	abacf4 abace4 abacf8 abacfc abace8 abacd0 abacd8 abad00
+game_window	1.1	-	abacf4 abace4 abacf8 abacfc abace8 abacd0 abacd8 abad00
+game_window	jan-2003	-	abacf4 abace4 abacf8 abacfc abace8 abacd0 abacd8 abad00
+get_artifact_damage_modifier	1.0	498	abad58 abad40 abad28
+get_artifact_damage_modifier	1.1	596	abad58 abad40 abad28
+get_artifact_damage_modifier	jan-2003	636	abad58 abad40 abad28
+hero	1.0	-	abada8 abae20 abae78 abae68 abad90 abad78 abae08 abaea0 abadd8 abadc0 abadf0 abae50 abae38
+hero	1.1	-	abada8 abae20 abae78 abae68 abad90 abad78 abae08 abaea0 abadd8 abadc0 abadf0 abae50 abae38
+hero	jan-2003	-	abada8 abae20 abae78 abae68 abad90 abad78 abae08 abaea0 abadd8 abadc0 abadf0 abae50 abae38
+hero_class_properties	1.0	-	abca40 abca18 abca58 abd4d8 abaee0 abaf10 abd598 abd599
+hero_class_properties	1.1	-	abca58 abd4d8 abca40 abca18 abaee0 abaf10 abd598 abd599
+hero_class_properties	jan-2003	-	abca58 abaf10 abca40 abca18 abaee0 abd598 abd599
+hero_class_properties	editor-1.1	-	abca18 abca40 abaee0 abca58 abd4d8 abd598 abd599
+hero_class_properties	editor-2.2	-	abca58 abd4d8 abca40 abca18 abaee0 abd598 abd599
+hero_class_properties	editor-3.0	-	abca40 abca18 abca58 abd4d8 abaee0 abd598 abd599
+hero_keyword_replacer	1.0	-	abd5e8 abd5b8 abd5d0 abd5a0
+hero_keyword_replacer	1.1	-	abd5e8 abd5b8 abd5d0 abd5a0
+hero_keyword_replacer	jan-2003	-	abd5e8 abd5b8 abd5d0 abd5a0
+hero_portrait	1.0	-	abd668 abd698 abd6cc abd6d0
+hero_portrait	1.1	-	abd668 abd698 abd6cc abd6d0
+hero_portrait	jan-2003	-	abd668 abd698 abd6cc abd6d0
+hero_portrait	editor-1.1	-	abd668 abd648 abd698
+hero_portrait	editor-3.0	-	abd600 abd648 abd6c8
+heroes4	1.0	133	abd7d0 abd7b8 abd788 abd810 abd7f0 abd7e0 abd800
+heroes4	1.1	942	abd7d0 abd7b8 abd788 abd810 abd7f0 abd7e0 abd800
+heroes4	jan-2003	598	abd7d0 abd7b8 abd788 abd810 abd7f0 abd7e0 abd800
+high_scores	1.0	-	abd850 abd940 abdb20 abd880 abd868 abd8b0 abd898 abd8e0 abd8c8 abd910 abd8f8 abd928 abdc10 abd970 abd958 abd9a0 abd988 abd9d0 abd9b8 abda30 abdaf0 abdad8 abdb08 abdb80 abdb68 abdb50 abdb38 abdbe0 abdbc8 abdbb0 abdb98 abdbf8 abda00 abd9e8 abda18 abda60 abda48 abda90 abda78 abdac0 abdaa8 abd838
+high_scores	1.1	-	abd850 abd940 abdb20 abd880 abd868 abd8b0 abd898 abd8e0 abd8c8 abd910 abd8f8 abd928 abdc10 abd970 abd958 abd9a0 abd988 abd9d0 abd9b8 abda30 abdaf0 abdad8 abdb08 abdb80 abdb68 abdb50 abdb38 abdbe0 abdbc8 abdbb0 abdb98 abdbf8 abda00 abd9e8 abda18 abda60 abda48 abda90 abda78 abdac0 abdaa8 abd838
+high_scores	jan-2003	-	abd838 abd850 abd940 abdb20 abd880 abd868 abd8b0 abd898 abd8e0 abd8c8 abd910 abd8f8 abd928 abdc10 abd970 abd958 abd9a0 abd988 abd9d0 abd9b8 abda30 abdaf0 abdad8 abdb08 abdb80 abdb68 abdb50 abdb38 abdbe0 abdbc8 abdbb0 abdb98 abdbf8 abda00 abd9e8 abda18 abda60 abda48 abda90 abda78 abdac0 abdaa8
+hire_hero_dialog	1.0	-	abdc38 abdc50 abdc80 abdc68
+hire_hero_dialog	1.1	-	abdc38 abdc50 abdc80 abdc68
+hire_hero_dialog	jan-2003	-	abdc38 abdc50 abdc80 abdc68
+idle_processor	1.0	-	abdc98 abdc90
+idle_processor	1.1	-	abdc90 abdc98
+idle_processor	jan-2003	-	abdc90 abdc98
+idle_processor	editor-1.1	-	abdc98 abdc90
+idle_processor	editor-3.0	-	abdc90 abdc98
+image_sequence	1.0	-	abdca0 abdca1 abdca2 abdca3
+image_sequence	1.1	-	abdca0 abdca1 abdca2 abdca3
+image_sequence	jan-2003	-	abdca0 abdca1 abdca2 abdca3
+image_sequence	editor-1.1	-	abdca0 abdca1 abdca2 abdca3
+image_sequence	editor-2.2	-	abdca0 abdca1 abdca2 abdca3
+image_sequence	editor-3.0	-	abdca0 abdca1 abdca2 abdca3
+interface_help	1.0	-	abdca8 abdcc0
+interface_help	1.1	-	abdca8 abdcc0
+interface_help	jan-2003	-	abdca8 abdcc0
+keyword_replacer	1.0	-	abdd28 abdd10 abdd00
+keyword_replacer	1.1	-	abdd28 abdd10 abdd00
+keyword_replacer	jan-2003	-	abdd28 abdd10 abdd00
+keyword_replacer	editor-1.1	-	abdd28 abdd10 abdd00
+keyword_replacer	editor-2.2	-	abdd28 abdd00
+keyword_replacer	editor-3.0	-	abdd28 abdd00
+kingdom_overview_window	1.0	46	abddc0 abddf8 abdda8 abdd48 abdd90 abddf0 abde08 abddd8 abde00 abdd78 abdd60 abde10
+kingdom_overview_window	1.1	788	abde10 abddc0 abddf8 abdda8 abdd48 abdd90 abddf0 abde08 abddd8 abde00 abdd78 abdd60
+kingdom_overview_window	jan-2003	323	abde10 abddc0 abddf8 abdda8 abdd48 abdd90 abddf0 abde08 abddd8 abde00 abdd78 abdd60
+luck_icon_window	1.0	-	abde58 abde70 abde88
+luck_icon_window	1.1	-	abde58 abde70 abde88
+luck_icon_window	jan-2003	-	abde58 abde70 abde88
+luck_object	1.0	131	abdea0 abdea4 abded8 abdeb0
+luck_object	jan-2003	143	abdea0 abdea4 abded8 abdeb0
+mage_guild_window	1.0	-	abdf38 abdf90 abdf00 abdf80 abe008 abdf18 abdee8 abdf70 abdfa0 abdf20 abdfb0 abdf60 abe000 abdf50
+mage_guild_window	1.1	-	abdf38 abdf90 abdf00 abdf80 abe008 abdf18 abdee8 abdf70 abdfa0 abdf20 abdfb0 abdf60 abe000 abdf50
+mage_guild_window	jan-2003	-	abdf38 abdf90 abdf00 abdf80 abe008 abdf18 abdee8 abdf70 abdfa0 abdf20 abdfb0 abdf60 abe000 abdf50
+main_menu	2.2	800	abe068 abe528 abe0b0 abe0c8 abe0e0 abe0f8 abe110 abe128 abe140 abe158 abe170 abe188 abe1a0 abe1b8 abe1d0 abe1e8 abe200 abe230 abe250 abe268 abe280 abe298 abe2b0 abe2d0 abe2e8 abe310 abe328 abe340 abe358 abe370 abe398 abe3b0 abe3c8 abe3e0 abe3f8 abe410 abe420 abe450 abe468 abe480 abe498 abe4b0 abe4c8 abe4e0 abe4f8 abe510
+main_menu	pl-3.0	29	abe0b0 abe0c8 abe0e0 abe0f8 abe110 abe128 abe140 abe158 abe170 abe188 abe1a0 abe1b8 abe1d0 abe1e8 abe200 abe218 abe230 abe250 abe268 abe280 abe298 abe2b0 abe2d0 abe2e8 abe310 abe328 abe340 abe358 abe370 abe398 abe3b0 abe3c8 abe3e0 abe3f8 abe410 abe420 abe438 abe450 abe468 abe480 abe498 abe4b0 abe4c8 abe4e0 abe4f8 abe510 abe068 abe070 abe528
+main_menu	cht-3.0	888	abe068 abe070 abe528 abe0b0 abe0c8 abe0e0 abe0f8 abe110 abe128 abe140 abe158 abe170 abe188 abe1a0 abe1b8 abe1d0 abe1e8 abe200 abe218 abe230 abe250 abe268 abe280 abe298 abe2b0 abe2d0 abe2e8 abe310 abe328 abe340 abe358 abe370 abe398 abe3b0 abe3c8 abe3e0 abe3f8 abe410 abe420 abe438 abe450 abe468 abe480 abe498 abe4b0 abe4c8 abe4e0 abe4f8 abe510
+main_menu	complete	590	abe068 abe070 abe0b0 abe0c8 abe0e0 abe0f8 abe110 abe128 abe140 abe158 abe170 abe188 abe1a0 abe1b8 abe1d0 abe1e8 abe200 abe218 abe230 abe250 abe268 abe280 abe298 abe2b0 abe2d0 abe2e8 abe310 abe328 abe340 abe358 abe370 abe398 abe3b0 abe3c8 abe3e0 abe3f8 abe410 abe420 abe438 abe450 abe468 abe480 abe498 abe4b0 abe4c8 abe4e0 abe4f8 abe510 abe528
+map_header	1.0	-	abe5c0 abe5a8
+map_header	1.1	-	abe5c0 abe5a8
+map_header	jan-2003	-	abe5c0 abe5a8
+map_header	editor-1.1	-	abe5a8 abe5c0
+map_header	editor-3.0	-	abe5a8 abe5c0
+map_renderer	1.1	224	abe616 abe60c abe620
+map_renderer	jan-2003	138	abe616 abe60c abe620
+map_renderer	editor-1.1	793	abe620 abe60c abe616
+map_renderer	editor-2.2	202	abe616 abe620
+map_renderer	editor-3.0	361	abe620 abe60c abe612 abe614 abe616 abe618
+martyr	1.0	-	abe6b8 abe6a0 abe6d8 abe688 abe6d0 abe670
+martyr	1.1	-	abe6b8 abe6a0 abe6d8 abe688 abe6d0 abe670
+martyr	jan-2003	-	abe6b8 abe6a0 abe6d8 abe688 abe6d0 abe670
+material_icons	1.0	-	abe7a8 abe7c0
+material_icons	1.1	-	abe7c0 abe7a8
+material_icons	jan-2003	-	abe7a8 abe7c0
+material_pile	jan-2003	-	abe860 abe85c
+metatile_texture_cache	1.0	1001	abf8e0 abfe20 abfc20 abfe60 abf978 abfd40 abfd90 abfca0 abf938 abfcb0 abfd20 abfce0 abfe40 abfbf0 abfc10 abfd70 abfbb0 abfb80 abfd60 abfb10 abfdf0 abfa30 abf968 abfc30 abfcf0 abf9f0 abfad0 abfa10 abf918 abfd80 abfd00 abfb20 abfda0 abfb00 abfc50 abfbc0 abf988 abfba0 abfe30 abfd10 abfc90 abfc00 abfa50 abfc60 abf900 abfd50 abf9b0 abfe10 abfb90 abfbe0 abfae0 abfdd0 abfb70 abfbd0 abfa90 abfcd0 abfe50 abfe00 abf9d0 abf8a8 abfd30 abfc70 abfb50 abfcc0 abfc40 abfdc0 abfac0 abfa70 abfb40 abfaf0 abf948 abf928 abfde0 abfb30 abfdb0 abf958 abf8f0 abfc80 abfb60
+metatile_texture_cache	1.1	823	abfc50 abfaf0 abfc90 abfb00 abfca0 abfdc0 abf958 abfc80 abf9b0 abfad0 abfbe0 abf928 abf918 abf9d0 abf900 abfb30 abfa70 abfd40 abfb60 abfbb0 abfe60 abf978 abfa10 abfce0 abfc20 abfa90 abfcb0 abfb20 abf8e0 abfcf0 abfbc0 abfe40 abfc70 abfb70 abfa50 abfbd0 abfb40 abf9f0 abf948 abfdb0 abfb10 abfa30 abf8f0 abfe50 abfe20 abf8a8 abfb50 abfb80 abfe30 abfd70 abfac0 abfd80 abfc40 abfdf0 abfd60 abfae0 abfc10 abfe00 abfe10 abfb90 abfd30 abf988 abfc60 abfd90 abf938 abfda0 abfd10 abfcc0 abfd20 abfba0 abfde0 abfbf0 abfcd0 abfd00 abfc30 abfc00 abfdd0 abfd50 abf968
+metatile_texture_cache	jan-2003	216	abfe10 abfb50 abfda0 abfde0 abfe60 abfad0 abfb90 abfb20 abfcc0 abfc60 abfbf0 abf8f0 abfc80 abfcb0 abfb10 abfa50 abfd20 abfc00 abfbc0 abfb80 abf9b0 abfb30 abfd10 abfb00 abfaf0 abfd00 abfd60 abfdb0 abfd50 abfcf0 abf958 abfe50 abfbe0 abfcd0 abfd90 abfd70 abfa10 abfc90 abfe40 abf8e0 abfdc0 abfca0 abfce0 abfdd0 abfc70 abf900 abfc40 abfbd0 abfe20 abf988 abf928 abfb60 abf948 abf978 abf9f0 abfa30 abfc30 abfd40 abfae0 abf938 abf9d0 abfdf0 abf8a8 abfbb0 abfa70 abfc50 abf968 abfe00 abfb70 abfb40 abfd80 abfc20 abf918 abfba0 abfac0 abfe30 abfc10 abfd30
+metatile_texture_cache	editor-1.1	104	abfc10 abfe50 abfbf0 abfbd0 abfc00 abfb50 abfe30 abfb80 abfb90 abf9d0 abfb00 abfe40 abf900 abfd90 abfb20 abfcc0 abfc60 abfe10 abfcd0 abfb30 abfc30 abfaf0 abf988 abfd00 abfae0 abfdb0 abfe00 abfdd0 abf9b0 abfc20 abfa50 abfe20 abfac0 abf958 abf928 abf918 abfde0 abfbb0 abfba0 abfb40 abfda0 abfc40 abfd50 abfa90 abfca0 abfb70 abfbe0 abf948 abfd30 abfa10 abfb60 abf8a8 abfd20 abf968 abfa70 abf9f0 abfe60 abfcb0 abfd10 abfdf0 abf938 abfc90 abfbc0 abfc70 abf978 abfce0 abfdc0 abf8e0 abfd40 abfc50 abfa30 abfd70 abfd60 abfb10 abfc80 abfd80 abfcf0 abf8f0 abfad0
+metatile_texture_cache	editor-2.2	924	abfd20 abfb90 abfb50 abfbf0 abfcb0 abf988 abfc30 abfb40 abfac0 abfd70 abf9d0 abf8e0 abfd40 abfc90 abfc00 abfb00 abfa50 abfd60 abfa70 abfda0 abfce0 abfc80 abfe00 abfdc0 abf978 abfbd0 abf9b0 abfa30 abfc50 abfae0 abfd00 abf9f0 abfba0 abf948 abf8f0 abf918 abf8a8 abfd30 abfdb0 abfd80 abfbe0 abfe30 abfd90 abfca0 abfe50 abfcf0 abfb10 abfc60 abfc70 abfaf0 abfe10 abfdf0 abfe20 abfb30 abfad0 abfe60 abfa90 abfde0 abf900 abf968 abfd50 abfbc0 abfbb0 abf928 abfc10 abfdd0 abfb20 abf958 abfcd0 abfe40 abfc40 abfb60 abfd10 abfa10 abfb80 abfcc0 abfb70 abf938 abfc20
+metatile_texture_cache	editor-3.0	826	abfd90 abfcd0 abfd60 abf9f0 abf928 abfb70 abfc20 abfd30 abfa90 abfa50 abfbb0 abfaf0 abfca0 abfa70 abfdd0 abfae0 abf9b0 abfda0 abfcb0 abfdb0 abfb10 abfc00 abfd00 abfe10 abfc90 abfc30 abf8f0 abfbd0 abf8e0 abfdc0 abfb60 abfc60 abf8a8 abfd80 abf900 abfa10 abfa30 abf978 abfc80 abfb90 abf948 abfbc0 abfcf0 abfc10 abfb40 abfb00 abfb30 abf938 abfd50 abfb80 abfd40 abf958 abfc40 abfb20 abfac0 abfcc0 abfba0 abfc50 abfe40 abfbf0 abf9d0 abfe60 abfde0 abfdf0 abfad0 abfd20 abf988 abfbe0 abf968 abfd10 abfb50 abfce0 abfe20 abfc70 abfe30 abfe50 abfd70 abf918 abfe00
+missile_type	1.0	-	abff68 abff80
+missile_type	1.1	-	abff68 abff80
+missile_type	jan-2003	-	abff80 abffa5
+morale_icon_window	1.0	-	abffd8 abfff0 abfff8 abffa8 abffc0
+morale_icon_window	1.1	-	abffd8 abfff0 abfff8 abffa8 abffc0
+morale_icon_window	jan-2003	-	abffd8 abfff0 abfff8 abffa8 abffc0
+mp3_stream	1.0	-	ac0058 ac0040 ac0030 ac0038 ac003c ac0044 ac0054 ac004c ac0034 ac0061 ac0062
+mp3_stream	1.1	-	ac0058 ac0040 ac0030 ac0038 ac003c ac0044 ac0054 ac004c ac0034 ac0061 ac0062
+mp3_stream	jan-2003	-	ac0058 ac0040 ac0030 ac0038 ac003c ac0044 ac0054 ac004c ac0034 ac0061 ac0062
+music	1.0	-	ac00c8 ac00b8 ac0068 ac00d8
+music	1.1	-	ac00c8 ac00b8 ac0068 ac00d8
+music	jan-2003	-	ac00c8 ac00b8 ac0068 ac00d8
+new_game_details	1.0	-	ac02d0 ac0330 ac0300 ac02e8 ac0288 ac02b8 ac0270 ac0318
+new_game_details	1.1	-	ac02d0 ac0330 ac0300 ac02e8 ac0288 ac02b8 ac0270 ac0318
+new_game_details	jan-2003	-	ac02d0 ac0330 ac0300 ac02e8 ac0288 ac02b8 ac0270 ac0318
+new_map_dialog	1.0	322	ac0340 ac0448 ac0358 ac03f0 ac0390 ac03a8 ac0378 ac03d8 ac0480 ac0488 ac03c0
+new_map_dialog	1.1	295	ac0340 ac0448 ac0358 ac03f0 ac0390 ac03a8 ac0378 ac03d8 ac0480 ac0488 ac03c0
+new_map_dialog	jan-2003	17	ac0340 ac0448 ac0358 ac03f0 ac0390 ac03a8 ac0378 ac03d8 ac0480 ac0488 ac03c0
+new_map_options_dialog	1.0	-	ac0670 ac0628 ac0658 ac04e0 ac04c8 ac0688 ac05c0 ac04b0 ac07f0 ac0808 ac0820 ac0838 ac07a8 ac07c0 ac07d8 ac0850 ac0868 ac0898 ac04f8 ac0498 ac0558 ac0880 ac0540 ac0510 ac0790 ac0778 ac0528 ac0698 ac0690 ac08a0 ac0640
+new_map_options_dialog	1.1	-	ac0670 ac0628 ac0658 ac04e0 ac04c8 ac0688 ac05c0 ac04b0 ac07f0 ac0808 ac0820 ac0838 ac07a8 ac07c0 ac07d8 ac0850 ac0868 ac0898 ac04f8 ac0498 ac0558 ac0880 ac0540 ac0510 ac0790 ac0778 ac0528 ac0690 ac08a0 ac0640
+new_map_options_dialog	jan-2003	-	ac0670 ac0628 ac0658 ac04e0 ac04c8 ac0688 ac05c0 ac04b0 ac07f0 ac0808 ac0820 ac0838 ac07a8 ac07c0 ac07d8 ac0850 ac0868 ac0898 ac04f8 ac0498 ac0558 ac0880 ac0540 ac0510 ac0790 ac0778 ac0528 ac0698 ac0690 ac08a0 ac0640
+object_registration	1.0	-	ac08e0 ac1118
+object_registration	1.1	-	ac1118 ac08e0
+object_registration	jan-2003	-	ac1118 ac08e0
+options	1.0	-	ac1178 ac1179 ac117b
+options	1.1	-	ac1178 ac1179 ac117b
+options	jan-2003	-	ac1178 ac1179 ac117b
+options_dialog	1.0	-	ac12a8 ac1180 ac11b0 ac12a0 ac1198 ac1270 ac11e0 ac1228 ac11f8 ac1210 ac1288 ac1258 ac11c8 ac1240
+options_dialog	1.1	-	ac12a8 ac1270 ac11e0 ac1228 ac11f8 ac1210 ac1288 ac1258 ac11c8 ac1240 ac1180 ac11b0 ac12a0 ac1198
+options_dialog	jan-2003	-	ac12a8 ac1180 ac11b0 ac1270 ac11e0 ac1228 ac11f8 ac1210 ac1288 ac1258 ac11c8 ac1240 ac12a0 ac1198
+placed_event_trigger	1.0	-	ac1340 ac133c
+placed_event_trigger	jan-2003	-	ac1340 ac133c
+puzzle_window	1.0	889	ac14e8 ac15d8 ac15a8 ac15c0 ac1608 ac15f0
+puzzle_window	1.1	46	ac15d8 ac15a8 ac15c0 ac1608 ac15f0 ac14e8
+puzzle_window	jan-2003	466	ac15d8 ac15a8 ac15c0 ac1608 ac15f0 ac14e8
+quest_log_window	1.0	-	ac1620 ac1638
+quest_log_window	1.1	-	ac1620 ac1638
+quest_log_window	jan-2003	-	ac1620 ac1638
+quest_site	1.0	-	ac1658 ac1654
+quest_site	jan-2003	-	ac1658 ac1654
+quicksand	1.0	758	ac1668 ac1680 ac1688
+quicksand	1.1	153	ac1668 ac1680
+quicksand	jan-2003	941	ac1668 ac1680 ac1688
+random	editor-1.1	-	ac16f8 ac16fc
+random_names	1.0	-	ac1720 ac17c8 ac18b8 ac18c0
+random_names	1.1	-	ac1720 ac17c8 ac18b8
+random_names	jan-2003	-	ac1720 ac17c8 ac18b8 ac18c0
+recruit_dialog	1.0	-	ac1920 ac1950 ac18d8 ac1938 ac1960 ac18f0 ac1908
+recruit_dialog	1.1	-	ac1920 ac1950 ac18d8 ac1938 ac1960 ac18f0 ac1908
+recruit_dialog	jan-2003	-	ac1920 ac1950 ac18d8 ac1938 ac1960 ac18f0 ac1908
+report_combat_results	1.0	-	ac19e0 ac19c8 ac1980 ac19b0 ac1998
+report_combat_results	1.1	-	ac19e0 ac19c8 ac1980 ac19b0 ac1998
+report_combat_results	jan-2003	-	ac19e0 ac19c8 ac1980 ac19b0 ac1998
+scenario_cut_scene_id	1.0	-	ac1c60 ac30f8
+scenario_cut_scene_id	1.1	-	ac1c60 ac30f8
+scenario_cut_scene_id	jan-2003	-	ac30f8 ac1c60
+scenario_cut_scene_id	editor-1.1	-	ac30f8 ac1c60
+scenario_cut_scene_id	editor-3.0	-	ac2688 ac1c60
+scenario_info_window	1.0	-	ac3198 ac3118 ac3138 ac3180 ac3150 ac3120 ac31b0 ac3168 ac31c8 ac31e8 ac31e0
+scenario_info_window	1.1	-	ac3198 ac3118 ac3138 ac3180 ac3150 ac3120 ac31b0 ac3168 ac31c8 ac31e8 ac31e0
+scenario_info_window	jan-2003	-	ac3198 ac3118 ac3138 ac3180 ac3150 ac3120 ac31b0 ac3168 ac31c8 ac31e8 ac31e0
+script_action_type	1.0	-	ac3288 ac3270 ac325c ac3264 ac35e9
+script_action_type	1.1	-	ac3270 ac3288 ac325c ac3264 ac35e9
+script_action_type	jan-2003	-	ac3270 ac325c ac3264 ac3288 ac35e9
+script_action_type	editor-1.1	-	ac3270 ac325c ac3264 ac3288 ac35e9
+script_action_type	editor-2.2	-	ac3270 ac3288 ac35e9
+script_action_type	editor-3.0	-	ac3270 ac325c ac3288 ac3264 ac35e9
+script_expression_type	1.0	-	ac36c8 ac3870 ac36e8 ac3888 ac36c0 ac36b0 ac36a8 ac36d0
+script_expression_type	1.1	-	ac36e8 ac36d0 ac36c8 ac3888 ac36c0 ac36b0 ac36a8 ac3870 ac39d9 ac39da
+script_expression_type	jan-2003	-	ac36c8 ac36e8 ac3888 ac3870 ac36c0 ac36b0 ac36a8 ac36d0 ac39d9 ac39da
+script_expression_type	editor-1.1	-	ac36d0 ac3870 ac36c8 ac3888 ac36e8 ac36c0 ac36b0 ac36a8 ac39d9 ac39da
+script_expression_type	editor-2.2	-	ac36d0 ac3888 ac36e8 ac3870 ac39d9 ac39da
+script_expression_type	editor-3.0	-	ac36e8 ac3888 ac3870 ac36d0
+scrollbar	1.0	-	ac3b38 ac3b48
+scrollbar	1.1	-	ac3b38 ac3b48
+scrollbar	jan-2003	-	ac3b38 ac3b48
+seminary_window	1.0	-	ac3ba8 ac3b78 ac3b90 ac3b60
+seminary_window	1.1	-	ac3ba8 ac3b78 ac3b90 ac3b60
+seminary_window	jan-2003	-	ac3ba8 ac3b78 ac3b90 ac3b60
+skeleton_transformer_window	1.0	634	ac3d10 ac3ce0 ac3cc8 ac3cb0 ac3cf8
+skeleton_transformer_window	1.1	656	ac3d10 ac3ce0 ac3cc8 ac3cb0 ac3cf8
+skeleton_transformer_window	jan-2003	915	ac3d10 ac3ce0 ac3cc8 ac3cb0 ac3cf8
+skill_choice_dialog	1.0	-	ac3d48 ac3d78 ac3d60
+skill_choice_dialog	1.1	-	ac3d48 ac3d78 ac3d60
+skill_choice_dialog	jan-2003	-	ac3d48 ac3d78 ac3d60
+skill_properties	1.0	-	ac6fb0 ac6f88 ac41a8 ac41f0 ac40f4 ac4118 ac4238 ac4280 ac4288 ac4064 ac3d90 ac6fd4
+skill_properties	1.1	-	ac6fb0 ac6f88 ac41a8 ac41f0 ac40f4 ac4118 ac4238 ac4280 ac4288 ac4064 ac3d90 ac6fd4
+skill_properties	jan-2003	-	ac6fb0 ac6f88 ac41a8 ac41f0 ac40f4 ac4118 ac4238 ac4280 ac4288 ac3d90 ac6fd4
+skill_properties	editor-1.1	-	ac6fb0 ac6f88 ac41a8 ac41f0 ac40f4 ac4118 ac4238 ac4280 ac4288 ac4064 ac3d90 ac6fd4
+skill_properties	editor-2.2	-	ac3d90 ac6fb0 ac40f4 ac4118 ac4280 ac4288 ac6fd4
+skill_properties	editor-3.0	-	ac6fb0 ac6f88 ac41a8 ac41f0 ac40f4 ac4118 ac4238 ac4280 ac4288 ac4064 ac3d90 ac6fd4
+sound_configurations	1.0	-	ac7070 ac7074
+sound_configurations	1.1	-	ac7070 ac7074
+sound_configurations	jan-2003	-	ac7070 ac7074
+spell_displacement	1.0	-	ac7100 ac7130
+spell_displacement	1.1	-	ac7100 ac7130 ac71b0
+spell_displacement	jan-2003	-	ac7100 ac7130 ac71b0
+spell_icon	1.0	-	ac7250 ac7230 ac72b8 ac7290 ac7278
+spell_icon	1.1	-	ac7250 ac7230 ac72b8 ac7290 ac7278
+spell_icon	jan-2003	-	ac72b8 ac7290
+spell_properties	1.0	-	ac72e0 ac75d0 ace9f8 ace9a8 ace9d0 acea00 acea01
+spell_properties	1.1	-	ac72e0 ace9f8 ace9a8 ace9d0 acea00 acea01
+spell_properties	jan-2003	-	ac72e0 ace9d0 ac75d0 acea01
+spell_properties	editor-1.1	-	ac75d0 ace9a8 ace9f8 ace9d0 acea00
+spell_properties	editor-2.2	-	ace9d0 ac75d0
+spell_properties	editor-3.0	-	ac75d0 ace9a8 ace9f8 ace9d0 acea00
+spell_sparks	1.0	867	acea20 acea08 acea38
+spell_sparks	1.1	984	acea20 acea08 acea38
+spell_sparks	jan-2003	427	acea20 acea08 acea38
+spellbook_window	1.0	492	acebc8 acea98 aceae8 acebb0 aceb68 aceb50 aceb98 aceb38 aceb80 aceb20 aceaf0 aceb08 aceac8 aceab0 aceae0
+spellbook_window	1.1	557	acebc8 acea98 aceae8 acebb0 aceb68 aceb50 aceb98 aceb38 aceb80 aceb20 aceaf0 aceb08 aceac8 aceab0 aceae0
+spellbook_window	jan-2003	969	acebc8 acea98 aceae8 aceac8 aceab0 aceae0 acebb0 aceb68 aceb50 aceb98 aceb38 aceb80 aceb20 aceaf0 aceb08
+summon_obstacle	1.0	300	aceecc aceeb4 aceeb8
+summon_obstacle	jan-2003	313	aceecc aceeb4 aceeb8
+summoning_spell	1.0	490	acef00 acef1c acef04
+summoning_spell	jan-2003	50	acef00 acef1c acef04
+teleport_spell	1.0	-	acefc8 acef80 acefb0 acefd0 acef98
+teleport_spell	1.1	-	acefc8 acef80 acefb0 acef98
+teleport_spell	jan-2003	-	acefc8 acef80 acefb0 acefd0 acef98
+terrain	1.0	130	acf2e8 acf270 acf0f8 acf738 acf240 acf690 acf378 acf7f8 acf570 acf300 acf5a0 acf720 acf0d0 acf160 acf110 acf170 acf7c8 acf140 acf630 acf0c0 acf130 acf390 acf1b0 acf360 acf210 acf0a0 acf450 acf6c0 acf768 acf678 acf2b8 acf228 acf588 acf0b0 acf348 acf120 acf618 acf1f8 acf3d8 acf6a8 acf5d0 acf600 acf150 acf810 acf0c8 acf558 acf660 acf5e8 acf3f0 acf510 acf528 acf1e0 acf258 acf330 acf5b8 acf480 acf2a0 acf780 acf0f0 acf708 acf798 acf1c8 acf420 acf408 acf7e0 acf008 acf6d8 acf648 acf288 acf468 acf4f8 acf4c8 acf438 acf3c0 acf7b0 acf198 acf498 acf0a8 acf4b0 acf6f0 acf0d8 acf4e0 acf750 acf0e0 acf540 acf0e8 acf180 acf2d0 acf3a8 acf318
+terrain	1.1	402	acf180 acf2e8 acf270 acf738 acf240 acf0e8 acf690 acf378 acf7f8 acf160 acf570 acf300 acf5a0 acf720 acf7c8 acf630 acf390 acf1b0 acf360 acf130 acf210 acf170 acf0e0 acf450 acf6c0 acf768 acf0f0 acf678 acf2b8 acf228 acf0d8 acf588 acf348 acf618 acf1f8 acf0a0 acf3d8 acf6a8 acf5d0 acf600 acf810 acf558 acf0a8 acf110 acf660 acf140 acf5e8 acf3f0 acf0c0 acf510 acf0f8 acf528 acf1e0 acf258 acf008 acf0b0 acf330 acf5b8 acf480 acf2a0 acf780 acf0d0 acf708 acf798 acf1c8 acf420 acf408 acf7e0 acf6d8 acf648 acf288 acf468 acf4f8 acf4c8 acf438 acf3c0 acf7b0 acf120 acf198 acf498 acf4b0 acf6f0 acf4e0 acf150 acf750 acf540 acf2d0 acf3a8 acf318 acf0c8
+terrain	jan-2003	693	acf0d8 acf2e8 acf270 acf738 acf240 acf690 acf378 acf7f8 acf570 acf300 acf5a0 acf720 acf7c8 acf630 acf390 acf1b0 acf360 acf120 acf210 acf450 acf6c0 acf768 acf678 acf2b8 acf110 acf228 acf0e0 acf588 acf348 acf0f8 acf160 acf618 acf1f8 acf3d8 acf6a8 acf5d0 acf600 acf810 acf0d0 acf558 acf660 acf0c8 acf5e8 acf0b0 acf3f0 acf0e8 acf510 acf528 acf1e0 acf258 acf330 acf5b8 acf480 acf2a0 acf780 acf708 acf798 acf130 acf1c8 acf420 acf408 acf7e0 acf6d8 acf648 acf170 acf288 acf468 acf180 acf0a8 acf4f8 acf4c8 acf150 acf438 acf3c0 acf7b0 acf008 acf198 acf498 acf4b0 acf0a0 acf140 acf6f0 acf4e0 acf0f0 acf750 acf540 acf0c0 acf2d0 acf3a8 acf318
+terrain	editor-1.1	238	acf2e8 acf270 acf738 acf240 acf0f8 acf110 acf690 acf0e0 acf378 acf7f8 acf570 acf300 acf5a0 acf720 acf130 acf7c8 acf630 acf390 acf1b0 acf0c8 acf360 acf170 acf210 acf450 acf6c0 acf768 acf678 acf2b8 acf0d0 acf228 acf0c0 acf140 acf588 acf348 acf008 acf0b0 acf618 acf1f8 acf0d8 acf3d8 acf6a8 acf5d0 acf600 acf120 acf810 acf558 acf660 acf180 acf5e8 acf3f0 acf510 acf528 acf1e0 acf258 acf330 acf5b8 acf150 acf480 acf2a0 acf780 acf708 acf798 acf1c8 acf420 acf408 acf7e0 acf6d8 acf648 acf288 acf468 acf0a8 acf4f8 acf0a0 acf4c8 acf438 acf3c0 acf7b0 acf198 acf0e8 acf498 acf4b0 acf6f0 acf4e0 acf750 acf540 acf160 acf2d0 acf3a8 acf318 acf0f0
+terrain	editor-2.2	791	acf2e8 acf738 acf0c8 acf690 acf378 acf7f8 acf570 acf120 acf300 acf5a0 acf720 acf008 acf0f8 acf7c8 acf630 acf0b0 acf390 acf360 acf450 acf6c0 acf768 acf678 acf588 acf348 acf0e8 acf150 acf618 acf0d0 acf3d8 acf6a8 acf5d0 acf600 acf110 acf810 acf558 acf660 acf5e8 acf170 acf3f0 acf510 acf0f0 acf528 acf330 acf5b8 acf480 acf0a8 acf780 acf130 acf0a0 acf0d8 acf708 acf798 acf420 acf408 acf7e0 acf6d8 acf648 acf468 acf4f8 acf4c8 acf0e0 acf438 acf3c0 acf7b0 acf498 acf4b0 acf180 acf6f0 acf140 acf4e0 acf160 acf750 acf540 acf0c0 acf3a8 acf318
+terrain	editor-3.0	820	acf140 acf0f8 acf2e8 acf270 acf738 acf240 acf160 acf690 acf378 acf7f8 acf570 acf0b0 acf0d8 acf300 acf5a0 acf720 acf170 acf7c8 acf0c0 acf630 acf0d0 acf390 acf1b0 acf360 acf210 acf0c8 acf0e8 acf180 acf450 acf6c0 acf768 acf678 acf2b8 acf228 acf588 acf348 acf0f0 acf618 acf1f8 acf3d8 acf6a8 acf5d0 acf600 acf810 acf558 acf0a8 acf660 acf5e8 acf3f0 acf0e0 acf130 acf510 acf528 acf1e0 acf258 acf330 acf5b8 acf480 acf2a0 acf150 acf780 acf708 acf798 acf1c8 acf420 acf408 acf7e0 acf6d8 acf648 acf288 acf468 acf008 acf4f8 acf4c8 acf438 acf3c0 acf7b0 acf198 acf0a0 acf498 acf4b0 acf6f0 acf4e0 acf110 acf750 acf540 acf2d0 acf3a8 acf318 acf120
+thieves_guild_window	1.0	-	acf888 acf8b8 acf870 acf8d0 acf8a0
+thieves_guild_window	1.1	-	acf888 acf8b8 acf870 acf8d0 acf8a0
+thieves_guild_window	jan-2003	-	acf888 acf8b8 acf870 acf8d0 acf8a0
+town	1.0	847	acfff0 acfb00 acfa10 acf938 acfb48 acfb30 acf9c8 acfb60 acf9b0 acfa70 acfb18 acfb90 acf968 acf920 acfab8 acf998 acfa88 acfb78 acfa28 acf9f8 acfae8 acfbe0 acffe8 acfbb0 acfaa0 acfad0 acf950 acf9e0 acf980 acfa40 acfa58 ad0008 ad0030
+town	1.1	399	acfff0 acfb00 acfa10 acf938 acfb48 acfb30 acf9c8 acfb60 acf9b0 acfa70 acfb18 acfbe0 acfbb0 acfb90 acf968 acf920 acfab8 acf998 acfa88 acfb78 acfa28 acf9f8 acfae8 acfaa0 acfad0 acf950 acf9e0 acf980 acfa40 acfa58 ad0008 ad0030
+town	jan-2003	522	acfff0 acfb00 acfa10 acf938 acfb48 acfb30 acf9c8 acfb60 acf9b0 acfa70 acfb18 acfb90 acf968 acfbe0 acffe8 acfbb0 acf920 acfab8 acf998 acfa88 acfb78 acfa28 acf9f8 acfae8 acfaa0 acfad0 acf950 acf9e0 acf980 acfa40 acfa58 ad0008 ad0030
+town_list_window	1.0	-	ad01d8 ad01a8 ad01c0
+town_list_window	1.1	-	ad01d8 ad01a8 ad01c0
+town_prison_window	1.0	-	ad0208 ad0220 ad0238
+town_prison_window	1.1	-	ad0238 ad0208 ad0220
+town_prison_window	jan-2003	-	ad0208 ad0220 ad0238
+town_properties	1.0	-	ad0290 ad0258 ad02d0
+town_properties	1.1	-	ad0290 ad0258 ad02d0
+town_properties	jan-2003	-	ad0290 ad0258 ad02d0
+town_school_skills	1.0	-	ad03a8 ad03b0 ad03a0 ad03b9
+town_school_skills	1.1	-	ad03a8 ad03b0 ad03a0 ad03b9
+town_school_skills	jan-2003	-	ad03a8 ad03b0 ad03a0 ad03b9
+town_school_skills	editor-1.1	-	ad03a8 ad03b0 ad03a0 ad03b9
+town_window	1.0	299	ad04a0 ad06c8 ad0980 ad0668 ad09e0 ad0470 ad05f0 ad0578 ad07b8 ad0530 ad0650 ad05c0 ad07e8 ad05a8 ad07d0 ad0740 ad0770 ad0620 ad0918 ad0930 ad08a8 ad0948 ad08b8 ad0900 ad08d0 ad08b0 ad0960 ad08e8 ad0728 ad0548 ad0788 ad07a0 ad03c8 ad09c0 ad0758 ad0488 ad04e8 ad0840 ad0978 ad0410 ad0638 ad0870 ad0680 ad0428 ad0710 ad0800 ad0698 ad0818 ad0500 ad0440 ad09a8 ad0608 ad06e0 ad06f8 ad0990 ad05d8 ad0458 ad0830 ad0858 ad0518 ad04d0 ad03e0 ad0560 ad03f8 ad04b8 ad0988 ad09d0 ad09f0
+town_window	1.1	878	ad04a0 ad06c8 ad0980 ad0668 ad09e0 ad0470 ad05f0 ad0578 ad07b8 ad0530 ad0650 ad05c0 ad07e8 ad05a8 ad07d0 ad0740 ad0770 ad0620 ad0728 ad0548 ad0788 ad0840 ad06b0 ad07a0 ad03c8 ad09c0 ad0758 ad0488 ad04e8 ad0978 ad0410 ad0638 ad0830 ad0680 ad0428 ad0710 ad0800 ad0698 ad0818 ad0500 ad0440 ad09a8 ad0608 ad06e0 ad06f8 ad0990 ad05d8 ad0458 ad0870 ad0518 ad04d0 ad03e0 ad0560 ad03f8 ad0918 ad0930 ad08a8 ad0948 ad08b8 ad0900 ad08d0 ad08b0 ad0960 ad08e8 ad04b8 ad0988 ad09d0 ad0858 ad09f0
+town_window	jan-2003	262	ad04a0 ad06c8 ad0870 ad0980 ad0668 ad09e0 ad0470 ad05f0 ad0578 ad07b8 ad0530 ad0830 ad0650 ad05c0 ad0918 ad0930 ad08a8 ad0948 ad08b8 ad0900 ad08d0 ad08b0 ad0960 ad08e8 ad07e8 ad05a8 ad07d0 ad0740 ad0770 ad0620 ad0728 ad0548 ad0788 ad06b0 ad07a0 ad03c8 ad09c0 ad0758 ad0488 ad04e8 ad0978 ad0410 ad0638 ad0680 ad0428 ad0710 ad0800 ad0698 ad0818 ad0858 ad0500 ad0440 ad09a8 ad0608 ad06e0 ad06f8 ad0840 ad0990 ad05d8 ad0458 ad0518 ad04d0 ad03e0 ad0560 ad03f8 ad04b8 ad0988 ad09d0 ad09f0
+transition_coordinates	1.0	-	ad1b54 ad1d5d
+transition_coordinates	1.1	-	ad1b54 ad1d5d
+transition_coordinates	jan-2003	-	ad1b54 ad1d5d
+transition_coordinates	editor-3.0	-	ad1b54 ad1d5d
+transitions	1.0	-	ad1d80 ad1d70 ad1d78 ad2008
+transitions	1.1	-	ad1d70 ad1d78 ad1d80 ad2008
+transitions	jan-2003	-	ad1d78 ad1d80 ad2008
+transitions	editor-1.1	-	ad1d80 ad1d70 ad1d78 ad2008
+transitions	editor-2.2	-	ad1d80 ad1d70 ad1d78 ad2008
+transitions	editor-3.0	-	ad1d80 ad1d70 ad1d78 ad2008
+treasure_chest_window	1.0	-	ad2040 ad2048
+treasure_chest_window	1.1	-	ad2040 ad2048
+treasure_chest_window	jan-2003	-	ad2040 ad2048
+windows_game	1.0	-	ad24dc ad24b8 ad2508 ad2510 ad20a8 ad2500 ad24cc ad24c0 ad24d0 ad24d8 ad24c8 ad24bc ad24d4 ad24c4 ad2518 ad24b0 ad2528 ad252c ad2530 ad2534 ad2538 ad2540 ad2544 ad2548 ad254c ad2550 ad2551 ad2552 ad2553 ad2554 ad2557 ad2558
+windows_game	1.1	-	ad24dc ad24b8 ad2508 ad24cc ad24c0 ad24d0 ad24d8 ad24c8 ad24bc ad24d4 ad24c4 ad20a8 ad2500 ad20ac ad2518 ad24b0 ad2528 ad252c ad2530 ad2534 ad2538 ad253c ad2540 ad2544 ad2548 ad254c ad2550 ad2551 ad2552 ad2554 ad2555 ad2556 ad2557 ad2558
+windows_game	jan-2003	-	ad24dc ad24b8 ad2508 ad2510 ad20a8 ad2500 ad2518 ad24cc ad24c0 ad24d0 ad24d8 ad24c8 ad24bc ad24d4 ad24c4 ad24b0 ad2528 ad252c ad2530 ad2538 ad2540 ad2544 ad2548 ad254c ad2550 ad2551 ad2552 ad2553 ad2554 ad2557 ad2558

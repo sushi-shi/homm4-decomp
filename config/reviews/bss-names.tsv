@@ -1,5 +1,6 @@
 # Variables whose name of ours does not fit the place that the variable has in .bss of 1.0, 1.1, January 2003, 2.2 or Complete,
-# and that no form for a whole group explains. See "What .bss says" in docs/matching/README.md. A row goes away when a witness settles the name.
+# and that no form for a whole group explains. See "Looking for a name" in docs/matching/README.md: `homm4 name-guess UNIT` shows the present
+# state of a unit, but not constants of headers and variables without a DATA line. A row goes away when a witness settles the name.
 # Nothing here is proven: a window of 10 places lets every hundredth name through. window = the places left, of 1,024 for a global,
 # of 256 inside the unnamed namespace. "namespace" is proven by the place: no place of a global fits all programs. The forms found for whole
 # groups in adventure_frame, battlefield, can_cast, town and town_window count as neighbours, so a window is wrong if one of them is.
@@ -10,8 +11,8 @@
 #        candidates  only the window and the usual words of the game speak for the names; the first ones by likelihood
 #        by hand     names that somebody thought of and that fit
 #        chosen      the name stands in our source. It is plain, it fits and it is ours: others fit, too, and `names` has some of them
-# How far to trust a ranking: with 121 names of 2002 hidden from the search, a window of 20 places put the true name first in 54% and among the
-# first ten in 74%. Among those whose name is not simply the key, as in most rows here, it was 19% and 45%.
+# How far to trust a ranking: where the name is not simply the key, as in most rows here, a window of 20 places has the true name first in one
+# of six cases, and among the first ten in half of them.
 # Tried without result, for each of these groups: one form with up to two free words before, behind or around the key. The texts of
 # the nine KEY.adventure_frame; the buttons of quit(); cannot_steal.have and .has; the prisoner texts of town.
 # Not searched here: combat_spell_single_target, the ships and bridges of combat_window, and locals of functions.
@@ -85,7 +86,7 @@ mage_guild_window	dialog.mage_guild.book	k_mage_guild_bitmaps	global	92 of 1,024
 main_menu	campaign.carryin_data_not_available	k_text_campaign_carryin_data_not_available	namespace	0-4 of 256	chosen	k_campaign_carryin_data_not_available, k_text_not_available	chosen, fits; others fit, too; it is k_text_ and the whole key
 main_menu	loading.dialog	k_text_loading_label	namespace	487-511 of 1,024 (1.x) and 231-255 of 256	chosen	k_text_now_loading_game, k_map_loading	chosen, fits; others fit, too; see receiving.dialog
 main_menu	main_menu_multiplayer_message.misc	k_text_multiplayer_patch	namespace	542-550 of 1,024 (1.x) and 30-38 of 256	chosen	k_main_menu_multiplayer_message_misc, k_text_menu_multiplayer_help	chosen, fits; others fit, too; it says what the text says
-main_menu	main_menu_player.misc	k_text_default_player_name	global	78-83 of 1,024	chosen	k_text_new_player, k_text_human_name_label	chosen, fits; others fit, too; global in 1.x, in the namespace in 2.2, global in 3.0: three windows. The text is "Player", so the former k_text_human was false. This one is plain: 35 tried, 0.2 expected by chance
+main_menu	main_menu_player.misc	k_text_default_player_name	global	78-83 of 1,024	chosen	k_text_new_player, k_text_human_name_label	chosen, fits; others fit, too; global in 1.x, in the namespace in 2.2, global in 3.0: three windows. The text is "Player", so the former k_text_human was false. k_text_player, the form of its neighbours, fits only the programs of 3.0. This one is plain: 35 tried, 0.2 expected by chance
 main_menu	multiplayer_host_failed_start_listening	k_text_cannot_host_session	namespace	52-55 of 256	chosen	k_text_failed_to_listen_error, k_cannot_host	chosen, fits; others fit, too
 main_menu	multiplayer_join_no_connection_selected	k_text_join_no_connection	namespace	209-212 of 256	chosen	k_text_multiplayer_no_game, k_no_session_string	chosen, fits; others fit, too; k_text_no_connection and k_text_x2_copyright both have 208, and of two equal ones the one declared later comes first. Here the original has them the other way round. The other way out is a name of 205-207 for x2_copyright.main_menu, but that one has the pattern of k_text_storm_copyright
 main_menu	multiplayer_load_old_version	k_text_old_saved_game_multiplayer	namespace	40-42 of 256	chosen	k_multiplayer_old_version, k_text_load_obsolete_saved_game, k_saved_game_too_old_text	chosen, fits; others fit, too

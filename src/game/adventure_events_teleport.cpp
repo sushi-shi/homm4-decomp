@@ -2,6 +2,7 @@
 
 #include "adventure_events_teleport.h"
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "army.h"

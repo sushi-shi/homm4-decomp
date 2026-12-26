@@ -2,10 +2,10 @@
 #ifndef RUN_COMBAT_H
 #define RUN_COMBAT_H
 
-#include "army.h"
 #include "combat_result.h"
 #include "counted_ptr.h"
 
+class t_army;
 class t_combat_context;
 class t_creature_array;
 class t_network_message;

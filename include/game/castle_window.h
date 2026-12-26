@@ -3,19 +3,19 @@
 #define CASTLE_WINDOW_H
 
 #include "adventure_frame_listener.h"
-#include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "creature_type.h"
 #include "material.h"
-#include "skill_icon.h"
 #include "town_building.h"
 #include "window.h"
 
+class t_bitmap_group;
 class t_bitmap_layer_window;
 class t_button;
 class t_combat_model_window;
 class t_player;
+class t_skill_icon;
 class t_text_window;
 class t_town;
 class t_town_window;

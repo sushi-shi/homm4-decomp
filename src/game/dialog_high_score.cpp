@@ -96,9 +96,9 @@ private:
 	t_line                       m_standard_lines[k_line_count];
 	// Dead in retail (never used). The element type is chosen, not proven.
 	//
-	// Evidence: it is a pointer or a plain value, by the destructor. The debug build has the vectors of
-	// t_text_window*, t_window* and t_button* first in objects behind this one, so it is none of them;
-	// that of t_bitmap_layer_window* stands in army_dialog, in front of it.
+	// Evidence: it is a pointer or a plain value, by the destructor. The debug build has the
+	// vectors of t_text_window*, t_window* and t_button* first in objects behind this one, so it is
+	// none of them; that of t_bitmap_layer_window* stands in army_dialog, in front of it.
 	std::vector<t_bitmap_layer_window*> m_windows;
 }; // SIZE(t_impl, 0x154)
 

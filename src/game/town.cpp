@@ -2022,6 +2022,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 			grail_growth = 0;
 		total_growth = growth;
 	}
+	// Evidence: place and length of the assertion are those of the debug build, the words are ours.
 	assert(get_growth(building) == total_growth);
 
 	std::string       title;

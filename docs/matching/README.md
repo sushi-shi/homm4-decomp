@@ -155,6 +155,7 @@ homm4 sema shape get_grail_spell_bonus          # one function: where it differs
 homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances. The first time it compiles every unit with one
 homm4 sema shape --helpers adv_shrine           # inline functions that its first user no longer calls, and shorter functions
 homm4 sema first                                # inline functions that a unit of ours uses before their first user of 2002
+homm4 sema first --lost                         # the other direction: inline functions of 2002's object that ours never calls
 ```
 
 Use it when a unit is written, also when all its functions are exact, and for each new class or template in a header. It
@@ -223,7 +224,22 @@ Often a sister of the function is what the unit did use: another way out of a co
 "call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
 score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
 then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
-A file that has changed since its debug object was made is not in the list; `homm4 cc --debug UNIT` renews the object.
+A file that has changed since its debug object was made is not in the list. With the names of units the command compiles them first.
+
+**A lost call.** The other direction names calls that no release shows, since the inline function has no effect there: an assertion, a
+local that nothing reads, `a != b` where ours has `!(a == b)`. `homm4 sema first --lost` lists the inline functions that the object of 2002
+holds and nothing of ours calls, and where the caller must be. Behind its ordinary functions an object has the inline ones in the order of
+their first use, so the caller stands between the callers of the neighbours. Members of a class template say nothing about the place: they
+stand together, in the order of the class.
+
+```
+adventure_path_finder: t_adventure_enemy_marker::get_army() const
+    called there by one of 1 that differ: find_enemy
+```
+
+A row with `every function there counts as equal` is a wrong call in one of them, or in an inline function that is lost, too. In the other rows Complete's change can explain it. A
+type that only 2002 has gets one line for the unit: a container of another length, a pointer of another kind.
+
 
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.

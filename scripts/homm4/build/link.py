@@ -55,7 +55,7 @@ from pathlib import Path
 from homm4 import model
 from homm4.build import debug_link, vendor
 from homm4.compile import cc
-from homm4.core import coff, resources, tables, tsv, wine
+from homm4.core import coff, placeholders, resources, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
@@ -152,7 +152,7 @@ def compile_c(name: str) -> str:
     out = FOLDER / f"{name}.obj"
     wine.gather()
     wine.tool("cl.exe", ["/c", "/O2", "/MT", "/DNDEBUG", f"/Fo{out.name}", wine.drive(ROOT / f"src/game/{name}.c")], out)
-    vendor.add_dropped(out)
+    placeholders.add(out, vendor.GAMESPY)
     return out.name
 
 

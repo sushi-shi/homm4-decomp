@@ -48,8 +48,9 @@ when too few words of a page go over, and it names each page of ours that no pag
 exact build, `flake.nix`, the CMake files and the tools of the branch are in [project/](../../scripts/homm4/clean/project).
 
 The branch has no figures of the match, so none can be old: `tools/compare.py` measures what the reader has built. A few sentences say
-that the work is not finished. The command compares them with `config/match_baseline.tsv` and `config/link_state.tsv`, and stops when
-one is no longer so (`UNFINISHED` in [source.py](../../scripts/homm4/clean/source.py)).
+what is done and what is not. The command compares them with `config/match_baseline.tsv`, `config/link_state.tsv` and the table of
+[levers](../cleanup/levers.md), and stops when one is no longer so, also when a function that was exact falls (`CLAIMS` in
+[source.py](../../scripts/homm4/clean/source.py)).
 
 ## Libraries
 
@@ -57,6 +58,8 @@ Bink's and Miles's import libraries are made as here. SmartHeap and one function
 files for them, `src/libraries/smartheap.cpp` on top of the C runtime and `miles.cpp`. The exact build cuts them out of the reader's own
 executable, by the tables of `cmake/stand-ins/`: places, names and relocations of the objects that `homm4 link` uses, without a byte of
 them. A function that LINK dropped has `-` for its place, and `tools/retail_inputs.py` writes it without code, as `homm4 link` does.
+The dropped functions of GameSpy go into the objects of three C files right after the compiler, in `cmake/vc6-wine.py`. Both branches use
+[placeholders.py](../../scripts/homm4/core/placeholders.py) for that, so they cannot differ.
 
 ## The exact build
 

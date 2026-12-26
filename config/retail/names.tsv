@@ -3166,7 +3166,6 @@ rva	kind	unit	name
 0x6d4150	data	-	??_B?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@5M@
 0x6d4160	data	-	?composite_buffer@?M@??draw_terrain_transitions@draw_terrain_details@@YAXABVt_battlefield_terrain_map@@ABUt_level_map_point_2d@@ABVt_abstract_tile@@ABV?$t_quad@H@@3AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@ABUt_screen_rect@@@Z@4Vt_composite_tile_texture@@A
 0x6d4170	data	-	??_B?1???0t_abstract_tile_vertex@@QAE@XZ@51
-0x6d4174	data	-	?light@?1???0t_abstract_tile_vertex@@QAE@XZ@4HA
 0x6d4178	data	-	??_B?1???id@?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@$D@@9@51
 0x6d4179	data	-	??_B?1???id@?$numpunct@D@std@@$D@@9@51
 0x6d417a	data	-	??_B?1???id@?$codecvt@DDH@std@@$D@@9@51

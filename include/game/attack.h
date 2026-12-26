@@ -6,11 +6,11 @@
 #define ATTACK_H
 
 #include "counted_ptr.h"
-#include "external_string.h"
 
 class t_abstract_combat_object;
 class t_battlefield;
 class t_combat_creature;
+class t_external_string;
 
 extern t_external_string const k_combat_action_cause_effect; // %spell is the effect
 

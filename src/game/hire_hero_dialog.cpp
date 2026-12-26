@@ -1,6 +1,5 @@
 #include "precompiled.h"
 #include "hire_hero_dialog.h"
-#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"

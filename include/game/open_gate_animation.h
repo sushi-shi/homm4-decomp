@@ -4,7 +4,7 @@
 #ifndef OPEN_GATE_ANIMATION_H
 #define OPEN_GATE_ANIMATION_H
 
-#include "combat_path_finder_base.h"
+#include "combat_path.h"
 #include "counted_animation.h"
 #include "handler.h"
 #include "map_point_2d.h"

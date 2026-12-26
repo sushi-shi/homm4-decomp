@@ -3,6 +3,7 @@
 
 #include <list>
 #include <string.h>
+#include <string>
 
 #include "attackable_obstacle.h"
 #include "battlefield.h"

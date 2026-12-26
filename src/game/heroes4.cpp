@@ -2,6 +2,9 @@
 #include "precompiled.h"
 
 #include "abstract_bitmap.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information and the adjustors of this file stand in the original's order.
+#include "abstract_grail_data_source.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "animated_window.h"

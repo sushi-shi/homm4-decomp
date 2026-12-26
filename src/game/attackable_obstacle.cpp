@@ -1,7 +1,8 @@
 #include "precompiled.h"
-#include "attackable_obstacle.h"
 
+// Chosen for the match, not proven: the place of this line among the others.
 #include "battlefield.h"
+#include "attackable_obstacle.h"
 #include "battlefield_size.h"
 #include "combat_reader.h"
 #include "compound_object_model.h"

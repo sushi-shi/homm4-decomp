@@ -25,11 +25,12 @@ below) was already done. `homm4 order --states` gives them for the present sourc
 | type information (`??_R0` to `??_R4`) | .rdata, .data | the class with the highest key first (the key: bits 2 to 13 of the address of the class) |
 | adjustors | .text | the class with the lowest key first |
 | marks: one byte in `??_R3` of a class | .rdata | of the classes that have `t_uncopyable` twice among their bases, the one with the lowest key is called ambiguous |
-| an adjustor too many, 16 bytes in `castle_gate` | .text | LINK merges equal adjustors only when their checksums agree, and the checksum depends on their order in the object |
+| an adjustor too many, 16 bytes each in `castle_gate` and `adventure_ai` | .text | LINK merges equal adjustors only when their checksums agree, and the checksum depends on their order in the object. In `adventure_ai` it is `get_creature_array` of `t_creature_array`, which the original has in one with `get_adventure_object` of `t_adventure_object` (0x419d50); it turned with the headers of 26 December and was right before |
 | 32 bytes of filler too many | .text | not traced. They stand behind library functions of odd length, so they should follow LINK's choice among equal functions |
 
-By `homm4 link-diff --laid`, which puts each thing at its place and so leaves the order out, 22 bytes in 17 places are wrong:
-the marks, two bytes of `castle_gate`, the lengths in the header, and four of a game date that has been settled since.
+By `homm4 link-diff --laid`, which puts each thing at its place and so leaves the order out, 27 bytes in 23 places are wrong
+(main of 26 December 2026, 09:15): 18 marks in 12 units, two bytes in a table of `castle_gate` and three in one of `adventure_ai`, and four in
+the lengths of the header. The marks and the adjustors turn with every header, so their number goes up and down until the freeze.
 
 ## What has to be settled first
 

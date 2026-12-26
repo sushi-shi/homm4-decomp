@@ -909,10 +909,6 @@ namespace
 	// How the oldest saved games have a path.
 	struct t_adventure_path_data_old
 	{
-		t_adventure_path_data_old()
-		{
-		}
-
 		unsigned          is_reached : 1;
 		t_direction       direction : 5;
 		unsigned          blocked_by_enemy : 1;
@@ -938,9 +934,6 @@ namespace
 
 	struct t_adventure_path_point_old : public t_adventure_path_data_old, public t_adv_map_point
 	{
-		t_adventure_path_point_old()
-		{
-		}
 	};
 } // namespace
 

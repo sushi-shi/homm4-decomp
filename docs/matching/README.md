@@ -1283,11 +1283,10 @@ Two members stand elsewhere for this reason. The functions are not in the source
 | unit | member | what the function does |
 |---|---|---|
 | `adv_blacksmith` | `bitset<188>::set`, 0x4381e0, behind `operator&=` | has `&=` between two sets of spells. `&` is not enough |
-| `combat_ai` | `t_combat_spell::get_caster`, 0x5dfde0 | needs the destructor of `t_abstract_combat_ai_spell_action` |
 
-Two more units show such a function, and it is in the source of neither. `combat_ai` has the destructor of
-`t_abstract_combat_ai_spell_action` too early for our text: an inline constructor of that class was there, with parameters that
-nothing tells. In `adv_blacksmith` some function wrote `&=` for two sets of spells.
+`abstract_combat_ai_spell_action.h` has another: `combat_ai` has the destructor of `t_abstract_combat_ai_spell_action` in front of
+`get_caster` (0x5dfde0). An inline constructor of the class gives that order. Its parameters are chosen: battlefield and spell, as the
+base class has one for a plan that nobody has weighed yet.
 
 **`no user there` can also be our copy of a dropped function.** `homm4 order` names a function in front that needs the body here. If
 LINK dropped that function, no address shows whether the original had a call there or a copy, but the place of the body does.

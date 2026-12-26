@@ -1302,6 +1302,15 @@ one that comes later: `hero.h` names it in two inline functions, as the debug bu
 `get_caster` (0x5dfde0). An inline constructor of the class gives that order. Its parameters are chosen: battlefield and spell, as the
 base class has one for a plan that nobody has weighed yet.
 
+`abstract_adventure_map.h` has two such functions that only the debug build shows. `vector<t_object_subimage_info>::size()` stands there a
+round earlier than `insert` asks for it, so an inline function of the cell asks `empty()`. And the constructor of the quad of constant
+vertices stands in front of everything that `apply_height_map` names: `get_const_tile_vertex_quad`, beside four other `get_const_` functions
+that the map has. With both and with `std::vector<...>::const_reverse_iterator` as the type of the iterator, which completes the vector
+before the pointer to it, all 712 inline functions of the unit stand in the order of October 2002.
+
+To find such places: count the inline functions of our debug object that stand outside of the order of `shapes.tsv`, and leave out those
+whose callers Complete changed. What is left has a cause in the source or in a header.
+
 **`no user there` can also be our copy of a dropped function.** `homm4 order` names a function in front that needs the body here. If
 LINK dropped that function, no address shows whether the original had a call there or a copy, but the place of the body does.
 `homm4 vc6 cb --calls UNIT FUNCTION` lists the decisions in it with what was left for each. In `adventure_ai` the only user of

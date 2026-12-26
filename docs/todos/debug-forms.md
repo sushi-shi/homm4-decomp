@@ -7,11 +7,11 @@ The notes come from the ledger, `config/inlines/read/FILE.tsv`. Write one with `
 
 | Functions that 2002 has too | |
 | --- | ---: |
-| equal to 2002: the size and every call | 10,271 |
+| equal to 2002: the size and every call | 10,274 |
 | changed by Complete, or in the branch of 2002 alone: compiled so it was equal, or the difference is accounted for | 1,075 |
 | open: looked at, with an idea that nobody compiled | 184 |
 | open: never looked at | 2 |
-| open: tried out, no idea left | 63 |
+| open: tried out, no idea left | 62 |
 | of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) | 5 |
 | of all these, with other parameters or another result in 2002: 79 equal, 223 changed by Complete, 45 open (1 never looked at) | 347 |
 | made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | 4 |
@@ -37,7 +37,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 | Unit | Equal | Changed by Complete | Open | Ideas | Never | Tried |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [adventure_frame](#adventure_frame) | 75 | 45 | 22 | 13 | 0 | 9 |
+| [adventure_frame](#adventure_frame) | 76 | 45 | 21 | 13 | 0 | 8 |
 | [battlefield](#battlefield) | 202 | 56 | 15 | 11 | 0 | 4 |
 | [adventure_ai](#adventure_ai) | 134 | 21 | 12 | 11 | 1 | 0 |
 | [adventure_map](#adventure_map) | 259 | 45 | 8 | 7 | 0 | 1 |
@@ -174,7 +174,6 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 - **tried** `t_adventure_frame::autosave_game()`<br>adventure_frame.cpp; 0x48a bytes, there 0x49e; 65 calls, there 64; frame, signature, ?; unchanged in: 2.2<br>tried 2026-12-25: compiled with a plain pointer to the saved combat for write: 64 calls each; what is left is the frame alone: directory, this_turn and last_turn lie beyond 0x80 in 2002 (3 bytes at each use) and old_file too (three uses, 9 bytes, in one statement); untried: none
 - **tried** `t_adventure_frame::do_end_game_dialogs()`<br>adventure_frame.cpp; 0x3f5 bytes, there 0x449; 49 calls, there 54; ?, signature, frame; unchanged in: offsets in 2.2<br>tried 2026-12-25: compiled with the session as local pointer and as third argument of the new frame: 54 calls each; what is left is the frame alone: scores lies nearer (-3) and the map beyond 0x80 (3 at each of its uses); untried: none
 - **tried** `write_saved_game(t_window *, t_adventure_map *, t_saved_combat *)`<br>adventure_frame.cpp; 0x47f bytes, there 0x488; 52 calls, there 51; frame, signature, ?; unchanged in: 2.2<br>tried 2026-12-25: compiled with a plain pointer to the saved combat for write and ok_dialog without its fourth argument: 51 calls each; what is left is the frame alone: file_name and text lie beyond 0x80 in 2002 (3 bytes at each use, eleven places); untried: none
-- **tried** `t_adventure_frame::do_save_and_quit(t_button *)`<br>adventure_frame.cpp; 0x56 bytes, there 0x4c; 6 calls, there 5; ?; unchanged in: 2.2<br>tried 2026-12-26: if (save_game()) do_quit(0); is equal to 2002 and exact in 1.1 and Complete, where do_quit is expanded (its body is net_drop(0) and exit(0)); untried: none, it only has to be put in, adventure_frame was closed that day
 - **tried** `t_adventure_frame::process_arriving_caravans_generate_external_armies(t_town_list &, int &, t_town_list &, int &, std::list<t_counted_ptr<t_army> > &)`<br>adventure_frame.cpp; 0x481 bytes, there 0x47e; 55 calls; ?; unchanged in: 2.2<br>tried 2026-12-25: form of 2002 up to the armies outside: the assert was lost; open: the places of the flags on the stack; compiled: the 55 calls agree, left one difference of 3 bytes, a place in the frame; untried: none
 - **ideas** `t_adventure_frame::evaluate_victory_condition()`<br>adventure_frame.cpp; 0xe29 bytes, there 0x92e; 186 calls, there 126; signature, ?; unchanged in: 2.2<br>26 December: with an i of its own in each loop Complete and the Chinese edition get other code; j may stand in its loops, and i behind text. untried: a variable beside them that nothing reads, for the place that 2002 has there
 - **ideas** `t_adventure_frame::set_resolution(int)`<br>adventure_frame.cpp; 0x26f7 bytes, there 0x254d; 402 calls, there 369; frame, class, ?, registers, signature; unchanged in: -<br>tried 2026-12-25: not compiled in the form of 2002: read by order of the calls only. The scroll window for the day, the timer, the handler of the army window and the last loop over the windows are of Complete; 2002 fetches the bitmaps with two calls instead of three for each of the three sizes and copies the icons in a loop of its own at the beginning. untried: the function without the four parts of Complete, then the bitmaps through a bitmap cache of one call

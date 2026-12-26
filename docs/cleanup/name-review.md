@@ -8,7 +8,7 @@ table and not a parameter or a local is the original one. The rules for choosing
 <!-- names:start -->
 | Kind | All | Proven | Ours, with a hint | Ours, without |
 | --- | ---: | ---: | ---: | ---: |
-| functions | 10,066 | 9,100 | 45 | 921 |
+| functions | 10,068 | 9,103 | 45 | 920 |
 | classes | 1,712 | 1,557 | 0 | 155 |
 | enumerations | 153 | 100 | 0 | 53 |
 | values of enumerations | 2,557 | 6 | 1,523 | 1,028 |

@@ -170,6 +170,20 @@ name; what that object needs goes to the end of the list. That gives the same or
   So the number is no count of lost functions, neither of GameSpy's nor of SmartHeap's. GameSpy's three certain files have 47 to 51
   functions, five files with the two tables 72 to 85, and seven with `gserver.c` and `gcdkeyc.c` 98 to 114; the choices fit all
   three.
+- **The choices do not say where our list is wrong** (tried on 25 and 26 December 2026, with LINK's calculation turned round: which entries
+  would give the choices of the original?).
+  - Entries at GameSpy's place alone cannot do it. For any number up to 230 none stands out, and a direct search with 60 to 300 invented
+    functions gets at most 474 of 753 choices right; chance gives 264, and the same search on shuffled choices up to 402.
+  - The calculation works only when the rest of the list is right. In our eleventh image, with 60 functions hidden at one place, it finds
+    811 of 882 choices, 636 with two errors elsewhere and 479 with twenty. By that measure our list for Complete has many small errors,
+    perhaps a hundred.
+  - One correction after the other cannot be judged by the choices either. In a planted case with 20 errors the number of right choices stays
+    at chance until nearly the last error is gone: 303, 345, 328, 352, 387, and then 882.
+  - So nothing speaks for or against a single function here: neither for one size of GameSpy's part, nor against six writers of actor_sequence,
+    adv_actor_model_definition and adv_object_model that 2002 had.
+  - The first cut of the original's list is probably a function of 16 bytes without relocations in creature_stack, near our middle.
+  - It is worth another try after a large correction of the list: a single sharp peak for the unknown number at GameSpy's place, with 0 to 110
+    beside the 47, would show that everything else is right.
 - **The libraries and the kinds of entry are complete.** LINK's own log of our eleventh image names every choice it made, and our
   calculation gives 882 of 882. With one entry of a library left out it gives 362 to 378. So LINK's list holds sections of code only:
   no strings, tables of virtual functions or type descriptions, and nothing for the 204 imports of Windows' libraries.

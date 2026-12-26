@@ -287,7 +287,7 @@ as well, so its answers count. It refutes no chosen form, and it takes and refus
 a table below names that one, both refuse. Only `t_new_map_dialog::create_controls` and `menu_click` have an older text there and
 decide nothing.
 
-The 1.x of January 2003 was not asked: its compiler (build 9044) is not at hand. It has `/Gr`, and Complete's compiler gives only 1,123
+The 1.x of January 2003 was not asked. It needs the C2 of the Processor Pack (build 9044) and `/Gr`; Complete's compiler gives only 1,123
 of the 2,210 functions there that Complete and 2.2 share, where 1.1 has 2,103 of 2,619.
 
 **Another form than the chosen one is right:**

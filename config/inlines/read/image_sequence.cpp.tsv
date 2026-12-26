@@ -7,7 +7,7 @@ name	hash	note
 -::t_bitmap_group_offsetter::t_bitmap_group_offsetter(t_bitmap_group_24 &, const t_screen_point &)	47872cbc9f7f	equal to 2002
 -::t_bitmap_group_offsetter::~t_bitmap_group_offsetter()	3b7845dbbff5	equal to 2002
 -::t_layer_info::t_layer_info()	9e9e720e717b	equal to 2002
-t_image_sequence::t_image_sequence(const t_image_sequence_24 &, const t_screen_point &)	18bc15fd7186	compiled without caluate_frame_rect_lists(), which is Complete's: equal, 20 calls
+t_image_sequence::t_image_sequence(const t_image_sequence_24 &, const t_screen_point &)	9570d0330759	tried 2026-12-26: caluate_frame_rect_lists() is not called here: without it equal to 2002, and exact with SP5 and with the compiler of the Chinese edition; in the source now. Before it was taken for a change of Complete; before: compiled without caluate_frame_rect_lists(), which is Complete's: equal, 20 calls
 t_image_sequence::t_image_sequence(const t_image_sequence_24 &, double, const t_screen_point &)	0ebc15db1ce2	equal to 2002
 t_image_sequence_24::read(std::streambuf &)	488f87774248	equal to 2002
 t_image_sequence_24::read_version(std::streambuf &, int, std::string *)	594e0bc09001	equal to 2002

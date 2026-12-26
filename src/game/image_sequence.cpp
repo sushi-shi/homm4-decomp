@@ -401,8 +401,7 @@ void t_image_sequence_base_base::resync_frames()
 	}
 }
 
-// Evidence: the inlining budget of the constructor at 0x00749ec0 holds a call that leaves no code.
-// In the debug build, where this function has no statement either, only set_frames calls it.
+// Evidence: the debug build has it, without a statement too, and only set_frames calls it there.
 void t_image_sequence_base_base::caluate_frame_rect_lists()
 {
 }
@@ -585,7 +584,6 @@ t_image_sequence::t_image_sequence(t_image_sequence_24 const& sequence, t_screen
 	m_sequence_type = sequence.get_sequence_type();
 	m_base_frame = sequence.get_base_frame();
 	m_base_shadow = sequence.get_base_shadow();
-	caluate_frame_rect_lists();
 }
 
 // Retail bug: the rectangles hold the scaled frames only, without the base frame

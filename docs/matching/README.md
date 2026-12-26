@@ -1521,8 +1521,9 @@ kinds, and the unit's own source is the only file that they would stand in:
 
 What does not move a class: comments, empty lines, `VA(...)` and `DATA(...)`, the length of a name (hardly), a header read again, a name
 that the unit knows already, a name in `precompiled.h` that neither the unit nor the compiler itself uses, and of the options `/W3`,
-`/FD`, `/Fd`, `/FR`, `/FAs`, `/Gy` and `/D`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
-in another place; the folders of `INCLUDE`; `/MD` and `/Zi`.
+`/FD`, `/Fd`, `/FR`, `/FAs` and `/Gy`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
+in another place; the folders of `INCLUDE`; `/MD` and `/Zi`; and a macro that `/D` defines, which is a name like another: one `/DCUT=0` moved the mark of
+`battlefield` from one class to another.
 
 The table is `build/order/states.tsv`, a line for each unit whose order the original shows. `needs` is `right`, `solved` with the state beside
 it, `open`, or `header`: the class with the mark is none of those that the unit names, so the original read a header more. With units as

@@ -4,7 +4,8 @@
  *
  * - strncpy, _strdup, tolower and strchr: proven. Their objects stand in this order in front of clock's, and nobody else
  *   named them earlier.
- * - send, recv and WSAGetLastError: met and dropped by the original's LINK; only their number is known, the names are chosen.
+ * - send, recv and __WSAFDIsSet: met and dropped by the original's LINK; only their number is known. The names are chosen: the
+ *   published gserverlist.c calls all three (docs/reference/linked-objects.md).
  * - strdup, the old name of _strdup, and qsort: the Rich header counts one alias of OLDNAMES.LIB and one object of the runtime more
  *   than all others need, and the object left nothing in the program. Both names are chosen; the published darray.c calls qsort.
  * - 1,820 bytes: what the two other files leave of the 2,876 between windows_game and SmartHeap. That one file has them is chosen.
@@ -20,6 +21,6 @@
 #pragma comment(linker, "/include:_strdup")
 #pragma comment(linker, "/include:_send@16")
 #pragma comment(linker, "/include:_recv@16")
-#pragma comment(linker, "/include:_WSAGetLastError@0")
+#pragma comment(linker, "/include:___WSAFDIsSet@8")
 
 char g_rest[1820] = {0};

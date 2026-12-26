@@ -6451,7 +6451,7 @@ void t_adventure_map::store_carry_out_data()
 			is_human_found = true;
 		}
 
-		t_creature_stack_set                 stacks = build_creature_stack_set(*this, player_number);
+		t_creature_stack_set const&          stacks = build_creature_stack_set(*this, player_number);
 		t_creature_stack_set::const_iterator end = stacks.end();
 		t_creature_stack_set::const_iterator i = stacks.begin();
 
@@ -6474,6 +6474,8 @@ void t_adventure_map::store_carry_out_data()
 			}
 			else if (is_first_human || m_can_choose_position)
 			{
+				assert(stack.get_creature() != 0);
+
 				t_creature const& creature = *stack.get_creature();
 
 				add_artifacts_to_carryover_data(creature, m_carry_out_artifacts, player,

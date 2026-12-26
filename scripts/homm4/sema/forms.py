@@ -101,7 +101,10 @@ def declared(one: Target) -> tuple[Path, int, str]:
             fitting = [found for found in re.finditer(rf"[^;{{}}:]*(?<![\w~]){re.escape(one.word)}\s*\([^;{{}}]*;", text[match.end():end])]
             fitting = same(one, fitting, lambda found: found[0])
             if len(fitting) == 1:
-                return path, match.end() + fitting[0].end(), fitting[0][0]
+                begin, last = match.end() + fitting[0].start(), match.end() + fitting[0].end()
+                if "//" in text[text.rfind("\n", 0, begin) + 1:begin]:  # behind the colon of a comment
+                    begin = text.index("\n", begin)
+                return path, last, text[begin:last]
     return die(f"{one.title}: its declaration was not found")
 
 

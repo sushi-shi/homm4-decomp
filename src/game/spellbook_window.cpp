@@ -782,8 +782,10 @@ void t_spellbook_window::add_artifact(t_artifact const& artifact, t_artifact_slo
 					if (m_spells[j].potion_count == 0)
 						continue;
 					m_spells[j].potion_count++;
+					return;
 				}
-				else if (m_spells[j].spell_points < spell_points)
+				assert(slot != k_artifact_slot_none);
+				if (m_spells[j].spell_points < spell_points)
 					m_spells[j] = t_spellbook_window_data(spell, spell_points, max_spell_points, slot);
 				return;
 			}

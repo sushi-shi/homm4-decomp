@@ -14,12 +14,19 @@
 #include "interface_help.h"
 #include "material_names.h"
 #include "portrait_size.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing uses these names. With them the type
+// information and the adjustors of this file stand in the original's order.
+typedef int q_1_name;
 #include "random.h"
 #include "scrollbar.h"
 #include "skill_icon.h"
 #include "standard_fonts.h"
 #include "text_edit_window.h"
 #include "toggle_button.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing uses these names. With them the type
+// information and the adjustors of this file stand in the original's order.
+extern int q_2_name, q_3_name, q_4_name, q_5_name, q_6_name, q_7_name, q_8_name, q_9_name, q_10_name, q_11_name,
+    q_12_name, q_13_name;
 #include "town_properties.h"
 
 DATA_AT(0x00abdc80)

@@ -61,7 +61,6 @@ source of 2002. No line changes the code of a function or brings an initializer.
 
 | Include | Unit | What it gives | What is known |
 | --- | --- | --- | --- |
-| `external_resource.h` | `adv_actor_model_cache` | the mark is on `t_abstract_resource_cache_data<t_adv_actor_model_definition>` | chance 2% |
 | `artifact_spell_icon.h` | `basic_dialog` | the mark is on `t_abstract_resource_cache_data<t_dialog_box_bitmaps>` | the mark is right in a narrow range of states only: with 12 to 108 plain names more in front it is wrong with this line, and so it was with `bitmap_layer_cache.h`, which stood here until a member of `basic_dialog.h` got another type (26 December). Of 40 small headers that the unit does not read, 10 give the mark at their place in the alphabet. The original names `t_dialog_box_cache` or its base earlier than ours; the header that does it is not known: the unit's own `dialog_box_cache.h` gives the mark at five other places of the list, and as an include of `dialog_box.h` it does not |
 | `class t_dialog_box_cache;` | `basic_dialog` | in front of `artifact_icon.h`, with the include above: the type information and the adjustors of the unit in the order of the original (8 sections stood elsewhere on the frozen headers of 26 December) | calculated by `homm4 order --states`; without the include above only 15 plain names do it. The original names this class or its base earlier than our headers do ([the last step](../todos/last-step.md)) |
 | `t_named_class_1` | `town_window` | a row of ten typedefs and two forward declarations behind the includes: each class whose adjustor the original has in a known place is named once, in that order (6 adjustors stood elsewhere) | the classes are made together by the bodies of templates at the end of the file, where no declaration can stand between them; `homm4 order --states` finds no smaller state. It says what to look for: something in the original that names these classes in this order |
@@ -94,6 +93,28 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `conservatory_spell_counts.h` | `new_map_dialog` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `dialog_high_score.h` | `new_map_options_dialog` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `actor_model.h` | `sanctuary` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `t_bitmap_group_base` | `actor_sequence_cache` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 8: class t_bitmap_group_base; |
+| `t_combat_action_message_displayer` | `cloud_animation` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_combat_action_message_displayer; |
+| `t_script_context_global` | `combat_window` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 6: struct t_script_context_global; |
+| `t_paletted_16_layer` | `compound_object_model` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 2: class t_paletted_16_layer; |
+| `t_creature` | `creature` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_creature; |
+| `t_bitmap_group` | `dialog_blacksmith` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_bitmap_group; |
+| `t_guild_spell` | `dialog_caravan_creation` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 12: struct t_guild_spell; |
+| `t_shared_ptr_base` | `dialog_coliseum` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_shared_ptr_base; |
+| `t_adventure_object_memory_cache` | `dialog_school_of_magic` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_adventure_object_memory_cache; |
+| `t_adventure_tile_vertex` | `dialog_view_world` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 7: class t_adventure_tile_vertex; |
+| `t_timed_bonus` | `mage_guild_window` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: struct t_timed_bonus; |
+| `foreign_creature_array_window_controls.h` | `adv_actor_model_cache` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `q_1_name` | `adv_artifact_pile` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 3 |
+| `q_1_name` | `army_dialog_base` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 2 |
+| `q_1_name` | `chat_window` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 5 |
+| `q_1_name` | `combat_spell` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 19 |
+| `q_1_name` | `dialog_garrison` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 13 |
+| `q_1_name` | `magic_mirror` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 3 |
+| `q_2_name` | `hire_hero_dialog` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 23 |
+| `q_1_name` | `hire_hero_dialog` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: so many plain names in front of line 17 |
+| `t_adv_travelers_backpack` | `adv_mages_chest` | the order of type information and adjustors | the classes of the unit's own header named in front of it, in the original's order: their records lie in this order then, whatever the header takes between them |
+| `t_bitmap_layer` | `actor_sequence` | the order of type information and adjustors | the classes of the unit's own header named in front of it, in the original's order: their records lie in this order then, whatever the header takes between them |
 
 ## Placeholders of the link
 

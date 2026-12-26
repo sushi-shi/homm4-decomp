@@ -9,6 +9,7 @@
 #include <functional>
 #include "map_point_2d.h"
 #include "map_point_3d.h"
+#include "streambuf_operators.h"
 
 struct t_level_map_point_2d : public t_map_point_2d
 {
@@ -156,6 +157,29 @@ inline t_adv_map_point operator-(t_adv_map_point const& left, t_level_map_point_
 
 	result -= right;
 	return result;
+}
+
+// Binary reading and writing: row, column and level as integers of 32 bits, and if it is on a bridge.
+//
+// Evidence: in the abstract_town of the debug build put<bool> and get<bool> stand in front of what
+// adventure_object_memory_cache.h names. So these functions, the only inline ones with both, are read
+// before that header, and the one that writes comes first.
+inline std::streambuf& operator<<(std::streambuf& stream, t_adv_map_point const& point)
+{
+	put<long>(stream, point.row);
+	put<long>(stream, point.column);
+	put<long>(stream, point.level);
+	put(stream, point.on_bridge);
+	return stream;
+}
+
+inline std::streambuf& operator>>(std::streambuf& stream, t_adv_map_point& point)
+{
+	point.row = get<long>(stream);
+	point.column = get<long>(stream);
+	point.level = get<long>(stream);
+	point.on_bridge = get<bool>(stream);
+	return stream;
 }
 
 #endif

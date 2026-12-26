@@ -1123,7 +1123,8 @@ int t_creature_array::get_movement(bool at_sea) const
 			continue;
 
 		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
-		int   movement = stack.get_raw_adventure_movement_left() * modifier + 0.5;
+		float raw_movement = stack.get_raw_adventure_movement_left();
+		int   movement = raw_movement * modifier + 0.5;
 
 		if (first || result > movement)
 			result = movement;
@@ -1149,7 +1150,8 @@ int t_creature_array::get_max_movement(bool at_sea) const
 			continue;
 
 		float modifier = stack.get_adventure_movement_modifier(bonus, multiplier, fastest_movement);
-		int   movement = stack.get_raw_adventure_movement() * modifier + 0.5;
+		float raw_movement = stack.get_raw_adventure_movement();
+		int   movement = raw_movement * modifier + 0.5;
 
 		if (first || result > movement)
 			result = movement;

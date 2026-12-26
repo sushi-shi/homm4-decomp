@@ -2,6 +2,9 @@
 
 #include "sanctuary.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information and the adjustors of this file stand in the original's order.
+#include "actor_model.h"
 #include "adventure_frame.h"
 #include "adventure_frame_listener.h"
 #include "adventure_map.h"

@@ -8,6 +8,9 @@
 
 #include "adv_object_type.h"
 #include "adv_object_type_properties.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information and the adjustors of this file stand in the original's order.
+#include "diff.h"
 #include "enum_operators.h"
 #include "pointer_cache.h"
 #include "string_insensitive_compare.h"

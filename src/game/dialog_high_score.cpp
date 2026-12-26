@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "dialog_high_score.h"
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
@@ -10,6 +8,8 @@
 #include "button.h"
 #include "button_cache.h"
 #include "creature_traits.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "dialog_high_score.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "high_scores.h"

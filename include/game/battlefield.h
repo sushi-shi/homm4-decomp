@@ -13,8 +13,9 @@
 #include <vector>
 
 // Evidence: t_rational<int> is completed in front of the list of combat objects, and it and
-// t_cached_ptr<t_combat_actor_model> in front of and behind the maps of ai_combat_data_cache.h: in
-// the debug build of battlefield the operators of the rational stand in front of the members of that list.
+// t_cached_ptr<t_combat_actor_model> in front of and behind the maps of
+// ai_combat_data_cache.h: in the debug build of battlefield the operators of the rational
+// stand in front of the members of that list.
 #include "battlefield_metrics.h"
 #include "abstract_combat_object.h"
 #include "ai_combat_data_cache.h"

@@ -1,7 +1,8 @@
 #include "precompiled.h"
-#include "attackable_obstacle.h"
 
+// Chosen for the match, not proven: the place of this line among the others.
 #include "battlefield.h"
+#include "attackable_obstacle.h"
 #include "battlefield_size.h"
 #include "combat_reader.h"
 #include "compound_object_model.h"
@@ -100,8 +101,8 @@ void t_attackable_obstacle::place(t_battlefield& battlefield, t_map_point_2d con
 
 	t_compound_object::place(battlefield, position);
 	size = m_model->get_footprint_size();
-	// Chosen for the match, not proven: 2002 has 18 bytes more between here and the loop, as three
-	// numbers kept in locals have; which ones, and the names, are ours.
+	// Chosen for the match, not proven: the debug build has 18 bytes more between here and the
+	// loop, as three numbers kept in locals have; which ones, and the names, are ours.
 	int length = m_segments[0]->get_footprint_size();
 
 	segment_size = length;

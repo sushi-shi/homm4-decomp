@@ -1,9 +1,9 @@
 #include "precompiled.h"
-#include "battlefield_terrain_map.h"
-
 #include <stdlib.h>
 
 #include "battlefield_size.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "battlefield_terrain_map.h"
 #include "direction.h"
 #include "enum_operators.h"
 #include "isometric_map.h"

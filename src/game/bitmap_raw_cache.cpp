@@ -1,10 +1,10 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
+class t_progress_handler;
+
 #include "bitmap_raw_cache.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information calls t_bitmap_raw_cache_data ambiguous, as the original does.
-#include "constructor_failure.h"
 
 VA(0x00599a40, 0x6)
 char const* t_bitmap_raw_cache_data::get_prefix() const

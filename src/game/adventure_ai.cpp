@@ -1,5 +1,9 @@
 #include "precompiled.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this name, nor the headers
+// random_monster_experience.h and spell_set.h below. With the three lines the type information and
+// the adjustors stand in the order of the original.
+class t_expression_context_town;
 #include "adventure_ai.h"
 
 #include <algorithm>
@@ -53,11 +57,13 @@
 #include "profile.h"
 #include "progress_bar.h"
 #include "random.h"
+#include "random_monster_experience.h"
 #include "replace_keywords.h"
 #include "shared_ptr.h"
 #include "simple_dialog.h"
 #include "simulated_combat.h"
 #include "spell_properties.h"
+#include "spell_set.h"
 #include "static_vector.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
@@ -3406,7 +3412,7 @@ void t_ai_army_builder::add_creature(t_creature_stack const& stack)
 VA(0x00485430, 0x228)
 bool t_ai_army_builder::merge_with_existing_data(t_creature_stack const& stack)
 {
-	// Chosen for the match, not proven: 2002 has 15 bytes here that nothing
+	// Chosen for the match, not proven: the debug build has 15 bytes here that nothing
 	// reads; the names are ours.
 	int  index = 0;
 	bool is_hero = false;
@@ -3926,7 +3932,7 @@ void get_town_production_options(t_town const* town, std::vector<t_production_op
 			t_creature_traits const& creature = get_traits(type);
 			t_material_array const&  cost = creature.cost;
 			int                      count = 0;
-			// Chosen for the match, not proven: 2002 has 7 bytes here that nothing
+			// Chosen for the match, not proven: the debug build has 7 bytes here that nothing
 			// reads; the names are ours.
 			int                      index = 0;
 

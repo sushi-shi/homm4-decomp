@@ -19,9 +19,9 @@ authoritative. Supply your own executables.
 **Windows `heroes4.exe`: 100.00% matched (MAX)**
 
 - Functions exact: 23,570 / 23,570 (100.00%), 100.00% of the code by size
-- Not solved: 8 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 17.07% of the file identical to the original at the same offsets (1,175,955 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-26 from 5a50e87b0
-- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered structure goes into the source and shortens its tables (921 choices among equal functions, 16 checksums, 886 sections moved inside their objects, 14 marks of the type information): no byte is wrong, linked 2026-12-26 from 5bb770d45 and 534 older objects. 25,632 bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy
+- Not solved: 5 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
+- Linked executable: 16.89% of the file identical to the original at the same offsets (1,163,406 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-26 from 5bb770d45
+- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered structure goes into the source and shortens its tables (921 choices among equal functions, 16 checksums, 886 sections moved inside their objects, 14 marks of the type information): no byte is wrong, linked 2026-12-26 from 5bb770d45. 25,632 bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy
 
 <details><summary>Details</summary>
 
@@ -29,10 +29,10 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,569 |   99.99% | last measured score                            |
+| CUR   |          23,570 |  100.00% | last measured score                            |
 | MAX   |          23,570 |  100.00% | best result for each function's current source |
 
-**Linked executable and the original** (linked 2026-12-26 from 5a50e87b0): each section byte for byte at the same file offset, so one
+**Linked executable and the original** (linked 2026-12-26 from 5bb770d45): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
 original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was
 changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.
@@ -40,11 +40,11 @@ changed in the file later. GOG also wrote `.rsrc` anew; there the section of the
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
 | headers    |         4,092 / 4,096 |    99.90% |                      4,096 / 4,096 |                                  |
-| `.text`    |   317,633 / 5,697,536 |     5.57% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,226 (differs) |
-| `.rdata`   |     766,889 / 876,544 |    87.49% |                  876,544 / 876,544 |                873,690 / 873,690 |
-| `.data`    |      75,053 / 294,912 |    25.44% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
+| `.text`    |   307,267 / 5,697,536 |     5.39% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,226 (differs) |
+| `.rdata`   |     764,789 / 876,544 |    87.25% |                  876,544 / 876,544 |                873,690 / 873,690 |
+| `.data`    |      74,970 / 294,912 |    25.42% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
 | `.rsrc`    |       12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 1,175,955 / 6,885,376 |    17.07% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 1,163,406 / 6,885,376 |    16.89% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -60,9 +60,9 @@ called. What of this is proven, what only GameSpy's own kit shows and what is ch
 
 | Section  |              Equal |         Unknown |     Different |      Stand-ins |
 | :------- | -----------------: | --------------: | ------------: | -------------: |
-| `.text`  | 5,554,149 (97.54%) | 106,299 (1.86%) | 9,378 (0.16%) | 24,368 (0.42%) |
-| `.rdata` |   863,628 (98.84%) |   8,634 (0.98%) | 1,280 (0.14%) |    148 (0.01%) |
-| `.data`  |   277,790 (94.19%) |  15,264 (5.17%) |   742 (0.25%) |  1,116 (0.37%) |
+| `.text`  | 5,556,370 (97.57%) | 106,299 (1.86%) | 7,157 (0.12%) | 24,368 (0.42%) |
+| `.rdata` |   863,801 (98.86%) |   8,634 (0.98%) | 1,107 (0.12%) |    148 (0.01%) |
+| `.data`  |   277,782 (94.19%) |  15,264 (5.17%) |   750 (0.25%) |  1,116 (0.37%) |
 
 | Module       | Units |       Functions exact MAX | Fuzzy MAX |
 | :----------- | ----: | ------------------------: | --------: |

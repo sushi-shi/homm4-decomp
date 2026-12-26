@@ -277,8 +277,18 @@ So look in this order:
 
 Where several forms gave Complete's bytes, one was chosen, and a comment at the function says so. Each program has its own compiler,
 its own flags or an older state of the other functions, so each has another budget at the same place. On 26 December 2026 the known
-forms of these places were compiled for seven programs: Complete, the Chinese edition, 2.2, 1.1, 1.0, the campaign editor and the
-debug build. The Polish edition (Service Pack 4) has Complete's own code at every one of them, so it adds nothing.
+forms of these places were compiled for eight programs: Complete, the Chinese edition, the English and the Traditional Chinese 2.2,
+1.1, 1.0, the campaign editor and the debug build. The Polish edition (Service Pack 4) has Complete's own code at every one of them, so
+it adds nothing.
+
+The Traditional Chinese 2.2 has the text of the English 2.2 and the compiler of the Chinese 3.0, both with the game's flags. In the 26
+units with these places 2,961 functions are equal in Complete, the Chinese edition and the English 2.2, and all of them are equal there
+as well, so its answers count. It refutes no chosen form, and it takes and refuses each other form as the Chinese edition does: where
+a table below names that one, both refuse. Only `t_new_map_dialog::create_controls` and `menu_click` have an older text there and
+decide nothing.
+
+The 1.x of January 2003 was not asked: its compiler (build 9044) is not at hand. It has `/Gr`, and Complete's compiler gives only 1,123
+of the 2,210 functions there that Complete and 2.2 share, where 1.1 has 2,103 of 2,619.
 
 **Another form than the chosen one is right:**
 
@@ -293,8 +303,8 @@ debug build. The Polish edition (Service Pack 4) has Complete's own code at ever
 
 | Function | The form | What refuses the others |
 |---|---|---|
-| `t_attack::resolve` 0x553440 | names for the ids of both creatures in front of four rolls | Complete, the Chinese edition and 2.2, if one of the four stands in its call |
-| `t_combat_results_listener::apply_results` 0x610780 | the local `is_over` | both editions of 3.0, for seven spellings with the call in the condition |
+| `t_attack::resolve` 0x553440 | names for the ids of both creatures in front of four rolls | both editions of 3.0 and of 2.2, if one of the four stands in its call |
+| `t_combat_results_listener::apply_results` 0x610780 | the local `is_over` | both editions of 3.0 and of 2.2, for eight spellings with the call in the condition |
 | `t_combat_creature::append_handler` 0x5f4660 | the closing `return;` | all five releases, for five other forms |
 | `t_summon_obstacle::execute` 0x87a770 | `!total` | Complete and 2.2; the debug build takes `total == 0`, too |
 | `t_adventure_enemy_marker::mark_enemies` 0x498460 | parentheses at both iterators | the Chinese edition |
@@ -303,12 +313,13 @@ debug build. The Polish edition (Service Pack 4) has Complete's own code at ever
 | `t_new_map_dialog::create_controls` 0x7b3ce0 | `m_background` and `m_grid` are `t_window` | both editions of 3.0 |
 | `t_adventure_frame::replay_turn_finish` 0x4bb8e0 | the last test has no `!= 0` | both editions of 3.0 and 2.2, in `new_campaign`, which copies it |
 | `t_adventure_frame::menu_click` 0x4bd620 | the local `is_network` | both editions of 3.0, for the call in the condition |
+| `t_adventure_tile::is_blocked` 0x47dca0 | the `else` | its place in all six games: without the `else`, or with braces or `== false` instead, `get_point_indices` copies it, and it stands elsewhere |
 
 **Several forms fit every program that has the function.** The comments name them, so nobody has to ask again: `mark_gate`,
 `give_hero_gem_bonus`, `do_apply_lighting`, `t_town::read`, `update_text_and_creators`, `t_dialog_caravan_creation::init_dialog`,
 `t_player::read`, `create_artifacts` of the creature banks, `assign_global_id`, `record_placement_event`, `should_retreat`,
 `t_battlefield::initialize`, `choose_skill`, `buy_clicked` of the seminary, `display_skill`, `create_spell_icons`,
-`t_adventure_tile::is_blocked`, `t_vector_set::insert`, `compute_tile_point_margin_type`, the carry-over of a campaign 0x5aa960,
+`t_vector_set::insert`, `compute_tile_point_margin_type`, the carry-over of a campaign 0x5aa960,
 the options of a new map 0x7c1e20, `t_game::initialize` in heroes4.cpp, the place of `i` and `j` in `evaluate_victory_condition`, and the
 four edges of the border (`draw_bottom_edge` and its neighbours).
 
@@ -319,6 +330,10 @@ four edges of the border (`draw_bottom_edge` and its neighbours).
 
 What helped:
 
+- **Ask for the place, too.** A form that changes no code can still move a function in the object, as in `is_blocked`. Leave out the
+  thunks: their order follows addresses in the compiler's memory, and forms that have nothing to do with it change it.
+- **Functions that one caller copies share its budget.** `assign_global_id` and `record_placement_event` both stand in `place_object`:
+  braces in the one pay for the missing `else` of the other. So try a refused form again with the others a little dearer.
 - **Begin with the text that is equal to the debug build** and ask how many tuples the releases want on top
   (`homm4 vc6 predict-inline`). Then look for a type or a conversion. The progress bar and both functions of the map renderer were
   found so: their chosen forms had moved away from the debug build to win those tuples.

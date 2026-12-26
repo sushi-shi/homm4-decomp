@@ -584,9 +584,9 @@ t_counted_ptr<t_carryover_data> t_multi_scenario_campaign_file_header::create_ca
 // Evidence: the frame has two bytes for `bytes`. Of the forms that leave the same code the
 // function needs some that cost the inliner 15 to 25 tuples more than the results of the calls
 // used at once: the names mode and count, `entry->` and the parentheses of contents are ours,
-// chosen by this sum alone. Without one of the two names or without the parentheses Complete and
-// the Chinese edition get other code; with braces at every `if` both take six texts that lack one,
-// two or all three of these. The older programs do not have the function.
+// chosen by this sum alone. Without one of the two names or without the parentheses both editions
+// of 3.0 and of 2.2 get other code; with braces at every `if` all four take six texts that lack
+// one, two or all three of these. 1.0 and 1.1 have neither the function nor the file.
 VA(0x005aa960, 0x89e)
 void t_multi_scenario_campaign_file_header::save_carryover_data(t_counted_ptr<t_carryover_data> data) const
 {

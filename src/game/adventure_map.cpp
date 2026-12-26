@@ -2234,8 +2234,8 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 // Evidence: the game has only the copies in place_object and remove_object. That an "else"
 // stands behind the first return is chosen, not proven. Without it Complete, 2.2, 1.1 and 1.0
 // would have another place_object, but braces round the return fit them as well; the Chinese
-// edition and the debug build fit all three. A single positive test fits neither the four nor
-// the debug build.
+// edition, the Traditional Chinese 2.2 and the debug build fit all three. A single positive test
+// fits neither the four nor the debug build.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -5876,9 +5876,9 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 }
 
 // Evidence: the game has only the copies in its callers. That an "else" stands behind the
-// return is chosen, not proven, as in assign_global_id: without it Complete, 2.2, 1.1 and 1.0
-// would have another place_object, but braces round the return fit them as well, and the others
-// fit all three.
+// return is chosen, not proven: without it, or with braces round the return in its place,
+// Complete, 2.2, 1.1 and 1.0 would have another place_object. But braces in assign_global_id,
+// which place_object copies too, pay for it as well. The others fit all of these.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)

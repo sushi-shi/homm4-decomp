@@ -3,23 +3,6 @@
 #include "kingdom_overview_window.h"
 
 #include "abbreviate_number.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose type information and adjustors the
-// original has in a known order are named here once, in that order; nothing uses these names.
-typedef t_add_2nd_handler_1<t_button*, t_army*> t_named_class_1;
-typedef t_bound_handler_1<t_kingdom_overview_window, t_button*> t_named_class_2;
-typedef t_bound_handler_2<t_kingdom_overview_window, t_scrollbar*, int> t_named_class_3;
-typedef t_bound_handler_3<t_kingdom_overview_window, t_button*, t_army*, int> t_named_class_4;
-class t_kingdom_overview_window;
-typedef t_abstract_function_3<void, t_button*, t_army*, int> t_named_class_5;
-typedef t_bound_handler_2<t_kingdom_overview_window, t_button*, int> t_named_class_6;
-typedef t_bound_handler_2<t_kingdom_overview_window, t_button*, t_town*> t_named_class_7;
-typedef t_abstract_function_2<void, t_button*, t_town*> t_named_class_8;
-typedef t_handler_base_2<t_button*, int> t_named_class_9;
-typedef t_bound_handler_2<t_kingdom_overview_window, t_button*, t_army*> t_named_class_10;
-typedef t_abstract_function_2<void, t_button*, t_army*> t_named_class_11;
-typedef t_add_2nd_handler_2<t_button*, t_army*, int> t_named_class_12;
-class t_center_map_window;
-typedef t_add_2nd_handler_1<t_button*, t_town*> t_named_class_13;
 #include "abstract_adventure_map.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"

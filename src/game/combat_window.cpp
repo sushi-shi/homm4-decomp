@@ -3,9 +3,6 @@
 // with the other player of a network game.
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the class is named once more here. With it the type
-// information and the adjustors of this file stand in the original's order.
-struct t_script_context_global;
 #include "combat_window.h"
 
 #include <algorithm>

@@ -1,9 +1,5 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the class is named once more here. With it the type
-// information and the adjustors of this file stand in the original's order.
-class t_shared_ptr_base;
-
 #include "dialog_coliseum.h"
 
 #include "adv_coliseum.h"

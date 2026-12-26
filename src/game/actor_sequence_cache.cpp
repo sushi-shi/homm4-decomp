@@ -5,9 +5,6 @@
 #include <map>
 
 #include "abstract_resource_cache.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the class is named once more here. With it the type
-// information and the adjustors of this file stand in the original's order.
-class t_bitmap_group_base;
 #include "actor_sequence.h"
 #include "shared_ptr.h"
 #include "string_insensitive_compare.h"

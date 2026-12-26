@@ -1,9 +1,8 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this line. With it the adjustors and
-// the type information stand in the order of the original.
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this line. With it
+// t_adv_dwelling::read is the original's.
 class t_window;
-
 #include "adv_dwelling.h"
 
 #include <vector>

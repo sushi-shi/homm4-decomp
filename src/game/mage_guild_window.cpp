@@ -1,9 +1,5 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the class is named once more here. With it the type
-// information and the adjustors of this file stand in the original's order.
-struct t_timed_bonus;
-
 #include "mage_guild_window.h"
 
 // Chosen for the match, not proven: the header of t_adventure_frame, which the constructor names

@@ -1,8 +1,5 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the adjustors
-// stand in the order of the original.
-#include "menu_commands.h"
 #include "quest_site.h"
 
 #include "adv_border_guard.h"

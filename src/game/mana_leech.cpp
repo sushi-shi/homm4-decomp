@@ -17,22 +17,6 @@
 DATA_AT(0x00abe548)
 static t_external_string const k_text_mana_leech("combat_action.mana_leech_ability");
 
-// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose type information and adjustors the
-// original has in a known order are named here once, in that order; nothing uses these names.
-typedef t_function_handler_3<void (__cdecl*)(t_counted_ptr<t_combat_creature>, t_map_point_2d, t_combat_action_message), t_counted_ptr<t_combat_creature>, t_map_point_2d, t_combat_action_message> t_named_class_1;
-typedef t_abstract_function_3<void, t_counted_ptr<t_combat_creature>, t_map_point_2d, t_combat_action_message> t_named_class_2;
-typedef t_add_3rd_handler_2<t_combat_creature&, t_combat_creature*, t_combat_action_message> t_named_class_3;
-typedef t_function_handler_3<void (__cdecl*)(t_counted_ptr<t_combat_creature>, t_map_point_2d, int), t_counted_ptr<t_combat_creature>, t_map_point_2d, int> t_named_class_4;
-typedef t_abstract_function_3<void, t_counted_ptr<t_combat_creature>, t_map_point_2d, int> t_named_class_5;
-typedef t_abstract_function_2<void, t_combat_creature&, t_combat_creature*> t_named_class_6;
-typedef t_handler_base_2<t_combat_creature&, t_combat_creature*> t_named_class_7;
-typedef t_discard_handler_1<t_combat_creature&> t_named_class_8;
-typedef t_add_3rd_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d, t_combat_action_message> t_named_class_9;
-typedef t_add_3rd_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d, int> t_named_class_10;
-typedef t_function_handler_3<void (__cdecl*)(t_combat_creature&, t_combat_creature*, t_combat_action_message), t_combat_creature&, t_combat_creature*, t_combat_action_message> t_named_class_11;
-typedef t_abstract_function_3<void, t_combat_creature&, t_combat_creature*, t_combat_action_message> t_named_class_12;
-typedef t_add_2nd_handler_1<t_combat_creature&, t_combat_creature*> t_named_class_13;
-
 // The enemy with the least resistance, and of these the nearest one.
 static t_combat_creature* find_leech_target(t_battlefield& battlefield, t_combat_creature& creature)
 {

@@ -7,9 +7,6 @@
 #include "adv_actor_model.h"
 #include "cache_base.h"
 #include "enum_operators.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information and the adjustors of this file stand in the original's order.
-#include "foreign_creature_array_window_controls.h"
 #include "hero_class_properties.h"
 #include "owned_ptr.h"
 #include "pointer_cache.h"

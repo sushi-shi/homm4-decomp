@@ -10,9 +10,6 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing uses these names. With them the type
-// information and the adjustors of this file stand in the original's order.
-extern int q_1_name, q_2_name, q_3_name, q_4_name, q_5_name;
 #include "button_cache.h"
 #include "creature_array.h"
 #include "creature_array_window.h"

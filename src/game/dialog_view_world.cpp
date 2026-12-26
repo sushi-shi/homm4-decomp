@@ -4,9 +4,6 @@
 
 #include "adv_object_icon_type.h"
 #include "adventure_frame.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the class is named once more here. With it the type
-// information and the adjustors of this file stand in the original's order.
-class t_adventure_tile_vertex;
 #include "adventure_map.h"
 #include "adventure_object.h"
 #include "bitmap_group_cache.h"

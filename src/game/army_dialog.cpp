@@ -3,20 +3,6 @@
 #include "adv_artifact_pile.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose type information and adjustors the
-// original has in a known order are named here once, in that order; nothing uses these names.
-class t_army_dialog;
-typedef t_bound_handler_1<t_army_dialog, t_button*> t_named_class_1;
-typedef t_bound_handler_3<t_army_dialog, t_creature_array_window::t_drag_drop_validate_data const&, bool&, t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&> > t_named_class_2;
-typedef t_bound_handler_1<t_army_dialog, t_army*> t_named_class_3;
-typedef t_abstract_function_3<void, t_creature_array_window::t_drag_drop_validate_data const&, bool&, t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&> > t_named_class_4;
-typedef t_bound_handler_1<t_army_dialog, int> t_named_class_5;
-typedef t_bound_handler<t_army_dialog> t_named_class_6;
-typedef t_abstract_function_1<void, int> t_named_class_7;
-typedef t_handler_base_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&> t_named_class_8;
-typedef t_add_3rd_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&, t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&> > t_named_class_9;
-typedef t_bound_handler_2<t_army_dialog, t_creature_array_window::t_drag_drop_validate_data const&, bool&> t_named_class_10;
-typedef t_abstract_function_2<void, t_creature_array_window::t_drag_drop_validate_data const&, bool&> t_named_class_11;
 #include "adventure_map_window.h"
 #include "adventure_tile.h"
 #include "army.h"

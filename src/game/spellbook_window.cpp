@@ -4,17 +4,6 @@
 
 #include "abstract_creature.h"
 #include "artifact.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose adjustors the original has in this
-// order are named here once, in that order, and behind them the bases of two; nothing uses these
-// names.
-typedef t_bound_handler_1<t_spellbook_window, t_button*> t_named_class_1;
-typedef t_bound_handler_2<t_spellbook_window, t_button*, int> t_named_class_2;
-typedef t_bound_handler_2<t_spellbook_window, t_button*, t_town_type> t_named_class_3;
-typedef t_bound_handler_2<t_spellbook_window, t_button*, t_spellbook_window_data const*> t_named_class_4;
-typedef t_bound_handler_1<t_spellbook_detail_window, t_button*> t_named_class_5;
-typedef t_add_2nd_handler_1<t_button*, t_town_type> t_named_class_6;
-typedef t_abstract_function_2<void, t_button*, t_town_type> t_named_class_7;
-typedef t_abstract_function_2<void, t_button*, t_spellbook_window_data const*> t_named_class_8;
 #include "artifact_icon.h"
 #include "artifact_props.h"
 #include "bitmap_group_cache.h"

@@ -100,21 +100,13 @@ int t_owned_adv_object::get_scouting_range() const
 
 // Half of the longer side of the object, and three cells more.
 //
-// Evidence: the debug build has a constant here and adds twice. How the three cells are divided
-// between the two, and the name of the constant, are ours.
+// Evidence: the size and the calls are those of the debug build only if size is a reference.
 VA(0x007d6e10, 0x3a)
 int t_owned_adv_object::compute_scouting_range() const
 {
-	t_map_point_2d size = get_footprint().get_size();
-	int const      k_extra_range = 2;
-	int            result;
+	t_map_point_2d const& size = get_footprint().get_size();
 
-	if (size.row > size.column)
-		result = size.row;
-	else
-		result = size.column;
-	result = result / 2 + 1;
-	return result + k_extra_range;
+	return __max(size.row, size.column) / 2 + 3;
 }
 
 VA(0x007d6e50, 0x27)

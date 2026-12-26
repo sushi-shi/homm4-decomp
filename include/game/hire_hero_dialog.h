@@ -11,6 +11,7 @@
 #include "default_heroes.h"
 #include "dialog_box.h"
 #include "hero_class.h"
+#include "text_window.h"
 
 #include <string>
 #include <vector>

@@ -471,7 +471,13 @@ What this decided about headers:
   `town` later than their `adv_object_model.h` stands with us: which header brought it there is not known.
 - A source does not always begin with its own header: `dialog_campaign` and `dialog_campaign_selection` have `tile_size.h` behind 15
   initializers, which is `adventure_map.h` with no other header in front of it. Their own headers stand in the alphabet.
-- `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
+- `adventure_ai.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`. It has the
+  classes `t_ai_army_builder` and `t_creature_purchaser`, in this order: all its readers have two numbers more in the debug build, those
+  of the map of `t_creature_purchaser`; while the class had a header of its own, only the readers of that header did not lack them.
+- `adventure_frame.h` had a header with an adventure object in front, for the units that include it first have three numbers more there:
+  those of `adventure_object_memory_cache.h` and `abstract_stationary_adv_object.h`. Which header it was the numbers do not say.
+- The debug build has no `t_adventure_frame_listener`, and `t_adventure_frame` has no `can_act`, `get_displayed_day` or
+  `get_displayed_player_number`. A source that needs `adventure_frame.h` only for these did not include it there, and its numbers differ.
 
 ### `<iostream>` without a use
 
@@ -618,6 +624,11 @@ text's key into one pattern and count how many of the names are in the order of 
 | the hot keys of five more windows | `k_hot_key_<key>` | 33 of 34 | - | unnamed namespace |
 | `can_cast` | `k_text_<verb>_<text>` | 39 of 47 | 24 | global |
 | `town_window`, the menu | `k_text_<key>` | 14 of 14 | - | global |
+| `town_window`, the mana vortex | `k_town_mana_vortex_<key>` | 8 of 8 | - | global |
+| `combat_spell`, the actions | `k_combat_action_<key>` | 4 of 4 | - | unnamed namespace, two others global |
+| `options_dialog`, the check boxes | `k_text_<key>` | 7 of 9 | - | unnamed namespace, four others global |
+| `puzzle_window` | `k_text_<key>` | 4 of 4 | - | unnamed namespace |
+| `dialog_caravan_initial` | `k_caravan_initial_<key>`, `k_hot_key_<key>`, `k_bitmaps` | 9 of 9 | - | unnamed namespace |
 
 `k_combat_action_cause_effect` of the debug build has the pattern of the last row. In `terrain` the names in order leave narrow
 gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrain_<kind>` fit, together 66 of 70. `k_might` and
@@ -633,6 +644,10 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   Every program holds the numbers of its namespaces, so the place of the block is known in each: that of `main_menu` stands at 377,
   989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
   front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
+- **No name is needed for that.** Two variables that change places between two programs cannot have the same scope, and the namespace
+  is one stretch in each program. Those two rules leave one answer for `options_dialog`, `adventure_ai`, `puzzle_window` and
+  `combat_spell`, and there the names fit only with the scope that they give: in `options_dialog` 7 of 9 are in order modulo 256.
+  A fault to avoid: a single variable that no global place fits is not proof that it is in the namespace. Its neighbours may be.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
 - **Turn the places as a control.** A search over 98 groups of variables (a unit's, a function's, a table's), with the plain forms of
@@ -1154,8 +1169,7 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **A list, map or vector of a header that comes too early with us**: a header of ours includes the other, where the original only
   declares its class and the sources include it. `creature_array.h` and `town.h` do not include the two caches of the computer
   player; the sources that use them do.
-- **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
-  `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **The classes that a source implements** stand in its own header, one behind the other: `adventure_ai.h` has five of them.
 - **Members of a class template that stand a round too early** are defined outside of the class in the original. This compiler takes no
   `typename t_base::t_name` in the result of such a function; a typedef in the class itself works (`t_overlay_adv_object_image_base`).
 - **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in

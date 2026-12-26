@@ -68,42 +68,18 @@ public:
 	void accept_creature_drag(t_drag_creature* drag, int slot);
 	void add(t_counted_ptr<t_creature_stack> stack, int slot, int cost, int transfer_charge);
 	void cancel_divide_mode();
-	void changed(t_creature_array_window_change_type change)
-	{
-		m_change_handler(change);
-	}
+	void changed(t_creature_array_window_change_type change);
 	void clear_slot(int slot);
 	void double_click(int slot);
-	bool in_divide_mode() const
-	{
-		return m_in_divide_mode;
-	}
-	t_creature_array const* get_army() const
-	{
-		return m_army;
-	}
-	t_creature_array* get_army()
-	{
-		return m_army;
-	}
-	t_handler_2<t_drag_drop_validate_data const&, bool&> get_drag_validate_handler() const
-	{
-		return m_drag_validate_handler;
-	}
+	bool in_divide_mode() const;
+	t_creature_array const* get_army() const;
+	t_creature_array* get_army();
+	t_handler_2<t_drag_drop_validate_data const&, bool&> get_drag_validate_handler() const;
 	int get_frame_height() const;
-	int get_selected_slot() const // below 0 without a selection
-	{
-		return m_selected_slot;
-	}
-	bool get_allow_drags() const
-	{
-		return m_allow_drags;
-	}
+	int get_selected_slot() const; // below 0 without a selection
+	bool get_allow_drags() const;
 	int  get_transfer_cost(t_creature_stack const& stack, t_creature_array const& other_army) const;
-	int  get_transfer_charge(int slot) const
-	{
-		return m_windows[slot].m_transfer_charge;
-	}
+	int  get_transfer_charge(int slot) const;
 	bool is_valid_drag_drop(t_drag_artifact* drag, int slot);
 	bool is_valid_drag_drop(t_drag_creature* drag, int slot);
 	void link_selection(t_creature_array_window* other);
@@ -114,39 +90,18 @@ public:
 	void select_leader();
 	bool select_next(); // true if the end of the row was passed or no other place has creatures
 	bool select_prev();
-	void set_allow_drags(bool allow_drags)
-	{
-		m_allow_drags = allow_drags;
-	}
-	void set_split_can_be_interrupted(bool value)
-	{
-		m_split_can_be_interrupted = value;
-	}
+	void set_allow_drags(bool allow_drags);
+	void set_split_can_be_interrupted(bool value);
 	void set_army(t_creature_array* army);
 	void set_change_handler(t_handler handler);
-	void set_change_handler(t_handler_1<t_creature_array_window_change_type> handler)
-	{
-		m_change_handler = handler;
-	}
+	void set_change_handler(t_handler_1<t_creature_array_window_change_type> handler);
 	void set_divide_mode(t_handler const& handler); // the handler learns of the end
-	void set_double_click_handler(t_handler_2<t_creature_array_window*, int> handler)
-	{
-		m_double_click_handler = handler;
-	}
-	void set_drag_validate_handler(t_handler_2<t_drag_drop_validate_data const&, bool&> handler)
-	{
-		m_drag_validate_handler = handler;
-	}
+	void set_double_click_handler(t_handler_2<t_creature_array_window*, int> handler);
+	void set_drag_validate_handler(t_handler_2<t_drag_drop_validate_data const&, bool&> handler);
 	bool is_slot_highlighted(int slot);
 	void set_highlight(int slot, bool highlighted);
-	void set_select_handler(t_handler_2<t_creature_array_window*, int> handler)
-	{
-		m_select_handler = handler;
-	}
-	void set_split_min_max_handler(t_handler_1<t_split_min_max_data&> handler)
-	{
-		m_split_min_max_handler = handler;
-	}
+	void set_select_handler(t_handler_2<t_creature_array_window*, int> handler);
+	void set_split_min_max_handler(t_handler_1<t_split_min_max_data&> handler);
 	void swap(t_creature_array_window* other);
 	void toggle_highlight(int slot);
 	void update(bool dragging = false); // while dragging the slot keeps the selection, though it is empty
@@ -222,5 +177,82 @@ protected:
 	bool                                                 m_selects_many; // a click changes only its own slot; nobody sets it
 	t_creature_windows                                   m_windows[t_creature_array::k_size];
 }; // SIZE(t_creature_array_window, 0x2c0)
+
+inline void t_creature_array_window::changed(t_creature_array_window_change_type change)
+{
+	m_change_handler(change);
+}
+
+inline bool t_creature_array_window::in_divide_mode() const
+{
+	return m_in_divide_mode;
+}
+
+inline t_creature_array const* t_creature_array_window::get_army() const
+{
+	return m_army;
+}
+
+inline t_creature_array* t_creature_array_window::get_army()
+{
+	return m_army;
+}
+
+inline t_handler_2<t_creature_array_window::t_drag_drop_validate_data const&, bool&>
+t_creature_array_window::get_drag_validate_handler() const
+{
+	return m_drag_validate_handler;
+}
+
+inline int t_creature_array_window::get_selected_slot() const
+{
+	return m_selected_slot;
+}
+
+inline bool t_creature_array_window::get_allow_drags() const
+{
+	return m_allow_drags;
+}
+
+inline int t_creature_array_window::get_transfer_charge(int slot) const
+{
+	return m_windows[slot].m_transfer_charge;
+}
+
+inline void t_creature_array_window::set_allow_drags(bool allow_drags)
+{
+	m_allow_drags = allow_drags;
+}
+
+inline void t_creature_array_window::set_split_can_be_interrupted(bool value)
+{
+	m_split_can_be_interrupted = value;
+}
+
+inline void t_creature_array_window::set_change_handler(t_handler_1<t_creature_array_window_change_type> handler)
+{
+	m_change_handler = handler;
+}
+
+inline void t_creature_array_window::set_double_click_handler(t_handler_2<t_creature_array_window*, int> handler)
+{
+	m_double_click_handler = handler;
+}
+
+inline void t_creature_array_window::set_drag_validate_handler(
+	t_handler_2<t_drag_drop_validate_data const&, bool&> handler)
+{
+	m_drag_validate_handler = handler;
+}
+
+inline void t_creature_array_window::set_select_handler(t_handler_2<t_creature_array_window*, int> handler)
+{
+	m_select_handler = handler;
+}
+
+inline void t_creature_array_window::set_split_min_max_handler(t_handler_1<t_split_min_max_data&> handler)
+{
+	m_split_min_max_handler = handler;
+}
 
 #endif

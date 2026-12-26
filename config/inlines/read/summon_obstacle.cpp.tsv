@@ -5,7 +5,7 @@ name	hash	note
 -::t_summon_smoke::generate_combat_ai_action_list(t_combat_ai &)	06d1b5a7384c	equal to 2002
 -::t_summon_smoke::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
 -::t_summon_smoke::get_footprint_size() const	6605b31d9ee5	equal to 2002
--::t_summon_smoke::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d)	fef9dfe9d16f	compiled with one int local more that no code uses: equal, 56 calls
+-::t_summon_smoke::impact(t_counted_ptr<t_combat_creature>, t_map_point_2d)	fef9dfe9d16f	tried 25 December by the search tool: only a local that nothing reads (int or bool) gives the size of 2002, and with it Complete's code is another one, so it is not in the source; untried: a local of 4 bytes that both have, for example a copy of a parameter; before: compiled with one int local more that no code uses: equal, 56 calls
 -::t_summon_smoke::place_smoke()	a478c1fa86c9	equal to 2002
 -::t_summon_smoke::t_summon_smoke(t_battlefield &, t_spell)	421a6d7ef8df	equal to 2002
 get_nearby_terrain(t_battlefield &, t_map_point_2d, int)	bf1cdc3249b8	equal to 2002

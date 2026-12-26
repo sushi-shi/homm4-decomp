@@ -4,9 +4,9 @@
 about 9,200, and a City Hall brings 7,000. So the second town, the mines and what lies on the map decide how much of the growth one can
 use. This page tells how towns, dwellings, money and caravans work, and where the game does something else than one expects.
 
-All of it is read in the code and the tables of Complete 3.0, and not played, unless it says so. "Measured" means counted over the 173
-delivered maps with their 1,119 towns. The number at the end is the function in `heroes4.exe`. The errors with more detail, and how to try
-them, are on the [page of errors](bugs.md#towns-and-buildings).
+All of it is read in the code and the tables of Complete 3.0, and not played, unless it says so. "Measured" means counted over the 1,119
+towns of the delivered maps; 173 of the 176 maps have towns. The number at the end is the function in `heroes4.exe`. The errors with more
+detail, and how to try them, are on the [page of errors](bugs.md#towns-and-buildings).
 
 ## In short
 

@@ -1185,6 +1185,10 @@ copy, and the function moved to its next user. In the original it is a call, so 
   `adv_artifact_pile` and `placed_event_trigger` that of `t_stationary_adventure_object` in front of those of the unit's own classes.
   In `castle_gate` it does in four of seven editions. That fits our text, which makes the two classes 6 KB apart since
   `attackable_obstacle.h` begins with `abstract_combat_object.h`: so the order that is wrong with us is the place of the border of 16 KB.
+  So this order is no reason to choose a header, an include line or its place. When `va.h` left the units for the precompiled header,
+  no function changed, but of the 1,900 pairs of thunks 993 stood right and no longer 1,108, where chance gives about 950: the count had
+  measured our choices. The reasons for a header are the numbers of the initializers and the order of the inline functions in the map of
+  2002. Only pairs closer than 1 KB speak, see below. The order is a matter for the last step, when nothing else changes.
   A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
   derived class. The classes that a deferred body of a template needs come at the end, in the order of the first uses.
   All records come from one heap that only grows. What is read in front moves them, but not evenly: ten pools of small pieces take
@@ -1258,7 +1262,11 @@ copy, and the function moved to its next user. In the original it is a call, so 
   - `scrollbar`: in four of the seven no class of the unit has the 5, where our text could never do that. So the original knew one more
     class of this kind, from a header that ours did not read. Any header with such a cache fits. `button_cache.h` is chosen.
   - `battlefield`: `t_ptr_cache_data<t_combat_castle>` or its base has it in six of the seven, where our text expects two (1 in 1,000).
-    So the original read other amounts than we do between the headers of the other caches and the caches of the castles.
+    No other text between the headers would change that. The caches of the animations, of the bitmaps and of the castles are made
+    4 MB apart, so each edition throws anew which of the three comes first. Three groups at chance places give the castles six or
+    seven of seven once in 280 times, and among 23 units one such case in 12. Only fewer groups would make it likelier, and
+    `battlefield.cpp` has variables of all three kinds. Seven texts with one or two more headers were tried: 1.6 to 1.9 of 7
+    are expected with each. So it is chance.
   - `adv_actor_model_cache`: the base `t_abstract_resource_cache_data<T>` comes in front of `t_ptr_cache_data<T>` in two of the seven,
     where our text expects 0.2. That is 1 in 100, and among 23 units it proves little.
 

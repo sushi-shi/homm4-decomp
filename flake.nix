@@ -162,15 +162,15 @@
         export HOMM4_DIR
         . ${./scripts/project-env.sh}
         export HOMM4_TOOLCHAINS="${toolchains}"
-        export HOMM4_MSVC5="${vc5-toolchain}/msvc"
+        ${pkgs.lib.optionalString (vc5-toolchain != null) ''export HOMM4_MSVC5="${vc5-toolchain}/msvc"''}
         export HOMM4_CLANG="${pkgs.llvmPackages.clang-unwrapped}/bin/clang"
         export LIBCLANG_PATH="${pkgs.llvmPackages.libclang.lib}/lib"
       '';
     in {
       packages.${system} = {
-        inherit toolchains vc5-toolchain second-toolchain toolchain-release vostok-delinker objdiff objdiff-cli homm4-rust-tools;
+        inherit toolchains second-toolchain toolchain-release vostok-delinker objdiff objdiff-cli homm4-rust-tools;
         default = toolchains;
-      };
+      } // pkgs.lib.optionalAttrs (vc5-toolchain != null) { inherit vc5-toolchain; };
 
       checks.${system}.rust-tools = homm4-rust-tools;
 

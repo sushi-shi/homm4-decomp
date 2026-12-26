@@ -4,8 +4,9 @@ The game links SmartHeap statically, the memory library of MicroQuill, later of 
 the game come from it. The program names the version itself, in the text `SmartHeap601MutexMovShrName`.
 
 The sources here are **reconstructed** from the machine code of the program, by the people of this project. One file stands for
-each object of the maker's static library. Visual C++ 5.0 compiles them, LIB makes `haw32m.lib` of the objects, and LINK takes
-the library as it took the maker's: `compiler = "msvc5.0"` and `flags = "smartheap_ox_gy_mt"` in `config/units.toml`.
+each object of the maker's static library. Visual C++ 5.0, as it was released in 1997, compiles them, LIB makes `haw32m.lib` of
+the objects, and LINK takes the library as it took the maker's: `compiler = "msvc5.0-rtm"` and `flags = "smartheap_ox_gy_mt"` in
+`config/units.toml`.
 
 The maker's source, headers and library are not here: SmartHeap's headers may not be passed on. What the files hold of the maker
 is what the program holds: the names of the functions and of most variables, and the texts in its data: the maker's copyright
@@ -20,7 +21,7 @@ of the mutexes (`syswin32.c`). Every comment and every declaration is ours.
 
 ## What is exact
 
-137 of the 141 functions that the program has of SmartHeap, and all of its data: `.data`, `.rdata` and `.bss` of the 18 objects
+138 of the 141 functions that the program has of SmartHeap, and all of its data: `.data`, `.rdata` and `.bss` of the 18 objects
 have the original's contents and order.
 
 | # | File | Functions | Exact | Dropped, in the source | Dropped, only named | What it does |
@@ -36,40 +37,34 @@ have the original's contents and order.
 | 9 | `pool.c` | 7 | 7 | 1 | 14 | pools: how they begin and end, and their settings |
 | 10 to 12 | `defsizfs.c`, `defpagsz.c`, `defflags.c` | | | | | one default each of the default pool |
 | 13 | `task.c` | 4 | 4 | | 4 | the pools of the program and the threads that report an error |
-| 14 | `error.c` | 5 | 4 | | 1 | the error handler |
+| 14 | `error.c` | 5 | 5 | | 1 | the error handler |
 | 15 | `region.c` | 20 | 19 | | 5 | the memory that comes from Windows, cut into segments |
 | 16 | `shnewhnd.cpp` | 1 | 1 | | | the handler of operator new |
 | 17 | `check.c` | 9 | 9 | | | looks for damage in a pool and around a block |
 | 18 | `iowinapi.c` | 1 | 1 | | | the message box of an error |
-| | | 141 | 137 | 11 | 33 | |
+| | | 141 | 138 | 11 | 33 | |
 
 "Exact" is: the section of the function has the program's bytes but for the fields that LINK fills in.
 `homm4 build --fast heap` and so on compare them, and `homm4 link-diff` shows that the fields lead to the right places.
 
 ### What is not exact
 
-For these four `homm4 link` puts the bytes of the original into the object, 2,316 in all, and says so each time. They are the only
+For these three `homm4 link` puts the bytes of the original into the object, 1,584 in all, and says so each time. They are the only
 bytes of SmartHeap that still come out of the original program.
 
 | Function | File | Bytes | Where it differs |
 |---|---|--:|---|
 | `_shi_initPageHeaders` | `heap.c` | 496 | four instructions: which register the size of a block is read into first |
 | `_shi_resizeVar` | `heap.c` | 464 | half of the instructions. The program compares 16-bit values through a slot of the frame where ours compares registers, has two slots where ours has one, and has the first `return 1` once where ours has it twice |
-| `_shi_invokeErrorHandler1` | `error.c` | 720, and 12 of its exception table | ours also keeps `pool` and the number of locks in the frame and reads them back at the head of the `__finally` block; the program does neither |
 | `_shi_sysAllocPool1` | `region.c` | 624 | the program has `ring` in a register and the rounded length in the frame, ours the other way round |
 
-**A lead: another build of the compiler.** In three of the four the statements are right and one decision of the compiler is not, and
-no form of the source moves it. One of them can be shown on six functions of a few lines: with our compiler (C2 11.00.7303, service
-pack 3) every variable that lives in a register and is used behind a `__try` with `__finally` gets a place in the frame, is written
-there in front of the `__try` and read back at the head of the handler, whatever the function looks like. `_shi_invokeErrorHandler1`
-has two such variables in the program, and neither is written or read back. So either the maker's compiler was an earlier build of
-Visual C++ 5.0, whose service pack is not proven anyway, or the function has a form that we did not think of. To be tried with
-Visual C++ 5.0 without a service pack, which this project does not have.
+In all three the statements are right and a decision of the compiler is not: which of two values gets a register, and with it the
+order of the blocks.
 
 Tried, so that nobody tries it twice:
 
-- All four: 0 to 512 more declarations in front of the file, in steps of 8 and 16 (see [the number of
-  declarations](#the-number-of-declarations)). None of the four moves.
+- All three: 0 to 512 more declarations in front of the file, in steps of 8 and 16 (see [the number of
+  declarations](#the-number-of-declarations)). With the compiler of service pack 3 none of them moved.
 - `_shi_initPageHeaders`. The program puts the size of the last block of headers into the register of `before`, forms `before &
   0xffff` in a scratch register of its own and adds the two into the register of `length`. Ours comes out in one of two ways only.
   If the size goes to `length` first (what stands there, or `length = _shi_sysSize(block); before = length;` as two statements),
@@ -79,14 +74,13 @@ Tried, so that nobody tries it twice:
   forms of the block (nested `if`s, one condition, `goto`); a local of 16 bits or of 32 for the low word; an inline function for
   the sum; the sum as the argument without `length`; `before` and `length` as `unsigned long`, `unsigned int`, `int` and `long`;
   the limit of the first block as `min` and as `if`.
-- `_shi_invokeErrorHandler1`. Ours has 188 bytes of locals, the program 184: the four more are the place where `pool` is kept. Without
-  the local `task` there are 184, too, but only because `pool` then takes the place of `task`, so that is not taken. The loop behind the
-  `__try` as `for`, as `while` with a body, with a counter of its own, without one loop or both: `pool` and the number of locks
-  are written to the frame and read back in the handler each time. With `err.pool` in the loop `pool` is not, but then the loop
-  reads the frame, which the program does not.
 - `_shi_sysAllocPool1`. The compiler looks at values, not at variables: the rounded length in the parameter `size` in place of a
   local, `needed` set in a statement of its own, and 40 orders of the locals, at the top or in the block, all give the same code.
-- `_shi_resizeVar`. Nothing new was tried: what the table says is read from the two listings.
+- `_shi_resizeVar`. Read from the listings, and not in the source yet because the function is not exact with it either:
+  the program reads the end of the page once and links through that, so there is a local for it; it reaches the fields of the page
+  from the start of the segment (`block & 0xffff0000`, the 16 bytes of the segment's header added in each address); the first
+  `return 1` is shared with the part that takes the whole next block. With these the first half is the program's. Left: in the
+  growing part the program reads its limit from the frame into the register that held the size and reads the size back behind it.
 
 ## What is dropped
 
@@ -119,11 +113,15 @@ Why these ten and not all:
 - **The objects.** The Rich header of the program counts 18 objects that no compiler stamped. Which functions stand in one object,
   and in which order, other versions of the library show, and the other editions of the game, where the same pieces stand in
   another order ([linked-objects.md](../../docs/reference/linked-objects.md#smartheaps-objects)).
-- **The compiler is Visual C++ 5.0.** Visual C++ 6.0 writes its number into every object, and the Rich header would count these 18
-  under it. Each function is filled up to 16 bytes with `nop` inside of its section, where LINK fills with `int 3`. And the
-  source here gives the program's bytes with it, for 137 functions of 141. The service pack is not proven: we compile with SP3,
-  whose C2 is 11.00.7303.
-- **The flags are `/Ox /Gy`.** All 18 files were compiled with each of these, and the functions that are not exact counted:
+- **The compiler is Visual C++ 5.0 as it was released**, the one of the disc of February 1997, and no service pack. Visual C++ 6.0
+  writes its number into every object, and the Rich header would count these 18 under it. Each function is filled up to 16 bytes with
+  `nop` inside of its section, where LINK fills with `int 3`. And one function tells the release from the service packs: the compiler
+  of service pack 3 (C2 11.00.7303) gives every variable that lives in a register and is used behind a `__try` with `__finally` a
+  place in the frame, writes it there in front of the `__try` and reads it back at the head of the handler, whatever the function
+  looks like; the release compiler does neither, and `_shi_invokeErrorHandler1` in the program has two such variables and does
+  neither. With the release compiler that function is exact, and no other function changes. Service packs 1 and 2 were not tried.
+- **The flags are `/Ox /Gy`.** All 18 files were compiled with each of these, and the functions that are not exact counted. This was
+  measured with the compiler of service pack 3, where one function more was open:
 
   | Flags | Not exact | |
   |---|--:|---|
@@ -173,7 +171,8 @@ other set of declarations with the same number would give the same bytes.
 - All types, fields, constants and macros, and the names of parameters and locals. `_SHI_Pool` alone is the maker's: it stands in
   the decorated name of `shi_New`.
 - In a function with `__try`, Visual C++ 5.0 orders the locals in the frame by a hash of their names. Some names of locals in
-  `syswin32.c` and `error.c` are therefore chosen among those that fit.
+  `syswin32.c` and `error.c` are therefore chosen among those that fit. The order of the declarations and a start value at a
+  declaration count there, too: `_shi_invokeErrorHandler1` is exact with `int mov_lock_count = 0;`, a value that nothing reads.
 - The names of these 28 functions, for which no version of the library has one:
   - `heap.c`: `shi_addPages`, `shi_initPageSmallSize`, `shi_freeNothing`, `shi_allocSmallSize`, `shi_freeSmallSize`;
   - `info.c`: `shi_walkPoolSmallSize`;

@@ -42,21 +42,21 @@ int __fastcall _shi_invokeErrorHandler1(t_pool* pool, int code)
 	t_error err;
 	int count;
 	int pool_lock_count;
-	int mov_lock_count;
-	t_task* task = TASK;
+	/* Chosen for the match, not proven: nothing reads the 0. With it the two lock counts are read back in the program's order. */
+	int mov_lock_count = 0;
 
 	err.pool = pool;
 	err.code = code;
-	if (!task)
+	if (!TASK)
 		return 0;
 	if (!LOCK_GLOBAL())
 		return 0;
-	if (task->handler)
+	if (TASK->handler)
 	{
-		if (_shi_sysValidateFunction(task->handler))
-			callback = task->handler;
+		if (_shi_sysValidateFunction(TASK->handler))
+			callback = TASK->handler;
 		else
-			callback = task->handler = MemDefaultErrorHandler;
+			callback = TASK->handler = MemDefaultErrorHandler;
 	}
 	else
 		callback = 0;
@@ -86,7 +86,7 @@ int __fastcall _shi_invokeErrorHandler1(t_pool* pool, int code)
 
 	__try
 	{
-		if (_shi_detectErrorRecursion(task, &err, 0))
+		if (_shi_detectErrorRecursion(TASK, &err, 0))
 			result = 0;
 		else
 			result = callback(&err);

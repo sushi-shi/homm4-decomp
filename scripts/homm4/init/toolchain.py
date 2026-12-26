@@ -11,8 +11,9 @@
    in which VC6 emits functions. C:\\Work\\game, the folder the game was compiled
    in, holds the sources and the headers; `homm4 cc` keeps it up to date.
 3. Compiles one C++ file with each compiler and reads the build number that
-   the compiler wrote into the object. Visual C++ 5.0 writes none: there the
-   version of its C2 counts.
+   the compiler wrote into the object. Visual C++ 5.0 writes none, and the C2
+   of its first release has no build number in its resources either: there
+   the SHA-256 of the compiler's files counts.
 
 The compilers come with `nix develop` (HOMM4_TOOLCHAINS, HOMM4_MSVC5); nothing is downloaded here.
 """
@@ -90,6 +91,14 @@ def version(program: Path) -> str:
     return f"{major}.{minor:02}.{build}"
 
 
+def pinned_files(compiler: str, tree: Path, files: dict[str, str]) -> None:
+    """A compiler that neither stamps its objects nor has a build number in its C2 is known by its files alone."""
+    for relative, pinned in files.items():
+        folder, _, name = relative.rpartition("/")
+        if (actual := hashlib.sha256(find_ci(tree / folder, name).read_bytes()).hexdigest()) != pinned:
+            raise SystemExit(f"[init] {relative} of {compiler} has the SHA-256 {actual}, config/project.toml says {pinned}")
+
+
 def prove(compiler: str, row: dict) -> None:
     folder = ROOT / "build/probe"
     folder.mkdir(parents=True, exist_ok=True)
@@ -107,7 +116,10 @@ def prove(compiler: str, row: dict) -> None:
         raise SystemExit(f"[init] {compiler} stamps build {build}, config/project.toml says {row.get('probe')}")
     if "version" in row and (actual := version(find_ci(tree / "bin", "c2.exe"))) != row["version"]:
         raise SystemExit(f"[init] the C2 of {compiler} has version {actual}, config/project.toml says {row['version']}")
-    log(f"{compiler}: compiles, " + (f"build {build}" if build else f"version {row['version']}, which stamps nothing"))
+    if build is None and "version" not in row:
+        pinned_files(compiler, tree, row["files"])
+    log(f"{compiler}: compiles, " + (f"build {build}" if build else f"version {row['version']}, which stamps nothing"
+                                     if "version" in row else f"{len(row['files'])} files with the pinned SHA-256; it stamps nothing"))
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -170,6 +170,9 @@ a record that nobody has asked for in a week goes away. `homm4 inlines` keeps th
 `homm4 name-review` reads the declarations of the same scan and `config/symbols`, and writes the names that no witness has into
 `config/reviews/name-review.tsv`: [names that are ours](../cleanup/name-review.md).
 
+`homm4 name-guess` reads the `DATA` lines of the source, `retail/bss-order.tsv` and `symbols/variables.tsv`, and prints names that fit the
+place of a variable. It writes nothing: [looking for a name](../matching/README.md#looking-for-a-name).
+
 The sizes of the classes, `homm4 sizes`. The executable gives them in its type information, in front of each `new` and in the functions of
 arrays, vectors and lists; the names come from the type information or from our object, which calls the class by its own name where LINK
 has folded two functions. Our side is the layout that clang gives the class in the scan of `homm4 debt`:

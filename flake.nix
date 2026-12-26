@@ -33,7 +33,7 @@
         inherit pkgs;
         pins = project.toolchain;
         second = project.second_toolchain;
-      }) toolchains toolchain-release;
+      }) toolchains vc5-toolchain toolchain-release;
 
       # The compiler of the second target. No shell depends on it: only who runs `homm4 second-target` builds it.
       second-toolchain = import ./scripts/create-second-toolchain.nix {
@@ -162,12 +162,13 @@
         export HOMM4_DIR
         . ${./scripts/project-env.sh}
         export HOMM4_TOOLCHAINS="${toolchains}"
+        export HOMM4_MSVC5="${vc5-toolchain}/msvc"
         export HOMM4_CLANG="${pkgs.llvmPackages.clang-unwrapped}/bin/clang"
         export LIBCLANG_PATH="${pkgs.llvmPackages.libclang.lib}/lib"
       '';
     in {
       packages.${system} = {
-        inherit toolchains second-toolchain toolchain-release vostok-delinker objdiff objdiff-cli homm4-rust-tools;
+        inherit toolchains vc5-toolchain second-toolchain toolchain-release vostok-delinker objdiff objdiff-cli homm4-rust-tools;
         default = toolchains;
       };
 

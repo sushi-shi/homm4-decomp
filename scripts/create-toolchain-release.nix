@@ -6,6 +6,8 @@
 #
 #   nix build .#toolchains
 #
+# A compiler with `env` in config/project.toml is a tree of its own: vc5-toolchain, the archive of homm3-decomp as it is.
+#
 # The archives of our release are made from the original media, which have to be in the store:
 #
 #   nix-store --add-fixed sha256 vs6sp5.exe dx8sdk.exe C1.DLL C1XX.DLL C2.DLL
@@ -16,6 +18,13 @@ let
     name = medium.file;
     inherit (medium) url sha256;
   }) pins.media;
+  alone = pkgs.lib.filterAttrs (_: compiler: compiler ? env) pins.compilers;
+  archives = map (compiler: compiler.media) (builtins.attrValues alone);
+  # What the trees of the others are made from.
+  together = pins // {
+    compilers = removeAttrs pins.compilers (builtins.attrNames alone);
+    media = removeAttrs pins.media archives;
+  };
   original = name: sha256: pkgs.requireFile {
     inherit name sha256;
     message = "${name} is a part of the original media: nix-store --add-fixed sha256 ${name}";
@@ -25,10 +34,19 @@ in {
   toolchains = pkgs.runCommand "homm4-toolchains" {
     nativeBuildInputs = tools;
     # Only the [toolchain] table: another edit of project.toml rebuilds nothing.
-    request = builtins.toJSON { inherit pins media; };
+    request = builtins.toJSON { pins = together; media = removeAttrs media archives; };
     passAsFile = [ "request" ];
   } ''
     python3 ${./create-toolchain-release.py} unpack "$requestPath" "$out"
+  '';
+
+  # The derivation is that of homm3-decomp, name included: one tree in the store for both.
+  vc5-toolchain = pkgs.runCommand "gruntz-toolchain-vc50" {
+    src = media.vc5-sp3;
+    nativeBuildInputs = [ pkgs.gnutar pkgs.xz ];
+  } ''
+    mkdir -p "$out"
+    tar xf "$src" -C "$out" --strip-components=1
   '';
 
   toolchain-release = pkgs.runCommand "homm4-toolchain-release" {

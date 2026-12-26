@@ -11,9 +11,10 @@
    in which VC6 emits functions. C:\\Work\\game, the folder the game was compiled
    in, holds the sources and the headers; `homm4 cc` keeps it up to date.
 3. Compiles one C++ file with each compiler and reads the build number that
-   the compiler wrote into the object.
+   the compiler wrote into the object. Visual C++ 5.0 writes none: there the
+   version of its C2 counts.
 
-The compilers come with `nix develop` (HOMM4_TOOLCHAINS); nothing is downloaded here.
+The compilers come with `nix develop` (HOMM4_TOOLCHAINS, HOMM4_MSVC5); nothing is downloaded here.
 """
 from __future__ import annotations
 
@@ -27,6 +28,10 @@ from pathlib import Path
 
 from homm4.core import wine
 from homm4.core.project import ROOT, SPEC, find_ci, toolchain
+
+
+#: What stands in front of the version in the resources of a program.
+VERSION_INFO = struct.pack("<I", 0xFEEF04BD)
 
 
 def log(message: str) -> None:
@@ -69,16 +74,23 @@ def create_prefix(force: bool) -> None:
             link.symlink_to(place)
 
 
-def build_number(obj: bytes) -> int:
+def build_number(obj: bytes) -> int | None:
     """The compiler build in the @comp.id symbol of a COFF object."""
     table, count = struct.unpack_from("<II", obj, 8)
     for at in range(table, table + 18 * count, 18):
         if obj[at:at + 8] == b"@comp.id":
             return struct.unpack_from("<I", obj, at + 8)[0] & 0xFFFF
-    raise SystemExit("[init] the probe object has no @comp.id")
+    return None
 
 
-def prove(compiler: str, expected: int) -> None:
+def version(program: Path) -> str:
+    """The version in the resources of a program, 11.00.7303."""
+    data = program.read_bytes()
+    minor, major, build = struct.unpack_from("<3H", data, data.index(VERSION_INFO) + 8)
+    return f"{major}.{minor:02}.{build}"
+
+
+def prove(compiler: str, row: dict) -> None:
     folder = ROOT / "build/probe"
     folder.mkdir(parents=True, exist_ok=True)
     source, obj = folder / "probe.cpp", folder / f"{compiler}.obj"
@@ -90,10 +102,12 @@ def prove(compiler: str, expected: int) -> None:
                           INCLUDE=wine.windows(tree / "include"))
     if code:
         raise SystemExit(f"[init] {compiler} does not compile:\n{text}")
-    actual = build_number(obj.read_bytes())
-    if actual != expected:
-        raise SystemExit(f"[init] {compiler} stamps build {actual}, config/project.toml says {expected}")
-    log(f"{compiler}: compiles, build {actual}")
+    build = build_number(obj.read_bytes())
+    if build != row.get("probe"):
+        raise SystemExit(f"[init] {compiler} stamps build {build}, config/project.toml says {row.get('probe')}")
+    if "version" in row and (actual := version(find_ci(tree / "bin", "c2.exe"))) != row["version"]:
+        raise SystemExit(f"[init] the C2 of {compiler} has version {actual}, config/project.toml says {row['version']}")
+    log(f"{compiler}: compiles, " + (f"build {build}" if build else f"version {row['version']}, which stamps nothing"))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -106,7 +120,7 @@ def main(argv: list[str] | None = None) -> int:
         stage(row, args[key])
     create_prefix(args["force"])
     for compiler, row in SPEC["toolchain"]["compilers"].items():
-        prove(compiler, row["probe"])
+        prove(compiler, row)
     log("done. Next: `homm4 build --fast UNIT`, for example abbreviate_number")
     return 0
 

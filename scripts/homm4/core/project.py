@@ -20,9 +20,13 @@ def trees() -> Path:
 
 def toolchain(compiler: str) -> Path:
     """The {bin,include,lib,mfc} tree of a compiler named in config/project.toml."""
-    if compiler not in SPEC["toolchain"]["compilers"]:
+    if (row := SPEC["toolchain"]["compilers"].get(compiler)) is None:
         raise SystemExit(f"config/project.toml has no [toolchain.compilers.{compiler}]")
-    return trees() / compiler
+    if "env" not in row:
+        return trees() / compiler
+    if not (folder := os.environ.get(row["env"])):
+        raise SystemExit(f"{row['env']} is not set, the tree of {compiler}: run inside `nix develop`")
+    return Path(folder)
 
 
 def directx() -> Path:

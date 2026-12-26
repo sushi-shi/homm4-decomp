@@ -109,6 +109,11 @@ file = "MSVCRT-6.00.8797.DLL"
 url = "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/MSVCRT-6.00.8797.DLL"
 sha256 = "887eb5ce93edb7192ca3e9220f07f9ca0f94db02af5862ebcbdfcb852db99fd1"
 
+[toolchain.media.vc5-sp3]        # the archive that homm3-decomp compiles the Victor library with
+file = "gruntz-toolchain-vc50.tar.xz"
+url = "https://github.com/sushi-shi/gruntz-decomp/releases/download/toolchain-vc50-sp3-r3/gruntz-toolchain-vc50.tar.xz"
+sha256 = "b19825f79ee0dbeeb096b00fc486b539c683aa5706f0f5ec5d538a59ce4a799f"
+
 # The original media that the release was made from: `nix build .#toolchain-release`.
 [toolchain.original.vc6-sp5]     # Service Pack 5 as one file, 136,410,832 bytes
 file = "vs6sp5.exe"
@@ -159,6 +164,20 @@ probe = 8447
 [toolchain.compilers.msvc6-sp3.files]
 "bin/C1.DLL" = "d1b25d84da1d3d0d460996ea298488cb183b857e1b90628147983114ac4ab55f"
 "bin/C2.DLL" = "a0cc45f83fd0ed009aa4f43df5598105a1049ad9675de0b1089be7cce7d3c153"
+
+# Visual C++ 5.0 SP3 (C1 11.00.7113, C1XX and C2 11.00.7303): the objects of SmartHeap (vendor/smartheap-6.01/README.md). It writes
+# no @comp.id, so `homm4 init` asks for the version of its C2. The tree stands beside the others, at the path in `env`: a change of
+# it moves no other compiler, whose path is a part of what each object was made from.
+[toolchain.compilers."msvc5.0"]
+env = "HOMM4_MSVC5"
+media = "vc5-sp3"
+version = "11.00.7303"
+
+[toolchain.compilers."msvc5.0".files]
+"bin/CL.EXE" = "bf9f9c74f756fed96e13f7f9a4273495c7dde0a1fb968e3ef6d760ad6d73dfeb"
+"bin/c1.dll" = "7f12a4a889c5a0277f12c391ca462657dc81ef7be769faf629331bd117983d5d"
+"bin/c1xx.dll" = "e27df3bb9a37058c85dad3fb7d1ed30b9e52d38fb6c0f66c8fdba0a11111d3d9"
+"bin/c2.exe" = "e75aecaf4073b0817ffb638cae5fff636b2e2d1a090daabf8f68dbc954515fae"
 
 # The runtime LINK.EXE loads: its qsort decides the order of the imports.
 [toolchain.linker_runtime.files]

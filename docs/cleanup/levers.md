@@ -72,6 +72,17 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `diff.h` | `adv_object_strings` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `artifact_spell_icon.h` | `dialog_caravan_view` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `abstract_grail_data_source.h` | `heroes4` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `t_bitmap_group_base` | `actor_sequence_cache` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 8: class t_bitmap_group_base; |
+| `t_combat_action_message_displayer` | `cloud_animation` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_combat_action_message_displayer; |
+| `t_script_context_global` | `combat_window` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 6: struct t_script_context_global; |
+| `t_paletted_16_layer` | `compound_object_model` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 2: class t_paletted_16_layer; |
+| `t_creature` | `creature` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_creature; |
+| `t_bitmap_group` | `dialog_blacksmith` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_bitmap_group; |
+| `t_guild_spell` | `dialog_caravan_creation` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 12: struct t_guild_spell; |
+| `t_shared_ptr_base` | `dialog_coliseum` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_shared_ptr_base; |
+| `t_adventure_object_memory_cache` | `dialog_school_of_magic` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: class t_adventure_object_memory_cache; |
+| `t_adventure_tile_vertex` | `dialog_view_world` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 7: class t_adventure_tile_vertex; |
+| `t_timed_bonus` | `mage_guild_window` | the order of type information and adjustors | one state of the compiler's memory, calculated by `homm4 order --states`: 3: struct t_timed_bonus; |
 
 ## Placeholders of the link
 

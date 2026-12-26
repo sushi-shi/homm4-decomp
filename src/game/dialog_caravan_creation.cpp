@@ -9,6 +9,9 @@
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): the class is named once more here. With it the type
+// information and the adjustors of this file stand in the original's order.
+struct t_guild_spell;
 #include "blacksmith_window.h"
 #include "button.h"
 #include "button_cache.h"

@@ -1,8 +1,5 @@
 #include "precompiled.h"
 
-// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
-class t_button;
-
 #include "dialog_caravan_initial.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"

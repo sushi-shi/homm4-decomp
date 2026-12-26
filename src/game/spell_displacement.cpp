@@ -3,11 +3,6 @@
 #include <math.h>
 #include <stdlib.h>
 
-// Chosen for the match, not proven: the two classes are named here, in front of the headers that
-// use them.
-class t_battlefield;
-struct t_bitmap_cursor;
-
 #include "angle.h"
 #include "animated_window.h"
 #include "battlefield.h"

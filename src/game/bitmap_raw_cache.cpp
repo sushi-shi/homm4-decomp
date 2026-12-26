@@ -1,6 +1,8 @@
 #include "precompiled.h"
 
 // Chosen for the match, not proven: the class is named here, in front of the header that uses it.
+// Without it the type information does not call t_bitmap_raw_cache_data ambiguous, which the
+// original does, and no table of the link can put that right.
 class t_progress_handler;
 
 #include "bitmap_raw_cache.h"

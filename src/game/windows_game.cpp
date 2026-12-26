@@ -346,7 +346,7 @@ void paint_windows()
 	g_paint_origin.x = 0;
 	g_paint_origin.y = 0;
 
-	t_screen_rect rect;
+	t_screen_rect rect(0, 0, 0, 0);
 
 	if (g_primary_surface->IsLost() != DD_OK)
 		result = g_primary_surface->Restore();
@@ -772,10 +772,11 @@ static void create_back_buffer()
 	}
 	else
 	{
-		GetClientRect(g_main_window, &rect);
-		// The text is ours.
-		DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
-		                            rect.bottom).c_str());
+		// The debug build tests the answer and sends a message with four numbers. The text is ours, and that
+		// the message stands for success is a guess: the test for failure has the same length.
+		if (GetClientRect(g_main_window, &rect))
+			DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
+			                            rect.bottom).c_str());
 	}
 	set_capabilities(description, DDSCAPS_OFFSCREENPLAIN | DDSCAPS_VIDEOMEMORY);
 	set_size(description, rect.right, rect.bottom);

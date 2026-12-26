@@ -64,12 +64,16 @@ The dropped functions of GameSpy go into the objects of three C files right afte
 ## The exact build
 
 It repeats what our build has and the sources do not show: folder names, the clock of each source, the C runtime of the linker, and
-some empty lines. Clean files give the same code as ours, but can give it in another order: behind line 127 the compiler needs two bytes
-more for the number of a line, and a clean file has fewer lines. This seldom matters: of 167 units compiled without the empty lines only
-`compressed_filter` was different. `cmake/exact-lines.tsv` says where the exact build puts them into its own copies of the files. The
-usual build does without.
+some lines. Clean files give the same code as ours, but in some objects in another order, for two reasons:
 
-`va.h` is not in the branch and changes no object there, because only [precompiled.h](../../include/game/precompiled.h) includes it.
+- Behind line 127 the compiler needs two bytes more for the number of a line. A clean file has fewer lines. This seldom matters: of 167
+  units compiled without the empty lines only `compressed_filter` was different.
+- The two macros of `va.h` take memory in the compiler, which writes some types in the order of their addresses. That holds in the
+  [precompiled header](../matching/README.md#the-precompiled-header), too: without them 91 objects are different. That they are used does
+  not matter.
+
+`cmake/exact-lines.tsv` says where the exact build puts empty lines into its own copies of the files, and `#include "va.h"` into that of
+`precompiled.h`. The usual build does without.
 
 `homm4 clean --verify` needs up-to-date objects (`homm4 build`) and compares the image if `homm4 link` was run after them. It leaves out
 what LINK does not read: line numbers, which ours have from `/Zd`, the time in the header, and the numbers of the compiler's labels.

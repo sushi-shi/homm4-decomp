@@ -9,7 +9,7 @@
 
 #include <string>
 
-// Evidence: this one is ours, not the original's. Here its macros take no memory in the units.
+// Evidence: this one is ours, not the original's. Here its macros move the classes of the fewest units.
 #include "va.h"
 
 #endif

@@ -1,5 +1,4 @@
 #include "precompiled.h"
-#include "combat_user_action.h"
 
 #include "attack_angle.h"
 #include "attackable_object.h"
@@ -8,6 +7,8 @@
 #include "combat_path_finder.h"
 #include "combat_spell.h"
 #include "combat_target.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "combat_user_action.h"
 #include "combat_window.h"
 #include "creature_ability.h"
 #include "external_string.h"

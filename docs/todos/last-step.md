@@ -244,6 +244,14 @@ place in the alphabet because as the first line one inline function leaves the o
 information (`adv_object_model_cache`, `bitmap_raw_cache`, `combat_obstacle_placer`); the marks stand in a table of the exact link
 now.
 
+**Flagged lines that one function needs.** Four units had one line each without which one function is not exact, since it turns
+with the number of names in front. One pass was made for a natural form, on 26 December 2026: each header whose names the source uses
+and that it reads only through another one, at its place in the alphabet, alone and in pairs; and each header that the source reads
+and does not need, taken out. `adventure_map` has one: without `streambuf_adv_map_point.h`, which nothing in the file needs,
+`choose_next_month_creature` is exact and `default_artifacts.h` is gone (139 texts). The other three keep their line: `map_renderer`
+(`surface_description.h` for `t_impl::dirty`, 120 texts), `adv_object_type` (`adv_object_strings.h` for `read`, 29) and `adv_dwelling`
+(`class t_window;` for `read`, 168). In each of them every text that compiles leaves that one function and no other.
+
 **The rows of handlers have no source behind them.** The compiler makes these classes at the end of the file, in the order of their
 first use, 3 to 14 KB apart; in a table of 16 KB that is an order of chance. Read in the order of the original, their places in the
 order of first use fall and rise equally often (11 and 9 in `adventure_frame`, 5 and 4 in `town_window`), so no header and no order

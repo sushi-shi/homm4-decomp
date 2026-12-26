@@ -219,6 +219,8 @@ So that nobody does it again:
   `gserverlist.c` in all 300 combinations of their versions and in all 840 orders with the three known files give at most 393 of 758 choices,
   one to three of them or none 384. A list that is right gives 758, and the same calculation finds it when we hide it ourselves. This holds for
   the list of main bd5e080c2 with the original's order inside the objects; it was not combined with the open dropped functions.
+- **The number, the place or the kind of the entries that LINK's list lacks**, read from its choices (26 December 2026): neither the number at GameSpy's
+  place in steps of 1, nor any border between objects, nor a further library object. [Why](../reference/linked-objects.md#what-the-libraries-dropped).
 - **An option of the stock LINK that changes only the choice among equal functions.** Tried on a small program
   of 5 objects with 16 groups of equal functions. `/OPT:REF` with `ICF` and 1 to 9 passes, `/ORDER` with the program's own order or with the names
   of the other copies, a `.def` file, `/MERGE`, `/FORCE`, `/VERBOSE` and others leave all 16 choices as they are. The order of the objects changes them, and the program shows that order. `/OPT:NOREF`

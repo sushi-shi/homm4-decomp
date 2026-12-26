@@ -254,10 +254,23 @@ name; what that object needs goes to the end of the list. That gives the same or
 
   So with the cuts there is a slope, but a flat one: it shows whether a whole block is right, not a single function. Where all is right but the
   number of functions at one place, the slope is steep: the true number gives 525 of 758 on average, one more or less 445, three 420, seven 330.
-- **How many functions GameSpy's four files had is open, and here is the test for it.** Put 0 to 260 functions beside the 47, 150 random fillings for each
-  number, and count the right choices. With 98 hidden there and 5 elsewhere the number stands out: 375 at 98, all others up to 338. In steps of 8
-  the original's curve looks like that of 0 or 98 more functions (329 at 96, 332 at 124) and not like that of 30, 50, 75, 145 or 200. One case each
-  was tried, so this is a lead and not proven. In steps of 1 the original has not been counted.
+- **How many functions GameSpy's four files had cannot be counted.** Put 0 to 260 functions beside the 47, 60 to 150 random fillings for each number,
+  and count the right choices. In the original no number stands out: 354 at 121, then 353, 352, 352. That says little, since the test is
+  weak. With 100 hidden there the number stands out in 3 of 4 tries when 2 entries are wrong elsewhere, in 2 of 4 with 5, and in 1 of 4 with 8, 11
+  and 16. With 60 hidden it never does, not even with 2 (0 of 20 tries). The shape of the whole curve does not help: with 30 errors elsewhere
+  it names the hidden number in 16 of 33 cases, with 90 in 7. So only the right files themselves can show it, with everything else right.
+- **The place of what is missing cannot be read, either.** Fillings of 1 to 160 entries at each of 256 borders between objects give at most 363 for the
+  original. In two controls (70 and 40 hidden in one piece, 5 and 30 elsewhere) the highest numbers stand at wrong places.
+- **No further object of a library is missing.** The table at the top has the original's count in every line: one more object of the runtime, of
+  SmartHeap, of DirectX or a second zlib (13 objects) would show there. Open are the functions inside GameSpy's four files, inside the one object
+  of the runtime for which we name `qsort`, and those that LINK dropped of SmartHeap's version and of the game's own files.
+- **What is surely missing are the [11 functions that 2002 has and we lack](../todos/dropped-functions.md#in-2002-and-not-with-us)**, if Complete
+  still had them. As long as they are, no list can give all choices. So they come first, then GameSpy's published files again.
+- **Further functions of the game may have left no trace** (an estimate, not proven). Of a function that nothing in the program calls we know
+  only from the map of October 2002, so one written later would be missing in our list. By the shares of the older code the 1,783 functions with a
+  new name should have 49 such companions, and we know 27. So about 20 are missing; between none and 40 is possible. Two controls: functions
+  that the compiler expanded in all callers can be seen, and there the rule gives 76 where we have 64. In units that came between 1.0 and October
+  2002 it gives 7 where the map has 4. So the rule rather gives too many.
 - **The libraries and the kinds of entry are complete.** LINK's own log of our eleventh image names every choice it made, and our
   calculation gives 882 of 882. With one entry of a library left out it gives 362 to 378. So LINK's list holds sections of code only:
   no strings, tables of virtual functions or type descriptions, and nothing for the 204 imports of Windows' libraries.

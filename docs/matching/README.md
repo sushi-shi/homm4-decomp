@@ -1278,11 +1278,10 @@ destructor in `adventure_frame` (0x4af640) stand where they belong since, and `c
 front. The debug build chose between two forms that Complete does not tell apart: a copy constructor of the class itself would be
 an inline function that is called, and stand in front of `get_caravans`.
 
-Two members stand elsewhere for this reason. The functions are not in the source, because only one thing about each is known:
-
-| unit | member | what the function does |
-|---|---|---|
-| `adv_blacksmith` | `bitset<188>::set`, 0x4381e0, behind `operator&=` | has `&=` between two sets of spells. `&` is not enough |
+One member stands elsewhere for this reason, and the function is not in the source, because only one thing about it is known. In
+`adv_blacksmith` `bitset<188>::set` (0x4381e0) stands behind `operator&=`, so some function has `&=` between two sets of spells; `&` is
+not enough. It is not `create_items_list`: that copies each set twice, as `&` does, and is not exact with `&=`. Nor can `set` be the
+one that comes later: `hero.h` names it in two inline functions, as the debug build proves.
 
 `abstract_combat_ai_spell_action.h` has another: `combat_ai` has the destructor of `t_abstract_combat_ai_spell_action` in front of
 `get_caster` (0x5dfde0). An inline constructor of the class gives that order. Its parameters are chosen: battlefield and spell, as the

@@ -21601,7 +21601,7 @@ split_creatures_dialog	fn_872dd0	100.0000	100.0000	0x472dd0	-
 split_creatures_dialog	_$E28	100.0000	100.0000	0x472de0	-
 split_creatures_dialog	fn_872e00	100.0000	100.0000	0x472e00	-
 split_creatures_dialog	fn_872ee0	100.0000	100.0000	0x472ee0	-
-split_creatures_dialog	??0t_split_creatures_dialog@@QAE@W4t_creature_type@@HHPAVt_adventure_frame@@HH@Z	100.0000	100.0000	0x472ef0	tokens1:d9f184e4a797
+split_creatures_dialog	??0t_split_creatures_dialog@@QAE@W4t_creature_type@@HHPAVt_adventure_frame@@HH@Z	100.0000	100.0000	0x472ef0	tokens1:aca1194ad47a
 split_creatures_dialog	??_Gt_split_creatures_dialog@@UAEPAXI@Z	100.0000	100.0000	0x473d40	-
 split_creatures_dialog	??1t_split_creatures_dialog@@UAE@XZ	100.0000	100.0000	0x473d60	-
 split_creatures_dialog	?add_text@t_split_creatures_dialog@@IAEPAVt_text_window@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	100.0000	100.0000	0x473eb0	tokens1:56d0f7d633d4
@@ -22701,7 +22701,7 @@ town_prison_window	fn_8a68b0	100.0000	100.0000	0x4a68b0	-
 town_prison_window	??0t_town_prison_window@@QAE@PAVt_town@@PAVt_adventure_frame@@PAVt_window@@@Z	100.0000	100.0000	0x4a68c0	tokens1:a1f03c60bcbe
 town_prison_window	??_Gt_town_prison_window@@UAEPAXI@Z	100.0000	100.0000	0x4a7c00	-
 town_prison_window	??1t_town_prison_window@@UAE@XZ	100.0000	100.0000	0x4a7c20	-
-town_prison_window	?create_frames@t_town_prison_window@@AAEXABUt_screen_point@@HPAVt_window@@@Z	100.0000	100.0000	0x4a7df0	tokens1:71a523298e19
+town_prison_window	?create_frames@t_town_prison_window@@AAEXABUt_screen_point@@HPAVt_window@@@Z	100.0000	100.0000	0x4a7df0	tokens1:f297b77540d3
 town_prison_window	?update_frames@t_town_prison_window@@AAEXH@Z	100.0000	100.0000	0x4a8570	tokens1:cb1aa1e478b6
 town_prison_window	?set_highlight@t_town_prison_window@@AAEXH@Z	100.0000	100.0000	0x4a8790	tokens1:d40cb242c8c8
 town_prison_window	?portrait_clicked@t_town_prison_window@@AAEXPAVt_button@@H@Z	100.0000	100.0000	0x4a8b50	tokens1:cc4642501482

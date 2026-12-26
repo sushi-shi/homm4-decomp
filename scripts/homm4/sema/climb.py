@@ -28,7 +28,8 @@ JOINED = 260
 LINES, COPIES, FIRST = 30000, 300, 1000
 
 
-def distances(ours: shape.Compiled, there: shape.Shape, unit: str) -> Distances:
+def distances(ours: shape.Compiled, there: shape.Shape, unit: str, below: bool = False) -> Distances:
+    """`below`: a copy stands far behind line 128, but the function may have stood in front of it in 2002."""
     row = shape.Row(unit, ours, there)
     if row.verdict == shape.EQUAL:
         return {}
@@ -42,10 +43,10 @@ def distances(ours: shape.Compiled, there: shape.Shape, unit: str) -> Distances:
     found = {}
     for at, count, other, others in shape.aligned(here, theirs):
         more = sum(theirs[other:other + others]) - sum(length for length, _ in here[at:at + count])
-        # The line of an assertion takes 2 bytes or 5, and a copy stands on another one.
-        if count != others or more and not (abs(more) == 3 and here[at][1] == "__assert"):
+        renumbered = here[at][1] == "__assert" and (ours.renumbers(ends[at], more) or below and more == -3)
+        if count != others or more and not renumbered:
             found[other] = more, others - count
-    return found or {-1: (0, 0)}
+    return found
 
 
 def cost(open_: Distances) -> int:
@@ -107,7 +108,8 @@ class Search:
         found = {function.name: function for function in shape.compiled(object_)}
         name, there = forms.of_2002(self.one, [name for name in found if f"{self.one.word}__" not in name])
         copies = {int(match[1]): function for key, function in found.items() if (match := re.search(rf"\b{self.one.word}__(\d+)@", key))}
-        self.known |= {text: distances(replace(copies[number], name=name), there, self.one.unit) if number in copies else None
+        below = self.one.first < 128 + shape.FEW
+        self.known |= {text: distances(replace(copies[number], name=name), there, self.one.unit, below) if number in copies else None
                        for number, text in enumerate(texts, 1)}
         return set()
 
@@ -144,8 +146,7 @@ def climb(one: forms.Target, rounds: int, width: int) -> dict[str, str]:
     if now is None:
         forms.die(f"{one.title}: does not compile in a copy of its own")
     if not now:
-        print("  equal to 2002 as it is")
-        return {}
+        return {"now": one.text}
     print(f"  now: {shown(now)}", flush=True)
     front, seen = [("now", one.text)], {one.text}
     for number in range(1, rounds + 1):
@@ -163,7 +164,7 @@ def climb(one: forms.Target, rounds: int, width: int) -> dict[str, str]:
                 compiled += 1
                 if cost(there) < cost(open_):
                     nearer.setdefault(form.text, f"{way} | {name}")
-                if all(open_.get(at) == more for at, more in there.items() if at != -1):
+                if all(open_.get(at) == more for at, more in there.items()):
                     for at in open_.keys() - there.keys():
                         settles.setdefault(at, []).append((name, form.text, form.rule))
             print(f"  round {number}, from {cost(open_)}: {compiled} changes; so many settle one distance alone: "

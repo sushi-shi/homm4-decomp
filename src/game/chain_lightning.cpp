@@ -222,9 +222,12 @@ bool t_chain_lightning::cast_on(t_counted_ptr<t_combat_creature> caster, t_count
 	target->add_damage(damage, caster, false, false, message);
 	m_battlefield.start_animation(*target, k_spell_lightning, handler, message);
 
-	t_combat_actor_action_id action
-	    = damage >= target->get_total_hits() ? k_combat_actor_action_die : k_combat_actor_action_flinch;
+	t_combat_actor_action_id action;
 
+	if (damage >= target->get_total_hits())
+		action = k_combat_actor_action_die;
+	else
+		action = k_combat_actor_action_flinch;
 	target->set_animation(action, message);
 	return true;
 }

@@ -204,24 +204,30 @@ DATA_AT(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu"); // Dead in retail (never read)
 DATA_AT(0x00a990b0)
 static t_external_string const k_text_system_menu("system_menu"); // Dead in retail (never read)
+// The help texts of six buttons, each named after its button: k_spell_button, k_spell_help.
+//
+// Evidence: where the programs that were built without a precompiled header have these six
+// variables, a name decides the place, and these names give the places; with k_text_ in front
+// and the whole key none of the six does.
+//
 // Dead in retail (never read).
 DATA_AT(0x00a99098)
-static t_external_string const k_text_move_army("move_army.adventure_frame");
+static t_external_string const k_move_army_help("move_army.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99080)
-static t_external_string const k_text_next_army("next_army.adventure_frame");
+static t_external_string const k_next_army_help("next_army.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99068)
-static t_external_string const k_text_overview("overview.adventure_frame");
+static t_external_string const k_overview_help("overview.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99050)
-static t_external_string const k_text_cast_spell("cast_spell.adventure_frame");
+static t_external_string const k_spell_help("cast_spell.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99038)
-static t_external_string const k_text_view_surface("view_surface.adventure_frame");
+static t_external_string const k_surface_help("view_surface.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99020)
-static t_external_string const k_text_view_underground("view_underground.adventure_frame");
+static t_external_string const k_underground_help("view_underground.adventure_frame");
 DATA_AT(0x00a99008)
 static t_external_string const k_text_player_turn("player_turn.adventure_frame");
 DATA_AT(0x00a98ff0)
@@ -231,8 +237,12 @@ static t_external_string const k_new_month_title("new_month.title");
 // Dead in retail (never read).
 DATA_AT(0x00a98fc8)
 static t_animation_cache g_animated_cursor("sample_animated_cursor");
+// The hourglass that turns when the turn ends.
+//
+// Evidence: the name fits the place of the variable in the programs without a precompiled
+// header (3 of 1,024 places), beside g_end_turn_button and end_turn_animation_finished.
 DATA_AT(0x00a98fb8)
-static t_animation_cache const k_hourglass("hourglass.flip");
+static t_animation_cache g_end_turn_animation("hourglass.flip");
 // Dead in retail (never read).
 DATA_AT(0x00a98fa0)
 static t_external_string const k_text_army_list("army_list.adventure_frame");
@@ -534,7 +544,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	m_is_replaying = false;
 	m_in_combat = false;
 	m_path_finder = 0;
-	m_hourglass = k_hourglass.get();
+	m_hourglass = g_end_turn_animation.get();
 	m_updates_held = false;
 	m_update_needed = false;
 	m_is_out_of_game.reset();
@@ -3273,10 +3283,12 @@ DATA_AT(0x00a986c8)
 static t_external_string const k_text_replay_turn("replay_turn");
 DATA_AT(0x00a986b0)
 static t_external_string const k_text_view_caravans("view_caravans");
+// Evidence: the names of these two help texts fit their places in the programs without a
+// precompiled header (11 and 5 of 1,024 places), as those of the five behind them do.
 DATA_AT(0x00a98698)
-static t_external_string const k_text_view_quests("view_quests.misc");
+static t_external_string const k_text_quest_log_help("view_quests.misc");
 DATA_AT(0x00a98680)
-static t_external_string const k_text_trade_resources("trade_resources.misc");
+static t_external_string const k_text_marketplace_help("trade_resources.misc");
 DATA_AT(0x00a98668)
 static t_external_string const k_text_thieves_guild_help("thieves_guild_help.misc");
 DATA_AT(0x00a98650)
@@ -3299,8 +3311,8 @@ void t_adventure_frame::game_menu(t_button* button)
 
 	menu->add_item(k_text_scenario_information, bound_handler(*this, &t_adventure_frame::scenario_info));
 	menu->add_item(k_text_kingdom_overview, bound_handler(*this, &t_adventure_frame::kingdom_overview));
-	menu->add_item(k_text_quests, bound_handler(*this, &t_adventure_frame::quest_log_window), k_text_view_quests);
-	menu->add_item(k_text_marketplace, bound_handler(*this, &t_adventure_frame::marketplace), k_text_trade_resources);
+	menu->add_item(k_text_quests, bound_handler(*this, &t_adventure_frame::quest_log_window), k_text_quest_log_help);
+	menu->add_item(k_text_marketplace, bound_handler(*this, &t_adventure_frame::marketplace), k_text_marketplace_help);
 	menu->add_item(k_text_thieves_guild, bound_handler(*this, &t_adventure_frame::thieves_guild), k_text_thieves_guild_help);
 	menu->add_item(k_text_trade, bound_handler(*this, &t_adventure_frame::kingdom_trade), k_text_trade_help);
 	menu->add_item(k_text_view_world, bound_handler(*this, &t_adventure_frame::view_world));

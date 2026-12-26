@@ -4,6 +4,10 @@
     homm4 sema forms FUNCTION --climb         looks for the form of 2002 by itself: homm4.sema.climb
     homm4 sema forms FUNCTION FILE            tries every form in the file. In front of each stands a line `//// NAME`; a form is a
                                               whole definition of the function, with its own name
+    homm4 sema forms FUNCTION --behind FILE --as NAME
+                                              for a constructor or a destructor of a class that Complete changed: FILE is put behind the
+                                              source of the unit and holds a class of its own, with the bases and members of 2002; its
+                                              function whose name contains NAME is compared with what 2002 has for FUNCTION
 
     FILE                                 the source of the unit                    build/forms/UNIT.obj
     //// now                             int t_x::f(int a) const { ... }           ?f@t_x@@   as it is
@@ -269,8 +273,31 @@ def against_complete(one: Target, texts: dict[str, str]) -> None:
               + (f"; {len(rose)} gain it: {', '.join(rose[:4])}" if rose else ""), flush=True)
 
 
+def behind(one: Target, file: Path, stand_in: str) -> str:
+    """The verdict for the function of the text in `file`, compiled behind the unit's source, whose name contains `stand_in`."""
+    source = sources()[one.unit].path
+    object_ = compiled(one.unit, {source.name: source.read_text("latin-1") + "\n" + file.read_text("latin-1")}, True)
+    if isinstance(object_, str):
+        die(object_)
+    found = {function.name: function for function in shape.compiled(object_)}
+    short = shape.undecorated(list(found))
+    ours = [function for name, function in found.items() if stand_in in name or stand_in in shape.short(short.get(name, name))]
+    if len(ours) != 1:
+        die(f"{file}: {len(ours)} functions have {stand_in} in their name" + "".join(
+            f"\n    {shape.short(short.get(each.name, each.name))}" for each in ours[:8]))
+    name, there = of_2002(one, [name for name in found if name != ours[0].name])
+    return verdict(one, replace(ours[0], name=name), there)
+
+
 def run(args: argparse.Namespace) -> int:
     one = target(args.function)
+    if args.behind:
+        if not args.stand_in:
+            die("--behind needs --as NAME, a part of the name of the function that stands for this one")
+        said = behind(one, Path(args.behind), args.stand_in)
+        print(f"  {args.stand_in}: {said or 'equal to 2002'}")
+        print(f"[{one.title}: the function behind the source is {'equal to' if not said else 'not'} 2002]")
+        return 0
     if args.climb:
         texts = climb.climb(one, args.rounds, args.width)
         if not texts:
@@ -306,6 +333,8 @@ def options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("function")
     parser.add_argument("file", nargs="?")
     parser.add_argument("--debug-only", action="store_true", help="2002 alone")
+    parser.add_argument("--behind", metavar="FILE", help="a text for behind the unit's source, with a class of its own in 2002's shape")
+    parser.add_argument("--as", dest="stand_in", metavar="NAME", help="with --behind: a part of the name of the function there")
     parser.add_argument("--climb", action="store_true", help="look for the form: single changes of the function, and joins of them")
     parser.add_argument("--rounds", type=int, default=3, help="of --climb, each from the nearest forms of the one before")
     parser.add_argument("--width", type=int, default=4, help="so many forms go into the next round")

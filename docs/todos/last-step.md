@@ -266,9 +266,12 @@ now.
 with the number of names in front. One pass was made for a natural form, on 26 December 2026: each header whose names the source uses
 and that it reads only through another one, at its place in the alphabet, alone and in pairs; and each header that the source reads
 and does not need, taken out. `adventure_map` has one: without `streambuf_adv_map_point.h`, which nothing in the file needs,
-`choose_next_month_creature` is exact and `default_artifacts.h` is gone (139 texts). The other three keep their line: `map_renderer`
-(`surface_description.h` for `t_impl::dirty`, 120 texts), `adv_object_type` (`adv_object_strings.h` for `read`, 29) and `adv_dwelling`
-(`class t_window;` for `read`, 168). In each of them every text that compiles leaves that one function and no other.
+`choose_next_month_creature` is exact and `default_artifacts.h` is gone (139 texts). A second pass moved each header that the
+source needs in front of the own header, and took one or two needless ones out together with one of the named ones in.
+`adv_dwelling` has a form there: with `adventure_ai.h` in front of `adv_dwelling.h` its `read` is exact, and `class t_window;` is
+gone (168 texts and one). Two keep their flagged line: `map_renderer` (`surface_description.h` for `t_impl::dirty`, 120 and 450
+texts) and `adv_object_type` (`adv_object_strings.h` for `read`, 29 and 12). In both every text that compiles leaves that one
+function and no other.
 
 **The rows of handlers have no source behind them.** The compiler makes these classes at the end of the file, in the order of their
 first use, 3 to 14 KB apart; in a table of 16 KB that is an order of chance. Read in the order of the original, their places in the
@@ -281,6 +284,23 @@ of functions names them so. Another start of the memory gives 31 of the 50 condi
 
 So that nobody does it again:
 
+- **A header that names `t_window` earlier, for `adv_dwelling`, `adv_ferry` and `adv_shrine`** (26 December 2026). Nothing shows one.
+  No header that `adv_dwelling.cpp` reads in front of line 15 of `adv_dwelling.h` names a window, and 2002 has no function of a class of
+  these 54 headers with a window in its signature. What the three units say of their order is 3, 2 and 1 conditions between classes
+  that our text makes 7 to 66 KB apart: by the calculation `t_window` named earlier fulfils them at 29 of 172, 86 of 410 and 60 of 174
+  places, which is chance, and the places that do it for all three (`screen_point.h`, the start of `streambuf_operators.h`,
+  `map_point_3d.h` to `counted_ptr.h`) have no use for a window. `t_adv_dwelling::read` (`0x0043cae0`) is the original's with 59 of
+  the 64 numbers of symbols in front of it, so any declaration more does it and it is no witness. Its flagged line stays for that function.
+- **`t_mirror_spell_handler` in front of `t_mirror_spell_action` in `magic_mirror.h`** (26 December 2026). Refuted: the two adjustors
+  stand handler first in 1.0, 2.2 and Complete and action first in 1.1 and in the Traditional Chinese 3.0, so the pair turns, as our
+  text expects of classes 8 KB apart (ours lacks 0.8 KB for the other order). Chance, for the table of the forced link.
+- **`adv_shrine`, a weak lead:** `t_adv_shrine` lies below `t_random_adv_shrine` in 1.0, 1.1, 2.2, Complete and the debug build of 2002
+  (not in the Traditional Chinese 3.0). Our text makes `bitset<188>`, 52 KB, between the two, inside of `t_adv_shrine`. With
+  `creature_stack.h` in `adv_shrine.h` the set is complete before, every function stays exact and the unit's order is the original's,
+  in the debug object, too; with `creature_array.h`, which reads the same header, it is not, because a block of a pool falls between
+  the two classes. They lie 5.5 to 13 KB apart then, where five equal draws happen once in five to ten times. So no include was written:
+  `hero.h` there gives 5 numbers too many in front of `k_tile_size` against 2002, the two smaller headers bring no number at all, and
+  the 8 initializers that only 2002 has (17 to 20, 23 to 26) are those of `<iostream>`, as in 52 other units.
 - **One change that puts many units right.** 3,410 changes of our headers were calculated: one, two or three names more, one
   fewer, no include guard. The best one with many readers puts 15 of 38 units right where chance gives 8. Among so many trials
   that is chance, too. Without any guards 53 of 185 are right.
@@ -315,6 +335,9 @@ So that nobody does it again:
     functions of 16, 32 and 48 bytes with no or few relocations. LINK's sort cannot cut between two neighbouring keys; it takes such a part
     apart from both ends (16/0 and 16/1: 2,285 entries in about 600 steps), and a new function in there has one choice left, which of the
     two keys it has. That makes about one new function for each choice to be turned: a thousand, not a hundred. An estimate, not tried.
-  - Two choices cannot be reached from GameSpy's place at all, see
+  - What is decided below the first cut cannot be reached from GameSpy's place at all; its wrong choices are the order of adjustors, see
     [the first cut](../reference/linked-objects.md#what-the-libraries-dropped).
   - Open: whether about a thousand do it. The choice stays with the table of the exact link.
+  - These counts are of a list that was three functions short: an object that asks for names with `/include` makes LINK load their
+    members, here `qsort`'s, and the calculation did not know that. With the right list the stock LINK has 256 of 754 choices right,
+    not 346 of 758. No conclusion above changes; [the exact link](../reference/exact-link.md#which-rows-the-table-needs) has the list as it is.

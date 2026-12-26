@@ -38,9 +38,9 @@ public:
 	virtual void removed(int index);
 	void         select_army(t_army* army);
 	void         set_army_array(t_army_array* armies);
+	void         set_double_click_handler(t_handler_1<t_army*> handler);
 	void         set_limit_handler(t_handler_1<int> handler);
 	void         set_select_handler(t_handler_1<t_army*> handler);
-	void         set_double_click_handler(t_handler_1<t_army*> handler);
 	void         update();
 
 protected:

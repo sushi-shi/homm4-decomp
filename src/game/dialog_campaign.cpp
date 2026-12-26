@@ -7,7 +7,6 @@
 #include "button.h"
 #include "button_cache.h"
 #include "campaign_file_header.h"
-#include "dialog_campaign.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "handler.h"
@@ -29,6 +28,10 @@
 #include "text_window.h"
 #include "tile_size.h"
 #include "toggle_button.h"
+// Chosen for the match, not proven: the place of the own header. The debug build completes the
+// classes of it behind `t_sound`, so it was read behind sound.h; the end of the list is the
+// plainest such place.
+#include "dialog_campaign.h"
 
 namespace
 {

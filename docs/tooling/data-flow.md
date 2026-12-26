@@ -84,7 +84,9 @@ prints how many bytes that is:
 
 `homm4 link --exact` links the same objects a second time and tells a copy of LINK what only chance decided in the original: [the
 byte-identical executable](../reference/exact-link.md). Recovered structure goes into the source and shortens its tables; the kind
-`mark` changes one byte in the copy of an object, the others only an order or a number in its tables:
+`mark` changes one byte in the copy of an object, the others only an order or a number in its tables. `--write` leaves out every
+choice among equal functions that the stock LINK makes right by itself; `homm4.build.chosen` calculates that from LINK's list and
+sort, without a link:
 
 ```
  link/heroes4.rsp and what it names --+
@@ -210,7 +212,9 @@ which headers stand in front of the first one that differs. `--cause callee` fin
 the code is the same: a function with the length and the calls of 2002 cannot call something that 2002 has nowhere.
 `--cause constant` compares the real numbers, whose spelling the release hides, and `homm4 sema open` lists what 2002 has in another
 form, with what was tried; `--write-readme` makes [a page](../todos/debug-forms.md) of it. The comparison of each unit is kept in
-`build/shared/forms`, so only the first run takes minutes.
+`build/shared/forms`, so only the first run takes minutes. `homm4 sema forms FUNCTION --behind FILE --as NAME` is for a
+constructor or a destructor of a class that Complete changed: the text of FILE, a class of its own with the bases and members of
+2002, is compiled behind the unit's source, and its function NAME is compared with what 2002 has for FUNCTION.
 
 `homm4 sema dropped` holds the functions that LINK dropped against the same shapes, the campaign editor and the older programs. No score
 knows of them; `--write-readme` makes [their page](../todos/dropped-functions.md).
@@ -250,6 +254,9 @@ Functions that LINK dropped from the game beside the campaign editor, which has 
 
 The calls that the Mac program still makes and our source does not, `homm4 mac` ([what they are worth](../matching/mac-program.md)). Both
 programs are optional inputs in `project.toml`, and nothing else reads them. `homm4 mac pairs --write` is the only writer of the pairs:
+`homm4 mac folded` lists the calls where ours names another function than the Mac's, of functions that Complete has in one copy. On 26
+December 2026, with 8,443 pairs, it had 24 rows, all of them instances of one size (`get` and `put` of `bool` and `char`, of `int` and
+`long`, three vectors), which are equal in the Mac program as well; where 2002 has one of the two names in the unit, it has ours.
 
 ```
  orig/mac-2.2/Heroes 4.pef ---------------------+

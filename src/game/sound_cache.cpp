@@ -14,6 +14,21 @@ namespace
 	// Larger sounds stay on the disk while they play.
 	int const k_maximum_size_in_memory = 0x19000;
 
+	// Chosen for the match, not proven: the place of this class. The debug build completes the
+	// base of it before `t_wave::get_stream`, and any place in front of that function does it.
+	class t_sound_cache_data : public t_abstract_resource_cache_data<t_sound>
+	{
+	public:
+		t_sound_cache_data(std::string const& name)
+			: t_abstract_resource_cache_data<t_sound>(name)
+		{
+		}
+
+	protected:
+		virtual char const* get_prefix() const;
+		virtual t_sound*    do_read(std::streambuf& stream, t_progress_handler* handler);
+	}; // SIZE(t_sound_cache_data, 0x48)
+
 	class t_wave_disk_stream : public t_sound_stream
 	{
 	public:
@@ -167,19 +182,6 @@ namespace
 		m_compressed_size = get<unsigned long>(stream);
 		return true;
 	}
-
-	class t_sound_cache_data : public t_abstract_resource_cache_data<t_sound>
-	{
-	public:
-		t_sound_cache_data(std::string const& name)
-			: t_abstract_resource_cache_data<t_sound>(name)
-		{
-		}
-
-	protected:
-		virtual char const* get_prefix() const;
-		virtual t_sound*    do_read(std::streambuf& stream, t_progress_handler* handler);
-	}; // SIZE(t_sound_cache_data, 0x48)
 
 	VA(0x0085dbc0, 0x6)
 	char const* t_sound_cache_data::get_prefix() const

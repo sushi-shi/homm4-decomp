@@ -57,7 +57,6 @@ the mark of a class with `t_uncopyable` twice among its bases, are gone: the exa
 
 | Include | Unit | What it gives | What is known |
 | --- | --- | --- | --- |
-| `class t_window;` | `adv_dwelling` | 69 adjustors and 8 pieces of type information stand as in the original, and `t_adv_dwelling::read` (`0x0043cae0`) is exact | `adv_dwelling.h` names the class itself, behind its includes. `t_army`, `t_player` or `t_adventure_map` in its place leave one adjustor wrong |
 | `surface_description.h` | `map_renderer` | `t_map_renderer::t_impl::dirty` (`0x0077ed10`) is exact, and the order of the unit stays right | the function fell by one instruction when headers lost names on 26 December; it wants a few names more in front. `script_target_type.h` does the same, and so does either in front of the own header: five forms tried, five right |
 | `adv_object_strings.h` | `adv_object_type` | `read` of a `t_qualified_adv_object_type` (`0x00465e50`) is exact, and the order of the unit stays right | the function fell by one instruction when headers lost names on 26 December; it wants a few names more in front. Nine of the ten smallest headers that the unit does not read do it (not `abstract_grail_data_source.h`); 24 forms of the own header's place, of class names and of the order of the includes do not |
 

@@ -1,4 +1,4 @@
-# GENERATED: `homm4 link --forced --write` makes it again. For the forced link alone, and it goes away with it (homm4.build.forced).
+# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it (homm4.build.exact).
 # What stands at another place inside its object than in the original: rva is the place there, and
 # `name` goes behind `behind`, - for the front, row by row. In ours it stands behind `was`.
 rva	unit	section	name	behind	was

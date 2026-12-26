@@ -82,13 +82,14 @@ prints how many bytes that is:
  the libraries of Visual C++ and of DirectX 8.0 ---------+
 ```
 
-`homm4 link --forced` links the same objects a second time and tells a copy of LINK what the original decided. [It is an
-option](../reference/forced-link.md) for as long as the source does not give the order by itself:
+`homm4 link --exact` links the same objects a second time and tells a copy of LINK what only chance decided in the original: [the
+byte-identical executable](../reference/exact-link.md). Recovered structure goes into the source and shortens its tables; the kind
+`mark` changes one byte in the copy of an object, the others only an order or a number in its tables:
 
 ```
  link/heroes4.rsp and what it names --+
- objdiff/base/ -----------------------+--> copies --> LINK, a copy --> link/forced/heroes4.exe  link/forced/heroes4.map
- config/forced/*.tsv -----------------+
+ objdiff/base/ -----------------------+--> copies --> LINK, a copy --> link/exact/heroes4.exe  link/exact/heroes4.map
+ config/exact/*.tsv -----------------+
 ```
 
 `homm4 link-diff` compares the two images: the sections, the imports, the objects by compiler, and one line for each unit whose

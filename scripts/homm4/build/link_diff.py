@@ -248,7 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--causes", action="store_true", help="why each byte that is not equal by name is not, and all mistakes")
     parser.add_argument("--laid", action="store_true", help="what is wrong in the file apart from the places of the things")
     parser.add_argument("--merged", action="store_true", help="functions that are one in one image and several in the other")
-    parser.add_argument("--write", action="store_true", help="write config/link_state.tsv, or with --image build/link/forced the one of the forced link")
+    parser.add_argument("--write", action="store_true", help="write config/link_state.tsv, or with --image build/link/exact the one of the exact link")
     parser.add_argument("--image", type=Path, default=FOLDER, metavar="FOLDER", help="an image that was kept, not the last one")
     options = parser.parse_args(argv)
     named = options.unit
@@ -262,11 +262,11 @@ def main(argv: list[str] | None = None) -> int:
     if newer := images.newer():
         print(f"[link-diff] newer than the image, so what is said of them may be wrong: {len(newer)} objects, " + " ".join(newer[:8]))
     if options.write:
-        if kept and options.image.resolve() != (FOLDER / "forced").resolve():
-            raise SystemExit("[link-diff] --write is for the last `homm4 link` and the last `homm4 link --forced`")
+        if kept and options.image.resolve() != (FOLDER / "exact").resolve():
+            raise SystemExit("[link-diff] --write is for the last `homm4 link` and the last `homm4 link --exact`")
         sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(images).measure().items() if name != ".rsrc"}
         state = link_state.measure(images.theirs, images.ours, sections, vendor.cut_out())
-        link_state.write(state, link_state.FORCED if kept else link_state.STATE)
+        link_state.write(state, link_state.EXACT if kept else link_state.STATE)
         for part in state.parts:
             print(f"[link-diff] {part.name:<10} {part.same:>9,} of {part.bytes:>9,} bytes are the original's"
                   + (f"; beside each other by name {part.beside:,}, unknown {part.unknown:,}" if part.beside else "")

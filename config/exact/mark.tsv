@@ -1,0 +1,11 @@
+# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it (homm4.build.exact).
+# The descriptors (??_R3) whose attributes in our object are not the original's: this kind changes a byte in the copy of
+# the object, no order. rva is the place in the original, ours and original are the attributes: 5 calls a base ambiguous, 1 does not.
+rva	unit	name	ours	original
+0x59d308	adv_actor_model_cache	??_R3t_cache_data@?%C:\Work\game\adv_actor_model_cache.cpp722022797@@8	5	1
+0x59d558	adv_actor_model_cache	??_R3?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@8	1	5
+0x5a8f50	battlefield	??_R3?$t_ptr_cache_data@Vt_combat_castle@@@@8	1	5
+0x5ac168	campaign_file_header	??_R3?$t_ptr_cache_data@Vt_cross_campaign_carryover@@@@8	5	1
+0x5ac308	campaign_file_header	??_R3?$t_ptr_cache_data@Vt_campaign_file@@@@8	1	5
+0x5b9bd0	heroes4	??_R3?$t_ptr_cache_data@Vt_string_table@@@@8	5	1
+0x5bb208	mage_guild_window	??_R3?$t_ptr_cache_data@Vt_font@@@@8	5	1

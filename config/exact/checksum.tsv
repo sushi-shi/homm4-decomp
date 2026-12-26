@@ -1,4 +1,4 @@
-# GENERATED: `homm4 link --forced --write` makes it again. For the forced link alone, and it goes away with it (homm4.build.forced).
+# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it (homm4.build.exact).
 # The functions at the places where LINK merges more or less of ours than in the original: rva is the place there.
 rva	unit	name
 0x19d50	abstract_town	?get_adventure_object@t_adventure_object@@$4PPPPPPPM@7AEPAV1@XZ
@@ -10,9 +10,9 @@ rva	unit	name
 0x127af0	army	?can_be_hidden@t_army@@$4PPPPPPPM@A@BE_NXZ
 0x1c12f0	castle_gate	?get_defense_basic@t_attackable_obstacle@@$4PPPPPPPM@CA@BEM_N@Z
 0x1c12f0	castle_gate	?get_defense_bonus@t_attackable_obstacle@@$4PPPPPPPM@CA@BEM_N@Z
-0x23eab0	attackable_obstacle	?get_defense_basic@t_attackable_obstacle@@$4PPPPPPPM@A@BEM_N@Z
-0x23eab0	attackable_obstacle	?get_defense_bonus@t_attackable_obstacle@@$4PPPPPPPM@A@BEM_N@Z
 0x23eab0	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
+0x23eac0	attackable_obstacle	?get_defense_basic@t_attackable_obstacle@@$4PPPPPPPM@A@BEM_N@Z
+0x23eac0	attackable_obstacle	?get_defense_bonus@t_attackable_obstacle@@$4PPPPPPPM@A@BEM_N@Z
 0x23eac0	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eac0	hero	?get_defense_basic@t_hero@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z

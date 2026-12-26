@@ -1,17 +1,27 @@
-# The forced link
+# The exact link
 
-`homm4 link --forced` links the objects of the last `homm4 link` a second time, and there a copy of LINK is told what the original
-decided. It is an option for as long as the source does not give these decisions by itself, and it goes away then. The link that
-counts is `homm4 link`: the stock LINK, which gets nothing but our objects. README.md measures that one first.
+`homm4 link --exact` links the objects of the last `homm4 link` a second time, and there a copy of LINK is told what only chance
+decided in the original. This is the link that gives the byte-identical executable. `homm4 link` is the stock LINK, which gets
+nothing but our objects; README.md measures both.
 
-It shows two things that the stock link cannot show. Where a byte is still wrong in the forced link, the cause is in an object and
-not in the order. And [each decision that is needed](../todos/order-of-sections.md) is a question to the source.
+Two things decided bytes of the original that no source says: which of several equal functions LINK kept, and where the memory
+of the compiler happened to lie when it wrote an object. The tables of this link are the list of that, and nothing else belongs
+into them:
+
+- **Structure that is recovered goes into the source and shortens the table.** The order of definitions, the first use of an
+  inline function, a header that names a class earlier, the order of two classes in a header: each of these has a witness
+  somewhere, and when it is found a row goes away.
+- **A line that only fits the bytes goes into the table, not into the source.** A header that the source does not need, a class
+  named once more, names that nobody uses: they say nothing about the original, so the source does not carry them.
+
+Where a byte is still wrong in the exact link, the cause is in an object and not in an order. And [each decision that is
+told](../todos/order-of-sections.md) is still a question to the source.
 
 ## What it does
 
-It works on copies in `build/link/forced`, of the objects, of the runtime's libraries and of LINK.EXE. Only the tables of the
-objects change in them. LINK merges, lays out, pads and fills in the addresses as always. Without any decision the image is the one
-of the stock link, byte for byte.
+It works on copies in `build/link/exact`, of the objects, of the runtime's libraries and of LINK.EXE. Only the tables of the
+objects change in them, and for the kind `mark` one byte of their data. LINK merges, lays out, pads and fills in the addresses as
+always. Without any decision the image is the one of the stock link, byte for byte.
 
 | Kind | What is told | How | What has to be found to drop it |
 | --- | --- | --- | --- |
@@ -19,17 +29,24 @@ of the stock link, byte for byte.
 | `checksum` | which equal adjustors become one | they get the address in the original as checksum: one place, one number. LINK merges only what has the same checksum, and that of an adjustor depends on the one behind it | the order of the adjustors in `adventure_ai`, `actor` and their neighbours, which follows from the keys of the classes ([the last step](../todos/last-step.md)) |
 | `text` | the order of the functions in an object | the sections of the object are written in another order, a function together with its exception parts | in the source of the unit: where a function is defined, and where an inline one is needed first |
 | `data` | the order of strings, tables, type information and the records of `throw` | the same | mostly the same, since these follow the functions that need them; for type information the keys of the classes |
+| `mark` | which class of a unit is called ambiguous in its descriptor `??_R3` | **a byte of the object's data is changed, no order**: the attributes of the descriptor in the copy get the original's value | nothing in the source: the compiler gives the mark to the class whose record lay lowest in its memory, and where that memory lies is chance ([the law](../matching/README.md#what-the-order-of-code-and-data-says)) |
 
-`homm4 link --forced fold,text` takes only some of them.
+`homm4 link --exact fold,text` takes only some of them.
 
-Three of the four have an end: `checksum`, `text` and `data` go away with the last changes of the source. `fold` has one only if
-GameSpy's library is found as the developers had it. LINK chose with the whole list in hand, and four files of that library, whose
-functions stood in the list and were dropped, are unknown. Until then the choice among equal functions stays told, as in Heroes III.
+`mark` is the one kind that touches what the compiler wrote, so it is kept apart from the others: one dword in the type
+information of a class, 1 or 5, in the copy of the object that the link reads. No code, no table of functions and no string is
+changed by it, and the object of the build stays as it is.
+
+What shortens each table: `text` and `data` shrink with every recovered order in a source or a header; `checksum` follows the
+order of the adjustors; `mark` and the type information that follows the keys of the classes stay as long as the place of the
+compiler's memory is not known. `fold` ends only if GameSpy's library is found as the developers had it. LINK chose with the whole
+list in hand, and four files of that library, whose functions stood in the list and were dropped, are unknown. Until then the choice
+among equal functions stays told, as in Heroes III.
 
 ## Its tables
 
-`config/forced` holds names and addresses, no code: `fold.tsv`, `checksum.tsv` and `order.tsv`. All three are generated, and
-`homm4 link --forced --write` makes them again from the objects of the last build. It links once, and a second time only if the
+`config/exact` holds names and addresses, no code: `fold.tsv`, `checksum.tsv`, `order.tsv` and `mark.tsv`. All four are generated, and
+`homm4 link --exact --write` makes them again from the objects of the last build. It links once, and a second time only if the
 order inside some object is another one than before. Every change of a source can make a decision wrong. So the command says which
 ones are in doubt:
 
@@ -38,9 +55,10 @@ ones are in doubt:
   the static functions that it merged; only making the tables again drops such a row.
 - **stands at another address**: the decision had no effect, or something in front of it has another length.
 
-No table can put right the mark of a class that has a base twice, since it is a byte inside a descriptor (`??_R3`). `homm4 build
---fast` compares these marks with the original's, by `config/retail/marks.tsv`, which the same command writes. A mark that differs
-does not say that the source is wrong: it also turns with where the compiler's memory lies.
+`mark.tsv` has the descriptors (`??_R3`) of classes with a base twice whose attributes in our object are not the original's, with
+both values. `config/retail/marks.tsv`, which the same command writes, lists all such descriptors and the unit whose copy the
+original has; `homm4 build --fast` compares them and names each that differs. A mark that differs does not say that the source
+is wrong: it turns with where the compiler's memory lies, and one name more in front of a class is enough.
 
 [The order inside the objects](../todos/order-of-sections.md) is the third table by unit, with undecorated names and a likely
 cause for each line. The same command writes it.

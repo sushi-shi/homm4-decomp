@@ -18,7 +18,7 @@ from homm4.core.project import ROOT
 
 SOURCE = "source.txt"                                    # beside an image: the commit that its objects were compiled from
 STATE = ROOT / "config/link_state.tsv"
-FORCED = ROOT / "config/forced/link_state.tsv"           # the same of `homm4 link --forced`, as long as there is one
+EXACT = ROOT / "config/exact/link_state.tsv"           # the same of `homm4 link --exact`, as long as there is one
 HEADER = ["part", "same", "bytes", "size", "our_size", "memory", "our_memory", "beside", "unknown", "cut"]
 BANNER = """Written by `{command}`; do not edit. The linked program against the original, at the same file offsets.
 linked: {linked}
@@ -81,7 +81,7 @@ def measure(there: Pe, here: Pe, beside: dict[str, tuple[int, int]], cut: dict[s
 
 
 def write(state: State, path: Path = STATE) -> bool:
-    command = "homm4 link-diff --write" + (" --image build/link/forced" if path == FORCED else "")
+    command = "homm4 link-diff --write" + (" --image build/link/exact" if path == EXACT else "")
     return tsv.write(path, HEADER, state.parts, BANNER.format(linked=state.linked, command=command))
 
 

@@ -1,4 +1,4 @@
-# Written by `homm4 link-diff --write --image build/link/forced`; do not edit. The linked program against the original, at the same file offsets.
+# Written by `homm4 link-diff --write --image build/link/exact`; do not edit. The linked program against the original, at the same file offsets.
 # linked: 2026-12-26 from 58c833e40
 # same    equal bytes, of `bytes`
 # size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.

@@ -70,6 +70,7 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `copy_on_write_ptr.h` | `combat_object_model_cache` | the mark is on `t_abstract_resource_cache_data<t_compound_object_model>` | chance 55% |
 | `skill_set.h` | `mage_guild_window` | no class of the unit has the mark | chance 71%; `town.h` reads the header already, so the line adds no name |
 | `abstract_bitmap.h` | `scrollbar` | no class of the unit has the mark | chance 51% |
+| `adventure_event_functions.h` | `adventure_map` | `t_adventure_map::choose_next_month_creature` (`0x004d8ef0`) is exact | the function wants 47, 49 or 50 names more in front, modulo 64, or 14, 15 or 17 fewer ([leads.md](../todos/leads.md)). Two functions of other units want the same number, so names are missing in headers that all three read. 184 of 545 headers give it here |
 
 ## Placeholders of the link
 

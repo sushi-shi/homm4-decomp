@@ -7,12 +7,12 @@ The notes come from the ledger, `config/inlines/read/FILE.tsv`. Write one with `
 
 | Functions that 2002 has too | |
 | --- | ---: |
-| equal to 2002: the size and every call | 10,265 |
-| changed by Complete, or in the branch of 2002 alone: compiled so it was equal, or the difference is accounted for | 1,084 |
+| equal to 2002: the size and every call | 10,266 |
+| changed by Complete, or in the branch of 2002 alone: compiled so it was equal, or the difference is accounted for | 1,083 |
 | open: looked at, with an idea that nobody compiled | 183 |
 | open: never looked at | 2 |
 | open: tried out, no idea left | 60 |
-| of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) | 6 |
+| of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) | 5 |
 | of all these, with other parameters or another result in 2002: 79 equal, 223 changed by Complete, 45 open (1 never looked at) | 347 |
 | made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | 4 |
 | initializers of variables that differ, most often tables with other entries; not looked at one by one | 3 |
@@ -44,7 +44,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 | [combat_window](#combat_window) | 39 | 34 | 8 | 6 | 0 | 2 |
 | [windows_game](#windows_game) | 58 | 3 | 7 | 2 | 0 | 5 |
 | [town](#town) | 129 | 18 | 6 | 5 | 0 | 1 |
-| [hero](#hero) | 165 | 21 | 5 | 5 | 0 | 0 |
+| [hero](#hero) | 169 | 21 | 5 | 5 | 0 | 0 |
 | [spellbook_window](#spellbook_window) | 45 | 3 | 5 | 4 | 0 | 1 |
 | [adventure_path_finder](#adventure_path_finder) | 30 | 0 | 4 | 2 | 0 | 2 |
 | [army](#army) | 93 | 11 | 4 | 4 | 0 | 0 |
@@ -72,7 +72,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 | [chain_lightning](#chain_lightning) | 9 | 0 | 2 | 2 | 0 | 0 |
 | [combat_ai_melee_action](#combat_ai_melee_action) | 20 | 4 | 2 | 2 | 0 | 0 |
 | [combat_spell_single_target](#combat_spell_single_target) | 219 | 3 | 2 | 0 | 0 | 2 |
-| [compressed_filter](#compressed_filter) | 29 | 0 | 2 | 2 | 0 | 0 |
+| [compressed_filter](#compressed_filter) | 23 | 0 | 2 | 2 | 0 | 0 |
 | [dialog_caravan_creation](#dialog_caravan_creation) | 17 | 13 | 2 | 2 | 0 | 0 |
 | [fireball](#fireball) | 54 | 3 | 2 | 1 | 0 | 1 |
 | [mage_guild_window](#mage_guild_window) | 19 | 1 | 2 | 1 | 0 | 1 |
@@ -130,7 +130,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 | [metatile_map](#metatile_map) | 34 | 0 | 1 | 0 | 0 | 1 |
 | [new_map_dialog](#new_map_dialog) | 38 | 21 | 1 | 1 | 0 | 0 |
 | [new_map_options_dialog](#new_map_options_dialog) | 20 | 1 | 1 | 1 | 0 | 0 |
-| [ownable_garrisonable_adv_object](#ownable_garrisonable_adv_object) | 426 | 9 | 1 | 1 | 0 | 0 |
+| [ownable_garrisonable_adv_object](#ownable_garrisonable_adv_object) | 427 | 9 | 1 | 1 | 0 | 0 |
 | [play_combat_animation](#play_combat_animation) | 2 | 1 | 1 | 1 | 0 | 0 |
 | [play_combat_flight](#play_combat_flight) | 5 | 1 | 1 | 1 | 0 | 0 |
 | [quest_site](#quest_site) | 45 | 8 | 1 | 1 | 0 | 0 |
@@ -749,14 +749,13 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 ## Doubt: called a change of Complete, but 1.1 has the code
 
-In 6 of the 1,084 functions that Complete changed by their notes, the program of July 2002 has Complete's code to the byte. So the release did not change. Either the difference leaves no trace in a release, as an assertion or a test that the call makes itself, or the branch of 2002 changed the function and Complete does not descend from that, or the form is ours to find.
+In 5 of the 1,083 functions that Complete changed by their notes, the program of July 2002 has Complete's code to the byte. So the release did not change. Either the difference leaves no trace in a release, as an assertion or a test that the call makes itself, or the branch of 2002 changed the function and Complete does not descend from that, or the form is ours to find.
 
 - `t_adventure_event_update::write(std::streambuf &)` (adventure_events_update): m_has_new_model is Complete's, else equal to 2002; compiled so: equal
 - `t_army_mover::activate_trigger()` (army_mover): compiled without the counted pointer for m_window (a plain pointer in 2002): equal
 - `t_enemy_army_attack::on_end()` (army_mover): compiled without the counted pointer for m_window (a plain pointer in 2002): equal
 - `t_combat_path_finder_base::get_path(t_map_point_2d, t_combat_path &)` (combat_path_finder_base): compiled without the 32 bits of the cost: equal
 - `t_new_map_line::~t_new_map_line()` (new_map_dialog): made by the compiler; Complete's code proves the members of the class
-- `t_resource_file_dir::allocate(int, int)` (resource_file_dir): tried 2026-12-26: a copy of the block in the loop that nothing reads (t_empty_block block = *i;) in front of i++: equal to 2002 and exact in 1.1 and Complete, without the == true; the form is S/fresh1/patch/resource_allocate.diff, the unit belongs to another worker
 
 ## Made by the compiler
 

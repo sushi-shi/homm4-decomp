@@ -5598,15 +5598,15 @@ void t_adventure_frame::do_end_game_dialogs()
 
 			t_window*                      window = get_main_window();
 			bool                           campaign_is_won;
-			t_counted_ptr<t_adventure_map> map = read_next_scenario(window, *m_map, &campaign_is_won);
+			t_counted_ptr<t_adventure_map> new_game = read_next_scenario(window, *m_map, &campaign_is_won);
 
-			if (map.get() != 0)
+			if (new_game.get() != 0)
 			{
 				m_win_lose_window->close();
 
-				t_counted_ptr<t_adventure_frame> frame = new t_adventure_frame(map.get(), window);
+				t_counted_ptr<t_adventure_frame> frame = new t_adventure_frame(new_game.get(), window);
 
-				frame->start_new_game(map);
+				frame->start_new_game(new_game);
 				return;
 			}
 			if (campaign_is_won)

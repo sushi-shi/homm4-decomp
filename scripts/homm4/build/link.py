@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -61,6 +62,7 @@ from homm4.core import coff, placeholders, resources, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
+from homm4.match.link_state import SOURCE
 
 FOLDER = ROOT / "build/link"
 IMAGE = FOLDER / "heroes4.exe"
@@ -72,6 +74,7 @@ C_FILES = {"smart_heap_first": "abbreviate_number", "smart_heap": "sorted_clip_l
                             "gamespy_platform"))}
 #: Seconds. LINK needs three minutes alone, and the machine is shared.
 LIMIT = 1800
+READ = ("src", "include", "vendor", "config/units.toml")       # what the compiler reads
 OPTIONS = ("/NOLOGO", "/SUBSYSTEM:WINDOWS", "/INCREMENTAL:NO", "/OPT:REF", "/MACHINE:IX86")
 LIBRARIES = ("wsock32", "kernel32", "user32", "gdi32", "winspool", "comdlg32", "advapi32", "shell32", "ole32", "oleaut32", "uuid",
              "odbc32", "odbccp32", "zlib", "ddraw", "winmm", "dsound", "dxguid", "binkw32", "mss32", "version", "haw32m")
@@ -182,6 +185,15 @@ def prepare(force: bool) -> None:
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
 
 
+def name_source(folder: Path, old: list[str]) -> None:
+    """Write beside an image which commit has the source of its objects: the last one that changed what the compiler reads."""
+    def git(*command: str) -> str:
+        return subprocess.run(["git", *command, "--", *READ], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+
+    (folder / SOURCE).write_text(git("log", "-1", "--abbrev=9", "--format=%h") + (" with changes" if git("status", "--porcelain", "-uno") else "")
+                                 + (f" and {len(old)} older objects" if old else "") + "\n")
+
+
 def run() -> tuple[int, str]:
     """Start LINK: its exit code and what it said."""
     tree = toolchain(SPEC["toolchain"]["default"])
@@ -207,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
     if old := stale():
         print(f"[link] {len(old)} of {len(sources())} objects are older than their sources")
     prepare(args.force)
+    name_source(FOLDER, old)
     code, text = run()
     (FOLDER / "heroes4.log").write_text(text + "\n")
     missing, other = defaultdict(set), []

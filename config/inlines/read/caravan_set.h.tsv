@@ -1,3 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+t_caravan_set::t_caravan_set(const std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate> &)	b4f911769096	chosen, not proven: a function here that copies the multiset is needed (order in Complete adventure_map 0x4e7d20 and adventure_frame 0x4af640 and in adventure_frame of 2002). A copy constructor of t_caravan_set gives Complete the same, but in 2002 it would stand in front of get_caravans; an assignment or an empty set gives neither
 t_caravan_set::t_caravan_set(const t_caravan_sorting_predicate &, const std::allocator<t_counted_ptr<t_caravan> > &)	b4f911769096	read beside 2002, no difference

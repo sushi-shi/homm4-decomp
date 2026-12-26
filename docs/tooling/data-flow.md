@@ -213,6 +213,9 @@ the code is the same: a function with the length and the calls of 2002 cannot ca
 form, with what was tried; `--write-readme` makes [a page](../todos/debug-forms.md) of it. The comparison of each unit is kept in
 `build/shared/forms`, so only the first run takes minutes.
 
+`homm4 sema dropped` holds the functions that LINK dropped against the same shapes, the campaign editor and the older programs. No score
+knows of them; `--write-readme` makes [their page](../todos/dropped-functions.md).
+
 ```
  debug/UNIT.obj, of here or of the main checkout --> link/debug.map --\
  symbols/shapes.tsv  symbols/places.tsv -------------------------------+--> debug-map ----> text

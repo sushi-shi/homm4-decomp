@@ -3207,7 +3207,8 @@ t_combat_creature_list t_battlefield::get_breath_targets(t_combat_creature const
 	point = attacker.get_footprint_center(position);
 	start = point;
 	distance = target.get_object()->get_footprint_center(target_position) - point;
-	limit = (attacker.get_attack_range() * 2 + attacker.get_footprint_size() + k_breath_range * 2) * 8;
+	limit = attacker.get_attack_range() * 2 + attacker.get_footprint_size() + k_breath_range * 2;
+	limit *= 8;
 	sign = sign_of(distance);
 	distance = abs(distance);
 	length = distance.column;

@@ -1060,9 +1060,9 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 				g_desktop_has_changed = false;
 				t_window::get_main_window()->invalidate();
 			}
-			// Evidence: the debug build of October 2002 has the size in front of the colors, and
-			// the three in a block under if (!g_changing_resolutions). The program of the Chinese
-			// edition has other code with that block, so the early break is Complete's.
+			// Evidence: the debug build has the size in front of the colors, and the three in a
+			// block under if (!g_changing_resolutions). The program of the Chinese edition has
+			// other code with that block, so the early break is Complete's.
 			if (g_changing_resolutions)
 				break;
 			g_desktop_size.x = LOWORD(l_param);

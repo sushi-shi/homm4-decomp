@@ -216,8 +216,8 @@ void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick
 	bool is_defender_human = defending_player != 0 && !defending_player->is_computer() && !defending_player->is_eliminated();
 	bool is_defender_remote = is_defender_human && !defending_player->is_local();
 
-	// Evidence: the debug build of 2002 has an assertion here, whose text is not known: it asks
-	// is_local() of a player that may be 0, and its result is no variable.
+	// Evidence: the debug build has an assertion here, whose text is not known: it asks is_local()
+	// of a player that may be 0, and its result is no variable.
 	assert(attacking_player == 0 || attacking_player->is_local());
 
 	context.set_cursor_visible(t_game_application::is_cursor_visible());

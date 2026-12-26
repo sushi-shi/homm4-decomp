@@ -862,8 +862,8 @@ void t_adventure_frame::new_campaign()
 // town is opened, a combat ends or the options are confirmed. After a choice the map gets a new
 // window, which moves by itself, so the second call belongs behind the block.
 //
-// Evidence: the debug build of October 2002 has this body in new_campaign, with the call inside
-// the block as here; the menu of the campaigns and this function came later.
+// Evidence: the debug build has this body in new_campaign, with the call inside the block as here;
+// the menu of the campaigns and this function came later.
 VA(0x004a7b80, 0xc3)
 void t_adventure_frame::new_expansion_campaign(t_expansion_version version)
 {

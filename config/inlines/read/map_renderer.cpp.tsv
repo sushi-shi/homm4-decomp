@@ -102,7 +102,7 @@ map_renderer_details::t_internal_map_data::set_num_levels(int)	9cd61550c98c	read
 map_renderer_details::t_internal_map_data::set_obstacle_brush_layer_map(const t_obstacle_brush_layer_map &)	4eead727c43e	not in 2002; only the campaign editor calls it; read, nothing written out
 map_renderer_details::t_internal_map_data::t_internal_map_data(const t_abstract_adventure_map &)	6c2a96baf590	compiled with the metatile map as a member and the lines of set_num_levels here (size, level_count, resize, the loop with point_heights, compute_margin_point_heights): equal; the owned pointer, set_num_levels and the tile color map are Complete's
 t_map_renderer::adv_object_hit_test_helper(const t_screen_point &, const t_abstract_exclude_func &) const	3c4a078b90b0	read with the distances of 2002; what differs and could be read from them is in the source
-t_map_renderer::clamp_to_map(const t_screen_point &) const	45dc375ddacc	open: 2002 has one local less, otherwise equal; only the editor calls it
+t_map_renderer::clamp_to_map(const t_screen_point &) const	45dc375ddacc	equal to 2002, measured 2026-12-26 (the row had been left open with one local too many); only the editor calls it, so Complete cannot be asked
 t_map_renderer::clear_obstacle_brush_layer_map(const t_abstract_adventure_map &)	d32c3cbfce47	not in 2002; only the campaign editor calls it; read, nothing written out
 t_map_renderer::create_back_buffer(const t_screen_point &)	3b9605f59396	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::enable_animation(bool)	5f7c07f79b8e	read with the distances of 2002; what differs and could be read from them is in the source

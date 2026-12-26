@@ -1078,10 +1078,10 @@ static ATOM register_window_class(HINSTANCE instance, char const* name, int icon
 	{
 #ifdef _DEBUG
 		// The debug build tells what Windows says about the cursor. The texts are ours.
-		void* message;
+		void* message = 0;
 
 		FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, 0,
-		              GetLastError(), MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), reinterpret_cast<char*>(&message), 0, 0);
+		              GetLastError(), 0, reinterpret_cast<char*>(&message), 0, 0);
 
 		std::string text("LoadImage: ");
 

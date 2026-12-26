@@ -4,7 +4,8 @@
 
 // Chosen for the match, not proven: the header of t_adventure_frame, which the constructor names
 // and hands on. With it the type information calls no class of this file ambiguous, as in the
-// original.
+// original; but that holds in only 2 of 15 shifts of the compiler's memory, so the mark is no
+// evidence for the line.
 #include "adventure_frame.h"
 #include "army.h"
 #include "bitmap_layer_cache_window.h"

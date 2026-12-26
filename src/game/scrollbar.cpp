@@ -4,9 +4,12 @@
 
 #include "abstract_resource_cache.h"
 #include "adventure_sounds.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information calls no class of this file ambiguous, as in the original.
+//
 // Evidence: the original read one more header with a cache here (a mark in the type information of
-// four of seven editions). That it is this one is chosen, not proven: with it the type information
-// calls no class of this file ambiguous, as in the original.
+// four of seven editions). Which one is not known; of 24 that were tried, this one and
+// scaled_animation_cache.h give the mark.
 #include "animation_cache.h"
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"

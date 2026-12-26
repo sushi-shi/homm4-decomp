@@ -10,8 +10,8 @@ In short:
 
 1. The place of type information, adjustors and marks follows from how much memory the compiler had used when it met each class.
    So it depends on every name that stands in front, in the source and in all headers that it reads.
-2. Of 640 units 369 have such an order that the original shows. 240 of them are right as they are. For 120 of the other 129 a
-   small change is known that gives everything at once, compiled and compared. 9 are open.
+2. Of 640 units 369 have such an order that the original shows. 240 of them are right as they are. For 121 of the other 129 a
+   small change is known that gives everything at once, compiled and compared. 8 are open.
 3. All these changes are choices and no findings, and any change of a header breaks them again. So they are made last, in one
    go, after everything else has stopped moving.
 
@@ -106,24 +106,23 @@ A name with a witness is never touched, and no helper, type or call goes for an 
 |--:|:--|
 | 369 | of 640 have two classes in a known order, or a mark |
 | 240 | are right as they are. 186 units have conditions that can be calculated; 57 of them fulfil all, and chance gives 58, 5 more or less |
-| 120 | are wrong, and one state gives everything: the order, the marks, the checksums, and the same code in every function |
-| 9 | are open |
+| 121 | are wrong, and one state gives everything: the order, the marks, the checksums, and the same code in every function |
+| 8 | are open |
 
 What the states of these units are made of, as one run of the command finds them:
 
 | Units | The change |
 |--:|:--|
-| 92 | one class of the game named once more: `class t_x;` between two `#include`s |
-| 9 | a few plain names in one place |
+| 96 | one class of the game named once more: `class t_x;` between two `#include`s |
+| 6 | a few plain names in one place |
 | 19 | two to six such changes |
 
-For 62 of them more than one random state in ten would do.
+For 64 of them more than one random state in ten would do.
 
 ### Open
 
 | Unit | Conditions | What is known |
 |:--|--:|:--|
-| `quest_log_window` | 3 | 5 random states in 100 fulfil all by the calculation, but eight tries gave none that the object confirms. More should do |
 | `mana_leech` | 13 | nothing in 60 seconds. For an earlier source 300 seconds gave a state of five changes |
 | `army_dialog` | 12 | up to 10 conditions hold together |
 | `town_window` | 14 | up to 10 |
@@ -137,9 +136,6 @@ In `army_dialog` and the six behind it nearly all classes are made together at t
 No declaration can stand between them, so one state has to put 12 to 56 pairs right at once. That says nothing against the
 source: these groups were compared with seven editions of the game and are right. What helps is every handler of these units
 that is proven or refuted, and a search that also changes names between the functions.
-
-Which of the small units are open is chance, too: for the source of an hour before these were `abstract_adv_actor` and
-`spellbook_window`, and not `quest_log_window`.
 
 **`adventure_ai`** has two pairs of classes that lie in the precompiled header, and they are wrong. They stand as with us in six
 of the seven other editions, so this does not refute `<string>` as the only header there. For Complete `basic_ios` has to lie

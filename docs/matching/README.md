@@ -1402,7 +1402,7 @@ everything that the pass has read in front of the class:
 
 What has been taken at one point of the text is a **state**. Three things follow from it:
 
-- **A state is not a text.** Many texts have the same order. Of the units that stand wrong today, 18 random states in 100 would do on the
+- **A state is not a text.** Many texts have the same order. Of the units that stand wrong today, 19 random states in 100 would do on the
   average; of the large ones, with 40 conditions and more, not one in thousands.
 - **So a change that puts a unit right is a choice and no finding.** It proves that a small difference in front is enough, and not which one
   it was. It is no evidence for a name, a declaration or an include, no reason to change one that has a witness, and no note in the ledger.

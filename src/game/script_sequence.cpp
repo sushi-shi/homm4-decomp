@@ -77,8 +77,8 @@ VA(0x00834050, 0x136)
 void t_script_sequence::execute(t_script_context_hero const&                      context,
                                 t_counted_ptr<t_script_action_execution_context>& execution) const
 {
+	int i = 0;
 	int count = get_subaction_count();
-	int i;
 
 	for (i = 0; i < count; i++)
 	{

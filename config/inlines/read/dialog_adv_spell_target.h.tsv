@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_dialog_adv_spell_target::get_target() const	e6f97e64be01	read beside 2002, nothing lost
-t_dialog_adv_spell_target::t_dialog_adv_spell_target(t_window *, const std::vector<t_hero *> &, t_spell, t_adventure_frame *)	4873f3f6523f	read beside 2002, nothing lost
-t_dialog_adv_spell_target::t_dialog_adv_spell_target(t_window *, t_adventure_frame *)	b4f911769096	read beside 2002, nothing lost
+t_dialog_adv_spell_target::t_dialog_adv_spell_target(t_window *, const std::vector<t_hero *> &, t_spell, t_adventure_frame *)	4873f3f6523f	changed: read beside 2002, nothing lost
+t_dialog_adv_spell_target::t_dialog_adv_spell_target(t_window *, t_adventure_frame *)	b4f911769096	changed: read beside 2002, nothing lost
 t_dialog_healing_target::t_dialog_healing_target(t_window *, const std::vector<t_hero *> &, t_spell, t_adventure_frame *)	4873f3f6523f	compiled without the listener base and the argument for it, both Complete's: equal
-t_dialog_mana_target::t_dialog_mana_target(t_window *, const std::vector<t_hero *> &, t_spell, t_adventure_frame *)	4873f3f6523f	accounted for: the listener's argument is Complete's (4 bytes)
+t_dialog_mana_target::t_dialog_mana_target(t_window *, const std::vector<t_hero *> &, t_spell, t_adventure_frame *)	4873f3f6523f	changed: accounted for: the listener's argument is Complete's (4 bytes)

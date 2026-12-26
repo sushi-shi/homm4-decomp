@@ -4,12 +4,13 @@
 
 #include "pixel_24.h"
 
-// Evidence: the variables below lie in the .bss of convert_16_bit.cpp in the reverse order of their
-// first use, and an inline function of this header is a use. The original had convert_to_16_bit, a
-// lost function (g_blue_, g_green_ and g_red_16_bit_mask_shifted), one or two more (first
-// g_alpha_16th_mask, then the 8th), alpha_4, alpha_8 and alpha_blend16. The 2.2 of the debug build
-// and the Polish and Chinese 3.0 have the same order. The lost ones are called nowhere: no program
-// holds a copy and the debug build lists none, so nothing says their names or what they returned.
+// Evidence: the variables below lie in the .bss of convert_16_bit.cpp in the reverse order of
+// their first use, and an inline function of this header is a use. Between blue_channel() and
+// alpha_4() the original had uses of g_blue_, g_green_ and g_red_16_bit_mask_shifted, then of
+// g_alpha_16th_mask and g_alpha_8th_mask: lost functions that nobody calls. No program holds a
+// copy and the debug build lists none. The last two complete the row of alpha_4() and alpha_8():
+// alpha_1(), `>> 4`, and alpha_2(), `>> 3`. With them and one for the shifted masks all variables
+// lie as in the original.
 
 // Is told when the layout of the screen changes.
 class t_pixel_mask_viewer

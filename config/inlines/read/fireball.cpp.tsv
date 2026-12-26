@@ -12,7 +12,7 @@ name	hash	note
 -::t_choking_gas::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	b26413065521	equal to 2002
 -::t_choking_gas::show_impact(t_map_point_2d, bool)	3429bc25379a	equal to 2002
 -::t_choking_gas::t_choking_gas(t_battlefield &, t_spell)	b4f911769096	equal to 2002
--::t_cloud_of_confusion::ai_weight(const t_combat_creature &) const	51d92e3aff4f	compiled with a second constant to multiply the result with (* 0.01 * 0.5): equal; Complete has only the one, and the value of the other is not known
+-::t_cloud_of_confusion::ai_weight(const t_combat_creature &) const	51d92e3aff4f	tried 2026-12-25: compiled with a second constant to multiply the result with (* 0.01 * 0.5): equal; Complete has only the one, and the value of the other is not known; untried: none
 -::t_cloud_of_confusion::cast(t_counted_ptr<t_combat_creature>, t_map_point_2d, int, bool)	30017e2f7690	equal to 2002
 -::t_cloud_of_confusion::cast_on(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, bool)	dbf4035e1e9a	equal to 2002
 -::t_cloud_of_confusion::get_cancel_weight(const t_combat_creature &) const	e0d974215032	equal to 2002
@@ -22,7 +22,7 @@ name	hash	note
 -::t_cloud_of_despair::show_impact(t_map_point_2d, bool)	fae0772e475a	equal to 2002
 -::t_cloud_of_despair::t_cloud_of_despair(t_battlefield &, t_spell)	b4f911769096	equal to 2002
 -::t_fireball_releaser::add(const t_map_point_2d &)	45835da0e62b	equal to 2002
--::t_fireball_releaser::compute_origin(const t_map_point_3d &, const t_map_point_3d &) const	dbaf96e2e318	t_map_point_3d sum(0, 0, 0) put in; open are the 3 bytes in front of `cell >> 4`; the 4 in front of `sum += step` follow from them, they make the jump over the loop a long one. Other names for cell and point, or one local more, do not bring them
+-::t_fireball_releaser::compute_origin(const t_map_point_3d &, const t_map_point_3d &) const	dbaf96e2e318	read 2026-12-25: t_map_point_3d sum(0, 0, 0) put in; open are the 3 bytes in front of `cell >> 4`; the 4 in front of `sum += step` follow from them, they make the jump over the loop a long one. Other names for cell and point, or one local more, do not bring them; untried: every form
 -::t_fireball_releaser::on_idle()	a6786ad9b718	equal to 2002
 -::t_fireball_releaser::set(t_armageddon *)	aa1d8aac2f1d	equal to 2002
 -::t_fireball_releaser::start()	ff60987b22ca	equal to 2002

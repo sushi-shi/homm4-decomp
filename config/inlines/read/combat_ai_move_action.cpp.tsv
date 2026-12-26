@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-generate_hide_in_castle_action(const t_combat_creature &)	095d4ac7bb7d	ifs apart as in 2002; there the cost has 16 bits (+3), a second constant stands behind get_castle_row() in the sum for the last row (+3, its value is not known, the release folds it), and the action has no number of the creature; compiled so: equal
+generate_hide_in_castle_action(const t_combat_creature &)	095d4ac7bb7d	changed: ifs apart as in 2002; there the cost has 16 bits (+3), a second constant stands behind get_castle_row() in the sum for the last row (+3, its value is not known, the release folds it), and the action has no number of the creature; compiled so: equal
 generate_move_actions(t_combat_ai &)	fe7947c4bce9	equal to 2002
 generate_move_to_tower_action(const t_combat_creature &)	3625935a3d24	ifs apart as in 2002; there the cost has 16 bits (+3) and the action has no number of the creature; compiled so: equal
 generate_move_to_wall_action(const t_combat_creature &)	b195e981b9a6	ifs apart as in 2002; there the cost has 16 bits (+3) and the action has no number of the creature; compiled so: equal

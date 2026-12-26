@@ -21,30 +21,30 @@
 DATA(0x00ac12a8)
 t_external_string const k_text_ok("Ok");
 
+DATA(0x00ac12a0)
+static t_bitmap_group_cache const k_options_bitmaps("dialog.options");
+
 namespace
 {
-	DATA(0x00ac12a0)
-	t_bitmap_group_cache const k_options_bitmaps("dialog.options");
+	DATA(0x00ac1288)
+	t_external_string const k_text_screen_resolution("screen_resolution");
+	DATA(0x00ac1270)
+	t_external_string const k_text_full_screen("full_screen");
+	DATA(0x00ac1258)
+	t_external_string const k_text_quick_combat("options_quick_combat.misc");
+	DATA(0x00ac1240)
+	t_external_string const k_text_show_coordinates("options_show_coordinates.misc");
+	DATA(0x00ac1228)
+	t_external_string const k_text_army_reminder("options_army_reminder.misc");
+	DATA(0x00ac1210)
+	t_external_string const k_text_movement_path("options_movement_path.misc");
+	DATA(0x00ac11f8)
+	t_external_string const k_text_options_title("options_title.misc");
+	DATA(0x00ac11e0)
+	t_external_string const k_text_right_options("options_right_options.misc");
+	DATA(0x00ac11c8)
+	t_external_string const k_text_adventure_animations("options_adventure_animations.misc");
 }
-
-DATA(0x00ac1288)
-static t_external_string const k_text_screen_resolution("screen_resolution");
-DATA(0x00ac1270)
-static t_external_string const k_text_full_screen("full_screen");
-DATA(0x00ac1258)
-static t_external_string const k_text_quick_combat("options_quick_combat.misc");
-DATA(0x00ac1240)
-static t_external_string const k_text_show_coordinates("options_show_coordinates.misc");
-DATA(0x00ac1228)
-static t_external_string const k_text_army_reminder("options_army_reminder.misc");
-DATA(0x00ac1210)
-static t_external_string const k_text_movement_path("options_movement_path.misc");
-DATA(0x00ac11f8)
-static t_external_string const k_text_options_title("options_title.misc");
-DATA(0x00ac11e0)
-static t_external_string const k_text_right_options("options_right_options.misc");
-DATA(0x00ac11c8)
-static t_external_string const k_text_adventure_animations("options_adventure_animations.misc");
 
 static int const k_enemy_speed_off = 800; // the end of the scroll bar: the moves of others are not shown
 
@@ -134,15 +134,12 @@ void t_options_dialog::create_checkboxes()
 	set_help(button, help, "animation");
 }
 
-namespace
-{
-	DATA(0x00ac11b0)
-	t_external_string const k_text_your_armies("Your_armies.options");
-	DATA(0x00ac1198)
-	t_external_string const k_text_other_armies("Other_armies.options");
-	DATA(0x00ac1180)
-	t_external_string const k_text_speed_off("speed_off.options");
-}
+DATA(0x00ac11b0)
+static t_external_string const k_text_your_armies("Your_armies.options");
+DATA(0x00ac1198)
+static t_external_string const k_text_other_armies("Other_armies.options");
+DATA(0x00ac1180)
+static t_external_string const k_text_speed_off("speed_off.options");
 
 VA(0x007cb800, 0x4d4)
 void t_options_dialog::create_scrollbars()

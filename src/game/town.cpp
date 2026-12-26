@@ -2933,10 +2933,12 @@ int t_town::get_version() const
 
 // Chosen for the match, not proven: braces round both arms of each `if` with `else`. The original
 // costs 29 to 34 tuples more than the text without them, in the first release too, whose text
-// differs only by the call of remove_mage_guilds(). The braces cost 30 and make no code.
+// differs only by the call of remove_mage_guilds(). The braces cost 30 and make no code. A `const`
+// version (14) with `count-- != 0` in all loops (10) and a long count (5) costs 29 and fits as
+// well. Complete, the Chinese edition and 2.2 take both.
 //
-// Evidence: too few by themselves are a `const` version (14), `count-- != 0` (10) and other integer
-// types (4). A call under `if (false)` is out: the debug build keeps it, and its calls and
+// Evidence: all three refuse the text without any of this, with the first of the three alone and
+// with the first two. A call under `if (false)` is out: the debug build keeps it, and its calls and
 // distances are ours.
 VA(0x0089bf40, 0xb83)
 bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)

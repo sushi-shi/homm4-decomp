@@ -10,7 +10,7 @@ t_font::longest_word_length(const char *) const	31aa6f1a251d	equal to 2002
 t_font::read(std::streambuf &)	92c905ea605c	equal to 2002
 t_font::t_font()	6edf0f1b8840	equal to 2002
 t_font::t_font(int, int, int, int, int)	58bcb0102e4f	equal to 2002
-t_font::wrap_text(t_string_vector &, const char *, int) const	1328885f93bb	tried 25 December 2026: int new_width = line_width beside gap, new_width += gap + word_width, if (new_width <= width) line_width = new_width: equal to 2002, 99.66 in Complete, one pair of instructions, in 20 orders and places of the declarations; with gap as the sum 98.13; untried: gap or trailing_space as another variable in the two loops
+t_font::wrap_text(t_string_vector &, const char *, int) const	1328885f93bb	tried 2026-12-25: int new_width = line_width beside gap, new_width += gap + word_width, if (new_width <= width) line_width = new_width: equal to 2002, 99.66 in Complete, one pair of instructions, in 20 orders and places of the declarations; with gap as the sum 98.13; untried: gap or trailing_space as another variable in the two loops
 t_font::wrap_text(t_string_vector &, const char *, int, int) const	644277016234	compiled without the question result_width == 0, which is Complete's: equal, 6 calls
 t_font::write(std::streambuf &) const	7f0424653502	equal to 2002
 t_font::~t_font()	606f50bada83	equal to 2002

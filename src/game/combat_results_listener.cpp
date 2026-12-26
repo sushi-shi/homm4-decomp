@@ -64,9 +64,9 @@ void t_combat_results_listener::set_default_results()
 	defender.swap_creatures(defender_losses);
 }
 
-// Chosen for the match, not proven: the local is_over. No older build has the function. With `if
-// (map->is_game_over())` two operands in the last loop change places. The loop itself is that of
-// the Mac version.
+// Evidence: the local is_over. No older build has the function, but Complete and the Chinese
+// edition decide it: with the call in the condition, in seven spellings, two operands in the
+// last loop change places. The loop itself is that of the Mac version.
 VA(0x00610780, 0x15e)
 void t_combat_results_listener::apply_results()
 {

@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_progress_bar::t_progress_bar(t_screen_point, t_window *, const char *)	071da0410d6c	compiled with t_screen_point origin(0, 0) in front of rect: equal, 47 calls; Complete needs more source than that, see the comment above it
+t_progress_bar::t_progress_bar(t_screen_point, t_window *, const char *)	45ab5a51a58b	equal to 2002, 47 calls, with origin(0, 0) in front of rect; window as a t_window gives the 12 tuples that Complete, RTM, 2.2, 1.1 and 1.0 want
 t_progress_bar::update_progress()	6285e54bfdca	beside 2002; no call lost, origin(0, 0) stood in front of rect there

@@ -13,7 +13,7 @@ t_battlefield_cell::read(std::streambuf &, unsigned short)	e0d93e7d1d6c	compiled
 t_battlefield_cell::remove(t_abstract_combat_object *)	8a3656e27c03	read beside 2002, no difference
 t_battlefield_cell::remove_threat(t_combat_creature *)	2e99533ab202	read beside 2002, no difference
 t_battlefield_cell::set_terrain_type(t_terrain_type, int)	be0238c9cd32	read beside 2002, no difference
-t_battlefield_cell::t_battlefield_cell()	d12110762ec6	equal but for one bit, m_has_no_grid, which came with Complete; 2002 has set_gate and has_gate; compiled so: equal
+t_battlefield_cell::t_battlefield_cell()	d12110762ec6	changed: equal but for one bit, m_has_no_grid, which came with Complete; 2002 has set_gate and has_gate; compiled so: equal
 t_battlefield_cell::update_obstacles()	0191e8dae535	read beside 2002, no difference
 t_battlefield_cell::write(std::streambuf &) const	7a52a18a5e31	2002 is equal without m_has_no_grid; compiled so: equal
 t_battlefield_cell_vertex::set_height(int)	e42a1fdc0a2d	read beside 2002, no difference

@@ -908,7 +908,7 @@ bool check_line_of_sight(t_combat_creature const& caster, t_spell spell, t_comba
 }
 
 DATA(0x00aa5b70)
-t_external_string const k_text_cannot_see_cell("cannot_see_cell.spells");
+extern t_external_string const k_text_cannot_see_cell("cannot_see_cell.spells");
 
 VA(0x005b6f10, 0x23b)
 bool check_line_of_sight(t_combat_creature const& caster, t_spell spell, t_map_point_2d const& target, std::string* help)
@@ -924,9 +924,9 @@ bool check_line_of_sight(t_combat_creature const& caster, t_spell spell, t_map_p
 }
 
 DATA(0x00aa5b58)
-t_external_string const k_text_no_enemies("no_enemies.spells");
+extern t_external_string const k_text_no_enemies("no_enemies.spells");
 DATA(0x00aa5b40)
-t_external_string const k_text_cast_spell("cast_spell.spells");
+extern t_external_string const k_text_cast_spell("cast_spell.spells");
 
 VA(0x005b7370, 0x1d9)
 bool contains_enemies(t_combat_creature const& caster, t_spell spell, t_combat_creature_list const& creatures,

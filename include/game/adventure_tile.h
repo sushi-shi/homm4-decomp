@@ -77,8 +77,11 @@ public:
 	// Chosen for the match, not proven: the `else`. Without it this function costs 45 and is copied
 	// into get_point_indices of the computer player, which has 47 left for it.
 	//
-	// Evidence: at 0x0047dca0 it stands where a call from get_point_indices puts it, so it costs 48
-	// or more. The `else` makes it 49 and leaves no trace in the code.
+	// Evidence: at 0x0047dca0 it stands where a call from get_point_indices puts it, so it
+	// costs 48 or more. The `else` makes it 49 and leaves no trace in the code.
+	// `has_bridge() == false` in place of the `else` makes it 47, one too few. The code of the
+	// callers fits all of these in Complete, the Chinese edition and the debug build, but `? :`
+	// and `m_block_count != 0` in none of them.
 	bool is_blocked(bool on_bridge) const
 	{
 		if (on_bridge)

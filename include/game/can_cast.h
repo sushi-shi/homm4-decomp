@@ -10,13 +10,8 @@
 class t_abstract_combat_creature;
 class t_combat_creature;
 class t_combat_creature_list;
-class t_external_string;
 
 struct t_map_point_2d;
-
-extern t_external_string const k_text_cannot_see_cell;
-extern t_external_string const k_text_cast_spell;
-extern t_external_string const k_text_no_enemies;
 
 bool        can_affect(t_spell spell, t_combat_creature const& target);
 bool        can_affect(t_combat_creature const& caster, t_spell spell, t_combat_creature const& target);

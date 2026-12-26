@@ -1,4 +1,4 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_combat_ai_ranged_area_action::perform_action()	1f0880abb838	compiled with the common random numbers (random(count) for the numbers by creature and purpose): equal, after point and count went in front of points and assert(!points.empty()) came back behind it; before: Complete's change: the common random numbers take ids; the rest equal
-t_combat_ai_ranged_area_action::weigh_action(const t_combat_ai &)	a1dacc205758	without the ids of Complete and with value *= -value, which 1.0 has too: equal to 2002; 2.2 and Complete have -2.0; before: the ids of the targets for the common random numbers are Complete's; compiled without them: all 17 calls, left 1 byte, another register
+t_combat_ai_ranged_area_action::weigh_action(const t_combat_ai &)	a1dacc205758	changed: without the ids of Complete and with value *= -value, which 1.0 has too: equal to 2002; 2.2 and Complete have -2.0; before: the ids of the targets for the common random numbers are Complete's; compiled without them: all 17 calls, left 1 byte, another register

@@ -2,9 +2,9 @@
 
 #include "adv_magi_eye.h"
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "object_registration.h"
-#include "va.h"
 
 namespace
 {

@@ -21,8 +21,6 @@
 #include "stat_type.h"
 #include "streambuf_operators.h"
 
-#include "va.h"
-
 static int const k_version = 1;
 
 // The numbers of two of the six fountains.

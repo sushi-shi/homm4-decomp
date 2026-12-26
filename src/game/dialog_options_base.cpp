@@ -18,8 +18,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 #include <math.h>
 
 DATA(0x00987568)

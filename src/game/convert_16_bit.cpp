@@ -2,7 +2,6 @@
 
 #include "convert_16_bit.h"
 
-#include "va.h"
 #include "vector_set.h"
 
 DATA(0x00aaf10c)

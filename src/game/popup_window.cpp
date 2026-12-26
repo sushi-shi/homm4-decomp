@@ -2,8 +2,6 @@
 
 #include "popup_window.h"
 
-#include "va.h"
-
 VA(0x007e6030, 0x66)
 t_popup_window::t_popup_window(t_transparency transparency, t_window* parent)
 	: t_window(transparency, parent)

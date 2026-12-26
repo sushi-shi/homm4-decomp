@@ -26,8 +26,6 @@
 #include "simple_dialog.h"
 #include "terrain.h"
 
-#include "va.h"
-
 extern t_animation_cache const k_spell_cursor;
 
 int const k_view_margin = 256;      // what is nearer to the edge of the window does not count as visible

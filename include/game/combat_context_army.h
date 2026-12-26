@@ -6,7 +6,6 @@
 #define COMBAT_CONTEXT_ARMY_H
 
 #include "adv_map_point.h"
-#include "army.h"
 #include "combat_context_adv_object.h"
 #include "counted_ptr.h"
 

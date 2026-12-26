@@ -5,8 +5,6 @@
 #include "ai_value.h"
 #include "object_registration.h"
 
-#include "va.h"
-
 namespace
 {
 	int const k_price = 2000;

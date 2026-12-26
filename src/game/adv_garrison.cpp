@@ -4,6 +4,7 @@
 
 #include "adv_object_type.h"
 #include "adventure_ai.h"
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "ai_army_data_cache.h"
@@ -19,7 +20,6 @@
 #include "script_context.h"
 #include "script_targeting.h"
 #include "town_image_level.h"
-#include "va.h"
 
 namespace
 {

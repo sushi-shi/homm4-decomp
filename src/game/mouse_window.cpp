@@ -2,8 +2,6 @@
 
 #include "mouse_window.h"
 
-#include "va.h"
-
 VA(0x007a3650, 0x7b)
 t_mouse_window::t_mouse_window(t_screen_point hot_spot)
 	: t_window(k_invisible, 0)

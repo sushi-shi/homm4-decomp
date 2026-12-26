@@ -100,6 +100,7 @@
 #include "scroll_menu.h"
 #include "simple_dialog.h"
 #include "skill_properties.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "spell_effect_window.h"
 #include "spell_properties.h"
@@ -113,7 +114,6 @@
 #include "threat_footprint.h"
 #include "timed_window.h"
 #include "town.h"
-#include "va.h"
 
 inline t_combat_path_finder& t_battlefield::get_current_path_finder() const
 {
@@ -3589,8 +3589,8 @@ void t_battlefield::select_next_creature()
 {
 	t_combat_creature*               creature = 0;
 	t_combat_creature_list::iterator position;
-	// Evidence: the debug build sets two bools here and four in the loop, so two of them are declared
-	// out here. Which two is our reading.
+	// Evidence: the debug build sets two bools here and four in the loop, so two of them are
+	// declared out here. Which two is our reading.
 	bool                             attacker_lives = false;
 	bool                             defender_lives = false;
 

@@ -9,4 +9,7 @@
 
 #include <string>
 
+// Evidence: this one is ours, not the original's. Here its macros take no memory in the units.
+#include "va.h"
+
 #endif

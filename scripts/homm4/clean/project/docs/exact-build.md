@@ -25,15 +25,26 @@ free, so the build takes it from there. The command writes to
   so not yet.
 
 Then it says how many bytes of each section are identical to the original.
-It compares the bytes at the same place in both files. So a function that is
-too long or too short makes nearly all bytes behind it count as different,
-although the code there is the same.
+It compares the bytes at the same place in both files. So where the linker kept
+another function than in the original, nearly all bytes behind it count as
+different, although the code there is the same.
 
 ## What is missing
 
-- **A few functions** do not compile to the code of the original. The
-  [state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#match-status)
-  has their number.
+Every function compiles to the machine code of the original. What still
+differs is the finished file. The
+[state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0#match-status)
+says how much.
+
+- **The linker's choice among equal functions.** Of functions with equal code
+  the linker keeps only one. Which one depends on the sizes of all functions,
+  also of those that nothing calls and that it drops. These left no code in the
+  original, and we do not have the right list of them yet. So the linker often
+  keeps another copy than in the original, and what comes behind it stands at
+  another address.
+- **Two blocks of ours** stand under `if (false)` in `t_adventure_ai::do_turn`.
+  They make no code, but without them the compiler writes other code for the
+  function. What the original had there is not known.
 - **SmartHeap 6.01**, the original's memory manager, and one function of the
   Miles Sound System. Neither is free. The exact build cuts them out of your
   executable, and [cmake/stand-ins](../cmake/stand-ins) says where they are.
@@ -44,9 +55,13 @@ although the code there is the same.
   The usual build has two small files in [src/libraries](../src/libraries).
 - **A few C files.** The original was linked with the network library of
   GameSpy, but never calls it, so only some data of it is left. The files
-  `gamespy_*.c` in [src/game](../src/game) have that data. The rest of them
-  is a placeholder: it only names what the lost functions called, because the
-  linker counts such names. Only the exact build has these files.
+  `gamespy_*.c` in [src/game](../src/game) have that data. The lost functions
+  still count while the linker works: it loads what they name, and it chooses
+  among equal functions from a list in which they stand. So the exact build
+  puts them into three of these files without code, by
+  [a table](../cmake/stand-ins/gamespy.tsv) of names and lengths. Which other
+  files of the library there were is not known. `gamespy_rest_1.c` stands for
+  them and only names what they called. Only the exact build has these files.
 
 ## Changes after the link
 

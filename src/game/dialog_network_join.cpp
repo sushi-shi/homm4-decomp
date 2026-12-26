@@ -37,7 +37,6 @@
 #include "streambuf_operators.h"
 #include "text_edit_window.h"
 #include "text_window.h"
-#include "va.h"
 
 DATA(0x00ab97e8)
 static t_bitmap_group_cache const k_bitmaps("dialog.multiplayer.join");

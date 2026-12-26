@@ -16,11 +16,11 @@ authoritative. Supply your own executables.
 
 <!-- match-score:start -->
 
-**Windows `heroes4.exe`: 99.99% matched (MAX)**
+**Windows `heroes4.exe`: 100.00% matched (MAX)**
 
-- Functions exact: 23,569 / 23,570 (99.99%), 99.95% of the code by size
+- Functions exact: 23,570 / 23,570 (100.00%), 100.00% of the code by size
 - Not solved: 2 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
-- Linked executable: 16.02% of the file identical to the original at the same offsets (1,103,423 / 6,885,376 bytes; sizes differ: `.text`), linked 2026-12-25
+- Linked executable: 16.08% of the file identical to the original at the same offsets (1,107,582 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-26
 
 <details><summary>Details</summary>
 
@@ -28,22 +28,22 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,569 |   99.99% | last measured score                            |
-| MAX   |          23,569 |   99.99% | best result for each function's current source |
+| CUR   |          23,568 |   99.99% | last measured score                            |
+| MAX   |          23,570 |  100.00% | best result for each function's current source |
 
-**Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
+**Linked executable and the original** (linked 2026-12-26): each section byte for byte at the same file offset, so one
 function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The
 original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was
 changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.
 
 | Section    |       Identical bytes | Identical | Size in the file (original / ours) | Size in memory (original / ours) |
 | :--------- | --------------------: | --------: | ---------------------------------: | -------------------------------: |
-| headers    |         4,093 / 4,096 |    99.92% |                      4,096 / 4,096 |                                  |
-| `.text`    |   275,214 / 5,697,536 |     4.83% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,258 (differs) |
-| `.rdata`   |     755,495 / 876,544 |    86.19% |                  876,544 / 876,544 |                873,690 / 873,690 |
-| `.data`    |      56,333 / 294,912 |    19.10% |                  294,912 / 294,912 |                587,557 / 587,557 |
+| headers    |         4,092 / 4,096 |    99.90% |                      4,096 / 4,096 |                                  |
+| `.text`    |   280,592 / 5,697,536 |     4.92% |              5,697,536 / 5,697,536 |  5,694,194 / 5,694,226 (differs) |
+| `.rdata`   |     762,308 / 876,544 |    86.96% |                  876,544 / 876,544 |                873,690 / 873,690 |
+| `.data`    |      48,302 / 294,912 |    16.37% |                  294,912 / 294,912 |      587,557 / 587,525 (differs) |
 | `.rsrc`    |       12,288 / 12,288 |   100.00% |                    12,288 / 12,288 |                  11,128 / 11,128 |
-| whole file | 1,103,423 / 6,885,376 |    16.02% |              6,885,376 / 6,885,376 |                                  |
+| whole file | 1,107,582 / 6,885,376 |    16.08% |              6,885,376 / 6,885,376 |                                  |
 
 The same two programs with each function and variable laid beside the one of its name, wherever it stands. An address in it
 is equal if it leads to a thing of the same name on both sides. A function that differs in one byte or one such address
@@ -59,21 +59,21 @@ called. What of this is proven, what only GameSpy's own kit shows and what is ch
 
 | Section  |              Equal |         Unknown |     Different |      Stand-ins |
 | :------- | -----------------: | --------------: | ------------: | -------------: |
-| `.text`  | 5,554,434 (97.54%) | 106,314 (1.86%) | 9,078 (0.15%) | 24,368 (0.42%) |
-| `.rdata` |   863,780 (98.86%) |   8,563 (0.98%) | 1,199 (0.13%) |    148 (0.01%) |
-| `.data`  |   277,778 (94.19%) |  15,264 (5.17%) |   754 (0.25%) |  1,116 (0.37%) |
+| `.text`  | 5,556,370 (97.57%) | 106,299 (1.86%) | 7,157 (0.12%) | 24,368 (0.42%) |
+| `.rdata` |   863,872 (98.87%) |   8,563 (0.98%) | 1,107 (0.12%) |    148 (0.01%) |
+| `.data`  |   277,754 (94.18%) |  15,264 (5.17%) |   778 (0.26%) |  1,116 (0.37%) |
 
-| Module       | Units |      Functions exact MAX | Fuzzy MAX |
-| :----------- | ----: | -----------------------: | --------: |
-| `game`       |   643 | 23,511 / 23,512 (99.99%) |    99.99% |
-| `zlib-1.1.3` |    13 |        58 / 58 (100.00%) |   100.00% |
+| Module       | Units |       Functions exact MAX | Fuzzy MAX |
+| :----------- | ----: | ------------------------: | --------: |
+| `game`       |   643 | 23,512 / 23,512 (100.00%) |   100.00% |
+| `zlib-1.1.3` |    13 |         58 / 58 (100.00%) |   100.00% |
 
 Libraries (outside the scores):
 
 | Library            | Functions | Code (B) | Where it comes from                                                  |
 | :----------------- | --------: | -------: | :------------------------------------------------------------------- |
 | C and C++ runtime  |       952 |  117,147 | linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`          |
-| SmartHeap 6.01     |       142 |   23,281 | not on the compiler's disc: cut out of the program                   |
+| SmartHeap 6.01     |       141 |   23,281 | not on the compiler's disc: cut out of the program                   |
 | Miles Sound System |         6 |       45 | one object, cut out of the program                                   |
 | DirectX 8          |         2 |       12 | linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib` |
 

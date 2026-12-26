@@ -11,7 +11,6 @@
 #include "elements_of.h"
 #include "spell_properties.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 using namespace t_artifact_prop;
 

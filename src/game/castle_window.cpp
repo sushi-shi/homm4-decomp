@@ -32,6 +32,7 @@
 #include "recruit_dialog.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"
+#include "skill_icon.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
@@ -39,8 +40,6 @@
 #include "tile_size.h"
 #include "town.h"
 #include "town_window.h"
-
-#include "va.h"
 
 DATA(0x00aa62d0)
 t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");

@@ -29,7 +29,6 @@
 #include "player.h"
 #include "streambuf_operators.h"
 #include "tile_visibility_data.h"
-#include "va.h"
 #include "vector_set.h"
 #include "visibility_point.h"
 

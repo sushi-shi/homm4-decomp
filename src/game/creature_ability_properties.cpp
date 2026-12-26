@@ -7,7 +7,6 @@
 #include "enum_map.h"
 #include "pointer_cache.h"
 #include "table.h"
-#include "va.h"
 
 namespace
 {

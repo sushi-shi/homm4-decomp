@@ -7,8 +7,6 @@
 #include "paint_surface.h"
 #include "shared_ptr.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 VA(0x0058fef0, 0x13a)

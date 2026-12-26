@@ -143,7 +143,7 @@ name; what that object needs goes to the end of the list. That gives the same or
 - **The sections have no checksum.** `ret` alone stands at 0x8dda40 in SmartHeap (`_shi_notSMP`) and at 0x40f600 for the game, and
   LINK did not merge them. It compares the checksums first, and an older library of the maker has none. So SmartHeap's functions
   merge only among themselves. 0x8da5c0 is a third `ret`, which only a table of its own object names: a static function.
-- 0x8dde32 is no function: it is the block of `__finally` in 0x8ddb70. The 142 of the program are 141.
+- The program has 141 functions of SmartHeap. 0x8dde32 is none: it is the block of `__finally` in 0x8ddb70, which calls it.
 
 ## What the libraries dropped
 

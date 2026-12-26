@@ -8,7 +8,6 @@
 #include "obelisk_color.h"
 #include "owned_adv_object.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

@@ -25,8 +25,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 t_bitmap_group_cache k_altars_bitmaps("dialog.altars");
 
 VA(0x0066cde0, 0x8b)

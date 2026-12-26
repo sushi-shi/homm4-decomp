@@ -58,7 +58,6 @@
 #include "string_insensitive_compare.h"
 #include "tile_size.h"
 #include "town_school_skills.h"
-#include "va.h"
 
 #include <assert.h>
 #include <limits>

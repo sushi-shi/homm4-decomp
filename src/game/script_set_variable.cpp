@@ -3,7 +3,6 @@
 #include "script_set_variable.h"
 
 #include "adventure_map.h"
-#include "va.h"
 
 VA(0x00835320, 0x64)
 void t_script_set_numeric_variable::execute(t_script_context_hero const& context,

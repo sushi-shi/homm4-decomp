@@ -3197,10 +3197,6 @@ SOURCE=..\..\include\game\adventure_treasure_map.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\include\game\ai_army_builder.h
-# End Source File
-# Begin Source File
-
 SOURCE=..\..\include\game\ai_army_data_cache.h
 # End Source File
 # Begin Source File
@@ -3753,6 +3749,10 @@ SOURCE=..\..\include\game\combat_grid_colors.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\combat_header_obstacle_data.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\combat_header_table.h
 # End Source File
 # Begin Source File
@@ -3802,6 +3802,10 @@ SOURCE=..\..\include\game\combat_obstacle_placer.h
 # Begin Source File
 
 SOURCE=..\..\include\game\combat_obstruction_finder.h
+# End Source File
+# Begin Source File
+
+SOURCE=..\..\include\game\combat_path.h
 # End Source File
 # Begin Source File
 
@@ -3986,10 +3990,6 @@ SOURCE=..\..\include\game\creature_icon_window.h
 # Begin Source File
 
 SOURCE=..\..\include\game\creature_info_window.h
-# End Source File
-# Begin Source File
-
-SOURCE=..\..\include\game\creature_purchaser.h
 # End Source File
 # Begin Source File
 

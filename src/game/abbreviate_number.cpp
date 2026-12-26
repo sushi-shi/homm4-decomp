@@ -5,7 +5,6 @@
 #include "elements_of.h"
 #include "font.h"
 #include "format_string.h"
-#include "va.h"
 
 DATA(0x00970358)
 static char const* const k_suffixes[] = { "", "k", "M", "G" };

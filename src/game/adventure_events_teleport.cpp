@@ -2,6 +2,7 @@
 
 #include "adventure_events_teleport.h"
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "army.h"
@@ -9,7 +10,6 @@
 #include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 VA(0x0049d3d0, 0x2f)
 t_adventure_event_teleport::t_adventure_event_teleport()

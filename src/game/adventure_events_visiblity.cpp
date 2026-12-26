@@ -10,7 +10,6 @@
 #include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 VA(0x0049ea20, 0x26)
 t_adventure_event_visiblity::t_adventure_event_visiblity()

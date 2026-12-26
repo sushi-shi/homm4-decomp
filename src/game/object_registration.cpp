@@ -6,7 +6,6 @@
 
 #include "adv_object_model.h"
 #include "owned_adv_object.h"
-#include "va.h"
 
 namespace
 {

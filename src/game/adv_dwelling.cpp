@@ -12,7 +12,6 @@
 #include "basic_dialog.h"
 #include "combat_context_adv_object.h"
 #include "creature.h"
-#include "creature_purchaser.h"
 #include "creature_traits.h"
 #include "enum_operators.h"
 #include "estimate_outcome.h"
@@ -33,7 +32,6 @@
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <assert.h>
 

@@ -9,8 +9,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 namespace
 {
 	class t_memory_window : public t_text_window, public t_idle_processor

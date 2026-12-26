@@ -4,7 +4,6 @@
 
 #include "battlefield.h"
 #include "combat_actor.h"
-#include "va.h"
 
 VA(0x0085e430, 0x136)
 t_spell_actor_animation::t_spell_actor_animation(t_battlefield& battlefield, t_combat_actor& actor,

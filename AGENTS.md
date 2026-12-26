@@ -132,9 +132,9 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
     VA(0x00401000, 0x446)
     std::string abbreviate_number(int number, int max_length)
 
-- `VA(address, size)` stands above a function we wrote, `DATA(address)` above a variable. The claim owns
-  the name from then on. What no source line can claim (vendor data, compiler-made functions) gets a
-  row in `config/retail/names.tsv`.
+- `VA(address, size)` stands above a function we wrote, `DATA(address)` above a variable. Both macros come
+  with `precompiled.h`. The claim owns the name from then on. What no source line can claim (vendor data,
+  compiler-made functions) gets a row in `config/retail/names.tsv`.
 - Order: comment, claims, definition. `homm4 claim-comments --fix` repairs it; a build refuses otherwise.
 - Start the comment on a reproduced error with `Retail bug:`.
 - Head code that the original had and the game never runs with `Dead in retail (<why>):`.
@@ -169,6 +169,8 @@ These rules apply to every change in `tools/`, the readers of the game's files.
 ## Working together
 
 - One worktree for each branch that somebody works on: `homm4 worktree new PATH -b BRANCH`, on a fast disk and beside this checkout.
+- Never `git stash`: all worktrees of a repository share one list, and `pop` takes the change of another one. To build without a
+  change: `git diff > FILE`, `git checkout -- FILES`, build, `git apply FILE`.
 - A branch commits source, not the tables of scores. Who merges the branches banks the scores with `homm4 status update`, when the
   checks run.
 - Name the files you add to a commit. Scratch files belong in `build/`.

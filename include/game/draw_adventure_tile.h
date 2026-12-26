@@ -14,7 +14,6 @@
 #include "screen_point.h"
 #include "screen_rect.h"
 #include "tile_size.h"
-#include "va.h"
 
 class t_adventure_tile_texture;
 class t_transition_mask;

@@ -35,7 +35,6 @@
 #include "standard_fonts.h"
 #include "town_prison_window.h"
 #include "town_properties.h"
-#include "va.h"
 
 DATA(0x00ab8e20)
 static t_bitmap_group_cache const k_bitmaps("dialog.combat.creature");

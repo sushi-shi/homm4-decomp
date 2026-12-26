@@ -3,7 +3,6 @@
 
 #include "combat_window.h"
 #include "dialog_combat_creature.h"
-#include "va.h"
 
 VA(0x005fc160, 0x38)
 t_combat_creature_icon::t_combat_creature_icon(t_screen_rect const& rect, t_window* parent, t_combat_window* combat_window)

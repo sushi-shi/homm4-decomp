@@ -15,7 +15,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "toggle_button.h"
-#include "va.h"
 
 DATA(0x00ad2048)
 t_external_string                 k_text_gold("gold");

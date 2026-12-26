@@ -7,8 +7,6 @@
 #include "convert_16_bit.h"
 #include "dib_section.h"
 
-#include "va.h"
-
 int const k_border_size = 50;      // so much of what lies outside of the map can be seen
 int const k_top_border_size = 305; // mountains reach into it
 

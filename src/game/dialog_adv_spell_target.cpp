@@ -16,8 +16,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 DATA(0x00ab7fc0)
 static t_bitmap_group_cache const k_bitmaps("dialog.healing_target");
 DATA(0x00ab7fa8)

@@ -2,8 +2,8 @@
 
 The C++ source of Heroes IV Complete 3.0 for Windows, English version, with
 both add-ons, The Gathering Storm and Winds of War. It was reconstructed from
-the released program. Nearly every function compiles to the machine code of
-the original, but the finished file is not identical to it yet: see the
+the released program. Every function compiles to the machine code of the
+original, but the finished file is not identical to it yet: see the
 [state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0).
 
 You need your own copy of the game for the maps, graphics and sound.

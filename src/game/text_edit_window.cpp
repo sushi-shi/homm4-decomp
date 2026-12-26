@@ -11,8 +11,6 @@
 #include "paint_surface.h"
 #include "shared_ptr.h"
 
-#include "va.h"
-
 namespace
 {
 	// The caret blinks.

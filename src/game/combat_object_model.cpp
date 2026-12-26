@@ -6,7 +6,6 @@
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x00aa7098)
 bool t_combat_object_model_root::m_combat_has_changed;

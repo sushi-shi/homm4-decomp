@@ -13,8 +13,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 DATA(0x00ac0330)
 static t_bitmap_group_cache const k_bitmaps("new_game_details");
 DATA(0x00ac0318)

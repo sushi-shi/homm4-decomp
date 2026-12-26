@@ -6,7 +6,6 @@
 #include "player.h"
 #include "streambuf_operators.h"
 #include "town.h"
-#include "va.h"
 
 namespace
 {

@@ -3,6 +3,7 @@
 
 #include <list>
 #include <string.h>
+#include <string>
 
 #include "attackable_obstacle.h"
 #include "battlefield.h"
@@ -17,7 +18,6 @@
 #include "enum_operators.h"
 #include "external_string.h"
 #include "spell_actor_animation.h"
-#include "va.h"
 
 class t_summon_obstacle : public t_combat_spell_cell_target
 {

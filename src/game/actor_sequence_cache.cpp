@@ -8,7 +8,6 @@
 #include "actor_sequence.h"
 #include "shared_ptr.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 namespace
 {

@@ -5,7 +5,6 @@
 #include "memory_buffer.h"
 #include "owned_ptr.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <string.h>
 

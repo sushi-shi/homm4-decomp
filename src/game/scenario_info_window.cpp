@@ -11,7 +11,6 @@
 #include "button_cache.h"
 #include "difficulty.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "interface_help.h"
 #include "key_code.h"
@@ -20,8 +19,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "tile_size.h"
-
-#include "va.h"
 
 DATA(0x00ac31e8)
 t_bitmap_group_cache g_difficulty_60_icons("icons.difficulty_60");

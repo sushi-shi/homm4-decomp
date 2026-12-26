@@ -9,8 +9,6 @@
 #include "streambuf_operators.h"
 #include "town.h"
 
-#include "va.h"
-
 static unsigned short const k_caravan_version = 3;
 
 VA(0x005b7990, 0x1dd)

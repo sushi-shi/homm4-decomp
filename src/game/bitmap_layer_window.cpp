@@ -7,8 +7,6 @@
 #include "paint_surface.h"
 #include "shared_ptr.h"
 
-#include "va.h"
-
 VA(0x00597e50, 0xfb)
 t_bitmap_layer_window::t_bitmap_layer_window(t_bitmap_layer const* bitmap, t_screen_point point, t_window* parent, bool use_layer_origin)
 	: t_window(k_opaque, parent), m_bitmap(bitmap)

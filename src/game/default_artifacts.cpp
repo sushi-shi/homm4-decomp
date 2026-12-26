@@ -19,7 +19,6 @@
 #include "spell_properties.h"
 #include "streambuf_operators.h"
 #include "terrain_type.h"
-#include "va.h"
 
 using namespace t_artifact_prop;
 

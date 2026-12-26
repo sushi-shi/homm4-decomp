@@ -16,7 +16,6 @@
 #include "creature_array_window.h"
 #include "creature_stack.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "handler.h"
 #include "interface_help.h"
@@ -26,8 +25,6 @@
 #include "text_window.h"
 #include "town.h"
 #include "town_type.h"
-
-#include "va.h"
 
 #include <stdio.h>
 

@@ -2,8 +2,6 @@
 
 #include "gateway_base.h"
 
-#include "abstract_town.h"
-#include "adv_actor_model.h"
 #include "adv_object_strings.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
@@ -22,7 +20,7 @@
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
-#include "va.h"
+#include "town.h"
 
 #include "debug_message.h"
 

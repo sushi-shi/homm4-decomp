@@ -3,7 +3,6 @@
 #include "resource_file.h"
 
 #include "compressed_buffer.h"
-#include "va.h"
 
 VA(0x00800c80, 0x3d)
 t_resource_file::t_resource_file(t_counted_ptr<t_shared_file> file)

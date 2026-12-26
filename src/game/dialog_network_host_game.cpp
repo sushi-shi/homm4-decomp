@@ -19,8 +19,6 @@
 #include "text_edit_window.h"
 #include "text_window.h"
 
-#include "va.h"
-
 #include <cstdlib>
 
 static char const* k_session_name_value = "Multiplayer_Session_Name";

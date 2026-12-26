@@ -23,7 +23,6 @@
 #include "streambuf_operators.h"
 #include "text_window.h"
 #include "timed_window.h"
-#include "va.h"
 
 namespace
 {

@@ -24,8 +24,6 @@
 #include "town.h"
 #include "town_type.h"
 
-#include "va.h"
-
 #include <algorithm>
 
 int const k_spell_level_count = 5;

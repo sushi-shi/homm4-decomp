@@ -6,7 +6,6 @@
 #include "bitmap_layer.h"
 #include "rational.h"
 #include "scale_bitmap.h"
-#include "va.h"
 
 t_object_segment::t_object_segment(t_combat_object_model_root const& model, int footprint_size, t_map_point_2d const& offset,
                                    t_image_sequence_base_base const& sequence, t_bitmap_group const& frames)

@@ -10,7 +10,6 @@
 #include "streambuf_operators.h"
 #include "tile_size.h"
 #include "town.h"
-#include "va.h"
 
 namespace
 {

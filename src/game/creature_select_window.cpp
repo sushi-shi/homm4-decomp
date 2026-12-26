@@ -9,8 +9,6 @@
 #include "screen_rect.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 DATA(0x00ab0c08)
 t_bitmap_group_cache const k_creature_select_bitmaps("control.creature_select");
 

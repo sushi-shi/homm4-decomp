@@ -7,7 +7,6 @@
 #include "resource_traits.h"
 #include "screen_point.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x00982170)
 char const t_resource_traits<t_combat_actor_model_definition>::prefix[] = "combat_actor";

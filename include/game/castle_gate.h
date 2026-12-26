@@ -5,8 +5,6 @@
 #ifndef CASTLE_GATE_H
 #define CASTLE_GATE_H
 
-#include <string>
-
 #include "attackable_obstacle.h"
 #include "handler.h"
 #include "map_point_2d.h"

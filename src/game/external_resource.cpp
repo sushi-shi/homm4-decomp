@@ -5,7 +5,6 @@
 #include <fstream>
 
 #include "compressed_buffer.h"
-#include "va.h"
 
 VA(0x00712dc0, 0x19f)
 t_external_resource::t_external_resource(char const* directory, char const* name)

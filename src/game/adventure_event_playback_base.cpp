@@ -5,7 +5,6 @@
 #include "adventure_events_base.h"
 #include "adventure_map.h"
 #include "tile_size.h"
-#include "va.h"
 
 VA(0x00498de0, 0x97)
 t_adventure_event_playback_base::t_adventure_event_playback_base(t_adventure_map* map, t_handler handler)

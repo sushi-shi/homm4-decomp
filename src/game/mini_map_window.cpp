@@ -12,7 +12,6 @@
 #include "main_window.h"
 #include "mouse_event.h"
 #include "paint_surface.h"
-#include "va.h"
 
 // Dead in retail (never called).
 t_mini_map_window::t_mini_map_window(t_abstract_adventure_map const& adventure_map, t_screen_rect const& rect,

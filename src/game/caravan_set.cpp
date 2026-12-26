@@ -2,7 +2,6 @@
 #include "caravan_set.h"
 
 #include "town.h"
-#include "va.h"
 
 namespace
 {

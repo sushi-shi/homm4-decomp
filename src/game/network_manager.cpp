@@ -13,9 +13,9 @@
 #include "game_time.h"
 #include "main_window.h"
 #include "network_message_processor.h"
+#include "network_peer.h"
 #include "owned_ptr.h"
 #include "streambuf_operators.h"
-#include "va.h"
 #include "zlib.h"
 
 VA(0x007a7580, 0xc9)

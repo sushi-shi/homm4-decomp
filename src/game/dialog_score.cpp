@@ -28,8 +28,6 @@
 
 #include <iostream>
 
-#include "va.h"
-
 DATA(0x00987820)
 char const* const k_difficulty_icon_names[k_difficulty_count] = { "easy", "normal", "hard", "expert", "impossible" };
 DATA(0x00987834)

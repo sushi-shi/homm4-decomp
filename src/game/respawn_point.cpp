@@ -12,7 +12,6 @@
 #include "random_monster.h"
 #include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

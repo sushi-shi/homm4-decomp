@@ -63,8 +63,6 @@
 #include "portrait_size.h"
 #include "town_window.h"
 
-#include "va.h"
-
 #include <math.h>
 #include <string>
 #include <vector>

@@ -1,7 +1,6 @@
 #include "precompiled.h"
 #include "creature_array_window.h"
 #include "abbreviate_number.h"
-#include "adventure_frame.h"
 #include "artifact.h"
 #include "basic_dialog.h"
 #include "bitmap_group_cache.h"
@@ -22,7 +21,6 @@
 #include "simple_dialog.h"
 #include "split_creatures_dialog.h"
 #include "standard_fonts.h"
-#include "va.h"
 
 DATA(0x00aafcb8)
 t_bitmap_group_cache g_divide_cursor("cursor.split");

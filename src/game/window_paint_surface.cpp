@@ -5,8 +5,6 @@
 #include "device_context.h"
 #include "direct_device_context.h"
 
-#include "va.h"
-
 VA(0x008cfe90, 0x140)
 t_window_paint_surface::t_window_paint_surface(t_screen_point surface_origin, IDirectDrawSurface7* surface,
                                                t_screen_point window_origin, t_screen_rect const& screen_rect,

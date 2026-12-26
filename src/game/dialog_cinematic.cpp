@@ -10,7 +10,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "tile_size.h"
-#include "va.h"
 
 static int const k_line_height = 28;
 

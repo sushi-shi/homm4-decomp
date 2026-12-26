@@ -9,7 +9,6 @@
 #include "spell_set.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 namespace
 {

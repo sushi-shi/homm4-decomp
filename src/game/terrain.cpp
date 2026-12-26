@@ -6,7 +6,6 @@
 #include <string.h>
 
 #include "external_string.h"
-#include "va.h"
 
 // The words of the terrains in the tables of the game.
 DATA(0x009958d8)

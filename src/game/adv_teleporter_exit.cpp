@@ -2,10 +2,10 @@
 
 #include "adv_teleporter_exit.h"
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "object_registration.h"
 #include "simple_dialog.h"
-#include "va.h"
 
 namespace
 {

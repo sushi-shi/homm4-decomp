@@ -33,8 +33,6 @@
 #include "tile_size.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 #include <algorithm>
 #include <cassert>
 #include <vector>

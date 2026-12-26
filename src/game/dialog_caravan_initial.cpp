@@ -6,14 +6,11 @@
 #include "button.h"
 #include "button_cache.h"
 #include "external_string.h"
-#include "font.h"
 #include "handler.h"
 #include "interface_help.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "town_window.h"
-
-#include "va.h"
 
 namespace
 {

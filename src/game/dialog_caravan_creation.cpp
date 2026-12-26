@@ -41,8 +41,6 @@
 #include <algorithm>
 #include <assert.h>
 
-#include "va.h"
-
 namespace
 {
 DATA(0x00ab8978)

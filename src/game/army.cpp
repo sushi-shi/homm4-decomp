@@ -10,7 +10,6 @@
 #include "adv_actor_model_cache.h"
 #include "adv_object_icon_type.h"
 #include "adventure_ai.h"
-#include "ai_army_builder.h"
 #include "ai_army_data_cache.h"
 #include "ai_value.h"
 #include "alignment_relationship.h"
@@ -45,7 +44,6 @@
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 // Evidence: the debug build has it among the public names.
 DATA(0x00a99b60)

@@ -8,7 +8,6 @@
 #include "owned_ptr.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0097d068)
 char const t_resource_traits<t_battlefield_preset_map>::prefix[] = "battlefield_preset_map";

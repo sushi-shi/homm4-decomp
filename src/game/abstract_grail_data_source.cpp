@@ -4,8 +4,6 @@
 
 #include <assert.h>
 
-#include "va.h"
-
 // In percent. Might has no spells, and no entry.
 DATA(0x009708ec)
 static int const k_grail_spell_bonus[] = { 50, 50, 50, 50, 25 };

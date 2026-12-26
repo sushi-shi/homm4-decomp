@@ -9,7 +9,6 @@
 #include "combat_window.h"
 #include "owned_ptr.h"
 #include "shared_array.h"
-#include "va.h"
 
 VA(0x005e79a0, 0x68)
 t_combat_area_shader::t_combat_area_shader(t_battlefield* battlefield)

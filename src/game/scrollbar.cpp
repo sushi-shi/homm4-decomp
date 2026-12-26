@@ -7,13 +7,12 @@
 #include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
+#include "button_cache.h"
 #include "main_window.h"
 #include "mouse_event.h"
 #include "scrollbar_bitmaps.h"
 #include "sound.h"
 #include "sound_configurations.h"
-
-#include "va.h"
 
 class t_scrollbar_cache : public t_conversion_cache<t_bitmap_group_24, t_scrollbar_bitmaps>
 {

@@ -6,7 +6,6 @@
 #include "combat_actor.h"
 #include "combat_actor_model_cache.h"
 #include "options.h"
-#include "va.h"
 
 VA(0x005d3a30, 0xec)
 t_cloud_animation::t_cloud_animation(t_battlefield& battlefield, t_combat_actor& actor)

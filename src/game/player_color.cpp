@@ -3,7 +3,6 @@
 #include "player_color.h"
 
 #include "external_string.h"
-#include "va.h"
 
 #include <assert.h>
 

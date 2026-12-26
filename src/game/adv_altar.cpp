@@ -4,7 +4,7 @@
 
 #include <assert.h>
 
-#include "adventure_ai.h"
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
 #include "ai_value.h"
@@ -22,7 +22,6 @@
 #include "sound_configurations.h"
 #include "streambuf_bitset.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

@@ -4,7 +4,6 @@
 
 #include "enum_operators.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

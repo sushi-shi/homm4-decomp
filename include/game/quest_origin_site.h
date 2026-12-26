@@ -14,7 +14,6 @@
 #include "counted_ptr.h"
 #include "owned_adv_object.h"
 #include "player_color.h"
-#include "va.h"
 
 class t_abstract_adventure_map;
 

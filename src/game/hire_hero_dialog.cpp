@@ -1,6 +1,5 @@
 #include "precompiled.h"
 #include "hire_hero_dialog.h"
-#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
@@ -22,8 +21,6 @@
 #include "text_edit_window.h"
 #include "toggle_button.h"
 #include "town_properties.h"
-
-#include "va.h"
 
 DATA(0x00abdc80)
 static t_bitmap_group_cache    k_hire_hero_bitmaps("dialog.hire_hero");

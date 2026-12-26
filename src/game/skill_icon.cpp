@@ -7,8 +7,6 @@
 #include "simple_dialog.h"
 #include "skill_properties.h"
 
-#include "va.h"
-
 VA(0x00851980, 0x103)
 t_skill_icon::t_skill_icon(t_screen_rect const& rect, t_window* parent)
 	: t_bitmap_layer_window(0, rect.top_left(), parent)

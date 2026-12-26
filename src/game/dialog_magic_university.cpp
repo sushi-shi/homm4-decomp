@@ -8,8 +8,6 @@
 #include "skill.h"
 #include "text_window.h"
 
-#include "va.h"
-
 // The dialog stands above the main window. The width of the parent and the point are not used.
 //
 // Evidence: the debug build builds a second local of 8 or 12 bytes and calls two functions in

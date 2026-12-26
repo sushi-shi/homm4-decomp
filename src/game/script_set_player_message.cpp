@@ -5,7 +5,6 @@
 #include "adventure_map.h"
 #include "player.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00834760, 0xb8)
 bool t_script_set_player_message::read_from_map(std::streambuf& stream, int version)

@@ -11,7 +11,6 @@
 #include "progress_handler.h"
 #include "streambuf_bitset.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

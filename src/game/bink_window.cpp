@@ -10,7 +10,6 @@
 #include "resource_directory.h"
 #include "resource_traits.h"
 #include "screen_rect.h"
-#include "va.h"
 
 // The name of the resource file: a name that begins with the prefix counts as complete.
 VA(0x0058c880, 0x188)

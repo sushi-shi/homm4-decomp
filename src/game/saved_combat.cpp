@@ -2,6 +2,7 @@
 
 #include "saved_combat.h"
 
+#include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
@@ -25,7 +26,6 @@
 #include "streambuf_operators.h"
 #include "town.h"
 #include "turn_duration_timer.h"
-#include "va.h"
 
 #include "debug_message.h"
 

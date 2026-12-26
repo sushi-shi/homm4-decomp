@@ -25,8 +25,6 @@
 #include "standard_fonts.h"
 #include "town_window.h"
 
-#include "va.h"
-
 static int const k_lord_font_size = 16; // of the name, the skill and the town of a hero
 
 DATA(0x00ab8d30)

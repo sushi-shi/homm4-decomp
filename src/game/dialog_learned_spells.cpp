@@ -15,8 +15,6 @@
 
 #include "debug_message.h"
 
-#include "va.h"
-
 DATA(0x00ab9340)
 static t_external_string const k_text_learned_spells("hero_learned_spell.misc");
 

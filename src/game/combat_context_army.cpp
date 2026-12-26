@@ -3,10 +3,10 @@
 
 #include "adventure_map.h"
 #include "adventure_map_window.h"
+#include "army.h"
 #include "combat_result.h"
 #include "saved_combat.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x005e94e0, 0x32)
 t_combat_context_army::t_combat_context_army()

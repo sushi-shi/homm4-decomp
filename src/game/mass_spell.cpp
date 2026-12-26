@@ -22,7 +22,6 @@
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
-#include "va.h"
 
 namespace
 {

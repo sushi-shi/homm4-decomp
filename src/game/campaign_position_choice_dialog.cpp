@@ -23,8 +23,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 namespace
 {
 	struct t_position_selection_data

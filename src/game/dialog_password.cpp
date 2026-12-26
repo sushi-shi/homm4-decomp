@@ -12,7 +12,6 @@
 #include "replace_keywords.h"
 #include "standard_fonts.h"
 #include "text_window.h"
-#include "va.h"
 
 DATA(0x00ab9c20)
 static t_external_string const k_text_new_password("new_password_instructions");

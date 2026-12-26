@@ -15,8 +15,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 DATA(0x00ac3b28)
 static t_bitmap_group_cache const k_scroll_menu_bitmaps("scroll_menu");
 

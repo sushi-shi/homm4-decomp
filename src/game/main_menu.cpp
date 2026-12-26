@@ -74,7 +74,6 @@
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
 #include "text_window.h"
-#include "va.h"
 #include "windows_game.h"
 
 // Evidence: in the debug build <iostream> is read here, behind the last header with a number.

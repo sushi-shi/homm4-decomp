@@ -17,7 +17,6 @@
 #include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "town.h"
-#include "va.h"
 
 namespace
 {

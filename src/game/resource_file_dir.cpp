@@ -7,7 +7,6 @@
 
 #include "memory_buffer.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 int const t_resource_file_dir::k_version = 5;
 

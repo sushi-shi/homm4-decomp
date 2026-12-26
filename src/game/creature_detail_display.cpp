@@ -21,8 +21,6 @@
 #include "skill_properties.h"
 #include "standard_fonts.h"
 
-#include "va.h"
-
 #include <algorithm>
 #include <vector>
 

@@ -2,14 +2,13 @@
 
 #include "dialog_cheat.h"
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "cheat_commands.h"
 #include "external_string.h"
 #include "standard_fonts.h"
 #include "string_insensitive_compare.h"
 #include "text_edit_window.h"
-
-#include "va.h"
 
 static int const k_width = 300;
 static int const k_height = 50;

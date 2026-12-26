@@ -4,7 +4,6 @@
 
 #include "adventure_map.h"
 #include "script_context.h"
-#include "va.h"
 
 VA(0x00837350, 0x21)
 int t_script_numeric_variable::evaluate(t_expression_context_global const& context) const

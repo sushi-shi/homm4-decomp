@@ -2,6 +2,7 @@
 
 #include "dialog_high_score.h"
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_cache_window.h"
@@ -20,8 +21,6 @@
 #include "standard_fonts.h"
 #include "text_edit_window.h"
 #include "text_window.h"
-
-#include "va.h"
 
 static int const k_entry_count = 10;
 static int const k_line_count = 5;

@@ -7,6 +7,7 @@
 #include <functional>
 #include <vector>
 
+#include "adventure_frame.h"
 #include "adventure_map.h"
 #include "army.h"
 #include "army_array.h"
@@ -28,8 +29,6 @@
 #include "town_list.h"
 
 #include <iostream>
-
-#include "va.h"
 
 // By the size of the map and the difficulty that the player chose.
 DATA(0x009910c0)

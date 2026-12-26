@@ -2,8 +2,6 @@
 
 #include "script_numeric_literal.h"
 
-#include "va.h"
-
 VA(0x00830650, 0x43)
 bool t_script_numeric_literal::read_from_map(std::streambuf& stream, int version)
 {

@@ -4,8 +4,6 @@
 
 #include <stdlib.h>
 
-#include "va.h"
-
 static int const k_hue_green = 0x100;
 static int const k_hue_blue = 0x200;
 static int const k_hue_range = 0x300;

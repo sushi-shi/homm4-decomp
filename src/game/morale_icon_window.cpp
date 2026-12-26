@@ -7,8 +7,6 @@
 #include "external_string.h"
 #include "format_string.h"
 
-#include "va.h"
-
 DATA(0x00abfff8)
 extern t_bitmap_group_cache const k_morale_icons_44("icons.morale.44");
 DATA(0x00abfff0)

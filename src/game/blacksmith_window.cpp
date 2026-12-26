@@ -29,8 +29,6 @@
 #include "tile_size.h"
 #include "town.h"
 
-#include "va.h"
-
 #include <iostream>
 #include <stdio.h>
 

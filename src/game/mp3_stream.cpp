@@ -4,8 +4,6 @@
 
 #include <Mss.h>
 
-#include "va.h"
-
 namespace
 {
 	DATA(0x00ac005c)

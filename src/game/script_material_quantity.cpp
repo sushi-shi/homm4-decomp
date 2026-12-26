@@ -8,7 +8,6 @@
 #include "script_targeting.h"
 #include "streambuf_operators.h"
 #include "town.h"
-#include "va.h"
 
 bool t_script_material_quantity::read_from_map(std::streambuf& stream, int version)
 {

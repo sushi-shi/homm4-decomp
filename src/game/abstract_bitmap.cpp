@@ -3,7 +3,6 @@
 #include "abstract_bitmap.h"
 
 #include "convert_16_bit.h"
-#include "va.h"
 
 #include <string.h>
 

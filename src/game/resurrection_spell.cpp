@@ -24,7 +24,6 @@
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "summoning_spell.h"
-#include "va.h"
 
 namespace
 {

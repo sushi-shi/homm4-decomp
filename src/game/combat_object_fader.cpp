@@ -4,7 +4,6 @@
 
 #include "abstract_combat_object.h"
 #include "battlefield.h"
-#include "va.h"
 
 VA(0x00606740, 0xa9)
 t_combat_object_fader::t_combat_object_fader(t_battlefield& battlefield, t_abstract_combat_object* object, bool is_fading_in)

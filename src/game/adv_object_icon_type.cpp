@@ -5,7 +5,6 @@
 #include "adv_object_type.h"
 #include "elements_of.h"
 #include "material.h"
-#include "va.h"
 
 namespace
 {

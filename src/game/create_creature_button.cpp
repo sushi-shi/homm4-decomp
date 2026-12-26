@@ -10,8 +10,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 VA(0x0063c620, 0x910)
 void create_creature_button(t_button* button, t_bitmap_group* ring, t_cached_ptr<t_bitmap_layer> portrait,
                             std::string const& text, bool released_only,

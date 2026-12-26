@@ -38,7 +38,6 @@
 #include "player_color.h"
 #include "shroud_transition_map.h"
 #include "terrain.h"
-#include "va.h"
 
 namespace mini_map_renderer_details
 {

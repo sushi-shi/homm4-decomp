@@ -5,7 +5,6 @@
 #include "adventure_map.h"
 #include "script_context.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00833a60, 0x179)
 t_script_sequence::t_script_sequence(t_script_sequence const& other)

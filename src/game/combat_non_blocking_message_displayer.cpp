@@ -4,7 +4,6 @@
 #include <assert.h>
 
 #include "options.h"
-#include "va.h"
 
 VA(0x006064d0, 0x63)
 t_combat_non_blocking_message_displayer::t_combat_non_blocking_message_displayer(t_battlefield& battlefield)

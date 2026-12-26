@@ -6,13 +6,11 @@
 
 #include "abbreviate_number.h"
 #include "bitmap_layer_window.h"
-#include "font.h"
 #include "interface_help.h"
 #include "material_keywords.h"
 #include "player.h"
 #include "standard_fonts.h"
 #include "text_window.h"
-#include "va.h"
 
 VA(0x0078fda0, 0x5a1)
 void t_material_display::init(t_cached_ptr<t_bitmap_group> bitmaps, t_player* player, t_screen_point origin,

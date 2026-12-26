@@ -13,6 +13,7 @@
 #include "damage_type.h"
 #include "delay_effect.h"
 #include "elements_of.h"
+#include "external_string.h"
 #include "function_handler.h"
 #include "get_artifact_damage_modifier.h"
 #include "handler.h"
@@ -20,8 +21,6 @@
 #include "replace_keywords.h"
 #include "spell_properties.h"
 #include "stoning_animation.h"
-
-#include "va.h"
 
 DATA(0x00aa0b70)
 t_external_string const k_combat_action_cause_effect("combat_action.cause_effect");

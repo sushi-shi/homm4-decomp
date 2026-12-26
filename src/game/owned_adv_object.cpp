@@ -7,7 +7,6 @@
 #include "footprint.h"
 #include "player.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x007d6bb0, 0x31)
 void t_owned_adv_object::destroy()

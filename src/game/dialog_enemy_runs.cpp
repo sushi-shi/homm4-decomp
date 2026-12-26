@@ -9,8 +9,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 DATA(0x00ab9178)
 static t_bitmap_group_cache const k_bitmaps("dialog.enemy_runs");
 DATA(0x00ab9160)

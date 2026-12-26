@@ -7,7 +7,6 @@
 
 #include "constructor_failure.h"
 #include "owned_ptr.h"
-#include "va.h"
 
 VA(0x007a4f90, 0xd)
 t_network_address::t_network_address()

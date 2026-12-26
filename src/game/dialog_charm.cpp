@@ -21,8 +21,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 DATA(0x00ab8cd8)
 static t_bitmap_group_cache const k_bitmaps_one("dialog.charm_or_diplomacy");
 DATA(0x00ab8cd0)

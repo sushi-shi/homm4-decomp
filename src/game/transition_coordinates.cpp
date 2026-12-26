@@ -6,7 +6,6 @@
 #include <string.h>
 
 #include "elements_of.h"
-#include "va.h"
 
 DATA(0x00996924)
 int const k_transition_coordinates[][3] = {

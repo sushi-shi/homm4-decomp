@@ -12,7 +12,6 @@
 #include "button_cache.h"
 #include "creature_array_window.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "handler.h"
 #include "hero.h"
@@ -26,8 +25,6 @@
 #include "standard_fonts.h"
 #include "stationary_adventure_object.h"
 #include "tile_size.h"
-
-#include "va.h"
 
 static int const k_price = 2000;
 

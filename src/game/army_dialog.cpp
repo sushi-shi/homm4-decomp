@@ -18,8 +18,6 @@
 #include "interface_help.h"
 #include "player.h"
 
-#include "va.h"
-
 #include <map>
 
 namespace

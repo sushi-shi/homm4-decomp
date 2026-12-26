@@ -14,7 +14,6 @@
 #include "pointer_cache.h"
 #include "streambuf_operators.h"
 #include "table.h"
-#include "va.h"
 
 namespace
 {

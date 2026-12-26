@@ -10,7 +10,6 @@
 #include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 VA(0x0049aa30, 0x4b)
 t_adventure_event_mover::t_adventure_event_mover()

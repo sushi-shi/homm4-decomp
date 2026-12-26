@@ -4,8 +4,6 @@
 
 #include "device_context.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 VA(0x00704bf0, 0xb3)

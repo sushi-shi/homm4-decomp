@@ -3,7 +3,6 @@
 #include "simple_adv_object_image.h"
 
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00844260, 0x1f2)
 void t_simple_adv_object_image_24::get_frames(t_bitmap_group_24& frames) const

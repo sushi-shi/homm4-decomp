@@ -7,7 +7,6 @@
 #include "object_registration.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 namespace
 {

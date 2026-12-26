@@ -3,7 +3,6 @@
 #include "script_random_number.h"
 
 #include "random.h"
-#include "va.h"
 
 bool t_script_random_number::read_values(std::streambuf& stream)
 {

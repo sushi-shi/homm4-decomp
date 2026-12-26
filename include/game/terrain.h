@@ -6,7 +6,6 @@
 #include <string>
 
 #include "terrain_type.h"
-#include "va.h"
 
 enum t_road_type
 {

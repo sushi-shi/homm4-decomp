@@ -471,7 +471,17 @@ What this decided about headers:
   `town` later than their `adv_object_model.h` stands with us: which header brought it there is not known.
 - A source does not always begin with its own header: `dialog_campaign` and `dialog_campaign_selection` have `tile_size.h` behind 15
   initializers, which is `adventure_map.h` with no other header in front of it. Their own headers stand in the alphabet.
-- `creature_purchaser.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`.
+- `adventure_ai.h` only names `t_hero`: with `hero.h` in it `tile_size.h` stood six numbers too late in `adventure_ai`. It has the
+  classes `t_ai_army_builder` and `t_creature_purchaser`, in this order: all its readers have two numbers more in the debug build, those
+  of the map of `t_creature_purchaser`; while the class had a header of its own, only the readers of that header did not lack them.
+- `adventure_frame.h` had a header with an adventure object in front, for the units that include it first have three numbers more there:
+  those of `adventure_object_memory_cache.h` and `abstract_stationary_adv_object.h`. Which header it was the numbers do not say.
+- The debug build has no `t_adventure_frame_listener`, and `t_adventure_frame` has no `can_act`, `get_displayed_day` or
+  `get_displayed_player_number`. A source that needs `adventure_frame.h` only for these did not include it there, and its numbers differ.
+- A header that a source reads and does not use is tested the other way round: without it the source must compile, stay exact, and come
+  closer to the numbers of 2002. So eleven sources lost `font.h`, `town.h` or `adv_actor_model.h`: `get_font` gives a pointer that they
+  only hand on. `homm4 order` must be asked, too: `skill_choice_dialog` and `script_conditional_action` have the initializers of
+  `adventure_map.h` in Complete and not in 2002.
 
 ### `<iostream>` without a use
 
@@ -558,6 +568,7 @@ moving one definition at a time in 18 units, and reading our debug object again:
 | the same, earlier with us | a header of ours has a structure or an inline function that it did not have in 2002. In `resource_dir` it is `t_resource_directory`, which only Complete has |
 | the destructor of an ordinary class, among the inline functions of the headers | it is written, `~t_a() {}`. The one that the compiler makes stands behind the function that needs it (`t_adventure_tile_texture`; `t_metatile_info` has none) |
 | one inline function behind the others of its class | it is defined behind the class (`t_discount_visitor::get_result`) |
+| what the compiler makes itself, such as an assignment, among the functions of a class | their bodies stand behind the class (`t_button`) |
 | two classes of one header the other way round | their order, with a declaration in front of the first (`t_scaled_animation_cache`, `t_pixel_format`) |
 | an inline function of a class of the source, in front of those of a header | the class had a header of its own, which was read first (`t_adv_obelisk_marker`) |
 | one member of a class template alone, such as `size` | an ordinary function calls it that does not call it with us. No header changes that |
@@ -618,6 +629,11 @@ text's key into one pattern and count how many of the names are in the order of 
 | the hot keys of five more windows | `k_hot_key_<key>` | 33 of 34 | - | unnamed namespace |
 | `can_cast` | `k_text_<verb>_<text>` | 39 of 47 | 24 | global |
 | `town_window`, the menu | `k_text_<key>` | 14 of 14 | - | global |
+| `town_window`, the mana vortex | `k_town_mana_vortex_<key>` | 8 of 8 | - | global |
+| `combat_spell`, the actions | `k_combat_action_<key>` | 4 of 4 | - | unnamed namespace, two others global |
+| `options_dialog`, the check boxes | `k_text_<key>` | 7 of 9 | - | unnamed namespace, four others global |
+| `puzzle_window` | `k_text_<key>` | 4 of 4 | - | unnamed namespace |
+| `dialog_caravan_initial` | `k_caravan_initial_<key>`, `k_hot_key_<key>`, `k_bitmaps` | 9 of 9 | - | unnamed namespace |
 
 `k_combat_action_cause_effect` of the debug build has the pattern of the last row. In `terrain` the names in order leave narrow
 gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrain_<kind>` fit, together 66 of 70. `k_might` and
@@ -633,16 +649,19 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   Every program holds the numbers of its namespaces, so the place of the block is known in each: that of `main_menu` stands at 377,
   989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
   front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
+- **No name is needed for that.** Two variables that change places between two programs cannot have the same scope, and the namespace
+  is one stretch in each program. What all choices of the stretch that agree with both have in common is proven: 615 variables of 64
+  units, if the scopes of 2002 are used, too. Without them the rule named 39 that 2002 knows, and was right each time. It corrected
+  eight units, and there the names fit only with the scope that it gives: in `options_dialog` 7 of 9 are in order modulo 256.
+  `homm4 name-guess` applies it, and finds two units that are still wrong: `summoning_spell`, and `map_header`, where no choice agrees
+  with 2002. A fault to avoid: a single variable that no global place fits is not proof that it is in the namespace. Its neighbours
+  may be.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
-- **Turn the places as a control.** A search over 98 groups of variables (a unit's, a function's, a table's), with the plain forms of
-  the key and one free word, found 8 groups that chance would give less than once in a hundred searches. With all places turned by a
-  random amount, so that no true name can fit, six runs found none. Between one in a hundred and one in ten there were 4 groups, and
-  1.5 in a turned run: such a form needs another witness. One of the 8 fell later, when its neighbours narrowed the gap.
 - **The names must stand in order among each other, too.** The gap of each one does not test that. The eight texts of the mana vortex in
   `town_window` are `k_town_mana_vortex_<key>`, and together with nine others in `k_text_<key>` they stand in one rising row.
 - [`config/reviews/bss-names.tsv`](../../config/reviews/bss-names.tsv) lists the variables that no form explains, with the names that
-  would fit and what was tried.
+  would fit and what was tried. [`homm4 name-guess`](#looking-for-a-name) finds them.
 - **Try both tables.** The hot keys gave nothing modulo 1,024 and 25 of 26 modulo 256: that a group is in order only in the smaller
   table proves the unnamed namespace, also where our source had `static`.
 
@@ -665,6 +684,61 @@ in the namespace it is not known beforehand: the second is that at which the gro
 of the units compiled before and after. The type belongs to the key as well. If no name at
 all fits, test the type before the words: for the table of `get_properties_array` of `adv_object_type` nothing fitted, until it was
 no longer `const`; then `properties` did.
+
+### Looking for a name
+
+`homm4 name-guess` does this search. [`config/retail/bss-order.tsv`](../../config/retail/bss-order.tsv) holds the order that the variables
+of 151 units have in up to ten programs. Names that stand in order with all others in every program are the fixed points, and the
+two next to a variable leave it a gap.
+
+```sh
+homm4 name-guess can_cast                                  # what does not fit, and the likeliest names that would
+homm4 name-guess can_cast k_text_curse --words "cursed"    # one variable, with words of its English text
+homm4 name-guess can_cast k_text_curse k_text_curse_spell  # does this name fit there?
+homm4 name-guess --group town_window can_cast              # one form for several variables
+homm4 name-guess --control                                 # how good is the search? Some minutes, also with --group
+```
+
+The names are built from the key, the words of the functions that read the variable and the usual words of the game, and stand in the
+order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA`
+line. Constants of headers, variables with `= 0` and those inside functions it does not know.
+
+**How often is the first name the right one?** Each name of the debug build is hidden in turn, and the search has to find it again in
+a gap of this size. "The 38" are those whose name does not simply repeat the key, as in most open cases:
+
+| Places left of 1,024 | All 104 names: first, among the first ten | The 38: first, among the first ten |
+|---:|:---|:---|
+| 1,024 | 31%, 59% | 0%, 16% |
+| 256 | 40%, 68% | 9%, 23% |
+| 104 | 48%, 72% | 15%, 29% |
+| 28 | 55%, 77% | 17%, 43% |
+| 20 | 57%, 80% | 16%, 50% |
+| 12 | 59%, 83% | 22%, 56% |
+| 8 | 62%, 85% | 26%, 61% |
+| 6 | 63%, 88% | 27%, 69% |
+
+So a list for a single variable is a list of candidates. In a gap of 20 places the right one is the first in one of six cases, and in
+half of them it is not even among the first ten. An earlier version that also had the English texts of the game was no better: 19% and
+45% of 54 such names.
+
+**Does one form for a whole group come by chance?** The number in front of a group says how many such groups chance would give in the
+whole search. As a control all places are turned by the same amount, so that no true name can fit any more:
+
+| Expected by chance at most | Groups found | In six turned runs |
+|---:|---:|:---|
+| 1 | 30 | 0, 0, 0, 0, 0, 0 |
+| 0.1 | 26 | 0, 0, 0, 0, 0, 0 |
+| 0.01 | 23 | 0, 0, 0, 0, 0, 0 |
+| 0.001 | 20 | 0, 0, 0, 0, 0, 0 |
+
+A form with at most 0.1 is therefore a finding, not a candidate. That 24 of these 26 groups have the names of our source is no second
+proof: many of those were chosen by this very test. Two mistakes gave wrong groups before:
+
+- **Names that differ only at their end are one witness, not many.** The last characters move the place by a few steps, so
+  `k_popup_length_1` to `_11` stand beside each other as the true names do, and the whole row fits as soon as one of it does. Counted
+  singly, that was "once in 10,000,000", and each turned run had two to six groups with at most 0.001.
+- **Turn far enough, in both tables.** 250 of 1,024 places are 6 of 256 to the left. With that, the true names of `high_scores` still
+  fitted and looked like a fault of the search.
 
 ## What the section of a constant says
 
@@ -943,8 +1017,15 @@ as the second witness.
   hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
-Our `precompiled.h` holds only what is proven. If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the
-state before it as the reason, a further header is one possible cause: it moves the places of the header's functions.
+Our `precompiled.h` holds only what is proven, and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
+memory in the compiler, which writes the type information and the thunks
+[in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
+original had nothing. In the precompiled header they take nothing of a unit's memory: the source branch is compiled without `va.h` and gives
+the same objects. No other file includes it. `main_menu` and `dialog_booty` read it as text, in front of everything, and no code of theirs
+changes by it.
+
+If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the state before it as the reason, a further header is one
+possible cause: it moves the places of the header's functions.
 
 ## The folder of the headers
 
@@ -1061,6 +1142,8 @@ copy, and the function moved to its next user. In the original it is a call, so 
   group of merged thunks tells the order of the blocks, also of those that LINK took from an earlier object and that do not show in
   this unit. In the original `castle_gate` the block of `t_attackable_obstacle` stood in front of that of `t_castle_gate`, and in
   `adv_artifact_pile` and `placed_event_trigger` that of `t_stationary_adventure_object` in front of those of the unit's own classes.
+  In `castle_gate` it does in four of seven editions. That fits our text, which makes the two classes 6 KB apart since
+  `attackable_obstacle.h` begins with `abstract_combat_object.h`: so the order that is wrong with us is the place of the border of 16 KB.
   A class gets its address where it is first named, also by a forward declaration; a base in a template's list of bases comes after the
   derived class. The classes that a deferred body of a template needs come at the end, in the order of the first uses.
   All records come from one heap that only grows. What is read in front moves them, but not evenly: ten pools of small pieces take
@@ -1085,23 +1168,27 @@ copy, and the function moved to its next user. In the original it is a call, so 
   885 distances between classes made one after the other differ from the calculated ones by 89 bytes on the average, 104 more or less.
   So the templates of the handlers take what they took in the original, to about 2%.
   Taken out of our text one after the other, 50 of 136 handler classes are missed at 1 in 100, where one is expected by chance, and the
-  size of the hole is right to 1.6 KB in half of them. As we stand, 10 of the 195 steps are off at 1 in 100, where two are expected.
+  size of the hole is right to 1.6 KB in half of them. So it was found that `adventure_frame` needed `t_counted_ptr<t_adventure_frame>`
+  too early: four pointers that keep the frame alive are `t_counted_ptr<t_window>`. The map of 2002 proves it for `end_turn_click`,
+  the thunks make it likely for the other three, and with all four both open steps of that unit fit. In the nine units with such steps
+  7 of 116 are off at 1 in 100 now, where one is expected.
   A deferred template stands in the order of its first use, so what is missing is used between these two lines of our text:
 
   | Unit | Between | The original has |
   | --- | --- | --- |
-  | `army_dialog` | `update_scroll_buttons` and `enemy_attack_handler` | 12.3 to 13.8 KB more |
-  | `adventure_frame` | `select_army` and `execute_learn_skill_cheat` | 3.6 to 4.6 KB more |
-  | `adventure_frame` | `new_expansion_campaign` and `system_menu` | 0.5 to 2.5 KB less |
-  | `dialog_caravan_view` | `close_clicked` and `selection_changed` | 2.6 to 8.7 KB more |
-  | `dialog_caravan_creation` | `caravan_creature_array_changed` and `location_clicked` | 1 to 9 KB more |
-  | `kingdom_overview_window` | `army_leader_double_clicked` and `army_list_scrollbar_move` | 1.5 to 4.6 KB more |
-  | `mana_leech` | the two handlers at the end of `begin_mana_leech` | 3.6 to 8.2 KB more |
-  | `battlefield` | the caches of the castles and `end_animation` | 0.5 to 2 KB more |
-  | `combat_creature` | inside of the handler for `show_angels` | 1.5 to 9.7 KB more |
-  | `attack` | inside of the handler for `start_stone_gaze` | 8.2 to 8.7 KB more |
+  | `army_dialog` | `update_scroll_buttons` and `enemy_attack_handler` | 12 to 14 KB more |
+  | `dialog_caravan_view` | `close_clicked` and `selection_changed` | 2.5 to 7 KB more |
+  | `dialog_caravan_creation` | `caravan_creature_array_changed` and `location_clicked` | 1.5 to 9 KB more |
+  | `mana_leech` | the two handlers at the end of `begin_mana_leech` | 4 to 8 KB more |
+  | `battlefield` | the caches of the castles and `end_animation` | 1 to 2.5 KB more |
+  | `combat_creature` | inside of the handler for `show_angels` | 2 to 9.5 KB more |
+  | `attack` | inside of the handler for `start_stone_gaze` | 8 to 8.5 KB more |
 
-  All amounts are modulo 16 KB. A handler of a new kind takes 4.2 to 4.5 KB.
+  All amounts are modulo 16 KB. A handler of a new kind takes 4.2 to 4.5 KB, but none is missing: the type information of 1.0,
+  1.1, 2.2, both programs 3.0 and the campaign editor has no class of handlers for these units that ours lacks. Those of 1.0 and 1.1
+  are the same classes with `__fastcall` functions. In the map of 2002 the same functions stand between the two ends of each step as
+  with us. So what is missing there has no name in any program. In `kingdom_overview_window` Complete has our distance, and only the
+  older editions and the add-ons have more: their text had more there.
   The same step in several units can be added up. From one `t_bound_handler` to the next the original has our distance to half a KB, in
   81 places of 50 units. Only the step from `t_pointer_cache<T>` to `t_abstract_cache<T>` is wrong for certain, in all units with it.
   Distances between headers cannot be used. Each of the ten pools may stand anywhere in its page, so behind 300 requests (some 10 KB)
@@ -1114,7 +1201,8 @@ copy, and the function moved to its next user. In the original it is a call, so 
   the order of includes leave no trace that the editions could show.
   Three places are open. One class of each pair was named much earlier, and it is not known in which header:
   `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
-  `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
+  `combat_obstacle_placer`, `heroes4`), and only named: the 27 units of 2002 with members of the two have them in our order, so no
+  header completes one of the classes earlier; `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
   `t_memory_bitmap<t_pixel_24>` in `bitmap_raw`.
   The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, at most one of a unit gets 5
   ("ambiguous") and the others get 1. Among `t_abstract_resource_cache_data<T>` and the classes derived from it that is the first one
@@ -1123,6 +1211,18 @@ copy, and the function moved to its next user. In the original it is a call, so 
   where the order says nothing: in `adv_actor_model_cache` and `scrollbar` all type information stands in the right order, and the 5 is
   at another class. For the windows with two such bases (`t_window` and `t_map_renderer`) this is not so: in 4 of 7 units a class that
   is not written stands lower, and the one that is written has the 5 all the same. All of them are right.
+  The mark is a witness of its own, because the editions have it, too, and a random state of the compiler's memory can be calculated:
+  how often would our text give what seven editions, Complete among them, show? In 20 of 23 units it is what one expects. Where our mark
+  is wrong in one of those, it is chance, and nothing in the text speaks against it. Three units differ:
+  - `scrollbar`: in four of the seven no class of the unit has the 5, where our text could never do that. So the original knew one more
+    class of this kind, from a header that ours did not read. Any header with such a cache fits. `button_cache.h` is chosen.
+  - `battlefield`: `t_ptr_cache_data<t_combat_castle>` or its base has it in six of the seven, where our text expects two (1 in 1,000).
+    So the original read other amounts than we do between the headers of the other caches and the caches of the castles.
+  - `adv_actor_model_cache`: the base `t_abstract_resource_cache_data<T>` comes in front of `t_ptr_cache_data<T>` in two of the seven,
+    where our text expects 0.2. That is 1 in 100, and among 23 units it proves little.
+
+  Refuted is a declaration in the class `t_pointer_cache<T>` that names `t_ptr_cache_data<T>` or its base, as `t_conversion_cache` has one:
+  in `adv_object_strings` and `transitions` the base would come first in half of the editions, and it does in none.
 - **A piece that `homm4 data` finds no place for** is no finding if LINK drops it from our image, too; its map tells. Of 80 such pieces
   one was a mistake: a string of a debug function whose text we had guessed.
 - **`_Nil` and `_Nilrefs` of a map** stand behind the first function that names them, also when LINK has dropped it. In
@@ -1154,13 +1254,22 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **A list, map or vector of a header that comes too early with us**: a header of ours includes the other, where the original only
   declares its class and the sources include it. `creature_array.h` and `town.h` do not include the two caches of the computer
   player; the sources that use them do.
-- **The first includes of a source** are the headers of all classes that it implements: `adventure_ai.cpp` begins with
-  `adventure_ai.h`, `ai_army_builder.h` and `creature_purchaser.h`.
+- **The classes that a source implements** stand in its own header, one behind the other: `adventure_ai.h` has five of them.
 - **Members of a class template that stand a round too early** are defined outside of the class in the original. This compiler takes no
   `typename t_base::t_name` in the result of such a function; a typedef in the class itself works (`t_overlay_adv_object_image_base`).
 - **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in
   order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
 - **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
+- **The short functions of ordinary classes stand behind the class, too**, as `inline void t_button::enable(bool enabled)`. The
+  constructors, destructors and assignments that the compiler makes itself show it. In the map of 2002 they stand among the functions
+  of the class, each behind or in front of the body that first needs it, as between `t_button::enable` and `set_click_handler`. With
+  the bodies in the class they come after all of them. Both versions of the compiler do so. Compiled with the bodies of all headers
+  moved, the 546 units that 2002 has, too, put nine more functions where 2002 has them, and none elsewhere. That is proven for
+  `t_button`, `t_army_list_window`, `t_town_list_window`, `t_text_edit_window`, `t_combat_creature`, `t_creature_array_window`,
+  `t_adventure_object` and `t_ownable_continuous_event`; at all other classes nothing shows the difference. Virtual functions and
+  destructors stay in the class: moved, they put functions of four classes to wrong places (`t_client_dc`,
+  `t_compatible_dc`, `t_abstract_combat_ai_action`, `t_shroud_remover`). Constructors show nothing.
+  The release build is the same with either form, but for functions that depend on the number of names in front of them.
 - **A written `~t_class() {}` in the class** puts the destructor and `??_G` at the place of the class in its header; without it they
   stand behind the first function that needs them. The base of the inflating buffer has one. The place alone does not prove it where the
   class has virtual functions: a written destructor stores the table of its class first, so read the bytes. That store was missing in

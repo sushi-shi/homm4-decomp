@@ -4,7 +4,6 @@
 
 #include "artifact_effect_visitor.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 using namespace t_artifact_prop;
 

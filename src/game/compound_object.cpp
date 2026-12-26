@@ -8,7 +8,6 @@
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
 #include "strip_resource_name.h"
-#include "va.h"
 
 static int const k_compound_object_version = 0;
 

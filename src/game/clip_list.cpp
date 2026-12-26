@@ -3,7 +3,6 @@
 #include "clip_list.h"
 
 #include "rect_list_cache.h"
-#include "va.h"
 
 inline bool rect_contains(t_screen_rect const& outer, t_screen_rect const& inner)
 {

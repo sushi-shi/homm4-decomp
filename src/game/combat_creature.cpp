@@ -32,6 +32,7 @@
 #include "delay_effect.h"
 #include "elements_of.h"
 #include "enum_operators.h"
+#include "external_string.h"
 #include "format_string.h"
 #include "get_artifact_damage_modifier.h"
 #include "martyr.h"
@@ -45,7 +46,6 @@
 #include "spell_properties.h"
 #include "stationary_combat_object.h"
 #include "threat_footprint.h"
-#include "va.h"
 
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.

@@ -7,7 +7,6 @@
 #include "combat_footprint.h"
 #include "direction.h"
 #include "enum_operators.h"
-#include "va.h"
 
 #include <assert.h>
 

@@ -4,8 +4,6 @@
 
 #include "progress_bar.h"
 
-#include "va.h"
-
 VA(0x007e8810, 0x9d)
 t_progress_bar_dialog::t_progress_bar_dialog(t_window* parent, std::string const& text)
 	: t_basic_dialog(parent)

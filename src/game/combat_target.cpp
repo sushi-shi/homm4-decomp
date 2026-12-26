@@ -2,7 +2,6 @@
 #include "combat_target.h"
 #include "battlefield.h"
 #include "streambuf_map_point_2d.h"
-#include "va.h"
 
 VA(0x00624d00, 0x33)
 t_combat_target::t_combat_target(t_combat_creature* creature) : m_creature(creature), m_type(k_combat_target_creature)

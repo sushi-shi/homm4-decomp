@@ -7,7 +7,6 @@
 #include "game_time.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 namespace
 {

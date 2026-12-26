@@ -6,7 +6,6 @@
 #include "adventure_map_window.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00832280, 0x3b)
 bool t_script_question::read_from_map(std::streambuf& stream, int version)

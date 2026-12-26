@@ -5,7 +5,6 @@
 #include "enum_operators.h"
 
 #include "simulated_combat.h"
-#include "simulated_combat_creature.h"
 
 #include "adventure_ai.h"
 #include "adventure_frame.h"
@@ -23,9 +22,9 @@
 #include "player.h"
 #include "random.h"
 #include "report_combat_results.h"
+#include "simulated_combat_creature.h"
 #include "spell_properties.h"
 #include "town.h"
-#include "va.h"
 
 #include <stdlib.h>
 #include <string.h>

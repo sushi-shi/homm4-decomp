@@ -2,8 +2,6 @@
 
 #include "surface_description.h"
 
-#include "va.h"
-
 void set_bitmap_mode(DDSURFACEDESC2& description)
 {
 	set_capabilities(description, DDSCAPS_OFFSCREENPLAIN | DDSCAPS_SYSTEMMEMORY);

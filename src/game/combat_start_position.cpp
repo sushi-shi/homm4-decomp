@@ -1,8 +1,6 @@
 #include "precompiled.h"
 #include "combat_start_position.h"
 
-#include "va.h"
-
 DATA(0x00aae8b8)
 t_map_point_2d const k_combat_start_position[][2][7] =
 {

@@ -5,6 +5,7 @@
 #include <list>
 
 #include "abstract_combat_ai_action.h"
+#include "ai_combat_data_cache.h"
 #include "counted_ptr.h"
 
 class t_area_effect_point;

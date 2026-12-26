@@ -11,7 +11,6 @@
 #include "combat_footprint.h"
 #include "map_rect_2d.h"
 #include "stationary_combat_object.h"
-#include "va.h"
 
 VA(0x0060e230, 0x148)
 t_combat_path_map::t_combat_path_map(int size)

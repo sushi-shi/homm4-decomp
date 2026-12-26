@@ -10,9 +10,9 @@
 #include "counted_ptr.h"
 #include "handler.h"
 #include "map_point_3d.h"
-#include "sound.h"
 
 class t_combat_creature;
+class t_playing_sound;
 
 class t_play_combat_flight : public t_counted_idle_processor, public t_counted_animation
 {

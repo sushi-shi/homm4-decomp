@@ -6,8 +6,6 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
-#include "va.h"
-
 #include <fstream>
 #include <iostream>
 

@@ -31,6 +31,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `reviews/name-review.tsv` | names of the source that no witness of the original has: `kind name file hint` | `homm4 name-review --write` |
 | `reviews/debug_map.tsv` | what Complete does otherwise than the debug build, with the reason: `cause unit name reason` | hand |
 | `retail/post-link-edits.tsv` | bytes that changed after linking: GOG's patches in the code and the header, SafeDisc's decoys | hand |
+| `retail/marks.tsv` | the descriptors of the classes that have a base twice, with the unit whose copy the original has: `rva unit name` | `homm4 link --forced --write` |
 | `retail/functions.tsv` | start and size of every function | `homm4 census --write` |
 | `retail/relocs.tsv` | every absolute address in `.text` | `homm4 census --write` |
 | `retail/class-sizes.tsv` | the sizes of classes that the executable proves, each with its strongest proof: `class source size proof named_by address places` | `homm4 sizes --write` |

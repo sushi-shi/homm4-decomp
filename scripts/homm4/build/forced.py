@@ -43,7 +43,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import forced_page, link_diff, merged, vendor
+from homm4.build import forced_page, link_diff, marks, merged, vendor
 from homm4.build.beside import Beside
 from homm4.build.laid import Laid
 from homm4.census.link_order import in_order
@@ -448,6 +448,8 @@ def run(names: str, write: bool) -> int:
     if not code:
         if set(kinds) == set(KINDS):
             came_true(doubts)
+            if write and not doubts.lines:
+                marks.write(link_diff.Images(FOLDER))
         doubts.show()
         print(f"[forced] {(FOLDER / 'heroes4.exe').relative_to(ROOT)}; `homm4 link-diff --image {FOLDER.relative_to(ROOT)}` compares it")
     return code

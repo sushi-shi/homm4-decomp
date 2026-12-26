@@ -128,7 +128,7 @@ def forced(state: link_state.State | None) -> list[str]:
     choices, checksums, moved = (len(list(tsv.read(link_state.FORCED.with_name(f"{name}.tsv")))) for name in ("fold", "checksum", "order"))
     return [f"- Forced link: the same objects with [the original's order and choices told to a copy of LINK](docs/reference/forced-link.md), an "
             f"option until the source gives them by itself ({choices:,} choices among equal functions, {checksums} checksums, {moved:,} sections "
-            f"moved inside their objects): {left + ' bytes are wrong' if left else 'no byte is wrong'}, linked {state.date}. "
+            f"moved inside their objects): {'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.date}. "
             f"{whole.cut:,} bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy"]
 
 

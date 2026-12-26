@@ -382,6 +382,7 @@ column is what the debug build has more, unless it says otherwise:
 | a comparison and its own `return false` | one that never holds: an `unsigned` below 0, or a value that both branches in front have asked already | not settled, `t_linkage_data::read_from_map` |
 | 2 to 7 bytes for each block, no call | the function leaves early, `if (width != 800 && ...) return DDENUMRET_OK;`, where ours puts the rest into a block. The condition is turned and ends with the value and a jump | `check_display_mode_bits` |
 | 7 bytes, and 1 more where it is negated or multiplied | a constant with a name that is no `const`: `int distance = 3;`, then `x = -distance` | `t_combat_obstacle_placer::place_obstacle` |
+| 5 bytes at a question for the size of a text or a container | `if (!text.empty())` for `if (text.size() != 0)`. An `int` for the size gives the same 5 bytes, but the compiler of the Chinese edition refuses it | `t_spellbook_detail_window::set_spell` |
 | 6 bytes at a comparison with a call | the answer has a name first, `int other = b.get_depth(); if (depth < other)` | `set_drawing_order` |
 | 6 bytes in front of the constructor of a small struct | `t_point_2d a(0, 0)` for `a`: each 0 is a push of 2 bytes | `compute_next_waypoint` |
 | the length of a whole expression | it stands there a second time, and we use the local or the member that has its value. The optimizer keeps one | `compute_next_waypoint` |

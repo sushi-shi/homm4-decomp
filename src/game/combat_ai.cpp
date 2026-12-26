@@ -485,7 +485,11 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 			t_combat_creature const* other_creature = *other;
 
 			if (other_creature != &target)
-				remaining += other_creature->get_total_hits();
+			{
+				int other_hits = other_creature->get_total_hits();
+
+				remaining += other_hits;
+			}
 		}
 
 		int total = remaining + hits;
@@ -535,17 +539,17 @@ bool threatens_enemies(t_combat_creature const& creature)
 	return false;
 }
 
-DATA(0x00aa6ad0)
+DATA_AT(0x00aa6ad0)
 static t_external_string const k_text_suggest_surrender("suggest_surrender.misc");
-DATA(0x00aa6ab8)
+DATA_AT(0x00aa6ab8)
 static t_external_string const k_text_suggest_retreat_instead("suggest_retreat_instead.misc");
-DATA(0x00aa6aa0)
+DATA_AT(0x00aa6aa0)
 static t_external_string const k_text_suggest_retreat_after_refusal("suggest_retreat_after_refusal.misc");
-DATA(0x00aa6a88)
+DATA_AT(0x00aa6a88)
 static t_external_string const k_text_suggest_retreat("suggest_retreat.misc");
-DATA(0x00aa6a70)
+DATA_AT(0x00aa6a70)
 static t_external_string const k_text_request_surrender("request_surrender.misc");
-DATA(0x00aa6a58)
+DATA_AT(0x00aa6a58)
 static t_external_string const k_text_forced_surrender("forced_surrender.combat");
 
 // Asks the player of the other side whether the computer player may surrender.

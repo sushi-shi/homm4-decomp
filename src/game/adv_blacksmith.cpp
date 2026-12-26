@@ -37,11 +37,11 @@ namespace
 {
 	int const k_version = 2;
 
-	DATA(0x00a8ef24)
+	DATA_AT(0x00a8ef24)
 	t_object_registration<t_adv_blacksmith> const k_registration(k_adv_object_blacksmith);
-	DATA(0x00a8ef20)
+	DATA_AT(0x00a8ef20)
 	t_object_registration<t_adv_conservatory> const k_conservatory_registration(k_adv_object_conservatory);
-	DATA(0x00a8ef1c)
+	DATA_AT(0x00a8ef1c)
 	t_object_registration<t_adv_random_conservatory> const k_random_conservatory_registration(k_adv_object_random_conservatory);
 }
 
@@ -49,7 +49,7 @@ namespace
 //
 // Evidence: the table lies in front of those of t_adv_blacksmith::create_items_list, so it
 // stands before that function.
-DATA(0x00a4c7b8)
+DATA_AT(0x00a4c7b8)
 static char const* k_conservatory_model_names[] = {
 	"mage_guilds.life", "mage_guilds.order", "mage_guilds.death", "mage_guilds.chaos", "mage_guilds.nature",
 };
@@ -248,12 +248,12 @@ static std::vector<t_artifact_type> get_potion_vector()
 VA(0x00436940, 0x6f4)
 void t_adv_blacksmith::create_items_list()
 {
-	DATA(0x00a4c7cc)
+	DATA_AT(0x00a4c7cc)
 	static t_artifact_type items[] = {
 		k_artifact_axe,        k_artifact_chainmail, k_artifact_crossbow,  k_artifact_leather_armor,
 		k_artifact_plate_mail, k_artifact_shield,    k_artifact_telescope,
 	};
-	DATA(0x00a4c7e8)
+	DATA_AT(0x00a4c7e8)
 	static t_artifact_type                    weapons[] = {
 		k_artifact_greatsword,
 		k_artifact_longbow,

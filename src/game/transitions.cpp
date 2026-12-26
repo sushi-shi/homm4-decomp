@@ -11,7 +11,7 @@
 #include "transition_mask.h"
 
 // The set of masks for each number. Some numbers share a set.
-DATA(0x00a86e88)
+DATA_AT(0x00a86e88)
 static char const* k_names[] = {
 	"water_to_land 1", "water_to_land 1", "water_to_land 2", "water_to_land 2", "water_to_land 3",
 	"land_to_water 1", "land_to_water 1", "land_to_water 2", "land_to_water 2", "land_to_water 3",
@@ -22,16 +22,16 @@ int const          k_transition_set_count = ELEMENTS_OF(k_names);
 
 namespace
 {
-	DATA(0x00ad1d80)
+	DATA_AT(0x00ad1d80)
 	t_transition_set transition_masks[k_transition_set_count];
-	DATA(0x00ad2008)
+	DATA_AT(0x00ad2008)
 	bool g_initialized = false;
 }
 
-DATA(0x00ad1d78)
+DATA_AT(0x00ad1d78)
 t_transition_set_group g_transition_masks;
 
-DATA(0x00ad1d70)
+DATA_AT(0x00ad1d70)
 static t_pointer_cache<t_transition_set_array> g_transitions("transitions");
 
 t_transition_set_group::t_transition_set_group()

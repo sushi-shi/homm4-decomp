@@ -21,7 +21,7 @@
 
 namespace
 {
-	DATA(0x00abad0c)
+	DATA_AT(0x00abad0c)
 	t_object_registration<t_gateway> g_gateway_registration(k_adv_object_gateway);
 }
 

@@ -19,38 +19,38 @@ static void shi_releaseSegment(t_pool* pool, t_extent* extent);
 static int shi_resizeRegion(t_pool* pool, void* address, unsigned long old_size, unsigned long* size, unsigned long flags);
 
 /* The rings of the memory that is no pool's own. */
-DATA(0x00a89358)
+DATA_AT(0x00a89358)
 static t_extent shi_freeEnd = {0, &shi_freeEnd, &shi_freeEnd, 0};
 
-DATA(0x00a89368)
+DATA_AT(0x00a89368)
 static t_extent* shi_freeSegments = &shi_freeEnd;
 
-DATA(0x00a89370)
+DATA_AT(0x00a89370)
 static t_extent shi_regionEnd = {0, &shi_regionEnd, &shi_regionEnd, 0};
 
-DATA(0x00a89380)
+DATA_AT(0x00a89380)
 static t_extent* shi_regions = &shi_regionEnd;
 
 /* How much a region grows by at least, how much free memory is kept, and from what size a block has a region of its own. */
-DATA(0x00a89384)
+DATA_AT(0x00a89384)
 static unsigned long shi_growIncrement = 0x100000;
 
-DATA(0x00a89388)
+DATA_AT(0x00a89388)
 static unsigned long shi_freeLimit = 0xa00000;
 
-DATA(0x00a8938c)
+DATA_AT(0x00a8938c)
 static unsigned long shi_largeBlock = 0x80000;
 
-DATA(0x00a89390)
+DATA_AT(0x00a89390)
 static t_extent shi_noExtent = {0, 0, 0, 0xffffffff};
 
-DATA(0x00ad3114)
+DATA_AT(0x00ad3114)
 static t_extent* shi_unusedExtents;
 
-DATA(0x00ad3118)
+DATA_AT(0x00ad3118)
 static unsigned long shi_freeBytes;
 
-DATA(0x00ad311c)
+DATA_AT(0x00ad311c)
 unsigned long shi_systemPage;
 
 #define IS_USED(segment) ((segment)->is.size & SEGMENT_USED)

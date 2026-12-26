@@ -328,9 +328,13 @@ bool t_adventure_path_finder::push(t_path_step& step)
 		if (m_path_type == k_path_search_caravan)
 			step.to.adjusted_move_cost += k_enemy_penalty;
 	}
-	// The debug build has two assertions here; what the second one says is a guess.
+	// Evidence: the debug build has two assertions here. The second one asks a condition of
+	// nine bytes, calls something with step.from and compares a member of the answer with one
+	// of the step: what the text says is a guess of that shape. The costs of a caravan can
+	// overflow by the penalty above.
 	assert(step.to.previous == step.from);
-	assert(!(step.to.previous == step.to));
+	assert(m_path_type == k_path_search_caravan
+	       || step.to.adjusted_move_cost >= m_path_map.get(step.from, true).adjusted_move_cost);
 	data = step.to;
 	if (!step.to.is_reached)
 		return false;
@@ -783,7 +787,7 @@ bool t_adventure_path_finder::get_path(t_adv_map_point point, t_adventure_path& 
 	while (data.previous.column >= 0)
 	{
 		path.push_back(t_adventure_path_point(point, data));
-		assert(!(data.previous == point));
+		assert(data.previous != point);
 		if (data.previous == point)
 			return false;
 		point = data.previous;

@@ -8,7 +8,7 @@
 /* A new pool begins with one page of the processor, but at least with this. */
 #define FIRST_SIZE max(0x800, SMALLEST_PAGE)
 
-DATA(0x00ad310c)
+DATA_AT(0x00ad310c)
 t_pool* _shi_poolTerminating;
 
 VA(0x008dd250, 0x20)

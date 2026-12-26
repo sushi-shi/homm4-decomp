@@ -7,11 +7,11 @@
 #include "format_string.h"
 #include "morale_icon_window.h"
 
-DATA(0x00abde88)
+DATA_AT(0x00abde88)
 static t_external_string const k_luck_text("luck.dialog");
-DATA(0x00abde70)
+DATA_AT(0x00abde70)
 static t_external_string const k_neutral_luck_text("neutral_luck.dialog");
-DATA(0x00abde58)
+DATA_AT(0x00abde58)
 static t_external_string const k_luck_help("luck.help");
 
 static t_cached_ptr<t_bitmap_group> get_icons(int size)

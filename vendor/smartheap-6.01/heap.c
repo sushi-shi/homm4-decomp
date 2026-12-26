@@ -40,10 +40,10 @@
 	else \
 		LINK(added, first)
 
-DATA(0x00ad309c)
+DATA_AT(0x00ad309c)
 unsigned short (__fastcall* _shi_compactPoolFn)(t_pool* pool, unsigned short length);
 
-DATA(0x00ad30a0)
+DATA_AT(0x00ad30a0)
 unsigned short (__fastcall* _shi_compactPageFn)(t_page* page, unsigned short length, int unknown);
 
 static unsigned long shi_addPages(t_pool* pool, unsigned short kind, unsigned long size);
@@ -72,7 +72,7 @@ static int __fastcall _shi_resizeExternal(t_page* page, void** moved, unsigned l
 static int __fastcall _shi_resizeVar(t_variable* block, unsigned short size);
 
 /* By the kind of the page. */
-DATA(0x00a88fc8)
+DATA_AT(0x00a88fc8)
 void (__fastcall* _shi_freeFns[PAGE_KINDS])(void* block, int* page_freed) = {
 	_shi_freeVar,
 	_shi_freeFS,

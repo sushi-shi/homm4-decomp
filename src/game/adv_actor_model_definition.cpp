@@ -8,9 +8,9 @@
 #include "streambuf_operators.h"
 #include "tile_size.h"
 
-DATA(0x00971d30)
+DATA_AT(0x00971d30)
 char const t_resource_traits<t_adv_actor_model_definition>::prefix[] = "adv_actor";
-DATA(0x00971d3c)
+DATA_AT(0x00971d3c)
 char const t_resource_traits<t_adv_actor_model_definition>::extension[] = "aac";
 
 VA(0x0042cfc0, 0x406)

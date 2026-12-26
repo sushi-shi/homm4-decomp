@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import datetime
+from pathlib import Path
 from typing import NamedTuple
 
 from homm4.core import resources, tsv
@@ -16,8 +17,9 @@ from homm4.core.pe import Pe
 from homm4.core.project import ROOT
 
 STATE = ROOT / "config/link_state.tsv"
+FORCED = ROOT / "config/forced/link_state.tsv"           # the same of `homm4 link --forced`, as long as there is one
 HEADER = ["part", "same", "bytes", "size", "our_size", "memory", "our_memory", "beside", "unknown", "cut"]
-BANNER = """Written by `homm4 link-diff --write`; do not edit. The linked program against the original, at the same file offsets.
+BANNER = """Written by `{command}`; do not edit. The linked program against the original, at the same file offsets.
 linked: {date}
 same    equal bytes, of `bytes`
 size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
@@ -76,12 +78,13 @@ def measure(there: Pe, here: Pe, beside: dict[str, tuple[int, int]], cut: dict[s
     return State(datetime.date.fromtimestamp(here.path.stat().st_mtime).isoformat(), parts)
 
 
-def write(state: State) -> bool:
-    return tsv.write(STATE, HEADER, state.parts, BANNER.format(date=state.date))
+def write(state: State, path: Path = STATE) -> bool:
+    command = "homm4 link-diff --write" + (" --image build/link/forced" if path == FORCED else "")
+    return tsv.write(path, HEADER, state.parts, BANNER.format(date=state.date, command=command))
 
 
-def read() -> State | None:
-    if not STATE.is_file():
+def read(path: Path = STATE) -> State | None:
+    if not path.is_file():
         return None
-    date = next(line.split(": ")[1] for line in STATE.read_text().splitlines() if line.startswith("# linked: "))
-    return State(date, [Part(row["part"], *(int(row[key]) for key in HEADER[1:])) for row in tsv.read(STATE)])
+    date = next(line.split(": ")[1] for line in path.read_text().splitlines() if line.startswith("# linked: "))
+    return State(date, [Part(row["part"], *(int(row[key]) for key in HEADER[1:])) for row in tsv.read(path)])

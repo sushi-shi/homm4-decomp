@@ -66,7 +66,7 @@ This prints each function whose score moved, and then what could not be compared
 ```
 
 The proposal comes from the place where the original has its reference. Check that the address holds what you
-think (`homm4 sema rva`), then write `DATA(0x00970358)` above the variable. Vendor data and what the compiler
+think (`homm4 sema rva`), then write `DATA_AT(0x00970358)` above the variable. Vendor data and what the compiler
 makes on its own get a row in `config/retail/names.tsv` instead.
 
 Then look at the first difference:
@@ -155,6 +155,7 @@ homm4 sema shape get_grail_spell_bonus          # one function: where it differs
 homm4 sema shape t_owned_ptr::reset             # a member of a template: all its instances. The first time it compiles every unit with one
 homm4 sema shape --helpers adv_shrine           # inline functions that its first user no longer calls, and shorter functions
 homm4 sema first                                # inline functions that a unit of ours uses before their first user of 2002
+homm4 sema first --lost                         # the other direction: inline functions of 2002's object that ours never calls
 ```
 
 Use it when a unit is written, also when all its functions are exact, and for each new class or template in a header. It
@@ -223,7 +224,22 @@ Often a sister of the function is what the unit did use: another way out of a co
 "call 2002 lacks"` lists these places with the sisters. In `t_player::get_income_text`, `(*garrison).get()` could not be, since
 score_computer is the first object with it, and `operator*` comes first in player. `add_creature_array_income(**garrison, ...)`
 then gave the size and every call of the debug build. So try the sister before you change anything else in such a function.
-A file that has changed since its debug object was made is not in the list; `homm4 cc --debug UNIT` renews the object.
+A file that has changed since its debug object was made is not in the list. With the names of units the command compiles them first.
+
+**A lost call.** The other direction names calls that no release shows, since the inline function has no effect there: an assertion, a
+local that nothing reads, `a != b` where ours has `!(a == b)`. `homm4 sema first --lost` lists the inline functions that the object of 2002
+holds and nothing of ours calls, and where the caller must be. Behind its ordinary functions an object has the inline ones in the order of
+their first use, so the caller stands between the callers of the neighbours. Members of a class template say nothing about the place: they
+stand together, in the order of the class.
+
+```
+adventure_path_finder: t_adventure_enemy_marker::get_army() const
+    called there by one of 1 that differ: find_enemy
+```
+
+A row with `every function there counts as equal` is a wrong call in one of them, or in an inline function that is lost, too. In the other rows Complete's change can explain it. A
+type that only 2002 has gets one line for the unit: a container of another length, a pointer of another kind.
+
 
 The debug map also names the asserts of inline functions: the text of each stands in it as a string (`??_C@_...`), next to the
 path of its header. An `assert` of a `.cpp` file has only its size.
@@ -315,13 +331,18 @@ homm4 sema open --clue param                    # the open functions with one of
 homm4 sema open --write-readme                  # the page again, after notes or sources have changed
 ```
 
-**Trying forms.** Two commands do the work, and neither changes `src/` or `include/`:
+**Trying forms.** These commands do the work, and none of them changes `src/` or `include/`:
 
 ```sh
 homm4 sema forms get_value > /tmp/value.forms   # the definition as the first form of a file; write more behind lines `//// NAME`
 homm4 sema forms get_value /tmp/value.forms     # hundreds of forms in one compile: how far each is from 2002, and which are exact, too
+homm4 sema forms get_value --climb              # makes the forms itself: every single change of the text, and joins of those that settle a place
 homm4 sema frame get_value                      # which locals lay within 0x80 bytes of EBP in 2002, by the mentions between two calls
 ```
+
+`--climb` takes a minute and finds what is one or two spellings away: a name for a part, an early `return`, a loop of another kind, a local that
+nothing reads. It cannot invent a call that we do not know or two changes that only fit together, so read the distances
+as a sentence as well, see below. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
 
 `sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
 other side: another name, another scope, or a variable used twice. With what it says about all locals the names can be worked out
@@ -378,14 +399,17 @@ column is what the debug build has more, unless it says otherwise:
 | 6 bytes, 7 with a constant, 11 for a struct of 8 bytes | a copy or a local that nothing reads | `t_resource_file_dir::allocate` |
 | 26 or 29 bytes and more, one call | an assertion: its line, its file and its text are pushed | `on_terrain_changed` of the small map |
 | calls that no release has | a block under `#ifdef _DEBUG` | `t_town::initialize` |
+| a call that no release has, and no assertion | a function of the unit that has no effect and that nobody calls; its answer goes into a local that nobody reads | `ai_value_of_magic_skill_increase` calls `ai_value_of_additional_hit_points` |
 | 9 bytes, `mov reg, 1`, `test`, `je`, and the next load takes another register | a condition that is always true: `while (true)`, `&& true` | every endless loop |
 | a comparison and its own `return false` | one that never holds: an `unsigned` below 0, or a value that both branches in front have asked already | not settled, `t_linkage_data::read_from_map` |
 | 2 to 7 bytes for each block, no call | the function leaves early, `if (width != 800 && ...) return DDENUMRET_OK;`, where ours puts the rest into a block. The condition is turned and ends with the value and a jump | `check_display_mode_bits` |
 | 7 bytes, and 1 more where it is negated or multiplied | a constant with a name that is no `const`: `int distance = 3;`, then `x = -distance` | `t_combat_obstacle_placer::place_obstacle` |
+| 5 bytes at a question for the size of a text or a container | `if (!text.empty())` for `if (text.size() != 0)`. An `int` for the size gives the same 5 bytes, but the compiler of the Chinese edition refuses it | `t_spellbook_detail_window::set_spell` |
 | 6 bytes at a comparison with a call | the answer has a name first, `int other = b.get_depth(); if (depth < other)` | `set_drawing_order` |
 | 6 bytes in front of the constructor of a small struct | `t_point_2d a(0, 0)` for `a`: each 0 is a push of 2 bytes | `compute_next_waypoint` |
 | the length of a whole expression | it stands there a second time, and we use the local or the member that has its value. The optimizer keeps one | `compute_next_waypoint` |
 | one call, and 24, 25 or 29 bytes between a call and it (3 fewer below line 128) | an assertion about the answer of that call: compared with 0, with a local, or a `bool` | `t_combat_ai_melee_action::perform_action` |
+| two calls with 18 and 24 bytes in front, for an element of an array of counted pointers | `assert(m_cursors[index].window != 0)`: the 0 is pushed, and `operator!=` of `t_counted_ptr` answers with a `bool` | `t_battlefield::get_melee_cursor` |
 | 4 to 6 bytes fewer | the answer of a call is used in the condition and has no name | `t_combat_obstacle_placer::examine` |
 | 3 bytes fewer at the end of a loop | `break` where ours has `continue`, or an `else` | `process_arriving_caravans_generate_external_armies` |
 | 3, 6 or 9 bytes, more or less | other names of locals, [see above](#statements-that-the-release-code-cannot-show): `homm4 sema frame` | constructor of `t_compound_object_model` |
@@ -394,12 +418,79 @@ column is what the debug build has more, unless it says otherwise:
 2 bytes, `and cl, 1` 3; `and eax, 0xff` 5, `and ecx, 0xff` 6; `add eax, 0x1000` and `mov eax, [global]` 5, with the others 6. So one byte more
 here and one byte less there is an order: a statement stands at another place. The release hides it, because it merges the stores and
 turns statements that do not touch each other (`t_army::init`, `auto_arrange`).
+An assertion counts in this order, too: each load of its condition takes a register, and the assertion itself one more. So one byte at an
+`add reg, 0x2000` or `and reg, 0xff` far behind an assertion can say that its condition has the right length and the wrong number of loads:
+`cmp [local], 0` takes 6 bytes with its jump and no register, `assert(false)` 6 and one, a member 9 and one (`overflow_compress`,
+`underflow_compress`).
 
 **All of it at once.** A form can cost Complete's code in part and be exact as a whole. In `compute_next_waypoint` the `const_iterator` alone
 takes too much of the budget for expanded calls, and points that are built without their two zeros give it back. In `place_obstacle` one
 variable for both loops is not exact, together with the name for the distance it is. So combine what settles a place alone before you give it up:
 write each single change as a form of its own, measure them with `homm4 sema forms`, join those that settle different places, and go on
 from the nearest one. That way a change is found whose use shows only behind another one.
+
+**The distances as a sentence.** Between two calls of 2002 stand the rest of the first one, whole statements, and what the second one
+needs. Take the known parts off, and what is left is often one statement. The table is for a frame below 0x80; a local beyond it costs 3
+bytes more for each use.
+
+| Bytes | What they are |
+|---|---|
+| 5 | the call itself |
+| 3 | `add esp` behind a function that is no member, or `mov [local], eax`: its answer is kept |
+| 4, 2 | an argument from a local or its address; a small number |
+| 3, 6, 9 | `this` for a function: a local; a member below 0x80, by its address; one beyond 0x80 |
+| 2 | `mov ecx, eax`: a function of the answer in front |
+| 0 | a static function without arguments behind a statement |
+| 4, 9 | a question about the answer as a number or a pointer; as a `bool`, both with the jump |
+| 5 | a comparison of the answer with a local, with the jump |
+| 7, 8, 12 | `f() && g()`, `f() \|\| g()` between the two calls, for a local `this`: the answer of `f` against 0; against a small number; as a `bool` |
+| 6, 9, 8 | `if (local == 3)`; the same with a member; two locals; each with the jump |
+| 17 | line, file and text of an assertion and the jump over it; 14 below line 128 |
+| 7, 10 | a number stored in a local; in a member beyond 0x80 |
+| 16 | `index-- > 0` with its jump; 18 as `if (index-- <= 0) break;`, a loop ends 2 bytes later with the jump back |
+| 8 at the start, and the frame 4 larger | the constructor of a local that nothing uses: `std::list<...>::iterator i;` (`t_adventure_frame::set_army_mode`) |
+| 18 | the four constants of a `dynamic_cast` and a local pointer |
+
+An assertion is found from its end: 15 bytes and a question in front of a call, and 3 of `add esp` in front of the next. The test says of
+which kind the answer is, and the bytes in front of the call before say on what it was asked. With that, look for the functions of that
+kind in `config/symbols/shapes.tsv`. Five functions of combat were settled so on 26 December, after a search over all changes of one
+statement had found nothing: it cannot invent a call. More than one form can have the length, so write beside the assertion
+when the words are ours.
+
+**The registers as a count.** Without optimization the compiler hands out EAX, ECX and EDX in turn, through the whole function and
+across calls and statements. Each value that is loaded for an expression takes the next one: a local, a parameter, a member, a global,
+also the constant of `if (false)` or `while (true)`. The `this` that goes into ECX for a call does not count, nor does a number that is
+pushed or stored directly. Some instructions are a byte shorter with EAX (`and eax, 0xff`, `add eax, 0x170`, loads and stores of a
+global), so a row of places that are 1 longer here and 1 shorter there, behind a place that is already known, says how many loads the
+debug build has more or less up to there, modulo 3. Work it out for each place before you compile:
+
+| What is seen | What it says |
+|---|---|
+| the same +1, -1 pattern at every place behind one point | one load more or less in front of that point: an argument that is a variable where ours has a number, a test of a constant, a copy |
+| the pattern stops at a point | a second difference there, which brings the count back |
+| a place fits with the count of the place in front, and the next one does not | the load stands between the two, although no length differs there |
+| the end of the function is 2 longer | `ret 4` for `ret`: a parameter more (`t_adventure_frame::do_end_turn`) |
+| a jump behind a test is short where ours is long | the block ends within 127 bytes: less stands inside it. A long one where ours is short: the rest of the function stands inside |
+| the last distance, to `__chkesp`, is 1 or 3 shorter | no `pop esi`: the function has no virtual call and none through a pointer; `add esp` with one byte: the frame is below 0x80 |
+
+In `window_handler` two arguments that are `g_full_screen` in 2002 and `false` in Complete left 3 bytes at the end. The count said that
+the last block needs as many loads as ours and is 3 shorter with two more in front: only `if (!g_changing_resolutions) { ... }` with
+the size in front of the colors has that. In `set_resolution` of `windows_game` the same count refuted a reading that had every call at
+its place.
+
+A form that is equal to 2002 and exact in Complete still needs the second judge: `homm4 second-target UNIT`. That block of
+`window_handler` is both, and the program of the Chinese edition falls to 89.9 with it, so Complete's text has the early `break` and
+the block is a change of Complete. The command needs the Chinese program and its compiler in `build/`; without them it says what is
+missing.
+
+A function of 2002 with other parameters, or of a class that Complete dropped, can be compiled all the same: declare a stand-in inside
+the form, `extern bool start_new_campaign_of_2002(t_counted_ptr<t_adventure_map>& map);`, and use a member of the same kind for a
+member that is gone (a counted pointer beyond 0x80 for `m_session`). `net_drop` and `new_campaign` of the adventure frame were read
+from their distances and were equal at the first compile so. A member function with other parameters needs a class: a form may have
+types in front of its definition, so `struct t_probe { void game_over(t_game_over_result result, int team); };` there and
+`((t_probe*)this)->game_over(k_game_over_lost, -1)` in the body give the call of 2002 (`evaluate_victory_condition`, `do_end_turn`).
+Such a stand-in also tells the shape of a call whose name is lost: in `dig` a member of the frame with two addresses and a member
+object with two small numbers are equal to 2002, a function of the army is not, although all three have the same lengths.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:
@@ -580,8 +671,8 @@ What only Complete has can never agree: 49 headers, a map in `adventure_frame.h`
 `cross_campaign_carryover.h`.
 
 `abstract_adventure_map.h` had two causes at once, which hid each other. It only names `t_apply_height_map_result`, whose
-`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `isometric_map.h` and
-`adventure_map_view_cell.h` behind all others. With both, 299 units have all numbers of 2002, with one of them 257 at
+`std::map<int, int>` takes 2; the struct stands at the top of the source. And it includes `isometric_map.h` behind
+all others and has the view cell itself, behind the tile. With both, 299 units have all numbers of 2002, with one of them 257 at
 most. When no single change explains a header, try pairs of which one takes numbers and the other gives some.
 
 Two differences can cancel each other. Six units had all numbers of 2002 without `ai_town_data_cache.h` in `adventure_path_finder.h`,
@@ -761,7 +852,7 @@ homm4 name-guess --control                                 # how good is the sea
 ```
 
 The names are built from the key, the words of the functions that read the variable and the usual words of the game, and stand in the
-order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA`
+order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA_AT`
 line. Constants of headers, variables with `= 0` and those inside functions it does not know.
 
 **How often is the first name the right one?** Each name of the debug build is hidden in turn, and the search has to find it again in
@@ -1078,7 +1169,7 @@ as the second witness.
   hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
-Our `precompiled.h` holds only what is proven, and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
+Our `precompiled.h` holds what is proven, `<stddef.h>` (below), and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
 memory in the compiler, which writes the type information and the thunks
 [in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
 original had nothing. In the precompiled header they move less, but not nothing: without the two macros 91 of the 656 objects have thunks
@@ -1086,10 +1177,16 @@ and type information in another order, and in nine of these one byte of the attr
 to the original the pairs of classes do not say: of the 1,900 pairs of thunks 937 stand right with `va.h` and 939 without, of the 321 of type
 information 214 and 208. No other file includes it. `main_menu` and `dialog_booty` read it as text, in front of everything.
 
-The cause is one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
-of the 91 units, all that were tried, are the same as without `va.h`. The compiler makes a name `DATA` itself at the first class of
+The cause was one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
+of the 91 units, all that were tried, are the same as without `va.h`, so the macro is called `DATA_AT` since 26 December 2026. The compiler makes a name `DATA` itself at the first class of
 a unit that needs it, and with our macro it is there already. That this is its own name of a segment is only a reading: `C1XX.DLL`
-has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`. The macro is renamed [at the freeze](../todos/last-step.md#the-steps).
+has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`.
+
+`<stddef.h>` in front of `<string>` is chosen, not proven. In `adventure_ai` the type information of `basic_ofstream` stands behind that of
+`ios_base` in the original, and that of `basic_filebuf` behind `basic_streambuf`. The two bases are classes of `<string>`, so only their
+own place in the compiler's memory decides it: `basic_ios` has to begin 13,100 to 16,072 bytes behind the start, and `<string>` alone puts it in front of
+that. `<string>` reads `<stddef.h>` in any case; read first it brings no name and moves the rest by some hundred bytes. `<utility>`,
+`<iosfwd>`, `<math.h>`, `<memory>`, `<limits>` and `<functional>` do the same.
 
 That the header reads a file more is another matter, whatever the file contains: two functions have other code then. Compiled were 369 units,
 with `DATA_AT` and without any `va.h`; an empty file is enough for it.
@@ -1448,10 +1545,11 @@ kinds, and the unit's own source is the only file that they would stand in:
 | a few plain names that nobody uses: `#define`, `typedef`, `extern` | `#define q_1_name` | 29 of 31 times |
 | the same with a name that opens a scope, if nothing else helps: class, enum, template | `enum q_1_enum { q_1_value };` | 1 of 9 times: such a name also turns requests behind it |
 
-What does not move a class: comments, empty lines, `VA(...)` and `DATA(...)`, the length of a name (hardly), a header read again, a name
+What does not move a class: comments, empty lines, `VA(...)` and `DATA_AT(...)`, the length of a name (hardly), a header read again, a name
 that the unit knows already, a name in `precompiled.h` that neither the unit nor the compiler itself uses, and of the options `/W3`,
-`/FD`, `/Fd`, `/FR`, `/FAs`, `/Gy` and `/D`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
-in another place; the folders of `INCLUDE`; `/MD` and `/Zi`.
+`/FD`, `/Fd`, `/FR`, `/FAs` and `/Gy`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
+in another place; the folders of `INCLUDE`; `/MD` and `/Zi`; and a macro that `/D` defines, which is a name like another: one `/DCUT=0` moved the mark of
+`battlefield` from one class to another.
 
 The table is `build/order/states.tsv`, a line for each unit whose order the original shows. `needs` is `right`, `solved` with the state beside
 it, `open`, or `header`: the class with the mark is none of those that the unit names, so the original read a header more. With units as

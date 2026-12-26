@@ -48,6 +48,27 @@ include was taken out as far as the source compiles without it, and each two nei
 levers. Only `network_manager.h` and `network_peer.h` change one of the functions: they take `do_turn` further away, and three exact
 functions of its unit fall.
 
+## Includes for the state of the compiler
+
+Of the classes that have `t_uncopyable` twice among their bases, the compiler calls one ambiguous in its type information: the one
+whose record has the lowest place in its memory, counted within 16 KB. It is one byte in `??_R3`. The place depends on every name in
+front, so each other header moves it, and these lines hold only as long as nothing changes in front of them. A change of a header
+that these units read can make one of them needless or insufficient; `homm4 order --states UNIT` tells.
+
+"Chance" says how often a random change in front gives the original's mark: where it is high, the lever says next to nothing about the
+source of 2002. No line changes the code of a function or brings an initializer.
+
+| Include | Unit | What it gives | What is known |
+| --- | --- | --- | --- |
+| `external_resource.h` | `adv_actor_model_cache` | the mark is on `t_abstract_resource_cache_data<t_adv_actor_model_definition>` | chance 2% |
+| `artifact_spell_icon.h` | `basic_dialog` | the mark is on `t_abstract_resource_cache_data<t_dialog_box_bitmaps>` | the mark is right in a narrow range of states only: with 12 to 108 plain names more in front it is wrong with this line, and so it was with `bitmap_layer_cache.h`, which stood here until a member of `basic_dialog.h` got another type (26 December). Of 40 small headers that the unit does not read, 10 give the mark at their place in the alphabet. The original names `t_dialog_box_cache` or its base earlier than ours; the header that does it is not known: the unit's own `dialog_box_cache.h` gives the mark at five other places of the list, and as an include of `dialog_box.h` it does not |
+| `memory_buffer.h` | `bitmap_group_cache` | the mark is on `t_bitmap_group_cache_data` | chance 60% |
+| `constructor_failure.h` | `bitmap_raw_cache` | the mark is on `t_bitmap_raw_cache_data` | chance 64%; its class with a scale, which Complete never uses, has the mark without the lever |
+| `abstract_resource_cache.h` | `combat_actor_model_cache` | the mark is on `t_ptr_cache_data<t_combat_actor_model_definition>` | chance 42%; `pointer_cache.h` reads the header already, so the line adds no name |
+| `copy_on_write_ptr.h` | `combat_object_model_cache` | the mark is on `t_abstract_resource_cache_data<t_compound_object_model>` | chance 55% |
+| `animation_cache.h` | `scrollbar` | no class of the unit has the mark | the original read one more header with a cache in this unit (four of seven editions have no mark on its classes), and which one is not known. Of 24 headers with a cache, this one and `scaled_animation_cache.h` give the mark; it holds in 11 of 15 shifts of the compiler's memory (`button_cache.h`, which stood here as the chosen one together with a flagged `abstract_bitmap.h`: 7 of 15). The source uses neither. It brings 2 of the 4 numbers of the initializers that the unit lacks against the debug build |
+| `adventure_event_functions.h` | `adventure_map` | `t_adventure_map::choose_next_month_creature` (`0x004d8ef0`) is exact | the function wants 47, 49 or 50 names more in front, modulo 64, or 14, 15 or 17 fewer ([leads.md](../todos/leads.md)). Two functions of other units want the same number, so names are missing in headers that all three read. 184 of 545 headers give it here |
+
 ## Placeholders of the link
 
 LINK met objects and names in the original that left no code in it, and still they decide bytes: it counts them in the Rich header,

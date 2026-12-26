@@ -20,7 +20,7 @@ t_play_combat_animation::t_play_combat_animation(t_combat_creature& creature, t_
 	if (play_sound)
 		creature.play_sound(action, false);
 	if (action == k_combat_actor_action_die)
-		creature.clear_spell(k_spell_frozen, m_message);
+		creature.clear_spell(k_spell_frozen, get_action_message());
 	if (creature.get_current_action() != k_combat_actor_action_die)
 	{
 		t_combat_actor_action_id first_action;

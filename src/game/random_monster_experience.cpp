@@ -8,13 +8,13 @@
 
 int const k_monster_level_count = 4;
 
-DATA(0x00990028)
+DATA_AT(0x00990028)
 static double const k_monster_difficulty[k_difficulty_count] = { 0.6667, 1.0, 1.5, 2.0, 3.0 };
 
-DATA(0x00990050)
+DATA_AT(0x00990050)
 static int const k_experience[k_monster_level_count] = { 155, 310, 620, 1240 };
 
-DATA(0x00990060)
+DATA_AT(0x00990060)
 static double const k_monster_count[k_monster_level_count] = { 2.0, 2.5, 3.0, 4.0 };
 
 VA(0x007f4520, 0xc)

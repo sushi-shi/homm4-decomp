@@ -3,10 +3,10 @@
 
 #include "shi.h"
 
-DATA(0x00ad3098)
+DATA_AT(0x00ad3098)
 t_pool* MemDefaultPool;
 
-DATA(0x00a88f78)
+DATA_AT(0x00a88f78)
 char const shi_copyright[] = "Copyright (C) 1991-1999 Compuware Corporation.  All Rights Reserved.";
 
 VA(0x008d98c0, 0x6c)

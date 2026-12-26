@@ -76,7 +76,7 @@ Nobody changes the order of includes for its look alone. It can move code, and a
 | One word for one thing | the debug build and the debug map, not ten names for them | [naming.md](../matching/naming.md) |
 | No code in comments | none, but for older code of the game that explains a dead local | `homm4 debt` |
 | Each file says what it holds | every header; a source only if no header says it, 81 of 643 | [code-form.md](code-form.md) |
-| Names in columns, small letters in hexadecimal, `DATA` above the variable | done in all files, 1,695 lines for the columns | [code-form.md](code-form.md) |
+| Names in columns, small letters in hexadecimal, `DATA_AT` above the variable | done in all files, 1,695 lines for the columns | [code-form.md](code-form.md) |
 
 ### What is known of the original
 

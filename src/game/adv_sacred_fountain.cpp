@@ -12,7 +12,7 @@ namespace
 {
 	int const k_bonus = 3;
 
-	DATA(0x00a97e88)
+	DATA_AT(0x00a97e88)
 	t_object_registration<t_adv_sacred_fountain> const k_registration(k_adv_object_sacred_grove);
 }
 

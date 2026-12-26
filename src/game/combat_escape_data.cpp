@@ -10,7 +10,7 @@
 #include "streambuf_operators.h"
 #include "town.h"
 
-DATA(0x0098ec90)
+DATA_AT(0x0098ec90)
 static unsigned short const k_version = 0;
 
 // In cells of the adventure map, also for the town gate.

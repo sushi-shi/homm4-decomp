@@ -20,11 +20,11 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-DATA(0x00ab8038)
+DATA_AT(0x00ab8038)
 static t_external_string const k_text_already_known("already_known.beastmaster");
-DATA(0x00ab8020)
+DATA_AT(0x00ab8020)
 static t_external_string const k_text_brain_full("brain_full.beastmaster");
-DATA(0x00ab8018)
+DATA_AT(0x00ab8018)
 static t_bitmap_group_cache const k_bitmaps("dialog.beastmaster");
 t_button_cache const              k_learn_button("button.learn");
 t_button_cache const              k_close_button("button.close");

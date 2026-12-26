@@ -9,9 +9,9 @@
 // by whoever needs it first.
 static t_spell_factory_base** get_create_functions()
 {
-	DATA(0x00aae3f0)
+	DATA_AT(0x00aae3f0)
 	static t_spell_factory_base* s_create_functions[k_spell_count];
-	DATA(0x00aae6e0)
+	DATA_AT(0x00aae6e0)
 	static bool s_is_initialized;
 
 	if (!s_is_initialized)

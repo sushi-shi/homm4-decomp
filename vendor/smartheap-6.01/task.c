@@ -3,7 +3,7 @@
 
 #include "shi.h"
 
-DATA(0x00a89020)
+DATA_AT(0x00a89020)
 t_task _shi_TaskRecord = { MemDefaultErrorHandler };
 
 /* In the library for several processors this may turn that support off; here there is nothing to turn off. */

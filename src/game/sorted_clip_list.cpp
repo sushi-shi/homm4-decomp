@@ -8,24 +8,24 @@
 #include <math.h>
 
 int const   k_max_level_count = 4;
-DATA(0x009946f8)
+DATA_AT(0x009946f8)
 float const k_intersect_limit = 0.75f; // as a part of the whole area
-DATA(0x009946fc)
+DATA_AT(0x009946fc)
 float const k_insert_limit = 0.75f;
-DATA(0x00994700)
+DATA_AT(0x00994700)
 float const k_remove_limit = 0.75f;
 int const   k_min_tree_size = 20; // fewer rectangles are not searched with the tree
 
 namespace
 {
-	DATA(0x00a81d84)
+	DATA_AT(0x00a81d84)
 	bool g_enable_flag = true;
 }
 
 // Dead in retail (never read).
-DATA(0x00ac7060)
+DATA_AT(0x00ac7060)
 int g_node_searched = 0;
-DATA(0x00ac7064)
+DATA_AT(0x00ac7064)
 int g_rects_seached = 0;
 
 int calcualte_quadtree_size(int levels)

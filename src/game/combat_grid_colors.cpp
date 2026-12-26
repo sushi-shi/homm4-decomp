@@ -18,23 +18,23 @@ int const k_terrain_colors_count = k_terrain_subterranean + 1;
 int const k_odd_squares_column = 2;
 int const k_even_squares_column = 6;
 
-DATA(0x00aa6f50)
+DATA_AT(0x00aa6f50)
 static t_combat_grid_colors g_bridge_colors;
-DATA(0x00aa6ee0)
+DATA_AT(0x00aa6ee0)
 static t_combat_grid_colors g_terrain_colors[k_terrain_colors_count];
 
-DATA(0x00aa6ed8)
+DATA_AT(0x00aa6ed8)
 static t_pointer_cache<t_table> g_colors_table("combat_grid_colors");
 
-DATA(0x00aa6ec8)
+DATA_AT(0x00aa6ec8)
 static std::string const k_bridge_keyword = "bridge";
-DATA(0x00aa6eb8)
+DATA_AT(0x00aa6eb8)
 static std::string const k_yes_keyword = "yes";
 // Dead in retail (never used).
-DATA(0x00aa6ea8)
+DATA_AT(0x00aa6ea8)
 static std::string const k_no_keyword = "no";
 
-DATA(0x00aa6f5e)
+DATA_AT(0x00aa6f5e)
 static bool g_colors_read = false;
 
 VA(0x005fee40, 0x2dd)

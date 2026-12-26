@@ -22,7 +22,7 @@ struct t_terrain_bit_data
 
 static int get_terrain_bit(t_terrain_type terrain)
 {
-	DATA(0x00984158)
+	DATA_AT(0x00984158)
 	static t_terrain_bit_data const k_bits[] = {
 		{k_terrain_water, k_terrain_bit_water},
 		{k_terrain_grass, k_terrain_bit_grass},
@@ -54,7 +54,7 @@ static int get_terrain_bit(t_terrain_type terrain)
 
 static int get_brush_terrain_bit(t_terrain_type terrain)
 {
-	DATA(0x009841a0)
+	DATA_AT(0x009841a0)
 	static t_terrain_bit_data const k_brush_bits[] = {
 		{k_terrain_grass, k_terrain_brush_grass},
 		{k_terrain_rough, k_terrain_brush_rough},
@@ -210,7 +210,7 @@ void t_combat_terrain_map::refresh(t_map_rect_2d const& rect, t_combat_creature 
 }
 
 // Of a step, by the type of the terrain.
-DATA(0x009841e0)
+DATA_AT(0x009841e0)
 static int const k_terrain_costs[] = {100, 100, 125, 150, 125, 150, 150, 100, 100};
 
 VA(0x006257a0, 0x3a1)

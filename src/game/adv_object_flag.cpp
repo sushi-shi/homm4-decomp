@@ -14,7 +14,7 @@ namespace
 t_cached_ptr<t_animation> get_flag_animation(t_player_color color)
 {
 	assert(color >= 0 && color < k_player_color_count);
-	DATA(0x00a8f108)
+	DATA_AT(0x00a8f108)
 	static t_animation_cache animations[] = { t_animation_cache("flags.red"),    t_animation_cache("flags.blue"),
 		                                      t_animation_cache("flags.green"),  t_animation_cache("flags.orange"),
 		                                      t_animation_cache("flags.purple"), t_animation_cache("flags.teal"),
@@ -35,7 +35,7 @@ t_screen_point get_base_point(t_animation const& animation)
 	return result;
 }
 
-DATA(0x00a8f15d)
+DATA_AT(0x00a8f15d)
 static bool g_flag_extent_is_known = false;
 
 } // namespace

@@ -12,10 +12,10 @@
 
 namespace
 {
-	DATA(0x00aa1530)
+	DATA_AT(0x00aa1530)
 	t_building_traits k_building_traits[k_town_type_count][k_town_building_count];
 
-	DATA(0x00aa1528)
+	DATA_AT(0x00aa1528)
 	t_pointer_cache<t_table> g_building_table("buildings");
 }
 
@@ -29,7 +29,7 @@ namespace
 		char const*     name;
 	};
 
-	DATA(0x0097dcf8)
+	DATA_AT(0x0097dcf8)
 	t_layout_layer_name const k_common_layer_names[] = {
 		{ k_building_village_hall, "village hall" },
 		{ k_building_town_hall, "town hall" },
@@ -46,7 +46,7 @@ namespace
 	};
 	int const                 k_common_layer_count = ELEMENTS_OF(k_common_layer_names);
 
-	DATA(0x0097dd58)
+	DATA_AT(0x0097dd58)
 	t_layout_layer_name const k_life_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
 		{ k_building_mage_guild_2, "mage guild 2" },
@@ -69,7 +69,7 @@ namespace
 	};
 	int const                 k_life_layer_count = ELEMENTS_OF(k_life_layer_names);
 
-	DATA(0x0097dde8)
+	DATA_AT(0x0097dde8)
 	t_layout_layer_name const k_order_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
 		{ k_building_mage_guild_2, "mage guild 2" },
@@ -91,7 +91,7 @@ namespace
 	};
 	int const                 k_order_layer_count = ELEMENTS_OF(k_order_layer_names);
 
-	DATA(0x0097de70)
+	DATA_AT(0x0097de70)
 	t_layout_layer_name const k_death_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
 		{ k_building_mage_guild_2, "mage guild 2" },
@@ -113,7 +113,7 @@ namespace
 	};
 	int const                 k_death_layer_count = ELEMENTS_OF(k_death_layer_names);
 
-	DATA(0x0097def8)
+	DATA_AT(0x0097def8)
 	t_layout_layer_name const k_chaos_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
 		{ k_building_mage_guild_2, "mage guild 2" },
@@ -136,7 +136,7 @@ namespace
 	};
 	int const                 k_chaos_layer_count = ELEMENTS_OF(k_chaos_layer_names);
 
-	DATA(0x0097df88)
+	DATA_AT(0x0097df88)
 	t_layout_layer_name const k_nature_layer_names[] = {
 		{ k_building_mage_guild_1, "mage guild 1" },
 		{ k_building_mage_guild_2, "mage guild 2" },
@@ -159,7 +159,7 @@ namespace
 	};
 	int const                 k_nature_layer_count = ELEMENTS_OF(k_nature_layer_names);
 
-	DATA(0x0097e018)
+	DATA_AT(0x0097e018)
 	t_layout_layer_name const k_might_layer_names[] = {
 		{ k_building_breeding_pit, "breeding pit" },
 		{ k_building_magic_dampener, "magic dampener" },
@@ -177,7 +177,7 @@ namespace
 	int const                 k_might_layer_count = ELEMENTS_OF(k_might_layer_names);
 
 	// Those that a creature portal can bring.
-	DATA(0x0097e078)
+	DATA_AT(0x0097e078)
 	t_creature_type const k_portal_creatures[] = {
 		k_creature_leprechaun,
 		k_creature_satyr,
@@ -195,7 +195,7 @@ namespace
 	int const k_help_column = 9;
 }
 
-DATA(0x00a5b5c8)
+DATA_AT(0x00a5b5c8)
 static char const* k_town_image_keywords[k_town_image_level_count] = {
 	"village",
 	"fort",
@@ -203,7 +203,7 @@ static char const* k_town_image_keywords[k_town_image_level_count] = {
 	"castle",
 };
 
-DATA(0x00a5b5d8)
+DATA_AT(0x00a5b5d8)
 static char const* k_town_model_names[k_town_type_count][k_town_image_level_count][k_two_way_facing_count] = {
 	{
 		{ "castle.haven.village", "castle.haven.village R" },
@@ -246,9 +246,9 @@ static char const* k_town_model_names[k_town_type_count][k_town_image_level_coun
 VA(0x0059f950, 0x235)
 std::vector<t_creature_type> const& get_portal_creature_types()
 {
-	DATA(0x00aa1510)
+	DATA_AT(0x00aa1510)
 	static std::vector<t_creature_type> s_portal_types;
-	DATA(0x00aa59b8)
+	DATA_AT(0x00aa59b8)
 	static bool s_portal_initialized = false;
 
 	if (!s_portal_initialized)
@@ -322,7 +322,7 @@ static void set_creature_dwellings()
 VA(0x0059fbe0, 0x2f0)
 static void read_traits()
 {
-	DATA(0x00aa59b9)
+	DATA_AT(0x00aa59b9)
 	static bool s_traits_read = false;
 
 	if (s_traits_read)

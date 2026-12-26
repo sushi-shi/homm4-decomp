@@ -3,5 +3,5 @@
 
 #include "shi.h"
 
-DATA(0x00a89014)
+DATA_AT(0x00a89014)
 unsigned short MemDefaultPoolBlockSizeFS = 0xffff;

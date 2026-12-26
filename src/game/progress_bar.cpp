@@ -9,7 +9,7 @@
 
 #include <assert.h>
 
-DATA(0x00ac14d8)
+DATA_AT(0x00ac14d8)
 static t_bitmap_group_cache g_bitmaps("icons.progress_bar");
 
 // Retail bug: the point is not used. The bar stands where the image has it.

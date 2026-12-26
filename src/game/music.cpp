@@ -19,16 +19,16 @@ namespace
 }
 
 // Everything that has played.
-DATA(0x00ac00c8)
+DATA_AT(0x00ac00c8)
 static std::vector<t_sound_pair> g_music_list;
 
 namespace
 {
-	DATA(0x00ac00b8)
+	DATA_AT(0x00ac00b8)
 	t_sound_pair g_playing_music;
 }
 
-DATA(0x00ac00d8)
+DATA_AT(0x00ac00d8)
 static int g_music_volume = 0;
 
 VA(0x007a41b0, 0x25)
@@ -142,7 +142,7 @@ void stop_music()
 VA(0x007a46a0, 0x432)
 void set_music(t_terrain_type terrain)
 {
-	DATA(0x00ac0068)
+	DATA_AT(0x00ac0068)
 	static t_sound_cache k_terrain_music[] = {
 		t_sound_cache("terrain.water"),
 		t_sound_cache("terrain.grass"),

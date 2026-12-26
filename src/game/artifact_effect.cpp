@@ -18,7 +18,7 @@ namespace
 {
 	typedef t_artifact_effect* (*t_creator)();
 
-	DATA(0x00a559c0)
+	DATA_AT(0x00a559c0)
 	t_creator k_create_funcs[] = {
 		t_effect<t_movement, k_artifact_effect_movement>::create,
 		t_effect<t_aligned_bonus_base, k_artifact_effect_aligned_bonus>::create,
@@ -83,14 +83,14 @@ namespace
 	};
 	int const k_creator_count = ELEMENTS_OF(k_create_funcs);
 
-	DATA(0x00a9a080)
+	DATA_AT(0x00a9a080)
 	t_creator k_create_table[k_artifact_effect_type_count];
 }
 
 VA(0x005487e0, 0xbd)
 t_counted_ptr<t_artifact_effect> create_effect(t_artifact_effect_type type)
 {
-	DATA(0x00a9a170)
+	DATA_AT(0x00a9a170)
 	static bool is_ready = false;
 
 	if (!is_ready)

@@ -28,7 +28,7 @@ inline bool contains(t_screen_rect const& rect, t_clip_list const& list)
 VA(0x005d11b0, 0xec)
 t_counted_ptr<t_rect_list_cache> get_global_free_rect_list()
 {
-	DATA(0x00aa67a0)
+	DATA_AT(0x00aa67a0)
 	static t_counted_ptr<t_rect_list_cache> s_free_rect_list = new t_rect_list_cache;
 
 	return s_free_rect_list;

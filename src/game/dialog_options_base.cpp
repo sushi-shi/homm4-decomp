@@ -20,7 +20,7 @@
 
 #include <math.h>
 
-DATA(0x00987568)
+DATA_AT(0x00987568)
 static double const k_logarithm_of_2 = 0.69314718055994530942;
 
 VA(0x006eb380, 0x6c7)
@@ -110,14 +110,14 @@ int t_dialog_options_base::convert_speed_to_linear(int position)
 	return exp(position * k_logarithm_of_2 * 0.5) * 100.0 + 0.5;
 }
 
-DATA(0x00ab9be8)
+DATA_AT(0x00ab9be8)
 static t_external_string const k_text_sound("Sound.dialog");
-DATA(0x00ab9bd0)
+DATA_AT(0x00ab9bd0)
 static t_external_string const k_text_music("Music.dialog");
 // Dead in retail (never used).
-DATA(0x00ab9bb8)
+DATA_AT(0x00ab9bb8)
 static t_external_string const k_text_animation_speed("Animation_Speed.dialog");
-DATA(0x00ab9ba0)
+DATA_AT(0x00ab9ba0)
 static t_external_string const k_text_combat("Combat.dialog");
 
 VA(0x006ec340, 0x6fb)

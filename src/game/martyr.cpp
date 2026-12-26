@@ -41,10 +41,10 @@ protected:
 
 static t_combat_spell_registration<t_spell_martyr> const k_registration(k_spell_martyr);
 
-DATA(0x00abe6d8)
+DATA_AT(0x00abe6d8)
 static t_bitmap_group_cache const k_martyr_cursor("cursor.combat.martyr");
 
-DATA(0x00abe6d0)
+DATA_AT(0x00abe6d0)
 static t_bitmap_group_cache const k_client_cursor("cursor.combat.martyr_client");
 
 VA(0x0078b300, 0x11e)
@@ -91,10 +91,10 @@ t_mouse_window* t_spell_martyr::get_spell_cursor() const
 	return m_client_cursor.window;
 }
 
-DATA(0x00abe6b8)
+DATA_AT(0x00abe6b8)
 static t_external_string const k_text_same_creature("same_creature.spells");
 
-DATA(0x00abe6a0)
+DATA_AT(0x00abe6a0)
 static t_external_string const k_text_protect_creatures("protect_creatures.spells");
 
 VA(0x0078b9b0, 0x3aa)
@@ -123,7 +123,7 @@ t_mouse_window* t_spell_martyr::mouse_move(t_screen_point const& point, std::str
 	return m_client_cursor.window;
 }
 
-DATA(0x00abe688)
+DATA_AT(0x00abe688)
 static t_external_string const k_text_choose_client("choose_client.spells");
 
 VA(0x0078be70, 0xda)
@@ -181,7 +181,7 @@ t_martyr_action::t_martyr_action(t_counted_ptr<t_combat_creature> client, t_coun
 	m_is_permanent = is_permanent;
 }
 
-DATA(0x00abe670)
+DATA_AT(0x00abe670)
 static t_external_string const k_text_martyr_protector("combat_action.martyr_protector_effect");
 
 VA(0x0078c490, 0x127)

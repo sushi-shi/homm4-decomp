@@ -7,7 +7,7 @@
 
 #pragma comment(lib, "user32.lib")
 
-DATA(0x00999680)
+DATA_AT(0x00999680)
 static char const szLibName[] = "SmartHeap Library";
 
 /* Whether the user wants another try, which the box offers with `can_retry`. */

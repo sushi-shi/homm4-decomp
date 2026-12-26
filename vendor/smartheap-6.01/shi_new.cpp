@@ -3,7 +3,7 @@
 
 #include "shi.h"
 
-DATA(0x00ad30cc)
+DATA_AT(0x00ad30cc)
 void (__cdecl* _new_handler)(void);
 
 /* Tries again as long as a handler finds memory: the one of Visual C++, else the one of the C++ standard. */

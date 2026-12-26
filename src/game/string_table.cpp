@@ -8,9 +8,9 @@
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
 
-DATA(0x00995630)
+DATA_AT(0x00995630)
 char const t_resource_traits<t_string_table>::prefix[] = "strings";
-DATA(0x00995638)
+DATA_AT(0x00995638)
 char const t_resource_traits<t_string_table>::extension[] = "txt";
 
 namespace

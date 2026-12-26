@@ -9,21 +9,21 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
-DATA(0x0097d068)
+DATA_AT(0x0097d068)
 char const t_resource_traits<t_battlefield_preset_map>::prefix[] = "battlefield_preset_map";
-DATA(0x0097d080)
+DATA_AT(0x0097d080)
 char const t_resource_traits<t_battlefield_preset_map>::extension[] = "bpm";
 
 namespace
 {
 	// Dead in retail (never read): bitmap_raw.cpp has it, too, and uses it.
-	DATA(0x00a5a784)
+	DATA_AT(0x00a5a784)
 	unsigned short k_bitmap_24_version = 1;
 	// Dead in retail (never read): write() has it.
 	//
 	// Evidence: Complete has this 1 behind the extension, and the debug build has room for it. The
 	// compiler keeps a constant only where its address is needed, as in put(). The name is ours.
-	DATA(0x0097d084)
+	DATA_AT(0x0097d084)
 	int const k_version = 1;
 }
 

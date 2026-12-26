@@ -2,6 +2,11 @@
 
 #include "mage_guild_window.h"
 
+// Chosen for the match, not proven: the header of t_adventure_frame, which the constructor names
+// and hands on. With it the type information calls no class of this file ambiguous, as in the
+// original; but that holds in only 2 of 15 shifts of the compiler's memory, so the mark is no
+// evidence for the line.
+#include "adventure_frame.h"
 #include "army.h"
 #include "bitmap_layer_cache_window.h"
 #include "bitmap_layer_window.h"
@@ -38,14 +43,14 @@ namespace
 	};
 }
 
-DATA(0x00abe008)
+DATA_AT(0x00abe008)
 static t_bitmap_group_cache const k_mage_guild_bitmaps("dialog.mage_guild.book");
-DATA(0x00abe000)
+DATA_AT(0x00abe000)
 extern t_bitmap_group_cache const k_frame_bitmaps("icons.spellbook_frames");
 
 // One for a screen 1024 pixels wide and one for a wider screen, of each type of
 // town that has a mage guild.
-DATA(0x00abdfb0)
+DATA_AT(0x00abdfb0)
 static t_bitmap_group_cache const k_backgrounds[] =
 {
 	"dialog.mage_guild.life_1024",
@@ -147,17 +152,17 @@ void t_mage_guild_window::close_dialog()
 		close_click(0);
 }
 
-DATA(0x00abdfa0)
+DATA_AT(0x00abdfa0)
 static t_button_cache k_mage_guild_close_button("button.mage_guild.close");
-DATA(0x00abdf90)
+DATA_AT(0x00abdf90)
 static t_button_cache k_last_spell_button("button.mage_guild.last_spell");
-DATA(0x00abdf80)
+DATA_AT(0x00abdf80)
 static t_button_cache k_next_spell_button("button.mage_guild.next_spell");
-DATA(0x00abdf70)
+DATA_AT(0x00abdf70)
 static t_button_cache k_last_hero_button("button.spellbook.last_hero");
-DATA(0x00abdf60)
+DATA_AT(0x00abdf60)
 static t_button_cache k_next_hero_button("button.spellbook.next_hero");
-DATA(0x00abdf50)
+DATA_AT(0x00abdf50)
 extern t_button_cache k_spellbook_index_button("button.spellbook.index");
 
 VA(0x00760520, 0xf37)
@@ -205,11 +210,11 @@ void t_mage_guild_window::create_detail_page()
 }
 
 
-DATA(0x00abdf38)
+DATA_AT(0x00abdf38)
 extern t_external_string       k_text_hero_list("hero_list.mage_guild");
-DATA(0x00abdf20)
+DATA_AT(0x00abdf20)
 static t_external_string const k_text_level_spells("level_x_spells.mage_guild");
-DATA(0x00abdf18)
+DATA_AT(0x00abdf18)
 extern t_pointer_cache<t_font> k_script_font("script.18");
 
 VA(0x007617e0, 0xb70)
@@ -296,7 +301,7 @@ void t_mage_guild_window::create_hero_icons()
 }
 
 // The place of a spell on the two pages of the index.
-DATA(0x0098b480)
+DATA_AT(0x0098b480)
 static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3] =
 {
 	{{1, 2, 3}, {4, 5, 0}, {6, 7, 0}},
@@ -316,7 +321,7 @@ static int const k_spell_positions[k_spell_level_count][k_guild_column_count][3]
 VA(0x007628b0, 0xe87)
 void t_mage_guild_window::create_spell_icons()
 {
-	t_town_type     town_type = m_town->get_type(); // Dead in retail (never read)
+	t_town_type     town_type = m_town->get_type(); // Dead in retail (never read): for the message below
 	std::string     layer_name;
 	int             column_counts[k_spell_level_count][k_guild_column_count];
 	t_screen_rect   rect;
@@ -357,9 +362,12 @@ void t_mage_guild_window::create_spell_icons()
 		layer = m_bitmaps->find(layer_name);
 		if (layer == 0)
 		{
-			// Evidence: the debug build has these calls here; the text is a guess.
+			// Evidence: the debug build has these calls here: one with three constants, as an
+			// assertion has, then the message, with room for a name and two keywords, one of
+			// them by a local that lies deeper in the frame. The text is a guess.
+			assert(false);
 			DEBUG_MESSAGE(format_string("Could not find layer %s for a spell of %s in a town of %s\n",
-			                            layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[m_town->get_type()]).c_str());
+			                            layer_name.c_str(), k_town_keyword[alignment], k_town_keyword[town_type]).c_str());
 			continue;
 		}
 		rect = layer->get_rect();
@@ -519,7 +527,7 @@ void t_mage_guild_window::next_spell_click(t_button* button)
 		spell_click(button, spell);
 }
 
-DATA(0x00abdf00)
+DATA_AT(0x00abdf00)
 extern t_external_string k_text_cost("Cost.mage_guild");
 
 VA(0x00763bc0, 0x598)
@@ -587,7 +595,7 @@ void t_mage_guild_window::set_hero_list(t_creature_array const& creatures)
 	}
 }
 
-DATA(0x00abdee8)
+DATA_AT(0x00abdee8)
 static t_external_string const k_text_no_knowledge("no_knowledge.mage_guild");
 
 VA(0x00764270, 0x3f6)

@@ -3,5 +3,5 @@
 
 #include "shi.h"
 
-DATA(0x00ad3110)
+DATA_AT(0x00ad3110)
 unsigned long MemDefaultPoolPageSize = 0;

@@ -32,7 +32,7 @@ struct t_terrain_mastery
 	t_stat_type    stat;
 };
 
-DATA(0x00a64a80)
+DATA_AT(0x00a64a80)
 static t_terrain_mastery k_terrain_masteries[] = {
 	{ k_terrain_grass, k_stat_grass_mastery },
 	{ k_terrain_rough, k_stat_rough_mastery },
@@ -70,9 +70,9 @@ t_terrain_type get_terrain_type(t_stat_type stat)
 // terrains the game reads behind it and finds 0, the statistic of luck.
 t_stat_type get_stat_type(t_terrain_type terrain)
 {
-	DATA(0x00ab0cb8)
+	DATA_AT(0x00ab0cb8)
 	static t_stat_type s_stats[k_stat_type_count];
-	DATA(0x00ab0d45)
+	DATA_AT(0x00ab0d45)
 	static bool        s_stats_initialized = false;
 
 	if (!s_stats_initialized)
@@ -262,7 +262,7 @@ struct t_terrain_cost
 	int            cost;
 };
 
-DATA(0x00985378)
+DATA_AT(0x00985378)
 static t_terrain_cost const k_terrain_costs[] = {
 	{ k_terrain_rough, 125 },
 	{ k_terrain_swamp, 200 },
@@ -281,9 +281,9 @@ size_t const k_terrain_cost_count = ELEMENTS_OF(k_terrain_costs);
 VA(0x00651260, 0x56)
 int get_terrain_cost(t_terrain_type terrain)
 {
-	DATA(0x00ab0d46)
+	DATA_AT(0x00ab0d46)
 	static bool s_costs_initialized = false;
-	DATA(0x00ab0c6c)
+	DATA_AT(0x00ab0c6c)
 	static int  s_costs[k_terrain_count];
 
 	if (!s_costs_initialized)
@@ -321,7 +321,7 @@ bool t_creature_stack::add_to_backpack(t_artifact const& artifact, int index)
 	return false;
 }
 
-DATA(0x00ab0c10)
+DATA_AT(0x00ab0c10)
 static t_artifact const k_no_artifact;
 
 VA(0x006513b0, 0x8)

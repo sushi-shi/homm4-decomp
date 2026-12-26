@@ -8,8 +8,8 @@
 
 #include "shi.h"
 
-DATA(0x00a88f44)
+DATA_AT(0x00a88f44)
 int SmartHeap_malloc = 1;
 
-DATA(0x00a88f48)
+DATA_AT(0x00a88f48)
 void* _imp__malloc = malloc;

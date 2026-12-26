@@ -3,5 +3,5 @@
 
 #include "shi.h"
 
-DATA(0x00a89018)
+DATA_AT(0x00a89018)
 unsigned long MemDefaultPoolFlags = POOL_SERIALIZED;

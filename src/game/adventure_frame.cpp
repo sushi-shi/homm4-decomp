@@ -136,181 +136,181 @@
 extern t_animation_cache g_sample_cursor;
 
 // Dead in retail (never read).
-DATA(0x00a992a8)
+DATA_AT(0x00a992a8)
 static std::string const k_no_text;
 
-DATA(0x00a992a0)
+DATA_AT(0x00a992a0)
 static t_bitmap_group_cache g_adventure_interface_800("adventure.0800");
-DATA(0x00a99298)
+DATA_AT(0x00a99298)
 static t_bitmap_group_cache g_adventure_interface_1024("adventure.1024");
-DATA(0x00a99290)
+DATA_AT(0x00a99290)
 static t_bitmap_group_cache g_adventure_interface_1280("adventure.1280");
-DATA(0x00a99288)
+DATA_AT(0x00a99288)
 static t_bitmap_group_cache const k_scroll_cursor("cursor.scroll");
-DATA(0x00a99278)
+DATA_AT(0x00a99278)
 static t_button_cache g_system_menu_button("button.system_menu");
-DATA(0x00a99268)
+DATA_AT(0x00a99268)
 static t_button_cache g_game_menu_button("button.game_menu");
-DATA(0x00a99258)
+DATA_AT(0x00a99258)
 static t_button_cache const k_move_army_button("button.move_army");
-DATA(0x00a99248)
+DATA_AT(0x00a99248)
 static t_button_cache const k_next_army_button("button.next_army"); // Dead in retail (never read)
-DATA(0x00a99238)
+DATA_AT(0x00a99238)
 static t_button_cache const k_overview_button("button.overview");
-DATA(0x00a99228)
+DATA_AT(0x00a99228)
 static t_button_cache const k_spell_button("button.spell");
 t_button_cache              g_surface_button("button.surface");
 t_button_cache              g_underground_button("button.underground");
-DATA(0x00a991f8)
+DATA_AT(0x00a991f8)
 static t_button_cache g_end_turn_button("button.end_turn");
-DATA(0x00a991e8)
+DATA_AT(0x00a991e8)
 static t_button_cache const k_army_list_button("button.army_list"); // Dead in retail (never read)
-DATA(0x00a991d8)
+DATA_AT(0x00a991d8)
 static t_button_cache const k_town_list_button("button.town_list"); // Dead in retail (never read)
-DATA(0x00a991c8)
+DATA_AT(0x00a991c8)
 static t_button_cache const k_dig_button("button.dig"); // Dead in retail (never read)
-DATA(0x00a991b8)
+DATA_AT(0x00a991b8)
 static t_button_cache const k_find_army_button("button.find_army"); // Dead in retail (never read)
-DATA(0x00a991a8)
+DATA_AT(0x00a991a8)
 static t_button_cache const k_quest_log_button("button.quest_log"); // Dead in retail (never read)
 // Dead in retail (never read).
-DATA(0x00a99198)
+DATA_AT(0x00a99198)
 static t_button_cache const k_view_puzzle_button("button.view_puzzle");
-DATA(0x00a99188)
+DATA_AT(0x00a99188)
 static t_button_cache const k_caravan_button("button.caravan"); // Dead in retail (never read)
-DATA(0x00a99178)
+DATA_AT(0x00a99178)
 static t_button_cache const k_marketplace_button("button.marketplace");
-DATA(0x00a99168)
+DATA_AT(0x00a99168)
 static t_button_cache const k_next_town_button("button.next_town"); // Dead in retail (never read)
 // Dead in retail (never read).
-DATA(0x00a99158)
+DATA_AT(0x00a99158)
 static t_button_cache const k_replay_turn_button("button.replay_turn");
 // Dead in retail (never read).
-DATA(0x00a99148)
+DATA_AT(0x00a99148)
 static t_button_cache const k_kingdom_trade_button("button.kingdom_trade");
-DATA(0x00a99138)
+DATA_AT(0x00a99138)
 static t_button_cache const k_view_world_button("button.view_world"); // Dead in retail (never read)
 // Dead in retail (never read).
-DATA(0x00a99128)
+DATA_AT(0x00a99128)
 static t_button_cache const k_thieves_guild_button("button.thieves_guild");
-DATA(0x00a99110)
+DATA_AT(0x00a99110)
 extern t_external_string const k_text_save("save.dialog");
-DATA(0x00a990f8)
+DATA_AT(0x00a990f8)
 extern t_external_string const k_text_cancel_quit("cancel");
-DATA(0x00a990e0)
+DATA_AT(0x00a990e0)
 extern t_external_string const k_text_quit_button("quit");
-DATA(0x00a990c8)
+DATA_AT(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu"); // Dead in retail (never read)
-DATA(0x00a990b0)
+DATA_AT(0x00a990b0)
 static t_external_string const k_text_system_menu("system_menu"); // Dead in retail (never read)
 // Dead in retail (never read).
-DATA(0x00a99098)
+DATA_AT(0x00a99098)
 static t_external_string const k_text_move_army("move_army.adventure_frame");
 // Dead in retail (never read).
-DATA(0x00a99080)
+DATA_AT(0x00a99080)
 static t_external_string const k_text_next_army("next_army.adventure_frame");
 // Dead in retail (never read).
-DATA(0x00a99068)
+DATA_AT(0x00a99068)
 static t_external_string const k_text_overview("overview.adventure_frame");
 // Dead in retail (never read).
-DATA(0x00a99050)
+DATA_AT(0x00a99050)
 static t_external_string const k_text_cast_spell("cast_spell.adventure_frame");
 // Dead in retail (never read).
-DATA(0x00a99038)
+DATA_AT(0x00a99038)
 static t_external_string const k_text_view_surface("view_surface.adventure_frame");
 // Dead in retail (never read).
-DATA(0x00a99020)
+DATA_AT(0x00a99020)
 static t_external_string const k_text_view_underground("view_underground.adventure_frame");
-DATA(0x00a99008)
+DATA_AT(0x00a99008)
 static t_external_string const k_text_player_turn("player_turn.adventure_frame");
-DATA(0x00a98ff0)
+DATA_AT(0x00a98ff0)
 static t_external_string const k_new_month_message("new_month.message");
-DATA(0x00a98fd8)
+DATA_AT(0x00a98fd8)
 static t_external_string const k_new_month_title("new_month.title");
 // Dead in retail (never read).
-DATA(0x00a98fc8)
+DATA_AT(0x00a98fc8)
 static t_animation_cache g_animated_cursor("sample_animated_cursor");
-DATA(0x00a98fb8)
+DATA_AT(0x00a98fb8)
 static t_animation_cache const k_hourglass("hourglass.flip");
 // Dead in retail (never read).
-DATA(0x00a98fa0)
+DATA_AT(0x00a98fa0)
 static t_external_string const k_text_army_list("army_list.adventure_frame");
 // Dead in retail (never read).
-DATA(0x00a98f88)
+DATA_AT(0x00a98f88)
 static t_external_string const k_text_town_list("town_list.adventure_frame");
-DATA(0x00a98f70)
+DATA_AT(0x00a98f70)
 static t_external_string const k_text_multiplayer_dropped_player_non_host("multiplayer_dropped_player_non_host");
-DATA(0x00a98f58)
+DATA_AT(0x00a98f58)
 static t_external_string const k_text_multiplayer_dropped_player_host("multiplayer_dropped_player_host");
-DATA(0x00a98f50)
+DATA_AT(0x00a98f50)
 static t_bitmap_group_cache g_win_lose_window_1024("dialog.win_lose.epilogue_1024");
-DATA(0x00a98f48)
+DATA_AT(0x00a98f48)
 static t_bitmap_group_cache g_win_lose_window_1280("dialog.win_lose.epilogue_1280");
-DATA(0x00a98f30)
+DATA_AT(0x00a98f30)
 static t_external_string const k_text_movement_left("movement_left.misc");
-DATA(0x00a98f18)
+DATA_AT(0x00a98f18)
 static t_external_string const k_text_eliminated("eliminated.adventure_map");
 
 namespace
 {
-	DATA(0x00a98f00)
+	DATA_AT(0x00a98f00)
 	t_external_string const k_hot_key_new_scenario("new_scenario.hot_keys");
-	DATA(0x00a98ee8)
+	DATA_AT(0x00a98ee8)
 	t_external_string const k_hot_key_new_campaign("new_campaign.hot_keys");
-	DATA(0x00a98ed0)
+	DATA_AT(0x00a98ed0)
 	t_external_string const k_hot_key_load_game("load_game.hot_keys");
-	DATA(0x00a98eb8)
+	DATA_AT(0x00a98eb8)
 	t_external_string const k_hot_key_save_game("save_game.hot_keys");
-	DATA(0x00a98ea0)
+	DATA_AT(0x00a98ea0)
 	t_external_string const k_hot_key_quit("quit.hot_keys");
-	DATA(0x00a98e88)
+	DATA_AT(0x00a98e88)
 	t_external_string const k_hot_key_options("options.hot_keys");
-	DATA(0x00a98e70)
+	DATA_AT(0x00a98e70)
 	t_external_string const k_hot_key_marketplace("marketplace.hot_keys");
-	DATA(0x00a98e58)
+	DATA_AT(0x00a98e58)
 	t_external_string const k_hot_key_thieves_guild("thieves_guild.hot_keys");
-	DATA(0x00a98e40)
+	DATA_AT(0x00a98e40)
 	t_external_string const k_hot_key_kingdom_trade("kingdom_trade.hot_keys");
-	DATA(0x00a98e28)
+	DATA_AT(0x00a98e28)
 	t_external_string const k_hot_key_dig("dig.hot_keys");
-	DATA(0x00a98e10)
+	DATA_AT(0x00a98e10)
 	t_external_string const k_hot_key_view_world("view_world.hot_keys");
-	DATA(0x00a98df8)
+	DATA_AT(0x00a98df8)
 	t_external_string const k_hot_key_replay_turn("replay_turn.hot_keys");
-	DATA(0x00a98de0)
+	DATA_AT(0x00a98de0)
 	t_external_string const k_hot_key_restart_game("restart_game.hot_keys");
-	DATA(0x00a98dc8)
+	DATA_AT(0x00a98dc8)
 	t_external_string const k_hot_key_scenario_info("scenario_info.hot_keys");
-	DATA(0x00a98db0)
+	DATA_AT(0x00a98db0)
 	t_external_string const k_hot_key_view_caravan("view_caravan.hot_keys");
-	DATA(0x00a98d98)
+	DATA_AT(0x00a98d98)
 	t_external_string const k_hot_key_main_menu("main_menu.hot_keys");
-	DATA(0x00a98d80)
+	DATA_AT(0x00a98d80)
 	t_external_string const k_hot_key_overview("overview.hot_keys");
-	DATA(0x00a98d68)
+	DATA_AT(0x00a98d68)
 	t_external_string const k_hot_key_under_over("under_over.hot_keys");
-	DATA(0x00a98d50)
+	DATA_AT(0x00a98d50)
 	t_external_string const k_hot_key_end_turn("end_turn.hot_keys");
-	DATA(0x00a98d38)
+	DATA_AT(0x00a98d38)
 	t_external_string const k_hot_key_cast_spell("cast_spell.hot_keys");
-	DATA(0x00a98d20)
+	DATA_AT(0x00a98d20)
 	t_external_string const k_hot_key_wake_army("wake_army.hot_keys");
-	DATA(0x00a98d08)
+	DATA_AT(0x00a98d08)
 	t_external_string const k_hot_key_sleep_army("sleep_army.hot_keys");
-	DATA(0x00a98cf0)
+	DATA_AT(0x00a98cf0)
 	t_external_string const k_hot_key_puzzle("puzzle.hot_keys");
-	DATA(0x00a98cd8)
+	DATA_AT(0x00a98cd8)
 	t_external_string const k_hot_key_next_hero("next_hero.hot_keys");
-	DATA(0x00a98cc0)
+	DATA_AT(0x00a98cc0)
 	t_external_string const k_hot_key_next_town("next_town.hot_keys");
-	DATA(0x00a98ca8)
+	DATA_AT(0x00a98ca8)
 	t_external_string const k_hot_key_quest_log("quest_log.hot_keys");
-	DATA(0x00a98c90)
+	DATA_AT(0x00a98c90)
 	t_external_string const k_text_army_wake("army_wake.misc");
-	DATA(0x00a98c78)
+	DATA_AT(0x00a98c78)
 	t_external_string const k_text_army_sleep("army_sleep.misc");
 
-	DATA(0x00a98c70)
+	DATA_AT(0x00a98c70)
 	t_counted_ptr<t_basic_dialog> g_quit_dialog;
 
 	VA(0x004a31c0, 0xa5)
@@ -338,11 +338,11 @@ namespace
 		}
 }
 
-DATA(0x00a98c6c)
+DATA_AT(0x00a98c6c)
 t_counted_ptr<t_dialog_cheat> g_cheats_window;
 
 // Evidence: its place in .bss, in front of the flags of force_end_turn and process_messages.
-DATA(0x00a992c8)
+DATA_AT(0x00a992c8)
 bool g_enter_down_was_pressed = false;
 
 VA(0x004a32a0, 0xed)
@@ -453,12 +453,12 @@ void t_win_lose_window::end(t_window* window)
 //
 // Evidence: it stands in .data directly in front of bink_info_array. It came with the first add-on;
 // the debug build and version 1 do not have it, and no version reads it.
-DATA(0x00a50f68)
+DATA_AT(0x00a50f68)
 int g_unused_two = 2;
 
 namespace
 {
-	DATA(0x00a50f70)
+	DATA_AT(0x00a50f70)
 	t_bink_info bink_info_array[] = {
 		{ "", "lose_game", false },
 		{ "", "win_game", false },
@@ -586,23 +586,23 @@ t_adventure_frame::~t_adventure_frame()
 		set_enable_shroud(false);
 }
 
-DATA(0x00a98c58)
+DATA_AT(0x00a98c58)
 static t_external_string const k_text_new_scenario("new_scenario");
-DATA(0x00a98c40)
+DATA_AT(0x00a98c40)
 static t_external_string const k_text_new_campaign("new_campaign");
-DATA(0x00a98c28)
+DATA_AT(0x00a98c28)
 static t_external_string const k_text_load_game("load_game");
-DATA(0x00a98c10)
+DATA_AT(0x00a98c10)
 static t_external_string const k_text_save_game("save_game");
-DATA(0x00a98bf8)
+DATA_AT(0x00a98bf8)
 static t_external_string const k_text_retire("menu_option_retire");
-DATA(0x00a98be0)
+DATA_AT(0x00a98be0)
 static t_external_string const k_text_restart_game("restart_game");
-DATA(0x00a98bc8)
+DATA_AT(0x00a98bc8)
 static t_external_string const k_text_main_menu("main_menu");
-DATA(0x00a98bb0)
+DATA_AT(0x00a98bb0)
 static t_external_string const k_text_options("options");
-DATA(0x00a98b98)
+DATA_AT(0x00a98b98)
 extern t_external_string const k_text_quit("quit");
 
 // Dead in retail (never called).
@@ -821,7 +821,7 @@ void t_adventure_frame::new_scenario()
 	start_new_game(map);
 }
 
-DATA(0x00a98b58)
+DATA_AT(0x00a98b58)
 extern t_external_string const k_text_new_campaigns[k_expansion_version_count] = {
 	t_external_string("storm_new_campaign_original"),
 	t_external_string("storm_new_campaign_storm"),
@@ -861,6 +861,9 @@ void t_adventure_frame::new_campaign()
 // Retail bug: who closes the choice of the campaign goes on with a map that stands still, until a
 // town is opened, a combat ends or the options are confirmed. After a choice the map gets a new
 // window, which moves by itself, so the second call belongs behind the block.
+//
+// Evidence: the debug build has this body in new_campaign, with the call inside the block as here;
+// the menu of the campaigns and this function came later.
 VA(0x004a7b80, 0xc3)
 void t_adventure_frame::new_expansion_campaign(t_expansion_version version)
 {
@@ -875,11 +878,11 @@ void t_adventure_frame::new_expansion_campaign(t_expansion_version version)
 	}
 }
 
-DATA(0x00a98b40)
+DATA_AT(0x00a98b40)
 static t_external_string const k_text_retire_confirm_no_password("retire_confirm_no_password");
-DATA(0x00a98b28)
+DATA_AT(0x00a98b28)
 static t_external_string const k_text_retire_confirm_password("retire_confirm_password");
-DATA(0x00a98b10)
+DATA_AT(0x00a98b10)
 static t_external_string const k_text_retire_error_one_human("retire_error_one_human");
 
 VA(0x004a7f80, 0x56d)
@@ -970,7 +973,7 @@ void t_adventure_frame::retire()
 	}
 }
 
-DATA(0x00a98af8)
+DATA_AT(0x00a98af8)
 static t_external_string const k_text_confirm_restart("restart_game.misc");
 
 VA(0x004a8600, 0x1c1)
@@ -1022,7 +1025,7 @@ void t_adventure_frame::load_game()
 	start_saved_game();
 }
 
-DATA(0x00a98ae0)
+DATA_AT(0x00a98ae0)
 static t_external_string const k_text_saved_game_launch_failed("saved_game_launch_failed.error");
 
 VA(0x004a8ac0, 0x422)
@@ -1205,7 +1208,7 @@ void t_adventure_frame::move_selected_army(t_button* button)
 }
 
 // Dead in retail (never read).
-DATA(0x00a98ac8)
+DATA_AT(0x00a98ac8)
 static t_external_string const k_text_end_turn("end_turn.adventure_frame");
 
 VA(0x004a9f10, 0x2e6)
@@ -1340,16 +1343,16 @@ void t_adventure_frame::create_buttons()
 	m_hourglass_window->set_end_handler(bound_handler(*this, &t_adventure_frame::end_turn_animation_finished));
 }
 
-DATA(0x00a98ab0)
+DATA_AT(0x00a98ab0)
 static t_external_string const k_text_dig_denied("dig_denied.dialog");
-DATA(0x00a98a98)
+DATA_AT(0x00a98a98)
 static t_external_string const k_text_dig_success("dig_success.dialog");
-DATA(0x00a98a80)
+DATA_AT(0x00a98a80)
 static t_external_string const k_text_dig_failed("dig_failed.dialog");
-DATA(0x00a98a68)
+DATA_AT(0x00a98a68)
 static t_external_string const k_text_dig_on_bridge("dig_on_bridge.dialog");
 
-DATA(0x00a50f88)
+DATA_AT(0x00a50f88)
 static char const* k_dig_holes[] = {
 	"cracks-holes.hole01",
 	"cracks-holes.hole02",
@@ -1736,7 +1739,7 @@ void t_adventure_frame::process_arriving_caravans_move_to_garrisons()
 
 		if (town->get_owner_number() == player_number && (*i)->add_caravan_to_army(*town))
 		{
-			player.remove((*i).get());
+			player.remove(i->get());
 			map->remove_caravan(*i);
 			town->t_creature_array::visit_town(town);
 			town->check_bonus_buildings(0, 0, true);
@@ -1841,9 +1844,9 @@ void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_tow
 			else
 				can_create_army = true;
 
-			if (place_outside_town(*map, (*i).get(), town, player_number, army, can_create_army, cannot_make_army, armies))
+			if (place_outside_town(*map, i->get(), town, player_number, army, can_create_army, cannot_make_army, armies))
 			{
-				player.remove((*i).get());
+				player.remove(i->get());
 				map->remove_caravan(*i);
 				(*count)++;
 				if (!is_listed)
@@ -1921,43 +1924,43 @@ void t_adventure_frame::process_arriving_caravans_list_waiting_caravans(t_town_l
 	}
 }
 
-DATA(0x00a98a50)
+DATA_AT(0x00a98a50)
 static t_external_string const k_caravan_arrived_occupied_singular("caravan.arrived_occupied_singular");
-DATA(0x00a98a38)
+DATA_AT(0x00a98a38)
 static t_external_string const k_caravan_arrived_occupied_plural_1_town("caravan.arrived_occupied_plural_1_town");
-DATA(0x00a98a20)
+DATA_AT(0x00a98a20)
 static t_external_string const k_caravan_arrived_occupied_plural_multiple_towns(
 	"caravan.arrived_occupied_plural_multiple_towns");
-DATA(0x00a98a08)
+DATA_AT(0x00a98a08)
 static t_external_string const k_caravan_arrival_separator("caravan.arrival_separator");
-DATA(0x00a989f0)
+DATA_AT(0x00a989f0)
 static t_external_string const k_caravan_arrived_occupied_by_ally_singular("caravan.arrived_occupied_by_ally_singular");
-DATA(0x00a989d8)
+DATA_AT(0x00a989d8)
 static t_external_string const k_caravan_arrived_occupied_by_ally_plural_1_town(
 	"caravan.arrived_occupied_by_ally_plural_1_town");
-DATA(0x00a989c0)
+DATA_AT(0x00a989c0)
 static t_external_string const k_caravan_arrived_occupied_by_ally_plural_multiple_towns(
 	"caravan.arrived_occupied_by_ally_plural_multiple_towns");
-DATA(0x00a989a8)
+DATA_AT(0x00a989a8)
 static t_external_string const k_caravan_arrived_full_dropped_singular("caravan.arrived_full_dropped_singular");
-DATA(0x00a98990)
+DATA_AT(0x00a98990)
 static t_external_string const k_caravan_arrived_full_dropped_plural_1_town(
 	"caravan.arrived_full_dropped_plural_1_town");
-DATA(0x00a98978)
+DATA_AT(0x00a98978)
 static t_external_string const k_caravan_arrived_full_dropped_plural_multiple_towns(
 	"caravan.arrived_full_dropped_plural_multiple_towns");
-DATA(0x00a98960)
+DATA_AT(0x00a98960)
 static t_external_string const k_caravan_arrived_full_singular("caravan.arrived_full_singular");
-DATA(0x00a98948)
+DATA_AT(0x00a98948)
 static t_external_string const k_caravan_arrived_full_plural_1_town("caravan.arrived_full_plural_1_town");
-DATA(0x00a98930)
+DATA_AT(0x00a98930)
 static t_external_string const k_caravan_arrived_full_plural_multiple_towns(
 	"caravan.arrived_full_plural_multiple_towns");
-DATA(0x00a98918)
+DATA_AT(0x00a98918)
 static t_external_string const k_caravan_failed_occupied_singular("caravan.failed_occupied_singular");
-DATA(0x00a98900)
+DATA_AT(0x00a98900)
 static t_external_string const k_caravan_failed_occupied_plural_1_town("caravan.failed_occupied_plural_1_town");
-DATA(0x00a988e8)
+DATA_AT(0x00a988e8)
 static t_external_string const k_caravan_failed_occupied_plural_multiple_towns(
 	"caravan.failed_occupied_plural_multiple_towns");
 
@@ -2091,7 +2094,7 @@ void t_adventure_frame::process_arriving_caravans()
 VA(0x004b26f0, 0x22b)
 void t_adventure_frame::force_end_turn()
 {
-	DATA(0x00a992c9)
+	DATA_AT(0x00a992c9)
 	static bool is_running = false;
 
 	if (is_running)
@@ -2174,7 +2177,7 @@ void t_adventure_frame::end_turn_click(t_button* button)
 	close_active_sounds();
 
 	t_sound_cache        music = get_music_playing();
-	DATA(0x00a988d8)
+	DATA_AT(0x00a988d8)
 	static t_sound_cache end_turn_music("end_turn");
 
 	play_music(end_turn_music);
@@ -2264,13 +2267,13 @@ void t_adventure_frame::show_player_scroll_window()
 		m_player_window->set_player(&m_map->get_current_player());
 }
 
-DATA(0x00a988c0)
+DATA_AT(0x00a988c0)
 static t_external_string const k_victory_pending_plural("victory_pending_plural.adventure_map");
-DATA(0x00a988a8)
+DATA_AT(0x00a988a8)
 static t_external_string const k_victory_pending_singular("victory_pending_singular.adventure_map");
-DATA(0x00a98890)
+DATA_AT(0x00a98890)
 static t_external_string const k_defeat_pending_plural("defeat_pending_plural.adventure_map");
-DATA(0x00a98878)
+DATA_AT(0x00a98878)
 static t_external_string const k_defeat_pending_singular("defeat_pending_singular.adventure_map");
 
 // Lets the resources and the lists of towns and armies show the player at this
@@ -2408,9 +2411,9 @@ void t_adventure_frame::on_size_change(t_screen_rect const& rect)
 // for it, so it does not tell whether Complete still had it.
 t_text_window* g_text;
 
-DATA(0x00a98860)
+DATA_AT(0x00a98860)
 t_external_string const k_text_open_failure("open_failure.dialog");
-DATA(0x00a98848)
+DATA_AT(0x00a98848)
 static t_external_string const k_text_saving("saving.dialog");
 
 VA(0x004b45c0, 0x4ee)
@@ -2483,13 +2486,13 @@ void t_adventure_frame::save_handler()
 	save_game();
 }
 
-DATA(0x00a98830)
+DATA_AT(0x00a98830)
 static t_external_string const k_text_autosave_failure("auto_save_failed.misc");
-DATA(0x00a98818)
+DATA_AT(0x00a98818)
 static t_external_string const k_text_autosave_this_turn("auto_save_this_turn.misc");
-DATA(0x00a98800)
+DATA_AT(0x00a98800)
 static t_external_string const k_text_autosave_last_turn("auto_save_last_turn.misc");
-DATA(0x00a987e8)
+DATA_AT(0x00a987e8)
 static t_external_string const k_text_autosave_title("autosaving.dialog");
 
 // Retail bug: a failed write throws, and nothing catches it here, as write_saved_game() does. A
@@ -2746,15 +2749,14 @@ void t_adventure_frame::select_army(t_army* army)
 		t_level_map_point_2d const& army_position = m_selected_army->get_creatures().get_position();
 
 		update_active_sounds(army_position, *get_map());
-		update_buttons();
 	}
 	else
 	{
 		m_map->clear_selection();
 		if (m_army_window != 0)
 			m_army_window->set_army(0);
-		update_buttons();
 	}
+	update_buttons();
 }
 
 VA(0x004b6130, 0x206)
@@ -2933,7 +2935,7 @@ void t_adventure_frame::update_funds()
 	call_listeners(&t_adventure_frame_listener::on_materials_changed);
 }
 
-DATA(0x00a987d0)
+DATA_AT(0x00a987d0)
 static t_external_string const k_text_confirm_exit("confirm_exit.adventure_frame");
 
 VA(0x004b6bf0, 0x1a6)
@@ -3237,43 +3239,43 @@ void t_adventure_frame::learn_spells_cheat()
 	::learn_spells_cheat(m_selected_army->get_creatures(), m_army_window->get_selected_slot());
 }
 
-DATA(0x00a987b8)
+DATA_AT(0x00a987b8)
 static t_external_string const k_text_scenario_information("scenario_information");
-DATA(0x00a987a0)
+DATA_AT(0x00a987a0)
 static t_external_string const k_text_kingdom_overview("kingdom_overview");
-DATA(0x00a98788)
+DATA_AT(0x00a98788)
 static t_external_string const k_text_find_hero("find_hero"); // Dead in retail (never read)
-DATA(0x00a98770)
+DATA_AT(0x00a98770)
 static t_external_string const k_text_quests("quests");
-DATA(0x00a98758)
+DATA_AT(0x00a98758)
 t_external_string const k_text_marketplace("marketplace");
-DATA(0x00a98740)
+DATA_AT(0x00a98740)
 static t_external_string const k_text_thieves_guild("thieves_guild");
-DATA(0x00a98728)
+DATA_AT(0x00a98728)
 static t_external_string const k_text_trade("trade");
-DATA(0x00a98710)
+DATA_AT(0x00a98710)
 static t_external_string const k_text_view_world("view_world");
-DATA(0x00a986f8)
+DATA_AT(0x00a986f8)
 static t_external_string const k_text_view_puzzle("view_puzzle");
-DATA(0x00a986e0)
+DATA_AT(0x00a986e0)
 static t_external_string const k_text_dig_treasure("dig_treasure");
-DATA(0x00a986c8)
+DATA_AT(0x00a986c8)
 static t_external_string const k_text_replay_turn("replay_turn");
-DATA(0x00a986b0)
+DATA_AT(0x00a986b0)
 static t_external_string const k_text_view_caravans("view_caravans");
-DATA(0x00a98698)
+DATA_AT(0x00a98698)
 static t_external_string const k_text_view_quests("view_quests.misc");
-DATA(0x00a98680)
+DATA_AT(0x00a98680)
 static t_external_string const k_text_trade_resources("trade_resources.misc");
-DATA(0x00a98668)
+DATA_AT(0x00a98668)
 static t_external_string const k_text_thieves_guild_help("thieves_guild_help.misc");
-DATA(0x00a98650)
+DATA_AT(0x00a98650)
 static t_external_string const k_text_trade_help("trade_help.misc");
-DATA(0x00a98638)
+DATA_AT(0x00a98638)
 static t_external_string const k_text_puzzle_help("puzzle_help.misc");
-DATA(0x00a98620)
+DATA_AT(0x00a98620)
 static t_external_string const k_text_dig_help("dig_help.misc");
-DATA(0x00a98608)
+DATA_AT(0x00a98608)
 static t_external_string const k_text_replay_turn_help("replay_turn_help.misc");
 
 VA(0x004ba2b0, 0x7bb)
@@ -3479,12 +3481,12 @@ void t_adventure_frame::replay_turn()
 	}
 }
 
-DATA(0x009793f8)
+DATA_AT(0x009793f8)
 static unsigned long const k_no_sender = 0; // the messages of the connection itself
 
 // The creatures of the cheat menu. Rows of command and t_creature_type: VC6 would put an array of
 // structures at a multiple of 8.
-DATA(0x009793fc)
+DATA_AT(0x009793fc)
 static int const k_creature_cheats[][2] = {
 	{ 0x801b, k_creature_peasant },
 	{ 0x801c, k_creature_crossbowman },
@@ -3774,7 +3776,8 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 
 // Evidence: is_network is a local. With the call in the condition the function costs 5 tuples less,
 // and Complete and the Chinese edition both refuse it. A const local would do as well. The debug
-// build has one switch and no test of the network.
+// build has one switch and no test of the network, and it ends the turn of the auto play before
+// it checks the menu item.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {
@@ -3905,6 +3908,12 @@ t_adventure_map_window* t_adventure_frame::get_map_window() const
 VA(0x004bdf30, 0x11e)
 void t_adventure_frame::set_army_mode(bool army_mode)
 {
+	// Dead in retail (never used).
+	//
+	// Evidence: the debug build calls the constructor of a local of 4 bytes here and never uses it.
+	// Which list the iterator belonged to is our guess.
+	std::list<t_counted_ptr<t_army> >::iterator i;
+
 	m_army_mode = army_mode;
 	if (army_mode)
 	{
@@ -4371,11 +4380,11 @@ bool t_adventure_frame::key_press(char character)
 	return t_window::key_press(character);
 }
 
-DATA(0x00a985f0)
+DATA_AT(0x00a985f0)
 static t_external_string const k_text_kingdom_trade_title("title.kingdom_trade");
-DATA(0x00a985d8)
+DATA_AT(0x00a985d8)
 static t_external_string const k_text_kingdom_trade_intro("description.kingdom_trade");
-DATA(0x00a985c0)
+DATA_AT(0x00a985c0)
 static t_external_string const k_text_kingdom_trade_no_allies("kingdom_trade_no_allies.misc");
 
 VA(0x004bf9f0, 0x320)
@@ -4411,9 +4420,9 @@ void t_adventure_frame::kingdom_trade()
 	ok_dialog(k_text_kingdom_trade_no_allies);
 }
 
-DATA(0x00a985a8)
+DATA_AT(0x00a985a8)
 static t_external_string const k_text_marketplace_title("market_place.misc");
-DATA(0x00a98590)
+DATA_AT(0x00a98590)
 static t_external_string const k_text_marketplace_intro("market_place_intro.misc");
 
 VA(0x004bff30, 0x1e4)
@@ -4478,7 +4487,7 @@ void t_adventure_frame::quest_log_window()
 	window->run_modal();
 }
 
-DATA(0x00a98578)
+DATA_AT(0x00a98578)
 static t_external_string const k_text_no_obelisks_visited("no_obelisks_visited.dialog");
 
 // Dead in retail (never called): the menu asks for the window itself.
@@ -4786,7 +4795,7 @@ void t_adventure_frame::process_queued_messages()
 {
 	t_counted_ptr<t_adventure_frame> frame = this; // a message can close the window
 
-	DATA(0x00a992ca)
+	DATA_AT(0x00a992ca)
 	static bool is_running = false;
 
 	if (is_running)
@@ -5209,7 +5218,7 @@ void t_adventure_frame::net_send_player_retired(int player_number)
 	}
 }
 
-DATA(0x00a98560)
+DATA_AT(0x00a98560)
 static t_external_string const k_text_player_retired_message("player_retired_message");
 
 VA(0x004c36c0, 0x38a)
@@ -5308,27 +5317,27 @@ void t_adventure_frame::set_view_level(int level)
 	m_mini_map->set_view_level(level);
 }
 
-DATA(0x00a98548)
+DATA_AT(0x00a98548)
 static t_external_string const k_default_name("default_name.adventure_map");
-DATA(0x00a98530)
+DATA_AT(0x00a98530)
 static t_external_string const k_red_color("red.adventure_map");
-DATA(0x00a98518)
+DATA_AT(0x00a98518)
 static t_external_string const k_green_color("green.adventure_map");
-DATA(0x00a98500)
+DATA_AT(0x00a98500)
 static t_external_string const k_blue_color("blue.adventure_map");
-DATA(0x00a984e8)
+DATA_AT(0x00a984e8)
 static t_external_string const k_orange_color("orange.adventure_map");
-DATA(0x00a984d0)
+DATA_AT(0x00a984d0)
 static t_external_string const k_purple_color("purple.adventure_map");
-DATA(0x00a984b8)
+DATA_AT(0x00a984b8)
 static t_external_string const k_teal_color("teal.adventure_map");
-DATA(0x00a984a0)
+DATA_AT(0x00a984a0)
 static t_external_string const k_gray_color("gray.adventure_map");
-DATA(0x00a98488)
+DATA_AT(0x00a98488)
 static t_external_string const k_and("and.combat");
-DATA(0x00a98470)
+DATA_AT(0x00a98470)
 static t_external_string const k_victory_initiated("victory_initiated.adventure_map");
-DATA(0x00a98458)
+DATA_AT(0x00a98458)
 static t_external_string const k_victory_terminated("victory_terminated.adventure_map");
 
 // Evidence: one i serves both loops over the players. With an i of its own in each, Complete and
@@ -5711,7 +5720,7 @@ struct t_saved_player
 	unsigned long network_id;
 };
 
-DATA(0x00a98420)
+DATA_AT(0x00a98420)
 static t_saved_player s_saved_players[k_player_color_count];
 
 VA(0x004c6500, 0x11c)

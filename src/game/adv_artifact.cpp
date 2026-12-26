@@ -34,11 +34,11 @@
 
 namespace
 {
-	DATA(0x00972270)
+	DATA_AT(0x00972270)
 	float const k_minimum_value = 250.0f;
 
 	// The model of each artifact.
-	DATA(0x00972278)
+	DATA_AT(0x00972278)
 	t_char_ptr_pair const k_amulet_names[] = {
 		{k_artifact_amulet_of_fear, "amulet of fear"},
 		{k_artifact_amulet_of_the_undertaker, "amulet of the undertaker"},
@@ -52,7 +52,7 @@ namespace
 		{k_artifact_statesmans_medal, "statesmans medal"},
 	};
 
-	DATA(0x009722c8)
+	DATA_AT(0x009722c8)
 	t_char_ptr_pair const k_armor_names[] = {
 		{k_artifact_adamantine_armor, "adamantine armor"},
 		{k_artifact_armor_of_chaos, "armor of chaos"},
@@ -72,7 +72,7 @@ namespace
 		{k_artifact_unnatural_armor, "unnatural armor"},
 	};
 
-	DATA(0x00972348)
+	DATA_AT(0x00972348)
 	t_char_ptr_pair const k_boot_names[] = {
 		{k_artifact_boots_of_levitation, "boots of levitation"},
 		{k_artifact_surefooted_boots, "boots of the explorer"},
@@ -85,7 +85,7 @@ namespace
 		{k_artifact_winged_sandals, "Winged Sandals"},
 	};
 
-	DATA(0x00972390)
+	DATA_AT(0x00972390)
 	t_char_ptr_pair const k_bow_names[] = {
 		{k_artifact_hawkins_bow_of_speed, "bow of the elf king"},
 		{k_artifact_crossbow, "crossbow"},
@@ -97,7 +97,7 @@ namespace
 		{k_artifact_emerald_longbow, "emerald_longbow"},
 	};
 
-	DATA(0x009723d0)
+	DATA_AT(0x009723d0)
 	t_char_ptr_pair const k_cloak_names[] = {
 		{k_artifact_cape_of_protection, "cape of protection"},
 		{k_artifact_cloak_of_confusion, "cloak of distraction"},
@@ -109,7 +109,7 @@ namespace
 		{k_artifact_warding_robe, "warding robe"},
 	};
 
-	DATA(0x00972410)
+	DATA_AT(0x00972410)
 	t_char_ptr_pair const k_helm_names[] = {
 		{k_artifact_cap_of_knowledge, "cap of knowledge"},
 		{k_artifact_circlet_of_wisdom, "circlet of wisdom"},
@@ -125,13 +125,13 @@ namespace
 		{k_artifact_mind_shield, "mind shield"},
 	};
 
-	DATA(0x00972470)
+	DATA_AT(0x00972470)
 	t_char_ptr_pair const k_item_names[] = {
 		{k_artifact_equestrians_gloves, "Equestrian gloves"},
 		{k_artifact_telescope, "telescope"},
 	};
 
-	DATA(0x00972480)
+	DATA_AT(0x00972480)
 	t_char_ptr_pair const k_miscellaneous_names[] = {
 		{k_artifact_arms_of_legion, "arms of legion"},
 		{k_artifact_arrow_of_slaying, "arrow of slaying"},
@@ -168,7 +168,7 @@ namespace
 		{k_artifact_grail, "grail"},
 	};
 
-	DATA(0x00972588)
+	DATA_AT(0x00972588)
 	t_char_ptr_pair const k_potion_names[] = {
 		{k_artifact_holy_water, "holy water"},
 		{k_artifact_potion_of_cold, "potion of cold"},
@@ -194,7 +194,7 @@ namespace
 		{k_artifact_vial_of_poison, "vial of poison"},
 	};
 
-	DATA(0x00972638)
+	DATA_AT(0x00972638)
 	t_char_ptr_pair const k_ring_names[] = {
 		{k_artifact_leprechauns_ring, "leprechauns ring"},
 		{k_artifact_lesser_ring_of_vulnerability, "lesser ring of vulnerability"},
@@ -211,7 +211,7 @@ namespace
 		{k_artifact_wizards_ring, "wizards ring"},
 	};
 
-	DATA(0x009726a0)
+	DATA_AT(0x009726a0)
 	t_char_ptr_pair const k_shield_names[] = {
 		{k_artifact_adamantine_shield, "adamantine shield"},
 		{k_artifact_shield_of_darkness, "death shield"},
@@ -226,7 +226,7 @@ namespace
 		{k_artifact_unnatural_shield, "unnatural shield"},
 	};
 
-	DATA(0x009726f8)
+	DATA_AT(0x009726f8)
 	t_char_ptr_pair const k_staff_names[] = {
 		{k_artifact_caduceus, "caduceus"},
 		{k_artifact_deadwood_staff, "deadwood_staff"},
@@ -238,7 +238,7 @@ namespace
 		{k_artifact_staff_of_the_witch_king, "staff of the WitchKing"},
 	};
 
-	DATA(0x00a4b0e0)
+	DATA_AT(0x00a4b0e0)
 	static t_char_ptr_pair g_tome_names[] = {
 		{k_artifact_apprentices_handbook, "apprentices handbook"},
 		{k_artifact_archmages_spellbook, "archmages codex"},
@@ -256,7 +256,7 @@ namespace
 		{k_artifact_tome_of_order, "tome of order"},
 	};
 
-	DATA(0x00a4b150)
+	DATA_AT(0x00a4b150)
 	static t_char_ptr_pair g_wand_names[] = {
 		{k_artifact_wand_of_animate_dead, "wand of animatedead"},
 		{k_artifact_wand_of_bless, "wand of bless"},
@@ -270,7 +270,7 @@ namespace
 		{k_artifact_wand_of_weakness, "wand of weakness"},
 	};
 
-	DATA(0x00a4b1a0)
+	DATA_AT(0x00a4b1a0)
 	static t_char_ptr_pair g_weapon_names[] = {
 		{k_artifact_axe, "axe"},
 		{k_artifact_axe_of_legends, "axe of legends"},
@@ -295,11 +295,11 @@ namespace
 		{k_artifact_tynans_dagger_of_despair, "tynans_dagger"},
 	};
 
-	DATA(0x00972738)
+	DATA_AT(0x00972738)
 	t_artifact_type const k_tomes[] = {k_artifact_tome_of_life, k_artifact_tome_of_order, k_artifact_tome_of_death,
 	                                   k_artifact_tome_of_chaos, k_artifact_tome_of_nature};
 
-	DATA(0x0097274c)
+	DATA_AT(0x0097274c)
 	t_artifact_type const k_staves[] = {k_artifact_caduceus, k_artifact_staff_of_enchantment, k_artifact_staff_of_death,
 	                                    k_artifact_staff_of_the_witch_king, k_artifact_staff_of_summoning};
 }
@@ -323,9 +323,9 @@ static void set_model_names(std::string* names, char const* prefix, t_char_ptr_p
 VA(0x0042f930, 0x59d)
 static std::string get_artifact_model_name(t_artifact_type type)
 {
-	DATA(0x00a8df38)
+	DATA_AT(0x00a8df38)
 	static std::string names[k_artifact_type_count];
-	DATA(0x00a8eec8)
+	DATA_AT(0x00a8eec8)
 	static bool        initialized = false;
 
 	if (!initialized)
@@ -352,13 +352,13 @@ static std::string get_artifact_model_name(t_artifact_type type)
 
 namespace
 {
-	DATA(0x00a8df34)
+	DATA_AT(0x00a8df34)
 	t_register_with_type<t_adv_artifact> const k_registration(k_adv_object_artifact);
 
-	DATA(0x00a8df30)
+	DATA_AT(0x00a8df30)
 	t_register_with_type<t_adv_spell_artifact> const k_scroll_registration(k_adv_object_artifact, k_artifact_scroll);
 
-	DATA(0x00a8df2c)
+	DATA_AT(0x00a8df2c)
 	t_register_with_type<t_adv_spell_artifact> const k_parchment_registration(k_adv_object_artifact, k_artifact_parchment);
 }
 
@@ -508,7 +508,7 @@ bool t_adv_spell_artifact::read_from_map(std::streambuf& stream, t_progress_hand
 
 namespace
 {
-	DATA(0x00a8df28)
+	DATA_AT(0x00a8df28)
 	t_object_registration<t_random_artifact> const k_random_artifact_registration(k_adv_object_random_artifact);
 }
 
@@ -532,7 +532,7 @@ void t_random_artifact::place(t_adventure_map& map, t_adv_map_point const& point
 
 namespace
 {
-	DATA(0x00a8df24)
+	DATA_AT(0x00a8df24)
 	t_object_registration<t_random_tome> const k_random_tome_registration(k_adv_object_random_tome);
 }
 
@@ -554,7 +554,7 @@ void t_random_tome::place(t_adventure_map& map, t_adv_map_point const& point)
 
 namespace
 {
-	DATA(0x00a8df20)
+	DATA_AT(0x00a8df20)
 	t_object_registration<t_random_staff> const k_random_staff_registration(k_adv_object_random_staff);
 }
 
@@ -576,7 +576,7 @@ void t_random_staff::place(t_adventure_map& map, t_adv_map_point const& point)
 
 namespace
 {
-	DATA(0x00a8df1c)
+	DATA_AT(0x00a8df1c)
 	t_object_registration<t_random_potion> const k_random_potion_registration(k_adv_object_random_potion);
 }
 

@@ -23,12 +23,12 @@
 namespace
 {
 	// Dead in retail (never read).
-	DATA(0x00a54400)
+	DATA_AT(0x00a54400)
 	int k_max_army_windows = 5;
 }
 
 // Dead in retail (never used).
-DATA(0x00a99b88)
+DATA_AT(0x00a99b88)
 static t_external_string const k_text_army_right_click_text("army_right_click_text.misc");
 
 VA(0x00527e70, 0x5fa)

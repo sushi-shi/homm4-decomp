@@ -174,10 +174,10 @@ protected:
 	t_counted_ptr<t_mouse_window>       m_cursor;
 }; // SIZE(t_quicksand_spell, 0xac)
 
-DATA(0x00ac1688)
+DATA_AT(0x00ac1688)
 static t_combat_spell_registration<t_quicksand_spell> const k_quicksand_registration(k_spell_quicksand);
 
-DATA(0x00ac1680)
+DATA_AT(0x00ac1680)
 static t_bitmap_group_cache const k_quicksand_cursor("cursor.combat.quicksand");
 
 VA(0x007f1c40, 0x20b)
@@ -344,7 +344,7 @@ void t_quicksand_spell::eliminate_extra_points()
 	}
 }
 
-DATA(0x00ac1668)
+DATA_AT(0x00ac1668)
 static t_external_string const k_text_cast_here("cast_here.spells");
 
 // Retail bug: the text says that the size goes by the level of the caster. It is 20 cells at every

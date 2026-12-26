@@ -79,7 +79,7 @@ int __cdecl _heapadd(void* memory, size_t size)
 VA(0x008dbde0, 0x8c)
 int __cdecl _heapwalk(_HEAPINFO* info)
 {
-	DATA(0x00ad30a8)
+	DATA_AT(0x00ad30a8)
 	static t_pool_entry entry;
 
 	if (!MemDefaultPool)

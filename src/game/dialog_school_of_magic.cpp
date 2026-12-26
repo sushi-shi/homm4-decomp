@@ -26,7 +26,7 @@
 
 static int const k_price = 2000;
 
-DATA(0x00ab9cb8)
+DATA_AT(0x00ab9cb8)
 static t_bitmap_group_cache const k_bitmaps("dialog.school_of_magic");
 
 VA(0x006efc00, 0x156)

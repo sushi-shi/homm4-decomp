@@ -11,7 +11,7 @@ typedef struct t_message
 } t_message;
 #pragma pack(pop)
 
-DATA(0x00a89100)
+DATA_AT(0x00a89100)
 t_message _shi_errorMessages[] =
 {
 	{ 0, "" },
@@ -153,7 +153,7 @@ int __stdcall MemDefaultErrorHandler(t_error* error)
 VA(0x008ddec0, 0x19)
 char const* __fastcall _shi_getString(int code)
 {
-	DATA(0x00999630)
+	DATA_AT(0x00999630)
 	static char const szOutMem[] = "Out of memory.  Please free some memory, then choose retry.";
 
 	return code == ERROR_OUT_OF_MEMORY ? szOutMem : _shi_errorMessages[code].text;

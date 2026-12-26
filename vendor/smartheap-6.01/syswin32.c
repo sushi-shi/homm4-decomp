@@ -16,43 +16,43 @@ static int __fastcall shi_putSharedPoolMapping(char const* name, t_pool* pool, u
 	unsigned long* process_ids);
 static void __fastcall shi_genMutexName(t_pool* pool, char* name);
 
-DATA(0x00a88fe8)
+DATA_AT(0x00a88fe8)
 long shi_initPoolReaders = -1;
 
-DATA(0x00a88fec)
+DATA_AT(0x00a88fec)
 static char const* shi_mutexMovName = "SmartHeap601MutexMovShrName";
 
-DATA(0x00ad30d0)
+DATA_AT(0x00ad30d0)
 static CRITICAL_SECTION _shi_mutexDefpool;
 
-DATA(0x00ad30ec)
+DATA_AT(0x00ad30ec)
 int _shi_mutexGlobalInit;
 
-DATA(0x00ad30f0)
+DATA_AT(0x00ad30f0)
 int _shi_mutexMovInit;
 
-DATA(0x00ad30f4)
+DATA_AT(0x00ad30f4)
 long _shi_mutexMovLockCount;
 
-DATA(0x00ad30f8)
+DATA_AT(0x00ad30f8)
 HANDLE shi_mutexPoolInit;
 
-DATA(0x00ad30fc)
+DATA_AT(0x00ad30fc)
 HANDLE _shi_mutexMov;
 
-DATA(0x00ad3100)
+DATA_AT(0x00ad3100)
 static t_shared* shi_sharedPools;
 
-DATA(0x00ad3104)
+DATA_AT(0x00ad3104)
 t_pool* shi_poolsToFree;
 
-DATA(0x00ad4320)
+DATA_AT(0x00ad4320)
 CRITICAL_SECTION _shi_mutexGlobal;
 
-DATA(0x00ad4340)
+DATA_AT(0x00ad4340)
 CRITICAL_SECTION shi_mutexPoolReaders;
 
-DATA(0x00ad4360)
+DATA_AT(0x00ad4360)
 CRITICAL_SECTION _shi_mutexMovLock;
 
 VA(0x008dbf70, 0x11)
@@ -218,7 +218,7 @@ int shi_release(void* address, unsigned long size, int committed, unsigned long*
 VA(0x008dc310, 0x24)
 unsigned long shi_getPageSize(void)
 {
-	DATA(0x00ad30e8)
+	DATA_AT(0x00ad30e8)
 	static unsigned long page_size;
 
 	if (!page_size)
@@ -853,7 +853,7 @@ unsigned long __fastcall _shi_getCurrentThreadID(void)
 VA(0x008dd230, 0x1e)
 int __cdecl shi_isNT(void)
 {
-	DATA(0x00ad3108)
+	DATA_AT(0x00ad3108)
 	static unsigned long version;
 
 	if (!version)

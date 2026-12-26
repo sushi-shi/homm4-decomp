@@ -1,5 +1,12 @@
 #include "precompiled.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): the classes are named here in the order in which the
+// original has their adjustors and type information. Nothing else in this file asks for it.
+class t_adv_travelers_backpack;
+class t_adv_mages_chest;
+class t_adv_skeleton;
+class t_adv_shipwreck_survivor;
+
 #include "adv_mages_chest.h"
 
 #include "adv_object_model.h"

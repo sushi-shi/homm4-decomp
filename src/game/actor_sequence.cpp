@@ -1,5 +1,12 @@
 #include "precompiled.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): the classes are named here in the order in which the
+// original has their adjustors and type information. Nothing else in this file asks for it.
+class t_bitmap_layer;
+class t_paletted_layer;
+class t_actor_sequence_24;
+class t_image_sequence_24;
+
 #include "actor_sequence.h"
 
 #include "resource_traits.h"

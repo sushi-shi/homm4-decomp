@@ -952,7 +952,7 @@ ones, a function too many or too few moves all that stands behind it. In 724 gro
 chance alone gives 254 of them. Our fifth image has 225, and the calculation 292 with the original's size and relocations for each
 function that is not exact. With all else that the executable shows (the inline functions in the objects where they stand there, the
 order inside the units, the functions that we lack) it gives 262. What is still wrong does not show in the code: functions that LINK
-dropped and that we do not have, or have with another size, or have and the original had not. We know of 12 (`not determinable` in
+dropped and that we do not have, or have with another size, or have and the original had not. We know of 11 (`not determinable` in
 `absent.tsv`), and the objects of GameSpy had some.
 
 So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of

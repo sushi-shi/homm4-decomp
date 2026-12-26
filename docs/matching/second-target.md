@@ -164,10 +164,12 @@ member of it and not a base. In `on_terrain_changed_helper` one line and one `el
 old text in the size and in all 80 calls: it does not tell `a - b + c` from `c - b + a`, nor an `else` behind a `return`.
 `construct_dib_section` had two bodies that agreed with the debug build in the size and in all calls, and both were wrong. Its caller is a
 constructor of `t_dib_section` without masks. The debug map does not have it: nobody used it there, and it is inline.
+It is the only one: on 26 December 2026 all functions in the units of the editor were ours, and it had no other function
+that sets the table of one of our classes and that we lacked.
 
 ### The order of its functions
 
-The editor compiled 103 units of the game itself ([where they stand](../../config/retail/editor-units.tsv)). LINK keeps an inline
+The editor compiled 102 units of the game itself ([where they stand](../../config/retail/editor-units.tsv)). LINK keeps an inline
 function or a member of a template from the first object that has it, and the editor has other units in front. So it shows places
 that Complete does not, and with them the order in which a unit read its headers
 ([the rules](README.md#where-the-bodies-of-a-template-stand)). `--order` compares: 1,854 of our functions are found, and on 25 December

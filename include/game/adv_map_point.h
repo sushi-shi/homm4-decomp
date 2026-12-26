@@ -159,11 +159,12 @@ inline t_adv_map_point operator-(t_adv_map_point const& left, t_level_map_point_
 	return result;
 }
 
-// Binary reading and writing: row, column and level as integers of 32 bits, and if it is on a bridge.
+// Binary reading and writing: row, column and level as integers of 32 bits, and
+// if it is on a bridge.
 //
 // Evidence: in the abstract_town of the debug build put<bool> and get<bool> stand in front of what
-// adventure_object_memory_cache.h names. So these functions, the only inline ones with both, are read
-// before that header, and the one that writes comes first.
+// adventure_object_memory_cache.h names. So these functions, the only inline ones with both, are
+// read before that header, and the one that writes comes first.
 inline std::streambuf& operator<<(std::streambuf& stream, t_adv_map_point const& point)
 {
 	put<long>(stream, point.row);

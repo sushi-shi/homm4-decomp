@@ -2310,10 +2310,10 @@ bool t_hero::preplacement(t_adventure_map& map, int pass, t_player* player)
 		map.add_mapped_name(get_name(false), this);
 	if (m_portrait_id >= 0)
 	{
-		// Evidence: the debug build has an assertion here: it compares a number that a function
-		// of the hero gives with 1 or 0, and operator!= of a place in the hero and a constant one
-		// chooses between them. What it asks is not known. It is not the priority of nobility: a
-		// hero in the garrison of a town has -1 there before the first pass.
+		// Evidence: the debug build has an assertion here with two calls: one of a function of the
+		// hero without parameters, tested against 0, and one that fits a question to the map about
+		// the portrait, joined with the pass or the player. Several texts have its length, so what
+		// it asks is not known.
 		if (pass == 0)
 		{
 			t_default_hero hero;

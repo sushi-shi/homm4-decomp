@@ -1033,9 +1033,11 @@ as the second witness.
 Our `precompiled.h` holds only what is proven, and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
 memory in the compiler, which writes the type information and the thunks
 [in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
-original had nothing. In the precompiled header they take nothing of a unit's memory: the source branch is compiled without `va.h` and gives
-the same objects. No other file includes it. `main_menu` and `dialog_booty` read it as text, in front of everything, and no code of theirs
-changes by it.
+original had nothing. In the precompiled header they move less, but not nothing: without the two macros 91 of the 656 objects have thunks
+and type information in another order, and in nine of these one byte of the attributes in `??_R3` differs. No function changes. The guard
+alone, or one macro without parameters, does not do it. Which order is nearer to the original the pairs of classes do not say: of the 1,900
+pairs of thunks 937 stand right with `va.h` and 939 without, of the 321 of type information 214 and 208. No other file includes it.
+`main_menu` and `dialog_booty` read it as text, in front of everything.
 
 If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the state before it as the reason, a further header is one
 possible cause: it moves the places of the header's functions.

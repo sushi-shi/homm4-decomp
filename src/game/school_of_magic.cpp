@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "school_of_magic.h"
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -15,6 +13,8 @@
 #include "music.h"
 #include "object_registration.h"
 #include "player.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "school_of_magic.h"
 #include "select_skill_from_set.h"
 #include "simple_dialog.h"
 #include "skill.h"

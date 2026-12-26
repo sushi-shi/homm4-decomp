@@ -79,6 +79,8 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `class t_window;` | `adv_shrine` | 33 adjustors stand as in the original | the same. The own header behind the others does it, too, but puts an inline function elsewhere than in 2002 |
 | `abstract_town.h` | `main_menu` | `.bss` has the 1,244 bytes of the original instead of 1,236, and the last guard its place | the guard needs a number of 400 to 418 or 422 to 424, and has 398: two static variables of inline functions are missing in the headers. Four more headers of the game that bring no initializer do the same |
 | `abbreviate_number.h` | `combat_actor_model_cache` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `campaign_position_choice_dialog.h` | `override_input_handler` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `adventure_event_functions.h` | `puzzle_window` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 
 ## Placeholders of the link
 

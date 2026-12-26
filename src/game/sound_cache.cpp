@@ -1,11 +1,11 @@
 #include "precompiled.h"
 
-#include "sound_cache.h"
-
 #include "abstract_resource_cache.h"
 #include "abstract_resource_file.h"
 #include "mp3_stream.h"
 #include "shared_ptr.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "sound_cache.h"
 #include "streambuf_operators.h"
 #include "wave_stream.h"
 

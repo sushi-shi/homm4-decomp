@@ -1,5 +1,8 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
+class t_script_action_execution_context;
+
 #include "script_set_player_message.h"
 
 #include "adventure_map.h"

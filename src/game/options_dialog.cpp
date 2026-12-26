@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "options_dialog.h"
-
 #include "bitmap_group_cache.h"
 #include "button.h"
 #include "configuration.h"
@@ -15,6 +13,8 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "toggle_button.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "options_dialog.h"
 
 DATA_AT(0x00ac12a8)
 t_external_string const k_text_ok("Ok");

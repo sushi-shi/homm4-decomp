@@ -164,7 +164,8 @@ t_mire_targeter::t_mire_targeter(t_adventure_frame& frame, t_creature_array& arm
                                  t_spellbook_window_data const& data)
 	: m_army(army), m_caster(caster), m_frame(frame), m_data(data)
 {
-	assert(caster >= 0 && caster < t_creature_array::k_size);
+	// Evidence: the length of the condition is that of the debug build, the words are ours.
+	assert(data.spell == k_spell_mire);
 }
 
 VA(0x00505b70, 0x42)
@@ -358,7 +359,8 @@ static t_external_string const k_text_no_mana("no_mana.misc");
 VA(0x00506ee0, 0x371)
 bool t_adventure_frame::cast_mana(t_creature_array& army, int caster, t_spellbook_window_data const& data)
 {
-	assert(caster >= 0 && caster < t_creature_array::k_size);
+	// Evidence: as in the constructor of t_mire_targeter.
+	assert(data.spell == k_spell_mana);
 
 	t_creature_stack&    stack = army[caster];
 	std::vector<t_hero*> heroes;
@@ -537,7 +539,8 @@ static t_external_string const k_text_cant_cast_in_town("cant_cast_in_town.misc"
 VA(0x00508300, 0x1cb)
 bool t_adventure_frame::cast_mire(t_creature_array& army, int caster, t_spellbook_window_data const& data, t_town* town)
 {
-	assert(caster >= 0 && caster < t_creature_array::k_size);
+	// Evidence: as in the constructor of t_mire_targeter.
+	assert(data.spell == k_spell_mire);
 	if (town != 0)
 		return fail_to_cast_spell(k_text_cant_cast_in_town, data);
 	m_map_window->set_spell_targeter(new t_mire_targeter(*this, army, caster, data));
@@ -622,7 +625,8 @@ bool t_adventure_frame::cast_pathfinding(t_creature_array& army, int caster, t_s
 {
 	int i;
 
-	assert(caster >= 0 && caster < t_creature_array::k_size);
+	// Evidence: as in the constructor of t_mire_targeter.
+	assert(data.spell == k_spell_pathfinding);
 	for (i = 0; true; i++)
 	{
 		if (i >= t_creature_array::k_size)

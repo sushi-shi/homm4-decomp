@@ -76,8 +76,9 @@ void t_adv_prison::activate_trigger(t_army* army, t_adv_map_point const& point, 
 
 		creatures.add(m_hero, -1);
 		new_army->set_owner(army->get_owner_number());
-		new_army = frame->create_army(this, new_army, new_army);
-		new_army->trigger_events();
+		t_army* placed_army = frame->create_army(this, new_army, new_army);
+
+		placed_army->trigger_events();
 	}
 	destroy();
 }

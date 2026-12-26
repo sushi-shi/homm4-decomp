@@ -14,7 +14,9 @@ A function that differs from 2002 is our mistake or a change of Complete. A copy
 newest part of the note, in front of "; before: ", says how far it is:
 
     changed     "tried DATE: without the question for the expansion: equal"        Complete's own change is known; "compiled ...: equal" too
-                "changed: the version field is Complete's"                         said by hand, where the difference is accounted for
+                "changed: the version field is Complete's"                         said by hand, where a release or a class proves it Complete's
+    explained   "explained: compiled with a call whose answer nobody reads: equal"  a call, a block or a version of the debug build alone, which we
+                cannot write, so our source does not have it. A local that nothing reads goes into the source instead
     tried       "tried DATE: two locals more (+6), the loop from the back (one call too many)"      no form was equal, and no idea is left
     ideas       "tried DATE: ...; untried: the point as a temporary in the call", or words about the difference and no trial
     never       "not looked at", "-" or no note
@@ -49,7 +51,8 @@ from homm4.sema.function import Index, die
 
 PAGE = ROOT / "docs/todos/debug-forms.md"
 VERSIONS = ROOT / "config/retail/older-versions.tsv"
-EQUAL, CHANGED, TRIED, IDEAS, NEVER, CLASS, TABLE = STATES = ("equal", "changed", "tried", "ideas", "never", "class", "table")
+EQUAL, CHANGED, EXPLAINED, TRIED, IDEAS, NEVER, CLASS, TABLE = STATES = (
+    "equal", "changed", "explained", "tried", "ideas", "never", "class", "table")
 MEANING = {IDEAS: "looked at, with an idea that nobody compiled", NEVER: "never looked at", TRIED: "tried out, no idea left"}
 BEFORE = "; before: "
 #: Of a function that Complete copies into every caller, has folded with another or has left out.
@@ -101,8 +104,8 @@ class Function:
 def state(note: str) -> str:
     """How far a function is that differs from 2002, by its note. The newest part decides that tells of a trial."""
     parts = [part for part in note.split(BEFORE) if part not in ("", "-")]
-    if parts and parts[0].startswith("changed: "):
-        return CHANGED
+    if said := next((said for said in (CHANGED, EXPLAINED) if parts and parts[0].startswith(f"{said}: ")), ""):
+        return said
     if parts and UNTRIED.search(parts[0]):
         return IDEAS
     if not (told := [part for part in parts if not part.startswith(("not looked at", "not compiled again"))]):
@@ -305,12 +308,12 @@ def show(units: list[str], clue: str | None) -> int:
     if clue:
         known = {unit: hits for unit, own in known.items() if (hits := [one for one in own if one.state in MEANING and clue in one.form.clues])}
         units = units or list(known)
-    for unit in units or sorted(known, key=lambda unit: -sum(one.state not in (EQUAL, CHANGED) for one in known[unit])):
+    for unit in units or sorted(known, key=lambda unit: -sum(one.state not in (EQUAL, CHANGED, EXPLAINED) for one in known[unit])):
         own = known.get(unit, [])
         count = Counter(one.state for one in own)
         rest = sum(count[what] for what in MEANING)
         if units or rest:
-            print(f"{unit}: {count[EQUAL]} equal to 2002, {count[CHANGED]} changed by Complete, {rest} open")
+            print(f"{unit}: {count[EQUAL]} equal to 2002, {count[CHANGED]} changed by Complete, {count[EXPLAINED]} explained, {rest} open")
         for one in own if units else ():
             if one.state in (*MEANING, CLASS):
                 print(f"  {one.state:<6}{one.title}\n        {line(one)}\n        {one.newest or '-'}")
@@ -325,7 +328,8 @@ def sums(known: dict[str, list[Function]]) -> str:
     count = Counter(one.state for own in known.values() for one in own)
     whole, rest = count.total(), sum(count[what] for what in MEANING)
     lines = sum(one.form.rule == "line" for own in known.values() for one in own)
-    return (f"{whole - count[CLASS] - count[TABLE]:,} functions that 2002 has too: {count[EQUAL]:,} equal (in {lines} an assertion stands on another line), {count[CHANGED]:,} changed since, {rest:,} open "
+    return (f"{whole - count[CLASS] - count[TABLE]:,} functions that 2002 has too: {count[EQUAL]:,} equal (in {lines} an assertion stands on another line), {count[CHANGED]:,} changed since, "
+            f"{count[EXPLAINED]:,} explained by something of the debug build alone, {rest:,} open "
             f"({', '.join(f'{count[what]} {meaning}' for what, meaning in MEANING.items())}); "
             f"made by the compiler and otherwise: {count[CLASS]} for a class, {count[TABLE]} for a variable")
 
@@ -353,11 +357,12 @@ def write() -> int:
         "and this page again with the command above. `homm4 sema open UNIT` shows one unit with its objects as they are.", "",
         "| Functions that 2002 has too | |", "| --- | ---: |",
         f"| equal to 2002: the size and every call | {count[EQUAL]:,} |",
-        f"| changed by Complete, or in the branch of 2002 alone: compiled so it was equal, or the difference is accounted for | {count[CHANGED]:,} |",
+        f"| changed by Complete: compiled without the change it was equal, or a release or a class proves it | {count[CHANGED]:,} |",
+        f"| [explained](#explained): equal to 2002 with something of the debug build alone, so it is not in our source | {count[EXPLAINED]:,} |",
         *(f"| open: {meaning} | {count[what]:,} |" for what, meaning in MEANING.items()),
         f"| of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) "
         f"| {sum(doubtful(one) for own in known.values() for one in own):,} |",
-        f"| of all these, with other parameters or another result in 2002: {other[EQUAL]} equal, {other[CHANGED]} changed by Complete, "
+        f"| of all these, with other parameters or another result in 2002: {other[EQUAL]} equal, {other[CHANGED]} changed by Complete, {other[EXPLAINED]} explained, "
         f"{sum(other[what] for what in MEANING)} open ({other[NEVER]} never looked at) | {other.total():,} |",
         f"| made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | {count[CLASS]:,} |",
         f"| initializers of variables that differ, most often tables with other entries; not looked at one by one | {count[TABLE]:,} |",
@@ -380,6 +385,10 @@ def write() -> int:
         lines += ["", f"## {unit}", ""]
         for one in own:
             lines += [f"- **{one.state}** `{one.title}`<br>{cell(line(one))}" + (f"<br>{cell(one.newest)}" if one.newest not in ("", "-") else "")]
+    if traces := sorted((one for own in known.values() for one in own if one.state == EXPLAINED), key=lambda one: (unit_of(one), one.title)):
+        lines += ["", "## Explained", "", "The debug build has a call, a block or a version of its own that the releases before and after it do not have, or a "
+                  "word that no program shows. We know the length and the place, not what it said, so it is not in our source.", "",
+                  *(f"- `{one.title}` ({unit_of(one)}): {cell(one.newest.removeprefix(f'{EXPLAINED}: '))}" for one in traces)]
     if doubt := sorted((one for own in known.values() for one in own if doubtful(one)), key=lambda one: (unit_of(one), one.title)):
         lines += ["", "## Doubt: called a change of Complete, but 1.1 has the code", "",
                   f"In {len(doubt)} of the {count[CHANGED]:,} functions that Complete changed by their notes, the program of July 2002 has Complete's code to the byte. "

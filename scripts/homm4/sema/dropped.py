@@ -92,7 +92,7 @@ def collect() -> tuple[Counter[str], list[Dropped]]:
         for own in pool.map(of_2002, units, chunksize=4):
             for name, equal in own.items():
                 debug[name] = debug.get(name, False) or equal
-    notes = {plain(one.form.name): f"{one.state}: {one.newest.removeprefix('changed: ')}".rstrip(": -")
+    notes = {plain(one.form.name): f"{one.state}: {one.newest.removeprefix(f'{one.state}: ')}".rstrip(": -")
              for one in open_forms.collect(units) if one.state != open_forms.EQUAL}
     mac = {plain(row["name"]) for row in tsv.read(RETAIL / "mac-pairs.tsv")}
     other, found = programs(), []
@@ -119,13 +119,18 @@ def lines(found: list[Dropped], witness: str) -> list[str]:
     return [line for unit, own in sorted(units.items(), key=lambda item: (-len(item[1]), item[0]))
             for line in (f"**{unit}**, {len(own)}", "",
                          *(f"- `{text[one.name]}` {one.size}/{one.relocations}" + (f": {open_forms.cell(one.why)}" if one.why else "")
-                           for one in sorted(own, key=lambda one: f"{open_forms.CHANGED}: " in one.why)), "")]
+                           for one in sorted(own, key=known)), "")]
+
+
+def known(one: "Dropped") -> bool:
+    """Whether its note says why 2002 has another form."""
+    return one.why.startswith((f"{open_forms.CHANGED}: ", f"{open_forms.EXPLAINED}: "))
 
 
 def write() -> int:
     count, found = collect()
     by, held = Counter(one.witness for one in found), placeholders()
-    settled = sum(one.witness == DIFFERS and f"{open_forms.CHANGED}: " in one.why for one in found)
+    settled = sum(one.witness == DIFFERS and known(one) for one in found)
     lacking = [row for row in tsv.read(tables.ABSENT) if row["verdict"] in ("not determinable", "open")]
     page = [
         "<!-- Written by `homm4 sema dropped --write-readme`; do not edit. -->", "# Functions that LINK drops", "",
@@ -141,8 +146,8 @@ def write() -> int:
         "\"The same size and calls\" is the size of the unoptimized build and the places of its calls, not the code. 160/4 behind a name means",
         "160 bytes and 4 relocations in our object, and LINK sorts by these two.", "",
         "## Other in 2002", "",
-        f"Each is a form that the developers did not write, or a change of Complete. For {settled} of the {by[DIFFERS]} the change is known",
-        "(\"changed\"): they were compiled without it and were equal, or the difference is accounted for. The others stand first in their unit.",
+        f"Each is a form that the developers did not write, or a change of Complete. For {settled} of the {by[DIFFERS]} the reason is known",
+        "(\"changed\" or \"explained\"): they were compiled without it and were equal, or the difference is accounted for. The others stand first in their unit.",
         "", *lines(found, DIFFERS),
         "## Not in 2002", "",
         "New in Complete, or renamed, or not there at all: a member that we wrote and nobody calls. The compiler writes an inline function",

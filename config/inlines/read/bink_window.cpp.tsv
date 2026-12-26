@@ -5,7 +5,7 @@ get_bink_resource_name(std::string)	ea3011ad7a6a	equal to 2002
 t_bink_window::cleanup()	6a99ab7e7417	equal to 2002
 t_bink_window::on_animation_end()	75009d37e923	equal to 2002
 t_bink_window::on_close()	8d7d22302078	equal to 2002
-t_bink_window::on_idle()	bb391f9b38de	2002 tests one bool member more behind is_finished_playing(), in front of on_animation_end; the game does not have it; compiled so: equal
+t_bink_window::on_idle()	82a037f11487	equal to 2002: m_loops is asked twice, in front of is_finished_playing() and behind it. The optimizer drops the second question, so 1.0 to Complete have one. The constructor and all other functions of the class are equal, so it is no member that Complete lacks; m_is_first_film has the same length but is not exact in 1.1 and Complete
 t_bink_window::open(std::string, const t_screen_point &, int, bool, bool, int)	d5d4c4fd6ac5	equal to 2002
 t_bink_window::paint(t_paint_surface &)	cdfeb622969f	equal to 2002
 t_bink_window::t_bink_window(t_screen_point, std::string, std::string, t_window *, int, bool, bool, int)	b0045c6019ec	equal to 2002

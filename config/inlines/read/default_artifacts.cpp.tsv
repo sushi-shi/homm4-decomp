@@ -89,7 +89,7 @@ get_staff_of_the_witch_king()	9ffd85ba3878	read twice: Fireball is missing in th
 get_statue(int)	4b9d38c4a6b5	read beside 2002, nothing lost
 get_statue_piece(int, int)	f912d4b78735	read beside 2002, nothing lost
 get_summoning_scarab()	e598bf5880a2	read beside 2002, nothing lost
-get_supreme_artifact(t_town_type, t_spell, t_spell)	7ca9c2aa4423	compiled with if (... != k_alignment_opposed) continue; in the loop over the towns, too: equal. With it the game's code is not met
+get_supreme_artifact(t_town_type, t_spell, t_spell)	2d1aa3ce08a6	equal to 2002, and exact: if (... != k_alignment_opposed) continue; in the loop over the towns, too, with the variable declared in front of that loop. With the declaration in the for the inliner expands the last destructor in Complete
 get_sword(int, int)	ad5f1001b1f9	read beside 2002, nothing lost
 get_terrain(t_terrain_type)	d27aeb866402	read beside 2002, nothing lost
 get_tiger_armor()	5f788eba0a6d	read beside 2002, nothing lost

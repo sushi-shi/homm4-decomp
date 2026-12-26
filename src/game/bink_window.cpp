@@ -102,7 +102,7 @@ void t_bink_window::on_idle()
 		}
 		m_is_first_film = false;
 	}
-	else if (!m_loops && m_bink_wrapper.is_finished_playing())
+	else if (!m_loops && m_bink_wrapper.is_finished_playing() && !m_loops)
 		on_animation_end();
 }
 

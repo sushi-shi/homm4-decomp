@@ -7,7 +7,7 @@ t_bink_wrapper::get_bink_rect() const	9cafc0fe1ca5	size and calls equal to 2002
 t_bink_wrapper::get_dirty_screen_rects(std::list<t_screen_rect> &) const	c8d713264e63	size and calls equal to 2002
 t_bink_wrapper::get_total_time()	b910146e92d1	size and calls equal to 2002
 t_bink_wrapper::next_frame()	da4d3136fac4	size and calls equal to 2002
-t_bink_wrapper::open_bink_stream(bool, int, bool, int)	393cab1159cd	2002 has one store more behind next_frame, a local with 0 that nothing reads fits (7 bytes); the game does not have it; compiled so: equal
+t_bink_wrapper::open_bink_stream(bool, int, bool, int)	393cab1159cd	tried 2026-12-26: one local of 4 bytes with a constant behind next_frame(), which nothing reads, is equal to 2002 and exact in 1.1 and Complete; its name is not known. m_is_new_frame = true there is exact, too, but one byte longer than 2002, since the next load takes another register; every other member with true or false, in front of the call and behind it, is not exact; untried: none
 t_bink_wrapper::pause()	eced2e6161f9	size and calls equal to 2002
 t_bink_wrapper::reset_vars()	03fa93d6bafa	size and calls equal to 2002
 t_bink_wrapper::resume()	802285157680	size and calls equal to 2002

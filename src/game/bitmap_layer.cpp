@@ -1170,6 +1170,7 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 					break;
 				case 3:
 				{
+					int const            k_max_pairs = 4; // that a pass blends: eight pixels, with four bytes of alpha
 					unsigned char const* alpha_ptr = alpha_mask + (offset >> 1);
 
 					if (offset & 1)
@@ -1209,10 +1210,9 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 					int pairs = count;
 
-					// A pass blends up to four pairs: eight pixels, with four bytes of alpha.
 					while (count)
 					{
-						if (count < 4)
+						if (count < k_max_pairs)
 						{
 							alpha = 0;
 							memcpy(&alpha, alpha_long, count);
@@ -1263,7 +1263,10 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 						background = *dest_pair;
 						pixels = alpha_blend16(background & 0xffff, palette[(source_high >> 16) & 0xff], (alpha >> 24) & 0xf);
-						pixels |= alpha_blend16(background >> 16, palette[source_high >> 24], alpha >> 28) << 16;
+
+						int blend = alpha_blend16(background >> 16, palette[source_high >> 24], alpha >> 28);
+
+						pixels |= blend << 16;
 						*dest_pair = pixels;
 						count--;
 						if (count <= 0)

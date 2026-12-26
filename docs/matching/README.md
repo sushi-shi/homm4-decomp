@@ -377,7 +377,23 @@ column is what the debug build has more, unless it says otherwise:
 | calls that no release has | a block under `#ifdef _DEBUG` | `t_town::initialize` |
 | 9 bytes, `mov reg, 1`, `test`, `je`, and the next load takes another register | a condition that is always true: `while (true)`, `&& true` | every endless loop |
 | a comparison and its own `return false` | one that never holds: an `unsigned` below 0, or a value that both branches in front have asked already | not settled, `t_linkage_data::read_from_map` |
+| 2 to 7 bytes for each block, no call | the function leaves early, `if (width != 800 && ...) return DDENUMRET_OK;`, where ours puts the rest into a block. The condition is turned and ends with the value and a jump | `check_display_mode_bits` |
+| 7 bytes, and 1 more where it is negated or multiplied | a constant with a name that is no `const`: `int distance = 3;`, then `x = -distance` | `t_combat_obstacle_placer::place_obstacle` |
+| 6 bytes at a comparison with a call | the answer has a name first, `int other = b.get_depth(); if (depth < other)` | `set_drawing_order` |
+| 6 bytes in front of the constructor of a small struct | `t_point_2d a(0, 0)` for `a`: each 0 is a push of 2 bytes | `compute_next_waypoint` |
+| the length of a whole expression | it stands there a second time, and we use the local or the member that has its value. The optimizer keeps one | `compute_next_waypoint` |
 | 3, 6 or 9 bytes, more or less | other names of locals, [see above](#statements-that-the-release-code-cannot-show): `homm4 sema frame` | constructor of `t_compound_object_model` |
+
+**The order of statements.** `/Od` gives each statement the next of EAX, ECX and EDX, and some instructions are shorter with EAX: `and al, 1` has
+2 bytes, `and cl, 1` 3; `and eax, 0xff` 5, `and ecx, 0xff` 6; `add eax, 0x1000` and `mov eax, [global]` 5, with the others 6. So one byte more
+here and one byte less there is an order: a statement stands at another place. The release hides it, because it merges the stores and
+turns statements that do not touch each other (`t_army::init`, `auto_arrange`).
+
+**All of it at once.** A form can cost Complete's code in part and be exact as a whole. In `compute_next_waypoint` the `const_iterator` alone
+takes too much of the budget for expanded calls, and points that are built without their two zeros give it back. In `place_obstacle` one
+variable for both loops is not exact, together with the name for the distance it is. So combine what settles a place alone before you give it up.
+`homm4 sema climb FUNCTION` does that: it makes all single changes that it knows, measures them in one compile, joins those that settle
+different places, and compiles what is equal for Complete.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:

@@ -719,22 +719,22 @@ void t_combat_obstacle_placer::execute()
 		return;
 
 	t_combat_obstruction_finder finder(m_battlefield, m_is_siege);
-	// Dead in retail (never used): offset and last_offset.
+	// Dead in retail (never used): offset and old_offset.
 	//
 	// Evidence: the debug build makes three points here and uses one of them. The names
 	// of the other two are ours.
 	t_map_point_2d              offset;
-	t_map_point_2d              last_point(-1, -1);
-	t_map_point_2d              last_offset(-1, -1);
+	t_map_point_2d              old_point(-1, -1);
+	t_map_point_2d              old_offset(-1, -1);
 
 	while (finder.find_obstruction(point))
 	{
 		t_combat_path path;
 
-		assert(!(point == last_point));
-		if (point == last_point)
+		assert(!(point == old_point));
+		if (point == old_point)
 			break;
-		last_point = point;
+		old_point = point;
 		finder.get_path(point, path);
 		if (path.empty())
 			return;

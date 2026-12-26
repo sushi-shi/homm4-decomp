@@ -2827,7 +2827,9 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 	}
 	case k_building_treasury:
 		// Retail bug: the 1 should be taken from the power.
-		result += m_player->get_material_value(k_gold) * pow(1.1, 1.0 / 7.0) - 1.0;
+		t_player const* player = m_player;
+
+		result += player->get_material_value(k_gold) * pow(1.1, 1.0 / 7.0) - 1.0;
 		break;
 	}
 	return result;

@@ -283,21 +283,21 @@ void t_buy_building_window::create_buttons(t_window* parent)
 {
 	t_town_type         town_type = m_town->get_type();
 	t_help_block const& help = get_help_block("town_hall");
-	t_button_info       buttons[k_button_count];
+	t_button_info       button_info[k_button_count];
 	int                 i;
 
 	for (i = 0; i < k_button_count; i++)
 	{
-		buttons[i].building = k_building_none;
-		buttons[i].state = k_state_none;
+		button_info[i].building = k_building_none;
+		button_info[i].state = k_state_none;
 	}
-	set_button_state(buttons, m_town, k_common_buttons, ELEMENTS_OF(k_common_buttons));
-	set_button_state(buttons, m_town, k_town_buttons[town_type].data, k_town_buttons[town_type].size);
+	set_button_state(button_info, m_town, k_common_buttons, ELEMENTS_OF(k_common_buttons));
+	set_button_state(button_info, m_town, k_town_buttons[town_type].data, k_town_buttons[town_type].size);
 
 	t_bitmap_layer const* frame = m_bitmaps->find("frame");
-	t_screen_point        frame_point = frame->get_rect().top_left();
-	t_bitmap_layer const* layer = m_bitmaps->find("thumbnail");
-	t_screen_point        icon_point = layer->get_rect().top_left() - frame_point;
+	t_screen_point        frame_origin = frame->get_rect().top_left();
+	t_bitmap_layer const* thumbnail = m_bitmaps->find("thumbnail");
+	t_screen_point        icon_point = thumbnail->get_rect().top_left() - frame_origin;
 	t_bitmap_layer const* cannot_build = m_bitmaps->find("cannot build");
 	t_bitmap_layer const* bars[k_button_state_count - 1]; // none has no bar
 
@@ -313,7 +313,7 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	int                   row_steps[k_button_rows];
 	int                   row_starts[k_button_rows];
 	t_bitmap_layer const* rows[k_button_rows];
-	int                   spacing;
+	int                   free_width;
 
 	for (i = 0; i < k_button_rows; i++)
 	{
@@ -322,64 +322,64 @@ void t_buy_building_window::create_buttons(t_window* parent)
 	}
 	for (i = 0; i < k_button_count; i++)
 	{
-		if (buttons[i].state != k_state_none)
+		if (button_info[i].state != k_state_none)
 			row_counts[i / k_button_columns]++;
 	}
 	for (i = 0; i < k_button_rows; i++)
 	{
-		spacing = rows[i]->get_width() - k_button_columns * frame->get_width();
-		row_steps[i] = spacing / (k_button_columns - 1) + frame->get_width();
+		free_width = rows[i]->get_width() - k_button_columns * frame->get_width();
+		row_steps[i] = free_width / (k_button_columns - 1) + frame->get_width();
 		row_starts[i] =
 			(rows[i]->get_width() - frame->get_width() - row_steps[i] * (row_counts[i] - 1)) / 2;
 	}
 
-	t_screen_point  position;
+	t_screen_point  button_position;
 	t_screen_rect   rect;
 	t_town_building building;
 	int             row;
-	t_window*       image;
+	t_window*       released_image;
 	t_window*       window; // the parent keeps each of them
 	t_screen_rect   text_rect = m_bitmaps->find("building_text")->get_rect();
 
 	for (i = 0; i < k_button_count; i++)
 	{
-		if (buttons[i].state == k_state_none)
+		if (button_info[i].state == k_state_none)
 			continue;
 
-		building = buttons[i].building;
+		building = button_info[i].building;
 
 		t_building_traits const& traits = get_traits(town_type, building);
 		t_button*                button;
 		t_text_window*           text_window;
 
 		row = i / k_button_columns;
-		position = rows[row]->get_rect().top_left();
-		position.x += row_steps[row] * (i % k_button_columns) + row_starts[row];
-		button = new t_button(position, parent);
+		button_position = rows[row]->get_rect().top_left();
+		button_position.x += row_steps[row] * (i % k_button_columns) + row_starts[row];
+		button = new t_button(button_position, parent);
 		rect = frame->get_rect() - frame->get_rect().top_left();
-		image = new t_window(rect, k_invisible, button);
-		window = new t_bitmap_layer_window(frame, -frame->get_rect().top_left(), image);
+		released_image = new t_window(rect, k_invisible, button);
+		window = new t_bitmap_layer_window(frame, -frame->get_rect().top_left(), released_image);
 
 		t_bitmap_layer const* icon = m_building_icons->find(traits.layer_name);
 
-		window = new t_bitmap_layer_window(icon, icon_point, image);
-		switch (buttons[i].state)
+		window = new t_bitmap_layer_window(icon, icon_point, released_image);
+		switch (button_info[i].state)
 		{
 		case k_state_disabled:
 		case k_state_not_possible:
 		case k_state_too_expensive:
-			window = new t_bitmap_layer_window(cannot_build, -frame_point, image);
+			window = new t_bitmap_layer_window(cannot_build, -frame_origin, released_image);
 			break;
 		}
 
-		t_bitmap_layer const* bar = bars[buttons[i].state - 1];
-		t_window*             bar_window = new t_bitmap_layer_window(bar, -frame_point, image);
+		t_bitmap_layer const* bar = bars[button_info[i].state - 1];
+		t_window*             bar_window = new t_bitmap_layer_window(bar, -frame_origin, released_image);
 
 		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect - bar->get_rect().top_left(), bar_window,
 		                                traits.name, t_pixel_24(0, 0, 0));
 		text_window->set_center_horizontal();
 		text_window->set_center_vertical();
-		switch (buttons[i].state)
+		switch (button_info[i].state)
 		{
 		case k_state_built:
 			set_help(button, help, "gold_bar");
@@ -400,16 +400,16 @@ void t_buy_building_window::create_buttons(t_window* parent)
 			set_help(button, help, "green_bar");
 			break;
 		}
-		image->set_size_from_children();
-		button->set_released_image(image);
-		if (buttons[i].state == k_state_disabled)
+		released_image->set_size_from_children();
+		button->set_released_image(released_image);
+		if (button_info[i].state == k_state_disabled)
 			button->set_click_handler(add_2nd_argument(
-				bound_handler(*this, &t_buy_building_window::disabled_building_click), int(buttons[i].building)));
+				bound_handler(*this, &t_buy_building_window::disabled_building_click), int(button_info[i].building)));
 		else
 			button->set_click_handler(
-				add_2nd_argument(bound_handler(*this, &t_buy_building_window::building_click), int(buttons[i].building)));
+				add_2nd_argument(bound_handler(*this, &t_buy_building_window::building_click), int(button_info[i].building)));
 		button->set_right_click_handler(
-			add_2nd_argument(bound_handler(*this, &t_buy_building_window::describe_building), int(buttons[i].building)));
+			add_2nd_argument(bound_handler(*this, &t_buy_building_window::describe_building), int(button_info[i].building)));
 	}
 }
 

@@ -293,6 +293,9 @@ void request_player(t_adventure_map& map, t_player const* player, bool always)
 
 	if (!always && number == map.get_local_player_number())
 		return;
+	// Evidence: three calls and an assertion in the debug build, with room for the jump of &&
+	// behind the first; the calls are those of the next statement.
+	assert(map.get_map_window() != 0 && map.get_map_window()->get_frame() != 0);
 
 	t_adventure_frame*  frame = map.get_map_window()->get_frame();
 	t_player_info_hider hider(*frame);
@@ -949,7 +952,9 @@ void t_adventure_ai::reinforce_threatened_town(t_counted_ptr<t_town> town)
 VA(0x0047cbd0, 0x4b4)
 void t_adventure_ai::calculate_threat()
 {
-	t_adventure_path_finder finder(m_map); // Dead in retail (never used)
+	std::vector<t_counted_ptr<t_player> > const& players = m_map.get_players(); // Dead in retail (never used)
+	int                                          count = players.size();        // Dead in retail (never used)
+	t_adventure_path_finder                      finder(m_map);                 // Dead in retail (never used)
 
 	finder.set_path_type(k_path_search_14);
 

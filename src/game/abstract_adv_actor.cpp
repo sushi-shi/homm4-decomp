@@ -7,6 +7,10 @@
 #include <stdlib.h>
 
 #include "abstract_adv_object_visitor.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information calls t_conversion_cache_data<t_animation_24, t_animation> ambiguous, as the
+// original does.
+#include "abstract_bitmap.h"
 #include "adv_actor_model.h"
 #include "adv_object_flag.h"
 #include "animation_cache.h"

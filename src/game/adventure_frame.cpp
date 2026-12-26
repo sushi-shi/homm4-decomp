@@ -3908,6 +3908,12 @@ t_adventure_map_window* t_adventure_frame::get_map_window() const
 VA(0x004bdf30, 0x11e)
 void t_adventure_frame::set_army_mode(bool army_mode)
 {
+	// Dead in retail (never used).
+	//
+	// Evidence: the debug build calls the constructor of a local of 4 bytes here and never uses it.
+	// Which list the iterator belonged to is our guess.
+	std::list<t_counted_ptr<t_army> >::iterator i;
+
 	m_army_mode = army_mode;
 	if (army_mode)
 	{

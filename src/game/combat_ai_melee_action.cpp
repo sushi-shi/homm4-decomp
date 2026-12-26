@@ -81,8 +81,8 @@ static int get_alternate_move_time(t_combat_creature const& creature, t_map_poin
 		return (path[0].cost + movement - 1) / movement;
 	}
 
-	// Evidence: the debug build asks for the size once more here and keeps it, without a local of its
-	// own. That it is the first value of this one is our reading.
+	// Evidence: the debug build asks for the size once more here and keeps it, without a local of
+	// its own. That it is the first value of this one is our reading.
 	int turns = path.size(); // Dead in retail (never read)
 
 	if (i == path.size())

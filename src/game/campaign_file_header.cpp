@@ -2,6 +2,10 @@
 
 // Evidence: in the debug build <iostream> is read in front of the header of the class.
 #include <fstream>
+// FLAGGED FOR CLEANUP (accepted for 100%): the source uses assert(), but nothing proves the line.
+// With it the type information calls t_ptr_cache_data<t_campaign_file> ambiguous, as the original
+// does.
+#include <assert.h>
 #include <iostream>
 #include <string.h>
 #include <time.h>

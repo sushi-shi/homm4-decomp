@@ -315,13 +315,18 @@ homm4 sema open --clue param                    # the open functions with one of
 homm4 sema open --write-readme                  # the page again, after notes or sources have changed
 ```
 
-**Trying forms.** Two commands do the work, and neither changes `src/` or `include/`:
+**Trying forms.** These commands do the work, and none of them changes `src/` or `include/`:
 
 ```sh
 homm4 sema forms get_value > /tmp/value.forms   # the definition as the first form of a file; write more behind lines `//// NAME`
 homm4 sema forms get_value /tmp/value.forms     # hundreds of forms in one compile: how far each is from 2002, and which are exact, too
+homm4 sema forms get_value --climb              # makes the forms itself: every single change of the text, and joins of those that settle a place
 homm4 sema frame get_value                      # which locals lay within 0x80 bytes of EBP in 2002, by the mentions between two calls
 ```
+
+`--climb` takes a minute and finds what is one or two spellings away: a name for a part, an early `return`, a loop of another kind, a local that
+nothing reads. It cannot invent a call that we do not know or two changes that only fit together, so read the distances
+as a sentence as well, see below. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
 
 `sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
 other side: another name, another scope, or a variable used twice. With what it says about all locals the names can be worked out
@@ -378,14 +383,17 @@ column is what the debug build has more, unless it says otherwise:
 | 6 bytes, 7 with a constant, 11 for a struct of 8 bytes | a copy or a local that nothing reads | `t_resource_file_dir::allocate` |
 | 26 or 29 bytes and more, one call | an assertion: its line, its file and its text are pushed | `on_terrain_changed` of the small map |
 | calls that no release has | a block under `#ifdef _DEBUG` | `t_town::initialize` |
+| a call that no release has, and no assertion | a function of the unit that has no effect and that nobody calls; its answer goes into a local that nobody reads | `ai_value_of_magic_skill_increase` calls `ai_value_of_additional_hit_points` |
 | 9 bytes, `mov reg, 1`, `test`, `je`, and the next load takes another register | a condition that is always true: `while (true)`, `&& true` | every endless loop |
 | a comparison and its own `return false` | one that never holds: an `unsigned` below 0, or a value that both branches in front have asked already | not settled, `t_linkage_data::read_from_map` |
 | 2 to 7 bytes for each block, no call | the function leaves early, `if (width != 800 && ...) return DDENUMRET_OK;`, where ours puts the rest into a block. The condition is turned and ends with the value and a jump | `check_display_mode_bits` |
 | 7 bytes, and 1 more where it is negated or multiplied | a constant with a name that is no `const`: `int distance = 3;`, then `x = -distance` | `t_combat_obstacle_placer::place_obstacle` |
+| 5 bytes at a question for the size of a text or a container | `if (!text.empty())` for `if (text.size() != 0)`. An `int` for the size gives the same 5 bytes, but the compiler of the Chinese edition refuses it | `t_spellbook_detail_window::set_spell` |
 | 6 bytes at a comparison with a call | the answer has a name first, `int other = b.get_depth(); if (depth < other)` | `set_drawing_order` |
 | 6 bytes in front of the constructor of a small struct | `t_point_2d a(0, 0)` for `a`: each 0 is a push of 2 bytes | `compute_next_waypoint` |
 | the length of a whole expression | it stands there a second time, and we use the local or the member that has its value. The optimizer keeps one | `compute_next_waypoint` |
 | one call, and 24, 25 or 29 bytes between a call and it (3 fewer below line 128) | an assertion about the answer of that call: compared with 0, with a local, or a `bool` | `t_combat_ai_melee_action::perform_action` |
+| two calls with 18 and 24 bytes in front, for an element of an array of counted pointers | `assert(m_cursors[index].window != 0)`: the 0 is pushed, and `operator!=` of `t_counted_ptr` answers with a `bool` | `t_battlefield::get_melee_cursor` |
 | 4 to 6 bytes fewer | the answer of a call is used in the condition and has no name | `t_combat_obstacle_placer::examine` |
 | 3 bytes fewer at the end of a loop | `break` where ours has `continue`, or an `else` | `process_arriving_caravans_generate_external_armies` |
 | 3, 6 or 9 bytes, more or less | other names of locals, [see above](#statements-that-the-release-code-cannot-show): `homm4 sema frame` | constructor of `t_compound_object_model` |
@@ -394,12 +402,44 @@ column is what the debug build has more, unless it says otherwise:
 2 bytes, `and cl, 1` 3; `and eax, 0xff` 5, `and ecx, 0xff` 6; `add eax, 0x1000` and `mov eax, [global]` 5, with the others 6. So one byte more
 here and one byte less there is an order: a statement stands at another place. The release hides it, because it merges the stores and
 turns statements that do not touch each other (`t_army::init`, `auto_arrange`).
+An assertion counts in this order, too: each load of its condition takes a register, and the assertion itself one more. So one byte at an
+`add reg, 0x2000` or `and reg, 0xff` far behind an assertion can say that its condition has the right length and the wrong number of loads:
+`cmp [local], 0` takes 6 bytes with its jump and no register, `assert(false)` 6 and one, a member 9 and one (`overflow_compress`,
+`underflow_compress`).
 
 **All of it at once.** A form can cost Complete's code in part and be exact as a whole. In `compute_next_waypoint` the `const_iterator` alone
 takes too much of the budget for expanded calls, and points that are built without their two zeros give it back. In `place_obstacle` one
 variable for both loops is not exact, together with the name for the distance it is. So combine what settles a place alone before you give it up:
 write each single change as a form of its own, measure them with `homm4 sema forms`, join those that settle different places, and go on
 from the nearest one. That way a change is found whose use shows only behind another one.
+
+**The distances as a sentence.** Between two calls of 2002 stand the rest of the first one, whole statements, and what the second one
+needs. Take the known parts off, and what is left is often one statement. The table is for a frame below 0x80; a local beyond it costs 3
+bytes more for each use.
+
+| Bytes | What they are |
+|---|---|
+| 5 | the call itself |
+| 3 | `add esp` behind a function that is no member, or `mov [local], eax`: its answer is kept |
+| 4, 2 | an argument from a local or its address; a small number |
+| 3, 6, 9 | `this` for a function: a local; a member below 0x80, by its address; one beyond 0x80 |
+| 2 | `mov ecx, eax`: a function of the answer in front |
+| 0 | a static function without arguments behind a statement |
+| 4, 9 | a question about the answer as a number or a pointer; as a `bool`, both with the jump |
+| 5 | a comparison of the answer with a local, with the jump |
+| 7, 8, 12 | `f() && g()`, `f() \|\| g()` between the two calls, for a local `this`: the answer of `f` against 0; against a small number; as a `bool` |
+| 6, 9, 8 | `if (local == 3)`; the same with a member; two locals; each with the jump |
+| 17 | line, file and text of an assertion and the jump over it; 14 below line 128 |
+| 7, 10 | a number stored in a local; in a member beyond 0x80 |
+| 16 | `index-- > 0` with its jump; 18 as `if (index-- <= 0) break;`, a loop ends 2 bytes later with the jump back |
+| 8 at the start, and the frame 4 larger | the constructor of a local that nothing uses: `std::list<...>::iterator i;` (`t_adventure_frame::set_army_mode`) |
+| 18 | the four constants of a `dynamic_cast` and a local pointer |
+
+An assertion is found from its end: 15 bytes and a question in front of a call, and 3 of `add esp` in front of the next. The test says of
+which kind the answer is, and the bytes in front of the call before say on what it was asked. With that, look for the functions of that
+kind in `config/symbols/shapes.tsv`. Five functions of combat were settled so on 26 December, after a search over all changes of one
+statement had found nothing: it cannot invent a call. More than one form can have the length, so write beside the assertion
+when the words are ours.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:

@@ -8,6 +8,10 @@
 #include <stdlib.h>
 #include <vector>
 
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. The guards of the
+// static variables at the end of .bss have names with numbers, and two numbers more give the
+// original's order.
+#include "abstract_town.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"

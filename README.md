@@ -19,7 +19,7 @@ authoritative. Supply your own executables.
 **Windows `heroes4.exe`: 100.00% matched (MAX)**
 
 - Functions exact: 23,570 / 23,570 (100.00%), 100.00% of the code by size
-- Not solved: 2 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
+- Not solved: 3 of them are exact only through a [flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler
 - Linked executable: 15.54% of the file identical to the original at the same offsets (1,070,338 / 6,885,376 bytes; sizes differ: `.text`, `.data`), linked 2026-12-26
 
 <details><summary>Details</summary>
@@ -28,7 +28,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,569 |   99.99% | last measured score                            |
+| CUR   |          23,570 |  100.00% | last measured score                            |
 | MAX   |          23,570 |  100.00% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-26): each section byte for byte at the same file offset, so one
@@ -103,7 +103,6 @@ optional. Supply your own copies; sizes and SHA-256 hashes are pinned in
 - `heroes4.exe`: English Complete 3.0 from GOG (VC6 SP5, zlib with SP3, Dec 2002)
 - `heroes4.exe`: Traditional Chinese Complete 3.0 (VC6 without a service pack), a [second target](docs/matching/second-target.md)
 - `heroes4.exe`: Simplified Chinese 1.1 (VC6)
-=======
 - `heroes4.exe`: English 2.2 (VC6 SP5). It tells `homm4 mac` what changed between the versions
 - `Heroes 4.pef`: 2.2.2 for the Mac, PowerPC (CodeWarrior). It shows [helpers that it still calls](docs/matching/mac-program.md)
 - `campaign_editor.exe`: the editor of Complete 3.0 from GOG (VC6 SP5), which has

@@ -2423,14 +2423,14 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	if (dialog->run_modal() == 0)
 		return false;
 
-	std::string  file_name = dialog->get_file_name();
+	std::string  name = dialog->get_file_name();
 	std::filebuf file;
-	std::string  text;
+	std::string  message;
 
-	if (file.open(file_name.c_str(), std::ios::out | std::ios::binary) == 0)
+	if (file.open(name.c_str(), std::ios::out | std::ios::binary) == 0)
 	{
-		text = replace_keywords(k_text_open_failure, "%file_name", file_name);
-		ok_dialog(text);
+		message = replace_keywords(k_text_open_failure, "%file_name", name);
+		ok_dialog(message);
 		return false;
 	}
 	map->clear_path();
@@ -2450,7 +2450,7 @@ bool write_saved_game(t_window* parent, t_adventure_map* map, t_saved_combat* co
 	{
 		// Retail bug: the text has the keyword %file_name, so the player reads that word and not
 		// the name.
-		ok_dialog(replace_keywords(k_text_open_failure, "%file", file_name));
+		ok_dialog(replace_keywords(k_text_open_failure, "%file", name));
 	}
 	progress->close();
 	t_game_application::set_cursor_visible(true);

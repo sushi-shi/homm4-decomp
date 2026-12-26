@@ -83,8 +83,12 @@ void t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const& bitm
 	m_bitmap = bitmaps->begin()[frame].get();
 	m_frame = frame;
 	point = get_screen_rect().top_left();
+
+	// Chosen for the match, not proven: 2002 copies the point here; the name is ours.
+	t_screen_point position = point;
+
 	m_origin = rect.top_left();
-	rect = get_parent()->to_client(rect + point);
+	rect = get_parent()->to_client(rect + position);
 	move(rect);
 	set_visible(was_visible);
 	get_parent()->update_size();

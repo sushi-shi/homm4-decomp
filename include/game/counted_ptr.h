@@ -165,9 +165,7 @@ template <class t_type>
 class t_counted_const_ptr : public t_counted_ptr_base
 {
 public:
-	t_counted_const_ptr()
-	{
-	}
+	t_counted_const_ptr();
 	t_counted_const_ptr(t_type const* object);
 	t_counted_const_ptr(t_counted_ptr<t_type> const& other);
 	t_counted_const_ptr(t_counted_const_ptr const& other);
@@ -182,6 +180,14 @@ public:
 	t_type const* operator->() const;
 	t_type const& operator*() const;
 };
+
+// Evidence: one unit shows it. In the debug build of combat_action_message the constructor from
+// a pointer stands in front of this one, which is the order of two bodies behind the class: of
+// several with one name the last declared comes first. t_counted_ptr above has the same form.
+template <class t_type>
+t_counted_const_ptr<t_type>::t_counted_const_ptr()
+{
+}
 
 template <class t_type>
 t_counted_const_ptr<t_type>::t_counted_const_ptr(t_type const* object)

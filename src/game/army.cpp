@@ -554,6 +554,10 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 	int mastery = hero.get_skill(k_skill_charm) + 1;
 	int experience = k_charm_experience[mastery];
 	int i;
+	// Chosen for the match, not proven: 2002 has 8 bytes in its frame here that nothing reads; the
+	// names are ours.
+	int size;
+	int total;
 
 	experience += experience * (hero.get_level() - 1) / 10;
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -589,15 +593,19 @@ static void get_charmed_creatures(t_creature_array& result, t_creature_array con
 static void get_diplomacy_creatures(t_creature_array& result, t_creature_array const& creatures, t_creature_array const& army,
                                     int power, t_hero const& hero)
 {
+	// Chosen for the match, not proven: 2002 copies a parameter of four bytes here; which one, and
+	// the name, is ours.
+	t_hero const* leader = &hero;
+
 	assert(power > 0);
 	assert(power <= 100);
 
-	int  mastery = hero.get_skill(k_skill_diplomacy) + 1;
+	int  mastery = leader->get_skill(k_skill_diplomacy) + 1;
 	int  experience = k_diplomacy_experience[mastery];
 	bool is_possible[k_town_type_count];
 	int  i;
 
-	experience += experience * (hero.get_level() - 1) / 10;
+	experience += experience * (leader->get_level() - 1) / 10;
 	for (i = 0; i < k_town_type_count; i++)
 		is_possible[i] = true;
 	for (i = 0; i < t_creature_array::k_size; i++)
@@ -1969,6 +1977,9 @@ void t_army::trigger_events()
 VA(0x005269a0, 0x95)
 bool t_army::trigger_event(t_army& army)
 {
+	// Chosen for the match, not proven: 2002 has 7 bytes here that nothing reads; the name is ours.
+	int count = 0;
+
 	if (m_is_graveyard)
 	{
 		t_player* player = army.get_owner();

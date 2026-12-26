@@ -88,9 +88,9 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
     pair = lambda there, here: f"{there:,} / {here:,}" + ("" if there == here else " (differs)")
     whole, differ = state.parts[-1], [f"`{p.name}`" for p in state.parts[:-1] if p.size != p.our_size or p.memory != p.our_memory]
     line = (f"{share(whole)} of the file identical to the original at the same offsets ({whole.same:,} / {whole.bytes:,} bytes; "
-            + (f"sizes differ: {', '.join(differ)}" if differ else "all sizes equal") + f"), linked {state.date}")
+            + (f"sizes differ: {', '.join(differ)}" if differ else "all sizes equal") + f"), linked {state.linked}")
     return line, [
-        f"**Linked executable and the original** (linked {state.date}): each section byte for byte at the same file offset, so one",
+        f"**Linked executable and the original** (linked {state.linked}): each section byte for byte at the same file offset, so one",
         "function that is too long or too short moves every byte behind it. The size in memory of `.data` includes `.bss`. The",
         "original is taken as LINK wrote it: [config/retail/post-link-edits.tsv](config/retail/post-link-edits.tsv) lists what was",
         "changed in the file later. GOG also wrote `.rsrc` anew; there the section of the disc copy counts, whose SHA-256 is known.", "",
@@ -128,7 +128,7 @@ def forced(state: link_state.State | None) -> list[str]:
     choices, checksums, moved = (len(list(tsv.read(link_state.FORCED.with_name(f"{name}.tsv")))) for name in ("fold", "checksum", "order"))
     return [f"- Forced link: the same objects with [the original's order and choices told to a copy of LINK](docs/reference/forced-link.md), an "
             f"option until the source gives them by itself ({choices:,} choices among equal functions, {checksums} checksums, {moved:,} sections "
-            f"moved inside their objects): {'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.date}. "
+            f"moved inside their objects): {'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.linked}. "
             f"{whole.cut:,} bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy"]
 
 

@@ -46,6 +46,7 @@ from typing import NamedTuple
 
 from homm4 import model
 from homm4.build import forced_page, link_diff, marks, merged, vendor
+from homm4.build.link import name_source, stale
 from homm4.build.beside import Beside
 from homm4.build.laid import Laid
 from homm4.census.link_order import in_order
@@ -449,9 +450,12 @@ def run(names: str, write: bool) -> int:
         with timed("choices and checksums"):
             for path, rows, head in zip((FOLD, CHECKSUMS), decide(), (FOLD_HEAD, CHECKSUM_HEAD)):
                 tsv.write(path, ["rva", "unit", "name"], rows, head)
+    if old := stale():
+        print(f"[forced] {len(old)} objects are older than their sources")
     for again in (False, True) if write else (False,):          # a second link only if the first one shows another order than the table
         doubts = Doubts()
         prepare(kinds, doubts)
+        name_source(FOLDER, old)
         with timed("LINK"):
             code, said = link()
         if code or again or not write:

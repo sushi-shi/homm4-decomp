@@ -85,8 +85,11 @@ def forms(path: Path) -> dict[str, str]:
 
 def renamed(text: str, word: str, number: int) -> str:
     """The definition or declaration under the name of a copy."""
-    new, count = re.subn(rf"(?<![\w~]){re.escape(word)}(?=\s*\()", f"{word}__{number}", text, count=1)
-    return new if count else die(f"form {number} is no definition of {word}")
+    # A type in front of the definition may have a member with the same name: its lines are indented.
+    start = re.search(rf"(?m)^[^\s#/}}].*(?<![\w~]){re.escape(word)}\s*\(", text)
+    at = start.start() if start else 0
+    new, count = re.subn(rf"(?<![\w~]){re.escape(word)}(?=\s*\()", f"{word}__{number}", text[at:], count=1)
+    return text[:at] + new if count else die(f"form {number} is no definition of {word}")
 
 
 def declared(one: Target) -> tuple[Path, int, str]:

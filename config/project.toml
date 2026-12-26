@@ -109,10 +109,10 @@ file = "MSVCRT-6.00.8797.DLL"
 url = "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/MSVCRT-6.00.8797.DLL"
 sha256 = "887eb5ce93edb7192ca3e9220f07f9ca0f94db02af5862ebcbdfcb852db99fd1"
 
-[toolchain.media.vc5-rtm]        # Visual C++ 5.0 as it was released: the whole tree, [toolchain.compilers."msvc5.0-rtm"]
+[toolchain.media.vc5-rtm]        # the compiler of Visual C++ 5.0 as it was released, with the headers of its Service Pack 3
 file = "homm4-toolchain-vc5-rtm.tar.xz"
 url = "https://github.com/sushi-shi/homm4-decomp/releases/download/toolchain-vc6-sp5/homm4-toolchain-vc5-rtm.tar.xz"
-sha256 = ""                      # open until the archive is made. Until then HOMM4_MSVC5 has to name the tree
+sha256 = "4ba8f8f6e5ccccc9aa2367c314cc3451863a2307ec911090203b2d8f4c8206e7"
 
 # The original media that the release was made from: `nix build .#toolchain-release`.
 [toolchain.original.vc6-sp5]     # Service Pack 5 as one file, 136,410,832 bytes
@@ -168,7 +168,7 @@ probe = 8447
 # Visual C++ 5.0 as it was released, the compiler of the disc of February 1997 (CL 11.00.7022; C1, C1XX and C2 say 11.00 and no
 # build): the objects of SmartHeap. vendor/smartheap-6.01/README.md says what proves that it was this one and no service pack. It
 # writes no @comp.id and its C2 has no build number, so `homm4 init` checks these four files by their SHA-256. All else in the tree
-# (headers, libraries, the other programs) is that of service pack 3. The tree stands beside the others, at the path in `env`: a
+# (the headers and three helper DLLs) is that of service pack 3. The tree stands beside the others, at the path in `env`: a
 # change of it moves no other compiler, whose path is a part of what each object was made from.
 [toolchain.compilers."msvc5.0-rtm"]
 env = "HOMM4_MSVC5"

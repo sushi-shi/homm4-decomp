@@ -6,8 +6,7 @@
 #
 #   nix build .#toolchains
 #
-# A compiler with `env` in config/project.toml is a tree of its own: vc5-toolchain, an archive of our release as it is. As long as
-# that archive has no checksum in config/project.toml there is no such tree, and HOMM4_MSVC5 has to be set by hand.
+# A compiler with `env` in config/project.toml is a tree of its own: vc5-toolchain, an archive of our release as it is.
 #
 # The archives of our release are made from the original media, which have to be in the store:
 #
@@ -41,7 +40,7 @@ in {
     python3 ${./create-toolchain-release.py} unpack "$requestPath" "$out"
   '';
 
-  vc5-toolchain = if pins.media.vc5-rtm.sha256 == "" then null else pkgs.runCommand "homm4-toolchain-vc5-rtm" {
+  vc5-toolchain = pkgs.runCommand "homm4-toolchain-vc5-rtm" {
     src = media.vc5-rtm;
     nativeBuildInputs = [ pkgs.gnutar pkgs.xz ];
   } ''

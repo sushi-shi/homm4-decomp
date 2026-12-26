@@ -103,10 +103,10 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	window = new t_bitmap_layer_window(layer, offset, background);
 	set_help(window, help, "damage");
 
-	int font_height = 20;
+	int font_size = 20;
 
 	rect = m_bitmaps->find("damage_text")->get_rect() + offset;
-	m_damage_window = new t_text_window(get_font(font_height), rect, background, "", t_pixel_24(0, 0, 0));
+	m_damage_window = new t_text_window(get_font(font_size), rect, background, "", t_pixel_24(0, 0, 0));
 	m_damage_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_damage_window->set_center_horizontal();
 	m_damage_window->set_center_vertical();
@@ -115,26 +115,26 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	window = new t_bitmap_layer_window(layer, offset, background);
 	set_help(window, help, "hit_points");
 	rect = m_bitmaps->find("hit_point_text")->get_rect() + offset;
-	m_hit_points_window = new t_text_window(get_font(font_height), rect, background, "", t_pixel_24(0, 0, 0));
+	m_hit_points_window = new t_text_window(get_font(font_size), rect, background, "", t_pixel_24(0, 0, 0));
 	m_hit_points_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	m_hit_points_window->set_center_horizontal();
 	m_hit_points_window->set_center_vertical();
 
 	// The skills that the hero has.
-	int x[k_column_count];
-	int y[k_row_count];
+	int column_x[k_column_count];
+	int row_y[k_row_count];
 
 	rect = m_bitmaps->find("skill_1")->get_rect() + offset;
-	y[0] = rect.top;
+	row_y[0] = rect.top;
 	for (i = 0; i < k_column_count; i++)
-		x[i] = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().left + offset.x;
+		column_x[i] = m_bitmaps->find(format_string("skill_%i", i + 1))->get_rect().left + offset.x;
 	for (i = 1; i < k_row_count; i++)
-		y[i] = m_bitmaps->find(format_string("row_%i", i + 1))->get_rect().top + offset.y;
+		row_y[i] = m_bitmaps->find(format_string("row_%i", i + 1))->get_rect().top + offset.y;
 	for (i = 0; i < k_row_count; i++)
 	{
 		for (j = 0; j < k_column_count; j++)
 		{
-			rect += t_screen_point(x[j], y[i]) - rect.top_left();
+			rect += t_screen_point(column_x[j], row_y[i]) - rect.top_left();
 			m_icons[i][j] = new t_skill_icon(rect, background);
 		}
 	}
@@ -144,9 +144,9 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	m_highlight = new t_bitmap_layer_window(layer, offset, background);
 
 	// The skills to choose from.
-	std::string            name;
+	std::string            frame_name;
 	t_handler_1<t_button*> handler;
-	t_toggle_button*       button;
+	t_toggle_button*       toggle_button;
 	t_screen_point         frame_offset;
 	t_screen_rect          text_rect;
 
@@ -156,36 +156,36 @@ t_skill_choice_dialog::t_skill_choice_dialog(t_hero& hero, t_window* parent, t_a
 	m_skill_frames = k_skill_frames.get();
 	for (int index = 0; index < m_choices.size(); index++)
 	{
-		name = format_string("frame_%i_of_%i", index + 1, m_choices.size());
-		rect = m_bitmaps->find(name)->get_rect() + offset;
+		frame_name = format_string("frame_%i_of_%i", index + 1, m_choices.size());
+		rect = m_bitmaps->find(frame_name)->get_rect() + offset;
 		window = new t_bitmap_layer_window(layer, rect.top_left() + frame_offset, background);
 		text_window = new t_text_window(get_font(text_rect.height() / 2), text_rect + rect.top_left(), background,
 		                                get_name(m_choices[index]), t_pixel_24(0, 0, 0));
 		text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 		text_window->set_center_horizontal();
 		text_window->set_center_vertical();
-		button = new t_toggle_button(rect.top_left(), background, true);
-		create_skill_button(button, m_choices[index], m_skill_frames, false);
+		toggle_button = new t_toggle_button(rect.top_left(), background, true);
+		create_skill_button(toggle_button, m_choices[index], m_skill_frames, false);
 		handler = add_2nd_argument(bound_handler(*this, &t_skill_choice_dialog::choose_skill), index);
-		button->set_click_handler(handler);
-		m_buttons.add(button);
+		toggle_button->set_click_handler(handler);
+		m_buttons.add(toggle_button);
 	}
 	m_buttons.select(0);
 	if (m_choices.empty())
 		set_skill(t_skill(k_skill_none, k_mastery_none));
 
-	t_button* ok_button;
+	t_button* button;
 
 	rect = m_bitmaps->find("ok_button")->get_rect();
-	ok_button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
-	ok_button->set_click_handler(bound_handler(*this, &t_skill_choice_dialog::close_click));
-	set_help(ok_button, help, "accept");
-	ok_button->add_hotkey(t_key_event(k_key_enter));
+	button = new t_button(g_ok_button.get(), rect.top_left(), this, "");
+	button->set_click_handler(bound_handler(*this, &t_skill_choice_dialog::close_click));
+	set_help(button, help, "accept");
+	button->add_hotkey(t_key_event(k_key_enter));
 
-	t_screen_rect parent_rect = get_parent()->get_client_rect();
+	t_screen_rect parent_client_rect = get_parent()->get_client_rect();
 
 	rect = m_bitmaps->get_rect();
-	rect += t_screen_point(parent_rect.width() - rect.width(), parent_rect.height() - rect.height()) / 2;
+	rect += t_screen_point(parent_client_rect.width() - rect.width(), parent_client_rect.height() - rect.height()) / 2;
 	init(rect);
 }
 

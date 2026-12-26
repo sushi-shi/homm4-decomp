@@ -4735,6 +4735,8 @@ bool t_adventure_map::write_deletion_marker_map(std::streambuf& stream) const
 	return true;
 }
 
+// Only the numeric variables are emptied first, not the boolean ones. insert() keeps a value that
+// is there already.
 VA(0x004decf0, 0x268)
 bool t_adventure_map::read_script_variable_maps(std::streambuf& stream, int version)
 {
@@ -5762,7 +5764,8 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	map->use_replay_shroud();
 	map->set_is_replay_map(true);
 
-	// The armies of this map, not those of the copy.
+	// Retail bug: these are the armies of this map, not those of the copy. Nothing comes of it: an
+	// army of the copy that an undone event changed has had its update_state there.
 	std::list<t_counted_ptr<t_army> >::iterator i;
 
 	for (i = m_armies.begin(); i != m_armies.end(); i++)

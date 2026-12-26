@@ -3572,8 +3572,9 @@ unsigned int const k_creature_cheat_count = ELEMENTS_OF(k_creature_cheats);
 VA(0x004bb8e0, 0x231)
 void t_adventure_frame::replay_turn_finish()
 {
-	// Chosen for the match, not proven: the last test without `!= 0`. new_campaign, which copies
-	// this body, needs it 2 tuples cheaper.
+	// Evidence: the last test has no `!= 0`. new_campaign copies this body, and with one it is
+	// another function in Complete, the Chinese edition and 2.2. If the test of m_replay_map has
+	// none instead, five callers are.
 	if (m_is_replaying && m_replay_map != 0 && dynamic_cast<t_adventure_event_playback*>(m_playback.get()))
 	{
 		m_playback->stop();
@@ -3776,9 +3777,9 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 	return false;
 }
 
-// Chosen for the match, not proven: the local is_network. The original costs 4 to 9 tuples more
-// than with the call in the condition, and the debug build has one switch and no test of the
-// network.
+// Evidence: is_network is a local. With the call in the condition the function costs 5 tuples less,
+// and Complete and the Chinese edition both refuse it. A const local would do as well. The debug
+// build has one switch and no test of the network.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {
@@ -5335,9 +5336,10 @@ static t_external_string const k_victory_initiated("victory_initiated.adventure_
 DATA(0x00a98458)
 static t_external_string const k_victory_terminated("victory_terminated.adventure_map");
 
-// Chosen for the match, not proven: the place of i and j among the locals. They stand at the top
-// because this is the only form found that agrees with the game and with the debug build, which has
-// room for a variable there that its text does not use.
+// Evidence: one i serves both loops over the players. With an i of its own in each, Complete and
+// the Chinese edition get other code. Where i stands among the locals, and that j stands beside it,
+// is chosen, not proven: a j in each loop would do, too. At the top they agree with the debug
+// build, which has room for a variable there that its text does not use.
 VA(0x004c4a50, 0xdfc)
 void t_adventure_frame::evaluate_victory_condition()
 {

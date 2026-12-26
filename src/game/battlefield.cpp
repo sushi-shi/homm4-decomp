@@ -1177,6 +1177,7 @@ void t_battlefield::stamp(t_abstract_combat_object* object, t_combat_footprint c
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
+		offset.column = 0;
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (!*stamp++)
@@ -1198,6 +1199,7 @@ void t_battlefield::unstamp(t_abstract_combat_object* object, t_combat_footprint
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
+		offset.column = 0;
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (!*stamp++)

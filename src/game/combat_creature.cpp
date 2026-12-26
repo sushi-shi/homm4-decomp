@@ -104,7 +104,7 @@ t_combat_creature::t_combat_creature(t_battlefield& battlefield, t_creature_stac
 	m_defense_factors[0] = stack->get_defense_bonus(false);
 	m_defense_factors[1] = stack->get_defense_bonus(true);
 	transfer_spells(stack);
-	m_creature_id = m_battlefield.get_new_battlefield_id();
+	m_battlefield_id = m_battlefield.get_new_battlefield_id();
 	m_morale = stack->get_morale();
 	if (army != 0)
 		m_morale += army->get_morale(stack->get_alignment());
@@ -179,7 +179,7 @@ void t_combat_creature::initialize()
 	m_artifact_spell_cost = 0;
 	m_is_blocking = false;
 	m_block_chance = 0;
-	m_creature_id = 0;
+	m_battlefield_id = 0;
 	m_is_defending = false;
 	m_got_bad_luck = false;
 	m_got_bad_morale = false;
@@ -1193,16 +1193,16 @@ int t_combat_creature::get_damage(t_attackable_object const& target, bool ranged
 	t_combat_creature const* creature = dynamic_cast<t_combat_creature const*>(&target);
 
 	if (creature != 0)
-		target_id = creature->m_creature_id;
+		target_id = creature->m_battlefield_id;
 	if (m_number < k_max_damage_rolls)
 	{
 		for (i = 0; i < m_number; i++)
-			damage += get_battlefield().get_random()(low, high, target_id, get_creature_id(), k_combat_random_damage);
+			damage += get_battlefield().get_random()(low, high, target_id, get_battlefield_id(), k_combat_random_damage);
 	}
 	else
 	{
 		for (i = 0; i < k_max_damage_rolls; i++)
-			damage += get_battlefield().get_random()(low, high, target_id, get_creature_id(), k_combat_random_damage);
+			damage += get_battlefield().get_random()(low, high, target_id, get_battlefield_id(), k_combat_random_damage);
 		damage = damage * m_number / k_max_damage_rolls;
 	}
 	return adjust_attack_damage(damage, target, ranged, distance, wall_bonus);
@@ -2628,7 +2628,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 	m_new_damage_is_permanent = is_permanent;
 	if (luck_applies)
 	{
-		int luck_roll = get_battlefield().get_random()(10, m_creature_id, attacker->get_creature_id(), k_combat_random_luck);
+		int luck_roll = get_battlefield().get_random()(10, m_battlefield_id, attacker->get_battlefield_id(), k_combat_random_luck);
 
 		if (luck_roll < get_luck())
 		{
@@ -2688,7 +2688,7 @@ int t_combat_creature::add_damage(int damage, t_combat_creature* attacker, bool 
 VA(0x005f3080, 0x44)
 void t_combat_creature::check_morale()
 {
-	m_morale_roll = get_battlefield().get_random()(10, 0, get_creature_id(), k_combat_random_morale);
+	m_morale_roll = get_battlefield().get_random()(10, 0, get_battlefield_id(), k_combat_random_morale);
 	m_got_good_morale = false;
 	m_got_bad_morale = false;
 	m_morale_shown = false;
@@ -2918,7 +2918,7 @@ void t_combat_creature::check_blocking()
 		return;
 	if (m_block_chance <= 0)
 		return;
-	if (get_battlefield().get_random()(100, get_creature_id(), 0, k_combat_random_block) >= m_block_chance)
+	if (get_battlefield().get_random()(100, get_battlefield_id(), 0, k_combat_random_block) >= m_block_chance)
 		return;
 	m_is_blocking = true;
 }
@@ -4557,9 +4557,9 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_last_losses = 0;
 	m_guardian_robe = get<short>(stream);
 	if (version < 2)
-		m_creature_id = m_battlefield.get_new_battlefield_id();
+		m_battlefield_id = m_battlefield.get_new_battlefield_id();
 	else
-		m_creature_id = get<unsigned long>(stream);
+		m_battlefield_id = get<unsigned long>(stream);
 
 	read_abilities(stream, m_abilities);
 	m_is_underlay = get<unsigned char>(stream) != 0;
@@ -4712,7 +4712,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	put<unsigned char>(stream, m_has_leeched);
 	put<unsigned char>(stream, m_has_regenerated);
 	put<short>(stream, m_guardian_robe);
-	put(stream, m_creature_id);
+	put(stream, m_battlefield_id);
 
 	write_abilities(stream, m_abilities);
 	put<unsigned char>(stream, m_is_underlay);

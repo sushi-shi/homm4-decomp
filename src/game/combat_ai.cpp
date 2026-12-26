@@ -149,7 +149,7 @@ void t_abstract_combat_ai_action::set_weight(double weight, int id_1, int id_2, 
 VA(0x005dfc30, 0x125)
 t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell,
                                                                      bool never_use, double weight)
-	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_creature_id(),
+	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_battlefield_id(),
                                   k_combat_random_ai_spell),
 	  m_spell(spell), m_unknown_28(std::numeric_limits<double>::quiet_NaN())
 {
@@ -158,7 +158,7 @@ t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefie
 VA(0x005dfe00, 0x122)
 t_abstract_combat_ai_spell_action::t_abstract_combat_ai_spell_action(t_battlefield& battlefield, t_counted_ptr<t_combat_spell> spell,
                                                                      bool never_use, double weight, double unknown)
-	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_creature_id(),
+	: t_abstract_combat_ai_action(battlefield, never_use, weight, spell->get_spell(), spell->get_caster()->get_battlefield_id(),
                                   k_combat_random_ai_spell),
 	  m_spell(spell), m_unknown_28(unknown)
 {

@@ -21,6 +21,13 @@ public:
 	// Takes the picture of the whole battlefield.
 	void initialize_backdrop(t_bitmap_layer_24 const& layer);
 	void initialize_passability_map(int size, int tile_height, t_screen_point const& view_size);
+	// Dead in retail (never called), so its body is not known: which cells of the map can be
+	// walked on, by three pictures.
+	//
+	// Evidence: the debug build has it. Complete has the constant of write(), so the part of this
+	// class that makes a map was still in the source.
+	void calculate_passability_map(t_bitmap_layer_24 const&, t_bitmap_layer_24 const&, t_bitmap_layer_24 const&,
+	                               t_screen_rect rect);
 	bool read(std::streambuf& stream);
 	bool write(std::streambuf& stream) const;
 

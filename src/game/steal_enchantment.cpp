@@ -85,7 +85,7 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 	if (spells.empty())
 		return false;
 
-	int index = m_battlefield.get_random()(spells.size(), target->get_creature_id(), caster->get_creature_id(),
+	int index = m_battlefield.get_random()(spells.size(), target->get_battlefield_id(), caster->get_battlefield_id(),
 	                                         k_combat_random_steal_enchantment);
 
 	for (spell = spells.begin(); index-- > 0; spell++)
@@ -106,7 +106,7 @@ bool t_steal_enchantment::steal(t_counted_ptr<t_combat_creature> caster, t_count
 	}
 	if (creatures.empty())
 		return false;
-	index = m_battlefield.get_random()(creatures.size(), target->get_creature_id(), caster->get_creature_id(),
+	index = m_battlefield.get_random()(creatures.size(), target->get_battlefield_id(), caster->get_battlefield_id(),
 	                                         k_combat_random_receive_enchantment);
 	for (creature = creatures.begin(); index-- > 0; creature++)
 		;

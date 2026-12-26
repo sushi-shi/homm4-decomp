@@ -111,7 +111,7 @@ bool place_summoned_creature(t_combat_creature const& caster, t_combat_creature*
 			count++;
 	}
 
-	int index = battlefield.get_random()(count, creature->get_creature_id(), caster.get_creature_id(), k_combat_random_summon_place);
+	int index = battlefield.get_random()(count, creature->get_battlefield_id(), caster.get_battlefield_id(), k_combat_random_summon_place);
 
 	for (iterator = points.begin(); iterator != points.end(); iterator++)
 	{

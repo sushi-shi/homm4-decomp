@@ -236,7 +236,7 @@ public:
 	int                        get_attack_range() const;
 	int                        get_attacks(bool ranged) const;
 	int                        get_base_luck() const;
-	long                       get_creature_id() const;
+	long                       get_battlefield_id() const;
 	t_battlefield&             get_battlefield() const;
 	t_combat_creature*         get_closest_melee_target() const;
 	double                     get_combat_value() const;
@@ -436,7 +436,7 @@ private:
 	bool                                    m_is_blocking;
 	int                                     m_block_chance;
 	t_cheating_state                        m_cheating_state;
-	unsigned long                           m_creature_id; // the random numbers of the combat depend on it
+	unsigned long                           m_battlefield_id; // the random numbers of the combat depend on it
 	t_spell                                 m_default_spell;
 	bool                                    m_is_defending;
 	int                                     m_defense_bonus;
@@ -517,9 +517,10 @@ inline t_combat_creature_ai_data& t_combat_creature::get_ai_data() const
 	return *m_ai_data;
 }
 
-inline long t_combat_creature::get_creature_id() const
+// Evidence: the debug build has this function and its member in t_abstract_combat_object.
+inline long t_combat_creature::get_battlefield_id() const
 {
-	return m_creature_id;
+	return m_battlefield_id;
 }
 
 inline t_battlefield& t_combat_creature::get_battlefield() const

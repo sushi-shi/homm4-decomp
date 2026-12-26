@@ -24,6 +24,7 @@ campaign_position_choice	0x8ee50	??8@YA_NABVt_campaign_position_choice@@0@Z
 default_heroes	0xd3eb0	?get_default_biography@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z
 default_heroes	0xd4030	?get_default_hero_class@@YA?AW4t_hero_class@@H@Z
 default_heroes	0xd4060	?get_default_is_male@@YA_NH@Z
+dib_section	0xd9b20	?construct_dib_section@@YAXHHIAAPAUHBITMAP__@@AAPAXAAH@Z
 game_time	0x1c2da0	?sleep_for@@YAXK@Z
 map_renderer	0x1d2400	?on_terrain_changed_helper@t_internal_map_data@map_renderer_details@@AAEXHABV?$t_vector_set@Ut_map_point_2d@@U?$less@Ut_map_point_2d@@@std@@V?$allocator@Ut_map_point_2d@@@3@@@AAV?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@1@Z
 map_renderer	0x1d86a0	?invalidate@t_impl@t_map_renderer@@QAEXABV?$map@HHU?$less@H@std@@V?$allocator@H@2@@std@@AAVt_clip_list@@@Z

@@ -174,7 +174,7 @@ static void check_freeze(t_battlefield& battlefield, t_counted_ptr<t_combat_crea
 		return;
 	if (!can_affect(k_spell_frozen, *target))
 		return;
-	if (battlefield.get_random()(100, target->get_creature_id(), attacker->get_creature_id(), k_combat_random_freeze) >= 30)
+	if (battlefield.get_random()(100, target->get_battlefield_id(), attacker->get_battlefield_id(), k_combat_random_freeze) >= 30)
 		return;
 	if (!battlefield.check_resistance(*attacker, *target, k_spell_frozen))
 		return;
@@ -232,7 +232,7 @@ void t_attack::check_random_curse()
 		return;
 
 	int                          choice
-		= m_battlefield->get_random()(count, target->get_creature_id(), m_attacker->get_creature_id(), k_combat_random_curse);
+		= m_battlefield->get_random()(count, target->get_battlefield_id(), m_attacker->get_battlefield_id(), k_combat_random_curse);
 	std::list<t_spell>::iterator spell;
 
 	for (spell = candidates.begin(); spell != candidates.end(); spell++)
@@ -287,7 +287,7 @@ void t_attack::check_stone_gaze()
 	{
 		for (i = 0; i < k_max_attacker_rolls; i++)
 		{
-			if (m_battlefield->get_random()(1000, target->get_creature_id(), m_attacker->get_creature_id(),
+			if (m_battlefield->get_random()(1000, target->get_battlefield_id(), m_attacker->get_battlefield_id(),
 			                                  k_combat_random_stone_gaze)
 			    < chance)
 				count++;
@@ -298,7 +298,7 @@ void t_attack::check_stone_gaze()
 	{
 		for (i = 0; i < m_attacker_count; i++)
 		{
-			if (m_battlefield->get_random()(1000, target->get_creature_id(), m_attacker->get_creature_id(),
+			if (m_battlefield->get_random()(1000, target->get_battlefield_id(), m_attacker->get_battlefield_id(),
 			                                  k_combat_random_stone_gaze)
 			    < chance)
 				count++;
@@ -405,8 +405,8 @@ void t_attack::resolve()
 		        || (m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged)))
 		{
 			int  hits = target->get_total_hits() + m_damage;
-			long attacker_id = m_attacker->get_creature_id();
-			long target_id = target->get_creature_id();
+			long attacker_id = m_attacker->get_battlefield_id();
+			long target_id = target->get_battlefield_id();
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_stun) < m_damage * 100 / hits - 5)
 			{
@@ -423,8 +423,8 @@ void t_attack::resolve()
 			cast_and_mirror(m_attacker, target, k_spell_aging, "");
 		if (m_attacker->has_ability(k_ability_blinding))
 		{
-			long attacker_id = m_attacker->get_creature_id();
-			long target_id = target->get_creature_id();
+			long attacker_id = m_attacker->get_battlefield_id();
+			long target_id = target->get_battlefield_id();
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_blinding) < 30)
 				cast_and_mirror(m_attacker, target, k_spell_blind, "");
@@ -441,8 +441,8 @@ void t_attack::resolve()
 			{
 				for (i = 0; i < k_max_attacker_rolls; i++)
 				{
-					long attacker_id = m_attacker->get_creature_id();
-					long target_id = target->get_creature_id();
+					long attacker_id = m_attacker->get_battlefield_id();
+					long target_id = target->get_battlefield_id();
 
 					if (m_battlefield->get_random()(10, target_id, attacker_id, k_combat_random_devouring) == 0)
 						count++;
@@ -453,8 +453,8 @@ void t_attack::resolve()
 			{
 				for (i = 0; i < m_attacker_count; i++)
 				{
-					long attacker_id = m_attacker->get_creature_id();
-					long target_id = target->get_creature_id();
+					long attacker_id = m_attacker->get_battlefield_id();
+					long target_id = target->get_battlefield_id();
 
 					if (m_battlefield->get_random()(10, target_id, attacker_id, k_combat_random_devouring) == 0)
 						count++;
@@ -466,7 +466,7 @@ void t_attack::resolve()
 				m_battlefield->add_action(new t_devour(*m_battlefield, *m_attacker, *target, count), true);
 		}
 		if (m_attacker->has_ability(k_ability_hypnotize)
-		    && m_battlefield->get_random()(10, target->get_creature_id(), m_attacker->get_creature_id(),
+		    && m_battlefield->get_random()(10, target->get_battlefield_id(), m_attacker->get_battlefield_id(),
 		                                         k_combat_random_hypnotize) < 3
 		    && m_battlefield->check_resistance(*m_attacker, *target, k_spell_short_hypnotism))
 		{

@@ -155,7 +155,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_hide_in_castle_action(t_comb
 	}
 	if (!found)
 		return 0;
-	return new t_combat_ai_move_action(battlefield, best_point, creature.get_ai_value_per_action() * 0.1, creature.get_creature_id());
+	return new t_combat_ai_move_action(battlefield, best_point, creature.get_ai_value_per_action() * 0.1, creature.get_battlefield_id());
 }
 
 // For one that shoots or casts spells. Returns 0 if there is no free tower.
@@ -213,7 +213,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_tower_action(t_comba
 	double weight = creature.get_damage_increase_ai_value(damage);
 
 	weight += creature.get_defense_increase_ai_value(0.5, true) + creature.get_defense_increase_ai_value(0.5, false);
-	return new t_combat_ai_move_action(battlefield, best_point, weight, creature.get_creature_id());
+	return new t_combat_ai_move_action(battlefield, best_point, weight, creature.get_battlefield_id());
 }
 
 // For one that shoots or casts spells. Returns 0 if there is an enemy in the
@@ -272,7 +272,7 @@ t_counted_ptr<t_abstract_combat_ai_action> generate_move_to_wall_action(t_combat
 	}
 	if (!found)
 		return 0;
-	return new t_combat_ai_move_action(battlefield, best_point, creature.get_ai_value_per_action() * 0.1, creature.get_creature_id());
+	return new t_combat_ai_move_action(battlefield, best_point, creature.get_ai_value_per_action() * 0.1, creature.get_battlefield_id());
 }
 
 VA(0x005e6db0, 0x16e)

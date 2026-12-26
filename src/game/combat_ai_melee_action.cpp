@@ -188,7 +188,7 @@ void t_combat_ai_melee_action::weigh_action(t_combat_ai const& ai)
 	bool                     target_retaliates = m_target->can_retaliate(actor, false, m_turns)
 	                         && m_battlefield.get_difficulty() >= k_difficulty_intermediate;
 
-	set_weight(get_action_weight(ai, target_retaliates), m_target->get_creature_id(), actor.get_creature_id(),
+	set_weight(get_action_weight(ai, target_retaliates), m_target->get_battlefield_id(), actor.get_battlefield_id(),
 	           k_combat_random_ai_melee);
 }
 

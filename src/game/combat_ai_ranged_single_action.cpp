@@ -37,7 +37,7 @@ void t_combat_ai_ranged_single_action::weigh_action(t_combat_ai const& ai)
 			value -= reduction;
 		weight -= value;
 	}
-	set_weight(weight, m_target->get_creature_id(), actor.get_creature_id(), k_combat_random_ai_ranged);
+	set_weight(weight, m_target->get_battlefield_id(), actor.get_battlefield_id(), k_combat_random_ai_ranged);
 }
 
 double t_combat_ai_ranged_single_action::get_attack_weight(t_combat_creature const& actor, t_combat_creature const& target, int damage)

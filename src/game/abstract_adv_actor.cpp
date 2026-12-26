@@ -1,16 +1,29 @@
 // What all moving objects of the adventure map share, and the ring around the chosen one.
 #include "precompiled.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose type information and adjustors the
+// original has in a known order are named here once, in that order, behind the names that the
+// row itself needs; nothing uses the four typedefs.
+class t_animation;
+class t_animation_24;
+template <class t_type> class t_abstract_cache_data;
+template <class t_type> class t_abstract_resource_cache_data;
+template <class t_file_type, class t_type> class t_conversion_cache_data;
+template <class t_file_type, class t_type> class t_conversion_cache;
+typedef t_abstract_cache_data<t_animation> t_named_class_1;
+class t_counted_object;
+class t_animation_cache;
+typedef t_conversion_cache<t_animation_24, t_animation> t_named_class_2;
+typedef t_conversion_cache_data<t_animation_24, t_animation> t_named_class_3;
+typedef t_abstract_resource_cache_data<t_animation> t_named_class_4;
+class t_abstract_adv_actor;
+class t_abstract_adv_object;
 #include "abstract_adv_actor.h"
 
 #include <assert.h>
 #include <stdlib.h>
 
 #include "abstract_adv_object_visitor.h"
-// Chosen for the match, not proven: the header of t_abstract_bitmap, which the functions below
-// name and hand on. With it the type information calls
-// t_conversion_cache_data<t_animation_24, t_animation> ambiguous, as the original does.
-#include "abstract_bitmap.h"
 #include "adv_actor_model.h"
 #include "adv_object_flag.h"
 #include "animation_cache.h"

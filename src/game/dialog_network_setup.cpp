@@ -33,6 +33,13 @@
 #include "toggle_button.h"
 
 static int const k_max_chat_lines = 100;
+// FLAGGED FOR CLEANUP (accepted for 100%): five names that nothing uses, four here and one further
+// down. With them the type information and the adjustors of this file stand in the original's
+// order.
+#define q_1_n
+#define q_2_n
+#define q_3_n
+#define q_4_n
 static int const k_turn_limit_count = 11;
 
 DATA_AT(0x009873f8)
@@ -115,6 +122,9 @@ int get_turn_time_limit(int index)
 {
 	return k_turn_times[index];
 }
+
+// The fifth name: see the FLAGGED FOR CLEANUP note below k_max_chat_lines.
+#define q_5_name
 
 // Returns the next color that takes part, or -1.
 //

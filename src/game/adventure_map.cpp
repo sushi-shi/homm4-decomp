@@ -50,6 +50,9 @@ class t_player;
 #include "compressed_filter.h"
 #include "creature.h"
 #include "creature_traits.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it
+// t_adventure_map::choose_next_month_creature is the original's.
+#include "default_artifacts.h"
 #include "dialog_password.h"
 #include "direction.h"
 #include "dialog_teleporter_entrance.h"

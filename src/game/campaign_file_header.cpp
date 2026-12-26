@@ -21,6 +21,18 @@
 // Evidence: this one is in front of resource_directory.h, because the vector of its
 // entries is compiled first.
 #include "resource_file_dir.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose type information the original has in
+// a known order are named here once, in that order; nothing uses these names.
+typedef t_abstract_cache<t_campaign_file> t_named_class_1;
+typedef t_pointer_cache<t_campaign_file> t_named_class_2;
+typedef t_ptr_cache_data<t_campaign_file> t_named_class_3;
+typedef t_abstract_cache_data<t_campaign_file> t_named_class_4;
+typedef t_abstract_resource_cache_data<t_campaign_file> t_named_class_5;
+typedef t_ptr_cache_data<t_cross_campaign_carryover> t_named_class_6;
+typedef t_abstract_resource_cache_data<t_cross_campaign_carryover> t_named_class_7;
+typedef t_abstract_cache_data<t_cross_campaign_carryover> t_named_class_8;
+typedef t_abstract_cache<t_cross_campaign_carryover> t_named_class_9;
+typedef t_pointer_cache<t_cross_campaign_carryover> t_named_class_10;
 #include "resource_directory.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"

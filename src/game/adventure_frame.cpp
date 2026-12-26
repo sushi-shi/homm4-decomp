@@ -2498,32 +2498,32 @@ VA(0x004b5060, 0x5c8)
 void t_adventure_frame::autosave_game()
 {
 	std::string  directory = "games/";
-	std::string  this_turn = directory + k_text_autosave_this_turn.c_str();
-	std::string  last_turn = directory + k_text_autosave_last_turn.c_str();
+	std::string  current_turn = directory + k_text_autosave_this_turn.c_str();
+	std::string  previous_turn = directory + k_text_autosave_last_turn.c_str();
 	std::filebuf file;
-	FILE*        old_file;
+	FILE*        test_file;
 
-	old_file = fopen(last_turn.c_str(), "r");
-	if (old_file != 0)
+	test_file = fopen(previous_turn.c_str(), "r");
+	if (test_file != 0)
 	{
-		fclose(old_file);
-		if (::remove(last_turn.c_str()) != 0)
+		fclose(test_file);
+		if (::remove(previous_turn.c_str()) != 0)
 		{
 			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
-	old_file = fopen(this_turn.c_str(), "r");
-	if (old_file != 0)
+	test_file = fopen(current_turn.c_str(), "r");
+	if (test_file != 0)
 	{
-		fclose(old_file);
-		if (rename(this_turn.c_str(), last_turn.c_str()) != 0)
+		fclose(test_file);
+		if (rename(current_turn.c_str(), previous_turn.c_str()) != 0)
 		{
 			ok_dialog(k_text_autosave_failure);
 			return;
 		}
 	}
-	if (file.open(this_turn.c_str(), std::ios::out | std::ios::binary) == 0)
+	if (file.open(current_turn.c_str(), std::ios::out | std::ios::binary) == 0)
 	{
 		ok_dialog(k_text_autosave_failure);
 		return;

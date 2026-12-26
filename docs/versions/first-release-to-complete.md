@@ -104,6 +104,9 @@ are in them.
   whether a hero in the town or next to it has it. Before, it paid in full. `reinforce_threatened_town` `0x0047C870` (2.0)
 - **What a fight will cost** it reckons with the numbers of quick combat above. In the first release it took 0.85 of its
   own damage and 1.15 of the other's for every fight. `set_combat_effectiveness` `0x00479000` (2.2)
+- **A shot that hits an area**, such as that of the gargantuan. The computer now counts the harm to its own creatures twice, so it
+  shoots into a melee when the enemy loses more than that. In the first release that harm was multiplied by itself: one friend in
+  the area, and the shot was as good as ruled out. `t_combat_ai_ranged_area_action::weigh_action` `0x005E7050` (2.2)
 - **A grave on the way.** It takes the creatures out of it. Before, the two were mixed as two armies are, so that some of
   its own could stay in the grave. `t_army::touch_armies` `0x00522560` (Winds of War)
 - **Its income** still has the error of the first release: the difficulty counts only if all humans are in the first team.
@@ -272,6 +275,9 @@ The column for spells that only an enemy resists is new. Displacement and Telepo
 Mail always promised 8 points of attack or defense. The program gave 7.5, still so in 2.2 (October 2002), and gives 8 since
 Complete. These numbers stand in the code, `0x00659450`, where no other number has changed since the first release. The tables
 of numbers inside the program are the same in 2.2 and Complete.
+
+**The Brimstone Breastplate** gave the spell Fire Shield in 1.0 and 1.1, as the armors against the four kinds of magic give their
+wards. Since The Gathering Storm its wearer has the ability of that name instead. The armor of 200 points stayed. `0x00659450` (2.2)
 
 **What came.** Nothing that a player sees went away.
 

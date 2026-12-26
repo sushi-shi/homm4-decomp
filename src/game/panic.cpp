@@ -103,7 +103,7 @@ static bool find_panic_destination(t_battlefield& battlefield, t_combat_creature
 
 	if (points.empty())
 		return false;
-	int index = battlefield.get_random()(points.size(), creature.get_creature_id(), attacker.get_creature_id(),
+	int index = battlefield.get_random()(points.size(), creature.get_battlefield_id(), attacker.get_battlefield_id(),
 	                                     k_combat_random_panic);
 
 	destination = points[index];

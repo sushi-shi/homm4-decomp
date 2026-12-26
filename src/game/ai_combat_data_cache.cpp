@@ -465,6 +465,9 @@ void t_ai_combat_data_cache::generate_base_area_effect_point_set(t_area_effect_s
 
 	switch (shape)
 	{
+	case k_area_effect_shape_unknown_0:
+		return;
+
 	case k_area_effect_shape_fire_ring:
 		radius = 9;
 		break;

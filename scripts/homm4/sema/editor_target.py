@@ -4,7 +4,7 @@
     homm4 second-target --editor --find UNIT...     and which other functions without an address in Complete the editor has, too
     homm4 second-target --editor --order UNIT...    which of our functions stand in another place there: homm4.sema.editor_order
 
-campaign_editor.exe of Complete was linked four days after the game, from the same source and by the same compiler. It calls functions
+campaign_editor.exe of Complete was linked four days before the game, from the same source and by the same compiler. It calls functions
 that nobody calls in the game, so it is the only program that shows their code:
 
     source --+-- the game's flags ----------------------> object --> heroes4.exe           `homm4 build`

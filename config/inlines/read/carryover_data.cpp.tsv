@@ -19,7 +19,7 @@ t_carryover_artifact::read(std::streambuf &)	90f2c7bad9ab	0x5bcb20: reference to
 t_carryover_artifact::t_carryover_artifact()	933bc1ff2256	Complete's own: 2002 has no such class; only the initializer
 t_carryover_artifact::t_carryover_artifact(const t_artifact &, t_player_color)	2f6b398768d2	Complete's own: 2002 has no such class; only the initializers
 t_carryover_artifact::write(std::streambuf &) const	65429fa6dfc3	read whole again beside its reader: the same fields in the same order; before: 0x5bcb20: reference to the element of m_artifacts
-t_carryover_data::add(const t_artifact &, t_player_color)	fa86541fc4cc	read 2026-12-25: 0x5bcb20: reference to the element of m_artifacts; untried: every form
+t_carryover_data::add(const t_artifact &, t_player_color)	fa86541fc4cc	tried 2026-12-26: changed: 2002 had add(const t_artifact &) and lists of t_artifact without the colour; its three places (0x39; 16 25 2f) are those of our private add(const t_carryover_artifact &), get_icon, operator[] of the vector and push_back; before: read 2026-12-25: 0x5bcb20: reference to the element of m_artifacts; untried: every form
 t_carryover_data::add(const t_carryover_artifact &)	8e31e353f125	not in 2002, where its sister add() for an artifact is ordinary and of the same size, and Complete has even get_player_color() of the class outside; exact both ways; before: 0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add(t_counted_ptr<t_hero_carryover_data>, t_player_color)	0f1db4097114	0x5bcb20: reference to the element of m_artifacts
 t_carryover_data::add_for_human(t_counted_ptr<t_hero_carryover_data>)	baccc1f215f3	0x5bcb20: reference to the element of m_artifacts

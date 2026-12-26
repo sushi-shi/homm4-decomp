@@ -68,6 +68,16 @@ void set_music_volume(int volume)
 	set_bink_volume(g_music_volume);
 }
 
+// Dead in retail (never called).
+//
+// Evidence: the size and the calls of the debug build. What it compares with takes four bytes, as
+// k_silent does.
+void play_sound(t_sound& sound)
+{
+	if (g_music_volume > k_silent)
+		sound.play(g_music_volume);
+}
+
 VA(0x007a4260, 0x12e)
 void clear_music_cache()
 {

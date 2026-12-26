@@ -1366,6 +1366,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 		return false;
 
 	t_level_map_point_2d point;
+	int                  columns;
 
 	m_campaign = campaign;
 	m_map_number = map_number;
@@ -1384,9 +1385,9 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 			point.column = m_tiles.get_row_start(point.row);
 
 			t_adventure_tile* tile = &m_tiles.get(point);
-			int               count = m_tiles.get_row_size(point.row);
 
-			while (count-- != 0)
+			columns = m_tiles.get_row_size(point.row);
+			while (columns-- != 0)
 			{
 				read_tile(stream, *tile, point, header);
 				tile++;
@@ -1928,6 +1929,10 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 	return true;
 }
 
+// Evidence: without Complete's additions it has the length and all 142 calls of the debug build.
+// How vertex_count is put together is one of four spellings that fit there. Chosen for the
+// match, not proven: object_id and color are declared in front of their loops. Two other pairs
+// of small changes fit as well.
 VA(0x004d44a0, 0x1732)
 bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players)
 {
@@ -1940,7 +1945,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_loss_condition = header.loss_condition;
 	m_guards_can_move = header.guards_can_move;
 
-	int vertex_count = (header.size * (header.size + 4) - 3) * header.level_count / 2;
+	int vertex_count = header.level_count * (header.size * header.size + header.size * 4 - 3) / 2;
 
 	handler->set_maximum(vertex_count * k_progress_per_object + k_object_progress);
 	m_campaign = header.campaign;
@@ -2044,7 +2049,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		if (!read_and_place_adventure_object(stream, header, object))
 			return false;
 	}
-	for (int object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	int object_id;
+
+	for (object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
 		get_adv_object(object_id).read_postplacement(*this);
 	if (!read_caravans(stream, header.version))
 		return false;
@@ -2112,8 +2119,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	if (header.version == 44 && is_multi_scenario())
 	{
 		int map_number = get_map_number();
+		int j;
 
-		for (i = 0; i < map_number; i++)
+		for (j = 0; j < map_number; j++)
 		{
 			int score = get<int>(stream);
 
@@ -2122,14 +2130,16 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 				assert(m_carry_out_data != 0);
 				// The debug build checks the count of m_carry_in_data and adds the score there as
 				// well; Complete does neither.
-				assert(m_carry_out_data->get_scenario_score_count() == i);
+				assert(m_carry_out_data->get_scenario_score_count() == j);
 				m_carry_out_data->add_scenario_score(score, 0);
 			}
 		}
 	}
 	if (header.version >= 47)
 	{
-		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
+		t_obelisk_color color;
+
+		for (color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
 			m_obelisk_artifact_positions[color].row = get<long>(stream);
 			m_obelisk_artifact_positions[color].column = get<long>(stream);
@@ -2234,8 +2244,8 @@ bool t_adventure_map::read_replay_event_state_cache(std::streambuf& stream)
 // Evidence: the game has only the copies in place_object and remove_object. That an "else"
 // stands behind the first return is chosen, not proven. Without it Complete, 2.2, 1.1 and 1.0
 // would have another place_object, but braces round the return fit them as well; the Chinese
-// edition and the debug build fit all three. A single positive test fits neither the four nor
-// the debug build.
+// edition, the Traditional Chinese 2.2 and the debug build fit all three. A single positive test
+// fits neither the four nor the debug build.
 void t_adventure_map::assign_global_id(t_adventure_object* object, unsigned int const& global_id)
 {
 	if (global_id == 0)
@@ -5876,9 +5886,9 @@ bool t_adventure_map::record_look_trigger_event(t_actor* actor, t_direction dire
 }
 
 // Evidence: the game has only the copies in its callers. That an "else" stands behind the
-// return is chosen, not proven, as in assign_global_id: without it Complete, 2.2, 1.1 and 1.0
-// would have another place_object, but braces round the return fit them as well, and the others
-// fit all three.
+// return is chosen, not proven: without it, or with braces round the return in its place,
+// Complete, 2.2, 1.1 and 1.0 would have another place_object. But braces in assign_global_id,
+// which place_object copies too, pay for it as well. The others fit all of these.
 bool t_adventure_map::record_placement_event(t_adventure_object* object, t_level_map_point_2d position)
 {
 	if (!object->is_event_recordable() || !m_is_recording_events)
@@ -6123,22 +6133,23 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
+	int count = m_events.size(); // Dead in retail (never read)
 
-	if (event != m_events.end() && event->get()->get_event_tick() >= first_tick)
+	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
 	while (event != m_events.end())
 	{
-		if (event->get()->get_event_tick() >= first_tick)
+		if ((*event)->get_event_tick() >= first_tick)
 		{
 			last = event;
 			break;
 		}
 		event++;
 	}
-	m_events.erase(first, last);
+	m_events.erase(m_events.begin(), last);
+	count = m_events.size();
 }
 
 // Evidence: the debug build only sets the flag.
@@ -6450,7 +6461,7 @@ void t_adventure_map::store_carry_out_data()
 			is_human_found = true;
 		}
 
-		t_creature_stack_set                 stacks = build_creature_stack_set(*this, player_number);
+		t_creature_stack_set const&          stacks = build_creature_stack_set(*this, player_number);
 		t_creature_stack_set::const_iterator end = stacks.end();
 		t_creature_stack_set::const_iterator i = stacks.begin();
 
@@ -6473,6 +6484,8 @@ void t_adventure_map::store_carry_out_data()
 			}
 			else if (is_first_human || m_can_choose_position)
 			{
+				assert(stack.get_creature() != 0);
+
 				t_creature const& creature = *stack.get_creature();
 
 				add_artifacts_to_carryover_data(creature, m_carry_out_artifacts, player,

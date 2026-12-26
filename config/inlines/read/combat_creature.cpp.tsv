@@ -160,7 +160,7 @@ t_combat_creature::has_missile_spells() const	b43315539e72	equal to 2002
 t_combat_creature::has_nonmissile_damage_spells() const	2a88a1188138	equal to 2002
 t_combat_creature::increase_permanent_death_count(int)	f3acdb09e328	compiled with the test of the guardian angel that stood here up to version 2.2 (its power or count comes off again, whichever is less): equal, 0x78 bytes
 t_combat_creature::increase_spell_points(int)	eaa6225218e8	equal to 2002
-t_combat_creature::initialize()	19cd0e3925ba	m_creature_id = 0 is Complete's (13 bytes); compiled without it: equal
+t_combat_creature::initialize()	19cd0e3925ba	m_battlefield_id = 0 is Complete's (13 bytes); compiled without it: equal
 t_combat_creature::interferes(const t_combat_creature &) const	288ab2f5b107	equal to 2002
 t_combat_creature::interferes(const t_map_point_2d &, int, const t_combat_creature &, const t_map_point_2d &) const	1e283d4d8fc8	equal to 2002
 t_combat_creature::is_alive() const	283a2e3ca49a	equal to 2002

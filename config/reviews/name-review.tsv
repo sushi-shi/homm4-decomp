@@ -50,7 +50,6 @@ function	t_combat_area_shader_map::get_bounds	include/game/combat_area_shader_ma
 function	t_combat_area_shader_map::get_cells	include/game/combat_area_shader_map.h	-
 function	t_combat_area_shader_map::get_colors	include/game/combat_area_shader_map.h	-
 function	t_combat_area_shader_map::is_empty	include/game/combat_area_shader_map.h	-
-function	t_combat_creature::get_creature_id	include/game/combat_creature.h	-
 function	t_combat_creature::get_guardian_robe	include/game/combat_creature.h	-
 function	t_combat_escape_data::get_position	include/game/combat_escape_data.h	-
 function	t_combat_escape_data::get_town_id	include/game/combat_escape_data.h	-
@@ -70,6 +69,9 @@ function	t_combat_window::is_defender	include/game/combat_window.h	-
 function	t_combat_window::is_local	include/game/combat_window.h	-
 function	t_combat_window::is_network_game	include/game/combat_window.h	-
 function	t_combat_window::is_remote	include/game/combat_window.h	-
+function	alpha_1	include/game/convert_16_bit.h	-
+function	alpha_2	include/game/convert_16_bit.h	-
+function	alpha_blend16_by_channel	include/game/convert_16_bit.h	-
 function	t_creature_array_window::set_split_can_be_interrupted	include/game/creature_array_window.h	-
 function	t_cross_campaign_carryover::has_data	include/game/cross_campaign_carryover.h	-
 function	t_campaign_selection_dialog::get_player_setups	include/game/dialog_campaign_selection.h	-
@@ -7422,9 +7424,9 @@ member	t_combat_creature::m_ai_melee_action	include/game/combat_creature.h	-
 member	t_combat_creature::m_ai_retaliation_weight_reduction	include/game/combat_creature.h	-
 member	t_combat_creature::m_artifact_spell_cost	include/game/combat_creature.h	-
 member	t_combat_creature::m_battlefield	include/game/combat_creature.h	get_battlefield
+member	t_combat_creature::m_battlefield_id	include/game/combat_creature.h	-
 member	t_combat_creature::m_block_chance	include/game/combat_creature.h	set_block_chance
 member	t_combat_creature::m_cheating_state	include/game/combat_creature.h	-
-member	t_combat_creature::m_creature_id	include/game/combat_creature.h	-
 member	t_combat_creature::m_default_spell	include/game/combat_creature.h	get_default_spell
 member	t_combat_creature::m_defense_bonus	include/game/combat_creature.h	get_defense_bonus
 member	t_combat_creature::m_defense_factors	include/game/combat_creature.h	-
@@ -10298,6 +10300,7 @@ member	-::t_paletted_24_source::m_palette	src/game/bitmap_layer.cpp	-
 member	-::t_simple_draw::m_source	src/game/bitmap_layer.cpp	-
 member	-::t_find::pool	src/game/bitmap_pool.cpp	-
 member	-::t_sort::pool	src/game/bitmap_pool.cpp	-
+member	-::t_scaled_bitmap_raw_cache_data::m_scale	src/game/bitmap_raw_cache.cpp	-
 member	t_blacksmith_table::arms	src/game/blacksmith_window.cpp	-
 member	t_blacksmith_table::potions	src/game/blacksmith_window.cpp	-
 member	-::t_layout_layer_name::building	src/game/building_traits.cpp	-

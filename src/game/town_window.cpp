@@ -2197,6 +2197,8 @@ static t_external_string const k_text_ship_built("town_ship_built.misc");
 DATA(0x00ad0590)
 static t_external_string const k_cannot_build_boat_in_enemy("town_cannot_build_boat_in_enemy.misc");
 
+// Retail bug: the player whose turn it is pays and gets the ship, which can be an ally of the
+// owner.
 VA(0x008b8f10, 0x44c)
 void t_town_window::build_ship(t_button* button)
 {

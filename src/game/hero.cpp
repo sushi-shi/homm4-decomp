@@ -1014,12 +1014,13 @@ bool t_hero::update_class()
 	std::vector<t_skill> skills = get_skills();
 	t_hero_class         best = get_best_class(skills);
 
-	if (best == m_class)
+	if (best == get_class())
 		return false;
 
-	int weight = get_class_weight(m_class, skills);
+	int weight = get_class_weight(get_class(), skills);
+	int new_weight = get_class_weight(best, skills);
 
-	if (get_class_weight(best, skills) <= weight)
+	if (new_weight <= weight)
 		return false;
 	if (best < k_hero_class_basic_count)
 		return false;
@@ -1125,7 +1126,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 	if (player != 0 && player->has_max_level() && level > player->get_max_level())
 		level = player->get_max_level();
 
-	bool ask = player != 0 && !player->is_computer() && window != 0 && frame != 0 && !get_max_experience_flag();
+	bool ask = player != 0 && !player->is_computer() && window != 0 && frame != 0 && !m_max_experience_flag;
 
 	if (ask && level > m_level && frame->get_map_window() != 0)
 		frame->get_map_window()->halt_movement();
@@ -1187,7 +1188,7 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 		m_level++;
 		if (skill.type != k_skill_none)
 			learn_skill(skill, player, ask);
-		m_wounds = get_hit_points() - get_hit_points() * health / 100;
+		set_wounds(get_hit_points() - get_hit_points() * health / 100);
 	}
 	if (player != 0 && player->has_max_level() && m_experience > get_experience(player->get_max_level()))
 	{
@@ -2250,18 +2251,16 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 		spells.push_back(set.spells[random(set.spells.size())]);
 	}
 	m_skills[skill.type] = skill.mastery;
-	for (int k = 0; k < spells.size(); k++)
-		learn_spell(spells[k]);
+	for (i = 0; i < spells.size(); i++)
+		learn_spell(spells[i]);
 	if (update)
-	{
 		update_class(player);
-		if (player != 0 && !spells.empty() && !player->is_computer())
-		{
-			if (player->is_local())
-				show_learned_spells(0, this, skill, spells);
-			else
-				send_learned_spells(player, this, skill, spells);
-		}
+	if (update && player != 0 && !spells.empty() && !player->is_computer())
+	{
+		if (player->is_local())
+			show_learned_spells(0, this, skill, spells);
+		else
+			send_learned_spells(player, this, skill, spells);
 	}
 }
 

@@ -58,7 +58,7 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 		if (is_human)
 		{
 			std::string                                text;
-			t_counted_ptr<t_bitmap_layer_cache_window> window;
+			t_counted_ptr<t_bitmap_layer_cache_window> icon_window;
 			t_cached_ptr<t_bitmap_layer>               icon = get_icon(m_artifact);
 			t_basic_dialog*                            dialog = new t_basic_dialog(0);
 
@@ -67,10 +67,10 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 			// find Ring of Speed inside".
 			text = replace_keywords(text, "%an_artifact", artifact.get_name(false));
 			dialog->set_text(text);
-			window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), dialog, false);
-			window->set_help_balloon_text(artifact.get_name(false));
-			window->set_right_click_text(artifact.get_help_text());
-			dialog->add_display_window(window, artifact.get_name(false));
+			icon_window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), dialog, false);
+			icon_window->set_help_balloon_text(artifact.get_name(false));
+			icon_window->set_right_click_text(artifact.get_help_text());
+			dialog->add_display_window(icon_window, artifact.get_name(false));
 			dialog->add_ok_button();
 			dialog->set_title(get_name());
 			dialog->open(get_dialog_bottom(point));
@@ -94,7 +94,7 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 			// Evidence: this function clears it at +0x70 of the frame and gives it an exception
 			// state of its own (0x1d) between text and dialog; the debug build calls a
 			// constructor and a destructor there.
-			t_counted_ptr<t_bitmap_layer_cache_window> window;
+			t_counted_ptr<t_bitmap_layer_cache_window> icon_window;
 			t_basic_dialog*                            dialog = new t_basic_dialog(0);
 
 			dialog->add_material(k_gold, m_gold, true, false);

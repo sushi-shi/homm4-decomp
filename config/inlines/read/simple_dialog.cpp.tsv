@@ -1,11 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-ok_dialog(const std::string &, bool, const std::string &, bool)	78334cddc626	read 2026-12-25: only in Complete, no helper fits; untried: every form
-ok_dialog(const std::string &, t_screen_point, const std::string &, bool)	8a40d916dd2f	read 2026-12-25: only in Complete, no helper fits; untried: every form
+ok_dialog(const std::string &, bool, const std::string &, bool)	78334cddc626	tried 2026-12-26: changed: 2002 has it with three parameters; without has_default_result: equal (0xb5, 6 calls); before: read 2026-12-25: only in Complete, no helper fits; untried: every form
+ok_dialog(const std::string &, t_screen_point, const std::string &, bool)	8a40d916dd2f	tried 2026-12-26: changed: 2002 has it with three parameters; without has_default_result and its set_default_result/clear_default_result: equal (0x130, 17 calls); before: read 2026-12-25: only in Complete, no helper fits; untried: every form
 show_popup_text(std::string, const t_window *)	9303530e6bab	equal to 2002
 show_popup_text(std::string, t_screen_point)	51255b3e4a96	equal to 2002
 show_popup_text(std::string, t_window *, t_screen_point)	2251733d3a92	compiled with assert(!text.empty()) in place of the question: equal, 21 calls
 yes_no_dialog(const std::string &, bool)	20c3aac47e3b	compiled with yes_no_dialog(text, point), which 2002 has: equal, 6 calls
 yes_no_dialog(const std::string &, bool, bool)	07e7a306ca37	only in Complete, no helper fits
-yes_no_dialog(const std::string &, t_screen_point, bool)	9cc51d07b7ac	read 2026-12-25: only in Complete, no helper fits; untried: every form
+yes_no_dialog(const std::string &, t_screen_point, bool)	9cc51d07b7ac	tried 2026-12-26: changed: 2002 has only the one with a text and a point, and there it has the body that Complete has in the one with four parameters: with the cancel button, the text, the ok button, open and run_modal, without the default result: equal (0x13b, 17 calls); before: read 2026-12-25: only in Complete, no helper fits; untried: every form
 yes_no_dialog(const std::string &, t_screen_point, bool, bool)	646fe2679c06	only in Complete, no helper fits

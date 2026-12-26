@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_random_town::place(t_adventure_map &, const t_adv_map_point &)	8c84e68fd263	equal to 2002
-t_random_town::preplacement(t_adventure_map &, int)	d4a1a4420814	tried 2026-12-25: nothing new. 2002 hands the result of get_alignment() to a function (15 bytes). untried: which function; before: the player there is another one: 2002 hands what get_alignment gives to a function (15 bytes, 4 to take the argument off, then the store); 1.0 also reads the type from another table; the town types of links are stored elsewhere (+2 +2)
+t_random_town::preplacement(t_adventure_map &, int)	d4a1a4420814	tried 2026-12-26: 313 compiled changes: the alignment as a local of its own and the player as a reference: 54 of 68 left; the call behind get_alignment() is not known; before: tried 2026-12-25: nothing new. 2002 hands the result of get_alignment() to a function (15 bytes). untried: which function; before: the player there is another one: 2002 hands what get_alignment gives to a function (15 bytes, 4 to take the argument off, then the store); 1.0 also reads the type from another table; the town types of links are stored elsewhere (+2 +2)
 t_random_town::read_from_map(std::streambuf &, t_progress_handler *)	1d11b0781749	equal to 2002
 t_random_town::t_random_town(const std::string &)	3d5fd3ade622	equal to 2002

@@ -243,7 +243,7 @@ string	adventure_frame	c:\work\game\network_session.h	Complete has no t_network_
 string	adventure_frame	*commmsgbuffer.h	Complete has no t_network_session: t_network_manager took its place.
 string	adventure_frame	bufferdesc.data	Complete has no t_network_session: t_network_manager took its place.
 string	network_session	*	Complete has no t_network_session, and t_counted_thread_safe_object, whose assert this is, went with it.
-string	combat_window	*	The objects of the battlefield have no numbers in Complete, so there is no get_battlefield_id with its assert.
+string	combat_window	*	Only the creatures have a number in Complete. The program cannot tell whether their get_battlefield_id has the assert.
 string	adventure_map_window	*failed*	The program has none of these texts: t_constructor_failure gives no reason in Complete.
 variable	run_combat	?g_waiting_*_ptr@@*	The .bss of Complete has no place for them between _$S112 and Wios_init.
 inline	*	?spend@t_player@@*	Ordinary in Complete: it stands behind net_send_funds, which it calls, in player, although earlier objects call it.

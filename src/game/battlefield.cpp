@@ -529,8 +529,8 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 // Evidence: the debug build constructs an object without arguments before anything else.
 // `int i;` at the top is needed too: declared in the first `for`, it gives another code.
 // Chosen, not proven: that `point` is a t_screen_point, and that the generator has a variable.
-// A map point, and a variable for the player in the first loop instead, fit Complete and the
-// Chinese edition as well. A rectangle, both variables or neither fit neither.
+// A map point, and a variable for the player in the first loop instead, fit both editions of 3.0
+// and of 2.2 as well. A rectangle, both variables or neither fit none of the four.
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {
@@ -4051,7 +4051,7 @@ t_combat_creature* t_battlefield::get_creature(int id) const
 
 	for (place = m_creatures.begin(); place != m_creatures.end(); ++place)
 	{
-		if ((*place)->get_creature_id() == id)
+		if ((*place)->get_battlefield_id() == id)
 			break;
 	}
 	if (place != m_creatures.end())
@@ -4775,7 +4775,7 @@ void t_battlefield::choose_berserk_melee_action()
 	count = targets.size();
 
 	t_combat_creature_list::iterator position;
-	int                              index = (*m_random)(count, 0, m_acting_creature->get_creature_id(),
+	int                              index = (*m_random)(count, 0, m_acting_creature->get_battlefield_id(),
 	                                                     k_combat_random_berserk_melee);
 
 	for (position = targets.begin(); position != targets.end(); position++)
@@ -4835,7 +4835,7 @@ void t_battlefield::choose_berserk_ranged_action()
 		return;
 	}
 
-	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_creature_id(), k_combat_random_berserk_ranged);
+	int index = (*m_random)(targets.size(), 0, m_acting_creature->get_battlefield_id(), k_combat_random_berserk_ranged);
 
 	for (position = targets.begin(); position != targets.end(); position++)
 	{
@@ -5253,7 +5253,7 @@ bool t_battlefield::check_resistance(t_combat_creature const& caster, t_combat_c
 	else
 		may_resist = false;
 
-	int roll = (*m_random)(100, target.get_creature_id(), caster.get_creature_id(),
+	int roll = (*m_random)(100, target.get_battlefield_id(), caster.get_battlefield_id(),
 	                       k_combat_random_magic_resistance);
 
 	if (may_resist && roll >= caster.get_spell_chance(target, spell))

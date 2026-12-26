@@ -81,7 +81,7 @@ public:
 	virtual _DIG_DRIVER* const  get_miles_digitial_driver();
 
 	void                add(t_sound_player* player);
-	IDirectSoundBuffer* create_buffer(WAVEFORMATEX* format, int size, int flags);
+	IDirectSoundBuffer* create_buffer(WAVEFORMATEX* format, int size, int is_streamed);
 	bool                is_shut_down() const;
 	void                remove(t_sound_player* player);
 	void                service_sounds();
@@ -273,7 +273,11 @@ void t_direct_sound_object::service_sounds()
 		m_players[i]->update();
 }
 
-IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, int size, int flags)
+// is_streamed is dead in retail (never read).
+//
+// Evidence: in the debug build the flags are a constant of this function, and create_buffer of the
+// player hands over a bool of its own as the third argument, m_is_streamed or m_is_finished.
+IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, int size, int is_streamed)
 {
 	DSBUFFERDESC        description;
 	IDirectSoundBuffer* buffer;
@@ -281,7 +285,8 @@ IDirectSoundBuffer* t_direct_sound_object::create_buffer(WAVEFORMATEX* format, i
 	assert(m_direct_sound != 0);
 	memset(&description, 0, sizeof(description));
 	description.dwSize = sizeof(description);
-	description.dwFlags = flags;
+	description.dwFlags = DSBCAPS_STATIC | DSBCAPS_CTRLPAN | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPOSITIONNOTIFY
+	                    | DSBCAPS_GLOBALFOCUS | DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_LOCDEFER;
 	description.dwBufferBytes = size;
 	description.lpwfxFormat = format;
 	if (FAILED(m_direct_sound->CreateSoundBuffer(&description, &buffer, 0)))
@@ -456,9 +461,7 @@ namespace
 		format.nBlockAlign = format.wBitsPerSample / 8 * format.nChannels;
 		format.nAvgBytesPerSec = format.nBlockAlign * format.nSamplesPerSec;
 		m_last_position = m_bytes_left % m_buffer_size;
-		m_buffer = get_direct_sound().create_buffer(&format, m_buffer_size,
-			DSBCAPS_STATIC | DSBCAPS_CTRLPAN | DSBCAPS_CTRLVOLUME | DSBCAPS_CTRLPOSITIONNOTIFY | DSBCAPS_GLOBALFOCUS
-				| DSBCAPS_GETCURRENTPOSITION2 | DSBCAPS_LOCDEFER);
+		m_buffer = get_direct_sound().create_buffer(&format, m_buffer_size, m_is_streamed);
 		assert(m_buffer != 0);
 		if (m_is_streamed)
 			fill_first_half();

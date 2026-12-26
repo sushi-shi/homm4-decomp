@@ -73,6 +73,12 @@ t_external_string::~t_external_string()
 
 // The body is ours. The debug build has a std::fstream here as well and writes something to it,
 // most likely the names of the texts that are missing.
+//
+// Evidence: 0x1be bytes and 19 calls. The first eight are those of this loop, with the list and the
+// iterators beyond 0x80; the file is made at 0xe9 behind the loop, three texts are written to it at
+// 0x154, 0x15d and 0x166, and it goes at 0x186. is_found is in no unit of the debug build. Tried:
+// load_string in the loop alone, with a local pointer and with a copy of the name. Open: 0xb2, 0xc4
+// and 0xdc.
 int t_external_string::load_all()
 {
 	t_shared_ptr<t_list>   list = get_list();

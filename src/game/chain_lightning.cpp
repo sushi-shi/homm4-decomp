@@ -130,7 +130,7 @@ void t_chain_bolt::get_next_target()
 		return;
 	}
 
-	int index = m_battlefield.get_random()(count, target->get_creature_id(), m_caster->get_creature_id(),
+	int index = m_battlefield.get_random()(count, target->get_battlefield_id(), m_caster->get_battlefield_id(),
 	                                         k_combat_random_chain_lightning);
 	t_combat_creature_list::iterator iterator = targets.begin();
 

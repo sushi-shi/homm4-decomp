@@ -629,19 +629,19 @@ void t_army_dialog_base::create_skill_icons()
 	x[0] = rect.left;
 	y[0] = rect.top;
 	rect -= rect.top_left();
-	for (int i = 1; i < k_skill_columns; i++)
+	for (int column = 1; column < k_skill_columns; column++)
 	{
-		name = format_string("skill_%i", i + 1);
-		x[i] = m_bitmaps->find(name)->get_rect().left;
+		name = format_string("skill_%i", column + 1);
+		x[column] = m_bitmaps->find(name)->get_rect().left;
 	}
-	for (i = 1; i < k_skill_rows; i++)
+	for (int row = 1; row < k_skill_rows; row++)
 	{
-		name = format_string("skill_row_%i", i + 1);
-		y[i] = m_bitmaps->find(name)->get_rect().top;
+		name = format_string("skill_row_%i", row + 1);
+		y[row] = m_bitmaps->find(name)->get_rect().top;
 	}
-	for (int row = 0; row < k_skill_rows; row++)
+	for (row = 0; row < k_skill_rows; row++)
 	{
-		for (int column = 0; column < k_skill_columns; column++)
+		for (column = 0; column < k_skill_columns; column++)
 		{
 			t_screen_point point(x[column], y[row]);
 

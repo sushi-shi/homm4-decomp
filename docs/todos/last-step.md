@@ -10,13 +10,14 @@ In short:
 
 1. The place of type information, adjustors and marks follows from how much memory the compiler had used when it met each class.
    So it depends on every name that stands in front, in the source and in all headers that it reads.
-2. Of 640 units 369 have such an order that the original shows. 250 of them are right as they are. For 110 of the other 119 a
-   small change is known that gives everything at once, compiled and compared. 9 are open.
+2. Of 640 units 369 have such an order that the original shows. 240 of them are right as they are. For 121 of the other 129 a
+   small change is known that gives everything at once, compiled and compared. 8 are open; for five of these a
+   larger change was found later.
 3. All these changes are choices and no findings, and any change of a header breaks them again. So they are made last, in one
    go, after everything else has stopped moving.
 
-The numbers are those of 26 December 2026. `homm4 order --states` gives them for the present source; its table is
-`build/order/states.tsv`.
+The numbers are those of 26 December 2026, calculated with a copy of the source in which the first step after the freeze (`DATA_AT`,
+below) was already done. `homm4 order --states` gives them for the present source; its table is `build/order/states.tsv`.
 
 ## What differs, and which law decides it
 
@@ -25,11 +26,12 @@ The numbers are those of 26 December 2026. `homm4 order --states` gives them for
 | type information (`??_R0` to `??_R4`) | .rdata, .data | the class with the highest key first (the key: bits 2 to 13 of the address of the class) |
 | adjustors | .text | the class with the lowest key first |
 | marks: one byte in `??_R3` of a class | .rdata | of the classes that have `t_uncopyable` twice among their bases, the one with the lowest key is called ambiguous |
-| an adjustor too many, 16 bytes in `castle_gate` | .text | LINK merges equal adjustors only when their checksums agree, and the checksum depends on their order in the object |
+| an adjustor too many, 16 bytes each in `castle_gate` and `adventure_ai` | .text | LINK merges equal adjustors only when their checksums agree, and the checksum depends on their order in the object. In `adventure_ai` it is `get_creature_array` of `t_creature_array`, which the original has in one with `get_adventure_object` of `t_adventure_object` (0x419d50); it turned with the headers of 26 December and was right before |
 | 32 bytes of filler too many | .text | not traced. They stand behind library functions of odd length, so they should follow LINK's choice among equal functions |
 
-By `homm4 link-diff --laid`, which puts each thing at its place and so leaves the order out, 22 bytes in 17 places are wrong:
-the marks, two bytes of `castle_gate`, the lengths in the header, and four of a game date that has been settled since.
+By `homm4 link-diff --laid`, which puts each thing at its place and so leaves the order out, 27 bytes in 23 places are wrong
+(main of 26 December 2026, 09:15): 18 marks in 12 units, two bytes in a table of `castle_gate` and three in one of `adventure_ai`, and four in
+the lengths of the header. The marks and the adjustors turn with every header, so their number goes up and down until the freeze.
 
 ## What has to be settled first
 
@@ -47,7 +49,7 @@ Each of these moves many units, so it comes before the freeze.
 2. **`va.h` stands in `precompiled.h`.** Our macros for addresses are no part of the original. In front of the classes of each unit
    they moved nearly all units. In the precompiled header they move fewer, but not none: without them 91 of 656 objects have thunks and
    type information in another order. [The reason is one name, `DATA`](../matching/README.md#the-precompiled-header). So the macro gets
-   another name, and then our objects have no trace of our claims, as in the original. That is the first step after the freeze.
+   another name, and then the order in our objects has no trace of our claims, as in the original. That is the first step after the freeze.
 
    Which order is nearer to the original the thunks do not say. Of 1,900 pairs, with chance at about 950, these stand right:
 
@@ -79,7 +81,8 @@ calculated and compiled again: one unit for a name in one source, nearly all for
 1. Everything above goes in, and then nothing that is frozen changes any more.
 2. The macro `DATA` of `va.h` is renamed to `DATA_AT`, in the sources (340 files), the scripts that read the claims, and the
    pages. All 661 objects are compared before and after, and the whole proof of the source branch is run; its exact build needs
-   no `va.h` then. The states are calculated after this step, not before.
+   no macros then. The line `#include "va.h"` stays, there and here, or two functions get other code
+   ([which](../matching/README.md#the-precompiled-header)). The states are calculated after this step, not before.
 3. `homm4 link`, then `homm4 order --states`. The first run takes about twenty minutes on six cores. The table says which units
    are right and gives a state for the others.
 4. For each unit of the table that is not right, one change in its own source, so no unit disturbs another. `homm4 order
@@ -99,61 +102,61 @@ calculated and compiled again: one unit for a name in one source, nearly all for
 
 A name with a witness is never touched, and no helper, type or call goes for an order.
 
+**Tried on a copy, 26 December 2026.** Steps 2 to 4 were begun for one state of the source and then left, because a forced link can
+give the order for now. For 47 of the 127 wrong units one of the first 40 `#include`s that were tried gives everything, so choice
+2 of the list above carries far. For five of the open units there is a change, too (below). None of it holds for a later source: only
+the way does.
+
 ## The units
 
 | Units | |
 |--:|:--|
 | 369 | of 640 have two classes in a known order, or a mark |
-| 250 | are right as they are. 186 units have conditions that can be calculated; 67 of them fulfil all, and chance gives 57, 5 more or less |
-| 110 | are wrong, and one state gives everything: the order, the marks, the checksums, and the same code in every function |
-| 9 | are open |
+| 240 | are right as they are. 186 units have conditions that can be calculated; 57 of them fulfil all, and chance gives 58, 5 more or less |
+| 121 | are wrong, and one state gives everything: the order, the marks, the checksums, and the same code in every function |
+| 8 | are open |
 
-What the states of 108 of these units are made of, as one run of the command finds them:
+What the states of these units are made of, as one run of the command finds them:
 
 | Units | The change |
 |--:|:--|
-| 77 | one class of the game named once more: `class t_x;` between two `#include`s |
-| 1 | the same with a class of Windows or the library |
-| 16 | a few plain names in one place |
-| 14 | two to four such changes |
+| 96 | one class of the game named once more: `class t_x;` between two `#include`s |
+| 6 | a few plain names in one place |
+| 19 | two to six such changes |
 
-For 53 of them more than one random state in ten would do. The other two of the 110:
-
-- **`scrollbar`** reads a header more in the original. A class that could have the mark lies below the two that it writes, and
-  with us it knows no other one. With `button_cache.h`, `bitmap_group_cache.h`, `dialog_box_cache.h`, `animation_cache.h` or
-  `scaled_animation_cache.h` a state gives everything. `combat_object_model_cache.h` and `pointer_cache.h` bring no such class.
-  Nothing says yet which one it was.
-- **`mana_leech`** needs five changes, and the search needs `--seconds 300`.
+For 64 of them more than one random state in ten would do.
 
 ### Open
 
 | Unit | Conditions | What is known |
 |:--|--:|:--|
-| `abstract_adv_actor` | 9 | the calculation finds states only with declarations that open a scope, and none of eight stood the test of the object |
-| `spellbook_window` | 10 | one or two states in 300 seconds, and none stood the test of the object |
-| `army_dialog` | 12 | up to 10 conditions hold together |
-| `town_window` | 14 | up to 10 |
-| `kingdom_overview_window` | 15 | up to 11 |
-| `attack` | 23 | up to 18 |
-| `adventure_frame` | 51 | up to 14 from the front |
-| `battlefield` | 56 | up to 22 from the front |
-| `adventure_ai` | - | see below |
+| `mana_leech` | 13 | solved on the copy by a row of typedefs |
+| `army_dialog` | 12 | the same |
+| `town_window` | 14 | the same, with two plain names |
+| `kingdom_overview_window` | 15 | the same, with eleven plain names |
+| `attack` | 23 | the same, with twelve plain names |
+| `adventure_frame` | 51 | open. A row at the end of the `#include`s leaves the ten classes that headers name earlier |
+| `battlefield` | 56 | open |
+| `adventure_ai` | 7 | see below |
 
 In `army_dialog` and the six behind it nearly all classes are made together at the end of the file, by the bodies of templates.
-No declaration can stand between them, so one state has to put 12 to 56 pairs right at once. That says nothing against the
-source: these groups were compared with seven editions of the game and are right. What helps is every handler of these units
-that is proven or refuted, and a search that also changes names between the functions.
+No declaration can stand between them there, so chance has to put 12 to 56 pairs right at once. That says nothing against the
+source: these groups were compared with seven editions of the game and are right.
+
+What solves them is one typedef for each class of the conditions, in one place behind the `#include`s and in the order that the
+original shows: `typedef t_bound_handler_1<t_army_dialog, t_button*> t_named_class_1;`. Such a row takes 1,200 to 3,200 of the 4,096
+keys, so it fits. In `army_dialog` the row alone is enough. It is a lever, 10 to 20 lines that nobody would write; but it says what to
+look for: something in the original that names all these classes once, in this order, before the functions use them.
 
 **`adventure_ai`** has two pairs of classes that lie in the precompiled header, and they are wrong. They stand as with us in six
 of the seven other editions, so this does not refute `<string>` as the only header there. For Complete `basic_ios` has to lie
 13,100 to 16,072 bytes into the 16 KB that the key covers; with us it lies at 252. Six or seven typedefs in front of `<string>`
-do that, and so do `<functional>`, `<limits>`, `<math.h>`, `<memory>` or `<utility>` there. A header makes names known and moves
-nearly all units; typedefs that nobody uses move no other unit. Up to 24 `#define`s, some `#pragma`s and 55 lists of `/D` do not
-do it.
+do that. So does one of `<functional>`, `<iosfwd>`, `<limits>`, `<math.h>`, `<memory>`, `<stddef.h>` or `<utility>` there. `<stddef.h>`,
+`<iosfwd>` and `<utility>` are read by `<string>` anyway: they add no name and move no other unit. Up to 24 `#define`s, some
+`#pragma`s and 55 lists of `/D` do not do it.
 
-**A proposed lever, not decided:** six typedefs in front of `<string>` in `precompiled.h`. With them, and three small changes in
-its own source, `adventure_ai` has everything (compiled). It would be the only invented text in a header, for one unit. It stays
-out until the owner of the project has seen the list of all levers of this step, and until then the unit counts as open.
+**The choice for the last step:** `#include <stddef.h>` in front of `<string>` in `precompiled.h`. On the copy it puts the two
+pairs right and changes no function of any unit. The rest of the unit, eight pairs, needs small changes in its own source.
 
 ## Looked for, and not there
 

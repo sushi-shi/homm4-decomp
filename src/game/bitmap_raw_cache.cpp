@@ -36,8 +36,8 @@ namespace
 		double m_scale;
 	};
 
-	// Dead in retail (never called): nothing makes a picture of this kind in a scale. The picture stays
-	// empty, since the scaling was never written.
+	// Dead in retail (never called): nothing makes a picture of this kind in a scale. The picture
+	// stays empty, since the scaling was never written.
 	t_bitmap_raw_16* t_scaled_bitmap_raw_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)
 	{
 		t_bitmap_raw_16* result = 0;

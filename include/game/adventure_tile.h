@@ -74,14 +74,14 @@ public:
 		m_shipyard_id = shipyard_id;
 	}
 	bool blocks_army(t_creature_array const& army, t_adventure_map const& map, bool on_bridge, t_path_search_type search_type) const;
-	// Chosen for the match, not proven: the `else`. Without it this function costs 45 and is copied
-	// into get_point_indices of the computer player, which has 47 left for it.
+	// Evidence: the `else` makes no code, but this function costs 49 with it and 45 without it, and
+	// get_point_indices of the computer player has 47 left for it. In all six games, from 1.0 to
+	// Complete, it stands where a call from there puts it (0x0047dca0 here). Without the `else`,
+	// or with braces round the return or `has_bridge() == false` in its place, the call becomes a
+	// copy and the function stands elsewhere, whatever braces get_point_indices has.
 	//
-	// Evidence: at 0x0047dca0 it stands where a call from get_point_indices puts it, so it
-	// costs 48 or more. The `else` makes it 49 and leaves no trace in the code.
-	// `has_bridge() == false` in place of the `else` makes it 47, one too few. The code of the
-	// callers fits all of these in Complete, the Chinese edition and the debug build, but `? :`
-	// and `m_block_count != 0` in none of them.
+	// Its code and that of its callers fit all of these, but `? :` and `m_block_count != 0` in
+	// none of the games.
 	bool is_blocked(bool on_bridge) const
 	{
 		if (on_bridge)

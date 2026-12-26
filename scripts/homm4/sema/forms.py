@@ -10,9 +10,10 @@
     //// the loop from the back          int t_x::f__2(int a) const { ... }        ?f__2@t_x@@
     int t_x::f(int a) const { ... }
 
-The copies stand behind the function with its line numbers, for the assertions, and the class gets a declaration of each. Hundreds of forms
-take as long as one. A constructor, a destructor, an operator, a template or a function in a header cannot be copied so: there each form is a
-compile of its own.
+The copies stand behind the function with its line numbers, for the assertions, and the class gets a declaration of each. A form may have
+the result and the parameters of 2002 instead of Complete's; then it is compared with 2002 alone. Hundreds of forms take as long as one.
+A constructor, a destructor, an operator, a template or a function in a header cannot be copied so, nor a virtual function that replaces
+one of a second base, whose `this` a copy does not have: there each form is a compile of its own.
 
 A form that is equal to 2002 is then put in place of the function, and the unit is compiled as for Complete: "exact" if no function of the
 unit loses its code. For a function that Complete copies into its callers these decide. Nothing in src/ and include/ changes, but nothing else
@@ -85,8 +86,11 @@ def forms(path: Path) -> dict[str, str]:
 
 def renamed(text: str, word: str, number: int) -> str:
     """The definition or declaration under the name of a copy."""
-    new, count = re.subn(rf"(?<![\w~]){re.escape(word)}(?=\s*\()", f"{word}__{number}", text, count=1)
-    return new if count else die(f"form {number} is no definition of {word}")
+    # A type in front of the definition may have a member with the same name: its lines are indented.
+    start = re.search(rf"(?m)^[^\s#/}}].*(?<![\w~]){re.escape(word)}\s*\(", text)
+    at = start.start() if start else 0
+    new, count = re.subn(rf"(?<![\w~]){re.escape(word)}(?=\s*\()", f"{word}__{number}", text[at:], count=1)
+    return text[:at] + new if count else die(f"form {number} is no definition of {word}")
 
 
 def declared(one: Target) -> tuple[Path, int, str]:
@@ -101,7 +105,10 @@ def declared(one: Target) -> tuple[Path, int, str]:
             fitting = [found for found in re.finditer(rf"[^;{{}}:]*(?<![\w~]){re.escape(one.word)}\s*\([^;{{}}]*;", text[match.end():end])]
             fitting = same(one, fitting, lambda found: found[0])
             if len(fitting) == 1:
-                return path, match.end() + fitting[0].end(), fitting[0][0]
+                begin, last = match.end() + fitting[0].start(), match.end() + fitting[0].end()
+                if "//" in text[text.rfind("\n", 0, begin) + 1:begin]:  # behind the colon of a comment
+                    begin = text.index("\n", begin)
+                return path, last, text[begin:last]
     return die(f"{one.title}: its declaration was not found")
 
 
@@ -124,6 +131,20 @@ def same[T](one: Target, found: list[T], signature: Callable[[T], str]) -> list[
                                          for here, there in zip(own, parameters(signature(each))))] or many or found
 
 
+def head(one: Target, text: str) -> str:
+    """What stands in front of the body, on one line; a form may have includes, declarations and types in front of it."""
+    start = re.search(rf"(?m)^[^\s#/}}].*(?<![\w~]){re.escape(one.word)}\s*\(", text)
+    text = text[start.start():] if start else text
+    front = re.split(r"\{|\)\s*:(?!:)", text, maxsplit=1)
+    return " ".join((front[0] + (")" if text[len(front[0])] == ")" else "")).split())
+
+
+def other_head(one: Target, text: str) -> bool:
+    """Whether a form has another result or other parameters than the function has: 2002 had them, and Complete's callers do not fit it."""
+    ours, form = (re.sub(r"(?<=[\w&*>])\s+\w+(?=\s*[,)])", "", head(one, each)) for each in (one.text, text))
+    return ours != form
+
+
 def with_copies(one: Target, texts: list[str]) -> dict[str, str]:
     """File name -> its text with a copy of the function for each form."""
     lines = one.path.read_text("latin-1").splitlines(keepends=True)
@@ -133,7 +154,9 @@ def with_copies(one: Target, texts: list[str]) -> dict[str, str]:
         path, at, text = declared(one)
         # Without its comments, which may stand in front of it, and without `virtual`: a copy has no place in the table.
         text = re.sub(r"\bvirtual\s+", "", re.sub(r"//[^\n]*\n|^\s*\w+\(0x\w+[^)]*\)", "\n", text)).strip()
-        more = "\n" + "\n".join(renamed(text, one.word, number) for number in range(1, len(texts) + 1)) + f"\n#line {{}}\n"
+        static = "static " if re.search(r"\bstatic\b", text) else ""
+        own = [f"{static}{head(one, form).replace(f'{one.class_}::{one.word}', one.word, 1)};" if other_head(one, form) else text for form in texts]
+        more = "\n" + "\n".join(renamed(each, one.word, number) for number, each in enumerate(own, 1)) + "\n#line {}\n"
         source = changed.get(path) or path.read_text("latin-1")
         more = more.format(source[:at].count("\n") + 1)
         changed[path] = source[:at] + more + source[at:]
@@ -145,15 +168,15 @@ def in_place(one: Target, text: str) -> dict[str, str]:
     return {one.path.name: "".join([*lines[:one.first - 1], text, f"#line {one.last + 1}\n", *lines[one.last:]])}
 
 
-def compiled(unit: str, texts: dict[str, str], debug: bool) -> coff.Coff | str:
-    """The object of a unit with these texts in place of its files, or what the compiler says."""
-    files, out = FOLDER / "files", FOLDER / f"{unit}.obj"
+def compiled(unit: str, texts: dict[str, str], debug: bool, names: bool = False) -> coff.Coff | str:
+    """The object of a unit with these texts in place of its files, or what the compiler says. `names`: with those of the locals."""
+    files, out = FOLDER / "files", FOLDER / f"{unit}{'-names' if names else ''}.obj"
     files.mkdir(parents=True, exist_ok=True)
     for name, text in texts.items():
         (files / name).write_text(text, "latin-1")
         wine.INSTEAD[name] = str(files / name)
     try:
-        cc.compile_to(out, unit, cc.flags_of(unit, debug))
+        cc.compile_to(out, unit, ["/Z7" if names and flag == "/Zd" else flag for flag in cc.flags_of(unit, debug)])
     except SystemExit as error:
         return "\n".join([line for line in str(error).splitlines() if "error" in line][:4] or [str(error)[:300]])
     finally:
@@ -191,15 +214,16 @@ def against_2002(one: Target, texts: dict[str, str]) -> dict[str, str]:
     """Form -> its verdict."""
     result = {}
     if one.copyable:
-        object_ = compiled(one.unit, with_copies(one, list(texts.values())), True)
+        object_ = compiled(one.unit, with_copies(one, [*texts.values(), one.text]), True)
         if isinstance(object_, str):
             die(object_)
         found = {function.name: function for function in shape.compiled(object_)}
         name, there = of_2002(one, [name for name in found if f"{one.word}__" not in name])
-        for number, form in enumerate(texts, 1):
-            copy = next((function for key, function in found.items() if key.replace(f"{one.word}__{number}@", f"{one.word}@", 1) != key), None)
-            result[form] = verdict(one, replace(copy, name=name), there) if copy else "no code"
-        return result
+        copies = {int(match[1]): function for key, function in found.items() if (match := re.search(rf"\b{one.word}__(\d+)@", key))}
+        own = copies[len(texts) + 1]
+        if (own.size, [at for at, _ in own.calls]) == (found[name].size, [at for at, _ in found[name].calls]):
+            return {form: verdict(one, replace(copies[number], name=name), there) if number in copies else "no code"
+                    for number, form in enumerate(texts, 1)}
     for form, text in texts.items():
         object_ = compiled(one.unit, in_place(one, text), True)
         if isinstance(object_, str):
@@ -227,6 +251,8 @@ def against_complete(one: Target, texts: dict[str, str]) -> None:
     if isinstance(now, str):
         die(now)
     before = exact(one.unit, now)
+    if other := [name for name, same_code in before.items() if not same_code and re.match(rf"\?{one.word}@", name)]:
+        print(f"  (now not exact, so no form is judged for it: {', '.join(other)})")
     for form, text in texts.items():
         object_ = compiled(one.unit, in_place(one, text), False)
         if isinstance(object_, str):
@@ -249,6 +275,7 @@ def run(args: argparse.Namespace) -> int:
         print(f"  {form}: {result[form] or 'equal to 2002'}")
     equal = {form: texts[form] for form, text in result.items() if not text}
     print(f"[{one.title}: {len(equal)} of {len(texts)} forms are equal to 2002]")
+    equal = {form: text for form, text in equal.items() if not other_head(one, text)}
     if equal and not args.debug_only:
         print(f"The unit in Complete with each of them{f' (the first {JUDGED})' if len(equal) > JUDGED else ''}:")
         against_complete(one, dict(list(equal.items())[:JUDGED]))

@@ -38,7 +38,7 @@ get_damage(int)	7edda635f81b	read beside 2002, nothing lost
 get_default_artifact(t_artifact_type)	e96c5e0f7af4	compiled without m_is_combined in t_artifact, which is Complete's: equal
 get_defense(bool, bool, t_artifact_target, int)	db48df00ed6b	read beside 2002, nothing lost
 get_defense(int)	8386938948cd	read beside 2002, nothing lost
-get_definitions(int &)	7065d352142f	read 2026-12-25: read twice: compared with the texts of the artifacts; a hero without the skill gets less than Basic from three of them; two wands differ; untried: every form
+get_definitions(int &)	7065d352142f	tried 2026-12-26: changed: the Brimstone Breastplate was get_magic_armor(k_spell_fire_shield), as the armors of the four magics, where Complete has get_armor(200) << get_ability(k_ability_fire_shield), and the table ended with the Grail: without the 16 artifacts from the Cloak of Darkness on equal (0x3c4c, 740 calls); before: read 2026-12-25: read twice: compared with the texts of the artifacts; a hero without the skill gets less than Basic from three of them; two wands differ; untried: every form
 get_demonary(int)	acd4930368d3	read beside 2002, nothing lost
 get_effects(t_artifact_type)	519aafaaeaca	read beside 2002, nothing lost
 get_elemental_ring()	bb58487a63a2	read beside 2002, nothing lost

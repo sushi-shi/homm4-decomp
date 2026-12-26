@@ -669,8 +669,8 @@ t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	t_screen_rect       parent_rect;
 	t_screen_rect       rect;
 	t_help_block const& help_block = get_help_block("shared");
+	t_help_block const& file_help_block = get_help_block("file_open"); // Dead in retail (never read)
 
-	get_help_block("file_open");
 	parent_rect = parent->get_client_rect();
 	m_bitmaps = k_new_map_bitmaps.get();
 	m_difficulty_icons = g_difficulty_icons.get();

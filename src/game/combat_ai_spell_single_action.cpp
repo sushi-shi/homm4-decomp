@@ -25,7 +25,7 @@ void t_combat_ai_spell_single_action::weigh_action(t_combat_ai const& ai)
 
 	if (weight <= 0.0)
 		m_never_use = true;
-	set_weight(weight, m_target->get_creature_id(), ai.get_actor().get_creature_id(), k_combat_random_ai_spell_target);
+	set_weight(weight, m_target->get_battlefield_id(), ai.get_actor().get_battlefield_id(), k_combat_random_ai_spell_target);
 }
 
 VA(0x005e7740, 0x4c)

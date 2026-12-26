@@ -63,9 +63,9 @@ void t_combat_results_listener::set_default_results()
 	defender.swap_creatures(defender_losses);
 }
 
-// Evidence: the local is_over. No older build has the function, but Complete and the Chinese
-// edition decide it: with the call in the condition, in seven spellings, two operands in the
-// last loop change places. The loop itself is that of the Mac version.
+// Evidence: the local is_over. 1.0 and 1.1 do not have the function, but both editions of 3.0 and
+// of 2.2 decide it: with the call in the condition, in eight spellings, two operands in the last
+// loop change places, or more. The loop itself is that of the Mac version.
 VA(0x00610780, 0x15e)
 void t_combat_results_listener::apply_results()
 {

@@ -149,8 +149,7 @@ def by_function(part: Range) -> list[Piece]:
     """A range of SmartHeap's code -> the functions of its object, in the order that they had there."""
     rows = sorted((row for row in tsv.read(SMART_HEAP) if row["object"] == part.object), key=lambda row: int(row["position"]))
     kept = [int(row["rva"], 16) for row in rows if row["rva"] != "-"]
-    # functions.tsv has a block of 0x4ddb70 (__finally, 0x4dde32) as a function. LINK puts functions on multiples of 16.
-    if kept != [function.rva for function in tables.functions() if function.rva in part and function.rva % 16 == 0]:
+    if kept != [function.rva for function in tables.functions() if function.rva in part]:
         raise SystemExit(f"[link] {SMART_HEAP}: object {part.object} has other functions than the program")
     ends, found = dict(zip(kept, [*kept[1:], part.end])), []
     for row in rows:

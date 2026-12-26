@@ -1,6 +1,7 @@
 """homm4 sema frame - which locals of a function lay within 0x80 bytes of EBP in the debug build of 2002, and which further away.
 
     homm4 sema frame FUNCTION...
+    homm4 sema frame FUNCTION --forms FILE [--form NAME]...     the forms of a file for `sema forms`, which have the head of the source
 
 A mention of a local takes one byte for its place within 0x80 and four behind it. So where 2002 has as many calls as ours, each distance
 between two calls that differs by 3, 6, 9 bytes is an equation: the mentions of the locals that lie on another side there.
@@ -23,19 +24,17 @@ import argparse
 import struct
 import time
 from collections import Counter, defaultdict
+from pathlib import Path
 from typing import NamedTuple
 
 import capstone
 from capstone import x86
 
-from homm4.compile import cc
 from homm4.core import coff
-from homm4.core.project import ROOT
 from homm4.sema import shape
-from homm4.sema.forms import of_2002, target
+from homm4.sema.forms import compiled, forms, in_place, of_2002, target
 from homm4.sema.function import die
 
-FOLDER = ROOT / "build/forms/frame"
 DECODER = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 DECODER.detail = True
 #: The records of CodeView 4 and 5 that tell of functions, blocks and locals.
@@ -173,17 +172,19 @@ class Search:
                 self.fit(new, places[1:], mentions, wanted - value * mentions[places[0]], rest, out, number)
 
 
-def show(selector: str) -> None:
+def show(selector: str, form: str | None = None) -> None:
+    """What 2002 says of the frame of a function, or of a form of it."""
     one = target(selector)
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    out = FOLDER / f"{one.unit}.obj"
-    cc.compile_to(out, one.unit, ["/Z7" if flag == "/Zd" else flag for flag in cc.flags_of(one.unit, True)])
-    object_ = coff.Coff.read(out)
+    object_ = compiled(one.unit, in_place(one, form) if form else {}, debug=True, names=True)
+    if isinstance(object_, str):
+        print(object_)
+        return
     functions = {function.name: function for function in shape.compiled(object_)}
     name, there = of_2002(one, list(functions))
     ours, known = functions[name], locals_of(object_, name)
     if len(ours.calls) != len(there.calls):
-        die(f"{one.title}: {len(ours.calls)} calls, and {len(there.calls)} in 2002. Only the same calls can be compared")
+        print(f"{one.title}: {len(ours.calls)} calls, and {len(there.calls)} in 2002. Only the same calls can be compared")
+        return
     symbol = next(symbol for symbol in object_.symbols if symbol.name == name and symbol.section > 0)
     code = object_.sections[symbol.section - 1].data[symbol.value:symbol.value + ours.size]
 
@@ -242,11 +243,21 @@ def show(selector: str) -> None:
 
 
 def run(args: argparse.Namespace) -> int:
-    for selector in args.function:
-        show(selector)
+    if not args.forms:
+        for selector in args.function:
+            show(selector)
+        return 0
+    if len(args.function) > 1:
+        die("--forms: one function")
+    found = forms(args.forms)
+    for name in args.form or found:
+        print(f"{name}: ", end="")
+        show(args.function[0], found.get(name) or die(f"{args.forms}: no form {name}"))
     return 0
 
 
 def options(parser: argparse.ArgumentParser) -> None:
     parser.set_defaults(run=run)
     parser.add_argument("function", nargs="+")
+    parser.add_argument("--forms", type=Path, metavar="FILE")
+    parser.add_argument("--form", action="append", metavar="NAME")

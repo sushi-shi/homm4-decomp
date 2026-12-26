@@ -161,15 +161,15 @@ def in_place(one: Target, text: str) -> dict[str, str]:
     return {one.path.name: "".join([*lines[:one.first - 1], text, f"#line {one.last + 1}\n", *lines[one.last:]])}
 
 
-def compiled(unit: str, texts: dict[str, str], debug: bool) -> coff.Coff | str:
-    """The object of a unit with these texts in place of its files, or what the compiler says."""
-    files, out = FOLDER / "files", FOLDER / f"{unit}.obj"
+def compiled(unit: str, texts: dict[str, str], debug: bool, names: bool = False) -> coff.Coff | str:
+    """The object of a unit with these texts in place of its files, or what the compiler says. `names`: with those of the locals."""
+    files, out = FOLDER / "files", FOLDER / f"{unit}{'-names' if names else ''}.obj"
     files.mkdir(parents=True, exist_ok=True)
     for name, text in texts.items():
         (files / name).write_text(text, "latin-1")
         wine.INSTEAD[name] = str(files / name)
     try:
-        cc.compile_to(out, unit, cc.flags_of(unit, debug))
+        cc.compile_to(out, unit, ["/Z7" if names and flag == "/Zd" else flag for flag in cc.flags_of(unit, debug)])
     except SystemExit as error:
         return "\n".join([line for line in str(error).splitlines() if "error" in line][:4] or [str(error)[:300]])
     finally:

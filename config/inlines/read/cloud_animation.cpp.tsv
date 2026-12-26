@@ -5,6 +5,6 @@ name	hash	note
 -::t_boulder_animation::t_boulder_animation(t_battlefield &, t_combat_actor &)	b60fc0d84f65	only in Complete, no helper fits
 start_boulder_animation(t_combat_creature *, t_battlefield &, t_map_point_2d)	f504aac8064a	only in Complete, no helper fits
 start_cloud_animation(t_combat_creature *, t_battlefield &, t_cached_ptr<t_combat_actor_model>, t_map_point_2d)	6790bf7d19e4	only in Complete, no helper fits
-t_cloud_animation::end_animation()	8bbe66799296	only in Complete, no helper fits
-t_cloud_animation::on_idle()	2fc0c49cf7c1	only in Complete, no helper fits
-t_cloud_animation::t_cloud_animation(t_battlefield &, t_combat_actor &)	5b5e63d40206	only in Complete, no helper fits
+t_cloud_animation::end_animation()	8bbe66799296	equal to 2002, which has the class in the unnamed namespace of fireball
+t_cloud_animation::on_idle()	2fc0c49cf7c1	equal to 2002, which has the class in the unnamed namespace of fireball
+t_cloud_animation::t_cloud_animation(t_battlefield &, t_combat_actor &)	a76316a79ad5	equal to 2002, which has the class in the unnamed namespace of fireball: the first statement reads m_actor, the others the parameter

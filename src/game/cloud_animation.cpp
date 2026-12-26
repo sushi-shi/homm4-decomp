@@ -12,7 +12,7 @@ VA(0x005d3a30, 0xec)
 t_cloud_animation::t_cloud_animation(t_battlefield& battlefield, t_combat_actor& actor)
 	: t_counted_idle_processor(50), t_counted_animation(battlefield), m_actor(actor)
 {
-	set_delay(100000 / (actor.get_frames_per_second() * get_combat_animation_speed()));
+	set_delay(100000 / (m_actor.get_frames_per_second() * get_combat_animation_speed()));
 	m_battlefield.preload(actor, k_combat_actor_action_walk, k_direction_northeast);
 	// Retail bug: this asks for the walk, which every cloud has, and not for the
 	// postwalk that it loads.
@@ -119,7 +119,7 @@ namespace
 t_boulder_animation::t_boulder_animation(t_battlefield& battlefield, t_combat_actor& actor)
 	: t_counted_idle_processor(50), t_counted_animation(battlefield), m_actor(actor)
 {
-	set_delay(100000 / (actor.get_frames_per_second() * get_combat_animation_speed()));
+	set_delay(100000 / (m_actor.get_frames_per_second() * get_combat_animation_speed()));
 }
 
 void t_boulder_animation::end_animation()

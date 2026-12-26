@@ -4,12 +4,12 @@ t_clickable_text::left_button_down(const t_mouse_event &)	deb7fb013d97	Complete'
 t_clickable_text::set_click_handler(t_handler)	8f8c8334c56c	Complete's own, not in 2002; read, nothing written out
 t_clickable_text::t_clickable_text(t_cached_ptr<t_font>, const t_screen_rect &, t_window *, const std::string &, const t_pixel_24 &)	280c69a30249	not in 2002; only the base and the handler, expanded in init
 t_scroll_window::get_text_window() const	97727ec88c98	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::init(const t_screen_point &, t_window *, int)	f4911505c6c6	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::init(const t_screen_point &, t_window *, int)	f4911505c6c6	changed: 2002's t_day_scroll::init of adventure_frame: 46 of our 54 calls have the distances of 2002's 61, in the same order. Complete's own are closed_width, the point by reference and move_to_front; the text and the help of the day went to t_day_scroll_window. By the map alone, not compiled. 2002 has 9 bytes more behind new t_bitmap_layer_window, as if a local took it
 t_scroll_window::on_closed()	b4f911769096	not in 2002; empty, folded with an ordinary function
-t_scroll_window::on_idle()	8a5e639def49	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::on_idle()	8a5e639def49	changed: 2002's t_day_scroll::on_idle of adventure_frame: the distances agree but for the test of k_state_closed, on_closed() and on_opened(), which are Complete's; there the text is set in place. By the map alone, not compiled
 t_scroll_window::on_opened()	b4f911769096	not in 2002; empty, folded with an ordinary function
 t_scroll_window::set_click_handler(t_handler)	6d9a80eca82e	Complete's own, not in 2002; read, nothing written out
 t_scroll_window::set_color(const t_pixel_24 &)	37dece0d4c8d	Complete's own, not in 2002; read, nothing written out
 t_scroll_window::set_text(const std::string &)	9b0bec72454e	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::t_scroll_window()	142c0e751009	Complete's own, not in 2002; read, nothing written out
-t_scroll_window::~t_scroll_window()	394c988c2db8	Complete's own, not in 2002; read, nothing written out
+t_scroll_window::t_scroll_window()	142c0e751009	changed: 2002's t_day_scroll::t_day_scroll of adventure_frame: the first five calls agree, the base t_counted_object is Complete's. By the map alone, not compiled
+t_scroll_window::~t_scroll_window()	394c988c2db8	changed: 2002's t_day_scroll has the compiler's own destructor (five members and the base); that the windows are closed is Complete's

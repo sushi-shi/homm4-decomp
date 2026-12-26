@@ -9,7 +9,6 @@
 #include "compressed_filter.h"
 #include "enum_operators.h"
 #include "external_string.h"
-#include "font.h"
 #include "interface_help.h"
 #include "key_code.h"
 #include "new_map_dialog.h"

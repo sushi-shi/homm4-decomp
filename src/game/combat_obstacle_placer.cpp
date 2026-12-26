@@ -733,7 +733,7 @@ void t_combat_obstacle_placer::execute()
 	{
 		t_combat_path path;
 
-		assert(!(point == old_point));
+		assert(point != old_point);
 		if (point == old_point)
 			break;
 		old_point = point;

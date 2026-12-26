@@ -100,7 +100,7 @@ void t_dialog_teleporter_entrance::init_dialog(t_level_map_point_2d_list exits, 
 	t_screen_point          position;
 	t_screen_rect           rect;
 	t_text_window*          text_window;
-	char                    name[128]; // of the function: in 2002 the locals behind it lie far
+	char                    name[128]; // of the function: in the debug build the locals behind it lie far
 	t_button*               button;
 	t_window*               window;
 	t_adventure_map*        map = m_frame->get_map();

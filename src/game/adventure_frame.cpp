@@ -861,6 +861,9 @@ void t_adventure_frame::new_campaign()
 // Retail bug: who closes the choice of the campaign goes on with a map that stands still, until a
 // town is opened, a combat ends or the options are confirmed. After a choice the map gets a new
 // window, which moves by itself, so the second call belongs behind the block.
+//
+// Evidence: the debug build of October 2002 has this body in new_campaign, with the call inside
+// the block as here; the menu of the campaigns and this function came later.
 VA(0x004a7b80, 0xc3)
 void t_adventure_frame::new_expansion_campaign(t_expansion_version version)
 {
@@ -3773,7 +3776,8 @@ bool create_artifact_cheat(int command, t_artifact& artifact)
 
 // Evidence: is_network is a local. With the call in the condition the function costs 5 tuples less,
 // and Complete and the Chinese edition both refuse it. A const local would do as well. The debug
-// build has one switch and no test of the network.
+// build has one switch and no test of the network, and it ends the turn of the auto play before
+// it checks the menu item.
 VA(0x004bd620, 0x903)
 bool t_adventure_frame::menu_click(int item)
 {

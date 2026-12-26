@@ -235,15 +235,23 @@ name; what that object needs goes to the end of the list. That gives the same or
   middle can stand some hundred entries away. The nearest exception parts of 26 bytes with 4 relocations, for example, stand 130 entries
   before our second middle, in dialog_caravan_creation, and 79 behind it, in abstract_town. A function that is found should bring these
   cuts nearer; that is a test for it, but no search.
-- **What stands below the first cut does not depend on GameSpy, and two of its choices show errors of our list** (26 December 2026, list of
-  main bd5e080c2 with the original's order inside the objects). When the entry in the middle of the list is a 16-byte function without
-  relocation, LINK's sort puts everything shorter in front of it, together with the 16-byte functions among the first 2,329 entries. A compiled
-  C function has at least 16 bytes, so no function of GameSpy's files comes there, whatever they held. 50 choices are decided in that part,
-  and 48 are the original's: 13 of 14 among the adjustors of 8 bytes, 3 of 3 among those of 11, 32 of 33 among the 16-byte functions. With
-  another entry in the middle the part comes out by chance. That confirms the first cut of the table above. The two wrong ones are 0x41a020
-  (`clone`'s adjustors: the original kept the one of `abstract_town`, our list gives the one of `adventure_spell_effect`) and 0x4024d0 (24
-  copies: the original kept the last function of `abbreviate_number`, our list gives `k_offset` of `abstract_adv_actor`). Without that
-  `k_offset` 0x4024d0 is right and 0x41e590 wrong instead, so it is not one entry.
+- **What stands below the first cut does not depend on GameSpy, and its wrong choices are the order of adjustors** (26 December 2026). When
+  the entry in the middle of the list is a 16-byte function without relocation, LINK's sort puts everything shorter in front of it,
+  together with the 16-byte functions among the first 2,329 entries. A compiled C function has at least 16 bytes, so no function of GameSpy's
+  files comes there, whatever they held. With another entry in the middle the part comes out by chance; that confirms the first cut of
+  the table above. Some 50 choices are decided in that part, and the wrong ones among them have one cause each, neither a function too many
+  nor one too few:
+  - **Our own objects** (5 of 45 wrong: 0x4024d0, 0x40c030, 0x414880, 0x415260, 0x41e590). The cut falls into the adjustors of
+    `adv_blacksmith`, which stand as one block for each class. Ours come in the order `t_adv_conservatory`, `t_adv_random_conservatory`,
+    `t_adv_blacksmith`; the original has `t_adv_blacksmith` first (0x438770, then 0x438980 and 0x438b90). With these three blocks in the
+    original's order and nothing else changed, all 45 are right.
+  - **The objects of the forced link** (1 of 52 wrong: 0x50a440). Five
+    adjustors of `t_adventure_spell_effect` have no address of their own, because LINK merged them with an equal one: `accept` without
+    `const`, `clone`, `get_rect` with a time, `get_shadow_rect` without one, `needs_redrawing`. The table puts them behind the other
+    adjustors of the unit. The compiler writes the adjustors of a class in one fixed order (the second block of the same class in that
+    object and our own object show it), so a merged one stands inside its block: `accept` without `const` directly behind the one with
+    it. With that, all 52 are right. So an adjustor without an address keeps its place in the block of its class, and only whole blocks
+    move. The adjustor at 0x50a490 is by that order the one of `get_rect` with a time, not of `get_subimage_rect`; both have the same code.
 - **The 16-byte functions show more of the top.** Of their 154 choices 54 to 76 are right in most lists, as chance gives, and 103 to 129 in
   others. Which kind a list is depends on the entries that come to stand in the middle of the parts on the way down, so on how many entries
   each part has, and not on single lengths: with only long functions at GameSpy's place it is the good kind for 0, 7, 8, 11, 12, 79, 80, 93 to 97,

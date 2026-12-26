@@ -10298,6 +10298,7 @@ member	-::t_paletted_24_source::m_palette	src/game/bitmap_layer.cpp	-
 member	-::t_simple_draw::m_source	src/game/bitmap_layer.cpp	-
 member	-::t_find::pool	src/game/bitmap_pool.cpp	-
 member	-::t_sort::pool	src/game/bitmap_pool.cpp	-
+member	-::t_scaled_bitmap_raw_cache_data::m_scale	src/game/bitmap_raw_cache.cpp	-
 member	t_blacksmith_table::arms	src/game/blacksmith_window.cpp	-
 member	t_blacksmith_table::potions	src/game/blacksmith_window.cpp	-
 member	-::t_layout_layer_name::building	src/game/building_traits.cpp	-

@@ -2,6 +2,8 @@
 
     homm4 order                one line for each unit that differs, then the sums by cause
     homm4 order UNIT...        every function that differs, with the cause and where it stands on both sides
+    homm4 order --states ...   declarations that put type information and thunks into order, for the last step of the link
+                               (homm4.vc6.order_states)
 
 LINK copies the functions of an object one behind the other, and takes an inline function from the first object that
 holds it. So the interval of a unit in the executable is the order in which the original object had its functions,

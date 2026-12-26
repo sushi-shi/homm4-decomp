@@ -22,7 +22,9 @@ The licence is [CC0 1.0](../LICENSE), but for the packer in `homm4-h4r`: `deflat
 its licence, whose text stands in both. The crate says `CC0-1.0 AND Zlib`.
 
 Two more things live here and are not part of the workspace: `parity/parity.cpp`, which runs the game's own readers over the
-same files, and `vc6/shim.c`, through which `homm4 vc6` watches the compiler's passes ([docs/vc6](../docs/vc6/README.md)).
+same files, and `vc6/`, C for looking into the compiler ([docs/vc6](../docs/vc6/README.md)): `shim.c` and `memory.c` stand in the place of its two
+passes and tell what they do, and `heap.c` runs on our side and calculates the memory of the first one. The shell of `nix develop` has the `cc`
+for it.
 
 ## Build
 

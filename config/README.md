@@ -49,6 +49,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `vc6/builds.toml` | the compiler's DLLs that `homm4 vc6` knows, by hash | hand |
 | `vc6/names.tsv` | names of places in these DLLs, with the address in one build | hand |
 | `vc6/tuples.tsv` | names of the operations in the compiler's intermediate files | hand |
+| `vc6/adjustor-blocks.tsv` | which of two blocks of adjustors came first in the original, where no name tells it | hand |
 
 Tables use RVAs. `VA()` and `DATA()` in the source use virtual addresses, which are `0x400000` higher.
 

@@ -34,7 +34,7 @@ ours and not in the original, which has several places there, and an address in 
 from __future__ import annotations
 
 import struct
-from bisect import bisect_right
+from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 
@@ -262,6 +262,21 @@ class Laid:
         data = self.ours.read(part.here, part.size)     # RVAs, zeros and numbers of functions
         return bytes(self.turn(part, there, [(at, False) for at in range(0, part.size, 4) if any(data[at:at + 4])
                                              and not data[at + 3] & 0x80], (0, 0))[0])
+
+    def names(self) -> Iterator[tuple[int, str, str]]:
+        """(address there, unit, decorated name) of everything of ours that has a name and contents. The unit is the one whose copy LINK
+        took."""
+        home = {symbol.rva: symbol.object for symbol in reversed(self.beside.images.symbols) if not symbol.static}
+        places = [(here, there) for here, there in self.data.moved.items() if here not in self.data.mixed]
+        places += [(here, there) for here, found in self.places.items() for there in found]
+        labels = self.beside.labels
+        for here, there in places:
+            part = self.data.parts.get(here) or self.parts.get(here)
+            if part is None or self.data.where(self.theirs, there) == ".bss":
+                continue
+            for label in labels[bisect_left(labels, here):bisect_left(labels, here + part.size)]:
+                for scope, name in self.beside.mine.names[label]:
+                    yield there + label - here, scope if scope != "-" else home.get(label) or home.get(here) or part.unit, name
 
     def explain(self) -> list[tuple[str, Finding, int]]:
         """(section, finding, bytes that differ in the file). Each byte counts once, and one that no finding holds is `missing`."""

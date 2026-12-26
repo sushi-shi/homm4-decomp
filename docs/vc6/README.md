@@ -83,6 +83,28 @@ second pass reads both.
   of some data. The shim copies the files of an unchanged compile. `/d2il` and the like are not needed either: the shim
   puts saved files in place of new ones.
 
+## The memory of the first pass
+
+The pass never frees anything. All that it knows lies in one heap (`heaps`) that only grows. Large records, those of classes among them,
+come from it directly. Small ones come from ten pools (`pools`), and a pool that is used up takes its next block from the end of the same heap:
+up to the next boundary of a page, and one whole page behind it.
+
+```
+ pages     |               |               |               |
+ heap   ...##########|bbbbbbbbbbbbbbbbbbbbbb|###|cccccccccccccc...
+             records     block of a pool   records
+```
+
+So a request more moves everything behind it by its own size, and by another amount from the next new block of a pool on. A unit with a precompiled
+header begins with a heap of its own at the boundary of a page. That makes the memory a simple sum: `tools/vc6/heap.c` calculates the
+address of each class from the list of requests, and it is the compiler's own in every unit.
+
+Two things depend on these addresses: the order in which type information and adjustors are written, and which class is called ambiguous.
+What that means for matching stands in [A state of the compiler](../matching/README.md#a-state-of-the-compiler).
+
+The heads of the pools are changed at 430 places, because the code that takes a few bytes is expanded everywhere. `homm4.vc6.memory` finds these
+places in the DLL by what the instructions do, so no list of them is kept.
+
 ## Cost
 
 The cost of a function is the number of its tuples, without those that only tell lines, files and warnings
@@ -108,6 +130,9 @@ that of registers and the frame to `homm4.vc6.allocation` and to [regalloc.md](r
 Two variables of the environment change what it does. `VC6_FEED` names the files of an earlier first pass: the compiler in
 `build/vc6/<compiler>/back/` has no first pass and starts from them. `VC6_FORCE` names a file with decisions to take
 differently, for [state-oracle.md](state-oracle.md) alone. No object that is made this way leaves `build/vc6/`.
+
+A second shim, `tools/vc6/memory.c`, stands in the place of `C1XX.DLL` in a copy of its own, `build/vc6/<compiler>/memory/`, and writes what
+the first pass takes of its memory. `homm4 order --states` reads it. Both shims share `hook.h`.
 
 `homm4 vc6 check` proves for each unit that the traced compiler makes the same object as the untouched one, that a
 second pass fed with the saved files makes it too, that every counted cost is the recorded one, and that every

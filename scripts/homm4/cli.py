@@ -60,6 +60,8 @@ GROUPS = (
     )),
 )
 MODULES = {name: module for _, verbs in GROUPS for name, module, _, _ in verbs}
+#: An option that is a module of its own, because it needs layers behind that of its command.
+OPTIONS = {("order", "--states"): "vc6.order_states"}
 #: What homm3-decomp calls the same thing.
 ALIASES = {("labels",): ["claims"], ("verify", "link-diff"): ["link-diff"]}
 
@@ -81,6 +83,10 @@ def main(argv: list[str] | None = None) -> int:
         if tuple(argv[:len(theirs)]) == theirs:
             argv = ours + argv[len(theirs):]
     module = MODULES.get(argv[0])
+    for (command, option), other in OPTIONS.items():
+        if argv[0] == command and option in argv:
+            module = other
+            argv = [argument for argument in argv if argument != option]
     if module is None:
         print(f"homm4: no command {argv[0]!r}; `homm4 --help` lists them", file=sys.stderr)
         return 2

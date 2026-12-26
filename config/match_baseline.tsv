@@ -1762,7 +1762,7 @@ adv_dwelling	??_Gt_adv_dwelling@@UAEPAXI@Z	100.0000	100.0000	0x3c5f0	-
 adv_dwelling	??1t_adv_dwelling@@UAE@XZ	100.0000	100.0000	0x3c630	-
 adv_dwelling	??0t_adv_dwelling@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABVt_qualified_adv_object_type@@@Z	100.0000	100.0000	0x3c700	tokens1:e5355d2854c3
 adv_dwelling	?read_from_map@t_adv_dwelling@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	100.0000	100.0000	0x3c9c0	tokens1:78816b0029c2
-adv_dwelling	?read@t_adv_dwelling@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z	99.9676	100.0000	0x3cae0	tokens1:7c553c750278
+adv_dwelling	?read@t_adv_dwelling@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z	100.0000	100.0000	0x3cae0	tokens1:7c553c750278
 adv_dwelling	?write@t_adv_dwelling@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	100.0000	100.0000	0x3cd50	tokens1:ac53ace29095
 adv_dwelling	?process_new_day@t_adv_dwelling@@UAEXXZ	100.0000	100.0000	0x3cdb0	tokens1:019b1c227f3f
 adv_dwelling	_$E97	100.0000	100.0000	0x3ce00	-
@@ -5339,7 +5339,7 @@ adventure_sounds	?get_adventure_sound@@YA?AV?$t_cached_ptr@Vt_sound@@@@ABVt_qual
 adventure_sounds	?get_sound@t_adv_object_sounds@?%c:\work\game\adventure_sounds.cpp@@QAE?AV?$t_cached_ptr@Vt_sound@@@@ABVt_qualified_adv_object_type@@@Z	100.0000	100.0000	0x103110	tokens1:ed6a5720e4f1
 adventure_sounds	fn_503140	100.0000	100.0000	0x103140	-
 adventure_sounds	??1t_adv_object_sounds@?%c:\work\game\adventure_sounds.cpp@@QAE@XZ	100.0000	100.0000	0x103150	-
-adventure_sounds	?handle_adventure_sound_minimization@@YAX_N@Z	100.0000	100.0000	0x103220	tokens1:e7662c482816
+adventure_sounds	?handle_adventure_sound_minimization@@YAX_N@Z	100.0000	100.0000	0x103220	tokens1:cbd5a41d2a07
 adventure_sounds	?get_sound_ptr@t_managed_sound@@QAE?AV?$t_counted_ptr@Vt_playing_sound@@@@XZ	100.0000	100.0000	0x103440	tokens1:71d9877f0dc5
 adventure_sounds	fn_503460	100.0000	100.0000	0x103460	-
 adventure_sounds	?stop_owner_sound@@YAXPBVt_adventure_object@@@Z	100.0000	100.0000	0x103470	tokens1:5d14fb08024d
@@ -19662,7 +19662,7 @@ scenario_info_window	_$E124	100.0000	100.0000	0x419240	-
 scenario_info_window	_$E138	100.0000	100.0000	0x419260	-
 scenario_info_window	??_E?$t_bound_handler_1@Vt_scenario_info_window@@PAVt_button@@@@W7AEPAXI@Z	100.0000	100.0000	0x4192c0	-
 scenario_info_window	??_Et_scenario_info_window@@WME@AEPAXI@Z	100.0000	100.0000	0x4192d0	-
-school_of_magic	_$E31	100.0000	100.0000	0x4192e0	-
+school_of_magic	_$E25	100.0000	100.0000	0x4192e0	-
 school_of_magic	_$E69	100.0000	100.0000	0x419300	-
 school_of_magic	_$E72	100.0000	100.0000	0x419320	-
 school_of_magic	??0t_school_of_magic@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	100.0000	100.0000	0x419340	tokens1:840c9155fce1
@@ -22657,7 +22657,7 @@ town_list_window	?removed@t_town_list_window@@UAEXH@Z	100.0000	100.0000	0x4a46c0
 town_list_window	?set_town_list@t_town_list_window@@QAEXPAVt_town_list@@H@Z	100.0000	100.0000	0x4a47e0	tokens1:4090f6f0b0b2
 town_list_window	?select_town@t_town_list_window@@QAEXPAVt_town@@@Z	100.0000	100.0000	0x4a4a30	tokens1:2a30763a3d8a
 town_list_window	?set_map@t_town_list_window@@QAEXABVt_adventure_map@@@Z	100.0000	100.0000	0x4a4bc0	tokens1:7fba29049128
-town_list_window	?update@t_town_list_window@@QAEXXZ	100.0000	100.0000	0x4a4bd0	tokens1:9e87ea16f7ce
+town_list_window	?update@t_town_list_window@@QAEXXZ	100.0000	100.0000	0x4a4bd0	tokens1:609224d1472f
 town_list_window	?double_click@t_town_list_window@@IAEXPAVt_button@@H@Z	100.0000	100.0000	0x4a5070	tokens1:b2d3fce16016
 town_list_window	?select@t_town_list_window@@IAEXPAVt_button@@H@Z	100.0000	100.0000	0x4a50c0	tokens1:3a0f08a17a70
 town_list_window	?set_scrollbar@t_town_list_window@@IAEXXZ	100.0000	100.0000	0x4a51a0	tokens1:1663806d4f5b
@@ -23145,7 +23145,7 @@ transition_calculator	_$E28	100.0000	100.0000	0x4c1730	-
 transition_calculator	fn_8c1760	100.0000	100.0000	0x4c1760	-
 transition_calculator	?choose_set@?%c:\work\game\transition_calculator.cpp@@YAHVt_full_terrain_type@@0@Z	100.0000	100.0000	0x4c1780	tokens1:4add399ecfa9
 transition_calculator	fn_8c19e0	100.0000	100.0000	0x4c19e0	-
-transition_calculator	?clamp_to_map@?%c:\work\game\transition_calculator.cpp@@YAXHABUt_screen_point@@AAUt_map_point_2d@@@Z	100.0000	100.0000	0x4c19f0	tokens1:8bcd947c9ed0
+transition_calculator	?clamp_to_map@?%c:\work\game\transition_calculator.cpp@@YAXHABUt_screen_point@@AAUt_map_point_2d@@@Z	100.0000	100.0000	0x4c19f0	tokens1:cb47398ae718
 transition_calculator	?get_terrain_evaluation_type_vector@?%c:\work\game\transition_calculator.cpp@@YAABV?$vector@Vt_full_terrain_type@@V?$allocator@Vt_full_terrain_type@@@std@@@std@@XZ	100.0000	100.0000	0x4c1b10	tokens1:47ed16c0c457
 transition_calculator	fn_8c1ca0	100.0000	100.0000	0x4c1ca0	-
 transition_calculator	?get_tile@t_terrain_transition_traits_base@?%c:\work\game\transition_calculator.cpp@@SAPBVt_abstract_tile@@ABVt_abstract_terrain_map@transition_calculator_details@@ABUt_level_map_point_2d@@W4t_direction@@@Z	100.0000	100.0000	0x4c1cc0	tokens1:b5edf3a59219

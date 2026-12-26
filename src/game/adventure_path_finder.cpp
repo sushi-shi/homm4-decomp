@@ -538,9 +538,10 @@ VA(0x004ff180, 0xd9c)
 void t_adventure_path_finder::search_to(t_adv_map_point const* destination, unsigned int limit,
                                         t_handler_2<t_adventure_path_point const&, bool&> handler)
 {
-	// Evidence: the names simple_search, computer_search, is_owned_by_computer and too_far are ours.
-	// They put these locals where the debug build has them: simple_search and destination_data within
-	// 0x80 bytes of the frame pointer, the other three beyond. Other names would do that too.
+	// Evidence: the names simple_search, computer_search, is_owned_by_computer and too_far are
+	// ours. They put these locals where the debug build has them: simple_search and
+	// destination_data within 0x80 bytes of the frame pointer, the other three beyond. Other
+	// names would do that too.
 	bool simple_search = m_path_type == k_path_search_visible || m_path_type == k_path_search_enemy_attack;
 	bool computer_search = m_path_type == k_path_search_destinations; // Dead in retail (never read); which type is a guess.
 	bool at_sea = m_army->is_boat() || m_army->is_aquatic();

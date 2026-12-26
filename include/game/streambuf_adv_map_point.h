@@ -1,4 +1,5 @@
-// How a file holds a point of the adventure map: row, column, level, and if it is on a bridge.
+// How a file holds a point with a level: row, column and level. The operators of t_adv_map_point
+// stand in its own header.
 #ifndef STREAMBUF_ADV_MAP_POINT_H
 #define STREAMBUF_ADV_MAP_POINT_H
 
@@ -19,24 +20,6 @@ inline std::streambuf& operator<<(std::streambuf& stream, t_level_map_point_2d c
 {
 	stream << static_cast<t_map_point_2d const&>(point);
 	put<long>(stream, point.level);
-	return stream;
-}
-
-inline std::streambuf& operator>>(std::streambuf& stream, t_adv_map_point& point)
-{
-	point.row = get<long>(stream);
-	point.column = get<long>(stream);
-	point.level = get<long>(stream);
-	point.on_bridge = get<bool>(stream);
-	return stream;
-}
-
-inline std::streambuf& operator<<(std::streambuf& stream, t_adv_map_point const& point)
-{
-	put<long>(stream, point.row);
-	put<long>(stream, point.column);
-	put<long>(stream, point.level);
-	put(stream, point.on_bridge);
 	return stream;
 }
 

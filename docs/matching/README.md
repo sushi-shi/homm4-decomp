@@ -378,6 +378,7 @@ column is what the debug build has more, unless it says otherwise:
 | 6 bytes, 7 with a constant, 11 for a struct of 8 bytes | a copy or a local that nothing reads | `t_resource_file_dir::allocate` |
 | 26 or 29 bytes and more, one call | an assertion: its line, its file and its text are pushed | `on_terrain_changed` of the small map |
 | calls that no release has | a block under `#ifdef _DEBUG` | `t_town::initialize` |
+| a call that no release has, and no assertion | a function of the unit that has no effect and that nobody calls; its answer goes into a local that nobody reads | `ai_value_of_magic_skill_increase` calls `ai_value_of_additional_hit_points` |
 | 9 bytes, `mov reg, 1`, `test`, `je`, and the next load takes another register | a condition that is always true: `while (true)`, `&& true` | every endless loop |
 | a comparison and its own `return false` | one that never holds: an `unsigned` below 0, or a value that both branches in front have asked already | not settled, `t_linkage_data::read_from_map` |
 | 2 to 7 bytes for each block, no call | the function leaves early, `if (width != 800 && ...) return DDENUMRET_OK;`, where ours puts the rest into a block. The condition is turned and ends with the value and a jump | `check_display_mode_bits` |
@@ -417,9 +418,12 @@ bytes more for each use.
 | 0 | a static function without arguments behind a statement |
 | 4, 9 | a question about the answer as a number or a pointer; as a `bool`, both with the jump |
 | 5 | a comparison of the answer with a local, with the jump |
+| 7, 8, 12 | `f() && g()`, `f() \|\| g()` between the two calls, for a local `this`: the answer of `f` against 0; against a small number; as a `bool` |
 | 6, 9, 8 | `if (local == 3)`; the same with a member; two locals; each with the jump |
 | 17 | line, file and text of an assertion and the jump over it; 14 below line 128 |
 | 7, 10 | a number stored in a local; in a member beyond 0x80 |
+| 16 | `index-- > 0` with its jump; 18 as `if (index-- <= 0) break;`, a loop ends 2 bytes later with the jump back |
+| 8 at the start, and the frame 4 larger | the constructor of a local that nothing uses: `std::list<...>::iterator i;` (`t_adventure_frame::set_army_mode`) |
 | 18 | the four constants of a `dynamic_cast` and a local pointer |
 
 An assertion is found from its end: 15 bytes and a question in front of a call, and 3 of `add esp` in front of the next. The test says of

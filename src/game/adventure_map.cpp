@@ -19,10 +19,6 @@
 #include "adv_whirlpool.h"
 #include "adventure_ai.h"
 #include "adventure_enemy_marker.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header.
-// choose_next_month_creature() is exact when the right number of names stands in front of it,
-// and here some are missing.
-#include "adventure_event_functions.h"
 #include "adventure_events_create_caravan.h"
 #include "adventure_events_destroy_caravan.h"
 #include "adventure_events_look_trigger.h"

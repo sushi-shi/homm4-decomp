@@ -1273,11 +1273,15 @@ No executable and no map can show such a function, not even that of a debug buil
 Before you conclude this, look at two simpler reasons. LINK may have kept another copy of the same bytes (`config/retail/folds.tsv`;
 the virtual tables of both classes show it). Or a copy that LINK dropped here, because an earlier unit has it, expanded less than ours.
 
-Three members stand elsewhere for this reason. The functions are not in the source, because only one thing about each is known:
+`caravan_set.h` has one: a constructor from the base. The copy of the set of caravans in `adventure_map` (0x4e7d20) and the
+destructor in `adventure_frame` (0x4af640) stand where they belong since, and `choose_next_month_creature` needs no header more in
+front. The debug build chose between two forms that Complete does not tell apart: a copy constructor of the class itself would be
+an inline function that is called, and stand in front of `get_caravans`.
+
+Two members stand elsewhere for this reason. The functions are not in the source, because only one thing about each is known:
 
 | unit | member | what the function does |
 |---|---|---|
-| `adventure_map` | `_Init` of the set of caravans, 0x4e7d20 | copies a `t_caravan_set`. An assignment or an empty set is not enough |
 | `adv_blacksmith` | `bitset<188>::set`, 0x4381e0, behind `operator&=` | has `&=` between two sets of spells. `&` is not enough |
 | `combat_ai` | `t_combat_spell::get_caster`, 0x5dfde0 | needs the destructor of `t_abstract_combat_ai_spell_action` |
 

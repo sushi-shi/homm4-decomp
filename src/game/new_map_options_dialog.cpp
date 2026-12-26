@@ -597,14 +597,14 @@ void t_new_map_options_dialog::create_controls()
 {
 	t_screen_point          origin = -m_background->get_screen_rect().top_left();
 	t_help_block const&     shared_help_block = get_help_block("shared");
-	t_help_block const&     help_block = get_help_block("file_open");
-	t_counted_ptr<t_window> window; // Dead in retail (never used): the game constructs it
+	t_help_block const&     file_help_block = get_help_block("file_open");
+	t_counted_ptr<t_window> player_window; // Dead in retail (never used): the game constructs it
 	t_screen_rect           rect;
 	t_screen_point          point; // stays at 0, 0
 	t_text_window*          text_window;
 	t_bitmap_layer const*   layer;
-	t_window*               player_box; // the parent keeps it
-	t_toggle_button*        guard_button;
+	t_window*               window; // the parent keeps it
+	t_toggle_button*        guard_toggle;
 
 	rect = m_bitmaps->find("name_title")->get_rect() + origin;
 	text_window = new t_text_window(get_font(rect.height()), rect, m_background.get(), k_text_name, t_pixel_24(0, 0, 0));
@@ -644,7 +644,7 @@ void t_new_map_options_dialog::create_controls()
 	t_screen_point player_box_point;
 
 	layer = m_bitmaps->find("player_box_top");
-	player_box = new t_bitmap_layer_window(layer, origin, m_background.get());
+	window = new t_bitmap_layer_window(layer, origin, m_background.get());
 	layer = m_bitmaps->find("player_difficulty_box");
 	m_difficulty_box = new t_bitmap_layer_window(layer, origin, m_background.get());
 	player_box_point = m_bitmaps->find("player_difficulty")->get_rect().top_left() - layer->get_rect().top_left();
@@ -652,21 +652,21 @@ void t_new_map_options_dialog::create_controls()
 	t_cached_ptr<t_bitmap_group> difficulty_icons = g_difficulty_60_icons.get();
 
 	m_difficulty_icon = new t_bitmap_group_window(difficulty_icons, player_box_point, 0, m_difficulty_box.get());
-	set_help(m_difficulty_icon, help_block, "player_difficulty");
+	set_help(m_difficulty_icon, file_help_block, "player_difficulty");
 
 	t_handler_1<t_button*> handler;
 
 	m_guards_move = get_guard_move_preference();
 
-	guard_button = new t_toggle_button(find_location("creature_guard_released"), m_background.get(), false);
-	set_button_layers(guard_button, m_bitmaps, "creature_guard");
-	guard_button->set_pressed(m_guards_move);
+	guard_toggle = new t_toggle_button(find_location("creature_guard_released"), m_background.get(), false);
+	set_button_layers(guard_toggle, m_bitmaps, "creature_guard");
+	guard_toggle->set_pressed(m_guards_move);
 	if (m_guards_move)
-		set_help(guard_button, shared_help_block, "guards_pressed");
+		set_help(guard_toggle, shared_help_block, "guards_pressed");
 	else
-		set_help(guard_button, shared_help_block, "guards_released");
+		set_help(guard_toggle, shared_help_block, "guards_released");
 	handler = bound_handler(*this, &t_new_map_options_dialog::guard_clicked);
-	guard_button->set_click_handler(handler);
+	guard_toggle->set_click_handler(handler);
 	rect = m_bitmaps->find("creature_guard_text")->get_rect() + origin;
 	m_guard_text = new t_text_window(get_font(rect.height() / 2), rect, m_background.get(), "", t_pixel_24(0, 0, 0));
 	m_guard_text->set_drop_shadow(true, t_pixel_24(200, 200, 200));
@@ -688,11 +688,11 @@ void t_new_map_options_dialog::create_controls()
 	set_help(m_difficulty_right_button.get(), campaign_help_block, "player_difficulty_right");
 
 	// Evidence: the debug build constructs fourteen rectangles and points here. Its frame
-	// has room near the front for name_point and team_point only as points; the names of
+	// has room near the front for checkbox_point and flag_point only as points; the names of
 	// the five unused ones are ours.
 	t_screen_rect                name_rect;
 	t_screen_rect                name_text_rect;        // Dead in retail (never used)
-	t_screen_rect                color_rect;
+	t_screen_rect                color_arrow_rect;
 	t_screen_rect                checkbox_rect;
 	t_screen_point               background_point;
 	t_screen_rect                banner_rect;
@@ -701,25 +701,25 @@ void t_new_map_options_dialog::create_controls()
 	t_screen_rect                team_rect;
 	t_screen_rect                team_number_rect;      // Dead in retail (never used)
 	t_screen_rect                window_rect;
-	t_screen_point               name_point;            // Dead in retail (never used)
+	t_screen_point               checkbox_point;        // Dead in retail (never used)
 	t_screen_point               player_point;
-	t_screen_point               team_point;            // Dead in retail (never used)
-	t_cached_ptr<t_bitmap_group> small_banners;
-	t_cached_ptr<t_bitmap_group> large_banners;
+	t_screen_point               flag_point;            // Dead in retail (never used)
+	t_cached_ptr<t_bitmap_group> small_banner_bitmaps;
+	t_cached_ptr<t_bitmap_group> large_banner_bitmaps;
 
 	player_point = m_bitmaps->find("player_1")->get_rect().top_left() + origin;
 	name_rect = m_bitmaps->find("player_name")->get_rect() - player_point + origin;
 	checkbox_rect = m_bitmaps->find("human_checkbox")->get_rect() - player_point + origin;
 	background_point = -player_point + origin;
 
-	t_bitmap_layer const* background_layer = m_bitmaps->find("player_background");
+	t_bitmap_layer const* player_background_layer = m_bitmaps->find("player_background");
 
 	banner_rect = m_bitmaps->find("player_flag")->get_rect() - player_point + origin;
-	color_rect = m_bitmaps->find("color_arrows")->get_rect() - player_point + origin;
+	color_arrow_rect = m_bitmaps->find("color_arrows")->get_rect() - player_point + origin;
 	alignment_rect = m_bitmaps->find("alignment_arrows")->get_rect() - player_point + origin;
 	team_rect = m_bitmaps->find("team_flag")->get_rect() - player_point + origin;
-	small_banners = g_banners_38.get();
-	large_banners = g_banners_55.get();
+	small_banner_bitmaps = g_banners_38.get();
+	large_banner_bitmaps = g_banners_55.get();
 	m_arrow_bitmaps = k_arrow_bitmaps.get();
 	for (int i = 0; i < k_max_players; i++)
 	{
@@ -735,37 +735,39 @@ void t_new_map_options_dialog::create_controls()
 		handler = add_2nd_argument(
 			add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::change_alignment), i), -1);
 		controls.alignment_up_button->set_click_handler(handler);
-		set_help(controls.alignment_up_button, help_block, "alignment");
+		set_help(controls.alignment_up_button, file_help_block, "alignment");
 		controls.alignment_down_button
 			= create_button(m_arrow_bitmaps, "alignment_down", controls.window, -alignment_rect.top_left());
 		handler
 			= add_2nd_argument(add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::change_alignment), i), 1);
 		controls.alignment_down_button->set_click_handler(handler);
-		set_help(controls.alignment_down_button, help_block, "alignment");
-		controls.color_banner = new t_bitmap_group_window(small_banners, banner_rect.top_left(), 0, controls.window);
-		set_help(controls.color_banner, help_block, "player_color_banner");
+		set_help(controls.alignment_down_button, file_help_block, "alignment");
+		controls.color_banner
+			= new t_bitmap_group_window(small_banner_bitmaps, banner_rect.top_left(), 0, controls.window);
+		set_help(controls.color_banner, file_help_block, "player_color_banner");
 		controls.alignment_banner
-			= new t_bitmap_group_window(small_banners, t_screen_point(0, 0), 0, controls.color_banner);
-		set_help(controls.alignment_banner, help_block, "alignment_banner");
+			= new t_bitmap_group_window(small_banner_bitmaps, t_screen_point(0, 0), 0, controls.color_banner);
+		set_help(controls.alignment_banner, file_help_block, "alignment_banner");
 		handler
 			= add_2nd_argument(add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::change_color), i), -1);
-		controls.color_up_button = create_color_button(color_rect.top_left(), controls.window, "purple_up", m_arrow_bitmaps,
-		                                               &controls.color_up_images);
+		controls.color_up_button = create_color_button(color_arrow_rect.top_left(), controls.window, "purple_up",
+		                                               m_arrow_bitmaps, &controls.color_up_images);
 		controls.color_up_button->set_click_handler(handler);
-		set_help(controls.color_up_button, help_block, "player_color");
+		set_help(controls.color_up_button, file_help_block, "player_color");
 		handler = add_2nd_argument(add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::change_color), i), 1);
-		controls.color_down_button = create_color_button(color_rect.top_left(), controls.window, "purple_down",
+		controls.color_down_button = create_color_button(color_arrow_rect.top_left(), controls.window, "purple_down",
 		                                                 m_arrow_bitmaps, &controls.color_down_images);
 		controls.color_down_button->set_click_handler(handler);
-		set_help(controls.color_down_button, help_block, "player_color");
-		controls.team_banner = new t_bitmap_group_window(small_banners, team_rect.top_left(), 0, controls.window);
-		controls.team_number = new t_bitmap_group_window(small_banners, t_screen_point(0, 0), 0, controls.team_banner);
-		set_help(controls.team_banner, help_block, "team_id");
-		controls.background = new t_bitmap_layer_window(background_layer, background_point, controls.window);
+		set_help(controls.color_down_button, file_help_block, "player_color");
+		controls.team_banner = new t_bitmap_group_window(small_banner_bitmaps, team_rect.top_left(), 0, controls.window);
+		controls.team_number
+			= new t_bitmap_group_window(small_banner_bitmaps, t_screen_point(0, 0), 0, controls.team_banner);
+		set_help(controls.team_banner, file_help_block, "team_id");
+		controls.background = new t_bitmap_layer_window(player_background_layer, background_point, controls.window);
 		controls.name_window = new t_text_edit_window(get_font(name_rect.height()), name_rect, controls.window, "",
 		                                              t_pixel_24(0, 0, 0));
 		controls.name_window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
-		set_help(controls.name_window, help_block, "player_name");
+		set_help(controls.name_window, file_help_block, "player_name");
 		controls.human_checkbox
 			= new t_toggle_button(g_checkbox.get(), checkbox_rect.top_left(), controls.window, false, "");
 		handler = add_2nd_argument(bound_handler(*this, &t_new_map_options_dialog::human_checkbox_click), i);

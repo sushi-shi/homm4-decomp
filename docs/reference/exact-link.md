@@ -114,5 +114,5 @@ same object counts as right only if nothing but further copies of it stands betw
 same address. If the model is ever wrong about a choice, the function stands at another address in the image, and
 the command names it.
 
-On 26 December 2026: 921 places with several copies, 539 rows, and the link with these 539 gave the image of all 921 byte for
+On 27 December 2026: 921 places with several copies, 543 rows, and the link with these 543 gave the image of all 921 byte for
 byte.

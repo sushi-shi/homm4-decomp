@@ -5,7 +5,6 @@ rva	unit	name
 0x24d0	abbreviate_number	?id@?$ctype@G@std@@$E
 0x26e0	abstract_adv_actor	??1t_adv_object_subimage@@UAE@XZ
 0x2a00	abstract_adv_actor	?get_depth_offset@t_highlight_subimage@?%c:\work\game\abstract_adv_actor.cpp@@UBEHXZ
-0x2b60	abstract_adv_actor	?pick_time_offset@t_highlight_subimage@?%c:\work\game\abstract_adv_actor.cpp@@ABEKXZ
 0x5950	abstract_adventure_map	??1?$t_isometric_map@E@@QAE@XZ
 0x74b0	abstract_adventure_map	??0t_screen_rect@@QAE@HHHH@Z
 0x8550	abstract_adventure_map	?erase@?$vector@Ut_row_info@t_properties@t_impl@t_abstract_adventure_map@@V?$allocator@Ut_row_info@t_properties@t_impl@t_abstract_adventure_map@@@std@@@std@@QAEPAUt_row_info@t_properties@t_impl@t_abstract_adventure_map@@PAU3456@0@Z
@@ -20,7 +19,6 @@ rva	unit	name
 0xc030	abstract_combat_creature	?belongs_to@t_abstract_target@@UBE_N_N@Z
 0xdc10	abstract_combat_creature	??1t_streambuf_write_failure@@UAE@XZ
 0xde90	abstract_combat_creature	?begin@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@Ut_artifact_spell_immunity@@@std@@U_Kfn@?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@Ut_artifact_spell_immunity@@@3@@std@@QAE?AViterator@12@XZ
-0xec50	abstract_combat_creature	?put@@YAXAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABF@Z
 0xf390	abstract_combat_object	?is_permanent@t_combat_object_base@@UBE_NXZ
 0xf600	abstract_combat_object	?on_moving@t_abstract_combat_object@@UAEXXZ
 0xf610	abstract_combat_object	?on_moved@t_abstract_combat_object@@UAEX_N@Z
@@ -52,16 +50,16 @@ rva	unit	name
 0x2ca40	adv_actor_model_cache	??1?$t_actor_model_definition@Ut_adv_actor_model_definition_traits@@@@UAE@XZ
 0x2cf60	adv_actor_model_cache	??1?$t_owned_ptr@Vt_adv_actor_model_definition@@@@QAE@XZ
 0x2d3d0	adv_actor_model_definition	??_F?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ
+0x2e120	adv_altar	?write@t_adv_altar@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x2e870	adv_altar	??1?$vector@PAVt_hero@@V?$allocator@PAVt_hero@@@std@@@std@@QAE@XZ
 0x35290	adv_artifact_pile	?_Construct@std@@YAXPA_NAB_N@Z
 0x352d0	adv_artifact_pile	??R?$t_add_3rd_handler_2@ABUt_adv_map_point@@AA_NAAUt_object_pile_scanner_data@?%c:\work\game\adv_artifact_pile.cpp@@@@UAEXABUt_adv_map_point@@AA_N@Z
-0x3a0c0	adv_border_guard	?write@t_adv_border_guard@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
-0x3a100	adv_border_guard	?read@t_adv_border_guard@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z
 0x3b8b0	adv_coliseum	?size@?$vector@Ut_coliseum_hero@@V?$allocator@Ut_coliseum_hero@@@std@@@std@@QBEIXZ
 0x3ec60	adv_dwelling	?update_state@t_adv_dwelling@@UAEXXZ
 0x40b90	adv_ferry	??1t_level_map_point_2d_list@@QAE@XZ
 0x40f40	adv_ferry	??A?$vector@V?$t_counted_const_ptr@Vt_adv_ferry@@@@V?$allocator@V?$t_counted_const_ptr@Vt_adv_ferry@@@@@std@@@std@@QAEAAV?$t_counted_const_ptr@Vt_adv_ferry@@@@I@Z
 0x429e0	adv_garrison	?get_cursor@t_adv_garrison@@UBEABUt_bitmap_cursor@@ABVt_adventure_map_window@@PBVt_army@@@Z
+0x42a60	adv_garrison	?right_click@t_adv_garrison@@UAEXABUt_mouse_event@@PAVt_adventure_frame@@@Z
 0x447f0	adv_mages_chest	?initialize@t_adv_skeleton@@UAEXAAVt_adventure_map@@@Z
 0x457e0	adv_magic_gem	?read@t_adv_magic_gem@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@ABVt_qualified_adv_object_type@@H@Z
 0x4a550	adv_obelisk	?_Ucopy@?$vector@Ut_level_map_point_2d@@V?$allocator@Ut_level_map_point_2d@@@std@@@std@@IAEPAUt_level_map_point_2d@@PBU3@0PAU3@@Z
@@ -82,9 +80,9 @@ rva	unit	name
 0x8bf90	adventure_ai	?pop_back@?$list@PAVt_adventure_tile@@V?$allocator@PAVt_adventure_tile@@@std@@@std@@QAEXXZ
 0x8c060	adventure_ai	??4?$list@PAVt_town@@V?$allocator@PAVt_town@@@std@@@std@@QAEAAV01@ABV01@@Z
 0x93990	adventure_ai	?_Ucopy@?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@IAEPAUt_adv_map_point@@PBU3@0PAU3@@Z
+0x939e0	adventure_ai	?_Ufill@?$vector@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@IAEXPAUt_adv_map_point@@IABU3@@Z
 0x95170	adventure_ai	??_G?$pair@QBVt_creature_array@@V?$list@Ut_adv_map_point@@V?$allocator@Ut_adv_map_point@@@std@@@std@@@std@@QAEPAXI@Z
 0x95a00	adventure_ai	??1?$num_put@DV?$ostreambuf_iterator@DU?$char_traits@D@std@@@std@@@std@@UAE@XZ
-0x96420	adventure_ai	??_G?$codecvt@DDH@std@@UAEPAXI@Z
 0x96a30	adventure_ai	??1?$t_bound_handler_3@Vt_recruitment_discount_scanner@?%c:\work\game\adventure_ai.cpp@@ABUt_adv_map_point@@ABU3@AA_N@@UAE@XZ
 0x9df90	adventure_events_update	?write@t_adventure_event_update@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0xa9cd0	adventure_frame	??Zt_screen_point@@QAEAAU0@ABU0@@Z
@@ -112,7 +110,6 @@ rva	unit	name
 0xeea20	adventure_map	?destroy@?$allocator@V?$t_counted_const_ptr@Vt_adv_ferry@@@@@std@@QAEXPAV?$t_counted_const_ptr@Vt_adv_ferry@@@@@Z
 0xf0570	adventure_map	?_Ufill@?$vector@Ut_scenario_score@@V?$allocator@Ut_scenario_score@@@std@@@std@@IAEXPAUt_scenario_score@@IABU3@@Z
 0xf07a0	adventure_map	?_Buynode@?$_Tree@Ut_level_map_point_2d@@U?$pair@$$CBUt_level_map_point_2d@@PBVt_adv_ferry@@@std@@U_Kfn@?$multimap@Ut_level_map_point_2d@@PBVt_adv_ferry@@U?$less@Ut_level_map_point_2d@@@std@@V?$allocator@PBVt_adv_ferry@@@4@@3@U?$less@Ut_level_map_point_2d@@@3@V?$allocator@PBVt_adv_ferry@@@3@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z
-0xf0ac0	adventure_map	??1?$t_copy_on_write_ptr@V?$vector@HV?$allocator@H@std@@@std@@@@QAE@XZ
 0xf0af0	adventure_map	?get@?$t_basic_isometric_map@Vt_isometric_tile_map_base@@V?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@@@QAEAAV?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@ABUt_level_map_point_2d@@@Z
 0xf0d70	adventure_map	??4?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@QAEAAV0@ABV0@@Z
 0xf0ec0	adventure_map	?get@@YACAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
@@ -123,6 +120,7 @@ rva	unit	name
 0xf2da0	adventure_map	?swap@?$vector@PAVt_creature_stack@@V?$allocator@PAVt_creature_stack@@@std@@@std@@QAEXAAV12@@Z
 0xf2fc0	adventure_map	??0?$vector@Vt_tile_visibility_data@@V?$allocator@Vt_tile_visibility_data@@@std@@@std@@QAE@IABVt_tile_visibility_data@@ABV?$allocator@Vt_tile_visibility_data@@@1@@Z
 0xf30b0	adventure_map	?size@?$vector@Vt_adventure_tile@@V?$allocator@Vt_adventure_tile@@@std@@@std@@QBEIXZ
+0xf31f0	adventure_map	?_Ufill@?$vector@Vt_visibility_point@@V?$allocator@Vt_visibility_point@@@std@@@std@@IAEXPAVt_visibility_point@@IABV3@@Z
 0xf42b0	adventure_map	?_Ufill@?$vector@V?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@V?$allocator@V?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@@std@@@std@@IAEXPAV?$t_copy_on_write_ptr@V?$vector@Vt_shroud_transition@@V?$allocator@Vt_shroud_transition@@@std@@@std@@@@IABV3@@Z
 0xf5030	adventure_map_window	??K@YA?AUt_screen_point@@ABU0@H@Z
 0xf5850	adventure_map_window	??1runtime_error@std@@UAE@XZ
@@ -266,9 +264,7 @@ rva	unit	name
 0x184570	battlefield_passablity_map	?resize@?$vector@CV?$allocator@C@std@@@std@@QAEXIABC@Z
 0x185130	battlefield_preset_map_cache	??_Gt_battlefield_preset_map_cache@@UAEPAXI@Z
 0x18df00	bink_wrapper	?reset@?$t_owned_ptr@V?$t_memory_bitmap@G@@@@QAEXPAV?$t_memory_bitmap@G@@@Z
-0x1969c0	bitmap_layer	?erase@?$vector@GV?$allocator@G@std@@@std@@QAEPAGPAG0@Z
 0x196a00	bitmap_layer	?insert@?$vector@Ut_bitmap_row@@V?$allocator@Ut_bitmap_row@@@std@@@std@@QAEXPAUt_bitmap_row@@IABU3@@Z
-0x196ca0	bitmap_layer	??1?$t_shared_array@G@@QAE@XZ
 0x199bb0	bitmap_raw_cache	??1t_bitmap_raw_cache@@UAE@XZ
 0x199f80	bitmap_raw_window	??_Gt_bitmap_raw_window@@UAEPAXI@Z
 0x19f4f0	buffer_window	?get_bitmap@t_image_buffer@@QBEPAV?$t_abstract_bitmap@G@@XZ
@@ -299,13 +295,14 @@ rva	unit	name
 0x1edbc0	combat_creature	?on_moving@t_combat_creature@@UAEXXZ
 0x1fb500	combat_creature	??1?$vector@Ut_artifact_spell_immunity@@V?$allocator@Ut_artifact_spell_immunity@@@std@@@std@@QAE@XZ
 0x1fb630	combat_creature	?_Destroy@?$vector@Ut_artifact_spell_immunity@@V?$allocator@Ut_artifact_spell_immunity@@@std@@@std@@IAEXPAUt_artifact_spell_immunity@@0@Z
-0x1fb7a0	combat_creature	?lower_bound@?$_Tree@W4t_spell@@U?$pair@$$CBW4t_spell@@Ut_artifact_spell_immunity@@@std@@U_Kfn@?$map@W4t_spell@@Ut_artifact_spell_immunity@@U?$less@W4t_spell@@@std@@V?$allocator@Ut_artifact_spell_immunity@@@4@@3@U?$less@W4t_spell@@@3@V?$allocator@Ut_artifact_spell_immunity@@@3@@std@@QAE?AViterator@12@ABW4t_spell@@@Z
 0x1fbd80	combat_creature	??_Gt_artifact_spell_immunity@@QAEPAXI@Z
 0x1fc420	combat_creature_icon	?get_battlefield@t_combat_window@@QAE?AV?$t_counted_ptr@Vt_battlefield@@@@XZ
 0x207690	combat_object_model_cache	??1t_key@?%c:\work\game\combat_object_model_cache.cpp@@QAE@XZ
 0x20ac30	combat_obstacle_placer	??1?$t_abstract_cache@Vt_combat_header_table@@@@UAE@XZ
+0x20c520	combat_obstruction_finder	?copy@std@@YAPAUt_combat_path_point@@PAU2@00@Z
 0x20e140	combat_path_finder	?_Construct@std@@YAXPAUt_combat_path_point@@ABU2@@Z
 0x2135b0	combat_spell	??_G?$t_function_handler_2@P6AXV?$t_counted_ptr@Vt_combat_creature@@@@H@ZV1@H@@UAEPAXI@Z
+0x213be0	combat_spell_cell_target	?begin_remote_casting@t_combat_spell_cell_target@@UAEXABV?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@@Z
 0x21aea0	combat_spell_single_target	??1t_potion_spell_data@?%c:\work\game\combat_spell_single_target.cpp@@QAE@XZ
 0x21bae0	combat_spell_single_target	?get_cancel_weight@t_poison_spell@?%c:\work\game\combat_spell_single_target.cpp@@UBENABVt_combat_creature@@@Z
 0x21d160	combat_spell_single_target	?begin_remote_casting@t_self_target_spell@?%c:\work\game\combat_spell_single_target.cpp@@UAEXABV?$list@Vt_combat_target@@V?$allocator@Vt_combat_target@@@std@@@std@@@Z
@@ -323,6 +320,7 @@ rva	unit	name
 0x247d50	creature_array_window	??_G?$t_handler_base_1@W4t_creature_array_window_change_type@@@@UAEPAXI@Z
 0x247ec0	creature_array_wrapper	??1t_creature_array_wrapper@@UAE@XZ
 0x249840	creature_bank	?read_postplacement@t_creature_bank@@UAEXAAVt_adventure_map@@@Z
+0x249850	creature_bank	?on_event_record_start@t_creature_bank@@UAEXXZ
 0x252640	creature_stack	?set_spell@t_creature_stack@@UAE_NW4t_spell@@_N@Z
 0x252650	creature_stack	?get_magic_resistance@t_creature_stack@@UBEHHW4t_spell@@@Z
 0x254240	creature_stack	?erase@?$vector@Ut_temporary_bonus@@V?$allocator@Ut_temporary_bonus@@@std@@@std@@QAEPAUt_temporary_bonus@@PAU3@0@Z
@@ -331,9 +329,11 @@ rva	unit	name
 0x258d60	day_scroll_window	??_Gt_day_scroll_window@@UAEPAXI@Z
 0x25e9d0	default_artifacts	??_Gt_combat@t_artifact_prop@@UAEPAXI@Z
 0x25e9f0	default_artifacts	??1t_combat@t_artifact_prop@@UAE@XZ
+0x2671d0	default_artifacts	??0?$t_artifact_trait@W4t_hero_class@@@?%c:\work\game\default_artifacts.cpp@@QAE@W4t_hero_class@@Vt_trait_base@1@@Z
 0x26eb00	dialog_altar	??_G?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@UAEPAXI@Z
 0x26ebc0	dialog_altar	??_E?$t_bound_handler_2@Vt_dialog_altar@@PAVt_creature_select_window@@PAVt_creature_stack@@@@W7AEPAXI@Z
 0x27e660	dialog_campaign_score	??1t_line_data@t_dialog_campaign_score@@QAE@XZ
+0x27fc30	dialog_campaign_score	??1?$vector@Ut_line_data@t_dialog_campaign_score@@V?$allocator@Ut_line_data@t_dialog_campaign_score@@@std@@@std@@QAE@XZ
 0x2823d0	dialog_campaign_selection	??R?$t_discard_1st_handler_2@PAVt_button@@W4t_standard_campaign_id@@@@UAEXPAVt_button@@W4t_standard_campaign_id@@@Z
 0x285140	dialog_caravan_arrivals	?_Ucopy@?$vector@V?$t_counted_ptr@Vt_caravan@@@@V?$allocator@V?$t_counted_ptr@Vt_caravan@@@@@std@@@std@@IAEPAV?$t_counted_ptr@Vt_caravan@@@@PBV3@0PAV3@@Z
 0x2916d0	dialog_caravan_creation	?_Ucopy@?$vector@Ut_location_ptr@t_dialog_caravan_creation@@V?$allocator@Ut_location_ptr@t_dialog_caravan_creation@@@std@@@std@@IAEPAUt_location_ptr@t_dialog_caravan_creation@@PBU34@0PAU34@@Z
@@ -412,7 +412,6 @@ rva	unit	name
 0x3efe50	quest_site	?evaluate@?$t_abstract_script_expression_base@Vt_abstract_script_boolean_expression@@W4t_script_boolean_expression_type@@_N@@UBE_NABUt_expression_context_hero@@@Z
 0x3f0ba0	quest_site	??1?$t_script_boolean_expression_factory@$0BG@@@QAE@XZ
 0x3f0d20	quest_site	??1?$t_abstract_script_expression_factory@Vt_abstract_script_numeric_expression@@@@IAE@XZ
-0x3f1050	quest_site	?create@?$t_script_boolean_expression_factory@$04@@UBE?AV?$t_counted_ptr@Vt_abstract_script_boolean_expression@@@@XZ
 0x3f17a0	quicksand	??_Gt_quicksand@@UAEPAXI@Z
 0x3f17c0	quicksand	??1t_quicksand@@UAE@XZ
 0x3f31a0	quicksand	??0?$t_counted_ptr@Vt_abstract_combat_object@@@@QAE@ABV?$t_counted_ptr@Vt_quicksand@@@@@Z
@@ -427,6 +426,9 @@ rva	unit	name
 0x40bcc0	sanctuary	?on_begin_turn@t_sanctuary@@UAEXXZ
 0x40cce0	sanctuary	?close_dialog@t_dialog_sanctuary@?%c:\work\game\sanctuary.cpp@@UAEXXZ
 0x4191d0	scenario_info_window	?back_click@t_scenario_info_window@@IAEXPAVt_button@@@Z
+0x41d8e0	script_adjust_cur_spell_points	?execute@?$t_script_hero_adjustment_action@G@@MBEXABUt_script_context_army@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x41d920	script_adjust_cur_spell_points	?execute@?$t_script_hero_adjustment_action@G@@MBEXABUt_script_context_town@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
+0x41d960	script_adjust_cur_spell_points	?execute@?$t_script_hero_adjustment_action@G@@MBEXABUt_script_context_hero@@AAV?$t_counted_ptr@Vt_script_action_execution_context@@@@@Z
 0x41ea20	script_adjust_hero_attribute	??1?$t_script_action@$0BL@@@UAE@XZ
 0x41f100	script_adjust_luck_or_morale	?read@?$t_script_simple_adjustment_action@W4t_script_stack_target@@E@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
 0x41f270	script_adjust_luck_or_morale	?read@?$t_script_targeted_action@W4t_script_stack_target@@@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
@@ -437,6 +439,7 @@ rva	unit	name
 0x41fb80	script_arithmetic_expression	?evaluate@t_script_binary_arithmetic_expression@@UBEHABUt_expression_context_global@@@Z
 0x421130	script_army_boolean_expression	?read@t_script_army_has_alignment@@UAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@H@Z
 0x4211b0	script_army_boolean_expression	?evaluate@t_script_army_has_alignment@@UBE_NABUt_expression_context_hero@@@Z
+0x4211e0	script_army_boolean_expression	?evaluate@t_script_army_has_alignment@@UBE_NABUt_expression_context_town@@@Z
 0x421210	script_army_boolean_expression	?evaluate@t_script_army_has_alignment@@UBE_NABUt_expression_context_army@@@Z
 0x4217a0	script_army_boolean_expression	??_G?$t_script_boolean_expression@$01@@UAEPAXI@Z
 0x4217c0	script_army_boolean_expression	??1?$t_script_boolean_expression@$01@@UAE@XZ
@@ -485,14 +488,15 @@ rva	unit	name
 0x444050	shroud_removers	??_G?$t_bound_handler@Vt_magi_hut@@@@UAEPAXI@Z
 0x444070	shroud_removers	??1?$t_bound_handler@Vt_magi_hut@@@@UAE@XZ
 0x4467f0	simulated_combat	??1t_simulated_combat_creature_list@@QAE@XZ
-0x44a4d0	single_use_object	?write@t_single_use_object@@UBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z
 0x452350	skill_properties	??1?$t_enum_map@W4t_skill_type@@@@QAE@XZ
 0x457ad0	skill_properties	??0?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QAE@ABV01@@Z
+0x45a8e0	sorted_clip_list	?clear@?$list@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@V?$allocator@Viterator@?$list@Ut_screen_rect@@V?$allocator@Ut_screen_rect@@@std@@@std@@@3@@std@@QAEXXZ
 0x45b150	sound	??1t_direct_sound_wrapper_base@@UAE@XZ
 0x45c1a0	sound	?get_type@t_sound_player@?%c:\work\game\sound.cpp@@UBEHXZ
 0x45d2c0	sound	?clear@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEXXZ
 0x4626d0	spell_effect_window	??4t_animation_cache@@QAEAAV0@ABV0@@Z
 0x4655e0	spell_properties	??0?$t_enum_map@W4t_spell@@@@QAE@PBUt_char_ptr_pair@@0W4t_spell@@1@Z
+0x472160	spellbook_window	?_Ucopy@?$vector@Ut_spellbook_window_data@@V?$allocator@Ut_spellbook_window_data@@@std@@@std@@IAEPAUt_spellbook_window_data@@PBU3@0PAU3@@Z
 0x472530	spellbook_window	?_Construct@std@@YAXPAUt_spellbook_window_data@@ABU2@@Z
 0x4798f0	string_table	?erase@?$vector@IV?$allocator@I@std@@@std@@QAEPAIPAI0@Z
 0x479b20	string_table	?size@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEIXZ
@@ -500,6 +504,7 @@ rva	unit	name
 0x47ac40	summon_obstacle	?get_footprint_size@t_summon_obstacle@@MBEHXZ
 0x47af00	summon_obstacle	?get_cancel_weight@t_summon_smoke@?%c:\work\game\summon_obstacle.cpp@@UBENABVt_combat_creature@@@Z
 0x47f5e0	teleport_spell	??R?$t_bound_handler@Vt_teleport_spell@@@@UAEXXZ
+0x48b4a0	threat_footprint	??1t_threat_footprint@@QAE@XZ
 0x48c460	threat_footprint	??0?$vector@W4t_direction@@V?$allocator@W4t_direction@@@std@@@std@@QAE@ABV01@@Z
 0x48cac0	timed_window	?add_child@t_timed_window@@MAEXPAVt_window@@@Z
 0x4a0e00	town	?get_ai_town_data_cache@t_town@@QBEPAVt_ai_town_data_cache@@XZ
@@ -525,7 +530,6 @@ rva	unit	name
 0x4d3df0	windows_game	??R?$t_handler_2@PAUt_mouse_event@@PA_N@@QBEXPAUt_mouse_event@@PA_N@Z
 0x4e030d	libcmt/rtti	??_G__non_rtti_object@@UAEPAXI@Z
 0x4e0488	libcmt/rtti	??1bad_cast@@UAE@XZ
-0x4ebbb2	libcmt/initnum	_fix_grouping
 0x4ec069	libcmt/initcoll	___init_collate
 0x4ee648	libcmt/a_cmp	_strncnt
 0x4f1b50	libcpmt/wiostrea	?flush@?$basic_ostream@GU?$char_traits@G@std@@@std@@QAEAAV12@XZ

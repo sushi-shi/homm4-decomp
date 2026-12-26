@@ -97,7 +97,7 @@ class InOrder:
         self.place()
         self.read_objects(objects, folder)
         self.findings: list[Finding] = []
-        self.cut = [(part.start, part.end) for parts in vendor.stand_ins().values() for part in parts]
+        self.cut = [(part.start, part.end) for parts in vendor.originals().values() for part in parts]
         self.shuffled = self.check_imports()
         self.rows = self.lay()
         self.check()

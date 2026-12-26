@@ -18,7 +18,7 @@ from collections import Counter
 from itertools import groupby
 from pathlib import Path
 
-from homm4.build import link, projects, vendor
+from homm4.build import link, projects, stand_ins, vendor
 from homm4.core import coff, resources, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import EDITS, VIEW
@@ -46,7 +46,7 @@ def linked() -> tuple[list[str], list[str]]:
     """The files of the game, with the C files of link.py at their places, and the units of zlib, in the order of the link."""
     order = [unit for unit in tables.link_order() if unit.unit in sources()]
     before = {unit: name for name, unit in link.C_FILES.items() if unit}
-    game = [name for unit in order if unit.lib != ZLIB for name in (before.get(unit.unit), unit.unit) if name]
+    game = [name for unit in order if unit.lib == "-" for name in (before.get(unit.unit), unit.unit) if name]
     return [*game, *(name for name, unit in link.C_FILES.items() if unit is None)], [unit.unit for unit in order if unit.lib == ZLIB]
 
 
@@ -215,23 +215,23 @@ def lines(moved: list[tuple[str, int, str]]) -> bytes:
 
 
 def imported() -> dict[str, str]:
-    """What vendor.stand_in needs: the exports of the two DLLs, out of the import libraries that LINK writes."""
+    """What homm4.build.stand_ins needs: the exports of the two DLLs, out of the import libraries that LINK writes."""
     found = {}
     for dll in vendor.DLLS:
         stem = dll.partition(".")[0]
         made, source = link.FOLDER / f"imports/{stem}.lib", vendor.IMPORTS / f"{stem}.c"
         if not made.is_file() or made.stat().st_mtime_ns < source.stat().st_mtime_ns:
             vendor.import_library(dll, link.FOLDER)
-        found |= vendor.imported(made)
+        found |= stand_ins.imported(made)
     return found
 
 
-def stand_ins() -> dict[str, bytes]:
-    """How to cut SmartHeap and one object of Miles out of an executable: the objects of vendor.py without their bytes."""
+def stand_in_tables() -> dict[str, bytes]:
+    """How to cut SmartHeap and one object of Miles out of an executable: the objects of homm4.build.stand_ins without their bytes."""
     sections, symbols, fixups, names = [], [], [], imported()
-    for library in vendor.stand_ins():
-        objects = [list(group) for _, group in groupby(vendor.pieces(library), key=lambda piece: piece.object)]
-        for count, (pieces, data) in enumerate(zip(objects, vendor.stand_in(library, names), strict=True), 1):
+    for library in stand_ins.ranges():
+        objects = [list(group) for _, group in groupby(stand_ins.pieces(library), key=lambda piece: piece.object)]
+        for count, (pieces, data) in enumerate(zip(objects, stand_ins.stand_in(library, names), strict=True), 1):
             name = f"{library}_{count}"
             object_ = coff.Coff.parse(data, name)
             number = {symbol: at for at, symbol in enumerate(object_.symbols)}
@@ -239,7 +239,7 @@ def stand_ins() -> dict[str, bytes]:
                         for symbol in object_.symbols]
             held = [piece for piece in pieces if piece.section != "common"]
             for at, (section, piece) in enumerate(zip(object_.sections, held, strict=True), 1):
-                start = "-" if isinstance(piece, vendor.Placeholder) else f"{piece.start:#x}"
+                start = "-" if isinstance(piece, stand_ins.Placeholder) else f"{piece.start:#x}"
                 sections.append((library, name, section.name, f"{section.flags:#x}", start, section.size))
                 fixups += [(name, at, fixup.offset, number[fixup.symbol], fixup.kind, struct.unpack_from("<I", section.data, fixup.offset)[0])
                            for fixup in section.relocations]
@@ -266,7 +266,7 @@ def tools() -> dict[str, bytes]:
     text = (f'"""{PACKAGE}.project - the original that this source belongs to. {WRITTEN}"""\n'
             "from pathlib import Path\n\nROOT = Path(__file__).resolve().parents[2]\n"
             f"#: heroes4.exe of the English Complete 3.0 of GOG; `resources_sha256` is that of the linker's own .rsrc.\nSPEC = {{'inputs': {{'retail': {known!r}}}}}\n"
-            f"SECTIONS_CUT_OUT = {dict(vendor.cut_out())!r}\n")
+            f"SECTIONS_CUT_OUT = {dict(stand_ins.cut_out())!r}\n")
     return found | {f"tools/{PACKAGE}/project.py": text.encode(), f"tools/{PACKAGE}/__init__.py": b""}
 
 
@@ -278,4 +278,4 @@ def filled(text: str) -> str:
 
 
 def files(moved: list[tuple[str, int, str]]) -> dict[str, bytes]:
-    return {**cmake(), **workspace(), **retail_tables(), "cmake/exact-lines.tsv": lines(moved), "cmake/pictures.tsv": pictures(), **stand_ins(), **tools()}
+    return {**cmake(), **workspace(), **retail_tables(), "cmake/exact-lines.tsv": lines(moved), "cmake/pictures.tsv": pictures(), **stand_in_tables(), **tools()}

@@ -30,7 +30,7 @@ from homm4 import model
 from homm4.build import fastcall
 from homm4.census import second_program
 from homm4.compile import cc
-from homm4.core import coff, tsv
+from homm4.core import coff, tables, tsv
 from homm4.core.project import ROOT, SPEC
 
 TABLE = ROOT / "config/retail/older-versions.tsv"
@@ -104,7 +104,7 @@ def ours(objects: Callable[[str], Path]) -> dict[str, dict[bytes, Code]]:
     """The functions of our objects, each with its codes. A function of a header is in many objects, as a rule with one code; two units can
     have a static function of one name. The numbered functions of the compiler, _$E12, belong to no text and are left out."""
     found: dict[str, dict[bytes, Code]] = defaultdict(dict)
-    for unit in cc.sources():
+    for unit in tables.game_units():
         for name, one in fastcall.functions(objects(unit)).items():
             if name.startswith("_$"):
                 continue
@@ -155,7 +155,7 @@ def write() -> int:
     programs = [ROOT / SPEC["inputs"][row]["path"] for row, _ in VERSIONS.values()]
     if missing := [str(path.relative_to(ROOT)) for path in programs if not path.is_file()]:
         raise SystemExit(f"[older] not there: {', '.join(missing)}; homm4 init stages the programs")
-    units = list(cc.sources())
+    units = tables.game_units()
     for objects in dict.fromkeys(objects for _, objects in VERSIONS.values()):
         objects(units[0])                       # the precompiled header of all comes with the first
         with ThreadPoolExecutor(JOBS) as pool:

@@ -3,9 +3,12 @@
 
 #include "shi.h"
 
-/* The C library's variable for the handler. Nothing in the program reads it: the C library's own object has another one. */
-DATA_AT(0x00ad3120)
-_PNH _pnhHeap = 0;
+/* Never read: the variable of Visual C++ 4's C library had this name. That of Visual C++ 6 is another one, with a name of C++. */
+extern "C"
+{
+	DATA_AT(0x00ad3120)
+	_PNH _pnhHeap = 0;
+}
 
 /* Whether the handler found memory, so that another try is worth it. */
 VA(0x008df1a0, 0x31)

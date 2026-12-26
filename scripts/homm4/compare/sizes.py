@@ -52,7 +52,7 @@ from homm4.core import coff, decorated, tables, tsv
 from homm4.core.decorated import Class
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
-from homm4.core.project import ROOT, sources
+from homm4.core.project import ROOT
 
 TABLE = tables.RETAIL / "class-sizes.tsv"
 HEADER = ["class", "source", "size", "proof", "named_by", "address", "places"]
@@ -270,7 +270,7 @@ def gather() -> tuple[list[Proof], dict[str, dict[int, int]], list[tuple[int, st
     proofs, places, count, named = [*of_types(), *of_bases()], defaultdict(dict), 0, []
     reader()                            # read once, and not by every process
     with ProcessPoolExecutor(JOBS) as pool:
-        for found, touched_, exact, named_ in pool.map(of_unit, sources(), chunksize=4):
+        for found, touched_, exact, named_ in pool.map(of_unit, tables.game_units(), chunksize=4):
             proofs += found
             named += named_
             count += exact

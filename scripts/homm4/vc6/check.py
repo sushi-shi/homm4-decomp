@@ -28,7 +28,7 @@ from pathlib import Path
 from types import ModuleType
 
 from homm4.compile import cc
-from homm4.core import hold
+from homm4.core import hold, tables
 from homm4.core.project import sources
 from homm4.vc6 import allocation, flow, il, places, shim, trace
 
@@ -151,7 +151,7 @@ def results(units: list[str], fresh: bool) -> tuple[dict[str, dict], int]:
 
 def run(args: argparse.Namespace) -> int:
     hold.refuse("`homm4 vc6 check`", "ask about one function: `homm4 vc6 predict-inline`, `flow` or `registers`.")
-    units = args.unit or list(sources())
+    units = args.unit or tables.game_units()
     found, now = results(units, args.fresh)
     count, failed, unread = Counter(), 0, []
     for unit in units:

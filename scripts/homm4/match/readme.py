@@ -27,7 +27,7 @@ MODULES = {"-": "game", "zlib": "zlib-1.1.3"}
 #: The rest comes as objects.
 LIBRARIES = {
     "libcmt": ("C and C++ runtime", "linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`"),
-    "haw32m": ("SmartHeap 6.01", "not on the compiler's disc: cut out of the program"),
+    "haw32m": ("SmartHeap 6.01", "[reconstructed](vendor/smartheap-6.01/README.md); what is not exact yet is cut out of the program"),
     "mss32": ("Miles Sound System", "one object, cut out of the program"),
     "directx": ("DirectX 8", "linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib`"),
 }
@@ -102,8 +102,9 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         "counts as different with all its bytes. Unknown is what refers to something that has no name in the original, mostly in the",
         "libraries. Type information without a name there is equal if all that it holds is, down to the names of the classes. What",
         "nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
-        "Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts",
-        "out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). Seven small C files stand for GameSpy's library,",
+        "Stand-ins are not recovered and count as equal in neither table: one object of Miles",
+        "([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)) and the functions of SmartHeap whose [source](vendor/smartheap-6.01/README.md)",
+        "is not exact yet. `homm4 link` cuts them out of the original. Seven small C files stand for GameSpy's library,",
         "whose functions LINK dropped: its data, 2,876 bytes of `.bss`, the lengths of 47 functions, and the names of what they",
         "called. What of this is proven, what only GameSpy's own kit shows and what is chosen stands in",
         "[docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).", "",

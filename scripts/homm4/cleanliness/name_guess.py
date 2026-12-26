@@ -30,6 +30,7 @@ from typing import NamedTuple
 from homm4.cleanliness import bss_places, name_model
 from homm4.cleanliness.bss_places import INSIDE, OUTSIDE, Gap, Variable, place, step
 from homm4.cleanliness.name_model import Model, cut, parts, words
+from homm4.core import tables
 from homm4.core.project import sources
 
 SHOWN = 12                              # names for each variable
@@ -348,7 +349,7 @@ def hide(one: Variable) -> tuple[str, list[int], bool]:
 
 
 def show_control() -> None:
-    known = {one.name: one for unit in sources() for one in bss_places.variables(unit).values()
+    known = {one.name: one for unit in tables.game_units() for one in bss_places.variables(unit).values()
              if one.key and one.name in bss_places.proven() and not one.inside and cut(one.name)[0]}
     with ProcessPoolExecutor(JOBS) as pool:
         ranks = {name: (ahead, reached) for name, ahead, reached in pool.map(hide, known.values(), chunksize=2)}

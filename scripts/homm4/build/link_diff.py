@@ -232,7 +232,7 @@ def whole(images: Images) -> None:
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
     cut = sum(end - start for rows in vendor.cut_out().values() for start, end in rows)
     print(f"[link-diff] stand-ins, not recovered: {cut:,} bytes "
-          f"cut out of the original ({vendor.STAND_INS.name}); C files stand for GameSpy's library (docs/cleanup/levers.md)")
+          f"cut out of the original ({tables.STAND_INS.name}); C files stand for GameSpy's library (docs/cleanup/levers.md)")
     for gap in tables.gaps():
         print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
               f"{gap.before} and {gap.after}: {gap.conclusion}")

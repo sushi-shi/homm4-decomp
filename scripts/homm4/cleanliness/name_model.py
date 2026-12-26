@@ -55,7 +55,7 @@ def parts(key: str) -> list[list[str]]:
 @cache
 def text_tables() -> set[str]:
     """The tables of texts: `misc` in `town_ship_built.misc`. A table is the last part of several keys."""
-    last = Counter(one.key.lower().rpartition(".")[2] for unit in sources() for one in bss_places.variables(unit).values()
+    last = Counter(one.key.lower().rpartition(".")[2] for unit in tables.game_units() for one in bss_places.variables(unit).values()
                    if "." in one.key and "string" in one.type)
     return {name for name, count in last.items() if count > 2}
 
@@ -123,7 +123,7 @@ def identifiers() -> dict[str, bool]:
 def examples() -> tuple[list[tuple[Subject, str]], list[tuple[Subject, str]]]:
     """The variables with a key whose names the debug build has, and those whose names only stand at their places."""
     known, fitting = [], []
-    for unit in sources():
+    for unit in tables.game_units():
         certain = bss_places.anchors(unit) if unit in bss_places.orders() else set()
         for one in bss_places.variables(unit).values():
             if not one.key or not cut(one.name)[0]:

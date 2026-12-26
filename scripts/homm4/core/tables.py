@@ -7,7 +7,7 @@ from fnmatch import fnmatchcase
 from functools import cache
 
 from homm4.core import tsv
-from homm4.core.project import ROOT
+from homm4.core.project import ROOT, sources
 
 RETAIL = ROOT / "config/retail"
 FUNCTIONS = RETAIL / "functions.tsv"
@@ -163,6 +163,11 @@ def smartheap_units() -> dict[str, int | None]:
             if row["section"] == ".text":
                 found[row["unit"]] = int(row["start"], 16)
     return found
+
+
+def game_units() -> list[str]:
+    """The units with a source but for those of SmartHeap, which another compiler built and which the debug build of 2002 lacks."""
+    return [unit for unit in sources() if unit not in smartheap_units()]
 
 
 def has_code(unit: str) -> bool:

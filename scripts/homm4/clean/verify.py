@@ -16,8 +16,8 @@ from pathlib import Path
 from homm4.build import link
 from homm4.clean.source import OUT
 from homm4.compile import cc
-from homm4.core import coff
-from homm4.core.project import ROOT, directx, sources, toolchain, trees
+from homm4.core import coff, tables
+from homm4.core.project import ROOT, directx, toolchain, trees
 
 BUILD = ROOT / "build/clean-exact"
 #: As many compilers as a shared machine allows.
@@ -74,12 +74,12 @@ def run() -> int:
     compile_tree()
     made = {path.name.split(".")[0]: path for path in BUILD.rglob("*.obj") if "CMakeFiles" in path.parts}
     found: dict[str, list[str]] = {}
-    for unit in sources():
+    for unit in tables.game_units():
         found.setdefault(compared(cc.BASE / f"{unit}.obj", made[unit]) if unit in made else "no object", []).append(unit)
     for verdict, units in sorted(found.items()):
-        print(f"[clean] {len(units)} of {len(sources())} objects: {verdict}" + ("" if verdict == "the same" else f": {' '.join(units[:12])}"))
+        print(f"[clean] {len(units)} of {len(tables.game_units())} objects: {verdict}" + ("" if verdict == "the same" else f": {' '.join(units[:12])}"))
     image = BUILD / "src/game/heroes4.exe"
-    if not link.IMAGE.is_file() or link.IMAGE.stat().st_mtime < max((cc.BASE / f"{unit}.obj").stat().st_mtime for unit in sources()):
+    if not link.IMAGE.is_file() or link.IMAGE.stat().st_mtime < max((cc.BASE / f"{unit}.obj").stat().st_mtime for unit in tables.game_units()):
         print("[clean] heroes4.exe is not compared: `homm4 link` writes ours")
         return int(set(found) != {"the same"})
     same = image.read_bytes() == link.IMAGE.read_bytes()

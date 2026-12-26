@@ -302,7 +302,7 @@ class Maps:
         text = MAP.read_text("latin-1")
         self.units = [unit for unit, library, _ in tables.debug_units()]
         known = set(self.units)
-        self.new = {unit for unit in sources() if unit not in known}
+        self.new = {unit for unit in tables.game_units() if unit not in known}
         self.there = [shape for shape in tables.shapes() if shape.unit in known]
         self.here = shapes(text)
         self.places = [place for place in tables.places() if place.unit in known]
@@ -698,10 +698,10 @@ def renew() -> int:
     """Bring the debug objects that all checkouts share up to date."""
     if debug_link.main_checkout() != ROOT:
         raise SystemExit(f"[debug-map] the common debug objects are those of {debug_link.main_checkout()}")
-    old = [unit for unit in sources() if not (cc.DEBUG / f"{unit}.obj").is_file() or not debug_link.current(cc.DEBUG, unit)]
+    old = [unit for unit in tables.game_units() if not (cc.DEBUG / f"{unit}.obj").is_file() or not debug_link.current(cc.DEBUG, unit)]
     if old:
         make(old)
-    print(f"[debug-map] {len(old)} of {len(sources())} debug objects compiled")
+    print(f"[debug-map] {len(old)} of {len(tables.game_units())} debug objects compiled")
     return 0
 
 

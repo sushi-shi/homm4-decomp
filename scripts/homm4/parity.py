@@ -15,8 +15,8 @@ from itertools import zip_longest
 from pathlib import Path
 
 from homm4.compile import cc
-from homm4.core import hold, wine
-from homm4.core.project import ROOT, sources
+from homm4.core import hold, tables, wine
+from homm4.core.project import ROOT
 
 OUT = ROOT / "build/parity"
 SOURCE = ROOT / "tools/parity/parity.cpp"
@@ -30,9 +30,9 @@ LIMIT = 1200         # seconds for the largest kind on a machine that is busy wi
 def link() -> None:
     """parity.exe from its one source and those of the game's objects that it needs."""
     OUT.mkdir(parents=True, exist_ok=True)
-    for unit in sources():
+    for unit in tables.game_units():
         cc.compile_unit(unit, debug=False)
-    objects = [cc.BASE / f"{unit}.obj" for unit in sources()]
+    objects = [cc.BASE / f"{unit}.obj" for unit in tables.game_units()]
     inputs = [SOURCE, *cc.headers(SOURCE), *objects]
     if PROGRAM.is_file() and all(path.stat().st_mtime < PROGRAM.stat().st_mtime for path in inputs):
         return

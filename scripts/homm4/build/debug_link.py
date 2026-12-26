@@ -33,7 +33,7 @@ from typing import NamedTuple
 from homm4.build import vendor
 from homm4.compile import cc
 from homm4.core import coff, tables, tsv, wine
-from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
+from homm4.core.project import ROOT, SPEC, find_ci, toolchain
 from homm4.core.shared import main_checkout
 
 FOLDER = ROOT / "build/link"
@@ -94,7 +94,7 @@ def choose(common: Path | None = None) -> list[Choice]:
     """An object for each unit that has one."""
     common = (common or common_folder()).resolve()
     found, old, own = [], [], 0
-    for unit in sources():
+    for unit in tables.game_units():
         ours, shared = cc.DEBUG / f"{unit}.obj", common / f"{unit}.obj"
         if common != cc.DEBUG and ours.is_file() and current(cc.DEBUG, unit):
             object_, own = ours, own + 1
@@ -123,9 +123,9 @@ def run(common: Path | None = None, chosen: list[Choice] | None = None) -> int:
     there = [(unit, library) for unit, library, _ in tables.debug_units()]
     zlib = [unit for unit, library in there if library == "zlib" and unit in have]
     first = [unit for unit, library in there if library != "zlib" and unit in have]
-    later = [unit for unit in sources() if unit in have and unit not in {*first, *zlib}]
+    later = [unit for unit in tables.game_units() if unit in have and unit not in {*first, *zlib}]
     print(f"[link] {len(first)} debug objects in the order of the map, {len(later)} behind them that the map lacks")
-    if absent := sorted(set(sources()) - set(have)):
+    if absent := sorted(set(tables.game_units()) - set(have)):
         print(f"[link] {len(absent)} units have no debug object (`homm4 cc --debug UNIT`): {' '.join(absent[:12])}")
     FOLDER.mkdir(parents=True, exist_ok=True)
     made = {"zlib", *vendor.libraries(FOLDER)}

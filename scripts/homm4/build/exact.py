@@ -432,15 +432,17 @@ def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tu
     return found
 
 
-def order() -> tuple[list[tuple[str, ...]], dict[tuple[str, str, str], list[str]]]:
+def order(fold: list[tuple]) -> tuple[list[tuple[str, ...]], dict[tuple[str, str, str], list[str]]]:
     """The rows of order.tsv, from the last exact link, and for the page the names of each row's block by (unit, section, name). A block
     is a run of sections of one name that stand side by side in the object and in the original, in the same order. The sections
     that make a longest row in order already stay, as few move as possible, and what moves is a row for each block of it. An adjustor
-    without a place of its own has 0x0 as rva."""
+    without a place of its own has 0x0 as rva.
+    `fold`: every choice among equal functions, also those that fold.tsv leaves out because the stock LINK makes them by itself: each
+    says which copy of a unit stands where, and LINK's map does not."""
     laid, rows, members = Laid(Beside(link_diff.Images(FOLDER))), [], {}
     mine = laid.beside.mine
     where = {key: here for here, names in mine.names.items() for key in names}
-    kept = {(row["unit"], row["name"]): int(row["rva"], 16) for row in tsv.read(FOLD)}
+    kept = {(unit, name): int(rva, 16) for rva, unit, name in fold}
     for unit in laid.beside.images.units:
         object_ = coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
         found, functions, beside = defaultdict(list), [], defaultdict(dict)
@@ -686,7 +688,7 @@ def run(names: str, write: bool) -> int:
         if code or again or not write:
             break
         with timed("order"):
-            rows, members = order()
+            rows, members = order(fold)
             changed = tsv.write(ORDER, ["rva", "unit", "section", "name", "last", "behind", "was"], rows, ORDER_HEAD)
             exact_page.write([row | {"names": members[row["unit"], row["section"], row["name"]]} for row in tsv.read(ORDER)],
                              list(tsv.read(MARKS)) if MARKS.is_file() else [])

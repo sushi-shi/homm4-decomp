@@ -44,9 +44,9 @@ namespace
 	int const k_maximum_start_days = 35;
 	int const k_gold_unit = 250;
 
-	DATA(0x00984dd8)
+	DATA_AT(0x00984dd8)
 	float const k_maximum_loss = 0.95f;
-	DATA(0x00984de0)
+	DATA_AT(0x00984de0)
 	double const k_value_of_experience = 3.0;
 
 	// The artifacts of a reward in the order of their values.
@@ -70,7 +70,7 @@ namespace
 		k_reward_artifact_type_count
 	};
 
-	DATA(0x00984de8)
+	DATA_AT(0x00984de8)
 	int const k_reward_artifact_value[k_reward_artifact_type_count] = {
 		250, 450, 500, 500, 500, 800, 900, 1500, 1600, 2000, 2500, 3000, 4000, 5000, 8000,
 	};
@@ -210,7 +210,7 @@ namespace
 
 static inline t_bank_traits const& get_traits(t_creature_bank_type type)
 {
-	DATA(0x00aafcd8)
+	DATA_AT(0x00aafcd8)
 	static t_bank_traits_table table;
 
 	return table[type];

@@ -136,7 +136,7 @@ void t_dialog_altar::hero_selection_change(t_creature_select_window* window, t_c
 	}
 }
 
-DATA(0x00ab7fd0)
+DATA_AT(0x00ab7fd0)
 static t_external_string const k_text_learned("learned.misc"); // Dead in retail (never used)
 
 // A hero without the skill of the altar learns it, any other gets a random one of its secondary

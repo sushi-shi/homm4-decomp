@@ -7,7 +7,7 @@
 
 namespace
 {
-	DATA(0x00a646b8)
+	DATA_AT(0x00a646b8)
 	t_char_ptr_pair k_keywords[] = {
 		{ k_bank_pirate_islands, "pirate_islands" },
 		{ k_bank_dragon_city, "dragon_city" },
@@ -33,7 +33,7 @@ namespace
 	};
 	int const       k_keyword_count = ELEMENTS_OF(k_keywords);
 
-	DATA(0x00ab0bb0)
+	DATA_AT(0x00ab0bb0)
 	t_enum_map<t_creature_bank_type> k_bank_map(
 		k_keywords, k_keywords + k_keyword_count, k_bank_type_count, t_creature_bank_type(-1));
 }

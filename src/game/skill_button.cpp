@@ -7,7 +7,7 @@
 #include "screen_rect.h"
 #include "skill_icon.h"
 
-DATA(0x00ac3d38)
+DATA_AT(0x00ac3d38)
 t_bitmap_group_cache const k_skill_frames("button.skill_frame");
 
 VA(0x0084d7a0, 0x3f5)

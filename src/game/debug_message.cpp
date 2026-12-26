@@ -17,7 +17,7 @@ void do_debug_message(std::string const& place, char const* text)
 	OutputDebugString((place + " : " + text + "\n").c_str());
 }
 
-DATA(0x00ab6038)
+DATA_AT(0x00ab6038)
 std::ofstream debug_logfile;
 
 // Dead in retail (never called):

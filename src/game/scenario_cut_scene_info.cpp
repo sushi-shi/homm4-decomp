@@ -5,9 +5,9 @@
 #include "enum_operators.h"
 #include "streambuf_operators.h"
 
-DATA(0x00990c9c)
+DATA_AT(0x00990c9c)
 t_scenario_cut_scene_image_id const      t_scenario_cut_scene_info::k_image_none = k_scenario_cut_scene_image_none;
-DATA(0x00990ca0)
+DATA_AT(0x00990ca0)
 t_scenario_cut_scene_voice_over_id const t_scenario_cut_scene_info::k_voice_over_none
 	= k_scenario_cut_scene_voice_over_none;
 

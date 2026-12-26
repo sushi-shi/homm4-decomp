@@ -18,7 +18,7 @@
 
 namespace
 {
-	DATA(0x00aba898)
+	DATA_AT(0x00aba898)
 	t_object_registration<t_flotsam> const k_registration(k_adv_object_flotsam);
 }
 

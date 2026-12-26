@@ -13,7 +13,7 @@
 
 namespace
 {
-	DATA(0x00abde3c)
+	DATA_AT(0x00abde3c)
 	t_object_registration<t_lighthouse> g_lighthouse_registration(k_adv_object_lighthouse);
 
 	inline int to_base_map_format_version(int version)

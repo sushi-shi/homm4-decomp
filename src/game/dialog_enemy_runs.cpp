@@ -9,15 +9,15 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-DATA(0x00ab9178)
+DATA_AT(0x00ab9178)
 static t_bitmap_group_cache const k_bitmaps("dialog.enemy_runs");
-DATA(0x00ab9160)
+DATA_AT(0x00ab9160)
 static t_external_string const k_text_question("enemy_runs_question.misc");
-DATA(0x00ab9148)
+DATA_AT(0x00ab9148)
 static t_external_string const k_text_run("enemy_runs_run.misc");
-DATA(0x00ab9130)
+DATA_AT(0x00ab9130)
 static t_external_string const k_text_fight("enemy_runs_fight.misc");
-DATA(0x00ab9118)
+DATA_AT(0x00ab9118)
 static t_external_string const k_text_quick_combat("enemy_runs_quick_combat.misc");
 
 VA(0x006ae440, 0x8dc)

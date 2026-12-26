@@ -17,7 +17,7 @@
 #include "replace_keywords.h"
 #include "spell_properties.h"
 
-DATA(0x00acee08)
+DATA_AT(0x00acee08)
 static t_external_string const k_text_steal_enchantment("combat_action.steal_enchantment");
 
 namespace

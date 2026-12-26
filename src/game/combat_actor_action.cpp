@@ -7,7 +7,7 @@
 
 namespace
 {
-	DATA(0x00a5e990)
+	DATA_AT(0x00a5e990)
 	t_char_ptr_pair k_definitions[] = {
 		{ k_combat_actor_action_block, "block" },
 		{ k_combat_actor_action_cast_spell, "cast_spell" },

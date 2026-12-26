@@ -25,11 +25,11 @@
 static int const k_price_in_gold = 2500;
 static int const k_price_in_gems = 5;
 
-DATA(0x00aba078)
+DATA_AT(0x00aba078)
 extern t_bitmap_group_cache const k_large_material_bitmaps("icons.materials.64");
-DATA(0x00aba070)
+DATA_AT(0x00aba070)
 static t_bitmap_group_cache const k_bitmaps("dialog.tree_of_knowledge");
-DATA(0x00aba058)
+DATA_AT(0x00aba058)
 static t_external_string const k_text_plus_1_level("plus_1_level.tree_of_knowledge");
 
 VA(0x006faa30, 0xa7)

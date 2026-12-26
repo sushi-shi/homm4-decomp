@@ -15,21 +15,21 @@
 #include "text_edit_window.h"
 #include "text_window.h"
 
-DATA(0x00ab94b8)
+DATA_AT(0x00ab94b8)
 static std::string const k_product_name = "HoMM4"; // Dead in retail (never used)
-DATA(0x00ab94a8)
+DATA_AT(0x00ab94a8)
 static std::string const k_ip_address_value_name = "Multiplayer_IP";
-DATA(0x00ab94a0)
+DATA_AT(0x00ab94a0)
 static t_bitmap_group_cache k_direct_connect_bitmaps("dialog.multiplayer.directconnect_noport");
-DATA(0x00ab9490)
+DATA_AT(0x00ab9490)
 static t_button_cache k_button("large_button");
-DATA(0x00ab9478)
+DATA_AT(0x00ab9478)
 static t_external_string const k_text_connect("directconnect_connect");
-DATA(0x00ab9460)
+DATA_AT(0x00ab9460)
 static t_external_string const k_text_cancel("directconnect_cancel");
-DATA(0x00ab9448)
+DATA_AT(0x00ab9448)
 static t_external_string const k_text_ip_address("directconnect_ip_address");
-DATA(0x00ab9430)
+DATA_AT(0x00ab9430)
 static t_external_string const k_text_title("main_menu_direct_connect_game");
 
 static int const k_drop_shadow_size = 5;

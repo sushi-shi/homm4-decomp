@@ -17,7 +17,7 @@
 #include "owned_ptr.h"
 #include "tile_size.h"
 
-DATA(0x00a8d748)
+DATA_AT(0x00a8d748)
 static t_animation_cache g_highlight_animation("highlight_ring");
 
 namespace

@@ -41,7 +41,7 @@ namespace
 {
 	int const k_random_map_version = 1;
 
-	DATA(0x00a4f9a4)
+	DATA_AT(0x00a4f9a4)
 	char const* k_model_name[] =
 	{
 		"moral-luck boosters.Temple of Light",

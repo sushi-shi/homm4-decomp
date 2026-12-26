@@ -24,15 +24,15 @@
 
 namespace
 {
-	DATA(0x00ac1608)
+	DATA_AT(0x00ac1608)
 	t_bitmap_group_cache k_puzzle_background_bitmaps("dialog.puzzle");
-	DATA(0x00ac15f0)
+	DATA_AT(0x00ac15f0)
 	t_external_string const k_text_puzzle_visit("puzzle_visit.misc");
-	DATA(0x00ac15d8)
+	DATA_AT(0x00ac15d8)
 	t_external_string const k_text_intro("puzzle_intro.misc");
-	DATA(0x00ac15c0)
+	DATA_AT(0x00ac15c0)
 	t_external_string const k_text_title("puzzle_title.misc");
-	DATA(0x00ac15a8)
+	DATA_AT(0x00ac15a8)
 	t_external_string const k_text_puzzle_obelisk("puzzle_obelisk.misc");
 }
 
@@ -64,7 +64,7 @@ namespace
 	}
 }
 
-DATA(0x00ac14e8)
+DATA_AT(0x00ac14e8)
 static std::string const k_obelisk_color_keywords[k_obelisk_color_count] = {
 	"gold", "red", "blue", "white", "black", "green", "purple", "orange", "yellow", "brown", "silver", "bronze"};
 

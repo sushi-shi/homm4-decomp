@@ -43,73 +43,73 @@
 
 namespace
 {
-DATA(0x00ab8978)
+DATA_AT(0x00ab8978)
 t_external_string const k_caravan_no_other_locations("caravan.no_other_locations");
-DATA(0x00ab8960)
+DATA_AT(0x00ab8960)
 t_external_string const k_caravan_no_other_locations_allied("caravan.no_other_locations_allied");
-DATA(0x00ab8948)
+DATA_AT(0x00ab8948)
 t_external_string const k_caravan_no_owned_troops("caravan.no_owned_troops");
-DATA(0x00ab8930)
+DATA_AT(0x00ab8930)
 t_external_string const k_caravan_title("caravan.title");
-DATA(0x00ab8918)
+DATA_AT(0x00ab8918)
 t_external_string const k_caravan_source_title("caravan.source_title"); // Dead in retail (never read)
-DATA(0x00ab8900)
+DATA_AT(0x00ab8900)
 t_external_string const k_caravan_destination_title("caravan.destination_title"); // Dead in retail (never read)
-DATA(0x00ab88e8)
+DATA_AT(0x00ab88e8)
 t_external_string const k_caravan_location_title("caravan.location_title");
-DATA(0x00ab88d0)
+DATA_AT(0x00ab88d0)
 t_external_string const k_caravan_from_town_text("caravan.from_town_text");
-DATA(0x00ab88b8)
+DATA_AT(0x00ab88b8)
 t_external_string const k_caravan_to_town_text("caravan.to_town_text");
-DATA(0x00ab88a0)
+DATA_AT(0x00ab88a0)
 t_external_string const k_caravan_unreachable_location_title("caravan.unreachable_location_title");
-DATA(0x00ab8888)
+DATA_AT(0x00ab8888)
 t_external_string const k_caravan_garrison_title("caravan.garrison_title");
-DATA(0x00ab8870)
+DATA_AT(0x00ab8870)
 t_external_string const k_caravan_new_caravan_title("caravan.new_caravan_title");
-DATA(0x00ab8858)
+DATA_AT(0x00ab8858)
 t_external_string const k_caravan_buy_none_1_day("caravan.buy_none_1_day");
-DATA(0x00ab8840)
+DATA_AT(0x00ab8840)
 t_external_string const k_caravan_buy_none_multiple_days("caravan.buy_none_multiple_days");
-DATA(0x00ab8828)
+DATA_AT(0x00ab8828)
 t_external_string const k_caravan_buy_none_permenantly_blocked("caravan.buy_none_permenantly_blocked");
-DATA(0x00ab8810)
+DATA_AT(0x00ab8810)
 t_external_string const k_caravan_buy_none_blocked_by_enemy("caravan.buy_none_blocked_by_enemy");
-DATA(0x00ab87f8)
+DATA_AT(0x00ab87f8)
 t_external_string const k_caravan_buy_one_1_day("caravan.buy_one_1_day");
-DATA(0x00ab87e0)
+DATA_AT(0x00ab87e0)
 t_external_string const k_caravan_buy_one_multiple_days("caravan.buy_one_multiple_days");
-DATA(0x00ab87c8)
+DATA_AT(0x00ab87c8)
 t_external_string const k_caravan_buy_one_permenantly_blocked("caravan.buy_one_permenantly_blocked");
-DATA(0x00ab87b0)
+DATA_AT(0x00ab87b0)
 t_external_string const k_caravan_buy_one_blocked_by_enemy("caravan.buy_one_blocked_by_enemy");
-DATA(0x00ab8798)
+DATA_AT(0x00ab8798)
 t_external_string const k_caravan_buy_multiple_1_day("caravan.buy_multiple_1_day");
-DATA(0x00ab8780)
+DATA_AT(0x00ab8780)
 t_external_string const k_caravan_buy_multiple_multiple_days("caravan.buy_multiple_multiple_days");
-DATA(0x00ab8768)
+DATA_AT(0x00ab8768)
 t_external_string const k_caravan_buy_multiple_permenantly_blocked("caravan.buy_multiple_permenantly_blocked");
-DATA(0x00ab8750)
+DATA_AT(0x00ab8750)
 t_external_string const k_caravan_buy_multiple_blocked_by_enemy("caravan.buy_multiple_blocked_by_enemy");
-DATA(0x00ab8738)
+DATA_AT(0x00ab8738)
 t_external_string const k_caravan_reachable_1_day_text("caravan.reachable_1_day_text");
-DATA(0x00ab8720)
+DATA_AT(0x00ab8720)
 t_external_string const k_text_reachable_multiple_days("caravan.reachable_multiple_days_text");
-DATA(0x00ab8708)
+DATA_AT(0x00ab8708)
 t_external_string const k_caravan_permenantly_blocked_text("caravan.permenantly_blocked_text");
-DATA(0x00ab86f0)
+DATA_AT(0x00ab86f0)
 t_external_string const k_caravan_blocked_by_enemy_text("caravan.blocked_by_enemy_text");
-DATA(0x00ab86d8)
+DATA_AT(0x00ab86d8)
 t_external_string const k_caravan_change_without_sending_text("caravan.change_without_sending_text");
-DATA(0x00ab86c0)
+DATA_AT(0x00ab86c0)
 t_external_string const k_text_cancel_without_sending("caravan.cancel_without_sending_text");
-DATA(0x00ab86a8)
+DATA_AT(0x00ab86a8)
 t_external_string const k_caravan_merge_failure("caravan.merge_failure");
-DATA(0x00ab8690)
+DATA_AT(0x00ab8690)
 t_external_string const k_dwelling_caravan_sent_1_day("caravan.dwelling_caravan_sent_1_day");
-DATA(0x00ab8678)
+DATA_AT(0x00ab8678)
 t_external_string const k_dwelling_caravan_sent_multiple_days("caravan.dwelling_caravan_sent_multiple_days");
-DATA(0x00ab8670)
+DATA_AT(0x00ab8670)
 t_bitmap_group_cache k_bitmaps("dialog.caravan_create");
 }
 

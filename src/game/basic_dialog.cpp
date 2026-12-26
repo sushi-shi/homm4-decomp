@@ -41,16 +41,16 @@
 #include <algorithm>
 #include <vector>
 
-DATA(0x00aa0d40)
+DATA_AT(0x00aa0d40)
 static t_dialog_box_cache k_small_text_background("text_background.small");
 
-DATA(0x00aa0d30)
+DATA_AT(0x00aa0d30)
 static t_dialog_box_cache k_large_text_background("text_background.large");
 
-DATA(0x00aa0d28)
+DATA_AT(0x00aa0d28)
 extern t_bitmap_group_cache const k_frame_52("button.frame_52");
 
-DATA(0x00aa0d20)
+DATA_AT(0x00aa0d20)
 extern t_bitmap_group_cache const k_spell_frames("icons.spell_frames"); // Dead in retail (never read)
 
 VA(0x00558050, 0x190)
@@ -122,7 +122,7 @@ void t_basic_dialog::add_display_window(t_window* window, std::string const& cap
 	}
 }
 
-DATA(0x00aa0d18)
+DATA_AT(0x00aa0d18)
 static t_bitmap_group_cache k_title_bitmaps("dialog.title");
 
 VA(0x005587d0, 0x344)
@@ -163,13 +163,13 @@ int get_size(t_window_list::iterator begin, t_window_list::iterator end)
 	return result;
 }
 
-DATA(0x00aa0d10)
+DATA_AT(0x00aa0d10)
 static t_screen_point const k_window_spacing(10, 10);
 
-DATA(0x00aa0d08)
+DATA_AT(0x00aa0d08)
 static t_screen_point const k_caption_spacing(10, 10);
 
-DATA(0x00aa0d00)
+DATA_AT(0x00aa0d00)
 static t_screen_point const k_button_spacing(10, 0);
 
 int const k_text_spacing = 10;
@@ -597,10 +597,10 @@ void t_basic_dialog::add_materials(t_material_array const& materials, bool show_
 	}
 }
 
-DATA(0x00aa0ce8)
+DATA_AT(0x00aa0ce8)
 t_external_string k_text_experience("experience.dialog");
 
-DATA(0x00aa0ce0)
+DATA_AT(0x00aa0ce0)
 t_bitmap_group_cache k_stat_icons_82("icons.stats.82");
 
 VA(0x0055a640, 0xf7)
@@ -609,7 +609,7 @@ void t_basic_dialog::add_experience(int amount)
 	add_statistic("experience", amount, k_text_experience, false);
 }
 
-DATA(0x00aa0cd8)
+DATA_AT(0x00aa0cd8)
 t_bitmap_group_cache k_stat_icons_44("icons.stats.44");
 
 VA(0x0055a850, 0x667)
@@ -671,7 +671,7 @@ void t_basic_dialog::add_experience_icon()
 	add_display_window(window, "");
 }
 
-DATA(0x00aa0cc0)
+DATA_AT(0x00aa0cc0)
 extern t_external_string const k_text_speed("speed.dialog");
 
 VA(0x0055b220, 0xf7)
@@ -686,7 +686,7 @@ void t_basic_dialog::add_movement(int amount)
 	add_statistic("movement", amount, k_text_movement, false);
 }
 
-DATA(0x00aa0ca8)
+DATA_AT(0x00aa0ca8)
 extern t_external_string const k_text_damage("damage.dialog");
 
 VA(0x0055b530, 0x31f)
@@ -735,7 +735,7 @@ void t_basic_dialog::add_statistic(std::string const& icon_name, int amount, std
 	add_display_window(window, text);
 }
 
-DATA(0x00aa0c90)
+DATA_AT(0x00aa0c90)
 static t_external_string const k_text_attack("attack.misc");
 
 VA(0x0055bbd0, 0xf7)
@@ -744,7 +744,7 @@ void t_basic_dialog::add_attack(int amount)
 	add_statistic("melee_attack", amount, k_text_attack, false);
 }
 
-DATA(0x00aa0c78)
+DATA_AT(0x00aa0c78)
 static t_external_string const k_text_defense("defense.misc");
 
 VA(0x0055bde0, 0xf7)
@@ -753,7 +753,7 @@ void t_basic_dialog::add_defense(int amount)
 	add_statistic("melee_defense", amount, k_text_defense, false);
 }
 
-DATA(0x00aa0c60)
+DATA_AT(0x00aa0c60)
 extern t_external_string const k_text_spell_points("spell_points.dialog");
 
 VA(0x0055bff0, 0xf7)
@@ -762,7 +762,7 @@ void t_basic_dialog::add_spell_points(int amount)
 	add_statistic("spell_points", amount, k_text_spell_points, false);
 }
 
-DATA(0x00aa0c48)
+DATA_AT(0x00aa0c48)
 extern t_external_string const k_text_hit_points("hit_points.dialog");
 
 VA(0x0055c200, 0xfb)

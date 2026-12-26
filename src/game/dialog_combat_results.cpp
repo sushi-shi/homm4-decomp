@@ -49,12 +49,12 @@ struct t_bink_info
 };
 }
 
-DATA(0x00ab9100)
+DATA_AT(0x00ab9100)
 static t_bitmap_group_cache const k_bitmaps("dialog.combat_results");
 
 namespace
 {
-DATA(0x00a68868)
+DATA_AT(0x00a68868)
 t_bink_info bink_info_array[k_cinematic_count] = {
 	{ "capture_town_intro", "capture_town_loop", true },
 	{ "lose_battle_intro", "lose_battle_loop", true },
@@ -81,7 +81,7 @@ void play_combat_results_bink_file(t_combat_cinematic_result result, t_window* w
 }
 }
 
-DATA(0x00ab90e8)
+DATA_AT(0x00ab90e8)
 static t_external_string const k_the_army("the_army.combat");
 
 VA(0x006a9e30, 0x13e)
@@ -231,39 +231,39 @@ void t_combat_results_dialog::create_icons()
 }
 
 // Dead in retail (never used): the sounds.
-DATA(0x00ab90e0)
+DATA_AT(0x00ab90e0)
 static t_sound_cache k_win_sound("combat.win");
-DATA(0x00ab90d8)
+DATA_AT(0x00ab90d8)
 static t_sound_cache k_lose_sound("combat.lose");
-DATA(0x00ab90c0)
+DATA_AT(0x00ab90c0)
 static t_external_string const k_enemy_surrenders("enemy_surrenders.combat");
-DATA(0x00ab90a8)
+DATA_AT(0x00ab90a8)
 static t_external_string const k_enemy_retreats("enemy_retreats.combat");
-DATA(0x00ab9090)
+DATA_AT(0x00ab9090)
 static t_external_string const k_enemy_captures_town("enemy_captures_town.combat"); // Dead in retail (never used)
-DATA(0x00ab9078)
+DATA_AT(0x00ab9078)
 static t_external_string const k_enemy_heroes_gate("enemy_heroes_gate.combat");
-DATA(0x00ab9060)
+DATA_AT(0x00ab9060)
 static t_external_string const k_player_won_battle("player_won_battle.combat");
-DATA(0x00ab9048)
+DATA_AT(0x00ab9048)
 static t_external_string const k_player_surrenders("player_surrenders.combat");
-DATA(0x00ab9030)
+DATA_AT(0x00ab9030)
 static t_external_string const k_player_retreats("player_retreats.combat");
-DATA(0x00ab9018)
+DATA_AT(0x00ab9018)
 static t_external_string const k_one_hero_retreats("one_hero_retreats.combat");
-DATA(0x00ab9000)
+DATA_AT(0x00ab9000)
 static t_external_string const k_player_loses_battle("player_loses_battle.combat");
-DATA(0x00ab8fe8)
+DATA_AT(0x00ab8fe8)
 static t_external_string const k_player_heroes_gate("player_heroes_gate.combat");
-DATA(0x00ab8fd0)
+DATA_AT(0x00ab8fd0)
 static t_external_string const k_both_died("both_died.combat");
-DATA(0x00ab8fb8)
+DATA_AT(0x00ab8fb8)
 static t_external_string const k_victorious("victorious.combat");
-DATA(0x00ab8fa0)
+DATA_AT(0x00ab8fa0)
 static t_external_string const k_defeated("defeated.combat");
-DATA(0x00ab8f88)
+DATA_AT(0x00ab8f88)
 static t_external_string const k_creatures_lost_victor("creatures_lost_victor.combat");
-DATA(0x00ab8f70)
+DATA_AT(0x00ab8f70)
 static t_external_string const k_creatures_lost_loser("creatures_lost_loser.combat");
 
 VA(0x006acaa0, 0x1ae)
@@ -403,7 +403,7 @@ void t_combat_results_dialog::create_text(t_combat_escape_data const& escape_dat
 	play_combat_results_bink_file(cinematic, this, position, true);
 }
 
-DATA(0x00ab8f58)
+DATA_AT(0x00ab8f58)
 static t_external_string const k_combat_results_title("combat_results_title.combat");
 
 VA(0x006acd60, 0x369)

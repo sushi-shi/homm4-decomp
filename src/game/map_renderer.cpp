@@ -619,7 +619,7 @@ namespace
 	VA(0x0077b830, 0x133)
 	t_counted_ptr<t_internal_map_data_map> get_internal_map_list()
 	{
-		DATA(0x00abe620)
+		DATA_AT(0x00abe620)
 		static t_counted_ptr<t_internal_map_data_map> internal_map_list(new t_internal_map_data_map);
 
 		return internal_map_list;
@@ -1145,7 +1145,7 @@ namespace
 	void compute_tile_passability_info(t_abstract_adventure_map const& adventure_map, t_level_map_point_2d const& point,
 	                                   t_tile_passability_info& info)
 	{
-		DATA(0x00abe618)
+		DATA_AT(0x00abe618)
 		static int const installed_expansion = get_installed_expansion();
 
 		info.is_impassable = false;
@@ -1198,11 +1198,11 @@ namespace
 		k_passability_color_water
 	};
 
-	DATA(0x00abe616)
+	DATA_AT(0x00abe616)
 	unsigned short g_impassable_color;
-	DATA(0x00abe614)
+	DATA_AT(0x00abe614)
 	unsigned short g_trigger_color;
-	DATA(0x00abe612)
+	DATA_AT(0x00abe612)
 	unsigned short g_water_color;
 
 	class t_passability_color_maintainer : public t_pixel_mask_viewer
@@ -1255,7 +1255,7 @@ namespace
 	void draw_tile_passability(t_abstract_adventure_map const& adventure_map, t_level_map_point_2d const& point,
 	                           t_abstract_bitmap<unsigned short>& dest, t_screen_point const& pos, t_screen_rect const& clip_rect)
 	{
-		DATA(0x00abe60c)
+		DATA_AT(0x00abe60c)
 		static t_passability_color_maintainer color_maintainer;
 
 		t_tile_passability_info info;
@@ -1348,7 +1348,7 @@ namespace
 	// it does not look now.
 	inline unsigned char get_visibility_alpha(t_tile_visibility visibility)
 	{
-		DATA(0x0098be48)
+		DATA_AT(0x0098be48)
 		static unsigned char const k_visibility_alphas[k_tile_visibility_count] = {k_opaque_alpha, 8, 0};
 
 		assert(visibility >= 0 && visibility < k_tile_visibility_count);

@@ -14,7 +14,7 @@ namespace
 
 	t_cache_map& get_cache_map()
 	{
-		DATA(0x00a8f510)
+		DATA_AT(0x00a8f510)
 		static t_cache_map cache_map;
 
 		return cache_map;

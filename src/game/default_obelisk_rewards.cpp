@@ -2,7 +2,7 @@
 
 #include "default_obelisk_rewards.h"
 
-DATA(0x009858e4)
+DATA_AT(0x009858e4)
 t_artifact_type const k_default_obelisk_artifact[k_obelisk_color_count] = {
 	k_artifact_grail,
 	k_artifact_flaming_arrow,

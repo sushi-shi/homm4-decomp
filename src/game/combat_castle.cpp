@@ -6,9 +6,9 @@
 #include "streambuf_operators.h"
 #include "strip_resource_name.h"
 
-DATA(0x00982348)
+DATA_AT(0x00982348)
 char const t_resource_traits<t_combat_castle>::prefix[] = "castle";
-DATA(0x00982350)
+DATA_AT(0x00982350)
 char const t_resource_traits<t_combat_castle>::extension[] = "cst";
 
 // Version 0 has the names of the files, type.name.extension, instead of those of the models.

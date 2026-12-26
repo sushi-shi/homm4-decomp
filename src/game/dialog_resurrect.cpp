@@ -26,10 +26,10 @@
 // the order of the constructor, with the "%i" of selection_change in front. The names of the
 // members and locals are guesses.
 
-DATA(0x00ab9c50)
+DATA_AT(0x00ab9c50)
 static t_bitmap_group_cache k_bitmaps("dialog.resurrect");
 
-DATA(0x00ab9c38)
+DATA_AT(0x00ab9c38)
 static t_external_string const k_text_instructions("resurrect_instructions.misc");
 
 t_dialog_resurrect::t_dialog_resurrect(t_window* parent, std::vector<t_hero*>& heroes, t_player* player)

@@ -19,9 +19,9 @@ public:
 	t_owner_map m_owners;
 };
 
-DATA(0x009716f8)
+DATA_AT(0x009716f8)
 char const t_resource_traits<t_actor_sequence_24>::prefix[] = "actor_sequence";
-DATA(0x00971708)
+DATA_AT(0x00971708)
 char const t_resource_traits<t_actor_sequence_24>::extension[] = "psd";
 
 VA(0x0041bbc0, 0x18a)

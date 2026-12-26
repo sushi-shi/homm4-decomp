@@ -25,10 +25,10 @@ namespace
 	t_register_with_type<t_weekly_generator>         k_registration(k_adv_object_weekly_material_generator);
 	t_object_registration<t_random_weekly_generator> k_random_registration(k_adv_object_random_weekly_material_generator);
 
-	DATA(0x00997ff0)
+	DATA_AT(0x00997ff0)
 	int const k_production[k_material_count] = { 1000, 10, 10, 5, 5, 5, 5 };
 
-	DATA(0x00a874fc)
+	DATA_AT(0x00a874fc)
 	static char const* k_model_names[k_material_count] =
 	{
 		"",

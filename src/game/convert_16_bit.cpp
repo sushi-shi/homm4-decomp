@@ -4,49 +4,49 @@
 
 #include "vector_set.h"
 
-DATA(0x00aaf10c)
+DATA_AT(0x00aaf10c)
 int g_red_16_bit_mask;
-DATA(0x00aaf104)
+DATA_AT(0x00aaf104)
 int g_green_16_bit_mask;
-DATA(0x00aaf0fc)
+DATA_AT(0x00aaf0fc)
 int g_blue_16_bit_mask;
-DATA(0x00aaf110)
+DATA_AT(0x00aaf110)
 int g_red_16_bit_shift;
-DATA(0x00aaf108)
+DATA_AT(0x00aaf108)
 int g_green_16_bit_shift;
-DATA(0x00aaf100)
+DATA_AT(0x00aaf100)
 int g_blue_16_bit_shift;
-DATA(0x00aaf0e0)
+DATA_AT(0x00aaf0e0)
 int g_alpha_half_mask;
-DATA(0x00aaf0e4)
+DATA_AT(0x00aaf0e4)
 int g_alpha_4th_mask;
-DATA(0x00aaf0e8)
+DATA_AT(0x00aaf0e8)
 int g_alpha_8th_mask;
-DATA(0x00aaf0ec)
+DATA_AT(0x00aaf0ec)
 int g_alpha_16th_mask;
-DATA(0x00aaf0f0)
+DATA_AT(0x00aaf0f0)
 int g_red_16_bit_mask_shifted;
-DATA(0x00aaf0f4)
+DATA_AT(0x00aaf0f4)
 int g_green_16_bit_mask_shifted;
-DATA(0x00aaf0f8)
+DATA_AT(0x00aaf0f8)
 int g_blue_16_bit_mask_shifted;
-DATA(0x00aaf0dc)
+DATA_AT(0x00aaf0dc)
 int g_red_blue_16_bit_mask;
-DATA(0x00aaf0d8)
+DATA_AT(0x00aaf0d8)
 int g_red_blue_16_bit_mask_shifted;
-DATA(0x00aaf0d4)
+DATA_AT(0x00aaf0d4)
 int g_inverse_green_16_bit_mask;
 // Dead in retail (never read). The three names come from the debug build, their order
 // among each other is ours.
-DATA(0x00aaf0d0)
+DATA_AT(0x00aaf0d0)
 int g_inverse_green_16_bit_mask_shifted;
-DATA(0x00aaf0cc)
+DATA_AT(0x00aaf0cc)
 int g_num_red_green_forward_shift;
-DATA(0x00aaf0c8)
+DATA_AT(0x00aaf0c8)
 int g_num_reg_green_backward_shift;
-DATA(0x00aaf0c4)
+DATA_AT(0x00aaf0c4)
 int g_green_red_blue_16_bit_mask;
-DATA(0x00aaf0c0)
+DATA_AT(0x00aaf0c0)
 int g_green_red_blue_16_bit_mask_shifted;
 
 namespace
@@ -55,7 +55,7 @@ namespace
 
 	inline t_pixel_mask_viewer_ptrs& get_pixel_mask_viewer_ptrs()
 	{
-		DATA(0x00ad3ff0)
+		DATA_AT(0x00ad3ff0)
 		static t_pixel_mask_viewer_ptrs instance;
 
 		return instance;
@@ -116,7 +116,7 @@ void set_pixel_masks(unsigned short red_mask, unsigned short green_mask, unsigne
 		bit >>= 1;
 	}
 
-	DATA(0x00aaf0b8)
+	DATA_AT(0x00aaf0b8)
 	static t_pixel_mask_viewer_ptrs&         viewers = get_pixel_mask_viewer_ptrs();
 	t_pixel_mask_viewer_ptrs::const_iterator viewer;
 

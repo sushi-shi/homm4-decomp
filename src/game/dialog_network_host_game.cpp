@@ -30,33 +30,33 @@ static int const k_min_players = 2;
 static int const k_max_players = 6;
 static int const k_drop_shadow_size = 5;
 
-DATA(0x00ab95f8)
+DATA_AT(0x00ab95f8)
 static t_bitmap_group_cache k_host_game_bitmaps("dialog.multiplayer.host");
-DATA(0x00ab95e8)
+DATA_AT(0x00ab95e8)
 static t_button_cache k_button("large_button");
-DATA(0x00ab95d0)
+DATA_AT(0x00ab95d0)
 static t_external_string const k_text_session_name("host_game_server_name");
-DATA(0x00ab95b8)
+DATA_AT(0x00ab95b8)
 static t_external_string const k_text_password("host_game_server_password");
-DATA(0x00ab95a0)
+DATA_AT(0x00ab95a0)
 static t_external_string const k_text_player_name("host_game_player_name");
-DATA(0x00ab9588)
+DATA_AT(0x00ab9588)
 static t_external_string const k_text_port("host_game_game_port");
-DATA(0x00ab9570)
+DATA_AT(0x00ab9570)
 static t_external_string const k_text_max_players("host_game_number_players");
-DATA(0x00ab9558)
+DATA_AT(0x00ab9558)
 static t_external_string const k_text_title("main_menu_host_game");
-DATA(0x00ab9540)
+DATA_AT(0x00ab9540)
 static t_external_string const k_text_cancel("host_game_cancel");
-DATA(0x00ab9528)
+DATA_AT(0x00ab9528)
 static t_external_string const k_text_create("host_game_create");
-DATA(0x00ab9510)
+DATA_AT(0x00ab9510)
 static t_external_string const k_text_load_saved("host_load_saved");
-DATA(0x00ab94f8)
+DATA_AT(0x00ab94f8)
 static t_external_string const k_text_valid_session_name("multiplayer_valid_server_name");
-DATA(0x00ab94e0)
+DATA_AT(0x00ab94e0)
 static t_external_string const k_text_valid_port("multiplayer_valid_port");
-DATA(0x00ab94c8)
+DATA_AT(0x00ab94c8)
 extern t_external_string const k_text_valid_player_name("multiplayer_valid_player_name");
 
 VA(0x006cb110, 0x17e)

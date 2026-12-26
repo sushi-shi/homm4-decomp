@@ -17,9 +17,9 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-DATA(0x00acebf0)
+DATA_AT(0x00acebf0)
 static t_bitmap_group_cache const k_bitmaps("dialog.split_creatures");
-DATA(0x00acebd8)
+DATA_AT(0x00acebd8)
 static t_external_string const k_text_title("split_creatures.dialog");
 
 VA(0x00872ef0, 0xe48)

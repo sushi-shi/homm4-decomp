@@ -29,10 +29,10 @@ public:
 	}
 };
 
-DATA(0x00ac3b48)
+DATA_AT(0x00ac3b48)
 t_scrollbar_cache g_vertical_scroll("vertical_scroll");
 
-DATA(0x00ac3b38)
+DATA_AT(0x00ac3b38)
 t_scrollbar_cache g_horizontal_scroll("horizontal_scroll");
 
 namespace

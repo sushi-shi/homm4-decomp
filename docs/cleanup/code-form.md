@@ -59,7 +59,7 @@ VA(0x00401000, 0x446)
 std::string abbreviate_number(int number, int max_length)
 ```
 
-`DATA(address)` stands above its variable. Only in a list of three or more variables of one kind, one to a line, it stands in
+`DATA_AT(address)` stands above its variable. Only in a list of three or more variables of one kind, one to a line, it stands in
 the line, and then in the whole list.
 
 Some texts of the program have the line of the source in them, the names of the timers above all. `#line N` gives it, directly
@@ -95,5 +95,5 @@ Counted on 25 December 2026, in 646 sources and 788 headers. The rows with a sta
 | sources with library headers and ours mixed * | 24 |
 | groups of declarations whose names do not stand in a column * | 108 of 533 |
 
-At zero now: `DATA` in the line of a variable that is in no list, comments wider than 100 columns (but for a condition that is
+At zero now: `DATA_AT` in the line of a variable that is in no list, comments wider than 100 columns (but for a condition that is
 written out), headers without a sentence, capital hexadecimal digits, two empty lines.

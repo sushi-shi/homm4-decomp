@@ -16,7 +16,7 @@
 #include "transition_mask.h"
 #include "transitions.h"
 
-DATA(0x00a8d7b0)
+DATA_AT(0x00a8d7b0)
 static t_external_string const k_default_map_name("default_map_name.misc");
 
 namespace
@@ -1190,7 +1190,7 @@ int t_abstract_adventure_map::compute_height(t_abstract_adv_object const& object
 
 	if (footprint.are_any_cells_flat())
 	{
-		DATA(0x00a8d770)
+		DATA_AT(0x00a8d770)
 		static std::vector<bool> vertex_is_used;
 
 		vertex_is_used.resize((size.row + 1) * (size.column + 1));

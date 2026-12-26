@@ -6,7 +6,7 @@ get_cost(t_artifact_type)	f0d89e6bd32b	equal to 2002
 get_expansion_version(t_artifact_type)	c82b004f1e97	not in 2002 with this signature; read, no helper is written out
 get_help_text(t_artifact_type)	f091f3fff662	equal to 2002
 get_history_text(t_artifact_type)	067d5d2a960f	equal to 2002
-get_icon(t_artifact_type)	be23c0b7592e	tried 2026-12-25: 34 calls agree, 6 bytes too few in the loop between is_cut and get_properties; a bool local or a copy of the type gives the 6 but turns the registers behind it by one (last distance +1), so it is code that uses no register: `cmp [type], number` with a jump, or a store of 16 bits; untried: a second condition of the loop, an assertion that is compiled out to a comparison
+get_icon(t_artifact_type)	be23c0b7592e	tried 2026-12-26: if (!is_cut(type) && type != k_artifact_none) is equal to 2002: a second test of the type against a number of one byte (-1 to 127), behind is_cut, in the same condition. Complete is exact without it, so it does not go into the source; untried: which number, for no release beside Complete and 2.2 was read for it; before: tried 2026-12-25: 34 calls agree, 6 bytes too few in the loop between is_cut and get_properties; a bool local or a copy of the type gives the 6 but turns the registers behind it by one (last distance +1), so it is code that uses no register: `cmp [type], number` with a jump, or a store of 16 bits; untried: a second condition of the loop, an assertion that is compiled out to a comparison
 get_level(t_artifact_type)	122594f40ee0	equal to 2002
 get_name(t_artifact_type, bool)	ab854d7e5c83	equal to 2002
 get_pickup_text(t_artifact_type)	930cf66a983e	equal to 2002

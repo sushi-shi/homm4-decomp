@@ -322,7 +322,7 @@ It only says that we cannot write the body without guessing, and a guessed body 
 
 A function that is exact in Complete and differs from the debug build of 2002 has a form that the developers did not write, or
 Complete changed it. [The page of open forms](../todos/debug-forms.md) says for each unit how many functions are equal, changed by
-Complete, and open, and for each open one what was compiled already. Read it before you try a form:
+Complete, explained, and open, and for each open one what was compiled already. Read it before you try a form:
 
 ```sh
 homm4 sema open sound                           # what is left in a unit, with the last note of each function
@@ -342,7 +342,7 @@ homm4 sema frame get_value                      # which locals lay within 0x80 b
 
 `--climb` takes a minute and finds what is one or two spellings away: a name for a part, an early `return`, a loop of another kind, a local that
 nothing reads. It cannot invent a call that we do not know or two changes that only fit together, so read the distances
-as a sentence as well, see below. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
+as a sentence as well, see below. A constructor or destructor takes one compile for each form. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
 
 `sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
 other side: another name, another scope, or a variable used twice. With what it says about all locals the names can be worked out
@@ -360,7 +360,8 @@ untried: the point as a temporary in the call' 't_x::f(int)'
 | The newest part of the note | State |
 |---|---|
 | `tried DATE: without the question for the expansion: equal` | changed by Complete. A copy without the change was compiled and has the size and the calls of 2002 |
-| `changed: the version field is Complete's` | the same, said by hand: the difference is accounted for, though one part of it may not have been compiled |
+| `changed: the version field is Complete's` | the same, said by hand: a release or a class proves the change, though one part of it may not have been compiled |
+| `explained: compiled with a call whose answer nobody reads: equal` | explained: a call, a block or another version of the debug build alone. No release has it and we cannot write it, so it is not in our source |
 | `tried DATE: ...; untried: ...`, or `read DATE: ...` without a trial | open, with an idea that nobody compiled |
 | `tried DATE: ...` | open, and no idea is left |
 | `not looked at`, `-`, or no note | open, and nobody looked |
@@ -372,6 +373,11 @@ compiler makes for a class whose members Complete's code proves.
 An idea without a trial is the most valuable line. "Only read" is no answer: of 25 notes that were only read, 4 were wrong and 4
 incomplete when somebody else compiled them; of 25 by trial, 1 and 4. A trial shows that the note is enough to explain the
 difference. It does not show that the source of 2002 read like this.
+
+**What nothing reads.** Some functions are equal to 2002 only with a local that nothing reads, a constant with a name or a value kept
+in a local. That goes into the source when the function stays exact in Complete with both compilers. Its name is ours, so a comment
+says so: `// Chosen for the match, not proven: 2002 has 7 bytes here that nothing reads; the name is ours.` A call of a function that
+we do not know, or a block whose content we would have to make up, stays out, and the row is "explained".
 
 **What can be wrong at all.** The last word of a row, "unchanged in", names the older programs that have the code of our text
 (`config/retail/older-versions.tsv`, written by `homm4 debug-map --versions`). The source of the debug build is that of the 1.x
@@ -450,6 +456,11 @@ bytes more for each use.
 | 16 | `index-- > 0` with its jump; 18 as `if (index-- <= 0) break;`, a loop ends 2 bytes later with the jump back |
 | 8 at the start, and the frame 4 larger | the constructor of a local that nothing uses: `std::list<...>::iterator i;` (`t_adventure_frame::set_army_mode`) |
 | 18 | the four constants of a `dynamic_cast` and a local pointer |
+| 4, 7 | the address of a temporary, near or far: the function returns an object by value (`get_client_rect()`, not a member that is a rectangle) |
+| 19 | `continue` or `return` while one object with a destructor lives: the test, its jump, the state, `this` for the destructor; 2 or 5 for a jump stand behind the call. It looks like an assertion, but no `add esp` follows |
+| 21, 18 | `if`/`else` that stores one of two numbers in a local; the same as `?:` |
+| 9 | a question about a global: `cmp [global], 0` and its jump |
+| 3 more | `limit *= 8;` as a statement of its own; in one expression with the sum in front the factor goes into its `lea` |
 
 An assertion is found from its end: 15 bytes and a question in front of a call, and 3 of `add esp` in front of the next. The test says of
 which kind the answer is, and the bytes in front of the call before say on what it was asked. With that, look for the functions of that

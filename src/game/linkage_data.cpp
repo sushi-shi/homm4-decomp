@@ -114,6 +114,17 @@ bool t_linkage_data::read_from_map(std::streambuf& stream)
 			return false;
 	}
 
+	// Dead in retail (redundant): both branches above have asked it already.
+	//
+	// Evidence: the debug build has 19 bytes and one register load more here: four bytes are
+	// copied, and one more test has a return of its own. With the version copied and tested against
+	// either of its bounds the code of Complete and of the Chinese edition stays as it is; with !=
+	// or a switch it does not. Which bound, and that it is the version that is copied, are guesses.
+	int read_version = version;
+
+	if (read_version > k_version_with_town)
+		return false;
+
 	std::string keyword;
 
 	if (!read_string16(stream, keyword))

@@ -6,7 +6,6 @@
 #include "creature_array.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "player.h"
-#include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "town.h"
 

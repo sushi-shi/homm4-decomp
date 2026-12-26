@@ -18,6 +18,10 @@ released, 8799 the back end of Service Pack 4, 8966 that of Service Pack 5. The 
 | 2.2, English | 6,819,840 | `1deb844ce08a40373bf35a68cf03ac434062bd4dc5f083326bbdbf8a740370dd` | 2002-10-09 | 8966 |
 | 2.2, Simplified Chinese | | `18e65904...` | 2002-12-16 | 8799 |
 | 2.2, Traditional Chinese | 11,182,080 | `0c3e214e7d8a7098ece65145e352c96c1df325872b86dcb524c9f5679d439c9f` | 2003-09-24 | 8168 |
+| 2.0, The Gathering Storm, English | 7,807,573 | `4dfa884d87cb8e618e8b98ac1858d6290ff6b67815ce2f45e8976a921292bbf1` | 2002-09-09 | 8966 |
+| 2.0, English | 7,811,669 | `e23c3f6590c63c831d4fef20bb3104d44c09048f817b5260e5833e9684a160fc` | 2002-09-09 | 8966 |
+| 1.3, Russian | 1,056,768 | `ff9339ff7b9e1275c58b2f4a2c95b3ef6356c71cf72e934b8e53dd0aceb00249` | 2002-06-17 | 9044 |
+| 1.3, English | 7,205,473 | `8491abcce365206a23dcd2c69dcc75509e84fb2572c22d4559eac10db4da656e` | 2002-05-13 | 8966 |
 | 1.x, Traditional Chinese | 6,078,464 | `e8c0ad0fac9e62bde8764761ec48bce387d0a92f1747eca9c6b79479b1f8d53f` | 2003-01-07 | 9044 |
 | 1.1, Simplified Chinese | 6,168,576 | `749411d9854988cbdf6e4a6d3d9b67fe9bb517cf95c32840e6eb6957bb7f3c18` | 2002-07-04 | 8966 |
 | 1.0, Russian | 6,144,000 | `fc3446f3abdb0f9f79e86440e462f5476c9e8d68b9891348f5316d093d182712` | 2002-03-07 | 8966 |
@@ -42,6 +46,14 @@ What they are good for:
   code of our text there.
   What a player meets of the changes stands in [a page of its own](../versions/first-release-to-complete.md).
 - **The other localized versions** answer single questions, mostly whether a constant is the localizer's.
+- **1.3 and 2.0** are only partly open. Both English ones have SafeDisc, which encrypts code and data. The Rich
+  header, the constants, the virtual tables and the exception tables are open, and the tables point into the code, so they show where a
+  function lies and how long a stretch is, but not its code. The Russian 1.3 has no code in its file, but open data. Together they
+  show when [GameSpy's library](linked-objects.md) came in: with 1.3, before the network game of 2.0.
+- **2.0 is nearly 2.2:** its code is 1,184 bytes shorter, and about 280 places have another length. No 2.1 of the game in
+  English was found: the official patch of that number is one for the campaign editor.
+- **The Russian 1.3 was compiled without `/Gr`**, unlike 1.0, 1.1 and January 2003; the types in its class names say so. The Simplified
+  Chinese 1.1 is younger and has none of the new texts and classes of 1.3, so it comes from an older state of the source.
 - The file of the **Traditional Chinese 2.2** has a second program behind its sections: the campaign editor of that edition, linked on
   23 July 2003. The game itself is no larger than the others. Its text is that of the English 2.2, its compiler that of the Chinese 3.0.
 - The **1.x of January 2003** was compiled with `/Gr`, as 1.0 and 1.1. Its compiler has the C2 of the Processor Pack for Service Pack 5 (9044).

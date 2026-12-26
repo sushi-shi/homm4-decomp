@@ -3920,7 +3920,7 @@ adventure_frame	?cancel@t_win_lose_window@@QAEXXZ	100.0000	100.0000	0xa3710	toke
 adventure_frame	?end@t_win_lose_window@@QAEXPAVt_window@@@Z	100.0000	100.0000	0xa3760	tokens1:824d816019dd
 adventure_frame	?init_bink@t_win_lose_window@@QAEXW4t_game_over_result@@PAVt_window@@Ut_screen_point@@_N@Z	100.0000	100.0000	0xa37c0	tokens1:48c9538b8409
 adventure_frame	?set_end_handler@t_bink_window@@QAEXV?$t_handler_1@PAVt_window@@@@@Z	100.0000	100.0000	0xa3d50	tokens1:ad40eae746ef
-adventure_frame	??0t_adventure_frame@@QAE@PAVt_adventure_map@@PAVt_window@@@Z	100.0000	100.0000	0xa3dd0	tokens1:7080244628e1
+adventure_frame	??0t_adventure_frame@@QAE@PAVt_adventure_map@@PAVt_window@@@Z	100.0000	100.0000	0xa3dd0	tokens1:546a0e9449c7
 adventure_frame	??_Gt_adventure_frame@@UAEPAXI@Z	100.0000	100.0000	0xa4530	-
 adventure_frame	??1t_creature_detail_display@@QAE@XZ	100.0000	100.0000	0xa4550	-
 adventure_frame	??1t_timed_callback@@UAE@XZ	100.0000	100.0000	0xa46a0	-
@@ -4225,7 +4225,7 @@ adventure_frame	fn_4ba190	100.0000	100.0000	0xba190	-
 adventure_frame	_$E855	100.0000	100.0000	0xba1a0	-
 adventure_frame	fn_4ba1c0	100.0000	100.0000	0xba1c0	-
 adventure_frame	fn_4ba2a0	100.0000	100.0000	0xba2a0	-
-adventure_frame	?game_menu@t_adventure_frame@@IAEXPAVt_button@@@Z	100.0000	100.0000	0xba2b0	tokens1:429043612a86
+adventure_frame	?game_menu@t_adventure_frame@@IAEXPAVt_button@@@Z	100.0000	100.0000	0xba2b0	tokens1:39b1e48d715f
 adventure_frame	?unlimited_move@t_adventure_frame@@IAEXXZ	100.0000	100.0000	0xbaa70	tokens1:da2d9e4cb258
 adventure_frame	?attach_replay_adventure_map@t_adventure_frame@@QAE_NXZ	100.0000	100.0000	0xbaae0	tokens1:bbcdfbc2bf6b
 adventure_frame	?attach_normal_adventure_map@t_adventure_frame@@QAE_NXZ	100.0000	100.0000	0xbace0	tokens1:a7d460cebb77

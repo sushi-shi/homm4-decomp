@@ -13360,7 +13360,7 @@ dialog_garrison	??0t_dialog_garrison@@QAE@PAVt_adventure_frame@@@Z	100.0000	100.
 dialog_garrison	??_Gt_dialog_garrison@@UAEPAXI@Z	100.0000	100.0000	0x2b6b00	-
 dialog_garrison	??1t_dialog_garrison@@UAE@XZ	100.0000	100.0000	0x2b6b20	-
 dialog_garrison	?init_dialog@t_dialog_garrison@@QAEXPAVt_army@@PAVt_ownable_garrisonable_adv_object@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@2@Z	100.0000	100.0000	0x2b6c60	tokens1:2801467530af
-dialog_garrison	?create_garrison_window@t_dialog_garrison@@IAEXXZ	100.0000	100.0000	0x2b7410	tokens1:b4692c54be03
+dialog_garrison	?create_garrison_window@t_dialog_garrison@@IAEXXZ	87.4977	100.0000	0x2b7410	tokens1:b4692c54be03
 dialog_garrison	?set_split_min_max_handler@t_creature_array_window@@QAEXV?$t_handler_1@AAUt_split_min_max_data@t_creature_array_window@@@@@Z	100.0000	100.0000	0x2b82e0	tokens1:bd0b72179694
 dialog_garrison	?close_click@t_dialog_garrison@@IAEXPAVt_button@@@Z	100.0000	100.0000	0x2b8360	tokens1:e218397ba722
 dialog_garrison	?close_dialog@t_dialog_garrison@@UAEXXZ	100.0000	100.0000	0x2b8670	tokens1:a20488a25fb1

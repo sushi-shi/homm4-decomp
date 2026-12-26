@@ -1696,8 +1696,8 @@ static void auto_arrange(t_creature_array& army, t_creature_array const& enemy)
 				extra_count--;
 			}
 		}
-		is_handled[i] = true;
 		row_stack_counts[back_row]--;
+		is_handled[i] = true;
 	}
 }
 

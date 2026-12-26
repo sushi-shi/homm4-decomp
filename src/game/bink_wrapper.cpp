@@ -286,6 +286,10 @@ bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound
 		}
 	}
 	next_frame();
+
+	// Chosen for the match, not proven: 2002 has 7 bytes here that nothing reads; the name is ours.
+	int result = 0;
+
 	BinkSetVolume(m_bink, convert_voulme_to_bink_volume(g_bink_volume));
 	return true;
 }

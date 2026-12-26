@@ -16,11 +16,12 @@ from homm4.core import resources, tsv
 from homm4.core.pe import Pe
 from homm4.core.project import ROOT
 
+SOURCE = "source.txt"                                    # beside an image: the commit that its objects were compiled from
 STATE = ROOT / "config/link_state.tsv"
 FORCED = ROOT / "config/forced/link_state.tsv"           # the same of `homm4 link --forced`, as long as there is one
 HEADER = ["part", "same", "bytes", "size", "our_size", "memory", "our_memory", "beside", "unknown", "cut"]
 BANNER = """Written by `{command}`; do not edit. The linked program against the original, at the same file offsets.
-linked: {date}
+linked: {linked}
 same    equal bytes, of `bytes`
 size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
 beside  equal bytes when each function and variable lies beside the one of its name; unknown: they refer to something without a name.
@@ -42,7 +43,7 @@ class Part(NamedTuple):
 
 
 class State(NamedTuple):
-    date: str
+    linked: str             # the day, and the commit of the source: "2026-12-26 from 3a98a82b5"
     parts: list[Part]       # the headers, the sections, the whole file
 
 
@@ -75,16 +76,17 @@ def measure(there: Pe, here: Pe, beside: dict[str, tuple[int, int]], cut: dict[s
         mine = ours.get(section.name)
         parts.append(part(section.name, section.raw, section.raw_size, mine.raw_size if mine else 0, section.size, mine.size if mine else 0))
     parts.append(part("whole file", 0, len(there.data), len(here.data)))
-    return State(datetime.date.fromtimestamp(here.path.stat().st_mtime).isoformat(), parts)
+    day, source = datetime.date.fromtimestamp(here.path.stat().st_mtime).isoformat(), here.path.with_name(SOURCE)
+    return State(f"{day} from {source.read_text().strip()}" if source.is_file() else day, parts)
 
 
 def write(state: State, path: Path = STATE) -> bool:
     command = "homm4 link-diff --write" + (" --image build/link/forced" if path == FORCED else "")
-    return tsv.write(path, HEADER, state.parts, BANNER.format(date=state.date, command=command))
+    return tsv.write(path, HEADER, state.parts, BANNER.format(linked=state.linked, command=command))
 
 
 def read(path: Path = STATE) -> State | None:
     if not path.is_file():
         return None
-    date = next(line.split(": ")[1] for line in path.read_text().splitlines() if line.startswith("# linked: "))
-    return State(date, [Part(row["part"], *(int(row[key]) for key in HEADER[1:])) for row in tsv.read(path)])
+    linked = next(line.split(": ")[1] for line in path.read_text().splitlines() if line.startswith("# linked: "))
+    return State(linked, [Part(row["part"], *(int(row[key]) for key in HEADER[1:])) for row in tsv.read(path)])

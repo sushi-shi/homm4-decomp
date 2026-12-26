@@ -24,7 +24,7 @@ t_army::add_to_owner_lists()	11339ae13dbe	0x520b30: the names are built in place
 t_army::add_to_owner_object_list()	3d464952a363	0x520b30: the names are built in place
 t_army::ai_get_wander_direction() const	ea7c318c7efa	0x520b30: the names are built in place
 t_army::ai_set_wander_direction(int)	e1fe1f9b0c63	0x520b30: the names are built in place
-t_army::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	b26c8dc7281c	2002 returns 0 at once where the first two zeros go into the value here (see the comment); compiled so: equal, with t_adventure_map::operator[] for the tile; exact with SP5 and RTM; before: see the comment: 2002 returns 0 at once and copies the point twice; all calls equal
+t_army::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	75cc059d1874	equal to 2002, and exact with SP5 and RTM: both first zeros are returned at once, and the rest of the function stands in the else of the owner's question. That else leaves nothing in the debug build; without it the second return goes to the last return 0 of Complete's code
 t_army::blocks_army(const t_creature_array &, t_path_search_type) const	c1c2aafbade1	the owner's number is a local, as in 2002: equal now
 t_army::can_be_hidden() const	11664b9bcd20	0x520b30: the names are built in place
 t_army::change_movement(int)	94a3fb799d84	0x520b30: the names are built in place

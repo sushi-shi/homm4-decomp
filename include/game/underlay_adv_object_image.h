@@ -4,8 +4,9 @@
 #define UNDERLAY_ADV_OBJECT_IMAGE_H
 
 // Evidence for the visitor here: in seven editions the type information stands as if
-// t_underlay_adv_object_image and its 24-bit version were named long before their subimages. The
-// visitor names both; which of the headers in front includes it is not known.
+// t_underlay_adv_object_image and its 24-bit version were named before their subimages. The
+// visitor names both. That it is included here is chosen, not proven: a declaration of both would
+// do.
 #include "adv_object_image_visitor.h"
 #include "simple_adv_object_image.h"
 #include "uncopyable.h"

@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_academy::add_icons(t_basic_dialog *, const std::string &, const std::vector<t_hero *> &)	85936b957bfc	read beside 2002, no difference
-t_academy::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	7446fa80768e	compiled with hero->get_experience_needed_for_next_level() for the experience and the variable unused: equal; the reference to the stack and the nested condition come from there. Complete passes the 1000; before: 2002 asks the hero for a number and has one local more: another version
+t_academy::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	7446fa80768e	changed: a form of the debug build's branch alone; 1.0, 1.1, January 2003 and Complete pass the 1000. Compiled with hero->get_experience_needed_for_next_level() for the experience and the variable unused: equal; the reference to the stack and the nested condition come from there
 t_academy::are_all_heroes_ineligible(t_army *) const	986048c4475b	read beside 2002, no difference
 t_academy::t_academy(const std::string &)	b4f911769096	read beside 2002, no difference
 t_academy::visit(t_hero *)	06673f2ef7ea	read beside 2002, no difference

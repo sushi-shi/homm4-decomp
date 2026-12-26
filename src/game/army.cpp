@@ -1827,9 +1827,6 @@ void t_army::ai_set_wander_direction(int direction)
 	m_ai_wander_direction = direction;
 }
 
-// Evidence: the debug build has the same statements, but returns 0 where the first two zeros go
-// into the value here. In the release build the code of these two is shared, and not with that of
-// the returns behind them.
 VA(0x00526280, 0x2b1)
 float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, int move_cost) const
 {
@@ -1840,7 +1837,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 		if (is_graveyard())
 		{
 			if (!army.can_add_hero() && army.get_hero_count() != 0)
-				value = 0.0f;
+				return 0.0f;
 			else
 			{
 				value = ai_value_including_dead() * 3.0f;
@@ -1853,7 +1850,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 			float army_value = army.ai_value();
 
 			if (own_value == 0.0f || army_value == 0.0f)
-				value = 0.0f;
+				return 0.0f;
 			else
 			{
 				value = ai.get_cache().value_of_creature_swap(ai, *this, army);
@@ -1874,23 +1871,25 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 		}
 		return value;
 	}
-
-	t_adventure_map const*  map = get_map();
-	t_adventure_tile const& tile = (*map)[get_position()];
-	int                     team;
-
-	if (army.get_owner() == 0)
-		team = -1;
 	else
-		team = army.get_owner()->get_team();
-	if (get_stealth_level() > tile.get_anti_stealth(team))
-		return 0.0f;
+	{
+		t_adventure_map const*  map = get_map();
+		t_adventure_tile const& tile = (*map)[get_position()];
+		int                     team;
 
-	float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());
+		if (army.get_owner() == 0)
+			team = -1;
+		else
+			team = army.get_owner()->get_team();
+		if (get_stealth_level() > tile.get_anti_stealth(team))
+			return 0.0f;
 
-	if (scale == 0.0f)
-		return 0.0f;
-	return value_of_combat(&army, &get_creatures()) * scale + m_ai_data_cache->get_bounty();
+		float scale = ai.scale_for_combat_aggression(army.get_owner(), get_owner());
+
+		if (scale == 0.0f)
+			return 0.0f;
+		return value_of_combat(&army, &get_creatures()) * scale + m_ai_data_cache->get_bounty();
+	}
 }
 
 VA(0x00526540, 0x14)

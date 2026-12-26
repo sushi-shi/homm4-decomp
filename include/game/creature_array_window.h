@@ -99,6 +99,12 @@ public:
 	void set_double_click_handler(t_handler_2<t_creature_array_window*, int> handler);
 	void set_drag_validate_handler(t_handler_2<t_drag_drop_validate_data const&, bool&> handler);
 	bool is_slot_highlighted(int slot);
+	// Dead in retail (never called), so its body is not known. Only this can have shown m_disabled.
+	//
+	// Evidence: the debug build has it. It shows or hides three windows of the slot, of
+	// which m_disabled and m_ring are two. Complete still asks in toggle_highlight()
+	// whether m_disabled is visible.
+	void set_disabled(int slot, bool disabled);
 	void set_highlight(int slot, bool highlighted);
 	void set_select_handler(t_handler_2<t_creature_array_window*, int> handler);
 	void set_split_min_max_handler(t_handler_1<t_split_min_max_data&> handler);

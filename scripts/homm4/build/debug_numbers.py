@@ -10,7 +10,7 @@ a header's constant counts what the headers in front of it declare:
     #line 1 "tile_size.h"                      13       <- a probe
       static t_screen_point const k_tile_size...            _$E13 and _$E14 in the map
 
-The debug build had no common header, so the source is compiled without the text of precompiled.h.
+The debug build had no common header, so the source is compiled without the text of precompiled.h, but for our own va.h.
 """
 from __future__ import annotations
 
@@ -77,7 +77,7 @@ def show(unit: str) -> list[str]:
     """Where the distance between our numbers and those of 2002 changes, and which of our headers took numbers there. The two lists
     are paired by the places of the calls in the initializers: the counts can differ."""
     path = sources()[unit].path
-    text = compiled(unit, f"{path.stem}.i", "/P", "/DPRECOMPILED_H", source=wine.drive(path)).decode("latin-1")
+    text = compiled(unit, f"{path.stem}.i", "/P", "/DPRECOMPILED_H", "/FIva.h", source=wine.drive(path)).decode("latin-1")
     source, headers = probed(text)
     (ROOT / "build/debug-numbers" / unit / "probed.cpp").write_text(source, "latin-1")
     probes, others = {}, {}

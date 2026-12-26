@@ -60,12 +60,10 @@ source of 2002. No line changes the code of a function or brings an initializer.
 
 | Include | Unit | What it gives | What is known |
 | --- | --- | --- | --- |
-| `abstract_bitmap.h` | `abstract_adv_actor` | the mark is on `t_conversion_cache_data<t_animation_24, t_animation>` | chance 20% |
 | `external_resource.h` | `adv_actor_model_cache` | the mark is on `t_abstract_resource_cache_data<t_adv_actor_model_definition>` | chance 2% |
 | `bitmap_layer_cache.h` | `basic_dialog` | the mark is on `t_abstract_resource_cache_data<t_dialog_box_bitmaps>` | chance 25%; the original names `t_dialog_box_cache` or its base earlier than ours; the header that does it is not known |
 | `memory_buffer.h` | `bitmap_group_cache` | the mark is on `t_bitmap_group_cache_data` | chance 60% |
 | `constructor_failure.h` | `bitmap_raw_cache` | the mark is on `t_bitmap_raw_cache_data` | chance 64%; its class with a scale, which Complete never uses, has the mark without the lever |
-| `assert.h` | `campaign_file_header` | the mark is on `t_ptr_cache_data<t_campaign_file>` | chance 38%; the source uses `assert()`; 119 sources that do include the header themselves and 87 do not |
 | `abstract_resource_cache.h` | `combat_actor_model_cache` | the mark is on `t_ptr_cache_data<t_combat_actor_model_definition>` | chance 42%; `pointer_cache.h` reads the header already, so the line adds no name |
 | `copy_on_write_ptr.h` | `combat_object_model_cache` | the mark is on `t_abstract_resource_cache_data<t_compound_object_model>` | chance 55% |
 | `skill_set.h` | `mage_guild_window` | no class of the unit has the mark | chance 71%; `town.h` reads the header already, so the line adds no name |

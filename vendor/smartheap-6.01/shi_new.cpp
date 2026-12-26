@@ -1,0 +1,32 @@
+/* What operator new calls. The maker's name of this file is not known. */
+#include "va.h"
+
+#include "shi.h"
+
+DATA(0x00ad30cc)
+void (__cdecl* _new_handler)(void);
+
+/* Tries again as long as a handler finds memory: the one of Visual C++, else the one of the C++ standard. */
+VA(0x008dbf00, 0x6e)
+void* __cdecl shi_New(unsigned long size, unsigned int flags, t_pool* pool)
+{
+	void* block;
+
+	if (!size)
+		size = 1;
+	if (MemDefaultPoolFlags & POOL_ZERO)
+		flags |= BLOCK_ZERO;
+	if (!MemDefaultPool)
+		MemInitDefaultPool();
+	for (;;)
+	{
+		if ((pool || (pool = MemDefaultPool)) && (block = MemAllocPtr(pool, size, flags)))
+			return block;
+		if (!shi_call_new_handler_msc(size, 0))
+		{
+			if (!_new_handler)
+				return 0;
+			_new_handler();
+		}
+	}
+}

@@ -190,9 +190,12 @@ void t_town_list_window::set_map(t_adventure_map const& map)
 VA(0x008a4bd0, 0x497)
 void t_town_list_window::update()
 {
-	t_level_map_point_2d position;
-	int                  count = 0;
-	int                  i;
+	int count = 0;
+	int i = 0;
+	// Chosen for the match, not proven: 2002 has a call of operator[] and 8 bytes here that nothing
+	// reads; the names are ours.
+	t_item& first_item = m_items[i];
+	int     index = 0;
 
 	if (m_towns != 0)
 		count = m_towns->size() - m_first_visible;
@@ -203,8 +206,8 @@ void t_town_list_window::update()
 		t_town*                  town = (*m_towns)[i + m_first_visible];
 		t_item&                  item = m_items[i];
 		t_adv_object_list_image& image = m_images[i + m_first_visible];
+		t_level_map_point_2d     position = town->get_position(); // Dead in retail (never used)
 
-		position = town->get_position(); // Dead in retail (never used)
 		image.set_town(town);
 		item.picture->set_bitmap(image.get_bitmap());
 		item.map->set_renderer(&image.get_map_renderer(*m_map, m_team, m_map_size, m_marker));

@@ -159,8 +159,9 @@ protected:
 	int              m_move_count;
 };
 
-// Evidence: in adv_artifact_pile the debug build has it at its first use, not behind the functions that
-// have their bodies in the class. For the other short functions of the class nothing shows the place.
+// Evidence: in adv_artifact_pile the debug build has it at its first use, not behind the
+// functions that have their bodies in the class. For the other short functions of the class
+// nothing shows the place.
 inline bool t_adventure_object::is_on_map() const
 {
 	return m_map_id >= 0;

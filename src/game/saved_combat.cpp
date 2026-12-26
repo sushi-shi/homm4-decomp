@@ -59,9 +59,9 @@ t_combat_context* t_saved_combat::get_context() const
 	return m_context;
 }
 
-DATA(0x00ac1c00)
+DATA_AT(0x00ac1c00)
 static t_external_string const k_attacking_player_not_local("attacking_player_not_local.error");
-DATA(0x00ac1be8)
+DATA_AT(0x00ac1be8)
 static t_external_string const k_no_humans_in_combat("no_humans_in_combat.error");
 
 VA(0x0080daf0, 0x3a4)
@@ -287,7 +287,7 @@ t_adventure_frame* t_combat_context::get_adventure_frame() const
 VA(0x0080e840, 0x6)
 bool const* t_combat_context::get_are_real_armies() const
 {
-	DATA(0x00990bd0)
+	DATA_AT(0x00990bd0)
 	static bool const k_are_real_armies[] = {true, true};
 
 	return k_are_real_armies;

@@ -11,7 +11,7 @@ std::string const& get_keyword(t_standard_campaign_id id)
 {
 	assert(id >= 0 && id < k_standard_campaign_count);
 
-	DATA(0x00acebf8)
+	DATA_AT(0x00acebf8)
 	static std::string const s_campaign_keywords[k_standard_campaign_count] = {
 		"tutorial",
 		"life",

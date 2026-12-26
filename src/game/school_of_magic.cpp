@@ -30,9 +30,9 @@ namespace
 	int const k_map_version = 1;
 	int const k_version = 2;
 
-	DATA(0x00ac3200)
+	DATA_AT(0x00ac3200)
 	t_object_registration<t_school_of_magic> k_registration(k_adv_object_school, k_school_of_magic_subtype);
-	DATA(0x00ac31fc)
+	DATA_AT(0x00ac31fc)
 	t_object_registration<t_school_of_war>   k_school_of_war_registration(k_adv_object_school, k_school_of_war_subtype);
 }
 

@@ -6,7 +6,7 @@
 
 #include <assert.h>
 
-DATA(0x0098ebb8)
+DATA_AT(0x0098ebb8)
 extern char const* const k_player_color_keyword[k_player_color_count] =
 {
 	"red",
@@ -23,7 +23,7 @@ std::string get_player_color_name(t_player_color color)
 {
 	assert(color >= 0 && color < k_player_color_count);
 
-	DATA(0x00ac1420)
+	DATA_AT(0x00ac1420)
 	static t_external_string const k_color_name[k_player_color_count] =
 	{
 		t_external_string("red.color"),

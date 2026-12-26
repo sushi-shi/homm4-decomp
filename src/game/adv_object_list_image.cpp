@@ -20,7 +20,7 @@
 
 namespace
 {
-	DATA(0x00a8f4c0)
+	DATA_AT(0x00a8f4c0)
 	t_bitmap_group_cache const g_town_graph("town.graph");
 
 	int const k_small_size = 89;

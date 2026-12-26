@@ -1113,11 +1113,11 @@ public:
 	}
 }; // SIZE(t_spell_toughness, 0x50)
 
-DATA(0x00aae820)
+DATA_AT(0x00aae820)
 t_combat_spell_registration<t_spell_toughness> k_toughness_registration(k_spell_health_boost);
-DATA(0x00aae81c)
+DATA_AT(0x00aae81c)
 t_combat_spell_registration<t_spell_toughness> k_holy_armor_registration(k_spell_holy_armor);
-DATA(0x00aae818)
+DATA_AT(0x00aae818)
 t_combat_spell_registration<t_spell_toughness> k_stoneskin_registration(k_spell_stoneskin);
 }
 
@@ -1515,9 +1515,9 @@ protected:
 	double get_value(t_combat_creature const& target) const;
 }; // SIZE(t_spell_first_strike, 0x3c)
 
-DATA(0x00aae804)
+DATA_AT(0x00aae804)
 t_combat_spell_registration<t_spell_first_strike> k_first_strike_registration(k_spell_first_strike);
-DATA(0x00aae800)
+DATA_AT(0x00aae800)
 t_combat_spell_registration<t_spell_first_strike> k_snake_strike_registration(k_spell_snake_strike);
 }
 
@@ -1996,9 +1996,9 @@ protected:
 	virtual double get_value(t_combat_creature const& target, int power) const;
 }; // SIZE(t_spell_guardian_angel, 0x3c)
 
-DATA(0x00aae7e0)
+DATA_AT(0x00aae7e0)
 t_combat_spell_registration<t_spell_guardian_angel> k_guardian_angel_registration(k_spell_guardian_angel);
-DATA(0x00aae7dc)
+DATA_AT(0x00aae7dc)
 t_combat_spell_registration<t_spell_guardian_angel> k_immortality_registration(k_spell_immortality);
 }
 
@@ -2056,9 +2056,9 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 }; // SIZE(t_spell_haste, 0x3c)
 
-DATA(0x00aae7d8)
+DATA_AT(0x00aae7d8)
 t_combat_spell_registration<t_spell_haste> k_haste_registration(k_spell_haste);
-DATA(0x00aae7d4)
+DATA_AT(0x00aae7d4)
 t_combat_spell_registration<t_spell_haste> k_nature_haste_registration(k_spell_nature_haste);
 
 class t_spell_slow : public t_combat_spell_single_target
@@ -2072,9 +2072,9 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 }; // SIZE(t_spell_slow, 0x3c)
 
-DATA(0x00aae7d0)
+DATA_AT(0x00aae7d0)
 t_combat_spell_registration<t_spell_slow> k_slow_registration(k_spell_slow);
-DATA(0x00aae7cc)
+DATA_AT(0x00aae7cc)
 t_combat_spell_registration<t_spell_slow> k_order_slow_registration(k_spell_order_slow);
 }
 
@@ -2174,9 +2174,9 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 }; // SIZE(t_spell_hypnotize, 0x3c)
 
-DATA(0x00aae7c8)
+DATA_AT(0x00aae7c8)
 t_combat_spell_registration<t_spell_hypnotize> k_hypnotize_registration(k_spell_hypnotize);
-DATA(0x00aae7c4)
+DATA_AT(0x00aae7c4)
 t_combat_spell_registration<t_spell_hypnotize> k_short_hypnotize_registration(k_spell_short_hypnotism);
 }
 
@@ -3331,13 +3331,13 @@ double t_town_gate::get_cancel_weight(t_combat_creature const& target) const
 	return 0.0;
 }
 
-DATA(0x00aae768)
+DATA_AT(0x00aae768)
 t_external_string const k_text_spells_no_town("no_town.spells");
-DATA(0x00aae750)
+DATA_AT(0x00aae750)
 extern t_external_string const k_text_spells_town_blocked_by_enemy("town_blocked_by_enemy.spells");
-DATA(0x00aae738)
+DATA_AT(0x00aae738)
 t_external_string const k_text_spells_town_blocked("town_blocked.spells");
-DATA(0x00aae720)
+DATA_AT(0x00aae720)
 static t_external_string const k_text_spells_towns_too_close("towns_too_close.spells");
 
 VA(0x0061e6a0, 0x450)

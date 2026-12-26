@@ -24,7 +24,7 @@ namespace
 	{
 		assert(direction >= 0 && direction < k_direction_count);
 
-		DATA(0x00aba418)
+		DATA_AT(0x00aba418)
 		static t_direction_properties const k_direction_properties_array[k_direction_count] =
 		{
 			t_direction_properties("northeast", t_map_point_2d(-1, 0)),
@@ -56,9 +56,9 @@ t_map_point_2d const& get_direction_offset(t_direction direction)
 VA(0x00705b80, 0x81)
 t_map_point_2d const* get_direction_offsets()
 {
-	DATA(0x00aba3d0)
+	DATA_AT(0x00aba3d0)
 	static t_map_point_2d s_offsets[k_direction_count];
-	DATA(0x00aba411)
+	DATA_AT(0x00aba411)
 	static bool           s_initialized = false;
 
 	if (!s_initialized)

@@ -5,7 +5,7 @@
 VA(0x007c5f10, 0x33)
 t_null_grail_data_source& t_null_grail_data_source::get()
 {
-	DATA(0x00ac08a8)
+	DATA_AT(0x00ac08a8)
 	static t_null_grail_data_source s_null_grail_data_source;
 
 	return s_null_grail_data_source;

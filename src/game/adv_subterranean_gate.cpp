@@ -30,7 +30,7 @@ namespace
 		return 1;
 	}
 
-	DATA(0x00a97efc)
+	DATA_AT(0x00a97efc)
 	t_object_registration<t_adv_subterranean_gate> g_adv_subterranean_gate_registration(k_adv_object_subterranean_gate);
 }
 

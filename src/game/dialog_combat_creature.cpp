@@ -36,18 +36,18 @@
 #include "town_prison_window.h"
 #include "town_properties.h"
 
-DATA(0x00ab8e20)
+DATA_AT(0x00ab8e20)
 static t_bitmap_group_cache const k_bitmaps("dialog.combat.creature");
 // Dead in retail (never used): the words that once stood beside the numbers.
-DATA(0x00ab8e08)
+DATA_AT(0x00ab8e08)
 static t_external_string const k_text_melee("melee.dialog");
-DATA(0x00ab8df0)
+DATA_AT(0x00ab8df0)
 static t_external_string const k_text_ranged("Ranged.dialog");
-DATA(0x00ab8dd8)
+DATA_AT(0x00ab8dd8)
 static t_external_string const k_text_wounds("Wounds.dialog");
-DATA(0x00ab8dc0)
+DATA_AT(0x00ab8dc0)
 static t_external_string const k_text_melee_defense("melee_defense.dialog");
-DATA(0x00ab8da8)
+DATA_AT(0x00ab8da8)
 static t_external_string const k_text_ranged_defense("Ranged_defense.dialog");
 
 VA(0x006a2940, 0x982)

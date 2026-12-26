@@ -3149,10 +3149,6 @@ SOURCE=..\..\include\game\adventure_map.h
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\include\game\adventure_map_view_cell.h
-# End Source File
-# Begin Source File
-
 SOURCE=..\..\include\game\adventure_map_window.h
 # End Source File
 # Begin Source File

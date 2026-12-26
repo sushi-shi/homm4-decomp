@@ -12,23 +12,23 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 
-DATA(0x0097d618)
+DATA_AT(0x0097d618)
 char const t_resource_traits<t_bink_wrapper>::prefix[] = "bink";
 // Dead in retail (never read).
-DATA(0x0097d620)
+DATA_AT(0x0097d620)
 char const t_resource_traits<t_bink_wrapper>::extension[] = "bik";
 
 namespace
 {
 	// The volumes of Bink.
-	DATA(0x00a5abbc)
+	DATA_AT(0x00a5abbc)
 	int k_bink_range = 32768;
-	DATA(0x00a5abc0)
+	DATA_AT(0x00a5abc0)
 	int k_bink_max = 32768;
 	// Dead in retail (never read).
-	DATA(0x00a5abc4)
+	DATA_AT(0x00a5abc4)
 	int k_sound_vol_count = 11;
-	DATA(0x00aa1458)
+	DATA_AT(0x00aa1458)
 	int k_bink_min = 0;
 
 	VA(0x0058d4f0, 0x45)
@@ -223,7 +223,7 @@ void t_bink_wrapper::get_dirty_screen_rects(std::list<t_screen_rect>& rects) con
 VA(0x0058dad0, 0x353)
 bool t_bink_wrapper::open_bink_stream(bool loops, int volume, bool selects_sound_track, int sound_track)
 {
-	DATA(0x00aa145c)
+	DATA_AT(0x00aa145c)
 	static int is_sound_system_set = 0;
 
 	cleanup();

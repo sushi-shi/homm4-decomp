@@ -37,9 +37,9 @@ namespace
 	int const k_subtype = 5;
 	int const k_version = 1;
 
-	DATA(0x00ad2080)
+	DATA_AT(0x00ad2080)
 	t_object_registration<t_war_institute> k_registration(k_adv_object_school, k_subtype);
-	DATA(0x00ad2078)
+	DATA_AT(0x00ad2078)
 	t_bitmap_group_cache const             k_bitmaps("dialog.war_institute"); // Dead in retail (never used)
 }
 

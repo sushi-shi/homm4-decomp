@@ -9,40 +9,40 @@
 #include "font.h"
 #include "pointer_cache.h"
 
-DATA(0x00aceda8)
+DATA_AT(0x00aceda8)
 static std::string const k_font_name = "prose_antique";
 
 namespace
 {
-	DATA(0x00aceda0)
+	DATA_AT(0x00aceda0)
 	t_pointer_cache<t_font> g_font_9("small fonts5");
-	DATA(0x00aced98)
+	DATA_AT(0x00aced98)
 	t_pointer_cache<t_font> g_font_11("small fonts6");
-	DATA(0x00aced90)
+	DATA_AT(0x00aced90)
 	t_pointer_cache<t_font> g_font_12(k_font_name + ".12");
-	DATA(0x00aced88)
+	DATA_AT(0x00aced88)
 	t_pointer_cache<t_font> g_font_14(k_font_name + ".14");
-	DATA(0x00aced80)
+	DATA_AT(0x00aced80)
 	t_pointer_cache<t_font> g_font_16(k_font_name + ".16");
-	DATA(0x00aced78)
+	DATA_AT(0x00aced78)
 	t_pointer_cache<t_font> g_font_18(k_font_name + ".18");
-	DATA(0x00aced70)
+	DATA_AT(0x00aced70)
 	t_pointer_cache<t_font> g_font_20(k_font_name + ".20");
-	DATA(0x00aced68)
+	DATA_AT(0x00aced68)
 	t_pointer_cache<t_font> g_font_22(k_font_name + ".22");
-	DATA(0x00aced60)
+	DATA_AT(0x00aced60)
 	t_pointer_cache<t_font> g_font_24(k_font_name + ".24");
-	DATA(0x00aced58)
+	DATA_AT(0x00aced58)
 	t_pointer_cache<t_font> g_font_26(k_font_name + ".26");
-	DATA(0x00aced50)
+	DATA_AT(0x00aced50)
 	t_pointer_cache<t_font> g_font_28(k_font_name + ".28");
-	DATA(0x00aced48)
+	DATA_AT(0x00aced48)
 	t_pointer_cache<t_font> g_font_30(k_font_name + ".30");
-	DATA(0x00aced40)
+	DATA_AT(0x00aced40)
 	t_pointer_cache<t_font> g_font_32(k_font_name + ".32");
-	DATA(0x00aced38)
+	DATA_AT(0x00aced38)
 	t_pointer_cache<t_font> g_font_34(k_font_name + ".34");
-	DATA(0x00aced30)
+	DATA_AT(0x00aced30)
 	t_pointer_cache<t_font> g_font_36(k_font_name + ".36");
 
 	struct t_sized_font
@@ -52,7 +52,7 @@ namespace
 	};
 
 	// The heights of the lines, which are not always those in the names.
-	DATA(0x00a84798)
+	DATA_AT(0x00a84798)
 	t_sized_font g_fonts[] = {
 		{ 9, &g_font_9 },
 		{ 11, &g_font_11 },

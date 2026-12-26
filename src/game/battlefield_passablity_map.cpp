@@ -8,7 +8,7 @@
 namespace
 {
 	// Dead in retail (never read): write() has it.
-	DATA(0x00a5a694)
+	DATA_AT(0x00a5a694)
 	int k_version = 1;
 }
 

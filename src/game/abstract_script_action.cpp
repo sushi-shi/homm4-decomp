@@ -7,13 +7,13 @@
 #include <algorithm>
 #include <assert.h>
 
-DATA(0x00a8d9a0)
+DATA_AT(0x00a8d9a0)
 bool t_abstract_script_action::m_removal_flag;
 
 namespace
 {
 
-DATA(0x00a8d8c8)
+DATA_AT(0x00a8d8c8)
 t_abstract_script_action::t_factory const* g_factory_ptr_table[k_script_action_type_count];
 
 }

@@ -41,7 +41,7 @@ struct t_blacksmith_table
 
 namespace
 {
-	DATA(0x00a5af88)
+	DATA_AT(0x00a5af88)
 	static t_artifact_type k_life_potions[] =
 	{
 		k_artifact_potion_of_restoration,
@@ -51,9 +51,9 @@ namespace
 		k_artifact_potion_of_precognition,
 		k_artifact_none
 	};
-	DATA(0x00a5afa0)
+	DATA_AT(0x00a5afa0)
 	static t_artifact_type k_life_arms[] = {k_artifact_plate_mail, k_artifact_longsword, k_artifact_none};
-	DATA(0x00a5afac)
+	DATA_AT(0x00a5afac)
 	static t_artifact_type k_order_potions[] =
 	{
 		k_artifact_potion_of_restoration,
@@ -63,7 +63,7 @@ namespace
 		k_artifact_potion_of_fire_resistance,
 		k_artifact_none
 	};
-	DATA(0x00a5afc4)
+	DATA_AT(0x00a5afc4)
 	static t_artifact_type k_order_arms[] =
 	{
 		k_artifact_chainmail,
@@ -71,7 +71,7 @@ namespace
 		k_artifact_telescope,
 		k_artifact_none
 	};
-	DATA(0x00a5afd4)
+	DATA_AT(0x00a5afd4)
 	static t_artifact_type k_death_potions[] =
 	{
 		k_artifact_potion_of_restoration,
@@ -81,7 +81,7 @@ namespace
 		k_artifact_potion_of_precognition,
 		k_artifact_none
 	};
-	DATA(0x00a5afec)
+	DATA_AT(0x00a5afec)
 	static t_artifact_type k_death_arms[] =
 	{
 		k_artifact_chainmail,
@@ -89,7 +89,7 @@ namespace
 		k_artifact_shield,
 		k_artifact_none
 	};
-	DATA(0x00a5affc)
+	DATA_AT(0x00a5affc)
 	static t_artifact_type k_chaos_potions[] =
 	{
 		k_artifact_potion_of_restoration,
@@ -99,9 +99,9 @@ namespace
 		k_artifact_potion_of_mana,
 		k_artifact_none
 	};
-	DATA(0x00a5b014)
+	DATA_AT(0x00a5b014)
 	static t_artifact_type k_chaos_arms[] = {k_artifact_crossbow, k_artifact_greatsword, k_artifact_none};
-	DATA(0x00a5b020)
+	DATA_AT(0x00a5b020)
 	static t_artifact_type k_nature_potions[] =
 	{
 		k_artifact_potion_of_restoration,
@@ -111,7 +111,7 @@ namespace
 		k_artifact_potion_of_mana,
 		k_artifact_none
 	};
-	DATA(0x00a5b038)
+	DATA_AT(0x00a5b038)
 	static t_artifact_type k_nature_arms[] =
 	{
 		k_artifact_leather_armor,
@@ -119,7 +119,7 @@ namespace
 		k_artifact_shield,
 		k_artifact_none
 	};
-	DATA(0x00a5b048)
+	DATA_AT(0x00a5b048)
 	static t_artifact_type k_might_potions[] =
 	{
 		k_artifact_potion_of_restoration,
@@ -130,7 +130,7 @@ namespace
 		k_artifact_none
 	};
 	// The help text of the Arsenal does not name the shield.
-	DATA(0x00a5b060)
+	DATA_AT(0x00a5b060)
 	static t_artifact_type k_might_arms[] =
 	{
 		k_artifact_axe,
@@ -141,7 +141,7 @@ namespace
 	};
 }
 
-DATA(0x00a5b078)
+DATA_AT(0x00a5b078)
 t_blacksmith_table g_blacksmith_table[] =
 {
 	{k_life_potions,   k_life_arms},
@@ -152,17 +152,17 @@ t_blacksmith_table g_blacksmith_table[] =
 	{k_might_potions,  k_might_arms}
 };
 
-DATA(0x00aa14f0)
+DATA_AT(0x00aa14f0)
 t_external_string const        k_hotkey_buy("buy.hot_keys");
-DATA(0x00aa14e0)
+DATA_AT(0x00aa14e0)
 t_button_cache                 k_l_arrow("dialog.blacksmith.l_arrow");
-DATA(0x00aa14d0)
+DATA_AT(0x00aa14d0)
 t_button_cache                 k_r_arrow("dialog.blacksmith.r_arrow");
-DATA(0x00aa14c8)
+DATA_AT(0x00aa14c8)
 t_bitmap_group_cache           k_center_box("dialog.blacksmith.center_box");
-DATA(0x00aa14c0)
+DATA_AT(0x00aa14c0)
 t_bitmap_group_cache           k_blacksmith_background_bitmaps("dialog.blacksmith.layout");
-DATA(0x00aa1488)
+DATA_AT(0x00aa1488)
 t_bitmap_group_cache k_blacksmith_picture_bitmaps[] =
 {
 	t_bitmap_group_cache("dialog.blacksmith.life"),

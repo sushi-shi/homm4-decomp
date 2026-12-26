@@ -4,7 +4,7 @@
 
 #include <stdio.h>
 
-DATA(0x00aba8b0)
+DATA_AT(0x00aba8b0)
 static char g_buffer[1024];
 
 VA(0x0071d330, 0xdd)

@@ -17,6 +17,8 @@ caller is `equal`, only the name of the function that it calls can be wrong. Row
 call are left out: they go with their callers. It is evidence only.
 
 `sisters` is the narrow part of it, for `homm4 debt`: the called function has a sister that the unit did use, so the call is that one.
+
+`--lost` is the other direction: inline functions that the object of 2002 holds and nothing of ours calls, with the place of the caller.
 """
 from __future__ import annotations
 
@@ -40,6 +42,10 @@ TABLE = ROOT / "build/sema/first-users.tsv"
 JOBS = 6
 #: A member function: its name, its class, `B` if it is const, its result and parameters.
 MEMBER = re.compile(r"\?(\w+@|\?[0-9A-Z])(.+)@@[AIQU]([AB])E(.+)")
+#: A member of a class template: an object holds these together, in the order of the class.
+GROUPED = re.compile(r"\?(\w+@|\?_?[0-9A-Z])(\w+@)*\?\$")
+#: The types in a spelled name: instances of templates that hold no other instance, and classes.
+TYPES = re.compile(r"\b\w+<[^<>]*>|\bt_\w+")
 #: The ways out of a counted pointer: p.get(), the conversion, p->, *p.
 WAYS = {"get@", "?B", "?C", "?D"}
 
@@ -67,6 +73,68 @@ def early(unit: str) -> list[Early]:
         elif not callers[name]:
             found.append(Early(row.name, row.debug.unit, unit, "", ""))
     return found
+
+
+class Lost(NamedTuple):
+    name: str               # the inline function
+    unit: str
+    known: bool             # whether its neighbours tell the place of its caller
+    callers: list[str]      # the functions of 2002 at that place, or of the unit, that differ from ours or that we do not have
+
+
+def lost(unit: str) -> list[Lost]:
+    """The inline functions that 2002's object holds and nothing of ours calls.
+
+    Behind its ordinary functions an object has the inline ones in the order of their first use, so the caller stands between
+    the callers of the neighbours. If all functions there count as equal, one of them has a wrong call of the same length:
+
+        2002    f  is_x  g  h  |  incr  find  width         find is lost; its caller is f, is_x or g,
+        ours    f        g  h  |  incr        width         and is_x is the one that we do not have
+                ^incr    ^width
+    """
+    rows, shapes = shape.rows(unit), shape.debug_shapes()[0].get(shape.original(unit), {})
+    ours, verdict = [row for row in rows if row.ours], {plain(row.name): row.verdict for row in rows}
+    ordinary = [plain(name) for name, one in shapes.items() if one.kind in ("ordinary", "static")]
+    inline = [plain(name) for name, one in shapes.items() if one.kind == "inline"]
+    user = {}               # inline function -> the first ordinary one that needs it, through others too
+    for row in sorted(ours, key=lambda row: row.ours.kind == "inline"):
+        for _, name in row.ours.calls:
+            user.setdefault(plain(name), user.get(plain(row.name), "") if row.ours.kind == "inline" else plain(row.name))
+    missing = {name for name in inline if verdict.get(name) == shape.ABSENT and name not in user and name[:4] not in ("??_E", "??_G")}
+    single, found = [name for name in inline if not GROUPED.match(name) and (name in missing or user.get(name) in ordinary)], []
+    for name in inline:
+        if name in missing:
+            at = single.index(name) if name in single else None
+            near = [] if at is None else [next((ordinary.index(user[one]) for one in side if one in user), None)
+                                          for side in (single[at::-1], single[at:])]
+            known = None not in near and near == sorted(near) != []
+            among = ordinary[near[0]:near[1] + 1] if known else ordinary
+            found.append(Lost(name, unit, known, [one for one in among if verdict.get(one) != shape.EQUAL]))
+    return found
+
+
+def print_lost(units: list[str], found: list[Lost]) -> None:
+    """One line for each type that ours does not have in the unit, then the others: first those that no changed function explains.
+    A thunk is no call: it has the size of a class in its name, and that is all it says."""
+    names = {unit: [row.name for row in shape.rows(unit) if row.ours] for unit in {one.unit for one in found}}
+    text = brief.spelled(sorted({name for some in names.values() for name in some} | {name for one in found for name in (one.name, *one.callers)}))
+    have = {unit: {kind for name in some for kind in TYPES.findall(text[name])} for unit, some in names.items()}
+    types, left = defaultdict(Counter), []
+    found = [one for one in found if not text[one.name].startswith("[thunk]")]
+    for one in found:
+        if strange := [kind for kind in TYPES.findall(text[one.name]) if kind not in have[one.unit]]:
+            types[one.unit][strange[0]] += 1
+        else:
+            left.append(one)
+    for unit, count in types.items():
+        print(f"{unit}: of types that only 2002 has: {', '.join(f'{kind} ({number})' for kind, number in count.items())}")
+    for one in sorted(left, key=lambda one: (bool(one.callers), not one.known)):
+        callers = [text[name].partition("(")[0] for name in one.callers]
+        print(f"{one.unit}: {text[one.name]}\n    " + (f"called {'there by' if one.known else 'by'} one of {len(callers)} that differ: "
+              f"{', '.join(callers[:4])}{', ...' * (len(callers) > 4)}" if callers else
+              f"every function {'there' if one.known else 'of the unit'} counts as equal: one of them calls it, or an inline function that is lost, too"))
+    print(f"[first: {len(units)} units, {len(found)} inline functions lost: {len(found) - len(left)} of types that only 2002 has, "
+          f"{sum(not one.callers for one in left)} where every function counts as equal]")
 
 
 @cache
@@ -128,7 +196,12 @@ def all_sisters(units: list[str]) -> list[tuple[str, str, int, str]]:
 
 def run(args: argparse.Namespace) -> int:
     there = {unit for unit, _, _ in tables.debug_units()}
+    shape.make(args.unit)
     units = args.unit or [unit for unit in sources() if shape.original(unit) in there]
+    if args.lost:
+        with ProcessPoolExecutor(JOBS) as pool:
+            print_lost(units, [one for some in pool.map(lost, units, chunksize=8) for one in some])
+        return 0
     with ProcessPoolExecutor(JOBS) as pool:
         found = [one for some in pool.map(early, units, chunksize=8) for one in some]
     names = sorted({name for one in found for name in (one.name, one.caller) if name})
@@ -151,5 +224,6 @@ def run(args: argparse.Namespace) -> int:
 
 def options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("unit", nargs="*", help="units; without one, all of them, and the table is written")
+    parser.add_argument("--lost", action="store_true", help="the other direction: what the object of 2002 holds and ours never calls")
     parser.add_argument("--top", type=int, default=40, help="rows to print")
     parser.set_defaults(run=run)

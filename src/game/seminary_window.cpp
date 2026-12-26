@@ -28,14 +28,14 @@
 
 static int const k_price = 2000;
 
-DATA(0x00ac3ba8)
+DATA_AT(0x00ac3ba8)
 extern t_bitmap_group_cache const k_magic_university_bitmaps("dialog.magic_university");
 // Dead in retail (never read): the next two texts.
-DATA(0x00ac3b90)
+DATA_AT(0x00ac3b90)
 static t_external_string const    k_text_name("seminary_name.misc");
-DATA(0x00ac3b78)
+DATA_AT(0x00ac3b78)
 static t_external_string const    k_text_intro("intro_university.dialog");
-DATA(0x00ac3b60)
+DATA_AT(0x00ac3b60)
 static t_external_string const    k_text_learned_skill("learned_skill_university.dialog");
 
 // Retail bug: nothing asks whether a hero is alive, neither here nor before the hero learns. So a

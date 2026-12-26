@@ -49,18 +49,18 @@ namespace
 	t_bitmap_group_cache k_skeleton_transformer_bitmaps("dialog.skeleton_transformer");
 }
 
-DATA(0x00ac3d10)
+DATA_AT(0x00ac3d10)
 static t_external_string const k_text_skeleton_transformer_title("skeleton_transformer_title.misc");
-DATA(0x00ac3cf8)
+DATA_AT(0x00ac3cf8)
 static t_external_string const k_text_introduction("skeleton_transformer_text.misc");
-DATA(0x00ac3ce0)
+DATA_AT(0x00ac3ce0)
 static t_external_string const k_text_transform_denied("skeleton_transformer_transform_denied.misc");
-DATA(0x00ac3cc8)
+DATA_AT(0x00ac3cc8)
 static t_external_string const k_text_transform_button("skeleton_transformer_transform_button.misc");
-DATA(0x00ac3cb0)
+DATA_AT(0x00ac3cb0)
 static t_external_string const k_text_max_button("skeleton_transformer_max_button.misc");
 
-DATA(0x009941f8)
+DATA_AT(0x009941f8)
 static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}},
 	{{0, 0}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 1}, {0, 2}},
@@ -68,7 +68,7 @@ static t_ring_place const k_ring_places[][t_creature_array::k_size] = {
 	{{0, 0}, {2, 0}, {0, 1}, {2, 1}, {0, 1}, {2, 2}, {1, 2}},
 };
 
-DATA(0x00a8133c)
+DATA_AT(0x00a8133c)
 static char const* k_ring_names[k_ring_rows][k_ring_columns] = {
 	{"top_left",    "top",    "top_right"   },
 	{"left",        "middle", "right"       },

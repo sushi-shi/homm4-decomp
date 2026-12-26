@@ -7,7 +7,7 @@
 
 #include "elements_of.h"
 
-DATA(0x00996924)
+DATA_AT(0x00996924)
 int const k_transition_coordinates[][3] = {
 	{ 96, 0, 33 }, { 160, 0, 201 }, { 224, 0, 30 }, { 288, 0, 3333 },
 	{ 416, 0, 1233 }, { 480, 0, 300 }, { 544, 0, 300 }, { 64, 16, 3000 },
@@ -78,7 +78,7 @@ int const k_transition_coordinates[][3] = {
 };
 
 // The codes that the masks of a set exist for.
-DATA(0x0099756c)
+DATA_AT(0x0099756c)
 static int const k_ocean_transition_codes[] = {
 	33, 30, 300, 3000, 3300, 3102, 3023, 2310, 3, 1003, 2, 2000,
 	21, 330, 3003, 20, 200, 3103, 31, 210, 1000, 2010, 230, 1002,
@@ -86,7 +86,7 @@ static int const k_ocean_transition_codes[] = {
 	100, 2300, 3100, 3002, 1020, 1023, 2330, 231, 4, 40, 400, 4000
 };
 
-DATA(0x0099762c)
+DATA_AT(0x0099762c)
 static int const k_land_transition_codes[] = {
 	201, 3333, 1233, 1010, 212, 103, 1203, 1030, 312, 121, 3123, 2020,
 	2101, 2121, 2021, 302, 2301, 3330, 1210, 3020, 1012, 3303, 1202, 1230,
@@ -95,7 +95,7 @@ static int const k_land_transition_codes[] = {
 	4000
 };
 
-DATA(0x009976f0)
+DATA_AT(0x009976f0)
 static int const k_river_transition_codes[] = {
 	201, 1233, 1010, 212, 103, 1203, 1030, 312, 121, 3123, 2020, 2101,
 	2121, 2010, 2021, 302, 1200, 120, 12, 2301, 3330, 1210, 3020, 1012,
@@ -152,9 +152,9 @@ bool is_ocean_transition_code(int code)
 VA(0x008c4ca0, 0x9e)
 bool is_land_transition_code(int code)
 {
-	DATA(0x00ad1b54)
+	DATA_AT(0x00ad1b54)
 	static bool s_is_land_transition_code[k_transition_code_count];
-	DATA(0x00ad1d5d)
+	DATA_AT(0x00ad1d5d)
 	static bool s_is_land_initialized = false;
 
 	if (!s_is_land_initialized)

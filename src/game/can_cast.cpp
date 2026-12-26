@@ -13,50 +13,50 @@
 #include "spell_properties.h"
 #include "town_properties.h"
 
-DATA(0x00aa60c8)
+DATA_AT(0x00aa60c8)
 static t_external_string const k_text_spell_protects("spell_protects.spell_name");
-DATA(0x00aa60b0)
+DATA_AT(0x00aa60b0)
 static t_external_string const k_text_is_immune_to_magic("immune_to_magic.is.spells");
-DATA(0x00aa6098)
+DATA_AT(0x00aa6098)
 static t_external_string const k_text_are_immune_to_magic("immune_to_magic.are.spells");
-DATA(0x00aa6080)
+DATA_AT(0x00aa6080)
 static t_external_string const k_text_is_immune_to_fire("immune_to_fire.is.spells");
-DATA(0x00aa6068)
+DATA_AT(0x00aa6068)
 static t_external_string const k_text_are_immune_to_fire("immune_to_fire.are.spells");
-DATA(0x00aa6050)
+DATA_AT(0x00aa6050)
 static t_external_string const k_text_is_immune_to_cold("immune_to_cold.is.spells");
-DATA(0x00aa6038)
+DATA_AT(0x00aa6038)
 static t_external_string const k_text_are_immune_to_cold("immune_to_cold.are.spells");
-DATA(0x00aa6020)
+DATA_AT(0x00aa6020)
 static t_external_string const k_text_is_immune_to_harmful("immune_to_harm.is.spells");
-DATA(0x00aa6008)
+DATA_AT(0x00aa6008)
 static t_external_string const k_text_are_immune_to_harmful("immune_to_harm.are.spells");
-DATA(0x00aa5ff0)
+DATA_AT(0x00aa5ff0)
 static t_external_string const k_text_is_immune_to_spell("immune_to_spell.is.spells");
-DATA(0x00aa5fd8)
+DATA_AT(0x00aa5fd8)
 static t_external_string const k_text_are_immune_to_spell("immune_to_spell.are.spells");
-DATA(0x00aa5fc0)
+DATA_AT(0x00aa5fc0)
 static t_external_string const k_text_not_mechanical("not_mechanical.spells");
-DATA(0x00aa5fa8)
+DATA_AT(0x00aa5fa8)
 static t_external_string const k_text_not_undead("not_undead.spells");
-DATA(0x00aa5f90)
+DATA_AT(0x00aa5f90)
 static t_external_string const k_text_not_elemental("not_elemental.spells");
-DATA(0x00aa5f78)
+DATA_AT(0x00aa5f78)
 static t_external_string const k_text_no_effect("no_effect.spells");
-DATA(0x00aa5f60)
+DATA_AT(0x00aa5f60)
 static t_external_string const k_text_not_illusion("not_illusion.misc");
 // Dead in retail (never used): the next three texts.
-DATA(0x00aa5f48)
+DATA_AT(0x00aa5f48)
 static t_external_string const k_text_protected("protected.spells");
-DATA(0x00aa5f30)
+DATA_AT(0x00aa5f30)
 static t_external_string const k_text_is_immune_to_type("immune_to_type.is.spells");
-DATA(0x00aa5f18)
+DATA_AT(0x00aa5f18)
 static t_external_string const k_text_are_immune_to_type("immune_to_type.are.spells");
-DATA(0x00aa5f00)
+DATA_AT(0x00aa5f00)
 static t_external_string const k_text_artifact_protection("artifact_protection.misc");
-DATA(0x00aa5ee8)
+DATA_AT(0x00aa5ee8)
 static t_external_string const k_text_is_peaceful("peaceful.is.spells");
-DATA(0x00aa5ed0)
+DATA_AT(0x00aa5ed0)
 static t_external_string const k_text_are_peaceful("peaceful.are.spells");
 
 inline void set_help(std::string* help, std::string const& text)
@@ -91,37 +91,37 @@ bool check_song_of_peace(t_combat_creature const& caster, t_spell spell, std::st
 	return false;
 }
 
-DATA(0x00aa5eb8)
+DATA_AT(0x00aa5eb8)
 static t_external_string const k_text_blessing("blessing.spells");
-DATA(0x00aa5ea0)
+DATA_AT(0x00aa5ea0)
 static t_external_string const k_text_curse("curse.spells");
-DATA(0x00aa5e88)
+DATA_AT(0x00aa5e88)
 static t_external_string const k_text_cannot_sacrifice_hypnotized("cannot_sacrifice_hypnotized.spells");
-DATA(0x00aa5e70)
+DATA_AT(0x00aa5e70)
 static t_external_string const k_text_has_no_blessings("no_blessings.has.spells");
-DATA(0x00aa5e58)
+DATA_AT(0x00aa5e58)
 static t_external_string const k_text_have_no_blessings("no_blessings.have.spells");
-DATA(0x00aa5e40)
+DATA_AT(0x00aa5e40)
 static t_external_string const k_text_has_no_curses("no_curses.has.spells");
-DATA(0x00aa5e28)
+DATA_AT(0x00aa5e28)
 static t_external_string const k_text_have_no_curses("no_curses.have.spells");
-DATA(0x00aa5e10)
+DATA_AT(0x00aa5e10)
 static t_external_string const k_text_has_no_spells("no_spells.has.spells");
-DATA(0x00aa5df8)
+DATA_AT(0x00aa5df8)
 static t_external_string const k_text_have_no_spells("no_spells.have.spells");
-DATA(0x00aa5de0)
+DATA_AT(0x00aa5de0)
 static t_external_string const k_text_permanently_dead("permanently_dead.spells");
-DATA(0x00aa5dc8)
+DATA_AT(0x00aa5dc8)
 static t_external_string const k_text_not_dead_are("not_dead.are.spells");
-DATA(0x00aa5db0)
+DATA_AT(0x00aa5db0)
 static t_external_string const k_text_is_not_dead("not_dead.is.spells");
-DATA(0x00aa5d98)
+DATA_AT(0x00aa5d98)
 static t_external_string const k_text_no_room("no_room.spells");
-DATA(0x00aa5d80)
+DATA_AT(0x00aa5d80)
 static t_external_string const k_text_too_strong("too_strong.spells");
-DATA(0x00aa5d68)
+DATA_AT(0x00aa5d68)
 static t_external_string const k_text_create_illusion("create_illusion.spells");
-DATA(0x00aa5d50)
+DATA_AT(0x00aa5d50)
 static t_external_string const k_text_cant_affect_heroes("cant_affect_heroes.misc");
 
 VA(0x005b1ed0, 0x296)
@@ -153,15 +153,15 @@ bool check_illusion(t_abstract_combat_creature const& caster, t_spell spell, t_a
 	return true;
 }
 
-DATA(0x00aa5d38)
+DATA_AT(0x00aa5d38)
 static t_external_string const k_text_evil_only("evil_only.spells");
-DATA(0x00aa5d20)
+DATA_AT(0x00aa5d20)
 static t_external_string const k_text_drink("drink.spells");
-DATA(0x00aa5d08)
+DATA_AT(0x00aa5d08)
 static t_external_string const k_text_exists("exists.spells");
-DATA(0x00aa5cf0)
+DATA_AT(0x00aa5cf0)
 static t_external_string const k_text_already_has_ability("already_has_ability.misc");
-DATA(0x00aa5cd8)
+DATA_AT(0x00aa5cd8)
 static t_external_string const k_text_already_have_ability("already_have_ability.misc");
 
 VA(0x005b26c0, 0xba)
@@ -186,27 +186,27 @@ bool check_steal_enchantment(t_combat_creature const& caster, t_spell spell)
 	return false;
 }
 
-DATA(0x00aa5cc0)
+DATA_AT(0x00aa5cc0)
 static t_external_string const k_text_cannot_steal_has("cannot_steal.has.spells");
-DATA(0x00aa5ca8)
+DATA_AT(0x00aa5ca8)
 static t_external_string const k_text_cannot_steal_have("cannot_steal.have.spells");
-DATA(0x00aa5c90)
+DATA_AT(0x00aa5c90)
 static t_external_string const k_text_only_summoned("only_summoned.spells");
-DATA(0x00aa5c78)
+DATA_AT(0x00aa5c78)
 static t_external_string const k_text_are_not_wounded("not_wounded.are.spells");
-DATA(0x00aa5c60)
+DATA_AT(0x00aa5c60)
 static t_external_string const k_text_is_not_wounded("not_wounded.is.spells");
-DATA(0x00aa5c48)
+DATA_AT(0x00aa5c48)
 static t_external_string const k_text_banish_too_weak("banish_too_weak.misc");
-DATA(0x00aa5c30)
+DATA_AT(0x00aa5c30)
 static t_external_string const k_text_not_summoned("not_summoned.misc");
-DATA(0x00aa5c18)
+DATA_AT(0x00aa5c18)
 static t_external_string const k_text_not_spellcaster("not_spellcaster.misc");
-DATA(0x00aa5c00)
+DATA_AT(0x00aa5c00)
 static t_external_string const k_text_flyers_only("flyers_only.spells");
-DATA(0x00aa5be8)
+DATA_AT(0x00aa5be8)
 static t_external_string const k_text_has_no_spell_points("no_spell_points.has.spells");
-DATA(0x00aa5bd0)
+DATA_AT(0x00aa5bd0)
 static t_external_string const k_text_have_no_spell_points("no_spell_points.have.spells");
 
 VA(0x005b3b40, 0x157)
@@ -849,9 +849,9 @@ bool can_affect(t_combat_creature const& caster, t_spell spell, t_combat_creatur
 	return can_affect(&caster, spell, target, 0);
 }
 
-DATA(0x00aa5bb8)
+DATA_AT(0x00aa5bb8)
 static t_external_string const k_text_is_cowardly("cowardly.is.spells");
-DATA(0x00aa5ba0)
+DATA_AT(0x00aa5ba0)
 static t_external_string const k_text_are_cowardly("cowardly.are.spells");
 
 VA(0x005b6610, 0x538)
@@ -878,7 +878,7 @@ std::string replace_spell_keywords(std::string const& text, t_combat_creature co
 	return replacer(text);
 }
 
-DATA(0x00aa5b88)
+DATA_AT(0x00aa5b88)
 extern t_external_string const k_text_cannot_see("cannot_see.spells");
 
 static bool can_see(t_combat_creature const& caster, t_spell spell, t_combat_creature const& target, std::string* help)
@@ -906,7 +906,7 @@ bool check_line_of_sight(t_combat_creature const& caster, t_spell spell, t_comba
 	return false;
 }
 
-DATA(0x00aa5b70)
+DATA_AT(0x00aa5b70)
 extern t_external_string const k_text_cannot_see_cell("cannot_see_cell.spells");
 
 VA(0x005b6f10, 0x23b)
@@ -922,9 +922,9 @@ bool check_line_of_sight(t_combat_creature const& caster, t_spell spell, t_map_p
 	return false;
 }
 
-DATA(0x00aa5b58)
+DATA_AT(0x00aa5b58)
 extern t_external_string const k_text_no_enemies("no_enemies.spells");
-DATA(0x00aa5b40)
+DATA_AT(0x00aa5b40)
 extern t_external_string const k_text_cast_spell("cast_spell.spells");
 
 VA(0x005b7370, 0x1d9)
@@ -950,7 +950,7 @@ bool contains_enemies(t_combat_creature const& caster, t_spell spell, t_combat_c
 	return result;
 }
 
-DATA(0x00aa5b28)
+DATA_AT(0x00aa5b28)
 static t_external_string const k_text_cast_on("cast_on.spells");
 
 static bool check_target_ownership(t_combat_creature const& caster, t_spell spell, t_combat_creature const& target,

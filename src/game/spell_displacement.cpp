@@ -48,10 +48,10 @@ protected:
 	int                           m_cursor_direction;
 }; // SIZE(t_spell_displacement, 0xcc)
 
-DATA(0x00ac71b0)
+DATA_AT(0x00ac71b0)
 static t_combat_spell_registration<t_spell_displacement> const k_displacement_registration(k_spell_displacement);
 
-DATA(0x00ac7130)
+DATA_AT(0x00ac7130)
 static t_bitmap_group_cache const k_arrow_cursors[] = {
 	t_bitmap_group_cache("cursor.combat.arrow.northeast"),
 	t_bitmap_group_cache("cursor.combat.arrow.east_northeast"),
@@ -163,7 +163,7 @@ void t_spell_displacement::displace(t_counted_ptr<t_combat_creature> target, t_c
 	target->set_animation(animation);
 }
 
-DATA(0x00ac7100)
+DATA_AT(0x00ac7100)
 static t_combat_actor_model_cache_set k_models("spells.displacement");
 
 VA(0x008604e0, 0x430)

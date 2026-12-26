@@ -1,7 +1,8 @@
 """homm4.build.build - compile, compare and print scores. Writes only build/.
 
   homm4 build --fast U [U...]   the named units: MAX movements against the ledger, and
-                                what keeps their functions from being compared
+                                what keeps their functions from being compared, and marks of the type information that
+                                differ from the original's: marks.py
   homm4 build                   every unit of config/units.toml, then the table of scores
 
 `homm4 configure --help` shows the stages.
@@ -12,7 +13,7 @@ import argparse
 import re
 import subprocess
 
-from homm4.build import configure
+from homm4.build import configure, marks
 from homm4.cleanliness import debt
 from homm4.compare import normalize
 from homm4.compile import claim_comments
@@ -77,6 +78,8 @@ def main(argv: list[str] | None = None) -> int:
     status.movements(units)
     for unit in units:
         findings(unit)
+        for line in marks.wrong(unit):
+            print(f"[build]   {line}")
     for line in debt.devices(units):
         print(f"[build] {line}")
     return 0

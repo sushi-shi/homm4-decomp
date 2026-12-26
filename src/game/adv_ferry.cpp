@@ -21,7 +21,7 @@
 
 namespace
 {
-	DATA(0x00a8f00c)
+	DATA_AT(0x00a8f00c)
 	t_object_registration<t_adv_ferry> g_adv_ferry_registration(k_adv_object_ferry);
 }
 

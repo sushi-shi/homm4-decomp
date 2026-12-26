@@ -312,7 +312,7 @@ int t_abstract_tile_vertex::compute_default_light()
 VA(0x00414390, 0xcb)
 int compute_edge_light(int left_height, int right_height)
 {
-	DATA(0x009709d0)
+	DATA_AT(0x009709d0)
 	static double const k_pi = 3.14159265358979323846;
 	static double const k_minimum_angle = k_pi / 2.0;
 	static double const k_full_angle = k_pi * 2.0;

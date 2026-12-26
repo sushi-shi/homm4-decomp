@@ -10,7 +10,7 @@ namespace
 	int const k_price = 2000;
 	int const k_subtype = 4;
 
-	DATA(0x00abde30)
+	DATA_AT(0x00abde30)
 	t_object_registration<t_library> const k_registration(k_adv_object_school, k_subtype);
 }
 

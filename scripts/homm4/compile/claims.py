@@ -15,7 +15,7 @@ definition, and hashes the definition's tokens for the ledger.
     kind  function  a definition in our sources (`rva` is `-` when it claims none)
           init      a static initializer, `_$E12`: the n-th of the object is the n-th that the
                     executable's initializer table lists for the unit
-          data      DATA(0x...) above a variable
+          data      DATA_AT(0x...) above a variable
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ from homm4.core.project import ROOT, sources
 CLAIMS = ROOT / "build/gen/claims"
 HEADER = ["rva", "size", "name", "kind", "file", "line", "hash"]
 #: Macros of include/game/va.h that stand above a definition.
-MACROS = {"VA", "DATA"}
+MACROS = {"VA", "DATA_AT"}
 
 
 class Definition(NamedTuple):
@@ -228,7 +228,7 @@ def initializer_rows(unit: str, object_: coff.Coff) -> list[list[object]]:
 
 
 def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[list[object]]:
-    """DATA(address) above a variable: the object's symbol with that identifier.
+    """DATA_AT(address) above a variable: the object's symbol with that identifier.
     A static of a function is called _?s_instance@?1??get@...: the name, then the function's.
     In a constructor it is _?s_instance@?1???0t_table@...: ?0 and the class, in a destructor ?1.
     `files` have functions in the object. Of a header that is only `reached` every inline function may be expanded, and its
@@ -244,7 +244,7 @@ def data_rows(object_: coff.Coff, files: set[Path], reached: set[Path]) -> list[
     rows = []
     for path in sorted(files | reached):
         text = tokens(path)
-        for at in text.of("DATA"):
+        for at in text.of("DATA_AT"):
             (_, address), = text.claims(at)[0]
             words = []
             for token in text.items[text.claims(at)[1]:]:

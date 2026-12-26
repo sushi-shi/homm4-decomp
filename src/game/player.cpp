@@ -38,14 +38,14 @@
 #include <limits>
 #include <string.h>
 
-DATA(0x00ac1400)
+DATA_AT(0x00ac1400)
 extern t_external_string const k_player_income_text("player_income.text");
 
 static int const k_replay_shroud_block_size = 2000;
 static int const k_replay_terrain_block_size = 8000;
 
 // What a player starts with: the first table for the players, the second for the computer.
-DATA(0x0098e9e8)
+DATA_AT(0x0098e9e8)
 static int const k_initial_budget[2][k_difficulty_count][k_material_count] =
 {
 	{
@@ -1688,7 +1688,7 @@ void t_player::eliminate()
 
 // By the size of the map, and by how strong the winner was: up to a third, a half, two thirds, one
 // and one and a half times the loser.
-DATA(0x0098eb00)
+DATA_AT(0x0098eb00)
 static int const k_victory_points[k_map_size_count][5] =
 {
 	{ 60, 40, 30, 20, 10 },

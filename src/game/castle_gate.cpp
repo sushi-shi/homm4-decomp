@@ -20,13 +20,13 @@
 
 static int const k_file_version = 0;
 
-DATA(0x0097ec20)
+DATA_AT(0x0097ec20)
 static int const k_hit_points[k_town_image_level_count] = {0, 50, 100, 150};
 // The most that a single blow takes off.
-DATA(0x0097ec30)
+DATA_AT(0x0097ec30)
 static int const k_maximum_damage[k_town_image_level_count] = {0, 50, 50, 50};
 
-DATA(0x00a5d880)
+DATA_AT(0x00a5d880)
 static char const* k_damage_keyword[] = {"destroyed", "heavy_damage", "light_damage", "intact"};
 
 VA(0x005bf820, 0x17d)
@@ -148,7 +148,7 @@ void t_castle_gate::apply_damage(t_battlefield& battlefield, bool show)
 VA(0x005c0490, 0x1e9)
 void t_castle_gate::start_animation(t_battlefield& battlefield, t_gate_animation animation, t_handler handler)
 {
-	DATA(0x00aa61d8)
+	DATA_AT(0x00aa61d8)
 	static t_gate_sound_set const sounds("open");
 
 	m_animation = animation;
@@ -327,9 +327,9 @@ void t_castle_gate::remove(t_battlefield& battlefield)
 VA(0x005c0d10, 0x2ad)
 void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_message const& message)
 {
-	DATA(0x00aa6198)
+	DATA_AT(0x00aa6198)
 	static t_gate_sound_set const flinch_sounds("flinch");
-	DATA(0x00aa6160)
+	DATA_AT(0x00aa6160)
 	static t_gate_sound_set const destruction_sounds("die");
 
 	if (get_new_damage() >= get_total_hits())
@@ -338,7 +338,7 @@ void t_castle_gate::flinch(t_combat_creature const& attacker, t_combat_action_me
 		flinch_sounds.play(m_town_type);
 }
 
-DATA(0x00aa6148)
+DATA_AT(0x00aa6148)
 static t_external_string const k_text_gate("gate.misc");
 
 VA(0x005c10f0, 0x14b)

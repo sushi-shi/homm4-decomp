@@ -24,9 +24,9 @@ int return_zero()
 // static here. A static buffer would stay as well if a function used it that the linker left out.
 // Version 2.2 has both, with the same size, and the initializer of the pool; the versions before
 // have none of the three, nor has the debug build.
-DATA(0x00a73248)
+DATA_AT(0x00a73248)
 static int (*g_unused_function)() = return_zero;
-DATA(0x00abe878)
+DATA_AT(0x00abe878)
 char g_unused_buffer[4104];
 
 // Makes the default pool before anything else needs memory.
@@ -37,7 +37,7 @@ static int initialize_default_pool()
 	return 0;
 }
 
-DATA(0x00abe874)
+DATA_AT(0x00abe874)
 static int g_default_pool_initializer = initialize_default_pool();
 
 // Only does something in the version of the library that looks for errors.

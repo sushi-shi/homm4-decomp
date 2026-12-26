@@ -31,7 +31,7 @@ namespace
 		t_map_renderer*                                m_map_renderer;
 	};
 
-	DATA(0x00988218)
+	DATA_AT(0x00988218)
 	char const k_file_name[] = "entire_map.bmp";
 	int const  k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
 

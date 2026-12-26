@@ -31,19 +31,19 @@ extern t_animation_cache const k_spell_cursor;
 int const k_view_margin = 256;      // what is nearer to the edge of the window does not count as visible
 int const k_minimum_view_size = 64; // that is left of a small window
 
-DATA(0x00a99458)
+DATA_AT(0x00a99458)
 static t_bitmap_group_cache const k_boat_activate_cursor("cursor.boat_activate");
-DATA(0x00a99450)
+DATA_AT(0x00a99450)
 static t_bitmap_group_cache const k_activate_cursor("cursor.activate");
-DATA(0x00a99448)
+DATA_AT(0x00a99448)
 static t_bitmap_group_cache const k_anchor_cursor("cursor.anchor");
-DATA(0x00a99440)
+DATA_AT(0x00a99440)
 static t_bitmap_group_cache const k_attack_cursor("cursor.attack");
-DATA(0x00a99438)
+DATA_AT(0x00a99438)
 static t_bitmap_group_cache const k_boat_move_cursor("cursor.boat_move");
-DATA(0x00a99430)
+DATA_AT(0x00a99430)
 static t_bitmap_group_cache const k_move_cursor("cursor.move");
-DATA(0x00a99428)
+DATA_AT(0x00a99428)
 static t_bitmap_group_cache const k_exchange_cursor("cursor.exchange");
 
 VA(0x004f4b60, 0x4c9)
@@ -242,9 +242,9 @@ void t_adventure_map_window::left_double_click(t_mouse_event const& event)
 		object->left_double_click(event, m_frame);
 }
 
-DATA(0x00a99410)
+DATA_AT(0x00a99410)
 static t_external_string const k_off_the_map("off_the_map.description");
-DATA(0x00a993f8)
+DATA_AT(0x00a993f8)
 static t_external_string const k_unexplored_text("unexplored.description");
 
 VA(0x004f64b0, 0x2ad)
@@ -637,9 +637,9 @@ bool t_adventure_map_window::is_visible(t_level_map_point_2d const& point) const
 VA(0x004f7840, 0x667)
 std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 {
-	DATA(0x00a993e0)
+	DATA_AT(0x00a993e0)
 	static t_external_string const k_coordinates("adventure_coordinates.misc");
-	DATA(0x00a993c8)
+	DATA_AT(0x00a993c8)
 	static t_external_string const k_unexplored("unexplored.misc");
 	std::string                    result;
 	std::string                    coordinates;

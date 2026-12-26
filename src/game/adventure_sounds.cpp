@@ -68,7 +68,7 @@ namespace
 		std::vector<t_adv_object_sound> m_sounds;
 	};
 
-	DATA(0x00a998d0)
+	DATA_AT(0x00a998d0)
 	std::string adventure_sounds[k_adventure_sound_count] = {
 		"miscellaneous.town_build", "miscellaneous.dig",        "miscellaneous.flag_mine",   "miscellaneous.pick_up.01",
 		"miscellaneous.pick_up.02", "miscellaneous.pick_up.03", "miscellaneous.pick_up.04",  "miscellaneous.pick_up.05",
@@ -76,7 +76,7 @@ namespace
 	};
 
 	// Retail bug: the name of the sound of a magi has a space at the end. Nothing asks for it.
-	DATA(0x00a996b0)
+	DATA_AT(0x00a996b0)
 	std::string dialog_sounds[k_dialog_sound_count] = {
 		"dialogue.abandoned_mine",   "dialogue.artifact",      "dialogue.creature_bank",  "dialogue.experience",
 		"dialogue.kingdom_overview", "dialogue.level_up",      "dialogue.luck",           "dialogue.magi ",
@@ -89,7 +89,7 @@ namespace
 		"combat.start",              "cyclops.melee"
 	};
 
-	DATA(0x00a996a0)
+	DATA_AT(0x00a996a0)
 	t_managed_sound_list active_sounds;
 }
 
@@ -169,9 +169,9 @@ namespace
 VA(0x005020a0, 0x1a8)
 t_cached_ptr<t_sound> get_adventure_sound(t_adventure_sound_type type)
 {
-	DATA(0x00a99640)
+	DATA_AT(0x00a99640)
 	static t_sound_cache adventure_sound_caches[k_adventure_sound_count];
-	DATA(0x00a99988)
+	DATA_AT(0x00a99988)
 	static bool adventure_sounds_are_set = false;
 
 	if (!adventure_sounds_are_set)
@@ -189,9 +189,9 @@ t_cached_ptr<t_sound> get_adventure_sound(t_adventure_sound_type type)
 VA(0x005022a0, 0x1a8)
 t_cached_ptr<t_sound> get_dialog_sound(t_dialog_sound_type type)
 {
-	DATA(0x00a99528)
+	DATA_AT(0x00a99528)
 	static t_sound_cache dialog_sound_caches[k_dialog_sound_count];
-	DATA(0x00a99989)
+	DATA_AT(0x00a99989)
 	static bool dialog_sounds_are_set = false;
 
 	if (!dialog_sounds_are_set)
@@ -297,7 +297,7 @@ t_adv_object_sounds::t_adv_object_sounds()
 VA(0x00502fc0, 0x14e)
 t_cached_ptr<t_sound> get_adventure_sound(t_qualified_adv_object_type const& type)
 {
-	DATA(0x00a99510)
+	DATA_AT(0x00a99510)
 	static t_adv_object_sounds object_sounds;
 
 	return object_sounds.get_sound(type);
@@ -309,11 +309,11 @@ t_cached_ptr<t_sound> get_adventure_sound(t_qualified_adv_object_type const& typ
 VA(0x00503220, 0x217)
 void handle_adventure_sound_minimization(bool minimized)
 {
-	DATA(0x00a99500)
+	DATA_AT(0x00a99500)
 	static t_sound_cache music;
-	DATA(0x00a9998a)
+	DATA_AT(0x00a9998a)
 	static bool was_minimized = false;
-	DATA(0x00a9998b)
+	DATA_AT(0x00a9998b)
 	static bool music_was_stopped = false;
 
 	if (!minimized && !was_minimized)

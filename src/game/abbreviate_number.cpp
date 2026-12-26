@@ -6,7 +6,7 @@
 #include "font.h"
 #include "format_string.h"
 
-DATA(0x00970358)
+DATA_AT(0x00970358)
 static char const* const k_suffixes[] = { "", "k", "M", "G" };
 
 int const k_suffix_count = ELEMENTS_OF(k_suffixes);

@@ -27,7 +27,7 @@ namespace
 {
 	int const k_random_map_version = 1;
 
-	DATA(0x00971d48)
+	DATA_AT(0x00971d48)
 	char const* const k_model_names[k_primary_skill_count] = {
 		"Scholars.Tactician",
 		"Scholars.Combat",

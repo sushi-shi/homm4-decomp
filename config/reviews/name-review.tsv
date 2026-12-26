@@ -9674,6 +9674,7 @@ member	t_transformer_window_item::inset	include/game/skeleton_transformer_window
 member	t_transformer_window_item::number	include/game/skeleton_transformer_window.h	-
 member	t_transformer_window_item::portrait	include/game/skeleton_transformer_window.h	-
 member	t_skill::mastery	include/game/skill.h	-
+member	t_skill::type	include/game/skill.h	-
 member	t_skill_choice_dialog::m_bitmaps	include/game/skill_choice_dialog.h	-
 member	t_skill_choice_dialog::m_buttons	include/game/skill_choice_dialog.h	-
 member	t_skill_choice_dialog::m_choice	include/game/skill_choice_dialog.h	get_choice

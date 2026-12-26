@@ -9,9 +9,9 @@ The notes come from the ledger, `config/inlines/read/FILE.tsv`. Write one with `
 | --- | ---: |
 | equal to 2002: the size and every call | 10,261 |
 | changed by Complete, or in the branch of 2002 alone: compiled so it was equal, or the difference is accounted for | 1,060 |
-| open: looked at, with an idea that nobody compiled | 205 |
+| open: looked at, with an idea that nobody compiled | 204 |
 | open: never looked at | 2 |
-| open: tried out, no idea left | 67 |
+| open: tried out, no idea left | 68 |
 | of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) | 10 |
 | of all these, with other parameters or another result in 2002: 79 equal, 213 changed by Complete, 55 open (1 never looked at) | 347 |
 | made by the compiler for a class that differs, [no reason written](#made-by-the-compiler) | 4 |
@@ -37,7 +37,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 | Unit | Equal | Changed by Complete | Open | Ideas | Never | Tried |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [adventure_frame](#adventure_frame) | 75 | 46 | 21 | 14 | 0 | 7 |
+| [adventure_frame](#adventure_frame) | 75 | 46 | 21 | 13 | 0 | 8 |
 | [battlefield](#battlefield) | 201 | 51 | 21 | 14 | 0 | 7 |
 | [adventure_ai](#adventure_ai) | 134 | 19 | 14 | 12 | 1 | 1 |
 | [adventure_map](#adventure_map) | 259 | 44 | 9 | 8 | 0 | 1 |
@@ -79,7 +79,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 | [kingdom_overview_window](#kingdom_overview_window) | 28 | 13 | 2 | 2 | 0 | 0 |
 | [mage_guild_window](#mage_guild_window) | 19 | 1 | 2 | 1 | 0 | 1 |
 | [map_renderer](#map_renderer) | 205 | 12 | 2 | 1 | 0 | 1 |
-| [player](#player) | 84 | 25 | 2 | 2 | 0 | 0 |
+| [player](#player) | 81 | 25 | 2 | 2 | 0 | 0 |
 | [quest_site](#quest_site) | 45 | 7 | 2 | 2 | 0 | 0 |
 | [report_combat_results](#report_combat_results) | 8 | 8 | 2 | 0 | 0 | 2 |
 | [script_increase_experience](#script_increase_experience) | 0 | 4 | 2 | 2 | 0 | 0 |
@@ -176,6 +176,7 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 
 - **tried** `t_adventure_frame::do_end_turn(bool)`<br>adventure_frame.cpp; 0x489 bytes, there 0x219; 60 calls, there 43; other parameters in 2002; ?, signature, class, frame; unchanged in: 2.2<br>tried 2026-12-25: compiled as one loop for all players: end of the turn, both selections cleared, update, next player; a computer plays and saves, a human gets the view, the turn and the saved game: all 43 calls at the same places, the function 2 bytes longer behind the last one; network, replay, timer and the test for retiring are Complete's; untried: none
 - **tried** `t_adventure_frame::menu_click(int)`<br>adventure_frame.cpp; 0x6ae bytes, there 0x5db; 76 calls, there 69; frame, class, ?, registers, signature, class and frame; unchanged in: -<br>read again 26 December: is_network as a local is proven by both compilers, which refuse the call in the condition; untried: none
+- **tried** `t_adventure_frame::dig()`<br>adventure_frame.cpp; 0x796 bytes, there 0x694; 100 calls, there 89; ?, frame; unchanged in: -<br>exact since 2026-12-26: adventure_frame.h reads stationary_adventure_object.h. The proof is not from here but from ten units that read adventure_frame.h first: in 2002 they have 3 numbers more in front of k_tile_size, the statics of adventure_object_memory_cache.h (2) and abstract_stationary_adv_object.h (1). They say a header with these three, not which: with owned_adv_object.h or abstract_stationary_adv_object.h alone dig has 99.98, together with the short functions of creature_array_window.h behind the class it is exact with each of them
 - **tried** `t_adventure_frame::new_campaign()`<br>adventure_frame.cpp; 0x206 bytes, there 0x133; 21 calls, there 17; ?, signature, registers; unchanged in: -<br>tried 2026-12-25: 2002 starts the campaign here: get_installed_expansion, the menu with the campaigns and new_expansion_campaign are Complete's; compiled with a counted pointer to the map that start_new_campaign fills, then start_new_game as in new_scenario: everything equal but for the copy of the pointer for start_new_game, which 2002 does not make (one call, 17 bytes); untried: none
 - **tried** `t_adventure_frame::autosave_game()`<br>adventure_frame.cpp; 0x48a bytes, there 0x49e; 65 calls, there 64; frame, signature, ?; unchanged in: 2.2<br>tried 2026-12-25: compiled with a plain pointer to the saved combat for write: 64 calls each; what is left is the frame alone: directory, this_turn and last_turn lie beyond 0x80 in 2002 (3 bytes at each use) and old_file too (three uses, 9 bytes, in one statement); untried: none
 - **tried** `t_adventure_frame::do_end_game_dialogs()`<br>adventure_frame.cpp; 0x3f5 bytes, there 0x449; 49 calls, there 54; ?, signature, frame; unchanged in: offsets in 2.2<br>tried 2026-12-25: compiled with the session as local pointer and as third argument of the new frame: 54 calls each; what is left is the frame alone: scores lies nearer (-3) and the map beyond 0x80 (3 at each of its uses); untried: none
@@ -186,7 +187,6 @@ A clue is a length that had one cause wherever somebody found it; `homm4 sema op
 - **ideas** `t_adventure_frame::key_down(t_key_event)`<br>adventure_frame.cpp; 0xef3 bytes, there 0xaf1; 179 calls, there 142; ?, signature, frame, registers; unchanged in: 2.2<br>tried 2026-12-25: without the chat and the replay 142 calls each. Left: at the head 10 bytes less in front of the first call and 9 more behind it (2002 tests a flag and calls a function with a truth value there; its name is not known); 2 bytes at select_town are its second argument, and the test for a network game at the cheats is of Complete. untried: the candidates for that function with a truth value (show_all and the like)
 - **ideas** `t_adventure_frame::net_async_drop_player(unsigned long)`<br>adventure_frame.cpp; 0xb5 bytes, there 0x273; 7 calls, there 34; ?; unchanged in: no address<br>tried 2026-12-25: not compiled in the form of 2002: 34 calls, 7 of ours; it looks for the player through the session and tells the others in a message of its own. untried: the loop over the players with *m_map->get_players()[i], which gives the 15 7 7 of the distances there
 - **ideas** `t_adventure_frame::t_adventure_frame(t_adventure_map *, t_window *)`<br>adventure_frame.cpp; 0x7dd bytes, there 0x651; 94 calls, there 74; other parameters in 2002; frame, ?, registers; clue: local; unchanged in: 2.2<br>tried 2026-12-25: the members and base classes of Complete taken out, the network session as third argument. Left: 16 bytes in front of the assignment of m_path_finder, 7 less and one call of 5 bytes at move_memory_window_to_front, 13 behind the animated cursor window. untried: the 5 bytes as a plain function without arguments (a call and nothing else), the 16 as a session that is kept like in the main menu
-- **ideas** `t_adventure_frame::dig()`<br>adventure_frame.cpp; 0x796 bytes, there 0x694; 100 calls, there 89; ?, frame; unchanged in: -<br>tried 2026-12-25: with the two skill cheats in front of their users and without their declarations dig loses mov esi, [esp+0x24] at +0x5dc (99.98); with either declaration it is exact, so the file is short of one name in front of dig; untried: a name, type or header that 2002 has there and we lack. from the question about the movement on every distance is that of 2002, with the calls through the army; the test for can_act and everything behind the last dialog (end of the game, continuous events) are Complete's; in front, 2002 has another call (35 bytes) between get_selected_army and get_position
 - **ideas** `t_adventure_frame::replay_turn()`<br>adventure_frame.cpp; 0x316 bytes, there 0x26b; 33 calls, there 29; ?, registers, frame, signature; unchanged in: 2.2<br>tried 2026-12-25: the test for can_act is of Complete; behind the test of m_replay_map 2002 makes the replay from the list of the events, and this part (250 bytes) is not compiled. untried: one test for replaying and a playback at its head, as replay_turn_finish has it in 2002
 - **ideas** `t_adventure_frame::net_send_full_update(unsigned long, bool)`<br>adventure_frame.cpp; 0x35e bytes, there 0x3aa; 38 calls; other parameters in 2002; frame, ?, signature, registers; unchanged in: 2.2<br>tried 2026-12-25: not compiled in the form of 2002, which sends the map with its own message structure (with its size) through the session; read by order of the calls only. untried: the send functions of main_menu in their form of 2002 (the session is known there) as a model
 - **ideas** `t_adventure_frame::net_map_replace(t_counted_ptr<t_network_message>)`<br>adventure_frame.cpp; 0x25e bytes, there 0x1f7; 37 calls, there 26; other parameters in 2002; ?, signature, registers; unchanged in: 2.2<br>tried 2026-12-25: not compiled in the form of 2002, which reads the map from its own message structure and knows no session change here; read by order of the calls only. untried: read_network_game with a pointer and a length, as main_menu has it in 2002

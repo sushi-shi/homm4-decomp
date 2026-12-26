@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
--::t_chain_bolt::get_next_target()	d7e006925379	equal to 2002 (0x304, 42 calls), compiled with random(targets.size()) for the generator of the battlefield: empty() for the question, the iterator declared behind the roll, and a loop over all with if (index-- <= 0) break; read from the distances alone (d b b c 15 c 9 25). index-- == 0 has the same length and is not exact in Complete
+-::t_chain_bolt::get_next_target()	d7e006925379	changed: Complete rolls with the generator of the battlefield; compiled with random(targets.size()) in its place: equal to 2002 (0x304 bytes, 42 calls); before: equal to 2002 (0x304, 42 calls), compiled with random(targets.size()) for the generator of the battlefield: empty() for the question, the iterator declared behind the roll, and a loop over all with if (index-- <= 0) break; read from the distances alone (d b b c 15 c 9 25). index-- == 0 has the same length and is not exact in Complete
 -::t_chain_bolt::impact()	141ec91558bc	equal to 2002
 -::t_chain_bolt::operator()(t_window *)	18c7e5771c72	equal to 2002
 -::t_chain_bolt::t_chain_bolt(t_battlefield &, t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int, const t_combat_action_message &)	670ea45409d6	equal to 2002

@@ -6,8 +6,9 @@
 #include "button.h"
 #include "button_cache.h"
 #include "campaign_file_ref.h"
-#include "campaign_position_choice_dialog.h"
+// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
 #include "dialog_campaign.h"
+#include "campaign_position_choice_dialog.h"
 #include "dialog_campaign_selection.h"
 #include "enum_operators.h"
 #include "external_string.h"

@@ -1,5 +1,8 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
+class t_stationary_adventure_object;
+
 #include "dialog_altar.h"
 
 #include "adv_altar.h"

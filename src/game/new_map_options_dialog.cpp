@@ -6,6 +6,9 @@
 #include "bitmap_group_cache.h"
 #include "button_cache.h"
 #include "dialog_campaign.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information and the adjustors of this file stand in the original's order.
+#include "dialog_high_score.h"
 #include "enum_operators.h"
 #include "format_string.h"
 #include "handler.h"

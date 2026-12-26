@@ -1,5 +1,8 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
+class t_adventure_frame;
+
 #include "seminary_window.h"
 
 #include "adventure_frame.h"

@@ -7,7 +7,7 @@ says](../matching/README.md#what-the-order-of-code-and-data-says) and [A state o
 compiler](../matching/README.md#a-state-of-the-compiler).
 
 **The order is not all that is left.** With all functions, tables and variables in the original's order inside of their
-objects, LINK's own choice among equal functions is still right for only 475 of 919 (26 December 2026, `homm4 link --forced
+objects, LINK's own choice among equal functions is still right for only 475 of 919 (26 December 2026, `homm4 link --exact
 checksum,text,data`); pure chance gives 474. The list that LINK sorts for it is not the original's, and [functions that LINK
 dropped](dropped-functions.md) stand in that list, too. One wrong entry changes more than half of the choices, among shorter
 and longer functions alike, and with ten wrong entries no trace of the right order is left at any length. So nothing gets
@@ -18,11 +18,11 @@ All lists that differ from ours in one entry were calculated on 26 December 2026
 with another length or number of relocations for one (best 341), and 2,737,176 with one more function at the end of an object, of any
 length and number that occurs (best 331). So it takes more than one correction, and all pairs are too many to try: the search is
 closed. Four files of GameSpy's library are not known either, so the list cannot be completed from what is published, and [the
-forced link](../reference/forced-link.md) keeps telling LINK this choice.
+exact link](../reference/exact-link.md) keeps telling LINK this choice.
 
 **The order of the inline functions does not bring the exe nearer.** The debug map of 2002 has 336 inline functions of 66 units in
 another place than our objects (26 December 2026, 16:38). They are put right because 2002 proves them, not for the exe. For the
-objects of main 8ad804945 the forced link has to put 824 sections elsewhere ([by unit](order-of-sections.md)):
+objects of main 8ad804945 the exact link has to put 824 sections elsewhere ([by unit](order-of-sections.md)):
 
 | Sections | What decides their place |
 | --: | :-- |
@@ -64,7 +64,7 @@ The numbers are those of 26 December 2026, 11:00, calculated with a copy of the 
 | 32 bytes of filler too many | .text | LINK's choice among equal functions. With it they are gone, with the right order alone they stay |
 | 32 bytes too few in memory | .data | type information in another order needs less filler. In main bd5e080c2 four units, 8 bytes each: `adv_abandoned_mine`, `adv_artifact_pile`, `combat_actor_model_cache`, `scrollbar` |
 
-**Nothing else is left**, but for the code of SmartHeap and Miles, which comes out of the original in every link. Forced links of main
+**Nothing else is left**, but for the code of SmartHeap and Miles, which comes out of the original in every link. Exact links of main
 bd5e080c2, with one kind of decision left out after the other:
 
 | As in the original | .text | .data | Bytes wrong at the same offset |
@@ -148,7 +148,7 @@ calculated and compiled again: one unit for a name in one source, nearly all for
 
 A name with a witness is never touched, and no helper, type or call goes for an order.
 
-**Tried on a copy, 26 December 2026.** Steps 2 to 4 were begun for one state of the source and then left, because a forced link can
+**Tried on a copy, 26 December 2026.** Steps 2 to 4 were begun for one state of the source and then left, because an exact link can
 give the order for now. For 47 of the 127 wrong units one of the first 40 `#include`s that were tried gives everything, so choice
 2 of the list above carries far. For five of the open units there is a change, too (below). None of it holds for a later source: only
 the way does.
@@ -217,7 +217,7 @@ pairs right and changes no function of any unit. The rest of the unit, eight pai
 ## Tried in the source, and left to the table
 
 Decided on 26 December 2026: source that only fits an order goes out of the source, and the order of type information and adjustors
-inside an object stays with [the table of the forced link](../reference/forced-link.md). All of the forms below were in the source
+inside an object stays with [the table of the exact link](../reference/exact-link.md). All of the forms below were in the source
 for some hours, each with every function of its unit exact and no section left to move. They are listed so that nobody finds them
 again: each one is a choice among many states of the compiler's memory, and none says anything about the text of 2002.
 

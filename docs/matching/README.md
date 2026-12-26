@@ -355,6 +355,15 @@ in 1.1 of July 2002 and in Complete with one code had one text in between, and i
 the change can have come with the add-on. "No address" means that Complete copies the function into every caller. Then several forms
 can be equal to 2002, and the callers decide between them: compile the whole unit.
 
+So a note that says "changed by Complete" at a function that 1.1 has with Complete's code contradicts itself, unless the debug branch
+had a version of its own. Of eleven such rows four were source that we lacked, and each was a thing that leaves nothing in a release:
+an empty base, a copy that nothing reads, a block under `#ifdef _DEBUG`, and a call of ours that 2002 does not have.
+
+**The same function in another place.** Complete moved functions to other units and classes, and the comparison pairs by the whole name.
+So "only in Complete" can be wrong: look for the bare name in `config/symbols/shapes.tsv` first. `t_cloud_animation` stands in the
+unnamed namespace of `fireball` there, `t_scroll_window` is the class `t_day_scroll` of `adventure_frame`, and `sum_land_transitions`
+takes a `t_adventure_tile` in `adventure_map`. Two of the three then showed a form that ours did not have.
+
 **Four witnesses.** The size and the calls are not all that the map says.
 
 | Witness | What it decides | Command |
@@ -390,6 +399,10 @@ with `int const k_light_range = k_maximum_light - k_minimum_light;`.
 | 3 or 6 bytes in front of the first call, the rest is equal | a second variable where ours changes the first in its place | `get_depth` |
 | some bytes between a constructor and the call that takes the object | the object is a temporary in the call, `f(a, b, t_x(new t_y))` | constructor of `t_abstract_town` |
 | two distances of the same length at different calls | two declarations change places. Compare what stands at one distance, not what has one name | `t_minor_type_strings::get_string` |
+| 3 bytes at the first use of a parameter in a constructor | the member that was set from it: `m_actor.f()` for `actor.f()` | constructor of `t_cloud_animation` |
+| 2 bytes behind each condition of a loop | `continue;` where ours holds the rest of the loop in a block | `sum_land_transitions` |
+| 8 bytes and a call at the start of a constructor | a base class with an empty constructor, `t_uncopyable` | constructor of `t_adventure_enemy_marker` |
+| 11 bytes behind a call that returns a reference or an iterator | a copy of an 8-byte struct that nothing reads | `t_resource_file_dir::allocate` |
 | several forms are equal | the caller that has a copy of the function decides | `number_needs_decimal` |
 
 If only the name of a constant differs in Complete after such a change, look into `config/retail/names.tsv`: we named the constant after

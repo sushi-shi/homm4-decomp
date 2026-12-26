@@ -287,11 +287,11 @@ void t_spellbook_window::adventure_spells_click(t_button* button)
 VA(0x0086a650, 0x15f)
 void t_spellbook_window::all_spells_click(t_button* button)
 {
-	// Chosen for the match, not proven: 2002 has 12 bytes in its frame here that nothing reads; the
-	// names are ours.
-	int row;
-	int column;
-	int i;
+	// Chosen for the match, not proven: the debug build has 12 bytes here that nothing
+	// reads; the names are ours.
+	int first;
+	int last;
+	int count;
 
 	if (button != 0 && !button->is_pressed())
 		return;
@@ -664,8 +664,8 @@ void t_spellbook_window::create_spell_icons(t_screen_point origin)
 	t_screen_rect  icon_bounds;
 	t_screen_rect  image_rect; // Dead in retail (never used)
 	int            i;
-	// Chosen for the match, not proven: 2002 has 4 bytes in its frame here that nothing reads; the
-	// name is ours.
+	// Chosen for the match, not proven: the debug build has 4 bytes here that nothing
+	// reads; the name is ours.
 	int            size;
 	int            row;
 	int            col;

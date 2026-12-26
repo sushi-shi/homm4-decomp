@@ -3,7 +3,7 @@
     homm4 sema open [UNIT...]            what is left, in these units or in all, with the last note of each function
     homm4 sema open --clue NAME          only the open functions with a length that had a known cause elsewhere (homm4.sema.clues)
     homm4 sema open --write-readme       the same as docs/todos/debug-forms.md
-    homm4 debug-map --versions           writes config/retail/older-versions.tsv (homm4.census.older)
+    homm4 debug-map --versions           writes config/retail/older-versions.tsv (homm4.build.older)
 
     the debug objects, symbols/shapes.tsv --shape.py--> equal, or other calls or another size --+
     config/inlines/read/FILE.tsv ---------------------> what somebody tried --------------------+--> the list, the page
@@ -245,7 +245,7 @@ def addresses() -> dict[str, int]:
 
 @cache
 def versions() -> dict[str, dict[str, str]]:
-    """RVA in Complete, or decorated name -> how each of the older programs has the code of our text (homm4.census.older)."""
+    """RVA in Complete, or decorated name -> how each of the older programs has the code of our text (homm4.build.older)."""
     return {row.pop("function"): row for row in tsv.read(VERSIONS)}
 
 

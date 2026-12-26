@@ -73,9 +73,15 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import build, configure, debug_constants, debug_link, debug_numbers
+from homm4.build import (
+    build,
+    configure,
+    debug_constants,
+    debug_link,
+    debug_numbers,
+    older,
+)
 from homm4.build.debug_link import MAP
-from homm4.census import older
 from homm4.compare import order
 from homm4.compile import cc
 from homm4.core import coff, hold, linker_map, tables, tsv

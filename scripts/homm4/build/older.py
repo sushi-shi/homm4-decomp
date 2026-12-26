@@ -1,6 +1,6 @@
-"""homm4.census.older - which of our functions have the same code in the programs of March (1.0), July (1.1) and October 2002 (2.2).
+"""homm4.build.older - which of our functions have the same code in the programs of March (1.0), July (1.1) and October 2002 (2.2).
 
-    our source --+-- /Gr, without the precompiled header --> editor_target.compile_unit --> 1.0, 1.1
+    our source --+-- /Gr, without the precompiled header --> fastcall.compile_unit -------> 1.0, 1.1
                  +-- the game's flags ---------------------> build/objdiff/base ----------> 2.2
                                                                      |                       |
                                                                 functions of ours    second_program.read
@@ -26,13 +26,12 @@ from typing import NamedTuple
 
 import capstone
 
+from homm4 import model
+from homm4.build import fastcall
 from homm4.census import second_program
 from homm4.compile import cc
 from homm4.core import coff, tsv
 from homm4.core.project import ROOT, SPEC
-from homm4.model import plain
-from homm4.sema import editor_target
-from homm4.sema.function import Index
 
 TABLE = ROOT / "config/retail/older-versions.tsv"
 
@@ -45,13 +44,13 @@ def as_the_game(unit: str) -> Path:
 
 #: Program -> its row in config/project.toml, and our object of a unit with its flags.
 VERSIONS: dict[str, tuple[str, Callable[[str], Path]]] = {
-    "1.0": ("ru-1_0", editor_target.compile_unit),
-    "1.1": ("chs-1_1", editor_target.compile_unit),
+    "1.0": ("ru-1_0", fastcall.compile_unit),
+    "1.1": ("chs-1_1", fastcall.compile_unit),
     "2.2": ("us-2_2", as_the_game),
 }
 SAME, OFFSETS, SHORT, NO = ANSWERS = ("same", "offsets", "short", "-")
 #: Shorter code is alike by chance.
-ANCHOR = editor_target.ANCHOR
+ANCHOR = fastcall.ANCHOR
 #: Compiles at the same time; each is a program under Wine.
 JOBS = 4
 #: A symbol without a place in the program.
@@ -106,15 +105,15 @@ def ours(objects: Callable[[str], Path]) -> dict[str, dict[bytes, Code]]:
     have a static function of one name. The numbered functions of the compiler, _$E12, belong to no text and are left out."""
     found: dict[str, dict[bytes, Code]] = defaultdict(dict)
     for unit in cc.sources():
-        for name, one in editor_target.functions(objects(unit)).items():
+        for name, one in fastcall.functions(objects(unit)).items():
             if name.startswith("_$"):
                 continue
-            name, code, fields = plain(name), bytearray(one.code), []
+            name, code, fields = model.plain(name), bytearray(one.code), []
             for at, kind, symbol, addend in one.fields:
-                if kind == coff.REL32 and plain(symbol) == name:    # it calls itself: in the program that is no address
+                if kind == coff.REL32 and model.plain(symbol) == name:    # it calls itself: in the program that is no address
                     code[at:at + 4] = (addend - at - 4).to_bytes(4, "little", signed=True)
                 elif symbol != ABSOLUTE:
-                    fields.append((at, kind, plain(symbol)))
+                    fields.append((at, kind, model.plain(symbol)))
             if (exact := checksum(code, fields)) not in found[name]:
                 found[name][exact] = code_of(bytes(code), fields)
     return found
@@ -164,7 +163,8 @@ def write() -> int:
     # A program takes gigabytes while it is read: one after the other, each in a process of its own.
     with ProcessPoolExecutor(1, max_tasks_per_child=1) as pool:
         found = list(pool.map(answers, VERSIONS))
-    addresses, rows = {plain(name): rva for rva, name in Index().names.items()}, []
+    names = [row for row in tsv.read(model.OUTPUT) if row["kind"] == "function"]
+    addresses, rows = {model.plain(row["name"]): int(row["rva"], 16) for row in names}, []
     for name in found[0].keys() | found[-1].keys():
         row = tuple(one.get(name, NO) for one in found)
         # Of a function without an address in Complete nothing says whose the few bytes are.

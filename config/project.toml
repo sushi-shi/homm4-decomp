@@ -17,7 +17,7 @@ same_link_as = "2eb82f32ab744ad7c272e32a950adcef3f20d8ab27572023f1084fd6519f61f2
 # GOG wrote .rsrc anew. This is the section in the disc copy, 0x2b78 bytes at 0x6d6000, which LINK wrote.
 resources_sha256 = "d23df4430ce73367297b00efda5fe785fe484e31c473070a6727769f83eb3ab6"
 
-# The first release. Like 1.1 it has the flags of the campaign editor below: homm4.census.older asks both for the code of our text.
+# The first release. Like 1.1 it has the flags of the campaign editor below: homm4.build.older asks both for the code of our text.
 [inputs.ru-1_0]
 name = "Russian 1.0 executable"
 optional = true
@@ -70,7 +70,7 @@ option = "--us-2.2-exe"
 image_base = 0x400000
 
 # The same source as the game, compiled for the editor four days later: `homm4 second-target --editor`. flags_more and flags_less say
-# what the flags of a unit are there: homm4.sema.editor_target tells how that can be seen.
+# what the flags of a unit are there: homm4.build.fastcall compiles with them, homm4.sema.editor_target tells how that can be seen.
 [inputs.editor-3_0]
 name = "Campaign editor of Complete 3.0 (English GOG)"
 optional = true

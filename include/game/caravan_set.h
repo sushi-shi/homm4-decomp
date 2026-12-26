@@ -26,13 +26,14 @@ public:
 	}
 	// Chosen for the match, not proven: this constructor. Nobody calls it.
 	//
-	// Evidence: Complete's adventure_map and adventure_frame and the adventure_frame of the debug build
-	// have, for the copy that t_player::get_caravans() gives, the copy of this class, that of the
-	// multiset and then the two destructors. Without a function here that copies the multiset its copy
-	// comes last (0x004e7d20, 0x004af640), and choose_next_month_creature() at 0x004d8ef0 was exact
-	// only with a header that it does not need. t_artifact_set and t_skill_set have a constructor from
-	// their base in the debug build. A copy constructor of this class does the same in Complete, but
-	// it would stand in front of get_caravans() in the debug build, which has the copy behind.
+	// Evidence: Complete's adventure_map and adventure_frame and the adventure_frame of the debug
+	// build have, for the copy that t_player::get_caravans() gives, the copy of this class, that
+	// of the multiset and then the two destructors. Without a function here that copies the
+	// multiset its copy comes last (0x004e7d20, 0x004af640), and choose_next_month_creature() at
+	// 0x004d8ef0 was exact only with a header that it does not need. t_artifact_set and
+	// t_skill_set have a constructor from their base in the debug build. A copy constructor of
+	// this class does the same in Complete, but it would stand in front of get_caravans() in the
+	// debug build, which has the copy behind.
 	t_caravan_set(std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate> const& right)
 		: std::multiset<t_counted_ptr<t_caravan>, t_caravan_sorting_predicate>(right)
 	{

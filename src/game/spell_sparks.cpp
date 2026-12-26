@@ -1,9 +1,9 @@
 #include "precompiled.h"
 
-#include "spell_sparks.h"
-
 #include "abstract_combat_ai_action.h"
 #include "angle.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "spell_sparks.h"
 #include "attack_angle.h"
 #include "battlefield.h"
 #include "battlefield_size.h"

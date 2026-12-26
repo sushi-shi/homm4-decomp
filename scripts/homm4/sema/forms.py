@@ -10,8 +10,8 @@
     //// the loop from the back          int t_x::f__2(int a) const { ... }        ?f__2@t_x@@
     int t_x::f(int a) const { ... }
 
-The copies stand behind the function with its line numbers, for the assertions, and the class gets a declaration of each. Hundreds of forms
-take as long as one. A constructor, a destructor, an operator, a template or a function in a header cannot be copied so: there each form is a
+The copies stand behind the function with its line numbers, for the assertions, and the class gets a declaration of each. A form may have
+the result and the parameters of 2002 instead of Complete's; then it is compared with 2002 alone. Hundreds of forms take as long as one. A constructor, a destructor, an operator, a template or a function in a header cannot be copied so: there each form is a
 compile of its own.
 
 A form that is equal to 2002 is then put in place of the function, and the unit is compiled as for Complete: "exact" if no function of the
@@ -124,6 +124,18 @@ def same[T](one: Target, found: list[T], signature: Callable[[T], str]) -> list[
                                          for here, there in zip(own, parameters(signature(each))))] or many or found
 
 
+def head(text: str) -> str:
+    """What stands in front of the body, on one line and without the class of the function."""
+    front = re.split(r"\{|\)\s*:(?!:)", text, maxsplit=1)
+    return " ".join((front[0] + (")" if text[len(front[0])] == ")" else "")).split())
+
+
+def other_head(one: Target, text: str) -> bool:
+    """Whether a form has another result or other parameters than the function has: 2002 had them, and Complete's callers do not fit it."""
+    ours, form = (re.sub(r"(?<=[\w&*>])\s+\w+(?=\s*[,)])", "", head(each)) for each in (one.text, text))
+    return ours != form
+
+
 def with_copies(one: Target, texts: list[str]) -> dict[str, str]:
     """File name -> its text with a copy of the function for each form."""
     lines = one.path.read_text("latin-1").splitlines(keepends=True)
@@ -133,7 +145,9 @@ def with_copies(one: Target, texts: list[str]) -> dict[str, str]:
         path, at, text = declared(one)
         # Without its comments, which may stand in front of it, and without `virtual`: a copy has no place in the table.
         text = re.sub(r"\bvirtual\s+", "", re.sub(r"//[^\n]*\n|^\s*\w+\(0x\w+[^)]*\)", "\n", text)).strip()
-        more = "\n" + "\n".join(renamed(text, one.word, number) for number in range(1, len(texts) + 1)) + f"\n#line {{}}\n"
+        static = "static " if re.search(r"\bstatic\b", text) else ""
+        own = [f"{static}{head(form).replace(f'{one.class_}::{one.word}', one.word, 1)};" if other_head(one, form) else text for form in texts]
+        more = "\n" + "\n".join(renamed(each, one.word, number) for number, each in enumerate(own, 1)) + "\n#line {}\n"
         source = changed.get(path) or path.read_text("latin-1")
         more = more.format(source[:at].count("\n") + 1)
         changed[path] = source[:at] + more + source[at:]
@@ -249,6 +263,7 @@ def run(args: argparse.Namespace) -> int:
         print(f"  {form}: {result[form] or 'equal to 2002'}")
     equal = {form: texts[form] for form, text in result.items() if not text}
     print(f"[{one.title}: {len(equal)} of {len(texts)} forms are equal to 2002]")
+    equal = {form: text for form, text in equal.items() if not other_head(one, text)}
     if equal and not args.debug_only:
         print(f"The unit in Complete with each of them{f' (the first {JUDGED})' if len(equal) > JUDGED else ''}:")
         against_complete(one, dict(list(equal.items())[:JUDGED]))

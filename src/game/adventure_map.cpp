@@ -6123,22 +6123,23 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
+	int count = m_events.size(); // Dead in retail (never read)
 
-	if (event != m_events.end() && event->get()->get_event_tick() >= first_tick)
+	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
 	while (event != m_events.end())
 	{
-		if (event->get()->get_event_tick() >= first_tick)
+		if ((*event)->get_event_tick() >= first_tick)
 		{
 			last = event;
 			break;
 		}
 		event++;
 	}
-	m_events.erase(first, last);
+	m_events.erase(m_events.begin(), last);
+	count = m_events.size();
 }
 
 // Evidence: the debug build only sets the flag.

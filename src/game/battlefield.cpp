@@ -436,7 +436,9 @@ VA(0x0055f840, 0x4b2)
 t_battlefield::t_battlefield(t_creature_array* attacker, t_creature_array* defender, t_combat_escape_data const& escape_data, int seed)
 	: t_idle_processor(0, 20), m_escape_data(&escape_data)
 {
-	m_view_size = compute_view_size_id(t_window::get_main_window()->get_client_rect().bottom_right());
+	t_window* main_window = t_window::get_main_window();
+
+	m_view_size = compute_view_size_id(main_window->get_client_rect().bottom_right());
 	m_armies[0] = attacker;
 	m_armies[1] = defender;
 	initialize(seed);

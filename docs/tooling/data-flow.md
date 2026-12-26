@@ -209,7 +209,9 @@ which headers stand in front of the first one that differs. `--cause callee` fin
 the code is the same: a function with the length and the calls of 2002 cannot call something that 2002 has nowhere.
 `--cause constant` compares the real numbers, whose spelling the release hides, and `homm4 sema open` lists what 2002 has in another
 form, with what was tried; `--write-readme` makes [a page](../todos/debug-forms.md) of it. The comparison of each unit is kept in
-`build/shared/forms`, so only the first run takes minutes.
+`build/shared/forms`, so only the first run takes minutes. `homm4 sema forms FUNCTION --behind FILE --as NAME` is for a
+constructor or a destructor of a class that Complete changed: the text of FILE, a class of its own with the bases and members of
+2002, is compiled behind the unit's source, and its function NAME is compared with what 2002 has for FUNCTION.
 
 `homm4 sema dropped` holds the functions that LINK dropped against the same shapes, the campaign editor and the older programs. No score
 knows of them; `--write-readme` makes [their page](../todos/dropped-functions.md).

@@ -646,19 +646,18 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   989 and 515 in the three 1.x, and at 29 to 888 in the later ones. `campaign.carryin_data_not_available` always stands directly in
   front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - **No name is needed for that.** Two variables that change places between two programs cannot have the same scope, and the namespace
-  is one stretch in each program. Those two rules leave one answer for `options_dialog`, `adventure_ai`, `puzzle_window` and
-  `combat_spell`, and there the names fit only with the scope that they give: in `options_dialog` 7 of 9 are in order modulo 256.
-  A fault to avoid: a single variable that no global place fits is not proof that it is in the namespace. Its neighbours may be.
+  is one stretch in each program. What all choices of the stretch that agree with both have in common is proven: 615 variables of 64
+  units, if the scopes of 2002 are used, too. Without them the rule named 39 that 2002 knows, and was right each time. It corrected
+  eight units, and there the names fit only with the scope that it gives: in `options_dialog` 7 of 9 are in order modulo 256.
+  `homm4 name-guess` applies it, and finds two units that are still wrong: `summoning_spell`, and `map_header`, where no choice agrees
+  with 2002. A fault to avoid: a single variable that no global place fits is not proof that it is in the namespace. Its neighbours
+  may be.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
-- **Turn the places as a control.** A search over 98 groups of variables (a unit's, a function's, a table's), with the plain forms of
-  the key and one free word, found 8 groups that chance would give less than once in a hundred searches. With all places turned by a
-  random amount, so that no true name can fit, six runs found none. Between one in a hundred and one in ten there were 4 groups, and
-  1.5 in a turned run: such a form needs another witness. One of the 8 fell later, when its neighbours narrowed the gap.
 - **The names must stand in order among each other, too.** The gap of each one does not test that. The eight texts of the mana vortex in
   `town_window` are `k_town_mana_vortex_<key>`, and together with nine others in `k_text_<key>` they stand in one rising row.
 - [`config/reviews/bss-names.tsv`](../../config/reviews/bss-names.tsv) lists the variables that no form explains, with the names that
-  would fit and what was tried.
+  would fit and what was tried. [`homm4 name-guess`](#looking-for-a-name) finds them.
 - **Try both tables.** The hot keys gave nothing modulo 1,024 and 25 of 26 modulo 256: that a group is in order only in the smaller
   table proves the unnamed namespace, also where our source had `static`.
 
@@ -681,6 +680,61 @@ in the namespace it is not known beforehand: the second is that at which the gro
 of the units compiled before and after. The type belongs to the key as well. If no name at
 all fits, test the type before the words: for the table of `get_properties_array` of `adv_object_type` nothing fitted, until it was
 no longer `const`; then `properties` did.
+
+### Looking for a name
+
+`homm4 name-guess` does this search. [`config/retail/bss-order.tsv`](../../config/retail/bss-order.tsv) holds the order that the variables
+of 151 units have in up to ten programs. Names that stand in order with all others in every program are the fixed points, and the
+two next to a variable leave it a gap.
+
+```sh
+homm4 name-guess can_cast                                  # what does not fit, and the likeliest names that would
+homm4 name-guess can_cast k_text_curse --words "cursed"    # one variable, with words of its English text
+homm4 name-guess can_cast k_text_curse k_text_curse_spell  # does this name fit there?
+homm4 name-guess --group town_window can_cast              # one form for several variables
+homm4 name-guess --control                                 # how good is the search? Some minutes, also with --group
+```
+
+The names are built from the key, the words of the functions that read the variable and the usual words of the game, and stand in the
+order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA`
+line. Constants of headers, variables with `= 0` and those inside functions it does not know.
+
+**How often is the first name the right one?** Each name of the debug build is hidden in turn, and the search has to find it again in
+a gap of this size. "The 38" are those whose name does not simply repeat the key, as in most open cases:
+
+| Places left of 1,024 | All 104 names: first, among the first ten | The 38: first, among the first ten |
+|---:|:---|:---|
+| 1,024 | 31%, 59% | 0%, 16% |
+| 256 | 40%, 68% | 9%, 23% |
+| 104 | 48%, 72% | 15%, 29% |
+| 28 | 55%, 77% | 17%, 43% |
+| 20 | 57%, 80% | 16%, 50% |
+| 12 | 59%, 83% | 22%, 56% |
+| 8 | 62%, 85% | 26%, 61% |
+| 6 | 63%, 88% | 27%, 69% |
+
+So a list for a single variable is a list of candidates. In a gap of 20 places the right one is the first in one of six cases, and in
+half of them it is not even among the first ten. An earlier version that also had the English texts of the game was no better: 19% and
+45% of 54 such names.
+
+**Does one form for a whole group come by chance?** The number in front of a group says how many such groups chance would give in the
+whole search. As a control all places are turned by the same amount, so that no true name can fit any more:
+
+| Expected by chance at most | Groups found | In six turned runs |
+|---:|---:|:---|
+| 1 | 30 | 0, 0, 0, 0, 0, 0 |
+| 0.1 | 26 | 0, 0, 0, 0, 0, 0 |
+| 0.01 | 23 | 0, 0, 0, 0, 0, 0 |
+| 0.001 | 20 | 0, 0, 0, 0, 0, 0 |
+
+A form with at most 0.1 is therefore a finding, not a candidate. That 24 of these 26 groups have the names of our source is no second
+proof: many of those were chosen by this very test. Two mistakes gave wrong groups before:
+
+- **Names that differ only at their end are one witness, not many.** The last characters move the place by a few steps, so
+  `k_popup_length_1` to `_11` stand beside each other as the true names do, and the whole row fits as soon as one of it does. Counted
+  singly, that was "once in 10,000,000", and each turned run had two to six groups with at most 0.001.
+- **Turn far enough, in both tables.** 250 of 1,024 places are 6 of 256 to the left. With that, the true names of `high_scores` still
+  fitted and looked like a fault of the search.
 
 ## What the section of a constant says
 

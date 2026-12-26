@@ -2579,6 +2579,11 @@ void t_town::initialize(t_adventure_map& map)
 		                    map.get_allowed_skills());
 		m_temp_read_from_map_data.reset();
 	}
+	// Evidence: by the lengths in the debug build two questions of the kind empty() || get_type(),
+	// the first with a number and then with 0, the second with a number. Only the towns of life
+	// and order have a school, and only that of might has no spells; the words are ours.
+	assert(m_school_skills.empty() || get_type() == k_town_order || get_type() == k_town_life);
+	assert(m_spells.empty() || get_type() != k_town_might);
 	update_spells();
 	if (m_legal_buildings[k_building_shipyard])
 	{

@@ -156,4 +156,3 @@ None of these is part of `homm4`. Each worked for the one who wrote it.
 |---|---|---|
 | Measures the forms for each open distance alone and compiles only the sums that fit | The constructor of `t_threat_footprint` | Written for that function alone |
 | Who calls a function in an old program, and the caller's code with the names of its calls | `t_town::initialize`, the altar and `t_random_town`, where the pairing by code had found nothing | Takes the start of a function by hand |
-| All paired Mac functions against ours, for calls of a folded function by the wrong name | Five calls in 7,594 pairs, all changed | Run again when `retail/mac-pairs.tsv` has grown |

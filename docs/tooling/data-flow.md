@@ -251,6 +251,9 @@ Functions that LINK dropped from the game beside the campaign editor, which has 
 
 The calls that the Mac program still makes and our source does not, `homm4 mac` ([what they are worth](../matching/mac-program.md)). Both
 programs are optional inputs in `project.toml`, and nothing else reads them. `homm4 mac pairs --write` is the only writer of the pairs:
+`homm4 mac folded` lists the calls where ours names another function than the Mac's, of functions that Complete has in one copy. On 26
+December 2026, with 8,443 pairs, it had 24 rows, all of them instances of one size (`get` and `put` of `bool` and `char`, of `int` and
+`long`, three vectors), which are equal in the Mac program as well; where 2002 has one of the two names in the unit, it has ours.
 
 ```
  orig/mac-2.2/Heroes 4.pef ---------------------+

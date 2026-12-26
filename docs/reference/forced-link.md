@@ -45,10 +45,11 @@ does not say that the source is wrong: it also turns with where the compiler's m
 [The order inside the objects](../todos/order-of-sections.md) is the third table by unit, with undecorated names and a likely
 cause for each line. The same command writes it.
 
-Where the choice comes from, for `fold`: the copy whose name the original's tables of functions have; else the one in whose object
-the fewest functions would stand on the wrong side of it. An object of the runtime may have no other function in the program.
-There the last stock link helps: the copy that it kept is the right one if it stands between the same two functions as in the
-original, and is not if it stands between others.
+Where the choice comes from, for `fold`: of the copies in one unit the one with which the most functions of the unit stand in
+the original's order; if several fit, one whose name the tables of the original's functions have, and then the first of ours.
+This names a copy that can have been kept. It does not prove that LINK kept that one. An object of the runtime may have no
+other function in the program. There the last stock link helps: the copy that it kept is the right one if it stands between the
+same two functions as in the original, and is not if it stands between others.
 
 ## What it does not prove
 

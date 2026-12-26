@@ -164,6 +164,10 @@ void t_memory_buffer::compact()
 VA(0x00793150, 0x23e)
 void t_memory_buffer::merge_buffers_for_read()
 {
+	// Chosen for the match, not proven: the debug build has 4 bytes here that nothing
+	// reads; the name is ours.
+	int size;
+
 	compact();
 	if (m_blocks.size() == 1)
 	{

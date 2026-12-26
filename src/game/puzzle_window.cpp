@@ -2,6 +2,9 @@
 
 #include "puzzle_window.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information and the adjustors of this file stand in the original's order.
+#include "adventure_event_functions.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_treasure_map.h"
@@ -80,6 +83,9 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 	t_text_window*        text_window;
 	t_button*             button;
 	int                   i;
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
+	int                   index;
 	t_help_block const&   help = get_help_block("puzzle_map");
 
 	m_player = player;

@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "network_combat.h"
-
 #include "adventure_frame.h"
 #include "artifact.h"
 #include "combat_context.h"
@@ -10,6 +8,8 @@
 #include "combat_window.h"
 #include "creature_array_wrapper.h"
 #include "game_application.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "network_combat.h"
 #include "network_manager.h"
 #include "ownable_garrisonable_adv_object.h"
 #include "persistant_grail_data_source.h"

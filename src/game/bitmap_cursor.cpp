@@ -4,6 +4,7 @@
 
 #include "bitmap_group.h"
 #include "bitmap_group_window.h"
+#include "mouse_window.h"
 
 VA(0x0058df40, 0x18c)
 void t_bitmap_cursor::create(t_cached_ptr<t_bitmap_group> const& bitmaps)

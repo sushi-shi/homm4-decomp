@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "dialog_beastmaster.h"
-
 #include "adventure_frame.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
@@ -19,6 +17,8 @@
 #include "skill_properties.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "dialog_beastmaster.h"
 
 DATA_AT(0x00ab8038)
 static t_external_string const k_text_already_known("already_known.beastmaster");

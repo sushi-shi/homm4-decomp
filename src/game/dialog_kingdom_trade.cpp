@@ -1,8 +1,9 @@
 #include "precompiled.h"
 #include "dialog_kingdom_trade.h"
 #include "adventure_frame.h"
-#include "adventure_map.h"
+// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
 #include "banners.h"
+#include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"

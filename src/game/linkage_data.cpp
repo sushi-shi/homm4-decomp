@@ -114,6 +114,11 @@ bool t_linkage_data::read_from_map(std::streambuf& stream)
 			return false;
 	}
 
+	// Chosen for the match, not proven: the debug build has 19 bytes here that nothing
+	// reads; the names are ours.
+	bool old_version = version < k_version_with_town;
+	int  count = 0;
+
 	std::string keyword;
 
 	if (!read_string16(stream, keyword))

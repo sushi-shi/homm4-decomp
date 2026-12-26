@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "dialog_high_score.h"
-
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
@@ -10,6 +8,8 @@
 #include "button.h"
 #include "button_cache.h"
 #include "creature_traits.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "dialog_high_score.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "high_scores.h"
@@ -317,6 +317,11 @@ VA(0x006bb620, 0x416)
 void t_high_score_dialog::t_impl::show_scores(bool edit_name)
 {
 	t_screen_point               first_position;
+	// Chosen for the match, not proven: the debug build has two objects with a constructor and 7
+	// bytes here that nothing reads; types and names are ours.
+	t_screen_point               position;
+	t_screen_point               offset;
+	t_text_window*               window = 0;
 	t_line*                      line = 0;
 	t_high_score_entry const*    entry = 0;
 	t_cached_ptr<t_bitmap_layer> portrait;

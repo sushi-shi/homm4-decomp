@@ -2,8 +2,8 @@
 
 #include "ai_town_data_cache.h"
 
-#include "adventure_object.h"
 #include "ai_army_data_cache.h"
+#include "army.h"
 #include "creature_array.h"
 
 VA(0x00518710, 0x140)

@@ -1,10 +1,10 @@
 #include "precompiled.h"
 
-#include "dialog_save_game.h"
-
 #include "bitmap_group_cache.h"
 #include "button.h"
 #include "button_cache.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "dialog_save_game.h"
 #include "external_string.h"
 #include "interface_help.h"
 #include "replace_keywords.h"

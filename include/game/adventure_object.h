@@ -16,13 +16,13 @@
 #include "adv_object_map_info.h"
 #include "adventure_object_memory_cache.h"
 #include "counted_object.h"
-#include "creature_array.h"
 #include "handler.h"
 
 class t_adventure_path_finder;
 struct t_adventure_path_point;
 class t_adventure_map_window;
 struct t_bitmap_cursor;
+class t_creature_array;
 struct t_mouse_event;
 class t_progress_handler;
 class t_tile_visibility_data;

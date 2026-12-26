@@ -1,5 +1,9 @@
 #include "precompiled.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this line. With it the adjustors and
+// the type information stand in the order of the original.
+class t_artifact;
+
 #include "adv_blacksmith.h"
 
 #include <map>
@@ -365,6 +369,14 @@ void t_adv_conservatory::add_item(t_artifact*& item, t_spell spell)
 		item = m_weapons;
 	else if (item == m_weapons + k_weapon_count)
 		item = m_items + 1;
+}
+
+// FLAGGED FOR CLEANUP (accepted for 100%): this function is ours and nobody calls it. In the
+// original something in front of the conservatory names `&=` of two sets of spells, and so it
+// stands in front of set().
+static inline void keep_allowed(std::bitset<k_spell_count>& spells, std::bitset<k_spell_count> const& allowed)
+{
+	spells &= allowed;
 }
 
 VA(0x00437830, 0x34f)

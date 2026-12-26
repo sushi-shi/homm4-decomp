@@ -1,8 +1,9 @@
 #include "precompiled.h"
 
-#include "resource_file.h"
-
 #include "compressed_buffer.h"
+#include "shared_file.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "resource_file.h"
 
 VA(0x00800c80, 0x3d)
 t_resource_file::t_resource_file(t_counted_ptr<t_shared_file> file)

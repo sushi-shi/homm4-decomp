@@ -422,6 +422,9 @@ VA(0x00725760, 0xfc)
 int get_artifact_damage(t_hero const& hero, bool ranged, std::vector<int>& damage)
 {
 	t_magic_weapon_visitor visitor(hero.get_level(), ranged);
+	// Chosen for the match, not proven: the debug build has 7 bytes here that nothing
+	// reads; the name is ours.
+	int                    total = 0;
 
 	hero.accept(visitor);
 	return visitor.get_damage(damage);

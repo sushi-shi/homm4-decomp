@@ -4,6 +4,9 @@
 
 #include <list>
 
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information and the adjustors of this file stand in the original's order.
+#include "adv_actor_action.h"
 #include "basic_dialog.h"
 #include "campaign_position_choice.h"
 #include "create_creature_button.h"

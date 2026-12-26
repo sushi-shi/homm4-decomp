@@ -1,5 +1,8 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
+class t_adventure_map;
+
 #include "quest_log_window.h"
 
 #include "adv_keymaster_tent.h"
@@ -40,6 +43,9 @@ t_quest_log_window::t_quest_log_window(t_window* parent, t_adventure_frame* fram
 	t_window*             window; // the parent keeps each of them
 	t_button*             button;
 	t_text_window*        text_window;
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
+	int                   i;
 
 	m_map = frame->get_map();
 	m_bitmaps = k_quest_log_bitmaps.get();

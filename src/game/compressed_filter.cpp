@@ -2,14 +2,15 @@
 
 #include "compressed_filter.h"
 
-#include <assert.h>
-#include <string.h>
 
-#include <algorithm>
 
 #include "zutil.h"
 
 #include "constructor_failure.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include <assert.h>
+#include <string.h>
+#include <algorithm>
 
 // The header of a .gz file, as in gzio.c of zlib.
 DATA_AT(0x00984508)

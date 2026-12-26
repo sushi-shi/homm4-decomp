@@ -561,6 +561,11 @@ static void get_preset_maps(std::vector<t_cached_ptr<t_battlefield_preset_map_in
 {
 	t_cached_ptr<t_battlefield_preset_map_in_game> attacker_map;
 	t_cached_ptr<t_battlefield_preset_map_in_game> defender_map;
+	// Chosen for the match, not proven: the debug build has 18 bytes here that nothing
+	// reads; the names are ours.
+	int                                            i = 0;
+	int                                            count = 0;
+	bool                                           is_found = false;
 
 	if (attacker_boat_type != k_town_none && defender_boat_type != k_town_none)
 	{
@@ -828,22 +833,32 @@ static int get_alternate_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
 	unsigned int i;
+	// Chosen for the match, not proven: the debug build has 20 bytes, as two constants and a copy
+	// have here; the names are ours.
+	int const    size = sizeof(textures);
+	int const    count = k_terrain_texture_count;
+	int          index = terrain;
 
-	memset(textures, 0, sizeof(textures));
-	for (i = 0; i < k_terrain_texture_count; i++)
+	memset(textures, 0, size);
+	for (i = 0; i < count; i++)
 		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].alternate;
-	return textures[terrain];
+	return textures[index];
 }
 
 static int get_preferred_texture(t_terrain_type terrain)
 {
 	int          textures[k_basic_terrain_count];
 	unsigned int i;
+	// Chosen for the match, not proven: the debug build has 20 bytes, as two constants and a copy
+	// have here; the names are ours.
+	int const    size = sizeof(textures);
+	int const    count = k_terrain_texture_count;
+	int          index = terrain;
 
-	memset(textures, 0, sizeof(textures));
-	for (i = 0; i < k_terrain_texture_count; i++)
+	memset(textures, 0, size);
+	for (i = 0; i < count; i++)
 		textures[k_terrain_textures[i].terrain] = k_terrain_textures[i].preferred;
-	return textures[terrain];
+	return textures[index];
 }
 
 VA(0x0062c6c0, 0xd2)
@@ -1257,6 +1272,11 @@ static bool is_all_snow(t_battlefield_terrain_map& map, t_map_point_2d const& po
 {
 	t_map_point_2d position;
 	t_map_point_2d end;
+	// Chosen for the match, not proven: the debug build has 12 bytes in its frame here that nothing
+	// reads; the names are ours.
+	int            row;
+	int            column;
+	int            count;
 
 	position.row = point.row;
 	end.row = point.row + size;
@@ -1834,6 +1854,9 @@ static void place_army(t_battlefield& battlefield, t_creature_array& army, t_for
 	t_map_point_2d                   offset; // Dead in retail (never used)
 	t_combat_creature*               creatures[t_creature_array::k_size];
 	int                              i;
+	// Chosen for the match, not proven: the debug build has 4 bytes in its frame here that nothing
+	// reads; the name is ours.
+	int                              distance;
 
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{

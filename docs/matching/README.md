@@ -322,7 +322,7 @@ It only says that we cannot write the body without guessing, and a guessed body 
 
 A function that is exact in Complete and differs from the debug build of 2002 has a form that the developers did not write, or
 Complete changed it. [The page of open forms](../todos/debug-forms.md) says for each unit how many functions are equal, changed by
-Complete, and open, and for each open one what was compiled already. Read it before you try a form:
+Complete, explained, and open, and for each open one what was compiled already. Read it before you try a form:
 
 ```sh
 homm4 sema open sound                           # what is left in a unit, with the last note of each function
@@ -342,7 +342,7 @@ homm4 sema frame get_value                      # which locals lay within 0x80 b
 
 `--climb` takes a minute and finds what is one or two spellings away: a name for a part, an early `return`, a loop of another kind, a local that
 nothing reads. It cannot invent a call that we do not know or two changes that only fit together, so read the distances
-as a sentence as well, see below. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
+as a sentence as well, see below. A constructor or destructor takes one compile for each form. What it finds has the right bytes, no more: a name `value_` stands where the word is not known, and a form that nobody would write is none.
 
 `sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
 other side: another name, another scope, or a variable used twice. With what it says about all locals the names can be worked out
@@ -360,7 +360,8 @@ untried: the point as a temporary in the call' 't_x::f(int)'
 | The newest part of the note | State |
 |---|---|
 | `tried DATE: without the question for the expansion: equal` | changed by Complete. A copy without the change was compiled and has the size and the calls of 2002 |
-| `changed: the version field is Complete's` | the same, said by hand: the difference is accounted for, though one part of it may not have been compiled |
+| `changed: the version field is Complete's` | the same, said by hand: a release or a class proves the change, though one part of it may not have been compiled |
+| `explained: compiled with a call whose answer nobody reads: equal` | explained: a call, a block or another version of the debug build alone. No release has it and we cannot write it, so it is not in our source |
 | `tried DATE: ...; untried: ...`, or `read DATE: ...` without a trial | open, with an idea that nobody compiled |
 | `tried DATE: ...` | open, and no idea is left |
 | `not looked at`, `-`, or no note | open, and nobody looked |
@@ -372,6 +373,11 @@ compiler makes for a class whose members Complete's code proves.
 An idea without a trial is the most valuable line. "Only read" is no answer: of 25 notes that were only read, 4 were wrong and 4
 incomplete when somebody else compiled them; of 25 by trial, 1 and 4. A trial shows that the note is enough to explain the
 difference. It does not show that the source of 2002 read like this.
+
+**What nothing reads.** Some functions are equal to 2002 only with a local that nothing reads, a constant with a name or a value kept
+in a local. That goes into the source when the function stays exact in Complete with both compilers. Its name is ours, so a comment
+says so: `// Chosen for the match, not proven: 2002 has 7 bytes here that nothing reads; the name is ours.` A call of a function that
+we do not know, or a block whose content we would have to make up, stays out, and the row is "explained".
 
 **What can be wrong at all.** The last word of a row, "unchanged in", names the older programs that have the code of our text
 (`config/retail/older-versions.tsv`, written by `homm4 debug-map --versions`). The source of the debug build is that of the 1.x
@@ -450,6 +456,11 @@ bytes more for each use.
 | 16 | `index-- > 0` with its jump; 18 as `if (index-- <= 0) break;`, a loop ends 2 bytes later with the jump back |
 | 8 at the start, and the frame 4 larger | the constructor of a local that nothing uses: `std::list<...>::iterator i;` (`t_adventure_frame::set_army_mode`) |
 | 18 | the four constants of a `dynamic_cast` and a local pointer |
+| 4, 7 | the address of a temporary, near or far: the function returns an object by value (`get_client_rect()`, not a member that is a rectangle) |
+| 19 | `continue` or `return` while one object with a destructor lives: the test, its jump, the state, `this` for the destructor; 2 or 5 for a jump stand behind the call. It looks like an assertion, but no `add esp` follows |
+| 21, 18 | `if`/`else` that stores one of two numbers in a local; the same as `?:` |
+| 9 | a question about a global: `cmp [global], 0` and its jump |
+| 3 more | `limit *= 8;` as a statement of its own; in one expression with the sum in front the factor goes into its `lea` |
 
 An assertion is found from its end: 15 bytes and a question in front of a call, and 3 of `add esp` in front of the next. The test says of
 which kind the answer is, and the bytes in front of the call before say on what it was asked. With that, look for the functions of that
@@ -491,6 +502,17 @@ types in front of its definition, so `struct t_probe { void game_over(t_game_ove
 `((t_probe*)this)->game_over(k_game_over_lost, -1)` in the body give the call of 2002 (`evaluate_victory_condition`, `do_end_turn`).
 Such a stand-in also tells the shape of a call whose name is lost: in `dig` a member of the frame with two addresses and a member
 object with two small numbers are equal to 2002, a function of the army is not, although all three have the same lengths.
+
+A constructor needs more, since 2002's class has other members: write a class of its own behind the source of the unit, with 2002's
+base classes and one member of the right kind for each constructor call of 2002 (a counted pointer for a plain one, a list where the
+distance is 4 longer for the allocator, a member that takes a parameter where a parameter is pushed), and its constructor with the
+body. The names do not matter, the distances do. The constructor of the adventure frame came out so with its size and all 74 calls;
+only then the 13 bytes behind one `new` showed as a local that keeps its answer. For a long function with many calls compare call by
+call, not by a diff of the distances, which slips where a statement repeats: `set_resolution` of the frame (369 calls) had seven
+changes of Complete and two spellings of ours, and each showed as the first place where the two rows part. Read such a place by its
+bytes: 6 more behind a `new` and one register later from there on is its answer kept in a local; 8 bytes less in the frame, with two
+temporaries that come within 0x80, is one local less (`origin` used again); a destructor at the end with `mov byte` for the state
+means that another local is still alive, so a temporary of the last statement or a named local.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:
@@ -1297,6 +1319,15 @@ one that comes later: `hero.h` names it in two inline functions, as the debug bu
 `get_caster` (0x5dfde0). An inline constructor of the class gives that order. Its parameters are chosen: battlefield and spell, as the
 base class has one for a plan that nobody has weighed yet.
 
+`abstract_adventure_map.h` has two such functions that only the debug build shows. `vector<t_object_subimage_info>::size()` stands there a
+round earlier than `insert` asks for it, so an inline function of the cell asks `empty()`. And the constructor of the quad of constant
+vertices stands in front of everything that `apply_height_map` names: `get_const_tile_vertex_quad`, beside four other `get_const_` functions
+that the map has. With both and with `std::vector<...>::const_reverse_iterator` as the type of the iterator, which completes the vector
+before the pointer to it, all 712 inline functions of the unit stand in the order of October 2002.
+
+To find such places: count the inline functions of our debug object that stand outside of the order of `shapes.tsv`, and leave out those
+whose callers Complete changed. What is left has a cause in the source or in a header.
+
 **`no user there` can also be our copy of a dropped function.** `homm4 order` names a function in front that needs the body here. If
 LINK dropped that function, no address shows whether the original had a call there or a copy, but the place of the body does.
 `homm4 vc6 cb --calls UNIT FUNCTION` lists the decisions in it with what was left for each. In `adventure_ai` the only user of
@@ -1436,6 +1467,14 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **A member of a class template that stands a round or two too late with us** was asked for by ordinary code in the original, and
   with us only by other templates. Look for a class that is no template and uses it inline. In `adventure_ai` the constructor of
   `basic_ostream`, `_Init` and `setg` of `basic_streambuf` stand early because the unit includes `<strstream>`.
+  The debug build has those members late, so its unit did not read `<strstream>`. Complete's could also have it from the precompiled
+  header, which the debug build had not: with the line there instead of in the source all 443 functions of `adventure_ai` and their order
+  stay, too, as do 17 other units but for a few thunks.
+  Tried over all units, `precompiled.h` with `<strstream>`: the order of type information and adjustors is better in 33 units and worse in
+  58 (962 sections to move instead of 947), and no function that had fallen comes back. So it stays in the unit.
+- **The same in the debug build, where every call shows, but no function of the unit asks**: an inline function of a header asks,
+  one that the unit does not call. In `adventure_ai` the conversion of an `fpos` to a number, and `basic_streambuf` and `basic_ios` in
+  front of `basic_ostream`, gave the place of `tell` so: in `streambuf_operators.h`, with `std::ios::cur` and in front of `<string>`.
 - **A list, map or vector of a header that comes too early with us**: a header of ours includes the other, where the original only
   declares its class and the sources include it. `creature_array.h` and `town.h` do not include the two caches of the computer
   player; the sources that use them do.

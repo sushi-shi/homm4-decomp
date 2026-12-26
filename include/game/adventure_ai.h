@@ -5,13 +5,8 @@
 #ifndef ADVENTURE_AI_H
 #define ADVENTURE_AI_H
 
-#include <bitset>
-#include <fstream>
-#include <list>
-#include <map>
-#include <memory>
-#include <vector>
-
+// Evidence: the headers of the library stand behind ours. In the debug build streambuf_operators.h
+// is read in front of <string>, which each of <bitset> and <fstream> includes.
 #include "adv_map_point.h"
 #include "adventure_path.h"
 #include "adventure_path_finder.h"
@@ -28,6 +23,13 @@
 #include "spell.h"
 #include "town_building.h"
 #include "town_type.h"
+
+#include <bitset>
+#include <fstream>
+#include <list>
+#include <map>
+#include <memory>
+#include <vector>
 
 class t_adv_dwelling;
 class t_adventure_ai;
@@ -47,16 +49,7 @@ class t_town_list;
 struct t_compare_creature_array_pair
 {
 	bool operator()(std::pair<t_creature_array const*, t_creature_array const*> const& left,
-	                std::pair<t_creature_array const*, t_creature_array const*> const& right) const
-	{
-		// Retail bug: this is the order of the two objects, not that of the armies, so a
-		// pair is never found again.
-		if (&left.first < &right.first)
-			return true;
-		if (&left.first > &right.first)
-			return false;
-		return &left.second < &right.second;
-	}
+	                std::pair<t_creature_array const*, t_creature_array const*> const& right) const;
 };
 
 // What the computer player has worked out about armies and stacks.
@@ -121,6 +114,21 @@ private:
 	std::map<t_town const*, float>                                     m_town_values;
 	std::map<t_adventure_object const*, std::list<t_adv_map_point> >   m_value_points;
 }; // SIZE(t_adv_ai_data_cache, 0xa0)
+
+// Evidence: the body stands behind the class above, whose maps are the first to ask for the pair in
+// the debug build.
+inline bool t_compare_creature_array_pair::operator()(
+	std::pair<t_creature_array const*, t_creature_array const*> const& left,
+	std::pair<t_creature_array const*, t_creature_array const*> const& right) const
+{
+	// Retail bug: this is the order of the two objects, not that of the armies, so a
+	// pair is never found again.
+	if (&left.first < &right.first)
+		return true;
+	if (&left.first > &right.first)
+		return false;
+	return &left.second < &right.second;
+}
 
 class t_adventure_ai
 {

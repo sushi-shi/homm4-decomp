@@ -103,11 +103,7 @@ void t_fire_ring::execute(t_combat_creature& target)
 	{
 		cast_on(m_caster, *iterator, power, false);
 		if ((*iterator)->has_magic_mirror())
-		{
-			t_mirror_spell_action* action = new t_mirror_spell_action(*iterator, this, power);
-
-			m_battlefield.add_action(action, false);
-		}
+			m_battlefield.add_action(new t_mirror_spell_action(*iterator, this, power), false);
 	}
 
 	t_counted_ptr<t_combat_actor>         actor;

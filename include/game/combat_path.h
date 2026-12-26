@@ -8,6 +8,7 @@
 
 #include <vector>
 
+#include "direction.h"
 #include "map_point_2d.h"
 
 // What a creature would find if it stood on a cell.

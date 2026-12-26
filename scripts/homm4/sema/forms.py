@@ -124,15 +124,17 @@ def same[T](one: Target, found: list[T], signature: Callable[[T], str]) -> list[
                                          for here, there in zip(own, parameters(signature(each))))] or many or found
 
 
-def head(text: str) -> str:
-    """What stands in front of the body, on one line and without the class of the function."""
+def head(one: Target, text: str) -> str:
+    """What stands in front of the body, on one line; a form may have includes, declarations and types in front of it."""
+    start = re.search(rf"(?m)^[^\s#/}}].*(?<![\w~]){re.escape(one.word)}\s*\(", text)
+    text = text[start.start():] if start else text
     front = re.split(r"\{|\)\s*:(?!:)", text, maxsplit=1)
     return " ".join((front[0] + (")" if text[len(front[0])] == ")" else "")).split())
 
 
 def other_head(one: Target, text: str) -> bool:
     """Whether a form has another result or other parameters than the function has: 2002 had them, and Complete's callers do not fit it."""
-    ours, form = (re.sub(r"(?<=[\w&*>])\s+\w+(?=\s*[,)])", "", head(each)) for each in (one.text, text))
+    ours, form = (re.sub(r"(?<=[\w&*>])\s+\w+(?=\s*[,)])", "", head(one, each)) for each in (one.text, text))
     return ours != form
 
 
@@ -146,7 +148,7 @@ def with_copies(one: Target, texts: list[str]) -> dict[str, str]:
         # Without its comments, which may stand in front of it, and without `virtual`: a copy has no place in the table.
         text = re.sub(r"\bvirtual\s+", "", re.sub(r"//[^\n]*\n|^\s*\w+\(0x\w+[^)]*\)", "\n", text)).strip()
         static = "static " if re.search(r"\bstatic\b", text) else ""
-        own = [f"{static}{head(form).replace(f'{one.class_}::{one.word}', one.word, 1)};" if other_head(one, form) else text for form in texts]
+        own = [f"{static}{head(one, form).replace(f'{one.class_}::{one.word}', one.word, 1)};" if other_head(one, form) else text for form in texts]
         more = "\n" + "\n".join(renamed(each, one.word, number) for number, each in enumerate(own, 1)) + "\n#line {}\n"
         source = changed.get(path) or path.read_text("latin-1")
         more = more.format(source[:at].count("\n") + 1)

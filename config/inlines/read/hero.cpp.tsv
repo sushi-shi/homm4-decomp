@@ -35,7 +35,7 @@ t_hero::can_cast(t_spell) const	1d2d6c7803bc	read beside 2002, nothing lost
 t_hero::can_learn(const t_skill &) const	d6c6bce171ef	read beside 2002, nothing lost
 t_hero::can_learn(t_spell) const	9293acd10575	read beside 2002, nothing lost
 t_hero::check_level(const t_adventure_map &, t_adventure_frame *, t_player *)	50818ffd0fc6	not in 2002; nothing lost
-t_hero::check_level(const t_adventure_map &, t_window *, t_adventure_frame *, t_player *)	d22e4c359270	tried 2026-12-25: read beside 2002, which has check_level(map, window, player), 0x474: no message for another computer, no frame, and the text of the highest level inside; not compiled; untried: that function with the three parameters, the network part taken out, and its distances against those of 2002
+t_hero::check_level(const t_adventure_map &, t_window *, t_adventure_frame *, t_player *)	8c5f93b70745	tried 2026-12-26: 2002's check_level(map, window, player) written after the program of January 2003 (0x6be000): is_local() is one of the conditions of ask, no messages for another computer, the text for the highest level inside: equal; set_wounds() and m_max_experience_flag stand in the source now, exact; Complete changed the rest; before: tried 2026-12-25: read beside 2002, which has check_level(map, window, player), 0x474: no message for another computer, no frame, and the text of the highest level inside; not compiled; untried: that function with the three parameters, the network part taken out, and its distances against those of 2002
 t_hero::choose_skill(const std::vector<t_skill> &) const	9f04f4c56ac6	read beside 2002, nothing lost
 t_hero::clear_nobility_town()	3fa6d302f9e0	read beside 2002, nothing lost
 t_hero::clone() const	74ff2b7f75f4	read beside 2002, nothing lost
@@ -119,7 +119,7 @@ t_hero::knows_spell(t_spell) const	7a8173ae2410	read beside 2002, nothing lost
 t_hero::learn_all_spells_cheat()	4df6a4021a10	read beside 2002, nothing lost
 t_hero::learn_skill(const t_skill &)	9e3ad0957169	read beside 2002, nothing lost
 t_hero::learn_skill(const t_skill &, t_player *)	7591bc7495cb	read beside 2002, nothing lost
-t_hero::learn_skill(const t_skill &, t_player *, bool)	785a285c0e12	not looked at 2026-12-25 beside 2002, whose function has other parameters, so `sema shape` calls it absent; 2002 has one learn_skill(skill, bool), 0x590; untried: this body with the bool in place of player and update
+t_hero::learn_skill(const t_skill &, t_player *, bool)	a5fcf4da467f	tried 2026-12-26: 2002's learn_skill(skill, bool) written after the program of January 2003 (0x6c23a0), with the window of the learned spells inside and one i for all three loops: equal; the window is a function of its own in Complete and the player a parameter; its loop and its two questions for the bool stand in the source now, exact; before: not looked at 2026-12-25 beside 2002, whose function has other parameters, so `sema shape` calls it absent; 2002 has one learn_skill(skill, bool), 0x590; untried: this body with the bool in place of player and update
 t_hero::learn_spell(t_spell)	7b91dc684967	read beside 2002, nothing lost
 t_hero::learn_spells(const t_town *)	f833a3618270	read beside 2002, nothing lost
 t_hero::lower_nobility_priority()	6eb0ccbad69e	read beside 2002, nothing lost
@@ -162,7 +162,7 @@ t_hero::take_continuous_events(std::vector<t_counted_ptr<t_ownable_continuous_ev
 t_hero::take_timed_events(std::vector<t_counted_ptr<t_ownable_timed_event> > &)	feaaa33aea53	read beside 2002, nothing lost
 t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	bb194d2d095a	read beside 2002, nothing lost
 t_hero::update_artifact_spells()	a1a320ff4d69	read beside 2002, nothing lost
-t_hero::update_class()	b40c769eaa09	read 2026-12-25: read beside 2002, nothing lost; untried: every form
+t_hero::update_class()	efe5c9d2c194	tried 2026-12-26: 2002's update_class(bool) written after the program of January 2003 (0x6bd830), with the window of the new class inside, which gets a model from the alignment, is_male(), the skill of archery and m_uses_spellcaster_model: equal; get_class() and the second weight stand in the source now, exact; the window is a function of its own in Complete; before: read 2026-12-25: read beside 2002, nothing lost; untried: every form
 t_hero::update_class(t_player *)	4500533a5288	not looked at 2026-12-25 beside 2002, whose function has other parameters, so `sema shape` calls it absent; 2002 has one update_class(bool), 0x598, a bool that says whether the player is told; untried: the two bodies as one with `if (show)` around the dialog
 t_hero::visit_town(t_abstract_town *, const t_creature_array &)	a8e0deea1b99	equal to 2002: one chain of else if that sets a flag, and get() for both questions about the town
 t_hero::was_eluded(const t_army &) const	008701d9ea80	read beside 2002, nothing lost

@@ -5966,6 +5966,10 @@ member	t_abstract_adventure_map::t_apply_height_map_result::points	include/game/
 member	t_abstract_adventure_map::t_params::num_levels	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_map::t_params::terrain_random_seed	include/game/abstract_adventure_map.h	-
 member	t_abstract_adventure_tile::m_intersecting_object_ids	include/game/abstract_adventure_map.h	-
+member	t_adventure_map_view_cell::m_object_subimages	include/game/abstract_adventure_map.h	-
+member	t_adventure_map_view_cell::m_shadows	include/game/abstract_adventure_map.h	-
+member	t_adventure_map_view_cell::t_object_subimage_info::object_id	include/game/abstract_adventure_map.h	-
+member	t_adventure_map_view_cell::t_object_subimage_info::subimage	include/game/abstract_adventure_map.h	-
 member	t_abstract_bitmap::m_data_ptr	include/game/abstract_bitmap.h	get_data_ptr
 member	t_abstract_bitmap::m_height	include/game/abstract_bitmap.h	get_height
 member	t_abstract_bitmap::m_pitch	include/game/abstract_bitmap.h	get_pitch
@@ -6517,10 +6521,6 @@ member	t_adventure_map::m_winning_team	include/game/adventure_map.h	get_winning_
 member	t_adventure_map::t_object_node::next	include/game/adventure_map.h	-
 member	t_adventure_map::t_object_node::object	include/game/adventure_map.h	-
 member	t_adventure_map::t_object_node::previous	include/game/adventure_map.h	-
-member	t_adventure_map_view_cell::m_object_subimages	include/game/abstract_adventure_map.h	-
-member	t_adventure_map_view_cell::m_shadows	include/game/abstract_adventure_map.h	-
-member	t_adventure_map_view_cell::t_object_subimage_info::object_id	include/game/abstract_adventure_map.h	-
-member	t_adventure_map_view_cell::t_object_subimage_info::subimage	include/game/abstract_adventure_map.h	-
 member	t_adventure_map_window::m_activate_cursor	include/game/adventure_map_window.h	get_activate_cursor
 member	t_adventure_map_window::m_anchor_cursor	include/game/adventure_map_window.h	-
 member	t_adventure_map_window::m_attack_cursor	include/game/adventure_map_window.h	get_attack_cursor

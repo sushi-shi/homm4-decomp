@@ -529,8 +529,8 @@ t_battlefield::t_battlefield(t_combat_context& context, t_screen_point const& vi
 // Evidence: the debug build constructs an object without arguments before anything else.
 // `int i;` at the top is needed too: declared in the first `for`, it gives another code.
 // Chosen, not proven: that `point` is a t_screen_point, and that the generator has a variable.
-// A map point, and a variable for the player in the first loop instead, fit Complete and the
-// Chinese edition as well. A rectangle, both variables or neither fit neither.
+// A map point, and a variable for the player in the first loop instead, fit both editions of 3.0
+// and of 2.2 as well. A rectangle, both variables or neither fit none of the four.
 VA(0x00561150, 0x64e)
 void t_battlefield::initialize(int seed)
 {

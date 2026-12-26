@@ -1458,19 +1458,18 @@ bool t_battlefield::raw_cell_hit_test(t_point_2d<t_rational<int> > const& point,
 		t_rational<int>                  edge = height + (bottom - height) * distance / s_half_cell_width;
 
 		if (point.y < edge)
-		{
-			result = cell;
-			return true;
-		}
+			break;
 		if (is_left)
 			cell.row++;
 		else
 			cell.column++;
-		height = bottom;
 		is_left = !is_left;
+		height = bottom;
 		distance = s_half_cell_width - distance;
 		corner.y += 8;
 	}
+	result = cell;
+	return true;
 }
 
 VA(0x00564b80, 0x180)
@@ -1861,7 +1860,7 @@ void t_battlefield::add_damage_text(t_combat_creature const& creature, int damag
 	{
 		text = format_string("-%i", damage);
 		text_window = new t_text_window(font, t_screen_point(0, 0), window, text, color);
-		size = text_window->get_screen_rect().size();
+		size = text_window->get_client_rect().size();
 		text_window->set_drop_shadow(true, t_pixel_24(0, 0, 0));
 		add_message_icon(*this, icon, text_window, window);
 	}

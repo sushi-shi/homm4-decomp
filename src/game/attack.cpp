@@ -231,9 +231,9 @@ void t_attack::check_random_curse()
 	if (candidates.empty())
 		return;
 
+	std::list<t_spell>::iterator spell;
 	int                          choice
 		= m_battlefield->get_random()(count, target->get_battlefield_id(), m_attacker->get_battlefield_id(), k_combat_random_curse);
-	std::list<t_spell>::iterator spell;
 
 	for (spell = candidates.begin(); spell != candidates.end(); spell++)
 	{
@@ -378,9 +378,9 @@ void t_attack::resolve()
 		}
 		if (target->is_active(k_spell_holy_retribution) && can_affect(k_spell_holy_retribution, *m_attacker))
 		{
-			int power = target->get_effect_power(k_spell_holy_retribution);
-			int damage = m_attacker->modify_spell_damage(0, power, k_spell_holy_retribution);
+			int damage = target->get_effect_power(k_spell_holy_retribution);
 
+			damage = m_attacker->modify_spell_damage(0, damage, k_spell_holy_retribution);
 			if (damage > 0)
 				m_battlefield->add_action(new t_fire_shield(*m_battlefield, m_attacker, target, damage, k_spell_holy_retribution),
 				                          true);
@@ -494,9 +494,9 @@ void t_attack::resolve()
 		}
 		if (m_attacker->is_active(k_spell_firebreathing) && can_affect(k_spell_fire_aura_effect, *target))
 		{
-			int power = m_attacker->get_effect_power(k_spell_firebreathing);
-			int damage = target->modify_spell_damage(0, power, k_spell_fire_aura_effect);
+			int damage = m_attacker->get_effect_power(k_spell_firebreathing);
 
+			damage = target->modify_spell_damage(0, damage, k_spell_fire_aura_effect);
 			m_battlefield->add_action(new t_fire_shield(*m_battlefield, target, m_attacker, damage, k_spell_firebreathing), true);
 		}
 	}

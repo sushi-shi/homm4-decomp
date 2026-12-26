@@ -1,5 +1,9 @@
 #include "precompiled.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this name, nor the headers
+// random_monster_experience.h and spell_set.h below. With the three lines the type information and
+// the adjustors stand in the order of the original.
+class t_expression_context_town;
 #include "adventure_ai.h"
 
 #include <algorithm>
@@ -53,11 +57,13 @@
 #include "profile.h"
 #include "progress_bar.h"
 #include "random.h"
+#include "random_monster_experience.h"
 #include "replace_keywords.h"
 #include "shared_ptr.h"
 #include "simple_dialog.h"
 #include "simulated_combat.h"
 #include "spell_properties.h"
+#include "spell_set.h"
 #include "static_vector.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"

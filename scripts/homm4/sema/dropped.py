@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from typing import NamedTuple
 
-from homm4.build import forced, link_diff
+from homm4.build import exact, link_diff
 from homm4.cleanliness import scan
 from homm4.compile import cc
 from homm4.core import coff, tables, tsv
@@ -46,8 +46,8 @@ class Dropped(NamedTuple):
 
 
 def newest() -> link_diff.Images:
-    """The last image, stock or forced: LINK drops the same functions in both."""
-    folders = [folder for folder in (forced.FOLDER.parent, forced.FOLDER) if (folder / "heroes4.map").is_file()]
+    """The last image, stock or exact: LINK drops the same functions in both."""
+    folders = [folder for folder in (exact.FOLDER.parent, exact.FOLDER) if (folder / "heroes4.map").is_file()]
     if not folders:
         die("run `homm4 link` first")
     return link_diff.Images(max(folders, key=lambda folder: (folder / "heroes4.map").stat().st_mtime))
@@ -68,7 +68,7 @@ def functions() -> tuple[Counter[str], list[tuple[str, str, int, int]]]:
     for unit in tables.link_order():
         if unit.unit in sources() and unit.lib != "zlib":
             object_ = coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
-            for entry in forced.entries(unit.unit, object_):
+            for entry in exact.entries(unit.unit, object_):
                 key = unit.unit if entry.static else "-", entry.name
                 symbol = next(one.name for one in object_.symbols if one.section == entry.section and one.name != ".text")
                 first.setdefault(key, (unit.unit, symbol, len(entry.own[-1]), len(entry.refers), entry))

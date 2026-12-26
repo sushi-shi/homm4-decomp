@@ -1,34 +1,40 @@
-"""homm4 link --forced [KINDS] - our objects, linked with the decisions of the original.
+"""homm4 link --exact [KINDS] - our objects, linked with what only chance decided in the original: the byte-identical executable.
 
-This is an option for as long as the source does not give the order by itself. The link that counts is `homm4 link`: the stock LINK.
+`homm4 link` is the stock LINK with our objects as they are. This link tells a copy of LINK what the source cannot say: which of several
+equal functions it kept, and where the compiler's memory happened to lie when it wrote an object. Its tables are the list of that.
+Structure that is recovered goes into the source and shortens them; a line that only fits the bytes belongs here, not into the source.
 
     build/link/*                  the objects, libraries and resources of the last `homm4 link`
         |  a copy of each object that a decision is about, with other numbers in its tables; all others are links
-    build/link/forced/            and a copy of LINK.EXE that can read one of them
+    build/link/exact/            and a copy of LINK.EXE that can read one of them
         |  LINK merges, lays out, pads and fills in the addresses
-    build/link/forced/heroes4.exe     `homm4 link-diff --image build/link/forced` compares it with the original
+    build/link/exact/heroes4.exe     `homm4 link-diff --image build/link/exact` compares it with the original
 
 This step takes no byte from the original; the stand-ins for SmartHeap and Miles that `homm4 link` cuts out of it are in both images.
 What the copies have otherwise is only in the tables of the objects:
 
     fold        LINK keeps one of several equal functions: the first one of a list that it sorts by length and number of relocations.
                 The sort is not stable, so one function more or fewer anywhere in the program changes the choice everywhere. The
-                section of the copy that the original kept (config/forced/fold.tsv) gets MARK as its number of source lines, of which
+                section of the copy that the original kept (config/exact/fold.tsv) gets MARK as its number of source lines, of which
                 our objects have none, and LINK's copy sorts what is equal by that number, too.
                 To drop it: every function that LINK saw in the original and dropped (docs/reference/linked-objects.md)
     checksum    LINK merges equal functions only if the compiler wrote the same checksum for them, and for an adjustor that depends on
-                the one behind it in the object. The adjustors of config/forced/checksum.tsv get their place in the original as checksum:
+                the one behind it in the object. The adjustors of config/exact/checksum.tsv get their place in the original as checksum:
                 one place, one number.
                 To drop it: the order of the adjustors in adventure_ai, actor and their neighbours, which follows from where the compiler
                 had the classes in its memory (docs/matching/README.md)
     text        LINK lays the sections of an object as they stand in it. Those functions that stand elsewhere in the original go behind
-                another one of the same object (config/forced/order.tsv), with their exception parts.
+                another one of the same object (config/exact/order.tsv), with their exception parts.
                 To drop it: the source of the unit. A function of its own stands where it is defined, an inline one where the unit first
                 needs it.
     data        The same for strings, tables, type information and the records of the exceptions.
                 To drop it: mostly the same reasons, since these follow the functions that need them
+    mark        This kind changes a byte of an object and no order. Of the classes of a unit that have a base twice the compiler calls
+                at most one ambiguous in its ??_R3, the one whose record lay lowest in its memory. Where our object has the mark on
+                another class than the original (config/exact/mark.tsv), the copy gets the original's attributes.
+                To drop it: nothing in the source says it; the place of the memory is chance (docs/matching/README.md)
 
-docs/todos/order-of-sections.md has the last two by unit, with what stands in front there and in ours. docs/reference/forced-link.md says
+docs/todos/order-of-sections.md has the last two by unit, with what stands in front there and in ours. docs/reference/exact-link.md says
 more.
 """
 from __future__ import annotations
@@ -46,31 +52,36 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import forced_page, link_diff, marks, merged, vendor
+from homm4.build import exact_page, link_diff, marks, merged, vendor
 from homm4.build.link import name_source, stale
 from homm4.build.beside import Beside
 from homm4.build.laid import Laid
 from homm4.census.link_order import in_order
+from homm4.compare.order import THUNK
 from homm4.compile import cc
+from homm4.compile.claims import CLAIMS
 from homm4.core import coff, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
 
-KINDS = ("fold", "checksum", "text", "data")
+KINDS = ("fold", "checksum", "text", "data", "mark")
 SHOWN = 40                                      # lines about doubts
 LIMIT = 1800                                    # seconds, as in homm4.build.link
 PARTS = ("mspdb60.dll", "msobj10.dll", "cvtres.exe")    # what LINK.EXE loads and starts
-FOLDER = ROOT / "build/link/forced"
-FOLD = ROOT / "config/forced/fold.tsv"
-CHECKSUMS = ROOT / "config/forced/checksum.tsv"
-HEAD = ("GENERATED: `homm4 link --forced --write` makes it again. For the forced link alone, and it goes away with it "
-        "(homm4.build.forced).\n")
+FOLDER = ROOT / "build/link/exact"
+FOLD = ROOT / "config/exact/fold.tsv"
+CHECKSUMS = ROOT / "config/exact/checksum.tsv"
+HEAD = ("GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it "
+        "(homm4.build.exact).\n")
 FOLD_HEAD = HEAD + """Which one of several equal functions the original kept: rva is its place there, unit and name are the copy of ours."""
-ORDER = ROOT / "config/forced/order.tsv"
+ORDER = ROOT / "config/exact/order.tsv"
 ORDER_HEAD = HEAD + """What stands at another place inside its object than in the original: rva is the place there, and
 `name` goes behind `behind`, - for the front, row by row. In ours it stands behind `was`."""
 CHECKSUM_HEAD = HEAD + "The functions at the places where LINK merges more or less of ours than in the original: rva is the place there."
+MARKS = ROOT / "config/exact/mark.tsv"
+MARK_HEAD = HEAD + """The descriptors (??_R3) whose attributes in our object are not the original's: this kind changes a byte in the copy of
+the object, no order. rva is the place in the original, ours and original are the attributes: 5 calls a base ambiguous, 1 does not."""
 #: Where LINK 6.00.8447 compares two functions for its sort, in the file, and what stands there.
 COMPARE, LENGTH = 0x337F0, 144
 COMPARE_SHA256 = "1146ab8302aec6067f6d6261c2629f97a543eceaa66f4a99918ac063bc68d183"
@@ -106,7 +117,7 @@ def linker() -> bytes:
     """LINK.EXE with the other comparison."""
     data = find_ci(toolchain(SPEC["toolchain"]["default"]) / "bin", "link.exe").read_bytes()
     if hashlib.sha256(data[COMPARE:COMPARE + LENGTH]).hexdigest() != COMPARE_SHA256:
-        raise SystemExit("[forced] this LINK.EXE is not version 6.00.8447")
+        raise SystemExit("[exact] this LINK.EXE is not version 6.00.8447")
     return data[:COMPARE] + WITH_LINES.ljust(LENGTH, b"\xCC") + data[COMPARE + LENGTH:]
 
 
@@ -137,7 +148,7 @@ def entries(unit: str, object_: coff.Coff) -> list[Entry]:
 def timed(what: str) -> Iterator[None]:
     start = time.monotonic()
     yield
-    print(f"[forced] {what}: {time.monotonic() - start:.0f} s", flush=True)
+    print(f"[exact] {what}: {time.monotonic() - start:.0f} s", flush=True)
 
 
 def runtime() -> dict[str, Path]:
@@ -164,9 +175,26 @@ def stands_in(unit: str, rva: int) -> bool:
     return tables.unit_of(rva) == ("runtime" if "/" in unit else unit)
 
 
+def table_slots(images: link_diff.Images) -> dict[Key, int]:
+    """Where the original has a function by the slots of the virtual tables in our objects: slot for slot the table there leads to it.
+    An image cannot say this of two functions that it merged, an object can. Left out is what two tables send to two places."""
+    there = {row["name"]: int(row["rva"], 16) for row in tsv.read(images.named) if row["name"].startswith("??_7")}
+    found = defaultdict(set)
+    for unit, object_ in objects(images):
+        for symbol in object_.symbols:
+            if symbol.section > 0 and symbol.name in there:
+                for fixup in object_.sections[symbol.section - 1].relocations:
+                    if fixup.offset >= symbol.value:
+                        rva = images.theirs.dword(there[symbol.name] + fixup.offset - symbol.value) - images.theirs.base
+                        if images.theirs.in_text(rva):
+                            found[key_of(unit, fixup.symbol)].add(rva)
+    return {key: min(places) for key, places in found.items() if len(places) == 1}
+
+
 def original_places(images: link_diff.Images) -> tuple[dict[Key, int], dict[Key, int], set[int]]:
     """Where the original has each function: by our tables of names, then what only the virtual tables of the last `homm4 link` say, since
-    a slot of ours leads to the same function there. And the places of all that is one in one image and several in the other."""
+    a slot of ours leads to the same function there, then the same by the tables in the objects, for what that image merged. And the
+    places of all that is one in one image and several in the other."""
     known = {(row["scope"], model.plain(row["name"])): int(row["rva"], 16) for row in tsv.read(model.OUTPUT)
              if row["kind"] in ("function", "fold")}
     there, here = defaultdict(set), defaultdict(set)
@@ -180,6 +208,9 @@ def original_places(images: link_diff.Images) -> tuple[dict[Key, int], dict[Key,
         key = symbol.object if symbol.static else "-", model.plain(symbol.name)
         if symbol.function and key not in known and len(there[symbol.rva]) == 1:
             shown[key], = there[symbol.rva]
+    for key, rva in table_slots(images).items():
+        if key not in known:
+            shown.setdefault(key, rva)
     return known, shown, wrong
 
 
@@ -303,16 +334,61 @@ def parts(object_: coff.Coff) -> tuple[list[tuple[int, str, str]], dict[int, int
             if number not in owner], owner
 
 
+def blocks(names: list[str]) -> list[int]:
+    """Of the adjustors of an object, in its order: the number of the block that each belongs to. The compiler writes the adjustors of a
+    class as one block that begins with its deleting destructors."""
+    found, number, owner = [], 0, None
+    for name in names:
+        if name.startswith(("??_E", "??_G")):
+            class_ = name[4:THUNK.search(name).start()]
+            if class_ != owner:
+                number, owner = number + 1, class_
+        found.append(number)
+    return found
+
+
+def with_merged(equal: list[tuple[int, str]], names: list[str]) -> list[tuple[tuple[int, int], str]]:
+    """The functions of an object that have a place in the original, and with them the adjustors that have none because LINK merged them
+    with an equal one: such a one stays inside the block of its class, behind the adjustor in front of it (in front of the first one, if
+    the block begins with it), and only whole blocks move. `names`: every function of the object in its order. The key of each is its
+    place and how far from it it stands."""
+    place = {name: there for there, name in equal}
+    thunks = [name for name in names if THUNK.search(name)]
+    block = dict(zip(thunks, blocks(thunks)))
+    first: dict[int, int] = {}                          # the first place in each block
+    for name in thunks:
+        if name in place:
+            first.setdefault(block[name], place[name])
+    found, last, ahead = [], {}, Counter(block[name] for name in thunks)
+    for name in names:
+        if name in place:
+            key = (place[name], 0)
+        elif name in block and block[name] in last:
+            key = (last[block[name]][0], last[block[name]][1] + 1)
+        elif name in block and block[name] in first:
+            key = (first[block[name]], -ahead[block[name]])     # in front of the first of its block that has a place
+        else:
+            continue                                    # nothing of its block has a place: it stays where it is
+        if name in block:
+            ahead[block[name]] -= 1
+            if key[1] >= 0:
+                last[block[name]] = key
+        found.append((key, name))
+    return found
+
+
 def order() -> list[tuple[str, ...]]:
-    """The rows of order.tsv, from the last forced link: as few as possible."""
+    """The rows of order.tsv, from the last exact link: as few as possible. An adjustor without a place of its own has 0x0 as rva."""
     laid, rows = Laid(Beside(link_diff.Images(FOLDER))), []
     mine = laid.beside.mine
     where = {key: here for here, names in mine.names.items() for key in names}
     kept = {(row["unit"], row["name"]): int(row["rva"], 16) for row in tsv.read(FOLD)}
     for unit in laid.beside.images.units:
         object_ = coff.Coff.read(cc.BASE / f"{unit.unit}.obj")
-        found = defaultdict(list)
+        found, functions = defaultdict(list), []
         for number, section, name in parts(object_)[0]:
+            if section == ".text":
+                functions.append(name)
             here = next((where[key] for key in ((unit.unit, name), ("-", name)) if key in where), None)
             if section == ".text":                      # LINK's map has the unit of a name, not of the copy that it kept
                 there = {kept[unit.unit, name]} if (unit.unit, name) in kept else laid.places.get(here, ())
@@ -325,10 +401,12 @@ def order() -> list[tuple[str, ...]]:
             taken = {there: name for there, name in reversed(equal)}            # LINK drops the other copies, wherever they stand
             taken |= {there: name for there, name in equal if section == ".text" and (unit.unit, name) in kept}
             placed = [(there, name) for there, name in equal if taken[there] == name]
-            stay = {placed[index] for index in in_order([there for there, _ in placed])}
-            wanted, was = sorted(placed), dict(zip(placed, [(0, "-"), *placed]))
-            rows += [(f"{pair[0]:#x}", unit.unit, section, pair[1], before, was[pair][1]) for pair, (_, before)
-                     in zip(wanted, [(0, "-"), *wanted]) if pair not in stay]
+            keyed = with_merged(placed, functions) if section == ".text" else [((there, 0), name) for there, name in placed]
+            rank = {key: at for at, key in enumerate(sorted(key for key, _ in keyed))}
+            stay = {keyed[index] for index in in_order([rank[key] for key, _ in keyed])}
+            wanted, was = sorted(keyed), dict(zip(keyed, [((0, 0), "-"), *keyed]))
+            rows += [(f"{pair[0][0] if not pair[0][1] else 0:#x}", unit.unit, section, pair[1], before, was[pair][1]) for pair, (_, before)
+                     in zip(wanted, [((0, 0), "-"), *wanted]) if pair not in stay]
     return rows
 
 
@@ -345,10 +423,10 @@ class Doubts:
 
     def show(self) -> None:
         for line in self.lines[:SHOWN]:
-            print(f"[forced] {line}")
+            print(f"[exact] {line}")
         if self.lines:
-            print(f"[forced] {len(self.lines)} decisions are in doubt, " + ", ".join(f"{unit} {n}" for unit, n in self.units.most_common(20))
-                  + f"{' ...' if len(self.units) > 20 else ''}; `homm4 link --forced --write` renews the tables")
+            print(f"[exact] {len(self.lines)} decisions are in doubt, " + ", ".join(f"{unit} {n}" for unit, n in self.units.most_common(20))
+                  + f"{' ...' if len(self.units) > 20 else ''}; `homm4 link --exact --write` renews the tables")
 
 
 def reorder(unit: str, data: bytes, rows: list[dict[str, str]], doubts: Doubts) -> bytes:
@@ -389,6 +467,19 @@ def reorder(unit: str, data: bytes, rows: list[dict[str, str]], doubts: Doubts) 
     return object_.write()
 
 
+def marked(unit: str, data: bytes, attributes: dict[str, int], doubts: Doubts) -> bytes:
+    """An object with the original's attributes in these ??_R3: a byte of its data, where the others change numbers of its tables."""
+    out, object_ = bytearray(data), coff.Coff.parse(data, unit)
+    start = 20 + struct.unpack_from("<H", data, 16)[0]
+    found = {symbol.name: symbol for symbol in object_.symbols if symbol.section > 0 and symbol.name in attributes}
+    for name in sorted(attributes.keys() - found.keys()):
+        doubts.add("stale, not in the object", MARKS, unit, name)
+    for name, symbol in found.items():
+        raw = struct.unpack_from("<I", data, start + 40 * (symbol.section - 1) + 20)[0]
+        struct.pack_into("<I", out, raw + symbol.value + marks.ATTRIBUTES, attributes[name])
+    return bytes(out)
+
+
 def told(unit: str, data: bytes, kept: set[str], merged_: dict[str, int], doubts: Doubts) -> bytes:
     """An object with the decisions about its functions in its tables: MARK as the number of lines, and the checksums."""
     out, object_ = bytearray(data), coff.Coff.parse(data, unit)
@@ -416,6 +507,8 @@ def came_true(doubts: Doubts) -> None:
     where = {(symbol.object if symbol.static else "-", model.plain(symbol.name)): symbol.rva for symbol in link_diff.Images(FOLDER).symbols}
     for table in (FOLD, CHECKSUMS, ORDER):
         for row in tsv.read(table):
+            if not int(row["rva"], 16):                 # an adjustor that LINK merged: it has no place of its own
+                continue
             rva = where.get((row["unit"].rpartition("/")[2], row["name"]), where.get(("-", row["name"])))
             if rva is not None and rva != int(row["rva"], 16):
                 doubts.add(f"stands at {rva:#x} and not at {row['rva']}", table, row["unit"], row["name"])
@@ -425,7 +518,7 @@ def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
     """The folder that LINK runs in: links to what the last `homm4 link` read, and the copies in which a decision is written."""
     given = FOLDER.parent
     if not (given / "heroes4.rsp").is_file():
-        raise SystemExit("[forced] run `homm4 link` first: this link reads the same files")
+        raise SystemExit("[exact] run `homm4 link` first: this link reads the same files")
     shutil.rmtree(FOLDER, ignore_errors=True)
     (FOLDER / "base").mkdir(parents=True)
     for path in given.iterdir():
@@ -441,6 +534,9 @@ def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
     for row in tsv.read(ORDER):
         if ("text" if row["section"] == ".text" else "data") in kinds:
             moved[row["unit"]].append(row)
+    attributes = defaultdict(dict)
+    for row in tsv.read(MARKS) if "mark" in kinds and MARKS.is_file() else ():
+        attributes[row["unit"]][row["name"]] = int(row["original"])
     lines = []
     for library, path in runtime().items():
         data = bytearray(path.read_bytes())
@@ -453,16 +549,18 @@ def prepare(kinds: tuple[str, ...], doubts: Doubts) -> None:
         if line.startswith("..\\"):
             unit = Path(line.replace("\\", "/")).stem
             source, copy, line = cc.BASE / f"{unit}.obj", FOLDER / f"base/{unit}.obj", f"base\\{unit}.obj"
-            if unit in kept or unit in merged_ or unit in moved:
+            if unit in kept or unit in merged_ or unit in moved or unit in attributes:
                 data = source.read_bytes()
+                data = marked(unit, data, attributes[unit], doubts) if unit in attributes else data
                 data = reorder(unit, data, moved[unit], doubts) if unit in moved else data
                 copy.write_bytes(told(unit, data, kept[unit], merged_[unit], doubts))
             else:
                 copy.symlink_to(source)
         lines.append(line)
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")
-    print(f"[forced] fold: {sum(map(len, kept.values())):,} functions, the original's copy goes first; "
-          f"checksum: {sum(map(len, merged_.values()))}; order: {sum(map(len, moved.values())):,} sections")
+    print(f"[exact] fold: {sum(map(len, kept.values())):,} functions, the original's copy goes first; "
+          f"checksum: {sum(map(len, merged_.values()))}; order: {sum(map(len, moved.values())):,} sections; "
+          f"mark: {sum(map(len, attributes.values()))} descriptors")
 
 
 def link() -> tuple[int, str]:
@@ -478,15 +576,21 @@ def link() -> tuple[int, str]:
 def run(names: str, write: bool) -> int:
     kinds = tuple(filter(None, names.split(","))) or KINDS
     if strangers := set(kinds) - set(KINDS):
-        raise SystemExit(f"[forced] no kind {' '.join(sorted(strangers))}; there are {' '.join(KINDS)}")
+        raise SystemExit(f"[exact] no kind {' '.join(sorted(strangers))}; there are {' '.join(KINDS)}")
     if write and set(kinds) != set(KINDS):
-        raise SystemExit("[forced] --write needs all kinds: the order comes from an image that has every function where the original has it")
+        raise SystemExit("[exact] --write needs all kinds: the order comes from an image that has every function where the original has it")
     if write:
+        if bare := [unit for unit in sources() if (cc.BASE / f"{unit}.obj").is_file() and not (CLAIMS / f"{unit}.tsv").is_file()]:
+            raise SystemExit(f"[exact] --write needs the name of every function of the original, and {len(bare)} units have an object "
+                             f"and no claims ({' '.join(bare[:5])}{' ...' if len(bare) > 5 else ''}): `homm4 claims UNIT` makes "
+                             "them, `homm4 model` the names")
         with timed("choices and checksums"):
             for path, rows, head in zip((FOLD, CHECKSUMS), decide(), (FOLD_HEAD, CHECKSUM_HEAD)):
                 tsv.write(path, ["rva", "unit", "name"], rows, head)
+        if marks.MARKS.is_file():
+            tsv.write(MARKS, ["rva", "unit", "name", "ours", "original"], marks.differing(), MARK_HEAD)
     if old := stale():
-        print(f"[forced] {len(old)} objects are older than their sources")
+        print(f"[exact] {len(old)} objects are older than their sources")
     for again in (False, True) if write else (False,):          # a second link only if the first one shows another order than the table
         doubts = Doubts()
         prepare(kinds, doubts)
@@ -496,17 +600,20 @@ def run(names: str, write: bool) -> int:
         if code or again or not write:
             break
         with timed("order"):
-            if not tsv.write(ORDER, ["rva", "unit", "section", "name", "behind", "was"], order(), ORDER_HEAD):
+            changed = tsv.write(ORDER, ["rva", "unit", "section", "name", "behind", "was"], order(), ORDER_HEAD)
+            exact_page.write(list(tsv.read(ORDER)), list(tsv.read(MARKS)) if MARKS.is_file() else [])
+            if not changed:
                 break
-            forced_page.write(list(tsv.read(ORDER)))
     (FOLDER / "heroes4.log").write_text(said + "\n")
     for line in said.splitlines()[:40]:
-        print(f"[forced] {line}")
+        print(f"[exact] {line}")
     if not code:
         if set(kinds) == set(KINDS):
             came_true(doubts)
             if write and not doubts.lines:
                 marks.write(link_diff.Images(FOLDER))
+                if tsv.write(MARKS, ["rva", "unit", "name", "ours", "original"], marks.differing(), MARK_HEAD):
+                    print(f"[exact] {MARKS.relative_to(ROOT)} has changed: link once more, and the marks are the original's")
         doubts.show()
-        print(f"[forced] {(FOLDER / 'heroes4.exe').relative_to(ROOT)}; `homm4 link-diff --image {FOLDER.relative_to(ROOT)}` compares it")
+        print(f"[exact] {(FOLDER / 'heroes4.exe').relative_to(ROOT)}; `homm4 link-diff --image {FOLDER.relative_to(ROOT)}` compares it")
     return code

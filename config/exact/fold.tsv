@@ -1,4 +1,4 @@
-# GENERATED: `homm4 link --forced --write` makes it again. For the forced link alone, and it goes away with it (homm4.build.forced).
+# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it (homm4.build.exact).
 # Which one of several equal functions the original kept: rva is its place there, unit and name are the copy of ours.
 rva	unit	name
 0x24d0	abbreviate_number	?id@?$ctype@G@std@@$E
@@ -531,7 +531,6 @@ rva	unit	name
 0x23c3a0	convert_16_bit	?_Lower_bound@std@@YAPBQAVt_pixel_mask_viewer@@PBQAV2@0ABQAV2@U?$less@PAVt_pixel_mask_viewer@@@1@PAH@Z
 0x23d8f0	creature	?get_defense_reduction@t_creature@@UBEM_N@Z
 0x23dd20	creature	?get_maximum_spell_points@t_creature@@UBEHXZ
-0x23eab0	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eac0	creature	?get_defense_bonus@t_creature_stack@@$4PPPPPPPM@A@BEM_N@Z
 0x23eb10	creature	?get_defense_basic@t_creature_stack@@$4PPPPPPPM@CI@BEM_N@Z
 0x242d50	creature_array	?get_creature_array@t_creature_array@@$4PPPPPPPM@A@AEPAV1@XZ

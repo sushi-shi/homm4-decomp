@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+// Chosen for the match, not proven: the place of this line, in front of the own header.
+#include "adventure_frame_listener.h"
 #include "adventure_frame.h"
 
 #include <algorithm>
@@ -13,7 +15,6 @@
 #include "adventure_ai.h"
 #include "adventure_event_playback_base.h"
 #include "adventure_events_playback.h"
-#include "adventure_frame_listener.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_path_finder.h"

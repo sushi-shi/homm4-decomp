@@ -138,7 +138,6 @@ function	t_abstract_town::remove_hero_from_nobility_list	src/game/abstract_town.
 function	t_abstract_town::set_owner	src/game/abstract_town.cpp	map
 function	t_adv_abandoned_mine::on_event_record_start	src/game/adv_abandoned_mine.cpp	-
 function	t_adv_artifact_pile::drop_graveyard_artifacts	src/game/adv_artifact_pile.cpp	-
-function	keep_allowed	src/game/adv_blacksmith.cpp	-
 function	t_adv_blacksmith_base::calculate_purchase_options	src/game/adv_blacksmith.cpp	-
 function	t_adv_blacksmith_base::visit	src/game/adv_blacksmith.cpp	-
 function	t_adv_conservatory::add_item	src/game/adv_blacksmith.cpp	-

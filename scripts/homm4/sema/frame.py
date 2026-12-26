@@ -39,7 +39,7 @@ from homm4.sema.function import die
 DECODER = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 DECODER.detail = True
 #: The records of CodeView 4 and 5 that tell of functions, blocks and locals.
-FUNCTION, BLOCK, END, LOCAL = (0x0204, 0x0205, 0x100a, 0x100b), (0x0207, 0x1007), 0x0006, {0x0200: 10, 0x1006: 12}
+FUNCTION, BLOCK, END, LOCAL = (0x0204, 0x0205, 0x100a, 0x100b), (0x0207,), 0x0006, {0x0200: 10, 0x1006: 12}
 #: Seconds for one number of distances left out, and how many choices are enough.
 LIMIT, ENOUGH = 20.0, 400
 #: The search goes one call deeper for each distance and for each local in it; a big function has thousands of them.

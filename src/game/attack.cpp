@@ -11,6 +11,38 @@
 #include "combat_spell_registration.h"
 #include "creature_stack.h"
 #include "damage_type.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose type information and adjustors the
+// original has in a known order are named here once, in that order. Nothing uses these names.
+template <class t_function, class t_arg_1, class t_arg_2> class t_function_handler_2;
+template <class t_function, class t_arg_1, class t_arg_2, class t_arg_3> class t_function_handler_3;
+typedef t_function_handler_3<void (*)(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int), t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int> t_named_class_1;
+typedef t_add_1st_handler_1<t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature> > t_named_class_2;
+namespace
+{
+	class t_vampirism;
+	class t_fire_shield;
+}
+class t_delayed_effect;
+typedef t_abstract_function_1<void, t_counted_ptr<t_combat_creature> > t_named_class_3;
+typedef t_abstract_function_3<void, t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int> t_named_class_4;
+typedef t_add_handler<int> t_named_class_5;
+typedef t_add_handler<t_counted_ptr<t_combat_creature> > t_named_class_6;
+typedef t_handler_base_1<t_counted_ptr<t_combat_creature> > t_named_class_7;
+typedef t_handler_base_2<t_counted_ptr<t_combat_creature>, int> t_named_class_8;
+typedef t_add_1st_handler_2<t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int> t_named_class_9;
+typedef t_function_handler_2<void (*)(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>), t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature> > t_named_class_10;
+typedef t_abstract_function_2<void, t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature> > t_named_class_11;
+typedef t_abstract_function_2<void, t_counted_ptr<t_combat_creature>, int> t_named_class_12;
+typedef t_add_1st_handler_1<t_counted_ptr<t_combat_creature>, int> t_named_class_13;
+namespace
+{
+	class t_devour_end;
+}
+typedef t_handler_base_1<int> t_named_class_14;
+namespace
+{
+	class t_devour;
+}
 #include "delay_effect.h"
 #include "elements_of.h"
 #include "external_string.h"

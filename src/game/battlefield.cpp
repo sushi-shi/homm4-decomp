@@ -1250,13 +1250,17 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 	list.splice(list.end(), m_objects, position);
 	while (place != m_objects.begin())
 	{
-		if (depth < (*prior_iterator(place))->get_depth())
+		int other_depth = (*prior_iterator(place))->get_depth();
+
+		if (depth < other_depth)
 			break;
 		--place;
 	}
 	while (place != m_objects.end())
 	{
-		if (depth > (*place)->get_depth())
+		int other_depth = (*place)->get_depth();
+
+		if (depth > other_depth)
 			break;
 		++place;
 	}

@@ -315,6 +315,6 @@ So that nobody does it again:
     functions of 16, 32 and 48 bytes with no or few relocations. LINK's sort cannot cut between two neighbouring keys; it takes such a part
     apart from both ends (16/0 and 16/1: 2,285 entries in about 600 steps), and a new function in there has one choice left, which of the
     two keys it has. That makes about one new function for each choice to be turned: a thousand, not a hundred. An estimate, not tried.
-  - Two choices cannot be reached from GameSpy's place at all, see
+  - What is decided below the first cut cannot be reached from GameSpy's place at all; its wrong choices are the order of adjustors, see
     [the first cut](../reference/linked-objects.md#what-the-libraries-dropped).
   - Open: whether about a thousand do it. The choice stays with the table of the exact link.

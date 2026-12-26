@@ -7042,7 +7042,7 @@ battlefield	fn_55f720	100.0000	100.0000	0x15f720	-
 battlefield	_$E201	100.0000	100.0000	0x15f730	-
 battlefield	fn_55f750	100.0000	100.0000	0x15f750	-
 battlefield	fn_55f830	100.0000	100.0000	0x15f830	-
-battlefield	??0t_battlefield@@QAE@PAVt_creature_array@@0ABUt_combat_escape_data@@H@Z	100.0000	100.0000	0x15f840	tokens1:f9cb12f118e1
+battlefield	??0t_battlefield@@QAE@PAVt_creature_array@@0ABUt_combat_escape_data@@H@Z	100.0000	100.0000	0x15f840	tokens1:a09adf840f80
 battlefield	?bottom_right@t_screen_rect@@QBE?AUt_screen_point@@XZ	100.0000	100.0000	0x15fd00	tokens1:d08ff8830d68
 battlefield	??_Gt_battlefield@@UAEPAXI@Z	100.0000	100.0000	0x15fd20	-
 battlefield	??0t_map_point_2d@@QAE@XZ	100.0000	100.0000	0x15fd40	-

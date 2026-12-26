@@ -256,8 +256,8 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	int                                 new_distance;
 	bool                                enemy_can_attack;
 
-	// Evidence: in the debug build of 2002 these six and new_position, at_sea and stack lie nearest in
-	// the frame, in front of the big locals, so they are of the whole function. The names start,
+	// Evidence: in the debug build of 2002 these six and new_position, at_sea and stack lie nearest
+	// in the frame, in front of the big locals, so they are of the whole function. The names start,
 	// local_map and enemy_can_attack are chosen: they give each local the distance of 2002.
 	memset(local_map, 0, sizeof(local_map));
 	local_map[k_distance][k_distance] = point;

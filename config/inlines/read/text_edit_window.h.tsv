@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_text_edit_window::enable(bool)	d2f8e95fad0d	size and calls equal to 2002
+t_text_edit_window::set_change_handler(t_handler_1<t_text_edit_window *>)	508e99af76d3	size and calls equal to 2002
+t_text_edit_window::set_end_edit_handler(t_handler_1<t_text_edit_window *>)	e9e2840962be	size and calls equal to 2002

@@ -4,7 +4,6 @@
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0097aa50)
 char const t_resource_traits<t_animation_24>::prefix[] = "animation";

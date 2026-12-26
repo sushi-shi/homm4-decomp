@@ -6,7 +6,6 @@
 #include "clickable_text.h"
 #include "main_window.h"
 #include "standard_fonts.h"
-#include "va.h"
 
 DATA(0x00ac3b30)
 static t_bitmap_group_cache const k_scroll_bitmaps("adventure.day_scroll");

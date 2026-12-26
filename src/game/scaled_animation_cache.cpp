@@ -5,7 +5,6 @@
 #include "animation.h"
 #include "main_window.h"
 #include "scale_bitmap.h"
-#include "va.h"
 
 VA(0x00810780, 0x20e)
 t_animation* t_scaled_animation_cache_data::do_read(std::streambuf& stream, t_progress_handler* handler)

@@ -11,7 +11,6 @@
 #include "sound.h"
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0097d618)
 char const t_resource_traits<t_bink_wrapper>::prefix[] = "bink";

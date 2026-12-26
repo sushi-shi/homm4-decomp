@@ -17,7 +17,6 @@
 #include "player_color.h"
 #include "screen_point.h"
 #include "stationary_adventure_object.h"
-#include "va.h"
 
 enum t_tile_visibility;
 

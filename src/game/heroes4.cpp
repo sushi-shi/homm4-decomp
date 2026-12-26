@@ -28,7 +28,6 @@
 #include "screen_resolution.h"
 #include "shared_ptr.h"
 #include "string_table.h"
-#include "va.h"
 #include "window.h"
 #include "windows_game.h"
 

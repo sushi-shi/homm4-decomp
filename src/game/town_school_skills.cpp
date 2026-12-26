@@ -4,7 +4,6 @@
 
 #include "enum_operators.h"
 #include "skill_properties.h"
-#include "va.h"
 
 VA(0x008a99d0, 0x1bc)
 t_skill_set const& get_possible_town_school_skills(t_town_type town_type)

@@ -4,7 +4,6 @@
 
 #include "attack_angle.h"
 #include "battlefield_size.h"
-#include "va.h"
 
 void t_attackable_object::add_poison(int damage, t_combat_creature const& attacker)
 {

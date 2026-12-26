@@ -8,7 +8,6 @@
 #include "combat_creature.h"
 #include "combat_spell.h"
 #include "combat_spell_registration.h"
-#include "va.h"
 
 #include <assert.h>
 

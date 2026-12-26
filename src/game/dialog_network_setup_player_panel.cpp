@@ -18,7 +18,6 @@
 #include "text_edit_window.h"
 #include "toggle_button.h"
 #include "town_type.h"
-#include "va.h"
 
 static int const k_team_count = 6;
 

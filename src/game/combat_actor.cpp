@@ -10,7 +10,6 @@
 #include "counted_idle_processor.h"
 #include "map_point_2d.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <assert.h>
 

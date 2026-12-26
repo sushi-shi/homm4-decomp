@@ -6,8 +6,6 @@
 #include "bitmap_layer_cache_window.h"
 #include "creature_select_window.h"
 
-#include "va.h"
-
 VA(0x0064ddb0, 0x2c6)
 t_creature_icon_window::t_creature_icon_window(t_screen_rect const& rect, t_window* parent,
                                                t_abstract_creature const* creature, bool as_living)

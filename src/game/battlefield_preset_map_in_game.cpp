@@ -3,7 +3,6 @@
 #include "battlefield_preset_map_in_game.h"
 
 #include "battlefield_preset_map.h"
-#include "va.h"
 
 // Dead in retail (never called).
 t_battlefield_preset_map_in_game::t_battlefield_preset_map_in_game()

@@ -15,8 +15,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 VA(0x005a0010, 0x569)
 t_button::t_button(t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point, t_window* parent, std::string const& text)
 	: t_window(k_opaque, parent), m_bitmaps(bitmaps)

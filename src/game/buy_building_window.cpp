@@ -22,8 +22,6 @@
 #include "text_window.h"
 #include "town.h"
 
-#include "va.h"
-
 DATA(0x00aa5ab0)
 static t_bitmap_group_cache const k_bitmaps("dialog.buy_building");
 DATA(0x00aa5aa8)

@@ -17,7 +17,6 @@
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
 #include "town.h"
-#include "va.h"
 
 static int const k_file_version = 0;
 

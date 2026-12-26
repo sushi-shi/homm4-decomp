@@ -23,7 +23,6 @@
 #include "terrain.h"
 #include "transition_mask.h"
 #include "transitions.h"
-#include "va.h"
 
 // The greatest height of a corner. So much space the highest tiles of a map need
 // above its upper edge.

@@ -8,7 +8,6 @@
 #include "owned_adv_object.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 VA(0x0049ca70, 0x22)
 t_adventure_event_set_owner::t_adventure_event_set_owner()

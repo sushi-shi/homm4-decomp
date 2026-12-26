@@ -31,7 +31,6 @@
 #include "text_edit_window.h"
 #include "text_window.h"
 #include "toggle_button.h"
-#include "va.h"
 
 static int const k_max_chat_lines = 100;
 static int const k_turn_limit_count = 11;

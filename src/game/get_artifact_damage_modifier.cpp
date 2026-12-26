@@ -15,7 +15,6 @@
 #include "replace_keywords.h"
 #include "skill.h"
 #include "spell_properties.h"
-#include "va.h"
 
 namespace
 {

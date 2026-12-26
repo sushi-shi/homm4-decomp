@@ -3,7 +3,6 @@
 #include "artifact_ai_importance_map.h"
 
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0097b408)
 static unsigned short const k_artifact_map_version = 0;

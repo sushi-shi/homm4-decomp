@@ -7,7 +7,6 @@
 #include "script_context.h"
 #include "script_targeting.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00825cd0, 0x7d)
 int t_script_creatures_in_army::evaluate(t_expression_context_hero const& context) const

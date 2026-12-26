@@ -2,8 +2,6 @@
 
 #include "button_bitmaps.h"
 
-#include "va.h"
-
 VA(0x005a2470, 0x50a)
 t_button_bitmaps::t_button_bitmaps(t_bitmap_group_24 const& group)
 	: t_bitmap_group(group)

@@ -9,7 +9,6 @@
 #include "skill_type.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 namespace
 {

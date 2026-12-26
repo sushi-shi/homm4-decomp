@@ -7,8 +7,6 @@
 #include "paint_surface.h"
 #include "shared_ptr.h"
 
-#include "va.h"
-
 VA(0x0059ebc0, 0xb6)
 t_blend_window::t_blend_window(t_pixel_24 color, unsigned char opacity, t_screen_rect const& rect, t_window* parent)
 	: t_window(k_transparent, parent)

@@ -132,9 +132,9 @@ Each fact is stored once, and each step reads only the steps before it: `docs/to
     VA(0x00401000, 0x446)
     std::string abbreviate_number(int number, int max_length)
 
-- `VA(address, size)` stands above a function we wrote, `DATA(address)` above a variable. The claim owns
-  the name from then on. What no source line can claim (vendor data, compiler-made functions) gets a
-  row in `config/retail/names.tsv`.
+- `VA(address, size)` stands above a function we wrote, `DATA(address)` above a variable. Both macros come
+  with `precompiled.h`. The claim owns the name from then on. What no source line can claim (vendor data,
+  compiler-made functions) gets a row in `config/retail/names.tsv`.
 - Order: comment, claims, definition. `homm4 claim-comments --fix` repairs it; a build refuses otherwise.
 - Start the comment on a reproduced error with `Retail bug:`.
 - Head code that the original had and the game never runs with `Dead in retail (<why>):`.

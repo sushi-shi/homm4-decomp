@@ -11,7 +11,6 @@
 #include "combat_spell_registration.h"
 #include "magic_mirror.h"
 #include "spell_actor_animation.h"
-#include "va.h"
 
 namespace
 {

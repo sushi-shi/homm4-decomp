@@ -3,7 +3,6 @@
 
 #include "elements_of.h"
 #include "town.h"
-#include "va.h"
 
 namespace
 {

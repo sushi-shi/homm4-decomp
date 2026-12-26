@@ -4,8 +4,6 @@
 
 #include <string.h>
 
-#include "va.h"
-
 VA(0x008cbb80, 0x47)
 t_wave_stream::t_wave_stream(t_shared_array<char> const& data, int size)
 	: m_data(data)

@@ -16,8 +16,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 // These stand in adventure_frame.
 extern t_external_string const k_text_cancel_quit;
 extern t_external_string const k_text_quit_button;

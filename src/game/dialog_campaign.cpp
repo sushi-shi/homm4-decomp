@@ -30,8 +30,6 @@
 #include "tile_size.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 namespace
 {
 

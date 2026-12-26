@@ -11,7 +11,6 @@
 #include "installed_expansion.h"
 #include "portrait_size.h"
 #include "string_pair.h"
-#include "va.h"
 
 static int const k_hero_portrait_count = 312;
 

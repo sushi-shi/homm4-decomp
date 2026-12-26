@@ -20,7 +20,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "tile_size.h"
-#include "va.h"
 
 namespace
 {

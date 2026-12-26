@@ -3,7 +3,6 @@
 #include "spell_ai_importance_map.h"
 
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x009948d4)
 static unsigned short const k_spell_map_version = 0;

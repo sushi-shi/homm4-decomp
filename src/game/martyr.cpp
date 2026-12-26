@@ -14,7 +14,6 @@
 #include "combat_target.h"
 #include "external_string.h"
 #include "replace_keywords.h"
-#include "va.h"
 
 // A creature of the player takes the damage for another one. The player chooses the martyr first.
 class t_spell_martyr : public t_combat_spell_single_target

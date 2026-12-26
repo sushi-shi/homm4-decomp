@@ -4,8 +4,6 @@
 
 #include <string.h>
 
-#include "va.h"
-
 #include <assert.h>
 
 VA(0x007cc060, 0x2e)

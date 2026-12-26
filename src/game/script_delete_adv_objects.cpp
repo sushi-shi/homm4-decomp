@@ -4,7 +4,6 @@
 
 #include "adventure_map.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00826690, 0x14)
 bool t_script_delete_adv_objects::read_from_map(std::streambuf& stream, int version)

@@ -4,7 +4,6 @@
 
 #include "adventure_map.h"
 #include "script_context.h"
-#include "va.h"
 
 // Evidence: Complete sets up k_tile_size here (0x008248b0), so the unit reads adventure_map.h. The
 // numbers of the debug build do without it.

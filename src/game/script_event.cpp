@@ -3,7 +3,6 @@
 #include "script_event.h"
 
 #include "script_sequence.h"
-#include "va.h"
 
 #include <assert.h>
 

@@ -22,8 +22,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 t_bitmap_group_cache k_marketplace_bitmaps("dialog.marketplace");
 
 VA(0x006c3940, 0xd6)

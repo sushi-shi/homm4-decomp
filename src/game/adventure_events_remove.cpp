@@ -7,7 +7,6 @@
 #include "game_time.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 VA(0x0049c190, 0x10c)
 t_adventure_event_remove::t_adventure_event_remove()

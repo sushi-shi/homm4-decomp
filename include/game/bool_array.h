@@ -8,8 +8,6 @@
 #include <streambuf>
 #include <vector>
 
-#include "va.h"
-
 class t_bool_array : public std::vector<bool>
 {
 public:

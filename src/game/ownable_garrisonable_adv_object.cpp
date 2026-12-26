@@ -19,7 +19,6 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 #include <assert.h>
 

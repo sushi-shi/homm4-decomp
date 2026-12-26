@@ -10,7 +10,6 @@
 #include "pixel_24.h"
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00556240, 0x10b)
 t_attackable_obstacle::t_attackable_obstacle(t_combat_object_model_cache const& cache, int hit_points)

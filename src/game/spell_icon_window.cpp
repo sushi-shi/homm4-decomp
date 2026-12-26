@@ -7,8 +7,6 @@
 #include "spell_icon.h"
 #include "spell_properties.h"
 
-#include "va.h"
-
 VA(0x00863a50, 0x193)
 t_spell_icon_window::t_spell_icon_window(t_spell spell, t_screen_rect const& rect, t_window* parent)
 	: t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer>(), rect.top_left(), parent, true)

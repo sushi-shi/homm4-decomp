@@ -23,7 +23,6 @@
 #include "sound_configurations.h"
 #include "spell_properties.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 

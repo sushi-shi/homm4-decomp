@@ -9,7 +9,6 @@
 #include "compound_object_model.h"
 #include "streambuf_operators.h"
 #include "strip_resource_name.h"
-#include "va.h"
 
 #include <iostream>
 

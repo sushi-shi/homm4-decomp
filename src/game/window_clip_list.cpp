@@ -3,7 +3,6 @@
 #include "window_clip_list.h"
 
 #include "rect_list_cache.h"
-#include "va.h"
 #include "window.h"
 
 inline t_window_rect::t_window_rect(t_screen_rect const& rect, t_window* window)

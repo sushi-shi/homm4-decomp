@@ -18,8 +18,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 // Dead in retail (never called): nothing opens the dialog, so the linker has dropped its functions.
 // Only what it makes at the start of the program is left.
 //

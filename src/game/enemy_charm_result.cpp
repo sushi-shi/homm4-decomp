@@ -15,7 +15,6 @@
 #include "network_message.h"
 #include "player.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x00aba698)
 static t_external_string const k_enemy_charm_result_title("enemy_charm_result_title");

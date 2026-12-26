@@ -2,8 +2,6 @@
 
 #include "default_obelisk_rewards.h"
 
-#include "va.h"
-
 DATA(0x009858e4)
 t_artifact_type const k_default_obelisk_artifact[k_obelisk_color_count] = {
 	k_artifact_grail,

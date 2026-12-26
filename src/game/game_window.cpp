@@ -14,8 +14,6 @@
 #include "simple_dialog.h"
 #include "windows_game.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 int const k_drop_shadow_distance = 5;

@@ -2,8 +2,6 @@
 
 #include "debug_message.h"
 
-#include "va.h"
-
 #include <fstream>
 #include <windows.h>
 

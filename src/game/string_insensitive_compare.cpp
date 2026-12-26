@@ -2,8 +2,6 @@
 
 #include "string_insensitive_compare.h"
 
-#include "va.h"
-
 namespace
 {
 	inline int do_compare(char const* left, unsigned int left_length, char const* right, unsigned int right_length)

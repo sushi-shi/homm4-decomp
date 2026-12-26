@@ -14,7 +14,6 @@
 #include "saved_combat.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x005e9a30, 0x9a)
 t_combat_context_coliseum::t_combat_context_coliseum()

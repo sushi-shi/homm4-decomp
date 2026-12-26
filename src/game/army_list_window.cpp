@@ -14,7 +14,6 @@
 #include "portrait_size.h"
 #include "replace_keywords.h"
 #include "town_properties.h"
-#include "va.h"
 
 #include <math.h>
 

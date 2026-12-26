@@ -2,8 +2,6 @@
 
 #include "selection_marker.h"
 
-#include "va.h"
-
 VA(0x0083d0a0, 0xc1)
 static std::string get_selection_marker_name(int type)
 {

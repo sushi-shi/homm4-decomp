@@ -3,7 +3,6 @@
 
 #include "battlefield.h"
 #include "combat_window.h"
-#include "va.h"
 
 VA(0x005d4cc0, 0x22)
 t_combat_action_message_displayer::t_combat_action_message_displayer(t_battlefield& battlefield)

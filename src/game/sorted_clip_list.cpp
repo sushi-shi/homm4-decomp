@@ -3,7 +3,6 @@
 #include "sorted_clip_list.h"
 
 #include "debug_message.h"
-#include "va.h"
 
 #include <assert.h>
 #include <math.h>

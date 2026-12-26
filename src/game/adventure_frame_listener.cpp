@@ -3,7 +3,6 @@
 #include "adventure_frame_listener.h"
 
 #include "adventure_frame.h"
-#include "va.h"
 
 VA(0x004ca8f0, 0x1c)
 t_adventure_frame_listener::t_adventure_frame_listener(t_adventure_frame* frame) : m_frame(frame)

@@ -45,7 +45,6 @@
 #include "tile_size.h"
 #include "transitions.h"
 #include "uncopyable.h"
-#include "va.h"
 #include "vector_set.h"
 #include "visibility_point.h"
 

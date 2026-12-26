@@ -17,7 +17,6 @@
 #include "replace_keywords.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "va.h"
 
 namespace
 {

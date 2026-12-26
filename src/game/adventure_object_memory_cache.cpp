@@ -7,7 +7,6 @@
 #include "adventure_object.h"
 #include "adventure_object_global_id.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <assert.h>
 

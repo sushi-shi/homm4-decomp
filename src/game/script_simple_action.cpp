@@ -3,7 +3,6 @@
 #include "script_simple_action.h"
 
 #include "adventure_object.h"
-#include "va.h"
 
 bool t_script_simple_action::read_from_map(std::streambuf& stream, int version)
 {

@@ -46,7 +46,6 @@
 #include "spell_properties.h"
 #include "stationary_combat_object.h"
 #include "threat_footprint.h"
-#include "va.h"
 
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.

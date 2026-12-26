@@ -2,8 +2,6 @@
 
 #include "sequence_loader.h"
 
-#include "va.h"
-
 // Retail bug: nobody stops the thread before. Only the destructor of t_thread does, when the queue,
 // the locks and the signal are gone already and the thread may still use them. It is nearly always
 // asleep in the signal then, so it goes well.

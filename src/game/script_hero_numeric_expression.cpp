@@ -6,7 +6,6 @@
 #include "script_context.h"
 #include "script_targeting.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x0082cb70, 0x2f)
 int t_script_hero_experience_level::evaluate(t_expression_context_hero const& context) const

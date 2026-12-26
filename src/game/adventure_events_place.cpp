@@ -7,7 +7,6 @@
 #include "game_time.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 VA(0x0049b6b0, 0xaf)
 t_adventure_event_place::t_adventure_event_place()

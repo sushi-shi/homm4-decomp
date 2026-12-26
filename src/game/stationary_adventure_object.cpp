@@ -11,7 +11,6 @@
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00875c70, 0x2a)
 std::string t_stationary_adventure_object::get_name() const

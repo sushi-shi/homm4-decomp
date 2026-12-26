@@ -6,7 +6,6 @@
 #include "hero.h"
 #include "script_action_execution_context.h"
 #include "spell_properties.h"
-#include "va.h"
 
 namespace
 {

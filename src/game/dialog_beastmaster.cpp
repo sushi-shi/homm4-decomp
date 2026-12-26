@@ -20,8 +20,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 DATA(0x00ab8038)
 static t_external_string const k_text_already_known("already_known.beastmaster");
 DATA(0x00ab8020)

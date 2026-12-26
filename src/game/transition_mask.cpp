@@ -5,7 +5,6 @@
 #include <memory.h>
 
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x009977c0)
 char const t_resource_traits<t_transition_set_array>::prefix[] = "transition";

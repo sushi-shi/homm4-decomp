@@ -22,8 +22,6 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 
-#include "va.h"
-
 namespace
 {
 	int const k_price = 2000;

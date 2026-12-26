@@ -6,7 +6,6 @@
 #include "artifact_effect_visitor.h"
 #include "artifact_props.h"
 #include "spell_icon.h"
-#include "va.h"
 
 namespace
 {

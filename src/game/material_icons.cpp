@@ -5,8 +5,6 @@
 #include "bitmap_layer_cache.h"
 #include "material_keywords.h"
 
-#include "va.h"
-
 #include <vector>
 
 // Evidence: the debug map has this table here, as k_material_keyword.

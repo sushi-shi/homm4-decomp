@@ -4,7 +4,6 @@
 
 #include "enum_operators.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0098e480)
 static unsigned short const k_version = 0;

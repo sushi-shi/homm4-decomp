@@ -10,7 +10,6 @@
 #include "string_vector.h"
 #include "table.h"
 #include "town_type.h"
-#include "va.h"
 
 #include <assert.h>
 

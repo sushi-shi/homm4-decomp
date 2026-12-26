@@ -7,7 +7,6 @@
 
 #include "map_renderer.h"
 #include "tile_size.h"
-#include "va.h"
 
 namespace
 {

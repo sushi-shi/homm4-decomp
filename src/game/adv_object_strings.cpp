@@ -12,7 +12,6 @@
 #include "pointer_cache.h"
 #include "string_insensitive_compare.h"
 #include "table.h"
-#include "va.h"
 
 namespace
 {

@@ -22,8 +22,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 static int const k_price_in_gold = 2500;
 static int const k_price_in_gems = 5;
 

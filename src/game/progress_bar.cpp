@@ -7,8 +7,6 @@
 #include "game_time.h"
 #include "main_window.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 DATA(0x00ac14d8)

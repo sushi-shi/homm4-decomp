@@ -12,7 +12,6 @@
 #include "random.h"
 #include "random_monster_experience.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

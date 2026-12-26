@@ -4,7 +4,6 @@
 
 #include "enum_operators.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x00990c9c)
 t_scenario_cut_scene_image_id const      t_scenario_cut_scene_info::k_image_none = k_scenario_cut_scene_image_none;

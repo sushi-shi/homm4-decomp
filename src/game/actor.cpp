@@ -9,7 +9,6 @@
 #include "adventure_map.h"
 #include "game_time.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x0041a880, 0x10a)
 t_actor::t_actor()

@@ -16,7 +16,6 @@
 #include "report_combat_results.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

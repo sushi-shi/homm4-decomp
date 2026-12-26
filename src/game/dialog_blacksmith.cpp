@@ -26,8 +26,6 @@
 #include "town.h"
 #include "town_type.h"
 
-#include "va.h"
-
 #include <stdio.h>
 
 VA(0x00670b80, 0xbf)

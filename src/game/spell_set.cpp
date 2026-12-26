@@ -4,7 +4,6 @@
 
 #include "elements_of.h"
 #include "streambuf_bitset.h"
-#include "va.h"
 
 namespace
 {

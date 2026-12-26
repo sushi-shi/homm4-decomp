@@ -7,7 +7,6 @@
 #include "actor_model_impl.h"
 #include "actor_sequence.h"
 #include "actor_sequence_cache.h"
-#include "va.h"
 
 VA(0x00428940, 0x7)
 t_actor_model_base::~t_actor_model_base()

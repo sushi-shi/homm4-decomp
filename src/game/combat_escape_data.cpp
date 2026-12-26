@@ -9,7 +9,6 @@
 #include "streambuf_adv_map_point.h"
 #include "streambuf_operators.h"
 #include "town.h"
-#include "va.h"
 
 DATA(0x0098ec90)
 static unsigned short const k_version = 0;

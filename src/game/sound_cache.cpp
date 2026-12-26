@@ -7,7 +7,6 @@
 #include "mp3_stream.h"
 #include "shared_ptr.h"
 #include "streambuf_operators.h"
-#include "va.h"
 #include "wave_stream.h"
 
 namespace

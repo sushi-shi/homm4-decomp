@@ -10,7 +10,6 @@
 #include "report_combat_results.h"
 #include "run_combat.h"
 #include "streambuf_operators.h"
-#include "va.h"
 #include "debug_message.h"
 
 VA(0x00610450, 0x142)

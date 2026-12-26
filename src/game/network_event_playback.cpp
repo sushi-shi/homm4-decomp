@@ -7,7 +7,6 @@
 #include "adventure_map_window.h"
 #include "external_string.h"
 #include "tile_size.h"
-#include "va.h"
 
 namespace
 {

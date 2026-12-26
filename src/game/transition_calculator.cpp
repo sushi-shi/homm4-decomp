@@ -20,7 +20,6 @@
 #include "terrain.h"
 #include "tile_size.h"
 #include "transition_coordinates.h"
-#include "va.h"
 
 using transition_calculator_details::t_abstract_terrain_map;
 

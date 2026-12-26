@@ -11,7 +11,6 @@
 #include "convert_16_bit.h"
 #include "screen_rect.h"
 #include "shared_array.h"
-#include "va.h"
 
 namespace
 {

@@ -7,7 +7,6 @@
 #include <assert.h>
 
 #include "terrain_type.h"
-#include "va.h"
 
 enum t_old_terrain_type
 {

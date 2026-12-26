@@ -25,8 +25,6 @@
 #include "text_window.h"
 #include "turn_duration_timer.h"
 
-#include "va.h"
-
 #include "debug_message.h"
 
 static bool can_create_army(t_creature_array& army, t_adv_map_point& position);

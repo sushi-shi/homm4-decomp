@@ -93,7 +93,6 @@
 #include "town_list_window.h"
 #include "town_prison_window.h"
 #include "town_type.h"
-#include "va.h"
 #include "windows_game.h"
 
 #include <algorithm>

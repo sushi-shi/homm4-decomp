@@ -28,8 +28,6 @@
 
 #include "debug_message.h"
 
-#include "va.h"
-
 DATA(0x00ab9418)
 static t_bitmap_group_cache const k_bitmaps("dialog.necromancy");
 

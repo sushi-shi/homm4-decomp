@@ -4,7 +4,6 @@
 
 #include "player.h"
 #include "streambuf_bitset.h"
-#include "va.h"
 
 #include <assert.h>
 

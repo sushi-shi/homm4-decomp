@@ -16,8 +16,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 VA(0x006bffa0, 0x3e)
 void add_to_spell_points(t_hero* hero, int amount)
 {

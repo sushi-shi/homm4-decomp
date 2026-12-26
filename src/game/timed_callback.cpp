@@ -1,8 +1,6 @@
 #include "precompiled.h"
 #include "timed_callback.h"
 
-#include "va.h"
-
 VA(0x0088c4f0, 0x1d)
 t_timed_callback::t_timed_callback()
 	: t_idle_processor(1, 20)

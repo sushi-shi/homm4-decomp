@@ -16,7 +16,6 @@
 #include "resource_traits.h"
 #include "strip_resource_name.h"
 #include "tile_size.h"
-#include "va.h"
 
 namespace
 {

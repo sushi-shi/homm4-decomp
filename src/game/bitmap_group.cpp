@@ -8,7 +8,6 @@
 #include "progress_handler.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0097d640)
 char const t_resource_traits<t_bitmap_group_24>::prefix[] = "layers";

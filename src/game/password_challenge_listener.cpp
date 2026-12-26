@@ -7,7 +7,6 @@
 #include "network_message.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x007d89a0, 0x120)
 t_password_challenge_listener::t_password_challenge_listener()

@@ -10,7 +10,6 @@
 #include "player.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

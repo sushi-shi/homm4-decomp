@@ -24,8 +24,6 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 static int const k_price = 2000;
 
 DATA(0x00ab9cb8)

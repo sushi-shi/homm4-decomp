@@ -19,8 +19,6 @@
 #include "profile.h"
 #include "streambuf_operators.h"
 
-#include "va.h"
-
 // One step of the search from one cell to the next.
 struct t_path_step
 {

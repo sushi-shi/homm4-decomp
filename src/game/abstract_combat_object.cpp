@@ -9,7 +9,6 @@
 #include "combat_object_fader.h"
 #include "map_rect_2d.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x0040f200, 0x62)
 t_abstract_combat_object::t_abstract_combat_object(t_battlefield* battlefield)

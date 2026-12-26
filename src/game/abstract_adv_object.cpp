@@ -2,7 +2,6 @@
 
 #include "abstract_adv_object.h"
 #include "bitmap_layer.h"
-#include "va.h"
 
 VA(0x00404ba0, 0x7)
 t_abstract_adv_object::~t_abstract_adv_object()

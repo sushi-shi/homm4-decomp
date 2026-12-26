@@ -27,8 +27,6 @@
 #include "town.h"
 #include "town_window.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 DATA(0x00ab8650)

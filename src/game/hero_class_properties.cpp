@@ -14,7 +14,6 @@
 #include "pointer_cache.h"
 #include "skill_properties.h"
 #include "table.h"
-#include "va.h"
 
 namespace
 {

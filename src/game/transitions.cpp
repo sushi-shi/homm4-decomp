@@ -9,7 +9,6 @@
 #include "pointer_cache.h"
 #include "tile_size.h"
 #include "transition_mask.h"
-#include "va.h"
 
 // The set of masks for each number. Some numbers share a set.
 DATA(0x00a86e88)

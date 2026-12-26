@@ -3,7 +3,6 @@
 
 #include "attackable_object.h"
 #include "combat_creature.h"
-#include "va.h"
 
 VA(0x005fc5a0, 0xf7)
 void t_combat_flinch::add(t_attackable_object& target, bool only_check_robe)

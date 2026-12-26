@@ -7,7 +7,6 @@
 #include "hue_pixel.h"
 #include "progress_handler.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <string.h>
 

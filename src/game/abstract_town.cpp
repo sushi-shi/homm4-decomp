@@ -13,7 +13,6 @@
 #include "skill_set.h"
 #include "streambuf_bitset.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <algorithm>
 #include <assert.h>

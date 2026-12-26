@@ -3,7 +3,6 @@
 #include "bitmap_raw_cache.h"
 
 #include "abstract_resource_cache.h"
-#include "va.h"
 
 class t_bitmap_raw_cache_data : public t_abstract_resource_cache_data<t_bitmap_raw_16>
 {

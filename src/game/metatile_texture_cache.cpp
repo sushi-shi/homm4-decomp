@@ -8,7 +8,6 @@
 #include "abstract_resource_cache.h"
 #include "enum_operators.h"
 #include "metatile_texture.h"
-#include "va.h"
 
 typedef t_abstract_cache<t_metatile_texture>                         t_texture_cache;
 typedef t_conversion_cache<t_metatile_texture_24, t_metatile_texture> t_texture_file_cache;

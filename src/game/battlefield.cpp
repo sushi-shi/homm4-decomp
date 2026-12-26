@@ -114,7 +114,6 @@
 #include "threat_footprint.h"
 #include "timed_window.h"
 #include "town.h"
-#include "va.h"
 
 inline t_combat_path_finder& t_battlefield::get_current_path_finder() const
 {

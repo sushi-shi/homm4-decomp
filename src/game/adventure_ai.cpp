@@ -61,8 +61,6 @@
 #include "town.h"
 #include "town_list.h"
 
-#include "va.h"
-
 // Evidence: the constants stand in this order in the executable, and so do the functions that set
 // the others up. The names are ours.
 namespace

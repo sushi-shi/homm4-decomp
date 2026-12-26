@@ -5,7 +5,6 @@
 #include "format_string.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x00982720)
 char const t_resource_traits<t_combat_header_table>::prefix[] = "combat_header_table_cache";

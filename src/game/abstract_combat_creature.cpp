@@ -13,7 +13,6 @@
 #include "hero.h"
 #include "spell_properties.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 int const k_version = 1;
 

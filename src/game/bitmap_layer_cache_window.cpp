@@ -2,8 +2,6 @@
 
 #include "bitmap_layer_cache_window.h"
 
-#include "va.h"
-
 VA(0x00597c10, 0xbd)
 t_bitmap_layer_cache_window::t_bitmap_layer_cache_window(t_cached_ptr<t_bitmap_layer> const& bitmap, t_screen_point point,
                                                          t_window* parent, bool use_layer_origin)

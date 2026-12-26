@@ -19,7 +19,6 @@
 #include "mouse_event.h"
 #include "mouse_window.h"
 #include "shared_ptr.h"
-#include "va.h"
 
 namespace
 {

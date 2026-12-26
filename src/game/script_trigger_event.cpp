@@ -5,7 +5,6 @@
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 bool t_script_trigger_event::read_from_map(std::streambuf& stream, int version)
 {

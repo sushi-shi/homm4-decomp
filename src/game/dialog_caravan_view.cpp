@@ -13,7 +13,6 @@
 #include "caravan_set.h"
 #include "creature_info_window.h"
 #include "external_string.h"
-#include "font.h"
 #include "format_string.h"
 #include "handler.h"
 #include "interface_help.h"

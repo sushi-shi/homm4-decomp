@@ -552,6 +552,8 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 	t_obstacle_type                       type = model->get_type();
 	t_obstacle_weighting const&           weighting = get_weighting(type);
 	t_map_rect_2d                         rect;
+	t_obstacle_placer_data*               data;
+	int                                   i;
 
 	start.row -= (size.row - 1) / 2;
 	start.column -= (size.column - 1) / 2;
@@ -567,29 +569,32 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 			if (!m_map.is_valid(point))
 				continue;
 
-			t_obstacle_placer_data& data = m_map.get(point);
+			data = &m_map.get(point);
 
-			for (int i = 0; i < k_obstacle_type_count; i++)
-				data.overlap[i] += weighting.overlap[i];
+			for (i = 0; i < k_obstacle_type_count; i++)
+				data->overlap[i] += weighting.overlap[i];
 		}
 	}
-	for (offset.row = -k_obstacle_distance; offset.row < size.row + k_obstacle_distance; offset.row++)
+
+	int distance = k_obstacle_distance;
+
+	for (offset.row = -distance; offset.row < size.row + distance; offset.row++)
 	{
-		for (offset.column = -k_obstacle_distance; offset.column < size.column + k_obstacle_distance; offset.column++)
+		for (offset.column = -distance; offset.column < size.column + distance; offset.column++)
 		{
 			point = start + offset;
 			if (!m_map.is_valid(point))
 				continue;
 
-			t_obstacle_placer_data& data = m_map.get(point);
+			data = &m_map.get(point);
 
-			for (int i = 0; i < k_obstacle_type_count; i++)
-				data.adjacent[i] += weighting.adjacent[i];
+			for (i = 0; i < k_obstacle_type_count; i++)
+				data->adjacent[i] += weighting.adjacent[i];
 		}
 	}
 
 	// Obstacles come in groups, the larger ones in larger groups.
-	int distance = (size.row + size.column - 2) / 3;
+	distance = (size.row + size.column - 2) / 3;
 
 	if (distance <= 0)
 		return;
@@ -601,11 +606,11 @@ void t_combat_obstacle_placer::place_obstacle(std::string const& name, t_map_poi
 			if (!m_map.is_valid(point))
 				continue;
 
-			t_obstacle_placer_data& data = m_map.get(point);
+			data = &m_map.get(point);
 
 			// Dead in retail (redundant): the loop sets the same number each time.
-			for (int i = 0; i < k_obstacle_type_count; i++)
-				data.chance = k_chance_beside_others;
+			for (i = 0; i < k_obstacle_type_count; i++)
+				data->chance = k_chance_beside_others;
 		}
 	}
 }

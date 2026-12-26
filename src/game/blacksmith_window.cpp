@@ -228,6 +228,8 @@ t_blacksmith_window::t_blacksmith_window(t_town const* town, t_army const* army,
 	t_text_window*        text_window;
 	t_button*             button;
 	int                   i;
+	// Chosen for the match, not proven: 2002 has 4 bytes here that nothing reads; the name is ours.
+	int                   index;
 
 	m_town = town;
 	m_army = army;

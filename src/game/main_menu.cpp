@@ -8,10 +8,6 @@
 #include <stdlib.h>
 #include <vector>
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. The guards of the
-// static variables at the end of .bss have names with numbers, and two numbers more give the
-// original's order.
-#include "abstract_town.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"
@@ -74,6 +70,11 @@
 #include "saved_game_header.h"
 #include "scroll_menu.h"
 #include "simple_dialog.h"
+// Chosen for the match, not proven: the header of t_sound, whose cache this file defines for its
+// music. 55 of the 61 sources that name t_sound_cache read it themselves. The guards of the static
+// variables at the end of .bss have names with numbers, and with the three numbers of this header
+// they stand where the original has them.
+#include "sound.h"
 #include "sound_cache.h"
 #include "standard_fonts.h"
 #include "streambuf_operators.h"

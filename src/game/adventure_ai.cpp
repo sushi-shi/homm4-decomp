@@ -293,6 +293,9 @@ void request_player(t_adventure_map& map, t_player const* player, bool always)
 
 	if (!always && number == map.get_local_player_number())
 		return;
+	// Evidence: three calls and an assertion in the debug build, with room for the jump of &&
+	// behind the first; the calls are those of the next statement.
+	assert(map.get_map_window() != 0 && map.get_map_window()->get_frame() != 0);
 
 	t_adventure_frame*  frame = map.get_map_window()->get_frame();
 	t_player_info_hider hider(*frame);

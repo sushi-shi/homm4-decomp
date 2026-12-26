@@ -6,9 +6,9 @@ is in the original game, and the reconstructed source keeps it.
 
 - **[crash]** stands in front of what ends the game, or makes it hang.
 - **(seen)** at the end: somebody has done it in the running original game. **(measured)**: nobody has tried it. It stands in the
-  code, and we have asked the data, too: the 176 maps of the game, its texts, tables and sounds, or saved games. They show the error
-  itself, or how often it can happen. **(read)**: it stands in the code, and nobody has
-  tried it yet. So an entry with "read" can still turn out to be harmless.
+  code, and we have asked the data, too: the 176 maps of the game (105 single ones, the tutorial and 70 in 18 campaigns), its texts,
+  tables and sounds, or saved games. They show the error itself, or how often it can happen. **(read)**: it stands in the code, and
+  nobody has tried it yet. So an entry with "read" can still turn out to be harmless.
 - **since 2.0**, or another patch or add-on, beside the mark: it came with that one. Without such a word it was in the first release of
   March 2002 already, and no patch corrected it. That holds for nearly all.
 - The number behind it, such as `0x00583A40`, is the function in `heroes4.exe` that does it.
@@ -550,8 +550,8 @@ An army of yours that fights by itself does as the computer does.
 
 ## Several people at one computer
 
-What the screen keeps from one player to the next is in [a table](turn-change.md). Of the 107 single maps 56 let two or more
-people play.
+What the screen keeps from one player to the next is in [a table](turn-change.md). Of the 106 single maps, the
+tutorial among them, 55 let two or more people play.
 
 - **After "Please have X take the hotseat" the screen still has the gold, the materials and both lists of the player before.**
   That is the message when a computer player attacks somebody who does not sit there. It lasts until the next turn of a human. Two

@@ -48,8 +48,9 @@ when too few words of a page go over, and it names each page of ours that no pag
 exact build, `flake.nix`, the CMake files and the tools of the branch are in [project/](../../scripts/homm4/clean/project).
 
 The branch has no figures of the match, so none can be old: `tools/compare.py` measures what the reader has built. A few sentences say
-that the work is not finished. The command compares them with `config/match_baseline.tsv` and `config/link_state.tsv`, and stops when
-one is no longer so (`UNFINISHED` in [source.py](../../scripts/homm4/clean/source.py)).
+what is done and what is not. The command compares them with `config/match_baseline.tsv`, `config/link_state.tsv` and the table of
+[levers](../cleanup/levers.md), and stops when one is no longer so, also when a function that was exact falls (`CLAIMS` in
+[source.py](../../scripts/homm4/clean/source.py)).
 
 ## Libraries
 

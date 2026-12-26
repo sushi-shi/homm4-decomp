@@ -61,7 +61,7 @@ What follows from the lines that are missing:
   ones, and two of `connect`, `inet_ntoa` and `gethostname`.
 - **The server list of the published kit names exactly these five**: `gserverlist.c` has `connect`, `send`, `recv` and `__WSAFDIsSet`,
   `gserver.c` has `inet_ntoa`. With the two tables that they need, `darray.c` and `hashtable.c`, there are seven files, and `tolower` and
-  `qsort` have their readers. But every published `gserverlist.c` leaves 24 to 88 bytes of .data, 24 of .rdata and 2,136 or more of .bss,
+  `qsort` have their readers. But every published `gserverlist.c` leaves 24 to 88 bytes of .data, 24 of .rdata and 2,052 or more of .bss,
   and the program has none of the first two and at most 1,820 of the third. So it would be a version that is not published. Other sets of
   files give three and two as well, so this is the best guess and not proven.
 - **Which seven files** is known for three, by their data: `gqueryreporting.c`, `md5c.c` and `nonport.c`, in this order. They have

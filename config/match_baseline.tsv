@@ -5869,7 +5869,7 @@ army	??0t_army@@QAE@PAVt_creature_array@@@Z	100.0000	100.0000	0x11fcc0	tokens1:0
 army	??0t_army@@QAE@PAV0@@Z	100.0000	100.0000	0x11fea0	tokens1:5ad617ccc892
 army	??0t_army@@QAE@W4t_town_type@@@Z	100.0000	100.0000	0x1200b0	tokens1:50e3d60b62ac
 army	??0t_army@@QAE@W4t_creature_type@@HHHHW4t_patrol_type@@EUt_adv_map_point@@@Z	100.0000	100.0000	0x120290	tokens1:ba9b776226c4
-army	?init@t_army@@IAEXXZ	100.0000	100.0000	0x1204f0	tokens1:114b197620d8
+army	?init@t_army@@IAEXXZ	100.0000	100.0000	0x1204f0	tokens1:ae6605763601
 army	??1t_army@@UAE@XZ	100.0000	100.0000	0x120750	tokens1:a77f7a3e6150
 army	?add_to_owner_army_list@t_army@@IAEXXZ	100.0000	100.0000	0x1209c0	tokens1:d50a0242a10b
 army	?add_to_owner_graveyard_list@t_army@@IAEXXZ	100.0000	100.0000	0x120a10	tokens1:58971f04acc1
@@ -11242,7 +11242,7 @@ combat_window	?add_point@@YAHAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1A
 combat_window	?draw_river@@YAXAAVt_battlefield_terrain_map@@ABUt_map_point_2d@@1AAVt_combat_random_number_generator@@@Z	100.0000	100.0000	0x22d4d0	tokens1:88673467d5d2
 combat_window	?is_river@@YA_NABVt_adventure_map@@ABUt_level_map_point_2d@@@Z	100.0000	100.0000	0x22d760	tokens1:e902946972d9
 combat_window	?place_combatants@t_combat_window@@AAEXW4t_town_image_level@@@Z	100.0000	100.0000	0x22d930	tokens1:9af227c6dc7c
-combat_window	?auto_arrange@@YAXAAVt_creature_array@@ABV1@@Z	100.0000	100.0000	0x22da90	tokens1:bf3aeaf76e11
+combat_window	?auto_arrange@@YAXAAVt_creature_array@@ABV1@@Z	100.0000	100.0000	0x22da90	tokens1:f39a62a81416
 combat_window	??At_creature_array@@QAEAAVt_creature_stack@@H@Z	100.0000	100.0000	0x22df00	tokens1:b601261d7873
 combat_window	?place_army@@YAXAAVt_battlefield@@AAVt_creature_array@@W4t_formation_type@@W4t_player_color@@_N@Z	100.0000	100.0000	0x22df10	tokens1:36c6aa6abfac
 combat_window	?move_object@t_battlefield@@QAEXAAVt_abstract_combat_object@@ABUt_map_point_2d@@@Z	100.0000	100.0000	0x22e590	tokens1:4b58beb596da

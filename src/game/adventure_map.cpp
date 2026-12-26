@@ -6123,22 +6123,23 @@ void t_adventure_map::update_event_buffer()
 			first_tick = (*i)->get_last_event_tick();
 	}
 
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator first = m_events.begin();
-	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
 	std::list<t_counted_ptr<t_adventure_event_base> >::iterator event = m_events.begin();
+	std::list<t_counted_ptr<t_adventure_event_base> >::iterator last = m_events.end();
+	int count = m_events.size(); // Dead in retail (never read)
 
-	if (event != m_events.end() && event->get()->get_event_tick() >= first_tick)
+	if (event != m_events.end() && (*event)->get_event_tick() >= first_tick)
 		return;
 	while (event != m_events.end())
 	{
-		if (event->get()->get_event_tick() >= first_tick)
+		if ((*event)->get_event_tick() >= first_tick)
 		{
 			last = event;
 			break;
 		}
 		event++;
 	}
-	m_events.erase(first, last);
+	m_events.erase(m_events.begin(), last);
+	count = m_events.size();
 }
 
 // Evidence: the debug build only sets the flag.
@@ -6450,7 +6451,7 @@ void t_adventure_map::store_carry_out_data()
 			is_human_found = true;
 		}
 
-		t_creature_stack_set                 stacks = build_creature_stack_set(*this, player_number);
+		t_creature_stack_set const&          stacks = build_creature_stack_set(*this, player_number);
 		t_creature_stack_set::const_iterator end = stacks.end();
 		t_creature_stack_set::const_iterator i = stacks.begin();
 
@@ -6473,6 +6474,8 @@ void t_adventure_map::store_carry_out_data()
 			}
 			else if (is_first_human || m_can_choose_position)
 			{
+				assert(stack.get_creature() != 0);
+
 				t_creature const& creature = *stack.get_creature();
 
 				add_artifacts_to_carryover_data(creature, m_carry_out_artifacts, player,

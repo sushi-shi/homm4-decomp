@@ -1,5 +1,11 @@
 #include "precompiled.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): the class is named once more here. With it the
+// adjustors of the four classes of this file stand in the original's order. One is left: that of
+// get_subimage_rect(int), whose body is equal to that of get_rect(unsigned long); which of two
+// equal adjustors the linker keeps is not a matter of this file.
+class t_adventure_spell_effect;
+
 #include "adventure_spell_effect.h"
 
 #include <assert.h>

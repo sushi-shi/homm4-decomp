@@ -106,7 +106,7 @@ t_map_renderer::clamp_to_map(const t_screen_point &) const	45dc375ddacc	equal to
 t_map_renderer::clear_obstacle_brush_layer_map(const t_abstract_adventure_map &)	d32c3cbfce47	not in 2002; only the campaign editor calls it; read, nothing written out
 t_map_renderer::create_back_buffer(const t_screen_point &)	3b9605f59396	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::enable_animation(bool)	5f7c07f79b8e	read with the distances of 2002; what differs and could be read from them is in the source
-t_map_renderer::get_adv_object_extent(int) const	924ab7a466cb	open: 3 bytes before get_rect, otherwise equal; only the editor calls it
+t_map_renderer::get_adv_object_extent(int) const	924ab7a466cb	equal to 2002, measured 2026-12-26 (the row still said open); only the editor calls it, so Complete cannot be asked
 t_map_renderer::get_adventure_map() const	517fc6f18030	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::get_map_point(const t_screen_point &) const	682b25a08584	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::get_team_view() const	ad692d14ca74	read with the distances of 2002; what differs and could be read from them is in the source
@@ -144,8 +144,8 @@ t_map_renderer::subtile_hit_test(const t_screen_point &, t_map_point_2d &) const
 t_map_renderer::t_impl::add_animating_object_id(int)	6ecb104915b6	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::adjust_object_animation_for_shroud_change(const t_vector_set<t_map_point_2d> &, t_clip_list &)	ebfd108acc9f	object as a local as in 2002, equal
 t_map_renderer::t_impl::adjust_object_visibility_for_visibility_change(const t_vector_set<t_visibility_point> &, t_clip_list &)	78cb39ad97d9	object as a local as in 2002, equal
-t_map_renderer::t_impl::build_clip_list(const t_vector_set<t_map_point_2d> &) const	61312c542eb3	open: 18 bytes more in the smallest and largest y; 3 and 6 bytes for locals at other places of the frame
-t_map_renderer::t_impl::build_clip_list_for_shroud(const t_vector_set<t_map_point_2d> &) const	ff63edb47dde	open: 18 bytes more in the smallest and largest y; 3 and 6 bytes for locals at other places of the frame
+t_map_renderer::t_impl::build_clip_list(const t_vector_set<t_map_point_2d> &) const	61312c542eb3	equal to 2002, measured 2026-12-26 (the row still said open); only the editor calls it, so Complete cannot be asked
+t_map_renderer::t_impl::build_clip_list_for_shroud(const t_vector_set<t_map_point_2d> &) const	ff63edb47dde	equal to 2002, measured 2026-12-26 (the row still said open); only the editor calls it, so Complete cannot be asked
 t_map_renderer::t_impl::build_map_rect_point_set(const t_map_point_2d &, const t_map_point_2d &) const	224b9ff5577f	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::clear_animating_object_ids()	b4e40549aece	read with the distances of 2002; what differs and could be read from them is in the source
 t_map_renderer::t_impl::dirty(const t_clip_list &)	fa1ed4e5bab4	read with the distances of 2002; what differs and could be read from them is in the source

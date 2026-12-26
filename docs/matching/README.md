@@ -402,6 +402,10 @@ column is what the debug build has more, unless it says otherwise:
 2 bytes, `and cl, 1` 3; `and eax, 0xff` 5, `and ecx, 0xff` 6; `add eax, 0x1000` and `mov eax, [global]` 5, with the others 6. So one byte more
 here and one byte less there is an order: a statement stands at another place. The release hides it, because it merges the stores and
 turns statements that do not touch each other (`t_army::init`, `auto_arrange`).
+An assertion counts in this order, too: each load of its condition takes a register, and the assertion itself one more. So one byte at an
+`add reg, 0x2000` or `and reg, 0xff` far behind an assertion can say that its condition has the right length and the wrong number of loads:
+`cmp [local], 0` takes 6 bytes with its jump and no register, `assert(false)` 6 and one, a member 9 and one (`overflow_compress`,
+`underflow_compress`).
 
 **All of it at once.** A form can cost Complete's code in part and be exact as a whole. In `compute_next_waypoint` the `const_iterator` alone
 takes too much of the budget for expanded calls, and points that are built without their two zeros give it back. In `place_obstacle` one

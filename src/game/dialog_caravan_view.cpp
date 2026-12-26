@@ -2,6 +2,9 @@
 #include "dialog_caravan_view.h"
 #include "adventure_map.h"
 #include "adventure_frame.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information and the adjustors of this file stand in the original's order.
+#include "artifact_spell_icon.h"
 #include "banners.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"

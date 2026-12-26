@@ -89,6 +89,8 @@ source of 2002. No line changes the code of a function or brings an initializer.
 | `conservatory_spell_counts.h` | `new_map_dialog` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `dialog_high_score.h` | `new_map_options_dialog` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
 | `actor_model.h` | `sanctuary` | the order of type information and adjustors, and the marks | one state of the compiler's memory; found by trying the small headers that the unit does not read |
+| `t_named_class_1` | `spellbook_window` | a row of eight typedefs in front of `artifact_icon.h`: the six classes whose adjustors the original has in a known place, named once in that order, and the bases of two of them (3 adjustors stood elsewhere) | the classes are made together by the bodies of templates at the end of the file, and the original wants eight of them in one order: about 2,000 forms of includes and class names did not give it. The row does it also in front of `artifact_props.h`, `bitmap_layer_window.h` and `blended_bitmap_window.h`, and not in front of ten other headers |
+| `q_1_name` | `scrollbar` | two `extern int` in front of `scrollbar.h` and one `#define` in front of `animation_cache.h`: 3 pieces of type information and 1 adjustor stand as in the original, and with them the 8 bytes of filler in the unit's data | calculated by `homm4 order --states`; names that nothing uses. About 660 forms of includes, own header and class names in front left one thing wrong at best |
 
 ## Placeholders of the link
 

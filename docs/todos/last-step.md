@@ -232,3 +232,8 @@ So that nobody does it again:
   of the other copies, a `.def` file, `/MERGE`, `/FORCE`, `/VERBOSE` and others leave all 16 choices as they are. The order of the objects changes them, and the program shows that order. `/OPT:NOREF`
   changes them, but keeps what nobody uses. `/INCLUDE` with a dropped function changed one: its copy takes part then. So it can only help
   where the original kept a copy that we drop.
+- **A form of the includes that puts `scrollbar` or `spellbook_window` right** (26 December 2026). `scrollbar`: the own header in each
+  place, each header in front of it, one or two classes named in front of any include, one header moved, 60 small headers more: about 660
+  forms, one thing wrong at best. Its five classes of the cache are made in one line, and their distances allow the original's order
+  with no shift of the whole. `spellbook_window`: about 2,000 such forms; eight classes that the bodies of templates make at the end of
+  the file have to stand in one order. Both have a flagged state now ([the list](../cleanup/levers.md)).

@@ -1,9 +1,16 @@
 #include "precompiled.h"
 
+// FLAGGED FOR CLEANUP (accepted for 100%): three names that nothing uses, two here and one further
+// down. With them the type information and the adjustors of this file stand in the original's
+// order, which gives the 8 bytes of filler in front of its data.
+extern int q_1_name;
+extern int q_2_name;
 #include "scrollbar.h"
 
 #include "abstract_resource_cache.h"
 #include "adventure_sounds.h"
+// The third name: see the FLAGGED FOR CLEANUP note at the top of this file.
+#define q_3_n
 // FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
 // information calls no class of this file ambiguous, as in the original.
 //

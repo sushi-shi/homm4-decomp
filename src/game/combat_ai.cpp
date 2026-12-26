@@ -8,6 +8,8 @@
 #include "angle.h"
 #include "area_effect_point.h"
 #include "battlefield.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "combat_ai.h"
 #include "combat_ai_defend_action.h"
 #include "combat_ai_melee_action.h"
 #include "combat_ai_move_action.h"
@@ -34,8 +36,6 @@
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-// Chosen for the match, not proven: the place of this line among the others.
-#include "combat_ai.h"
 
 namespace
 {

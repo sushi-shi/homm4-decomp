@@ -1,9 +1,9 @@
 #include "precompiled.h"
 
+#include "placed_event_trigger.h"
+
 #include "adventure_map.h"
 #include "army.h"
-// Chosen for the match, not proven: the place of this line among the others.
-#include "placed_event_trigger.h"
 #include "object_registration.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"

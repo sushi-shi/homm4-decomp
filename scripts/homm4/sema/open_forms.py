@@ -197,8 +197,8 @@ def place(form: Form, spelling: str) -> tuple[str, str]:
     if form.file and (own := [one for one in found if one[0] == form.file]):
         found = own
     if len(found) > 1:
-        found = [one for one in found if bare(one[1]).rpartition("-::")[2] == bare(spelling)] or [
-            one for one in found if outline(one[1]) == outline(spelling)]
+        alike = [one for one in found if bare(one[1]).rpartition("-::")[2] == bare(spelling)]
+        found = alike if len(alike) == 1 else [one for one in alike or found if outline(one[1]) == outline(spelling)]
     return found[0] if len(found) == 1 else ("", spelling)
 
 
@@ -278,6 +278,11 @@ def unit_of(one: Function) -> str:
     return inlines.owner().get(one.form.file, one.form.unit)
 
 
+def outdated(units: list[str]) -> list[str]:
+    """The units whose debug object was not made from the sources as they are."""
+    return [unit for unit in units if (nearest := debug_link.nearest(unit)) and nearest[1]]
+
+
 def by_unit(found: list[Function]) -> dict[str, list[Function]]:
     units = defaultdict(list)
     for one in found:
@@ -310,6 +315,9 @@ def show(units: list[str], clue: str | None) -> int:
             if one.state in (*MEANING, CLASS):
                 print(f"  {one.state:<6}{one.title}\n        {line(one)}\n        {one.newest or '-'}")
     print(f"[{sums(known)}]")
+    if old := outdated(units or list(scan.units())):
+        print(f"[older than their sources: the debug objects of {', '.join(old[:12])}{f' and {len(old) - 12} more' if len(old) > 12 else ''}. "
+              "What changed since is not in the numbers; `homm4 debug-map UNIT...` compiles them]")
     return 0
 
 
@@ -332,7 +340,7 @@ def write() -> int:
     rest = {unit: [one for one in own if one.state in MEANING] for unit, own in known.items()}
     rest = dict(sorted(((unit, own) for unit, own in rest.items() if own), key=lambda item: (-len(item[1]), item[0])))
     other = Counter(one.state for own in known.values() for one in own if one.form.other and not one.form.made)
-    old = sum(debug_link.nearest(unit) is not None and bool(debug_link.nearest(unit)[1]) for unit in scan.units())
+    old = len(outdated(list(scan.units())))
     hits = Counter(clue for own in rest.values() for one in own for clue in one.form.clues)
     lines = [
         "<!-- Written by `homm4 sema open --write-readme`; do not edit. -->", "# Forms of 2002", "",

@@ -439,6 +439,7 @@ bool t_combat_context_adv_object::write(std::streambuf& stream) const
 	unsigned int id = m_army->get_adventure_object()->get_global_id();
 
 	write_adventure_global_id(stream, id);
+	assert(m_army == m_attacker);
 	id = m_defender->get_adventure_object()->get_global_id();
 	write_adventure_global_id(stream, id);
 	return true;

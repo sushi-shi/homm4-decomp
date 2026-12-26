@@ -1929,6 +1929,10 @@ bool t_adventure_map::check_player_passwords(t_network_player_map const* players
 	return true;
 }
 
+// Evidence: without Complete's additions it has the length and all 142 calls of the debug build.
+// How vertex_count is put together is one of four spellings that fit there. Chosen for the
+// match, not proven: object_id and color are declared in front of their loops. Two other pairs
+// of small changes fit as well.
 VA(0x004d44a0, 0x1732)
 bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, t_network_player_map const* players)
 {
@@ -1941,7 +1945,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_loss_condition = header.loss_condition;
 	m_guards_can_move = header.guards_can_move;
 
-	int vertex_count = (header.size * (header.size + 4) - 3) * header.level_count / 2;
+	int vertex_count = header.level_count * (header.size * header.size + header.size * 4 - 3) / 2;
 
 	handler->set_maximum(vertex_count * k_progress_per_object + k_object_progress);
 	m_campaign = header.campaign;
@@ -2045,7 +2049,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		if (!read_and_place_adventure_object(stream, header, object))
 			return false;
 	}
-	for (int object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
+	int object_id;
+
+	for (object_id = get_first_object_id(); object_id != -1; object_id = get_next_object_id(object_id))
 		get_adv_object(object_id).read_postplacement(*this);
 	if (!read_caravans(stream, header.version))
 		return false;
@@ -2131,7 +2137,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	}
 	if (header.version >= 47)
 	{
-		for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
+		t_obelisk_color color;
+
+		for (color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
 			m_obelisk_artifact_positions[color].row = get<long>(stream);
 			m_obelisk_artifact_positions[color].column = get<long>(stream);

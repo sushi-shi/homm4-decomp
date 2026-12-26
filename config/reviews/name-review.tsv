@@ -69,6 +69,9 @@ function	t_combat_window::is_defender	include/game/combat_window.h	-
 function	t_combat_window::is_local	include/game/combat_window.h	-
 function	t_combat_window::is_network_game	include/game/combat_window.h	-
 function	t_combat_window::is_remote	include/game/combat_window.h	-
+function	alpha_1	include/game/convert_16_bit.h	-
+function	alpha_2	include/game/convert_16_bit.h	-
+function	alpha_blend16_by_channel	include/game/convert_16_bit.h	-
 function	t_creature_array_window::set_split_can_be_interrupted	include/game/creature_array_window.h	-
 function	t_cross_campaign_carryover::has_data	include/game/cross_campaign_carryover.h	-
 function	t_campaign_selection_dialog::get_player_setups	include/game/dialog_campaign_selection.h	-

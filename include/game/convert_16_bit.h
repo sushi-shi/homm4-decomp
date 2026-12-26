@@ -4,14 +4,6 @@
 
 #include "pixel_24.h"
 
-// Evidence: the variables below lie in the .bss of convert_16_bit.cpp in the reverse order of
-// their first use, and an inline function of this header is a use. Between blue_channel() and
-// alpha_4() the original had uses of g_blue_, g_green_ and g_red_16_bit_mask_shifted, then of
-// g_alpha_16th_mask and g_alpha_8th_mask: lost functions that nobody calls. No program holds a
-// copy and the debug build lists none. The last two complete the row of alpha_4() and alpha_8():
-// alpha_1(), `>> 4`, and alpha_2(), `>> 3`. With them and one for the shifted masks all variables
-// lie as in the original.
-
 // Is told when the layout of the screen changes.
 class t_pixel_mask_viewer
 {
@@ -82,10 +74,56 @@ inline t_pixel_24 convert_to_24_bit(unsigned short color)
 	return t_pixel_24(red_channel(color), green_channel(color), blue_channel(color));
 }
 
+// Mixes a color into another one, each of the three parts by itself.
+//
+// Dead in retail (never called).
+//
+// Evidence: the variables above lie in the .bss of convert_16_bit.cpp in the reverse order of their
+// first use, and an inline function of this header is a use. Between blue_channel() and alpha_4()
+// the original uses g_blue_, g_green_ and g_red_16_bit_mask_shifted in this order, then
+// g_alpha_16th_mask, then g_alpha_8th_mask. No program holds a copy of a function there and the
+// debug build lists none, so nobody called them. Chosen for the match, not proven: the name and the
+// body. A form with 5 to 13 variables less costs t_map_renderer::t_impl::dirty() its exact code.
+inline int alpha_blend16_by_channel(int background, int color, int opacity)
+{
+	int blue = background & g_blue_16_bit_mask;
+	int green = background & g_green_16_bit_mask;
+	int red = background & g_red_16_bit_mask;
+	int blue_difference = (color & g_blue_16_bit_mask) - blue;
+	int green_difference = (color & g_green_16_bit_mask) - green;
+	int red_difference = (color & g_red_16_bit_mask) - red;
+
+	blue = (blue_difference * opacity + (blue << 4)) & g_blue_16_bit_mask_shifted;
+	green = (green_difference * opacity + (green << 4)) & g_green_16_bit_mask_shifted;
+	red = (red_difference * opacity + (red << 4)) & g_red_16_bit_mask_shifted;
+	return (blue | green | red) >> 4;
+}
+
 // What is left of an opacity when another one, or the one of the whole, comes on top.
 inline int multiply_alpha16(int left, int right)
 {
 	return left * right / 15;
+}
+
+// A color with a sixteenth of its brightness.
+//
+// Dead in retail (never called).
+//
+// Evidence: the use of g_alpha_16th_mask, see alpha_blend16_by_channel. The name and the shift
+// complete the row of alpha_4() and alpha_8().
+inline int alpha_1(int color)
+{
+	return (color & g_alpha_16th_mask) >> 4;
+}
+
+// A color with an eighth of its brightness, 2 of 16 parts.
+//
+// Dead in retail (never called).
+//
+// Evidence: the use of g_alpha_8th_mask, as for alpha_1().
+inline int alpha_2(int color)
+{
+	return (color & g_alpha_8th_mask) >> 3;
 }
 
 // A color with a quarter of its brightness, 4 of 16 parts.

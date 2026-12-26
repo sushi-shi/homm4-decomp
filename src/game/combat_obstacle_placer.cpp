@@ -629,7 +629,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	}
 
 	std::vector<t_combat_header_obstacle_data> const& obstacles = get_obstacle_data();
-	std::list<t_obstacle_weight>                      weights;
+	std::list<t_obstacle_weight>                      choices;
 	t_obstacle_weight                                 choice;
 	int                                               counts[k_obstacle_type_count];
 	int                                               total = 0;
@@ -643,27 +643,29 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 		if (choice.weight <= 0)
 			continue;
 		counts[choice.data->model.get_type()]++;
-		weights.push_back(choice);
+		choices.push_back(choice);
 	}
 
-	std::list<t_obstacle_weight>::iterator stop = weights.end();
-	std::list<t_obstacle_weight>::iterator place = weights.begin();
-	int                                    maximum = 0;
+	std::list<t_obstacle_weight>::iterator stop = choices.end();
+	std::list<t_obstacle_weight>::iterator place = choices.begin();
+	int                                    max_count = 0;
 
 	for (i = 0; i < k_obstacle_type_count; i++)
 	{
-		if (counts[i] > maximum)
-			maximum = counts[i];
+		if (counts[i] > max_count)
+			max_count = counts[i];
 	}
+
+	t_obstacle_weight* entry;
+
 	// A kind with few obstacles comes as often as one with many.
 	for (; place != stop; ++place)
 	{
-		t_obstacle_weight& weight = *place;
-
-		weight.weight = weight.weight * maximum / counts[weight.data->model.get_type()];
-		if (weight.weight < 1)
-			weight.weight = 1;
-		total += weight.weight;
+		entry = &*place;
+		entry->weight = entry->weight * max_count / counts[entry->data->model.get_type()];
+		if (entry->weight < 1)
+			entry->weight = 1;
+		total += entry->weight;
 	}
 	if (total == 0)
 	{
@@ -675,7 +677,7 @@ void t_combat_obstacle_placer::examine(t_map_point_2d const& point)
 	// comes one time in `total` too often and the last one too seldom.
 	int number = m_battlefield.get_random()(total, point.row, point.column, k_combat_random_obstacle);
 
-	for (place = weights.begin(); place != stop; place++)
+	for (place = choices.begin(); place != stop; place++)
 	{
 		choice = *place;
 		number -= choice.weight;

@@ -11,8 +11,9 @@
     int t_x::f(int a) const { ... }
 
 The copies stand behind the function with its line numbers, for the assertions, and the class gets a declaration of each. A form may have
-the result and the parameters of 2002 instead of Complete's; then it is compared with 2002 alone. Hundreds of forms take as long as one. A constructor, a destructor, an operator, a template or a function in a header cannot be copied so: there each form is a
-compile of its own.
+the result and the parameters of 2002 instead of Complete's; then it is compared with 2002 alone. Hundreds of forms take as long as one.
+A constructor, a destructor, an operator, a template or a function in a header cannot be copied so, nor a virtual function that replaces
+one of a second base, whose `this` a copy does not have: there each form is a compile of its own.
 
 A form that is equal to 2002 is then put in place of the function, and the unit is compiled as for Complete: "exact" if no function of the
 unit loses its code. For a function that Complete copies into its callers these decide. Nothing in src/ and include/ changes, but nothing else
@@ -213,15 +214,16 @@ def against_2002(one: Target, texts: dict[str, str]) -> dict[str, str]:
     """Form -> its verdict."""
     result = {}
     if one.copyable:
-        object_ = compiled(one.unit, with_copies(one, list(texts.values())), True)
+        object_ = compiled(one.unit, with_copies(one, [*texts.values(), one.text]), True)
         if isinstance(object_, str):
             die(object_)
         found = {function.name: function for function in shape.compiled(object_)}
         name, there = of_2002(one, [name for name in found if f"{one.word}__" not in name])
-        for number, form in enumerate(texts, 1):
-            copy = next((function for key, function in found.items() if key.replace(f"{one.word}__{number}@", f"{one.word}@", 1) != key), None)
-            result[form] = verdict(one, replace(copy, name=name), there) if copy else "no code"
-        return result
+        copies = {int(match[1]): function for key, function in found.items() if (match := re.search(rf"\b{one.word}__(\d+)@", key))}
+        own = copies[len(texts) + 1]
+        if (own.size, [at for at, _ in own.calls]) == (found[name].size, [at for at, _ in found[name].calls]):
+            return {form: verdict(one, replace(copies[number], name=name), there) if number in copies else "no code"
+                    for number, form in enumerate(texts, 1)}
     for form, text in texts.items():
         object_ = compiled(one.unit, in_place(one, text), True)
         if isinstance(object_, str):

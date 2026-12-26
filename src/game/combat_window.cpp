@@ -763,6 +763,8 @@ void t_combat_window::start()
 
 void t_combat_window::quit()
 {
+	assert(m_context);
+	assert(m_context->get_adventure_frame());
 	if (yes_no_dialog(k_text_do_you_want_to_quit))
 		m_context->get_adventure_frame()->do_quit(0);
 }

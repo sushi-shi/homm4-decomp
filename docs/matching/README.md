@@ -324,7 +324,10 @@ homm4 sema frame get_value                      # which locals lay within 0x80 b
 ```
 
 `sema frame` is for a function whose calls all agree and whose distances differ by 3, 6, 9 bytes. It names the local that lies on the
-other side: another name, another scope, or a variable used twice.
+other side: another name, another scope, or a variable used twice. With what it says about all locals the names can be worked out
+before anything is compiled: list words for each local, and keep those whose [bucket](#statements-that-the-release-code-cannot-show)
+(`homm4.sema.frame.bucket`) puts all of them on the right side at once. `write_saved_game` and the five lists of
+`process_arriving_caravans` got theirs so. A name found in this way fits, no more: several do.
 
 **The note.** Whoever looks at an open function leaves a note, also when nothing came out. The newest part stands first:
 
@@ -382,6 +385,9 @@ column is what the debug build has more, unless it says otherwise:
 | 6 bytes at a comparison with a call | the answer has a name first, `int other = b.get_depth(); if (depth < other)` | `set_drawing_order` |
 | 6 bytes in front of the constructor of a small struct | `t_point_2d a(0, 0)` for `a`: each 0 is a push of 2 bytes | `compute_next_waypoint` |
 | the length of a whole expression | it stands there a second time, and we use the local or the member that has its value. The optimizer keeps one | `compute_next_waypoint` |
+| one call, and 24, 25 or 29 bytes between a call and it (3 fewer below line 128) | an assertion about the answer of that call: compared with 0, with a local, or a `bool` | `t_combat_ai_melee_action::perform_action` |
+| 4 to 6 bytes fewer | the answer of a call is used in the condition and has no name | `t_combat_obstacle_placer::examine` |
+| 3 bytes fewer at the end of a loop | `break` where ours has `continue`, or an `else` | `process_arriving_caravans_generate_external_armies` |
 | 3, 6 or 9 bytes, more or less | other names of locals, [see above](#statements-that-the-release-code-cannot-show): `homm4 sema frame` | constructor of `t_compound_object_model` |
 
 **The order of statements.** `/Od` gives each statement the next of EAX, ECX and EDX, and some instructions are shorter with EAX: `and al, 1` has
@@ -391,9 +397,9 @@ turns statements that do not touch each other (`t_army::init`, `auto_arrange`).
 
 **All of it at once.** A form can cost Complete's code in part and be exact as a whole. In `compute_next_waypoint` the `const_iterator` alone
 takes too much of the budget for expanded calls, and points that are built without their two zeros give it back. In `place_obstacle` one
-variable for both loops is not exact, together with the name for the distance it is. So combine what settles a place alone before you give it up.
-`homm4 sema climb FUNCTION` does that: it makes all single changes that it knows, measures them in one compile, joins those that settle
-different places, and compiles what is equal for Complete.
+variable for both loops is not exact, together with the name for the distance it is. So combine what settles a place alone before you give it up:
+write each single change as a form of its own, measure them with `homm4 sema forms`, join those that settle different places, and go on
+from the nearest one. That way a change is found whose use shows only behind another one.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:

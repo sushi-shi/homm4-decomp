@@ -2786,7 +2786,7 @@ t_town_type t_town::get_library_type(t_town_building building) const
 // Evidence: folded with t_adv_garrison::right_click.
 void t_town::right_click(t_mouse_event const& event, t_adventure_frame* frame)
 {
-	run_army_info_window(this, frame);
+	run_army_info_window(&get_garrison(), frame);
 }
 
 // Retail bug: the Great Library, the grail building of Order, opens all levels in every town of

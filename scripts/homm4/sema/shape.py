@@ -188,6 +188,13 @@ def new_parameters(rows: list[Row]) -> dict[str, set[int]]:
     return found
 
 
+def same_instance(ours: list[str], theirs: list[str]) -> bool:
+    """An inline function outside of a class is a template, of which the name keeps no arguments: `bound_handler(t_scanner&, ...)` and
+    `bound_handler(t_subject&, ...)` are two functions. One is `get_bitset<248>` and `<232>`, or a class that was not in a file's own namespace."""
+    one, other = ([re.sub(r"\?\w+::|\d+", "", kind) for kind in types] for types in (ours, theirs))
+    return one == other
+
+
 def retyped(ours: list[str], theirs: dict[str, Shape], names: set[str]) -> dict[str, Shape]:
     """The functions of ours whose parameters or result changed after 2002: one of the name is left over here, and one there. If there are
     several, those with the most types in common belong together: check_level(map, window, frame, player) to check_level(map, window, player)."""
@@ -197,20 +204,23 @@ def retyped(ours: list[str], theirs: dict[str, Shape], names: set[str]) -> dict[
     for name, shape in theirs.items():
         if name not in names:
             there[scoped(name)].append(shape)
-    pairs, several = {}, []
-    for name, found in here.items():
-        if name and len(found) == len(there.get(name, ())) == 1:
-            pairs[found[0]] = there[name][0]
-        elif name and name in there and not name.endswith("@std@@") and not found[0].startswith(("$4", "W", "O", "G"), len(name)):
-            several.append((found, {shape.name: shape for shape in there[name]}))
-    types = parameters([name for found, shapes in several for name in (*found, *shapes)])
+    both = {}
+    for name in filter(there.get, filter(None, here)):
+        found, shapes = here[name], {shape.name: shape for shape in there[name]}
+        # Of several, neither a template of the library nor the code that the compiler makes for a second base (`$4`, W, O, G) tells its own.
+        if len(found) == len(shapes) == 1 or not (name.endswith("@std@@") or found[0].startswith(("$4", "W", "O", "G"), len(name))):
+            both[name] = found, shapes
+    types = parameters([one for sides in both.values() for side in sides for one in side])
 
-    def likeness(mine: str, other: str) -> tuple[int, int]:
-        ours, theirs = types[mine], types[other]
+    def likeness(pair: tuple[str, str]) -> tuple[int, int]:
+        ours, theirs = (types[one] for one in pair)
         return sum(block.size for block in difflib.SequenceMatcher(None, ours, theirs, autojunk=False).get_matching_blocks()), -abs(len(ours) - len(theirs))
 
-    for found, shapes in several:
-        for mine, other in sorted(((mine, other) for mine in found for other in shapes), key=lambda pair: likeness(*pair), reverse=True):
+    pairs = {}
+    for name, (found, shapes) in both.items():
+        template = any(shape.kind == "inline" and shape.name.startswith("Y", len(name)) for shape in shapes.values())
+        choice = [(mine, other) for mine in found for other in shapes if not template or same_instance(types[mine], types[other])]
+        for mine, other in sorted(choice, key=likeness, reverse=True):
             if mine not in pairs and other in shapes:
                 pairs[mine] = shapes.pop(other)
     return pairs

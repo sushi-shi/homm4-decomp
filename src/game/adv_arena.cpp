@@ -4,6 +4,7 @@
 
 #include "ai_value.h"
 #include "basic_dialog.h"
+#include "creature_array.h"
 #include "hero.h"
 #include "object_registration.h"
 #include "replace_keywords.h"

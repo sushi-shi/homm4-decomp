@@ -75,8 +75,7 @@ public:
 
 VA(0x00585620, 0x1b1)
 t_battlefield_terrain_map::t_impl::t_impl()
-	: m_tiles(internal_get_view_size(), k_tile_height, t_battlefield_terrain_tile()),
-	  m_vertices(internal_get_view_size(), k_tile_height, t_battlefield_terrain_tile_vertex())
+	: m_tiles(internal_get_view_size(), k_tile_height), m_vertices(internal_get_view_size(), k_tile_height)
 {
 	m_metatile_map = new t_metatile_map(*this, rand());
 }

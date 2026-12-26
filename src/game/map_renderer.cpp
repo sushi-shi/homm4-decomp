@@ -491,7 +491,7 @@ namespace map_renderer_details
 	                                                    std::map<int, int>& top_margin_changes,
 	                                                    std::map<int, int>& bottom_margin_changes)
 	{
-		assert(level >= 0 && level < m_margin_point_heights.size());
+		assert(level >= 0 && level < m_adventure_map.get_num_levels());
 
 		int size = m_adventure_map.get_size();
 		int half_size = size / 2;

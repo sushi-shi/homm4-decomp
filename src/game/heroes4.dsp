@@ -3809,6 +3809,10 @@ SOURCE=..\..\include\game\combat_obstruction_finder.h
 # End Source File
 # Begin Source File
 
+SOURCE=..\..\include\game\combat_path.h
+# End Source File
+# Begin Source File
+
 SOURCE=..\..\include\game\combat_path_finder.h
 # End Source File
 # Begin Source File

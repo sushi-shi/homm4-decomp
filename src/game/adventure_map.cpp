@@ -106,12 +106,12 @@ inline int square(int const& value)
 	return value * value;
 }
 
-DATA(0x00a99350)
+DATA_AT(0x00a99350)
 t_external_string const k_text_password_incorrect("password_incorrect_message");
 
 namespace
 {
-	DATA(0x00979ac8)
+	DATA_AT(0x00979ac8)
 	unsigned int const k_first_global_id = 1;
 
 	int const k_gateway_type_count = 6;
@@ -121,7 +121,7 @@ namespace
 	int const k_progress_per_object = 10;
 
 	// To the cell on the other side of each of the two edges that a tile counts for itself.
-	DATA(0x00a99340)
+	DATA_AT(0x00a99340)
 	t_map_point_2d const k_edge_offset[2] = { t_map_point_2d(0, 1), t_map_point_2d(1, 0) };
 
 	struct t_object_position
@@ -3059,7 +3059,7 @@ void t_adventure_map::add_free_materials()
 // on each day of the week.
 static void adjust_ai_income(t_player& player, t_difficulty difficulty, int day)
 {
-	DATA(0x00979acc)
+	DATA_AT(0x00979acc)
 	static float const k_multipliers[k_difficulty_count] = { 0.75f, 1.0f, 1.25f, 1.5f, 2.0f };
 
 	if (!player.is_computer())

@@ -19,7 +19,7 @@
 
 static int const k_max_movement = 1500; // the bar is full with 15 cells
 
-DATA(0x00a99ec0)
+DATA_AT(0x00a99ec0)
 t_bitmap_group_cache g_army_rings("adventure.army_rings");
 
 VA(0x005400d0, 0x443)
@@ -183,9 +183,9 @@ void t_army_list_window::set_army_array(t_army_array* armies)
 	update();
 }
 
-DATA(0x00a99ea8)
+DATA_AT(0x00a99ea8)
 static t_external_string const k_text_hero("army_list_right_click_hero.misc");
-DATA(0x00a99e90)
+DATA_AT(0x00a99e90)
 static t_external_string const k_text_creature("army_list_right_click_creature.misc");
 
 // Shows the part of the image of a bar that the value makes of the maximum.

@@ -23,12 +23,12 @@
 #include "sound.h"
 #include "sound_configurations.h"
 
-DATA(0x00a8ef58)
+DATA_AT(0x00a8ef58)
 extern t_external_string const k_map_needs_addition("gathering_storm_required_error");
 
 namespace
 {
-	DATA(0x00a8ef54)
+	DATA_AT(0x00a8ef54)
 	t_object_registration<t_adv_coliseum> const k_registration(k_adv_object_coliseum);
 }
 

@@ -29,11 +29,11 @@ namespace
 	int const k_cartographer_water_range = 36;
 	int const k_tower_range = 24;
 
-	DATA(0x00ac3c24)
+	DATA_AT(0x00ac3c24)
 	t_object_registration<t_cartographer> const k_cartographer_registration(k_adv_object_cartographer);
-	DATA(0x00ac3c20)
+	DATA_AT(0x00ac3c20)
 	t_object_registration<t_magi_hut> const k_magi_hut_registration(k_adv_object_hut_of_the_magi);
-	DATA(0x00ac3c1c)
+	DATA_AT(0x00ac3c1c)
 	t_object_registration<t_tower> const k_tower_registration(k_adv_object_tower);
 
 	t_external_string const k_first_visit_text("first_visit.shroud_removers");

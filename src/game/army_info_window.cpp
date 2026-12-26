@@ -40,9 +40,9 @@
 #include <string>
 #include <vector>
 
-DATA(0x00a99e70)
+DATA_AT(0x00a99e70)
 extern t_external_string const k_text_shots("shots.dialog");
-DATA(0x00a99e68)
+DATA_AT(0x00a99e68)
 t_bitmap_group_cache           k_army_info_bitmaps("dialog.army_right_click");
 
 VA(0x0053a1c0, 0x41d)
@@ -185,11 +185,11 @@ void t_army_info_window::create_buttons()
 	}
 }
 
-DATA(0x00a99e50)
+DATA_AT(0x00a99e50)
 static t_external_string const k_text_neutral_army("right_click_title.neutral_army");
-DATA(0x00a99e38)
+DATA_AT(0x00a99e38)
 static t_external_string const k_text_your_army("right_click_title.your_army");
-DATA(0x00a99e20)
+DATA_AT(0x00a99e20)
 static t_external_string const k_text_other_army("right_click_title.other_army");
 
 VA(0x0053c480, 0x2226)

@@ -10,7 +10,7 @@
 
 int const t_resource_file_dir::k_version = 5;
 
-DATA(0x009903d4)
+DATA_AT(0x009903d4)
 static char const k_signature[] = "H4R";
 
 static int const k_signature_size = 3;

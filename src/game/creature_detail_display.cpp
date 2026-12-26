@@ -24,9 +24,9 @@
 #include <algorithm>
 #include <vector>
 
-DATA(0x00ab0bf0)
+DATA_AT(0x00ab0bf0)
 t_external_string const k_text_hero_level("hero_level.dialog");
-DATA(0x00ab0bd8)
+DATA_AT(0x00ab0bd8)
 t_external_string const k_text_movement("movement.dialog");
 
 namespace

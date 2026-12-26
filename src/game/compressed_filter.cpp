@@ -12,7 +12,7 @@
 #include "constructor_failure.h"
 
 // The header of a .gz file, as in gzio.c of zlib.
-DATA(0x00984508)
+DATA_AT(0x00984508)
 static int const gz_magic[2] = { 0x1f, 0x8b };
 
 enum
@@ -187,7 +187,8 @@ int t_deflate_filter::sync_compressed()
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
-	int   result; // Dead in retail (never read): an error of zlib is not noticed
+	// Dead in retail (never read): an error of zlib is not noticed
+	int   result;
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
@@ -244,7 +245,9 @@ int t_deflate_filter::overflow_compress(int c)
 {
 	char* input = get_input_buffer();
 	char* output = get_output_buffer();
-	int   result; // Dead in retail (never read, but by the assertion): an error of zlib is not noticed
+	// Dead in retail (never read): only the assertion of the debug build looks at it, so an
+	// error of zlib is not noticed
+	int   result;
 
 	assert(pptr() >= input && pptr() <= input + k_buffer_size);
 	m_zlib.next_in = reinterpret_cast<unsigned char*>(input);
@@ -258,8 +261,8 @@ int t_deflate_filter::overflow_compress(int c)
 		m_zlib.next_out = reinterpret_cast<unsigned char*>(output);
 		m_zlib.avail_out = k_buffer_size;
 	}
-	// Evidence: in the debug build the length of the condition, and the register behind it, fit three
-	// comparisons of which one reads a member and two a local; the words are ours.
+	// Evidence: in the debug build the length of the condition, and the register behind it, fit
+	// three comparisons of which one reads a member and two a local; the words are ours.
 	assert(m_zlib.avail_in == 0 && (result == Z_OK || result == Z_BUF_ERROR));
 	setp(input, input, input + k_buffer_size);
 	*input = traits_type::to_char_type(c);
@@ -524,8 +527,8 @@ int t_inflate_filter::underflow_compress()
 						m_at_end = true;
 						break;
 					}
-					// Evidence: the debug build has no `else` in front of an assertion here; the condition,
-					// which compares a local, is our reading.
+					// Evidence: the debug build has no `else` in front of an assertion here; the
+					// condition, which compares a local, is our reading.
 					assert(result == Z_OK);
 				}
 			}

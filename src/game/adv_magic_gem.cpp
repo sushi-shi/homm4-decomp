@@ -21,7 +21,7 @@
 
 namespace
 {
-	DATA(0x00a8f078)
+	DATA_AT(0x00a8f078)
 	t_register_with_type<t_adv_magic_gem> const k_registration(k_adv_object_magic_gem);
 
 	// What the gem is worth to the computer. It counts the sapphire as 12 hit points and the ruby

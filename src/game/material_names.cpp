@@ -4,10 +4,10 @@
 
 #include <assert.h>
 
-DATA(0x0098c3a0)
+DATA_AT(0x0098c3a0)
 int const k_material_value[k_material_count] = { 1, 125, 125, 250, 250, 250, 250 }; // in gold
 
-DATA(0x00abe7c8)
+DATA_AT(0x00abe7c8)
 extern t_external_string const k_material_name[k_material_count] =
 {
 	t_external_string("gold"),

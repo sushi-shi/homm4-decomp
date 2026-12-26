@@ -28,7 +28,7 @@ std::string get_town_type_name(t_town_type type)
 VA(0x008a8e70, 0x417)
 std::string get_alignment_name(t_town_type type)
 {
-	DATA(0x00ad02d0)
+	DATA_AT(0x00ad02d0)
 	static std::string const s_alignment_names[k_town_type_count] = {
 		t_external_string("Life.town").get(),
 		t_external_string("Order.town").get(),
@@ -45,7 +45,7 @@ VA(0x008a92b0, 0x6b8)
 t_cached_ptr<t_bitmap_group> get_town_thumbnail(t_town_type type, int size)
 {
 	// The random town comes first.
-	DATA(0x00ad0290)
+	DATA_AT(0x00ad0290)
 	static t_bitmap_group_cache const s_tiny_towns[k_town_type_count + 1] = {
 		t_bitmap_group_cache("town.random.89"),
 		t_bitmap_group_cache("town.life.tiny"),
@@ -55,7 +55,7 @@ t_cached_ptr<t_bitmap_group> get_town_thumbnail(t_town_type type, int size)
 		t_bitmap_group_cache("town.nature.tiny"),
 		t_bitmap_group_cache("town.might.tiny"),
 	};
-	DATA(0x00ad0258)
+	DATA_AT(0x00ad0258)
 	static t_bitmap_group_cache const s_caravan_towns[k_town_type_count + 1] = {
 		t_bitmap_group_cache("town.random.140"),
 		t_bitmap_group_cache("town.life.caravan"),

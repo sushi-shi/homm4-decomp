@@ -6,14 +6,14 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
-DATA(0x00982720)
+DATA_AT(0x00982720)
 char const t_resource_traits<t_combat_header_table>::prefix[] = "combat_header_table_cache";
-DATA(0x0098273c)
+DATA_AT(0x0098273c)
 char const t_resource_traits<t_combat_header_table>::extension[] = "dat";
 
-DATA(0x00aa6f70)
+DATA_AT(0x00aa6f70)
 std::string const k_combat_header_table_resource_name = "combat_header";
-DATA(0x00aa6f60)
+DATA_AT(0x00aa6f60)
 std::string const k_combat_header_table_name = format_string("%s.%s.h4d", t_resource_traits<t_combat_header_table>::prefix,
                                                              k_combat_header_table_resource_name.c_str());
 

@@ -16,13 +16,13 @@
 #include "player.h"
 #include "streambuf_operators.h"
 
-DATA(0x00aba698)
+DATA_AT(0x00aba698)
 static t_external_string const k_enemy_charm_result_title("enemy_charm_result_title");
-DATA(0x00aba680)
+DATA_AT(0x00aba680)
 static t_external_string const k_enemy_charm_result("enemy_charm_result");
-DATA(0x00aba668)
+DATA_AT(0x00aba668)
 static t_external_string const k_enemy_diplomacy_result_title("enemy_diplomacy_result_title");
-DATA(0x00aba650)
+DATA_AT(0x00aba650)
 static t_external_string const k_enemy_diplomacy_result("enemy_diplomacy_result");
 
 VA(0x00711c40, 0x202)

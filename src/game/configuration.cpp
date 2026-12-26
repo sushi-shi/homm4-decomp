@@ -108,7 +108,7 @@ void t_registry_key::open(HKEY parent, char const* name)
 
 }
 
-DATA(0x00aaf0a8)
+DATA_AT(0x00aaf0a8)
 static std::string g_default_key_name;
 
 VA(0x0063b6c0, 0x174)

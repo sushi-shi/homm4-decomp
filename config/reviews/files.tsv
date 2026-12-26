@@ -219,7 +219,6 @@ include/game/ai_town_data_cache.h	6	0	read twice
 src/game/ai_town_data_cache.cpp	2	0	read twice
 include/game/attackable_obstacle.h	1	0	-
 src/game/attackable_obstacle.cpp	14	0	place has % 2 in the debug build and & 1 in Complete
-include/game/adventure_map_view_cell.h	12	0	-
 include/game/adventure_map_window.h	9	0	read twice
 src/game/adventure_map_window.cpp	36	0	read twice
 src/game/adventure_map_window_base.cpp	10	0	-

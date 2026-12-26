@@ -62,7 +62,7 @@ namespace
 		int m_weights[k_hero_class_count][k_skill_type_count];
 	};
 
-	DATA(0x00989440)
+	DATA_AT(0x00989440)
 	t_class_data const k_class_data[] =
 	{
 		{ k_hero_class_knight, "knight", k_town_life, { k_skill_tactics, k_skill_defense, k_skill_none } },
@@ -116,11 +116,11 @@ namespace
 	};
 
 	// What the levels of a class with that many primary skills are worth less.
-	DATA(0x00989a40)
+	DATA_AT(0x00989a40)
 	int const k_skill_count_penalty[k_max_class_skills] = { 0, 1, 3, 3, 3 };
 
 	// The druid is in the list twice.
-	DATA(0x00989a54)
+	DATA_AT(0x00989a54)
 	t_hero_class const k_spellcasters[] =
 	{
 		k_hero_class_priest,
@@ -151,20 +151,20 @@ namespace
 		k_hero_class_archmage
 	};
 
-	DATA(0x00989abc)
+	DATA_AT(0x00989abc)
 	char const* const k_sex_keyword[2] = { "female", "male" };
 
-	DATA(0x00989ac4)
+	DATA_AT(0x00989ac4)
 	char const* const k_magic_keyword[2] = { "might", "magic" };
 }
 
 namespace
 {
 	// Dead in retail (never used).
-	DATA(0x00abd4d8)
+	DATA_AT(0x00abd4d8)
 	char const* k_class_name[k_hero_class_count];
 
-	DATA(0x00abca58)
+	DATA_AT(0x00abca58)
 	t_class_properties k_class_properties[k_hero_class_count];
 }
 
@@ -202,7 +202,7 @@ t_hero_class_keyword_list::t_hero_class_keyword_list()
 
 static t_hero_class_keyword_list const& get_keyword_list()
 {
-	DATA(0x00abca40)
+	DATA_AT(0x00abca40)
 	static t_hero_class_keyword_list s_keywords;
 
 	return s_keywords;
@@ -211,7 +211,7 @@ static t_hero_class_keyword_list const& get_keyword_list()
 VA(0x00737010, 0xa6)
 static t_enum_map<t_hero_class> const& get_map()
 {
-	DATA(0x00abca18)
+	DATA_AT(0x00abca18)
 	static t_enum_map<t_hero_class> s_map(
 		get_keyword_list().begin(), get_keyword_list().end(), k_hero_class_count, k_hero_class_none);
 
@@ -261,7 +261,7 @@ t_skill_weight_table::t_skill_weight_table()
 VA(0x007374d0, 0x23c)
 static void set_data()
 {
-	DATA(0x00abd598)
+	DATA_AT(0x00abd598)
 	static bool s_data_set = false;
 
 	if (s_data_set)
@@ -360,7 +360,7 @@ std::string get_class_description(t_hero_class hero_class)
 VA(0x00737cd0, 0x43)
 int get_skill_weight(t_hero_class hero_class, t_skill_type skill)
 {
-	DATA(0x00abaf10)
+	DATA_AT(0x00abaf10)
 	static t_skill_weight_table s_weights;
 
 	return s_weights.get_weight(hero_class, skill);
@@ -429,9 +429,9 @@ t_hero_class get_best_class(std::vector<t_skill> const& skills)
 VA(0x00737ec0, 0x4e)
 bool is_spellcaster(t_hero_class hero_class)
 {
-	DATA(0x00abaee0)
+	DATA_AT(0x00abaee0)
 	static bool s_is_spellcaster[k_hero_class_count];
-	DATA(0x00abd599)
+	DATA_AT(0x00abd599)
 	static bool s_is_spellcaster_set = false;
 
 	if (!s_is_spellcaster_set)
@@ -460,7 +460,7 @@ std::string get_type_keyword(t_town_type alignment, bool is_male, bool is_magic)
 VA(0x007381a0, 0x31a)
 std::string get_combat_type_keyword(t_town_type alignment, t_hero_combat_model_type type, bool is_male)
 {
-	DATA(0x00a6e484)
+	DATA_AT(0x00a6e484)
 	static char const* k_model_keyword[k_hero_model_count] = { "fighter", "archer", "mage" };
 
 	std::string result;

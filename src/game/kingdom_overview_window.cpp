@@ -67,42 +67,42 @@
 #include <string>
 #include <vector>
 
-DATA(0x00abde10)
+DATA_AT(0x00abde10)
 t_external_string const k_text_day("day.text");
 namespace
 {
-	DATA(0x00abde08)
+	DATA_AT(0x00abde08)
 	t_bitmap_group_cache k_kingdom_overview_layout_bitmaps("dialog.kingdom_overview.layout");
-	DATA(0x00abde00)
+	DATA_AT(0x00abde00)
 	t_bitmap_group_cache k_kingdom_overview_army_list_bitmaps("dialog.kingdom_overview.army_list");
-	DATA(0x00abddf8)
+	DATA_AT(0x00abddf8)
 	t_bitmap_group_cache k_kingdom_overview_hero_list_bitmaps("dialog.kingdom_overview.hero_list");
-	DATA(0x00abddf0)
+	DATA_AT(0x00abddf0)
 	t_bitmap_group_cache k_kingdom_overview_town_list_bitmaps("dialog.kingdom_overview.town_list");
 
-	DATA(0x00abddd8)
+	DATA_AT(0x00abddd8)
 	t_external_string const k_text_title("kingdom_overview_title.misc");
-	DATA(0x00abddc0)
+	DATA_AT(0x00abddc0)
 	t_external_string const k_text_army_list("kingdom_overview_army_list.misc");
-	DATA(0x00abdda8)
+	DATA_AT(0x00abdda8)
 	t_external_string const k_text_hero_list("kingdom_overview_hero_list.misc");
-	DATA(0x00abdd90)
+	DATA_AT(0x00abdd90)
 	t_external_string const k_text_town_list("kingdom_overview_town_list.misc");
-	DATA(0x00abdd78)
+	DATA_AT(0x00abdd78)
 	t_external_string const k_text_garrison("kingdom_overview_garrison.misc");
-	DATA(0x00abdd60)
+	DATA_AT(0x00abdd60)
 	t_external_string const k_text_hire("kingdom_overview_hire.misc");
-	DATA(0x00abdd48)
+	DATA_AT(0x00abdd48)
 	t_external_string const k_text_gold("kingdom_overview_gold.misc");
 
-	DATA(0x00a702f8)
+	DATA_AT(0x00a702f8)
 	static char const* g_ring_names[k_ring_rows][k_ring_columns] = {
 		{"top_left", "top", "top_right"},
 		{"left", "middle", "right"},
 		{"bottom_left", "bottom", "bottom_right"},
 	};
 
-	DATA(0x0098a740)
+	DATA_AT(0x0098a740)
 	t_ring_place const k_ring_positions[] = {{1, 0}, {1, 1}, {1, 1}, {1, 1}, {1, 1}, {1, 2}};
 
 	int const k_ring_count = ELEMENTS_OF(k_ring_positions);

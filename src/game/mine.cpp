@@ -35,17 +35,17 @@ namespace
 
 	int const k_version = 5;
 
-	DATA(0x0098cbb8)
+	DATA_AT(0x0098cbb8)
 	int const k_production[k_material_count] = { 1000, 2, 2, 1, 1, 1, 1 };
 
 	// What a mine or a vein counts for the full length of the income bars in the thieves' guild.
 	int const k_gold_income = 1000;
 	int const k_material_income = 500;
 
-	DATA(0x00a7382c)
+	DATA_AT(0x00a7382c)
 	static char const* k_model_names[k_material_count] = { "mine.gold",   "mine.sawmill",        "mine.ore pit", "mine.crystal",
 		                                                   "mine.sulfur", "mine.alchemists lab", "mine.gem" };
-	DATA(0x00a73848)
+	DATA_AT(0x00a73848)
 	static char const* k_right_model_names[k_material_count] = { "mine.gold R",    "mine.sawmill R", "mine.ore pit R",
 		                                                         "mine.crystal R", "mine.sulfur R",  "mine.alchemists lab R",
 		                                                         "mine.gem R" };

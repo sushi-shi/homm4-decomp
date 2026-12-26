@@ -11,9 +11,9 @@
 // by whoever needs it first.
 static t_combat_object_factory_base** get_create_functions()
 {
-	DATA(0x00aa70bc)
+	DATA_AT(0x00aa70bc)
 	static t_combat_object_factory_base* s_create_functions[k_combat_object_type_count];
-	DATA(0x00aa70dc)
+	DATA_AT(0x00aa70dc)
 	static bool s_is_initialized;
 
 	if (!s_is_initialized)

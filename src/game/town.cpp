@@ -65,9 +65,9 @@
 #include <set>
 #include <string.h>
 
-DATA(0x00ad0008)
+DATA_AT(0x00ad0008)
 std::bitset<k_spell_count> const k_town_default_required_spells = std::bitset<k_spell_count>();
-DATA(0x00acfff0)
+DATA_AT(0x00acfff0)
 std::bitset<k_spell_count> const k_town_default_potential_spells = ~std::bitset<k_spell_count>();
 
 // A place that only shows the color of its owner.
@@ -100,22 +100,22 @@ int const k_city_hall_gold = 1000;
 int const k_grail_gold = 3000;
 
 // What a town is worth for the computer.
-DATA(0x00995d10)
+DATA_AT(0x00995d10)
 float const k_ai_town_value = 1000000;
 
 // What a treasury pays in a week.
-DATA(0x00995d18)
+DATA_AT(0x00995d18)
 double const k_weekly_interest = 0.1;
-DATA(0x00acffe8)
+DATA_AT(0x00acffe8)
 double const k_daily_interest = pow(1.0 + k_weekly_interest, 1.0 / 7.0) - 1.0;
 
 // The part of their spell points that a visit gives back to the heroes, in percent, by the
 // level of the mage guild.
-DATA(0x00995d20)
+DATA_AT(0x00995d20)
 int const k_mage_guild_spell_points[k_max_spell_level + 1] = { 0, 35, 50, 65, 80, 100 };
 
 // The towns whose magic each library teaches.
-DATA(0x00995d38)
+DATA_AT(0x00995d38)
 t_town_type const k_library_types[k_town_type_count][2] = {
 	{ k_town_nature, k_town_order },
 	{ k_town_life, k_town_death },
@@ -139,9 +139,9 @@ public:
 	virtual bool        test(t_town const* town) const = 0;
 }; // SIZE(t_requires, 0x8)
 
-DATA(0x00acfbe0)
+DATA_AT(0x00acfbe0)
 t_counted_ptr<t_requires> k_requirements[k_town_type_count][k_town_building_count];
-DATA(0x00acfbb0)
+DATA_AT(0x00acfbb0)
 std::bitset<k_town_building_count> k_legal[k_town_type_count];
 
 t_register_with_type<t_town>     town_registration(k_adv_object_town);
@@ -637,7 +637,7 @@ t_counted_ptr<t_requires> t_or::clone() const
 	return new t_or(m_left, m_right);
 }
 
-DATA(0x00acfb90)
+DATA_AT(0x00acfb90)
 static t_external_string const k_text_or("or.town_build");
 
 VA(0x00892880, 0x24a)
@@ -763,7 +763,7 @@ t_counted_ptr<t_requires> t_not::clone() const
 	return new t_not(m_building);
 }
 
-DATA(0x00acfb78)
+DATA_AT(0x00acfb78)
 static t_external_string const k_text_prevent_building("prevent_building.town_build");
 
 VA(0x008931f0, 0x15f)
@@ -801,7 +801,7 @@ void ai_distribute_value_to_requirements(t_town* town, t_town_building building,
 VA(0x008934b0, 0x258)
 static void init_requirements()
 {
-	DATA(0x00ad0030)
+	DATA_AT(0x00ad0030)
 	static bool is_initialized = false;
 
 	if (is_initialized)
@@ -1094,9 +1094,9 @@ int t_town::use_portal(int count, int gold_cost)
 	return count;
 }
 
-DATA(0x00acfb60)
+DATA_AT(0x00acfb60)
 static t_external_string const k_text_all_requirements_met("all_requirements_met.town_build");
-DATA(0x00acfb48)
+DATA_AT(0x00acfb48)
 static t_external_string const k_text_requires("requires.town_build");
 
 VA(0x00894920, 0x1e4)
@@ -1448,7 +1448,7 @@ void t_town::visit_booster(bool visit_garrison, t_army* army, t_town_building bu
 	}
 }
 
-DATA(0x00acfb30)
+DATA_AT(0x00acfb30)
 t_external_string const k_text_resurrect_heroes("town_resurrect_heroes.misc");
 
 VA(0x008963b0, 0xc3)
@@ -1555,9 +1555,9 @@ void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 		captured(army, frame);
 }
 
-DATA(0x00acfb18)
+DATA_AT(0x00acfb18)
 static t_external_string const k_text_lost_town("town_lost_town.misc");
-DATA(0x00acfb00)
+DATA_AT(0x00acfb00)
 static t_external_string const k_text_captured_town("town_captured_town.misc");
 
 // The town changes hands before the script for a lost combat runs, so the owner in it is the new
@@ -1698,11 +1698,11 @@ bool create_nearby_army_with_hero(t_army_array* armies, t_adventure_map* map, t_
 	return true;
 }
 
-DATA(0x00acfae8)
+DATA_AT(0x00acfae8)
 static t_external_string const k_free_prisoner("town_free_prisoner.misc");
-DATA(0x00acfad0)
+DATA_AT(0x00acfad0)
 static t_external_string const k_unfreed_prisoner("town_unfreed_prisoner.misc");
-DATA(0x00acfab8)
+DATA_AT(0x00acfab8)
 static t_external_string const k_unfreed_prisoner_separator("town_unfreed_prisoner_separator.misc");
 
 // The heroes of the owner's team that the town holds go to the garrison, to an army next to
@@ -1926,15 +1926,15 @@ int t_town::get_growth(t_creature_type creature) const
 	return get_growth(building);
 }
 
-DATA(0x00acfaa0)
+DATA_AT(0x00acfaa0)
 static t_external_string const k_text_weekly_growth_title("town_weekly_growth_title.misc");
-DATA(0x00acfa88)
+DATA_AT(0x00acfa88)
 static t_external_string const k_text_base_growth("town_base_growth.misc");
-DATA(0x00acfa70)
+DATA_AT(0x00acfa70)
 static t_external_string const k_text_nobility_growth("town_nobility_growth.misc");
-DATA(0x00acfa58)
+DATA_AT(0x00acfa58)
 static t_external_string const k_text_building_growth("town_building_growth.misc");
-DATA(0x00acfa40)
+DATA_AT(0x00acfa40)
 static t_external_string const k_text_icon_label("town_icon_label.misc");
 
 // Whether a number of creatures is so small, and so far from a whole number, that
@@ -2022,6 +2022,7 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 			grail_growth = 0;
 		total_growth = growth;
 	}
+	// Evidence: place and length of the assertion are those of the debug build, the words are ours.
 	assert(get_growth(building) == total_growth);
 
 	std::string       title;
@@ -2579,6 +2580,11 @@ void t_town::initialize(t_adventure_map& map)
 		                    map.get_allowed_skills());
 		m_temp_read_from_map_data.reset();
 	}
+	// Evidence: by the lengths in the debug build two questions of the kind empty() || get_type(),
+	// the first with a number and then with 0, the second with a number. Only the towns of life
+	// and order have a school, and only that of might has no spells; the words are ours.
+	assert(m_school_skills.empty() || get_type() == k_town_order || get_type() == k_town_life);
+	assert(m_spells.empty() || get_type() != k_town_might);
 	update_spells();
 	if (m_legal_buildings[k_building_shipyard])
 	{
@@ -3475,17 +3481,17 @@ void t_town::use_up_mana_vortex()
 	m_mana_vortex_delay = k_days_in_week;
 }
 
-DATA(0x00acfa28)
+DATA_AT(0x00acfa28)
 static t_external_string const k_arrived_caravan_killed_both_victor("caravan_arrived.killed_both_victor");
-DATA(0x00acfa10)
+DATA_AT(0x00acfa10)
 static t_external_string const k_arrived_caravan_killed_both_loser("caravan_arrived.killed_both_loser");
-DATA(0x00acf9f8)
+DATA_AT(0x00acf9f8)
 static t_external_string const k_arrived_caravan_killed_heroes_victor("caravan_arrived.killed_heroes_victor");
-DATA(0x00acf9e0)
+DATA_AT(0x00acf9e0)
 static t_external_string const k_arrived_caravan_killed_heroes_loser("caravan_arrived.killed_heroes_loser");
-DATA(0x00acf9c8)
+DATA_AT(0x00acf9c8)
 static t_external_string const k_arrived_caravan_killed_creatures_victor("caravan_arrived.killed_creatures_victor");
-DATA(0x00acf9b0)
+DATA_AT(0x00acf9b0)
 static t_external_string const k_arrived_caravan_killed_creatures_loser("caravan_arrived.killed_creatures_loser");
 
 namespace
@@ -3688,17 +3694,17 @@ void receive_killed_caravans(t_network_message* message)
 	}
 }
 
-DATA(0x00acf998)
+DATA_AT(0x00acf998)
 static t_external_string const k_caravan_incoming_warning_singular_today("caravan.incoming_warning_singular_today");
-DATA(0x00acf980)
+DATA_AT(0x00acf980)
 static t_external_string const k_caravan_incoming_warning_singular_tomorrow("caravan.incoming_warning_singular_tomorrow");
-DATA(0x00acf968)
+DATA_AT(0x00acf968)
 static t_external_string const k_caravan_incoming_warning_singular_future("caravan.incoming_warning_singular_future");
-DATA(0x00acf950)
+DATA_AT(0x00acf950)
 static t_external_string const k_caravan_incoming_warning_plural_today("caravan.incoming_warning_plural_today");
-DATA(0x00acf938)
+DATA_AT(0x00acf938)
 static t_external_string const k_caravan_incoming_warning_plural_tomorrow("caravan.incoming_warning_plural_tomorrow");
-DATA(0x00acf920)
+DATA_AT(0x00acf920)
 static t_external_string const k_caravan_incoming_warning_plural_future("caravan.incoming_warning_plural_future");
 
 // Tells the player about the caravans of others that are on their way to the town.

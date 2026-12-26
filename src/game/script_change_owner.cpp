@@ -63,6 +63,8 @@ VA(0x00823d50, 0x30)
 void t_script_change_owner::execute(t_script_context_army const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
+	assert(context.army != 0);
+	assert(context.adventure_map != 0);
 	context.army->get_army()->set_owner(context.adventure_map->get_player_number(get_owner_color()));
 }
 

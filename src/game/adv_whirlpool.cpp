@@ -18,7 +18,7 @@
 
 namespace
 {
-	DATA(0x00a97f84)
+	DATA_AT(0x00a97f84)
 	t_object_registration<t_adv_whirlpool> g_adv_whirlpool_registration(k_adv_object_whirlpool);
 
 	struct t_creature_amount_pair

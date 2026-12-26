@@ -40,20 +40,20 @@
 #include "town.h"
 #include "town_window.h"
 
-DATA(0x00aa62d0)
+DATA_AT(0x00aa62d0)
 t_bitmap_group_cache              k_castle_background_bitmaps("dialog.castle_screen");
 // Dead in retail (never read).
-DATA(0x00aa62c8)
+DATA_AT(0x00aa62c8)
 t_bitmap_group_cache              k_icon_stats_27("icons.stats.27");
-DATA(0x00aa62b0)
+DATA_AT(0x00aa62b0)
 static t_external_string const    k_not_enough_resources("not_enough_resources.castle_window");
-DATA(0x00aa6298)
+DATA_AT(0x00aa6298)
 static t_external_string const    k_not_enough_slots("not_enough_slots.castle_window");
-DATA(0x00aa6280)
+DATA_AT(0x00aa6280)
 static t_external_string const    k_not_enough_creatures("not_enough_creatures.castle_window");
-DATA(0x00aa6268)
+DATA_AT(0x00aa6268)
 static t_external_string const    k_weekly_growth("weekly_growth.castle_window");
-DATA(0x00aa6250)
+DATA_AT(0x00aa6250)
 static t_external_string const    k_creatures_recruited("creatures_recruited.castle_window");
 
 VA(0x005c1a90, 0x151e)

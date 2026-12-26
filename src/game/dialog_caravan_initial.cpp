@@ -14,24 +14,24 @@
 
 namespace
 {
-	DATA(0x00ab8a48)
+	DATA_AT(0x00ab8a48)
 	t_external_string const k_hot_key_create("create.hot_keys");
-	DATA(0x00ab8a30)
+	DATA_AT(0x00ab8a30)
 	t_external_string const k_hot_key_view("view.hot_keys");
-	DATA(0x00ab8a18)
+	DATA_AT(0x00ab8a18)
 	t_external_string const k_hot_key_arrived("arrived.hot_keys");
 
-	DATA(0x00ab8a00)
+	DATA_AT(0x00ab8a00)
 	t_external_string const k_caravan_initial_title("caravan_initial.title");
-	DATA(0x00ab89e8)
+	DATA_AT(0x00ab89e8)
 	t_external_string const k_caravan_initial_text("caravan_initial.text");
-	DATA(0x00ab89d0)
+	DATA_AT(0x00ab89d0)
 	t_external_string const k_caravan_initial_create_text("caravan_initial.create_text");
-	DATA(0x00ab89b8)
+	DATA_AT(0x00ab89b8)
 	t_external_string const k_caravan_initial_view_text("caravan_initial.view_text");
-	DATA(0x00ab89a0)
+	DATA_AT(0x00ab89a0)
 	t_external_string const k_caravan_initial_arrived_text("caravan_initial.arrived_text");
-	DATA(0x00ab8998)
+	DATA_AT(0x00ab8998)
 	t_bitmap_group_cache k_bitmaps("dialog.caravan_initial");
 }
 

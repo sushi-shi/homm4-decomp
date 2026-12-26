@@ -21,15 +21,15 @@
 
 static int const k_team_count = 6;
 
-DATA(0x00ab9b98)
+DATA_AT(0x00ab9b98)
 static bool g_frame_names_ready = false;
-DATA(0x00ab9b90)
+DATA_AT(0x00ab9b90)
 static t_bitmap_group_cache const k_flags("icons.flags.38");
-DATA(0x00ab9b88)
+DATA_AT(0x00ab9b88)
 static t_bitmap_group_cache const k_arrows("button.arrows");
-DATA(0x00ab9b85)
+DATA_AT(0x00ab9b85)
 static t_pixel_24 const k_dimmed_color(150, 150, 150);
-DATA(0x00ab9b80)
+DATA_AT(0x00ab9b80)
 static t_pixel_24 const k_normal_color(0, 0, 0);
 
 VA(0x006e81c0, 0xd4)
@@ -42,11 +42,11 @@ void set_pressed(t_button* button, bool pressed)
 	button->set_click_handler(handler);
 }
 
-DATA(0x00ab9b70)
+DATA_AT(0x00ab9b70)
 std::vector<std::string> t_network_setup::t_player_panel::g_alignment_frames;
-DATA(0x00ab9b58)
+DATA_AT(0x00ab9b58)
 std::vector<std::string> t_network_setup::t_player_panel::g_team_frames;
-DATA(0x00ab9b48)
+DATA_AT(0x00ab9b48)
 std::vector<std::string> t_network_setup::t_player_panel::g_color_frames;
 
 VA(0x006e84e0, 0x4a)
@@ -260,9 +260,9 @@ void t_network_setup::t_player_panel::create_windows(t_network_setup* setup, t_s
 		t_screen_rect team;
 	};
 
-	DATA(0x00ab9ac0)
+	DATA_AT(0x00ab9ac0)
 	static t_layout layout;
-	DATA(0x00ab9abc)
+	DATA_AT(0x00ab9abc)
 	static bool layout_is_known;
 
 	if (!layout_is_known)
@@ -487,7 +487,7 @@ void t_network_setup::t_player_panel::set_network_id(unsigned long id)
 	m_is_local = get_network_manager()->get_local_player_id() == id;
 }
 
-DATA(0x00ab9aa8)
+DATA_AT(0x00ab9aa8)
 static t_external_string const k_text_computer("multiplayer_host_computer");
 
 VA(0x006ead40, 0x26a)

@@ -9,14 +9,14 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
-DATA(0x0097e530)
+DATA_AT(0x0097e530)
 char const t_resource_traits<t_campaign_file>::prefix[] = "game_maps";
-DATA(0x0097e53c)
+DATA_AT(0x0097e53c)
 char const t_resource_traits<t_campaign_file>::extension[] = "h4c";
 
 namespace
 {
-	DATA(0x00a5c58c)
+	DATA_AT(0x00a5c58c)
 	unsigned short k_campaign_file_version = 1;
 }
 

@@ -22,27 +22,27 @@ extern t_external_string const k_text_quit_button;
 extern t_external_string const k_text_quit;
 extern t_external_string const k_text_save;
 
-DATA(0x00ab8f48)
+DATA_AT(0x00ab8f48)
 static t_bitmap_group_cache const k_combat_options_bitmaps("dialog.combat.options");
-DATA(0x00ab8f30)
+DATA_AT(0x00ab8f30)
 static t_external_string const k_text_combat_options_title("combat_options_title.misc");
-DATA(0x00ab8f18)
+DATA_AT(0x00ab8f18)
 static t_external_string const k_text_combat_options_new("combat_options_new.misc");
-DATA(0x00ab8f00)
+DATA_AT(0x00ab8f00)
 static t_external_string const k_text_combat_options_load("combat_options_load.misc");
-DATA(0x00ab8ee8)
+DATA_AT(0x00ab8ee8)
 static t_external_string const k_text_combat_options_save("combat_options_save.misc");
-DATA(0x00ab8ed0)
+DATA_AT(0x00ab8ed0)
 static t_external_string const k_text_combat_options_quit("combat_options_quit.misc");
-DATA(0x00ab8eb8)
+DATA_AT(0x00ab8eb8)
 static t_external_string const k_text_combat_options_show_damage("combat_options_show_damage_numbers.misc");
-DATA(0x00ab8ea0)
+DATA_AT(0x00ab8ea0)
 static t_external_string const k_text_combat_options_show_deaths("combat_options_show_death_numbers.misc");
-DATA(0x00ab8e88)
+DATA_AT(0x00ab8e88)
 static t_external_string const k_text_combat_options_show_other("combat_options_show_other_numbers.misc");
-DATA(0x00ab8e70)
+DATA_AT(0x00ab8e70)
 static t_external_string const k_text_combat_options_show_movement_shading("combat_options_show_movement_shading.misc");
-DATA(0x00ab8e58)
+DATA_AT(0x00ab8e58)
 static t_external_string const k_text_combat_options_show_combat_grid("combat_options_show_combat_grid.misc");
 
 VA(0x006a7fc0, 0xc70)

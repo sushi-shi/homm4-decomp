@@ -22,11 +22,11 @@
 #include "spell_properties.h"
 #include "stoning_animation.h"
 
-DATA(0x00aa0b70)
+DATA_AT(0x00aa0b70)
 t_external_string const k_combat_action_cause_effect("combat_action.cause_effect");
-DATA(0x00aa0b58)
+DATA_AT(0x00aa0b58)
 static t_external_string const k_text_devour("combat_action.devour");
-DATA(0x00aa0b40)
+DATA_AT(0x00aa0b40)
 static t_external_string const k_text_freeze("combat_action.freeze_enemy");
 
 VA(0x00554320, 0x12d)
@@ -243,7 +243,7 @@ void t_attack::check_random_curse()
 	cast_and_mirror(m_attacker, target, *spell, "");
 }
 
-DATA(0x00aa0b28)
+DATA_AT(0x00aa0b28)
 static t_external_string const k_text_stone_gaze("combat_action.stone_gaze");
 
 VA(0x005532c0, 0x179)
@@ -528,7 +528,7 @@ namespace
 	}
 }
 
-DATA(0x00aa0b10)
+DATA_AT(0x00aa0b10)
 static t_external_string const k_text_vampirism("combat_action.vampirism");
 
 // Half of the damage heals the attacker and brings its dead back to life, a quarter if the target

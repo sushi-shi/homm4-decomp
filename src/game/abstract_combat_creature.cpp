@@ -96,7 +96,7 @@ t_town_type t_abstract_combat_creature::get_alignment() const
 	return m_creature_stack->get_alignment();
 }
 
-DATA(0x00a8d800)
+DATA_AT(0x00a8d800)
 static t_artifact const k_no_artifact;
 
 // Summoned creatures have no artifacts.
@@ -493,6 +493,22 @@ static bool read_immunity_map(std::streambuf& stream, t_abstract_combat_creature
 	return true;
 }
 
+static bool write_immunity_map(std::streambuf& stream, t_abstract_combat_creature::t_immunity_map const& map)
+{
+	t_abstract_combat_creature::t_immunity_map::const_iterator immunity = map.begin();
+	t_abstract_combat_creature::t_immunity_map::const_iterator end = map.end();
+
+	put<unsigned short>(stream, map.size());
+	for (; immunity != end; ++immunity)
+	{
+		put<short>(stream, immunity->first);
+		put<short>(stream, immunity->second.spell);
+		if (!write_string16(stream, immunity->second.artifact_name))
+			return false;
+	}
+	return true;
+}
+
 VA(0x0040d2b0, 0x2c0)
 bool t_abstract_combat_creature::read(std::streambuf& stream)
 {
@@ -517,22 +533,6 @@ bool t_abstract_combat_creature::read(std::streambuf& stream)
 	else
 		m_wounds = get<unsigned long>(stream);
 	return read_immunity_map(stream, m_influence_immunities);
-}
-
-static bool write_immunity_map(std::streambuf& stream, t_abstract_combat_creature::t_immunity_map const& map)
-{
-	t_abstract_combat_creature::t_immunity_map::const_iterator immunity = map.begin();
-	t_abstract_combat_creature::t_immunity_map::const_iterator end = map.end();
-
-	put<unsigned short>(stream, map.size());
-	for (; immunity != end; ++immunity)
-	{
-		put<short>(stream, immunity->first);
-		put<short>(stream, immunity->second.spell);
-		if (!write_string16(stream, immunity->second.artifact_name))
-			return false;
-	}
-	return true;
 }
 
 // Retail bug: the immunities of the creature itself are written twice, also where `read` expects

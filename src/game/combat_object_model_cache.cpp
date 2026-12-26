@@ -6,6 +6,10 @@
 
 #include "combat_object_model.h"
 #include "compound_object_model.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information calls t_abstract_resource_cache_data<t_compound_object_model> ambiguous, as the
+// original does.
+#include "copy_on_write_ptr.h"
 #include "resource_traits.h"
 
 namespace

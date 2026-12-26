@@ -2570,7 +2570,7 @@ t_spell t_combat_creature::get_default_spell() const
 	return m_default_spell;
 }
 
-DATA(0x00aa6dc0)
+DATA_AT(0x00aa6dc0)
 static t_external_string const k_combat_action_martyr_protected("combat_action.martyr_protected_effect");
 
 namespace
@@ -2761,10 +2761,10 @@ void t_combat_creature::pre_action_flinch(t_combat_action_message const& message
 	t_combat_actor::set_animation(animation);
 }
 
-DATA(0x00aa6da8)
+DATA_AT(0x00aa6da8)
 static t_external_string const k_combat_action_bad_morale("combat_action.bad_morale");
 
-DATA(0x00aa6d90)
+DATA_AT(0x00aa6d90)
 static t_external_string const k_combat_action_good_morale("combat_action.good_morale");
 
 // Returns whether the creature has good or bad morale in this turn. Each turn shows it once.
@@ -2822,7 +2822,7 @@ void t_combat_creature::resurrect(int hit_points, bool show)
 	m_battlefield.invalidate(*m_label);
 }
 
-DATA(0x00aa6d78)
+DATA_AT(0x00aa6d78)
 static t_external_string const k_combat_action_guardian_robe("combat_action.guardian_robe_effect");
 
 VA(0x005f3b60, 0xf0)
@@ -3156,7 +3156,7 @@ void t_combat_creature::show_angels(t_window* window, int count)
 	m_battlefield.update_state();
 }
 
-DATA(0x00aa6d60)
+DATA_AT(0x00aa6d60)
 static t_external_string const k_combat_action_guardian_angel("combat_action.guardian_angel_effect");
 
 VA(0x005f4f20, 0x1dc)
@@ -4309,7 +4309,7 @@ static bool can_cast_spells(t_combat_creature const& creature, t_spell const* sp
 VA(0x005f8eb0, 0x2d)
 bool t_combat_creature::has_nonmissile_damage_spells() const
 {
-	DATA(0x009823c8)
+	DATA_AT(0x009823c8)
 	static t_spell const nonmissile_damage_spells[] =
 	{
 		k_spell_chain_lightning, k_spell_disintegrate, k_spell_fire_ring, k_spell_fireball, k_spell_implosion,
@@ -4322,7 +4322,7 @@ bool t_combat_creature::has_nonmissile_damage_spells() const
 VA(0x005f8ee0, 0x2d)
 bool t_combat_creature::has_damage_spells() const
 {
-	DATA(0x009823e8)
+	DATA_AT(0x009823e8)
 	static t_spell const damage_spells[] =
 	{
 		k_spell_burning_hands, k_spell_chain_lightning, k_spell_disintegrate, k_spell_fire_bolt, k_spell_fire_ring,
@@ -4336,7 +4336,7 @@ bool t_combat_creature::has_damage_spells() const
 VA(0x005f8f10, 0x2d)
 bool t_combat_creature::has_missile_spells() const
 {
-	DATA(0x0098241c)
+	DATA_AT(0x0098241c)
 	static t_spell const missile_spells[] =
 	{
 		k_spell_fire_bolt, k_spell_ice_bolt, k_spell_magic_arrow, k_spell_magic_fist
@@ -4757,7 +4757,7 @@ bool t_combat_creature::has_area_effect_attack() const
 	return has_ability(k_ability_area_effect) || has_ability(k_ability_large_area_effect);
 }
 
-DATA(0x00aa6d30)
+DATA_AT(0x00aa6d30)
 static t_external_string const k_combat_action_pain_mirror_effect("combat_action.pain_mirror_effect");
 
 VA(0x005fafc0, 0x117)

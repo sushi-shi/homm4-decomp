@@ -24,7 +24,7 @@ namespace
 
 namespace t_adventure_event_functions
 {
-	DATA(0x00a50c68)
+	DATA_AT(0x00a50c68)
 	int k_memory_event_buffer_size = 200;
 
 	VA(0x00499020, 0x22d)

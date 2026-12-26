@@ -9,7 +9,7 @@
 #include "player.h"
 #include "replace_keywords.h"
 
-DATA(0x00ac14b0)
+DATA_AT(0x00ac14b0)
 static t_external_string const k_text_player("multiplayer_player_scroll");
 
 static int const k_border_width = 20;

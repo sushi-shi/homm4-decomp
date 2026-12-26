@@ -6,6 +6,13 @@ unit. The law behind it is explained in [What the order of code and data
 says](../matching/README.md#what-the-order-of-code-and-data-says) and [A state of the
 compiler](../matching/README.md#a-state-of-the-compiler).
 
+**The order is not all that is left.** With all functions, tables and variables in the original's order inside of their
+objects, LINK's own choice among equal functions is still right for only 475 of 919 (26 December 2026, `homm4 link --forced
+checksum,text,data`); pure chance gives 474. The list that LINK sorts for it is not the original's, and [functions that LINK
+dropped](dropped-functions.md) stand in that list, too. One wrong entry changes more than half of the choices, among shorter
+and longer functions alike, and with ten wrong entries no trace of the right order is left at any length. So nothing gets
+visibly better on the way: the choices come right with the last correction, not before.
+
 In short:
 
 1. The place of type information, adjustors and marks follows from how much memory the compiler had used when it met each class.
@@ -16,8 +23,8 @@ In short:
 3. All these changes are choices and no findings, and any change of a header breaks them again. So they are made last, in one
    go, after everything else has stopped moving.
 
-The numbers are those of 26 December 2026, calculated with a copy of the source in which the first step after the freeze (`DATA_AT`,
-below) was already done. `homm4 order --states` gives them for the present source; its table is `build/order/states.tsv`.
+The numbers are those of 26 December 2026, 11:00, calculated with a copy of the source in which `DATA` was `DATA_AT` already
+(below). `homm4 order --states` gives them for the present source; its table is `build/order/states.tsv`.
 
 ## What differs, and which law decides it
 
@@ -48,8 +55,8 @@ Each of these moves many units, so it comes before the freeze.
    Two weak leads: `t_creature_stack` in front of `t_creature`; more between `t_has_defense` and `t_abstract_creature`.
 2. **`va.h` stands in `precompiled.h`.** Our macros for addresses are no part of the original. In front of the classes of each unit
    they moved nearly all units. In the precompiled header they move fewer, but not none: without them 91 of 656 objects have thunks and
-   type information in another order. [The reason is one name, `DATA`](../matching/README.md#the-precompiled-header). So the macro gets
-   another name, and then the order in our objects has no trace of our claims, as in the original. That is the first step after the freeze.
+   type information in another order. [The reason was one name, `DATA`](../matching/README.md#the-precompiled-header). So the macro is
+   called `DATA_AT` now, and the order in our objects has no trace of our claims, as in the original.
 
    Which order is nearer to the original the thunks do not say. Of 1,900 pairs, with chance at about 950, these stand right:
 
@@ -72,17 +79,17 @@ the whole file:
 - `#include` lines and their order, macros, typedefs, enums;
 - the names of the files, the options and the folders of the compiler.
 
-Free at any time are comments, empty lines, indentation, `VA(...)` and `DATA(...)`, documents and tools, and `config/` but for
+Free at any time are comments, empty lines, indentation, `VA(...)` and `DATA_AT(...)`, documents and tools, and `config/` but for
 the options of the units. A name that turns out wrong later can still be changed. Then every unit that reads it has to be
 calculated and compiled again: one unit for a name in one source, nearly all for a name in `counted_ptr.h`.
 
 ## The steps
 
 1. Everything above goes in, and then nothing that is frozen changes any more.
-2. The macro `DATA` of `va.h` is renamed to `DATA_AT`, in the sources (340 files), the scripts that read the claims, and the
-   pages. All 661 objects are compared before and after, and the whole proof of the source branch is run; its exact build needs
-   no macros then. The line `#include "va.h"` stays, there and here, or two functions get other code
-   ([which](../matching/README.md#the-precompiled-header)). The states are calculated after this step, not before.
+2. Done on 26 December 2026: the macro `DATA` of `va.h` is `DATA_AT`, in the sources, the scripts that read the claims, and the
+   pages. The exact build of the source branch needs no macros any more, which its next whole proof has to show. The line
+   `#include "va.h"` stays, there and here, or two functions get other code
+   ([which](../matching/README.md#the-precompiled-header)).
 3. `homm4 link`, then `homm4 order --states`. The first run takes about twenty minutes on six cores. The table says which units
    are right and gives a state for the others.
 4. For each unit of the table that is not right, one change in its own source, so no unit disturbs another. `homm4 order

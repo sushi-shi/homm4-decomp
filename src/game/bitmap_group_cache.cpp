@@ -3,6 +3,9 @@
 #include "bitmap_group_cache.h"
 
 #include "bitmap_group.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information calls t_bitmap_group_cache_data ambiguous, as the original does.
+#include "memory_buffer.h"
 #include "scale_bitmap.h"
 
 VA(0x0058f850, 0x6)

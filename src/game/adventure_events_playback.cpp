@@ -11,7 +11,7 @@
 
 namespace
 {
-	DATA(0x00a98378)
+	DATA_AT(0x00a98378)
 	t_external_string const k_text_cannot_act("cannot_act_during_replay_turn.error");
 }
 

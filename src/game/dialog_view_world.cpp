@@ -41,9 +41,9 @@ namespace
 {
 	int const k_icon_type_count = k_adv_object_icon_wood + 1;
 
-	DATA(0x00aba3a8)
+	DATA_AT(0x00aba3a8)
 	t_bitmap_group_cache g_layout_cache("dialog.view_world");
-	DATA(0x00aba3a0)
+	DATA_AT(0x00aba3a0)
 	t_bitmap_group_cache g_zoom_button_cache("button.magnify");
 
 	enum t_icon_layer_id
@@ -77,9 +77,9 @@ namespace
 	{
 		assert(layer_id >= 0 && layer_id < k_icon_layer_count);
 
-		DATA(0x00aba390)
+		DATA_AT(0x00aba390)
 		static t_bitmap_group_cache group("icons.view_world");
-		DATA(0x00aba290)
+		DATA_AT(0x00aba290)
 		static t_bitmap_layer_cache caches[k_icon_layer_count] = {
 			t_bitmap_layer_cache(group, "army"),
 			t_bitmap_layer_cache(group, "artifacts"),
@@ -149,7 +149,7 @@ namespace
 	{
 		assert(color >= 0 && color < k_player_color_count);
 
-		DATA(0x00987af0)
+		DATA_AT(0x00987af0)
 		static t_icon_layer_id const flag_layer_ids[k_player_color_count] = {
 			k_icon_layer_red,    k_icon_layer_blue, k_icon_layer_green, k_icon_layer_orange,
 			k_icon_layer_purple, k_icon_layer_teal, k_icon_layer_grey,
@@ -200,48 +200,48 @@ namespace
 	VA(0x006fde90, 0x36a)
 	t_icon_window_factory_ptr_table& get_icon_window_factory_ptr_table()
 	{
-		DATA(0x00aba280)
+		DATA_AT(0x00aba280)
 		static t_icon_window_factory<t_flagged_icon_window> const k_alchemists_lab_factory(k_icon_layer_mercury);
-		DATA(0x00aba278)
+		DATA_AT(0x00aba278)
 		static t_icon_window_factory<t_flagged_icon_window> const k_army_factory(k_icon_layer_army);
-		DATA(0x00aba270)
+		DATA_AT(0x00aba270)
 		static t_icon_window_factory<t_simple_icon_window> const  k_artifact_factory(k_icon_layer_artifacts);
-		DATA(0x00aba268)
+		DATA_AT(0x00aba268)
 		static t_icon_window_factory<t_flagged_icon_window> const k_creature_dwelling_factory(k_icon_layer_dwellings);
-		DATA(0x00aba260)
+		DATA_AT(0x00aba260)
 		static t_icon_window_factory<t_simple_icon_window> const  k_crystal_factory(k_icon_layer_crystal);
-		DATA(0x00aba258)
+		DATA_AT(0x00aba258)
 		static t_icon_window_factory<t_flagged_icon_window> const k_crystal_mine_factory(k_icon_layer_crystal);
-		DATA(0x00aba250)
+		DATA_AT(0x00aba250)
 		static t_icon_window_factory<t_flagged_icon_window> const k_gem_mine_factory(k_icon_layer_gems);
-		DATA(0x00aba248)
+		DATA_AT(0x00aba248)
 		static t_icon_window_factory<t_simple_icon_window> const  k_gems_factory(k_icon_layer_gems);
-		DATA(0x00aba238)
+		DATA_AT(0x00aba238)
 		static t_icon_window_factory<t_simple_icon_window> const  k_gold_factory(k_icon_layer_gold);
-		DATA(0x00aba230)
+		DATA_AT(0x00aba230)
 		static t_icon_window_factory<t_flagged_icon_window> const k_gold_mine_factory(k_icon_layer_gold);
-		DATA(0x00aba228)
+		DATA_AT(0x00aba228)
 		static t_icon_window_factory<t_simple_icon_window> const  k_mercury_factory(k_icon_layer_mercury);
-		DATA(0x00aba220)
+		DATA_AT(0x00aba220)
 		static t_icon_window_factory<t_simple_icon_window> const  k_ore_factory(k_icon_layer_ore);
-		DATA(0x00aba218)
+		DATA_AT(0x00aba218)
 		static t_icon_window_factory<t_flagged_icon_window> const k_ore_pit_factory(k_icon_layer_ore);
-		DATA(0x00aba210)
+		DATA_AT(0x00aba210)
 		static t_icon_window_factory<t_flagged_icon_window> const k_sawmill_factory(k_icon_layer_wood);
-		DATA(0x00aba208)
+		DATA_AT(0x00aba208)
 		static t_icon_window_factory<t_simple_icon_window> const  k_subterranean_gate_factory(k_icon_layer_subterranean_gates);
-		DATA(0x00aba200)
+		DATA_AT(0x00aba200)
 		static t_icon_window_factory<t_simple_icon_window> const  k_sulfur_factory(k_icon_layer_sulfur);
-		DATA(0x00aba1f0)
+		DATA_AT(0x00aba1f0)
 		static t_icon_window_factory<t_flagged_icon_window> const k_sulfur_mine_factory(k_icon_layer_sulfur);
-		DATA(0x00aba1e8)
+		DATA_AT(0x00aba1e8)
 		static t_icon_window_factory<t_simple_icon_window> const  k_teleporter_factory(k_icon_layer_teleporters);
-		DATA(0x00aba1e0)
+		DATA_AT(0x00aba1e0)
 		static t_icon_window_factory<t_flagged_icon_window> const k_town_factory(k_icon_layer_town);
-		DATA(0x00aba1d8)
+		DATA_AT(0x00aba1d8)
 		static t_icon_window_factory<t_simple_icon_window> const  k_wood_factory(k_icon_layer_wood);
 
-		DATA(0x00987b0c)
+		DATA_AT(0x00987b0c)
 		static t_icon_window_factory_ptr_table table = {
 			&k_alchemists_lab_factory,
 			&k_army_factory,
@@ -274,7 +274,7 @@ namespace
 	{
 		assert(type >= 0 && type < k_icon_type_count);
 
-		DATA(0x00aba1cc)
+		DATA_AT(0x00aba1cc)
 		static t_icon_window_factory_ptr_table& factories = get_icon_window_factory_ptr_table();
 
 		return factories[type]->create(point, parent, color);
@@ -386,7 +386,7 @@ namespace
 		t_screen_point                                  m_drag_point; // where the mouse was, on the screen
 	}; // SIZE(t_map_pane, 0x104)
 
-	DATA(0x00987b5c)
+	DATA_AT(0x00987b5c)
 	t_map_pane::t_zoom_level_properties const t_map_pane::k_zoom_level_properties_array[k_zoom_level_count] = {
 		{ t_scaled_adventure_map_drawer::k_scale_2 },
 		{ t_scaled_adventure_map_drawer::k_scale_4 },
@@ -957,7 +957,7 @@ namespace
 	{
 		assert(type >= 0 && type < k_icon_type_count);
 
-		DATA(0x00987b68)
+		DATA_AT(0x00987b68)
 		static char const* const text_layout_names[k_icon_type_count] = {
 			"alchemist's_lab", "army", "artifact", "dwelling", "crystal", "crystal_mine", "gem_mine", "gems", "gold",
 			"gold_mine", "mercury", "ore", "ore_mine", "sawmill", "gate", "sulfur", "sulfur_mine", "teleporter", "town",
@@ -967,7 +967,7 @@ namespace
 		return text_layout_names[type];
 	}
 
-	DATA(0x00aba3b8)
+	DATA_AT(0x00aba3b8)
 	static bool g_texts_are_loaded = false;
 
 	VA(0x006ffff0, 0x24c)
@@ -975,7 +975,7 @@ namespace
 	{
 		assert(type >= 0 && type < k_icon_type_count);
 
-		DATA(0x00aba088)
+		DATA_AT(0x00aba088)
 		static std::string texts[k_icon_type_count];
 
 		if (!g_texts_are_loaded)
@@ -991,7 +991,7 @@ namespace
 	{
 		assert(type >= 0 && type < k_icon_type_count);
 
-		DATA(0x00987bb8)
+		DATA_AT(0x00987bb8)
 		static char const* const icon_layout_names[k_icon_type_count] = {
 			"alchemist's_lab", "armies", "artifacts", "dwellings", "crystal", "crystal_mine", "gem_mine", "gems",
 			"gold", "gold_mine", "mercury", "ore", "ore_mine", "sawmill", "gates", "sulfur", "sulfur_mine",

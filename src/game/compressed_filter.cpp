@@ -2,13 +2,9 @@
 
 #include "compressed_filter.h"
 
-
-
 #include "zutil.h"
 
 #include "constructor_failure.h"
-// Chosen for the match, not proven: the place of this line among the others.
-#include <assert.h>
 #include <string.h>
 #include <algorithm>
 

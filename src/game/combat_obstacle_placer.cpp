@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+#include "combat_obstacle_placer.h"
+
 #include <assert.h>
 #include <math.h>
 #include <string.h>
@@ -8,8 +10,6 @@
 #include <list>
 
 #include "battlefield.h"
-// Chosen for the match, not proven: the place of this line among the others.
-#include "combat_obstacle_placer.h"
 #include "battlefield_size.h"
 #include "combat_context.h"
 #include "combat_header_table.h"

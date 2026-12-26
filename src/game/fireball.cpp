@@ -1,8 +1,5 @@
 #include "precompiled.h"
 
-// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
-struct t_screen_point;
-
 #include "fireball.h"
 
 #include <math.h>

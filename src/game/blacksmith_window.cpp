@@ -4,9 +4,8 @@
 
 #include "abbreviate_number.h"
 #include "adventure_frame.h"
-// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
-#include "army.h"
 #include "adventure_map.h"
+#include "army.h"
 #include "artifact_cost.h"
 #include "artifact_keyword.h"
 #include "artifact_properties.h"

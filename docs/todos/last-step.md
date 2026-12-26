@@ -7,7 +7,7 @@ says](../matching/README.md#what-the-order-of-code-and-data-says) and [A state o
 compiler](../matching/README.md#a-state-of-the-compiler).
 
 **The order is not all that is left.** With all functions, tables and variables in the original's order inside of their
-objects, LINK's own choice among equal functions is still right for only 475 of 919 (26 December 2026, `homm4 link --forced
+objects, LINK's own choice among equal functions is still right for only 475 of 919 (26 December 2026, `homm4 link --exact
 checksum,text,data`); pure chance gives 474. The list that LINK sorts for it is not the original's, and [functions that LINK
 dropped](dropped-functions.md) stand in that list, too. One wrong entry changes more than half of the choices, among shorter
 and longer functions alike, and with ten wrong entries no trace of the right order is left at any length. So nothing gets
@@ -18,11 +18,11 @@ All lists that differ from ours in one entry were calculated on 26 December 2026
 with another length or number of relocations for one (best 341), and 2,737,176 with one more function at the end of an object, of any
 length and number that occurs (best 331). So it takes more than one correction, and all pairs are too many to try: the search is
 closed. Four files of GameSpy's library are not known either, so the list cannot be completed from what is published, and [the
-forced link](../reference/forced-link.md) keeps telling LINK this choice.
+exact link](../reference/exact-link.md) keeps telling LINK this choice.
 
 **The order of the inline functions does not bring the exe nearer.** The debug map of 2002 has 336 inline functions of 66 units in
 another place than our objects (26 December 2026, 16:38). They are put right because 2002 proves them, not for the exe. For the
-objects of main 8ad804945 the forced link has to put 824 sections elsewhere ([by unit](order-of-sections.md)):
+objects of main 8ad804945 the exact link has to put 824 sections elsewhere ([by unit](order-of-sections.md)):
 
 | Sections | What decides their place |
 | --: | :-- |
@@ -64,7 +64,7 @@ The numbers are those of 26 December 2026, 11:00, calculated with a copy of the 
 | 32 bytes of filler too many | .text | LINK's choice among equal functions. With it they are gone, with the right order alone they stay |
 | 32 bytes too few in memory | .data | type information in another order needs less filler. In main bd5e080c2 four units, 8 bytes each: `adv_abandoned_mine`, `adv_artifact_pile`, `combat_actor_model_cache`, `scrollbar` |
 
-**Nothing else is left**, but for the code of SmartHeap and Miles, which comes out of the original in every link. Forced links of main
+**Nothing else is left**, but for the code of SmartHeap and Miles, which comes out of the original in every link. Exact links of main
 bd5e080c2, with one kind of decision left out after the other:
 
 | As in the original | .text | .data | Bytes wrong at the same offset |
@@ -148,7 +148,7 @@ calculated and compiled again: one unit for a name in one source, nearly all for
 
 A name with a witness is never touched, and no helper, type or call goes for an order.
 
-**Tried on a copy, 26 December 2026.** Steps 2 to 4 were begun for one state of the source and then left, because a forced link can
+**Tried on a copy, 26 December 2026.** Steps 2 to 4 were begun for one state of the source and then left, because an exact link can
 give the order for now. For 47 of the 127 wrong units one of the first 40 `#include`s that were tried gives everything, so choice
 2 of the list above carries far. For five of the open units there is a change, too (below). None of it holds for a later source: only
 the way does.
@@ -231,6 +231,51 @@ do that. So does one of `<functional>`, `<iosfwd>`, `<limits>`, `<math.h>`, `<me
 
 **The choice for the last step:** `#include <stddef.h>` in front of `<string>` in `precompiled.h`. On the copy it puts the two
 pairs right and changes no function of any unit. The rest of the unit, eight pairs, needs small changes in its own source.
+
+## Tried in the source, and left to the table
+
+Decided on 26 December 2026: source that only fits an order goes out of the source, and the order of type information and adjustors
+inside an object stays with [the table of the exact link](../reference/exact-link.md). All of the forms below were in the source
+for some hours, each with every function of its unit exact and no section left to move. They are listed so that nobody finds them
+again: each one is a choice among many states of the compiler's memory, and none says anything about the text of 2002.
+
+| What stood in the source | Units | What was tried beside it |
+| --- | --- | --- |
+| one small header that the unit does not read | `adv_actor_model_cache`, `adv_object_strings`, `bitmap_group_cache`, `campaign_position_choice_dialog`, `chain_lightning`, `combat_actor_model_cache`, `combat_creature`, `dialog_caravan_view`, `dialog_marketplace`, `heroes4`, `new_map_dialog`, `new_map_options_dialog`, `override_input_handler`, `puzzle_window`, `sanctuary`; in front of the own header in `overlay_adv_object_image` and `quest_site` | every small header that the unit does not read, one after the other; the first that fits was taken. In `overlay_adv_object_image` one of 207 fits, in `quest_site` any of many |
+| one class named in front of an include | `actor_sequence_cache`, `adv_blacksmith`, `adv_ferry`, `adv_shrine`, `basic_dialog`, `cloud_animation`, `combat_window`, `compound_object_model`, `creature`, `dialog_blacksmith`, `dialog_caravan_creation`, `dialog_coliseum`, `dialog_school_of_magic`, `dialog_view_world`, `mage_guild_window`; with two headers behind it in `abstract_town` and `adventure_ai`; `adventure_spell_effect` (25 of 26 sections; the last is the adjustor of `get_subimage_rect(int)`, which is equal to another function) | calculated by `homm4 order --states`; other classes do the same. A state that the command calls solved has to be compiled: in `abstract_combat_object` its three plain names left six sections |
+| the classes of the unit's own header named in front of it, in the order of the original's adjustors | `abstract_adv_actor`, `abstract_combat_object` (with one plain name), `actor_sequence`, `adv_mages_chest`, `magic_mirror` | their records then lie a few hundred bytes apart, whatever the header takes between them. In `magic_mirror.h` the original may name `t_mirror_spell_handler` in front of `t_mirror_spell_action`: a close pair, not changed since seven units read the header |
+| plain names that nothing uses | `adv_artifact_pile`, `army_dialog_base`, `chat_window`, `combat_spell`, `dialog_garrison`, `dialog_network_setup`, `hire_hero_dialog`, `scrollbar` | the conditions stand between classes of handlers and a class of a header, so no class name can do it |
+| a row of typedefs that names each class of a handler once, in the order of the original | `adventure_frame` (43 and one class), `army_dialog` (11), `attack` (14), `campaign_file_header` (10), `kingdom_overview_window` (13), `mana_leech` (13), `spellbook_window` (8), `town_window` (10) | see below |
+| a header that the unit does not read, for the mark of the type information | `basic_dialog` (`artifact_spell_icon.h`), `combat_object_model_cache` (`copy_on_write_ptr.h`), `scrollbar` (`animation_cache.h`) | the marks stand in a table of the exact link. In `scrollbar` the original read one more header with a cache: four of seven editions have no mark on its classes, which our text could never give. Of 24 headers tried, this one and `scaled_animation_cache.h` give it; which one it was is not known |
+| an inline function that nobody calls | `adv_blacksmith` (`keep_allowed`: `bitset<188>::set` behind `operator&=`) | the order in which the bodies are read; in the original something that is no template names `&=` in this unit |
+| a header that the unit does not read, for 8 bytes of `.bss` | `main_menu` (`abstract_town.h`) | the last guard needs a number of 400 to 418 or 422 to 424 and has 398 |
+
+In all of these units the natural forms were compiled first and gave nothing: the own header at its place in the alphabet or behind
+the others, forward declarations of the classes that the own header uses, includes of headers whose names the source uses, pairs of
+them, and neighbours exchanged.
+
+**Chosen places went the same way.** Of 70 lines marked `Chosen for the match, not proven` that only served this order, 48 are gone:
+24 classes named in front of a header, 9 pairs of includes against the alphabet, 7 own headers at a place that was neither first nor
+alphabetical, 4 headers that nothing needs and 4 that now stand in the alphabet. Every function of their units is as before. 22 stay:
+21 own headers at their place in the alphabet, as a developer could have put them, and `combat_ai`, whose own header went to its
+place in the alphabet because as the first line one inline function leaves the order of 2002. Three of the 48 held a mark of the type
+information (`adv_object_model_cache`, `bitmap_raw_cache`, `combat_obstacle_placer`); the marks stand in a table of the exact link
+now.
+
+**Flagged lines that one function needs.** Four units had one line each without which one function is not exact, since it turns
+with the number of names in front. One pass was made for a natural form, on 26 December 2026: each header whose names the source uses
+and that it reads only through another one, at its place in the alphabet, alone and in pairs; and each header that the source reads
+and does not need, taken out. `adventure_map` has one: without `streambuf_adv_map_point.h`, which nothing in the file needs,
+`choose_next_month_creature` is exact and `default_artifacts.h` is gone (139 texts). The other three keep their line: `map_renderer`
+(`surface_description.h` for `t_impl::dirty`, 120 texts), `adv_object_type` (`adv_object_strings.h` for `read`, 29) and `adv_dwelling`
+(`class t_window;` for `read`, 168). In each of them every text that compiles leaves that one function and no other.
+
+**The rows of handlers have no source behind them.** The compiler makes these classes at the end of the file, in the order of their
+first use, 3 to 14 KB apart; in a table of 16 KB that is an order of chance. Read in the order of the original, their places in the
+order of first use fall and rise equally often (11 and 9 in `adventure_frame`, 5 and 4 in `town_window`), so no header and no order
+of functions names them so. Another start of the memory gives 31 of the 50 conditions of `adventure_frame` at best and 8 of the 13 of
+`town_window`; one piece more between two of the classes gives 36 and 12 (5.2 to 6.4 KB in front of the handler with
+`t_creature_type` in `town_window`). A row works only because it makes the classes close together.
 
 ## Looked for, and not there
 

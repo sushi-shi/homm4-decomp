@@ -51,7 +51,7 @@ get_artifact_armor_value(const t_hero &, bool)	99bd49d8f6fa	equal to 2002
 get_artifact_creature_attack_bonus(const t_hero &)	94638b8f5536	equal to 2002
 get_artifact_creature_defense_bonus(const t_hero &, bool)	bfc6177b52a1	equal to 2002
 get_artifact_damage(const t_creature_stack &, bool)	6a1fb0a9d191	equal to 2002
-get_artifact_damage(const t_hero &, bool, std::vector<int> &)	38fafadd9a12	read 2026-12-25: not explained: 7 bytes more in 2002 between the constructor of the visitor and accept, as long as one store of a constant; untried: every form
+get_artifact_damage(const t_hero &, bool, std::vector<int> &)	38fafadd9a12	tried 2026-12-26: with an int set to a constant behind the visitor and never read (int total = 0;) equal to 2002 (0x94, 6 calls), and Complete stays exact with it; used for the result (total = or += visitor.get_damage(damage)) it is not equal. t_magic_weapon_visitor::get_damage sums in such a total itself, so the loop perhaps stood here first. Neither name nor value has a witness (1.1 is optimized), so it is only noted; before: read 2026-12-25: not explained: 7 bytes more in 2002 between the constructor of the visitor and accept, as long as one store of a constant; untried: every form
 get_artifact_damage_modifier(const t_hero &, bool)	f04f609c2687	equal to 2002
 get_artifact_health_bonus(const t_hero &)	777c6cbff470	equal to 2002
 get_artifact_income(const t_hero &, t_material_array &)	d85734c6de56	equal to 2002

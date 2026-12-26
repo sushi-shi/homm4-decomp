@@ -1,0 +1,1065 @@
+/* The blocks of a pool: taken from its pages, given back, and changed in size. */
+#include "va.h"
+
+#include "shi.h"
+
+/* The shortest block of any size, with the word in front of it. */
+#define SHORTEST_BLOCK 12
+
+/* The page headers that fit in a block of them, and in the segment of the pool behind the first. */
+#define HEADERS_IN_BLOCK(length) (((length) - SEGMENT_HEADER - sizeof(void*)) / sizeof(t_page_header))
+#define HEADERS_IN_POOL(length) (((length) - sizeof(t_pool)) / sizeof(t_page_header))
+
+/* The length of a block of any size without the bits. */
+#define LENGTH(block) ((unsigned short)((block)->word & 0xfffc))
+#define USED_LENGTH(block) ((unsigned short)((block)->word & 0x7ffc))
+#define BLOCK_AT(block, distance) ((t_variable*)((char*)(block) + (distance)))
+
+/* A free block has its length at its end, too. */
+#define LENGTH_BEFORE(block) (((unsigned short*)(block))[-1])
+
+#define UNLINK(block) \
+	{ \
+		(block)->previous->next = (block)->next; \
+		(block)->next->previous = (block)->previous; \
+	}
+
+/* Puts a free block behind the block that stands for the end of the page. */
+#define LINK(block, last) \
+	{ \
+		(block)->previous = (last); \
+		(block)->next = (last)->next; \
+		(last)->next->previous = (block); \
+		(last)->next = (block); \
+	}
+
+/* Makes something the first of a ring. */
+#define ADD_TO_RING(ring, added) \
+	{ \
+		if (ring) \
+		{ \
+			(added)->previous = (ring); \
+			(added)->next = (ring)->next; \
+			(ring)->next->previous = (added); \
+			(ring)->next = (added); \
+		} \
+		else \
+			(added)->next = (added)->previous = (added); \
+		(ring) = (added); \
+	}
+
+DATA(0x00ad309c)
+unsigned short (__fastcall* _shi_compactPoolFn)(t_pool* pool, unsigned short length);
+
+DATA(0x00ad30a0)
+unsigned short (__fastcall* _shi_compactPageFn)(t_page* page, unsigned short length, int unknown);
+
+static unsigned long shi_addPages(t_pool* pool, unsigned short kind, unsigned long size);
+static int __fastcall _shi_initPageHeaders(t_pool* pool);
+static t_page_header* __fastcall shi_allocPageHeader(t_pool* pool);
+static void __fastcall shi_freePageHeader(t_pool* pool, t_page_header* header);
+static t_page* __fastcall _shi_newPage(t_pool* pool, unsigned short kind, unsigned long size, unsigned int flags,
+	unsigned long small_size);
+static int __fastcall _shi_deletePage(t_page* page, int always);
+static unsigned short __fastcall _shi_initPageExternal(t_page* page, unsigned int flags);
+static void* __fastcall _shi_allocExternal(t_pool* pool, unsigned int flags, unsigned long size);
+static void __fastcall _shi_freeExternal(void* block, int* page_freed);
+static unsigned short __fastcall _shi_initPageFS(t_pool* pool, t_page* page, unsigned long length);
+static void __fastcall _shi_initLinksFS(t_page* page, unsigned short size, unsigned long length);
+static void __fastcall _shi_freeFS(void* block, int* page_freed);
+static unsigned short __fastcall _shi_initPageVariable(t_page* page, unsigned short length);
+static unsigned short __fastcall shi_initPageSmall(t_page* page, unsigned long length);
+static unsigned short __fastcall shi_initPageSmallSize(t_page* page, unsigned long length, unsigned long size);
+static void __fastcall shi_freeNothing(void* block, int* page_freed);
+static void __fastcall shi_freeSmallSize(void* block, int* page_freed);
+static void* __fastcall _shi_allocVar(t_pool* pool, unsigned int flags, unsigned long size);
+static void* __fastcall _shi_allocBlock(t_page* page, unsigned short length, unsigned int flags);
+static void __fastcall _shi_freeVar(void* block, int* page_freed);
+static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsigned long size, unsigned int flags);
+static int __fastcall _shi_resizeExternal(t_page* page, void** moved, unsigned long size, unsigned int flags);
+static int __fastcall _shi_resizeVar(t_variable* block, unsigned short size);
+
+/* By the kind of the page. */
+DATA(0x00a88fc8)
+void (__fastcall* _shi_freeFns[PAGE_KINDS])(void* block, int* page_freed) = {
+	_shi_freeVar,
+	_shi_freeFS,
+	_shi_freeVar,
+	_shi_freeExternal,
+	shi_freeNothing,
+	shi_freeSmallSize,
+	shi_freeNothing,
+};
+
+/* Gives the pages without blocks back to Windows. */
+VA(0x008d9930, 0x98)
+unsigned long __stdcall MemPoolShrink(t_pool* pool)
+{
+	unsigned long freed;
+
+	CHECK_POOL(pool, -1);
+	LOCK_POOL(pool, -1);
+	freed = _shi_shrinkPool(pool);
+	UNLOCK_POOL(pool);
+	return freed;
+}
+
+VA(0x008d99d0, 0xa5)
+unsigned long __fastcall _shi_shrinkPool(t_pool* pool)
+{
+	unsigned long before = pool->size;
+	unsigned short kind;
+	t_page_header* header;
+	t_page_header* next;
+	t_page_header* kept;
+
+	for (kind = 0; kind < PAGE_KINDS; kind++)
+	{
+		if ((header = pool->pages[kind]) && kind != PAGE_EXTERNAL && kind != PAGE_SMALL)
+		{
+			kept = 0;
+			do
+			{
+				t_page* page = header->page;
+
+				next = header->next;
+				if (!page->used)
+				{
+					if (!_shi_deletePage(page, 1))
+						goto done;
+					if (header == next)
+						next = 0;
+				}
+				else if (!kept)
+					kept = header;
+				header = next;
+			}
+			while (header != kept);
+		}
+	}
+	if (_shi_compactPoolFn)
+		_shi_compactPoolFn(pool, 0xffff);
+done:
+	return before - pool->size;
+}
+
+VA(0x008d9a80, 0xde)
+unsigned long __stdcall MemPoolPreAllocate(t_pool* pool, unsigned long size, int kind)
+{
+	unsigned short page_kind;
+	unsigned long got;
+
+	CHECK_POOL(pool, -1);
+	SmartHeap_malloc = 1;
+	switch (kind)
+	{
+	case 1:
+		page_kind = PAGE_FIXED_SIZE;
+		if (!pool->fixed_size)
+		{
+			_shi_invokeErrorHandler1(pool, ERROR_ALLOC_ZERO);
+			return -1;
+		}
+		break;
+	default:
+		page_kind = PAGE_FREE;
+		break;
+	}
+	LOCK_POOL(pool, -1);
+	got = shi_addPages(pool, page_kind, size);
+	UNLOCK_POOL(pool);
+	return got;
+}
+
+VA(0x008d9b60, 0x60)
+static unsigned long shi_addPages(t_pool* pool, unsigned short kind, unsigned long size)
+{
+	unsigned long got = 0;
+
+	while (got < size)
+	{
+		t_page* page = _shi_newPage(pool, kind, kind == PAGE_FREE ? SMALLEST_PAGE : pool->page_size, 0, 0);
+
+		if (!page)
+			break;
+		got += _shi_sysSize(page);
+	}
+	return got;
+}
+
+/* Finds room for more page headers: behind those in the pool, behind those in the last block of them, or in a new block. */
+VA(0x008d9bc0, 0x1e5)
+static int __fastcall _shi_initPageHeaders(t_pool* pool)
+{
+	t_page_header* end = 0;
+	unsigned long before = 0;
+	unsigned long length = 0;
+	t_page_header* header = 0;
+	void** block = 0;
+
+	if (!pool->first_header.page)
+	{
+		length = _shi_sysSize(pool);
+		header = &pool->first_header;
+		pool->size -= length;
+	}
+	else
+	{
+		before = _shi_sysSize(pool);
+		if (before < LARGEST_PAGE)
+		{
+			if (_shi_sysResizePool(pool, pool, min(before + (before & 0xffff), LARGEST_PAGE), pool->flags | REGION_ONE_PAGE))
+			{
+				header = &pool->first_header + 1 + HEADERS_IN_POOL(before);
+				pool->size -= before;
+			}
+		}
+	}
+	if (header)
+	{
+		length = _shi_sysSize(pool);
+		end = &pool->first_header + HEADERS_IN_POOL(length);
+	}
+	else
+	{
+		block = pool->header_blocks;
+		if (block)
+		{
+			before = _shi_sysSize(block);
+			if (before < LARGEST_PAGE)
+			{
+				length = before + (before & 0xffff);
+				if (_shi_sysResizePool(pool, block, length, pool->flags | REGION_ONE_PAGE))
+					header = (t_page_header*)((char*)block + 0x14) + HEADERS_IN_BLOCK(before);
+				else
+					length = 0;
+			}
+		}
+		if (!header)
+		{
+			before = 0;
+			length = SMALLEST_PAGE;
+			while ((block = _shi_sysAllocPool(pool, length, pool->flags | REGION_ONE_PAGE)) == 0)
+				if (!_shi_invokeErrorHandler1(pool, ERROR_OUT_OF_MEMORY))
+					return pool->free_headers != 0;
+			*block = pool->header_blocks;
+			pool->header_blocks = block;
+			header = (t_page_header*)(block + 1);
+		}
+	}
+	if (!end)
+	{
+		pool->size -= before;
+		length = _shi_sysSize(block);
+		end = (t_page_header*)(block + 1) + HEADERS_IN_BLOCK(length);
+	}
+	pool->size += length;
+	do
+	{
+		header->flags |= 0x7000;
+		header->next = pool->free_headers;
+		pool->free_headers = header;
+	}
+	while (header++ < end);
+	return 1;
+}
+
+VA(0x008d9db0, 0x27)
+static t_page_header* __fastcall shi_allocPageHeader(t_pool* pool)
+{
+	t_page_header* header;
+
+	if (!pool->free_headers && !_shi_initPageHeaders(pool))
+		return 0;
+	header = pool->free_headers;
+	pool->free_headers = header->next;
+	header->page = (t_page*)-1;
+	return header;
+}
+
+VA(0x008d9de0, 0xa)
+static void __fastcall shi_freePageHeader(t_pool* pool, t_page_header* header)
+{
+	header->next = pool->free_headers;
+	pool->free_headers = header;
+}
+
+/* A page of a kind, from those that the pool keeps free or from Windows. */
+VA(0x008d9df0, 0x2bb)
+static t_page* __fastcall _shi_newPage(t_pool* pool, unsigned short kind, unsigned long size, unsigned int flags,
+	unsigned long small_size)
+{
+	t_page* page;
+	t_page_header* header;
+	unsigned long length;
+	unsigned short largest;
+	int is_new = 0;
+
+	if (kind != PAGE_FREE && pool->grow_increment && !pool->pages[PAGE_FREE] && size <= SMALLEST_PAGE)
+		shi_addPages(pool, PAGE_FREE, pool->grow_increment);
+	if (kind != PAGE_FREE && pool->pages[PAGE_FREE])
+	{
+		header = pool->pages[PAGE_FREE]->next;
+		page = header->page;
+		length = _shi_sysSize(page);
+		if (kind == PAGE_SMALL_SIZE || size <= length)
+		{
+			if (header == header->next)
+				pool->pages[PAGE_FREE] = 0;
+			else
+				UNLINK(header)
+			if (flags & BLOCK_ZERO)
+				memset(page + 1, 0, length - sizeof(t_page));
+			pool->free_size -= length;
+			goto found;
+		}
+	}
+	if (ROUND_TO_PAGE(size) + pool->size > pool->ceiling)
+	{
+		_shi_invokeErrorHandler1(pool, ERROR_EXCEEDED_CEILING);
+		return 0;
+	}
+	page = _shi_sysAllocPool(pool, size,
+		pool->flags | (kind == PAGE_EXTERNAL ? (flags & BLOCK_ZERO | 0x20) << 8 : REGION_ONE_PAGE));
+	if (!page)
+		return 0;
+	is_new = 1;
+found:
+	page->pool = pool;
+	page->used = 0;
+	page->magic = kind | PAGE_MAGIC;
+	length = _shi_sysSize(page);
+	switch (kind)
+	{
+	case PAGE_FREE:
+		break;
+	case PAGE_SMALL_SIZE:
+		largest = shi_initPageSmallSize(page, length, small_size);
+		break;
+	case PAGE_SMALL:
+		largest = shi_initPageSmall(page, length);
+		break;
+	case PAGE_FIXED_SIZE:
+		largest = _shi_initPageFS(pool, page, length);
+		break;
+	case PAGE_EXTERNAL:
+		largest = _shi_initPageExternal(page, flags);
+		break;
+	default:
+		largest = _shi_initPageVariable(page, (unsigned short)length);
+		break;
+	}
+	if (is_new)
+		header = shi_allocPageHeader(pool);
+	if (header)
+	{
+		page->header = header;
+		header->page = page;
+		header->largest = largest;
+		header->flags = (kind | 0xfff8) << 12;
+		ADD_TO_RING(pool->pages[kind], header)
+		if (kind == PAGE_SMALL_SIZE)
+			ADD_TO_RING((t_page*)pool->small_free[small_size], page)
+		if (is_new)
+			pool->size += _shi_sysSize(page);
+	}
+	else
+	{
+		page->magic = 0;
+		_shi_sysFreePool(page->pool, page);
+		page = 0;
+	}
+	return page;
+}
+
+/* Returns whether the page is gone: the pool may keep it for later. */
+VA(0x008da0d0, 0x171)
+static int __fastcall _shi_deletePage(t_page* page, int always)
+{
+	t_page_header* header = page->header;
+	t_pool* pool = page->pool;
+	unsigned short kind = page->magic & PAGE_KIND_MASK;
+	int gone = 0;
+	unsigned long length;
+
+	if (header == header->next)
+		pool->pages[kind] = 0;
+	else
+	{
+		UNLINK(header)
+		if (pool->pages[kind] == header)
+			pool->pages[kind] = header->next;
+	}
+	if (kind == PAGE_SMALL_SIZE)
+	{
+		if (page == page->next)
+			page->pool->small_free[page->small_size] = 0;
+		else
+		{
+			if (page->pool->small_free[page->small_size] == page)
+				page->pool->small_free[page->small_size] = page->next;
+			UNLINK(page)
+		}
+	}
+	page->used = 0;
+	page->magic = PAGE_MAGIC | PAGE_FREE;
+	header->flags = header->flags & 0xefff | 0x6000;
+	length = _shi_sysSize(page);
+	if (kind == PAGE_EXTERNAL && length > LARGEST_PAGE)
+		gone = 1;
+	if (!gone && (pool->size - length <= pool->floor || (!always && pool->free_size + length <= pool->free_limit)))
+	{
+		ADD_TO_RING(pool->pages[PAGE_FREE], header)
+		pool->free_size += length;
+		return 0;
+	}
+	shi_freePageHeader(pool, header);
+	pool->size -= length;
+	page->magic = 0;
+	_shi_sysFreePool(page->pool, page);
+	return 1;
+}
+
+VA(0x008da250, 0x17)
+static unsigned short __fastcall _shi_initPageExternal(t_page* page, unsigned int flags)
+{
+	page->used = 1;
+	*(unsigned char*)&page->end = flags & BLOCK_MOVEABLE;
+	page->free = 0;
+	return 0;
+}
+
+VA(0x008da270, 0xa6)
+static void* __fastcall _shi_allocExternal(t_pool* pool, unsigned int flags, unsigned long size)
+{
+	t_page* page;
+
+	size += sizeof(t_page);
+	while ((page = _shi_newPage(pool, PAGE_EXTERNAL, size, flags, 0)) == 0)
+	{
+		unsigned long freed = _shi_shrinkPool(pool);
+
+		if (ROUND_TO_PAGE(size) + pool->size > pool->ceiling)
+			return 0;
+		if (!freed && !_shi_invokeErrorHandler1(pool, ERROR_OUT_OF_MEMORY))
+			return 0;
+	}
+	return page + 1;
+}
+
+VA(0x008da320, 0x17)
+static void __fastcall _shi_freeExternal(void* block, int* page_freed)
+{
+	*page_freed = _shi_deletePage(PAGE_OF(block), 0);
+}
+
+VA(0x008da340, 0x26)
+static unsigned short __fastcall _shi_initPageFS(t_pool* pool, t_page* page, unsigned long length)
+{
+	page->free = 0;
+	page->end = FIRST_FIXED(page);
+	_shi_initLinksFS(page, pool->fixed_size, length);
+	return 1;
+}
+
+/* Every free block begins with the address of the next. */
+VA(0x008da370, 0x59)
+static void __fastcall _shi_initLinksFS(t_page* page, unsigned short size, unsigned long length)
+{
+	char* at = page->end;
+	char* last;
+	unsigned short room = (unsigned short)((char*)page - at + length);
+
+	page->free = at;
+	page->end = at - room % size + room;
+	last = page->end - size;
+	while (at < last)
+	{
+		*(void**)at = at + size;
+		at += size;
+	}
+	*(void**)at = 0;
+}
+
+VA(0x008da3d0, 0x3c)
+static void __fastcall _shi_freeFS(void* block, int* page_freed)
+{
+	t_page* page = PAGE_OF(block);
+
+	if (!page->free)
+		page->header->largest = 1;
+	*(void**)block = page->free;
+	page->free = block;
+	if (!--page->used)
+		*page_freed = _shi_deletePage(page, 0);
+}
+
+VA(0x008da410, 0x87)
+static unsigned short __fastcall _shi_initPageVariable(t_page* page, unsigned short length)
+{
+	t_variable* first = (t_variable*)FIRST_VARIABLE(page);
+	t_variable* last = BLOCK_AT(first, length - PAGE_OFFSET(first, page) - sizeof(t_variable) & 0xfffc);
+	unsigned short size;
+
+	last->word = VARIABLE_USED;
+	page->free = first;
+	last->next = last->previous = last;
+	page->end = (char*)last;
+	*(unsigned short*)&page->unused = SHORTEST_BLOCK;
+	if ((page->magic & PAGE_KIND_MASK) != PAGE_MOVEABLE && page->pool->small_size >> 2 > SHORTEST_BLOCK)
+		*(unsigned short*)&page->unused = (page->pool->small_size >> 2) + 3 & 0xfffc;
+	size = PAGE_OFFSET(last, first);
+	LENGTH_BEFORE(last) = size;
+	first->word = size | VARIABLE_PREVIOUS_USED;
+	LINK(first, last)
+	return LENGTH(first);
+}
+
+VA(0x008da4a0, 0x10)
+static unsigned short __fastcall shi_initPageSmall(t_page* page, unsigned long length)
+{
+	page->unused = FIRST_SMALL(page);
+	page->end = (char*)page + length;
+	return 1;
+}
+
+VA(0x008da4b0, 0x39)
+static unsigned short __fastcall shi_initPageSmallSize(t_page* page, unsigned long length, unsigned long size)
+{
+	page->unused = FIRST_FIXED(page);
+	page->small_size = size;
+	page->free = 0;
+	page->end = page->unused + ((char*)page + length - page->unused) / (size * 4) * (size * 4);
+	return 1;
+}
+
+VA(0x008da4f0, 0xcf)
+void* __stdcall MemAllocPtr(t_pool* pool, unsigned long size, unsigned int flags)
+{
+	void* block;
+
+	CHECK_POOL(pool, 0);
+	LOCK_POOL(pool, 0);
+	if (size <= pool->small_size)
+		block = pool->allocate_small(pool, flags, size);
+	else if (size <= pool->page_size >> 2)
+		block = _shi_allocVar(pool, flags & ~BLOCK_MOVEABLE, size);
+	else
+		block = _shi_allocExternal(pool, flags & ~BLOCK_MOVEABLE, size);
+	UNLOCK_POOL(pool);
+	return block;
+}
+
+VA(0x008da5c0, 0x1)
+static void __fastcall shi_freeNothing(void* block, int* page_freed)
+{
+}
+
+/* A small block from a page that has blocks of this size alone. */
+VA(0x008da5d0, 0x182)
+void* __fastcall shi_allocSmallSize(t_pool* pool, unsigned int flags, unsigned long size)
+{
+	unsigned long units = (unsigned short)(size + 3) >> 2;
+	t_page* grown = 0;
+	t_page* first;
+	t_page* page;
+	void* block;
+
+	for (;;)
+	{
+		first = pool->small_free[units];
+		page = first;
+		if (page)
+			do
+			{
+				block = page->free;
+				if (block)
+				{
+					page->free = *(void**)block;
+					goto found;
+				}
+				if (page->unused < page->end)
+				{
+					block = page->unused;
+					page->unused += units * 4;
+					goto found;
+				}
+				if (!grown && _shi_sysSize(page) < LARGEST_PAGE)
+					grown = page;
+				page = page->next;
+			}
+			while (page != first);
+		if (!units)
+		{
+			units = 1;
+			continue;
+		}
+		if (grown)
+		{
+			unsigned long before = _shi_sysSize(grown);
+			unsigned long length;
+
+			if (_shi_sysResizePool(pool, grown, before + SMALLEST_PAGE, REGION_ONE_PAGE)
+				&& (length = _shi_sysSize(grown)) > before)
+			{
+				grown->end = grown->unused + ((char*)grown + length - grown->unused) / (units * 4) * (units * 4);
+				pool->small_free[units] = grown;
+				continue;
+			}
+		}
+		if (flags & BLOCK_NO_GROW || !_shi_newPage(pool, PAGE_SMALL_SIZE, SMALLEST_PAGE, 0, units))
+			return _shi_allocVar(pool, flags & ~BLOCK_MOVEABLE, size);
+	}
+found:
+	pool->small_free[units] = page;
+	page->used++;
+	if (flags & BLOCK_ZERO)
+		memset(block, 0, units * 4);
+	return block;
+}
+
+VA(0x008da760, 0x2d)
+static void __fastcall shi_freeSmallSize(void* block, int* page_freed)
+{
+	t_page* page = PAGE_OF(block);
+
+	*(void**)block = page->free;
+	page->free = block;
+	if (!--page->used)
+		*page_freed = _shi_deletePage(page, 0);
+}
+
+VA(0x008da790, 0x13f)
+static void* __fastcall _shi_allocVar(t_pool* pool, unsigned int flags, unsigned long size)
+{
+	unsigned short kind = flags & BLOCK_MOVEABLE;
+	unsigned short length = (unsigned short)(size + 5) & 0xfffc;
+	t_page_header* header;
+	t_page_header* first;
+	void* block;
+
+	if (length <= SHORTEST_BLOCK)
+		length = SHORTEST_BLOCK;
+	header = pool->pages[kind];
+	if (header)
+	{
+		first = header;
+again:
+		do
+		{
+			if (length <= header->largest && (block = _shi_allocBlock(header->page, length, flags)) != 0)
+			{
+				pool->pages[kind] = header;
+				return block;
+			}
+			header = header->next;
+		}
+		while (header != first);
+	}
+	if (flags & BLOCK_MOVEABLE && !(flags & BLOCK_NO_COMPACT) && _shi_compactPoolFn && _shi_compactPoolFn(pool, length) >= length)
+	{
+		flags |= BLOCK_NO_COMPACT;
+		header = pool->pages[kind];
+		first = header->next;
+		goto again;
+	}
+	if (!(flags & BLOCK_NO_GROW) && _shi_newPage(pool, kind, pool->page_size, 0, 0))
+	{
+		header = pool->pages[kind];
+		first = header->next;
+		goto again;
+	}
+	if (!(flags & BLOCK_NO_EXTERNAL) && (unsigned short)ROUND_TO_PAGE(length) + pool->size <= pool->ceiling)
+		return _shi_allocExternal(pool, flags, length);
+	return 0;
+}
+
+VA(0x008da8d0, 0x1c8)
+static void* __fastcall _shi_allocBlock(t_page* page, unsigned short length, unsigned int flags)
+{
+	t_variable* at = page->free;
+	t_variable* first = at;
+	unsigned short largest = 0;
+	t_variable* block;
+	unsigned short rest;
+
+	while (at->word < length)
+	{
+		if (at->word > largest)
+			largest = at->word;
+		at = at->next;
+		if (at == first
+			&& (!(flags & BLOCK_MOVEABLE) || flags & BLOCK_NO_COMPACT || !_shi_compactPageFn
+				|| _shi_compactPageFn(page, length, 0) < length || (at = page->free) == 0))
+		{
+			page->header->largest = largest & 0xfffc;
+			return 0;
+		}
+	}
+	rest = LENGTH(at) - length;
+	if (rest < (flags & 0x4000 ? SHORTEST_BLOCK : *(unsigned short*)&page->unused))
+	{
+		block = at;
+		at = at->next;
+		UNLINK(block)
+		block->word |= VARIABLE_USED;
+		length = LENGTH(block);
+		BLOCK_AT(block, length)->word |= VARIABLE_PREVIOUS_USED;
+	}
+	else if (flags & (BLOCK_MOVEABLE | BLOCK_RESIZEABLE))
+	{
+		block = at;
+		block->word = block->word & VARIABLE_PREVIOUS_USED | length | VARIABLE_USED;
+		UNLINK(block)
+		at = BLOCK_AT(at, length);
+		LENGTH_BEFORE(BLOCK_AT(at, rest)) = rest;
+		at->word = rest | VARIABLE_PREVIOUS_USED;
+		LINK(at, (t_variable*)page->end)
+	}
+	else
+	{
+		block = BLOCK_AT(at, rest);
+		LENGTH_BEFORE(block) = rest;
+		at->word = rest | VARIABLE_PREVIOUS_USED;
+		at = at->next;
+		BLOCK_AT(block, length)->word |= VARIABLE_PREVIOUS_USED;
+		block->word = length | VARIABLE_USED;
+	}
+	page->free = at;
+	if (flags & BLOCK_ZERO)
+		memset(&block->next, 0, length - sizeof block->word);
+	if (flags & BLOCK_MOVEABLE && at->next == at->previous)
+	{
+		page->header->largest = LENGTH(((t_variable*)page->end)->next);
+		page->header->flags |= 0x8000;
+	}
+	page->used++;
+	return &block->next;
+}
+
+VA(0x008daaa0, 0xc4)
+int __stdcall MemFreePtr(void* block)
+{
+	t_page* page = PAGE_OF(block);
+	t_pool* pool;
+	int page_freed;
+
+	if (!HAS_PAGE_MAGIC(page))
+	{
+		_shi_invokeErrorHandler1(block, ERROR_BAD_POINTER);
+		return 0;
+	}
+	pool = page->pool;
+	page_freed = 0;
+	LOCK_POOL(pool, 0);
+	_shi_freeFns[page->magic & PAGE_KIND_MASK](block, &page_freed);
+	UNLOCK_POOL(pool);
+	return 1;
+}
+
+VA(0x008dab70, 0xf8)
+static void __fastcall _shi_freeVar(void* block, int* page_freed)
+{
+	t_variable* at = (t_variable*)((unsigned short*)block - 1);
+	t_page* page = PAGE_OF(at);
+	t_variable* next;
+	int alone = 1;
+
+	if (!(at->word & VARIABLE_PREVIOUS_USED))
+	{
+		t_variable* before = BLOCK_AT(at, -(int)LENGTH_BEFORE(at));
+
+		before->word += LENGTH(at);
+		at = before;
+		alone = 0;
+	}
+	else
+		at->word &= ~VARIABLE_USED;
+	next = BLOCK_AT(at, LENGTH(at));
+	if (!(next->word & VARIABLE_USED))
+	{
+		at->word += LENGTH(next);
+		if (page->free == next)
+			page->free = at;
+		UNLINK(next)
+		next = BLOCK_AT(at, LENGTH(at));
+	}
+	LENGTH_BEFORE(next) = LENGTH(at);
+	if (LENGTH(at) > page->header->largest)
+		page->header->largest = LENGTH(at);
+	next->word &= ~VARIABLE_PREVIOUS_USED;
+	if (alone)
+	{
+		if (((t_variable*)page->end)->next != (t_variable*)page->end)
+			page->header->flags &= 0x7fff;
+		LINK(at, (t_variable*)page->end)
+	}
+	if (!--page->used)
+		*page_freed = _shi_deletePage(page, 0);
+}
+
+VA(0x008dac70, 0x139)
+void* __stdcall MemReAllocPtr(void* block, unsigned long size, unsigned int flags)
+{
+	t_page* page = PAGE_OF(block);
+	t_pool* pool;
+	int in_place;
+	unsigned short kept;
+
+	if (!HAS_PAGE_MAGIC(page))
+	{
+		_shi_invokeErrorHandler1(block, ERROR_BAD_POINTER);
+		return 0;
+	}
+	pool = page->pool;
+	LOCK_POOL(pool, 0);
+	in_place = flags & BLOCK_IN_PLACE;
+	kept = _shi_resizeAny(in_place ? 0 : &block, block, size, flags);
+	UNLOCK_POOL(pool);
+	if (!kept)
+		return block;
+	if (!in_place)
+	{
+		void* moved = MemAllocPtr(pool, size, flags);
+
+		if (moved)
+		{
+			memcpy(moved, block, kept);
+			MemFreePtr(block);
+		}
+		return moved;
+	}
+	if (size)
+		_shi_invokeErrorHandler1(pool, ERROR_RESIZE_FAILED);
+	return 0;
+}
+
+/* Returns how many bytes the caller has to copy to a new block, or 0 if there is nothing left to do. */
+VA(0x008dadb0, 0x280)
+static unsigned short __fastcall _shi_resizeAny(void** moved, void* block, unsigned long size, unsigned int flags)
+{
+	t_page* page = PAGE_OF(block);
+
+	if (!size)
+	{
+		_shi_invokeErrorHandler1(page->pool, ERROR_ALLOC_ZERO);
+		if (!moved)
+			return 1;
+		*moved = 0;
+		return 0;
+	}
+	switch (page->magic & PAGE_KIND_MASK)
+	{
+	case PAGE_SMALL:
+	case PAGE_SMALL_SIZE:
+	{
+		unsigned long units;
+		unsigned long wanted;
+		unsigned short before;
+		int fits;
+
+		if ((page->magic & PAGE_KIND_MASK) == PAGE_SMALL)
+		{
+			units = ((unsigned char*)block)[-1];
+			before = (unsigned short)(units * 4 + 3);
+			wanted = max(size, 4);
+		}
+		else
+		{
+			units = page->small_size;
+			wanted = (unsigned short)(size + 3);
+			before = (unsigned short)(units * 4);
+		}
+		wanted >>= 2;
+		if (flags & BLOCK_IN_PLACE)
+			fits = before >= size;
+		else
+			fits = size <= page->pool->small_size && units == wanted;
+		if (fits)
+		{
+			if (flags & BLOCK_ZERO && (unsigned short)size < before)
+				memset((char*)block + (unsigned short)size, 0, before - (unsigned short)size);
+			return 0;
+		}
+		return (unsigned short)min(size, before);
+	}
+	case PAGE_VARIABLE:
+	case PAGE_MOVEABLE:
+	{
+		t_variable* at = (t_variable*)((unsigned short*)block - 1);
+		unsigned short before = USED_LENGTH(at) - 2;
+
+		if (at->word & VARIABLE_MOVEABLE)
+			before -= 6;
+		if ((size > before && size > page->pool->page_size >> 2) || !_shi_resizeVar(at, (unsigned short)size))
+			return before;
+		if (flags & BLOCK_ZERO)
+		{
+			unsigned short length = USED_LENGTH(at) - 2;
+
+			if ((unsigned short)size > before)
+				memset((char*)block + before, 0, length - before);
+			else if ((unsigned short)size < length)
+				memset((char*)block + (unsigned short)size, 0, length - (unsigned short)size);
+		}
+		return 0;
+	}
+	case PAGE_FIXED_SIZE:
+	{
+		unsigned short before = page->pool->fixed_size;
+
+		if (size > before)
+			return before;
+		if (flags & BLOCK_ZERO && (unsigned short)size < before)
+			memset((char*)block + (unsigned short)size, 0, before - (unsigned short)size);
+		return 0;
+	}
+	case PAGE_EXTERNAL:
+		if (moved && size <= page->pool->page_size >> 2)
+		{
+			unsigned long before = MemSizePtr(block);
+
+			return (unsigned short)min(size, before);
+		}
+		if (!_shi_resizeExternal(page, moved, size, flags) && !moved)
+			return 1;
+		return 0;
+	default:
+		if (!moved)
+			return 1;
+		*moved = 0;
+		return 0;
+	}
+}
+
+VA(0x008db050, 0xf7)
+static int __fastcall _shi_resizeExternal(t_page* page, void** moved, unsigned long size, unsigned int flags)
+{
+	int done = 1;
+	t_page_header* header = page->header;
+	t_pool* pool = page->pool;
+	unsigned long before = _shi_sysSize(page);
+	unsigned long region_flags = pool->flags | (flags & (BLOCK_ZERO | BLOCK_RESIZEABLE)) << 8;
+	t_page* resized;
+
+	size += sizeof(t_page);
+	if (moved)
+	{
+		region_flags |= REGION_TOP_DOWN;
+		while ((resized = _shi_sysReallocPool(pool, page, size, region_flags)) == 0)
+			if (!_shi_invokeErrorHandler1(pool, ERROR_OUT_OF_MEMORY))
+				break;
+		if (!resized)
+		{
+			done = 0;
+			*moved = 0;
+		}
+	}
+	else if (_shi_sysResizePool(pool, page, size, region_flags | REGION_TOP_DOWN))
+		resized = page;
+	else
+		done = 0;
+	if (done)
+	{
+		if (resized != page)
+		{
+			header->page = resized;
+			*moved = resized + 1;
+		}
+		pool->size += _shi_sysSize(resized) - before;
+	}
+	return done;
+}
+
+VA(0x008db150, 0x1cb)
+static int __fastcall _shi_resizeVar(t_variable* block, unsigned short size)
+{
+	unsigned short length = size + 5 & 0xfffc;
+	unsigned short before = USED_LENGTH(block);
+	unsigned short rest;
+	int shortest = SHORTEST_BLOCK;
+	t_variable* next;
+	t_page* page;
+
+	length = max(length, SHORTEST_BLOCK);
+	if (length <= before)
+	{
+		if (!(block->word & VARIABLE_MOVEABLE))
+			shortest = *(unsigned short*)&PAGE_OF(block)->unused;
+		rest = before - length;
+		if (rest < shortest)
+			return 1;
+		next = BLOCK_AT(block, before);
+		if (!(next->word & VARIABLE_USED))
+		{
+			rest += LENGTH(next);
+			if (next == PAGE_OF(block)->free)
+				PAGE_OF(block)->free = next->next;
+			UNLINK(next)
+		}
+		page = PAGE_OF(block);
+		if (rest > page->header->largest)
+			page->header->largest = rest;
+	}
+	else
+	{
+		next = BLOCK_AT(block, before);
+		if (next->word & VARIABLE_USED || length > before + LENGTH(next))
+			return 0;
+		page = PAGE_OF(block);
+		if (next == page->free)
+			page->free = next->next;
+		UNLINK(next)
+		shortest = block->word & VARIABLE_MOVEABLE ? SHORTEST_BLOCK : *(unsigned short*)&page->unused;
+		rest = before - length + LENGTH(next);
+		if (rest < shortest)
+		{
+			block->word += LENGTH(next);
+			BLOCK_AT(next, LENGTH(next))->word |= VARIABLE_PREVIOUS_USED;
+			return 1;
+		}
+	}
+	block->word = block->word & (VARIABLE_MOVEABLE | VARIABLE_PREVIOUS_USED | VARIABLE_USED) | length;
+	block = BLOCK_AT(block, length);
+	block->word = rest | VARIABLE_PREVIOUS_USED;
+	LINK(block, (t_variable*)page->end)
+	block = BLOCK_AT(block, rest);
+	block->word &= ~VARIABLE_PREVIOUS_USED;
+	LENGTH_BEFORE(block) = rest;
+	return 1;
+}
+
+VA(0x008db320, 0x97)
+unsigned long __stdcall MemSizePtr(void* block)
+{
+	t_page* page = PAGE_OF(block);
+
+	if (!HAS_PAGE_MAGIC(page))
+	{
+		_shi_invokeErrorHandler1(block, ERROR_BAD_POINTER);
+		return -1;
+	}
+	switch (page->magic & PAGE_KIND_MASK)
+	{
+	case PAGE_SMALL:
+		return ((unsigned char*)block)[-1] * 4 + 3;
+	case PAGE_SMALL_SIZE:
+		return page->small_size * 4;
+	case PAGE_VARIABLE:
+	case PAGE_MOVEABLE:
+	{
+		unsigned short word = ((unsigned short*)block)[-1];
+		unsigned long size = (word & 0x7ffc) - 2;
+
+		if (word & VARIABLE_MOVEABLE)
+			size -= 6;
+		return size;
+	}
+	case PAGE_FIXED_SIZE:
+		return page->pool->fixed_size;
+	case PAGE_EXTERNAL:
+		return _shi_sysSize(page) - sizeof(t_page);
+	default:
+		return -1;
+	}
+}

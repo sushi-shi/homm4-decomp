@@ -316,6 +316,7 @@ int __cdecl shi_call_new_handler_msc(size_t size, int from_malloc);
 
 /* heap */
 unsigned long __stdcall MemPoolShrink(t_pool* pool);
+unsigned long __fastcall _shi_shrinkPool(t_pool* pool);
 unsigned long __stdcall MemPoolPreAllocate(t_pool* pool, unsigned long size, int kind);
 void* __stdcall MemAllocPtr(t_pool* pool, unsigned long size, unsigned int flags);
 int __stdcall MemFreePtr(void* block);

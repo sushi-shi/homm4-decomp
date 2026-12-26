@@ -62,6 +62,14 @@ both values. `config/retail/marks.tsv`, which the same command writes, lists all
 original has; `homm4 build --fast` compares them and names each that differs. A mark that differs does not say that the source
 is wrong: it turns with where the compiler's memory lies, and one name more in front of a class is enough.
 
+An adjustor that LINK merged with an equal one has no place of its own in the original. The compiler writes the adjustors of a class
+as one block, in one fixed order, so such a one keeps its place inside the block of its class and only whole blocks move; its row
+in `order.tsv` has 0x0 as address. Where the stock image has merged two functions that the original keeps apart, the place of each
+is read from the virtual tables in the objects, slot for slot.
+
+`--write` needs the name of every function of the original, so it refuses when a unit has an object and no claims: places that it
+would guess from the neighbours give rows that do not come true.
+
 [The order inside the objects](../todos/order-of-sections.md) is the third table by unit, with undecorated names and a likely
 cause for each line. The same command writes it.
 

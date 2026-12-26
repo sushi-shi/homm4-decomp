@@ -188,7 +188,7 @@ For 64 of them more than one random state in ten would do.
 | `kingdom_overview_window` | 15 | the same; the row in front of `abstract_adventure_map.h` needs no plain names |
 | `attack` | 23 | the same, with twelve plain names |
 | `adventure_frame` | 51 | open. A row at the end of the `#include`s leaves the ten classes that headers name earlier |
-| `battlefield` | 56 | open: left to the table of the forced link, see below |
+| `battlefield` | 56 | open: left to the table of the exact link, see below |
 | `adventure_ai` | 7 | see below |
 
 In `army_dialog` and the six behind it nearly all classes are made together at the end of the file, by the bodies of templates.
@@ -204,7 +204,7 @@ look for: something in the original that names all these classes once, in this o
 asked for it. With `#include "rect_list_cache.h"` it stands where the original has it, and no function changes. Tried without success:
 `rects.insert(rects.end(), rect)` for `push_back` (the compiler expands `insert` then, and two functions of the object are gone).
 
-Its type information and adjustors are left to the table of the forced link: 71 sections stand elsewhere (44 and 27; 66 before the
+Its type information and adjustors are left to the table of the exact link: 71 sections stand elsewhere (44 and 27; 66 before the
 include), and no natural form was found. Tried, 26 December 2026, so that nobody does it again:
 
 - the own header at its place in the alphabet: two functions of the object are gone, three stand elsewhere, 54 sections;
@@ -317,4 +317,4 @@ So that nobody does it again:
     two keys it has. That makes about one new function for each choice to be turned: a thousand, not a hundred. An estimate, not tried.
   - Two choices cannot be reached from GameSpy's place at all, see
     [the first cut](../reference/linked-objects.md#what-the-libraries-dropped).
-  - Open: whether about a thousand do it. The choice stays with the table of the forced link.
+  - Open: whether about a thousand do it. The choice stays with the table of the exact link.

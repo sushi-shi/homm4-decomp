@@ -118,7 +118,7 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
                      gap.conclusion) for gap in gaps)), "") if (gaps := tables.gaps()) else ())]
 
 
-def exact(state: link_state.State | None) -> list[str]:
+def exact_link(state: link_state.State | None) -> list[str]:
     """The line about `homm4 link --exact`, with its limits."""
     if state is None:
         return []
@@ -149,7 +149,7 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
         f"{percent(100.0 * whole.exact_bytes / whole.bytes)}% of the code by size",
         *([f"- Not solved: {flagged} of them {'is' if flagged == 1 else 'are'} exact only through a "
            "[flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler"] if flagged else []),
-        f"- Linked executable: {line}", *exact(link_state.read(link_state.EXACT)), "",
+        f"- Linked executable: {line}", *exact_link(link_state.read(link_state.EXACT)), "",
         "<details><summary>Details</summary>", "",
         f"Weighted by size over {whole.bytes:,} bytes of code. A function that is not exact counts with the part of it that is equal.", "",
         *table("lrrl", ("Score", "Functions exact", "Weighted", "Meaning"),

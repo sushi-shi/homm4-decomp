@@ -1,6 +1,6 @@
 """homm4.build.marks - the marks of the classes that have a base twice: right in our objects, or not.
 
-    a exact link, in which each unit has its own place --write--> config/retail/marks.tsv: which unit writes which of them
+    an exact link, in which each unit has its own place --write--> config/retail/marks.tsv: which unit writes which of them
     config/retail/marks.tsv + build/gen/link_view.exe + the object of a unit --wrong--> what `homm4 build --fast` says of it
 
     ??_R3 of a class    0 | attributes | number of bases | --> ??_R2: --> ??_R1 of each base --> ??_R0, its name

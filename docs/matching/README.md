@@ -1467,6 +1467,12 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **A member of a class template that stands a round or two too late with us** was asked for by ordinary code in the original, and
   with us only by other templates. Look for a class that is no template and uses it inline. In `adventure_ai` the constructor of
   `basic_ostream`, `_Init` and `setg` of `basic_streambuf` stand early because the unit includes `<strstream>`.
+  The debug build has those members late, so its unit did not read `<strstream>`. Complete's could also have it from the precompiled
+  header, which the debug build had not: with the line there instead of in the source all 443 functions of `adventure_ai` and their order
+  stay, too, as do 17 other units but for a few thunks. Not decided: that needs all units.
+- **The same in the debug build, where every call shows, but no function of the unit asks**: an inline function of a header asks,
+  one that the unit does not call. In `adventure_ai` the conversion of an `fpos` to a number, and `basic_streambuf` and `basic_ios` in
+  front of `basic_ostream`, gave the place of `tell` so: in `streambuf_operators.h`, with `std::ios::cur` and in front of `<string>`.
 - **A list, map or vector of a header that comes too early with us**: a header of ours includes the other, where the original only
   declares its class and the sources include it. `creature_array.h` and `town.h` do not include the two caches of the computer
   player; the sources that use them do.

@@ -2,22 +2,22 @@
 #ifndef CREATURE_DETAIL_DISPLAY_H
 #define CREATURE_DETAIL_DISPLAY_H
 
-#include "bitmap_group.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "screen_point.h"
-#include "skill_icon.h"
-#include "text_window.h"
-#include "window.h"
 
 #include <string>
 
+class t_bitmap_group;
 class t_creature;
 class t_creature_array_window;
 class t_external_string;
 class t_hero;
 class t_luck_icon_window;
 class t_morale_icon_window;
+class t_skill_icon;
+class t_text_window;
+class t_window;
 
 extern t_external_string const k_text_hero_level; // with %level and %class_name
 extern t_external_string const k_text_movement;

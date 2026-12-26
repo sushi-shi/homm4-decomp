@@ -25,7 +25,6 @@
 #include "string_vector.h"
 #include "table.h"
 #include "terrain.h"
-#include "va.h"
 
 int const k_start_distance = 3;    // around the places where the armies stand
 int const k_obstacle_distance = 3; // how far an obstacle reaches to change the weights of others

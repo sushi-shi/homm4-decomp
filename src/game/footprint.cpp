@@ -2,7 +2,6 @@
 
 #include "footprint.h"
 #include "map_point_2d.h"
-#include "va.h"
 
 VA(0x0071ca20, 0x7)
 t_footprint::~t_footprint()

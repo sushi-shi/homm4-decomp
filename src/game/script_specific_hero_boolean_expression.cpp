@@ -6,7 +6,6 @@
 #include "hero.h"
 #include "script_context.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 bool t_script_specific_hero_boolean_expression::read(std::streambuf& stream, int version)
 {

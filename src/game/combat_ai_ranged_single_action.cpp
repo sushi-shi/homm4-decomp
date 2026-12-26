@@ -8,7 +8,6 @@
 #include "combat_ai.h"
 #include "combat_creature.h"
 #include "combat_random_number_generator.h"
-#include "va.h"
 
 #include <iostream>
 

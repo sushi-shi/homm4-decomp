@@ -21,8 +21,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 static int const k_score_multiplier = 5;
 
 DATA(0x00ab8340)

@@ -3,7 +3,6 @@
 #include "sound_configurations.h"
 
 #include "configuration.h"
-#include "va.h"
 
 DATA(0x00ac7070)
 int g_sound_volume = 0;

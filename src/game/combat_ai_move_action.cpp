@@ -8,7 +8,6 @@
 #include "combat_creature.h"
 #include "combat_path_finder.h"
 #include "stationary_combat_object.h"
-#include "va.h"
 
 #include <iostream>
 

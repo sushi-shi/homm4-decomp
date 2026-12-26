@@ -13,7 +13,6 @@
 #include "function_handler.h"
 #include "handler.h"
 #include "missile_type.h"
-#include "va.h"
 
 DATA(0x00abe548)
 static t_external_string const k_text_mana_leech("combat_action.mana_leech_ability");

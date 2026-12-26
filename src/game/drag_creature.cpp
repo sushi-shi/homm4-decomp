@@ -6,8 +6,6 @@
 #include "creature_rings.h"
 #include "portrait_size.h"
 
-#include "va.h"
-
 VA(0x00706cc0, 0x31b)
 t_drag_creature::t_drag_creature(t_creature_stack* stack, t_creature_array_window* source, int slot,
                                  int transfer_charge, bool use_split_dialog)

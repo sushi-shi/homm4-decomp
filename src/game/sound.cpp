@@ -19,7 +19,6 @@
 #include "operating_system_interface.h"
 #include "streambuf_operators.h"
 #include "thread.h"
-#include "va.h"
 
 DATA(0x00994708)
 char const t_resource_traits<t_sound>::prefix[] = "sound";
@@ -514,6 +513,13 @@ namespace
 
 		t_data_locker locker(get_direct_sound().get_data_lock());
 
+#ifdef _DEBUG
+		// The debug build asks DirectSound as well. The assertion's words are ours.
+		long volume;
+
+		m_buffer->GetVolume(&volume);
+		assert(volume == m_volume);
+#endif
 		return m_volume;
 	}
 

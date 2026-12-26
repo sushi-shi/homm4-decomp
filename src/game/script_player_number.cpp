@@ -2,8 +2,6 @@
 
 #include "script_player_number.h"
 
-#include "va.h"
-
 // Retail bug: this is 0 for every player, although the campaign editor calls it "Player ID".
 // "Medusa Hunter" in the Nature campaign is a quest for the player who killed the medusas:
 // `player(current) == $who_killed_medusas`. The variable is -1 before and 0 after the fight, so the

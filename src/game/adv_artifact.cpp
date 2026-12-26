@@ -31,7 +31,6 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "string_pair.h"
-#include "va.h"
 
 namespace
 {

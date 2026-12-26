@@ -22,7 +22,6 @@
 #include "simple_dialog.h"
 #include "sound.h"
 #include "sound_configurations.h"
-#include "va.h"
 
 DATA(0x00a8ef58)
 extern t_external_string const k_map_needs_addition("gathering_storm_required_error");

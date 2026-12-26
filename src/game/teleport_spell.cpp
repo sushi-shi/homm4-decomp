@@ -10,7 +10,6 @@
 #include "combat_target.h"
 #include "external_string.h"
 #include "owned_ptr.h"
-#include "va.h"
 
 // Brings a creature to another place. The player chooses the creature first and then the place.
 class t_teleport_spell : public t_combat_spell_single_target

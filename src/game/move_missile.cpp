@@ -9,7 +9,6 @@
 #include "combat_creature.h"
 #include "game_time.h"
 #include "options.h"
-#include "va.h"
 
 VA(0x007a37f0, 0x241)
 t_move_missile::t_move_missile(t_combat_actor& missile, t_combat_creature& creature, t_map_point_3d const& end, bool is_arcing,

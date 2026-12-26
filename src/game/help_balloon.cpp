@@ -9,8 +9,6 @@
 #include "shared_ptr.h"
 #include "standard_fonts.h"
 
-#include "va.h"
-
 int const k_border_size = 4;
 
 VA(0x00727490, 0x1eb)

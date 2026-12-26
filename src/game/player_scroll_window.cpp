@@ -8,7 +8,6 @@
 #include "network_manager.h"
 #include "player.h"
 #include "replace_keywords.h"
-#include "va.h"
 
 DATA(0x00ac14b0)
 static t_external_string const k_text_player("multiplayer_player_scroll");

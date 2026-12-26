@@ -1,14 +1,11 @@
 // The window that shows the adventure map.
 //
 // Evidence: the constructor and the destructor fix the members of both classes, the debug map has
-// the names of the functions. What the header of t_map_renderer includes stands here: the
-// initializers of script_creature_action, which sees this window but not the adventure map, are
-// those of the size of a tile and of abstract_tile.h. The members of t_abstract_bitmap stand in
-// front of those of t_shared_ptr<t_dib_section>, so t_dib_section is known here.
+// the names of the functions. The members of t_abstract_bitmap stand in front of those of
+// t_shared_ptr<t_dib_section>, so t_dib_section is known here.
 #ifndef ADVENTURE_MAP_WINDOW_H
 #define ADVENTURE_MAP_WINDOW_H
 
-#include "abstract_tile.h"
 #include "adv_map_point.h"
 #include "bitmap_cursor.h"
 #include "cached_ptr.h"

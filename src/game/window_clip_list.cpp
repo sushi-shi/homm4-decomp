@@ -3,25 +3,12 @@
 #include "window_clip_list.h"
 
 #include "rect_list_cache.h"
-#include "va.h"
 #include "window.h"
 
 inline t_window_rect::t_window_rect(t_screen_rect const& rect, t_window* window)
 	: t_screen_rect(rect)
 {
 	windows.push_back(t_counted_ptr<t_window>(window));
-}
-
-inline t_clip_list::t_clip_list(std::list<t_window_rect>::const_iterator first,
-                                std::list<t_window_rect>::const_iterator last)
-{
-	m_free_rects = get_global_free_rect_list();
-	while (first != last)
-	{
-		m_free_rects->push_back_use_free_list(m_rects, *first);
-		first++;
-	}
-	update_extent();
 }
 
 VA(0x008ce760, 0x34)

@@ -11,7 +11,6 @@
 #include "override_input_handler.h"
 #include "tile_size.h"
 #include "uncopyable.h"
-#include "va.h"
 
 namespace
 {

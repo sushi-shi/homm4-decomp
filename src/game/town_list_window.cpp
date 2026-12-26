@@ -12,7 +12,6 @@
 #include "town.h"
 #include "town_list.h"
 #include "town_list_bitmaps.h"
-#include "va.h"
 
 t_bitmap_group_cache g_small_town_list_bitmaps("town.small_list");
 DATA(0x00ad01d8)

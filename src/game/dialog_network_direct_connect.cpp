@@ -15,8 +15,6 @@
 #include "text_edit_window.h"
 #include "text_window.h"
 
-#include "va.h"
-
 DATA(0x00ab94b8)
 static std::string const k_product_name = "HoMM4"; // Dead in retail (never used)
 DATA(0x00ab94a8)

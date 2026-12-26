@@ -10,7 +10,6 @@
 #include "zutil.h"
 
 #include "constructor_failure.h"
-#include "va.h"
 
 // The header of a .gz file, as in gzio.c of zlib.
 DATA(0x00984508)

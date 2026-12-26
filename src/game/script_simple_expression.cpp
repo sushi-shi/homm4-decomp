@@ -3,7 +3,6 @@
 #include "script_simple_expression.h"
 
 #include "adventure_map.h"
-#include "va.h"
 
 VA(0x008361e0, 0x10)
 int t_script_expression_day::evaluate(t_expression_context_global const& context) const

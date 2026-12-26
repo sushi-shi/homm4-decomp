@@ -6,8 +6,6 @@
 
 #include <ddraw.h>
 
-#include "va.h"
-
 // Dead in retail (never called).
 void set_paletted(DDPIXELFORMAT& format)
 {

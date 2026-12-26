@@ -2,8 +2,6 @@
 
 #include "material_names.h"
 
-#include "va.h"
-
 #include <assert.h>
 
 DATA(0x0098c3a0)

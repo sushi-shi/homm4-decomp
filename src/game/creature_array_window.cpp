@@ -21,7 +21,6 @@
 #include "simple_dialog.h"
 #include "split_creatures_dialog.h"
 #include "standard_fonts.h"
-#include "va.h"
 
 DATA(0x00aafcb8)
 t_bitmap_group_cache g_divide_cursor("cursor.split");

@@ -12,7 +12,6 @@
 #include "shared_ptr.h"
 #include "streambuf_operators.h"
 #include "transition_calculator.h"
-#include "va.h"
 
 static int const k_tile_height = 32;
 static int const k_file_version = 0;

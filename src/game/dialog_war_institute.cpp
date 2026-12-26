@@ -21,8 +21,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 static int const k_price = 2000;
 
 DATA(0x00aba3c8)

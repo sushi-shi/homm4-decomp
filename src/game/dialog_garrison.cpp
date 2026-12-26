@@ -28,8 +28,6 @@
 #include "tile_size.h"
 #include "toggle_button.h"
 
-#include "va.h"
-
 #include <iostream>
 
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug

@@ -4,8 +4,6 @@
 
 #include <windows.h>
 
-#include "va.h"
-
 struct t_data_lock::t_data
 {
 	CRITICAL_SECTION m_section;

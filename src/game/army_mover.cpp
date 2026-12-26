@@ -28,8 +28,6 @@
 #include "sound_configurations.h"
 #include "town.h"
 
-#include "va.h"
-
 int const k_step_distance = 32;          // from a square to the next one
 int const k_diagonal_step_distance = 48; // the same if the direction has an odd number
 

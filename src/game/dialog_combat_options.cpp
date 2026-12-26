@@ -9,15 +9,12 @@
 #include "button_cache.h"
 #include "combat_window.h"
 #include "external_string.h"
-#include "font.h"
 #include "game_application.h"
 #include "interface_help.h"
 #include "options.h"
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "toggle_button.h"
-
-#include "va.h"
 
 // These stand in adventure_frame.
 extern t_external_string const k_text_cancel_quit;

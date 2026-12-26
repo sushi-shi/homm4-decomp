@@ -5,7 +5,6 @@
 #include <assert.h>
 
 #include "installed_expansion.h"
-#include "va.h"
 
 namespace
 {

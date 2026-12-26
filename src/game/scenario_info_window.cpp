@@ -20,8 +20,6 @@
 #include "text_window.h"
 #include "tile_size.h"
 
-#include "va.h"
-
 DATA(0x00ac31e8)
 t_bitmap_group_cache g_difficulty_60_icons("icons.difficulty_60");
 DATA(0x00ac31e0)

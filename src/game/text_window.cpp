@@ -12,8 +12,6 @@
 #include "scrollbar.h"
 #include "shared_ptr.h"
 
-#include "va.h"
-
 t_bitmap_group_cache const k_arrow_button_bitmaps("control.button_scroll");
 
 VA(0x008859f0, 0x264)

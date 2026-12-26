@@ -8,7 +8,6 @@
 #include "script_targeting.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 std::string const& t_script_army_has_hero::get_hero_name() const
 {

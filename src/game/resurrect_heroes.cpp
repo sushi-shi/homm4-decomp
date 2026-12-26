@@ -8,7 +8,6 @@
 #include "player.h"
 
 #include "replace_keywords.h"
-#include "va.h"
 
 VA(0x00803660, 0x2f3)
 void resurrect_heroes(t_creature_array& army, std::string const& text, t_window* window)

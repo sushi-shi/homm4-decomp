@@ -4,8 +4,6 @@
 
 #include <assert.h>
 
-#include "va.h"
-
 // Dead in retail (never called).
 t_enum_map_base::t_enum_map_base(t_string_pair const* begin, t_string_pair const* end, int size)
 {

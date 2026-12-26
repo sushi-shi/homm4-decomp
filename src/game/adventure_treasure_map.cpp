@@ -9,8 +9,6 @@
 #include "path_arrow.h"
 #include "tile_size.h"
 
-#include "va.h"
-
 VA(0x0050a790, 0x136)
 t_adventure_treasure_map::t_adventure_treasure_map(t_screen_rect const& rect, t_adventure_frame* frame, t_window* parent,
                                                    t_level_map_point_2d point)

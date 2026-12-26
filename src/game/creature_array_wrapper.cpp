@@ -3,8 +3,6 @@
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 
-#include "va.h"
-
 VA(0x00647dd0, 0xb4)
 t_creature_array_wrapper::t_creature_array_wrapper(t_adventure_map* map, int player_number, int movement)
 	: m_movement(movement), m_map(map), m_player_number(player_number)

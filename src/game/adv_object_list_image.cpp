@@ -17,7 +17,6 @@
 #include "terrain.h"
 #include "town.h"
 #include "town_properties.h"
-#include "va.h"
 
 namespace
 {

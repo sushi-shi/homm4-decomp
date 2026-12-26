@@ -4,7 +4,6 @@
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0099582c)
 char const t_resource_traits<t_table>::prefix[] = "table";

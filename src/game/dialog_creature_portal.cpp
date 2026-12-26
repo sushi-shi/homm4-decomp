@@ -15,8 +15,6 @@
 #include "toggle_button.h"
 #include "town.h"
 
-#include "va.h"
-
 #include <string>
 #include <vector>
 

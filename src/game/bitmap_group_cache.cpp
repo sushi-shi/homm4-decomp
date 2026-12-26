@@ -4,7 +4,6 @@
 
 #include "bitmap_group.h"
 #include "scale_bitmap.h"
-#include "va.h"
 
 VA(0x0058f850, 0x6)
 char const* t_bitmap_group_cache_data::get_prefix() const

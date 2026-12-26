@@ -32,7 +32,6 @@
 #include "streambuf_operators.h"
 #include "town.h"
 #include "town_list.h"
-#include "va.h"
 
 #include <algorithm>
 #include "debug_message.h"

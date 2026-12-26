@@ -23,7 +23,6 @@
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "text_window.h"
-#include "va.h"
 
 namespace
 {

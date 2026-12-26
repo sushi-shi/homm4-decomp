@@ -12,7 +12,6 @@
 #include "resource_file_dir.h"
 #include "shared_file.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

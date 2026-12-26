@@ -25,7 +25,6 @@
 #include "skill_type.h"
 #include "streambuf_operators.h"
 #include "terrain_type.h"
-#include "va.h"
 
 int const k_version = 3;
 

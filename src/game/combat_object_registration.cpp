@@ -6,7 +6,6 @@
 #include <string.h>
 
 #include "combat_saveable_object.h"
-#include "va.h"
 
 // The factories are registered before main, in any order, so the table is cleared
 // by whoever needs it first.

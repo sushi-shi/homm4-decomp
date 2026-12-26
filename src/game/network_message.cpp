@@ -3,7 +3,6 @@
 #include "network_message.h"
 
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x007aa290, 0x6e)
 t_network_message::t_network_message(void const* data, int size)

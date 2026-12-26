@@ -21,7 +21,6 @@
 #include "handler.h"
 #include "magic_mirror.h"
 #include "spell_actor_animation.h"
-#include "va.h"
 
 extern t_external_string const k_text_no_enemies; // stands in can_cast
 

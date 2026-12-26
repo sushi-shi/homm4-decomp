@@ -3,7 +3,6 @@
 #include "adv_ocean_bottle.h"
 
 #include "object_registration.h"
-#include "va.h"
 
 namespace
 {

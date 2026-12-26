@@ -28,8 +28,6 @@
 #include "text_window.h"
 #include "turn_duration_timer.h"
 
-#include "va.h"
-
 #include "debug_message.h"
 
 DATA(0x00ab8060)

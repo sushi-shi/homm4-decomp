@@ -12,7 +12,6 @@
 #include "animation_cache.h"
 #include "owned_ptr.h"
 #include "tile_size.h"
-#include "va.h"
 
 DATA(0x00a8d748)
 static t_animation_cache g_highlight_animation("highlight_ring");

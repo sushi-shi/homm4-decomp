@@ -11,12 +11,12 @@
 
 #include <streambuf>
 
+#include "abstract_combat_object.h"
 #include "combat_creature_list.h"
 #include "combat_object_list.h"
 #include "obstacle_type.h"
 #include "terrain_type.h"
 
-class t_abstract_combat_object;
 class t_combat_creature;
 class t_combat_object_base;
 class t_stationary_combat_object;

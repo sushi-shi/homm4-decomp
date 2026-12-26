@@ -5,7 +5,6 @@
 #include "adventure_map.h"
 #include "script_action_execution_context.h"
 #include "script_context.h"
-#include "va.h"
 
 namespace
 {

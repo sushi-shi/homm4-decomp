@@ -4,7 +4,6 @@
 
 #include "network_manager.h"
 #include "player_setup.h"
-#include "va.h"
 
 VA(0x007db460, 0xa8)
 t_network_player_map::t_network_player_map()

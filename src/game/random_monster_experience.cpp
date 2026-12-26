@@ -3,7 +3,6 @@
 #include "random_monster_experience.h"
 
 #include "random.h"
-#include "va.h"
 
 #include <assert.h>
 

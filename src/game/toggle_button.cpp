@@ -9,8 +9,6 @@
 #include "sound.h"
 #include "sound_configurations.h"
 
-#include "va.h"
-
 VA(0x0088cc70, 0x40)
 t_toggle_button::t_toggle_button(t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point, t_window* parent,
                                  bool stays_pressed, std::string const& text)

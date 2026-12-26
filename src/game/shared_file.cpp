@@ -7,7 +7,6 @@
 
 #include "os_file.h"
 #include "standard_c_file.h"
-#include "va.h"
 
 static int const k_buffer_size = 0x4000;
 

@@ -14,7 +14,6 @@
 #include "function_handler.h"
 #include "handler.h"
 #include "missile_type.h"
-#include "va.h"
 
 namespace
 {

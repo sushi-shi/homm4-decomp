@@ -17,7 +17,6 @@
 #include "combat_path_finder.h"
 #include "combat_random_number_generator.h"
 #include "isometric_map.h"
-#include "va.h"
 
 static t_abstract_combat_object* get_attackable_obstacle(t_combat_creature const& creature, t_map_point_2d const& position)
 {

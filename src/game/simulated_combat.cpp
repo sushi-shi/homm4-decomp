@@ -25,7 +25,6 @@
 #include "simulated_combat_creature.h"
 #include "spell_properties.h"
 #include "town.h"
-#include "va.h"
 
 #include <stdlib.h>
 #include <string.h>

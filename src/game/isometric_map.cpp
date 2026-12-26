@@ -2,8 +2,6 @@
 
 #include "isometric_map.h"
 
-#include "va.h"
-
 VA(0x0074dc30, 0x56)
 t_isometric_map_base_base::t_isometric_map_base_base()
 	: m_size(0), m_tile_height(0), m_view_size(0, 0)

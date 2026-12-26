@@ -5,7 +5,6 @@
 #include "enum_operators.h"
 #include "skill_properties.h"
 #include "streambuf_bitset.h"
-#include "va.h"
 
 int const k_skill_set_version = 0;
 

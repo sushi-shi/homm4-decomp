@@ -8,7 +8,6 @@
 #include "elements_of.h"
 #include "font.h"
 #include "pointer_cache.h"
-#include "va.h"
 
 DATA(0x00aceda8)
 static std::string const k_font_name = "prose_antique";

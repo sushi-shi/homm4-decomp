@@ -6,8 +6,6 @@
 #include "dib_section.h"
 #include "paint_surface.h"
 
-#include "va.h"
-
 VA(0x0059f270, 0xa)
 t_image_buffer::t_image_buffer()
 {

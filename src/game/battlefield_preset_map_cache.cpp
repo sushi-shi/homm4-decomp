@@ -5,7 +5,6 @@
 #include "abstract_resource_cache.h"
 #include "battlefield_preset_map.h"
 #include "resource_traits.h"
-#include "va.h"
 
 class t_battlefield_preset_map_cache_data : public t_abstract_resource_cache_data<t_battlefield_preset_map_in_game>
 {

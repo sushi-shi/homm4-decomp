@@ -4,7 +4,6 @@
 
 #include "data_lock.h"
 #include "memory_manager.h"
-#include "va.h"
 
 #include <assert.h>
 

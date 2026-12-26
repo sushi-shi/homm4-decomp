@@ -25,8 +25,6 @@
 #include "window_paint_surface.h"
 #include "windows_rect.h"
 
-#include "va.h"
-
 #include <direct.h>
 #include <fcntl.h>
 #include <io.h>

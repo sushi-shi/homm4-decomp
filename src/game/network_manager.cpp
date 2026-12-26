@@ -16,7 +16,6 @@
 #include "network_peer.h"
 #include "owned_array.h"
 #include "streambuf_operators.h"
-#include "va.h"
 #include "zlib.h"
 
 VA(0x007a7580, 0xc9)

@@ -20,7 +20,6 @@
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"
-#include "va.h"
 
 extern t_external_string const k_text_cannot_see_cell; // stands in can_cast
 

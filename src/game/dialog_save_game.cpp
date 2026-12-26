@@ -12,8 +12,6 @@
 #include "standard_fonts.h"
 #include "text_edit_window.h"
 
-#include "va.h"
-
 #include <fstream>
 
 DATA(0x00ab9cb0)

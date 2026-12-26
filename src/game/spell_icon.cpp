@@ -7,7 +7,6 @@
 #include "enum_operators.h"
 #include "spell_properties.h"
 #include "string_pair.h"
-#include "va.h"
 
 #include <vector>
 

@@ -36,7 +36,6 @@
 #include "town.h"
 #include "town_prison_window.h"
 #include "town_properties.h"
-#include "va.h"
 
 #include <string>
 #include <vector>

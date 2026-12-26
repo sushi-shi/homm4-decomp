@@ -4,7 +4,6 @@
 
 #include "enum_operators.h"
 #include "script_expression_type_type_traits.h"
-#include "va.h"
 
 #include <assert.h>
 

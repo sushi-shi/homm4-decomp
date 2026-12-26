@@ -6,7 +6,6 @@
 
 #include "owned_array.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 namespace
 {

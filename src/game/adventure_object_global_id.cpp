@@ -5,7 +5,6 @@
 // Evidence: the game has a copy of k_pi here. Another header may have brought it.
 #include "screen_point.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x004fb5a0, 0x38)
 unsigned int read_adventure_global_id(std::streambuf& stream)

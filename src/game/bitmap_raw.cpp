@@ -5,7 +5,6 @@
 #include "convert_16_bit.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 DATA(0x0097d8f8)
 char const t_resource_traits<t_bitmap_raw_24>::prefix[] = "bitmap_raw";

@@ -2,8 +2,6 @@
 
 #include "scrollbar_bitmaps.h"
 
-#include "va.h"
-
 VA(0x0083caa0, 0x34b)
 t_scrollbar_bitmaps::t_scrollbar_bitmaps(t_bitmap_group_24 const& group)
 	: t_bitmap_group(group)

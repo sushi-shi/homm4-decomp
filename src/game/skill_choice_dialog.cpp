@@ -31,7 +31,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 #include "toggle_button.h"
-#include "va.h"
 
 #include "debug_message.h"
 

@@ -15,7 +15,6 @@
 #include "sound_cache.h"
 #include "sound_configurations.h"
 #include "stationary_adventure_object.h"
-#include "va.h"
 
 namespace
 {

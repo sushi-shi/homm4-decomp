@@ -13,7 +13,6 @@
 #include "network_manager.h"
 #include "simple_dialog.h"
 #include "streambuf_operators.h"
-#include "va.h"
 #include "zlib.h"
 
 DATA(0x00ac01a8)

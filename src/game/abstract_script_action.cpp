@@ -3,7 +3,6 @@
 #include "abstract_script_action.h"
 
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <algorithm>
 #include <assert.h>

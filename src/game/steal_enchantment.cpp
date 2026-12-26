@@ -16,7 +16,6 @@
 #include "missile_type.h"
 #include "replace_keywords.h"
 #include "spell_properties.h"
-#include "va.h"
 
 DATA(0x00acee08)
 static t_external_string const k_text_steal_enchantment("combat_action.steal_enchantment");

@@ -5,7 +5,6 @@
 #include "adventure_map.h"
 #include "player.h"
 #include "town_image_level.h"
-#include "va.h"
 
 t_adventure_map* t_adv_object_map_info::get_map() const
 {

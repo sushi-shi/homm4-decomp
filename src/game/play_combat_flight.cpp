@@ -14,7 +14,6 @@
 #include "options.h"
 #include "sound.h"
 #include "stationary_combat_object.h"
-#include "va.h"
 
 VA(0x007dd400, 0x281)
 t_play_combat_flight::t_play_combat_flight(t_combat_creature& creature, t_map_point_3d const& end,

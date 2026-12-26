@@ -8,7 +8,6 @@
 #include "player.h"
 #include "script_context.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x00826990, 0x40)
 bool t_script_display_text::read_from_map(std::streambuf& stream, int version)

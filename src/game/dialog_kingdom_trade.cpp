@@ -21,8 +21,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 t_bitmap_group_cache k_kingdom_trade_bitmaps("dialog.kindom_trade");
 DATA(0x00ab9318)
 static t_external_string const k_text_allies("allies.kingdom_trade");

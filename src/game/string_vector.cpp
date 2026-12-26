@@ -4,7 +4,6 @@
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 // Dead in retail (never read).
 DATA(0x0099563c)

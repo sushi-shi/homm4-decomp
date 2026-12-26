@@ -5,7 +5,6 @@
 #include "battlefield.h"
 #include "combat_creature.h"
 #include "options.h"
-#include "va.h"
 
 #include <assert.h>
 

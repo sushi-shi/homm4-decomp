@@ -3,7 +3,6 @@
 #include "bool_array.h"
 
 #include "streambuf_operators.h"
-#include "va.h"
 
 VA(0x0059f110, 0xc7)
 bool t_bool_array::read(std::streambuf& stream)

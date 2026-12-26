@@ -8,7 +8,6 @@
 #include <string.h>
 
 #include "get_application_guid.h"
-#include "va.h"
 
 void t_network_application_description::initialize(bool can_migrate_host)
 {

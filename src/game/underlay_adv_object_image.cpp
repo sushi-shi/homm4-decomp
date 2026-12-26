@@ -4,7 +4,6 @@
 
 #include "adv_object_image_visitor.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 // Retail bug: the opacity is lost, the ground is always drawn as if it were 15.
 VA(0x008c9550, 0x21)

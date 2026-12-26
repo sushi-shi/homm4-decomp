@@ -21,8 +21,6 @@
 #include "text_window.h"
 #include "tile_size.h"
 
-#include "va.h"
-
 namespace
 {
 	t_bitmap_group_cache k_thieves_guild_bitmaps("dialog.thieves_guild");

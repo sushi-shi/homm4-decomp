@@ -10,8 +10,6 @@
 #include "string_insensitive_compare.h"
 #include "text_edit_window.h"
 
-#include "va.h"
-
 static int const k_width = 300;
 static int const k_height = 50;
 

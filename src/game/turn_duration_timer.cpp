@@ -10,7 +10,6 @@
 #include "game_time.h"
 #include "standard_fonts.h"
 #include "text_window.h"
-#include "va.h"
 
 #include <iostream>
 

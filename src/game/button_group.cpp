@@ -2,8 +2,6 @@
 
 #include "button_group.h"
 
-#include "va.h"
-
 VA(0x005a29a0, 0x149)
 void t_button_group::add(t_toggle_button* button)
 {

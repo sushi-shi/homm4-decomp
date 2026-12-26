@@ -9,6 +9,7 @@
 #include <map>
 #include <vector>
 
+#include "abstract_adventure_map.h"
 #include "abstract_bitmap.h"
 #include "owned_ptr.h"
 #include "screen_point.h"
@@ -18,7 +19,6 @@
 #include "vector_set.h"
 
 class t_abstract_adv_object;
-class t_abstract_adventure_map;
 struct t_level_map_point_2d;
 struct t_map_point_2d;
 class t_obstacle_brush_layer_map;

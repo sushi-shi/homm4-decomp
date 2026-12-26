@@ -2,7 +2,6 @@
 #include "counted_animation.h"
 
 #include "battlefield.h"
-#include "va.h"
 
 VA(0x0063c4f0, 0x53)
 t_counted_animation::t_counted_animation(t_battlefield& battlefield)

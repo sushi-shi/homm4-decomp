@@ -10,8 +10,6 @@
 #include "handler.h"
 #include "minimum_maximum.h"
 
-#include "va.h"
-
 #include <algorithm>
 
 namespace

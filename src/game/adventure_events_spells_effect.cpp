@@ -13,7 +13,6 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
-#include "va.h"
 
 #include <assert.h>
 

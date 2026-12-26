@@ -2,8 +2,6 @@
 
 #include "material_values.h"
 
-#include "va.h"
-
 VA(0x00792010, 0x1b)
 t_material_values::t_material_values()
 	: t_static_vector<float, k_material_count>(1.0f)

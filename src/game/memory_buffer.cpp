@@ -6,7 +6,6 @@
 #include <string.h>
 
 #include "streambuf_operators.h"
-#include "va.h"
 
 static int const k_default_block_size = 0x10000;
 

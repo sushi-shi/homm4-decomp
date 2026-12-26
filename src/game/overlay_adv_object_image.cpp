@@ -4,7 +4,6 @@
 
 #include "adv_object_image_visitor.h"
 #include "streambuf_operators.h"
-#include "va.h"
 
 #include <algorithm>
 #include <assert.h>

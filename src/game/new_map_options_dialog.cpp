@@ -18,7 +18,6 @@
 #include "standard_fonts.h"
 #include "town_properties.h"
 #include "town_type.h"
-#include "va.h"
 
 #include <algorithm>
 

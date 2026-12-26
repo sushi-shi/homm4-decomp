@@ -7,8 +7,6 @@
 #include "paint_surface.h"
 #include "shared_ptr.h"
 
-#include "va.h"
-
 VA(0x00599ea0, 0xdd)
 t_bitmap_raw_window::t_bitmap_raw_window(t_cached_ptr<t_bitmap_raw_16> const& bitmap, t_screen_point point, t_window* parent,
                                          bool use_bitmap_origin)

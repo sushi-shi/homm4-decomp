@@ -15,7 +15,6 @@
 #include "transition_coordinates.h"
 #include "transition_mask.h"
 #include "transitions.h"
-#include "va.h"
 
 DATA(0x00a8d7b0)
 static t_external_string const k_default_map_name("default_map_name.misc");

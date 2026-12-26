@@ -11,8 +11,6 @@
 #include "sound.h"
 #include "window.h"
 
-#include "va.h"
-
 #include <stdlib.h>
 
 // The mouse has to rest for so many milliseconds before the help balloon appears.

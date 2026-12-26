@@ -20,8 +20,6 @@
 #include "replace_keywords.h"
 #include "standard_fonts.h"
 
-#include "va.h"
-
 #include <algorithm>
 #include <ctype.h>
 

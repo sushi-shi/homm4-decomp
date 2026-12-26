@@ -3,8 +3,6 @@
 
 #include "network_manager.h"
 
-#include "va.h"
-
 DATA(0x00ac00dc)
 static t_counted_ptr<t_network_manager> g_network_manager(new t_network_manager);
 

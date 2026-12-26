@@ -17,7 +17,6 @@
 #include "handler.h"
 #include "spell_actor_animation.h"
 #include "translation_animation.h"
-#include "va.h"
 
 // Pushes a creature some cells away from the side of it that the player points at.
 class t_spell_displacement : public t_combat_spell_single_target

@@ -10,13 +10,13 @@
 #include <vector>
 
 #include "adv_magi_eye.h"
+#include "adventure_map.h"
 #include "idle_processor.h"
 #include "override_input_handler.h"
 #include "owned_ptr.h"
 #include "player_color.h"
 #include "screen_point.h"
 #include "stationary_adventure_object.h"
-#include "va.h"
 
 enum t_tile_visibility;
 

@@ -7,7 +7,6 @@
 
 #include "animation_cache.h"
 #include "enum_operators.h"
-#include "va.h"
 
 namespace
 {

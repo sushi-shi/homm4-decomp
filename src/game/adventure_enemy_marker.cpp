@@ -15,8 +15,6 @@
 #include "player.h"
 #include "profile.h"
 
-#include "va.h"
-
 namespace
 {
 	class t_actual_enemy_data_view : public t_adventure_path_finder_enemy_data_view

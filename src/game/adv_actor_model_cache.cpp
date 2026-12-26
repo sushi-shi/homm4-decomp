@@ -13,7 +13,6 @@
 #include "resource_directory.h"
 #include "shared_ptr.h"
 #include "string_insensitive_compare.h"
-#include "va.h"
 
 // Evidence: the places of the asserts and the lengths of their conditions are those of the debug
 // build, the words are ours.

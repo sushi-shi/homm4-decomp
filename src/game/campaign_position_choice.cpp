@@ -5,8 +5,6 @@
 #include "enum_operators.h"
 #include "streambuf_operators.h"
 
-#include "va.h"
-
 // Evidence: Complete has a 1 here that no code reads. The compiler does not keep a constant of the
 // file that is only compared. It keeps one whose address is needed, as in put() of write(). The
 // campaign editor passes two bytes of it there. The name is ours.

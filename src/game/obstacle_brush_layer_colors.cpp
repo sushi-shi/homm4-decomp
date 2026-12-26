@@ -5,7 +5,6 @@
 #include "convert_16_bit.h"
 #include "elements_of.h"
 #include "enum_operators.h"
-#include "va.h"
 
 enum t_color_channel
 {

@@ -7,8 +7,6 @@
 #include "main_window.h"
 #include "popup_window.h"
 
-#include "va.h"
-
 #include <ctype.h>
 
 VA(0x00844b80, 0x15b)

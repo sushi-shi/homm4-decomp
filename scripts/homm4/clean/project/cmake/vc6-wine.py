@@ -15,7 +15,7 @@ also inside a response file, gets the name that Wine has for it: Z:\\home\\...
 The exact build. The result depends on more than the sources (docs/exact-build.md):
 
     folder names    the compiler sees C:\\Work\\game\\x.cpp and C:\\Work\\game\\x.h, links in a Wine prefix of the build
-    lines           most files are read from a copy with some lines more: cmake/exact-lines.tsv
+    lines           many files are read from a copy with some empty lines more: cmake/exact-lines.tsv
     clock           it stands still, for each source at the second of cmake/build-times.tsv
     lost functions  three objects get functions without code, which the linker drops again: cmake/stand-ins/gamespy.tsv
     C runtime       the linker runs on Microsoft's MSVCRT.DLL, all other tools on Wine's
@@ -140,12 +140,12 @@ def link_to(place: Path, target: Path) -> None:
 
 
 def copies(prefix: Path) -> dict[str, Path]:
-    """File of the source tree -> its copy with what cmake/exact-lines.tsv puts into it."""
+    """File of the source tree -> its copy with the empty lines of cmake/exact-lines.tsv."""
     table, found = ROOT / "cmake/exact-lines.tsv", {}
     for row in table.read_text().splitlines():
         if not row.startswith(("#", "file\t")):
-            name, line, insert = row.split("\t")
-            found.setdefault(name, []).append((int(line), insert))
+            name, line, empty = row.split("\t")
+            found.setdefault(name, []).append((int(line), int(empty)))
     made = {}
     for name, places in found.items():
         source, made[name] = ROOT / name, prefix.parent / "copies" / name
@@ -155,8 +155,8 @@ def copies(prefix: Path) -> dict[str, Path]:
         if made[name].is_file() and made[name].stat().st_mtime_ns >= newest:
             continue
         lines = source.read_bytes().split(b"\n")
-        for line, insert in reversed(places):
-            lines[line - 1:line - 1] = [b""] * int(insert) if insert.isdigit() else [b'#include "%s"' % insert.encode()]
+        for line, empty in reversed(places):
+            lines[line - 1:line - 1] = [b""] * empty
         made[name].parent.mkdir(parents=True, exist_ok=True)
         fresh = made[name].with_name(f"{made[name].name}.new")
         fresh.write_bytes(b"\n".join(lines))
@@ -188,7 +188,6 @@ def prepare(prefix: Path, msvc: Path, directx: Path, environment: dict[str, str]
                 continue
             for name in os.listdir(ROOT / folder):
                 link_to(drive / place / name, made.get(f"{folder}/{name}", ROOT / folder / name))
-        link_to(drive / GAME / "va.h", ROOT / "cmake/va.h")
         link_to(drive / "mssdk/include", directx / "include")
         link_to(drive / home() / "VC98/Include", msvc / "include")
         # A new server starts its services with the first program, which must not have a clock that stands still.

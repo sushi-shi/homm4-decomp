@@ -114,7 +114,6 @@
 #include "threat_footprint.h"
 #include "timed_window.h"
 #include "town.h"
-#include "va.h"
 
 inline t_combat_path_finder& t_battlefield::get_current_path_finder() const
 {
@@ -3094,10 +3093,10 @@ std::list<t_attackable_object*> t_battlefield::get_multi_attack_targets(t_combat
                                                                         int range, bool hits_friends, bool ignores_fire_resistance) const
 {
 	int                             size = attacker.get_footprint_size() + range * 2;
+	t_map_point_2d                  position = angle.position;
 	t_map_point_2d                  offset;
 	t_map_point_2d                  cell;
 	t_attackable_object*            other;
-	t_map_point_2d                  position = angle.position;
 	int                             arc = attacker.get_arc_attack();
 	std::list<t_attackable_object*> result;
 
@@ -3590,6 +3589,10 @@ void t_battlefield::select_next_creature()
 {
 	t_combat_creature*               creature = 0;
 	t_combat_creature_list::iterator position;
+	// Evidence: the debug build sets two bools here and four in the loop, so two of them are
+	// declared out here. Which two is our reading.
+	bool                             attacker_lives = false;
+	bool                             defender_lives = false;
 
 	assert(m_delayed_actions.empty());
 	assert(m_attacks.empty());
@@ -3599,8 +3602,9 @@ void t_battlefield::select_next_creature()
 		update_morale();
 	do
 	{
-		bool attacker_lives = false;
-		bool defender_lives = false;
+		attacker_lives = false;
+		defender_lives = false;
+
 		bool attacker_has_summoned = false;
 		bool defender_has_summoned = false;
 
@@ -4431,8 +4435,7 @@ void t_battlefield::get_impeded_angles(t_combat_creature const& creature, t_map_
 VA(0x00572630, 0x6d)
 void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 {
-	// Evidence: the debug build has an assertion here; the words are ours, a guess. Its end is
-	// another one than here: it calls the window once more in front of choose_action().
+	// Evidence: the debug build has an assertion here; the words are ours, a guess.
 	assert(m_combat_window);
 
 	bool attacker;
@@ -4453,6 +4456,9 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	set_buttons();
 	if (enabled)
 	{
+		// Evidence: the debug build compares a member of 4 bytes with two numbers here. That it is
+		// the state, and which two, is our reading.
+		assert(m_state == k_combat_state_player_turn || m_state == k_combat_state_remote_turn);
 		m_state = k_combat_state_turn_start;
 		choose_action();
 	}

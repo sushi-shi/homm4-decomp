@@ -12,7 +12,6 @@
 #include "pointer_cache.h"
 #include "string_pair.h"
 #include "table.h"
-#include "va.h"
 
 namespace
 {

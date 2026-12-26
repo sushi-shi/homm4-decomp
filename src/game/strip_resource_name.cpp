@@ -2,8 +2,6 @@
 
 #include "strip_resource_name.h"
 
-#include "va.h"
-
 VA(0x00879dd0, 0x174)
 std::string strip_extension(std::string name)
 {

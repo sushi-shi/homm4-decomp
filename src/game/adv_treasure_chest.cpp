@@ -22,7 +22,6 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 #include "treasure_chest_window.h"
-#include "va.h"
 
 namespace
 {

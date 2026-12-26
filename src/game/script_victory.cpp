@@ -6,7 +6,6 @@
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "player.h"
-#include "va.h"
 
 VA(0x00837990, 0x98)
 void t_script_win_game::do_action(t_adventure_map* map, t_player* player,

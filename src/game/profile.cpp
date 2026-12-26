@@ -5,8 +5,6 @@
 #include "format_string.h"
 #include "game_time.h"
 
-#include "va.h"
-
 #include <algorithm>
 #include <vector>
 #include <windows.h>

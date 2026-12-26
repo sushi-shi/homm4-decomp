@@ -13,7 +13,6 @@
 #include "creature_array.h"
 #include "creature_array_window.h"
 #include "external_string.h"
-#include "font.h"
 #include "foreign_creature_array_window_controls.h"
 #include "format_string.h"
 #include "handler.h"
@@ -27,8 +26,6 @@
 #include "text_window.h"
 #include "town.h"
 #include "town_window.h"
-
-#include "va.h"
 
 #include <assert.h>
 

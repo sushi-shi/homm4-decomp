@@ -4,8 +4,6 @@
 
 #include <windows.h>
 
-#include "va.h"
-
 struct t_signal::t_data
 {
 	HANDLE m_event;

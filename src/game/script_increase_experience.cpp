@@ -8,7 +8,6 @@
 #include "player.h"
 #include "script_action_execution_context.h"
 #include "script_increase_experience.h"
-#include "va.h"
 
 namespace
 {

@@ -6,7 +6,6 @@
 #include "creature_array.h"
 #include "creature_stack.h"
 #include "script_action_execution_context.h"
-#include "va.h"
 
 namespace
 {

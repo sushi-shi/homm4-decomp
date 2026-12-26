@@ -25,7 +25,6 @@
 #include "simulated_combat.h"
 #include "simulated_combat_creature.h"
 #include "threat_footprint.h"
-#include "va.h"
 
 namespace
 {

@@ -11,7 +11,6 @@
 #include "external_string.h"
 #include "replace_keywords.h"
 #include "spell_properties.h"
-#include "va.h"
 
 VA(0x007654b0, 0xcb)
 t_mirror_spell_action::t_mirror_spell_action(t_counted_ptr<t_combat_creature> creature, t_combat_spell* spell, int power)

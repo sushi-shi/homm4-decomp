@@ -2,8 +2,6 @@
 
 #include "artifact_effect_visitor.h"
 
-#include "va.h"
-
 VA(0x0054e5a0, 0x7)
 t_artifact_effect_visitor::~t_artifact_effect_visitor()
 {

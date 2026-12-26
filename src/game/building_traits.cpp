@@ -9,7 +9,6 @@
 #include "elements_of.h"
 #include "pointer_cache.h"
 #include "table.h"
-#include "va.h"
 
 namespace
 {

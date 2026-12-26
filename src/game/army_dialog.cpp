@@ -18,8 +18,6 @@
 #include "interface_help.h"
 #include "player.h"
 
-#include "va.h"
-
 #include <map>
 
 namespace
@@ -238,11 +236,18 @@ void t_army_dialog::validate_graveyard_drag_drop(
 	if (drag != 0)
 	{
 		t_creature_array_window* window; // of the army that lives
+		t_creature_array_window* grave_window;
 
 		if (m_main_army->is_graveyard())
+		{
 			window = m_army_window;
+			grave_window = m_creature_window;
+		}
 		else
+		{
 			window = m_creature_window;
+			grave_window = m_army_window;
+		}
 		if (drag->get_source_window() == data.window)
 		{
 			is_valid = true;
@@ -250,9 +255,15 @@ void t_army_dialog::validate_graveyard_drag_drop(
 		}
 		if (drag->get_drag_source() == window)
 		{
-			is_valid = drag->get_data()->is_dead() ? true : false;
+			if (drag->get_data()->is_dead())
+				is_valid = true;
+			else
+				is_valid = false;
 			return;
 		}
+		// Evidence: the debug build has the other window and an assertion here; its text and the
+		// names of the two windows are ours.
+		assert(drag->get_source_window() == grave_window);
 
 		t_creature_stack const& stack = (*data.window->get_army())[data.slot];
 

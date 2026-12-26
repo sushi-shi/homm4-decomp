@@ -22,7 +22,6 @@
 #include "simple_dialog.h"
 #include "spell_properties.h"
 #include "translation_animation.h"
-#include "va.h"
 
 DATA(0x00995730)
 static t_spell const k_summoning_spells[] = {

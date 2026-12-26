@@ -8,8 +8,6 @@
 #include "direct_device_context.h"
 #include "shared_ptr.h"
 
-#include "va.h"
-
 VA(0x007d7a30, 0x68)
 t_paint_surface::t_paint_surface(t_screen_point surface_origin, IDirectDrawSurface7* surface, t_screen_point window_origin,
                                  t_screen_rect const& screen_rect)

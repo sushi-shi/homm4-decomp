@@ -3,7 +3,6 @@
 #include "town_type_set.h"
 
 #include "streambuf_bitset.h"
-#include "va.h"
 
 int const k_town_type_set_version = 0;
 

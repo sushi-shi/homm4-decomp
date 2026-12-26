@@ -17,8 +17,6 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-#include "va.h"
-
 #include <assert.h>
 #include <limits>
 

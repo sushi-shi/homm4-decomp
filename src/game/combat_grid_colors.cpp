@@ -12,7 +12,6 @@
 #include "pointer_cache.h"
 #include "table.h"
 #include "terrain.h"
-#include "va.h"
 
 int const k_terrain_colors_count = k_terrain_subterranean + 1;
 // Behind the keyword and the alpha. Each has four columns: transparent or not, red, green and blue.

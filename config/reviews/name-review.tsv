@@ -50,7 +50,6 @@ function	t_combat_area_shader_map::get_bounds	include/game/combat_area_shader_ma
 function	t_combat_area_shader_map::get_cells	include/game/combat_area_shader_map.h	-
 function	t_combat_area_shader_map::get_colors	include/game/combat_area_shader_map.h	-
 function	t_combat_area_shader_map::is_empty	include/game/combat_area_shader_map.h	-
-function	t_combat_creature::get_creature_id	include/game/combat_creature.h	-
 function	t_combat_creature::get_guardian_robe	include/game/combat_creature.h	-
 function	t_combat_escape_data::get_position	include/game/combat_escape_data.h	-
 function	t_combat_escape_data::get_town_id	include/game/combat_escape_data.h	-
@@ -7424,7 +7423,6 @@ member	t_combat_creature::m_artifact_spell_cost	include/game/combat_creature.h	-
 member	t_combat_creature::m_battlefield	include/game/combat_creature.h	get_battlefield
 member	t_combat_creature::m_block_chance	include/game/combat_creature.h	set_block_chance
 member	t_combat_creature::m_cheating_state	include/game/combat_creature.h	-
-member	t_combat_creature::m_creature_id	include/game/combat_creature.h	-
 member	t_combat_creature::m_default_spell	include/game/combat_creature.h	get_default_spell
 member	t_combat_creature::m_defense_bonus	include/game/combat_creature.h	get_defense_bonus
 member	t_combat_creature::m_defense_factors	include/game/combat_creature.h	-

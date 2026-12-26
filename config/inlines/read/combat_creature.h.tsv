@@ -8,7 +8,7 @@ t_combat_creature::expend_shot()	bebf4ef06225	equal to 2002
 t_combat_creature::get_active_spells() const	7f2d1df68c84	equal to 2002
 t_combat_creature::get_ai_data() const	13eb9b120dfe	equal to 2002
 t_combat_creature::get_battlefield() const	6f6b5bf6f5af	equal to 2002
-t_combat_creature::get_creature_id() const	1c30729c15d1	only in Complete, no helper fits
+t_combat_creature::get_battlefield_id() const	1c30729c15d1	only in Complete, no helper fits
 t_combat_creature::get_edge_distance(const t_combat_object_base &) const	6468db9a26f8	equal to 2002
 t_combat_creature::get_effect_duration(t_spell) const	0b80321410a8	equal to 2002
 t_combat_creature::get_guardian_robe() const	205e1c9bca79	only in Complete, no helper fits

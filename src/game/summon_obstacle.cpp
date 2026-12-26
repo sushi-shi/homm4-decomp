@@ -175,7 +175,7 @@ void t_summon_obstacle::execute(t_combat_creature& caster)
 	// list comes one time in `total` too often and the last one too seldom: 6 and 4 times in 15 on
 	// grass, where each of the three should have 5. (A last one of weight 1 would never come, but
 	// no table has it: the weights are 5, 10, 20 and 30.)
-	int roll = m_battlefield.get_random()(total, 0, caster.get_creature_id(), k_combat_random_summon_obstacle);
+	int roll = m_battlefield.get_random()(total, 0, caster.get_battlefield_id(), k_combat_random_summon_obstacle);
 
 	for (std::list<t_obstacle_weight>::iterator iterator = choices.begin(); iterator != choices.end(); iterator++)
 	{

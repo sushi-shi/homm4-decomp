@@ -86,7 +86,7 @@ bool t_combat_target::write(std::streambuf& stream) const
 		stream << m_position;
 		break;
 	case k_combat_target_creature:
-		put<unsigned long>(stream, m_creature->get_creature_id());
+		put<unsigned long>(stream, m_creature->get_battlefield_id());
 		break;
 	case k_combat_target_object:
 		put<unsigned long>(stream, m_object->get_id());

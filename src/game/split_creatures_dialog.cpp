@@ -43,19 +43,18 @@ t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int sou
 
 	t_screen_rect          rect;
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
-	// the parent keeps it
-	t_bitmap_layer_window* background = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
+	// This dialog keeps the windows. Evidence: the frame of the debug build of 2002 has room for
+	// one pointer only for the background, the two models and the parent below.
+	t_window*              window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	std::string            text;
 
 	text = replace_keywords(k_text_title, "%creatures", get_traits(type).plural_name);
 	add_text(text, "title");
 
-	t_combat_model_window* model_window; // the parent keeps each of them
-
 	rect = m_bitmaps->find("left_box")->get_rect();
-	model_window = new t_combat_model_window(rect, this, type);
+	window = new t_combat_model_window(rect, this, type);
 	rect = m_bitmaps->find("right_box")->get_rect();
-	model_window = new t_combat_model_window(rect, this, type);
+	window = new t_combat_model_window(rect, this, type);
 	m_source_text = add_text(format_string("%i", m_total - m_dest_count), "source_number");
 	m_dest_text = add_text(format_string("%i", m_dest_count), "dest_number");
 
@@ -80,20 +79,21 @@ t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int sou
 	add_close_button(button, 0);
 
 	// The dialog opens above the mouse, but inside of its parent.
-	t_window*      parent = get_parent();
+	window = get_parent();
+
 	t_screen_rect  frame_rect = m_bitmaps->find("frame")->get_rect();
-	t_screen_point position = get_mouse_position(parent);
+	t_screen_point position = get_mouse_position(window);
 
 	position.y -= frame_rect.height();
 	position.x -= frame_rect.width() / 2;
 	if (position.x < 0)
 		position.x = 0;
-	if (position.x + frame_rect.width() > parent->get_width())
-		position.x = parent->get_width() - frame_rect.width();
+	if (position.x + frame_rect.width() > window->get_width())
+		position.x = window->get_width() - frame_rect.width();
 	if (position.y < 0)
 		position.y = 0;
-	if (position.y + frame_rect.height() > parent->get_height())
-		position.y = parent->get_height() - frame_rect.height();
+	if (position.y + frame_rect.height() > window->get_height())
+		position.y = window->get_height() - frame_rect.height();
 	frame_rect += position - frame_rect.top_left();
 	init(frame_rect);
 }

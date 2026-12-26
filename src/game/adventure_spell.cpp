@@ -583,7 +583,7 @@ bool t_adventure_frame::cast_town_gate(t_creature_array& army, int caster, t_spe
 
 	if (moved_army != 0)
 	{
-		moved_army->teleport(point);
+		moved_army->t_adventure_object::move(point);
 		moved_army->set_boat_type(k_town_none);
 		if (moved_army == m_selected_army)
 		{

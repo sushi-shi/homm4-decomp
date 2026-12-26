@@ -2,8 +2,8 @@
 #ifndef MP3_STREAM_H
 #define MP3_STREAM_H
 
+#include "abstract_sound.h"
 #include "owned_ptr.h"
-#include "sound.h"
 
 // Where the decoder takes the compressed data from.
 class t_mp3_data

@@ -1501,6 +1501,14 @@ copy, and the function moved to its next user. In the original it is a call, so 
   `t_abstract_combat_ai_spell_action`; there an inline function of the class needs the destructor.
 - **`N/N at MAX 100` is not the current score.** A function that falls through a header keeps its MAX. After a change of a header read
   `matched_functions` of the units in `build/objdiff/report/`, or `homm4 status functions --unit UNIT --below 100 --cur`.
+- **A class template is completed where a member function is declared with it as a parameter by value**, not only where a
+  member has its type. So the order of the declarations in a class shows in the debug build, too: in `t_army_list_window`
+  the members of `t_handler_1<t_army*>` stood behind those of `t_handler_1<int>`, as the data members lie, and 2002 has
+  them in front. With `set_double_click_handler` declared in front of `set_limit_handler`, where the alphabet puts it, they
+  stand as in 2002. Not measured: a result by value, a default argument that makes an object, a function that is no member.
+- **A header without initializers has no place by the numbers of 2002**, so the classes that it completes are its only
+  witness. `dialog_campaign.h` stood among the includes of its source by the alphabet; 2002 completes its classes behind
+  `t_sound`, so it was read behind `sound.h`.
 - **The classes of templates show the order of the includes.** In the debug build the members of `std::list<X>` stand in front of those
   of `std::vector<Y>` when the list was completed first. A member of that type, a base class, `::iterator` in a declaration or an
   inline function completes it. So the first of two lists that stand the wrong way round belongs to a header that is read earlier,

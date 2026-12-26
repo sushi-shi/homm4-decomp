@@ -2,8 +2,8 @@
 #ifndef WAVE_STREAM_H
 #define WAVE_STREAM_H
 
+#include "abstract_sound.h"
 #include "shared_array.h"
-#include "sound.h"
 
 class t_wave_stream : public t_sound_stream
 {

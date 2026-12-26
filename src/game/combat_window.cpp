@@ -1257,6 +1257,11 @@ static bool is_all_snow(t_battlefield_terrain_map& map, t_map_point_2d const& po
 {
 	t_map_point_2d position;
 	t_map_point_2d end;
+	// Chosen for the match, not proven: 2002 has 12 bytes in its frame here that nothing reads; the
+	// names are ours.
+	int            row;
+	int            column;
+	int            count;
 
 	position.row = point.row;
 	end.row = point.row + size;

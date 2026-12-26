@@ -1969,6 +1969,9 @@ void t_army::trigger_events()
 VA(0x005269a0, 0x95)
 bool t_army::trigger_event(t_army& army)
 {
+	// Chosen for the match, not proven: 2002 has 7 bytes here that nothing reads; the name is ours.
+	int count = 0;
+
 	if (m_is_graveyard)
 	{
 		t_player* player = army.get_owner();

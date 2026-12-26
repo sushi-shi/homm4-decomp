@@ -9,6 +9,7 @@
 #include <float.h>
 
 #include <limits>
+#include <string>
 
 #include "counted_object.h"
 

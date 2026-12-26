@@ -181,9 +181,46 @@ name; what that object needs goes to the end of the list. That gives the same or
     at chance until nearly the last error is gone: 303, 345, 328, 352, 387, and then 882.
   - So nothing speaks for or against a single function here: neither for one size of GameSpy's part, nor against six writers of actor_sequence,
     adv_actor_model_definition and adv_object_model that 2002 had.
-  - The first cut of the original's list is probably a function of 16 bytes without relocations in creature_stack, near our middle.
   - It is worth another try after a large correction of the list: a single sharp peak for the unknown number at GameSpy's place, with 0 to 110
     beside the 47, would show that everything else is right.
+- **The first cut of the original's sort can be read**, although our list has errors, and the next ones in part (26 December 2026, with
+  the list of our twenty-first image). LINK's sort cuts its list at the function in the middle, puts the smaller ones in front of it and
+  the larger ones behind it, and goes on with both parts. We looked for the functions at which the original cut, by how many of its
+  choices they explain.
+  - With the best set of cuts 484 of 752 choices come out right, without cuts given 291.
+  - Control 1: the same search on shuffled choices reaches 288, 316 and 306 in three tries.
+  - Control 2: with 300 of our own entries hidden and our own choices as the answer, the true cuts give 481 and 493 in two tries.
+
+  | part of the list | the function in its middle | our middle stands in | lead | found by | how sure |
+  |---|---|---|---:|---:|---|
+  | the whole list | 16 bytes, no relocation | creature_stack | 84 | 10 of 12 | sure |
+  | larger than that | 26 bytes, 4 relocations: an exception part | dialog_caravan_initial | 20 | 7 of 12 | very likely |
+  | between 26/4 and about 250 bytes | 48 bytes, no relocation | dialog_caravan_view | 33 | 5 of 12 | very likely |
+  | between 26/4 and 48/0 | 32 bytes, no relocation | bitmap_layer_cache | 15 | 8 of 12 | likely |
+  | larger than 26/4 | about 250 bytes: 254/14, 256/0 and 240/15 fit alike | hero | 1 | | the size only |
+  | between 32/0 and 48/0 | 32 to 34 bytes: 33/0, 33/3 and 34/1 fit alike | campaign_file_header | 0 | | the size only |
+  | between 48/0 and about 250 bytes | 64 bytes, 1 relocation | hire_hero_dialog | 13 | 1 of 12 | not proven |
+  | between 48/0 and 64/1 | 60 to 63 bytes | creature_stack | 3 | | not proven |
+  | between 16/0 and 26/4 | 26/4, 16/1 and 21/3 fit alike | adventure_frame | 1 | | not proven |
+  | smaller than 16/0, larger than 250 bytes | | | | | not readable |
+
+  26/4 means 26 bytes and 4 relocations. The lead says how much worse the choices fit with the next best function in that place (a
+  difference of logarithms of the likelihood). It is taken from the best of 12 independent searches and holds only if the other cuts of that
+  search are right. "Found by" counts the searches that had this function in this place. In control 2, where the other cuts were known, every
+  function that led by 6 or more was the true one, except one: 160/7 instead of 160/8. Both tries there had the same cuts, so this
+  is one example and no rule.
+
+  **Not proven is the place.** The table names the object in which the middle stands in our list. The original had other entries, so its
+  middle can stand some hundred entries away. The nearest exception parts of 26 bytes with 4 relocations, for example, stand 130 entries
+  before our second middle, in dialog_caravan_creation, and 79 behind it, in abstract_town. A function that is found should bring these
+  cuts nearer; that is a test for it, but no search.
+- **The calculation of LINK's choices agrees with the stock LINK**, with entries that we add as well: image 21 with 22 invented functions at
+  7 places, and without our own `name_rest_imports`, gave the calculated copy in 752 of 752 groups, those included that are not the
+  original's. The 22 were only a test and are not in the repository.
+- **A complete list was not found.** The best one with invented entries only has 428 of 752 right. With 27 cuts assumed, which no entry of the
+  list makes, it is 613. These two searches were not tried on shuffled choices, so how much of that is mere fitting is not known. The list
+  with 428 is cut first at 160/0 and not at 16/0, so it is no support for the table. We stopped there on 26 December 2026; whether a
+  complete list exists is open.
 - **The libraries and the kinds of entry are complete.** LINK's own log of our eleventh image names every choice it made, and our
   calculation gives 882 of 882. With one entry of a library left out it gives 362 to 378. So LINK's list holds sections of code only:
   no strings, tables of virtual functions or type descriptions, and nothing for the 204 imports of Windows' libraries.

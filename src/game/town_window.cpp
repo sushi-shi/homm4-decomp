@@ -588,6 +588,8 @@ t_town_window::t_town_window(t_town* town, t_army* army, t_adventure_frame* fram
 	t_bitmap_layer const*       layer;
 	// Evidence: the debug build stores the window in a local.
 	t_bitmap_layer_window*      border;
+	// Chosen for the match, not proven: 2002 has 4 bytes here that nothing reads; the name is ours.
+	int                         i;
 
 	close_active_sounds();
 	m_temporary_army = new t_army;

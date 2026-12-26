@@ -185,7 +185,7 @@ struct _SHI_Pool
 	unsigned long free_size;
 	unsigned long unknown_4c;
 	unsigned long unknown_50;
-	void* (__fastcall* allocate_small)(t_pool* pool, unsigned long flags, unsigned long size);
+	void* (__fastcall* allocate_small)(t_pool* pool, unsigned int flags, unsigned long size);
 	t_pool* next;                   /* in the list of the task */
 	union
 	{
@@ -330,7 +330,7 @@ int __fastcall _shi_walkPool(t_pool* pool, t_pool_entry* entry, int check, int f
 int __fastcall shi_isBlockInUseSmall(t_pool* pool, void* block);
 int __fastcall _shi_isBlockInUseFS(t_page* page, t_pool* pool, void* block);
 
-void* __fastcall shi_allocSmallSize(t_pool* pool, unsigned long flags, unsigned long size);
+void* __fastcall shi_allocSmallSize(t_pool* pool, unsigned int flags, unsigned long size);
 
 /* pool */
 t_pool* __stdcall MemPoolInit(unsigned int flags);

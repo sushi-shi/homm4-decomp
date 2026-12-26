@@ -3,7 +3,7 @@ name	hash	note
 t_combat_reader::get_battlefield()	7f6ab16f3c7d	equal to 2002
 t_combat_reader::get_stream()	3d655df1cd78	equal to 2002
 t_combat_reader::get_version() const	8c019a162144	Complete's own
-t_combat_reader::t_combat_reader(t_battlefield &, std::streambuf &, unsigned short)	627133446d34	tried 2026-12-25: the version of the saved combat is Complete's; compiled without it: both calls, left 1 byte, another register; untried: none
+t_combat_reader::t_combat_reader(t_battlefield &, std::streambuf &, unsigned short)	627133446d34	tried 2026-12-26: four classes with the members battlefield, vector, stream (references or pointers, by the list of members or in the body, the vector named or not) without the version of Complete: all have their two calls at 2e and 44, 2002 at 2a and 40. The part behind the first call agrees; in front of it 2002 has 4 bytes less, as long as the lea and push of the allocator, but the map has the vector with the constructor that takes one; untried: none; before: tried 2026-12-25: the version of the saved combat is Complete's; compiled without it: both calls, left 1 byte, another register; untried: none
 t_combat_writer::get_battlefield()	f1c6704615dc	equal to 2002
 t_combat_writer::get_stream()	794bb7c7eff2	equal to 2002
 t_combat_writer::t_combat_writer(const t_battlefield &, std::streambuf &)	1e70a141a1de	one line on its members; nothing written out

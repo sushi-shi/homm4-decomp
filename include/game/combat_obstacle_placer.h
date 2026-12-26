@@ -11,7 +11,7 @@
 #include <string>
 #include <vector>
 
-#include "combat_header_table.h"
+#include "combat_header_obstacle_data.h"
 #include "isometric_map.h"
 #include "map_point_2d_list.h"
 #include "map_rect_2d.h"

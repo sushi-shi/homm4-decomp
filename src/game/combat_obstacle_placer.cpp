@@ -11,6 +11,7 @@
 #include "battlefield.h"
 #include "battlefield_size.h"
 #include "combat_context.h"
+#include "combat_header_table.h"
 #include "combat_obstruction_finder.h"
 #include "combat_start_position.h"
 #include "combat_window.h"

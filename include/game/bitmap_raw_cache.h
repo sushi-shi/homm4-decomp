@@ -4,6 +4,7 @@
 
 #include <string>
 
+#include "abstract_resource_cache.h"
 #include "bitmap_raw.h"
 #include "cached_ptr.h"
 
@@ -20,5 +21,21 @@ public:
 	}
 	t_bitmap_raw_cache(std::string const& name);
 };
+
+// Evidence: its name is a global one, where t_scaled_bitmap_raw_cache_data stands in the unnamed
+// namespace of the source. So do the classes of all other caches that a source keeps for itself,
+// and bitmap_group_cache.h, of which this is a copy, has its class in the header.
+class t_bitmap_raw_cache_data : public t_abstract_resource_cache_data<t_bitmap_raw_16>
+{
+public:
+	t_bitmap_raw_cache_data(std::string const& name)
+		: t_abstract_resource_cache_data<t_bitmap_raw_16>(name)
+	{
+	}
+
+protected:
+	virtual char const*      get_prefix() const;
+	virtual t_bitmap_raw_16* do_read(std::streambuf& stream, t_progress_handler* handler);
+}; // SIZE(t_bitmap_raw_cache_data, 0x48)
 
 #endif

@@ -16,41 +16,15 @@
  *
  * With VC6_FEED the first pass does not run: a copy of this DLL stands in its place and does nothing.
  *
- * places.h is made by homm4.vc6.shim from the table of places: this file holds no address. A hook goes in only
- * where the expected bytes stand.
+ * places.h is made by homm4.vc6.shim from the table of places: this file holds no address (hook.h).
  */
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
+#include "hook.h"
 #include "places.h"
 
-typedef int (__stdcall *Invoke)(int, char **, int);
-typedef int (__stdcall *Abort)(int);
-typedef unsigned char Byte;
-typedef unsigned long Dword;
-
-static Byte *real;
 static FILE *trace, *flow, *registers, *ranks;
 static Dword more;
 
-#define DWORD_AT(base, offset) (*(Dword *)((Byte *)(base) + (offset)))
-#define SHORT_AT(base, offset) (*(short *)((Byte *)(base) + (offset)))
-
-static int fail(const char *what, const char *which)
-{
-    printf("shim: %s %s\n", what, which);
-    fflush(stdout);
-    return 1;
-}
-
 /* ---- the events of the inline pass --------------------------------------------------------------------------- */
-
-/* The registers as `pushfd; pushad` leave them, where the code goes on, and the stack above. */
-typedef struct { Dword edi, esi, ebp, esp, ebx, edx, ecx, eax, flags, resume, stack[1]; } Registers;
-
-#define STACK(r, offset) ((r)->stack[(offset) / 4])
 
 /* A function symbol: name, cost, two words of flags. The record of a function of another unit ends before the cost. */
 static void symbol(const Byte *s)
@@ -934,16 +908,6 @@ static void __cdecl forceExit(Registers *r)
 
 /* ---- hooks --------------------------------------------------------------------------------------------------- */
 
-typedef void (__cdecl *Handler)(Registers *);
-
-typedef struct {
-    const char *name;
-    Dword rva;
-    int size;                                   /* of the whole instructions that the jump covers */
-    const char *bytes, *mask;                   /* mask: 0 where an address stands */
-    Handler handler;
-} Hook;
-
 static const Hook inlineHooks[] = {
     {HOOK_inlineRoot, onRoot},
     {HOOK_inlineCallTuple, onCall},
@@ -996,44 +960,6 @@ static const Hook rankHooks[] = {
     {HOOK_compareOperandRanks, onCompared},
 };
 
-static void relative(Byte *at, Byte opcode, const Byte *to)
-{
-    at[0] = opcode;
-    *(long *)(at + 1) = (long)(to - (at + 5));
-}
-
-/* place: jmp stub.  stub: push rest; save; handler(registers) for each; restore; ret.  rest: the instructions that stood
- * at the place; jmp back. A handler can change the registers, and with `resume` where the code goes on. */
-static int install(const Hook *hook, Handler first, Handler second)
-{
-    static const Byte save[] = {0x9c, 0x60}, argument[] = {0x54}, drop[] = {0x83, 0xc4, 0x04}, restore[] = {0x61, 0x9d, 0xc3};
-    Byte *place = real + hook->rva, *stub, *at;
-    Handler handlers[2];
-    Dword old;
-    int i;
-    for (i = 0; i < hook->size; ++i)
-        if (hook->mask[i] && place[i] != (Byte)hook->bytes[i])
-            return fail("other bytes at", hook->name);
-    at = stub = (Byte *)VirtualAlloc(0, 64, MEM_COMMIT, PAGE_EXECUTE_READWRITE);
-    if (!stub || !VirtualProtect(place, hook->size, PAGE_EXECUTE_READWRITE, &old))
-        return fail("no memory for", hook->name);
-    handlers[0] = first, handlers[1] = second;
-    *at++ = 0x68, at += 4;
-    memcpy(at, save, sizeof save), at += sizeof save;
-    for (i = 0; i < 2; ++i) {
-        if (!handlers[i]) continue;
-        memcpy(at, argument, sizeof argument), at += sizeof argument;
-        relative(at, 0xe8, (const Byte *)handlers[i]), at += 5;
-        memcpy(at, drop, sizeof drop), at += sizeof drop;
-    }
-    memcpy(at, restore, sizeof restore), at += sizeof restore;
-    *(Dword *)(stub + 1) = (Dword)at;
-    memcpy(at, place, hook->size), at += hook->size;
-    relative(at, 0xe9, place + hook->size);
-    relative(place, 0xe9, stub);
-    return 0;
-}
-
 static const Hook forceHooks[] = {
     {HOOK_nextFunction, forceNext},
     {HOOK_inlineRoot, forceCost},
@@ -1054,8 +980,6 @@ static const Hook forceHooks[] = {
     {HOOK_tailMergeTest, forceFall},
     {HOOK_exitCopyTest, forceExit},
 };
-
-#define COUNT(hooks) ((int)(sizeof hooks / sizeof *hooks))
 
 static int forced[COUNT(forceHooks)];           /* those that stand already, in front of a trace */
 
@@ -1114,18 +1038,6 @@ static int copyStreams(const char *variable, int argc, char **argv, int save)
     return 0;
 }
 
-static int load(void)
-{
-    char path[MAX_PATH];
-    HMODULE self = GetModuleHandleA("C2.DLL");
-    if (real) return 0;
-    if (!self || !GetModuleFileNameA(self, path, sizeof path - 8) || !strrchr(path, '\\'))
-        return fail("cannot find", "C2.DLL");
-    strcpy(strrchr(path, '\\') + 1, "C2_real.dll");
-    real = (Byte *)LoadLibraryA(path);
-    return real ? 0 : fail("cannot load", path);
-}
-
 static HINSTANCE self;
 
 BOOL WINAPI DllMain(HINSTANCE instance, DWORD why, LPVOID reserved)
@@ -1147,7 +1059,7 @@ int __stdcall InvokeCompilerPass(int argc, char **argv, int last)
     int i, k, code;
     if (isFirstPass())
         return 0;
-    if (load() || copyStreams("VC6_SAVE", argc, argv, 1) || copyStreams("VC6_FEED", argc, argv, 0))
+    if (load("C2.DLL") || copyStreams("VC6_SAVE", argc, argv, 1) || copyStreams("VC6_FEED", argc, argv, 0))
         return 2;
     if (GetEnvironmentVariableA("VC6_BREAK", name, sizeof name)) {
         for (i = k = 0; i < argc; ++i)
@@ -1172,5 +1084,5 @@ int __stdcall InvokeCompilerPass(int argc, char **argv, int last)
 
 int __stdcall AbortCompilerPass(int code)
 {
-    return isFirstPass() || load() ? 0 : ((Abort)GetProcAddress((HMODULE)real, "_AbortCompilerPass@4"))(code);
+    return isFirstPass() || load("C2.DLL") ? 0 : ((Abort)GetProcAddress((HMODULE)real, "_AbortCompilerPass@4"))(code);
 }

@@ -19,56 +19,74 @@ from pathlib import Path
 
 from homm4.compile import cc
 from homm4.core import wine
-from homm4.core.project import ROOT, SPEC, find_ci, sources, toolchain
+from homm4.core.project import ROOT, sources, toolchain
 from homm4.vc6 import places
 
-SOURCE = ROOT / "tools/vc6/shim.c"
+SOURCES = ROOT / "tools/vc6"
 UNITS = places.OUT / "units"
 STREAMS = ("ilin", "ilgl", "ilsy", "ilex")
 
 
-def header(compiler: str) -> str:
-    """places.h: PLACE_x is an address in C2.DLL, HOOK_x the first fields of a Hook."""
+def hook(name: str, rva: int, pattern: str) -> str:
+    """The first fields of a Hook in C; `pattern` as in places.tsv."""
+    data = [pattern[i:i + 2] for i in range(0, len(pattern), 2)]
+    return (f'"{name}", {rva:#x}, {len(data)}, "{"".join("\\x" + ("00" if byte == ".." else byte) for byte in data)}", '
+            f'"{"".join("\\0" if byte == ".." else "\\1" for byte in data)}"')
+
+
+def header(compiler: str, dll: str) -> str:
+    """places.h: PLACE_x is an address in the DLL, HOOK_x the first fields of a Hook."""
     lines = ["/* Made by homm4.vc6.shim from the table of places. */"]
-    for (dll, name), found in places.places(compiler).items():
-        if dll != "C2.DLL":
-            continue
-        lines.append(f"#define PLACE_{name} {found.rva:#x}")
-        if found.kind == "hook" and not found.relative:
-            data = [found.bytes[i:i + 2] for i in range(0, len(found.bytes), 2)]
-            lines.append(f'#define HOOK_{name} "{name}", {found.rva:#x}, {len(data)}, '
-                         f'"{"".join("\\x" + ("00" if byte == ".." else byte) for byte in data)}", '
-                         f'"{"".join("\\0" if byte == ".." else "\\1" for byte in data)}"')
+    for (owner, name), found in places.places(compiler).items():
+        if owner == dll:
+            lines.append(f"#define PLACE_{name} {found.rva:#x}")
+            if found.kind == "hook" and not found.relative:
+                lines.append(f"#define HOOK_{name} {hook(name, found.rva, found.bytes)}")
     return "\n".join(lines) + "\n"
 
 
-def _key(compiler: str) -> str:
-    return "".join(f"{hashlib.sha256(text).hexdigest()}\n" for text in
-                   (SOURCE.read_bytes(), Path(__file__).read_bytes(), header(compiler).encode()))
+def texts(compiler: str, source: str, dll: str, **more: str) -> dict[str, str]:
+    """What the DLL is compiled from: a source of tools/vc6 and its headers, by the names that it includes them under."""
+    return {"shim.c": (SOURCES / source).read_text(), "hook.h": (SOURCES / "hook.h").read_text(),
+            "places.h": header(compiler, dll)} | {f"{name}.h": text for name, text in more.items()}
 
 
-def overlay(compiler: str) -> Path:
-    """CL.EXE of the copied toolchain, made when it is missing or old."""
-    folder = places.OUT / compiler / "bin"
-    record, key = folder / "shim.key", _key(compiler)
-    if record.is_file() and record.read_text() == key:
-        return folder / "CL.EXE"
+def key(made_from: dict[str, str]) -> str:
+    return "".join(f"{hashlib.sha256(text.encode()).hexdigest()}\n" for text in (*made_from.values(), Path(__file__).read_text()))
+
+
+def make(folder: Path, compiler: str, dll: str, made_from: dict[str, str]) -> bool:
+    """Copy the toolchain into the folder, with the compiled texts in the place of a DLL and the real one beside it. False: that is
+    there already."""
+    record = folder / "shim.key"
+    if record.is_file() and record.read_text() == key(made_from):
+        return False
     shutil.rmtree(folder, ignore_errors=True)
     folder.mkdir(parents=True)
     for path in (toolchain(compiler) / "bin").iterdir():
         if path.suffix.lower() == ".dll" or path.name.lower() == "cl.exe":
-            shutil.copyfile(path, folder / ("C2_real.dll" if path.name.lower() == "c2.dll" else path.name.upper()))
-    (folder / "places.h").write_text(header(compiler))
-    shutil.copyfile(SOURCE, folder / "shim.c")
+            real = path.name.lower() == dll.lower()
+            shutil.copyfile(path, folder / (f"{Path(dll).stem}_real.dll" if real else path.name.upper()))
+    for name, text in made_from.items():
+        (folder / name).write_text(text)
     wine.tool("cl.exe", ["/c", "/O1", "/W3", "/MT", "/Foshim.obj", "shim.c"], folder / "shim.obj")
-    wine.tool("link.exe", ["/dll", "/out:C2.DLL", "/export:_InvokeCompilerPass@12", "/export:_AbortCompilerPass@4",
-                           "shim.obj"], folder / "C2.DLL")
-    back = folder.parent / "back"
-    shutil.rmtree(back, ignore_errors=True)
-    shutil.copytree(folder, back)
-    for name in ("C1.DLL", "C1XX.DLL"):
-        shutil.copyfile(folder / "C2.DLL", back / name)
-    record.write_text(key)
+    wine.tool("link.exe", ["/dll", f"/out:{dll}", "/export:_InvokeCompilerPass@12", "/export:_AbortCompilerPass@4", "shim.obj"],
+              folder / dll)
+    record.write_text(key(made_from))
+    return True
+
+
+def overlay(compiler: str) -> Path:
+    """CL.EXE of the copied toolchain, made when it is missing or old, and beside its folder the copy without a first pass."""
+    folder = places.OUT / compiler / "bin"
+    back, half = folder.with_name("back"), folder.with_name("back.new")
+    if make(folder, compiler, "C2.DLL", texts(compiler, "shim.c", "C2.DLL")) or not back.is_dir():
+        for old in (back, half):
+            shutil.rmtree(old, ignore_errors=True)
+        shutil.copytree(folder, half)
+        for name in ("C1.DLL", "C1XX.DLL"):
+            shutil.copyfile(folder / "C2.DLL", half / name)
+        half.rename(back)
     return folder / "CL.EXE"
 
 
@@ -90,20 +108,19 @@ def direct(unit: str) -> bytes:
 
 def wanted(unit: str) -> str:
     """The key of the unit's streams and traces as the sources stand: that of its object, and the shim."""
-    return cc.wanted(unit, cc.flags_of(unit)) + _key(sources()[unit].compiler)
+    return cc.wanted(unit, cc.flags_of(unit)) + key(texts(sources()[unit].compiler, "shim.c", "C2.DLL"))
 
 
 def capture(unit: str) -> Path:
     """The folder with the streams and the trace of a unit, brought up to date."""
     folder = UNITS / unit
-    record = folder / "key"
-    key = wanted(unit)
-    if record.is_file() and record.read_text() == key:
+    record, now = folder / "key", wanted(unit)
+    if record.is_file() and record.read_text() == now:
         return folder
     record.unlink(missing_ok=True)
     data = compile_with(unit, folder / "traced.obj", VC6_SAVE="il", VC6_TRACE="trace.txt",
                         VC6_FLOW="flow.txt", VC6_REGISTERS="registers.txt", VC6_RANKS="ranks.txt")
     if data != direct(unit):
         raise SystemExit(f"[vc6] {unit}: the traced compiler makes another object")
-    record.write_text(key)
+    record.write_text(now)
     return folder

@@ -1,0 +1,12 @@
+# Two blocks of adjustors in the original, written by hand: the class of the one, and that of one behind it. `homm4 order --states` reads it.
+#
+# An adjustor of a base stands in the block of the first class that needs it, and nothing in its name tells which class that is. Its place
+# in the original, or that LINK merged it there, tells which of two blocks came first. The deleting destructors tell the rest by themselves.
+unit	block	behind
+adv_artifact_pile	t_stationary_adventure_object	t_adv_artifact_pile
+adventure_ai	t_town_list	t_ai_army
+adventure_ai	t_ai_army	t_value_pathfinding_subject
+adventure_ai	t_value_pathfinding_subject	?$t_bound_handler_1@Vt_creature_array_wrapper@@ABUt_adv_map_point@@@
+castle_gate	t_attackable_obstacle	t_castle_gate
+placed_event_trigger	t_stationary_adventure_object	t_placed_event_trigger
+placed_event_trigger	t_stationary_adventure_object	t_placed_event_base

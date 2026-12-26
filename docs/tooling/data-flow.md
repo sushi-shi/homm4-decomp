@@ -270,13 +270,22 @@ it, for a note that is settled or was wrong. `homm4 inlines --repeats` looks for
                                       \--> inlines-state.tsv (every function: equal, differs, not in 2002)
 ```
 
+The order inside a unit that follows from the compiler's memory, `homm4 order --states`. Nothing reads its table, and no source is changed:
+
+```
+ link/heroes4.exe  .map  gen/link_view.exe ------> order/places.tsv  order/checksums.tsv --+
+ vc6/adjustor-blocks.tsv ------------------------------------------------------------------+--> order/states.tsv
+ tools/vc6/memory.c --> vc6/COMPILER/memory/ --+                                           |
+ src/  include/  units.toml -------------------+--> vc6/memory/UNIT/ --> tools/vc6/heap.c -+
+```
+
 And what `homm4 vc6` makes to look into the compiler ([its documents](../vc6/README.md)):
 
 ```
  vc6/builds.toml  vc6/names.tsv
  the DLLs of the toolchains -------- vc6 places --> vc6/COMPILER/places.tsv
                                                       |
- tools/vc6/shim.c --------------------------------> vc6/COMPILER/bin/      a copy of the compiler with the shim
+ tools/vc6/shim.c  hook.h ------------------------> vc6/COMPILER/bin/      a copy of the compiler with the shim
                                                       |
  src/  include/  units.toml ----------------------> vc6/units/UNIT/        its intermediate files and a trace
                                                       |
@@ -328,7 +337,8 @@ table does not say what one expects:
   deleted; none of them reaches `objdiff/`. `vc6 predict-inline` also reads our object and `raw/`, as `sema` does.
 - **`order` ends in text.** A function of ours that stands elsewhere than in the executable was defined in another place, or
   an inline function has another first user. Without a unit it prints one line for each unit that differs and the sums
-  by cause; with units it shows each function and its neighbours in both.
+  by cause; with units it shows each function and its neighbours in both. `order --states` ends in a table that nothing reads
+  ([what it is worth](../matching/README.md#a-state-of-the-compiler)).
 - An output is written only when its bytes change, and ninja then stops there (`restat`).
 
 ## Two graphs

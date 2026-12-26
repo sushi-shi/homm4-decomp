@@ -253,6 +253,13 @@ writeLongNumber	C1XX.DLL	function	0x2373d	80 and a dword
 writeWord	C1XX.DLL	function	0x748e	one byte, or 80 and a word
 writeType	C1XX.DLL	function	0x1ac94	the type operand of a tuple
 writeIntegerConstant	C1XX.DLL	function	0x1b8a7	the value of a constant
+heaps	C1XX.DLL	data	0xe77f0	the heaps of the first pass, 32 bytes each: next free byte, limit, start. All that it knows lies in the first one
+pools	C1XX.DLL	data	0xdddc0	ten pools for small records, 16 bytes each: next free byte, bytes left. A pool takes its blocks from the first heap
+refillPool	C1XX.DLL	hook	0x101d	take a new block for the pool ECX; the argument is the size of the request that found no room
+takeFromHeap	C1XX.DLL	hook	0x13ca	take bytes from the heap ECX
+takeFromPool	C1XX.DLL	hook	0x16711	take bytes from the pool ECX
+copyToHeap	C1XX.DLL	hook	0x3275c	take bytes from the heap ECX and copy something there
+identifierRead	C1XX.DLL	hook	0x3461	the scanner has read an identifier: EDI its place in the block of the source file, EBP its length
 emitTuple	C1.DLL	function	0xea0a	write one tuple and count it
 tupleCount	C1.DLL	data	0x681dc	tuples of the body at hand
 tupleFormats	C1.DLL	data	0x5328c	as in C1XX.DLL

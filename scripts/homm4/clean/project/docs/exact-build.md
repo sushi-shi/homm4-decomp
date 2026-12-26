@@ -44,9 +44,13 @@ although the code there is the same.
   The usual build has two small files in [src/libraries](../src/libraries).
 - **A few C files.** The original was linked with the network library of
   GameSpy, but never calls it, so only some data of it is left. The files
-  `gamespy_*.c` in [src/game](../src/game) have that data. The rest of them
-  is a placeholder: it only names what the lost functions called, because the
-  linker counts such names. Only the exact build has these files.
+  `gamespy_*.c` in [src/game](../src/game) have that data. The lost functions
+  still count while the linker works: it loads what they name, and it chooses
+  among equal functions from a list in which they stand. So the exact build
+  puts them into three of these files without code, by
+  [a table](../cmake/stand-ins/gamespy.tsv) of names and lengths. Which other
+  files of the library there were is not known. `gamespy_rest_1.c` stands for
+  them and only names what they called. Only the exact build has these files.
 
 ## Changes after the link
 

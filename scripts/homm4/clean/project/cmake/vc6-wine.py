@@ -17,6 +17,7 @@ The exact build. The result depends on more than the sources (docs/exact-build.m
     folder names    the compiler sees C:\\Work\\game\\x.cpp and C:\\Work\\game\\x.h, links in a Wine prefix of the build
     lines           most files are read from a copy with some lines more: cmake/exact-lines.tsv
     clock           it stands still, for each source at the second of cmake/build-times.tsv
+    lost functions  three objects get functions without code, which the linker drops again: cmake/stand-ins/gamespy.tsv
     C runtime       the linker runs on Microsoft's MSVCRT.DLL, all other tools on Wine's
 
 Under load Wine sometimes loses a run without a word: success without the file, or failure without text. Only such a run is repeated.
@@ -274,6 +275,10 @@ def main() -> int:
         if code == 0 and not written:
             print(f"vc6-wine: {TOOLS[tool]} wrote no {', '.join(map(str, expected))}", file=sys.stderr)
             return 1
+    if code == 0 and tool == "cl" and expected and exact and Path(given[-1]).parent == ROOT / "src/game" and given[-1].endswith(".c"):
+        sys.path.insert(0, str(ROOT / "tools"))
+        from heroes4 import placeholders
+        placeholders.add(expected[0], ROOT / "cmake/stand-ins/gamespy.tsv")
     if code == 0 and tool == "cl" and expected:
         write_depfile(expected[0], Path(given[-1]), [Path(argument[2:]) for argument in given if argument.startswith(("-I", "/I"))])
     return code

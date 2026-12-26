@@ -5,6 +5,7 @@
     config/retail/*.tsv ----------------->  cmake/*.tsv
     the executable ---------------------->  cmake/pictures.tsv, the format of each picture without the picture
     stand-ins.tsv  relocs.tsv  names ---->  cmake/stand-ins/, where in the original they lie and what refers to what
+    gamespy.tsv ------------------------->  cmake/stand-ins/gamespy.tsv
     scripts/homm4/core ------------------>  tools/heroes4/
 
 None of them holds a part of the original: SmartHeap and the pictures come out of the reader's own executable.
@@ -25,7 +26,7 @@ from homm4.core.project import ROOT, SPEC, includes, sources
 
 WRITTEN = "Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost."
 #: What the tools of the source branch take over from ours, and how the package is called there.
-CORE, PACKAGE = ("coff", "pe", "resources", "tsv"), "heroes4"
+CORE, PACKAGE = ("coff", "pe", "placeholders", "resources", "tsv"), "heroes4"
 #: Two files of ours for what the vendors' libraries would supply (project/src/libraries).
 OWN_LIBRARIES = ("smartheap.cpp", "miles.cpp")
 ZLIB = "zlib"
@@ -174,7 +175,7 @@ def workspace() -> dict[str, bytes]:
 # Tables
 
 def retail_tables() -> dict[str, bytes]:
-    edits = tsv.read(EDITS)
+    edits, dropped = tsv.read(EDITS), tsv.read(vendor.GAMESPY)
     clocks = [(f"{row['unit']}.cpp", row["second"]) for row in tsv.read(ROOT / "config/retail/source-times.tsv")]
     return {
         "cmake/post-link-edits.tsv": table(list(edits[0]), [tuple(row.values()) for row in edits],
@@ -183,7 +184,12 @@ def retail_tables() -> dict[str, bytes]:
         "cmake/build-times.tsv": table(["file", "second"], [*clocks, ("heroes4.exe", Pe(VIEW).stamp), *vendor.DLLS.items()],
             "When the original was compiled and linked, in seconds since 1970. The compiler makes names from the time where a source has an\n"
             "unnamed namespace, so those sources need theirs. All others take the midnight before, 1040688000. The two DLLs have the time\n"
-            "when their makers linked them, which the linker writes into their import libraries.")}
+            "when their makers linked them, which the linker writes into their import libraries."),
+        "cmake/stand-ins/gamespy.tsv": table(list(dropped[0]), [tuple(row.values()) for row in dropped],
+            "Functions of three C files of the GameSpy library that the linker dropped, and that we do not have. The exact build puts them\n"
+            "without code behind the data of gamespy_query.c, gamespy_md5.c and gamespy_platform.c: tools/heroes4/placeholders.py. Until the\n"
+            "linker drops them again they stand in the list from which it chooses among equal functions, and it loads what they name.\n"
+            "length and relocs, the number of the relocations: measured on the published library, compiled with this compiler.")}
 
 
 def pictures() -> bytes:

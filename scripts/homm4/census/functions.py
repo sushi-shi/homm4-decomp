@@ -29,6 +29,7 @@ from homm4.census import eh, libraries
 from homm4.core.pe import Pe
 
 PADDING = (0x90, 0xCC)
+HANDLER = "__except_handler3"           # of a function with __try; the scope table is pushed in front of it
 MOV_EAX = 0xB8
 ENDS = {"ret", "retf", "iretd", "int3", "hlt", "ud2"}
 
@@ -54,6 +55,7 @@ class Body:
     calls: set[int] = field(default_factory=set)
     tails: set[int] = field(default_factory=set)
     pushed: set[int] = field(default_factory=set)
+    blocks: set[int] = field(default_factory=set)                      # its blocks of __finally, which it calls
     stub: int = 0                                                      # its exception handler
     skipped: list[tuple[int, int]] = field(default_factory=list)       # code nothing reaches
 
@@ -143,6 +145,7 @@ class Census:
         self.library = {found.rva: found for found in libraries.find(image, image.text.rva, self.eh.start)}
         self.starts |= {rva: "library" for rva in self.library}
         self.fixed = sorted(self.library)
+        self.handlers = {found.rva for found in self.library.values() if found.name == HANDLER}
         self.bodies: list[Body] = []
         self.funclets: list[Body | None] = []
         self.order: list[int] = []          # the starts that code names
@@ -191,6 +194,7 @@ class Census:
         work: list[tuple[int, str]] = [(start, "start")]
         bounds: dict[int, int | None] = {start: None}
         switches: set[int] = set()
+        front: Instruction | None = None
         while work:
             at, how = heapq.heappop(work)
             if at in body.sites:
@@ -206,6 +210,9 @@ class Census:
                 body.sites.add(at)
                 following = at + step.size
                 body.end = max(body.end, following)
+                if front and self.handlers.intersection(step.code):
+                    body.blocks |= self.finally_blocks(front)
+                front = step
                 if step.bound is not None:
                     bound = step.bound
                 for rva in step.code:
@@ -221,6 +228,8 @@ class Census:
                     body.tables.append((step.index, bound + 1, "byte"))
                 if step.flow == "call" and step.target is not None:
                     body.calls.add(step.target)
+                    if step.target in body.blocks:
+                        heapq.heappush(work, (step.target, "finally"))
                 elif step.flow in ("jump", "branch") and step.target is not None:
                     bounds.setdefault(step.target, bound)
                     heapq.heappush(work, (step.target, step.flow))
@@ -251,7 +260,7 @@ class Census:
         """Whether a jump to `at` stays inside the function."""
         if at < body.start or at >= limit:
             return False
-        if at < body.end or how in ("branch", "switch", "catch"):
+        if at < body.end or how in ("branch", "switch", "catch", "finally"):
             return True
         # Past everything reached so far: another function, when one starts on the way.
         after = bisect_right(self.order, body.end - 1)
@@ -264,6 +273,21 @@ class Census:
         if end == at or (before is not None and end > before):
             return False
         return all(self.code.byte(rva) in PADDING for rva in range(at, end))
+
+    def finally_blocks(self, push: Instruction) -> set[int]:
+        """The blocks of __finally in the scope table that `push` names: records of the level around, the filter (0 for __finally)
+        and the block."""
+        found, image = set(), self.image
+        for _, address, immediate in push.fields:
+            at, level = address - image.base, 0
+            while immediate and not image.in_text(at):
+                around, how, block = struct.unpack("<iII", image.read(at, 12))
+                if not -1 <= around < level or self.code.inside(block) is None or (how and self.code.inside(how) is None):
+                    break
+                if not how:
+                    found.add(block - image.base)
+                at, level = at + 12, level + 1
+        return found
 
     def table(self, rva: int) -> list[int]:
         targets = []

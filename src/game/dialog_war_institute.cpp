@@ -172,13 +172,13 @@ void t_dialog_war_institute::close_clicked(t_button* button)
 	close();
 }
 
+std::vector<t_hero*> t_dialog_war_institute::get_selected_heroes()
+{
+	return m_selected_heroes;
+}
+
 void t_dialog_war_institute::close_dialog()
 {
 	if (is_open())
 		close_clicked(0);
-}
-
-std::vector<t_hero*> t_dialog_war_institute::get_selected_heroes()
-{
-	return m_selected_heroes;
 }

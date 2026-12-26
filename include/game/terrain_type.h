@@ -31,11 +31,11 @@ enum t_terrain_type
 
 // The sea and the rivers, which a cartographer shows in a wider range than the land. Where an army
 // needs a boat is another question: t_abstract_adventure_tile::is_land.
-inline bool is_water_terrain(t_terrain_type terrain)
+inline bool is_water_terrain(t_terrain_type type)
 {
-	assert(terrain >= 0 && terrain < k_terrain_count);
-	return terrain == k_terrain_water || terrain == k_terrain_river || terrain == k_terrain_lava
-	       || terrain == k_terrain_ice;
+	assert(type >= 0 && type < k_terrain_count);
+	return type == k_terrain_water || type == k_terrain_river || type == k_terrain_lava
+	       || type == k_terrain_ice;
 }
 
 #endif

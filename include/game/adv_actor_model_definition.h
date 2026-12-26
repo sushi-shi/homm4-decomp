@@ -7,6 +7,7 @@
 #include "actor_model_definition.h"
 #include "adv_actor_action.h"
 #include "resource_traits.h"
+#include "tile_size.h"
 
 struct t_adv_actor_model_definition_traits
 {

@@ -1,14 +1,17 @@
 #include "precompiled.h"
 #include "dialog_caravan_view.h"
-#include "adventure_frame.h"
 #include "adventure_map.h"
+#include "adventure_frame.h"
 #include "banners.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
 #include "button_cache.h"
+#include "caravan.h"
 #include "caravan_set.h"
+#include "creature_info_window.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"
@@ -23,6 +26,7 @@
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "town.h"
 #include "town_list.h"
 
 #include <assert.h>
@@ -43,7 +47,7 @@ t_external_string const k_arrived_text("caravan_view.arrived_text");
 t_external_string const k_arrived_right_click("caravan_view.arrived_right_click");
 t_external_string const k_location_self("caravan_view.location_self");
 t_external_string const k_location_other("caravan_view.location_other");
-t_bitmap_group_cache k_view_bitmaps("dialog.caravan_view");
+t_bitmap_group_cache const k_view_bitmaps("dialog.caravan_view");
 }
 
 t_dialog_caravan_view::t_dialog_caravan_view(t_window* parent, t_adventure_frame* frame, t_adventure_map& map)

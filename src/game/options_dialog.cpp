@@ -17,7 +17,12 @@
 #include "toggle_button.h"
 
 t_external_string const k_text_ok("Ok");
-static t_bitmap_group_cache const k_options_bitmaps("dialog.options");
+
+namespace
+{
+	t_bitmap_group_cache const k_options_bitmaps("dialog.options");
+}
+
 static t_external_string const k_text_screen_resolution("screen_resolution");
 static t_external_string const k_text_full_screen("full_screen");
 static t_external_string const k_text_quick_combat("options_quick_combat.misc");
@@ -114,9 +119,12 @@ void t_options_dialog::create_checkboxes()
 	set_help(button, help, "animation");
 }
 
-static t_external_string const k_text_your_armies("Your_armies.options");
-static t_external_string const k_text_other_armies("Other_armies.options");
-static t_external_string const k_text_speed_off("speed_off.options");
+namespace
+{
+	t_external_string const k_text_your_armies("Your_armies.options");
+	t_external_string const k_text_other_armies("Other_armies.options");
+	t_external_string const k_text_speed_off("speed_off.options");
+}
 
 void t_options_dialog::create_scrollbars()
 {

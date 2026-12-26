@@ -224,21 +224,21 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	std::vector<t_bitmap_row>   rows;
 	std::vector<unsigned short> data;
 	std::vector<unsigned char>  alpha_mask;
-	int                         line_count = lines.size();
+	int                         i = lines.size();
 	int                         first_row = origin.y - m_rect.top;
-	int                         first_line = 0;
-	int                         i = 0;
+	int                         line = 0;
+	int                         right = 0;
 
 	if (first_row < 0)
 	{
-		first_line = -first_row;
+		line = -first_row;
 		first_row = 0;
 	}
 
-	int row_count = m_rect.height() - first_row;
+	int height = m_rect.height() - first_row;
 
-	if (row_count + first_line > line_count)
-		row_count = line_count - first_line;
+	if (height + line > i)
+		height = i - line;
 
 	rect.top = m_rect.top + first_row;
 	rect.bottom = rect.top;
@@ -247,26 +247,25 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 
 	int size = get_data_size();
 
-	rows.reserve(row_count);
+	rows.reserve(height);
 	data.resize(size);
 	alpha_mask.resize((size + 1) >> 1);
 
 	t_bitmap_row const* row = m_rows.get() + first_row;
 	int                 alpha_depth = m_alpha_depth;
+	t_bitmap_row        new_row;
 	int                 offset = 0;
 	int                 y = first_row;
-	int                 right;
 	int                 source_offset;
-	t_bitmap_row        new_row;
 
-	while (y < first_row + row_count)
+	while (y < first_row + height)
 	{
-		int left = lines[first_line].left - m_rect.left + origin.x;
+		int left = lines[line].left - m_rect.left + origin.x;
 
 		if (left < row->left)
 			left = row->left;
 
-		right = lines[first_line++].right - m_rect.left + origin.x;
+		right = lines[line++].right - m_rect.left + origin.x;
 
 		if (right > row->right)
 			right = row->right;
@@ -387,7 +386,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	}
 
 	t_shared_array<unsigned short> new_data;
-	t_shared_array<unsigned char>  new_alpha_mask;
+	t_shared_array<unsigned char>  new_alpha_data;
 
 	if (offset > 0)
 	{
@@ -397,11 +396,11 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 		{
 			int alpha_size = (offset + 1) >> 1;
 
-			new_alpha_mask = new unsigned char[alpha_size];
-			memcpy(new_alpha_mask.get(), alpha_mask.begin(), alpha_size);
+			new_alpha_data = new unsigned char[alpha_size];
+			memcpy(new_alpha_data.get(), alpha_mask.begin(), alpha_size);
 		}
 	}
-	return new t_bitmap_layer_16(m_name, rect, alpha_depth, rows.begin(), new_data, new_alpha_mask);
+	return new t_bitmap_layer_16(m_name, rect, alpha_depth, rows.begin(), new_data, new_alpha_data);
 }
 
 bool t_bitmap_layer_16::data_contains(int offset) const
@@ -804,21 +803,21 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 	std::vector<t_bitmap_row>   rows;
 	std::vector<unsigned char>  data;
 	std::vector<unsigned char>  alpha_mask;
-	int                         line_count = lines.size();
+	int                         i = lines.size();
 	int                         first_row = origin.y - m_rect.top;
-	int                         first_line = 0;
-	int                         i = 0;
+	int                         line = 0;
+	int                         right = 0;
 
 	if (first_row < 0)
 	{
-		first_line = -first_row;
+		line = -first_row;
 		first_row = 0;
 	}
 
-	int row_count = m_rect.height() - first_row;
+	int height = m_rect.height() - first_row;
 
-	if (row_count + first_line > line_count)
-		row_count = line_count - first_line;
+	if (height + line > i)
+		height = i - line;
 
 	rect.top = m_rect.top + first_row;
 	rect.bottom = rect.top;
@@ -827,26 +826,25 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 
 	int size = get_data_size();
 
-	rows.reserve(row_count);
+	rows.reserve(height);
 	data.resize(size);
 	alpha_mask.resize((size + 1) >> 1);
 
 	t_bitmap_row const* row = m_rows.get() + first_row;
 	int                 alpha_depth = m_alpha_depth;
+	t_bitmap_row        new_row;
 	int                 offset = 0;
 	int                 y = first_row;
-	int                 right;
 	int                 source_offset;
-	t_bitmap_row        new_row;
 
-	while (y < first_row + row_count)
+	while (y < first_row + height)
 	{
-		int left = lines[first_line].left - m_rect.left + origin.x;
+		int left = lines[line].left - m_rect.left + origin.x;
 
 		if (left < row->left)
 			left = row->left;
 
-		right = lines[first_line++].right - m_rect.left + origin.x;
+		right = lines[line++].right - m_rect.left + origin.x;
 
 		if (right > row->right)
 			right = row->right;
@@ -966,7 +964,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 	}
 
 	t_shared_array<unsigned char> new_data;
-	t_shared_array<unsigned char> new_alpha_mask;
+	t_shared_array<unsigned char> new_alpha_data;
 
 	if (offset > 0)
 	{
@@ -976,11 +974,11 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 		{
 			int alpha_size = (offset + 1) >> 1;
 
-			new_alpha_mask = new unsigned char[alpha_size];
-			memcpy(new_alpha_mask.get(), alpha_mask.begin(), alpha_size);
+			new_alpha_data = new unsigned char[alpha_size];
+			memcpy(new_alpha_data.get(), alpha_mask.begin(), alpha_size);
 		}
 	}
-	return new t_paletted_16_layer(m_name, rect, alpha_depth, m_palette, rows.begin(), new_data, new_alpha_mask);
+	return new t_paletted_16_layer(m_name, rect, alpha_depth, m_palette, rows.begin(), new_data, new_alpha_data);
 }
 
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,

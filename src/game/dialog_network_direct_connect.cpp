@@ -54,16 +54,16 @@ t_network_direct_connect::t_network_direct_connect(t_window* parent)
 	init(rect);
 }
 
-void t_network_direct_connect::cancel_clicked(t_button* button)
-{
-	close();
-}
-
 void t_network_direct_connect::ok_clicked(t_button* button)
 {
 	m_ip_address = m_ip_address_window->get_text();
 	set_config_value(k_ip_address_value_name.c_str(), m_ip_address);
 	m_modal_result = 1;
+	close();
+}
+
+void t_network_direct_connect::cancel_clicked(t_button* button)
+{
 	close();
 }
 

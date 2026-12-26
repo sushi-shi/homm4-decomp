@@ -8,7 +8,7 @@
 #include <string.h>
 
 #include <algorithm>
-#include <iostream>
+#include "debug_message.h"
 
 #include "abstract_combat_ai_action.h"
 #include "abstract_grail_data_source.h"
@@ -64,6 +64,7 @@
 #include "combat_user_action.h"
 #include "combat_window.h"
 #include "compound_object.h"
+#include "compound_object_model.h"
 #include "convert_16_bit.h"
 #include "counted_animation.h"
 #include "creature.h"
@@ -1593,6 +1594,7 @@ bool t_battlefield::can_place(t_combat_object_base const& object, t_map_point_2d
 	return true;
 }
 
+// It also wants the cells one past the lower and the right edge to be on the map.
 bool t_battlefield::can_place(t_map_point_2d const& position, int size) const
 {
 	t_combat_footprint const& footprint = get_combat_footprint(size);
@@ -1667,11 +1669,11 @@ void t_battlefield::set_cursor_mode(t_combat_cursor_mode mode)
 	m_combat_window->set_cursor_mode(mode);
 }
 
-static t_external_string const k_text_mode_melee("melee.combat");
-static t_external_string const k_text_mode_ranged("ranged.combat");
-static t_external_string const k_text_mode_move("move.combat");
+static t_external_string const k_text_melee("melee.combat");
+static t_external_string const k_text_ranged("ranged.combat");
+static t_external_string const k_text_move("move.combat");
 static t_external_string const k_text_mode_cast_spell("cast_spell.combat");
-static t_external_string const k_text_mode_strike_and_return("strike_and_return.misc");
+static t_external_string const k_text_strike_and_return("strike_and_return.misc");
 
 void t_battlefield::cursor_mode_menu(t_button* button)
 {
@@ -1681,12 +1683,12 @@ void t_battlefield::cursor_mode_menu(t_button* button)
 	handler = bound_handler(*this, &t_battlefield::set_cursor_mode);
 	if (m_acting_creature->get_spell_points() > 0)
 		menu->add_item(k_text_mode_cast_spell, add_argument(handler, k_combat_cursor_mode_spell));
-	menu->add_item(k_text_mode_melee, add_argument(handler, k_combat_cursor_mode_melee));
-	menu->add_item(k_text_mode_move, add_argument(handler, k_combat_cursor_mode_move));
+	menu->add_item(k_text_melee, add_argument(handler, k_combat_cursor_mode_melee));
+	menu->add_item(k_text_move, add_argument(handler, k_combat_cursor_mode_move));
 	if (can_shoot(*m_acting_creature))
-		menu->add_item(k_text_mode_ranged, add_argument(handler, k_combat_cursor_mode_ranged));
+		menu->add_item(k_text_ranged, add_argument(handler, k_combat_cursor_mode_ranged));
 	if (m_acting_creature->has_ability(k_ability_strike_and_return))
-		menu->add_item(k_text_mode_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return));
+		menu->add_item(k_text_strike_and_return, add_argument(handler, k_combat_cursor_mode_strike_and_return));
 	menu->open(m_combat_window->to_client(button->get_screen_rect()).top_left());
 }
 
@@ -1943,6 +1945,9 @@ void t_battlefield::add_prompt(t_combat_creature& creature, std::string const& t
 
 static t_external_string const k_combat_action_regenerate_ability("combat_action.regenerate_ability");
 
+// Retail bug: the text of the ability says that all hit points come back. For the Troll with its 45
+// the 50 do that, for the Dark Champion with its 200 they do not. And with the ability the spell
+// Regeneration does nothing, even if it is the stronger one.
 bool t_battlefield::check_regeneration(t_combat_creature& creature)
 {
 	if (creature.has_regenerated())
@@ -1992,7 +1997,7 @@ void t_battlefield::animation_ended(t_counted_animation* animation)
 	m_animations.remove(animation);
 }
 
-void t_battlefield::remote_action_started(unsigned int action_id)
+void t_battlefield::remote_action_started(unsigned long action_id)
 {
 	t_counted_ptr<t_battlefield> reference = this;
 
@@ -2494,10 +2499,7 @@ void t_battlefield::missile_impact(t_combat_creature& creature, t_direction dire
 		return;
 	}
 	if (creature.get_new_damage() >= creature.get_total_hits())
-	{
-		if (direction != creature.get_current_direction())
-			set_current_direction(creature, direction);
-	}
+		set_current_direction(creature, direction);
 	else
 	{
 		t_direction              new_direction = creature.get_current_direction();
@@ -3448,6 +3450,7 @@ void t_battlefield::select_next_creature()
 		if (!((attacker_lives && (defender_lives || defender_has_summoned))
 		      || (defender_lives && (attacker_lives || attacker_has_summoned))))
 		{
+			// Who has used Town Gate counts as beaten, even if the creatures it summoned win.
 			if (m_used_town_gate[0])
 				m_combat_window->set_result(k_combat_result_attacker_used_town_gate);
 			else if (m_used_town_gate[1])
@@ -4058,7 +4061,8 @@ void t_battlefield::add_threat(t_combat_creature* creature)
 	t_map_point_2d            point;
 	bool const*               cell = footprint.get();
 	t_direction const*        angle = footprint.get_angles(); // Never read
-	int                       border = (size - creature->get_footprint_size()) / 2;
+	int                       creature_size = creature->get_footprint_size();
+	int                       border = (size - creature_size) / 2;
 
 	position.row -= border;
 	position.column -= border;
@@ -4232,7 +4236,6 @@ void t_battlefield::set_auto_combat(bool is_local, bool enabled)
 	set_buttons();
 	if (enabled)
 	{
-		assert(attacker || defender);
 		m_state = k_combat_state_turn_start;
 		choose_action();
 	}
@@ -4402,9 +4405,10 @@ void t_battlefield::end_combat()
 			}
 			catch (std::exception& error)
 			{
-				std::string text("send_remote_combat_completed threw exception "); // Never read
+				std::string text("send_remote_combat_completed threw exception ");
 
 				text += error.what();
+				DEBUG_MESSAGE(text.c_str());
 			}
 		}
 	}
@@ -4885,8 +4889,7 @@ void t_battlefield::start_animation(t_combat_creature& creature, t_spell spell, 
 	if (animation == 0)
 	{
 		m_spell = 0;
-		if (handler != 0)
-			handler(0);
+		handler(0);
 		return;
 	}
 
@@ -4928,7 +4931,8 @@ void t_battlefield::start_pre_action_animation(t_combat_creature& creature, t_sp
 {
 	t_handler_1<t_window*> handler;
 
-	assert(m_animation_count == 0);
+	// Ours, not proven.
+	assert(m_state == k_combat_state_none);
 	handler = add_2nd_argument<t_window*, t_combat_creature&>(bound_handler(*this, &t_battlefield::end_pre_action_animation), creature);
 	m_combat_window->enable_all_buttons(false);
 	set_buttons();
@@ -6050,7 +6054,7 @@ int t_battlefield::calculate_surrender_cost(bool defender) const
 
 	if (percentage > get_diplomacy_surrender_percentage(diplomacy))
 		percentage = get_diplomacy_surrender_percentage(diplomacy);
-	cost = cost * percentage * 0.01;
+	cost = cost * percentage / 100.0;
 	return cost;
 }
 
@@ -6102,11 +6106,11 @@ bool t_battlefield::shackles_of_war_present(std::string* text) const
 	return false;
 }
 
-static t_external_string const k_text_no_town_after_retreat("no_town_after_retreat.combat");
+static t_external_string const k_no_town_after_retreat("no_town_after_retreat.combat");
 static t_external_string const k_text_no_retreat_from_town("no_retreat_from_town.combat");
-static t_external_string const k_text_town_blocked_by_enemy_retreat("town_blocked_by_enemy_retreat.combat");
-static t_external_string const k_text_town_blocked_retreat("town_blocked_retreat.combat");
-static t_external_string const k_text_wish_to_retreat("wish_to_retreat.combat");
+static t_external_string const k_town_blocked_by_enemy_retreat("town_blocked_by_enemy_retreat.combat");
+static t_external_string const k_town_blocked_retreat("town_blocked_retreat.combat");
+static t_external_string const k_wish_to_retreat("wish_to_retreat.combat");
 static t_external_string const k_text_concede("concede.combat"); // Never read
 static t_external_string const k_text_no_heroes("no_heroes.misc");
 static t_external_string const k_text_town_too_close("town_too_close.combat");
@@ -6141,7 +6145,7 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 			return false;
 		}
 		if (text != 0)
-			*text = replace_keywords(k_text_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
+			*text = replace_keywords(k_wish_to_retreat, "%town_name", m_escape_data->town_names[defender + k_town_for_retreat]);
 		return true;
 	}
 	if (text != 0)
@@ -6162,16 +6166,16 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 			*text = k_text_no_retreat_from_town;
 			break;
 		case k_escape_town_blocked:
-			*text = k_text_town_blocked_retreat;
+			*text = k_town_blocked_retreat;
 			break;
 		case k_escape_town_blocked_by_enemy:
-			*text = k_text_town_blocked_by_enemy_retreat;
+			*text = k_town_blocked_by_enemy_retreat;
 			break;
 		case k_escape_town_too_close:
 			*text = k_text_town_too_close;
 			break;
 		case k_escape_no_town:
-			*text = k_text_no_town_after_retreat;
+			*text = k_no_town_after_retreat;
 			break;
 		default:
 			*text = "";
@@ -6181,11 +6185,11 @@ bool t_battlefield::can_retreat(bool defender, std::string* text) const
 	return false;
 }
 
-static t_external_string const k_text_no_surrender_to_neutral("no_surrender_to_neutral.misc");
-static t_external_string const k_text_no_town_after_surrender("no_town_after_surrender.combat");
-static t_external_string const k_text_town_blocked_by_enemy_surrender("town_blocked_by_enemy_surrender.combat");
-static t_external_string const k_text_town_blocked_surrender("town_blocked_surrender.combat");
-static t_external_string const k_text_wish_to_surrender("wish_to_surrender.combat");
+static t_external_string const k_no_surrender_to_neutral("no_surrender_to_neutral.misc");
+static t_external_string const k_no_town_after_surrender("no_town_after_surrender.combat");
+static t_external_string const k_town_blocked_by_enemy_surrender("town_blocked_by_enemy_surrender.combat");
+static t_external_string const k_town_blocked_surrender("town_blocked_surrender.combat");
+static t_external_string const k_wish_to_surrender("wish_to_surrender.combat");
 static t_external_string const k_text_insufficient_gold("insufficient_gold.combat");
 
 bool t_battlefield::can_surrender(bool defender, std::string* text) const
@@ -6209,7 +6213,7 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 		{
 			std::string cost_text = format_string("%i", cost);
 
-			*text = replace_keywords(k_text_wish_to_surrender, "%surrender_cost", cost_text, "%town_name",
+			*text = replace_keywords(k_wish_to_surrender, "%surrender_cost", cost_text, "%town_name",
 			                         m_escape_data->town_names[defender + k_town_for_surrender]);
 		}
 		return true;
@@ -6229,19 +6233,19 @@ bool t_battlefield::can_surrender(bool defender, std::string* text) const
 			break;
 		}
 		case k_escape_from_town_or_to_neutral:
-			*text = k_text_no_surrender_to_neutral;
+			*text = k_no_surrender_to_neutral;
 			break;
 		case k_escape_town_blocked:
-			*text = k_text_town_blocked_surrender;
+			*text = k_town_blocked_surrender;
 			break;
 		case k_escape_town_blocked_by_enemy:
-			*text = k_text_town_blocked_by_enemy_surrender;
+			*text = k_town_blocked_by_enemy_surrender;
 			break;
 		case k_escape_town_too_close:
 			*text = k_text_town_too_close;
 			break;
 		case k_escape_no_town:
-			*text = k_text_no_town_after_surrender;
+			*text = k_no_town_after_surrender;
 			break;
 		default:
 			*text = "";

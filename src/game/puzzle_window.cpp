@@ -27,10 +27,10 @@ namespace
 	t_bitmap_group_cache k_puzzle_background_bitmaps("dialog.puzzle");
 }
 
-static t_external_string const k_text_visited_obelisks("puzzle_visit.misc");
+static t_external_string const k_text_puzzle_visit("puzzle_visit.misc");
 static t_external_string const k_text_intro("puzzle_intro.misc");
 static t_external_string const k_text_title("puzzle_title.misc");
-static t_external_string const k_text_obelisk("puzzle_obelisk.misc");
+static t_external_string const k_text_puzzle_obelisk("puzzle_obelisk.misc");
 
 static int const k_piece_count = 30;
 
@@ -116,7 +116,7 @@ t_puzzle_window::t_puzzle_window(t_window* parent, t_adventure_frame* frame, t_p
 		{
 			button = create_blacksmith_button(k_obelisk_color_keywords[button_color], m_bitmaps, this);
 			button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_puzzle_window::obelisk_clicked), button_color));
-			button->set_help_balloon_text(k_text_obelisk);
+			button->set_help_balloon_text(k_text_puzzle_obelisk);
 			set_help(button, help, k_obelisk_color_keywords[button_color]);
 			has_obelisks = true;
 		}
@@ -240,7 +240,7 @@ void t_puzzle_window::obelisk_clicked(t_button* button, t_obelisk_color color)
 	int         required = m_map->get_required_obelisks(color);
 	int         visited = m_player->get_obelisk_count(color);
 	int         visible = visited * k_piece_count / required;
-	std::string text = replace_keywords(k_text_visited_obelisks, "%visited", format_string("%d", visited), "%required",
+	std::string text = replace_keywords(k_text_puzzle_visit, "%visited", format_string("%d", visited), "%required",
 	                                    format_string("%d", required));
 
 	m_text_window->set_text(text);

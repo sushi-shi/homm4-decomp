@@ -66,10 +66,6 @@ private:
 class t_metatile_map::t_metatile_info
 {
 public:
-	t_metatile_info()
-	{
-	}
-
 	int get_texture_num(t_road_type road_type) const
 	{
 		assert(road_type >= 0 && road_type < k_road_type_count);

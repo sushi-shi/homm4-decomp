@@ -131,8 +131,8 @@ t_adv_path_sector* t_adv_path_map::get_sector(t_adv_map_point const& point, bool
 		t_adv_map_point start = point;
 
 		start.row &= ~(t_adv_path_sector::k_size - 1);
-		start.row -= 2;
 		start.column &= ~(t_adv_path_sector::k_size - 1);
+		start.row -= 2;
 		start.column -= 2;
 		sector->set_enemies_marked(true);
 
@@ -208,6 +208,11 @@ void t_adventure_enemy_marker::mark_enemy(t_army const* enemy, t_adventure_path_
 	t_adv_map_point        position;
 
 	position = point;
+
+	// Retail bug: the direction of this first point is never set, and set_point copies it for the
+	// cell of the enemy itself. t_army_mover::initialize asks get_direction_offset for it when an
+	// army attacks, so that reads outside of its table for most values. The cell that comes out is
+	// only compared with the next one of the way, and an attack ends there.
 	point.move_cost = 0;
 	point.is_reached = true;
 	point.visible_enemy_can_attack = true;

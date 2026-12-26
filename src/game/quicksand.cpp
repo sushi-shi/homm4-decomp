@@ -75,6 +75,7 @@ void t_quicksand::on_placed()
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{
+		offset.column = 0;
 		for (offset.column = 0; offset.column < size; offset.column++)
 		{
 			if (!*is_covered++)

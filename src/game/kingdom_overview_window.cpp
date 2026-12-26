@@ -74,17 +74,15 @@ namespace
 	t_bitmap_group_cache k_kingdom_overview_army_list_bitmaps("dialog.kingdom_overview.army_list");
 	t_bitmap_group_cache k_kingdom_overview_hero_list_bitmaps("dialog.kingdom_overview.hero_list");
 	t_bitmap_group_cache k_kingdom_overview_town_list_bitmaps("dialog.kingdom_overview.town_list");
-}
-static t_external_string const k_text_title("kingdom_overview_title.misc");
-static t_external_string const k_text_army_list("kingdom_overview_army_list.misc");
-static t_external_string const k_text_hero_list("kingdom_overview_hero_list.misc");
-static t_external_string const k_text_town_list("kingdom_overview_town_list.misc");
-static t_external_string const k_text_garrison("kingdom_overview_garrison.misc");
-static t_external_string const k_text_hire("kingdom_overview_hire.misc");
-static t_external_string const k_text_gold("kingdom_overview_gold.misc");
 
-namespace
-{
+	t_external_string const k_text_title("kingdom_overview_title.misc");
+	t_external_string const k_text_army_list("kingdom_overview_army_list.misc");
+	t_external_string const k_text_hero_list("kingdom_overview_hero_list.misc");
+	t_external_string const k_text_town_list("kingdom_overview_town_list.misc");
+	t_external_string const k_text_garrison("kingdom_overview_garrison.misc");
+	t_external_string const k_text_hire("kingdom_overview_hire.misc");
+	t_external_string const k_text_gold("kingdom_overview_gold.misc");
+
 	static char const* g_ring_names[k_ring_rows][k_ring_columns] = {
 		{"top_left", "top", "top_right"},
 		{"left", "middle", "right"},
@@ -438,11 +436,12 @@ void t_kingdom_overview_window::create_army_leader_frame(t_window* frame, t_army
 
 	rect = experience_layer->get_rect();
 
-	t_window* experience_window = new t_window(rect, k_transparent, frame);
-	t_window* experience_bar = new t_window(rect - rect.top_left(), k_invisible, experience_window);
+	window = new t_window(rect, k_transparent, frame);
+
+	t_window* experience_bar = new t_window(rect - rect.top_left(), k_invisible, window);
 	t_window* experience_image = new t_bitmap_layer_window(experience_layer, origin, experience_bar, false);
 
-	set_bar_height(value, maximum, experience_bar, experience_image, experience_window);
+	set_bar_height(value, maximum, experience_bar, experience_image, window);
 }
 
 void t_kingdom_overview_window::clear_army_list()
@@ -1232,8 +1231,9 @@ void t_kingdom_overview_window::army_leader_clicked(t_button* button, t_army* ar
 	t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
 	                      - m_army_layout->find("army_1")->get_rect().top_left();
 
-	index -= m_first_visible_army;
-	offset += m_army_layout->find(format_string("army_%d", index + 1))->get_rect().top_left();
+	int row = index - m_first_visible_army;
+
+	offset += m_army_layout->find(format_string("army_%d", row + 1))->get_rect().top_left();
 	m_army_highlight->move(offset);
 }
 

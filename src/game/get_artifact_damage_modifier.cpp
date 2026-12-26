@@ -269,16 +269,18 @@ namespace
 
 		virtual bool visit(t_artifact_effect& effect);
 
-		int get_modifier() const
-		{
-			return m_modifier;
-		}
+		int get_modifier() const;
 
 	protected:
 		int                    m_modifier;
 		t_artifact_target      m_target;
 		t_artifact_effect_type m_type;
 	};
+
+	inline int t_sum_visitor::get_modifier() const
+	{
+		return m_modifier;
+	}
 }
 
 bool t_sum_visitor::visit(t_artifact_effect& effect)
@@ -697,14 +699,16 @@ namespace
 
 		virtual bool visit(t_artifact_effect& effect);
 
-		int get_result() const
-		{
-			return m_result;
-		}
+		int get_result() const;
 
 	protected:
 		int m_result;
 	};
+
+	inline int t_discount_visitor::get_result() const
+	{
+		return m_result;
+	}
 }
 
 bool t_discount_visitor::visit(t_artifact_effect& effect)

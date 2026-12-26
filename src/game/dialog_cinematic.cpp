@@ -1,12 +1,11 @@
 #include "precompiled.h"
 
-#include "dialog_cinematic.h"
-
 #include "adventure_map.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
 #include "bitmap_layer_window.h"
+#include "dialog_cinematic.h"
 #include "font.h"
 #include "standard_fonts.h"
 #include "text_window.h"

@@ -26,7 +26,7 @@
 #include "town.h"
 #include "turn_duration_timer.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 t_saved_combat::t_saved_combat()
 {
@@ -197,6 +197,7 @@ bool t_saved_combat::launch(t_adventure_map* map, t_adventure_frame* frame)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 				connection_failed = true;
 			}
 		}

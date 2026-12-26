@@ -248,9 +248,9 @@ double get_summoning_value(t_combat_creature const& caster, t_combat_creature co
 		value /= turns;
 	if (creature->has_ability(k_ability_ranged) && nearest > 2)
 	{
-		double ranged_value = (creature->get_attacks(true) + 1) * damage * creature->get_offense(true) * 0.5;
+		double ranged_value = (creature->get_attacks(true) + 1) * damage * creature->get_offense(true) * 0.5
+		                      / creature->get_range_effect(nearest, false);
 
-		ranged_value /= creature->get_range_effect(nearest, false);
 		if (value < ranged_value)
 			value = ranged_value;
 	}

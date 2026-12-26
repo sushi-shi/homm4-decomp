@@ -171,7 +171,7 @@ t_default_hero t_default_hero_list::get_generic(int portrait_id) const
 
 	t_hero_biography const& biography = g_default_heroes[best];
 
-	assert(biography.is_male == is_male && biography.is_generic);
+	assert(biography.is_male == original.is_male && biography.is_generic);
 
 	t_default_hero result;
 

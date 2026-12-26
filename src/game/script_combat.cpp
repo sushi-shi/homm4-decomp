@@ -171,6 +171,9 @@ bool t_script_combat::do_action(t_adventure_map* map, t_creature_array* army, t_
 	if (map->get_map_window() != 0)
 		map->get_map_window()->halt_movement();
 	map->get_ai().halt_movement();
+
+	t_script_context_army army_context(map, army, player, 0, 0, 0, 0); // Unused
+
 	if (map->is_game_over())
 		return false;
 

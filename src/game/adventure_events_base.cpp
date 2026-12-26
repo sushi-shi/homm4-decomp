@@ -67,7 +67,7 @@ namespace t_adventure_event_functions
 	{
 		assert(object != 0);
 
-		t_inflate_filter filter(*buffer, k_compression);
+		t_inflate_filter stream(*buffer, k_compression);
 		int              version = object->get_version();
 		t_army*          army = dynamic_cast<t_army*>(object);
 
@@ -76,8 +76,8 @@ namespace t_adventure_event_functions
 			t_float_object float_object(army);
 
 			army->clear();
-			get<bool>(filter); // that it is an army
-			army->read(filter, version);
+			bool is_army = get<bool>(stream); // Never read: the object says it
+			army->read(stream, version);
 			army->read_postplacement(*army->get_map());
 			army->update_state();
 			return;
@@ -91,13 +91,13 @@ namespace t_adventure_event_functions
 			t_qualified_adv_object_type type;
 			std::string                 model_name;
 
-			get<bool>(filter); // that it is no army
-			read_string16(filter, model_name);
-			if (!read(filter, type))
+			bool is_army = get<bool>(stream); // Never read
+			read_string16(stream, model_name);
+			if (!read(stream, type))
 				return;
 			else
 			{
-				stationary_object->read(filter, type, version);
+				stationary_object->read(stream, type, version);
 				stationary_object->read_postplacement(*stationary_object->get_map());
 				stationary_object->update_state();
 				return;

@@ -142,7 +142,7 @@ static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_ro
 	t_screen_rect rect = layer.get_rect();
 	int           height = layer.get_height();
 	int           max_width = (rect.right * scale + k_scale_unit - 1) >> k_scale_shift;
-	int           start_fraction = (rect.top * scale) & (k_scale_unit - 1);
+	int           start_coverage = (rect.top * scale) & (k_scale_unit - 1);
 
 	dest_rect.left = (rect.left * scale) >> k_scale_shift;
 	dest_rect.top = (rect.top * scale) >> k_scale_shift;
@@ -151,7 +151,7 @@ static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_ro
 	rows.reserve(height);
 
 	int          y = 0;
-	int          fraction = start_fraction;
+	int          coverage = start_coverage;
 	int          remaining = scale;
 	t_bitmap_row row;
 
@@ -162,8 +162,8 @@ static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_ro
 	{
 		int amount;
 
-		if (remaining + fraction > k_scale_unit)
-			amount = k_scale_unit - fraction;
+		if (remaining + coverage > k_scale_unit)
+			amount = k_scale_unit - coverage;
 		else
 			amount = remaining;
 
@@ -181,14 +181,14 @@ static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_ro
 			if (right > row.right)
 				row.right = right;
 		}
-		fraction += amount;
+		coverage += amount;
 		remaining -= amount;
 		if (remaining == 0)
 		{
 			y++;
 			remaining = scale;
 		}
-		if (fraction == k_scale_unit || (y == height && fraction > 0))
+		if (coverage == k_scale_unit || (y == height && coverage > 0))
 		{
 			if (row.left > row.right)
 				row.left = row.right;
@@ -199,7 +199,7 @@ static void compute_rows(t_bitmap_layer_24 const& layer, std::vector<t_bitmap_ro
 			if (row.right > dest_rect.right - dest_rect.left)
 				dest_rect.right = row.right + dest_rect.left;
 			row.offset += width;
-			fraction = 0;
+			coverage = 0;
 			row.left = max_width;
 			row.right = 0;
 		}
@@ -291,71 +291,75 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 
 	compute_rows(layer, rows, dest_rect, int_scale);
 
-	int                            alpha_depth = layer.get_alpha_depth();
+	int                            dest_depth = layer.get_alpha_depth();
 	t_shared_array<unsigned short> data;
 	t_shared_array<unsigned char>  alpha_mask;
 
 	if (rows.size() == 0)
 		return new t_bitmap_layer_16(layer.get_name(), dest_rect, 0, 0, data, alpha_mask);
-	if (alpha_depth == 1)
-		alpha_depth = 4;
+	if (dest_depth == 1)
+		dest_depth = 4;
 	scan_line.resize(dest_rect.width());
 
-	t_bitmap_row row = rows.back();
-	int          size = row.offset + row.right - row.left;
+	t_bitmap_row result_row = rows.back();
+	int          size = result_row.offset + result_row.right - result_row.left;
 
 	data = new unsigned short[size];
-	if (alpha_depth == 4)
+	if (dest_depth == 4)
 		alpha_mask = new unsigned char[(size + 1) >> 1];
 
 	int row_num = 0;
 	int y = 0;
-	int fraction = (rect.top * int_scale) & (k_scale_unit - 1);
+	int start_coverage = (rect.top * int_scale) & (k_scale_unit - 1);
+	int coverage = start_coverage; // how much of the line of the result the lines read so far fill
 	int remaining = int_scale;
 
 	if (rows.size() > 0)
-		row = rows[0];
+		result_row = rows[0];
 	memset(scan_line.begin(), 0, scan_line.size() * sizeof(t_int_pixel));
+	int                 amount;
+	t_bitmap_row const* source;
+	int                 x;
+	int                 dest_left;
+
 	while (y < height)
 	{
-		int amount;
-
-		if (remaining + fraction > k_scale_unit)
-			amount = k_scale_unit - fraction;
+		if (remaining + coverage > k_scale_unit)
+			amount = k_scale_unit - coverage;
 		else
 			amount = remaining;
 
-		t_bitmap_row const* source = layer.get_row(y);
-		int                 x = source->left + rect.left;
-		int                 left = ((x * int_scale) >> k_scale_shift) - dest_rect.left;
+		source = layer.get_row(y);
+		x = source->left + rect.left;
+		dest_left = ((x * int_scale) >> k_scale_shift) - dest_rect.left;
 
 		if (x < source->right + rect.left)
-			draw_scan_line(layer, y, scan_line.begin() + left, int_scale, amount);
-		fraction += amount;
+			draw_scan_line(layer, y, scan_line.begin() + dest_left, int_scale, amount);
+		coverage += amount;
 		remaining -= amount;
 		if (remaining == 0)
 		{
 			y++;
 			remaining = int_scale;
 		}
-		if (fraction == k_scale_unit || (y == height && fraction > 0))
+		if (coverage == k_scale_unit || (y == height && coverage > 0))
 		{
-			t_int_pixel* pixels = scan_line.begin() + row.left;
-			int          width = row.right - row.left;
+			t_int_pixel* pixels = scan_line.begin() + result_row.left;
+			int          width = result_row.right - result_row.left;
 
-			assert(row.right <= scan_line.size());
+			assert(result_row.right <= scan_line.size());
 			if (width > 0)
 			{
-				convert_line(pixels, data.get(), alpha_mask.get(), width, alpha_depth, row.offset);
+				convert_line(pixels, data.get(), alpha_mask.get(), width, dest_depth, result_row.offset);
 				memset(pixels, 0, width * sizeof(t_int_pixel));
 			}
 			row_num++;
 			if (row_num < rows.size())
-				row = rows[row_num];
-			fraction = 0;
+				result_row = rows[row_num];
+			coverage = 0;
 		}
 	}
-	return new t_bitmap_layer_16(layer.get_name(), dest_rect, alpha_depth, rows.begin(), data, alpha_mask);
+	return new t_bitmap_layer_16(layer.get_name(), dest_rect, dest_depth, rows.begin(), data, alpha_mask);
 }
 
 void scale_group(t_bitmap_group_24 const& group, t_bitmap_group& result, double scale)

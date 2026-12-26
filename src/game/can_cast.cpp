@@ -14,16 +14,16 @@
 #include "town_properties.h"
 
 static t_external_string const k_text_spell_protects("spell_protects.spell_name");
-static t_external_string const k_text_immune_to_magic_is("immune_to_magic.is.spells");
-static t_external_string const k_text_immune_to_magic_are("immune_to_magic.are.spells");
-static t_external_string const k_text_immune_to_fire_is("immune_to_fire.is.spells");
-static t_external_string const k_text_immune_to_fire_are("immune_to_fire.are.spells");
-static t_external_string const k_text_immune_to_cold_is("immune_to_cold.is.spells");
-static t_external_string const k_text_immune_to_cold_are("immune_to_cold.are.spells");
-static t_external_string const k_text_immune_to_harm_is("immune_to_harm.is.spells");
-static t_external_string const k_text_immune_to_harm_are("immune_to_harm.are.spells");
-static t_external_string const k_text_immune_to_spell_is("immune_to_spell.is.spells");
-static t_external_string const k_text_immune_to_spell_are("immune_to_spell.are.spells");
+static t_external_string const k_text_is_immune_to_magic("immune_to_magic.is.spells");
+static t_external_string const k_text_are_immune_to_magic("immune_to_magic.are.spells");
+static t_external_string const k_text_is_immune_to_fire("immune_to_fire.is.spells");
+static t_external_string const k_text_are_immune_to_fire("immune_to_fire.are.spells");
+static t_external_string const k_text_is_immune_to_cold("immune_to_cold.is.spells");
+static t_external_string const k_text_are_immune_to_cold("immune_to_cold.are.spells");
+static t_external_string const k_text_is_immune_to_harmful("immune_to_harm.is.spells");
+static t_external_string const k_text_are_immune_to_harmful("immune_to_harm.are.spells");
+static t_external_string const k_text_is_immune_to_spell("immune_to_spell.is.spells");
+static t_external_string const k_text_are_immune_to_spell("immune_to_spell.are.spells");
 static t_external_string const k_text_not_mechanical("not_mechanical.spells");
 static t_external_string const k_text_not_undead("not_undead.spells");
 static t_external_string const k_text_not_elemental("not_elemental.spells");
@@ -31,11 +31,11 @@ static t_external_string const k_text_no_effect("no_effect.spells");
 static t_external_string const k_text_not_illusion("not_illusion.misc");
 // Unused: the next three texts.
 static t_external_string const k_text_protected("protected.spells");
-static t_external_string const k_text_immune_to_type_is("immune_to_type.is.spells");
-static t_external_string const k_text_immune_to_type_are("immune_to_type.are.spells");
+static t_external_string const k_text_is_immune_to_type("immune_to_type.is.spells");
+static t_external_string const k_text_are_immune_to_type("immune_to_type.are.spells");
 static t_external_string const k_text_artifact_protection("artifact_protection.misc");
-static t_external_string const k_text_peaceful_is("peaceful.is.spells");
-static t_external_string const k_text_peaceful_are("peaceful.are.spells");
+static t_external_string const k_text_is_peaceful("peaceful.is.spells");
+static t_external_string const k_text_are_peaceful("peaceful.are.spells");
 
 inline void set_help(std::string* help, std::string const& text)
 {
@@ -61,7 +61,7 @@ bool check_song_of_peace(t_combat_creature const& caster, t_spell spell, std::st
 		return true;
 	if (!is_curse(spell) && !is_damage(spell))
 		return true;
-	set_help(help, caster, k_text_peaceful_is, k_text_peaceful_are);
+	set_help(help, caster, k_text_is_peaceful, k_text_are_peaceful);
 	if (help != 0)
 		*help = replace_spell_keywords(*help, caster, spell, 0);
 	return false;
@@ -70,15 +70,15 @@ bool check_song_of_peace(t_combat_creature const& caster, t_spell spell, std::st
 static t_external_string const k_text_blessing("blessing.spells");
 static t_external_string const k_text_curse("curse.spells");
 static t_external_string const k_text_cannot_sacrifice_hypnotized("cannot_sacrifice_hypnotized.spells");
-static t_external_string const k_text_no_blessings_has("no_blessings.has.spells");
-static t_external_string const k_text_no_blessings_have("no_blessings.have.spells");
-static t_external_string const k_text_no_curses_has("no_curses.has.spells");
-static t_external_string const k_text_no_curses_have("no_curses.have.spells");
-static t_external_string const k_text_no_spells_has("no_spells.has.spells");
-static t_external_string const k_text_no_spells_have("no_spells.have.spells");
+static t_external_string const k_text_has_no_blessings("no_blessings.has.spells");
+static t_external_string const k_text_have_no_blessings("no_blessings.have.spells");
+static t_external_string const k_text_has_no_curses("no_curses.has.spells");
+static t_external_string const k_text_have_no_curses("no_curses.have.spells");
+static t_external_string const k_text_has_no_spells("no_spells.has.spells");
+static t_external_string const k_text_have_no_spells("no_spells.have.spells");
 static t_external_string const k_text_permanently_dead("permanently_dead.spells");
 static t_external_string const k_text_not_dead_are("not_dead.are.spells");
-static t_external_string const k_text_not_dead_is("not_dead.is.spells");
+static t_external_string const k_text_is_not_dead("not_dead.is.spells");
 static t_external_string const k_text_no_room("no_room.spells");
 static t_external_string const k_text_too_strong("too_strong.spells");
 static t_external_string const k_text_create_illusion("create_illusion.spells");
@@ -142,14 +142,14 @@ bool check_steal_enchantment(t_combat_creature const& caster, t_spell spell)
 static t_external_string const k_text_cannot_steal_has("cannot_steal.has.spells");
 static t_external_string const k_text_cannot_steal_have("cannot_steal.have.spells");
 static t_external_string const k_text_only_summoned("only_summoned.spells");
-static t_external_string const k_text_not_wounded_are("not_wounded.are.spells");
-static t_external_string const k_text_not_wounded_is("not_wounded.is.spells");
+static t_external_string const k_text_are_not_wounded("not_wounded.are.spells");
+static t_external_string const k_text_is_not_wounded("not_wounded.is.spells");
 static t_external_string const k_text_banish_too_weak("banish_too_weak.misc");
 static t_external_string const k_text_not_summoned("not_summoned.misc");
 static t_external_string const k_text_not_spellcaster("not_spellcaster.misc");
 static t_external_string const k_text_flyers_only("flyers_only.spells");
-static t_external_string const k_text_no_spell_points_has("no_spell_points.has.spells");
-static t_external_string const k_text_no_spell_points_have("no_spell_points.have.spells");
+static t_external_string const k_text_has_no_spell_points("no_spell_points.has.spells");
+static t_external_string const k_text_have_no_spell_points("no_spell_points.have.spells");
 
 inline void protective_spell(std::string* help, t_spell spell, std::string const& text)
 {
@@ -166,7 +166,7 @@ static bool check_immunity(t_spell spell, t_abstract_combat_creature const& targ
 		return true;
 	if (target.has_ability(k_ability_magic_immunity))
 	{
-		set_help(help, target, k_text_immune_to_magic_is, k_text_immune_to_magic_are);
+		set_help(help, target, k_text_is_immune_to_magic, k_text_are_immune_to_magic);
 		return false;
 	}
 	if (target.is_active(k_spell_sanctuary))
@@ -188,7 +188,7 @@ static bool check_immunity(t_spell spell, t_abstract_combat_creature const& targ
 		}
 		if (target.has_ability(k_ability_fire_resistance))
 		{
-			set_help(help, target, k_text_immune_to_fire_is, k_text_immune_to_fire_are);
+			set_help(help, target, k_text_is_immune_to_fire, k_text_are_immune_to_fire);
 			return false;
 		}
 	}
@@ -201,13 +201,13 @@ static bool check_immunity(t_spell spell, t_abstract_combat_creature const& targ
 		}
 		if (target.has_ability(k_ability_cold_resistance))
 		{
-			set_help(help, target, k_text_immune_to_cold_is, k_text_immune_to_cold_are);
+			set_help(help, target, k_text_is_immune_to_cold, k_text_are_immune_to_cold);
 			return false;
 		}
 	}
 	if (is_fear(spell) && target.has_ability(k_ability_berserk))
 	{
-		set_help(help, target, k_text_immune_to_spell_is, k_text_immune_to_spell_are);
+		set_help(help, target, k_text_is_immune_to_spell, k_text_are_immune_to_spell);
 		return false;
 	}
 	return true;
@@ -273,7 +273,7 @@ static bool check_ownership(t_abstract_combat_creature const& caster, t_spell sp
 	if (!caster.is_friendly(target) && caster.is_active(k_spell_song_of_peace)
 	    && (is_curse(spell) || is_damage(spell) || is_summoning(spell)))
 	{
-		set_help(help, caster, k_text_peaceful_is, k_text_peaceful_are);
+		set_help(help, caster, k_text_is_peaceful, k_text_are_peaceful);
 		return false;
 	}
 	if (spell == k_spell_sacrifice)
@@ -303,7 +303,7 @@ inline bool check_cancellation(t_abstract_combat_creature const& target, std::st
 		    && spell_is(spell, k_spell_property_blessing | k_spell_property_summoning))
 			return true;
 	}
-	set_help(help, target, k_text_no_blessings_has, k_text_no_blessings_have);
+	set_help(help, target, k_text_has_no_blessings, k_text_have_no_blessings);
 	return false;
 }
 
@@ -314,7 +314,7 @@ inline bool check_exorcism(t_abstract_combat_creature const& target, std::string
 		if (target.is_active(spell) && !is_physical(spell) && target.can_remove(spell) && is_curse(spell))
 			return true;
 	}
-	set_help(help, target, k_text_no_curses_has, k_text_no_curses_have);
+	set_help(help, target, k_text_has_no_curses, k_text_have_no_curses);
 	return false;
 }
 
@@ -325,7 +325,7 @@ inline bool check_dispel(t_abstract_combat_creature const& target, std::string* 
 		if (target.is_active(spell) && !is_physical(spell) && target.can_remove(spell))
 			return true;
 	}
-	set_help(help, target, k_text_no_spells_has, k_text_no_spells_have);
+	set_help(help, target, k_text_has_no_spells, k_text_have_no_spells);
 	return false;
 }
 
@@ -336,7 +336,7 @@ inline bool check_bodies(t_abstract_combat_creature const& target, std::string* 
 		if (target.get_permanent_deaths() > 0)
 			set_help(help, k_text_permanently_dead);
 		else
-			set_help(help, target, k_text_not_dead_is, k_text_not_dead_are);
+			set_help(help, target, k_text_is_not_dead, k_text_not_dead_are);
 		return false;
 	}
 	return true;
@@ -491,7 +491,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 	case k_spell_bind_wound:
 		if (target.get_wounds() == 0)
 		{
-			set_help(help, target, k_text_not_wounded_is, k_text_not_wounded_are);
+			set_help(help, target, k_text_is_not_wounded, k_text_are_not_wounded);
 			return false;
 		}
 		break;
@@ -499,7 +499,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 	case k_spell_stone_gaze:
 		if (target.has_ability(k_ability_blind) && !target.has_ability(k_ability_spell_vulnerability))
 		{
-			set_help(help, target, k_text_immune_to_spell_is, k_text_immune_to_spell_are);
+			set_help(help, target, k_text_is_immune_to_spell, k_text_are_immune_to_spell);
 			return false;
 		}
 		break;
@@ -574,7 +574,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 		if (target.get_wounds() == 0 && !target.is_active(k_spell_poison) && !target.is_active(k_spell_stun)
 		    && !target.is_active(k_spell_plague))
 		{
-			set_help(help, target, k_text_not_wounded_is, k_text_not_wounded_are);
+			set_help(help, target, k_text_is_not_wounded, k_text_are_not_wounded);
 			return false;
 		}
 		break;
@@ -606,7 +606,7 @@ static bool check_spell(t_abstract_combat_creature const* caster, t_spell spell,
 		}
 		if (target.get_spell_points() == 0)
 		{
-			set_help(help, target, k_text_no_spell_points_has, k_text_no_spell_points_have);
+			set_help(help, target, k_text_has_no_spell_points, k_text_have_no_spell_points);
 			return false;
 		}
 		return true;
@@ -672,7 +672,7 @@ static bool check_resistance(t_abstract_combat_creature const* caster, t_spell s
 	{
 		if (target.get_magic_resistance(spell) >= 100)
 		{
-			set_help(help, target, k_text_immune_to_harm_is, k_text_immune_to_harm_are);
+			set_help(help, target, k_text_is_immune_to_harmful, k_text_are_immune_to_harmful);
 			return false;
 		}
 	}
@@ -776,8 +776,8 @@ bool can_affect(t_combat_creature const& caster, t_spell spell, t_combat_creatur
 	return can_affect(&caster, spell, target, 0);
 }
 
-static t_external_string const k_text_cowardly_is("cowardly.is.spells");
-static t_external_string const k_text_cowardly_are("cowardly.are.spells");
+static t_external_string const k_text_is_cowardly("cowardly.is.spells");
+static t_external_string const k_text_are_cowardly("cowardly.are.spells");
 
 std::string replace_spell_keywords(std::string const& text, t_combat_creature const& caster, t_spell spell,
                                    t_combat_creature const* target)
@@ -884,7 +884,7 @@ static bool check_target_ownership(t_combat_creature const& caster, t_spell spel
 	}
 	if (!caster.is_friendly(target) && caster.check_cowardice(target))
 	{
-		set_help(help, caster, k_text_cowardly_is, k_text_cowardly_are);
+		set_help(help, caster, k_text_is_cowardly, k_text_are_cowardly);
 		return false;
 	}
 	return true;

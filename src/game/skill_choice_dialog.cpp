@@ -32,7 +32,7 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 static t_bitmap_group_cache k_skill_choice_bitmaps("dialog.choose_skill");
 static t_external_string const k_text_choose_skill("skill_choice_choose_skill.misc");
@@ -248,21 +248,21 @@ void t_skill_choice_dialog::set_skill_icons(t_skill_mastery const* skills)
 
 void t_skill_choice_dialog::set_skill(t_skill const& skill)
 {
-	t_skill_mastery      masteries[k_skill_type_count];
+	t_skill_mastery      current_skills[k_skill_type_count];
 	std::vector<t_skill> skills;
 	t_skill_type         type;
 
 	m_choice = skill;
 	for (type = static_cast<t_skill_type>(0); type < k_skill_type_count; enum_incr(type))
-		masteries[type] = m_hero->get_skill(type);
+		current_skills[type] = m_hero->get_skill(type);
 	if (skill.type == k_skill_none)
 		m_highlight->set_visible(false);
 	else
-		masteries[skill.type] = skill.mastery;
+		current_skills[skill.type] = skill.mastery;
 	for (type = static_cast<t_skill_type>(0); type < k_skill_type_count; enum_incr(type))
 	{
-		if (masteries[type] > k_mastery_none)
-			skills.push_back(t_skill(type, masteries[type]));
+		if (current_skills[type] > k_mastery_none)
+			skills.push_back(t_skill(type, current_skills[type]));
 	}
 
 	t_hero_class hero_class = m_hero->get_class();
@@ -294,6 +294,8 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 	int high = m_hero->get_damage_high(level) + damage;
 
 	text = format_string("%i-%i", low, high);
+	if (high > 99)
+		font_height = 20; // Redundant
 	m_damage_window->set_font(get_font(font_height));
 	m_damage_window->set_text(text);
 
@@ -301,7 +303,7 @@ void t_skill_choice_dialog::set_skill(t_skill const& skill)
 
 	text = format_string("%i", hit_points);
 	m_hit_points_window->set_text(text);
-	set_skill_icons(masteries);
+	set_skill_icons(current_skills);
 }
 
 void t_skill_choice_dialog::choose_skill(t_button* button, int index)
@@ -311,6 +313,9 @@ void t_skill_choice_dialog::choose_skill(t_button* button, int index)
 }
 
 // Another computer asks for the choice: its hero is in the message.
+//
+// Retail bug: the window works with a copy of the hero, and only the choice goes back. That Combat
+// was among the skills is forgotten with the copy, so it is offered again at the next level.
 void receive_skill_choice(t_network_message* message, t_window* parent, t_adventure_map* map)
 {
 	try
@@ -336,5 +341,6 @@ void receive_skill_choice(t_network_message* message, t_window* parent, t_advent
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

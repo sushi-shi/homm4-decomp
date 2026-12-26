@@ -86,8 +86,8 @@ namespace
 
 	std::string t_minor_type_strings::get_string(t_qualified_adv_object_type const& type, std::string keyword) const
 	{
-		t_string_map::const_iterator i;
 		int                          subtype = type.minor_subtype();
+		t_string_map::const_iterator i;
 
 		if (subtype < m_subtype_strings.size())
 		{

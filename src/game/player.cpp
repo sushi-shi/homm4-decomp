@@ -34,7 +34,7 @@
 #include "town_list.h"
 
 #include <algorithm>
-#include <iostream>
+#include "debug_message.h"
 #include <limits>
 #include <string.h>
 
@@ -357,6 +357,10 @@ void t_player::add(t_mine* mine)
 	m_mines.insert(m_mines.begin(), mine);
 }
 
+// All that belongs to the player, for the choice of those who go on to the next map of a campaign.
+//
+// Retail bug: the sanctuaries are missing. So a hero who is in one when a map is won does not go
+// along to the next.
 t_player::t_creature_stack_set t_player::build_creature_stack_set() const
 {
 	t_creature_stack_set   stacks;
@@ -458,9 +462,9 @@ static void add_creature_array_income(t_creature_array const& army, t_material_a
 }
 
 // Retail bug: this leaves out what the heroes and peasants in towns, caravans and sanctuaries bring
-// in, though the player gets it on each day. So the kingdom window shows too little while a hero
-// with Estates governs a town, and the share that a computer player gets or loses by the difficulty
-// is worked out without it.
+// in, and the interest of a treasury, though the player gets it on each day. So the kingdom window
+// shows too little while a hero with Estates governs a town, and the share that a computer player
+// gets or loses by the difficulty is worked out without it.
 t_material_array t_player::get_income(int day) const
 {
 	t_material_array income;
@@ -1328,6 +1332,7 @@ void t_player::net_send_funds()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -1342,6 +1347,7 @@ void receive_player_funds(t_adventure_frame* frame, t_network_message* message)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -1513,11 +1519,11 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 		if (!same_team(owner, player))
 			continue;
 
-		t_town_list&    towns = *owner->get_towns();
-		t_adv_map_point town_point;
-		t_adv_map_point space;
-		t_adv_map_point delta;
-		int             j;
+		t_town_list&         towns = *owner->get_towns();
+		t_adv_map_point      town_point;
+		t_adv_map_point      space;
+		t_level_map_point_2d delta;
+		int                  j;
 
 		for (j = 0; j < towns.size(); j++)
 		{
@@ -1558,8 +1564,8 @@ t_town* find_nearest_town(t_adventure_map* map, t_player* player, t_adv_map_poin
 					continue;
 				}
 			}
-			best_distance = distance;
 			best_town = towns[j].get();
+			best_distance = distance;
 			destination = space;
 		}
 	}

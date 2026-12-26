@@ -506,6 +506,13 @@ void t_combined_effect::init(int set, std::vector<t_artifact_type> artifacts, t_
 	m_set = set;
 }
 
+// The set is no effect of its own: t_hero::accept asks accept_effects when the
+// hero wears all of it.
+bool t_combined_effect::accept(t_artifact_effect_visitor& visitor)
+{
+	return false;
+}
+
 bool t_combined_effect::accept_effects(t_artifact_effect_visitor& visitor)
 {
 	int count = m_effects.size();
@@ -599,13 +606,6 @@ bool t_combined_effect::write(std::streambuf& stream) const
 	for (i = 0; i < count; i++)
 		put<unsigned char>(stream, m_artifacts[i]);
 	return true;
-}
-
-// The set is no effect of its own: t_hero::accept asks accept_effects when the
-// hero wears all of it.
-bool t_combined_effect::accept(t_artifact_effect_visitor& visitor)
-{
-	return false;
 }
 
 bool t_cast_once_in_combat_base::accept(t_artifact_effect_visitor& visitor)

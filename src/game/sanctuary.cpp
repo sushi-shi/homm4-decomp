@@ -64,6 +64,9 @@ static t_external_string const k_text_resurrects_heroes("sanctuary_resurrects_he
 
 // Retail bug: t_player::build_creature_stack_set() does not look into the sanctuaries. So whoever
 // is in one when a map of a campaign is won does not go along to the next, and is missing there.
+//
+// Retail bug: the text of the sea sanctuary does not say that it costs 200 gold a day. Only
+// the one on land tells it.
 void t_sanctuary::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction, t_adventure_frame* frame)
 {
 	t_player*      player = army->get_owner();
@@ -241,6 +244,13 @@ void t_sanctuary::read_postplacement(t_adventure_map& map)
 	t_creature_array::read_postplacement(map);
 }
 
+void t_sanctuary::on_event_record_start()
+{
+	t_owned_adv_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 void t_sanctuary::on_begin_turn()
 {
 	t_creature_array::on_begin_turn();
@@ -262,25 +272,18 @@ void t_sanctuary::set_owner(int player_number)
 		get_owner()->add(this);
 }
 
-void t_sanctuary::update_state()
-{
-	t_owned_adv_object::update_state();
-	if (m_map != 0)
-		m_map->record_update_event(this, false);
-}
-
-void t_sanctuary::on_event_record_start()
-{
-	t_owned_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
-		m_map->cache_adventure_object_state(this);
-}
-
 void t_sanctuary::place(t_adventure_map& map, t_adv_map_point const& point)
 {
 	t_owned_adv_object::place(map, point);
 	if (get_owner_number() >= 0)
 		get_owner()->add(this);
+}
+
+void t_sanctuary::update_state()
+{
+	t_owned_adv_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
 }
 
 t_skill_mastery t_sanctuary::get_anti_stealth_level() const

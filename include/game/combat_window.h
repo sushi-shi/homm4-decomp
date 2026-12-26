@@ -126,7 +126,7 @@ public:
 	void show_communications_failure();
 	void start();
 
-	void net_send_action_started(unsigned int action_id);
+	void net_send_action_started(unsigned long action_id);
 	void net_send_auto_combat();
 	void net_send_begin_move(t_map_point_2d const& position);
 	void net_send_begin_ranged_attack(t_combat_target const& target);

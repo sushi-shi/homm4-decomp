@@ -1436,11 +1436,6 @@ t_skill_mastery t_creature_array::get_stealth_level() const
 	return result;
 }
 
-bool t_creature_array::select_on_map()
-{
-	return false;
-}
-
 void t_creature_array::set_in_combat(bool in_combat)
 {
 }
@@ -1484,6 +1479,11 @@ void t_creature_array::check_hero_levels(bool show_dialogs)
 				hero->update_class();
 		}
 	}
+}
+
+bool t_creature_array::select_on_map()
+{
+	return false;
 }
 
 // The best places first: who shoots stands behind in the loose formation, the others in front, both

@@ -25,7 +25,7 @@
 t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_direction direction)
 {
 	int                       range = 3; // cells on each side
-	int                       arc = 180;
+	int const                 k_arc = 180;
 	t_map_point_2d            position = creature->get_cell_position();
 	t_map_point_2d            center = creature->get_footprint_center();
 	int                       size = creature->get_footprint_size() + range * 2;
@@ -69,10 +69,10 @@ t_combat_creature_list get_sparks_targets(t_combat_creature* creature, t_directi
 				continue;
 			cell = (cell << 4) + k_half_battlefield_cell;
 
-			int target_angle = get_angle(center, cell);
-			int difference = get_difference(target_angle, angle);
+			int difference = get_angle(center, cell);
 
-			if (difference * 2 > arc)
+			difference = get_difference(difference, angle);
+			if (difference * 2 > k_arc)
 				continue;
 			result.push_back(target);
 		}

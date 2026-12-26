@@ -104,16 +104,16 @@ t_dialog_coliseum::t_dialog_coliseum(t_adventure_frame* frame, t_adv_coliseum* c
 	init(rect);
 }
 
-void t_dialog_coliseum::cancel_clicked()
-{
-	m_modal_result = 0;
-	close();
-}
-
 void t_dialog_coliseum::close_dialog()
 {
 	if (is_open())
 		cancel_clicked();
+}
+
+void t_dialog_coliseum::cancel_clicked()
+{
+	m_modal_result = 0;
+	close();
 }
 
 void t_dialog_coliseum::ok_clicked()

@@ -66,11 +66,9 @@ bool t_sorted_clip_list::preallocate_quadtree_nodes(t_screen_rect area)
 {
 	int height = area.height();
 	int width = area.width();
-
-	height /= 50;
-	width /= 50;
-
-	int levels = sqrt((double(height) + width) * 0.5);
+	int rows = height / 50;
+	int columns = width / 50;
+	int levels = sqrt((double(rows) + columns) * 0.5);
 
 	return preallocate_quadtree_nodes(levels, area);
 }

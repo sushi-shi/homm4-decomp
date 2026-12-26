@@ -158,11 +158,6 @@ void t_network_setup::initialize(t_window* parent)
 	init(rect);
 }
 
-void t_network_setup::back_clicked(t_button* button)
-{
-	close();
-}
-
 // Those that are not ready have to go.
 void t_network_setup::begin(t_button* button)
 {
@@ -206,6 +201,11 @@ void t_network_setup::begin(t_button* button)
 		get_network_manager()->kick_player(unready_players[i]);
 	if (m_is_host)
 		get_network_manager()->send(0, new t_network_message(k_message_begin_game));
+	close();
+}
+
+void t_network_setup::back_clicked(t_button* button)
+{
 	close();
 }
 
@@ -292,6 +292,8 @@ void t_network_setup::set_map_header(t_map_header const& header)
 	set_panel_handlers();
 }
 
+// Retail bug: nobody asks whether the player has been eliminated in the saved game. Who takes that
+// line can only watch.
 void t_network_setup::set_saved_game_header(t_saved_game_header const& header)
 {
 	m_local_panel = 0;
@@ -866,6 +868,8 @@ void t_network_setup::kick_player(int index)
 	drop_player(m_player_ids[index]);
 }
 
+// Retail bug: it counts messages and not rows. Long ones take several rows, and the newest can
+// stand below the edge of the window.
 void t_network_setup::add_chat_line(std::string const& line)
 {
 	if (m_chat_lines.size() > k_max_chat_lines)

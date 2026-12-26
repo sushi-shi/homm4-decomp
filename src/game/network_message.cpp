@@ -11,9 +11,9 @@ t_network_message::t_network_message(void const* data, int size)
 
 // Retail bug: the number of the sender is not set. t_adventure_frame puts "disconnected" into the
 // list of whatever sender it finds here, and does not see it again.
-t_network_message::t_network_message(int type)
+t_network_message::t_network_message(t_network_message_type type)
 {
-	put<int>(*this, type);
+	put(*this, type);
 }
 
 int t_network_message::get_type()

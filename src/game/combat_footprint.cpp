@@ -79,6 +79,7 @@ t_combat_footprint const& get_combat_footprint(int size)
 bool t_combat_footprint::overlaps(t_map_point_2d const& position, t_combat_footprint const& other) const
 {
 	t_map_rect_2d  rect;
+	t_map_point_2d offset; // Unused
 	int            size = get_size();
 	int            other_size = other.get_size();
 	t_map_point_2d point;

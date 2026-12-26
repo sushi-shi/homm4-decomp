@@ -70,16 +70,16 @@ t_dialog_password::~t_dialog_password()
 {
 }
 
-void t_dialog_password::cancel_clicked()
-{
-	m_modal_result = 0;
-	close();
-}
-
 void t_dialog_password::ok_clicked()
 {
 	m_password = m_edit_window->get_text();
 	m_modal_result = 1;
+	close();
+}
+
+void t_dialog_password::cancel_clicked()
+{
+	m_modal_result = 0;
 	close();
 }
 

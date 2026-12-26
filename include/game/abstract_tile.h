@@ -83,10 +83,10 @@ public:
 	{
 		return m_mask_set;
 	}
-	void set_road_type(t_road_type road_type)
+	void set_road_type(t_road_type new_road_type)
 	{
-		assert(road_type >= 0 && road_type < k_road_type_count);
-		m_road_type = road_type;
+		assert(new_road_type >= 0 && new_road_type < k_road_type_count);
+		m_road_type = new_road_type;
 	}
 	void set_id(unsigned id)
 	{

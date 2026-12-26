@@ -5,6 +5,8 @@
 #include "counted_ptr.h"
 #include "sound_cache.h"
 
+class t_playing_sound;
+
 enum t_terrain_type;
 
 t_sound_cache                  get_music_playing();

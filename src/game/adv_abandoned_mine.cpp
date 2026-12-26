@@ -588,6 +588,13 @@ void t_adv_abandoned_mine::read_postplacement(t_adventure_map& map)
 	t_creature_array::read_postplacement(map);
 }
 
+void t_adv_abandoned_mine::on_event_record_start()
+{
+	t_stationary_adventure_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 void t_adv_abandoned_mine::initialize(t_adventure_map& map)
 {
 	t_stationary_adventure_object::initialize(map);
@@ -765,20 +772,6 @@ void t_adv_abandoned_mine::on_end_turn()
 	t_stationary_adventure_object::on_end_turn();
 }
 
-void t_adv_abandoned_mine::update_state()
-{
-	t_stationary_adventure_object::update_state();
-	if (m_map != 0)
-		m_map->record_update_event(this, false);
-}
-
-void t_adv_abandoned_mine::on_event_record_start()
-{
-	t_stationary_adventure_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
-		m_map->cache_adventure_object_state(this);
-}
-
 float t_adv_abandoned_mine::ai_activation_value_drop(t_creature_array const& army) const
 {
 	return value_lost_in_combat(&army, this, false);
@@ -787,4 +780,11 @@ float t_adv_abandoned_mine::ai_activation_value_drop(t_creature_array const& arm
 t_skill_mastery t_adv_abandoned_mine::get_anti_stealth_level() const
 {
 	return t_creature_array::get_anti_stealth_level();
+}
+
+void t_adv_abandoned_mine::update_state()
+{
+	t_stationary_adventure_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
 }

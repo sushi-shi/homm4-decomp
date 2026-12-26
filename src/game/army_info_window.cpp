@@ -503,6 +503,12 @@ void t_army_info_window::show_stats()
 	m_morale_icon->set_value(morale);
 }
 
+void t_army_info_window::close_dialog()
+{
+	if (is_open())
+		close();
+}
+
 void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 {
 	t_adventure_object*               object = army->get_adventure_object();
@@ -510,10 +516,4 @@ void run_army_info_window(t_creature_array* army, t_adventure_frame* frame)
 	t_counted_ptr<t_army_info_window> window = new t_army_info_window(army, information_level, frame);
 
 	window->run_modal();
-}
-
-void t_army_info_window::close_dialog()
-{
-	if (is_open())
-		close();
 }

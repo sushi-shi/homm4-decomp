@@ -555,16 +555,16 @@ void t_adv_dwelling::update_state()
 		m_map->record_update_event(this, false);
 }
 
+void t_adv_dwelling::read_postplacement(t_adventure_map& map)
+{
+	t_creature_array::read_postplacement(map);
+}
+
 void t_adv_dwelling::on_event_record_start()
 {
 	t_owned_scriptable_adv_object::on_event_record_start();
 	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
 		m_map->cache_adventure_object_state(this);
-}
-
-void t_adv_dwelling::read_postplacement(t_adventure_map& map)
-{
-	t_creature_array::read_postplacement(map);
 }
 
 void t_adv_dwelling::destroy()
@@ -630,7 +630,7 @@ float t_adv_dwelling::ai_value(t_adventure_ai const& ai, t_creature_array const&
 
 		value = purchaser.query_shopping_value();
 
-		if (army.ai_value() * 0.25f > value)
+		if (army.ai_value() / 4.0f > value)
 			return ai.moving_last_army() ? value * 0.05f : 0.0f;
 		return value;
 	}

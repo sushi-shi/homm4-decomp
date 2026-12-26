@@ -10,7 +10,7 @@ the program. The link behind a number is the file that sets it.
 | What | Most | Where |
 | --- | --- | --- |
 | Players | 6, each with a color | [player_color.h](../include/game/player_color.h) |
-| Armies of one player on the map | 8 | [player.h](../include/game/player.h) |
+| Armies of one player on the map | 8; caravans that find their town lost can make [more](towns.md#what-becomes-of-them) | [player.h](../include/game/player.h) |
 | Groups in an army or a garrison | 7 | [creature_array.h](../include/game/creature_array.h) |
 | Level of a hero | 70 | [hero.cpp](../src/game/hero.cpp) |
 | Primary skills of a hero | 5 of 9, with three secondary skills each | [skill.h](../include/game/skill.h) |
@@ -71,6 +71,8 @@ The number of creatures in a group, the experience of a hero and the materials o
   the size of the group ([combat_creature.cpp](../src/game/combat_creature.cpp)). So the damage of a large group spreads
   as much as that of ten creatures. The product has 32 bits, so a group whose damage is 100 for each creature gets a
   negative number from about 2.1 million creatures on.
+- **The Treasury.** It counts the gold of its owner in parts of 256 with 32 bits. From 8,388,608 gold on it brings nothing
+  ([town.cpp](../src/game/town.cpp)).
 - **Attack against defense.** The factor between the two is never less than 1/20 and never more than 20
   ([creature_stack.cpp](../src/game/creature_stack.cpp)).
 - **Stone gaze.** 100 attackers are tried, and the result is multiplied ([attack.cpp](../src/game/attack.cpp)).

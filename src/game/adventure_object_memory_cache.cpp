@@ -117,6 +117,7 @@ t_adventure_object_cache_manager::t_adventure_object_cache_manager()
 
 t_adventure_object_cache_manager::~t_adventure_object_cache_manager()
 {
+	unsigned int count = m_caches.size(); // Never read
 }
 
 bool t_adventure_object_cache_manager::attach_adv_objects_to_their_cache(t_adventure_map* map)

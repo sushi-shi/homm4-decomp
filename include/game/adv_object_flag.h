@@ -4,10 +4,11 @@
 
 #include "cached_ptr.h"
 #include "adv_object_image.h"
-#include "animation.h"
 #include "player_color.h"
 #include "screen_point.h"
 #include "screen_rect.h"
+
+class t_animation;
 
 class t_adv_object_flag : public t_adv_object_subimage
 {

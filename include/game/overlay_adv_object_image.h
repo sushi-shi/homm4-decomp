@@ -127,8 +127,8 @@ bool t_overlay_adv_object_subimage_base<t_base, t_image>::is_underlay() const
 	return false;
 }
 
-class t_overlay_adv_object_image;
 class t_overlay_adv_object_image_24;
+class t_overlay_adv_object_image;
 
 class t_overlay_adv_object_subimage_24
 	: public t_overlay_adv_object_subimage_base<t_adv_object_subimage_24, t_overlay_adv_object_image_24>

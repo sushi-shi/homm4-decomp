@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "configuration.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "terrain.h"
 

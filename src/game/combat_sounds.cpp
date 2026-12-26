@@ -11,6 +11,7 @@
 #include "enum_operators.h"
 #include "hero.h"
 #include "hero_class_properties.h"
+#include "sound.h"
 #include "sound_cache.h"
 #include "spell_properties.h"
 

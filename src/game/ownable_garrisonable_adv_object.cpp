@@ -337,6 +337,13 @@ void t_ownable_garrisonable_adv_object::read_postplacement(t_adventure_map& map)
 	t_creature_array::read_postplacement(map);
 }
 
+void t_ownable_garrisonable_adv_object::on_event_record_start()
+{
+	t_owned_adv_object::on_event_record_start();
+	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
+		m_map->cache_adventure_object_state(this);
+}
+
 void t_ownable_garrisonable_adv_object::process_new_day()
 {
 	t_creature_array::process_new_day(get_owner_number() < 0);
@@ -580,20 +587,6 @@ void t_ownable_garrisonable_adv_object::on_end_turn()
 	t_owned_adv_object::on_end_turn();
 }
 
-void t_ownable_garrisonable_adv_object::update_state()
-{
-	t_owned_adv_object::update_state();
-	if (m_map != 0)
-		m_map->record_update_event(this, false);
-}
-
-void t_ownable_garrisonable_adv_object::on_event_record_start()
-{
-	t_owned_adv_object::on_event_record_start();
-	if (m_map != 0 && m_map->get_saved_game_version() >= 0 && m_map->get_saved_game_version() < 54)
-		m_map->cache_adventure_object_state(this);
-}
-
 t_skill_mastery t_ownable_garrisonable_adv_object::get_anti_stealth_level() const
 {
 	return t_creature_array::get_anti_stealth_level();
@@ -605,7 +598,7 @@ void t_ownable_garrisonable_adv_object::run_garrison_dialog(t_army* army)
 
 	if (army == 0)
 	{
-		assert(get_map()->get_current_player_number() == get_owner_number());
+		assert(get_map()->get_local_player_number() == get_owner_number());
 		if (can_remove_garrison())
 			message = get_text("view_garrison");
 		else
@@ -686,4 +679,11 @@ bool t_ownable_garrisonable_adv_object::select_on_map()
 		return false;
 	window->center_view(get_position());
 	return true;
+}
+
+void t_ownable_garrisonable_adv_object::update_state()
+{
+	t_owned_adv_object::update_state();
+	if (m_map != 0)
+		m_map->record_update_event(this, false);
 }

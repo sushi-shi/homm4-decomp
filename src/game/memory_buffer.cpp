@@ -36,7 +36,7 @@ t_memory_buffer::t_memory_buffer(t_memory_buffer* other)
 {
 	if (other != 0)
 	{
-		t_block_list::iterator i;
+		t_block_list::const_iterator i;
 
 		for (i = other->m_blocks.begin(); i != other->m_blocks.end(); ++i)
 			m_blocks.push_back(*i);
@@ -122,8 +122,8 @@ int t_memory_buffer::overflow(int c)
 
 int t_memory_buffer::size()
 {
-	int                    result = 0;
-	t_block_list::iterator i;
+	int                          result = 0;
+	t_block_list::const_iterator i;
 
 	for (i = m_blocks.begin(); i != m_blocks.end(); ++i)
 		result += i->size();

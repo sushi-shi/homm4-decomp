@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "dialog_campaign_selection.h"
-
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
@@ -10,6 +8,7 @@
 #include "campaign_file_ref.h"
 #include "campaign_position_choice_dialog.h"
 #include "dialog_campaign.h"
+#include "dialog_campaign_selection.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "font.h"

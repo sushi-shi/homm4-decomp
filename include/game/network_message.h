@@ -5,20 +5,6 @@
 #include "counted_object.h"
 #include "memory_buffer.h"
 
-class t_network_message : public t_counted_object, public t_memory_buffer
-{
-public:
-	t_network_message(void const* data, int size); // one that has arrived
-	t_network_message(int type);
-
-	int           get_type(); // reads it from the message
-	unsigned long get_sender_id() const; // the number of the computer
-	void          set_sender_id(unsigned long sender_id);
-
-private:
-	unsigned long m_sender_id;
-};
-
 // The first six come from the connection.
 enum t_network_message_type
 {
@@ -90,6 +76,20 @@ enum t_network_message_type
 	k_message_surrender_answer = 65,      // followed by a flag
 	k_message_skip_creature_id = 66,
 	k_message_no_retreat = 67             // the game has suggested a retreat to the sender, who fights on
+};
+
+class t_network_message : public t_counted_object, public t_memory_buffer
+{
+public:
+	t_network_message(void const* data, int size); // one that has arrived
+	t_network_message(t_network_message_type type);
+
+	int           get_type(); // reads it from the message
+	unsigned long get_sender_id() const; // the number of the computer
+	void          set_sender_id(unsigned long sender_id);
+
+private:
+	unsigned long m_sender_id;
 };
 
 #endif

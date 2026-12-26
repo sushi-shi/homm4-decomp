@@ -191,31 +191,48 @@ namespace
 
 	t_icon_window_factory_ptr_table& get_icon_window_factory_ptr_table()
 	{
-		static t_icon_window_factory<t_flagged_icon_window> const alchemist_lab(k_icon_layer_mercury);
-		static t_icon_window_factory<t_flagged_icon_window> const army(k_icon_layer_army);
-		static t_icon_window_factory<t_simple_icon_window> const  artifact(k_icon_layer_artifacts);
-		static t_icon_window_factory<t_flagged_icon_window> const creature_dwelling(k_icon_layer_dwellings);
-		static t_icon_window_factory<t_simple_icon_window> const  crystal(k_icon_layer_crystal);
-		static t_icon_window_factory<t_flagged_icon_window> const crystal_cavern(k_icon_layer_crystal);
-		static t_icon_window_factory<t_flagged_icon_window> const gem_pond(k_icon_layer_gems);
-		static t_icon_window_factory<t_simple_icon_window> const  gems(k_icon_layer_gems);
-		static t_icon_window_factory<t_simple_icon_window> const  gold(k_icon_layer_gold);
-		static t_icon_window_factory<t_flagged_icon_window> const gold_mine(k_icon_layer_gold);
-		static t_icon_window_factory<t_simple_icon_window> const  mercury(k_icon_layer_mercury);
-		static t_icon_window_factory<t_simple_icon_window> const  ore(k_icon_layer_ore);
-		static t_icon_window_factory<t_flagged_icon_window> const ore_pit(k_icon_layer_ore);
-		static t_icon_window_factory<t_flagged_icon_window> const sawmill(k_icon_layer_wood);
-		static t_icon_window_factory<t_simple_icon_window> const  subterranean_gate(k_icon_layer_subterranean_gates);
-		static t_icon_window_factory<t_simple_icon_window> const  sulfur(k_icon_layer_sulfur);
-		static t_icon_window_factory<t_flagged_icon_window> const sulfur_dune(k_icon_layer_sulfur);
-		static t_icon_window_factory<t_simple_icon_window> const  teleporter(k_icon_layer_teleporters);
-		static t_icon_window_factory<t_flagged_icon_window> const town(k_icon_layer_town);
-		static t_icon_window_factory<t_simple_icon_window> const  wood(k_icon_layer_wood);
+		static t_icon_window_factory<t_flagged_icon_window> const k_alchemists_lab_factory(k_icon_layer_mercury);
+		static t_icon_window_factory<t_flagged_icon_window> const k_army_factory(k_icon_layer_army);
+		static t_icon_window_factory<t_simple_icon_window> const  k_artifact_factory(k_icon_layer_artifacts);
+		static t_icon_window_factory<t_flagged_icon_window> const k_creature_dwelling_factory(k_icon_layer_dwellings);
+		static t_icon_window_factory<t_simple_icon_window> const  k_crystal_factory(k_icon_layer_crystal);
+		static t_icon_window_factory<t_flagged_icon_window> const k_crystal_mine_factory(k_icon_layer_crystal);
+		static t_icon_window_factory<t_flagged_icon_window> const k_gem_mine_factory(k_icon_layer_gems);
+		static t_icon_window_factory<t_simple_icon_window> const  k_gems_factory(k_icon_layer_gems);
+		static t_icon_window_factory<t_simple_icon_window> const  k_gold_factory(k_icon_layer_gold);
+		static t_icon_window_factory<t_flagged_icon_window> const k_gold_mine_factory(k_icon_layer_gold);
+		static t_icon_window_factory<t_simple_icon_window> const  k_mercury_factory(k_icon_layer_mercury);
+		static t_icon_window_factory<t_simple_icon_window> const  k_ore_factory(k_icon_layer_ore);
+		static t_icon_window_factory<t_flagged_icon_window> const k_ore_pit_factory(k_icon_layer_ore);
+		static t_icon_window_factory<t_flagged_icon_window> const k_sawmill_factory(k_icon_layer_wood);
+		static t_icon_window_factory<t_simple_icon_window> const  k_subterranean_gate_factory(k_icon_layer_subterranean_gates);
+		static t_icon_window_factory<t_simple_icon_window> const  k_sulfur_factory(k_icon_layer_sulfur);
+		static t_icon_window_factory<t_flagged_icon_window> const k_sulfur_mine_factory(k_icon_layer_sulfur);
+		static t_icon_window_factory<t_simple_icon_window> const  k_teleporter_factory(k_icon_layer_teleporters);
+		static t_icon_window_factory<t_flagged_icon_window> const k_town_factory(k_icon_layer_town);
+		static t_icon_window_factory<t_simple_icon_window> const  k_wood_factory(k_icon_layer_wood);
 
 		static t_icon_window_factory_ptr_table table = {
-			&alchemist_lab, &army, &artifact, &creature_dwelling, &crystal,           &crystal_cavern, &gem_pond,
-			&gems,          &gold, &gold_mine, &mercury,          &ore,               &ore_pit,        &sawmill,
-			&subterranean_gate,    &sulfur,    &sulfur_dune,      &teleporter,        &town,           &wood,
+			&k_alchemists_lab_factory,
+			&k_army_factory,
+			&k_artifact_factory,
+			&k_creature_dwelling_factory,
+			&k_crystal_factory,
+			&k_crystal_mine_factory,
+			&k_gem_mine_factory,
+			&k_gems_factory,
+			&k_gold_factory,
+			&k_gold_mine_factory,
+			&k_mercury_factory,
+			&k_ore_factory,
+			&k_ore_pit_factory,
+			&k_sawmill_factory,
+			&k_subterranean_gate_factory,
+			&k_sulfur_factory,
+			&k_sulfur_mine_factory,
+			&k_teleporter_factory,
+			&k_town_factory,
+			&k_wood_factory
 		};
 
 		return table;

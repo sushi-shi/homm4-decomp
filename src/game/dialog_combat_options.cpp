@@ -19,8 +19,8 @@
 
 // These stand in adventure_frame.
 extern t_external_string const k_text_cancel_quit;
+extern t_external_string const k_text_quit_button;
 extern t_external_string const k_text_quit;
-extern t_external_string const k_text_quit_title;
 extern t_external_string const k_text_save;
 
 static t_bitmap_group_cache const k_combat_options_bitmaps("dialog.combat.options");
@@ -140,7 +140,7 @@ void t_dialog_combat_options::quit_game_clicked(t_button* button)
 	t_handler_1<t_button*>  handler;
 	t_button*               dialog_button;
 
-	dialog_button = new t_button(g_large_button.get(), t_screen_point(0, 0), dialog, k_text_quit);
+	dialog_button = new t_button(g_large_button.get(), t_screen_point(0, 0), dialog, k_text_quit_button);
 	handler = add_1st_argument(bound_handler(*this, &t_dialog_combat_options::quit_clicked), dialog);
 	dialog_button->set_click_handler(handler);
 	set_help(dialog_button, help, "quit_dialog_quit");
@@ -156,7 +156,7 @@ void t_dialog_combat_options::quit_game_clicked(t_button* button)
 	dialog->add_close_button(dialog_button, 0);
 	set_help(dialog_button, help, "quit_dialog_cancel");
 
-	dialog->set_title(k_text_quit_title);
+	dialog->set_title(k_text_quit);
 	dialog->open();
 	dialog->run_modal();
 }

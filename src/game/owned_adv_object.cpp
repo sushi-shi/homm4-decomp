@@ -92,8 +92,15 @@ int t_owned_adv_object::get_scouting_range() const
 int t_owned_adv_object::compute_scouting_range() const
 {
 	t_map_point_2d size = get_footprint().get_size();
+	int const      k_extra_range = 2;
+	int            result;
 
-	return (size.row > size.column ? size.row : size.column) / 2 + 3;
+	if (size.row > size.column)
+		result = size.row;
+	else
+		result = size.column;
+	result = result / 2 + 1;
+	return result + k_extra_range;
 }
 
 void t_owned_adv_object::update_state()

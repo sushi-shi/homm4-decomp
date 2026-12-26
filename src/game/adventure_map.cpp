@@ -98,10 +98,9 @@
 #include "string_insensitive_compare.h"
 #include "string_vector.h"
 #include "tile_visibility_data.h"
+#include "town.h"
 #include "transition_calculator.h"
 #include "visibility_point.h"
-
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header);
 
 inline int square(int const& value)
 {
@@ -919,6 +918,35 @@ void t_adventure_map::add_player(t_counted_ptr<t_player> player)
 	m_players.push_back(player);
 }
 
+static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
+{
+	if (setup.alignment != k_town_none)
+	{
+		player.set_alignment(setup.alignment);
+		return;
+	}
+
+	t_town_type_set const& alignments = header.alignments[setup.color];
+	int                    count = alignments.count();
+
+	if (count == 0)
+	{
+		player.set_alignment(random(k_town_type_count));
+		return;
+	}
+
+	count = random(count);
+
+	t_town_type alignment;
+
+	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
+	{
+		if (alignments[alignment] && --count < 0)
+			break;
+	}
+	player.set_alignment(alignment);
+}
+
 bool t_adventure_map::set_players(t_map_header const& header, t_player_setup const* setups)
 {
 	if (setups == 0)
@@ -966,35 +994,6 @@ bool t_adventure_map::set_players(t_map_header const& header, t_player_setup con
 		m_local_player = 0;
 		return true;
 	}
-}
-
-static void set_alignment(t_player_setup const& setup, t_player& player, t_map_header const& header)
-{
-	if (setup.alignment != k_town_none)
-	{
-		player.set_alignment(setup.alignment);
-		return;
-	}
-
-	t_town_type_set const& alignments = header.alignments[setup.color];
-	int                    count = alignments.count();
-
-	if (count == 0)
-	{
-		player.set_alignment(random(k_town_type_count));
-		return;
-	}
-
-	count = random(count);
-
-	t_town_type alignment;
-
-	for (alignment = k_town_life; alignment < k_town_type_count; enum_incr(alignment))
-	{
-		if (alignments[alignment] && --count < 0)
-			break;
-	}
-	player.set_alignment(alignment);
 }
 
 bool t_adventure_map::read_timed_events_from_map(std::streambuf& stream, t_map_header const& header)
@@ -1108,7 +1107,7 @@ bool t_adventure_map::read_player_data_body_from_map(std::streambuf& stream, t_m
 			number++;
 		if (number >= m_players.size())
 			return false;
-		if (get<bool>(stream))
+		if (get<unsigned char>(stream))
 			m_players[number]->set_max_level(get<unsigned short>(stream));
 		else
 			m_players[number]->clear_max_level();
@@ -1433,7 +1432,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	header.scenario_number = m_map_number;
 	header.is_multi_scenario = m_is_multi_scenario;
 	header.terrain_random_seed = m_terrain_random_seed;
-	header.id = random.get_seed();
+	header.random_seed = random.get_seed();
 	header.size = m_tiles.get_size();
 	header.map_name = get_map_name();
 	header.map_difficulty = get_map_difficulty();
@@ -1872,7 +1871,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	m_map_number = header.scenario_number;
 	m_is_multi_scenario = header.is_multi_scenario;
 	m_terrain_random_seed = header.terrain_random_seed;
-	random = t_random_number_generator(header.id);
+	random = t_random_number_generator(header.random_seed);
 	initialize(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration, header.expansion);
 	m_saved_game_version = header.version;
 	set_map_name(header.map_name);
@@ -3357,7 +3356,9 @@ t_artifact_type t_adventure_map::get_random_potion()
 		}
 	}
 
-	int index = random(count);
+	int index = count;
+
+	index = random(index);
 
 	for (type = t_artifact_type(0); type < k_artifact_type_count; enum_incr(type))
 	{
@@ -3666,7 +3667,10 @@ void t_adventure_map::calculate_ferry_groups() const
 
 					if (is_valid(center) && is_ocean(center))
 						points.push_back(center);
-					for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+
+					t_direction direction;
+
+					for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 					{
 						t_level_map_point_2d neighbor = center + get_direction_offset(direction);
 
@@ -3718,7 +3722,10 @@ void t_adventure_map::calculate_ferry_groups() const
 				calculate_ferry_groups_add_ferry(i->second, points, tested, group_number, group, ferry_points);
 				i++;
 			}
-			for (t_direction direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
+
+			t_direction direction;
+
+			for (direction = t_direction(0); direction < k_direction_count; enum_incr(direction))
 			{
 				t_level_map_point_2d neighbor = point + get_direction_offset(direction);
 
@@ -5462,12 +5469,12 @@ t_counted_ptr<t_adventure_map> t_adventure_map::create_replay_map(t_progress_han
 	m_event_header = header;
 	buffer.reset_for_read();
 
-	t_inflate_filter               filter(buffer);
+	t_inflate_filter               stream(buffer);
 	t_counted_ptr<t_adventure_map> map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed,
 	                                                         header.difficulty, header.turn_duration, m_guards_can_move,
 	                                                         header.expansion);
 
-	if (!map->read(filter, handler, 0))
+	if (!map->read(stream, handler, 0))
 		return 0;
 	map->set_event_header(m_event_header);
 	map->stop_event_record();
@@ -6269,6 +6276,10 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 	set_current_player(player_number);
 }
 
+// Retail bug: if an army without an owner began the saved combat, the next day begins here, but
+// nobody does for the next player what do_end_turn() does. A human gets no start_human_turn(): the
+// timed events of that day, the caravans, the messages, the limit of the turn and the automatic
+// save are lost. See t_saved_combat::launch.
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {
 	if (m_is_neutral_turn)

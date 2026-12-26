@@ -4,6 +4,7 @@
 #include "battlefield.h"
 #include "battlefield_size.h"
 #include "combat_reader.h"
+#include "compound_object_model.h"
 #include "external_string.h"
 #include "format_string.h"
 #include "pixel_24.h"

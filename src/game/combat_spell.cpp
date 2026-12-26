@@ -2,7 +2,7 @@
 #include "combat_spell.h"
 
 #include <assert.h>
-#include <iostream>
+#include "debug_message.h"
 
 #include "artifact.h"
 #include "artifact_props.h"
@@ -251,6 +251,7 @@ void t_combat_spell::net_send_spell(t_spell spell, t_combat_target_list const& t
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

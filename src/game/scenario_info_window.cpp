@@ -2,8 +2,9 @@
 
 #include "scenario_info_window.h"
 
-#include "adventure_frame.h"
 #include "adventure_map.h"
+#include "adventure_frame.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "button.h"

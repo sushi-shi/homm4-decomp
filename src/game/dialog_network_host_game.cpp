@@ -61,12 +61,6 @@ t_host_game::t_host_game(t_window* parent, bool hide_port)
 	init(rect);
 }
 
-void t_host_game::cancel_clicked(t_button* button)
-{
-	m_modal_result = 0;
-	close();
-}
-
 void t_host_game::ok_clicked(t_button* button)
 {
 	m_modal_result = k_result_new_game;
@@ -148,6 +142,12 @@ bool t_host_game::create_game_info()
 t_counted_ptr<t_network_game_info> t_host_game::get_game_info() const
 {
 	return m_game_info;
+}
+
+void t_host_game::cancel_clicked(t_button* button)
+{
+	m_modal_result = 0;
+	close();
 }
 
 void t_host_game::scrollbar_move(t_scrollbar* scrollbar, int position)

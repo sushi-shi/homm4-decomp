@@ -80,6 +80,7 @@ void t_army_dialog::army_up_clicked(t_button* button)
 // An army that stands alone gets an empty one next to it, if there is space on the map.
 void t_army_dialog::setup_temp_army()
 {
+	// Ours, not proven.
 	assert(!m_is_closing);
 	if (m_army != 0)
 		return;
@@ -259,8 +260,7 @@ void t_army_dialog::validate_allied_graveyard_drag_drop(
 	validate_graveyard_drag_drop(data, is_valid);
 	if (!is_valid)
 		return;
-	if (handler != 0)
-		handler(data, is_valid);
+	handler(data, is_valid);
 }
 
 void t_army_dialog::check_for_allied_and_graveyard()

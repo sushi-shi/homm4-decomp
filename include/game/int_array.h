@@ -2,7 +2,9 @@
 #ifndef INT_ARRAY_H
 #define INT_ARRAY_H
 
-template <int t_size>
+#include <stddef.h>
+
+template <size_t t_size>
 class t_int_array
 {
 public:
@@ -24,13 +26,13 @@ protected:
 	int m_data[t_size];
 };
 
-template <int t_size>
+template <size_t t_size>
 t_int_array<t_size>::t_int_array()
 {
 	set(0);
 }
 
-template <int t_size>
+template <size_t t_size>
 int t_int_array<t_size>::get_count() const
 {
 	int        result = 0;
@@ -45,7 +47,7 @@ int t_int_array<t_size>::get_count() const
 	return result;
 }
 
-template <int t_size>
+template <size_t t_size>
 int t_int_array<t_size>::get_sum() const
 {
 	int const* ptr = m_data;
@@ -57,25 +59,25 @@ int t_int_array<t_size>::get_sum() const
 	return result;
 }
 
-template <int t_size>
+template <size_t t_size>
 int t_int_array<t_size>::operator[](int index) const
 {
 	return m_data[index];
 }
 
-template <int t_size>
+template <size_t t_size>
 int& t_int_array<t_size>::operator[](int index)
 {
 	return m_data[index];
 }
 
-template <int t_size>
+template <size_t t_size>
 int const* t_int_array<t_size>::get() const
 {
 	return m_data;
 }
 
-template <int t_size>
+template <size_t t_size>
 t_int_array<t_size>& t_int_array<t_size>::operator+=(t_int_array const& other)
 {
 	int*       ptr = m_data;
@@ -87,7 +89,7 @@ t_int_array<t_size>& t_int_array<t_size>::operator+=(t_int_array const& other)
 	return *this;
 }
 
-template <int t_size>
+template <size_t t_size>
 t_int_array<t_size>& t_int_array<t_size>::operator-=(t_int_array const& other)
 {
 	int const* other_ptr = other.m_data;
@@ -99,7 +101,7 @@ t_int_array<t_size>& t_int_array<t_size>::operator-=(t_int_array const& other)
 	return *this;
 }
 
-template <int t_size>
+template <size_t t_size>
 t_int_array<t_size>& t_int_array<t_size>::operator*=(int factor)
 {
 	int* ptr = m_data;
@@ -110,7 +112,7 @@ t_int_array<t_size>& t_int_array<t_size>::operator*=(int factor)
 	return *this;
 }
 
-template <int t_size>
+template <size_t t_size>
 void t_int_array<t_size>::set(int value)
 {
 	int* ptr = m_data;

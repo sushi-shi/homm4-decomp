@@ -47,6 +47,15 @@ class Section:
     def code(self) -> bool:
         return bool(self.flags & CODE)
 
+    @property
+    def once(self) -> bool:
+        """A COMDAT section: LINK takes the first of its name, and only if something refers to it."""
+        return bool(self.flags & COMDAT)
+
+    @property
+    def align(self) -> int:
+        return 1 << max(0, (self.flags >> 20 & 15) - 1)
+
 
 class Coff:
     def __init__(self, sections: list[Section] = (), symbols: list[Symbol] = (), stamp: int = 0):

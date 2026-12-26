@@ -5,6 +5,24 @@
 #include "animation_cache.h"
 #include "screen_point.h"
 
+class t_scaled_animation_cache_data;
+
+class t_scaled_animation_cache : public t_animation_cache
+{
+public:
+	t_scaled_animation_cache()
+		: t_animation_cache(0)
+	{
+		m_data = 0;
+	}
+	t_scaled_animation_cache(std::string const& name, double scale);
+
+	void set_origin(t_screen_point origin);
+
+private:
+	t_scaled_animation_cache_data* m_data;
+};
+
 class t_scaled_animation_cache_data : public t_conversion_cache_data<t_animation_24, t_animation>
 {
 public:
@@ -24,22 +42,6 @@ private:
 
 	t_screen_point m_origin; // the point of the pictures that keeps its place
 	double         m_scale;
-};
-
-class t_scaled_animation_cache : public t_animation_cache
-{
-public:
-	t_scaled_animation_cache()
-		: t_animation_cache(0)
-	{
-		m_data = 0;
-	}
-	t_scaled_animation_cache(std::string const& name, double scale);
-
-	void set_origin(t_screen_point origin);
-
-private:
-	t_scaled_animation_cache_data* m_data;
 };
 
 #endif

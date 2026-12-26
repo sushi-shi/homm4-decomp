@@ -17,10 +17,6 @@
 #include "streambuf_operators.h"
 #include "zlib.h"
 
-void t_network_message_processor::message_processed()
-{
-}
-
 t_network_message_processor_registration::t_network_message_processor_registration(t_network_message_processor* processor)
 	: m_processor(processor)
 {
@@ -483,4 +479,8 @@ void t_network_manager::kick_player(unsigned long player_id)
 void t_network_manager::suspend_messages(bool suspended)
 {
 	m_is_suspended = suspended;
+}
+
+void t_network_message_processor::message_processed()
+{
 }

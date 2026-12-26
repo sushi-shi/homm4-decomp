@@ -14,7 +14,7 @@
 #include "adventure_sounds.h"
 #include "ai_town_data_cache.h"
 #include "alignment_relationship.h"
-#include <iostream>
+#include "debug_message.h"
 #include "army.h"
 #include "army_array.h"
 #include "army_info_window.h"
@@ -604,7 +604,7 @@ t_counted_ptr<t_requires> t_or::clone() const
 	return new t_or(m_left, m_right);
 }
 
-static t_external_string const k_or("or.town_build");
+static t_external_string const k_text_or("or.town_build");
 
 std::string t_or::get_text(t_town const* town, bool& found, t_town_building building) const
 {
@@ -615,7 +615,7 @@ std::string t_or::get_text(t_town const* town, bool& found, t_town_building buil
 	if (left_text.empty() || right_text.empty())
 		return "";
 	found = true;
-	return left_text + " " + k_or.get() + " " + right_text;
+	return left_text + " " + k_text_or.get() + " " + right_text;
 }
 
 bool t_or::enabled(t_town const* town) const
@@ -718,14 +718,14 @@ t_counted_ptr<t_requires> t_not::clone() const
 	return new t_not(m_building);
 }
 
-static t_external_string const k_prevents("prevent_building.town_build");
+static t_external_string const k_text_prevent_building("prevent_building.town_build");
 
 std::string t_not::get_text(t_town const* town, bool& found, t_town_building building) const
 {
 	t_building_traits const& other_traits = get_traits(town->get_type(), m_building);
 	t_building_traits const& traits = get_traits(town->get_type(), building);
 
-	return replace_keywords(k_prevents, "%this_building", traits.name, "%other_building", other_traits.name);
+	return replace_keywords(k_text_prevent_building, "%this_building", traits.name, "%other_building", other_traits.name);
 }
 
 bool t_not::enabled(t_town const* town) const
@@ -871,6 +871,10 @@ bool t_town::has_built() const
 }
 
 // A new dwelling has half of a week's growth, and half a creature more.
+//
+// Retail bug: nobody asks whether the building stands already. An event that builds it once more
+// sets the creatures that wait in the dwelling, or the portal, back to those of a new one, and
+// lets the heroes use a grove, an arena, an academy or training grounds again.
 void t_town::create_building(t_town_building building)
 {
 	m_buildings.set(building);
@@ -1010,8 +1014,8 @@ int t_town::use_portal(int count, int gold_cost)
 	return count;
 }
 
-static t_external_string const k_all_requirements_met("all_requirements_met.town_build");
-static t_external_string const k_requires("requires.town_build");
+static t_external_string const k_text_all_requirements_met("all_requirements_met.town_build");
+static t_external_string const k_text_requires("requires.town_build");
 
 std::string t_town::get_requirements_text(t_town_building building) const
 {
@@ -1021,9 +1025,9 @@ std::string t_town::get_requirements_text(t_town_building building) const
 	if (k_requirements[m_type][building] != 0)
 		result = k_requirements[m_type][building]->get_text(this, found, building);
 	if (result.empty())
-		result = k_all_requirements_met;
+		result = k_text_all_requirements_met;
 	else if (found)
-		result = k_requires.get() + " " + result;
+		result = k_text_requires.get() + " " + result;
 	return result;
 }
 
@@ -1457,8 +1461,8 @@ void t_town::on_combat_end(t_army* army, t_combat_result result, t_creature_arra
 		captured(army, frame);
 }
 
-static t_external_string const k_lost_town("town_lost_town.misc");
-static t_external_string const k_captured_town("town_captured_town.misc");
+static t_external_string const k_text_lost_town("town_lost_town.misc");
+static t_external_string const k_text_captured_town("town_captured_town.misc");
 
 // The town changes hands before the script for a lost combat runs, so the owner in it is the new
 // one. In a mine and a garrison the script runs first and sees the old one.
@@ -1480,7 +1484,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 	{
 		if (old_owner->is_local())
 		{
-			text = replace_keywords(k_lost_town, "%town_name", get_name());
+			text = replace_keywords(k_text_lost_town, "%town_name", get_name());
 			ok_dialog(text);
 		}
 		else
@@ -1494,6 +1498,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -1502,7 +1507,7 @@ void t_town::captured(t_army* army, t_adventure_frame* frame)
 
 	if (new_owner != 0 && !new_owner->is_computer())
 	{
-		text = replace_keywords(k_captured_town, "%town_name", get_name());
+		text = replace_keywords(k_text_captured_town, "%town_name", get_name());
 		ok_dialog(text);
 	}
 	set_owner(army->get_owner_number());
@@ -1529,12 +1534,13 @@ void receive_town_lost(t_network_message* message)
 
 		if (read_string16(*message, town_name))
 		{
-			text = replace_keywords(k_lost_town, "%town_name", town_name);
+			text = replace_keywords(k_text_lost_town, "%town_name", town_name);
 			ok_dialog(text);
 		}
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -1808,24 +1814,26 @@ int t_town::get_growth(t_creature_type creature) const
 	return get_growth(building);
 }
 
-static t_external_string const k_weekly_growth_title("town_weekly_growth_title.misc");
-static t_external_string const k_base_growth("town_base_growth.misc");
-static t_external_string const k_nobility_growth("town_nobility_growth.misc");
-static t_external_string const k_building_growth("town_building_growth.misc");
-static t_external_string const k_icon_label("town_icon_label.misc");
+static t_external_string const k_text_weekly_growth_title("town_weekly_growth_title.misc");
+static t_external_string const k_text_base_growth("town_base_growth.misc");
+static t_external_string const k_text_nobility_growth("town_nobility_growth.misc");
+static t_external_string const k_text_building_growth("town_building_growth.misc");
+static t_external_string const k_text_icon_label("town_icon_label.misc");
 
 // Whether a number of creatures is so small, and so far from a whole number, that
 // its first decimal counts.
 static bool number_needs_decimal(int population)
 {
-	int fraction;
+	int const k_maximum_population = 5 * k_population_scale;
+	int const k_minimum_fraction = k_population_scale / 20;
+	int const k_maximum_fraction = k_population_scale - k_population_scale / 20;
 
-	if (population > 5 * k_population_scale)
+	if (population > k_maximum_population)
 		return false;
-	fraction = population % k_population_scale;
-	if (fraction < k_population_scale / 20 || fraction > k_population_scale - k_population_scale / 20)
-		return false;
-	return true;
+
+	int fraction = population % k_population_scale;
+
+	return fraction >= k_minimum_fraction && fraction <= k_maximum_fraction;
 }
 
 void t_town::display_growth_breakdown_window(t_town_building building, t_window* window)
@@ -1905,13 +1913,13 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 	char const*       format = needs_decimal ? "%.1lf" : "%.0lf";
 	t_creature_traits creature_traits = get_traits(creature);
 
-	title = replace_keywords(k_weekly_growth_title, "%Creature", creature_traits.name);
-	text = replace_keywords(k_base_growth, "%growth", format_string(format, base_growth * (1.0 / k_population_scale)));
+	title = replace_keywords(k_text_weekly_growth_title, "%Creature", creature_traits.name);
+	text = replace_keywords(k_text_base_growth, "%growth", format_string(format, double(base_growth) / k_population_scale));
 	if (nobility_growth != 0)
 	{
 		text += "\n";
-		text += replace_keywords(k_nobility_growth, "%growth",
-		                         format_string(format, nobility_growth * (1.0 / k_population_scale)), "%skill_name",
+		text += replace_keywords(k_text_nobility_growth, "%growth",
+		                         format_string(format, double(nobility_growth) / k_population_scale), "%skill_name",
 		                         ::get_name(t_skill(k_skill_nobility, hero->get_skill(k_skill_nobility))), "%hero_name",
 		                         hero->get_name(false));
 	}
@@ -1920,20 +1928,20 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 		t_building_traits const& building_traits = get_traits(m_type, k_building_breeding_pit);
 
 		text += "\n";
-		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, breeding_growth * (1.0 / k_population_scale)), "%Building",
+		text += replace_keywords(k_text_building_growth, "%growth",
+		                         format_string(format, double(breeding_growth) / k_population_scale), "%Building",
 		                         building_traits.name);
 	}
 	if (grail_growth != 0)
 	{
 		text += "\n";
-		text += replace_keywords(k_building_growth, "%growth",
-		                         format_string(format, grail_growth * (1.0 / k_population_scale)), "%Building", grail_name);
+		text += replace_keywords(k_text_building_growth, "%growth",
+		                         format_string(format, double(grail_growth) / k_population_scale), "%Building", grail_name);
 	}
 
-	double number = total_growth * (1.0 / k_population_scale);
+	double number = double(total_growth) / k_population_scale;
 
-	label = replace_keywords(k_icon_label, "%growth", format_string(format, number), "%creatures",
+	label = replace_keywords(k_text_icon_label, "%growth", format_string(format, number), "%creatures",
 	                         number > 1.0 ? creature_traits.plural_name : creature_traits.name);
 
 	t_counted_ptr<t_basic_dialog> dialog = new t_basic_dialog(window);
@@ -3304,12 +3312,12 @@ void t_town::use_up_mana_vortex()
 	m_mana_vortex_delay = k_days_in_week;
 }
 
-static t_external_string const k_killed_both_victor("caravan_arrived.killed_both_victor");
-static t_external_string const k_killed_both_loser("caravan_arrived.killed_both_loser");
-static t_external_string const k_killed_heroes_victor("caravan_arrived.killed_heroes_victor");
-static t_external_string const k_killed_heroes_loser("caravan_arrived.killed_heroes_loser");
-static t_external_string const k_killed_creatures_victor("caravan_arrived.killed_creatures_victor");
-static t_external_string const k_killed_creatures_loser("caravan_arrived.killed_creatures_loser");
+static t_external_string const k_arrived_caravan_killed_both_victor("caravan_arrived.killed_both_victor");
+static t_external_string const k_arrived_caravan_killed_both_loser("caravan_arrived.killed_both_loser");
+static t_external_string const k_arrived_caravan_killed_heroes_victor("caravan_arrived.killed_heroes_victor");
+static t_external_string const k_arrived_caravan_killed_heroes_loser("caravan_arrived.killed_heroes_loser");
+static t_external_string const k_arrived_caravan_killed_creatures_victor("caravan_arrived.killed_creatures_victor");
+static t_external_string const k_arrived_caravan_killed_creatures_loser("caravan_arrived.killed_creatures_loser");
 
 namespace
 {
@@ -3399,24 +3407,24 @@ void t_town::kill_arrived_caravans(t_army* army)
 				if (killed_creatures)
 				{
 					if (victor_is_local)
-						text = replacer(k_killed_both_victor);
+						text = replacer(k_arrived_caravan_killed_both_victor);
 					else
-						text = replacer(k_killed_both_loser);
+						text = replacer(k_arrived_caravan_killed_both_loser);
 				}
 				else
 				{
 					if (victor_is_local)
-						text = replacer(k_killed_heroes_victor);
+						text = replacer(k_arrived_caravan_killed_heroes_victor);
 					else
-						text = replacer(k_killed_heroes_loser);
+						text = replacer(k_arrived_caravan_killed_heroes_loser);
 				}
 			}
 			else
 			{
 				if (victor_is_local)
-					text = replacer(k_killed_creatures_victor);
+					text = replacer(k_arrived_caravan_killed_creatures_victor);
 				else
-					text = replacer(k_killed_creatures_loser);
+					text = replacer(k_arrived_caravan_killed_creatures_loser);
 			}
 			ok_dialog(text);
 		}
@@ -3446,6 +3454,7 @@ void t_town::kill_arrived_caravans(t_army* army)
 			}
 			catch (std::exception& error)
 			{
+				DEBUG_MESSAGE(error.what());
 			}
 		}
 	}
@@ -3494,25 +3503,26 @@ void receive_killed_caravans(t_network_message* message)
 		if (killed_heroes)
 		{
 			if (killed_creatures)
-				text = replacer(k_killed_both_loser);
+				text = replacer(k_arrived_caravan_killed_both_loser);
 			else
-				text = replacer(k_killed_heroes_loser);
+				text = replacer(k_arrived_caravan_killed_heroes_loser);
 		}
 		else
-			text = replacer(k_killed_creatures_loser);
+			text = replacer(k_arrived_caravan_killed_creatures_loser);
 		ok_dialog(text);
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
-static t_external_string const k_one_caravan_today("caravan.incoming_warning_singular_today");
-static t_external_string const k_one_caravan_tomorrow("caravan.incoming_warning_singular_tomorrow");
-static t_external_string const k_one_caravan_later("caravan.incoming_warning_singular_future");
-static t_external_string const k_caravans_today("caravan.incoming_warning_plural_today");
-static t_external_string const k_caravans_tomorrow("caravan.incoming_warning_plural_tomorrow");
-static t_external_string const k_caravans_later("caravan.incoming_warning_plural_future");
+static t_external_string const k_caravan_incoming_warning_singular_today("caravan.incoming_warning_singular_today");
+static t_external_string const k_caravan_incoming_warning_singular_tomorrow("caravan.incoming_warning_singular_tomorrow");
+static t_external_string const k_caravan_incoming_warning_singular_future("caravan.incoming_warning_singular_future");
+static t_external_string const k_caravan_incoming_warning_plural_today("caravan.incoming_warning_plural_today");
+static t_external_string const k_caravan_incoming_warning_plural_tomorrow("caravan.incoming_warning_plural_tomorrow");
+static t_external_string const k_caravan_incoming_warning_plural_future("caravan.incoming_warning_plural_future");
 
 // Tells the player about the caravans of others that are on their way to the town.
 void t_town::warn_of_approaching_caravans()
@@ -3542,26 +3552,26 @@ void t_town::warn_of_approaching_caravans()
 			if (count == 1)
 			{
 				if (day == m_map->get_day())
-					text = replace_keywords(k_one_caravan_today, "%town", get_name());
+					text = replace_keywords(k_caravan_incoming_warning_singular_today, "%town", get_name());
 				else if (day == m_map->get_day() + 1)
-					text = replace_keywords(k_one_caravan_tomorrow, "%town", get_name());
+					text = replace_keywords(k_caravan_incoming_warning_singular_tomorrow, "%town", get_name());
 				else
 				{
 					assert(day > m_map->get_day());
-					text = replace_keywords(k_one_caravan_later, "%town", get_name(), "%days",
+					text = replace_keywords(k_caravan_incoming_warning_singular_future, "%town", get_name(), "%days",
 					                        format_string("%d", day - m_map->get_day()));
 				}
 			}
 			else
 			{
 				if (day == m_map->get_day())
-					text = replace_keywords(k_caravans_today, "%town", get_name(), "%count", format_string("%d", count));
+					text = replace_keywords(k_caravan_incoming_warning_plural_today, "%town", get_name(), "%count", format_string("%d", count));
 				else if (day == m_map->get_day() + 1)
-					text = replace_keywords(k_caravans_tomorrow, "%town", get_name(), "%count", format_string("%d", count));
+					text = replace_keywords(k_caravan_incoming_warning_plural_tomorrow, "%town", get_name(), "%count", format_string("%d", count));
 				else
 				{
 					assert(day > m_map->get_day());
-					text = replace_keywords(k_caravans_later, "%town", get_name(), "%count", format_string("%d", count), "%days",
+					text = replace_keywords(k_caravan_incoming_warning_plural_future, "%town", get_name(), "%count", format_string("%d", count), "%days",
 					                        format_string("%d", day - m_map->get_day()));
 				}
 			}
@@ -3714,9 +3724,10 @@ t_skill_mastery t_town::get_anti_stealth_level() const
 
 bool t_outpost::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 {
-	int version = get<unsigned short>(stream);
+	int const k_outpost_map_version = 1;
+	int       version = get<unsigned short>(stream);
 
-	if (version < 0 || version > 1)
+	if (version < 0 || version > k_outpost_map_version)
 		return false;
 
 	int color;

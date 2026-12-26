@@ -601,9 +601,9 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 
 	if (is_primary_skill(skill.type))
 	{
-		float additional_bonus = ai_get_value_of_additional_level(skill.type);
-		float value = ai_value_of_generic_damage_spell_amount(hero,
-		                                                       (hero->get_level() + 10 + power) * (additional_bonus + bonus));
+		float additional_bonus = ai_get_value_of_additional_level(skill.type) + bonus;
+		float additional_power = hero->get_level() + 10 + power;
+		float value = ai_value_of_generic_damage_spell_amount(hero, additional_power * additional_bonus);
 
 		return maximum(army->ai_value() * k_minimum_magic_value, value);
 	}
@@ -1625,7 +1625,7 @@ bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 // much water.
 bool t_artifact_value_visitor::visit_movement(t_artifact_prop::t_movement& effect)
 {
-	float value = effect.get_amount() * 0.005f;
+	float value = effect.get_amount() / 200.0f;
 	bool  at_sea;
 
 	if (!effect.affects_land() || !(at_sea = effect.affects_sea()))
@@ -1747,6 +1747,9 @@ bool t_artifact_value_visitor::visit_spell_cost(t_artifact_prop::t_spell_cost_ba
 // Retail bug: the share of the spells that an artifact protects against is a division of whole
 // numbers. No artifact protects against all of them, so the share is always 0, and the computer
 // sees no worth in any protection from spells.
+//
+// Ours, not proven: the sets are const, and the iterators get their value
+// behind the declarations.
 bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_effect& effect)
 {
 	t_hero const* hero = m_stack->get_const_hero();
@@ -1757,10 +1760,11 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	{
 	case k_artifact_effect_immunity:
 	{
-		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell = spells.begin();
+		std::set<t_spell> const           spells = effect.get_spells();
+		std::set<t_spell>::const_iterator spell;
 		int                               levels = 0;
 
+		spell = spells.begin();
 		while (spell != spells.end())
 		{
 			t_spell         current = *spell++;
@@ -1783,10 +1787,11 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	}
 	case k_artifact_effect_spell_book:
 	{
-		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell = spells.begin();
+		std::set<t_spell> const           spells = effect.get_spells();
+		std::set<t_spell>::const_iterator spell;
 		float                             best = 0;
 
+		spell = spells.begin();
 		while (spell != spells.end())
 		{
 			t_spell current = *spell++;
@@ -1800,11 +1805,12 @@ bool t_artifact_value_visitor::visit_spell_list(t_artifact_prop::t_spell_list_ef
 	}
 	case k_artifact_effect_spell_power:
 	{
-		std::set<t_spell>                 spells = effect.get_spells();
-		std::set<t_spell>::const_iterator spell = spells.begin();
+		std::set<t_spell> const           spells = effect.get_spells();
+		std::set<t_spell>::const_iterator spell;
 		float                             best = 0;
 
 		// Retail bug: the best value is not added.
+		spell = spells.begin();
 		while (spell != spells.end())
 		{
 			t_spell current = *spell++;

@@ -36,15 +36,19 @@ extern t_pointer_cache<t_font> k_script_font;
 typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artifact_effect_spell_charges> t_spell_charges;
 
 static t_button_cache k_cast_button("button.spellbook.cast_spell");
-static t_external_string const k_text_damage_hotkeys("damage.hot_keys");
-static t_external_string const k_text_summoning_hotkeys("summoning.hot_keys");
-static t_external_string const k_text_curses_hotkeys("curses.hot_keys");
-static t_external_string const k_text_blessings_hotkeys("blessings.hot_keys");
-static t_external_string const k_text_all_spells_hotkeys("all_spells.hot_keys");
-static t_external_string const k_text_adventure_hotkeys("adventure.hot_keys");
-static t_external_string const k_text_combat_hotkeys("combat.hot_keys");
-static t_external_string const k_text_index_hotkeys("index.hot_keys");
-static t_external_string const k_text_artifacts_hotkeys("artifacts.hot_keys");
+
+namespace
+{
+	t_external_string const k_hot_key_damage("damage.hot_keys");
+	t_external_string const k_hot_key_summoning("summoning.hot_keys");
+	t_external_string const k_hot_key_curses("curses.hot_keys");
+	t_external_string const k_hot_key_blessings("blessings.hot_keys");
+	t_external_string const k_hot_key_all_spells("all_spells.hot_keys");
+	t_external_string const k_hot_key_adventure("adventure.hot_keys");
+	t_external_string const k_hot_key_combat("combat.hot_keys");
+	t_external_string const k_hot_key_index("index.hot_keys");
+	t_external_string const k_hot_key_artifacts("artifacts.hot_keys");
+}
 
 bool t_spell_tester::operator()(t_spell spell) const
 {
@@ -487,14 +491,14 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 	t_screen_point      position;
 	t_help_block const& help = get_help_block("spellbook");
 	t_tab_button        tabs[k_tab_count] = {
-		{ "damage", &t_spellbook_window::damage_spells_click, has_damage, k_text_damage_hotkeys.c_str()[0] },
-		{ "curse", &t_spellbook_window::curses_click, has_curses, k_text_curses_hotkeys.c_str()[0] },
-		{ "blessings", &t_spellbook_window::blessings_click, has_blessings, k_text_blessings_hotkeys.c_str()[0] },
-		{ "summoning", &t_spellbook_window::summoning_click, has_summoning, k_text_summoning_hotkeys.c_str()[0] },
-		{ "all", &t_spellbook_window::all_spells_click, 0, k_text_all_spells_hotkeys.c_str()[0] },
-		{ "adventure", &t_spellbook_window::adventure_spells_click, has_adventure, k_text_adventure_hotkeys.c_str()[0] },
-		{ "combat", &t_spellbook_window::combat_spells_click, has_combat, k_text_combat_hotkeys.c_str()[0] },
-		{ "items", &t_spellbook_window::items_click, has_spell_items, k_text_artifacts_hotkeys.c_str()[0] },
+		{ "damage", &t_spellbook_window::damage_spells_click, has_damage, k_hot_key_damage.c_str()[0] },
+		{ "curse", &t_spellbook_window::curses_click, has_curses, k_hot_key_curses.c_str()[0] },
+		{ "blessings", &t_spellbook_window::blessings_click, has_blessings, k_hot_key_blessings.c_str()[0] },
+		{ "summoning", &t_spellbook_window::summoning_click, has_summoning, k_hot_key_summoning.c_str()[0] },
+		{ "all", &t_spellbook_window::all_spells_click, 0, k_hot_key_all_spells.c_str()[0] },
+		{ "adventure", &t_spellbook_window::adventure_spells_click, has_adventure, k_hot_key_adventure.c_str()[0] },
+		{ "combat", &t_spellbook_window::combat_spells_click, has_combat, k_hot_key_combat.c_str()[0] },
+		{ "items", &t_spellbook_window::items_click, has_spell_items, k_hot_key_artifacts.c_str()[0] },
 	};
 	std::string         name;
 	t_toggle_button*    tab;
@@ -559,7 +563,7 @@ void t_spellbook_window::create_buttons(t_screen_point origin)
 	m_index_button = new t_button(k_spellbook_index_button.get(), position, this, "");
 	m_index_button->set_click_handler(bound_handler(*this, &t_spellbook_window::index_click));
 	set_help(m_index_button, help, "index_button");
-	m_index_button->add_hotkey(t_key_event(k_text_index_hotkeys.c_str()[0]));
+	m_index_button->add_hotkey(t_key_event(k_hot_key_index.c_str()[0]));
 }
 
 void t_spellbook_window::create_labels(t_screen_point origin)

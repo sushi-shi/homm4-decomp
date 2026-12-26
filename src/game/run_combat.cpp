@@ -28,7 +28,7 @@
 #include "town.h"
 #include "turn_duration_timer.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 namespace
 {
@@ -97,11 +97,14 @@ namespace
 		}
 		catch (std::exception& error)
 		{
+			DEBUG_MESSAGE(error.what());
 		}
 		return false;
 	}
 }
 
+// It runs before the booty is shared out. So when a script wins the map here, what the loser
+// carried goes to nobody, and not along in a campaign.
 void run_result_scripts(t_combat_context& context, t_creature_array const* losses, t_combat_result result)
 {
 	t_creature_array*      attacker = context.get_attacker();
@@ -178,6 +181,9 @@ void on_combat_end(t_combat_context& context, t_combat_result result, t_counted_
 		defending_army->trigger_events();
 }
 
+// Retail bug: only a combat that is played asks for the defending player with
+// request_player(). After a quick combat of a hot seat game whoever sits there shares out the
+// artifacts and chooses the skills.
 void run_combat(t_combat_context& context, bool defender_gives_up, bool is_quick_combat)
 {
 	t_creature_array*                attacker = context.get_attacker();
@@ -399,5 +405,6 @@ void send_quick_combat_response(t_network_message* question)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

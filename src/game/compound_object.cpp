@@ -4,6 +4,7 @@
 #include "battlefield.h"
 #include "battlefield_size.h"
 #include "combat_reader.h"
+#include "compound_object_model.h"
 #include "stationary_combat_object.h"
 #include "streambuf_operators.h"
 #include "strip_resource_name.h"

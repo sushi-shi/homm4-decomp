@@ -9,12 +9,13 @@
 #include "cached_ptr.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
-#include "sound.h"
 // Nothing here names a t_sound_cache.
 #include "sound_cache.h"
 
 class t_adventure_map;
 class t_adventure_object;
+class t_playing_sound;
+class t_sound;
 
 // Retail bug: the table has the sounds in the order of their names, shipyard, shrine, sign, but the
 // numbers are given as here: a sign (0x14), a shipyard and a ferry (0x15) and a shrine (0x16) each

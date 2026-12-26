@@ -17,10 +17,10 @@
 #include <map>
 #include <string.h>
 
+#include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
 #include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
-#include "adventure_object.h"
 #include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer.h"
@@ -29,6 +29,7 @@
 #include "convert_16_bit.h"
 #include "counted_object.h"
 #include "counted_ptr.h"
+#include "isometric_map.h"
 #include "draw_adventure_tile.h"
 #include "draw_terrain.h"
 #include "footprint.h"
@@ -1244,6 +1245,7 @@ namespace
 
 		if (top_right_color == top_left_color && bottom_left_color == top_left_color && bottom_right_color == top_left_color)
 		{
+			assert(top_left_color != k_passability_color_none);
 			shade_adventure_tile(get_passability_color(top_left_color), dest, pos, clip_rect, heights);
 			return;
 		}
@@ -2283,13 +2285,15 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 
 	int source_top = rect.top - view_rect.bottom;
 
-	while (true)
+	// Ours, not proven: `end`, and `is_last` that is set to false twice.
+	for (;;)
 	{
-		bool is_last;
+		int  end = rect.right;
+		bool is_last = false;
 
-		if (draw_rect.right >= rect.right)
+		if (draw_rect.right >= end)
 		{
-			draw_rect.right = rect.right;
+			draw_rect.right = end;
 			is_last = true;
 		}
 		else
@@ -2549,13 +2553,15 @@ void t_map_renderer::t_impl::draw_left_edge(t_screen_rect const& original_rect, 
 
 	int source_left = rect.left - (view_rect.left - width);
 
-	while (true)
+	// Ours, not proven: `end` and the first `false`, see draw_bottom_edge.
+	for (;;)
 	{
-		bool is_last;
+		int  end = rect.bottom;
+		bool is_last = false;
 
-		if (draw_rect.bottom >= rect.bottom)
+		if (draw_rect.bottom >= end)
 		{
-			draw_rect.bottom = rect.bottom;
+			draw_rect.bottom = end;
 			is_last = true;
 		}
 		else
@@ -2778,13 +2784,15 @@ void t_map_renderer::t_impl::draw_right_edge(t_screen_rect const& original_rect,
 
 	int source_left = rect.left - view_rect.right;
 
-	while (true)
+	// Ours, not proven: `end` and the first `false`, see draw_bottom_edge.
+	for (;;)
 	{
-		bool is_last;
+		int  end = rect.bottom;
+		bool is_last = false;
 
-		if (draw_rect.bottom >= rect.bottom)
+		if (draw_rect.bottom >= end)
 		{
-			draw_rect.bottom = rect.bottom;
+			draw_rect.bottom = end;
 			is_last = true;
 		}
 		else
@@ -3021,13 +3029,15 @@ void t_map_renderer::t_impl::draw_top_edge(t_screen_rect const& original_rect, t
 
 	int source_top = rect.top - (view_rect.top - height);
 
-	while (true)
+	// Ours, not proven: `end` and the first `false`, see draw_bottom_edge.
+	for (;;)
 	{
-		bool is_last;
+		int  end = rect.right;
+		bool is_last = false;
 
-		if (draw_rect.right >= rect.right)
+		if (draw_rect.right >= end)
 		{
-			draw_rect.right = rect.right;
+			draw_rect.right = end;
 			is_last = true;
 		}
 		else
@@ -3313,7 +3323,7 @@ void t_map_renderer::t_impl::invalidate_object(t_abstract_adv_object const& obje
 		clip_list += intersection(rect, view_rect);
 	if (m_view_passability)
 	{
-		t_vector_set<t_map_point_2d> points = build_map_rect_point_set(point, object.get_footprint().get_size());
+		t_vector_set<t_map_point_2d> const& points = build_map_rect_point_set(point, object.get_footprint().get_size());
 
 		clip_list += build_clip_list(points);
 	}
@@ -4710,12 +4720,12 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 		{
 			assert(terrain_buffer.get() != 0);
 
-			t_screen_rect new_rect(pos, size);
-			t_screen_rect old_rect(old_pos, old_size);
+			t_screen_rect new_view_rect(pos, size);
+			t_screen_rect old_view_rect(old_pos, old_size);
 
-			if (intersect(new_rect, old_rect))
+			if (intersect(new_view_rect, old_view_rect))
 			{
-				t_screen_rect rect = intersection(new_rect, old_rect);
+				t_screen_rect rect = intersection(new_view_rect, old_view_rect);
 
 				bit_blt(*impl.m_back_buffer, rect.top_left() - pos, *back_buffer, rect.top_left() - old_pos, rect.size());
 				impl.m_sorted_dirty_list.intersect(rect - old_pos);
@@ -4723,13 +4733,13 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 
 				t_screen_rect part;
 
-				part.left = old_rect.left;
-				part.top = old_rect.top;
-				part.right = old_rect.right - impl.m_origin.x;
-				part.bottom = old_rect.bottom - impl.m_origin.y;
-				if (intersect(new_rect, part))
+				part.left = old_view_rect.left;
+				part.top = old_view_rect.top;
+				part.right = old_view_rect.right - impl.m_origin.x;
+				part.bottom = old_view_rect.bottom - impl.m_origin.y;
+				if (intersect(new_view_rect, part))
 				{
-					rect = intersection(new_rect, part);
+					rect = intersection(new_view_rect, part);
 
 					t_screen_point dest_point = rect.top_left() - pos;
 					t_screen_point source_point = rect.top_left() - old_pos + impl.m_origin;
@@ -4740,10 +4750,10 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 						bit_blt(*impl.m_shroud_mask, dest_point, *shroud_mask, source_point, rect_size);
 				}
 				part.left = part.right;
-				part.right = old_rect.right;
-				if (intersect(new_rect, part))
+				part.right = old_view_rect.right;
+				if (intersect(new_view_rect, part))
 				{
-					rect = intersection(new_rect, part);
+					rect = intersection(new_view_rect, part);
 
 					t_screen_point dest_point = rect.top_left() - pos;
 					t_screen_point source_point = rect.top_left() - old_pos + impl.m_origin - t_screen_point(old_size.x, 0);
@@ -4753,13 +4763,13 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 					if (impl.m_team_view >= 0)
 						bit_blt(*impl.m_shroud_mask, dest_point, *shroud_mask, source_point, rect_size);
 				}
-				part.left = old_rect.left;
-				part.right = old_rect.right - impl.m_origin.x;
+				part.left = old_view_rect.left;
+				part.right = old_view_rect.right - impl.m_origin.x;
 				part.top = part.bottom;
-				part.bottom = old_rect.bottom;
-				if (intersect(new_rect, part))
+				part.bottom = old_view_rect.bottom;
+				if (intersect(new_view_rect, part))
 				{
-					rect = intersection(new_rect, part);
+					rect = intersection(new_view_rect, part);
 
 					t_screen_point dest_point = rect.top_left() - pos;
 					t_screen_point source_point = rect.top_left() - old_pos + impl.m_origin - t_screen_point(0, old_size.y);
@@ -4770,10 +4780,10 @@ void t_map_renderer::move_view(t_screen_point const& pos, t_screen_point const& 
 						bit_blt(*impl.m_shroud_mask, dest_point, *shroud_mask, source_point, rect_size);
 				}
 				part.left = part.right;
-				part.right = old_rect.right;
-				if (intersect(new_rect, part))
+				part.right = old_view_rect.right;
+				if (intersect(new_view_rect, part))
 				{
-					rect = intersection(new_rect, part);
+					rect = intersection(new_view_rect, part);
 
 					t_screen_point dest_point = rect.top_left() - pos;
 					t_screen_point source_point = rect.top_left() - old_pos + impl.m_origin - old_size;

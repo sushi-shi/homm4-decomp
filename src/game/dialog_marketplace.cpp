@@ -359,12 +359,6 @@ void t_dialog_marketplace::max_clicked(t_button* button)
 	m_scrollbar->set_position(m_maximum);
 }
 
-void t_dialog_marketplace::on_materials_changed()
-{
-	if (is_open())
-		show_player_material_amount();
-}
-
 void t_dialog_marketplace::close_click(t_button* button)
 {
 	m_modal_result = 0;
@@ -375,4 +369,10 @@ void t_dialog_marketplace::close_dialog()
 {
 	if (is_open())
 		close_click(0);
+}
+
+void t_dialog_marketplace::on_materials_changed()
+{
+	if (is_open())
+		show_player_material_amount();
 }

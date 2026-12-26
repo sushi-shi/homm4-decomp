@@ -55,6 +55,12 @@ class t_spell_list : public std::list<t_spell>
 {
 };
 
+struct t_creature_influence;
+
+class t_influence_list : public std::list< t_counted_ptr<t_creature_influence> >
+{
+};
+
 // What a creature gets from another one that stands near it.
 struct t_creature_influence_bonus
 {
@@ -78,12 +84,6 @@ struct t_creature_influence_bonus
 	int                                    tactics_offense;
 	int                                    tactics_move;
 	int                                    tactics_speed;
-};
-
-struct t_creature_influence;
-
-class t_influence_list : public std::list< t_counted_ptr<t_creature_influence> >
-{
 };
 
 // One end of an influence. Both creatures keep one in a list, and each knows its counterpart there.

@@ -67,8 +67,8 @@ t_adv_object_image_base<t_image, t_subimage, t_visitor>::~t_adv_object_image_bas
 }
 
 class t_adv_object_image;
-class t_adv_object_image_visitor;
 class t_adv_object_image_visitor_24;
+class t_adv_object_image_visitor;
 
 // As it stands in the resource files, with colors of 24 bits.
 class t_adv_object_image_24

@@ -139,104 +139,104 @@ namespace
 
 	t_terrain_type_properties_array& get_terrain_type_properties_array()
 	{
-		static t_terrain_type_properties_base const k_water[] = {
+		static t_terrain_type_properties_base const k_water_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_water_1_name_str, k_water_1_description_str),
 			t_terrain_type_properties_base(k_water_2_name_str, k_water_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_grass[] = {
+		static t_terrain_type_properties_base const k_grass_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_grass_1_name_str, k_grass_1_description_str),
 			t_terrain_type_properties_base(k_grass_2_name_str, k_grass_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_rough[] = {
+		static t_terrain_type_properties_base const k_rough_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_rough_1_name_str, k_rough_1_description_str),
 			t_terrain_type_properties_base(k_rough_2_name_str, k_rough_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_swamp[] = {
+		static t_terrain_type_properties_base const k_swamp_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_swamp_1_name_str, k_swamp_1_description_str),
 			t_terrain_type_properties_base(k_swamp_2_name_str, k_swamp_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_volcanic[] = {
+		static t_terrain_type_properties_base const k_lava_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_lava_1_name_str, k_lava_1_description_str),
 			t_terrain_type_properties_base(k_lava_2_name_str, k_lava_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_snow[] = {
+		static t_terrain_type_properties_base const k_snow_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_snow_1_name_str, k_snow_1_description_str),
 			t_terrain_type_properties_base(k_snow_2_name_str, k_snow_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_sand[] = {
+		static t_terrain_type_properties_base const k_sand_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_sand_1_name_str, k_sand_1_description_str),
 			t_terrain_type_properties_base(k_sand_2_name_str, k_sand_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_dirt[] = {
+		static t_terrain_type_properties_base const k_dirt_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_dirt_1_name_str, k_dirt_1_description_str),
 			t_terrain_type_properties_base(k_dirt_2_name_str, k_dirt_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_subterranean[] = {
+		static t_terrain_type_properties_base const k_subterranean_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_subterranean_1_name_str, k_subterranean_1_description_str),
 			t_terrain_type_properties_base(k_subterranean_2_name_str, k_subterranean_2_description_str)
 		};
-		static t_terrain_type_properties_base const k_river[] = {
+		static t_terrain_type_properties_base const k_water_river_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_water_river_name_str, k_water_river_description_str)
 		};
-		static t_terrain_type_properties_base const k_lava[] = {
+		static t_terrain_type_properties_base const k_lava_river_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_lava_river_name_str, k_lava_river_description_str)
 		};
-		static t_terrain_type_properties_base const k_ice[] = {
+		static t_terrain_type_properties_base const k_ice_river_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_ice_river_name_str, k_ice_river_description_str)
 		};
-		static t_terrain_type_properties_base const k_magic_all[] = {
+		static t_terrain_type_properties_base const k_magic_all_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_all_name_str, k_magic_all_description_str)
 		};
-		static t_terrain_type_properties_base const k_magic_life[] = {
+		static t_terrain_type_properties_base const k_magic_life_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_life_name_str, k_magic_life_description_str)
 		};
-		static t_terrain_type_properties_base const k_magic_order[] = {
+		static t_terrain_type_properties_base const k_magic_order_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_order_name_str, k_magic_order_description_str)
 		};
-		static t_terrain_type_properties_base const k_magic_death[] = {
+		static t_terrain_type_properties_base const k_magic_death_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_death_name_str, k_magic_death_description_str)
 		};
-		static t_terrain_type_properties_base const k_magic_chaos[] = {
+		static t_terrain_type_properties_base const k_magic_chaos_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_chaos_name_str, k_magic_chaos_description_str)
 		};
-		static t_terrain_type_properties_base const k_magic_nature[] = {
+		static t_terrain_type_properties_base const k_magic_nature_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_magic_nature_name_str, k_magic_nature_description_str)
 		};
-		static t_terrain_type_properties_base const k_might[] = {
+		static t_terrain_type_properties_base const k_might_subtype_properties_array[] = {
 			t_terrain_type_properties_base(k_might_name_str, k_might_description_str)
 		};
-		static t_terrain_type_properties const k_terrain_properties_array[k_terrain_count] = {
-			t_terrain_type_properties(k_terrain_water, k_water),
-			t_terrain_type_properties(k_terrain_grass, k_grass),
-			t_terrain_type_properties(k_terrain_rough, k_rough),
-			t_terrain_type_properties(k_terrain_swamp, k_swamp),
-			t_terrain_type_properties(k_terrain_volcanic, k_volcanic),
-			t_terrain_type_properties(k_terrain_snow, k_snow),
-			t_terrain_type_properties(k_terrain_sand, k_sand),
-			t_terrain_type_properties(k_terrain_dirt, k_dirt),
-			t_terrain_type_properties(k_terrain_subterranean, k_subterranean),
-			t_terrain_type_properties(k_terrain_water, k_river),
-			t_terrain_type_properties(k_terrain_volcanic, k_lava),
-			t_terrain_type_properties(k_terrain_snow, k_ice),
-			t_terrain_type_properties(k_terrain_grass, k_magic_all),
-			t_terrain_type_properties(k_terrain_grass, k_magic_life),
-			t_terrain_type_properties(k_terrain_grass, k_magic_order),
-			t_terrain_type_properties(k_terrain_volcanic, k_magic_death),
-			t_terrain_type_properties(k_terrain_volcanic, k_magic_chaos),
-			t_terrain_type_properties(k_terrain_grass, k_magic_nature),
-			t_terrain_type_properties(k_terrain_grass, k_might)
+		static t_terrain_type_properties const k_terrain_type_properties_array[k_terrain_count] = {
+			t_terrain_type_properties(k_terrain_water, k_water_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_grass, k_grass_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_rough, k_rough_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_swamp, k_swamp_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_volcanic, k_lava_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_snow, k_snow_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_sand, k_sand_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_dirt, k_dirt_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_subterranean, k_subterranean_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_water, k_water_river_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_volcanic, k_lava_river_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_snow, k_ice_river_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_grass, k_magic_all_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_grass, k_magic_life_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_grass, k_magic_order_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_volcanic, k_magic_death_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_volcanic, k_magic_chaos_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_grass, k_magic_nature_subtype_properties_array),
+			t_terrain_type_properties(k_terrain_grass, k_might_subtype_properties_array)
 		};
 
-		return k_terrain_properties_array;
+		return k_terrain_type_properties_array;
 	}
 
 	inline t_terrain_type_properties const& get_terrain_type_properties(t_terrain_type terrain)
 	{
 		assert(terrain >= 0 && terrain < k_terrain_count);
 
-		static t_terrain_type_properties_array& properties_array = get_terrain_type_properties_array();
+		static t_terrain_type_properties_array& k_properties_array = get_terrain_type_properties_array();
 
-		return properties_array[terrain];
+		return k_properties_array[terrain];
 	}
 }
 

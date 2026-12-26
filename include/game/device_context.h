@@ -69,11 +69,7 @@ template <class t_object>
 class t_gdi_selector
 {
 public:
-	t_gdi_selector(HDC dc, t_object object)
-	{
-		m_dc = dc;
-		m_old_object = static_cast<t_object>(SelectObject(dc, object));
-	}
+	t_gdi_selector(HDC dc, t_object object);
 	~t_gdi_selector()
 	{
 		SelectObject(m_dc, m_old_object);
@@ -83,5 +79,12 @@ private:
 	HDC      m_dc;
 	t_object m_old_object;
 };
+
+template <class t_object>
+inline t_gdi_selector<t_object>::t_gdi_selector(HDC dc, t_object object)
+{
+	m_dc = dc;
+	m_old_object = static_cast<t_object>(SelectObject(dc, object));
+}
 
 #endif

@@ -23,7 +23,6 @@
 #include "campaign_file_ref.h"
 #include "compressed_filter.h"
 #include "configuration.h"
-#include "debug_message.h"
 #include "dialog_campaign.h"
 #include "dialog_campaign_selection.h"
 #include "dialog_cinematic.h"
@@ -77,6 +76,8 @@
 #include "streambuf_operators.h"
 #include "text_window.h"
 #include "windows_game.h"
+
+#include "debug_message.h"
 
 extern t_animation_cache       g_sample_cursor;
 extern t_external_string const k_text_cinematic_sound_track; // a number, only where the films have several
@@ -194,8 +195,8 @@ t_external_string const k_text_credits("main_menu_credits.misc");
 t_external_string const k_text_game_credits("credits.main_menu");
 t_external_string const k_text_invalid_password("multiplayer_invalid_password");
 t_external_string const k_text_old_version("multiplayer_load_old_version");
+t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
 }
-static t_external_string const k_text_carryin_data_not_available("campaign.carryin_data_not_available");
 
 t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups,
                                         t_player_color color)
@@ -930,7 +931,7 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 	t_progress_bar_dialog*         progress = new t_progress_bar_dialog(parent, k_text_loading);
 	t_progress_handler*            handler = progress->get_handler();
 	bool                           shows_error = true;
-	bool                           success;
+	bool                           result;
 	t_counted_ptr<t_adventure_map> map;
 
 	t_game_application::set_cursor_visible(false);
@@ -939,30 +940,30 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 		// The size of the map stands behind its data.
 		stream->pubseekpos(header.get_map_data_end(scenario) - 4L);
 
-		int size = get<int>(*stream);
+		int data_size = get<int>(*stream);
 
 		stream->pubseekpos(header.get_map_data_start(scenario));
 
 		t_map_header const& map_header = header.get_map_header(scenario); // Never read
 		t_inflate_filter    filter(*stream);
 
-		handler->set_maximum(size);
+		handler->set_maximum(data_size);
 		map = new t_adventure_map;
-		success = map->read_from_map(filter, file, scenario, header.is_multi_scenario(), header.can_choose_position(), handler,
+		result = map->read_from_map(filter, file, scenario, header.is_multi_scenario(), header.can_choose_position(), handler,
 		                             setups, difficulty, turn_duration, carryover, guards_can_move, is_password_protected);
 	}
 	catch (t_adventure_map::t_read_failure_no_message&)
 	{
-		success = false;
+		result = false;
 		shows_error = false;
 	}
 	catch (...)
 	{
-		success = false;
+		result = false;
 	}
 	t_game_application::set_cursor_visible(true);
 	progress->close();
-	if (!success)
+	if (!result)
 	{
 		if (shows_error)
 			ok_dialog(replace_keywords(k_text_read_failed, "%file", header.get_name()));
@@ -982,13 +983,13 @@ t_counted_ptr<t_adventure_map> read_new_game(t_window* parent)
 }
 
 t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_game_header const& header,
-                                                    std::string const& name, t_network_player_map const* players)
+                                                    std::string const& file_name, t_network_player_map const* players)
 {
 	std::filebuf file;
 
-	if (file.open(name.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
+	if (file.open(file_name.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
 	{
-		file_open_failure(name);
+		file_open_failure(file_name);
 		return 0;
 	}
 
@@ -996,7 +997,7 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 	t_progress_handler*            handler = progress->get_handler();
 	t_inflate_filter               filter(file);
 	bool                           shows_error = true;
-	bool                           success;
+	bool                           result;
 	t_counted_ptr<t_adventure_map> map;
 
 	t_game_application::set_cursor_visible(false);
@@ -1004,23 +1005,23 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 	{
 		map = new t_adventure_map(header.size, header.level_count, header.terrain_random_seed, header.difficulty, header.turn_duration,
 		                          header.guards_can_move, header.expansion);
-		success = map->read(filter, handler, players);
+		result = map->read(filter, handler, players);
 	}
 	catch (t_adventure_map::t_read_failure_no_message&)
 	{
-		success = false;
+		result = false;
 		shows_error = false;
 	}
 	catch (...)
 	{
-		success = false;
+		result = false;
 	}
 	t_game_application::set_cursor_visible(true);
 	progress->close();
-	if (!success)
+	if (!result)
 	{
 		if (shows_error)
-			ok_dialog(replace_keywords(k_text_read_failed, "%file", name));
+			ok_dialog(replace_keywords(k_text_read_failed, "%file", file_name));
 		return 0;
 	}
 	clear_pending_messages();
@@ -1067,7 +1068,7 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long
                                                  t_owned_ptr<t_memory_buffer>& buffer)
 {
 	bool                           shows_error = true;
-	bool                           success;
+	bool                           result;
 	t_counted_ptr<t_adventure_map> map;
 	t_saved_game_header            header; // Unused: the game constructs it
 
@@ -1089,20 +1090,20 @@ t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long
 	try
 	{
 		map = new t_adventure_map;
-		success = map->read(*buffer, handler, 0);
+		result = map->read(*buffer, handler, 0);
 	}
 	catch (t_adventure_map::t_read_failure_no_message&)
 	{
-		success = false;
+		result = false;
 		shows_error = false;
 	}
 	catch (...)
 	{
-		success = false;
+		result = false;
 	}
 	progress->close();
 	t_game_application::set_cursor_visible(true);
-	if (!success)
+	if (!result)
 	{
 		if (shows_error)
 			ok_dialog(k_text_general_failure);

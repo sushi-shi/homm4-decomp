@@ -341,8 +341,11 @@ namespace
 			t_creature_traits const& left_traits = get_traits(left);
 			t_creature_traits const& right_traits = get_traits(right);
 
-			if (left_traits.experience != right_traits.experience)
-				return left_traits.experience < right_traits.experience;
+			int left_value = left_traits.experience;
+			int right_value = right_traits.experience;
+
+			if (left_value != right_value)
+				return left_value < right_value;
 			return left < right;
 		}
 	};

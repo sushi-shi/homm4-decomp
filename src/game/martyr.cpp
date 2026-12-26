@@ -172,14 +172,14 @@ static t_external_string const k_text_martyr_protector("combat_action.martyr_pro
 
 void t_martyr_action::operator()()
 {
-	if (m_martyr->get_number() <= 0)
-		return;
+	if (m_martyr->get_number() > 0)
+	{
+		t_battlefield&          battlefield = m_martyr->get_battlefield();
+		t_combat_action_message message(*m_martyr, k_text_martyr_protector, k_combat_action_message_priority_2);
 
-	t_battlefield&          battlefield = m_martyr->get_battlefield();
-	t_combat_action_message message(*m_martyr, k_text_martyr_protector, k_combat_action_message_priority_2);
-
-	battlefield.start_animation(*m_martyr, k_spell_martyr, message);
-	m_martyr->add_damage(m_damage, 0, false, m_is_permanent, message);
-	m_martyr->check_flinch(message);
-	m_martyr->apply_damage(battlefield, true);
+		battlefield.start_animation(*m_martyr, k_spell_martyr, message);
+		m_martyr->add_damage(m_damage, 0, false, m_is_permanent, message);
+		m_martyr->check_flinch(message);
+		m_martyr->apply_damage(battlefield, true);
+	}
 }

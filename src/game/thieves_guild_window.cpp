@@ -2,8 +2,9 @@
 
 #include "thieves_guild_window.h"
 
-#include "adventure_frame.h"
 #include "adventure_map.h"
+#include "adventure_frame.h"
+#include "bitmap_group.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_layer_window.h"
 #include "button.h"
@@ -305,6 +306,17 @@ void t_thieves_guild_window::show_army_bars(t_adventure_map& map)
 	}
 }
 
+void t_thieves_guild_window::ok_clicked(t_button* button)
+{
+	close();
+}
+
+void t_thieves_guild_window::close_dialog()
+{
+	if (is_open())
+		ok_clicked(0);
+}
+
 static void close_bars(t_window_list& bars)
 {
 	t_window_list::iterator bar;
@@ -332,15 +344,4 @@ void t_thieves_guild_window::on_towns_changed()
 	close_bars(m_income_bars);
 	show_town_bars(*m_frame->get_map());
 	show_income_bars(*m_frame->get_map());
-}
-
-void t_thieves_guild_window::ok_clicked(t_button* button)
-{
-	close();
-}
-
-void t_thieves_guild_window::close_dialog()
-{
-	if (is_open())
-		ok_clicked(0);
 }

@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "script_increase_experience.h"
-
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "basic_dialog.h"
@@ -9,6 +7,7 @@
 #include "hero.h"
 #include "player.h"
 #include "script_action_execution_context.h"
+#include "script_increase_experience.h"
 
 namespace
 {

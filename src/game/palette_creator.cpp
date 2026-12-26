@@ -1,2 +1,43 @@
 // Finds the best palette for a picture.
 #include "precompiled.h"
+
+#include "palette_creator.h"
+
+#include "pixel_24.h"
+
+// Never called: the count of a color. The search is that of binary_find() in bitmap_group.cpp.
+t_color_count* t_palette_creator::find(t_pixel_24 const& color, bool add)
+{
+	int key = (color.red << 16) | (color.green << 8) | color.blue;
+	int hash = (key ^ (key >> 8) ^ (key >> 16)) & (k_table_size - 1);
+	int high = m_table[hash].size();
+	int low = 0;
+
+	while (true)
+	{
+		int middle = (low + high) >> 1;
+
+		if (high <= low)
+			break;
+
+		t_color_count* current = m_table[hash][middle];
+
+		if (((current->m_color[0] << 16) | (current->m_color[1] << 8) | current->m_color[2]) < key)
+			low = middle + 1;
+		else
+			high = middle;
+	}
+	if (low >= m_table[hash].size() || m_table[hash][low]->m_color[0] != color.red
+	    || m_table[hash][low]->m_color[1] != color.green || m_table[hash][low]->m_color[2] != color.blue)
+	{
+		if (!add)
+			return 0;
+
+		t_color_count* entry = new t_color_count(color);
+
+		m_colors.push_back(entry);
+		m_table[hash].insert(m_table[hash].begin() + low, entry);
+		return entry;
+	}
+	return m_table[hash][low];
+}

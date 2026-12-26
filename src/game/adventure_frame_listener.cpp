@@ -22,16 +22,6 @@ void t_adventure_frame_listener::on_frame_closed()
 	m_frame = 0;
 }
 
-void t_adventure_frame_listener::stop_listening()
-{
-	if (m_frame != 0)
-		m_frame->remove_listener(this);
-}
-
-void t_adventure_frame_listener::close_dialog()
-{
-}
-
 void t_adventure_frame_listener::on_armies_changed()
 {
 }
@@ -42,4 +32,14 @@ void t_adventure_frame_listener::on_materials_changed()
 
 void t_adventure_frame_listener::on_towns_changed()
 {
+}
+
+void t_adventure_frame_listener::close_dialog()
+{
+}
+
+void t_adventure_frame_listener::stop_listening()
+{
+	if (m_frame != 0)
+		m_frame->remove_listener(this);
 }

@@ -89,8 +89,9 @@ void t_adv_tavern::activate_trigger(t_army* army, t_adv_map_point const& point, 
 	m_is_empty = true;
 }
 
-// The week counts from the day on which the last hero came, not from the day on which
-// a player hired that hero.
+// Retail bug: the week counts from the day on which the last hero came, not from the day on which a
+// player hired that hero. So a tavern that has stood for a week without a guest has another hero
+// the next morning. A tavern in a town begins its week with the hiring.
 void t_adv_tavern::process_new_day()
 {
 	if (m_is_empty && m_day_count >= k_days_in_week)

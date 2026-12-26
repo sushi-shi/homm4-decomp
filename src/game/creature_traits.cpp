@@ -140,26 +140,6 @@ namespace
 	};
 	int const             k_winds_of_war_count = ELEMENTS_OF(k_winds_of_war_creatures);
 
-	// The spells that creatures cast.
-	class t_creature_spell_library
-	{
-	public:
-		t_creature_spell_library();
-
-		t_spell get_default_spell(t_creature_type type) const
-		{
-			return m_default_spells[type];
-		}
-		bool knows(t_creature_type type, t_spell spell) const
-		{
-			return m_spells[type].test(spell);
-		}
-
-	private:
-		t_spell                    m_default_spells[k_creature_count]; // what it casts if the player does not choose
-		std::bitset<k_spell_count> m_spells[k_creature_count];
-	};
-
 	t_creature_traits k_creature_traits[k_creature_count];
 
 	t_pointer_cache<t_table> g_creature_table("creatures");
@@ -476,6 +456,29 @@ t_cached_ptr<t_bitmap_layer> get_creature_portrait(t_creature_type type, int siz
 	if (size < k_large_portrait_size)
 		return get_portraits_52().get(k_creature_traits[type].portrait);
 	return get_portraits_82().get(k_creature_traits[type].portrait);
+}
+
+namespace
+{
+	// The spells that creatures cast.
+	class t_creature_spell_library
+	{
+	public:
+		t_creature_spell_library();
+
+		t_spell get_default_spell(t_creature_type type) const
+		{
+			return m_default_spells[type];
+		}
+		bool knows(t_creature_type type, t_spell spell) const
+		{
+			return m_spells[type].test(spell);
+		}
+
+	private:
+		t_spell                    m_default_spells[k_creature_count]; // what it casts if the player does not choose
+		std::bitset<k_spell_count> m_spells[k_creature_count];
+	};
 }
 
 t_creature_spell_library::t_creature_spell_library()

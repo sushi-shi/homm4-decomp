@@ -32,7 +32,6 @@ int t_stationary_adventure_object::get_minor_subtype() const
 	return get_type().minor_subtype();
 }
 
-// Never called.
 t_qualified_adv_object_type const& t_stationary_adventure_object::get_model_type() const
 {
 	return get_model().get_qualified_type();

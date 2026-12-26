@@ -1,15 +1,16 @@
 #include "precompiled.h"
 #include "stationary_combat_object.h"
 
-#include <iostream>
-
 #include "attackable_obstacle.h"
 #include "battlefield.h"
 #include "battlefield_size.h"
 #include "combat_reader.h"
 #include "compound_object.h"
+#include "compound_object_model.h"
 #include "streambuf_operators.h"
 #include "strip_resource_name.h"
+
+#include <iostream>
 
 static int const k_stationary_object_version = 1;
 

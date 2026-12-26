@@ -81,19 +81,19 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
-#include <iostream>
-
-static t_external_string const k_cast_spell_hot_keys("cast_spell_combat.hot_keys");
-static t_external_string const k_defend_hot_keys("defend.hot_keys");
-static t_external_string const k_wait_hot_keys("wait.hot_keys");
-static t_external_string const k_auto_combat_hot_keys("auto_combat.hot_keys");
-static t_external_string const k_options_hot_keys("combat_options.hot_keys");
-static t_external_string const k_retreat_hot_keys("retreat.hot_keys");
-static t_external_string const k_surrender_hot_keys("surrender.hot_keys");
-static t_external_string const k_grid_hot_keys("combat_grid_toggle.hot_keys");
+#include "debug_message.h"
 
 namespace
 {
+	t_external_string const k_hot_key_cast_spell_combat("cast_spell_combat.hot_keys");
+	t_external_string const k_hot_key_defend("defend.hot_keys");
+	t_external_string const k_hot_key_wait("wait.hot_keys");
+	t_external_string const k_hot_key_auto_combat("auto_combat.hot_keys");
+	t_external_string const k_hot_key_combat_options("combat_options.hot_keys");
+	t_external_string const k_hot_key_retreat("retreat.hot_keys");
+	t_external_string const k_hot_key_surrender("surrender.hot_keys");
+	t_external_string const k_hot_key_combat_grid_toggle("combat_grid_toggle.hot_keys");
+
 	t_counted_ptr<t_dialog_cheat> g_cheats_window;
 }
 
@@ -194,31 +194,31 @@ namespace
 		}
 		return result;
 	}
+
+	t_battlefield_preset_map_cache const k_life_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_life));
+	t_battlefield_preset_map_cache const k_order_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_order));
+	t_battlefield_preset_map_cache const k_death_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_death));
+	t_battlefield_preset_map_cache const k_chaos_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_chaos));
+	t_battlefield_preset_map_cache const k_nature_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_nature));
+	t_battlefield_preset_map_cache const k_might_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_might));
+
+	t_battlefield_preset_map_cache const k_life_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_life));
+	t_battlefield_preset_map_cache const k_order_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_order));
+	t_battlefield_preset_map_cache const k_death_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_death));
+	t_battlefield_preset_map_cache const k_chaos_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_chaos));
+	t_battlefield_preset_map_cache const k_nature_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_nature));
+	t_battlefield_preset_map_cache const k_might_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_might));
+
+	t_battlefield_preset_map_cache const k_life_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_life));
+	t_battlefield_preset_map_cache const k_order_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_order));
+	t_battlefield_preset_map_cache const k_death_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_death));
+	t_battlefield_preset_map_cache const k_chaos_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_chaos));
+	t_battlefield_preset_map_cache const k_nature_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_nature));
+	t_battlefield_preset_map_cache const k_might_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_might));
+
+	t_battlefield_preset_map_cache const k_normal_bridge(create_bridge_resource_name(k_combat_normal_bridge));
+	t_battlefield_preset_map_cache const k_evil_bridge(create_bridge_resource_name(k_combat_evil_bridge));
 }
-
-static t_battlefield_preset_map_cache const k_life_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_life));
-static t_battlefield_preset_map_cache const k_order_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_order));
-static t_battlefield_preset_map_cache const k_death_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_death));
-static t_battlefield_preset_map_cache const k_chaos_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_chaos));
-static t_battlefield_preset_map_cache const k_nature_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_nature));
-static t_battlefield_preset_map_cache const k_might_lower_ship(create_ship_resource_name(k_combat_lower_ship, k_town_might));
-
-static t_battlefield_preset_map_cache const k_life_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_life));
-static t_battlefield_preset_map_cache const k_order_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_order));
-static t_battlefield_preset_map_cache const k_death_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_death));
-static t_battlefield_preset_map_cache const k_chaos_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_chaos));
-static t_battlefield_preset_map_cache const k_nature_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_nature));
-static t_battlefield_preset_map_cache const k_might_upper_ship(create_ship_resource_name(k_combat_upper_ship, k_town_might));
-
-static t_battlefield_preset_map_cache const k_life_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_life));
-static t_battlefield_preset_map_cache const k_order_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_order));
-static t_battlefield_preset_map_cache const k_death_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_death));
-static t_battlefield_preset_map_cache const k_chaos_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_chaos));
-static t_battlefield_preset_map_cache const k_nature_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_nature));
-static t_battlefield_preset_map_cache const k_might_single_ship(create_ship_resource_name(k_combat_single_ship, k_town_might));
-
-static t_battlefield_preset_map_cache const k_normal_bridge(create_bridge_resource_name(k_combat_normal_bridge));
-static t_battlefield_preset_map_cache const k_evil_bridge(create_bridge_resource_name(k_combat_evil_bridge));
 
 // Makes the battlefield, as soon as its terrain is known.
 class t_battlefield_creator
@@ -491,9 +491,9 @@ t_cached_ptr<t_battlefield_preset_map_in_game> get_battlefield_preset_map_resour
 	return result;
 }
 
-static t_bitmap_group_cache const k_layout_800("combat.0800");
-static t_bitmap_group_cache const k_layout_1024("combat.1024");
-static t_bitmap_group_cache const k_layout_1280("combat.1280");
+static t_bitmap_group_cache const k_bitmaps_800("combat.0800");
+static t_bitmap_group_cache const k_bitmaps_1024("combat.1024");
+static t_bitmap_group_cache const k_bitmaps_1280("combat.1280");
 
 // Unused
 static t_sound_cache const k_start_sound("combat.start");
@@ -659,13 +659,13 @@ void t_combat_window::initialize()
 	switch (rect.width())
 	{
 		case 800:
-			m_layout = k_layout_800.get();
+			m_layout = k_bitmaps_800.get();
 			break;
 		case 1024:
-			m_layout = k_layout_1024.get();
+			m_layout = k_bitmaps_1024.get();
 			break;
 		case 1280:
-			m_layout = k_layout_1280.get();
+			m_layout = k_bitmaps_1280.get();
 			break;
 	}
 	m_ready_creature = 0;
@@ -1869,49 +1869,49 @@ void t_combat_window::create_buttons(t_window* background)
 	m_auto_combat_button = new t_toggle_button(k_auto_combat_button.get(), point, background, false, "");
 	m_auto_combat_button->set_click_handler(bound_handler(*this, &t_combat_window::auto_combat_click));
 	set_help(m_auto_combat_button, help, "auto_combat");
-	m_auto_combat_button->add_hotkey(t_key_event(k_auto_combat_hot_keys.c_str()[0]));
+	m_auto_combat_button->add_hotkey(t_key_event(k_hot_key_auto_combat.c_str()[0]));
 
 	point = m_layout->find("cast_spell")->get_rect().top_left() - origin;
 	m_cast_spell_button = new t_button(k_cast_spell_button.get(), point, background, "");
 	m_cast_spell_button->set_click_handler(bound_handler(*this, &t_combat_window::cast_spell_click));
 	set_help(m_cast_spell_button, help, "cast_spell");
-	m_cast_spell_button->add_hotkey(t_key_event(k_cast_spell_hot_keys.c_str()[0]));
+	m_cast_spell_button->add_hotkey(t_key_event(k_hot_key_cast_spell_combat.c_str()[0]));
 
 	m_cancel_spell_button = new t_button(k_cancel_spell_button.get(), point, background, "");
 	m_cancel_spell_button->set_click_handler(bound_handler(*this, &t_combat_window::cancel_spell_click));
 	set_help(m_cancel_spell_button, help, "cancel_spell");
 	m_cancel_spell_button->set_visible(false);
-	m_cancel_spell_button->add_hotkey(t_key_event(k_cast_spell_hot_keys.c_str()[0]));
+	m_cancel_spell_button->add_hotkey(t_key_event(k_hot_key_cast_spell_combat.c_str()[0]));
 
 	point = m_layout->find("defend")->get_rect().top_left() - origin;
 	m_defend_button = new t_button(k_defend_button.get(), point, background, "");
 	m_defend_button->set_click_handler(bound_handler(*this, &t_combat_window::defend_click));
 	set_help(m_defend_button, help, "defend");
-	m_defend_button->add_hotkey(t_key_event(k_defend_hot_keys.c_str()[0]));
+	m_defend_button->add_hotkey(t_key_event(k_hot_key_defend.c_str()[0]));
 
 	point = m_layout->find("combat_options")->get_rect().top_left() - origin;
 	m_options_button = new t_button(k_options_button.get(), point, background, "");
 	m_options_button->set_click_handler(bound_handler(*this, &t_combat_window::options_click));
 	set_help(m_options_button, help, "options");
-	m_options_button->add_hotkey(t_key_event(k_options_hot_keys.c_str()[0]));
+	m_options_button->add_hotkey(t_key_event(k_hot_key_combat_options.c_str()[0]));
 
 	point = m_layout->find("retreat")->get_rect().top_left() - origin;
 	m_retreat_button = new t_button(k_retreat_button.get(), point, background, "");
 	m_retreat_button->set_click_handler(bound_handler(*this, &t_combat_window::retreat_click));
 	set_help(m_retreat_button, help, "retreat");
-	m_retreat_button->add_hotkey(t_key_event(k_retreat_hot_keys.c_str()[0]));
+	m_retreat_button->add_hotkey(t_key_event(k_hot_key_retreat.c_str()[0]));
 
 	point = m_layout->find("surrender")->get_rect().top_left() - origin;
 	m_surrender_button = new t_button(k_surrender_button.get(), point, background, "");
 	m_surrender_button->set_click_handler(bound_handler(*this, &t_combat_window::surrender_click));
 	set_help(m_surrender_button, help, "surrender");
-	m_surrender_button->add_hotkey(t_key_event(k_surrender_hot_keys.c_str()[0]));
+	m_surrender_button->add_hotkey(t_key_event(k_hot_key_surrender.c_str()[0]));
 
 	point = m_layout->find("wait")->get_rect().top_left() - origin;
 	m_wait_button = new t_button(k_wait_button.get(), point, background, "");
 	m_wait_button->set_click_handler(bound_handler(*this, &t_combat_window::wait_click));
 	set_help(m_wait_button, help, "wait");
-	m_wait_button->add_hotkey(t_key_event(k_wait_hot_keys.c_str()[0]));
+	m_wait_button->add_hotkey(t_key_event(k_hot_key_wait.c_str()[0]));
 
 	point = m_layout->find("melee")->get_rect().top_left() - origin;
 	m_cursor_mode_buttons[k_combat_cursor_mode_melee] = new t_button(k_melee_button.get(), point, background, "");
@@ -2593,7 +2593,7 @@ bool t_combat_window::key_down(t_key_event event)
 	}
 	else if (event.code == k_key_up || event.code == k_key_down || event.code == k_keypad_8 || event.code == k_keypad_2)
 		return true;
-	else if (event.code == k_grid_hot_keys.c_str()[0])
+	else if (event.code == k_hot_key_combat_grid_toggle.c_str()[0])
 	{
 		set_show_combat_grid(!get_show_combat_grid());
 		m_battlefield_window->show_combat_grid(get_show_combat_grid());
@@ -2687,6 +2687,7 @@ void t_combat_window::process_start_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2771,6 +2772,7 @@ void t_combat_window::process_action_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2808,6 +2810,7 @@ void t_combat_window::process_retreat_messages()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2838,7 +2841,7 @@ void t_combat_window::net_drop_player(t_network_message* message)
 	}
 }
 
-void t_combat_window::net_send_action_started(unsigned int action_id)
+void t_combat_window::net_send_action_started(unsigned long action_id)
 {
 	if (!m_is_network_game)
 		return;
@@ -2854,13 +2857,14 @@ void t_combat_window::net_send_action_started(unsigned int action_id)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
 
 void t_combat_window::net_action_started(t_network_message* message)
 {
-	unsigned int action_id = get<unsigned int>(*message);
+	unsigned long action_id = get<unsigned long>(*message);
 
 	if (action_id == 1)
 		net_send_first_action_received();
@@ -2886,6 +2890,7 @@ void t_combat_window::net_send_first_action_received()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2911,6 +2916,7 @@ void t_combat_window::net_send_begin_move(t_map_point_2d const& position)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2940,6 +2946,7 @@ void t_combat_window::net_send_begin_ranged_attack(t_combat_target const& target
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -2974,6 +2981,7 @@ void t_combat_window::net_send_move_to_attack(t_combat_target const& target, t_m
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3013,6 +3021,7 @@ void t_combat_window::net_send_auto_combat()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3077,6 +3086,7 @@ void t_combat_window::net_send_retreat()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }
@@ -3118,6 +3128,7 @@ bool t_combat_window::net_request_surrender()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 	return true;
@@ -3159,6 +3170,7 @@ void t_combat_window::net_send_skip_creature_id()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		show_communications_failure();
 	}
 }

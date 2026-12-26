@@ -634,9 +634,9 @@ void t_new_map_item::set_visible(bool visible)
 
 extern t_external_string const k_text_cancel("cancel");
 extern t_external_string const k_text_next("new_map_next.misc");
-extern t_external_string const k_text_play_this_map("play_map");
-static t_external_string const k_text_choose_map("choose_map"); // Never read
-extern t_external_string const k_text_cancel_help("cancel");    // Never read
+extern t_external_string const k_text_play_this_map("play_map"); // Never read
+static t_external_string const k_text_choose_map("choose_map");  // Never read
+extern t_external_string const k_text_cancel_help("cancel");     // Never read
 
 t_new_map_dialog::t_new_map_dialog(t_window* parent, bool only_select)
 	: t_window(k_invisible, parent)
@@ -828,7 +828,7 @@ void t_new_map_dialog::read_directory(std::string const& path)
 		std::vector<t_counted_ptr<t_new_map_file_info> > files;
 		_finddata_t                                      data;
 
-		// Retail bug: the search is never closed.
+		// The search is never closed.
 		handle = _findfirst("*.*", &data);
 		if (handle != -1)
 		{

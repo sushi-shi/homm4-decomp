@@ -13,7 +13,7 @@
 #include "skill_properties.h"
 #include "streambuf_operators.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 static t_external_string const k_text_learned_spells("hero_learned_spell.misc");
 
@@ -55,6 +55,7 @@ void send_learned_spells(t_player* player, t_hero* hero, t_skill const& skill, s
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 
@@ -75,5 +76,6 @@ void receive_learned_spells(t_window* window, std::streambuf& stream)
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }

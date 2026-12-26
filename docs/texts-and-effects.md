@@ -10,17 +10,22 @@ only those that differ. All of it is read in the reconstructed source and in the
 | --- | ---: | ---: |
 | Skills, 36 with five masteries each | 180 texts | 2 |
 | What a mastery is required for | 124 sentences | 15 |
-| Classes of heroes | 48 | 5 |
+| Classes of heroes | 48 | 7 |
 | Artifacts with an effect | 215 | 35 |
 | Artifacts without one | 40 | all, but none can be found |
 | Spells and what potions do | 192 | 7 |
 | Creatures and abilities | 78 and 78 | 9 |
 | Buildings of the six towns | 124 | 4 |
-| Places on the map | 78 kinds | 16 |
+| Places on the map | 78 kinds | 26 |
 | Help lines of the windows | 14 with a promise | 0 |
 
 Of the schools, the portals, the quests and the Mana Vortex on the map only the numbers were compared. A text that is only vague ("some",
 "a chance") is left out if the code does something of that kind.
+
+**Older versions as witnesses.** None of these descriptions was changed between 2.2.2 and Complete. The text of 1.1 promised 5% for the
+Statesman's Medal and 10 wood for the Sulfur Vein. So the authors found the first error and corrected the text, but not the same one of
+the Ankh of Life; and the message of the Sulfur Vein became wrong by a correction. Six artifacts were corrected in the program instead:
+[the tables and texts](versions.md#the-tables-and-texts).
 
 One point of attack or defense in a text is a tenth in the code. A yard of the battlefield is three cells, so a cell is a foot. A point of
 movement is 100 on the map and 300 in combat.
@@ -55,6 +60,7 @@ Fifteen sentences "It is required to learn ..." name a mastery that is not the o
 | Summoner | creatures worth 20 more points of experience each day | 10 more |
 | Crusader | always has maximum morale | under Sorrow the worst morale |
 | Wizard King, Dark Lord | the melee attack brings Misfortune, or Sorrow | shooting does it, too |
+| Beastmaster, Beast Lord | 20% more for Summon Wolf, and for the Beast Lord also for Summon White Tiger | they know Summon Wolf, too, without having learned it |
 | Fire Diviner | all spells of fire are 20% stronger | not Fire Aura: the table of the spells does not mark it as fire |
 
 The skills that a class is "most likely" to be offered agree with the table of weights for all 48.
@@ -130,6 +136,8 @@ Demon Fire, "same as the Fireball spell", is exactly that: its own row in the ta
 
 ## Places on the map
 
+What each place gives, to whom and how often is on [a page of its own](places.md).
+
 | Place | The text | The game |
 | --- | --- | --- |
 | Fountain of Strength, Fountain of Vigor, Pool of Power | the dialog shows 20% | 25% |
@@ -139,5 +147,11 @@ Demon Fire, "same as the Fireball spell", is exactly that: its own row in the ta
 | Idol of Fortune | luck and morale | one of the two, by chance |
 | Sulfur Vein | "It requires 4000 gold and 20 wood", when the player has too little | 10 wood, as its other texts say |
 | Medicine Wagon | a potion or two | two or three |
+| Cartographer | the text of a tower that one climbs | its own text is never shown |
+| Tavern on the map | "It generally takes another seven days" | one night, if the tavern has stood for a week |
+| Trough | the dialog shows 7 points of movement | 7.5 |
+| Brimstone Lodge and the four like it | the dialog shows 2 points of movement | nothing today, 2 on each of the next six days |
+| Sea Sanctuary | says nothing about a price | 200 gold a day, as on land |
+| Mana Vortex | "You have already used" it | somebody has, perhaps another player |
 | Temple | can be desecrated, which changes the morale | cannot |
 | Stagecoach, Toll Gate, Victory Flag | a fast ride, a toll, morale | the game has no such places |

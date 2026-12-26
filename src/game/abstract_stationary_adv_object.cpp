@@ -12,6 +12,7 @@
 #include "adv_object_flag.h"
 #include "adv_object_model.h"
 #include "adv_object_model_cache.h"
+#include "bitmap_layer.h"
 #include "resource_traits.h"
 #include "strip_resource_name.h"
 #include "tile_size.h"

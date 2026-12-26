@@ -13,14 +13,19 @@
 #include "text_window.h"
 #include "town_window.h"
 
-static t_external_string const k_hotkey_create("create.hot_keys");
-static t_external_string const k_hotkey_view("view.hot_keys");
-static t_external_string const k_hotkey_arrived("arrived.hot_keys");
-static t_external_string const k_text_title("caravan_initial.title");
-static t_external_string const k_text_question("caravan_initial.text");
-static t_external_string const k_text_create("caravan_initial.create_text");
-static t_external_string const k_text_view("caravan_initial.view_text");
-static t_external_string const k_text_arrived("caravan_initial.arrived_text");
+namespace
+{
+	t_external_string const k_hot_key_create("create.hot_keys");
+	t_external_string const k_hot_key_view("view.hot_keys");
+	t_external_string const k_hot_key_arrived("arrived.hot_keys");
+
+	t_external_string const k_caravan_initial_title("caravan_initial.title");
+	t_external_string const k_caravan_initial_text("caravan_initial.text");
+	t_external_string const k_caravan_initial_create_text("caravan_initial.create_text");
+	t_external_string const k_caravan_initial_view_text("caravan_initial.view_text");
+	t_external_string const k_caravan_initial_arrived_text("caravan_initial.arrived_text");
+}
+
 static t_bitmap_group_cache k_initial_bitmaps("dialog.caravan_initial");
 
 static int const k_text_font_size = 18; // of all texts but the title
@@ -37,23 +42,23 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 	t_text_window*  text_window;
 
 	layer = m_bitmaps->find("title");
-	text_window = new t_text_window(get_font(20), layer->get_rect(), background, k_text_title, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(20), layer->get_rect(), background, k_caravan_initial_title, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("text");
-	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_question, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_caravan_initial_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("create_text");
-	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_create, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_caravan_initial_create_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("view_text");
-	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_view, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_caravan_initial_view_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("arrived_text");
-	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_text_arrived, t_pixel_24(0, 0, 0));
+	text_window = new t_text_window(get_font(k_text_font_size), layer->get_rect(), background, k_caravan_initial_arrived_text, t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 	text_window->set_justification(k_justify_center);
 
@@ -63,16 +68,16 @@ t_dialog_caravan_initial::t_dialog_caravan_initial(t_town_window* town_window, t
 	button->set_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_dialog_caravan_initial::on_button), k_result_create));
 	set_help(button, help, "create");
-	button->add_hotkey(t_key_event(k_hotkey_create.c_str()[0]));
+	button->add_hotkey(t_key_event(k_hot_key_create.c_str()[0]));
 	button = create_button(m_bitmaps, "view", background, t_screen_point(0, 0));
 	button->set_click_handler(add_2nd_argument(bound_handler(*this, &t_dialog_caravan_initial::on_button), k_result_view));
 	set_help(button, help, "view");
-	button->add_hotkey(t_key_event(k_hotkey_view.c_str()[0]));
+	button->add_hotkey(t_key_event(k_hot_key_view.c_str()[0]));
 	button = create_button(m_bitmaps, "arrived", background, t_screen_point(0, 0));
 	button->set_click_handler(
 		add_2nd_argument(bound_handler(*this, &t_dialog_caravan_initial::on_button), k_result_arrived));
 	set_help(button, help, "arrived");
-	button->add_hotkey(t_key_event(k_hotkey_arrived.c_str()[0]));
+	button->add_hotkey(t_key_event(k_hot_key_arrived.c_str()[0]));
 	layer = m_bitmaps->find("close_button");
 	button = new t_button(k_close_button.get(), layer->get_rect().top_left(), background, "");
 	button->set_click_handler(

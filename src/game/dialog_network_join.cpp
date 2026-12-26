@@ -266,11 +266,6 @@ void t_network_join::server_name_clicked(int id)
 	m_scrollbar->set_position(1);
 }
 
-void t_network_join::back_clicked(t_button* button)
-{
-	close();
-}
-
 void t_network_join::internet_clicked(t_button* button)
 {
 	launch_gamespy_arcade();
@@ -391,6 +386,11 @@ void t_network_join::refresh_clicked(t_button* button)
 {
 	m_scrollbar->set_limits(1, m_servers.size());
 	enumerate_servers();
+}
+
+void t_network_join::back_clicked(t_button* button)
+{
+	close();
 }
 
 // The field for the password belongs to the game that is selected.

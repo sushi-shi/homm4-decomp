@@ -82,19 +82,14 @@ t_combat_context_type t_combat_context_coliseum::get_type() const
 	return k_combat_context_coliseum;
 }
 
-bool t_combat_context_coliseum::allows_auto_arrange(bool is_defender) const
-{
-	return !is_defender;
-}
-
 bool t_combat_context_coliseum::keeps_artifacts() const
 {
 	return true;
 }
 
-bool t_combat_context_coliseum::save_allowed() const
+bool t_combat_context_coliseum::allows_auto_arrange(bool is_defender) const
 {
-	return true;
+	return !is_defender;
 }
 
 void t_combat_context_coliseum::on_combat_end(t_combat_result result)
@@ -195,6 +190,11 @@ bool t_combat_context_coliseum::read(std::streambuf& stream, t_adventure_map& ma
 	m_opponent = new t_creature;
 	if (!m_opponent->read(stream))
 		return false;
+	return true;
+}
+
+bool t_combat_context_coliseum::save_allowed() const
+{
 	return true;
 }
 

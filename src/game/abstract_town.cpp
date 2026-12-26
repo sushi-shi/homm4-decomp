@@ -79,9 +79,8 @@ t_abstract_town::t_abstract_town(std::string const& model_name)
 	m_buildings.set(k_building_prison);
 	m_legal_buildings.set();
 
-	t_counted_ptr<t_ownable_built_in_event> event = new t_ownable_built_in_event;
-
-	std::fill(m_built_in_events, m_built_in_events + k_town_scriptable_event_count, event);
+	std::fill(m_built_in_events, m_built_in_events + k_town_scriptable_event_count,
+	          t_counted_ptr<t_ownable_built_in_event>(new t_ownable_built_in_event));
 }
 
 // Retail bug: a hero whom the map puts into a random town already governs that town, and one who
@@ -703,7 +702,7 @@ void t_abstract_town::initialize(t_adventure_map& map)
 	t_owned_adv_object::initialize(map);
 	t_creature_array::initialize();
 	if (m_name.empty())
-		m_name = map.get_random_name(t_stationary_adventure_object::get_type());
+		m_name = map.get_random_name(get_model_type());
 }
 
 void t_abstract_town::read_postplacement(t_adventure_map& map)

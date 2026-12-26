@@ -5,7 +5,8 @@
 #include <string>
 
 #include "cached_ptr.h"
-#include "sound.h"
+
+class t_sound;
 
 class t_sound_cache : public t_abstract_cache<t_sound>
 {

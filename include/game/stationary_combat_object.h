@@ -2,19 +2,18 @@
 #ifndef STATIONARY_COMBAT_OBJECT_H
 #define STATIONARY_COMBAT_OBJECT_H
 
-#include <string>
-
 #include "abstract_combat_object.h"
 #include "cached_ptr.h"
 #include "combat_object_model_cache.h"
 #include "compound_object.h"
-#include "compound_object_model.h"
 #include "counted_ptr.h"
 #include "idle_processor.h"
 #include "obstacle_type.h"
 
 class t_attackable_object;
 class t_battlefield;
+class t_compound_object_model;
+class t_object_segment;
 
 class t_stationary_combat_object : public t_abstract_combat_object, public t_idle_processor
 {

@@ -61,10 +61,8 @@ float t_lighthouse::ai_value(t_adventure_ai const& ai, t_creature_array const& a
 	if (army.get_living_hero_count() == 0)
 		return 0;
 
-	float scale = ai.scale_for_aggression(get_owner(), army.get_owner());
-
-	scale *= 1.0f - ai.get_land_coverage();
-	return army.ai_value() * scale * 0.1333f;
+	return (1.0f - ai.get_land_coverage()) * 0.1333f * ai.scale_for_aggression(get_owner(), army.get_owner())
+	       * army.ai_value();
 }
 
 void t_lighthouse::place(t_adventure_map& map, t_adv_map_point const& point)

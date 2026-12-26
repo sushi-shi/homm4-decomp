@@ -279,15 +279,6 @@ void t_chat_window::set_target(unsigned long player_id)
 	m_target_text->set_text(replace_keywords(k_text_send_to, "%target%", name));
 }
 
-void t_chat_window::left_button_down(t_mouse_event const& event)
-{
-	if (capture_mouse())
-	{
-		m_is_dragged = true;
-		m_drag_point = event.screen_point;
-	}
-}
-
 void t_chat_window::drag(t_screen_point point)
 {
 	t_screen_point offset = point - m_drag_point;
@@ -298,6 +289,15 @@ void t_chat_window::drag(t_screen_point point)
 	rect += offset;
 	if (limits.contains(rect))
 		move(rect);
+}
+
+void t_chat_window::left_button_down(t_mouse_event const& event)
+{
+	if (capture_mouse())
+	{
+		m_is_dragged = true;
+		m_drag_point = event.screen_point;
+	}
 }
 
 void t_chat_window::left_button_up(t_mouse_event const& event)

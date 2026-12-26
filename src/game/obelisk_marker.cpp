@@ -2,32 +2,12 @@
 
 #include "obelisk_marker.h"
 
+#include "adv_obelisk_marker.h"
 #include "adventure_map.h"
 #include "object_registration.h"
 #include "obelisk_color.h"
 #include "owned_adv_object.h"
 #include "streambuf_operators.h"
-
-// The object of the map editor. The game keeps only its cell and its radius.
-class t_adv_obelisk_marker : public t_stationary_adventure_object
-{
-public:
-	t_adv_obelisk_marker(std::string const& model_name)
-		: t_stationary_adventure_object(model_name), m_radius(0)
-	{
-	}
-
-	t_obelisk_color get_color() const
-	{
-		return static_cast<t_obelisk_color>(get_major_subtype());
-	}
-
-	virtual void place(t_adventure_map& map, t_adv_map_point const& point);
-	virtual bool read_from_map(std::streambuf& stream, t_progress_handler* handler);
-
-private:
-	unsigned short m_radius;
-};
 
 namespace
 {

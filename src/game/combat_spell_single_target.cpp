@@ -203,8 +203,8 @@ t_spell const k_simple_spells[] = {k_spell_fire_resistance, k_spell_luck, k_spel
                                    k_spell_morale, k_spell_pain_mirror, k_spell_poison_attack, k_spell_quickness,
                                    k_spell_speed, k_spell_strength, k_spell_terrain_walk};
 
-t_combat_spell_registration<t_simple_single_target_spell> const k_simple_registration(k_simple_spells,
-                                                                                     ELEMENTS_OF(k_simple_spells));
+t_combat_spell_registration<t_simple_single_target_spell> const k_simple_register(k_simple_spells,
+                                                                                  ELEMENTS_OF(k_simple_spells));
 }
 
 namespace
@@ -850,7 +850,7 @@ double t_spell_song_of_peace::get_value(t_combat_creature const& target) const
 		}
 	}
 
-	double                  value = target.get_ai_value_per_action();
+	double                  value = target.get_ai_value_per_action() * 1.0;
 	t_battlefield&          battlefield = m_battlefield;
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 
@@ -1134,7 +1134,7 @@ double t_spell_weakness::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double decrease = average - average * 0.8;
+	double decrease = average - average / 1.25;
 
 	return target.get_damage_decrease_ai_value(decrease) * m_caster->get_spell_chance(target, m_spell) * 0.01;
 }
@@ -1517,7 +1517,7 @@ double t_spell_first_strike::get_value(t_combat_creature const& target) const
 
 		t_attack_angle_list const& angles = cache.get_attack_angles(target, *creature, false);
 
-		if (angles.size() == 0)
+		if (angles.empty())
 			continue;
 
 		bool strikes_first = creature->has_ability(k_ability_first_strike) && !target.has_ability(k_ability_first_strike);
@@ -2457,7 +2457,7 @@ protected:
 	double get_value(t_combat_creature const& target, t_abstract_creature const& creature) const;
 };
 
-t_combat_spell_registration<t_spell_precision> const k_precision_registration(k_spell_precision);
+t_combat_spell_registration<t_spell_precision> const k_precision_register(k_spell_precision);
 }
 
 double t_spell_precision::ai_weight(t_combat_creature const& target) const
@@ -2667,7 +2667,7 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 };
 
-t_combat_spell_registration<t_exorcism> const k_exorcism_registration(k_spell_exorcism);
+t_combat_spell_registration<t_exorcism> const k_exorcism_register(k_spell_exorcism);
 }
 
 t_exorcism::t_exorcism(t_battlefield& battlefield, t_spell spell) : t_combat_spell_single_target(battlefield, spell)
@@ -2802,6 +2802,8 @@ t_combat_spell_registration<t_self_target_spell> const k_self_target_registratio
 
 double t_self_target_spell::get_value(t_combat_creature const& target, int power) const
 {
+	assert(m_spell == k_spell_celestial_armor);
+
 	t_battlefield&          battlefield = m_battlefield;
 	t_ai_combat_data_cache& cache = battlefield.get_data_cache();
 	int                     losses = cache.get_approximate_losses(target);
@@ -2876,7 +2878,7 @@ public:
 	virtual double get_cancel_weight(t_combat_creature const& target) const;
 };
 
-t_combat_spell_registration<t_hand_of_death> const k_hand_of_death_registration(k_spell_hand_of_death);
+t_combat_spell_registration<t_hand_of_death> const k_hand_of_death_register(k_spell_hand_of_death);
 }
 
 double t_hand_of_death::ai_weight(t_combat_creature const& target) const
@@ -3745,10 +3747,8 @@ double t_spell_vampiric_touch::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double attacks = target.get_attacks(false) + 1;
-	double strength = attacks * target.get_offense(false);
-	double total_strength = strength * target.get_number();
-	double value = total_strength * target.get_ai_melee_reduction() * average * 0.5;
+	double value = average * target.get_offense(false) * (target.get_attacks(false) + 1) * 0.5 * target.get_ai_melee_reduction()
+	             * target.get_number();
 	double new_value = value * 1.5;
 	double own_value = target.get_ai_value_per_hit() * target.get_number() * target.get_hit_points();
 

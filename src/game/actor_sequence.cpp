@@ -4,9 +4,20 @@
 
 #include "resource_traits.h"
 #include "streambuf_operators.h"
+#include "string_insensitive_compare.h"
 
 #include <assert.h>
+#include <map>
 #include <utility>
+
+// How often each owner uses the sequence.
+typedef std::map<std::string, int, t_string_insensitive_less> t_owner_map;
+
+class t_actor_sequence_24::t_impl
+{
+public:
+	t_owner_map m_owners;
+};
 
 char const t_resource_traits<t_actor_sequence_24>::prefix[] = "actor_sequence";
 char const t_resource_traits<t_actor_sequence_24>::extension[] = "psd";

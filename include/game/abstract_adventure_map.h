@@ -16,13 +16,13 @@
 #include "tile_size.h"
 #include "vector_set.h"
 
+// The order of the templates there puts the isometric map in front of the view cells.
+#include "isometric_map.h"
 #include "abstract_adventure_tile.h"
 #include "adventure_map_view_cell.h"
 
 class t_abstract_adv_object;
 class t_shroud_transition_map;
-template <class t_type>
-class t_isometric_vertex_map;
 
 class t_abstract_adventure_map
 {
@@ -34,10 +34,16 @@ public:
 		long terrain_random_seed;
 	};
 
+	// What a new ground changes.
+	struct t_apply_height_map_result
+	{
+		t_vector_set<t_map_point_2d> points;         // the corners that have another height or another light now
+		std::map<int, int>           height_changes; // of the objects, by their number
+	};
+
 	t_abstract_adventure_map(t_params const& params);
 	t_abstract_adventure_map(int size, int num_levels, long terrain_random_seed);
 	t_abstract_adventure_map(t_abstract_adventure_map const& other);
-	struct t_apply_height_map_result;
 
 	virtual ~t_abstract_adventure_map();
 

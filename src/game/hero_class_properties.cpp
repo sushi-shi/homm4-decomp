@@ -357,15 +357,13 @@ int get_class_weight(t_hero_class hero_class, std::vector<t_skill> const& skills
 		levels[get_primary_skill(skills[i].type)] += skills[i].mastery + 1;
 	for (i = 0; i < properties.skills.size(); i++)
 	{
-		t_skill_type skill = properties.skills[i].type;
-
-		if (skill < k_primary_skill_count)
-		{
-			count++;
-			weight += levels[skill];
-		}
+		if (properties.skills[i].type >= k_primary_skill_count)
+			continue;
+		count++;
+		weight += levels[properties.skills[i].type];
 	}
-	return weight - k_skill_count_penalty[count - 1];
+	weight -= k_skill_count_penalty[count - 1];
+	return weight;
 }
 
 t_hero_class get_best_class(std::vector<t_skill> const& skills)
@@ -388,20 +386,16 @@ t_hero_class get_best_class(std::vector<t_skill> const& skills)
 
 		for (i = 0; i < properties.skills.size(); i++)
 		{
-			t_skill_type skill = properties.skills[i].type;
-
-			if (skill < k_primary_skill_count)
-			{
-				count++;
-				weight += levels[skill];
-			}
+			if (properties.skills[i].type >= k_primary_skill_count)
+				continue;
+			count++;
+			weight += levels[properties.skills[i].type];
 		}
 		weight -= k_skill_count_penalty[count - 1];
-		if (weight >= best_weight)
-		{
-			best_weight = weight;
-			best_class = j;
-		}
+		if (weight < best_weight)
+			continue;
+		best_weight = weight;
+		best_class = j;
 	}
 	return best_class;
 }

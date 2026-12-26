@@ -529,6 +529,8 @@ static double get_estimated_hand_of_death_value(t_combat_creature const& caster,
 	return result;
 }
 
+// Retail bug: Fire Bolt has no value for the computer in the table of the spells. A caster who
+// knows nothing better counts as harmless.
 double t_combat_creature::get_ai_estimated_value(t_spell spell) const
 {
 	int number = get_number();
@@ -1208,7 +1210,7 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 
 			if (chance * number >= 500)
 			{
-				double factor = chance * 0.001 * number;
+				double factor = chance / 1000.0 * number;
 
 				damage += int(factor * creature->get_hit_points());
 			}
@@ -1337,6 +1339,11 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 	return damage;
 }
 
+int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
+{
+	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
+}
+
 // Up to version 2.2 the bodies that the guardian angel can bring back did not count: with
 // the spell active the number went down again, by the power of the spell or by `count`,
 // whichever is less. This version counts them all, so the angel finds no bodies of creatures
@@ -1344,11 +1351,6 @@ int t_combat_creature::get_ranged_damage(t_combat_creature const& target, int da
 void t_combat_creature::increase_permanent_death_count(int count)
 {
 	m_permanent_deaths += count;
-}
-
-int t_combat_creature::get_spell_damage(t_combat_creature const& target, t_spell spell) const
-{
-	return get_spell_damage(target, spell, m_battlefield.get_grail_data(belongs_to_defender()));
 }
 
 // Never called: does the same as change_spell_points.
@@ -1812,6 +1814,7 @@ void t_combat_creature::set_spell(t_spell spell, t_combat_action_message const& 
 	case k_spell_summon_stinkbug:
 		duration = 1;
 		break;
+	// The text of the ability says one turn, that of the spell two.
 	case k_spell_terror:
 		duration = 2;
 		break;
@@ -2088,16 +2091,13 @@ void t_combat_creature::check_influences()
 	}
 	for (spell = t_spell(0); spell < k_spell_count; enum_incr(spell))
 	{
-		t_spell_effect& effect = m_spell_effects[spell];
-		bool&           is_influenced = effect.sources[k_spell_source_influence];
-
-		if (effect.is_active && is_influenced && !spells[spell])
+		if (m_spell_effects[spell].is_active && m_spell_effects[spell].sources[k_spell_source_influence] && !spells[spell])
 		{
-			is_influenced = false;
-			if (!effect.sources[k_spell_source_cast] && !effect.sources[k_spell_source_artifact])
+			m_spell_effects[spell].sources[k_spell_source_influence] = false;
+			if (!m_spell_effects[spell].sources[k_spell_source_cast] && !m_spell_effects[spell].sources[k_spell_source_artifact])
 				clear_spell(spell, t_combat_action_message());
 		}
-		if (!effect.is_active && spells[spell])
+		if (!m_spell_effects[spell].is_active && spells[spell])
 			set_spell(spell, t_combat_action_message(), 0, k_spell_source_influence);
 	}
 	m_defense_bonus += defense;
@@ -2152,6 +2152,8 @@ int t_combat_creature::get_edge_distance(t_combat_object_base const& object, t_m
 	return length >> 4;
 }
 
+// Retail bug: under the lowered bridge of an open gate lies the moat. Who stands there counts as
+// standing in the water, though the search for ways leaves out the cells with has_gate().
 static bool check_water(t_combat_creature const& creature)
 {
 	t_battlefield&            battlefield = creature.get_battlefield();
@@ -3415,6 +3417,7 @@ void t_combat_creature::get_interfered_by_list(t_combat_creature_list& result, t
 
 t_map_point_3d t_combat_creature::get_position_in_tower(t_stationary_combat_object* tower) const
 {
+	t_battlefield& battlefield = m_battlefield; // Never read
 	t_map_point_3d position;
 	int            offset;
 
@@ -4478,7 +4481,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	::write(stream, m_unused_values, sizeof(m_unused_values));
 	put<short>(stream, m_block_chance);
 	put<short>(stream, m_default_spell);
-	put<unsigned char>(stream, m_is_defending);
+	put<signed char>(stream, m_is_defending);
 	put<short>(stream, m_defense_bonus);
 	::write(stream, m_defense_factors, sizeof(m_defense_factors));
 	put<unsigned char>(stream, m_got_bad_luck);

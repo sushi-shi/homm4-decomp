@@ -31,6 +31,9 @@ public:
 	{
 	}
 	t_adventure_tile_texture(std::vector<unsigned char>& data, int const (&offsets)[k_adventure_tile_width]);
+	~t_adventure_tile_texture()
+	{
+	}
 
 	// The first run of the column.
 	unsigned char const* get_column_ptr(int column) const

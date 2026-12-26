@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "dialog_campaign.h"
-
 #include "adventure_map.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
@@ -9,6 +7,7 @@
 #include "button.h"
 #include "button_cache.h"
 #include "campaign_file_header.h"
+#include "dialog_campaign.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "handler.h"
@@ -24,6 +23,7 @@
 #include "owned_ptr.h"
 #include "scenario_cut_scene_id.h"
 #include "sound_cache.h"
+#include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "text_window.h"

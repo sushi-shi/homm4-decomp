@@ -4,13 +4,13 @@
 
 #include <string>
 
-#include "bitmap_group.h"
 #include "bitmap_layer_window.h"
 #include "cached_ptr.h"
 #include "counted_ptr.h"
 #include "score_computer.h"
 
 class t_adventure_map;
+class t_bitmap_group;
 class t_button;
 class t_text_edit_window;
 class t_text_window;

@@ -23,7 +23,7 @@
 #include "sound_configurations.h"
 #include "streambuf_operators.h"
 
-#include <iostream>
+#include "debug_message.h"
 
 namespace
 {
@@ -53,7 +53,7 @@ void t_gateway_base::initialize(t_adventure_map& map)
 {
 	t_stationary_adventure_object::initialize(map);
 	if (m_name.empty())
-		m_name = map.get_random_name(get_type());
+		m_name = map.get_random_name(get_model_type());
 }
 
 bool t_gateway_base::read(std::streambuf& stream, t_qualified_adv_object_type const& type, int version)
@@ -88,6 +88,7 @@ void t_gateway_base::send_battle_message(t_army const* army, std::string const& 
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 	}
 }
 

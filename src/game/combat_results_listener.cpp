@@ -10,7 +10,7 @@
 #include "report_combat_results.h"
 #include "run_combat.h"
 #include "streambuf_operators.h"
-#include <iostream>
+#include "debug_message.h"
 
 t_combat_results_listener::t_combat_results_listener(t_combat_context& context, unsigned long player_id,
                                                      t_combat_escape_data const& escape_data)
@@ -128,6 +128,7 @@ void t_combat_results_listener::message_processed()
 	}
 	catch (std::exception& error)
 	{
+		DEBUG_MESSAGE(error.what());
 		set_default_results();
 	}
 	apply_results();

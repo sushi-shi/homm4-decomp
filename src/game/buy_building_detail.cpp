@@ -133,12 +133,6 @@ void t_buy_building_detail::cancel(t_button* button)
 	close();
 }
 
-void t_buy_building_detail::close_dialog()
-{
-	if (is_open())
-		cancel(0);
-}
-
 void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 {
 	int count = 0;
@@ -180,4 +174,10 @@ void t_buy_building_detail::create_material_icons(t_material_array const& cost)
 		text_window->set_center_horizontal();
 		number++;
 	}
+}
+
+void t_buy_building_detail::close_dialog()
+{
+	if (is_open())
+		cancel(0);
 }

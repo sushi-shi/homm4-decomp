@@ -143,9 +143,10 @@ void t_dialog_beastmaster::close_dialog()
 		close_clicked(0);
 }
 
-// Retail bug: a hero whose new skill is enough for another class keeps the old one until it learns
-// the next skill, because this learn_skill does not look for a class. At the altar the class comes
-// at once, and at this hut too for a hero of the computer player.
+// Retail bug: this learn_skill does not look for a class, as the one of the altar does. It shows
+// only at a Witch's Hut. One level in a new primary skill is never enough for the class of a pair,
+// but it can be the third level beside a pair of schools of magic, and three make an Archmage. That
+// hero keeps the old class until it learns the next skill. A hero of the computer gets it at once.
 void t_dialog_beastmaster::learn_clicked(t_button* button)
 {
 	m_modal_result = 1;

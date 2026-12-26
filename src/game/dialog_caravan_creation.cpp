@@ -743,6 +743,9 @@ void t_dialog_caravan_creation::cancel_split_mode()
 	m_single_window->cancel_divide_mode();
 }
 
+// Retail bug: the path finder looks at all armies on the map, also at those that the player cannot
+// see. So the window says that an enemy blocks the way where none is shown, and a longer time where
+// the caravan has to go around one.
 t_dialog_caravan_creation::t_pathfind_result t_dialog_caravan_creation::get_travel_time_from_origin(int index, int& days)
 {
 	if (m_unreachable_origins[index])

@@ -48,18 +48,18 @@ bool t_area_spell::begin_casting()
 	return true;
 }
 
-void t_area_spell::begin_remote_casting(t_combat_target_list const& targets)
-{
-	m_target = *targets.front().get_position();
-	m_battlefield.begin_spell(m_target);
-}
-
 void t_area_spell::initiate_remote_casting()
 {
 	t_combat_target_list targets;
 
 	targets.push_back(t_combat_target(m_target));
 	net_send_spell(targets);
+}
+
+void t_area_spell::begin_remote_casting(t_combat_target_list const& targets)
+{
+	m_target = *targets.front().get_position();
+	m_battlefield.begin_spell(m_target);
 }
 
 // Whether every creature of the side that stands on the second list stands on the first one too.

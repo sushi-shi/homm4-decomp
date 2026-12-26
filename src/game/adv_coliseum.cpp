@@ -167,6 +167,10 @@ void t_adv_coliseum::activate_trigger(t_army* army, t_adv_map_point const& point
 	}
 }
 
+void t_adv_coliseum::visit(t_hero* hero)
+{
+}
+
 t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& hero, bool is_human) const
 {
 	t_creature_type type = get_major_subtype() == 0 ? k_creature_black_dragon : k_creature_faerie_dragon;
@@ -181,8 +185,4 @@ t_counted_ptr<t_creature> t_adv_coliseum::get_opponent(t_creature_stack const& h
 	if (number < 1)
 		number = 1;
 	return new t_creature(type, number);
-}
-
-void t_adv_coliseum::visit(t_hero* hero)
-{
 }

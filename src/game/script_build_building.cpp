@@ -33,6 +33,9 @@ void t_script_build_building::execute(t_script_context_hero const& context,
 	assert(false);
 }
 
+// Retail bug: nobody asks whether the building stands already. If it does, the creatures that wait
+// in a dwelling are replaced by those of a new one, half of a week's growth, and heroes who have
+// been to the academy, the grove, the arena or the training grounds can go there once more.
 void t_script_build_building::execute(t_script_context_town const& context,
                                       t_counted_ptr<t_script_action_execution_context>& execution) const
 {

@@ -24,9 +24,9 @@
 #include <algorithm>
 #include <map>
 
+#include "abstract_adv_object.h"
 #include "abstract_adventure_map.h"
 #include "abstract_adventure_tile.h"
-#include "adventure_object.h"
 #include "clip_list.h"
 #include "convert_16_bit.h"
 #include "counted_object.h"
@@ -120,47 +120,47 @@ namespace
 	// The colors of each terrain: one, or two for the two kinds of ground.
 	t_pixel_24 const* const (&get_terrain_color_source_table())[k_terrain_count]
 	{
-		static t_pixel_24 const water_colors[] = {t_pixel_24(0x53, 0x85, 0xb7), t_pixel_24(0x41, 0x68, 0x8f)};
-		static t_pixel_24 const grass_colors[] = {t_pixel_24(0x44, 0x60, 0x13), t_pixel_24(0x2c, 0x67, 0x0f)};
-		static t_pixel_24 const rough_colors[] = {t_pixel_24(0x7a, 0x79, 0x63), t_pixel_24(0xb0, 0xaf, 0x90)};
-		static t_pixel_24 const swamp_colors[] = {t_pixel_24(0x3e, 0x41, 0x25), t_pixel_24(0x6b, 0x70, 0x40)};
-		static t_pixel_24 const volcanic_colors[] = {t_pixel_24(0x83, 0x1a, 0x0d), t_pixel_24(0x35, 0x21, 0x2f)};
-		static t_pixel_24 const snow_colors[] = {t_pixel_24(0xe9, 0xec, 0xf5), t_pixel_24(0xbe, 0xcb, 0xf1)};
-		static t_pixel_24 const sand_colors[] = {t_pixel_24(0xde, 0xd2, 0x91), t_pixel_24(0xfc, 0xce, 0x60)};
-		static t_pixel_24 const dirt_colors[] = {t_pixel_24(0x70, 0x58, 0x40), t_pixel_24(0x58, 0x4c, 0x30)};
-		static t_pixel_24 const subterranean_colors[] = {t_pixel_24(0xa5, 0x9c, 0x6b), t_pixel_24(0xd8, 0xd1, 0xb6)};
-		static t_pixel_24 const river_colors[] = {t_pixel_24(0x53, 0x85, 0xb7)};
-		static t_pixel_24 const lava_colors[] = {t_pixel_24(0xdf, 0x2f, 0x00)};
-		static t_pixel_24 const ice_colors[] = {t_pixel_24(0xbe, 0xcb, 0xf1)};
-		static t_pixel_24 const special_all_colors[] = {t_pixel_24(0x69, 0x6b, 0x79)};
-		static t_pixel_24 const special_life_colors[] = {t_pixel_24(0xba, 0x7f, 0xd3)};
-		static t_pixel_24 const special_order_colors[] = {t_pixel_24(0x68, 0x53, 0xd3)};
-		static t_pixel_24 const special_death_colors[] = {t_pixel_24(0x1f, 0x1e, 0x2d)};
-		static t_pixel_24 const special_chaos_colors[] = {t_pixel_24(0x9b, 0x26, 0x26)};
-		static t_pixel_24 const special_nature_colors[] = {t_pixel_24(0x3e, 0xc5, 0x50)};
-		static t_pixel_24 const special_combat_colors[] = {t_pixel_24(0x90, 0x40, 0x0f)};
+		static t_pixel_24 const k_water_color_table[] = {t_pixel_24(0x53, 0x85, 0xb7), t_pixel_24(0x41, 0x68, 0x8f)};
+		static t_pixel_24 const k_grass_color_table[] = {t_pixel_24(0x44, 0x60, 0x13), t_pixel_24(0x2c, 0x67, 0x0f)};
+		static t_pixel_24 const k_rough_color_table[] = {t_pixel_24(0x7a, 0x79, 0x63), t_pixel_24(0xb0, 0xaf, 0x90)};
+		static t_pixel_24 const k_swamp_color_table[] = {t_pixel_24(0x3e, 0x41, 0x25), t_pixel_24(0x6b, 0x70, 0x40)};
+		static t_pixel_24 const k_lava_color_table[] = {t_pixel_24(0x83, 0x1a, 0x0d), t_pixel_24(0x35, 0x21, 0x2f)};
+		static t_pixel_24 const k_snow_color_table[] = {t_pixel_24(0xe9, 0xec, 0xf5), t_pixel_24(0xbe, 0xcb, 0xf1)};
+		static t_pixel_24 const k_sand_color_table[] = {t_pixel_24(0xde, 0xd2, 0x91), t_pixel_24(0xfc, 0xce, 0x60)};
+		static t_pixel_24 const k_dirt_color_table[] = {t_pixel_24(0x70, 0x58, 0x40), t_pixel_24(0x58, 0x4c, 0x30)};
+		static t_pixel_24 const k_subterranean_color_table[] = {t_pixel_24(0xa5, 0x9c, 0x6b), t_pixel_24(0xd8, 0xd1, 0xb6)};
+		static t_pixel_24 const k_water_river_color_table[] = {t_pixel_24(0x53, 0x85, 0xb7)};
+		static t_pixel_24 const k_lava_river_color_table[] = {t_pixel_24(0xdf, 0x2f, 0x00)};
+		static t_pixel_24 const k_ice_river_color_table[] = {t_pixel_24(0xbe, 0xcb, 0xf1)};
+		static t_pixel_24 const k_magic_all_color_table[] = {t_pixel_24(0x69, 0x6b, 0x79)};
+		static t_pixel_24 const k_magic_life_color_table[] = {t_pixel_24(0xba, 0x7f, 0xd3)};
+		static t_pixel_24 const k_magic_order_color_table[] = {t_pixel_24(0x68, 0x53, 0xd3)};
+		static t_pixel_24 const k_magic_death_color_table[] = {t_pixel_24(0x1f, 0x1e, 0x2d)};
+		static t_pixel_24 const k_magic_chaos_color_table[] = {t_pixel_24(0x9b, 0x26, 0x26)};
+		static t_pixel_24 const k_magic_nature_color_table[] = {t_pixel_24(0x3e, 0xc5, 0x50)};
+		static t_pixel_24 const k_might_color_table[] = {t_pixel_24(0x90, 0x40, 0x0f)};
 
 		static t_pixel_24 const* const color_table[k_terrain_count] =
 		{
-			water_colors,
-			grass_colors,
-			rough_colors,
-			swamp_colors,
-			volcanic_colors,
-			snow_colors,
-			sand_colors,
-			dirt_colors,
-			subterranean_colors,
-			river_colors,
-			lava_colors,
-			ice_colors,
-			special_all_colors,
-			special_life_colors,
-			special_order_colors,
-			special_death_colors,
-			special_chaos_colors,
-			special_nature_colors,
-			special_combat_colors
+			k_water_color_table,
+			k_grass_color_table,
+			k_rough_color_table,
+			k_swamp_color_table,
+			k_lava_color_table,
+			k_snow_color_table,
+			k_sand_color_table,
+			k_dirt_color_table,
+			k_subterranean_color_table,
+			k_water_river_color_table,
+			k_lava_river_color_table,
+			k_ice_river_color_table,
+			k_magic_all_color_table,
+			k_magic_life_color_table,
+			k_magic_order_color_table,
+			k_magic_death_color_table,
+			k_magic_chaos_color_table,
+			k_magic_nature_color_table,
+			k_might_color_table
 		};
 
 		return color_table;
@@ -187,7 +187,7 @@ namespace
 
 	void t_terrain_color_table_maintainer::build_color_table()
 	{
-		static t_pixel_24 const* const (&source_table)[k_terrain_count] = get_terrain_color_source_table();
+		static t_pixel_24 const* const (&k_source_table)[k_terrain_count] = get_terrain_color_source_table();
 		t_terrain_type terrain;
 
 		for (terrain = k_terrain_water; terrain < k_terrain_count; enum_incr(terrain))
@@ -196,7 +196,7 @@ namespace
 			int subtype_count = get_terrain_subtype_count(terrain);
 
 			for (subtype = 0; subtype < subtype_count; subtype++)
-				m_color_table[terrain][subtype] = convert_to_16_bit(source_table[terrain][subtype]);
+				m_color_table[terrain][subtype] = convert_to_16_bit(k_source_table[terrain][subtype]);
 		}
 	}
 
@@ -207,7 +207,7 @@ namespace
 
 	t_pixel_24 const (&get_player_color_source_table())[k_player_color_count]
 	{
-		static t_pixel_24 const color_table[k_player_color_count] =
+		static t_pixel_24 const k_color_table[k_player_color_count] =
 		{
 			t_pixel_24(0xe6, 0x3c, 0x3c),
 			t_pixel_24(0x16, 0x33, 0xe0),
@@ -218,7 +218,7 @@ namespace
 			t_pixel_24(0xa0, 0xa0, 0xa0)
 		};
 
-		return color_table;
+		return k_color_table;
 	}
 
 	// Keeps the colors of the players in the layout of the screen.
@@ -242,11 +242,11 @@ namespace
 
 	void t_player_color_table_maintainer::build_color_table()
 	{
-		static t_pixel_24 const (&source_table)[k_player_color_count] = get_player_color_source_table();
+		static t_pixel_24 const (&color_source_table)[k_player_color_count] = get_player_color_source_table();
 		t_player_color color;
 
 		for (color = k_player_red; color < k_player_color_count; enum_incr(color))
-			m_color_table[color] = convert_to_16_bit(source_table[color]);
+			m_color_table[color] = convert_to_16_bit(color_source_table[color]);
 	}
 
 	void t_player_color_table_maintainer::on_pixel_masks_changed()
@@ -259,47 +259,47 @@ namespace
 		assert(type >= 0 && type < k_terrain_count);
 		assert(subtype >= 0 && subtype < get_terrain_subtype_count(type));
 
-		static unsigned short water_colors[2];
-		static unsigned short grass_colors[2];
-		static unsigned short rough_colors[2];
-		static unsigned short swamp_colors[2];
-		static unsigned short volcanic_colors[2];
-		static unsigned short snow_colors[2];
-		static unsigned short sand_colors[2];
-		static unsigned short dirt_colors[2];
-		static unsigned short subterranean_colors[2];
-		static unsigned short river_colors[1];
-		static unsigned short lava_colors[1];
-		static unsigned short ice_colors[1];
-		static unsigned short special_all_colors[1];
-		static unsigned short special_life_colors[1];
-		static unsigned short special_order_colors[1];
-		static unsigned short special_death_colors[1];
-		static unsigned short special_chaos_colors[1];
-		static unsigned short special_nature_colors[1];
-		static unsigned short special_combat_colors[1];
+		static unsigned short water_color_table[2];
+		static unsigned short grass_color_table[2];
+		static unsigned short rough_color_table[2];
+		static unsigned short swamp_color_table[2];
+		static unsigned short lava_color_table[2];
+		static unsigned short snow_color_table[2];
+		static unsigned short sand_color_table[2];
+		static unsigned short dirt_color_table[2];
+		static unsigned short subterranean_color_table[2];
+		static unsigned short water_river_color_table[1];
+		static unsigned short lava_river_color_table[1];
+		static unsigned short ice_river_color_table[1];
+		static unsigned short magic_all_color_table[1];
+		static unsigned short magic_life_color_table[1];
+		static unsigned short magic_order_color_table[1];
+		static unsigned short magic_death_color_table[1];
+		static unsigned short magic_chaos_color_table[1];
+		static unsigned short magic_nature_color_table[1];
+		static unsigned short might_color_table[1];
 
 		static unsigned short* color_table[k_terrain_count] =
 		{
-			water_colors,
-			grass_colors,
-			rough_colors,
-			swamp_colors,
-			volcanic_colors,
-			snow_colors,
-			sand_colors,
-			dirt_colors,
-			subterranean_colors,
-			river_colors,
-			lava_colors,
-			ice_colors,
-			special_all_colors,
-			special_life_colors,
-			special_order_colors,
-			special_death_colors,
-			special_chaos_colors,
-			special_nature_colors,
-			special_combat_colors
+			water_color_table,
+			grass_color_table,
+			rough_color_table,
+			swamp_color_table,
+			lava_color_table,
+			snow_color_table,
+			sand_color_table,
+			dirt_color_table,
+			subterranean_color_table,
+			water_river_color_table,
+			lava_river_color_table,
+			ice_river_color_table,
+			magic_all_color_table,
+			magic_life_color_table,
+			magic_order_color_table,
+			magic_death_color_table,
+			magic_chaos_color_table,
+			magic_nature_color_table,
+			might_color_table
 		};
 		static t_terrain_color_table_maintainer const k_maintainer(color_table);
 
@@ -310,10 +310,10 @@ namespace
 	{
 		assert(color >= 0 && color < k_player_color_count);
 
-		static unsigned short                        player_color_table[k_player_color_count];
-		static t_player_color_table_maintainer const k_maintainer(player_color_table);
+		static unsigned short                        color_table[k_player_color_count];
+		static t_player_color_table_maintainer const k_maintainer(color_table);
 
-		return player_color_table[color];
+		return color_table[color];
 	}
 
 	// An object that can have an owner hides the ground, with the color of the owner or
@@ -575,18 +575,18 @@ void t_mini_map_renderer::t_impl::on_terrain_changed(t_vector_set<t_map_point_2d
 {
 	t_vector_set<t_map_point_2d>::const_iterator point = points.begin();
 
-	if (point == points.end())
-		return;
+	if (point != points.end())
+	{
+		t_screen_rect rect = m_renderer.get_tile_rect(*point);
 
-	t_screen_rect rect = m_renderer.get_tile_rect(*point);
+		for (++point; point != points.end(); ++point)
+			rect = get_extent(rect, m_renderer.get_tile_rect(*point));
 
-	for (++point; point != points.end(); ++point)
-		rect = get_extent(rect, m_renderer.get_tile_rect(*point));
+		t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
 
-	t_screen_rect view_rect(t_screen_point(0, 0), m_view_size);
-
-	if (intersect(rect, view_rect))
-		dirty(intersection(rect, view_rect));
+		if (intersect(rect, view_rect))
+			dirty(intersection(rect, view_rect));
+	}
 }
 
 void t_mini_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector_set<t_map_point_2d> const& points)
@@ -887,7 +887,6 @@ void t_mini_map_renderer::on_adv_object_placed(t_abstract_adventure_map const& a
 		map_data->on_adv_object_placed(object_id);
 }
 
-// Never called.
 void t_mini_map_renderer::on_moving_adv_object(t_abstract_adventure_map const& adventure_map, int object_id)
 {
 	t_internal_map_data* map_data = get_map_data_ptr(adventure_map);

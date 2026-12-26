@@ -3,10 +3,9 @@
 
 #include <map>
 
-// FLAGGED FOR CLEANUP (accepted for 100%): another header reads this one already. With it here
-// the type information calls t_ptr_cache_data<t_combat_actor_model_definition> ambiguous, as the
-// original does.
-#include "abstract_resource_cache.h"
+// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
+// information and the adjustors of this file stand in the original's order.
+#include "abbreviate_number.h"
 #include "battlefield_size.h"
 #include "cache_base.h"
 #include "combat_actor_model.h"

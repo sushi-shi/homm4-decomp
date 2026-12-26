@@ -1057,13 +1057,24 @@ Our `precompiled.h` holds only what is proven, and one header of ours: `va.h`, w
 memory in the compiler, which writes the type information and the thunks
 [in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
 original had nothing. In the precompiled header they move less, but not nothing: without the two macros 91 of the 656 objects have thunks
-and type information in another order, and in nine of these one byte of the attributes in `??_R3` differs. No function changes. The guard
-alone, or `VA` alone, does not do it: the cause is the one name `DATA`. With `VA` and a macro `DATA_AT` in its place the objects of 24 of the 91
-units, all that were tried, are the same as without `va.h`. The compiler makes a name `DATA` itself at the first class of a unit that
-needs it, and with our macro it is there already. That this is its own name of a segment is only a reading: `C1XX.DLL` has the text beside
-`_DATA`, `CONST`, `_BSS` and `_TEXT`. The macro is renamed [at the freeze](../todos/last-step.md#the-steps). Which order is nearer to the original the pairs of classes do not say: of the 1,900
-pairs of thunks 937 stand right with `va.h` and 939 without, of the 321 of type information 214 and 208. No other file includes it.
-`main_menu` and `dialog_booty` read it as text, in front of everything.
+and type information in another order, and in nine of these one byte of the attributes in `??_R3` differs. Which order is nearer
+to the original the pairs of classes do not say: of the 1,900 pairs of thunks 937 stand right with `va.h` and 939 without, of the 321 of type
+information 214 and 208. No other file includes it. `main_menu` and `dialog_booty` read it as text, in front of everything.
+
+The cause is one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
+of the 91 units, all that were tried, are the same as without `va.h`. The compiler makes a name `DATA` itself at the first class of
+a unit that needs it, and with our macro it is there already. That this is its own name of a segment is only a reading: `C1XX.DLL`
+has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`. The macro is renamed [at the freeze](../todos/last-step.md#the-steps).
+
+That the header reads a file more is another matter, whatever the file contains: two functions have other code then. Compiled were 369 units,
+with `DATA_AT` and without any `va.h`; an empty file is enough for it.
+
+| Function | with a file more | without |
+| --- | ---: | ---: |
+| `leech_impact()` of `mana_leech` | exact | 99.96 |
+| `create_garrison_window()` of `dialog_garrison` | 87.50 | exact |
+
+They do not agree on how many files the original's header read, so one of them still has another cause.
 
 If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the state before it as the reason, a further header is one
 possible cause: it moves the places of the header's functions.
@@ -1391,7 +1402,7 @@ everything that the pass has read in front of the class:
 
 What has been taken at one point of the text is a **state**. Three things follow from it:
 
-- **A state is not a text.** Many texts have the same order. Of the units that stand wrong today, 18 random states in 100 would do on the
+- **A state is not a text.** Many texts have the same order. Of the units that stand wrong today, 19 random states in 100 would do on the
   average; of the large ones, with 40 conditions and more, not one in thousands.
 - **So a change that puts a unit right is a choice and no finding.** It proves that a small difference in front is enough, and not which one
   it was. It is no evidence for a name, a declaration or an include, no reason to change one that has a witness, and no note in the ledger.
@@ -1402,7 +1413,7 @@ What has been taken at one point of the text is a **state**. Three things follow
 
 `homm4 order --states` calculates them. It records once what the compiler takes for a unit (`tools/vc6/memory.c`), and from then on it can say
 in a millisecond where the classes would lie with a declaration more (`tools/vc6/heap.c`). So it finds declarations that fulfil everything at
-once, and compiles them until the object itself has it all: order, marks, checksums, and the same code in every function. It asks for two
+once, and compiles them until the object itself has it all: order, marks, checksums, and the same code in every function. It knows three
 kinds, and the unit's own source is the only file that they would stand in:
 
 | Declaration | Example | The object agrees |
@@ -1411,9 +1422,9 @@ kinds, and the unit's own source is the only file that they would stand in:
 | a few plain names that nobody uses: `#define`, `typedef`, `extern` | `#define q_1_name` | 29 of 31 times |
 | the same with a name that opens a scope, if nothing else helps: class, enum, template | `enum q_1_enum { q_1_value };` | 1 of 9 times: such a name also turns requests behind it |
 
-What does not move a class: comments, empty lines, `VA(...)` and `DATA(...)`, the length of a name (hardly), a header read again, a name that
-the unit knows already, a name in `precompiled.h` that neither the unit nor the compiler itself uses, and of the options `/W3`, `/FD`, `/Fd`, `/FR`, `/FAs`, `/Gy`
-and `/D`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
+What does not move a class: comments, empty lines, `VA(...)` and `DATA(...)`, the length of a name (hardly), a header read again, a name
+that the unit knows already, a name in `precompiled.h` that neither the unit nor the compiler itself uses, and of the options `/W3`,
+`/FD`, `/Fd`, `/FR`, `/FAs`, `/Gy` and `/D`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
 in another place; the folders of `INCLUDE`; `/MD` and `/Zi`.
 
 The table is `build/order/states.tsv`, a line for each unit whose order the original shows. `needs` is `right`, `solved` with the state beside

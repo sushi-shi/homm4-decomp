@@ -1240,12 +1240,12 @@ int t_combat_creature::get_adjusted_number(int damage) const
 		return number;
 
 	int hit_points = get_hit_points();
+	int killed = (damage + m_wounds) / hit_points;
 
-	damage = (damage + m_wounds) / hit_points;
 	if (is_active(k_spell_guardian_angel))
-		damage -= m_spell_effects[k_spell_guardian_angel].power;
-	if (damage > 0)
-		number -= damage;
+		killed -= m_spell_effects[k_spell_guardian_angel].power;
+	if (killed > 0)
+		number -= killed;
 	return number > 0 ? number : 0;
 }
 

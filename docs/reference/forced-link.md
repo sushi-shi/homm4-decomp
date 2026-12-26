@@ -48,8 +48,9 @@ original, and is not if it stands between others.
 ## What it does not prove
 
 - **The decisions are not explained.** They say what the original's order is, not why.
-- **It contains bytes of the original**, as the stock link does: the code and data of SmartHeap and of one object of Miles
-  ([stand-ins.tsv](../../config/retail/stand-ins.tsv)), since we have neither their source nor their libraries.
+- **It contains bytes of the original**, as the stock link does: one object of Miles
+  ([stand-ins.tsv](../../config/retail/stand-ins.tsv)), of which we have neither the source nor the library, and those functions of
+  SmartHeap whose [reconstructed source](../../vendor/smartheap-6.01/README.md) is not exact yet. `homm4 link` names them.
 - **Placeholders stand for GameSpy's library** and for functions of SmartHeap that LINK dropped
   ([levers.md](../cleanup/levers.md#placeholders-of-the-link)).
 

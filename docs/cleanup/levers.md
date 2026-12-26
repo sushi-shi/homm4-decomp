@@ -87,4 +87,4 @@ chosen.
 | the same | 1,820 bytes of `.bss` | the rest of the 2,876 | that one file has them |
 | `gamespy_rest_2.c` to `gamespy_rest_4.c` | nothing | the Rich header counts nine C objects: two for SmartHeap, three with data, and four more | all else |
 | `smartheap.tsv` | 44 functions of SmartHeap that LINK dropped: sections with a length and relocations, without code | that they were there: other versions of the library have them, the Polish 3.0 kept one, and the Russian 1.0 has its order only with another ([linked-objects.md](../reference/linked-objects.md#smartheaps-objects)) | five lengths, marked in the table; the other 38 are those of two builds of version 6.0 |
-| `FOLDED` in `vendor.py` | operator delete in the object of operator new is a copy of `free` | the Polish 3.0 kept this copy behind operator new, Complete the other one; LINK folds only what is equal | nothing |
+| `shnew.cpp` of SmartHeap | operator delete beside operator new, equal to `free` | the Polish 3.0 kept this copy behind operator new, Complete the other one; LINK folds only what is equal | nothing |

@@ -68,7 +68,7 @@ Start with [Quickstart](../README.md#quickstart) and
 | Folder | Contents |
 | --- | --- |
 | [src/game](../src/game), [include/game](../include/game) | The game |
-| [vendor](../vendor/README.md) | zlib 1.1.3, the library that the game contains and that has public source |
+| [vendor](../vendor/README.md) | zlib 1.1.3, the library that the game contains and that has public source, and SmartHeap 6.01, reconstructed |
 | [config](../config/README.md) | Facts about the program, names, compiler flags and scores |
 | [scripts/homm4](../scripts/homm4) | The tools |
 | [tools](../tools/README.md) | Readers of the game's files in Rust, and the compiler tools |

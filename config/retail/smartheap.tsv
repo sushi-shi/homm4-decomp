@@ -1,6 +1,6 @@
 # SmartHeap 6.01, function by function: what the 18 objects of its static library hold, kept by LINK or dropped.
 #
-# The static library of 6.01 is not at hand. The names come from the vendor's static library of 1996, from its DLLs of versions 5.0,
+# The source of the kept ones is in vendor/smartheap-6.01. The static library of 6.01 is not at hand. The names come from the vendor's static library of 1996, from its DLLs of versions 5.0,
 # 6.00.3 and 6.01.3, from the debugging DLL HA312W32.DLL, and from the decompilation of LEGO Island, which was linked with an older
 # library. Names, lengths and counts only: nothing here is the vendor's code or text.
 #

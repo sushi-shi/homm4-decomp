@@ -104,7 +104,7 @@ the objects in other orders, where always the same pieces move, never a part of 
 | 4 | `heap` | 8d9930 | `MemPoolShrink` is its first function, there and here |
 | 5 | `info` | 8db3d0 | `MemPoolSize`, then the walk through a pool |
 | 6 | `shmalloc` | 8dbc50 | `malloc` to `_heapset`: the same twelve in the same order |
-| 7 | not known | 8dbf00 | one function, what operator new calls. The older versions have it in `shnew` |
+| 7 | not known, `shi_new` in our source | 8dbf00 | one function, what operator new calls. The older versions have it in `shnew` |
 | 8 | `syswin32` | 8dbf70 | seven functions are equal in every byte |
 | 9 | `pool` | 8dd250 | `MemPoolInit` is its first function |
 | 10 to 12 | `defsizfs`, `defpagsz`, `defflags` | none | one default each: 0xffff (0xa89014), 0 (0xad3110) and 0x8000 (0xa89018) |
@@ -140,6 +140,8 @@ name; what that object needs goes to the end of the list. That gives the same or
 - **Each function has a section of its own**, and its compiler filled it up to 16 with 0x90, where LINK would have taken 0xCC.
   LINK folded operator delete into `free` (0x8dbd90). In the Polish 3.0 the copy behind operator new stayed. So both are there,
   and which one stays is a choice among equal functions, as with the game's own.
+- **Visual C++ 5.0 compiled it**: its objects have no number of a compiler, and [our source](../../vendor/smartheap-6.01/README.md)
+  gives the same bytes with it.
 - **The sections have no checksum.** `ret` alone stands at 0x8dda40 in SmartHeap (`_shi_notSMP`) and at 0x40f600 for the game, and
   LINK did not merge them. It compares the checksums first, and an older library of the maker has none. So SmartHeap's functions
   merge only among themselves. 0x8da5c0 is a third `ret`, which only a table of its own object names: a static function.
@@ -153,8 +155,8 @@ name; what that object needs goes to the end of the list. That gives the same or
   object of GameSpy above. We name `qsort`, which has three functions and which the published
   `darray.c` calls. The objects by compiler and the order of the runtime's objects are the original's with it, but they are with
   `strlwr`, too, which has one function.
-- **SmartHeap's 44 dropped functions are placeholders** in our stand-in: sections with their length, their relocations and the
-  names that they are known to refer to, without code. LINK drops them again, but they stand in the list from which it chooses
+- **43 of SmartHeap's 44 dropped functions are placeholders** in the objects of our source: sections with their length, their
+  relocations and the names that they are known to refer to, without code. Operator delete has its source. LINK drops them again, but they stand in the list from which it chooses
   among equal functions. 38 have their lengths from two builds of version 6.0, operator delete from the Polish 3.0, and five are
   estimated; [config/retail/smartheap.tsv](../../config/retail/smartheap.tsv) says which.
 - **GameSpy's 47 functions of the three certain files are placeholders** of the same kind, in the objects of our C files that hold

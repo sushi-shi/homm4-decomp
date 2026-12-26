@@ -9,6 +9,10 @@ One line of `zconf.h` is changed: it says that `ZEXPORT` is `__fastcall`. The li
 compiled without `/Gr`, and it calls `@inflate@8`, so its declarations must say so. That the authors wrote it in this header is
 not proven. `orig/zconf.h` is the file of the release, and `zconf.h.patch` the difference.
 
+`smartheap-6.01/` is the part of SmartHeap that the game contains, **reconstructed** from the program: C files of ours that Visual
+C++ 5.0 compiles to the same bytes. Nothing of the vendor is in it. [Its README](smartheap-6.01/README.md) says what is proven and
+which functions are not exact yet.
+
 Bink and the Miles Sound System came with the game as DLLs. The folder has the version that the game used, and holds:
 
 - `orig/`: the closest public headers of the vendor, unmodified;
@@ -24,8 +28,8 @@ Bink and the Miles Sound System came with the game as DLLs. The folder has the v
 A patch is no claim that the headers are those of the version of the game. A declaration that it leaves alone may belong to the
 later or earlier version: check it against the DLL before you rely on it, and add what you prove as a hunk of its own.
 
-Nothing here may be reformatted or annotated. Files keep the names, the line ends and the terms of their vendors. The licence of
-this project, CC0, covers only what is ours, so not these files.
+Nothing of these three may be reformatted or annotated. Files keep the names, the line ends and the terms of their vendors. The
+licence of this project, CC0, covers only what is ours, so not these files. `smartheap-6.01/` is ours.
 
 ## Not in this folder
 
@@ -34,7 +38,7 @@ this project, CC0, covers only what is ours, so not these files.
 | DirectPlay, DirectDraw, DirectSound | COM and DLLs | the DirectX 8.0 SDK, a part of the toolchain ([config/project.toml](../config/project.toml), `[toolchain.directx]`) |
 | GameSpy, query and reporting | linked in, but never called: only its data is left | its terms forbid a copy; the 468 bytes of data are written from the program: `src/game/gamespy_*.c`. What it has in .bss stands in [config/retail/gaps.tsv](../config/retail/gaps.tsv) |
 | Windows | DLLs | the headers and import libraries of the toolchain |
-| SmartHeap 6.01 | linked in | [include/smrtheap.h](../include/smrtheap.h), our own declarations of what the game calls |
+| SmartHeap 6.01, the vendor's own files | linked in | [smartheap-6.01](smartheap-6.01/README.md), and [include/smrtheap.h](../include/smrtheap.h), our own declarations of what the game calls |
 | The C and C++ runtime | linked in | the libraries of the toolchain |
 
 The program names the version of SmartHeap itself, in the text `SmartHeap601MutexMovShrName`. SmartHeap's headers say that

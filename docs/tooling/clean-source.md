@@ -56,8 +56,8 @@ what is done and what is not. The command compares them with `config/match_basel
 
 Bink's and Miles's import libraries are made as here. SmartHeap and one function of Miles are not free. The usual build has two small
 files for them, `src/libraries/smartheap.cpp` on top of the C runtime and `miles.cpp`. The exact build cuts them out of the reader's own
-executable, by the tables of `cmake/stand-ins/`: places, names and relocations of the objects that `homm4 link` uses, without a byte of
-them. A function that LINK dropped has `-` for its place, and `tools/retail_inputs.py` writes it without code, as `homm4 link` does.
+executable, by the tables of `cmake/stand-ins/`: places, names and relocations of the objects, without a byte of them. The
+[reconstructed source of SmartHeap](../../vendor/smartheap-6.01/README.md) is not a part of the export yet. A function that LINK dropped has `-` for its place, and `tools/retail_inputs.py` writes it without code, as `homm4 link` does.
 The dropped functions of GameSpy go into the objects of three C files right after the compiler, in `cmake/vc6-wine.py`. Both branches use
 [placeholders.py](../../scripts/homm4/core/placeholders.py) for that, so they cannot differ.
 

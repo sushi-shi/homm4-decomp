@@ -558,7 +558,11 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	init(parent->get_client_rect());
 	m_scroll_cursor.create(k_scroll_cursor.get());
 	m_sample_cursor = new t_mouse_window(t_screen_point(0, 0));
-	new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
+	// Chosen for the match, not proven: the debug build keeps the answer of this new in a local
+	// of 4 bytes that nothing reads; the name is ours.
+	t_animated_window* animation =
+		new t_animated_window(g_sample_cursor.get(), t_screen_point(0, 0), 100, m_sample_cursor);
+
 	set_cursor(m_sample_cursor);
 	suspend_idle_processing();
 }

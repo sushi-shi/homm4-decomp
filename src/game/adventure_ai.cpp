@@ -1,8 +1,6 @@
 #include "precompiled.h"
 
 #include "adventure_ai.h"
-#include "ai_army_builder.h"
-#include "creature_purchaser.h"
 
 #include <algorithm>
 #include <bitset>

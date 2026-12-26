@@ -59,6 +59,7 @@ from homm4.build.laid import Laid
 from homm4.census.link_order import in_order
 from homm4.compare.order import THUNK
 from homm4.compile import cc
+from homm4.compile.claims import CLAIMS
 from homm4.core import coff, tables, tsv, wine
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
@@ -579,6 +580,10 @@ def run(names: str, write: bool) -> int:
     if write and set(kinds) != set(KINDS):
         raise SystemExit("[exact] --write needs all kinds: the order comes from an image that has every function where the original has it")
     if write:
+        if bare := [unit for unit in sources() if (cc.BASE / f"{unit}.obj").is_file() and not (CLAIMS / f"{unit}.tsv").is_file()]:
+            raise SystemExit(f"[exact] --write needs the name of every function of the original, and {len(bare)} units have an object "
+                             f"and no claims ({' '.join(bare[:5])}{' ...' if len(bare) > 5 else ''}): `homm4 claims UNIT` makes "
+                             "them, `homm4 model` the names")
         with timed("choices and checksums"):
             for path, rows, head in zip((FOLD, CHECKSUMS), decide(), (FOLD_HEAD, CHECKSUM_HEAD)):
                 tsv.write(path, ["rva", "unit", "name"], rows, head)

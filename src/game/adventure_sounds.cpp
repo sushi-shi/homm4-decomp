@@ -341,8 +341,8 @@ void handle_adventure_sound_minimization(bool minimized)
 			sound->get_sound_ptr()->set_volume(sound->get_former_volume(), false);
 	}
 
-	// Chosen for the match, not proven: 2002 has 8 bytes here that nothing reads; the names are
-	// ours.
+	// Chosen for the match, not proven: the debug build has 8 bytes here that nothing
+	// reads; the names are ours.
 	bool is_playing = false;
 	bool is_muted = false;
 }

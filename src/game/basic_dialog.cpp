@@ -3,8 +3,9 @@
 #include "basic_dialog.h"
 
 #include "artifact.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the class is named here so that its type information and
-// the adjustors of the unit stand in the order of the original; dialog_box_cache.h declares it below.
+// FLAGGED FOR CLEANUP (accepted for 100%): the class is named here so that its type
+// information and the adjustors of the unit stand in the order of the original;
+// dialog_box_cache.h declares it below.
 class t_dialog_box_cache;
 #include "artifact_icon.h"
 // FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type

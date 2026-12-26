@@ -192,8 +192,8 @@ void t_town_list_window::update()
 {
 	int count = 0;
 	int i = 0;
-	// Chosen for the match, not proven: 2002 has a call of operator[] and 8 bytes here that nothing
-	// reads; the names are ours.
+	// Chosen for the match, not proven: the debug build has a call of operator[] and 8 bytes here
+	// that nothing reads; the names are ours.
 	t_item& first_item = m_items[i];
 	int     index = 0;
 

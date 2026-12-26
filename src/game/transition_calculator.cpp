@@ -238,8 +238,8 @@ void clamp_to_map(int size, t_screen_point const& view_size, t_map_point_2d& poi
 {
 	int sum = point.row + point.column;
 	int difference = point.column - point.row;
-	// Chosen for the match, not proven: 2002 has 30 bytes more in this function, as five sums
-	// kept in locals have; which ones, and the names, are ours.
+	// Chosen for the match, not proven: the debug build has 30 bytes more in this function, as five
+	// sums kept in locals have; which ones, and the names, are ours.
 	int map_height = size * k_adventure_tile_height;
 	int top = (map_height - view_size.y) / 2;
 	int first = top / k_half_tile_height - 1;

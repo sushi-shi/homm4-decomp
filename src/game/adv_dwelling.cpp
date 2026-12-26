@@ -1,5 +1,7 @@
 #include "precompiled.h"
 
+class t_window;
+
 #include "adv_dwelling.h"
 
 #include <vector>

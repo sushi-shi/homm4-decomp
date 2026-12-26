@@ -1,8 +1,7 @@
 #include "precompiled.h"
 
-#include "adv_ferry.h"
-
 #include "adventure_ai.h"
+#include "adv_ferry.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_path.h"

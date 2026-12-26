@@ -22,8 +22,8 @@ public:
 	t_battlefield_preset_map_cache(std::string const& name);
 };
 
-// Evidence: its name is a global one. The classes of the caches that a source keeps for itself stand in
-// its unnamed namespace.
+// Evidence: its name is a global one. The classes of the caches that a source keeps for itself
+// stand in its unnamed namespace.
 class t_battlefield_preset_map_cache_data : public t_abstract_resource_cache_data<t_battlefield_preset_map_in_game>
 {
 public:

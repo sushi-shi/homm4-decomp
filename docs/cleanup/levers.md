@@ -50,19 +50,13 @@ functions of its unit fall.
 
 ## Includes for the state of the compiler
 
-Of the classes that have `t_uncopyable` twice among their bases, the compiler calls one ambiguous in its type information: the one
-whose record has the lowest place in its memory, counted within 16 KB. It is one byte in `??_R3`. The place depends on every name in
-front, so each other header moves it, and these lines hold only as long as nothing changes in front of them. A change of a header
-that these units read can make one of them needless or insufficient; `homm4 order --states UNIT` tells.
-
-"Chance" says how often a random change in front gives the original's mark: where it is high, the lever says next to nothing about the
-source of 2002. No line changes the code of a function or brings an initializer.
+Each of these lines keeps one function exact: what stands in front of a function moves the state in which the compiler meets it.
+They hold only as long as nothing changes in front of them. The lines that only held the order of type information and adjustors, or
+the mark of a class with `t_uncopyable` twice among its bases, are gone: the exact link has both in its tables
+([what was tried](../todos/last-step.md#tried-in-the-source-and-left-to-the-table)).
 
 | Include | Unit | What it gives | What is known |
 | --- | --- | --- | --- |
-| `artifact_spell_icon.h` | `basic_dialog` | the mark is on `t_abstract_resource_cache_data<t_dialog_box_bitmaps>` | the mark is right in a narrow range of states only: with 12 to 108 plain names more in front it is wrong with this line, and so it was with `bitmap_layer_cache.h`, which stood here until a member of `basic_dialog.h` got another type (26 December). Of 40 small headers that the unit does not read, 10 give the mark at their place in the alphabet. The original names `t_dialog_box_cache` or its base earlier than ours; the header that does it is not known: the unit's own `dialog_box_cache.h` gives the mark at five other places of the list, and as an include of `dialog_box.h` it does not |
-| `copy_on_write_ptr.h` | `combat_object_model_cache` | the mark is on `t_abstract_resource_cache_data<t_compound_object_model>` | chance 55% |
-| `animation_cache.h` | `scrollbar` | no class of the unit has the mark | the original read one more header with a cache in this unit (four of seven editions have no mark on its classes), and which one is not known. Of 24 headers with a cache, this one and `scaled_animation_cache.h` give the mark; it holds in 11 of 15 shifts of the compiler's memory (`button_cache.h`, which stood here as the chosen one together with a flagged `abstract_bitmap.h`: 7 of 15). The source uses neither. It brings 2 of the 4 numbers of the initializers that the unit lacks against the debug build |
 | `default_artifacts.h` | `adventure_map` | `t_adventure_map::choose_next_month_creature` (`0x004d8ef0`) is exact, and the order of the unit stays right | the function turns with the number of names in front ([leads.md](../todos/leads.md)) and fell again on 26 December, by one instruction. Of the four headers whose names the source uses without reading them, this one alone gives it; `ai_value.h` does with it or with `hero_class_properties.h`, and not alone. The flagged line that stood here before, `adventure_event_functions.h`, had gone from the source while the function was exact without it |
 | `class t_window;` | `adv_dwelling` | 69 adjustors and 8 pieces of type information stand as in the original, and `t_adv_dwelling::read` (`0x0043cae0`) is exact | `adv_dwelling.h` names the class itself, behind its includes. `t_army`, `t_player` or `t_adventure_map` in its place leave one adjustor wrong |
 | `surface_description.h` | `map_renderer` | `t_map_renderer::t_impl::dirty` (`0x0077ed10`) is exact, and the order of the unit stays right | the function fell by one instruction when headers lost names on 26 December; it wants a few names more in front. `script_target_type.h` does the same, and so does either in front of the own header: five forms tried, five right |

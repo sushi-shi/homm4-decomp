@@ -220,8 +220,9 @@ void t_dialog_marketplace::player_material_clicked(t_button* button, int materia
 VA(0x006c5c20, 0xa5)
 void t_dialog_marketplace::market_material_clicked(t_button* button, int material)
 {
-	// Evidence: the debug build begins with a test of a bool member and one call, and the only inline
-	// member of this dialog in its map is can_buy(). Which of the two members is asked is not known.
+	// Evidence: the debug build begins with a test of a bool member and one call, and
+	// the only inline member of this dialog in its map is can_buy(). Which of the two
+	// members is asked is not known.
 	if (m_market_selected)
 		can_buy();
 	if (m_market_material == material)

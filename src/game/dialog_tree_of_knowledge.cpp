@@ -1,8 +1,5 @@
 #include "precompiled.h"
 
-// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
-class t_army;
-
 #include "dialog_tree_of_knowledge.h"
 
 #include "adventure_frame.h"

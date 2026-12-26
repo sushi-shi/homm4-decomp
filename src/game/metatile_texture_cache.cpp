@@ -2,12 +2,9 @@
 
 #include "metatile_texture_cache.h"
 
-
 #include "abstract_resource_cache.h"
 #include "enum_operators.h"
 #include "metatile_texture.h"
-// Chosen for the match, not proven: the place of this line among the others.
-#include <assert.h>
 #include <vector>
 
 typedef t_abstract_cache<t_metatile_texture>                         t_texture_cache;

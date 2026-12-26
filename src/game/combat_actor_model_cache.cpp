@@ -3,9 +3,6 @@
 
 #include <map>
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information and the adjustors of this file stand in the original's order.
-#include "abbreviate_number.h"
 #include "battlefield_size.h"
 #include "cache_base.h"
 #include "combat_actor_model.h"

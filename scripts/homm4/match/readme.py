@@ -2,7 +2,7 @@
 
     config/match_baseline.tsv ----+
     config/link_state.tsv --------+--> README.md, "Match status"
-    config/forced/link_state.tsv -+
+    config/exact/link_state.tsv -+
     config/retail/*.tsv ----------+
     docs/cleanup/levers.md -------+
 
@@ -119,17 +119,20 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
                      gap.conclusion) for gap in gaps)), "") if (gaps := tables.gaps()) else ())]
 
 
-def forced(state: link_state.State | None) -> list[str]:
-    """The line about `homm4 link --forced`, with its limits."""
+def exact_link(state: link_state.State | None) -> list[str]:
+    """The line about `homm4 link --exact`, with its limits."""
     if state is None:
         return []
     whole = state.parts[-1]
     wrong = [(part.bytes - part.same - part.cut, part.name) for part in state.parts[:-1]]
     left = ", ".join(f"{count:,} in {f'`{name}`' if name.startswith('.') else f'the {name}'}" for count, name in wrong if count)
-    choices, checksums, moved = (len(list(tsv.read(link_state.FORCED.with_name(f"{name}.tsv")))) for name in ("fold", "checksum", "order"))
-    return [f"- Forced link: the same objects with [the original's order and choices told to a copy of LINK](docs/reference/forced-link.md), an "
-            f"option until the source gives them by itself ({choices:,} choices among equal functions, {checksums} checksums, {moved:,} sections "
-            f"moved inside their objects): {'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.linked}. "
+    table = link_state.EXACT.with_name
+    choices, checksums, moved, marks = (len(list(tsv.read(table(f"{name}.tsv")))) if table(f"{name}.tsv").is_file() else 0
+                                        for name in ("fold", "checksum", "order", "mark"))
+    return [f"- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered "
+            f"structure goes into the source and shortens its tables ({choices:,} choices among equal functions, {checksums} checksums, "
+            f"{moved:,} blocks of sections moved inside their objects, {marks} marks of the type information): "
+            f"{'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.linked}. "
             f"{whole.cut:,} bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy"]
 
 
@@ -147,7 +150,7 @@ def block(rows: dict[int, Row], state: link_state.State | None) -> str:
         f"{percent(100.0 * whole.exact_bytes / whole.bytes)}% of the code by size",
         *([f"- Not solved: {flagged} of them {'is' if flagged == 1 else 'are'} exact only through a "
            "[flagged lever](docs/cleanup/levers.md), source of ours that steers the compiler"] if flagged else []),
-        f"- Linked executable: {line}", *forced(link_state.read(link_state.FORCED)), "",
+        f"- Linked executable: {line}", *exact_link(link_state.read(link_state.EXACT)), "",
         "<details><summary>Details</summary>", "",
         f"Weighted by size over {whole.bytes:,} bytes of code. A function that is not exact counts with the part of it that is equal.", "",
         *table("lrrl", ("Score", "Functions exact", "Weighted", "Meaning"),

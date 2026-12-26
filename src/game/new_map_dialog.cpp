@@ -2,9 +2,6 @@
 
 #include "new_map_dialog.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information and the adjustors of this file stand in the original's order.
-#include "conservatory_spell_counts.h"
 // Evidence: the debug build has three numbers more in front of k_tile_size, as many as sound.h has
 // statics, so it stands in front of the others. What used it here is lost.
 #include "sound.h"

@@ -1,5 +1,0 @@
-# GENERATED: `homm4 link --forced --write` makes it again. For the forced link alone, and it goes away with it (homm4.build.forced).
-# The functions at the places where LINK merges more or less of ours than in the original: rva is the place there.
-rva	unit	name
-0x19d50	abstract_town	?get_adventure_object@t_adventure_object@@$4PPPPPPPM@7AEPAV1@XZ
-0x19d50	adventure_ai	?get_creature_array@t_creature_array@@$4PPPPPPPM@7AEPAV1@XZ

@@ -1,4 +1,5 @@
 #include "precompiled.h"
+
 #include "combat_obstacle_placer.h"
 
 #include <assert.h>

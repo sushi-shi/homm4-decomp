@@ -48,7 +48,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [The tables in `config`](../config/README.md)
 - [Versions of the game](reference/retail-versions.md)
 - [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
-- [The forced link](reference/forced-link.md): our objects with the original's order told to LINK, and what that proves
+- [The exact link](reference/exact-link.md): our objects with what only chance decided told to LINK, the byte-identical executable
 - [Vendor dependencies](../vendor/README.md)
 - [The Visual C++ 6 project files](reference/vc6-projects.md)
 - [Bodies of functions that are not in the source](reference/lost-bodies.md): our reconstructions of dead functions of 2002
@@ -59,7 +59,7 @@ Start with [Quickstart](../README.md#quickstart) and
 - [Forms that the debug build of 2002 has otherwise](todos/debug-forms.md)
 - [Functions that LINK drops](todos/dropped-functions.md), with what confirms them
 - [Leads that nobody followed to the end](todos/leads.md)
-- [The order inside the objects](todos/order-of-sections.md): what the forced link has to move, by unit
+- [The order inside the objects](todos/order-of-sections.md): what the exact link has to move, by unit
 - [Reconstruction debt](todos/reconstruction_debt.md)
 - [Unresolved data fields](todos/unresolved-data-fields.md)
 - [The last step of the link](todos/last-step.md): the order inside the units, once everything else is settled

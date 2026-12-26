@@ -2,9 +2,8 @@
 #include "foreign_creature_array_window_controls.h"
 #include "adventure_map.h"
 #include "adventure_frame.h"
-// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
-#include "creature_array_window.h"
 #include "adventure_map_window.h"
+#include "creature_array_window.h"
 #include "creature_stack.h"
 #include "drag_creature.h"
 #include "function_handler.h"

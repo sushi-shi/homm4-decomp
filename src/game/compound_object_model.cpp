@@ -1,4 +1,5 @@
 #include "precompiled.h"
+
 #include "compound_object_model.h"
 
 #include "battlefield_size.h"

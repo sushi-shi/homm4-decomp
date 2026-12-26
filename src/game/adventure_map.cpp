@@ -1,8 +1,5 @@
 #include "precompiled.h"
 
-// Chosen for the match, not proven: the class is named here, in front of the header that uses it.
-class t_player;
-
 #include "adventure_map.h"
 
 #include <string.h>
@@ -95,7 +92,6 @@ class t_player;
 #include "simple_dialog.h"
 #include "square.h"
 #include "static_vector.h"
-#include "streambuf_adv_map_point.h"
 #include "streambuf_bitset.h"
 #include "streambuf_operators.h"
 #include "string_insensitive_compare.h"

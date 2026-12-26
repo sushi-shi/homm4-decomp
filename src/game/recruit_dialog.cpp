@@ -8,9 +8,8 @@
 #include "blacksmith_window.h"
 #include "button.h"
 #include "button_cache.h"
-// Chosen for the match, not proven: these two lines stand the other way round than the alphabet.
-#include "creature_traits.h"
 #include "combat_model_window.h"
+#include "creature_traits.h"
 #include "external_string.h"
 #include "font.h"
 #include "format_string.h"

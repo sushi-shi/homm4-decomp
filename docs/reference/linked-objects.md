@@ -239,6 +239,31 @@ name; what that object needs goes to the end of the list. That gives the same or
   middle can stand some hundred entries away. The nearest exception parts of 26 bytes with 4 relocations, for example, stand 130 entries
   before our second middle, in dialog_caravan_creation, and 79 behind it, in abstract_town. A function that is found should bring these
   cuts nearer; that is a test for it, but no search.
+- **What stands below the first cut does not depend on GameSpy, and its wrong choices are the order of adjustors** (26 December 2026). When
+  the entry in the middle of the list is a 16-byte function without relocation, LINK's sort puts everything shorter in front of it,
+  together with the 16-byte functions among the first 2,329 entries. A compiled C function has at least 16 bytes, so no function of GameSpy's
+  files comes there, whatever they held. With another entry in the middle the part comes out by chance; that confirms the first cut of
+  the table above. Some 50 choices are decided in that part, and the wrong ones among them have one cause each, neither a function too many
+  nor one too few. This is measured with a 16-byte function in the middle, as the original had it. Our list has one there with four
+  more functions at GameSpy's place and not by itself, so the stock link of today cuts elsewhere and shows none of it:
+  - **Our own objects** (5 of 45 wrong: 0x4024d0, 0x40c030, 0x414880, 0x415260, 0x41e590). The cut falls into the adjustors of
+    `adv_blacksmith`, which stand as one block for each class. Ours come in the order `t_adv_conservatory`, `t_adv_random_conservatory`,
+    `t_adv_blacksmith`; the original has `t_adv_blacksmith` first (0x438770, then 0x438980 and 0x438b90). With these three blocks in the
+    original's order and nothing else changed, all 45 are right.
+  - **The objects of the exact link** (1 of 52 wrong: 0x50a440). Five
+    adjustors of `t_adventure_spell_effect` have no address of their own, because LINK merged them with an equal one: `accept` without
+    `const`, `clone`, `get_rect` with a time, `get_shadow_rect` without one, `needs_redrawing`. The table puts them behind the other
+    adjustors of the unit. The compiler writes the adjustors of a class in one fixed order (the second block of the same class in that
+    object and our own object show it), so a merged one stands inside its block: `accept` without `const` directly behind the one with
+    it. With that, all 52 are right. So an adjustor without an address keeps its place in the block of its class, and only whole blocks
+    move. The adjustor at 0x50a490 is by that order the one of `get_rect` with a time, not of `get_subimage_rect`; both have the same code.
+- **The 16-byte functions show more of the top.** Of their 154 choices 54 to 76 are right in most lists, as chance gives, and 103 to 129 in
+  others. Which kind a list is depends on the entries that come to stand in the middle of the parts on the way down, so on how many entries
+  each part has, and not on single lengths: with only long functions at GameSpy's place it is the good kind for 0, 7, 8, 11, 12, 79, 80, 93 to 97,
+  121 to 136, 205, 206, 217, 218, 273 and 274 of them, and one to three short ones more change two or three of the 154, not half. Most of
+  the wrong ones are copies from the back of the list that our sort puts in front of the original's. No other length shows such a step; the
+  choices of 16 bytes with one relocation are right less often than chance (9 to 26 of 43). So the top of the original's sort might be
+  found part by part with one length as the measure. That was not carried further.
 - **The calculation of LINK's choices agrees with the stock LINK**, with entries that we add as well: image 21 with 22 invented functions at
   7 places, and without our own `name_rest_imports`, gave the calculated copy in 752 of 752 groups, those included that are not the
   original's. The 22 were only a test and are not in the repository.

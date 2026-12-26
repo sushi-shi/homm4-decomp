@@ -8,12 +8,12 @@ table and not a parameter or a local is the original one. The rules for choosing
 <!-- names:start -->
 | Kind | All | Proven | Ours, with a hint | Ours, without |
 | --- | ---: | ---: | ---: | ---: |
-| functions | 10,073 | 9,102 | 45 | 926 |
+| functions | 10,072 | 9,102 | 45 | 925 |
 | classes | 1,712 | 1,557 | 0 | 155 |
 | enumerations | 153 | 100 | 0 | 53 |
 | values of enumerations | 2,557 | 6 | 1,523 | 1,028 |
-| constants and tables | 2,396 | 301 | 0 | 2,095 |
-| global variables | 327 | 190 | 0 | 137 |
+| constants and tables | 2,395 | 300 | 0 | 2,095 |
+| global variables | 328 | 190 | 0 | 138 |
 | members | 5,041 | 33 | 804 | 4,204 |
 <!-- names:end -->
 

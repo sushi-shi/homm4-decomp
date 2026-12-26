@@ -1,8 +1,7 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): named here for the state of the compiler, with the
-// row of names below.
-class t_button_cache;
+// Chosen for the match, not proven: the place of this line, in front of the own header.
+#include "adventure_frame_listener.h"
 #include "adventure_frame.h"
 
 #include <algorithm>
@@ -16,71 +15,15 @@ class t_button_cache;
 #include "adventure_ai.h"
 #include "adventure_event_playback_base.h"
 #include "adventure_events_playback.h"
-#include "adventure_frame_listener.h"
 #include "adventure_map.h"
 #include "adventure_map_window.h"
 #include "adventure_path_finder.h"
 #include "adventure_sounds.h"
 #include "animated_window.h"
 #include "animation_cache.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the classes whose type information and adjustors the
-// original has in a known order are named here once, in that order. Nothing uses these names,
-// and the two plain names and the lines in front of them only take memory of the compiler.
-template <class t_function> class t_function_handler;
-template <class t_function, class t_arg_1, class t_arg_2> class t_function_handler_2;
-template <class t_function, class t_arg_1, class t_arg_2, class t_arg_3> class t_function_handler_3;
-class t_button_bitmaps;
-#define q_1_n
-#define q_2_n
-class t_bitmap_group_cache_data;
-typedef std::pair<t_army*, t_hero*> t_named_pair;
-typedef t_abstract_function_1<void, t_expansion_version> t_named_class_1;
-typedef t_abstract_function_1<void, t_skill_type> t_named_class_2;
-typedef t_abstract_function_2<void, t_creature_array_window*, int> t_named_class_3;
-typedef t_abstract_function_1<void, t_button*> t_named_class_4;
-typedef t_bound_handler_2<t_adventure_frame, t_town*, bool> t_named_class_5;
-typedef t_add_handler<t_skill_type> t_named_class_6;
-typedef t_add_1st_handler_2<t_named_pair, t_skill_type, t_window*> t_named_class_7;
-typedef t_abstract_function_2<void, t_skill_type, t_window*> t_named_class_8;
-typedef t_add_1st_handler_1<t_named_pair, t_skill> t_named_class_9;
-typedef t_handler_base_1<t_town*> t_named_class_10;
-typedef t_bound_handler<t_win_lose_window> t_named_class_11;
-typedef t_discard_handler_1<t_button*> t_named_class_12;
-typedef t_bound_handler_1<t_adventure_frame, t_creature_array_window_change_type> t_named_class_13;
-typedef t_add_handler<t_skill> t_named_class_14;
-typedef t_bound_handler_1<t_win_lose_window, t_window*> t_named_class_15;
-typedef t_abstract_resource_cache_data<t_button_bitmaps> t_named_class_16;
-typedef t_function_handler_2<void (*)(t_named_pair, t_skill), t_named_pair, t_skill> t_named_class_17;
-typedef t_add_2nd_handler_1<t_town*, bool> t_named_class_18;
-typedef t_handler_base_1<t_skill> t_named_class_19;
-typedef t_function_handler<void (*)()> t_named_class_20;
-typedef t_bound_handler<t_adventure_frame> t_named_class_21;
-typedef t_conversion_cache<t_bitmap_group_24, t_button_bitmaps> t_named_class_22;
-typedef t_conversion_cache_data<t_bitmap_group_24, t_button_bitmaps> t_named_class_23;
-typedef t_bound_handler_1<t_adventure_frame, t_town*> t_named_class_24;
-typedef t_bound_handler_1<t_adventure_frame, t_window*> t_named_class_25;
-typedef t_bound_handler_1<t_adventure_frame, t_expansion_version> t_named_class_26;
-typedef t_handler_base_1<t_skill_type> t_named_class_27;
-typedef t_bound_handler_2<t_adventure_frame, t_creature_array_window*, int> t_named_class_28;
-typedef t_handler_base_2<t_skill_type, t_window*> t_named_class_29;
-typedef t_add_handler<t_expansion_version> t_named_class_30;
-typedef t_bound_handler_1<t_adventure_frame, t_army*> t_named_class_31;
-typedef t_add_2nd_handler_1<t_skill_type, t_window*> t_named_class_32;
-typedef t_function_handler_3<void (*)(t_named_pair, t_skill_type, t_window*), t_named_pair, t_skill_type, t_window*> t_named_class_33;
-typedef t_abstract_function_3<void, t_named_pair, t_skill_type, t_window*> t_named_class_34;
-typedef t_handler_base_1<t_button*> t_named_class_35;
-typedef t_bound_handler_1<t_adventure_frame, t_button*> t_named_class_36;
 #include "army.h"
 #include "army_dialog.h"
 #include "army_list_window.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the rest of the row of names above.
-typedef t_abstract_function_1<void, t_window*> t_named_class_37;
-typedef t_abstract_function_2<void, t_town*, bool> t_named_class_38;
-typedef t_abstract_function_1<void, t_town*> t_named_class_39;
-typedef t_abstract_function_1<void, t_creature_array_window_change_type> t_named_class_40;
-typedef t_abstract_function_2<void, t_named_pair, t_skill> t_named_class_41;
-typedef t_abstract_function_1<void, t_skill> t_named_class_42;
-typedef t_abstract_cache_data<t_button_bitmaps> t_named_class_43;
 #include "army_mover.h"
 #include "artifact.h"
 #include "basic_dialog.h"
@@ -261,24 +204,30 @@ DATA_AT(0x00a990c8)
 static t_external_string const k_text_game_menu("game_menu"); // Dead in retail (never read)
 DATA_AT(0x00a990b0)
 static t_external_string const k_text_system_menu("system_menu"); // Dead in retail (never read)
+// The help texts of six buttons, each named after its button: k_spell_button, k_spell_help.
+//
+// Evidence: where the programs that were built without a precompiled header have these six
+// variables, a name decides the place, and these names give the places; with k_text_ in front
+// and the whole key none of the six does.
+//
 // Dead in retail (never read).
 DATA_AT(0x00a99098)
-static t_external_string const k_text_move_army("move_army.adventure_frame");
+static t_external_string const k_move_army_help("move_army.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99080)
-static t_external_string const k_text_next_army("next_army.adventure_frame");
+static t_external_string const k_next_army_help("next_army.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99068)
-static t_external_string const k_text_overview("overview.adventure_frame");
+static t_external_string const k_overview_help("overview.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99050)
-static t_external_string const k_text_cast_spell("cast_spell.adventure_frame");
+static t_external_string const k_spell_help("cast_spell.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99038)
-static t_external_string const k_text_view_surface("view_surface.adventure_frame");
+static t_external_string const k_surface_help("view_surface.adventure_frame");
 // Dead in retail (never read).
 DATA_AT(0x00a99020)
-static t_external_string const k_text_view_underground("view_underground.adventure_frame");
+static t_external_string const k_underground_help("view_underground.adventure_frame");
 DATA_AT(0x00a99008)
 static t_external_string const k_text_player_turn("player_turn.adventure_frame");
 DATA_AT(0x00a98ff0)
@@ -288,8 +237,12 @@ static t_external_string const k_new_month_title("new_month.title");
 // Dead in retail (never read).
 DATA_AT(0x00a98fc8)
 static t_animation_cache g_animated_cursor("sample_animated_cursor");
+// The hourglass that turns when the turn ends.
+//
+// Evidence: the name fits the place of the variable in the programs without a precompiled
+// header (3 of 1,024 places), beside g_end_turn_button and end_turn_animation_finished.
 DATA_AT(0x00a98fb8)
-static t_animation_cache const k_hourglass("hourglass.flip");
+static t_animation_cache g_end_turn_animation("hourglass.flip");
 // Dead in retail (never read).
 DATA_AT(0x00a98fa0)
 static t_external_string const k_text_army_list("army_list.adventure_frame");
@@ -591,7 +544,7 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	m_is_replaying = false;
 	m_in_combat = false;
 	m_path_finder = 0;
-	m_hourglass = k_hourglass.get();
+	m_hourglass = g_end_turn_animation.get();
 	m_updates_held = false;
 	m_update_needed = false;
 	m_is_out_of_game.reset();
@@ -3330,10 +3283,12 @@ DATA_AT(0x00a986c8)
 static t_external_string const k_text_replay_turn("replay_turn");
 DATA_AT(0x00a986b0)
 static t_external_string const k_text_view_caravans("view_caravans");
+// Evidence: the names of these two help texts fit their places in the programs without a
+// precompiled header (11 and 5 of 1,024 places), as those of the five behind them do.
 DATA_AT(0x00a98698)
-static t_external_string const k_text_view_quests("view_quests.misc");
+static t_external_string const k_text_quest_log_help("view_quests.misc");
 DATA_AT(0x00a98680)
-static t_external_string const k_text_trade_resources("trade_resources.misc");
+static t_external_string const k_text_marketplace_help("trade_resources.misc");
 DATA_AT(0x00a98668)
 static t_external_string const k_text_thieves_guild_help("thieves_guild_help.misc");
 DATA_AT(0x00a98650)
@@ -3356,8 +3311,8 @@ void t_adventure_frame::game_menu(t_button* button)
 
 	menu->add_item(k_text_scenario_information, bound_handler(*this, &t_adventure_frame::scenario_info));
 	menu->add_item(k_text_kingdom_overview, bound_handler(*this, &t_adventure_frame::kingdom_overview));
-	menu->add_item(k_text_quests, bound_handler(*this, &t_adventure_frame::quest_log_window), k_text_view_quests);
-	menu->add_item(k_text_marketplace, bound_handler(*this, &t_adventure_frame::marketplace), k_text_trade_resources);
+	menu->add_item(k_text_quests, bound_handler(*this, &t_adventure_frame::quest_log_window), k_text_quest_log_help);
+	menu->add_item(k_text_marketplace, bound_handler(*this, &t_adventure_frame::marketplace), k_text_marketplace_help);
 	menu->add_item(k_text_thieves_guild, bound_handler(*this, &t_adventure_frame::thieves_guild), k_text_thieves_guild_help);
 	menu->add_item(k_text_trade, bound_handler(*this, &t_adventure_frame::kingdom_trade), k_text_trade_help);
 	menu->add_item(k_text_view_world, bound_handler(*this, &t_adventure_frame::view_world));

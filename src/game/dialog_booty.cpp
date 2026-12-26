@@ -28,8 +28,6 @@
 #include "turn_duration_timer.h"
 
 #include "debug_message.h"
-// Chosen for the match, not proven: the place of this line among the others.
-#include <assert.h>
 
 DATA_AT(0x00ab8060)
 static t_button_cache k_item_frame("button.frame_44");

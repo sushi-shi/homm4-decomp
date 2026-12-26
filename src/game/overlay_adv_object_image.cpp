@@ -1,9 +1,5 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the adjustors
-// and the type information stand in the order of the original.
-#include "path_search_type.h"
-
 #include "overlay_adv_object_image.h"
 
 #include "adv_object_image_visitor.h"

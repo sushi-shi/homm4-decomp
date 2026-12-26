@@ -1,14 +1,12 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this line. With it the adjustors and
-// the type information stand in the order of the original.
-class t_window;
-
+// Chosen for the match, not proven: the place of this line, in front of the own header. With it
+// there t_adv_dwelling::read is the original's.
+#include "adventure_ai.h"
 #include "adv_dwelling.h"
 
 #include <vector>
 
-#include "adventure_ai.h"
 #include "adventure_frame.h"
 #include "adventure_map.h"
 #include "adventure_sounds.h"

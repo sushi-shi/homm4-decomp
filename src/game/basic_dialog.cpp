@@ -3,15 +3,7 @@
 #include "basic_dialog.h"
 
 #include "artifact.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): the class is named here so that its type
-// information and the adjustors of the unit stand in the order of the original;
-// dialog_box_cache.h declares it below.
-class t_dialog_box_cache;
 #include "artifact_icon.h"
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing here needs this header. With it the type
-// information calls t_abstract_resource_cache_data<t_dialog_box_bitmaps> ambiguous, as the
-// original does.
-#include "artifact_spell_icon.h"
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "bitmap_layer_cache_window.h"

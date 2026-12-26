@@ -1,4 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+operator<<(std::streambuf &, const t_adv_map_point &)	cd21f6528132	the only inline function of 2002 with put<bool>; its place in adv_map_point.h, in front of operator>>, gives put<bool> and get<bool> their place in abstract_town of 2002. With >> in front put<bool> stays wrong. With the operators of t_map_point_2d and t_level_map_point_2d in the headers of the points as well: the same order, but create_garrison_window (dialog_garrison) is not exact then, by its state
+operator>>(std::streambuf &, t_adv_map_point &)	90b100deb9da	see operator<<: behind it in adv_map_point.h, by the order of put<bool> and get<bool> in abstract_town of 2002
 t_adv_map_point::t_adv_map_point()	b4f911769096	equal to 2002
 t_adv_map_point::t_adv_map_point(int, int, int, bool)	040b476943c8	equal to 2002

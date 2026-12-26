@@ -171,42 +171,44 @@ void execute_hero_script(t_hero_scriptable_event event, t_script_context_hero co
 	int  i;
 
 	// Evidence: the debug build has an assert here. Its length is that of two tests for 0, its
-	// words are ours. A second one stands behind the test of the hero and asks a function that
-	// returns a bool; which one is not known.
+	// words are ours. A second one stands behind the test of the hero and asks a virtual
+	// function that returns a bool; which one is not known, the prison is our reading.
 	assert(context.army != 0 && context.adventure_map != 0);
 	for (i = 0; i < t_creature_array::k_size; i++)
 	{
 		t_hero* hero = (*context.army)[i].get_hero();
 
-		if (hero == 0)
-			continue;
-		if (hero->is_dead())
+		if (hero != 0)
 		{
-			// Those who were dead before the battle are left alone.
-			if (losses != 0)
+			assert(!hero->is_imprisoned());
+			if (hero->is_dead())
 			{
-				bool was_dead = true;
-				int  j;
-
-				for (j = 0; was_dead && j < t_creature_array::k_size; j++)
+				// Those who were dead before the battle are left alone.
+				if (losses != 0)
 				{
-					if (losses[0][j].get_const_hero() == hero || losses[1][j].get_const_hero() == hero)
-						was_dead = false;
+					bool was_dead = true;
+					int  j;
+
+					for (j = 0; was_dead && j < t_creature_array::k_size; j++)
+					{
+						if (losses[0][j].get_const_hero() == hero || losses[1][j].get_const_hero() == hero)
+							was_dead = false;
+					}
+					if (was_dead)
+						continue;
 				}
-				if (was_dead)
-					continue;
 			}
+			else if (event == k_hero_event_lose_combat)
+				continue;
+
+			t_script_context_hero hero_context = context;
+
+			hero_context.hero = hero;
+			hero->execute_script(event, hero_context);
+			executed = true;
+			if (context.adventure_map->is_game_over())
+				return;
 		}
-		else if (event == k_hero_event_lose_combat)
-			continue;
-
-		t_script_context_hero hero_context = context;
-
-		hero_context.hero = hero;
-		hero->execute_script(event, hero_context);
-		executed = true;
-		if (context.adventure_map->is_game_over())
-			return;
 	}
 	if (executed)
 	{

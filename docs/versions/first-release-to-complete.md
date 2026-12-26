@@ -276,6 +276,9 @@ Mail always promised 8 points of attack or defense. The program gave 7.5, still 
 Complete. These numbers stand in the code, `0x00659450`, where no other number has changed since the first release. The tables
 of numbers inside the program are the same in 2.2 and Complete.
 
+**The Brimstone Breastplate** gave the spell Fire Shield in 1.0 and 1.1, as the armors against the four kinds of magic give their
+wards. Since The Gathering Storm its wearer has the ability of that name instead. The armor of 200 points stayed. `0x00659450` (2.2)
+
 **What came.** Nothing that a player sees went away.
 
 | Table | With The Gathering Storm | Later |

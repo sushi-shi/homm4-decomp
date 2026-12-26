@@ -952,7 +952,7 @@ ones, a function too many or too few moves all that stands behind it. In 724 gro
 chance alone gives 254 of them. Our fifth image has 225, and the calculation 292 with the original's size and relocations for each
 function that is not exact. With all else that the executable shows (the inline functions in the objects where they stand there, the
 order inside the units, the functions that we lack) it gives 262. What is still wrong does not show in the code: functions that LINK
-dropped and that we do not have, or have with another size, or have and the original had not. We know of 126 (`not determinable` in
+dropped and that we do not have, or have with another size, or have and the original had not. We know of 12 (`not determinable` in
 `absent.tsv`), and the objects of GameSpy had some.
 
 So no single wrong choice is worth a look, and none of them points at its cause. They come right together, as the last thing of
@@ -993,7 +993,7 @@ with `SetWindowLong`, but in Complete that name stands with those of `set_resolu
 
 A call in our unoptimized object is no proof that a function was expanded: `draw_map` calls `draw_passability` behind a condition
 that is always false, and the game has nothing of it. What the function refers to has to stand in the optimized caller, too. The
-campaign editor shows 65 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
+campaign editor shows 66 functions that no version of the game has ([how](second-target.md#the-campaign-editor-of-complete)).
 
 ## The precompiled header
 

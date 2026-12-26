@@ -41,6 +41,8 @@ What they are good for:
   they tell apart what Complete changed and what we have wrong. `homm4 init --chs-exe` stages 1.1.
   What a player meets of the changes stands in [a page of its own](../versions/first-release-to-complete.md).
 - **The other localized versions** answer single questions, mostly whether a constant is the localizer's.
+- The file of the **Traditional Chinese 2.2** has a second program behind its sections: the campaign editor of that edition, linked on
+  23 July 2003. The game itself is no larger than the others.
 
 ## The debug build of October 2002
 

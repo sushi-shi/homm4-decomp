@@ -58,7 +58,7 @@ env = "HOMM4_US22_EXE"
 option = "--us-2.2-exe"
 image_base = 0x400000
 
-# The same source as the game, compiled for the editor four days later: `homm4 second-target --editor`. flags_more and flags_less say
+# The same source as the game, compiled for the editor four days earlier: `homm4 second-target --editor`. flags_more and flags_less say
 # what the flags of a unit are there: homm4.sema.editor_target tells how that can be seen.
 [inputs.editor-3_0]
 name = "Campaign editor of Complete 3.0 (English GOG)"

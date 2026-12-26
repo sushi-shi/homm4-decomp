@@ -133,7 +133,7 @@ programs together decide stands [at the end](#the-chosen-forms-asked-of-every-pr
 
 ## The campaign editor of Complete
 
-`campaign_editor.exe` was linked four days after the game, from the same source and by the same compiler. It cannot say more about a
+`campaign_editor.exe` was linked four days before the game, from the same source and by the same compiler. It cannot say more about a
 function that the game has, but it calls some that nobody calls in the game. LINK dropped those from `heroes4.exe`, and the debug map
 of October 2002 gives only their size and their calls. The editor is the one program that shows their code.
 
@@ -144,7 +144,7 @@ homm4 second-target --editor --find map_renderer   # and rows for functions that
 homm4 second-target --editor --order map_renderer  # which of our functions stand in another place there
 ```
 
-The table has 65 functions of 20 units, and our source gives every byte of them outside of the fields. A pair is only
+The table has 66 functions of 21 units, and our source gives every byte of them outside of the fields. A pair is only
 in it when no other function of ours has the same code, so the short ones and most templates are not.
 
 **What is different in it.** Two flags, and `[inputs.editor-3_0]` in `config/project.toml` names them:
@@ -162,10 +162,12 @@ Whether 1.0 and 1.1 had the header is open: the four functions tried (`get_flag_
 **What it has shown.** `t_obstacle_brush_layer_map` has its name from the editor's type information, which also says that the map is a
 member of it and not a base. In `on_terrain_changed_helper` one line and one `else` were wrong, although the debug build agreed with the
 old text in the size and in all 80 calls: it does not tell `a - b + c` from `c - b + a`, nor an `else` behind a `return`.
+`construct_dib_section` had two bodies that agreed with the debug build in the size and in all calls, and both were wrong. Its caller is a
+constructor of `t_dib_section` without masks. The debug map does not have it: nobody used it there, and it is inline.
 
 ### The order of its functions
 
-The editor compiled 102 units of the game itself ([where they stand](../../config/retail/editor-units.tsv)). LINK keeps an inline
+The editor compiled 103 units of the game itself ([where they stand](../../config/retail/editor-units.tsv)). LINK keeps an inline
 function or a member of a template from the first object that has it, and the editor has other units in front. So it shows places
 that Complete does not, and with them the order in which a unit read its headers
 ([the rules](README.md#where-the-bodies-of-a-template-stand)). `--order` compares: 1,854 of our functions are found, and on 25 December

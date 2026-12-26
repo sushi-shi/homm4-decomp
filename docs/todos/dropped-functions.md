@@ -24,15 +24,15 @@ right to the last function. Until then nothing gets visibly better on the way.
 
 ## Other in 2002
 
-Each is a form that the developers did not write, or a change of Complete. For 41 of the 48 the change is known
+Each is a form that the developers did not write, or a change of Complete. For 42 of the 48 the change is known
 ("changed"): they were compiled without it and were equal, or the difference is accounted for. The others stand first in their unit.
 
 **adventure_frame**, 6
 
-- `t_adventure_frame::net_async_drop_player(unsigned long)` 112/3: ideas: tried 2026-12-25: not compiled in the form of 2002: 34 calls, 7 of ours; it looks for the player through the session and tells the others in a message of its own. untried: the loop over the players with *m_map->get_players()[i], which gives the 15 7 7 of the distances there
 - `create_creature_cheat(int, t_creature_array &)` 96/6: changed: the test for the expansion and the reference to the traits are Complete's (without them equal to 2002)
 - `t_adventure_frame::select_first_item()` 208/9: changed: the argument of select_town is Complete's; compiled so: equal
 - `t_adventure_frame::net_async_disconnected(long)` 16/1: changed: 2002 sends a message to the developers first and gives net_drop a text (push of 5 bytes), Complete 0; the words of the message are ours
+- `t_adventure_frame::net_async_drop_player(unsigned long)` 112/3: changed: another network layer, not compiled. Proof: the map of 2002 has neither t_network_manager nor net_connection_lost nor net_drop_player, the three that Complete calls here, and its own function is reached from net_callback of the frame, which absent.tsv has as dropped with CommSession; of its 34 calls the first three are the message for the developers, as in its sisters of combat_window and main_menu, the others belong to t_network_session and CommMsgBuffer (GetLocalID and GetPayloadPtr are inline in the object of 2002). A trial would be about 30 stand-ins with invented content, which proves nothing
 - `t_adventure_frame::net_handoff_turn(unsigned long, bool)` 64/3: changed: compiled as clear_path, clear_selection and net_send_full_update with the player and a constant: equal; 2002 has one argument and no choice between full and partial update
 - `t_adventure_frame::sleep_selected_army(bool)` 448/24: changed: compared with 2002: +2 at each of the two messages is the fourth argument of ok_dialog, which 2002 does not have; compiled so: equal
 
@@ -87,7 +87,7 @@ Each is a form that the developers did not write, or a change of Complete. For 4
 
 **adventure_events_mover**, 1
 
-- `t_adventure_event_mover::preprocess_path(t_adventure_path const &, t_level_map_point_2d)` 624/12: the Mac program has a pair; tried: tried 2026-12-26: 157 compiled changes: the distances are 3 and 8 bytes, as one int set from a variable outside of the function. Nearest: the 0 of the loop with a name (2 bytes left); no form is equal
+- `t_adventure_event_mover::preprocess_path(t_adventure_path const &, t_level_map_point_2d)` 624/12: the Mac program has a pair; tried: tried 2026-12-26 again, decoded first: the same answer, 3 bytes for the local and 5 + 3 for a load into EAX from a variable outside and the store; the headers of the unit declare no such int but k_tile_size, which has no sense here; untried: none
 
 **adventure_events_set_owner**, 1
 
@@ -111,7 +111,7 @@ Each is a form that the developers did not write, or a change of Complete. For 4
 
 **bitmap_group_window**, 1
 
-- `t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const &, int)` 288/8: ideas: tried 2026-12-26: never called in Complete. 12 bytes between point = ... top_left() and m_origin = ... are a copy of a point from local to local; tried: an origin of its own, point or origin declared where it is set, chained and doubled assignments, all worse or still 12 short; untried: what the copy is for
+- `t_bitmap_group_window::set_bitmaps(t_cached_ptr<t_bitmap_group> const &, int)` 288/8: tried: tried 2026-12-26: equal to 2002 with 12 bytes between point = ... and m_origin = ...; four forms have them, and nothing says which it was: a copy t_screen_point position = point, read by rect + position or by nothing; point.x = rect.left and point.y = rect.top; two ints of the point. No release has the function; untried: none
 
 **carryover_data**, 1
 
@@ -167,197 +167,203 @@ Each is a form that the developers did not write, or a change of Complete. For 4
 
 ## Not in 2002
 
-New in Complete, or renamed, or not there at all: a member that we wrote and nobody calls. The compiler writes an inline function
-only where something needs it out of line, so an ordinary one here may have been inline.
+New in Complete, or renamed. 66 are called in our source, as often as the list says, and the compiler expands them everywhere, so the
+executable has their statements in the callers. That proves the statements, not that they were a function of their own. For 15 this was
+tried on 26 December 2026: written out in the callers, 13 make the callers differ from the executable, `raise_skill` and `initialize` do
+not. The names are ours where nothing else is said.
+
+Of those without a call the comment in the source says what shows them: the campaign editor has the code of our text or calls them
+(`campaign_position_choice`, `map_renderer`, `mini_map_renderer`), 2002 has the function in another class (`is_river`,
+`calculate_purchase_options`), or only its use of a file stream is known (`load_carryover_file`).
 
 **combat_window**, 9
 
-- `?combat_window::t_normal_battlefield_creator::t_normal_battlefield_creator(t_combat_window *, t_combat_context *, t_combat_escape_data const *)` 32/1
-- `?combat_window::t_remote_battlefield_creator::t_remote_battlefield_creator(t_combat_window *, t_combat_context *, int const *, t_combat_escape_data const *, t_town_image_level, t_town_type, bool)` 96/1
-- `t_combat_window::net_action_started(t_network_message *)` 240/10
-- `t_combat_window::net_first_action_received(t_network_message *)` 16/1
-- `t_combat_window::net_begin_move(t_network_message *)` 128/4
-- `t_combat_window::net_begin_ranged_attack(t_network_message *)` 528/29
-- `t_combat_window::net_move_to_attack(t_network_message *)` 480/29
-- `t_combat_window::net_auto_combat_off(t_network_message *)` 32/1
-- `t_combat_window::net_retreat(t_network_message *)` 32/2: the Mac program has a pair
+- `?combat_window::t_normal_battlefield_creator::t_normal_battlefield_creator(t_combat_window *, t_combat_context *, t_combat_escape_data const *)` 32/1: 1 call
+- `?combat_window::t_remote_battlefield_creator::t_remote_battlefield_creator(t_combat_window *, t_combat_context *, int const *, t_combat_escape_data const *, t_town_image_level, t_town_type, bool)` 96/1: 1 call
+- `t_combat_window::net_action_started(t_network_message *)` 240/10: 1 call
+- `t_combat_window::net_first_action_received(t_network_message *)` 16/1: 2 calls
+- `t_combat_window::net_begin_move(t_network_message *)` 128/4: 1 call
+- `t_combat_window::net_begin_ranged_attack(t_network_message *)` 528/29: 1 call
+- `t_combat_window::net_move_to_attack(t_network_message *)` 480/29: 1 call
+- `t_combat_window::net_auto_combat_off(t_network_message *)` 32/1: 1 call
+- `t_combat_window::net_retreat(t_network_message *)` 32/2: the Mac program has a pair; 2 calls
 
 **dialog_network_setup**, 7
 
-- `t_network_setup::update_begin_button()` 144/4
-- `t_network_setup::lock_free_panels(bool)` 96/4
-- `t_network_setup::add_player(unsigned long)` 96/2
-- `t_network_setup::drop_player(unsigned long)` 272/9
-- `t_network_setup::add_chat_message(string const &, string const &)` 192/11
-- `t_network_setup::find_panel(unsigned long)` 80/1
-- `t_network_setup::receive_difficulty(t_counted_ptr<t_network_message> const &)` 96/4
+- `t_network_setup::update_begin_button()` 144/4: 4 calls
+- `t_network_setup::lock_free_panels(bool)` 96/4: 4 calls
+- `t_network_setup::add_player(unsigned long)` 96/2: 1 call
+- `t_network_setup::drop_player(unsigned long)` 272/9: 2 calls
+- `t_network_setup::add_chat_message(string const &, string const &)` 192/11: 2 calls
+- `t_network_setup::find_panel(unsigned long)` 80/1: 1 call
+- `t_network_setup::receive_difficulty(t_counted_ptr<t_network_message> const &)` 96/4: 1 call
 
 **carryover_data**, 5
 
-- `t_carryover_artifact::t_carryover_artifact()` 32/1
-- `t_carryover_artifact::t_carryover_artifact(t_artifact const &, t_player_color)` 304/17
-- `t_carryover_artifact::read(streambuf &)` 144/7
-- `t_carryover_artifact::write(streambuf &) const` 128/8
-- `t_carryover_data::add(t_carryover_artifact const &)` 528/12
+- `t_carryover_artifact::t_carryover_artifact()` 32/1: 1 call
+- `t_carryover_artifact::t_carryover_artifact(t_artifact const &, t_player_color)` 304/17: 4 calls
+- `t_carryover_artifact::read(streambuf &)` 144/7: 1 call
+- `t_carryover_artifact::write(streambuf &) const` 128/8: 1 call
+- `t_carryover_data::add(t_carryover_artifact const &)` 528/12: 1 call
 
 **chat_window**, 5
 
-- `?chat_window::t_hidden_button::t_hidden_button(t_screen_rect, t_window *)` 112/7
-- `?chat_window::t_custom_edit_window::t_custom_edit_window(t_cached_ptr<t_font> &, t_screen_rect const &, t_window *, t_pixel_24)` 240/10
-- `?chat_window::t_custom_text_window::t_custom_text_window(t_cached_ptr<t_font> &, t_screen_rect const &, t_window *, string const &, t_pixel_24 const &, bool, bool)` 64/2
-- `t_chat_window::drag(t_screen_point)` 256/1: the Mac program has a pair
-- `t_chat_window::update_text()` 80/1
+- `?chat_window::t_hidden_button::t_hidden_button(t_screen_rect, t_window *)` 112/7: 1 call
+- `?chat_window::t_custom_edit_window::t_custom_edit_window(t_cached_ptr<t_font> &, t_screen_rect const &, t_window *, t_pixel_24)` 240/10: 1 call
+- `?chat_window::t_custom_text_window::t_custom_text_window(t_cached_ptr<t_font> &, t_screen_rect const &, t_window *, string const &, t_pixel_24 const &, bool, bool)` 64/2: 1 call
+- `t_chat_window::drag(t_screen_point)` 256/1: the Mac program has a pair; 3 calls
+- `t_chat_window::update_text()` 80/1: 1 call
 
 **adventure_frame**, 4
 
-- `t_adventure_frame::show_local_player()` 112/4
-- `t_adventure_frame::pause_playback()` 32/0
-- `t_adventure_frame::resume_playback()` 32/0
-- `t_adventure_frame::net_hold_updates(t_network_message *)` 608/25: the Mac program has a pair
+- `t_adventure_frame::show_local_player()` 112/4: 1 call
+- `t_adventure_frame::pause_playback()` 32/0: 1 call
+- `t_adventure_frame::resume_playback()` 32/0: 1 call
+- `t_adventure_frame::net_hold_updates(t_network_message *)` 608/25: the Mac program has a pair; 1 call
 
 **campaign_position_choice**, 4
 
-- `t_campaign_position_choice::set_enabled(bool)` 16/0
-- `t_campaign_position_choice::set_maximum_count(unsigned char)` 16/0
-- `t_campaign_position_choice::set_enabled(t_player_color, bool)` 32/0
-- `t_campaign_position_choice::set_portrait(t_player_color, int)` 32/0
+- `t_campaign_position_choice::set_enabled(bool)` 16/0: no call
+- `t_campaign_position_choice::set_maximum_count(unsigned char)` 16/0: no call
+- `t_campaign_position_choice::set_enabled(t_player_color, bool)` 32/0: no call
+- `t_campaign_position_choice::set_portrait(t_player_color, int)` 32/0: no call
 
 **map_renderer**, 4
 
-- `t_map_renderer::clear_obstacle_brush_layer_map(t_abstract_adventure_map const &)` 32/2
-- `t_map_renderer::on_multiple_adv_objects_placed(t_abstract_adventure_map const &, t_vector_set<int> const &, vector<t_vector_set<t_map_point_2d>> const &, map<int, int> const &)` 48/2
-- `t_map_renderer::set_obstacle_brush_layer_map(t_abstract_adventure_map const &, t_obstacle_brush_layer_map const &)` 32/2
-- `t_basic_isometric_map<t_isometric_tile_map_base, int>::t_basic_isometric_map<t_isometric_tile_map_base, int>(int, int, int, int const &)` 592/20
+- `t_map_renderer::clear_obstacle_brush_layer_map(t_abstract_adventure_map const &)` 32/2: no call
+- `t_map_renderer::on_multiple_adv_objects_placed(t_abstract_adventure_map const &, t_vector_set<int> const &, vector<t_vector_set<t_map_point_2d>> const &, map<int, int> const &)` 48/2: no call
+- `t_map_renderer::set_obstacle_brush_layer_map(t_abstract_adventure_map const &, t_obstacle_brush_layer_map const &)` 32/2: no call
+- `t_basic_isometric_map<t_isometric_tile_map_base, int>::t_basic_isometric_map<t_isometric_tile_map_base, int>(int, int, int, int const &)` 592/20: 2 calls
 
 **caravan_memory_cache**, 3
 
-- `t_caravan_memory_cache::t_caravan_memory_cache()` 112/5
-- `t_caravan_memory_cache::read(streambuf &)` 352/15
-- `t_caravan_memory_cache::write(streambuf &)` 208/9
+- `t_caravan_memory_cache::t_caravan_memory_cache()` 112/5: 2 calls
+- `t_caravan_memory_cache::read(streambuf &)` 352/15: 1 call
+- `t_caravan_memory_cache::write(streambuf &)` 208/9: 1 call
 
 **cloud_animation**, 3
 
-- `t_cloud_animation::end_animation()` 64/4
-- `?cloud_animation::t_boulder_animation::t_boulder_animation(t_battlefield &, t_combat_actor &)` 192/15
-- `?cloud_animation::t_boulder_animation::end_animation()` 64/4
+- `t_cloud_animation::end_animation()` 64/4: 2 calls
+- `?cloud_animation::t_boulder_animation::t_boulder_animation(t_battlefield &, t_combat_actor &)` 192/15: 1 call
+- `?cloud_animation::t_boulder_animation::end_animation()` 64/4: 1 call
 
 **adventure_map**, 2
 
-- `t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base *)` 240/7
-- `t_adventure_map::get_next_player(int) const` 96/1
+- `t_adventure_map::attach_event_to_adventure_map(t_adventure_event_base *)` 240/7: 3 calls
+- `t_adventure_map::get_next_player(int) const` 96/1: 1 call
 
 **dialog_caravan_creation**, 2
 
-- `t_dialog_caravan_creation::t_location_ptr::operator->()` 16/0
-- `t_dialog_caravan_creation::cancel()` 64/4
+- `t_dialog_caravan_creation::t_location_ptr::operator->()` 16/0: 4 calls
+- `t_dialog_caravan_creation::cancel()` 64/4: 3 calls
 
 **dialog_full_army**, 2
 
-- `?dialog_full_army::t_dialog_full_army::t_dialog_full_army(t_window *, t_adventure_frame *, t_creature_array &, t_creature_array &)` 272/10
-- `?dialog_full_army::t_dialog_full_army::t_dialog_full_army(t_window *, t_adventure_frame *, bool, t_creature_array *, t_creature_array *)` 128/6
+- `?dialog_full_army::t_dialog_full_army::t_dialog_full_army(t_window *, t_adventure_frame *, t_creature_array &, t_creature_array &)` 272/10: 1 call
+- `?dialog_full_army::t_dialog_full_army::t_dialog_full_army(t_window *, t_adventure_frame *, bool, t_creature_array *, t_creature_array *)` 128/6: 1 call
 
 **kingdom_overview_window**, 2
 
-- `t_kingdom_overview_window::clear_army_list()` 144/1
-- `t_kingdom_overview_window::clear_town_list()` 112/1
+- `t_kingdom_overview_window::clear_army_list()` 144/1: 1 call
+- `t_kingdom_overview_window::clear_town_list()` 112/1: 1 call
 
 **mini_map_renderer**, 2
 
-- `t_mini_map_renderer::clear_obstacle_brush_layer_map(t_abstract_adventure_map const &)` 32/2
-- `t_mini_map_renderer::set_obstacle_brush_layer_map(t_abstract_adventure_map const &, t_obstacle_brush_layer_map const &)` 32/2
+- `t_mini_map_renderer::clear_obstacle_brush_layer_map(t_abstract_adventure_map const &)` 32/2: no call
+- `t_mini_map_renderer::set_obstacle_brush_layer_map(t_abstract_adventure_map const &, t_obstacle_brush_layer_map const &)` 32/2: no call
 
 **network_combat**, 2
 
-- `?network_combat::t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map *, int)` 176/10
-- `?network_combat::t_combat_context_remote::t_combat_context_remote()` 208/14
+- `?network_combat::t_creature_array_wrapper_with_grail_data::t_creature_array_wrapper_with_grail_data(t_adventure_map *, int)` 176/10: 1 call
+- `?network_combat::t_combat_context_remote::t_combat_context_remote()` 208/14: 1 call
 
 **abstract_adventure_map**, 1
 
-- `t_abstract_adventure_tile::is_river() const` 160/4
+- `t_abstract_adventure_tile::is_river() const` 160/4: no call
 
 **adv_blacksmith**, 1
 
-- `t_adv_blacksmith_base::calculate_purchase_options(map<float, int> &, t_creature_array const &) const` 736/24
+- `t_adv_blacksmith_base::calculate_purchase_options(map<float, int> &, t_creature_array const &) const` 736/24: no call
 
 **adv_dwelling**, 1
 
-- `?adv_dwelling::get_dwelling_expansion(t_creature_type)` 32/1
+- `?adv_dwelling::get_dwelling_expansion(t_creature_type)` 32/1: 2 calls
 
 **artifact_cost**, 1
 
-- `?artifact_cost::t_cost_visitor::t_cost_visitor(int)` 32/1
+- `?artifact_cost::t_cost_visitor::t_cost_visitor(int)` 32/1: 1 call
 
 **combat_actor_model_cache**, 1
 
-- `?combat_actor_model_cache::t_named_caches::t_named_caches(double)` 192/11
+- `?combat_actor_model_cache::t_named_caches::t_named_caches(double)` 192/11: 1 call
 
 **combat_results_listener**, 1
 
-- `t_combat_results_listener::set_default_results()` 64/3
+- `t_combat_results_listener::set_default_results()` 64/3: 3 calls
 
 **cross_campaign_carryover**, 1
 
-- `t_cross_campaign_carryover::load_carryover_file(string &)` 624/38
+- `t_cross_campaign_carryover::load_carryover_file(string &)` 624/38: no call
 
 **dialog_network_join**, 1
 
-- `t_network_join::show_password(bool)` 272/12
+- `t_network_join::show_password(bool)` 272/12: 2 calls
 
 **dialog_network_setup_player_panel**, 1
 
-- `t_network_setup::t_player_panel::show_alignment_buttons(bool)` 160/6
+- `t_network_setup::t_player_panel::show_alignment_buttons(bool)` 160/6: 2 calls
 
 **dialog_view_world**, 1
 
-- `t_view_world_dialog::t_impl::close_dialog()` 32/1
+- `t_view_world_dialog::t_impl::close_dialog()` 32/1: 1 call
 
 **diff**, 1
 
-- `count_equal(t_diff_state const &)` 64/0
+- `count_equal(t_diff_state const &)` 64/0: 1 call
 
 **main_menu**, 1
 
-- `t_main_menu::net_wrong_password(t_network_message *)` 272/14
+- `t_main_menu::net_wrong_password(t_network_message *)` 272/14: 1 call
 
 **network_application_description**, 1
 
-- `t_network_application_description::initialize(bool)` 112/3
+- `t_network_application_description::initialize(bool)` 112/3: 2 calls
 
 **network_manager**, 1
 
-- `t_network_manager::disconnect()` 48/2
+- `t_network_manager::disconnect()` 48/2: 2 calls
 
 **network_peer**, 1
 
-- `t_network_peer::close()` 48/0
+- `t_network_peer::close()` 48/0: 1 call
 
 **new_map_dialog**, 1
 
-- `t_new_map_item::get_map_type_icon(t_map_header const &) const` 288/15
+- `t_new_map_item::get_map_type_icon(t_map_header const &) const` 288/15: 1 call
 
 **password_challenge_listener**, 1
 
-- `t_password_challenge_listener::is_finished()` 96/1
+- `t_password_challenge_listener::is_finished()` 96/1: 2 calls
 
 **password_entry_listener**, 1
 
-- `t_password_entry_listener::is_finished()` 96/1
+- `t_password_entry_listener::is_finished()` 96/1: 3 calls
 
 **run_combat**, 1
 
-- `?run_combat::t_quick_combat_response_listener::t_quick_combat_response_listener(unsigned long)` 144/7
+- `?run_combat::t_quick_combat_response_listener::t_quick_combat_response_listener(unsigned long)` 144/7: 1 call
 
 **script_give_skill**, 1
 
-- `?script_give_skill::t_skill_execution_context::raise_skill(t_skill_type, t_skill_mastery)` 144/1
+- `?script_give_skill::t_skill_execution_context::raise_skill(t_skill_type, t_skill_mastery)` 144/1: 1 call
 
 **scroll_window**, 1
 
-- `t_clickable_text::t_clickable_text(t_cached_ptr<t_font> &, t_screen_rect const &, t_window *, string const &, t_pixel_24 const &)` 64/2
+- `t_clickable_text::t_clickable_text(t_cached_ptr<t_font> &, t_screen_rect const &, t_window *, string const &, t_pixel_24 const &)` 64/2: 1 call
 
 **windows_game**, 1
 
-- `create_mutex()` 80/7
+- `create_mutex()` 80/7: 1 call
 
 ## In 2002, and not with us
 

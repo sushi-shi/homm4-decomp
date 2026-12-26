@@ -30,6 +30,7 @@ from homm4.sema.function import die
 
 PAGE, RETAIL = ROOT / "docs/todos/dropped-functions.md", ROOT / "config/retail"
 EQUAL, OTHER_PROGRAM, DIFFERS, UNKNOWN = "equal", "another program", "differs", "unknown"
+NO_CALL = "no call"
 MEANING = {EQUAL: "2002 has them, with the same size and calls",
            OTHER_PROGRAM: "2002 does not confirm them, but another program has the code of our text",
            DIFFERS: "[2002 has them in another form](#other-in-2002)", UNKNOWN: "[2002 does not have them](#not-in-2002)"}
@@ -52,9 +53,11 @@ def newest() -> link_diff.Images:
     return link_diff.Images(max(folders, key=lambda folder: (folder / "heroes4.map").stat().st_mtime))
 
 
-def of_2002(unit: str) -> dict[str, bool]:
-    """The functions of a debug object that 2002 has, by plain name, and whether they are equal there."""
-    return {plain(row.name): row.verdict in (shape.EQUAL, shape.UNUSED) for row in shape.rows(unit) if row.ours and row.debug}
+def of_2002(unit: str) -> tuple[dict[str, bool], Counter[str]]:
+    """The functions of a debug object that 2002 has, by plain name, and whether they are equal there. And how often the object calls each
+    function: this build expands nothing, so its calls are those of the source."""
+    called = Counter(plain(fixup.symbol.name) for section in shape.object_of(unit).sections if section.code for fixup in section.relocations)
+    return {plain(row.name): row.verdict in (shape.EQUAL, shape.UNUSED) for row in shape.rows(unit) if row.ours and row.debug}, called
 
 
 def functions() -> tuple[Counter[str], list[tuple[str, str, int, int]]]:
@@ -89,10 +92,12 @@ def collect() -> tuple[Counter[str], list[Dropped]]:
     count, lost = functions()
     with ProcessPoolExecutor(scan.JOBS) as pool:
         debug: dict[str, bool] = {}
-        for own in pool.map(of_2002, units, chunksize=4):
+        calls: Counter[str] = Counter()
+        for own, called in pool.map(of_2002, units, chunksize=4):
+            calls += called
             for name, equal in own.items():
                 debug[name] = debug.get(name, False) or equal
-    notes = {plain(one.form.name): f"{one.state}: {one.newest.removeprefix('changed: ')}".rstrip(": -")
+    notes = {plain(one.form.name): f"{one.state}: {one.newest.removeprefix(f'{one.state}: ')}".rstrip(": -")
              for one in open_forms.collect(units) if one.state != open_forms.EQUAL}
     mac = {plain(row["name"]) for row in tsv.read(RETAIL / "mac-pairs.tsv")}
     other, found = programs(), []
@@ -100,6 +105,8 @@ def collect() -> tuple[Counter[str], list[Dropped]]:
         name = plain(symbol)
         witness = (EQUAL if debug.get(name) else OTHER_PROGRAM if name in other else DIFFERS if name in debug else UNKNOWN)
         why = {OTHER_PROGRAM: other, DIFFERS: notes}.get(witness, {}).get(name, "")
+        if witness == UNKNOWN:
+            why = f"{calls[name]} call{'s' * (calls[name] > 1)}" if calls[name] else NO_CALL
         if witness in (DIFFERS, UNKNOWN) and name in mac:
             why = f"the Mac program has a pair{'; ' if why else ''}{why}"
         found.append(Dropped(unit, symbol, size, relocations, witness, why))
@@ -119,13 +126,18 @@ def lines(found: list[Dropped], witness: str) -> list[str]:
     return [line for unit, own in sorted(units.items(), key=lambda item: (-len(item[1]), item[0]))
             for line in (f"**{unit}**, {len(own)}", "",
                          *(f"- `{text[one.name]}` {one.size}/{one.relocations}" + (f": {open_forms.cell(one.why)}" if one.why else "")
-                           for one in sorted(own, key=lambda one: f"{open_forms.CHANGED}: " in one.why)), "")]
+                           for one in sorted(own, key=known)), "")]
+
+
+def known(one: "Dropped") -> bool:
+    """Whether its note says why 2002 has another form."""
+    return one.why.startswith((f"{open_forms.CHANGED}: ", f"{open_forms.EXPLAINED}: "))
 
 
 def write() -> int:
     count, found = collect()
     by, held = Counter(one.witness for one in found), placeholders()
-    settled = sum(one.witness == DIFFERS and f"{open_forms.CHANGED}: " in one.why for one in found)
+    settled = sum(one.witness == DIFFERS and known(one) for one in found)
     lacking = [row for row in tsv.read(tables.ABSENT) if row["verdict"] in ("not determinable", "open")]
     page = [
         "<!-- Written by `homm4 sema dropped --write-readme`; do not edit. -->", "# Functions that LINK drops", "",
@@ -141,12 +153,18 @@ def write() -> int:
         "\"The same size and calls\" is the size of the unoptimized build and the places of its calls, not the code. 160/4 behind a name means",
         "160 bytes and 4 relocations in our object, and LINK sorts by these two.", "",
         "## Other in 2002", "",
-        f"Each is a form that the developers did not write, or a change of Complete. For {settled} of the {by[DIFFERS]} the change is known",
-        "(\"changed\"): they were compiled without it and were equal, or the difference is accounted for. The others stand first in their unit.",
+        f"Each is a form that the developers did not write, or a change of Complete. For {settled} of the {by[DIFFERS]} the reason is known",
+        "(\"changed\" or \"explained\"): they were compiled without it and were equal, or the difference is accounted for. The others stand first in their unit.",
         "", *lines(found, DIFFERS),
         "## Not in 2002", "",
-        "New in Complete, or renamed, or not there at all: a member that we wrote and nobody calls. The compiler writes an inline function",
-        "only where something needs it out of line, so an ordinary one here may have been inline.", "", *lines(found, UNKNOWN),
+        f"New in Complete, or renamed. {sum(one.witness == UNKNOWN and NO_CALL not in one.why for one in found)} are called in our source, as "
+        "often as the list says, and the compiler expands them everywhere, so the",
+        "executable has their statements in the callers. That proves the statements, not that they were a function of their own. For 15 this was",
+        "tried on 26 December 2026: written out in the callers, 13 make the callers differ from the executable, `raise_skill` and `initialize` do",
+        "not. The names are ours where nothing else is said.", "",
+        "Of those without a call the comment in the source says what shows them: the campaign editor has the code of our text or calls them",
+        "(`campaign_position_choice`, `map_renderer`, `mini_map_renderer`), 2002 has the function in another class (`is_river`,",
+        "`calculate_purchase_options`), or only its use of a file stream is known (`load_carryover_file`).", "", *lines(found, UNKNOWN),
         "## In 2002, and not with us", "",
         "Complete has the units of these functions, so its source probably still had them. The notes on their bodies are in [lost",
         "bodies](../reference/lost-bodies.md) and `config/reviews/absent.tsv`.", "",

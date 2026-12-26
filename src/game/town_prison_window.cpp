@@ -156,9 +156,9 @@ void t_town_prison_window::create_frames(t_screen_point const& point, int count,
 	t_player_color         color;
 	t_bitmap_layer*        layer;
 
-	// Evidence: the frame of the debug build of 2002 has ring, hero, color and layer among the
-	// locals of the function, and ring_origin, hero_rings, ring_offset and button_corner behind
-	// them. These four names are chosen for that place; the original ones are not known.
+	// Evidence: the frame of the debug build has ring, hero, color and layer among the locals of
+	// the function, and ring_origin, hero_rings, ring_offset and button_corner behind them. These
+	// four names are chosen for that place; the original ones are not known.
 	ring_origin = point;
 	for (i = 0; i < count; i++)
 	{

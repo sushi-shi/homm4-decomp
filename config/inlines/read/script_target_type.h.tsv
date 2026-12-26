@@ -1,10 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 get_player_color(t_script_player_target)	70bf09ca338c	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, int, t_script_army_target &)	fa4d2d4a7c53	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, int, t_script_hero_target &)	fa4d2d4a7c53	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, int, t_script_player_target &)	fa4d2d4a7c53	read beside 2002, no difference
+read_script_target_from_map(std::streambuf &, int, t_script_stack_target &)	fa4d2d4a7c53	read beside 2002, no difference
 read_script_target_from_map(std::streambuf &, t_script_army_target &)	8e36d2b7afb1	read beside 2002, no difference
 read_script_target_from_map(std::streambuf &, t_script_hero_target &)	933e95d5e339	read beside 2002, no difference
 read_script_target_from_map(std::streambuf &, t_script_player_target &)	81e4751c7add	read beside 2002, no difference
 read_script_target_from_map(std::streambuf &, t_script_stack_target &)	8db00d0e2ac1	read beside 2002, no difference
 t_read_script_target_from_map_helper::read(std::streambuf &, int, t_script_player_target &)	f2661c46347d	read beside 2002, no difference
-t_read_script_target_from_map_helper::read(std::streambuf &, int, t_target &)	c627c655b97d	stands a round too late against 2002 in script_army_boolean_expression, script_adjust_cur_spell_points and script_adjust_luck_or_morale (there: between the constructors of the classes for the target, and the function with two arguments at the very end). Tried without success, all exact in Complete: body outside of the class, also behind the function that calls it and without inline; specialized classes or members for each target; read_from_map asks it directly; a typedef in the class; the function with two arguments as a template; read, read_from_map and write in the class, in all combinations. An unused inline function that names it gives the round, but no such one is known; before: read beside 2002, no difference
+t_read_script_target_from_map_helper::read(std::streambuf &, int, t_target &)	c627c655b97d	read beside 2002, no difference
 translate(t_old_script_player_target)	d9d4ab4df3e9	read beside 2002, no difference

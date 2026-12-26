@@ -7,47 +7,63 @@ differ between Complete and our link.
 "Ours" is what LINK reads since 25 December 2026, counted by a model of its search through the libraries. The model gives the
 image of that day exactly: every count, the 187 imports in their order, and every place in the import tables. The other versions
 are those of [retail-versions.md](retail-versions.md): 1.0 is the Russian one, 1.1 the Simplified Chinese one, whose localizer
-compiled a part of it with Visual C++ 6.0 as it was released.
+compiled a part of it with Visual C++ 6.0 as it was released, and 1.3 the English one. 2.0 has the numbers of 2.2.
 
-| Compiler | 1.0 | 1.1 | 2.2 | Complete | Ours | Missing | What these objects are |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 11/8966 | 590 | 382 | 637 | 643 | 643 | | the game's C++, Service Pack 5 |
-| 11/8168 | | 235 | | | | | the same, compiled by the localizer |
-| 10/8966 | 1 | 1 | 8 | 9 | 9 | | C files of the game's project |
-| 10/8447 | 11 | 11 | 13 | 13 | 13 | | zlib |
-| 10/8047, 10/8168 | 156 | 156 | 154 | 154 | 154 | | the runtime in C |
-| 11/8047 | 27 | | 27 | 27 | 27 | | the runtime in C++; 1.1 has it among 11/8168 |
-| 14/7299 | 35 | 35 | 35 | 35 | 35 | | the runtime in assembler |
-| 12/7291 | 5 | 5 | 6 | 6 | 6 | | a second name of a runtime function, as all of `OLDNAMES.LIB` |
-| 0/0 | 18 | 18 | 18 | 18 | 18 | | without a compiler: SmartHeap |
-| 1/0 | 176 | 186 | 204 | 204 | 204 | | one for each imported function |
-| 4/8447 | 22 | 22 | 22 | 22 | 22 | | the import libraries of Bink and Miles |
-| 19/8034 | 13 | 13 | 17 | 17 | 17 | | the import libraries of Windows |
-| 37/8755 | 5 | 5 | 5 | 5 | 5 | | the import libraries of DirectX |
-| 29/8830 | 1 | 1 | 1 | 1 | 1 | | the identifiers of DirectX 8 |
-| 48/9044 | 1 | 1 | 1 | 1 | 1 | | one object of Miles |
-| 6/1735, 6/1720 | 1 | 1 | 1 | 1 | 1 | | the resources |
-| together | 1,062 | 1,072 | 1,149 | 1,156 | 1,156 | | |
+| Compiler | 1.0 | 1.1 | 1.3 | 2.2 | Complete | Ours | Missing | What these objects are |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 11/8966 | 590 | 382 | 600 | 637 | 643 | 643 | | the game's C++, Service Pack 5 |
+| 11/8168 | | 235 | | | | | | the same, compiled by the localizer |
+| 10/8966 | 1 | 1 | 8 | 8 | 9 | 9 | | C files of the game's project |
+| 10/8447 | 11 | 11 | 11 | 13 | 13 | 13 | | zlib |
+| 10/8047, 10/8168 | 156 | 156 | 158 | 154 | 154 | 154 | | the runtime in C |
+| 11/8047 | 27 | | 27 | 27 | 27 | 27 | | the runtime in C++; 1.1 has it among 11/8168 |
+| 14/7299 | 35 | 35 | 35 | 35 | 35 | 35 | | the runtime in assembler |
+| 12/7291 | 5 | 5 | 6 | 6 | 6 | 6 | | a second name of a runtime function, as all of `OLDNAMES.LIB` |
+| 0/0 | 18 | 18 | 18 | 18 | 18 | 18 | | without a compiler: SmartHeap |
+| 1/0 | 176 | 186 | 200 | 204 | 204 | 204 | | one for each imported function |
+| 4/8447 | 22 | 22 | 22 | 22 | 22 | 22 | | the import libraries of Bink and Miles |
+| 19/8034 | 13 | 13 | 15 | 17 | 17 | 17 | | the import libraries of Windows |
+| 37/8755 | 5 | 5 | 5 | 5 | 5 | 5 | | the import libraries of DirectX |
+| 29/8830 | 1 | 1 | 1 | 1 | 1 | 1 | | the identifiers of DirectX 8 |
+| 48/9044 | 1 | 1 | 1 | 1 | 1 | 1 | | one object of Miles |
+| 6/1735, 6/1720 | 1 | 1 | 1 | 1 | 1 | 1 | | the resources |
+| together | 1,062 | 1,072 | 1,108 | 1,149 | 1,156 | 1,156 | | |
 
 What follows from the lines that are missing:
 
 - **All C++ files are there.** What our link lacked was C, names that only dropped functions use, and SmartHeap's division.
-- **Nine C files, two for SmartHeap and probably seven of GameSpy.** Seven came between 1.1 (July 2002) and 2.2 (9 October 2002),
-  together with the data of the GameSpy library. Three of them hold its initialized data. The other four left at most .bss. The
-  Traditional Chinese 3.0, which its localizer compiled with Visual C++ 6.0 as it was released, has no object of 10/8966. So they
-  seem to be source files in the project and not a finished library.
-- **The two for SmartHeap** are `smart_heap_first.c` and `smart_heap.c`. Each leaves a pointer in .data to the first variable of
-  SmartHeap (0xa88f44). Every version has one in front of the data of the first unit (0xa49630), as every version has the one C
-  object. Complete alone has a second one, between `skill_set` and `sorted_clip_list` (0xa81d80), as it alone has the ninth
-  object. The map of 2002 has a variable `SmartHeap_malloc` in haw32m.lib. Naming it makes LINK take `malloc` and `new` from there
-  and not from the runtime.
+- **Nine C files, two for SmartHeap and probably seven of GameSpy.** Seven came with 1.3 (13 May 2002), together with the data of the
+  GameSpy library and with the two C++ files `unit_4d3e30` and `unit_4d3e50`. Three of the seven hold the initialized data, which has not
+  changed up to Complete. The other four left at most .bss. The Traditional Chinese 3.0, which its localizer compiled with Visual C++ 6.0 as
+  it was released, has no object of 10/8966. So they seem to be source files in the project and not a finished library.
+- **The two for SmartHeap** are `smart_heap_first.c` and `smart_heap.c`. Each leaves a pointer in .data to the first variable of SmartHeap
+  (0xa88f44). Every version has one in front of the data of the first unit (0xa49630), as every version has the one C object. The programs
+  of the two expansions have a second one, between `skill_set` and `sorted_clip_list` (0xa81d80), and with it the ninth object: The
+  Gathering Storm since its first version, 2.0 of 9 September 2002. The game without an expansion has only eight up to 2.2. The map of 2002
+  has a variable `SmartHeap_malloc` in haw32m.lib. Naming it makes LINK take `malloc` and `new` from there and not from the runtime.
 - **What GameSpy's files called** still shows. LIBCMT's `strncpy`, `_strdup`, `tolower`, `strchr` and `clock` stand together in
   front of the program's start, so the C files were the first to name them. `clock` brings `__inittime` (0x8e394c), which only the
-  table of initializers names, `__alldiv` (0x8e1850) and the import `GetSystemTimeAsFileTime`; 1.0 and 1.1 have none of this. 13
+  table of initializers names, `__alldiv` (0x8e1850) and the import `GetSystemTimeAsFileTime`; 1.0 and 1.1 have none of this, 1.3 has it. 13
   names of WSOCK32 and two of KERNEL32 were met and dropped behind the last C++ object. GameSpy's published kit of about that
   time, compiled with our compiler, names ten of the 13 and both of KERNEL32: `GetTickCount` and `QueryPerformanceCounter`, which
   the program does not import. The functions of the three certain files name nothing else that is new to LINK, so with them it loads
   the same members of all libraries, and those of the runtime in the same order.
+- **No version that we have calls the library.** 1.3 has no network game and imports nothing of WSOCK32. In its Russian compile the last
+  initializer of the game stands 0x710 bytes in front of zlib's `deflate_stored`, as in 1.0, which has nothing of GameSpy. In 2.0, the first
+  version with the network game, the stretch from the last functions of the game to `deflate_stored` is 32 bytes shorter than in 2.2, and
+  the data of the library as long as there. The host's dialog of 1.3 has a text `host_game_gamespy_port` beside `host_game_game_port`, so
+  the game was probably to answer GameSpy's queries itself. In 2.2 the text is gone, and the game starts GameSpy Arcade instead
+  (`launch_gamespy_arcade`).
+- **1.3 shows what the library alone brought**, since the network game was not there yet. Against 1.0 LINK met 24 more names of Windows. One
+  is imported, `GetSystemTimeAsFileTime`. The other 23 were dropped: the two of KERNEL32 and 21 of WSOCK32, if none came from the ten new
+  C++ files. 2.2 met 22 names of WSOCK32: the 13 dropped ones and nine that the network game uses. So GameSpy's files name eight of these
+  nine, too. The three certain files name ten of the dropped and six of the used ones. The other four files together name three more dropped
+  ones, and two of `connect`, `inet_ntoa` and `gethostname`.
+- **The server list of the published kit names exactly these five**: `gserverlist.c` has `connect`, `send`, `recv` and `__WSAFDIsSet`,
+  `gserver.c` has `inet_ntoa`. With the two tables that they need, `darray.c` and `hashtable.c`, there are seven files, and `tolower` and
+  `qsort` have their readers. But every published `gserverlist.c` leaves 24 to 88 bytes of .data, 24 of .rdata and 2,052 or more of .bss,
+  and the program has none of the first two and at most 1,820 of the third. So it would be a version that is not published. Other sets of
+  files give three and two as well, so this is the best guess and not proven.
 - **Which seven files** is known for three, by their data: `gqueryreporting.c`, `md5c.c` and `nonport.c`, in this order. They have
   24, 10 and 13 functions in a version of 2000 whose data the program has, and 27, 10 and 14 in one of May 2002. For the other
   four, published files were compiled with our compiler and held against what the program shows: nothing of the four is in .data,

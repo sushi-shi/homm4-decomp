@@ -43,8 +43,10 @@ t_split_creatures_dialog::t_split_creatures_dialog(t_creature_type type, int sou
 
 	t_screen_rect          rect;
 	t_bitmap_layer const*  layer = m_bitmaps->find("background");
-	// This dialog keeps the windows. Evidence: the frame of the debug build of 2002 has room for
-	// one pointer only for the background, the two models and the parent below.
+	// This dialog keeps the windows.
+	//
+	// Evidence: the frame of the debug build has room for one pointer only for the background, the
+	// two models and the parent below.
 	t_window*              window = new t_bitmap_layer_window(layer, t_screen_point(0, 0), this);
 	std::string            text;
 

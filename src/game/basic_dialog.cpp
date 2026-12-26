@@ -103,6 +103,7 @@ void t_basic_dialog::add_display_window(t_window* window, std::string const& cap
 		rect.top = 0;
 
 		// Dead in retail (never read).
+		//
 		// Evidence: the debug build calls it here as set_text does, then sets a local to one of two
 		// numbers, `if (length > a) width = b; else width = c;`. The three numbers are not known.
 		int length = caption.length();

@@ -1,5 +1,4 @@
 #include "precompiled.h"
-#include "combat_spell_single_target.h"
 #include "adv_object_strings.h"
 #include "army.h"
 #include "attack_angle.h"
@@ -9,6 +8,8 @@
 #include "combat_ai_spell_single_action.h"
 #include "combat_escape_data.h"
 #include "combat_spell_registration.h"
+// Chosen for the match, not proven: the place of this line among the others.
+#include "combat_spell_single_target.h"
 #include "combat_target.h"
 #include "creature_stack.h"
 #include "elements_of.h"
@@ -17,6 +18,9 @@
 #include "format_string.h"
 #include "function_handler.h"
 #include "magic_mirror.h"
+// Chosen for the match, not proven: this file names t_mouse_window and read the header through
+// nothing.
+#include "mouse_window.h"
 #include "replace_keywords.h"
 #include "simple_dialog.h"
 #include "spell_properties.h"

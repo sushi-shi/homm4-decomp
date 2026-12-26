@@ -1366,6 +1366,7 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 		return false;
 
 	t_level_map_point_2d point;
+	int                  columns;
 
 	m_campaign = campaign;
 	m_map_number = map_number;
@@ -1384,9 +1385,9 @@ bool t_adventure_map::read_from_map(std::streambuf& stream, t_campaign_file_ref 
 			point.column = m_tiles.get_row_start(point.row);
 
 			t_adventure_tile* tile = &m_tiles.get(point);
-			int               count = m_tiles.get_row_size(point.row);
 
-			while (count-- != 0)
+			columns = m_tiles.get_row_size(point.row);
+			while (columns-- != 0)
 			{
 				read_tile(stream, *tile, point, header);
 				tile++;
@@ -2112,8 +2113,9 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 	if (header.version == 44 && is_multi_scenario())
 	{
 		int map_number = get_map_number();
+		int j;
 
-		for (i = 0; i < map_number; i++)
+		for (j = 0; j < map_number; j++)
 		{
 			int score = get<int>(stream);
 
@@ -2122,7 +2124,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 				assert(m_carry_out_data != 0);
 				// The debug build checks the count of m_carry_in_data and adds the score there as
 				// well; Complete does neither.
-				assert(m_carry_out_data->get_scenario_score_count() == i);
+				assert(m_carry_out_data->get_scenario_score_count() == j);
 				m_carry_out_data->add_scenario_score(score, 0);
 			}
 		}

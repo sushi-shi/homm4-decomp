@@ -13,6 +13,7 @@
 #include "combat_obstacle_placer.h"
 #include "combat_spell_cell_target.h"
 #include "combat_spell_registration.h"
+#include "compound_object_model.h"
 #include "enum_operators.h"
 #include "external_string.h"
 #include "spell_actor_animation.h"
@@ -139,8 +140,8 @@ static t_terrain_type get_nearby_terrain(t_battlefield& battlefield, t_map_point
 // On dirt no rock has a weight: then nothing happens, and nothing is paid.
 //
 // Evidence: the local for the type and the return for a total of 0 are those of the debug build.
-// `!total` in place of `total == 0` is chosen, not proven: the debug build has the same code for
-// both, Complete has not, and its code is that of `!total`.
+// The debug build fits `!total`, `total == 0` and `total <= 0` alike. Complete and the program
+// 2.2 decide for `!total`; the other two and a test of the list give both of them other code.
 VA(0x0087a770, 0x48b)
 void t_summon_obstacle::execute(t_combat_creature& caster)
 {

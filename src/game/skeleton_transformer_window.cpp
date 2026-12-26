@@ -1,7 +1,5 @@
 #include "precompiled.h"
 
-#include "skeleton_transformer_window.h"
-
 #include "adventure_map.h"
 #include "army.h"
 #include "bitmap_group_cache.h"
@@ -19,13 +17,13 @@
 #include "handler.h"
 #include "key_event.h"
 #include "portrait_size.h"
+#include "skeleton_transformer_window.h"
 #include "sound.h"
 #include "sound_configurations.h"
 #include "standard_fonts.h"
 #include "tile_size.h"
 #include "town.h"
 #include "town_window.h"
-
 #include "va.h"
 
 namespace
@@ -54,7 +52,7 @@ namespace
 }
 
 DATA(0x00ac3d10)
-static t_external_string const k_text_title("skeleton_transformer_title.misc");
+static t_external_string const k_text_skeleton_transformer_title("skeleton_transformer_title.misc");
 DATA(0x00ac3cf8)
 static t_external_string const k_text_introduction("skeleton_transformer_text.misc");
 DATA(0x00ac3ce0)
@@ -256,7 +254,7 @@ t_skeleton_transformer_window::t_skeleton_transformer_window(t_town_window* pare
 
 	rect = m_bitmaps->find("title")->get_rect();
 	text_window = new t_text_window(get_font(18), rect, this, "", t_pixel_24(0, 0, 0));
-	text_window->set_text(k_text_title);
+	text_window->set_text(k_text_skeleton_transformer_title);
 	text_window->set_center_horizontal();
 
 	rect = m_bitmaps->find("text")->get_rect();

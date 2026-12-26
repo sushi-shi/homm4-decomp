@@ -81,24 +81,22 @@ namespace
 	t_bitmap_group_cache k_kingdom_overview_hero_list_bitmaps("dialog.kingdom_overview.hero_list");
 	DATA(0x00abddf0)
 	t_bitmap_group_cache k_kingdom_overview_town_list_bitmaps("dialog.kingdom_overview.town_list");
-}
-DATA(0x00abddd8)
-static t_external_string const k_text_title("kingdom_overview_title.misc");
-DATA(0x00abddc0)
-static t_external_string const k_text_army_list("kingdom_overview_army_list.misc");
-DATA(0x00abdda8)
-static t_external_string const k_text_hero_list("kingdom_overview_hero_list.misc");
-DATA(0x00abdd90)
-static t_external_string const k_text_town_list("kingdom_overview_town_list.misc");
-DATA(0x00abdd78)
-static t_external_string const k_text_garrison("kingdom_overview_garrison.misc");
-DATA(0x00abdd60)
-static t_external_string const k_text_hire("kingdom_overview_hire.misc");
-DATA(0x00abdd48)
-static t_external_string const k_text_gold("kingdom_overview_gold.misc");
 
-namespace
-{
+	DATA(0x00abddd8)
+	t_external_string const k_text_title("kingdom_overview_title.misc");
+	DATA(0x00abddc0)
+	t_external_string const k_text_army_list("kingdom_overview_army_list.misc");
+	DATA(0x00abdda8)
+	t_external_string const k_text_hero_list("kingdom_overview_hero_list.misc");
+	DATA(0x00abdd90)
+	t_external_string const k_text_town_list("kingdom_overview_town_list.misc");
+	DATA(0x00abdd78)
+	t_external_string const k_text_garrison("kingdom_overview_garrison.misc");
+	DATA(0x00abdd60)
+	t_external_string const k_text_hire("kingdom_overview_hire.misc");
+	DATA(0x00abdd48)
+	t_external_string const k_text_gold("kingdom_overview_gold.misc");
+
 	DATA(0x00a702f8)
 	static char const* g_ring_names[k_ring_rows][k_ring_columns] = {
 		{"top_left", "top", "top_right"},

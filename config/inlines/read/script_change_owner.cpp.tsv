@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_script_change_owner::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	f90da7e23664	only in Complete, no helper fits
+t_script_change_owner::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	f90da7e23664	tried 2026-12-26: 175 forms with three assertions about the fields of the context: 2002 has three in front of get_owner_color(), the first with 9 bytes more than assert(context.army != 0) has, as `if (context.army != 0)` or `&&` with a second pointer, the second as that one, the third with 2 bytes more (a pointer behind a pointer, tested with 0); none is equal; untried: a third assertion about something that context.army points to, and the order of the fields of the context in 2002; before: only in Complete, no helper fits
 t_script_change_owner::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	only in Complete, no helper fits
 t_script_change_owner::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	only in Complete, no helper fits
 t_script_change_owner::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	70d9d83eef78	only in Complete, no helper fits

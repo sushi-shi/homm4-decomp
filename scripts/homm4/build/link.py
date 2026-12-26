@@ -152,6 +152,7 @@ def compile_c(name: str) -> str:
     out = FOLDER / f"{name}.obj"
     wine.gather()
     wine.tool("cl.exe", ["/c", "/O2", "/MT", "/DNDEBUG", f"/Fo{out.name}", wine.drive(ROOT / f"src/game/{name}.c")], out)
+    vendor.add_dropped(out)
     return out.name
 
 

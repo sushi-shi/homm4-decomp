@@ -3,10 +3,10 @@
 #define DIALOG_CHEAT_H
 
 #include "counted_ptr.h"
-#include "text_edit_window.h"
 #include "window.h"
 
 class t_adventure_map;
+class t_text_edit_window;
 
 class t_dialog_cheat : public t_window
 {

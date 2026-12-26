@@ -33,12 +33,12 @@ t_combat_actor::is_underlay() const	471923a36e09	equal to 2002
 t_combat_actor::needs_redrawing(unsigned long, unsigned long) const	471923a36e09	equal to 2002
 t_combat_actor::read(t_combat_reader &)	7e32000ca98d	the version handed to read_data is Complete's; compiled so: equal
 t_combat_actor::set_animation(t_counted_idle_processor *)	c12e6221a786	equal to 2002
-t_combat_actor::set_color(int, int, int, int)	71332a8234b3	equal to 2002 but for m_adjusted_frame_offset.y, 4 bytes farther there and so beyond 0x80 (+3): the base class has 4 bytes more (t_combat_label and others show the same); compiled: the 12 calls agree, left one difference of 3 bytes, a place in the frame
+t_combat_actor::set_color(int, int, int, int)	71332a8234b3	changed: equal to 2002 but for m_adjusted_frame_offset.y, 4 bytes farther there and so beyond 0x80 (+3): the base class has 4 bytes more (t_combat_label and others show the same); compiled: the 12 calls agree, left one difference of 3 bytes, a place in the frame
 t_combat_actor::set_current_action(t_combat_actor_action_id, int)	ae4ba2362cb9	equal to 2002
 t_combat_actor::set_current_direction(t_direction)	418b93350e12	equal to 2002
 t_combat_actor::set_current_frame_num(int)	4e484a62299c	equal to 2002
 t_combat_actor::set_model(t_cached_ptr<t_combat_actor_model>)	3395bad3c57f	equal to 2002
-t_combat_actor::set_saturation(int)	b44df5354bf6	equal to 2002 but for m_adjusted_frame_offset.y, 4 bytes farther there and so beyond 0x80 (+3): the base class has 4 bytes more; compiled: the 12 calls agree, left one difference of 3 bytes, a place in the frame
+t_combat_actor::set_saturation(int)	b44df5354bf6	changed: equal to 2002 but for m_adjusted_frame_offset.y, 4 bytes farther there and so beyond 0x80 (+3): the base class has 4 bytes more; compiled: the 12 calls agree, left one difference of 3 bytes, a place in the frame
 t_combat_actor::t_combat_actor(t_battlefield *)	c7030d4f749d	equal to 2002
 t_combat_actor::t_combat_actor(t_battlefield *, t_cached_ptr<t_combat_actor_model>, t_combat_actor_action_id, t_direction)	137bd4ae0543	equal to 2002
 t_combat_actor::write(t_combat_writer &) const	1f91edd06102	equal to 2002

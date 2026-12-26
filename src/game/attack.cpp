@@ -349,11 +349,11 @@ static void check_magic_damage(t_battlefield& battlefield, t_combat_creature* at
 // Retail bug: the damage of a fire shield is halved when the owner of the shield is protected from
 // Chaos, not when the attacker is, who gets it. So a Titan that strikes an Efreet takes all of it.
 //
-// Chosen for the match, not proven: the ids of the two creatures have names in front of the rolls
-// for stunning, blinding and devouring, and stand in the call for hypnotizing.
-//
-// Evidence: written into all calls they give the same code in place, but then VC6 expands calls of
-// this function that the game keeps. The debug build rolls without ids.
+// Evidence: the ids of the two creatures have names in front of the rolls for stunning,
+// blinding and devouring (`int` or `long`). Written into the call at one of the four places
+// they give the same code there, but then the compilers of Complete, of the Chinese edition and
+// of 2.2 copy a call that the program keeps. With all four in the calls the function is still
+// too cheap when every `if` has braces. The debug build rolls without ids.
 VA(0x00553440, 0xed7)
 void t_attack::resolve()
 {

@@ -573,9 +573,12 @@ bool request_surrender(t_battlefield& battlefield, bool defender, bool& was_forc
 // Evidence: the random number comes from a copy of the operator that is not the one for `int`.
 // Complete keeps the copy of combat_window (0x006376a0) for both units although combat_ai is linked
 // first, and the Chinese edition keeps that of combat_ai: LINK had two equal functions with
-// different names. `long` is the only type of a number with the same code. That 100 and 50 are
-// written as `long` is chosen, not proven: with a plain 50 the function costs one tuple more, and
-// wait_for_answer() is no longer copied into ai_check_retreat.
+// different names. `long` is the only type of a number with the same code.
+//
+// Chosen, not proven: the L behind 50. The function may cost 441 tuples at most, for Complete
+// copies wait_for_answer() into ai_check_retreat. Three texts do that: this one, the same
+// without the `break` behind the return, and that one with a plain 50. The other editions fit
+// all three.
 static bool should_retreat(t_battlefield& battlefield, bool defender)
 {
 	t_player* player = battlefield.get_player(defender);

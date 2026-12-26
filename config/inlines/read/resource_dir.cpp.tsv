@@ -3,7 +3,7 @@ name	hash	note
 add_alias(std::string, std::string, t_resource_directory &)	43d69c05d9ca	compiled with g_directory in place of the parameter, as its name in 2002 says: equal, 16 calls
 add_resource_file(const char *)	46c09e5215a7	compiled as one function with the body of the other one and the directory of the program, as in 2002: equal
 add_resource_file(const char *, t_resource_directory &)	eb580a02fdab	compiled as one function without the directory, as in 2002: equal
-add_resource_folder(const char *)	f1ac91a751a4	equal to 2002 in all 51 calls; -5: the directory handed to add_alias is Complete's; directory_changer and file_struct are names of ours that fit the places in the frame
+add_resource_folder(const char *)	f1ac91a751a4	changed: equal to 2002 in all 51 calls; -5: the directory handed to add_alias is Complete's; directory_changer and file_struct are names of ours that fit the places in the frame
 close_resource_directory()	6f1f0aad9126	equal to 2002
 find_resource(std::string)	522e81980e7c	compiled as one function with the body of the other one and the directory of the program, as in 2002: equal
 find_resource(std::string, t_resource_directory &)	06706cd05ccd	compiled as one function without the directory, as in 2002: equal; the const_iterator with its first value is from there

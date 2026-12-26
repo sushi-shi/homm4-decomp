@@ -22,8 +22,13 @@ ones stand between the others as PLACEHOLDERS, with this length and this number 
 
     haw32m_4.obj    | .text MemPoolShrink | .text ... | .text dropped: cc cc cc ... | .data | .bss |
 
-The sections have no checksum, as in the older library of the maker. In the program it shows: `ret` alone stands there as 0x4dda40,
-although the game has the same function in the same size (0xf600), and LINK compares the checksums before the bytes.
+SmartHeap's sections have no checksum, as in the older library of the maker. In the program it shows: `ret` alone stands there as
+0x4dda40, although the game has the same function in the same size (0xf600), and LINK compares the checksums before the bytes.
+
+GameSpy's library is a third case. Of three files the program has only the data, which our C files hold. The functions are in
+config/retail/gamespy.tsv, all of them dropped, and `add_dropped` puts them as placeholders behind the data:
+
+    gamespy_query.c --CL--> gamespy_query.obj    | .data | .bss | .text dropped: cc cc cc ... | .text ... |
 
 The makers of Bink and Miles got their import libraries from LINK, beside the DLL. So we link a DLL that has the same exports, with
 empty functions, with the same LINK and at the same time:
@@ -57,6 +62,7 @@ IMPORTS = tables.RETAIL / "imports"
 DLLS = {"binkw32.dll": 957406694, "mss32.dll": 1003272951}
 STAND_INS = tables.RETAIL / "stand-ins.tsv"
 SMART_HEAP = tables.RETAIL / "smartheap.tsv"
+GAMESPY = tables.RETAIL / "gamespy.tsv"
 FLAGS = {".text": 0x60500020, ".rdata": 0x40400040, ".data": 0xC0400040, ".bss": 0xC0400080}
 ALIGNMENT, ALIGN_4 = 0xF00000, 0x300000        # flags of a section
 NO_DUPLICATES = 1                       # what LINK does if two objects have the same function: an error
@@ -201,6 +207,37 @@ def references(image: Pe, parts: list[Range]) -> dict[Range, list[tuple[int, int
     return found
 
 
+def fill(section: coff.Section, relocations: int, leads: list[tuple[coff.Symbol, int]], anchor: coff.Symbol) -> None:
+    """A placeholder: NO CODE, and the relocations one behind the other. What more there were than names has the section itself."""
+    leads = [*leads, *[(anchor, 0)] * (relocations - len(leads))]
+    section.data = b"".join(struct.pack("<I", value) for _, value in leads).ljust(section.size, b"\xCC")
+    section.relocations = [coff.Relocation(4 * at, lead, coff.DIR32) for at, (lead, _) in enumerate(leads)]
+
+
+def about(section: coff.Section) -> bytes:
+    """What a COMDAT section says of itself in the symbol table, without a checksum."""
+    return struct.pack("<IHHIHB3x", section.size, len(section.relocations), 0, 0, 0, NO_DUPLICATES)
+
+
+def add_dropped(path: Path) -> None:
+    """GameSpy's functions that LINK dropped, as placeholders behind the data in the object of our C file."""
+    rows = [row for row in tsv.read(GAMESPY) if row["object"] == path.stem]
+    one, outside = coff.Coff.read(path), {}
+    for number, row in enumerate(rows, len(one.sections) + 1):
+        section = coff.Section(".text", FLAGS[".text"] | coff.COMDAT, b"", int(row["length"]))
+        anchor = coff.Symbol(".text", 0, number, 0, coff.STATIC)
+        needs = () if row["refers_to"] == "-" else row["refers_to"].split()
+        leads = [(outside.setdefault(text, coff.Symbol(text, 0, 0, 0, coff.EXTERNAL)), 0) for text in needs]
+        fill(section, int(row["relocs"]), leads, anchor)
+        anchor.aux = about(section)
+        storage = coff.STATIC if row["state"] == "static" else coff.EXTERNAL
+        one.sections.append(section)
+        one.symbols += [anchor, coff.Symbol(row["name"], 0, number, coff.FUNCTION_TYPE, storage)]
+    if rows:
+        one.symbols += outside.values()
+        path.write_bytes(one.write())
+
+
 def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
     """The objects of a library, made from ranges of the executable."""
     image = Pe(VIEW)
@@ -261,11 +298,8 @@ def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
             # LINK loads what an object needs in the order of its names. A C compiler lists them function by function, and in each
             # the one first whose first use is last.
             if isinstance(part, Placeholder):
-                # NO CODE, and the relocations one behind the other. What more there were than names has the section itself.
                 leads = [target(int(text, 16)) if text.startswith("0x") else (symbol(text), 0) for text in part.needs]
-                leads += [(anchor, 0)] * (part.relocations - len(leads))
-                section.data = b"".join(struct.pack("<I", value) for _, value in leads).ljust(part.size, b"\xCC")
-                section.relocations = [coff.Relocation(4 * at, lead, coff.DIR32) for at, (lead, _) in enumerate(leads)]
+                fill(section, part.relocations, leads, anchor)
             else:
                 data, sites = bytearray(section.data), refers.get(part, [])
                 uses = list(dict.fromkeys(to for _, _, to in sites))
@@ -276,7 +310,7 @@ def stand_in(library: str, imports: dict[str, str]) -> list[bytes]:
                     section.relocations.append(coff.Relocation(site - part.start, lead, kind))
                 section.data = bytes(data)
             if section.once:
-                anchor.aux = struct.pack("<IHHIHB3x", section.size, len(section.relocations), 0, 0, 0, NO_DUPLICATES)
+                anchor.aux = about(section)
         compiler = next(part.compiler for part in own if isinstance(part, Range))
         made.append(coff.Coff(sections, [*identity(compiler), *anchors, *symbols.values(), *outside.values()]))
     return [one.write() for one in made]

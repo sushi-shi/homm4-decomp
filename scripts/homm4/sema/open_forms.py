@@ -14,11 +14,13 @@ A function that differs from 2002 is our mistake or a change of Complete. A copy
 newest part of the note, in front of "; before: ", says how far it is:
 
     changed     "tried DATE: without the question for the expansion: equal"        Complete's own change is known; "compiled ...: equal" too
+                "changed: the version field is Complete's"                         said by hand, where the difference is accounted for
     tried       "tried DATE: two locals more (+6), the loop from the back (one call too many)"      no form was equal, and no idea is left
     ideas       "tried DATE: ...; untried: the point as a temporary in the call", or words about the difference and no trial
     never       "not looked at", "-" or no note
-    class       the compiler makes the function, a destructor, a copy or `=`. Its members and bases decide, so it has no row in the ledger;
-                a reason stands in config/reviews/debug_map.tsv
+    class       the compiler makes the function, a destructor, a copy or `=`. Its members and bases decide, so it has no row in the ledger.
+                Where Complete has code for it, or for another one of the class, that code proves the members: changed. For the others a
+                reason stands in config/reviews/debug_map.tsv
     table       the compiler makes it for a variable with a constructor, `_$E12`: a table with other entries, as a rule. Only counted
 
 The debug build has the source of the 1.x versions. So where Complete has the code of 1.1 (July 2002), the text did not change, and the form of
@@ -50,9 +52,14 @@ VERSIONS = ROOT / "config/retail/older-versions.tsv"
 EQUAL, CHANGED, TRIED, IDEAS, NEVER, CLASS, TABLE = STATES = ("equal", "changed", "tried", "ideas", "never", "class", "table")
 MEANING = {IDEAS: "looked at, with an idea that nobody compiled", NEVER: "never looked at", TRIED: "tried out, no idea left"}
 BEFORE = "; before: "
+#: Of a function that Complete copies into every caller, has folded with another or has left out.
+NO_ADDRESS = "no address"
+PROVEN = "made by the compiler; Complete's code proves the members of the class"
 SOLVED = re.compile(r"(?:compiled|tried|written anew)\b.*?[:,] equal\b(?! but)|equal to the debug build in size and calls(?! but)|^equal to 2002 in size")
 LEFT = re.compile(r"\bleft\b|\bopen\b|not known|not explained|unexplained|equal but for|in size and calls but", re.I)
 UNTRIED = re.compile(r"\buntried:(?! *(?:none\b|nothing\b|-))", re.I)
+#: Rules that explain a function without a note.
+ALONE = {clues.LISTENER: "the base t_adventure_frame_listener is of Complete", clues.ARGUMENT: "it hands on a parameter that only Complete has"}
 #: A constructor, a destructor or `=` of a class that is no template.
 MADE = re.compile(r"\?\?[014](?!\?\$)[^@]+@")
 #: Something of the C++ library, or one of its templates.
@@ -73,7 +80,7 @@ class Form(NamedTuple):
     size: tuple[int, int]       # ours, 2002
     calls: tuple[int, int]
     more: int                   # bytes, in all places together
-    rule: str                   # the rule of thumb; "line" or "listener" if that alone is the difference
+    rule: str                   # the rule of thumb; "line", "listener" or "argument" if that alone is the difference
     clues: tuple[str, ...]      # lengths with a known cause elsewhere (homm4.sema.clues)
     made: str                   # by the compiler: CLASS, TABLE or ""
     other: bool                 # 2002 has it with other parameters or another result
@@ -94,6 +101,8 @@ class Function:
 def state(note: str) -> str:
     """How far a function is that differs from 2002, by its note. The newest part decides that tells of a trial."""
     parts = [part for part in note.split(BEFORE) if part not in ("", "-")]
+    if parts and parts[0].startswith("changed: "):
+        return CHANGED
     if parts and UNTRIED.search(parts[0]):
         return IDEAS
     if not (told := [part for part in parts if not part.startswith(("not looked at", "not compiled again"))]):
@@ -127,13 +136,12 @@ def compared(unit: str, changed: set[str]) -> list[Form]:
         if path:
             file = str(path.relative_to(ROOT))
             where[symbol.name] = path.name, "" if file in changed else titles.get((file, claims.brace(path, line)), "")
-    found = []
-    for row in shape.rows(unit):
-        if row.ours is None or row.debug is None or not row.used:
-            continue
-        code = shape.code_of(row)
+    found, rows = [], [row for row in shape.rows(unit, object_) if row.ours and row.debug and row.used]
+    new = shape.new_parameters([row for row in rows if shape.OTHER in row.note])
+    for row in rows:
+        code = shape.code_of(row, object_)
         places = shape.apart(row)
-        lines = [] if row.verdict == shape.EQUAL else shape.lines(row)
+        lines = shape.lines(row)
         equal = row.verdict == shape.EQUAL or not places and bool(lines) and all(clues.line_only(code, at, more) for at, more in lines)
         made = TABLE if row.ours.kind == "init" else CLASS if row.name not in written else ""
         if made and (equal or made == CLASS and not MADE.match(row.name)) or not made and row.name not in where and LIBRARY.search(row.name):
@@ -143,8 +151,10 @@ def compared(unit: str, changed: set[str]) -> list[Form]:
             rule = "line" if lines else ""
         elif clues.listener_alone(row, places):
             rule = clues.LISTENER
+        elif clues.argument_alone(code, places, new.get(row.name, set())):
+            rule = clues.ARGUMENT
         else:
-            rule = ", ".join(dict.fromkeys(why or "?" for why in shape.reasons(row).values())) or "?"
+            rule = ", ".join(dict.fromkeys(why or "?" for why in shape.reasons(row, code).values())) or "?"
         found.append(Form(unit, row.name, *where.get(row.name, ("", "")), equal, (row.ours.size, row.debug.sizes[-1]),
                           (len(row.ours.calls), len(row.debug.calls)), sum(abs(one.more) for one in places), rule, found_clues, made, shape.OTHER in row.note))
     return found
@@ -204,22 +214,27 @@ def collect(units: list[str]) -> list[Function]:
         old = best.get(key)
         if old is None or (form.equal, -form.more) > (old.equal, -old.more):
             best[key] = form
+    proven = {class_of(form) for form in best.values() if form.made == CLASS and unchanged(form) != NO_ADDRESS}
     found = []
     for (file, title), form in best.items():
         if not file and form.equal:
             continue                    # an instance of a template that has several functions of this name
-        if form.rule == clues.LISTENER:
-            found.append(Function(form._replace(file=file), title, "the base t_adventure_frame_listener is of Complete", CHANGED))
+        if form.rule in ALONE:
+            found.append(Function(form._replace(file=file), title, ALONE[form.rule], CHANGED))
             continue
         if form.made:
             reason = next((change.reason for change in tables.changes() if any(change.covers(cause, form.unit, form.name)
-                           for cause in ("calls", "size"))), "")
+                           for cause in ("calls", "size"))), PROVEN if form.made == CLASS and class_of(form) in proven else "")
             found.append(Function(form, title, reason, CHANGED if reason else form.made))
             continue
         row = inlines.ledger(file).get(title) if file else None
         note = row["note"] if row else ""
         found.append(Function(form._replace(file=file), title, note, EQUAL if form.equal else state(note)))
     return found
+
+
+def class_of(form: Form) -> str:
+    return form.name[3:].lstrip("?").partition("@@")[0]
 
 
 @cache
@@ -233,13 +248,13 @@ def unchanged(form: Form) -> str:
     """The programs in which Complete's code stands as it is: there 2002 has the text of ours."""
     code = versions().get(plain(form.name))
     if code is None:
-        return "no address"             # copied into every caller, folded with another, or left out
+        return NO_ADDRESS
     return " and ".join(f"{'offsets in ' if one == 'offsets' else ''}{version}" for version, one in zip(("1.1", "2.2"), code) if one != "-") or "-"
 
 
 def doubtful(one: Function) -> bool:
     """Whether it is called a change of Complete, although 1.1 of July 2002 has Complete's code to the byte."""
-    return one.state == CHANGED and one.form.rule != clues.LISTENER and unchanged(one.form).startswith("1.1")
+    return one.state == CHANGED and one.form.rule not in ALONE and unchanged(one.form).startswith("1.1")
 
 
 def lacking() -> list[tuple[str, str, str]]:
@@ -293,7 +308,7 @@ def sums(known: dict[str, list[Function]]) -> str:
     count = Counter(one.state for own in known.values() for one in own)
     whole, rest = count.total(), sum(count[what] for what in MEANING)
     lines = sum(one.form.rule == "line" for own in known.values() for one in own)
-    return (f"{whole - count[CLASS] - count[TABLE]:,} functions that 2002 has too: {count[EQUAL]:,} equal ({lines} but for the line of an assertion), {count[CHANGED]:,} changed by Complete, {rest:,} open "
+    return (f"{whole - count[CLASS] - count[TABLE]:,} functions that 2002 has too: {count[EQUAL]:,} equal (in {lines} an assertion stands on another line), {count[CHANGED]:,} changed since, {rest:,} open "
             f"({', '.join(f'{count[what]} {meaning}' for what, meaning in MEANING.items())}); "
             f"made by the compiler and otherwise: {count[CLASS]} for a class, {count[TABLE]} for a variable")
 
@@ -321,7 +336,7 @@ def write() -> int:
         "and this page again with the command above. `homm4 sema open UNIT` shows one unit with its objects as they are.", "",
         "| Functions that 2002 has too | |", "| --- | ---: |",
         f"| equal to 2002: the size and every call | {count[EQUAL]:,} |",
-        f"| changed by Complete: compiled without the change, it was equal | {count[CHANGED]:,} |",
+        f"| changed by Complete, or in the branch of 2002 alone: compiled so it was equal, or the difference is accounted for | {count[CHANGED]:,} |",
         *(f"| open: {meaning} | {count[what]:,} |" for what, meaning in MEANING.items()),
         f"| of those that Complete changed, 1.1 of July 2002 has the code to the byte: [doubt](#doubt-called-a-change-of-complete-but-11-has-the-code) "
         f"| {sum(doubtful(one) for own in known.values() for one in own):,} |",

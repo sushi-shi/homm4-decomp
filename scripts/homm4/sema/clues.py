@@ -1,10 +1,11 @@
 """homm4.sema.clues - lengths of a difference to the debug build of 2002 that had one cause wherever somebody found it.
 
-The rules of thumb (homm4.sema.thumb) explain a length without another statement. Those in TEXT name a statement to try first. Two causes are
-no difference of the source:
+The rules of thumb (homm4.sema.thumb) explain a length without another statement. Those in TEXT name a statement to try first. Three causes
+are no difference that we could find in the source:
 
     line        3 bytes at an assertion: its line was below 128 there and is not here, or the other way round. A push of one byte or of four
     listener    one call and 47 or 48 bytes that 2002 lacks: the base t_adventure_frame_listener, which the dialogs have only in Complete
+    argument    4 bytes that 2002 lacks for each call that hands on a parameter which the function has only in Complete
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ if TYPE_CHECKING:
 
 DECODER = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 DECODER.detail = True
-PARAM, NESTING, LOCAL, ROWS, CONSTANT, PLAYERS, LISTENER = "param", "nesting", "local", "rows", "constant", "players", "listener"
+PARAM, NESTING, LOCAL, ROWS, CONSTANT, PLAYERS, ASSERTION, LISTENER = "param", "nesting", "local", "rows", "constant", "players", "assertion", "listener"
 TEXT = {
     PARAM: "10 bytes more, or 6 with a short jump, in a condition: one more `&& param != 0`. The release drops it where the function has returned for it",
     NESTING: "1 byte at the first condition that differs. Fewer: the body stands inside the condition (`je` over it, 6 bytes). "
@@ -27,8 +28,11 @@ TEXT = {
     ROWS: "7 bytes more where a loop begins: `offset.column = 0;` in front of `for (offset.column = 0; ...)`",
     CONSTANT: "7 bytes more elsewhere: `int const k_x = N;` in the function",
     PLAYERS: "two calls more of 7 bytes at get_player(i): `*m_map->get_players()[i]`",
+    ASSERTION: "one call more and 26 to 33 bytes: an assertion. 26 or 29 for a local or `false`, 28 or 31 for the first member of a parameter, 29 or 32 "
+               "for another member; the higher number is a line above 127",
     LISTENER: "the base t_adventure_frame_listener, only in Complete, and something else besides",
 }
+ARGUMENT = "argument"
 LISTENERS = ("??0t_adventure_frame_listener@@", "??1t_adventure_frame_listener@@")
 
 
@@ -58,6 +62,9 @@ def of(place: Stretch, code: bytes, first: bool) -> str:
         return LISTENER
     if len(place.there) == len(names) + 2 and any(name.startswith("?get_player@") for name in names) and place.there.count(7) >= 2:
         return PLAYERS
+    if len(names) == 1 and len(place.there) == 2 and 26 <= place.more <= 33:
+        # Behind the call of _assert stands `add esp, 12`, and then what we have in front of our call, or a part of it.
+        return ASSERTION if place.there[0] >= place.more - 3 and place.there[1] >= 8 else ""
     if len(names) != len(place.there):
         return ""
     condition, loop = jumps(code, 0 if not place.start else place.start + 4, place.end - 1)
@@ -74,3 +81,18 @@ def listener_alone(row: Row, places: list[Stretch]) -> bool:
     """Equal but for the base that only Complete has: its virtual table is set (9 bytes), its constructor or destructor called."""
     return (len(row.ours.calls) == len(row.debug.calls) + 1 and sum(place.more for place in places) in (-47, -48)
             and all(place.more < 0 for place in places) and sum(of(place, b"", False) == LISTENER for place in places) == 1)
+
+
+def argument_alone(code: bytes, places: list[Stretch], new: set[int]) -> bool:
+    """Equal but for `mov reg, [ebp+x]`, `push reg` at a call, where x is the place of a parameter that 2002 does not have."""
+    def handed_on(place: Stretch) -> bool:
+        found, last = 0, None
+        for one in DECODER.disasm(code[place.start and place.start + 4:place.end - 1], 0):
+            if one.mnemonic == "push" and last and one.operands[0].type == x86.X86_OP_REG and one.operands[0].reg == last:
+                found += 1
+            source = one.operands[1] if one.mnemonic == "mov" and one.operands[0].type == x86.X86_OP_REG else None
+            last = (one.operands[0].reg if source is not None and source.type == x86.X86_OP_MEM and source.mem.base == x86.X86_REG_EBP
+                    and source.mem.disp in new else None)
+        return bool(found) and place.more == -4 * found and len(place.here) == len(place.there) == 1
+
+    return bool(new) and bool(places) and all(map(handed_on, places))

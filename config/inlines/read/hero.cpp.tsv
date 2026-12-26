@@ -17,7 +17,7 @@ increase_existing_skills(const t_hero &, std::vector<t_skill> &, const t_adventu
 read_skills_from_map(std::streambuf &, int, std::vector<t_skill> &)	d350a9e62626	before: read beside 2002, nothing lost
 receive_max_level_reached(t_network_message *, t_window *)	1311ef01a2fc	read beside 2002, nothing lost
 show_max_level_reached(const t_hero &, t_window *)	abcfd382c646	read beside 2002, nothing lost
-t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	Complete has the sets of artifacts. 2002 has no loop: a free function first (22 bytes of arguments), then m_class_ability.accept(), then the result of a third call; untried: that form compiled
+t_hero::accept(t_artifact_effect_visitor &) const	b3024496bb8c	tried 2026-12-25: Complete has the sets of artifacts. 2002 has no loop: a free function first (22 bytes of arguments), then m_class_ability.accept(), then the result of a third call; untried: that form compiled
 t_hero::add(const t_artifact &, bool)	a9052cd31354	read beside 2002, nothing lost
 t_hero::add_experience_level()	ecaabc138b5e	Complete's own; read whole, nothing is written out; before: read beside 2002, nothing lost
 t_hero::add_primary_skill(std::vector<t_skill> &, const t_adventure_map &, bool *) const	96cccec5df35	read beside 2002, nothing lost
@@ -35,7 +35,7 @@ t_hero::can_cast(t_spell) const	1d2d6c7803bc	read beside 2002, nothing lost
 t_hero::can_learn(const t_skill &) const	d6c6bce171ef	read beside 2002, nothing lost
 t_hero::can_learn(t_spell) const	9293acd10575	read beside 2002, nothing lost
 t_hero::check_level(const t_adventure_map &, t_adventure_frame *, t_player *)	50818ffd0fc6	not in 2002; nothing lost
-t_hero::check_level(const t_adventure_map &, t_window *, t_adventure_frame *, t_player *)	d22e4c359270	read beside 2002, which has check_level(map, window, player), 0x474: no message for another computer, no frame, and the text of the highest level inside; not compiled; untried: that function with the three parameters, the network part taken out, and its distances against those of 2002
+t_hero::check_level(const t_adventure_map &, t_window *, t_adventure_frame *, t_player *)	d22e4c359270	tried 2026-12-25: read beside 2002, which has check_level(map, window, player), 0x474: no message for another computer, no frame, and the text of the highest level inside; not compiled; untried: that function with the three parameters, the network part taken out, and its distances against those of 2002
 t_hero::choose_skill(const std::vector<t_skill> &) const	9f04f4c56ac6	read beside 2002, nothing lost
 t_hero::clear_nobility_town()	3fa6d302f9e0	read beside 2002, nothing lost
 t_hero::clone() const	74ff2b7f75f4	read beside 2002, nothing lost
@@ -73,7 +73,7 @@ t_hero::get_leadership_luck_bonus() const	2d10246150a5	read beside 2002, nothing
 t_hero::get_leadership_morale_bonus() const	dd658f0fae54	read beside 2002, nothing lost
 t_hero::get_level(int)	27e6a66ca9cc	read beside 2002, nothing lost
 t_hero::get_luck() const	a4246152e318	read beside 2002, nothing lost
-t_hero::get_magic_resistance(int, t_spell) const	6fac7f279225	compiled with a function of a global object that gets the spell, its answer in artifact_resistance, and result += (100 - result) * artifact_resistance / 100; return result; equal, 4 calls. 2002 has the player as first argument and does not use it; which object that is, is not known
+t_hero::get_magic_resistance(int, t_spell) const	6fac7f279225	changed: compiled with a function of a global object that gets the spell, its answer in artifact_resistance, and result += (100 - result) * artifact_resistance / 100; return result; equal, 4 calls. 2002 has the player as first argument and does not use it; which object that is, is not known
 t_hero::get_maximum_spell_points() const	bee6e7eb0123	read beside 2002, nothing lost
 t_hero::get_missile_type() const	05ab999cc6d9	read beside 2002, nothing lost
 t_hero::get_morale(const t_creature_array &) const	fde947d823fa	read beside 2002, nothing lost
@@ -127,7 +127,7 @@ t_hero::mark_eluded(const t_army &)	0c680194e219	read beside 2002, nothing lost
 t_hero::preplacement(t_adventure_map &, int, t_player *)	a658ce362c5e	tried 2026-12-25: the assertion as `f() == (m_nobility_town_location != k_nobility_town_position_not_in_use ? 1 : 0)` with a function of the hero that gives an int and is not virtual: all bytes fit; with a bool on both sides +6 and -6, with 0 : -1 one byte too many, with 0 : 1 one too few; which function it is cannot be told, so it stands in a comment. The two last bytes were a return of its own in the branch of the portrait (put in). -3 and -3 are the models, Complete's; untried: functions of the hero that the map of 2002 has and ours lacks
 t_hero::process_continuous_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *)	48f0b3ad592b	compiled with a copy of the pointer in place of the reference and with a virtual execute: equal; with the copy the new event of the last lines does not reach the hero, which Complete mended with the reference
 t_hero::process_new_day(t_player *, bool, t_creature_array *, int)	7ac77edfe04a	in the form of 2002 now: size and calls equal, exact with both compilers; the local that nobody reads is the number of hit points
-t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	compiled without the reference to the event and two of the three tests for the end of the game: equal but for execute, which was virtual (+12). 2002 puts the new event into a copy, which has no effect
+t_hero::process_timed_events(t_adventure_map &, t_creature_array *, t_player *, const t_adv_map_point *, bool)	c1e40339fd8b	changed: compiled without the reference to the event and two of the three tests for the end of the game: equal but for execute, which was virtual (+12). 2002 puts the new event into a copy, which has no effect
 t_hero::process_triggerable_events(t_adventure_map &, const std::string &, t_creature_array *, t_player *, const t_adv_map_point *)	e0a1ecd9510a	compiled with a copy of the pointer in place of the reference and with a virtual execute: equal; with the copy the new event of the last lines does not reach the hero, which Complete mended with the reference
 t_hero::raise_nobility_priority()	f904a7bdf268	read beside 2002, nothing lost
 t_hero::read(std::streambuf &)	01b0fc75b47f	compiled without the names of the models: equal
@@ -162,7 +162,7 @@ t_hero::take_continuous_events(std::vector<t_counted_ptr<t_ownable_continuous_ev
 t_hero::take_timed_events(std::vector<t_counted_ptr<t_ownable_timed_event> > &)	feaaa33aea53	read beside 2002, nothing lost
 t_hero::take_triggerable_events(std::vector<t_counted_ptr<t_ownable_triggerable_event> > &)	bb194d2d095a	read beside 2002, nothing lost
 t_hero::update_artifact_spells()	a1a320ff4d69	read beside 2002, nothing lost
-t_hero::update_class()	b40c769eaa09	read beside 2002, nothing lost
+t_hero::update_class()	b40c769eaa09	read 2026-12-25: read beside 2002, nothing lost; untried: every form
 t_hero::update_class(t_player *)	4500533a5288	not looked at 2026-12-25 beside 2002, whose function has other parameters, so `sema shape` calls it absent; 2002 has one update_class(bool), 0x598, a bool that says whether the player is told; untried: the two bodies as one with `if (show)` around the dialog
 t_hero::visit_town(t_abstract_town *, const t_creature_array &)	a8e0deea1b99	equal to 2002: one chain of else if that sets a flag, and get() for both questions about the town
 t_hero::was_eluded(const t_army &) const	008701d9ea80	read beside 2002, nothing lost

@@ -18,7 +18,7 @@ t_creature_array::ai_value_including_dead() const	139e08698b80	equal to 2002: it
 t_creature_array::can_add(t_creature_type) const	a702f8b0cf2b	equal to 2002
 t_creature_array::can_add_hero() const	e94fea83eca9	equal to 2002
 t_creature_array::change_movement(int)	e94ceef404ad	equal to 2002
-t_creature_array::check_hero_levels(bool)	761283ade57b	not looked at on 25 December 2026; untried: names for the counted stack in front of the loop; before: not looked at on 25 December 2025; untried: names for the counted stack in front of the loop; before: compiled with update_class(show_dialogs && (player = get_owner()) != 0), a bool as in 2002, in place of the question for the computer: all 9 calls at their distances; left: one place of the frame, not known; before: tried 25 December 2026: nothing by me; untried: player as a local of an inner scope, names by their place
+t_creature_array::check_hero_levels(bool)	761283ade57b	not looked at 2026-12-25; untried: names for the counted stack in front of the loop; before: not looked at on 25 December 2025; untried: names for the counted stack in front of the loop; before: compiled with update_class(show_dialogs && (player = get_owner()) != 0), a bool as in 2002, in place of the question for the computer: all 9 calls at their distances; left: one place of the frame, not known; before: tried 25 December 2026: nothing by me; untried: player as a local of an inner scope, names by their place
 t_creature_array::clear()	3a28c146c639	equal to 2002
 t_creature_array::clear(int)	4ef21bf2ae91	equal to 2002
 t_creature_array::compute_scouting_range() const	e90cf28e1e91	equal to 2002
@@ -43,14 +43,14 @@ t_creature_array::get_initial_location() const	4ba325585045	equal to 2002
 t_creature_array::get_leader_index() const	77ddff3c18c9	equal to 2002
 t_creature_array::get_living_hero_count() const	5011f2f35732	equal to 2002
 t_creature_array::get_magic_dampener_bonus() const	0bbea1d86ffa	Complete's own, not in 2002; read, nothing written out
-t_creature_array::get_max_movement(bool) const	d6021dd38e0e	tried 25 December 2026: as get_movement; untried: as get_movement; before: tried 25 December 2026: nothing new; 3 bytes are one float operation more or a place in the frame, the two are equally long
+t_creature_array::get_max_movement(bool) const	d6021dd38e0e	tried 2026-12-25: as get_movement; untried: as get_movement; before: tried 25 December 2026: nothing new; 3 bytes are one float operation more or a place in the frame, the two are equally long
 t_creature_array::get_morale(t_town_type) const	0d626f7f0aac	dead heroes count for the mixture, also in combat
 t_creature_array::get_most_powerful_skill_const(t_skill_type) const	205ceeb57e88	equal to 2002
 t_creature_array::get_most_powerful_skill_power(t_skill_type) const	4b5ed524f8a3	equal to 2002
 t_creature_array::get_move_bonus(bool) const	ae57b03d433a	equal to 2002
 t_creature_array::get_move_cost(t_terrain_type) const	f7c0d73a5fd2	equal to 2002
 t_creature_array::get_move_multiplier(bool) const	5045ab348a70	equal to 2002
-t_creature_array::get_movement(bool) const	43537fa38a7d	tried 25 December 2026: nothing leaves a trace in Complete; untried: the operation as * 1.0 or + 0.0 at each local, 2002's constants name no value for it; before: tried 25 December 2026: nothing new; 3 bytes are one float operation more or a place in the frame, the two are equally long
+t_creature_array::get_movement(bool) const	43537fa38a7d	tried 2026-12-25: nothing leaves a trace in Complete; untried: the operation as * 1.0 or + 0.0 at each local, 2002's constants name no value for it; before: tried 25 December 2026: nothing new; 3 bytes are one float operation more or a place in the frame, the two are equally long
 t_creature_array::get_movement_modifier(const t_creature_stack &, bool) const	85a80fc017a7	equal to 2002
 t_creature_array::get_recruitment_discount() const	68ce1e29a4fb	equal to 2002
 t_creature_array::get_shortest_bonus(const t_qualified_adv_object_type &) const	7098e74acb4c	equal to 2002

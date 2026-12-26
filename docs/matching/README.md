@@ -336,9 +336,14 @@ untried: the point as a temporary in the call' 't_x::f(int)'
 | The newest part of the note | State |
 |---|---|
 | `tried DATE: without the question for the expansion: equal` | changed by Complete. A copy without the change was compiled and has the size and the calls of 2002 |
-| `tried DATE: ...; untried: ...`, or words without a trial | open, with an idea that nobody compiled |
+| `changed: the version field is Complete's` | the same, said by hand: the difference is accounted for, though one part of it may not have been compiled |
+| `tried DATE: ...; untried: ...`, or `read DATE: ...` without a trial | open, with an idea that nobody compiled |
 | `tried DATE: ...` | open, and no idea is left |
 | `not looked at`, `-`, or no note | open, and nobody looked |
+
+Four differences need no note, since the command recognizes them: the line number of an assertion, the base
+`t_adventure_frame_listener` alone, a parameter that only Complete has and that is handed on, and a destructor or a copy that the
+compiler makes for a class whose members Complete's code proves.
 
 An idea without a trial is the most valuable line. "Only read" is no answer: of 25 notes that were only read, 4 were wrong and 4
 incomplete when somebody else compiled them; of 25 by trial, 1 and 4. A trial shows that the note is enough to explain the
@@ -630,6 +635,14 @@ gaps for the others, and there `k_magic_<school>`, `k_lava_1` and `k_rock_terrai
   front of `main_menu_tutorial.misc`, wherever the block is: it is the first one in the namespace, not global.
 - Two programs with another scope give two tests of one name: `k_text_credits` is the text `main_menu_credits.misc`, not
   `credits.main_menu`.
+- **Turn the places as a control.** A search over 98 groups of variables (a unit's, a function's, a table's), with the plain forms of
+  the key and one free word, found 8 groups that chance would give less than once in a hundred searches. With all places turned by a
+  random amount, so that no true name can fit, six runs found none. Between one in a hundred and one in ten there were 4 groups, and
+  1.5 in a turned run: such a form needs another witness. One of the 8 fell later, when its neighbours narrowed the gap.
+- **The names must stand in order among each other, too.** The gap of each one does not test that. The eight texts of the mana vortex in
+  `town_window` are `k_town_mana_vortex_<key>`, and together with nine others in `k_text_<key>` they stand in one rising row.
+- [`config/reviews/bss-names.tsv`](../../config/reviews/bss-names.tsv) lists the variables that no form explains, with the names that
+  would fit and what was tried.
 - **Try both tables.** The hot keys gave nothing modulo 1,024 and 25 of 26 modulo 256: that a group is in order only in the smaller
   table proves the unnamed namespace, also where our source had `static`.
 
@@ -793,6 +806,13 @@ groups with every copy in LINK's order:
   A name of more than 8 characters goes into the table of long names, and f is still open then. This gives 2,511 of the 2,513
   functions of ours whose sum is not that of their bytes; nearly all of them are adjustors. With all these conditions the calculation
   gives every group of our thirteenth image, 852 of 852. In the eleventh it gives 853 of 853, and 779 without kind and checksum.
+- **LINK looks for the entry point last**, behind all names that the objects need. With this the order of the library members, and
+  so the whole list, can be calculated without LINK's log. In our eighteenth image 648 choices can be checked by their place, and
+  the calculation gives all 648.
+- **A control that cannot fail proves nothing.** We counted the choices of our fourteenth to seventeenth image with the list of
+  an older one. The control compared the addresses of functions that LINK had merged, which are equal whatever it chose, so it
+  always said that all were right. Check such a calculation against the image itself: the copy that stayed stands between two
+  functions of its own object. And let a control fail once, with one entry too many, before you believe it.
 - **Functions that LINK drops are in the list, too.** Without the 1,182 that it drops from our image the same calculation gives 377
   of 881 groups, and pure chance 320. So a function that nobody calls does leave a trace in the executable: its size and its
   number of relocations have part in every choice, though not in a way that names it.
@@ -879,10 +899,11 @@ campaign editor shows 65 functions that no version of the game has ([how](second
 **Units without it.** `main_menu` and `dialog_booty` were compiled without `/Yu` (`game_o2_ob2_mt_gx_gr_no_yu`). Without it
 and with the same source, `main_menu` has 275 exact functions of 280 instead of 270 (`process_message` 99.98 instead of
 56.02), and `dialog_booty` all 38. In `main_menu`, 46 of 59 variables stand apart from the reverse order, and the 52 constants
-of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)). In `main_menu`
-12 names of 56 do not fit, and `k_frame` of `dialog_booty`. One of them is `k_text_human`: the text is "Player", and
-`k_text_default_player_name` fits all three windows that the programs give. With one fitting name for each of the 13, all variables of both
-units stand at the distances of the original, so nothing else is wrong there. But most of these names are choices, no findings.
+of its unnamed namespace stand together. In these units a variable's address tests its name ([how](#what-bss-says)). So it
+showed that 12 names of 56 in `main_menu` were wrong, and `k_frame` of `dialog_booty`. They have others now, and all variables of both
+units stand at the distances of the original. `k_text_default_player_name`, for the text "Player", fits all three windows that the
+programs give, and `k_text_campaign_carryin_data_not_available` is the whole key. The other eleven are choices: plain names that fit,
+where [others would, too](../../config/reviews/bss-names.tsv).
 
 **What it held.** The object `0x007e7820` is its `/Yc` compile. It holds one initializer, that of `ctype<wchar_t>::id`, and
 nothing else. So:

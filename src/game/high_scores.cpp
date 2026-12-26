@@ -436,12 +436,9 @@ bool t_high_scores::check_high_scores(std::string const& map_name, int days, int
 	return false;
 }
 
-namespace
-{
-	// Dead in retail (never used):
-	DATA(0x00abd838)
-	t_external_string const k_text_read_problem("high_score_read_problem.misc");
-}
+// Dead in retail (never used):
+DATA(0x00abd838)
+static t_external_string const k_text_read_problem("high_score_read_problem.misc");
 
 // Retail bug: an empty or cut file makes get() throw, and nobody catches it: the game ends. A full
 // disk leaves such a file behind, see write_high_scores_file().

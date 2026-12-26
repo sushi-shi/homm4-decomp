@@ -4,5 +4,5 @@ t_dialog_altar::cancel_click(t_button *)	146806225c3a	equal to 2002
 t_dialog_altar::close_click(t_button *)	0eac9bd0ffa9	compiled with a bool as the last parameter of learn_skill: equal
 t_dialog_altar::close_dialog()	c05b8ddd7d3e	only in Complete, no helper fits
 t_dialog_altar::hero_selection_change(t_creature_select_window *, t_creature_stack *)	ab9dca82470f	equal to 2002
-t_dialog_altar::init_dialog(const std::vector<t_hero *> &, t_player *, t_skill_type, t_stationary_adventure_object *)	80f231171ee9	compiled without m_player and its argument, and with other names for position, primary_skill and title: equal. The names only move locals across 0x80 in the frame; which names 2002 had is not known
+t_dialog_altar::init_dialog(const std::vector<t_hero *> &, t_player *, t_skill_type, t_stationary_adventure_object *)	80f231171ee9	changed: compiled without m_player and its argument, and with other names for position, primary_skill and title: equal. The names only move locals across 0x80 in the frame; which names 2002 had is not known
 t_dialog_altar::t_dialog_altar(t_adventure_frame *)	b4f911769096	compiled with t_window* parent and without the listener base: equal

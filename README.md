@@ -28,7 +28,7 @@ Weighted by size over 4,898,594 bytes of code. A function that is not exact coun
 
 | Score | Functions exact | Weighted | Meaning                                        |
 | :---- | --------------: | -------: | :--------------------------------------------- |
-| CUR   |          23,567 |   99.99% | last measured score                            |
+| CUR   |          23,569 |   99.99% | last measured score                            |
 | MAX   |          23,569 |   99.99% | best result for each function's current source |
 
 **Linked executable and the original** (linked 2026-12-25): each section byte for byte at the same file offset, so one
@@ -53,8 +53,8 @@ nothing refers to counts as different. `homm4 link-diff --beside` lists all of i
 
 Stand-ins are not recovered and count as equal in neither table: code and data of SmartHeap and Miles that `homm4 link` cuts
 out of the original ([config/retail/stand-ins.tsv](config/retail/stand-ins.tsv)). Seven small C files stand for GameSpy's library,
-whose functions LINK dropped: its data, 2,876 bytes of `.bss`, and the names of what its functions called. Which of these names
-are proven, which only GameSpy's own kit shows and which are chosen stands in
+whose functions LINK dropped: its data, 2,876 bytes of `.bss`, the lengths of 47 functions, and the names of what they
+called. What of this is proven, what only GameSpy's own kit shows and what is chosen stands in
 [docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).
 
 | Section  |              Equal |         Unknown |     Different |      Stand-ins |

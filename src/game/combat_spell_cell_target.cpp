@@ -11,6 +11,8 @@
 #include "stationary_combat_object.h"
 #include "va.h"
 
+extern t_external_string const k_text_cast_spell; // stands in can_cast
+
 VA(0x00613900, 0x2b)
 t_combat_spell_cell_target::t_combat_spell_cell_target(t_battlefield& battlefield, t_spell spell) : t_combat_spell(battlefield, spell)
 {

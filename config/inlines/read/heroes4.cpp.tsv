@@ -3,7 +3,7 @@ name	hash	note
 -::t_game::free_materials()	b4f911769096	size and calls equal to 2002
 -::t_game::get_main_window_caption() const	92af5e6361e7	size and calls equal to 2002
 -::t_game::idle()	6708fa89d597	form of 2002: if and two returns
--::t_game::initialize()	9703e34f3b81	open; not looked at again on 25 December; untried: nothing beyond the note; before: open: 86 to 100 tuples too cheap; 2002 is longer without a call at three places both have: 12 bytes behind _chdir("data"), 16 at the animated cursor, 49 in the switch over the resolution
+-::t_game::initialize()	9703e34f3b81	not looked at again 2026-12-25; untried: nothing beyond the note; before: open: 86 to 100 tuples too cheap; 2002 is longer without a call at three places both have: 12 bytes behind _chdir("data"), 16 at the animated cursor, 49 in the switch over the resolution
 -::t_game::menu_click(int)	d5aa0f6369a1	size and calls equal to 2002
 -::t_game::t_game()	b4f911769096	size and calls equal to 2002
 -::t_game::~t_game()	b4f911769096	size and calls equal to 2002

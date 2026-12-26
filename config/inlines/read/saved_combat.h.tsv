@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_saved_combat::get_battlefield()	8a915873c6d0	as in 2002, only the member's place differs
+t_saved_combat::get_battlefield()	8a915873c6d0	changed: as in 2002, only the member's place differs
 t_saved_combat::get_escape_data() const	fae4ceba27df	read beside 2002, nothing lost
 t_saved_combat::get_seed() const	58d5710d9907	read beside 2002, nothing lost
 t_saved_combat::is_remote() const	36d9979f25fb	read beside 2002, nothing lost

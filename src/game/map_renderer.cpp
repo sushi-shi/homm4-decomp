@@ -113,7 +113,8 @@ namespace
 	// Whether the tile is one of those at the upper or the lower border.
 	//
 	// Evidence: in on_terrain_changed_helper, which only the editor has kept, a copy of this has to
-	// cost 4 to 14 more than without the else. Chosen for that, not proven.
+	// cost 4 to 14 more than without the else. Chosen for that, not proven: with a second `else` it
+	// fits, too, and no release of the game can tell.
 	t_map_margin_type compute_tile_point_margin_type(t_abstract_adventure_map const& adventure_map, t_map_point_2d const& point)
 	{
 		int size = adventure_map.get_size();
@@ -2340,8 +2341,10 @@ void t_map_renderer::t_impl::draw_bottom_edge(t_screen_rect const& original_rect
 	int source_top = rect.top - view_rect.bottom;
 
 	// Chosen for the match, not proven: `end`, and `is_last` that is set to false twice. In the
-	// debug build this loop has the size of `for (;;)` and 10 bytes more in front of
-	// top_left(), in all four edges.
+	// debug build this loop has the size of `for (;;)` and 10 bytes more in front of top_left(),
+	// in all four edges. Complete, the Chinese edition, 2.2, 1.1, 1.0 and the campaign editor fit
+	// this text, too. None of them fits a bool that takes the comparison, with or without
+	// `== true` behind it, or __min.
 	for (;;)
 	{
 		int  end = rect.right;
@@ -3751,13 +3754,16 @@ void t_map_renderer::t_impl::on_visibility_changed(int team, int level, t_vector
 // Adds the objects that move, if the rectangle shows a part of them or of their shadow and the team
 // sees them now: what the darkness covers stands still.
 //
-// Chosen for the match, not proven: two tests at the head. The debug build has one, with ||.
+// Evidence: this text has the size and the calls of the debug build, which wants the `||` at
+// the head and another name for the second point, as well as the code of Complete, the Chinese
+// edition, 2.2, 1.1, 1.0 and the campaign editor. These want 3 to 6 tuples more than with `=`
+// everywhere. Chosen, not proven: that the parentheses stand at `pos`, as they do in on_idle,
+// where the Chinese edition asks for them. At shadow_pos, map_view_size or visible_rect they
+// fit all seven as well.
 VA(0x00782cf0, 0x492)
 void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect const& rect)
 {
-	if (rect.width() <= 0)
-		return;
-	if (rect.height() <= 0)
+	if (rect.width() <= 0 || rect.height() <= 0)
 		return;
 
 	t_screen_point map_view_size = m_map.get_view_size();
@@ -3795,7 +3801,7 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 				if (!object.animates() || is_under_fog_of_war(object_id))
 					continue;
 
-				t_screen_point pos = get_adv_object_screen_point(object_id);
+				t_screen_point pos(get_adv_object_screen_point(object_id));
 				t_screen_rect  object_rect = pos + object.get_rect();
 
 				if (intersect(object_rect, visible_rect))
@@ -3813,10 +3819,10 @@ void t_map_renderer::t_impl::record_animating_object_ids_in_rect(t_screen_rect c
 				if (!object.animates() || is_under_fog_of_war(object_id))
 					continue;
 
-				t_screen_point pos = get_adv_object_screen_point(object_id);
-				t_screen_rect  object_rect = pos + object.get_shadow_rect();
+				t_screen_point shadow_pos = get_adv_object_screen_point(object_id);
+				t_screen_rect  shadow_rect = shadow_pos + object.get_shadow_rect();
 
-				if (intersect(object_rect, visible_rect))
+				if (intersect(shadow_rect, visible_rect))
 					add_animating_object_id(object_id);
 			}
 		}
@@ -5124,7 +5130,11 @@ bool t_map_renderer::subtile_hit_test(t_screen_point const& point, t_map_point_2
 
 // The tile that is drawn at the point of the view. False outside of the map.
 //
-// Chosen for the match, not proven: the last line of the loop. The debug build has it in both arms.
+// Evidence: behind the last get_height the debug build has nine bytes more than the rest of
+// this loop needs, as many as one `+=` with a number, and no release has code for them. So a
+// statement stands there whose result nobody reads. The last line of the loop in both arms
+// would fit the debug build, too, but gives all releases other code. Chosen, not proven: that
+// the statement moves y.
 VA(0x00786340, 0x2da)
 bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& map_point) const
 {
@@ -5197,6 +5207,7 @@ bool t_map_renderer::tile_hit_test(t_screen_point const& point, t_map_point_2d& 
 			tile_pos.x -= half_width;
 		}
 		tile_pos.y += k_adventure_tile_height / 2;
+		y += k_adventure_tile_height / 2; // Dead in retail (never read)
 	}
 }
 

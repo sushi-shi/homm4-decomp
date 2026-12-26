@@ -14,8 +14,8 @@ check_magic_damage(t_battlefield &, t_combat_creature *, t_combat_creature *, bo
 get_effect_text(t_spell)	c6f0a4b4a9f3	size and calls equal to 2002
 start_freeze(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>)	bf5876560dd8	size and calls equal to 2002
 start_stone_gaze(t_counted_ptr<t_combat_creature>, t_counted_ptr<t_combat_creature>, int)	8e45702155c8	form of 2002
-t_attack::check_random_curse()	24fa31cbf4a4	the random number with the ids of both creatures is Complete's; compiled with random(count): all 23 calls, left +6, -3 and -3, places in the frame
+t_attack::check_random_curse()	24fa31cbf4a4	tried 2026-12-25: the random number with the ids of both creatures is Complete's; compiled with random(count): all 23 calls, left +6, -3 and -3, places in the frame; untried: none
 t_attack::check_stone_gaze()	dc269a7416b1	compiled with random(n) for the generator of the battlefield: equal
 t_attack::check_vampirism()	d40038fd469e	form of 2002
-t_attack::resolve()	c976f4f5aff9	-20 calls and 261 bytes are Complete's five rolls with the ids of both creatures, the other 39 are 13 locals that lie nearer to EBP for want of the ids (3 bytes each); compiled: the 139 calls agree, left 3 differences, all multiples of 3, places in the frame
+t_attack::resolve()	c976f4f5aff9	tried 2026-12-25: -20 calls and 261 bytes are Complete's five rolls with the ids of both creatures, the other 39 are 13 locals that lie nearer to EBP for want of the ids (3 bytes each); compiled: the 139 calls agree, left 3 differences, all multiples of 3, places in the frame; untried: none
 t_attack::t_attack(t_battlefield &, t_combat_creature *, t_abstract_combat_object *, bool, int)	9e32c81342e0	size and calls equal to 2002

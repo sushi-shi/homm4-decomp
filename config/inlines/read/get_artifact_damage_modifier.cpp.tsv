@@ -51,7 +51,7 @@ get_artifact_armor_value(const t_hero &, bool)	99bd49d8f6fa	equal to 2002
 get_artifact_creature_attack_bonus(const t_hero &)	94638b8f5536	equal to 2002
 get_artifact_creature_defense_bonus(const t_hero &, bool)	bfc6177b52a1	equal to 2002
 get_artifact_damage(const t_creature_stack &, bool)	6a1fb0a9d191	equal to 2002
-get_artifact_damage(const t_hero &, bool, std::vector<int> &)	38fafadd9a12	not explained: 7 bytes more in 2002 between the constructor of the visitor and accept, as long as one store of a constant
+get_artifact_damage(const t_hero &, bool, std::vector<int> &)	38fafadd9a12	read 2026-12-25: not explained: 7 bytes more in 2002 between the constructor of the visitor and accept, as long as one store of a constant; untried: every form
 get_artifact_damage_modifier(const t_hero &, bool)	f04f609c2687	equal to 2002
 get_artifact_health_bonus(const t_hero &)	777c6cbff470	equal to 2002
 get_artifact_income(const t_hero &, t_material_array &)	d85734c6de56	equal to 2002

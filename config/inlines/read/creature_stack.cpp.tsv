@@ -120,9 +120,9 @@ t_stack_with_backpack::has_terrain_mastery(t_terrain_type) const	e7119647bf1c	re
 t_stack_with_backpack::is_spell_active(t_spell) const	3f5f9ca77a69	read beside 2002, nothing lost
 t_stack_with_backpack::on_begin_turn(t_player *, t_creature_array *)	e6468929c2f8	read beside 2002, nothing lost
 t_stack_with_backpack::on_end_turn(t_player *, t_creature_array *)	44e4ec7110b3	read beside 2002, nothing lost
-t_stack_with_backpack::read_from_map(std::streambuf &)	cbca82b7f0e3	no statement differs: a t_artifact had 4 bytes less in 2002, so two places of the frame lie within 0x80; compiled: the 14 calls agree, left 2 differences, all multiples of 3, places in the frame
+t_stack_with_backpack::read_from_map(std::streambuf &)	cbca82b7f0e3	changed: no statement differs: a t_artifact had 4 bytes less in 2002, so two places of the frame lie within 0x80; compiled: the 14 calls agree, left 2 differences, all multiples of 3, places in the frame
 t_stack_with_backpack::read_header(std::streambuf &, int &)	3fe7b1a8fcbf	equal to 2002 now: the setter of the movement
-t_stack_with_backpack::redistribute_artifacts(t_creature_array &, t_artifact_list &)	bd77a1e2ef36	no statement differs: a t_artifact had 4 bytes less in 2002, so a temporary lies within 0x80; compiled: the 15 calls agree, left 2 differences, all multiples of 3, places in the frame
+t_stack_with_backpack::redistribute_artifacts(t_creature_array &, t_artifact_list &)	bd77a1e2ef36	changed: no statement differs: a t_artifact had 4 bytes less in 2002, so a temporary lies within 0x80; compiled: the 15 calls agree, left 2 differences, all multiples of 3, places in the frame
 t_stack_with_backpack::remove_backpack(int)	d91bce2fe38d	read beside 2002, nothing lost
 t_stack_with_backpack::set_spell(t_spell, bool)	88839f315dd1	read beside 2002, nothing lost
 t_stack_with_backpack::write_header(std::streambuf &) const	53c2a6ae3a56	read beside 2002, nothing lost

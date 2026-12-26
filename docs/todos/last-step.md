@@ -236,6 +236,23 @@ pairs right and changes no function of any unit. The rest of the unit, eight pai
 
 So that nobody does it again:
 
+- **A header that names `t_window` earlier, for `adv_dwelling`, `adv_ferry` and `adv_shrine`** (26 December 2026). Nothing shows one.
+  No header that `adv_dwelling.cpp` reads in front of line 15 of `adv_dwelling.h` names a window, and 2002 has no function of a class of
+  these 54 headers with a window in its signature. What the three units say of their order is 3, 2 and 1 conditions between classes
+  that our text makes 7 to 66 KB apart: by the calculation `t_window` named earlier fulfils them at 29 of 172, 86 of 410 and 60 of 174
+  places, which is chance, and the places that do it for all three (`screen_point.h`, the start of `streambuf_operators.h`,
+  `map_point_3d.h` to `counted_ptr.h`) have no use for a window. `t_adv_dwelling::read` (`0x0043cae0`) is the original's with 59 of
+  the 64 numbers of symbols in front of it, so any declaration more does it and it is no witness. Its flagged line stays for that function.
+- **`t_mirror_spell_handler` in front of `t_mirror_spell_action` in `magic_mirror.h`** (26 December 2026). Refuted: the two adjustors
+  stand handler first in 1.0, 2.2 and Complete and action first in 1.1 and in the Traditional Chinese 3.0, so the pair turns, as our
+  text expects of classes 8 KB apart (ours lacks 0.8 KB for the other order). Chance, for the table of the forced link.
+- **`adv_shrine`, a weak lead:** `t_adv_shrine` lies below `t_random_adv_shrine` in 1.0, 1.1, 2.2, Complete and the debug build of 2002
+  (not in the Traditional Chinese 3.0). Our text makes `bitset<188>`, 52 KB, between the two, inside of `t_adv_shrine`. With
+  `creature_stack.h` in `adv_shrine.h` the set is complete before, every function stays exact and the unit's order is the original's,
+  in the debug object, too; with `creature_array.h`, which reads the same header, it is not, because a block of a pool falls between
+  the two classes. They lie 5.5 to 13 KB apart then, where five equal draws happen once in five to ten times. So no include was written:
+  `hero.h` there gives 5 numbers too many in front of `k_tile_size` against 2002, the two smaller headers bring no number at all, and
+  the 8 initializers that only 2002 has (17 to 20, 23 to 26) are those of `<iostream>`, as in 52 other units.
 - **One change that puts many units right.** 3,410 changes of our headers were calculated: one, two or three names more, one
   fewer, no include guard. The best one with many readers puts 15 of 38 units right where chance gives 8. Among so many trials
   that is chance, too. Without any guards 53 of 185 are right.

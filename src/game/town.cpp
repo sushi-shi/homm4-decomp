@@ -1730,7 +1730,6 @@ void t_town::free_prisoners()
 	int                       j;
 	t_army*                   army;
 
-
 	armies.reset(get_adjacent_armies());
 	army_count = armies->size();
 	i = m_prisoners.size();
@@ -1763,12 +1762,9 @@ void t_town::free_prisoners()
 			{
 				bool found = false;
 
-
 				for (j = 0; j < armies->size(); j++)
 				{
 					army = (*armies)[j].get();
-
-
 					if (player_number != army->get_owner_number())
 						continue;
 					if (army->can_add_hero())
@@ -1996,7 +1992,6 @@ void t_town::display_growth_breakdown_window(t_town_building building, t_window*
 			int power = hero->get_skill_power(k_skill_nobility);
 
 			growth = growth * (power + 100) / 100;
-
 			skill_growth = growth - previous_growth;
 			needs_decimal = needs_decimal || number_needs_decimal(skill_growth);
 			previous_growth = growth;

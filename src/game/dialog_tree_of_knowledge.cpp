@@ -52,8 +52,8 @@ t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std:
 	t_window*                    window;
 	t_text_window*               text_window;
 	t_button*                    button;
-	// Chosen for the match, not proven: 2002 has 8 bytes in its frame here that nothing reads; the
-	// names are ours.
+	// Chosen for the match, not proven: the debug build has 8 bytes in its frame here that nothing
+	// reads; the names are ours.
 	int                          row;
 	int                          column;
 	t_cached_ptr<t_bitmap_group> materials = k_large_material_bitmaps.get();

@@ -178,19 +178,24 @@ void t_rational<t_type>::normalize()
 	}
 }
 
-inline int round_down(t_rational<int> const& value)
+// Evidence: in the debug build of battlefield these four stand among the instances of function
+// templates, behind next_iterator and prior_iterator, and numerator() and denominator() a round
+// behind them.
+template <class t_type>
+inline t_type round_down(t_rational<t_type> const& value)
 {
-	int result = value.numerator() / value.denominator();
+	t_type result = value.numerator() / value.denominator();
 
 	if (value.numerator() < 0 && value.numerator() % value.denominator() != 0)
 		result--;
 	return result;
 }
 
-inline int round_to_nearest(t_rational<int> const& value)
+template <class t_type>
+inline t_type round_to_nearest(t_rational<t_type> const& value)
 {
-	int result = value.numerator() / value.denominator();
-	int remainder = value.numerator() % value.denominator();
+	t_type result = value.numerator() / value.denominator();
+	t_type remainder = value.numerator() % value.denominator();
 
 	if (value.numerator() >= 0)
 	{
@@ -207,12 +212,14 @@ inline int round_to_nearest(t_rational<int> const& value)
 	return result;
 }
 
-inline int round_toward_zero(t_rational<int> const& value)
+template <class t_type>
+inline t_type round_toward_zero(t_rational<t_type> const& value)
 {
 	return value.numerator() / value.denominator();
 }
 
-inline int as(t_rational<int> const& value)
+template <class t_type>
+inline t_type as(t_rational<t_type> const& value)
 {
 	return value.numerator() / value.denominator();
 }

@@ -5,9 +5,9 @@
 
 #include <set>
 
-#include "caravan.h"
 #include "counted_ptr.h"
 
+class t_caravan;
 class t_town;
 
 class t_caravan_sorting_predicate

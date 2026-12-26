@@ -16,17 +16,22 @@ of the stock link, byte for byte.
 | Kind | What is told | How | What has to be found to drop it |
 | --- | --- | --- | --- |
 | `fold` | which one of several equal functions stays | the section of the copy that the original kept gets 0xFFFF as its number of source lines, and the copy of LINK looks at that number where its own comparison finds two functions equal | every function that LINK saw in the original and dropped: one more or fewer changes the choice everywhere ([objects by compiler](linked-objects.md)) |
-| `checksum` | which equal adjustors become one | they get the address in the original as checksum: one place, one number. LINK merges only what has the same checksum, and that of an adjustor depends on the one behind it | the order of the adjustors in `castle_gate`, `adventure_ai` and their neighbours, which follows from the keys of the classes ([the last step](../todos/last-step.md)) |
+| `checksum` | which equal adjustors become one | they get the address in the original as checksum: one place, one number. LINK merges only what has the same checksum, and that of an adjustor depends on the one behind it | the order of the adjustors in `adventure_ai`, `actor` and their neighbours, which follows from the keys of the classes ([the last step](../todos/last-step.md)) |
 | `text` | the order of the functions in an object | the sections of the object are written in another order, a function together with its exception parts | in the source of the unit: where a function is defined, and where an inline one is needed first |
 | `data` | the order of strings, tables, type information and the records of `throw` | the same | mostly the same, since these follow the functions that need them; for type information the keys of the classes |
 
 `homm4 link --forced fold,text` takes only some of them.
 
+Three of the four have an end: `checksum`, `text` and `data` go away with the last changes of the source. `fold` has one only if
+GameSpy's library is found as the developers had it. LINK chose with the whole list in hand, and four files of that library, whose
+functions stood in the list and were dropped, are unknown. Until then the choice among equal functions stays told, as in Heroes III.
+
 ## Its tables
 
 `config/forced` holds names and addresses, no code: `fold.tsv`, `checksum.tsv` and `order.tsv`. All three are generated, and
-`homm4 link --forced --write` makes them again from the objects of the last build. It links twice for that. Every change of a
-source can make a decision wrong. So the command says which ones are in doubt:
+`homm4 link --forced --write` makes them again from the objects of the last build. It links once, and a second time only if the
+order inside some object is another one than before. Every change of a source can make a decision wrong. So the command says which
+ones are in doubt:
 
 - **stale**: the object has no such function or table any more. The decision is left out.
 - **not needed**: the thing stands there by itself. For a choice among equal functions this does not show, since LINK's map lacks

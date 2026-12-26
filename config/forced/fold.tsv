@@ -22,7 +22,7 @@ rva	unit	name
 0x9170	abstract_adventure_map	?_Construct@std@@YAXPAVt_obj_info_vector_ptr_vector_ptr@t_object_info_array@?%c:\work\game\abstract_adventure_map.cpp@@ABV234@@Z
 0x96b0	abstract_adventure_map	?insert@?$vector@Ut_map_point_2d@@V?$allocator@Ut_map_point_2d@@@std@@@std@@QAEPAUt_map_point_2d@@PAU3@ABU3@@Z
 0x9860	abstract_adventure_map	?size@?$vector@Ut_map_point_2d@@V?$allocator@Ut_map_point_2d@@@std@@@std@@QBEIXZ
-0xb600	abstract_adventure_map	??0?$t_body@V?$vector@Ut_object_subimage_info@t_adventure_map_view_cell@@V?$allocator@Ut_object_subimage_info@t_adventure_map_view_cell@@@std@@@std@@@copy_on_write_ptr_details@@QAE@XZ
+0xb600	abstract_adventure_map	??0?$t_body@V?$vector@HV?$allocator@H@std@@@std@@@copy_on_write_ptr_details@@QAE@XZ
 0xb620	abstract_adventure_map	??0?$vector@Ut_object_subimage_info@t_adventure_map_view_cell@@V?$allocator@Ut_object_subimage_info@t_adventure_map_view_cell@@@std@@@std@@QAE@ABV?$allocator@Ut_object_subimage_info@t_adventure_map_view_cell@@@1@@Z
 0xb6d0	abstract_adventure_map	??1?$t_body@V?$vector@HV?$allocator@H@std@@@std@@@copy_on_write_ptr_details@@QAE@XZ
 0xc030	abstract_combat_creature	?belongs_to@t_abstract_target@@UBE_N_N@Z

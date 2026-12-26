@@ -19,7 +19,7 @@ What the copies have otherwise is only in the tables of the objects:
     checksum    LINK merges equal functions only if the compiler wrote the same checksum for them, and for an adjustor that depends on
                 the one behind it in the object. The adjustors of config/forced/checksum.tsv get their place in the original as checksum:
                 one place, one number.
-                To drop it: the order of the adjustors in castle_gate, adventure_ai and actor, which follows from where the compiler
+                To drop it: the order of the adjustors in adventure_ai, actor and their neighbours, which follows from where the compiler
                 had the classes in its memory (docs/matching/README.md)
     text        LINK lays the sections of an object as they stand in it. Those functions that stand elsewhere in the original go behind
                 another one of the same object (config/forced/order.tsv), with their exception parts.
@@ -36,9 +36,11 @@ from __future__ import annotations
 import hashlib
 import shutil
 import struct
+import time
 from bisect import bisect_right
 from collections import Counter, defaultdict
 from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import NamedTuple
 
@@ -129,6 +131,13 @@ def entries(unit: str, object_: coff.Coff) -> list[Entry]:
     return found
 
 
+@contextmanager
+def timed(what: str) -> Iterator[None]:
+    start = time.monotonic()
+    yield
+    print(f"[forced] {what}: {time.monotonic() - start:.0f} s", flush=True)
+
+
 def runtime() -> dict[str, Path]:
     """The libraries that have several equal functions of their own."""
     return {name: find_ci(toolchain(SPEC["toolchain"]["default"]) / "lib", f"{name}.lib") for name in RUNTIME}
@@ -174,7 +183,8 @@ def original_places(images: link_diff.Images) -> tuple[dict[Key, int], dict[Key,
 
 def decide() -> tuple[list[tuple], list[tuple]]:
     """The rows of fold.tsv, each function of the original that was several in our objects, or to which another one of ours is equal as far
-    as LINK can see; and those of checksum.tsv, all functions at the places where LINK merged more or less than in the original."""
+    as LINK can see; and those of checksum.tsv, all functions at the places where LINK merged more or less than in the original, unless the
+    objects of today are right there: the last `homm4 link` can be older than they are."""
     images = link_diff.Images(FOLDER.parent)
     written, shown, wrong = original_places(images)
     known: dict[Key, object] = shown | written          # later also the first of its equals, for what has no place there
@@ -233,7 +243,9 @@ def decide() -> tuple[list[tuple], list[tuple]]:
             _, kept = min(near, key=lambda pair: (pair[0] and "/" not in pair[1].unit,          # the tables have one name of the runtime's
                                                   *strange(pair[1], rva), not_there(pair[1], rva), pair[1].section))
             fold.append((rva, kept.unit, kept.name))
-    checksum = [(rva, entry.unit, entry.name) for rva in wrong for _, entry in at[rva]]
+    apart = {rva for equal in like.values() if len(there := {places[key] for key in equal if key in places}) > 1 for rva in there}
+    checksum = [(rva, entry.unit, entry.name) for rva in wrong if rva in apart or len({entry.own for _, entry in at[rva]}) > 1
+                for _, entry in at[rva]]
     return *([(f"{rva:#x}", unit, name) for rva, unit, name in sorted(rows)] for rows in (fold, checksum)),
 
 
@@ -431,17 +443,23 @@ def run(names: str, write: bool) -> int:
     kinds = tuple(filter(None, names.split(","))) or KINDS
     if strangers := set(kinds) - set(KINDS):
         raise SystemExit(f"[forced] no kind {' '.join(sorted(strangers))}; there are {' '.join(KINDS)}")
-    if write:                                   # the order needs an image that has every function where the original has it
-        for path, rows, head in zip((FOLD, CHECKSUMS), decide(), (FOLD_HEAD, CHECKSUM_HEAD)):
-            tsv.write(path, ["rva", "unit", "name"], rows, head)
-        prepare(("fold", "checksum"), Doubts())
-        if link()[0]:
-            raise SystemExit("[forced] LINK failed")
-        tsv.write(ORDER, ["rva", "unit", "section", "name", "behind", "was"], order(), ORDER_HEAD)
-        forced_page.write(list(tsv.read(ORDER)))
-    doubts = Doubts()
-    prepare(kinds, doubts)
-    code, said = link()
+    if write and set(kinds) != set(KINDS):
+        raise SystemExit("[forced] --write needs all kinds: the order comes from an image that has every function where the original has it")
+    if write:
+        with timed("choices and checksums"):
+            for path, rows, head in zip((FOLD, CHECKSUMS), decide(), (FOLD_HEAD, CHECKSUM_HEAD)):
+                tsv.write(path, ["rva", "unit", "name"], rows, head)
+    for again in (False, True) if write else (False,):          # a second link only if the first one shows another order than the table
+        doubts = Doubts()
+        prepare(kinds, doubts)
+        with timed("LINK"):
+            code, said = link()
+        if code or again or not write:
+            break
+        with timed("order"):
+            if not tsv.write(ORDER, ["rva", "unit", "section", "name", "behind", "was"], order(), ORDER_HEAD):
+                break
+            forced_page.write(list(tsv.read(ORDER)))
     (FOLDER / "heroes4.log").write_text(said + "\n")
     for line in said.splitlines()[:40]:
         print(f"[forced] {line}")

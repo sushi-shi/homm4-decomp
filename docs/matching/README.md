@@ -1074,7 +1074,8 @@ with `DATA_AT` and without any `va.h`; an empty file is enough for it.
 | `leech_impact()` of `mana_leech` | exact | 99.96 |
 | `create_garrison_window()` of `dialog_garrison` | 87.50 | exact |
 
-They do not agree on how many files the original's header read, so one of them still has another cause.
+They did not agree on how many files the original's header read, so one of them had another cause. It was `create_garrison_window()`:
+`creature_array_window.h` lacked the declaration of `set_disabled()`. Since it has it, both functions are exact with the file more.
 
 If a function resists and `homm4 vc6 flow` or `homm4 vc6 registers` names the state before it as the reason, a further header is one
 possible cause: it moves the places of the header's functions.

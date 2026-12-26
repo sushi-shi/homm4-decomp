@@ -564,6 +564,7 @@ moving one definition at a time in 18 units, and reading our debug object again:
 | the same, earlier with us | a header of ours has a structure or an inline function that it did not have in 2002. In `resource_dir` it is `t_resource_directory`, which only Complete has |
 | the destructor of an ordinary class, among the inline functions of the headers | it is written, `~t_a() {}`. The one that the compiler makes stands behind the function that needs it (`t_adventure_tile_texture`; `t_metatile_info` has none) |
 | one inline function behind the others of its class | it is defined behind the class (`t_discount_visitor::get_result`) |
+| what the compiler makes itself, such as an assignment, among the functions of a class | their bodies stand behind the class (`t_button`) |
 | two classes of one header the other way round | their order, with a declaration in front of the first (`t_scaled_animation_cache`, `t_pixel_format`) |
 | an inline function of a class of the source, in front of those of a header | the class had a header of its own, which was read first (`t_adv_obelisk_marker`) |
 | one member of a class template alone, such as `size` | an ordinary function calls it that does not call it with us. No header changes that |
@@ -1100,23 +1101,26 @@ copy, and the function moved to its next user. In the original it is a call, so 
   885 distances between classes made one after the other differ from the calculated ones by 89 bytes on the average, 104 more or less.
   So the templates of the handlers take what they took in the original, to about 2%.
   Taken out of our text one after the other, 50 of 136 handler classes are missed at 1 in 100, where one is expected by chance, and the
-  size of the hole is right to 1.6 KB in half of them. As we stand, 10 of the 195 steps are off at 1 in 100, where two are expected.
+  size of the hole is right to 1.6 KB in half of them. So it was found that `adventure_frame` needed `t_counted_ptr<t_adventure_frame>`
+  too early: four pointers that keep the frame alive are `t_counted_ptr<t_window>`. With them both open steps of that unit fit. In the
+  nine units with such steps 7 of 116 are off at 1 in 100 now, where one is expected.
   A deferred template stands in the order of its first use, so what is missing is used between these two lines of our text:
 
   | Unit | Between | The original has |
   | --- | --- | --- |
-  | `army_dialog` | `update_scroll_buttons` and `enemy_attack_handler` | 12.3 to 13.8 KB more |
-  | `adventure_frame` | `select_army` and `execute_learn_skill_cheat` | 3.6 to 4.6 KB more |
-  | `adventure_frame` | `new_expansion_campaign` and `system_menu` | 0.5 to 2.5 KB less |
-  | `dialog_caravan_view` | `close_clicked` and `selection_changed` | 2.6 to 8.7 KB more |
-  | `dialog_caravan_creation` | `caravan_creature_array_changed` and `location_clicked` | 1 to 9 KB more |
-  | `kingdom_overview_window` | `army_leader_double_clicked` and `army_list_scrollbar_move` | 1.5 to 4.6 KB more |
-  | `mana_leech` | the two handlers at the end of `begin_mana_leech` | 3.6 to 8.2 KB more |
-  | `battlefield` | the caches of the castles and `end_animation` | 0.5 to 2 KB more |
-  | `combat_creature` | inside of the handler for `show_angels` | 1.5 to 9.7 KB more |
-  | `attack` | inside of the handler for `start_stone_gaze` | 8.2 to 8.7 KB more |
+  | `army_dialog` | `update_scroll_buttons` and `enemy_attack_handler` | 12 to 14 KB more |
+  | `dialog_caravan_view` | `close_clicked` and `selection_changed` | 2.5 to 7 KB more |
+  | `dialog_caravan_creation` | `caravan_creature_array_changed` and `location_clicked` | 1.5 to 9 KB more |
+  | `mana_leech` | the two handlers at the end of `begin_mana_leech` | 4 to 8 KB more |
+  | `battlefield` | the caches of the castles and `end_animation` | 1 to 2.5 KB more |
+  | `combat_creature` | inside of the handler for `show_angels` | 2 to 9.5 KB more |
+  | `attack` | inside of the handler for `start_stone_gaze` | 8 to 8.5 KB more |
 
-  All amounts are modulo 16 KB. A handler of a new kind takes 4.2 to 4.5 KB.
+  All amounts are modulo 16 KB. A handler of a new kind takes 4.2 to 4.5 KB, but none is missing: the type information of 1.0,
+  1.1, 2.2, both programs 3.0 and the campaign editor has no class of handlers for these units that ours lacks. Those of 1.0 and 1.1
+  are the same classes with `__fastcall` functions. In the map of 2002 the same functions stand between the two ends of each step as
+  with us. So what is missing there has no name in any program. In `kingdom_overview_window` Complete has our distance, and only the
+  older editions and the add-ons have more: their text had more there.
   The same step in several units can be added up. From one `t_bound_handler` to the next the original has our distance to half a KB, in
   81 places of 50 units. Only the step from `t_pointer_cache<T>` to `t_abstract_cache<T>` is wrong for certain, in all units with it.
   Distances between headers cannot be used. Each of the ten pools may stand anywhere in its page, so behind 300 requests (some 10 KB)
@@ -1129,7 +1133,8 @@ copy, and the function moved to its next user. In the original it is a call, so 
   the order of includes leave no trace that the editions could show.
   Three places are open. One class of each pair was named much earlier, and it is not known in which header:
   `t_abstract_cache<T>` or `t_pointer_cache<T>`, where the cache is a local variable (`adv_object_strings`, `campaign_file_header`,
-  `combat_obstacle_placer`, `heroes4`); `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
+  `combat_obstacle_placer`, `heroes4`), and only named: the 27 units of 2002 with members of the two have them in our order, so no
+  header completes one of the classes earlier; `t_dialog_box_cache` or its base in `basic_dialog`; `t_abstract_bitmap<t_pixel_24>` or
   `t_memory_bitmap<t_pixel_24>` in `bitmap_raw`.
   The attribute of `??_R3` turns with it: where classes have `t_uncopyable` twice among their bases, at most one of a unit gets 5
   ("ambiguous") and the others get 1. Among `t_abstract_resource_cache_data<T>` and the classes derived from it that is the first one
@@ -1175,6 +1180,16 @@ copy, and the function moved to its next user. In the original it is a call, so 
 - **Two instances with equal bodies**: LINK keeps some functions of the one and some of the other. If each of the two groups is in
   order by itself, the source is right (`t_simple_adv_object_image_base` for 24 and 16 bits).
 - **An inline function behind the implicit destructor of its class** is defined behind the class, not in it (`t_combat::init`).
+- **The short functions of ordinary classes stand behind the class, too**, as `inline void t_button::enable(bool enabled)`. The
+  constructors, destructors and assignments that the compiler makes itself show it. In the map of 2002 they stand among the functions
+  of the class, each behind or in front of the body that first needs it, as between `t_button::enable` and `set_click_handler`. With
+  the bodies in the class they come after all of them. Both versions of the compiler do so. Compiled with the bodies of all headers
+  moved, the 546 units that 2002 has, too, put nine more functions where 2002 has them, and none elsewhere. That is proven for
+  `t_button`, `t_army_list_window`, `t_town_list_window`, `t_text_edit_window`, `t_combat_creature`, `t_creature_array_window`,
+  `t_adventure_object` and `t_ownable_continuous_event`; at all other classes nothing shows the difference. Virtual functions and
+  destructors stay in the class: moved, they put functions of four classes to wrong places (`t_client_dc`,
+  `t_compatible_dc`, `t_abstract_combat_ai_action`, `t_shroud_remover`). Constructors show nothing.
+  The release build is the same with either form, but for functions that depend on the number of names in front of them.
 - **A written `~t_class() {}` in the class** puts the destructor and `??_G` at the place of the class in its header; without it they
   stand behind the first function that needs them. The base of the inflating buffer has one. The place alone does not prove it where the
   class has virtual functions: a written destructor stores the table of its class first, so read the bytes. That store was missing in

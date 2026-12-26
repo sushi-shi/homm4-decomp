@@ -8,13 +8,13 @@
 VA(0x008a99d0, 0x1bc)
 t_skill_set const& get_possible_town_school_skills(t_town_type town_type)
 {
-	DATA(0x00ad03b0)
+	DATA_AT(0x00ad03b0)
 	static t_skill_set s_no_skills;
-	DATA(0x00ad03a8)
+	DATA_AT(0x00ad03a8)
 	static t_skill_set s_order_skills;
-	DATA(0x00ad03a0)
+	DATA_AT(0x00ad03a0)
 	static t_skill_set s_life_skills;
-	DATA(0x00ad03b9)
+	DATA_AT(0x00ad03b9)
 	static bool s_initialized = false;
 
 	if (!s_initialized)

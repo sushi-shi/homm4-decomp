@@ -5,7 +5,7 @@
 #include "enum_operators.h"
 #include "string_insensitive_compare.h"
 
-DATA(0x0098ad44)
+DATA_AT(0x0098ad44)
 extern char const* const k_link_type_keyword[k_link_type_count] = {
 	"none",
 	"player",

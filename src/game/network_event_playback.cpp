@@ -10,7 +10,7 @@
 
 namespace
 {
-	DATA(0x00ac00e8)
+	DATA_AT(0x00ac00e8)
 	t_external_string const k_text_cannot_act("cannot_act_during_remote_player_turn.error");
 }
 

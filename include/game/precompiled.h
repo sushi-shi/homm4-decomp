@@ -7,6 +7,10 @@
 #ifndef PRECOMPILED_H
 #define PRECOMPILED_H
 
+// Chosen for the match, not proven: <stddef.h>. <string> reads it anyway, so it brings no name. In
+// front it moves the streams' classes in the compiler's memory to where the type information of
+// adventure_ai has them. <iosfwd> or <utility> would do the same.
+#include <stddef.h>
 #include <string>
 
 // Evidence: this one is ours, not the original's. Here its macros move the

@@ -22,13 +22,13 @@
 #include "toggle_button.h"
 #include "town_properties.h"
 
-DATA(0x00abdc80)
+DATA_AT(0x00abdc80)
 static t_bitmap_group_cache    k_hire_hero_bitmaps("dialog.hire_hero");
-DATA(0x00abdc68)
+DATA_AT(0x00abdc68)
 static t_external_string const k_text_title("tavern.misc");
-DATA(0x00abdc50)
+DATA_AT(0x00abdc50)
 static t_external_string const k_text_male("tavern_male.text");
-DATA(0x00abdc38)
+DATA_AT(0x00abdc38)
 static t_external_string const k_text_female("tavern_female.text");
 
 VA(0x00743f40, 0x22e8)

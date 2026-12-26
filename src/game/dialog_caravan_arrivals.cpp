@@ -29,17 +29,17 @@
 
 #include <assert.h>
 
-DATA(0x00ab8650)
+DATA_AT(0x00ab8650)
 static t_button_cache k_move_to_garrison_button("button.move_caravan_to_garrison");
-DATA(0x00ab8640)
+DATA_AT(0x00ab8640)
 static t_button_cache k_move_to_visiting_button("button.move_caravan_to_visiting");
-DATA(0x00ab8628)
+DATA_AT(0x00ab8628)
 static t_external_string const k_text_title("caravan_arrivals.title");
-DATA(0x00ab8610)
+DATA_AT(0x00ab8610)
 static t_external_string const k_text_arrivals("caravan_arrivals.text");
-DATA(0x00ab85f8)
+DATA_AT(0x00ab85f8)
 static t_external_string const k_text_no_arrivals("caravan_arrivals.no_arrivals");
-DATA(0x00ab85f0)
+DATA_AT(0x00ab85f0)
 static t_bitmap_group_cache k_arrival_bitmaps("dialog.caravan_arrival");
 
 VA(0x00682b80, 0xf0)

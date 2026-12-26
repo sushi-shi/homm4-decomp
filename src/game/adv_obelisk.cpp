@@ -28,7 +28,7 @@ namespace
 	int const k_default_radius = 4;
 	int const k_decorative_crack = 6; // the place of "crack" in decorative_subtypes of adv_object_type.cpp
 
-	DATA(0x00a8f0cc)
+	DATA_AT(0x00a8f0cc)
 	t_object_registration<t_adv_obelisk> k_registration(k_adv_object_obelisk);
 }
 

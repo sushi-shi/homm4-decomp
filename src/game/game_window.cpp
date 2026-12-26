@@ -19,29 +19,29 @@
 int const k_drop_shadow_distance = 5;
 int const k_drop_shadow_opacity = 8;
 
-DATA(0x00abad00)
+DATA_AT(0x00abad00)
 int g_window_count;
 
-DATA(0x00abacfc)
+DATA_AT(0x00abacfc)
 static t_counted_ptr<t_help_balloon> g_help_balloon;
 
-DATA(0x00abacf8)
+DATA_AT(0x00abacf8)
 static t_counted_ptr<t_drag_object> g_drag_object;
 
-DATA(0x00abacf4)
+DATA_AT(0x00abacf4)
 static t_counted_ptr<t_window> g_main_window;
 
 // The last window of the list gets the events of the mouse.
-DATA(0x00abace8)
+DATA_AT(0x00abace8)
 static t_window_list g_mouse_windows;
 
-DATA(0x00abace4)
+DATA_AT(0x00abace4)
 static t_counted_ptr<t_window> g_modal_window = 0;
 
-DATA(0x00abacd8)
+DATA_AT(0x00abacd8)
 static t_window_list g_invalid_windows;
 
-DATA(0x00abacd0)
+DATA_AT(0x00abacd0)
 static t_counted_ptr<t_window> g_keyboard_focus;
 
 VA(0x0071e330, 0x295)

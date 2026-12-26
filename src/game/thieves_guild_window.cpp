@@ -26,15 +26,15 @@ namespace
 	t_bitmap_group_cache k_thieves_guild_bitmaps("dialog.thieves_guild");
 }
 
-DATA(0x00acf8d0)
+DATA_AT(0x00acf8d0)
 static t_external_string const k_text_title("thieves_guild_title.misc");
-DATA(0x00acf8b8)
+DATA_AT(0x00acf8b8)
 static t_external_string const k_text_introduction("thieves_guild_intro.misc");
-DATA(0x00acf8a0)
+DATA_AT(0x00acf8a0)
 static t_external_string const k_text_towns("thieves_guild_towns.misc");
-DATA(0x00acf888)
+DATA_AT(0x00acf888)
 static t_external_string const k_text_armies("thieves_guild_armies.misc");
-DATA(0x00acf870)
+DATA_AT(0x00acf870)
 static t_external_string const k_text_income("thieves_guild_income.misc");
 
 VA(0x00887b40, 0xe26)

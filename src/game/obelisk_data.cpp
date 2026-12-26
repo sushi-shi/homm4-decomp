@@ -10,7 +10,7 @@
 
 namespace
 {
-	DATA(0x0098d724)
+	DATA_AT(0x0098d724)
 	unsigned short const k_version = 0;
 }
 

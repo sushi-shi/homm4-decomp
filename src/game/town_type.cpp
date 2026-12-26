@@ -2,7 +2,7 @@
 
 #include "town_type.h"
 
-DATA(0x00996634)
+DATA_AT(0x00996634)
 extern char const* const k_town_keyword[k_town_type_count] = { "life", "order", "death", "chaos", "nature", "might" };
 
 // The town type with this keyword, or k_town_type_count if there is none.

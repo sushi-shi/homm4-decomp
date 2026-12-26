@@ -47,7 +47,7 @@ namespace
 	unsigned int const k_old_population_unit = 256; // of a creature
 
 	// The names of the models, by the creatures that live there.
-	DATA(0x009740d0)
+	DATA_AT(0x009740d0)
 	char const* const k_model_names[k_creature_count] = {
 		"Altar of Air",
 		"Altar of Light",
@@ -125,12 +125,12 @@ namespace
 		"",
 	};
 
-	DATA(0x00a4cc28)
+	DATA_AT(0x00a4cc28)
 	static int g_guard_experience[k_creature_level_count - 1] = {0, 166, 750, 2000}; // by the level of the creatures
 
-	DATA(0x00a8eff0)
+	DATA_AT(0x00a8eff0)
 	t_register_with_type<t_adv_dwelling> g_dwelling_registration(k_adv_object_creature_dwelling);
-	DATA(0x00a8efec)
+	DATA_AT(0x00a8efec)
 	t_object_registration<t_random_adv_dwelling> g_random_dwelling_registration(k_adv_object_random_creature_dwelling);
 
 	VA(0x0043bf70, 0x108)
@@ -157,9 +157,9 @@ namespace
 	{
 		assert(level > 0 && level <= k_creature_level_count);
 
-		DATA(0x00a8ef98)
+		DATA_AT(0x00a8ef98)
 		static std::vector<t_creature_type> creatures[k_creature_level_count];
-		DATA(0x00a8f000)
+		DATA_AT(0x00a8f000)
 		static bool is_initialized = false;
 
 		if (!is_initialized)
@@ -330,7 +330,7 @@ void t_adv_dwelling::process_new_day()
 
 namespace
 {
-	DATA(0x00a8ef80)
+	DATA_AT(0x00a8ef80)
 	t_external_string const k_text_no_room("no_room.dwelling");
 }
 

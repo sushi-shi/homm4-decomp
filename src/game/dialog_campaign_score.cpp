@@ -23,13 +23,13 @@
 
 static int const k_score_multiplier = 5;
 
-DATA(0x00ab8340)
+DATA_AT(0x00ab8340)
 static t_bitmap_group_cache const k_bitmaps("dialog.campaign_score");
-DATA(0x00ab8328)
+DATA_AT(0x00ab8328)
 static t_external_string const k_text_title("title.campaign_score");
-DATA(0x00ab8310)
+DATA_AT(0x00ab8310)
 static t_external_string const k_text_save_problem("high_score_save_problem.misc");
-DATA(0x00ab82f8)
+DATA_AT(0x00ab82f8)
 static t_external_string const k_text_average("average.campaign_score");
 
 VA(0x0067de50, 0x3c2)

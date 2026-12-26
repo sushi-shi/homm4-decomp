@@ -5,8 +5,7 @@ A clean file gives the same code, but Visual C++ 6.0 can write some functions of
 - The compiler writes the number of a statement's line into its intermediate code, in one byte up to 127 and in three from 128 on. With
   a precompiled header the place in that code decides which function comes first. A clean file is shorter, so statements that stand behind
   line 127 with us can stand in front of it there. It seldom shows: of 167 units only compressed_filter needs the empty lines.
-- va.h: its two macros take memory in the compiler, which takes some types in the order of their addresses. Only precompiled.h includes
-  it, and the units notice it there, too.
+- va.h: that precompiled.h reads one file more changes two functions, whatever the file contains (leech_impact, create_garrison_window).
 
     ours            clean               exact build
     | // comment    |                   |
@@ -23,9 +22,9 @@ from homm4.clean import comments
 #: The first number that takes three bytes.
 LONG = 128
 LINE = re.compile(r"[ \t]*#[ \t]*line[ \t]+(\d+)")
-#: The header of the claims, `VA(address, size)` and `DATA(address)`. Only the exact build has a copy, cmake/va.h.
+#: The header of the claims, `VA(address, size)` and `DATA_AT(address)`. Only the exact build has a copy, cmake/va.h.
 VA_H = re.compile(r'[ \t]*#[ \t]*include[ \t]*"va\.h"[ \t]*')
-CLAIM = re.compile(r"([ \t]*)(?:VA|DATA)\([^()\n]*\)[ \t]*")
+CLAIM = re.compile(r"([ \t]*)(?:VA|DATA_AT)\([^()\n]*\)[ \t]*")
 
 
 def code_lines(text: str) -> list[tuple[int, int, str]]:

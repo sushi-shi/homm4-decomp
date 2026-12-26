@@ -84,11 +84,11 @@ namespace
 		}
 	}
 
-	DATA(0x00ac165c)
+	DATA_AT(0x00ac165c)
 	t_object_registration<t_quest_gate> g_quest_gate_registration(k_adv_object_quest_gate);
-	DATA(0x00ac1658)
+	DATA_AT(0x00ac1658)
 	t_object_registration<t_quest_guard> g_quest_guard_registration(k_adv_object_quest_guard);
-	DATA(0x00ac1654)
+	DATA_AT(0x00ac1654)
 	t_object_registration<t_seers_hut> g_seers_hut_registration(k_adv_object_seers_hut);
 }
 

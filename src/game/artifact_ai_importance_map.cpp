@@ -4,7 +4,7 @@
 
 #include "streambuf_operators.h"
 
-DATA(0x0097b408)
+DATA_AT(0x0097b408)
 static unsigned short const k_artifact_map_version = 0;
 
 VA(0x005480b0, 0x213)

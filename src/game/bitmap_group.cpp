@@ -9,9 +9,9 @@
 #include "resource_traits.h"
 #include "streambuf_operators.h"
 
-DATA(0x0097d640)
+DATA_AT(0x0097d640)
 char const t_resource_traits<t_bitmap_group_24>::prefix[] = "layers";
-DATA(0x0097d648)
+DATA_AT(0x0097d648)
 char const t_resource_traits<t_bitmap_group_24>::extension[] = "psd";
 
 namespace

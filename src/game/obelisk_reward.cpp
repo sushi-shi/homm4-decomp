@@ -11,7 +11,7 @@
 
 namespace
 {
-	DATA(0x0098d8d8)
+	DATA_AT(0x0098d8d8)
 	unsigned short const k_version = 0;
 
 	VA(0x007c6e40, 0x1f3)

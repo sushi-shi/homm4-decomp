@@ -7,7 +7,7 @@
 
 namespace
 {
-	DATA(0x0098d960)
+	DATA_AT(0x0098d960)
 	t_char_ptr_pair const k_keywords[] = {
 		{ k_obstacle_autumn_tree, "autumn_tree" },
 		{ k_obstacle_black_rock, "black_rock" },

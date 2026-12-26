@@ -66,7 +66,7 @@ This prints each function whose score moved, and then what could not be compared
 ```
 
 The proposal comes from the place where the original has its reference. Check that the address holds what you
-think (`homm4 sema rva`), then write `DATA(0x00970358)` above the variable. Vendor data and what the compiler
+think (`homm4 sema rva`), then write `DATA_AT(0x00970358)` above the variable. Vendor data and what the compiler
 makes on its own get a row in `config/retail/names.tsv` instead.
 
 Then look at the first difference:
@@ -832,7 +832,7 @@ homm4 name-guess --control                                 # how good is the sea
 ```
 
 The names are built from the key, the words of the functions that read the variable and the usual words of the game, and stand in the
-order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA`
+order of their chance, which the search learns from the names of the debug build. It knows the variables of a `.cpp` with a `DATA_AT`
 line. Constants of headers, variables with `= 0` and those inside functions it does not know.
 
 **How often is the first name the right one?** Each name of the debug build is hidden in turn, and the search has to find it again in
@@ -1149,7 +1149,7 @@ as the second witness.
   hint, too: the original cannot have had what the compiler does not take.
 - `<windows.h>` needs `NOMINMAX`, since the game uses `std::numeric_limits<>::max()`.
 
-Our `precompiled.h` holds only what is proven, and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
+Our `precompiled.h` holds what is proven, `<stddef.h>` (below), and one header of ours: `va.h`, with the macros of the claims. Its guard and its macros take
 memory in the compiler, which writes the type information and the thunks
 [in the order of its addresses](#what-the-order-of-code-and-data-says). In the units they stood in front of most classes, where the
 original had nothing. In the precompiled header they move less, but not nothing: without the two macros 91 of the 656 objects have thunks
@@ -1157,10 +1157,16 @@ and type information in another order, and in nine of these one byte of the attr
 to the original the pairs of classes do not say: of the 1,900 pairs of thunks 937 stand right with `va.h` and 939 without, of the 321 of type
 information 214 and 208. No other file includes it. `main_menu` and `dialog_booty` read it as text, in front of everything.
 
-The cause is one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
-of the 91 units, all that were tried, are the same as without `va.h`. The compiler makes a name `DATA` itself at the first class of
+The cause was one name, `DATA`; the guard alone, or `VA` alone, does not do it. With `VA` and a macro `DATA_AT` in its place the objects of 24
+of the 91 units, all that were tried, are the same as without `va.h`, so the macro is called `DATA_AT` since 26 December 2026. The compiler makes a name `DATA` itself at the first class of
 a unit that needs it, and with our macro it is there already. That this is its own name of a segment is only a reading: `C1XX.DLL`
-has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`. The macro is renamed [at the freeze](../todos/last-step.md#the-steps).
+has the text beside `_DATA`, `CONST`, `_BSS` and `_TEXT`.
+
+`<stddef.h>` in front of `<string>` is chosen, not proven. In `adventure_ai` the type information of `basic_ofstream` stands behind that of
+`ios_base` in the original, and that of `basic_filebuf` behind `basic_streambuf`. The two bases are classes of `<string>`, so only their
+own place in the compiler's memory decides it: `basic_ios` has to begin 13,100 to 16,072 bytes behind the start, and `<string>` alone puts it in front of
+that. `<string>` reads `<stddef.h>` in any case; read first it brings no name and moves the rest by some hundred bytes. `<utility>`,
+`<iosfwd>`, `<math.h>`, `<memory>`, `<limits>` and `<functional>` do the same.
 
 That the header reads a file more is another matter, whatever the file contains: two functions have other code then. Compiled were 369 units,
 with `DATA_AT` and without any `va.h`; an empty file is enough for it.
@@ -1519,7 +1525,7 @@ kinds, and the unit's own source is the only file that they would stand in:
 | a few plain names that nobody uses: `#define`, `typedef`, `extern` | `#define q_1_name` | 29 of 31 times |
 | the same with a name that opens a scope, if nothing else helps: class, enum, template | `enum q_1_enum { q_1_value };` | 1 of 9 times: such a name also turns requests behind it |
 
-What does not move a class: comments, empty lines, `VA(...)` and `DATA(...)`, the length of a name (hardly), a header read again, a name
+What does not move a class: comments, empty lines, `VA(...)` and `DATA_AT(...)`, the length of a name (hardly), a header read again, a name
 that the unit knows already, a name in `precompiled.h` that neither the unit nor the compiler itself uses, and of the options `/W3`,
 `/FD`, `/Fd`, `/FR`, `/FAs`, `/Gy` and `/D`. What does: a new name of any kind, also of a parameter or a local variable; a statement in an inline function; an include more, or
 in another place; the folders of `INCLUDE`; `/MD` and `/Zi`.

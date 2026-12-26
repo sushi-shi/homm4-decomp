@@ -28,83 +28,83 @@
 
 #include <iostream>
 
-DATA(0x00987820)
+DATA_AT(0x00987820)
 char const* const k_difficulty_icon_names[k_difficulty_count] = { "easy", "normal", "hard", "expert", "impossible" };
-DATA(0x00987834)
+DATA_AT(0x00987834)
 char const* const k_difficulty_help_names[k_difficulty_count] =
 {
 	"difficulty_easy", "difficulty_normal", "difficulty_hard", "difficulty_expert", "difficulty_impossible"
 };
 
-DATA(0x00aba020)
+DATA_AT(0x00aba020)
 static t_bitmap_group_cache k_bitmaps("dialog.win");
-DATA(0x00aba018)
+DATA_AT(0x00aba018)
 static t_bitmap_group_cache g_difficulty_icons("icons.difficulty_60");
 
 namespace
 {
-DATA(0x00aba000)
+DATA_AT(0x00aba000)
 t_external_string const k_easy("easy.score");
-DATA(0x00ab9fe8)
+DATA_AT(0x00ab9fe8)
 t_external_string const k_normal("normal.score");
-DATA(0x00ab9fd0)
+DATA_AT(0x00ab9fd0)
 t_external_string const k_hard("hard.score");
-DATA(0x00ab9fb8)
+DATA_AT(0x00ab9fb8)
 t_external_string const k_expert("expert.score");
-DATA(0x00ab9fa0)
+DATA_AT(0x00ab9fa0)
 t_external_string const k_impossible("impossible.score");
-DATA(0x00ab9f88)
+DATA_AT(0x00ab9f88)
 t_external_string const k_town_title("town_title.score");
-DATA(0x00ab9f70)
+DATA_AT(0x00ab9f70)
 t_external_string const k_hero_title("hero_title.score");
-DATA(0x00ab9f58)
+DATA_AT(0x00ab9f58)
 t_external_string const k_exploration_title("exploration_title.score");
-DATA(0x00ab9f40)
+DATA_AT(0x00ab9f40)
 t_external_string const k_artifacts_title("artifacts_title.score");
-DATA(0x00ab9f28)
+DATA_AT(0x00ab9f28)
 t_external_string const k_quests_title("quests_title.score");
-DATA(0x00ab9f10)
+DATA_AT(0x00ab9f10)
 t_external_string const k_wealth_title("wealth_title.score");
-DATA(0x00ab9ef8)
+DATA_AT(0x00ab9ef8)
 t_external_string const k_army_size_title("army_size_title.score");
-DATA(0x00ab9ee0)
+DATA_AT(0x00ab9ee0)
 t_external_string const k_battles_won_title("battles_won_title.score");
-DATA(0x00ab9ec8)
+DATA_AT(0x00ab9ec8)
 t_external_string const k_time_title("time_title.score");
-DATA(0x00ab9eb0)
+DATA_AT(0x00ab9eb0)
 t_external_string const k_map_difficulty_title("map_difficulty_title.score");
-DATA(0x00ab9e98)
+DATA_AT(0x00ab9e98)
 t_external_string const k_player_difficulty_title("player_difficulty_title.score");
-DATA(0x00ab9e80)
+DATA_AT(0x00ab9e80)
 t_external_string const k_week("week.score");
-DATA(0x00ab9e68)
+DATA_AT(0x00ab9e68)
 t_external_string const k_battles_won("battle_won.score");
-DATA(0x00ab9e50)
+DATA_AT(0x00ab9e50)
 t_external_string const k_gold_value("gold_value.score");
-DATA(0x00ab9e38)
+DATA_AT(0x00ab9e38)
 t_external_string const k_army_value("army_value.score");
 // Dead in retail (never used).
-DATA(0x00ab9e20)
+DATA_AT(0x00ab9e20)
 t_external_string const k_resource_value("resource_value.score");
-DATA(0x00ab9e08)
+DATA_AT(0x00ab9e08)
 t_external_string const k_quests_completed("quests_completed.score");
-DATA(0x00ab9df0)
+DATA_AT(0x00ab9df0)
 t_external_string const k_artifacts_collected("artifacts_collected.score");
-DATA(0x00ab9dd8)
+DATA_AT(0x00ab9dd8)
 t_external_string const k_explored("explored.score");
-DATA(0x00ab9dc0)
+DATA_AT(0x00ab9dc0)
 t_external_string const k_towns_owned("towns_owned.score");
-DATA(0x00ab9da8)
+DATA_AT(0x00ab9da8)
 t_external_string const k_total("total.score");
-DATA(0x00ab9d90)
+DATA_AT(0x00ab9d90)
 t_external_string const k_rank("rank.score");
-DATA(0x00ab9d78)
+DATA_AT(0x00ab9d78)
 t_external_string const k_name("name.score");
-DATA(0x00ab9d60)
+DATA_AT(0x00ab9d60)
 t_external_string const k_cheater("cheater.misc");
 }
 
-DATA(0x00ab9cf8)
+DATA_AT(0x00ab9cf8)
 static t_external_string const k_text_difficulty[k_difficulty_count] =
 {
 	k_easy,
@@ -143,7 +143,7 @@ t_text_window* t_score_dialog::add_text(std::string const& text, std::string con
 	return window;
 }
 
-DATA(0x00ab9ce0)
+DATA_AT(0x00ab9ce0)
 static t_external_string const k_text_save_problem("high_score_save_problem.misc");
 
 VA(0x006f51d0, 0x2ca)
@@ -330,7 +330,7 @@ void t_score_dialog::create_text()
 	}
 }
 
-DATA(0x00ab9cc8)
+DATA_AT(0x00ab9cc8)
 static t_external_string const k_text_title("title.score");
 
 VA(0x006f7bc0, 0x346)

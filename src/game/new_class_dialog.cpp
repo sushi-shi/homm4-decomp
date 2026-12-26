@@ -20,7 +20,7 @@
 
 namespace
 {
-	DATA(0x00ac0240)
+	DATA_AT(0x00ac0240)
 	t_external_string const k_text_new_class("hero_new_class_text.misc");
 }
 

@@ -33,27 +33,27 @@
 namespace
 {
 
-DATA(0x00ab82e8)
+DATA_AT(0x00ab82e8)
 int g_old_music_volume = 0; // before the dialog has made the music quieter
 
-DATA(0x00a659fc)
+DATA_AT(0x00a659fc)
 char const* k_map_size_keywords[] = {"small_map", "medium_map", "large_map", "extra_large_map"};
-DATA(0x00a65a0c)
+DATA_AT(0x00a65a0c)
 char const* k_map_size_icon_names[] = {"small", "medium", "large", "x_large"};
 
 } // namespace
 
-DATA(0x00ab82d8)
+DATA_AT(0x00ab82d8)
 static t_bitmap_group_cache k_campaign_bitmaps("dialog.campaign");
-DATA(0x00ab82d0)
+DATA_AT(0x00ab82d0)
 static t_bitmap_group_cache k_epilogue_bitmaps("dialog.campaign_epilogue");
-DATA(0x00ab82c8)
+DATA_AT(0x00ab82c8)
 static t_bitmap_group_cache k_difficulty_icons("icons.difficulty_60");
-DATA(0x00ab82c0)
+DATA_AT(0x00ab82c0)
 static t_bitmap_group_cache k_map_size_icons("icons.map_size");
-DATA(0x00ab82a8)
+DATA_AT(0x00ab82a8)
 extern t_external_string const k_text_guards_move("guards_move.shared");
-DATA(0x00ab8290)
+DATA_AT(0x00ab8290)
 extern t_external_string const k_text_guards_dont_move("guards_dont_move.shared");
 
 static int const k_label_font_size = 16;
@@ -223,9 +223,9 @@ t_screen_point t_scenario_dialog::find_location(std::string const& name) const
 	return layer->get_rect().top_left();
 }
 
-DATA(0x00ab8150)
+DATA_AT(0x00ab8150)
 static t_external_string const k_text_begin("begin");
-DATA(0x00ab8138)
+DATA_AT(0x00ab8138)
 static t_external_string const k_text_play_map("play_map"); // Dead in retail (never used)
 
 VA(0x00679530, 0x92d)
@@ -407,11 +407,11 @@ void t_scenario_dialog::create_text()
 	}
 }
 
-DATA(0x00ab8120)
+DATA_AT(0x00ab8120)
 static t_external_string const k_text_campaign_info("campaign_info.campaign");
-DATA(0x00ab8108)
+DATA_AT(0x00ab8108)
 static t_external_string const k_text_scenario_info("scenario_info.campaign");
-DATA(0x00ab80f0)
+DATA_AT(0x00ab80f0)
 static t_external_string const k_text_scenario_details("scenario_details.campaign");
 
 // Retail bug: set_music_volume writes the quieter music into the configuration too. If the game
@@ -468,13 +468,13 @@ void t_scenario_dialog::initialize()
 	}
 }
 
-DATA(0x00ab80d8)
+DATA_AT(0x00ab80d8)
 static t_external_string const k_text_win_condition("win_condition.campaign");
-DATA(0x00ab80c0)
+DATA_AT(0x00ab80c0)
 static t_external_string const k_text_loss_condition("loss_condition.campaign");
-DATA(0x00ab80a8)
+DATA_AT(0x00ab80a8)
 static t_external_string const k_text_map_difficulty("map_difficulty.campaign");
-DATA(0x00ab8090)
+DATA_AT(0x00ab8090)
 static t_external_string const k_text_carryover("carryover.campaign");
 
 VA(0x0067c010, 0x447)

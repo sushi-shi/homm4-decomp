@@ -919,7 +919,7 @@ static t_artifact_effect* get_demonary(int amount)
 VA(0x00659450, 0x5526)
 static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 {
-	DATA(0x00ab7518)
+	DATA_AT(0x00ab7518)
 	static t_artifact_trait<t_artifact_type> const k_definitions[] = {
 		t_artifact_trait<t_artifact_type>(k_artifact_adamantine_armor, get_armor(500)),
 		t_artifact_trait<t_artifact_type>(k_artifact_adamantine_shield, get_shield(50)),
@@ -1274,9 +1274,9 @@ static t_artifact_trait<t_artifact_type> const* get_definitions(int& count)
 
 t_artifact_effect_list const& get_effects(t_artifact_type artifact)
 {
-	DATA(0x00ab6590)
+	DATA_AT(0x00ab6590)
 	static t_artifact_effect_list effects[k_artifact_type_count];
-	DATA(0x00ab7f45)
+	DATA_AT(0x00ab7f45)
 	static bool initialized = false;
 
 	if (!initialized)
@@ -1292,10 +1292,10 @@ t_artifact_effect_list const& get_effects(t_artifact_type artifact)
 }
 
 // The level of the artifact for each level of its spell.
-DATA(0x00985814)
+DATA_AT(0x00985814)
 static t_artifact_level const k_scroll_levels[] = {
 	k_artifact_treasure, k_artifact_treasure, k_artifact_minor, k_artifact_major, k_artifact_major};
-DATA(0x00985828)
+DATA_AT(0x00985828)
 static t_artifact_level const k_parchment_levels[] = {
 	k_artifact_treasure, k_artifact_treasure, k_artifact_treasure, k_artifact_minor, k_artifact_minor};
 
@@ -1491,7 +1491,7 @@ static t_trait_base get_enchanter_ability()
 VA(0x00664a20, 0xa3a)
 static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
 {
-	DATA(0x00ab63d0)
+	DATA_AT(0x00ab63d0)
 	static t_artifact_trait<t_hero_class> const k_class_definitions[] = {
 		t_artifact_trait<t_hero_class>(k_hero_class_general, get_morale(1)),
 		t_artifact_trait<t_hero_class>(k_hero_class_field_marshal, get_damage(10)),
@@ -1546,9 +1546,9 @@ static t_artifact_trait<t_hero_class> const* get_class_definitions(int& count)
 
 t_artifact_effect_list const& get_class_effects(t_hero_class hero_class)
 {
-	DATA(0x00ab60c8)
+	DATA_AT(0x00ab60c8)
 	static t_artifact_effect_list class_effects[k_hero_class_count];
-	DATA(0x00ab7f46)
+	DATA_AT(0x00ab7f46)
 	static bool class_initialized = false;
 
 	if (!class_initialized)

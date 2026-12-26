@@ -15,7 +15,7 @@
 static int const k_hero_portrait_count = 312;
 
 // The number of the file, which is the alignment, and the name of the image in it.
-DATA(0x00989ad8)
+DATA_AT(0x00989ad8)
 static t_char_ptr_pair const k_portraits[k_hero_portrait_count] =
 {
 	{ 3, "aidan" },
@@ -333,7 +333,7 @@ static t_char_ptr_pair const k_portraits[k_hero_portrait_count] =
 };
 
 // The portraits that came with the first addition.
-DATA(0x00a6e730)
+DATA_AT(0x00a6e730)
 static char const* k_gathering_storm_portraits[] =
 {
 	"bohb",
@@ -344,7 +344,7 @@ static char const* k_gathering_storm_portraits[] =
 };
 
 // The portraits that came with the second addition.
-DATA(0x00a6e744)
+DATA_AT(0x00a6e744)
 static char const* k_winds_of_war_portraits[] =
 {
 	"spazz_maticus",
@@ -356,7 +356,7 @@ static char const* k_winds_of_war_portraits[] =
 
 namespace
 {
-	DATA(0x00abd698)
+	DATA_AT(0x00abd698)
 	t_bitmap_group_cache g_bitmap_cache[] =
 	{
 		t_bitmap_group_cache("portraits.life.52"),
@@ -367,7 +367,7 @@ namespace
 		t_bitmap_group_cache("portraits.might.52")
 	};
 
-	DATA(0x00abd668)
+	DATA_AT(0x00abd668)
 	t_bitmap_group_cache g_bitmap_82_cache[] =
 	{
 		t_bitmap_group_cache("portraits.life.82"),
@@ -379,14 +379,14 @@ namespace
 	};
 }
 
-DATA(0x00abd648)
+DATA_AT(0x00abd648)
 static t_bitmap_pool g_small_portraits(g_bitmap_cache, k_portraits, k_portraits + k_hero_portrait_count);
-DATA(0x00abd628)
+DATA_AT(0x00abd628)
 static t_bitmap_pool g_large_portraits(g_bitmap_82_cache, k_portraits, k_portraits + k_hero_portrait_count);
-DATA(0x00abd600)
+DATA_AT(0x00abd600)
 static std::bitset<k_hero_portrait_count> g_available_portraits;
 // Evidence: it lies in .bss in front of the variables of get_dead_portrait.
-DATA(0x00abd6c8)
+DATA_AT(0x00abd6c8)
 static bool g_available_portraits_are_known = false;
 
 VA(0x0073bac0, 0x10)
@@ -412,9 +412,9 @@ int get_hero_portrait_count()
 VA(0x0073bb30, 0x10d)
 t_cached_ptr<t_bitmap_layer> get_dead_portrait(int size)
 {
-	DATA(0x00abd6cc)
+	DATA_AT(0x00abd6cc)
 	static int portrait_id = 0;
-	DATA(0x00abd6d0)
+	DATA_AT(0x00abd6d0)
 	static bool is_found = false;
 
 	if (!is_found)

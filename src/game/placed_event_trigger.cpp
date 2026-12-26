@@ -12,9 +12,9 @@ namespace
 {
 	int const k_map_version = 1;
 
-	DATA(0x00ac1340)
+	DATA_AT(0x00ac1340)
 	t_object_registration<t_placed_event_trigger>    g_placed_event_trigger_registration(k_adv_object_event_trigger);
-	DATA(0x00ac133c)
+	DATA_AT(0x00ac133c)
 	t_object_registration<t_adv_object_pandoras_box> g_pandoras_box_registration(k_adv_object_pandoras_box);
 }
 

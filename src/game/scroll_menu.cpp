@@ -15,7 +15,7 @@
 #include "standard_fonts.h"
 #include "text_window.h"
 
-DATA(0x00ac3b28)
+DATA_AT(0x00ac3b28)
 static t_bitmap_group_cache const k_scroll_menu_bitmaps("scroll_menu");
 
 int const k_animation_step = 40; // the height that each frame of the animation adds

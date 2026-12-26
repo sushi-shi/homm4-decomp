@@ -30,79 +30,79 @@
 #include <set>
 #include <vector>
 
-DATA(0x0097a7a0)
+DATA_AT(0x0097a7a0)
 float const k_ai_creature_value_modifier = 1.0f;
 
-DATA(0x0097a7a4)
+DATA_AT(0x0097a7a4)
 int const k_ai_mine_value_multiplier = 3;
 
-DATA(0x0097a7a8)
+DATA_AT(0x0097a7a8)
 static float const k_value_of_experience = 0.001f;
 
-DATA(0x0097a7ac)
+DATA_AT(0x0097a7ac)
 static float const k_value_of_morale = 0.07f;
 
-DATA(0x0097a7b0)
+DATA_AT(0x0097a7b0)
 static float const k_value_of_luck = 0.25f;
 
 // The tables have one number for each mastery.
-DATA(0x0097a7b4)
+DATA_AT(0x0097a7b4)
 static float const k_tactics_values[k_skill_mastery_count] = { 0.2f, 0.4f, 0.6f, 0.8f, 1.0f };
 
-DATA(0x0097a7c8)
+DATA_AT(0x0097a7c8)
 static float const k_value_of_ranged_attack = 0.3f;
 
 // The spell that stands for all spells of an alignment.
-DATA(0x0097a7cc)
+DATA_AT(0x0097a7cc)
 static t_spell const k_generic_spells[5] = {
 	k_spell_holy_word, k_spell_magic_fist, k_spell_poison, k_spell_firebreathing, k_spell_strength
 };
 
-DATA(0x0097a7e0)
+DATA_AT(0x0097a7e0)
 static float const k_minimum_magic_value = 0.05f; // magic counts at least this part of the army
 
-DATA(0x0097a7e4)
+DATA_AT(0x0097a7e4)
 static float const k_necromancy_values[k_skill_mastery_count] = { 0.1f, 0.04545f, 0.04347f, 0.04166f, 0.04f };
 
-DATA(0x0097a7f8)
+DATA_AT(0x0097a7f8)
 static float const k_charm_values[k_skill_mastery_count] = { 0.15f, 0.04347f, 0.04166f, 0.04f, 0.03846f };
 
-DATA(0x0097a80c)
+DATA_AT(0x0097a80c)
 static float const k_resurrection_values[k_skill_mastery_count] = { 0.2f, 0.08333f, 0.07692f, 0.03571f, 0.03448f };
 
-DATA(0x0097a820)
+DATA_AT(0x0097a820)
 static float const k_combat_values[k_skill_mastery_count] = { 1.045f, 0.349f, 0.503f, 0.303f, 0.3f };
 
-DATA(0x0097a834)
+DATA_AT(0x0097a834)
 static float const k_scouting_values[k_skill_mastery_count] = { 0.03f, 0.048f, 0.065f, 0.06f, 0.065f };
 
-DATA(0x0097a848)
+DATA_AT(0x0097a848)
 static float const k_toughness_values[k_skill_mastery_count] = { 0.25f, 0.165f, 0.25f, 0.165f, 0.25f };
 
-DATA(0x0097a85c)
+DATA_AT(0x0097a85c)
 static float const k_resistance_values[k_skill_mastery_count] = { 0.1f, 0.045f, 0.052f, 0.024f, 0.048f };
 
-DATA(0x0097a870)
+DATA_AT(0x0097a870)
 static float const k_pathfinding_values[k_skill_mastery_count] = { 0.125f, 0.15f, 0.2f, 0.2f, 0.2f };
 
-DATA(0x0097a884)
+DATA_AT(0x0097a884)
 static float const k_seamanship_values[k_skill_mastery_count] = { 0.125f, 0.15f, 0.2f, 0.2f, 0.2f };
 
-DATA(0x0097a898)
+DATA_AT(0x0097a898)
 static int const   k_stealth_values[k_skill_mastery_count] = { 155, 155, 129, 181, 621 };
 
-DATA(0x0097a8ac)
+DATA_AT(0x0097a8ac)
 static int const   k_estates_values[k_skill_mastery_count] = { 700, 1050, 1400, 1750, 2100 };
 
-DATA(0x0097a8c0)
+DATA_AT(0x0097a8c0)
 static float const k_charm_maximums[k_skill_mastery_count] = { 60, 120, 180, 240, 300 };
 
 // Retail bug: Advanced has the number of Basic. The game raises undead for 80 there, see
 // k_necromancy_limits.
-DATA(0x0097a8d4)
+DATA_AT(0x0097a8d4)
 static float const k_necromancy_maximums[k_skill_mastery_count] = { 40, 40, 120, 160, 200 };
 
-DATA(0x0097a8e8)
+DATA_AT(0x0097a8e8)
 static float const k_value_of_normal_melee = 0.05f;
 
 bool ai_is_hero_ranged(t_hero const* hero)
@@ -530,7 +530,7 @@ float ai_value_of_combat_increase(t_hero const* hero, t_skill_mastery mastery)
 
 float ai_value_of_archery_increase(t_hero const* hero, t_skill_mastery mastery)
 {
-	DATA(0x00a542b4)
+	DATA_AT(0x00a542b4)
 	static float values[k_skill_mastery_count] = { 0.25f, 0.165f, 0.25f, 0.165f, k_value_of_ranged_attack };
 
 	return hero->ai_value() * values[mastery];

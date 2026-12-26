@@ -6,7 +6,7 @@
 
 namespace
 {
-	DATA(0x00a97e74)
+	DATA_AT(0x00a97e74)
 	t_object_registration<t_adv_ocean_bottle> const k_registration(k_adv_object_ocean_bottle);
 }
 

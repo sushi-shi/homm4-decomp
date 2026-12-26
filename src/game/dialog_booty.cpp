@@ -30,12 +30,12 @@
 
 #include "debug_message.h"
 
-DATA(0x00ab8060)
+DATA_AT(0x00ab8060)
 static t_button_cache k_item_frame("button.frame_44");
 
 namespace
 {
-DATA(0x00ab8070)
+DATA_AT(0x00ab8070)
 t_bitmap_group_cache k_bitmaps("dialog.booty");
 
 // Keeps the dialog as long as an artifact hangs on the mouse.
@@ -129,7 +129,7 @@ bool t_booty_answer_listener::process_message(t_counted_ptr<t_network_message> m
 //     3  . # # # .
 //     4  . # # # #
 //     5  # # # # #
-DATA(0x00985bd0)
+DATA_AT(0x00985bd0)
 static bool const k_place_used[t_dialog_booty::k_max_display][t_dialog_booty::k_max_display] = {
 	{ false, false, true, false, false }, { false, true, false, true, false }, { false, true, true, true, false },
 	{ false, true, true, true, true },    { true, true, true, true, true }

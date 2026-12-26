@@ -35,75 +35,75 @@
 static int const k_max_chat_lines = 100;
 static int const k_turn_limit_count = 11;
 
-DATA(0x009873f8)
+DATA_AT(0x009873f8)
 static int const k_turn_minutes[k_turn_limit_count] = { 1, 2, 4, 6, 8, 10, 15, 20, 25, 30, 0 };
 
-DATA(0x00ab9a68)
+DATA_AT(0x00ab9a68)
 static t_button_cache const k_kick_button("button.multiplayer.setup.kick");
-DATA(0x00ab9a60)
+DATA_AT(0x00ab9a60)
 static t_bitmap_group_cache const k_bitmaps("dialog.multiplayer.setup");
-DATA(0x00ab9a58)
+DATA_AT(0x00ab9a58)
 static t_bitmap_group_cache const k_difficulty_icons("icons.difficulty_60");
-DATA(0x00ab9a48)
+DATA_AT(0x00ab9a48)
 static t_button_cache const k_left_button("button.multiplayer.setup.leftarrow");
-DATA(0x00ab9a38)
+DATA_AT(0x00ab9a38)
 static t_button_cache const k_right_button("button.multiplayer.setup.rightarrow");
-DATA(0x00ab9a28)
+DATA_AT(0x00ab9a28)
 static t_button_cache const k_guards_button("button.multiplayer.setup.roaming");
-DATA(0x00ab9a18)
+DATA_AT(0x00ab9a18)
 static t_button_cache const k_large_button("large_button");
-DATA(0x00ab9a00)
+DATA_AT(0x00ab9a00)
 static t_external_string const k_text_win_condition("new_map_win_condition.misc");
-DATA(0x00ab99e8)
+DATA_AT(0x00ab99e8)
 static t_external_string const k_text_loss_condition("new_map_loss_condition.misc");
-DATA(0x00ab99d0)
+DATA_AT(0x00ab99d0)
 static t_external_string const k_text_guards_move("guards_move.shared");
-DATA(0x00ab99b8)
+DATA_AT(0x00ab99b8)
 static t_external_string const k_text_guards_dont_move("guards_dont_move.shared");
-DATA(0x00ab99a0)
+DATA_AT(0x00ab99a0)
 static t_external_string const k_text_begin("multiplayer_setup_begin");
-DATA(0x00ab9988)
+DATA_AT(0x00ab9988)
 static t_external_string const k_text_cancel("multiplayer_setup_cancel");
-DATA(0x00ab9970)
+DATA_AT(0x00ab9970)
 static t_external_string const k_text_exit("multiplayer_setup_exit");
-DATA(0x00ab9958)
+DATA_AT(0x00ab9958)
 static t_external_string const k_text_name("Name.new_game");
 // Dead in retail (never used).
-DATA(0x00ab9940)
+DATA_AT(0x00ab9940)
 static t_external_string const k_text_human("Human.new_game");
 // Dead in retail (never used).
-DATA(0x00ab9928)
+DATA_AT(0x00ab9928)
 static t_external_string const k_text_color("Color.new_game");
-DATA(0x00ab9910)
+DATA_AT(0x00ab9910)
 static t_external_string const k_text_ready("multiplayer_setup_ready");
-DATA(0x00ab98f8)
+DATA_AT(0x00ab98f8)
 static t_external_string const k_text_team("new_map_team.misc");
 // Dead in retail (never used).
-DATA(0x00ab98e0)
+DATA_AT(0x00ab98e0)
 static t_external_string const k_text_difficulty("new_map_difficulty.misc");
-DATA(0x00ab98c8)
+DATA_AT(0x00ab98c8)
 static t_external_string const k_text_alignment("Alignment.new_game");
-DATA(0x00ab98b0)
+DATA_AT(0x00ab98b0)
 static t_external_string const k_text_minutes("multiplayer_setup_minutes");
-DATA(0x00ab9898)
+DATA_AT(0x00ab9898)
 static t_external_string const k_text_minute("multiplayer_setup_minute");
-DATA(0x00ab9880)
+DATA_AT(0x00ab9880)
 static t_external_string const k_text_no_time_limit("multiplayer_setup_no_time_limit");
 // Dead in retail (never used).
-DATA(0x00ab9868)
+DATA_AT(0x00ab9868)
 static t_external_string const k_text_direct_connection("main_menu_direct_connect_game");
-DATA(0x00ab9850)
+DATA_AT(0x00ab9850)
 static t_external_string const k_text_computer("multiplayer_host_computer");
-DATA(0x00ab9838)
+DATA_AT(0x00ab9838)
 static t_external_string const k_text_ip_message("multiplayer_setup_ip_message");
-DATA(0x00ab9820)
+DATA_AT(0x00ab9820)
 static t_external_string const k_text_host_dropped("multiplayer_setup_host_dropped");
-DATA(0x00ab9808)
+DATA_AT(0x00ab9808)
 static t_external_string const k_text_kicked("multiplayer_setup_kicked");
-DATA(0x00ab97f0)
+DATA_AT(0x00ab97f0)
 static t_external_string const k_text_password("multiplayer_password_protect_save_files");
 
-DATA(0x00ab9a74)
+DATA_AT(0x00ab9a74)
 static int const k_turn_times[k_turn_limit_count] = {
 	k_turn_minutes[0] * 60000, k_turn_minutes[1] * 60000, k_turn_minutes[2] * 60000,  k_turn_minutes[3] * 60000,
 	k_turn_minutes[4] * 60000, k_turn_minutes[5] * 60000, k_turn_minutes[6] * 60000,  k_turn_minutes[7] * 60000,

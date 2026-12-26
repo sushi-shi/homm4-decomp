@@ -96,7 +96,7 @@ t_town_type t_abstract_combat_creature::get_alignment() const
 	return m_creature_stack->get_alignment();
 }
 
-DATA(0x00a8d800)
+DATA_AT(0x00a8d800)
 static t_artifact const k_no_artifact;
 
 // Summoned creatures have no artifacts.

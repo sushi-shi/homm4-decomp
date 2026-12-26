@@ -11,11 +11,11 @@
 
 #include <assert.h>
 
-DATA(0x00ab9388)
+DATA_AT(0x00ab9388)
 static t_bitmap_group_cache const k_bitmaps("dialog.load_game");
-DATA(0x00ab9370)
+DATA_AT(0x00ab9370)
 static t_external_string const k_text_load_game("load_game.dialog");
-DATA(0x00ab9358)
+DATA_AT(0x00ab9358)
 static t_external_string const k_text_load("Load.dialog");
 
 VA(0x006bf890, 0x36e)

@@ -127,7 +127,7 @@ def unclaimed(sites: dict[str, list]) -> None:
         lines, shown = code[path].split("\n"), scan.texts()[path].split("\n")
         for at in (number for number, line in enumerate(lines) if line.startswith("{")):
             top = at
-            while top and lines[top - 1].strip() and not re.match(r"\s*(VA|DATA)\(|.*[;{}]$|#", lines[top - 1]):
+            while top and lines[top - 1].strip() and not re.match(r"\s*(VA|DATA_AT)\(|.*[;{}]$|#", lines[top - 1]):
                 top -= 1
             head = re.match(r"(?!inline|static inline|template|namespace|struct|class|enum|union)[^(=]*?((\w+)::)?(\w+)\(",
                             " ".join(lines[top:at]))
@@ -152,7 +152,7 @@ def several(rows: list[tuple], what) -> list[list[tuple]]:
 
 def claimed(file: str, line: int) -> bool:
     """The declaration has an address of its own in the game: a claim stands right above it."""
-    return line > 1 and re.match(r"\s*(VA|DATA)\(", scan.texts()[ROOT / file].split("\n")[line - 2]) is not None
+    return line > 1 and re.match(r"\s*(VA|DATA_AT)\(", scan.texts()[ROOT / file].split("\n")[line - 2]) is not None
 
 
 @cache

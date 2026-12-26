@@ -31,7 +31,7 @@
 #include <iostream>
 
 // By the size of the map and the difficulty that the player chose.
-DATA(0x009910c0)
+DATA_AT(0x009910c0)
 static int const k_player_difficulty_percent[k_map_size_count][k_difficulty_count] =
 {
 	{  50, 100, 200, 400, 750 },
@@ -42,21 +42,21 @@ static int const k_player_difficulty_percent[k_map_size_count][k_difficulty_coun
 
 namespace
 {
-	DATA(0x00a7a2a8)
+	DATA_AT(0x00a7a2a8)
 	int k_map_difficulty_score_percentages[k_difficulty_count] = { 50, 75, 100, 125, 150 };
 }
 
-DATA(0x00991110)
+DATA_AT(0x00991110)
 static int const k_maximum_town_score = 120;
-DATA(0x00991114)
+DATA_AT(0x00991114)
 static int const k_points_per_town[k_map_size_count] = { 30, 15, 10, 10 };
 
-DATA(0x00991124)
+DATA_AT(0x00991124)
 static int const k_maximum_quest_score = 96;
-DATA(0x00991128)
+DATA_AT(0x00991128)
 static int const k_points_per_quest[k_map_size_count] = { 48, 24, 12, 8 };
 
-DATA(0x00991138)
+DATA_AT(0x00991138)
 static int const k_maximum_artifact_score = 76;
 
 enum t_artifact_points_column
@@ -69,7 +69,7 @@ enum t_artifact_points_column
 	k_points_column_count
 };
 
-DATA(0x0099113c)
+DATA_AT(0x0099113c)
 static int const k_artifact_points[k_map_size_count][k_points_column_count] =
 {
 	{ 10, 20, 40, 76, 76 },
@@ -80,30 +80,30 @@ static int const k_artifact_points[k_map_size_count][k_points_column_count] =
 
 // For the level of the strongest hero. A map of the largest size with an underground
 // counts as one size more.
-DATA(0x0099118c)
+DATA_AT(0x0099118c)
 static int const k_maximum_hero_score = 76;
-DATA(0x00991190)
+DATA_AT(0x00991190)
 static int const k_free_hero_levels[k_map_size_count + 1] = { 3, 4, 5, 6, 7 };
-DATA(0x009911a4)
+DATA_AT(0x009911a4)
 static int const k_points_per_hero_level[k_map_size_count + 1] = { 10, 6, 5, 3, 2 };
 
-DATA(0x009911b8)
+DATA_AT(0x009911b8)
 static int const k_maximum_battle_score = 72;
 
-DATA(0x009911bc)
+DATA_AT(0x009911bc)
 static int const k_maximum_wealth_score = 48;
-DATA(0x009911c0)
+DATA_AT(0x009911c0)
 static float const k_points_per_gold[k_map_size_count] = { 0.002f, 0.001f, 0.0005f, 0.00025f };
 
-DATA(0x009911d0)
+DATA_AT(0x009911d0)
 static int const k_maximum_army_score = 24;
-DATA(0x009911d4)
+DATA_AT(0x009911d4)
 static float const k_points_per_army_value[k_map_size_count] = { 0.001f, 0.0005f, 0.00025f, 0.000125f };
 
 // For the first periods of time; the length of a period in weeks depends on the size of the map.
-DATA(0x009911e4)
+DATA_AT(0x009911e4)
 static int const k_time_bonus[] = { 250, 100, 50 };
-DATA(0x009911f0)
+DATA_AT(0x009911f0)
 static unsigned int const k_weeks_per_period[k_map_size_count] = { 1, 2, 4, 6 };
 
 static int get_artifact_value(t_artifact const& artifact, t_map_size map_size)

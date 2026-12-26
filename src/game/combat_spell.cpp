@@ -28,13 +28,13 @@ typedef t_artifact_prop::t_effect<t_artifact_prop::t_spell_charges_base, k_artif
 
 namespace
 {
-	DATA(0x00aae378)
+	DATA_AT(0x00aae378)
 	t_external_string const k_combat_action_cast_spell("combat_action.cast_spell");
-	DATA(0x00aae360)
+	DATA_AT(0x00aae360)
 	t_external_string const k_combat_action_mirror_spell("combat_action.mirror_spell");
-	DATA(0x00aae348)
+	DATA_AT(0x00aae348)
 	t_external_string const k_combat_action_use_artifact("combat_action.use_artifact");
-	DATA(0x00aae330)
+	DATA_AT(0x00aae330)
 	t_external_string const k_combat_action_mirror_artifact("combat_action.mirror_artifact");
 }
 
@@ -118,7 +118,7 @@ bool t_combat_spell::left_click(t_screen_point const& point)
 	return false;
 }
 
-DATA(0x00aae318)
+DATA_AT(0x00aae318)
 static t_external_string const k_combat_action_spell_shackle_effect("combat_action.spell_shackle_effect");
 
 namespace
@@ -278,7 +278,7 @@ void t_combat_spell::net_send_spell(t_combat_target_list const& targets)
 	net_send_spell(m_spell, targets);
 }
 
-DATA(0x00aae300)
+DATA_AT(0x00aae300)
 static t_external_string const k_combat_action_mana_leech("combat_action.mana_leech_spell");
 
 VA(0x00612d10, 0x101)

@@ -28,7 +28,7 @@
 #include <io.h>
 #include <string.h>
 
-DATA(0x00ab9188)
+DATA_AT(0x00ab9188)
 extern t_external_string const k_text_read_failed("file.file_bad");
 
 VA(0x006af000, 0x68a)
@@ -340,9 +340,9 @@ void t_dialog_file::read_directory(std::string const& path)
 }
 
 static int const k_oldest_version = 12;
-DATA(0x00986a48)
+DATA_AT(0x00986a48)
 static int const k_current_version = 58;
-DATA(0x00986a4c)
+DATA_AT(0x00986a4c)
 static char const k_signature[] = "H4_SAVE_GAME";
 
 // The difficulty before version 29 and the byte before version 51 are read and replaced at once.

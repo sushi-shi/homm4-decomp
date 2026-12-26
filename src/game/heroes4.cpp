@@ -37,11 +37,11 @@
 #include <stdlib.h>
 #include <windows.h>
 
-DATA(0x00abd810) t_button_cache g_large_button("large_button");
-DATA(0x00abd800) t_button_cache g_ok_button("button.ok");
-DATA(0x00abd7f0) t_button_cache g_cancel_button("cancel_button");
-DATA(0x00abd7e0) t_button_cache g_checkbox("checkbox");
-DATA(0x00abd7d0) t_animation_cache g_sample_cursor("sample_cursor");
+DATA_AT(0x00abd810) t_button_cache g_large_button("large_button");
+DATA_AT(0x00abd800) t_button_cache g_ok_button("button.ok");
+DATA_AT(0x00abd7f0) t_button_cache g_cancel_button("cancel_button");
+DATA_AT(0x00abd7e0) t_button_cache g_checkbox("checkbox");
+DATA_AT(0x00abd7d0) t_animation_cache g_sample_cursor("sample_cursor");
 
 namespace
 {
@@ -75,7 +75,7 @@ private:
 	t_counted_ptr<t_gray_window> m_window;
 };
 
-DATA(0x00abd828)
+DATA_AT(0x00abd828)
 static t_gray_window* s_window = 0;
 
 } // namespace
@@ -148,14 +148,14 @@ unsigned long t_game::idle()
 	return delay;
 }
 
-DATA(0x00abd7b8) static t_external_string const k_text_access_cheat_menu("access_cheat_menu.cheats");
-DATA(0x00abd7a0) extern t_external_string const k_text_cinematic_voice_over("intro movie");
-DATA(0x00abd788) extern t_external_string const k_text_cinematic_sound_track("intro movie sound track");
-DATA(0x00abd770) extern t_external_string const k_text_storm_intro_movie("storm intro movie");
-DATA(0x00abd758) extern t_external_string const k_text_wow_intro_movie("wow intro movie");
-DATA(0x00abd740) static t_external_string const k_text_missing_components("missing_components");
-DATA(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
-DATA(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
+DATA_AT(0x00abd7b8) static t_external_string const k_text_access_cheat_menu("access_cheat_menu.cheats");
+DATA_AT(0x00abd7a0) extern t_external_string const k_text_cinematic_voice_over("intro movie");
+DATA_AT(0x00abd788) extern t_external_string const k_text_cinematic_sound_track("intro movie sound track");
+DATA_AT(0x00abd770) extern t_external_string const k_text_storm_intro_movie("storm intro movie");
+DATA_AT(0x00abd758) extern t_external_string const k_text_wow_intro_movie("wow intro movie");
+DATA_AT(0x00abd740) static t_external_string const k_text_missing_components("missing_components");
+DATA_AT(0x00abd728) static t_external_string const k_text_missing_x2_components("missing_x2_components");
+DATA_AT(0x00abd710) static t_external_string const k_text_prerelease_register("prerelease_register.misc"); // Dead in retail (never used)
 
 // Evidence: the Mac version has the resolutions like this (a switch for the height, then a test of
 // each mode), a test of its own for each storm file, and one run_modal behind the movies. The
@@ -376,5 +376,5 @@ void t_game::initialize()
 	menu->process_command_line(t_game_application::get().get_command_line_arguments_map());
 }
 
-DATA(0x00abd6e0)
+DATA_AT(0x00abd6e0)
 static t_game s_game;

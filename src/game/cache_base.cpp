@@ -13,15 +13,15 @@ namespace
 unsigned long const k_minimum_free_list_size = 2000 * 1024;
 
 // How many bytes the unused objects may keep.
-DATA(0x00aa5ac0)
+DATA_AT(0x00aa5ac0)
 static unsigned long g_maximum_size = get_total_physical_memory() / 8 < k_minimum_free_list_size
 	? k_minimum_free_list_size
 	: get_total_physical_memory() / 8;
 
-DATA(0x00aa5ac4)
+DATA_AT(0x00aa5ac4)
 unsigned int g_free_list_cache_size = 0;
 
-DATA(0x00aa5ac8)
+DATA_AT(0x00aa5ac8)
 bool g_list_destroyed = false;
 
 }
@@ -63,7 +63,7 @@ namespace
 
 inline t_cache_base_list& get_free_list()
 {
-	DATA(0x00ad4010)
+	DATA_AT(0x00ad4010)
 	static t_cache_base_list g_free_list;
 
 	return g_free_list;

@@ -81,24 +81,24 @@ float const k_defender_effectiveness = 1.15f;
 }
 
 // Dead in retail (never used).
-DATA(0x00a981fc)
+DATA_AT(0x00a981fc)
 static float const k_forbidden_limit = k_forbidden_value / 2.0f;
-DATA(0x00a981f8)
+DATA_AT(0x00a981f8)
 static int const k_unlimited_movement = std::numeric_limits<int>::max();
-DATA(0x00a981f0)
+DATA_AT(0x00a981f0)
 static double const k_half_pi = k_pi / 2.0;
-DATA(0x00a981e8)
+DATA_AT(0x00a981e8)
 static double const k_quarter_pi = k_pi / 4.0;
-DATA(0x00a981e0)
+DATA_AT(0x00a981e0)
 static double const k_three_quarters_pi = k_pi * 0.75;
-DATA(0x00a981d8)
+DATA_AT(0x00a981d8)
 static double const k_two_pi = k_pi * 2;
-DATA(0x00a981d0)
+DATA_AT(0x00a981d0)
 static double const k_wander_angle = k_pi * 0.49f;
 
 // The angle of each direction as offset_to_direction measures it: 0 is down the map and a positive
 // one to the right. Nothing reads the last one, which is the first direction again.
-DATA(0x00a98208)
+DATA_AT(0x00a98208)
 static double const k_direction_angles[] = { k_pi,          k_three_quarters_pi, k_half_pi, k_quarter_pi, 0, -k_quarter_pi, -k_half_pi,
 	                                         -k_three_quarters_pi, -k_pi };
 
@@ -213,7 +213,7 @@ bool should_neutral_army_attack(t_creature_array const& army, t_creature_array c
 	return army.ai_value() * 2 > enemy.ai_value();
 }
 
-DATA(0x00a981b8)
+DATA_AT(0x00a981b8)
 t_external_string const k_next_player("next_player.misc");
 
 // The direction from a cell to another one, and its angle.
@@ -3839,7 +3839,7 @@ float t_adv_ai_data_cache::value_lost_in_combat(t_creature_array const& attacker
 	return result.first->second;
 }
 
-DATA(0x00a4fee0)
+DATA_AT(0x00a4fee0)
 static int k_relationship_modifiers[] = { 0, -1, -2, -5 }; // by t_alignment_relationship
 
 // What the mixture of alignments in the army does to the morale of each.

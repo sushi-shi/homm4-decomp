@@ -12,7 +12,7 @@
 #include "constructor_failure.h"
 
 // The header of a .gz file, as in gzio.c of zlib.
-DATA(0x00984508)
+DATA_AT(0x00984508)
 static int const gz_magic[2] = { 0x1f, 0x8b };
 
 enum

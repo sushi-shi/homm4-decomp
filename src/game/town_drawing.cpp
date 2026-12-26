@@ -7,7 +7,7 @@
 namespace
 {
 // Pairs: a building and the one that it replaces, with all that that one replaces.
-DATA(0x00a85d08)
+DATA_AT(0x00a85d08)
 t_town_building k_replacement_list[] = {
 	k_building_citadel,      k_building_fort,         k_building_castle,       k_building_citadel,
 	k_building_town_hall,    k_building_village_hall, k_building_city_hall,    k_building_town_hall,
@@ -50,7 +50,7 @@ t_replacement_array::t_replacement_array()
 	}
 }
 
-DATA(0x009961d8)
+DATA_AT(0x009961d8)
 static t_town_building const k_haven_order[] = {
 	k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_grail, k_building_fort,
 	k_building_citadel, k_building_castle, k_building_caravan, k_building_prison, k_building_dwelling_3,
@@ -59,7 +59,7 @@ static t_town_building const k_haven_order[] = {
 	k_building_mage_guild_2, k_building_mage_guild_3, k_building_mage_guild_4, k_building_mage_guild_5,
 	k_building_library_1, k_building_library_2, k_building_dwelling_1, k_building_dwelling_2, k_building_shipyard,
 	k_building_tavern};
-DATA(0x00996250)
+DATA_AT(0x00996250)
 static t_town_building const k_academy_order[] = {
 	k_building_fort, k_building_citadel, k_building_castle, k_building_village_hall, k_building_town_hall,
 	k_building_city_hall, k_building_grail, k_building_prison, k_building_caravan, k_building_dwelling_7,
@@ -68,7 +68,7 @@ static t_town_building const k_academy_order[] = {
 	k_building_mage_guild_3, k_building_mage_guild_4, k_building_mage_guild_5, k_building_library_1,
 	k_building_library_2, k_building_tavern, k_building_university, k_building_dwelling_1, k_building_dwelling_2,
 	k_building_shipyard};
-DATA(0x009962c4)
+DATA_AT(0x009962c4)
 static t_town_building const k_necropolis_order[] = {
 	k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_fort, k_building_citadel,
 	k_building_castle, k_building_caravan, k_building_prison, k_building_grail, k_building_dwelling_3,
@@ -77,7 +77,7 @@ static t_town_building const k_necropolis_order[] = {
 	k_building_mage_guild_4, k_building_mage_guild_5, k_building_library_1, k_building_library_2,
 	k_building_dwelling_1, k_building_dwelling_2, k_building_skeleton_transformer, k_building_necromancy_amplifier,
 	k_building_tavern, k_building_shipyard};
-DATA(0x00996338)
+DATA_AT(0x00996338)
 static t_town_building const k_asylum_order[] = {
 	k_building_grail, k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_fort,
 	k_building_citadel, k_building_castle, k_building_dwelling_3, k_building_dwelling_4, k_building_dwelling_5,
@@ -86,7 +86,7 @@ static t_town_building const k_asylum_order[] = {
 	k_building_mage_guild_1, k_building_mage_guild_2, k_building_mage_guild_3, k_building_mage_guild_4,
 	k_building_mage_guild_5, k_building_library_1, k_building_academy, k_building_dwelling_1, k_building_tavern,
 	k_building_shipyard, k_building_mana_vortex};
-DATA(0x009963b0)
+DATA_AT(0x009963b0)
 static t_town_building const k_preserve_order[] = {
 	k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_fort, k_building_citadel,
 	k_building_castle, k_building_shipyard, k_building_caravan, k_building_prison, k_building_blacksmith,
@@ -95,7 +95,7 @@ static t_town_building const k_preserve_order[] = {
 	k_building_mage_guild_2, k_building_mage_guild_3, k_building_mage_guild_4, k_building_mage_guild_5,
 	k_building_library_1, k_building_library_2, k_building_grove, k_building_dwelling_1, k_building_dwelling_2,
 	k_building_tavern, k_building_creature_portal};
-DATA(0x00996428)
+DATA_AT(0x00996428)
 static t_town_building const k_stronghold_order[] = {
 	k_building_grail, k_building_village_hall, k_building_town_hall, k_building_city_hall, k_building_fort,
 	k_building_citadel, k_building_castle, k_building_shipyard, k_building_caravan, k_building_prison,
@@ -103,7 +103,7 @@ static t_town_building const k_stronghold_order[] = {
 	k_building_dwelling_4, k_building_breeding_pit, k_building_training_grounds, k_building_arena,
 	k_building_dwelling_1, k_building_dwelling_2, k_building_blacksmith, k_building_magic_dampener, k_building_tavern};
 
-DATA(0x00996488)
+DATA_AT(0x00996488)
 static t_town_drawing_order const k_drawing_orders[k_town_type_count] = {
 	{k_haven_order, ELEMENTS_OF(k_haven_order)},
 	{k_academy_order, ELEMENTS_OF(k_academy_order)},

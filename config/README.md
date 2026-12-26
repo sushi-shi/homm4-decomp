@@ -51,7 +51,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `vc6/tuples.tsv` | names of the operations in the compiler's intermediate files | hand |
 | `vc6/adjustor-blocks.tsv` | which of two blocks of adjustors came first in the original, where no name tells it | hand |
 
-Tables use RVAs. `VA()` and `DATA()` in the source use virtual addresses, which are `0x400000` higher.
+Tables use RVAs. `VA()` and `DATA_AT()` in the source use virtual addresses, which are `0x400000` higher.
 
 ## A new import of names
 

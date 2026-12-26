@@ -35,7 +35,8 @@ class t_abstract_adventure_tile_vertex : public t_abstract_tile_vertex
 
 // A tile with the objects that cover it.
 //
-// Evidence: the assertion of get_intersecting_object_id has the path of this file in the debug build.
+// Evidence: the assertion of get_intersecting_object_id has the path of this
+// file in the debug build.
 class t_abstract_adventure_tile : public t_abstract_tile
 {
 public:

@@ -386,6 +386,7 @@ column is what the debug build has more, unless it says otherwise:
 | 6 bytes in front of the constructor of a small struct | `t_point_2d a(0, 0)` for `a`: each 0 is a push of 2 bytes | `compute_next_waypoint` |
 | the length of a whole expression | it stands there a second time, and we use the local or the member that has its value. The optimizer keeps one | `compute_next_waypoint` |
 | one call, and 24, 25 or 29 bytes between a call and it (3 fewer below line 128) | an assertion about the answer of that call: compared with 0, with a local, or a `bool` | `t_combat_ai_melee_action::perform_action` |
+| two calls with 18 and 24 bytes in front, for an element of an array of counted pointers | `assert(m_cursors[index].window != 0)`: the 0 is pushed, and `operator!=` of `t_counted_ptr` answers with a `bool` | `t_battlefield::get_melee_cursor` |
 | 4 to 6 bytes fewer | the answer of a call is used in the condition and has no name | `t_combat_obstacle_placer::examine` |
 | 3 bytes fewer at the end of a loop | `break` where ours has `continue`, or an `else` | `process_arriving_caravans_generate_external_armies` |
 | 3, 6 or 9 bytes, more or less | other names of locals, [see above](#statements-that-the-release-code-cannot-show): `homm4 sema frame` | constructor of `t_compound_object_model` |
@@ -400,6 +401,31 @@ takes too much of the budget for expanded calls, and points that are built witho
 variable for both loops is not exact, together with the name for the distance it is. So combine what settles a place alone before you give it up:
 write each single change as a form of its own, measure them with `homm4 sema forms`, join those that settle different places, and go on
 from the nearest one. That way a change is found whose use shows only behind another one.
+
+**The distances as a sentence.** Between two calls of 2002 stand the rest of the first one, whole statements, and what the second one
+needs. Take the known parts off, and what is left is often one statement. The table is for a frame below 0x80; a local beyond it costs 3
+bytes more for each use.
+
+| Bytes | What they are |
+|---|---|
+| 5 | the call itself |
+| 3 | `add esp` behind a function that is no member, or `mov [local], eax`: its answer is kept |
+| 4, 2 | an argument from a local or its address; a small number |
+| 3, 6, 9 | `this` for a function: a local; a member below 0x80, by its address; one beyond 0x80 |
+| 2 | `mov ecx, eax`: a function of the answer in front |
+| 0 | a static function without arguments behind a statement |
+| 4, 9 | a question about the answer as a number or a pointer; as a `bool`, both with the jump |
+| 5 | a comparison of the answer with a local, with the jump |
+| 6, 9, 8 | `if (local == 3)`; the same with a member; two locals; each with the jump |
+| 17 | line, file and text of an assertion and the jump over it; 14 below line 128 |
+| 7, 10 | a number stored in a local; in a member beyond 0x80 |
+| 18 | the four constants of a `dynamic_cast` and a local pointer |
+
+An assertion is found from its end: 15 bytes and a question in front of a call, and 3 of `add esp` in front of the next. The test says of
+which kind the answer is, and the bytes in front of the call before say on what it was asked. With that, look for the functions of that
+kind in `config/symbols/shapes.tsv`. Five functions of combat were settled so on 26 December, after a search over all changes of one
+statement had found nothing: it cannot invent a call. More than one form can have the length, so write beside the assertion
+when the words are ours.
 
 **What the debug build does not show.** The other way round, a form that is equal to 2002 can move one jump or one expanded call in
 Complete. Do not give it up as "changed": two spellings with one length there give two codes here. Try these with it before that:

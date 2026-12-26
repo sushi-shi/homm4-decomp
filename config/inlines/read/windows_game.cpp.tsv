@@ -47,7 +47,7 @@ paint_windows()	4125ed4f27bf	tried 2026-12-26: 1.0, 1.1 and Complete have one co
 process_message()	a9eebd2cf14c	read beside 2002, nothing lost
 process_one_windows_message()	e032ce300201	compiled with a branch for WM_APP that gives wParam to handle_network_event, everything else in its else: equal; Complete has no such events
 read_product_version()	8fffe3975694	not in 2002 with this signature; read, no helper is written out
-register_window_class(HINSTANCE, const char *, int, int)	bea5dc962818	tried 2026-12-25: compiled with the message of Windows about the cursor, all 16 calls equal; left: 4 bytes in front of GetLastError, not known; the texts are ours; untried: none
+register_window_class(HINSTANCE, const char *, int, int)	bea5dc962818	equal to 2002 since 2026-12-26: void* message = 0 (7 bytes) and the language 0 (3 less than MAKELANGID); the texts are ours, and all of it is in the debug build alone; before: tried 2026-12-25: compiled with the message of Windows about the cursor, all 16 calls equal; left: 4 bytes in front of GetLastError, not known; the texts are ours; untried: none
 release_surfaces()	de7f25a7e95e	read beside 2002, nothing lost
 right_button_down(HWND, UINT, LPARAM)	7071b71129f4	read beside 2002, nothing lost
 right_button_up(HWND, UINT, LPARAM)	ac3b04ca35b5	read beside 2002, nothing lost
@@ -60,7 +60,7 @@ set_left_button_down_handler(t_mouse_event_handler)	4b9443a65baa	read beside 200
 set_left_button_handlers(const t_mouse_event_handler &, const t_mouse_event_handler &, const t_mouse_event_handler &)	4dc3eb9f5643	read beside 2002, nothing lost
 set_left_button_up_handler(t_mouse_event_handler)	c55c4756aa08	read beside 2002, nothing lost
 set_pixel_masks(IDirectDraw7 *, IDirectDrawSurface7 *)	129eeb0d1a32	read beside 2002, nothing lost
-set_resolution(int, int, bool, bool)	6904c67a8d84	tried 2026-12-25: compiled with a call in front of g_changing_resolutions = true, which stands before get_main_window there: all 23 calls; left: that call, not known, and other registers; the order does not give Complete's code; untried: none
+set_resolution(int, int, bool, bool)	6904c67a8d84	changed: 2002 calls a function without arguments first, sets g_changing_resolutions behind it and then asks for the main window; a release would show this order. Compiled so all 23 calls agree and single bytes of other registers are left; which function it is, is not known; before: tried 2026-12-25: compiled with a call in front of g_changing_resolutions = true, which stands before get_main_window there: all 23 calls; left: that call, not known, and other registers; the order does not give Complete's code; untried: none
 set_right_button_double_clicked_handler(t_mouse_event_handler)	c339ae392d3b	read beside 2002, nothing lost
 set_right_button_down_handler(t_mouse_event_handler)	265a0ddea472	read beside 2002, nothing lost
 set_right_button_handlers(const t_mouse_event_handler &, const t_mouse_event_handler &, const t_mouse_event_handler &)	8a1a98b51473	read beside 2002, nothing lost

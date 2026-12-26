@@ -2746,15 +2746,14 @@ void t_adventure_frame::select_army(t_army* army)
 		t_level_map_point_2d const& army_position = m_selected_army->get_creatures().get_position();
 
 		update_active_sounds(army_position, *get_map());
-		update_buttons();
 	}
 	else
 	{
 		m_map->clear_selection();
 		if (m_army_window != 0)
 			m_army_window->set_army(0);
-		update_buttons();
 	}
+	update_buttons();
 }
 
 VA(0x004b6130, 0x206)

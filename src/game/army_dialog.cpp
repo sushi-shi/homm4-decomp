@@ -31,7 +31,7 @@ namespace
 
 // Dead in retail (never used).
 DATA(0x00a99b88)
-static t_external_string const k_text_army_right_click("army_right_click_text.misc");
+static t_external_string const k_text_army_right_click_text("army_right_click_text.misc");
 
 VA(0x00527e70, 0x5fa)
 t_army_dialog::t_army_dialog(t_army* army, t_army* other_army, t_adventure_frame* frame, int slot)

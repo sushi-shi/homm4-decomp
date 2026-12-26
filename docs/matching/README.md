@@ -322,7 +322,7 @@ It only says that we cannot write the body without guessing, and a guessed body 
 
 A function that is exact in Complete and differs from the debug build of 2002 has a form that the developers did not write, or
 Complete changed it. [The page of open forms](../todos/debug-forms.md) says for each unit how many functions are equal, changed by
-Complete, and open, and for each open one what was compiled already. Read it before you try a form:
+Complete, explained, and open, and for each open one what was compiled already. Read it before you try a form:
 
 ```sh
 homm4 sema open sound                           # what is left in a unit, with the last note of each function
@@ -360,7 +360,8 @@ untried: the point as a temporary in the call' 't_x::f(int)'
 | The newest part of the note | State |
 |---|---|
 | `tried DATE: without the question for the expansion: equal` | changed by Complete. A copy without the change was compiled and has the size and the calls of 2002 |
-| `changed: the version field is Complete's` | the same, said by hand: the difference is accounted for, though one part of it may not have been compiled |
+| `changed: the version field is Complete's` | the same, said by hand: a release or a class proves the change, though one part of it may not have been compiled |
+| `explained: compiled with a call whose answer nobody reads: equal` | explained: a call, a block or another version of the debug build alone. No release has it and we cannot write it, so it is not in our source |
 | `tried DATE: ...; untried: ...`, or `read DATE: ...` without a trial | open, with an idea that nobody compiled |
 | `tried DATE: ...` | open, and no idea is left |
 | `not looked at`, `-`, or no note | open, and nobody looked |
@@ -372,6 +373,11 @@ compiler makes for a class whose members Complete's code proves.
 An idea without a trial is the most valuable line. "Only read" is no answer: of 25 notes that were only read, 4 were wrong and 4
 incomplete when somebody else compiled them; of 25 by trial, 1 and 4. A trial shows that the note is enough to explain the
 difference. It does not show that the source of 2002 read like this.
+
+**What nothing reads.** Some functions are equal to 2002 only with a local that nothing reads, a constant with a name or a value kept
+in a local. That goes into the source when the function stays exact in Complete with both compilers. Its name is ours, so a comment
+says so: `// Chosen for the match, not proven: 2002 has 7 bytes here that nothing reads; the name is ours.` A call of a function that
+we do not know, or a block whose content we would have to make up, stays out, and the row is "explained".
 
 **What can be wrong at all.** The last word of a row, "unchanged in", names the older programs that have the code of our text
 (`config/retail/older-versions.tsv`, written by `homm4 debug-map --versions`). The source of the debug build is that of the 1.x

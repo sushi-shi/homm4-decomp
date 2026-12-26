@@ -131,7 +131,6 @@ its place and an estimate.
 
 | What | Why it is worth it | Tried | Next step |
 |---|---|---|---|
-| 1.1 of July 2002 for the sound: `create_buffer` 0x3c9c30, `close` 0x3ca240, `stop` 0x3ca900, `play` 0x3ca6d0, `update` 0x3cae70 (offsets in the file's text) | It has the code before Complete's change, three months before the debug build | `create_buffer` and `update` are read | `fill_first_half`, `fill_second_half`, `get_volume` and the events beside the calls of 2002 |
 | Texts of 1.1 against 2.2.2 and Complete | A promise that changed would be a dated error, as the ten in [the page of versions](../versions/first-release-to-complete.md) | All digits of all texts, all tables, and the texts of skills, artifacts and spells in full | The long texts of the creatures, the places on the map, the general strings. The only 1.1 is a translation: compare the meaning, not the letters |
 | Quickness: did it last 2 rounds in the first release? | The page leaves out "always" there | The place in 1.0 was not found | The duration of the potion in 1.0 |
 | Pairs of an old program's list can be wrong | `close_click` counted as open because 1.1 seemed to have another function; the right one, 0x6f4640, settled it | One row | For an open row that is "other" in 1.1: read the function that stands behind the neighbour there |
@@ -155,4 +154,4 @@ None of these is part of `homm4`. Each worked for the one who wrote it.
 | What it does | What it gave | What is left to do |
 |---|---|---|
 | Measures the forms for each open distance alone and compiles only the sums that fit | The constructor of `t_threat_footprint` | Written for that function alone |
-| Who calls a function in an old program, and the caller's code with the names of its calls | `t_town::initialize`, the altar and `t_random_town`, where the pairing by code had found nothing | Takes the start of a function by hand |
+| Who calls a function in an old program, and the caller's code with the names of its calls | `t_town::initialize`, the altar and `t_random_town`, where the pairing by code had found nothing | Takes the start of a function by hand. For a command: `homm4.build.older.compare` already finds where each of our functions stands in an old program and throws the places away; kept in a table beside `older-versions.tsv`, they would name the function and its callers. That table needs the whole compile of `homm4 debug-map --versions` |

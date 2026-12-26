@@ -1,8 +1,9 @@
 #include "precompiled.h"
 
-// FLAGGED FOR CLEANUP (accepted for 100%): nothing uses these names. With them the type
-// information and the adjustors of this file stand in the original's order.
-extern int q_1_name, q_2_name, q_3_name, q_4_name, q_5_name, q_6_name, q_7_name, q_8_name, q_9_name, q_10_name, q_11_name;
+// FLAGGED FOR CLEANUP (accepted for 100%): the classes are named here in the order in which the
+// original has their adjustors and type information. Nothing else in this file asks for it.
+class t_mirror_spell_handler;
+class t_mirror_spell_action;
 
 #include "magic_mirror.h"
 

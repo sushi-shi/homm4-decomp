@@ -5,7 +5,7 @@ name	hash	note
 -::t_dialog_sanctuary::enable_entry(bool)	ba9e59310411	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_text(const std::string &)	400f69114aa2	read beside 2002, nothing lost
 -::t_dialog_sanctuary::set_title(const std::string &)	9402d091a530	read beside 2002, nothing lost
--::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	296ded1bf084	compiled without the base t_adventure_frame_listener: all 105 calls at the distances of 2002
+-::t_dialog_sanctuary::t_dialog_sanctuary(t_adventure_frame *)	296ded1bf084	tried 2026-12-25: compiled without the base t_adventure_frame_listener: all 105 calls at the distances of 2002; untried: none
 t_sanctuary::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	cbf000440e3c	every distance of 2002: a t_screen_point(0, 0) is constructed behind the text, as in dialog_score and dialog_campaign
 t_sanctuary::compute_scouting_range() const	594a38fadee1	read beside 2002, nothing lost
 t_sanctuary::dump_visitors()	caca1940b42f	compiled without update_state(), which is Complete's: equal, 22 calls

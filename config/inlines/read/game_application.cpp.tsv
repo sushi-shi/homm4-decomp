@@ -13,5 +13,5 @@ t_game_application::run()	dc23128050b8	equal to 2002
 t_game_application::set_cursor_visible(bool)	8e7905778ffe	equal to 2002
 t_game_application::t_game_application()	3337c1dddadb	equal to 2002
 t_game_application::update_cursor()	d90093e3b7e3	2002 tests one global more (9 bytes) before get_cursor; not in the game
-t_game_application::update_cursor(t_window *, const t_screen_point &)	679bd2f4e3d0	compiled with a global pointer tested beside window != 0: equal, 33 calls; which one is not known, the game does not have it
+t_game_application::update_cursor(t_window *, const t_screen_point &)	679bd2f4e3d0	changed: compiled with a global pointer tested beside window != 0: equal, 33 calls; which one is not known, the game does not have it
 t_game_application::~t_game_application()	3e5df83f4dd9	equal to 2002

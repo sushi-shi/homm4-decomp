@@ -1,13 +1,13 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-WinMain(HINSTANCE, HINSTANCE, LPSTR, int)	f56942e669f4	compiled with the list of the arguments in the debug form: these 30 calls equal; the mutex and the version are Complete's; left: three strings and a local of more than 100 bytes, two calls behind create_window, the use of both parts of each argument (two calls) and a call in front of DirectDrawCreateEx, not known
+WinMain(HINSTANCE, HINSTANCE, LPSTR, int)	f56942e669f4	tried 2026-12-25: compiled with the list of the arguments in the debug form: these 30 calls equal; the mutex and the version are Complete's; left: three strings and a local of more than 100 bytes, two calls behind create_window, the use of both parts of each argument (two calls) and a call in front of DirectDrawCreateEx, not known; untried: none
 change_frame_size(int, int)	f47e9d15f5f6	read beside 2002, nothing lost
 changing_resolutions()	e8675837168b	read beside 2002, nothing lost
-check_display_mode_bits(DDSURFACEDESC2 *, void *)	01c75eccc28e	2002 has 12 bytes of locals more that no code uses (9 bytes that fill them); everything else equal
+check_display_mode_bits(DDSURFACEDESC2 *, void *)	01c75eccc28e	read 2026-12-25: 2002 has 12 bytes of locals more that no code uses (9 bytes that fill them); everything else equal; untried: every form
 check_menu_item(int, bool)	cda62238cf4b	read beside 2002, nothing lost
 clear_pending_messages()	c066b9b9d6a9	read beside 2002, nothing lost
 close_game()	35ddf9b33352	read beside 2002, nothing lost
-create_back_buffer()	aad98481432b	compiled with a message in the branch of the window: all 12 calls; left: 8 bytes in front of format_string, not known; the text is ours
+create_back_buffer()	aad98481432b	tried 2026-12-25: compiled with a message in the branch of the window: all 12 calls; left: 8 bytes in front of format_string, not known; the text is ours; untried: none
 create_empty_file(const std::string &)	12f9aa1aa48d	read beside 2002, nothing lost
 create_mouse_event(HWND, UINT, LPARAM, t_mouse_event &)	9812362f89f4	read beside 2002, nothing lost
 create_mutex()	35788605c014	read beside 2002, nothing lost
@@ -43,11 +43,11 @@ paint_transparency(t_window *, t_paint_surface &, t_window_rect &)	b351db3169d4	
 paint_window(t_window *, t_paint_surface &, const t_screen_rect &)	7d7a7d1b2c49	read beside 2002, nothing lost
 paint_window(t_window *, t_screen_point, const t_screen_rect &)	b2cc9eec7a09	read beside 2002, nothing lost
 paint_window_transparency(t_window *, t_screen_point, t_window_rect &)	905a2a73aab4	read beside 2002, nothing lost
-paint_windows()	4125ed4f27bf	left: 8 bytes behind the second Restore, in front of the rect, not known; everything else equal
+paint_windows()	4125ed4f27bf	read 2026-12-25: left: 8 bytes behind the second Restore, in front of the rect, not known; everything else equal; untried: every form
 process_message()	a9eebd2cf14c	read beside 2002, nothing lost
 process_one_windows_message()	e032ce300201	compiled with a branch for WM_APP that gives wParam to handle_network_event, everything else in its else: equal; Complete has no such events
 read_product_version()	8fffe3975694	not in 2002 with this signature; read, no helper is written out
-register_window_class(HINSTANCE, const char *, int, int)	bea5dc962818	compiled with the message of Windows about the cursor, all 16 calls equal; left: 4 bytes in front of GetLastError, not known; the texts are ours
+register_window_class(HINSTANCE, const char *, int, int)	bea5dc962818	tried 2026-12-25: compiled with the message of Windows about the cursor, all 16 calls equal; left: 4 bytes in front of GetLastError, not known; the texts are ours; untried: none
 release_surfaces()	de7f25a7e95e	read beside 2002, nothing lost
 right_button_down(HWND, UINT, LPARAM)	7071b71129f4	read beside 2002, nothing lost
 right_button_up(HWND, UINT, LPARAM)	ac3b04ca35b5	read beside 2002, nothing lost
@@ -60,7 +60,7 @@ set_left_button_down_handler(t_mouse_event_handler)	4b9443a65baa	read beside 200
 set_left_button_handlers(const t_mouse_event_handler &, const t_mouse_event_handler &, const t_mouse_event_handler &)	4dc3eb9f5643	read beside 2002, nothing lost
 set_left_button_up_handler(t_mouse_event_handler)	c55c4756aa08	read beside 2002, nothing lost
 set_pixel_masks(IDirectDraw7 *, IDirectDrawSurface7 *)	129eeb0d1a32	read beside 2002, nothing lost
-set_resolution(int, int, bool, bool)	6904c67a8d84	compiled with a call in front of g_changing_resolutions = true, which stands before get_main_window there: all 23 calls; left: that call, not known, and other registers; the order does not give Complete's code
+set_resolution(int, int, bool, bool)	6904c67a8d84	tried 2026-12-25: compiled with a call in front of g_changing_resolutions = true, which stands before get_main_window there: all 23 calls; left: that call, not known, and other registers; the order does not give Complete's code; untried: none
 set_right_button_double_clicked_handler(t_mouse_event_handler)	c339ae392d3b	read beside 2002, nothing lost
 set_right_button_down_handler(t_mouse_event_handler)	265a0ddea472	read beside 2002, nothing lost
 set_right_button_handlers(const t_mouse_event_handler &, const t_mouse_event_handler &, const t_mouse_event_handler &)	8a1a98b51473	read beside 2002, nothing lost
@@ -73,4 +73,4 @@ t_windows_game::load_menu(int)	f85b3cbf0614	read beside 2002, nothing lost
 t_windows_game::t_windows_game(const std::string &, int, int)	7eb9466f43ab	read beside 2002, nothing lost
 toggle_fullscreen()	d63ef5c552f9	read beside 2002, nothing lost
 translate_key_code(int)	06bf061fc8aa	read beside 2002, nothing lost
-window_handler(HWND, UINT, WPARAM, LPARAM)	22d064d79380	2002 hands g_full_screen to set_resolution where the game becomes active in a window and where the display changes, and has a break behind the released keys. Complete has false at both places: with g_full_screen at one of them it is exact, but the program made with the first compiler falls from equal to 89.9; with both: 91; with the break: 86, it has lost it. Compiled with all three, 3 bytes stay behind the last invalidate(), as if one register more or less were used up to there; before: 2002 hands g_full_screen to set_resolution where the game becomes active in a window and where the display changes; Complete is exact with either, not with both, so one of them was changed: the first is put in. Left: the break behind the released keys (Complete: 86 with it, it has lost the break), g_full_screen at the second place, and 3 bytes behind the last invalidate(), as if one register more or less were used up to there
+window_handler(HWND, UINT, WPARAM, LPARAM)	22d064d79380	tried 2026-12-25: 2002 hands g_full_screen to set_resolution where the game becomes active in a window and where the display changes, and has a break behind the released keys. Complete has false at both places: with g_full_screen at one of them it is exact, but the program made with the first compiler falls from equal to 89.9; with both: 91; with the break: 86, it has lost it. Compiled with all three, 3 bytes stay behind the last invalidate(), as if one register more or less were used up to there; untried: none; before: 2002 hands g_full_screen to set_resolution where the game becomes active in a window and where the display changes; Complete is exact with either, not with both, so one of them was changed: the first is put in. Left: the break behind the released keys (Complete: 86 with it, it has lost the break), g_full_screen at the second place, and 3 bytes behind the last invalidate(), as if one register more or less were used up to there

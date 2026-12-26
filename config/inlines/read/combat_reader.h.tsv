@@ -3,7 +3,7 @@ name	hash	note
 t_combat_reader::get_battlefield()	7f6ab16f3c7d	equal to 2002
 t_combat_reader::get_stream()	3d655df1cd78	equal to 2002
 t_combat_reader::get_version() const	8c019a162144	Complete's own
-t_combat_reader::t_combat_reader(t_battlefield &, std::streambuf &, unsigned short)	627133446d34	the version of the saved combat is Complete's; compiled without it: both calls, left 1 byte, another register
+t_combat_reader::t_combat_reader(t_battlefield &, std::streambuf &, unsigned short)	627133446d34	tried 2026-12-25: the version of the saved combat is Complete's; compiled without it: both calls, left 1 byte, another register; untried: none
 t_combat_writer::get_battlefield()	f1c6704615dc	equal to 2002
 t_combat_writer::get_stream()	794bb7c7eff2	equal to 2002
 t_combat_writer::t_combat_writer(const t_battlefield &, std::streambuf &)	1e70a141a1de	one line on its members; nothing written out

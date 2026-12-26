@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -90,25 +91,37 @@ def renamed(text: str, word: str, number: int) -> str:
 
 def declared(one: Target) -> tuple[Path, int, str]:
     """The file with the class, the place behind the declaration of the function, and the declaration."""
-    parameters = inlines_bare(one.title)
     for path in (one.path, *scan.closure(one.path)):
         text = scan.texts()[path]
-        for match in re.finditer(rf"\b(?:class|struct)\s+{re.escape(one.class_)}\b[^;{{}}()]*\{{", text):
+        for match in re.finditer(rf"\b(?:class|struct)\s+(?:\w+::)*{re.escape(one.class_)}\b[^;{{}}()]*\{{", text):
             depth, end = 1, match.end()
             while depth and end < len(text):
                 depth += (text[end] == "{") - (text[end] == "}")
                 end += 1
             fitting = [found for found in re.finditer(rf"[^;{{}}:]*(?<![\w~]){re.escape(one.word)}\s*\([^;{{}}]*;", text[match.end():end])]
-            fitting = [found for found in fitting if inlines_bare(found[0]) == parameters] or fitting
+            fitting = same(one, fitting, lambda found: found[0])
             if len(fitting) == 1:
                 return path, match.end() + fitting[0].end(), fitting[0][0]
     return die(f"{one.title}: its declaration was not found")
 
 
-def inlines_bare(signature: str) -> int:
-    """The number of parameters."""
+def parameters(signature: str) -> list[list[str]]:
+    """The words of each parameter, without those that two spellers put in another order: `const t_x &`, `t_x const& name`."""
     inner = signature[signature.find("(") + 1:signature.rfind(")")]
-    return 0 if inner.strip() in ("", "void") else 1 + re.sub(r"<[^<>]*>", "", inner).count(",")
+    depth, found = 0, [""]
+    for one in inner:
+        depth += (one in "<(") - (one in ">)")
+        found = [*found, ""] if one == "," and not depth else [*found[:-1], found[-1] + one]
+    words = [re.findall(r"\w+|[*&<>]", re.sub(r"\b(?:const|class|struct|enum|std)\b", "", text.partition("=")[0])) for text in found]
+    return [] if words in ([[]], [["void"]]) else words
+
+
+def same[T](one: Target, found: list[T], signature: Callable[[T], str]) -> list[T]:
+    """Of several functions with the name those with its parameters; else those with as many; else all."""
+    own = parameters(one.title)
+    many = [each for each in found if len(parameters(signature(each))) == len(own)]
+    return [each for each in many if all(there[:len(here)] == here and len(there) <= len(here) + 1
+                                         for here, there in zip(own, parameters(signature(each))))] or many or found
 
 
 def with_copies(one: Target, texts: list[str]) -> dict[str, str]:
@@ -155,11 +168,12 @@ def of_2002(one: Target, names: list[str]) -> tuple[str, shape.Shape]:
     theirs = units.get(shape.original(one.unit), {})
     own = [name for name in names if (scoped := shape.scoped(name)) and re.match(rf"\?{one.word}@{one.class_ + '@' if one.class_ else ''}", scoped)
            or one.word in ("operator", one.class_) or one.word.startswith(("~", "operator"))]
-    fitting = [(name, found) for name in own if (found := theirs.get(plain(name)) or common.get(plain(name)))]
+    other = shape.retyped([name for name in names if plain(name) not in common], theirs, {plain(name) for name in names})
+    fitting = [(name, found) for name in own if (found := theirs.get(plain(name)) or common.get(plain(name)) or other.get(plain(name)))]
     if len(fitting) > 1:
         short = shape.undecorated([name for name, _ in fitting])
-        fitting = [(name, found) for name, found in fitting if inlines_bare(short[name]) == inlines_bare(one.title)
-                   and inlines.without_arguments(shape.short(short[name])).endswith(f"{one.class_}::{one.word}" if one.class_ else one.word)]
+        fitting = same(one, [(name, found) for name, found in fitting if inlines.without_arguments(shape.short(short[name])).endswith(
+            f"{one.class_}::{one.word}" if one.class_ else one.word)], lambda each: short[each[0]])
     return fitting[0] if len(fitting) == 1 else die(f"{one.title}: 2002 has {len(fitting)} functions that it can be")
 
 

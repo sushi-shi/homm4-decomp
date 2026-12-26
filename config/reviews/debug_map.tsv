@@ -269,3 +269,7 @@ callee	*blacksmith*	?get_artifact_cost@*	2002 asked get_cost(t_artifact_type), w
 callee	dialog_caravan_creation	*t_creature_array_wrapper@@*	2002 has the class as t_pathfinding_subject; this is the name in the type information of Complete.
 callee	fireball	??0t_cloud_animation@@*	2002 has the class in the unnamed namespace of fireball.cpp; the type information of Complete has it without one.
 calls	*	?erase@?$_Tree@*AViterator@12@V312@@Z	The library of that build: this erase has no lock there, so neither the two calls of _Lockit nor the frame for its destructor (64 bytes).
+constant	combat_ai	__real@8@400dfffe000000000000	The roll of the computer came from an inline function of random_number_generator.h in 2002, with these assertions; Complete has t_combat_random_number_generator for it, in a unit of its own.
+string	combat_ai	div *	The roll of the computer came from an inline function of random_number_generator.h in 2002, with these assertions; Complete has t_combat_random_number_generator for it, in a unit of its own.
+string	combat_ai	*random_number_gener*	The roll of the computer came from an inline function of random_number_generator.h in 2002, with these assertions; Complete has t_combat_random_number_generator for it, in a unit of its own.
+constant	adventure_map_window	__real@8@4001a000000000000000	In 2002 an enemy army whose value is less than a fifth of the other could retreat here. Complete has no trace of it; the comment in the unit has the code.

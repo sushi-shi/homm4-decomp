@@ -14,7 +14,7 @@ t_script_can_give_skill::read(std::streambuf &, int)	4a808514a453	equal to 2002
 t_script_can_give_skill::read_from_map(std::streambuf &, int)	c19942f21423	equal to 2002
 t_script_can_give_skill::write(std::streambuf &) const	fc5ba6461373	equal to 2002
 t_script_give_skill::add_icons(t_basic_dialog *, t_counted_ptr<t_script_action_execution_context>) const	3b2c42f090cc	2002 kept a static std::list<t_skill> of the file in place of the context; compiled with `while (!s.empty())`, front() and pop_front(): equal
-t_script_give_skill::do_action(t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	8a426bd46350	2002 kept a static std::list<t_skill> of the file in place of the context; learn_skill had a bool more. Compiled with both: equal, with the `continue` that stands here now
+t_script_give_skill::do_action(t_hero *, t_counted_ptr<t_script_action_execution_context> &) const	8a426bd46350	changed: 2002 kept a static std::list<t_skill> of the file in place of the context; learn_skill had a bool more. Compiled with both: equal, with the `continue` that stands here now
 t_script_give_skill::read(std::streambuf &, int)	77785297c8db	equal to 2002
 t_script_give_skill::read_from_map(std::streambuf &, int)	232cd977781c	equal to 2002
 t_script_give_skill::write(std::streambuf &) const	068f406bce31	equal to 2002

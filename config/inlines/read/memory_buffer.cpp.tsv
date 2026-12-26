@@ -6,7 +6,7 @@ t_memory_buffer::copy_buffer()	2f745ab2b282	equal to 2002
 t_memory_buffer::dump_memory(std::streambuf &) const	dc103f518b56	equal to 2002
 t_memory_buffer::flush_buffer()	f073cd01855b	equal to 2002
 t_memory_buffer::get_buffer()	fb48e69523b7	only in Complete, no helper fits
-t_memory_buffer::merge_buffers_for_read()	86f5a44d2e0d	left: 3 bytes in the prologue, one local of 4 bytes more in 2002 that nothing reads, which one cannot be told; all 10 calls and the other distances equal; compiled: the 10 calls agree, left one difference of 3 bytes, a place in the frame
+t_memory_buffer::merge_buffers_for_read()	86f5a44d2e0d	tried 2026-12-25: left: 3 bytes in the prologue, one local of 4 bytes more in 2002 that nothing reads, which one cannot be told; all 10 calls and the other distances equal; compiled: the 10 calls agree, left one difference of 3 bytes, a place in the frame; untried: none
 t_memory_buffer::operator==(const t_memory_buffer &) const	3206fe64b827	only in Complete, no helper fits
 t_memory_buffer::overflow(int)	1f09d9c4e240	equal to 2002
 t_memory_buffer::read(std::streambuf &)	81a74faf41c8	equal to 2002

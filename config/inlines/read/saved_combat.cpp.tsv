@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_combat_context::allows_auto_arrange(bool) const	11664b9bcd20	read beside 2002, nothing lost
-t_combat_context::base_read(std::streambuf &, t_adventure_map &, int, t_saved_combat &)	e914dec38ca7	named object as in 2002; is_remote is Complete's; before: read beside 2002, nothing lost
+t_combat_context::base_read(std::streambuf &, t_adventure_map &, int, t_saved_combat &)	e914dec38ca7	changed: named object as in 2002; is_remote is Complete's; before: read beside 2002, nothing lost
 t_combat_context::base_read(std::streambuf &, t_adventure_map &, t_saved_combat &)	7a58cbf43cce	read beside 2002, nothing lost
 t_combat_context::get_adventure_frame() const	70f4d06d25bf	read beside 2002, nothing lost
 t_combat_context::get_adventure_map() const	3821a6a660cf	read beside 2002, nothing lost
@@ -16,11 +16,11 @@ t_combat_context_adv_object::read(std::streambuf &, t_adventure_map &, t_saved_c
 t_combat_context_adv_object::save_allowed() const	11664b9bcd20	read beside 2002, nothing lost
 t_combat_context_adv_object::t_combat_context_adv_object()	b4f911769096	read beside 2002, nothing lost
 t_combat_context_adv_object::t_combat_context_adv_object(t_army *, t_creature_array *, const t_adv_map_point &, t_town *, const t_ownable_garrisonable_adv_object *)	9af5628a889f	read beside 2002, nothing lost
-t_combat_context_adv_object::write(std::streambuf &) const	0c60196a4695	named id as in 2002; left: 75 bytes behind the first write_adventure_global_id, m_army-> (11) and a virtual function of it (3a, b more than get_adventure_object, so with an argument or a far slot) whose result goes into a local, and 6 bytes of frame for it; which function is not known, Complete has none
+t_combat_context_adv_object::write(std::streambuf &) const	0c60196a4695	read 2026-12-25: named id as in 2002; left: 75 bytes behind the first write_adventure_global_id, m_army-> (11) and a virtual function of it (3a, b more than get_adventure_object, so with an argument or a far slot) whose result goes into a local, and 6 bytes of frame for it; which function is not known, Complete has none; untried: every form
 t_saved_combat::get_context() const	f1a20885d096	read beside 2002, nothing lost
 t_saved_combat::get_terrain_map()	e74dc4695235	compiled with the member nearer than 0x80 in the class: equal; it stands beyond 0x80 in Complete (3 bytes)
-t_saved_combat::launch(t_adventure_map *, t_adventure_frame *)	bf31fac0b394	compiled without Complete's part (the local and remote sides, the listener, the timer, the holder): 32 of 37 calls equal; left: the five behind set_in_combat(false) at the end, f f 10 b 15, a virtual function of m_context last
-t_saved_combat::read(std::streambuf &, t_adventure_map *)	c35032bbdc98	compiled without Complete's local context, versions 1 and 2, the coliseum, the second and third argument of the readers: all 25 calls equal; left: 13 bytes in the switch over the kinds, which 2002 has fewer of
+t_saved_combat::launch(t_adventure_map *, t_adventure_frame *)	bf31fac0b394	tried 2026-12-25: compiled without Complete's part (the local and remote sides, the listener, the timer, the holder): 32 of 37 calls equal; left: the five behind set_in_combat(false) at the end, f f 10 b 15, a virtual function of m_context last; untried: none
+t_saved_combat::read(std::streambuf &, t_adventure_map *)	c35032bbdc98	tried 2026-12-25: compiled without Complete's local context, versions 1 and 2, the coliseum, the second and third argument of the readers: all 25 calls equal; left: 13 bytes in the switch over the kinds, which 2002 has fewer of; untried: none
 t_saved_combat::t_saved_combat()	d4fea119d7e1	compiled without the base t_counted_object, the seed and m_is_remote: equal
 t_saved_combat::t_saved_combat(t_combat_window &)	989a0696426d	compiled without the base t_counted_object, the escape data, the seed and m_is_remote: equal
 t_saved_combat::t_saved_combat(t_counted_ptr<t_combat_context>, const t_combat_escape_data &, int)	d7e1d4e24b28	read beside 2002, nothing lost

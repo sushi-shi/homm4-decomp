@@ -765,8 +765,10 @@ bool t_player::write(std::streambuf& stream) const
 }
 
 // Evidence: up to version 9 the debug build has the same calls and sizes. The Mac version
-// (0x406420) tests in the same order. The `else` in front of the test for the name is chosen, not
-// proven: the code of Complete speaks for it, the Chinese edition and the debug build fit both.
+// (0x406420) tests in the same order. The `else` in front of the test for the name is chosen,
+// not proven. Complete and 2.2 want the function at least 1 dearer than without it, and braces
+// round the statements of the tests do that as well; the Chinese edition and the debug build
+// fit all three.
 VA(0x007e2600, 0x63d)
 bool t_player::read(std::streambuf& stream, int map_version)
 {

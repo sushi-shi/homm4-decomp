@@ -43,7 +43,10 @@ void t_script_change_owner::execute(t_script_context_town const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	if (context.object != 0)
+	{
+		assert(context.adventure_map != 0);
 		context.object->set_owner(context.adventure_map->get_player_number(get_owner_color()));
+	}
 }
 
 VA(0x00823d20, 0x29)
@@ -51,7 +54,10 @@ void t_script_change_owner::execute(t_script_context_object const& context,
                                     t_counted_ptr<t_script_action_execution_context>& execution) const
 {
 	if (context.object != 0)
+	{
+		assert(context.adventure_map != 0);
 		context.object->set_owner(context.adventure_map->get_player_number(get_owner_color()));
+	}
 }
 
 VA(0x00823d50, 0x30)

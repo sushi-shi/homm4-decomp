@@ -57,12 +57,12 @@ t_combat_creature::fade_in(const t_combat_action_message &)	fa132d7708a5	equal t
 t_combat_creature::fade_out(const t_combat_action_message &)	70058588446c	equal to 2002
 t_combat_creature::fade_out(t_handler, const t_combat_action_message &)	02ba1bac9034	equal to 2002
 t_combat_creature::flinch(const t_combat_creature &, const t_combat_action_message &)	139dd021677f	equal to 2002
-t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	tried 25 December 2026: if (damage > 0) around the two spells alone, with the second test behind it, equal to 2002, 96.92 in Complete, which has a copy of the return there; the rest inside if (damage > 0) equal too, 94.89; untried: one result variable with a single return
+t_combat_creature::get_adjusted_number(int) const	4810a2ff7a2b	tried 2026-12-25: if (damage > 0) around the two spells alone, with the second test behind it, equal to 2002, 96.92 in Complete, which has a copy of the return there; the rest inside if (damage > 0) equal too, 94.89; untried: one result variable with a single return
 t_combat_creature::get_adjusted_speed() const	c3119dc45303	equal to 2002
 t_combat_creature::get_ai_estimated_value(t_spell) const	d61f4bef2ffe	equal to 2002
 t_combat_creature::get_ai_melee_reduction() const	7fed10b7ea9a	equal to 2002
 t_combat_creature::get_ai_melee_value_per_hit() const	a1275f6281e7	equal to 2002
-t_combat_creature::get_ai_move_value(int) const	b5cd7ee0c701	untried: the whole formula of 2002 has not been compiled, get_damage_increase_ai_value((low + high) * 0.5) * 0.5 is the first guess by the distances; before: another formula in 2002: after the turns it asks for both damages, then calls one ordinary function and get_ai_value_per_hit (12 calls, Complete 14); get_attacks, offense and number are Complete's; the formula is not known
+t_combat_creature::get_ai_move_value(int) const	b5cd7ee0c701	not looked at again 2026-12-25; untried: the whole formula of 2002 has not been compiled, get_damage_increase_ai_value((low + high) * 0.5) * 0.5 is the first guess by the distances; before: another formula in 2002: after the turns it asks for both damages, then calls one ordinary function and get_ai_value_per_hit (12 calls, Complete 14); get_attacks, offense and number are Complete's; the formula is not known
 t_combat_creature::get_ai_ranged_reduction() const	18639f0b2c92	equal to 2002
 t_combat_creature::get_ai_ranged_value_per_hit() const	0e6d90563d4e	equal to 2002
 t_combat_creature::get_ai_speed_value(int, int) const	8a3b9010e8ff	equal to 2002
@@ -73,11 +73,11 @@ t_combat_creature::get_ai_value_per_action() const	7811cfdb0e13	equal to 2002
 t_combat_creature::get_ai_value_per_hit() const	826133f7cdb0	equal to 2002
 t_combat_creature::get_animation_action() const	4d6ea9eccc36	equal to 2002
 t_combat_creature::get_animation_position(const t_animation *) const	c0a4c7de9316	equal to 2002
-t_combat_creature::get_arc_attack() const	e076b69db5b7	compiled without one of the two abilities with 135 degrees, Complete's own: equal; which of the two is the new one is not known
+t_combat_creature::get_arc_attack() const	e076b69db5b7	changed: compiled without one of the two abilities with 135 degrees, Complete's own: equal; which of the two is the new one is not known
 t_combat_creature::get_arc_threat() const	bf058f6e93f7	equal to 2002
 t_combat_creature::get_attack_range() const	a882e8b145e3	equal to 2002
 t_combat_creature::get_attackable_object()	53dedd0ef0a7	equal to 2002
-t_combat_creature::get_attacks(bool) const	4188983afa72	compiled without the limit by the shots left, Complete's own: equal
+t_combat_creature::get_attacks(bool) const	4188983afa72	changed: compiled without the limit by the shots left, Complete's own: equal
 t_combat_creature::get_base_luck() const	83c6606c0bd5	equal to 2002
 t_combat_creature::get_closest_melee_target() const	6a9c5a0cfdf9	equal to 2002
 t_combat_creature::get_combat_movement() const	2e38d7095d52	equal to 2002
@@ -117,7 +117,7 @@ t_combat_creature::get_magic_resistance(const t_combat_creature &, t_spell) cons
 t_combat_creature::get_magic_resistance(t_spell) const	b8827434d211	equal to 2002
 t_combat_creature::get_melee_damage(const t_attackable_object &, int) const	1989f8ec8aeb	equal to 2002
 t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &) const	390f840a6c1a	equal to 2002
-t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &) const	9ce871eeb579	the arc breath and its range are Complete's; 2002 asks only for the hydra strike and the three heads, calls get_multi_attack_targets with three arguments and has an iterator more behind the inner list that nothing uses; compiled so: all 38 calls, left 10 differences of 3, 6 and 12 bytes, places in a frame that passes 0x80
+t_combat_creature::get_melee_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &) const	9ce871eeb579	tried 2026-12-25: the arc breath and its range are Complete's; 2002 asks only for the hydra strike and the three heads, calls get_multi_attack_targets with three arguments and has an iterator more behind the inner list that nothing uses; compiled so: all 38 calls, left 10 differences of 3, 6 and 12 bytes, places in a frame that passes 0x80; untried: none
 t_combat_creature::get_melee_exchange_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &, bool) const	77e3c7e2df7f	equal to 2002: a reference to m_battlefield that nothing uses (12 bytes), and no else in front of the test of the distance; before: all calls equal; +14 bytes at 2 places, read beside 2002, reason not found
 t_combat_creature::get_melee_exchange_effect(const t_combat_creature &, int, t_effect_map &, const t_attack_angle &, const t_map_point_2d &, bool, bool, bool) const	5f5adbd8a8df	equal to 2002: assert(angle.position != position), an operator of points and an assert, and a reference to m_battlefield that nothing uses (12 bytes); before: 2 calls only in 2002; 2 places differ
 t_combat_creature::get_message_color() const	6e06a3906b4d	equal to 2002

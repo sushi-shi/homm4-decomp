@@ -2,6 +2,6 @@
 name	hash	note
 t_script_stack_action::execute(const t_script_context_army &, t_counted_ptr<t_script_action_execution_context> &) const	02958f9bac3a	2002 without the execution context, 4 bytes less at make_adjustment; calls equal
 t_script_stack_action::execute(const t_script_context_global &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	2002 without the execution context, 4 bytes less at make_adjustment; calls equal
-t_script_stack_action::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	f8b683b318cb	2002 without the execution context and without the army: 10 bytes less at the first make_adjustment; calls equal
+t_script_stack_action::execute(const t_script_context_hero &, t_counted_ptr<t_script_action_execution_context> &) const	f8b683b318cb	changed: 2002 without the execution context and without the army: 10 bytes less at the first make_adjustment; calls equal
 t_script_stack_action::execute(const t_script_context_object &, t_counted_ptr<t_script_action_execution_context> &) const	b4f911769096	2002 without the execution context, 4 bytes less at make_adjustment; calls equal
 t_script_stack_action::execute(const t_script_context_town &, t_counted_ptr<t_script_action_execution_context> &) const	55fef25bb3d8	2002 without the execution context, 4 bytes less at make_adjustment; calls equal

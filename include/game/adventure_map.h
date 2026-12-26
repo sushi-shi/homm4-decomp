@@ -116,7 +116,7 @@ public:
 
 	t_adventure_map();
 	t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-	                bool guards_can_move, int expansion);
+	                bool guards_can_move, long expansion);
 	virtual ~t_adventure_map();
 
 	virtual int                          compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
@@ -724,7 +724,7 @@ protected:
 	                                      std::map<t_adv_ferry const*, t_level_map_point_2d_list> const& ferry_points) const;
 	void initialize();
 	void initialize(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-	                int expansion);
+	                long expansion);
 	void process_new_day();
 	void begin_neutral_turn(); // of the objects that have no owner
 	int  get_next_player() const;

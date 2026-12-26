@@ -13,7 +13,7 @@ name	hash	note
 -::write_events(std::streambuf &, const std::vector<t_counted_ptr<t_event> > &)	b176d5547c96	0x520b30: the names are built in place
 get_charm_skill_level(const t_hero *, t_skill_type)	65fea23b1575	0x520b30: the names are built in place
 get_charmed_creatures(t_creature_array &, const t_creature_array &, int, const t_hero &)	60fa2817373e	compiled with mastery + 1 in the index (3 bytes), two int locals more that no code uses (3 bytes each in this small frame) and get_skill beyond 0x80 in the table of virtual functions, has_ability not (3 bytes): equal, 15 calls. In Complete the local itself holds mastery + 1: its copy in do_charm has an inc behind the look into the table that nothing uses
-get_diplomacy_creatures(t_creature_array &, const t_creature_array &, const t_creature_array &, int, const t_hero &)	963a541e19c1	compiled with mastery + 1 in the index (3 bytes), a copy of a parameter in a local (int x = power, 6 bytes in front of the first call; which parameter is not known) and get_skill beyond 0x80 in the table of virtual functions (3 bytes): equal, 20 calls. Locals that no code uses cost nothing in this function. In Complete the local itself holds mastery + 1: its copy in do_charm has an inc behind the look into the table that nothing uses
+get_diplomacy_creatures(t_creature_array &, const t_creature_array &, const t_creature_array &, int, const t_hero &)	963a541e19c1	changed: compiled with mastery + 1 in the index (3 bytes), a copy of a parameter in a local (int x = power, 6 bytes in front of the first call; which parameter is not known) and get_skill beyond 0x80 in the table of virtual functions (3 bytes): equal, 20 calls. Locals that no code uses cost nothing in this function. In Complete the local itself holds mastery + 1: its copy in do_charm has an inc behind the look into the table that nothing uses
 get_skill_power(const t_hero *, t_skill_type)	11df6605c7e0	0x520b30: the names are built in place
 merge(t_creature_array &, t_creature_array &)	74cccfcdb8a7	0x520b30: the names are built in place
 remove(t_creature_array &, const t_creature_array &)	b86d320b869c	0x520b30: the names are built in place
@@ -53,7 +53,7 @@ t_army::get_respawn_data() const	5c04f696c509	0x520b30: the names are built in p
 t_army::get_scouting_range() const	755c5a6d01a1	0x520b30: the names are built in place
 t_army::get_subimage_depth_offset(int) const	293a84fd343e	0x520b30: the names are built in place
 t_army::get_version() const	21669551f51c	0x520b30: the names are built in place
-t_army::init()	9a1a2ab31b5f	tried 2026-12-25: m_initial_growth with 16 bits (or another of the members set to -1): all 15 calls; the 3 bytes left at the assert are its line, 128 or later in 2002 (118 here), no place of a member; before: m_initial_growth has 16 bits in 2002 (or another of the members set to -1); compiled so: all 15 calls, left 3 bytes: m_model lies farther than 0x80 there
+t_army::init()	9a1a2ab31b5f	changed: tried 2026-12-25: m_initial_growth with 16 bits (or another of the members set to -1): all 15 calls; the 3 bytes left at the assert are its line, 128 or later in 2002 (118 here), no place of a member; before: m_initial_growth has 16 bits in 2002 (or another of the members set to -1); compiled so: all 15 calls, left 3 bytes: m_model lies farther than 0x80 there
 t_army::initialize(t_adventure_map &)	af2166e76b3a	equal to 2002: the tile comes from t_adventure_map::operator[], which takes the point by value; exact with SP5 and RTM; before: the point is copied twice in 2002, into a local; the reference is what the game's code needs; compiled so: equal
 t_army::is_boat() const	65e4aa68bcd8	0x520b30: the names are built in place
 t_army::is_graveyard() const	d67b9055bab6	0x520b30: the names are built in place
@@ -69,7 +69,7 @@ t_army::place(t_adventure_map &, const t_adv_map_point &)	62423e4337ab	0x520b30:
 t_army::preplacement(t_adventure_map &, int)	bdc4810ef3be	0x520b30: the names are built in place
 t_army::process_continuous_events(t_adventure_map &)	76b774e3f326	compiled with a virtual execute: equal
 t_army::process_new_day()	37e66dc6f431	0x520b30: the names are built in place
-t_army::process_timed_events(t_adventure_map &, bool)	d6bf72e0de32	equal but for execute, which was virtual in 2002 (+12), and two of the three tests of is_game_over, those in the loop over the heroes, which are Complete's; compiled so: equal
+t_army::process_timed_events(t_adventure_map &, bool)	d6bf72e0de32	changed: equal but for execute, which was virtual in 2002 (+12), and two of the three tests of is_game_over, those in the loop over the heroes, which are Complete's; compiled so: equal
 t_army::process_triggerable_events(t_adventure_map &, const std::string &)	877056f93a0f	compiled with a virtual execute: equal
 t_army::read(std::streambuf &, int)	1e2f22ab3c74	0x520b30: the names are built in place
 t_army::read_built_in_events(std::streambuf &, int, int)	6ad1941662be	0x520b30: the names are built in place
@@ -79,10 +79,10 @@ t_army::remove_from_owner_army_list()	9f4ee58d769b	0x520b30: the names are built
 t_army::remove_from_owner_graveyard_list()	472084035c07	0x520b30: the names are built in place
 t_army::remove_from_owner_lists()	94e8bf64cb93	0x520b30: the names are built in place
 t_army::remove_from_owner_object_list()	0ff4d8bb06c1	0x520b30: the names are built in place
-t_army::right_click(const t_mouse_event &, t_adventure_frame *)	689917d71ec7	equal but for the test of get_map(), which is Complete's; compiled so: equal
+t_army::right_click(const t_mouse_event &, t_adventure_frame *)	689917d71ec7	changed: equal but for the test of get_map(), which is Complete's; compiled so: equal
 t_army::select_on_map()	3592aa33d7f5	0x520b30: the names are built in place
 t_army::set_in_combat(bool)	7677fd9c10fb	0x520b30: the names are built in place
-t_army::set_owner(int)	aa20f8bb945a	equal but for the place of a virtual function in its table (-3); compiled: the 14 calls agree, left one difference of 3 bytes, a place in the frame
+t_army::set_owner(int)	aa20f8bb945a	changed: equal but for the place of a virtual function in its table (-3); compiled: the 14 calls agree, left one difference of 3 bytes, a place in the frame
 t_army::set_path(const t_adventure_path &)	09dceb236bde	0x520b30: the names are built in place
 t_army::subimage_is_underlay(int) const	ac1212019465	0x520b30: the names are built in place
 t_army::t_army()	fba4fbabe73e	0x520b30: the names are built in place

@@ -169,6 +169,25 @@ def parameters(names: list[str]) -> dict[str, list[str]]:
     return found
 
 
+#: The room of a parameter that is no pointer, no reference and not 4 bytes.
+ROOM = {"double": 8, "__int64": 8, "struct t_screen_point": 8, "struct t_map_point_2d": 8, "struct t_level_map_point_2d": 12, "struct t_adv_map_point": 12}
+
+
+def new_parameters(rows: list[Row]) -> dict[str, set[int]]:
+    """Name of a function that has other parameters in 2002 -> the places from EBP of those that only ours has."""
+    types, found = parameters([name for row in rows for name in (plain(row.ours.name), row.debug.name)]), {}
+    for row in rows:
+        there, at = Counter(types[row.debug.name][:-1]), 8
+        found[row.name] = own = set()
+        for kind in types[plain(row.ours.name)][:-1]:
+            if there[kind]:
+                there[kind] -= 1
+            else:
+                own.add(at)
+            at += 4 if kind.endswith(("*", "&")) else ROOM.get(kind, 4)
+    return found
+
+
 def retyped(ours: list[str], theirs: dict[str, Shape], names: set[str]) -> dict[str, Shape]:
     """The functions of ours whose parameters or result changed after 2002: one of the name is left over here, and one there. If there are
     several, those with the most types in common belong together: check_level(map, window, frame, player) to check_level(map, window, player)."""
@@ -198,12 +217,12 @@ def retyped(ours: list[str], theirs: dict[str, Shape], names: set[str]) -> dict[
 
 
 @cache
-def rows(unit: str) -> list[Row]:
+def rows(unit: str, object_: coff.Coff | None = None) -> list[Row]:
     """Every function of our object in its order, then what only the map's object has."""
     order = {name: at for at, (name, _, _) in enumerate(tables.debug_units())}
     units, common = debug_shapes()
     there = original(unit)
-    theirs, ours = units.get(there, {}), compiled(object_of(unit))
+    theirs, ours = units.get(there, {}), compiled(object_ or object_of(unit))
     # The compiler numbers initializers from a counter that every header moves. So the n-th of ours is the
     # n-th of the map, if there are as many.
     init = [one.name for one in ours if one.kind == "init"]
@@ -430,9 +449,9 @@ def lines(row: Row) -> list[tuple[int, int]]:
             if name == "__assert" and (more := there - front - at + before)]
 
 
-def code_of(row: Row) -> bytes:
-    """Our bytes of the function."""
-    object_ = object_of(row.unit)
+def code_of(row: Row, object_: coff.Coff | None = None) -> bytes:
+    """Our bytes of the function. A new object can come while many functions are looked at: then they hand over the one that they have."""
+    object_ = object_ or object_of(row.unit)
     own = next(s for s in object_.symbols if s.name == row.ours.name and s.section > 0)
     return bytes(object_.sections[own.section - 1].data[own.value:own.value + row.ours.size])
 
@@ -443,9 +462,9 @@ def signatures() -> set[str]:
     return {name.partition("@@")[0] for name in debug_shapes()[1] if "?$" not in name.partition("@@")[0]}
 
 
-def reasons(row: Row) -> dict[tuple[int, int], str]:
+def reasons(row: Row, code: bytes = b"") -> dict[tuple[int, int], str]:
     """The stretches that 2002 has otherwise -> a rule of thumb that fits, or ""."""
-    code, common = code_of(row), debug_shapes()[1]
+    code, common = code or code_of(row), debug_shapes()[1]
     changed = [(at, plain(name) not in common and plain(name).partition("@@")[0] in signatures()) for at, name in row.ours.calls]
     found = {}
     for one in apart(row):

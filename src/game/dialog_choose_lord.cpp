@@ -32,16 +32,17 @@ static int const k_lord_font_size = 16; // of the name, the skill and the town o
 DATA(0x00ab8d30)
 t_external_string const k_choose_lord_title("choose_lord.title");
 DATA(0x00ab8d18)
-static t_external_string const k_text_choose("choose_lord.text");
+static t_external_string const k_choose_lord_text("choose_lord.text");
 DATA(0x00ab8d00)
 static t_external_string const k_text_succeeded("lord_selection_suceeded.text");
 DATA(0x00ab8ce8)
 static t_external_string const k_text_failed("lord_selection_failed.text");
-DATA(0x00ab8ce0)
-static t_bitmap_group_cache const k_bitmaps("dialog.choose_lord");
 
 namespace
 {
+	DATA(0x00ab8ce0)
+	t_bitmap_group_cache const k_bitmaps("dialog.choose_lord");
+
 	// The better noble first, then the one who governs the town already, then the
 	// one who was asked for last.
 	class t_nobility_sorting_predicate
@@ -104,7 +105,7 @@ t_dialog_choose_lord::t_dialog_choose_lord(std::vector<t_hero*> const& heroes, t
 	text_window->set_justification(k_justify_center);
 	layer = m_bitmaps->find("text");
 	text_window = new t_text_window(get_font(18), layer->get_rect(), background,
-	                                replace_keywords(k_text_choose, "%town_name", m_town->get_name()), t_pixel_24(0, 0, 0));
+	                                replace_keywords(k_choose_lord_text, "%town_name", m_town->get_name()), t_pixel_24(0, 0, 0));
 	text_window->set_drop_shadow(false, t_pixel_24(0, 0, 0));
 
 	layer = m_bitmaps->find("ok_button");

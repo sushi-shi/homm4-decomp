@@ -28,7 +28,7 @@ t_adventure_map_window::on_rects_dirtied(const std::vector<t_screen_rect> &)	632
 t_adventure_map_window::on_size_change(const t_screen_rect &)	436898c5f229	read beside 2002, nothing lost
 t_adventure_map_window::on_view_moved(int, const t_screen_point &, const t_screen_point &)	29b1a6f9a07a	read beside 2002, nothing lost
 t_adventure_map_window::paint(t_paint_surface &)	276fb3984717	read beside 2002, nothing lost
-t_adventure_map_window::right_button_up(const t_mouse_event &)	d02a9bfc0285	is_visible_to is Complete's; rest equal
+t_adventure_map_window::right_button_up(const t_mouse_event &)	d02a9bfc0285	changed: is_visible_to is Complete's; rest equal
 t_adventure_map_window::run_object_mover(t_counted_ptr<t_army_mover>, bool)	1075667fd69d	read beside 2002, nothing lost
 t_adventure_map_window::set_spell_targeter(t_counted_ptr<t_adventure_spell_targeter>)	96efe67136e7	equal to 2002 with two assertions in front of the assignment, put in; the second is about a counted pointer among the members, that it is the map is a guess
 t_adventure_map_window::t_adventure_map_window(const t_screen_rect &, t_adventure_frame *)	83f7dace8700	the last window is a t_window*; exact with SP5 and RTM

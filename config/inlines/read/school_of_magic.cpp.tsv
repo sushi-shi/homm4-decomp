@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_school_of_magic::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	52f89dc99cb1	the constant price stands in the function in 2002 (7 bytes), put in, its name is ours; compiled with the parameters of 2002 (a bool for learn_skill and update_class, no fourth one for ok_dialog) and with one more variable of four bytes that nobody uses: equal. Its name and type are not known
+t_school_of_magic::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	52f89dc99cb1	changed: the constant price stands in the function in 2002 (7 bytes), put in, its name is ours; compiled with the parameters of 2002 (a bool for learn_skill and update_class, no fourth one for ok_dialog) and with one more variable of four bytes that nobody uses: equal. Its name and type are not known
 t_school_of_magic::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	fab2d415f157	read beside 2002, nothing lost
 t_school_of_magic::get_default_available_skill_set()	dfda94c4b8a1	read beside 2002, nothing lost
 t_school_of_magic::get_version() const	e8bbd2f875d0	read beside 2002, nothing lost

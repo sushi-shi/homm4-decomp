@@ -3,7 +3,7 @@ name	hash	note
 t_bitmap_group_window::get_frame_count() const	ecf39e37e7a7	read beside 2002, nothing lost
 t_bitmap_group_window::is_contained(t_screen_point) const	2bba06db73c1	read beside 2002, nothing lost
 t_bitmap_group_window::paint(t_paint_surface &)	e047cb8033b5	read beside 2002, nothing lost
-t_bitmap_group_window::set_bitmaps(const t_cached_ptr<t_bitmap_group> &, int)	2ba7dfd86c19	never called in Complete. +12 behind point = ... top_left() not explained: a copy of a point has this length
+t_bitmap_group_window::set_bitmaps(const t_cached_ptr<t_bitmap_group> &, int)	2ba7dfd86c19	read 2026-12-25: never called in Complete. +12 behind point = ... top_left() not explained: a copy of a point has this length; untried: every form
 t_bitmap_group_window::set_frame(const std::string &)	6a919cead3ad	read beside 2002, nothing lost
 t_bitmap_group_window::set_frame(int)	57a183e65356	read beside 2002, nothing lost
 t_bitmap_group_window::set_size_from_frame()	5608606fabf0	read beside 2002, nothing lost

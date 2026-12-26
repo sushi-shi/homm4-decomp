@@ -3062,9 +3062,11 @@ void t_sequence_actions::operator()(t_combat_creature& creature)
 
 // The handler is called at the end of the animation, after the handler that is already there.
 //
-// Chosen for the match, not proven: the closing `return;`. At the end of the original stands a
-// second destructor of the parameter `handler` that nothing reaches, in version 1.0 too, as a
-// second exit from the function leaves it. The debug build would be the same without the `return;`.
+// Evidence: the closing `return;`. At the end of the original stands a second destructor of the
+// parameter `handler` that nothing reaches, as a second exit from the function leaves it, in
+// Complete, the Chinese edition, 2.2, 1.1 and 1.0. None of them has it without the `return;`,
+// with the `return;` in the branch or in front of it, with an `else` or with a block. The debug
+// build would be the same without it.
 VA(0x005f4660, 0x186)
 void t_combat_creature::append_handler(t_handler_1<t_combat_creature&> handler)
 {

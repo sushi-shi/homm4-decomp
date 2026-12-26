@@ -3,7 +3,7 @@ name	hash	note
 t_options_dialog::adventure_animations_clicked(t_button *)	0ec70f08d18a	read beside 2002, no difference
 t_options_dialog::army_speed_change(t_scrollbar *, int)	428ffccb164e	read beside 2002, no difference
 t_options_dialog::coordinates_clicked(t_button *)	bcc114fbf9b9	read beside 2002, no difference
-t_options_dialog::create_checkboxes()	85f42b8fe41e	Complete passes one argument more; nothing else differs
+t_options_dialog::create_checkboxes()	85f42b8fe41e	changed: Complete passes one argument more; nothing else differs
 t_options_dialog::create_scrollbars()	0e0e84eb88d4	read beside 2002, no difference
 t_options_dialog::enemy_speed_change(t_scrollbar *, int)	6fdbb08c4f2e	read beside 2002, no difference
 t_options_dialog::full_screen_clicked(t_button *)	7211fb8eecdc	read beside 2002, no difference

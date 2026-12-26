@@ -1,7 +1,7 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
 t_adv_move_booster::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	52968d95bf76	equal to 2002: *army for the call of get_bonus put in; before: read beside 2002, nothing lost
-t_adv_move_booster::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	5d4754b7629c	equal to 2002 when compiled with value = army.ai_value() * 0.3f and value * weight * (static_cast<float>(amount) / max_movement); Complete multiplies the weight by 0.3 and is not exact with it (83.3), so the debug branch had changed the formula
+t_adv_move_booster::ai_value(const t_adventure_ai &, const t_creature_array &, int) const	5d4754b7629c	changed: equal to 2002 when compiled with value = army.ai_value() * 0.3f and value * weight * (static_cast<float>(amount) / max_movement); Complete multiplies the weight by 0.3 and is not exact with it (83.3), so the debug branch had changed the formula
 t_adv_move_booster::get_balloon_help() const	619d2cff59a1	read beside 2002, nothing lost
 t_adv_move_booster::get_bonus(const t_creature_array &, int &, int &) const	3b7d6555b3f4	equal to 2002: default with an assertion put in; before: read beside 2002, nothing lost
 t_adv_move_booster::show_dialog(t_army *, int, int, const t_level_map_point_2d &) const	532dfd87d3f4	read beside 2002, nothing lost

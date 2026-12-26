@@ -120,7 +120,7 @@ A form is better proven if it gives the code of both programs. What it has decid
 | `get_class_name` 0x737750, `get_class_description` | the code of Complete | `set_data`, which is copied into both, converts the entry in the assignment |
 | `draw_adventure_tile_4_bit_mask` 0x707a90 | the code of Complete | the mask comes before the shift in the four `light_*` functions, as in `alpha_8` |
 | `draw_adventure_tile` 0x70a280, exact in Complete with both texts | the code of Complete; ours loaded two registers in another order | the row is halved in both branches, `(32 - column - 1) / 2` and `(column - 32) / 2`, not once behind them |
-| `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | exact with a chosen form, which is not proven; what it stands for is older than the add-ons |
+| `t_combat_creature::append_handler` 0x5f4660 | the code of Complete, instruction for instruction | the closing `return;`: five other places for a second exit give other code in every release |
 | `t_battlefield::open_gate`, `check_gate_close` | the calls of Complete | both are exact with a chosen form of `mark_gate`, which is not proven; `mark_gate` was too large to be copied then, too |
 | `t_town::read` 0x89bf40 | the same gap in the budget, and a narrower one: 29 to 34 tuples where Complete allows 27 to 46 | exact with a chosen form, which is not proven; what it stands for is older than the add-ons. `window.h` in `town.h` gives both programs the order of the two `size()` |
 | `t_dialog_caravan_creation::update_text_and_creators` 0x68f1f0 | without `can_act()` and with 1.0's `get_local_player` every instruction, the offset of `m_locations` left out; it allows up to 47 tuples more, Complete needs 17 to 57 | exact with chosen braces, which are not proven; `get()` at the twelve texts costs 48, fits Complete and is too much for 1.0: one call goes elsewhere |
@@ -128,7 +128,8 @@ A form is better proven if it gives the code of both programs. What it has decid
 | `t_adventure_map::use_replay_shroud` 0x4e2690 | the two buffers as members of the map | the members that the debug build constructs and Complete does not |
 
 **What it does not prove.** Where both programs agree, any text that gives this code will do for both, as with Complete alone. A
-form that only fills a gap in the budget stays unproven even if 1.0 has the same gap: for `mark_gate` twelve forms do.
+form that only fills a gap in the budget stays unproven even if 1.0 has the same gap: for `mark_gate` twelve forms do. What all the
+programs together decide stands [at the end](#the-chosen-forms-asked-of-every-program).
 
 ## The campaign editor of Complete
 
@@ -267,3 +268,53 @@ So look in this order:
    compiler keeps a number that comes twice as a value, one value more in a block raises the priority of the others there, and so
    two registers change places.
 4. **The state.** 1 to 63 unused `extern int` in front of the function, all of them: steps of 8 miss a narrow window.
+
+## The chosen forms, asked of every program
+
+Where several forms gave Complete's bytes, one was chosen, and a comment at the function says so. Each program has its own compiler,
+its own flags or an older state of the other functions, so each has another budget at the same place. On 26 December 2026 the known
+forms of these places were compiled for seven programs: Complete, the Chinese edition, 2.2, 1.1, 1.0, the campaign editor and the
+debug build. The Polish edition (Service Pack 4) has Complete's own code at every one of them, so it adds nothing.
+
+**Another form than the chosen one is right:**
+
+| Function | The form | What decides |
+|---|---|---|
+| `t_progress_bar` constructor 0x7e8170 | the local for the four edges is a `t_window*`, not a `t_bitmap_layer_window*` | with it alone the text is equal to the debug build and exact in all releases; the conversions are the 12 tuples that were missing |
+| `record_animating_object_ids_in_rect` 0x782cf0 | one `||` at the head, another name for the point of the second loop, parentheses at the first | the debug build wants the `||` and the name, six releases 3 to 6 tuples more. Which of four variables has the parentheses is chosen |
+| `t_map_renderer::tile_hit_test` 0x786340 | one more `+=` in the loop, whose result nobody reads | the debug build has nine bytes for it. The old answer, the last line in both arms, fits only the debug build |
+| `t_saved_game_header`, the number of the expansion | its type is that of the parameter of `t_adventure_map::initialize` and not `int` | `put<int>` makes a copy of it, and without a conversion in the call `t_adventure_map::read` 0x4d44a0 is exact in the Chinese edition, too |
+
+**The chosen form is the only one that all programs take:**
+
+| Function | The form | What refuses the others |
+|---|---|---|
+| `t_attack::resolve` 0x553440 | names for the ids of both creatures in front of four rolls | Complete, the Chinese edition and 2.2, if one of the four stands in its call |
+| `t_combat_results_listener::apply_results` 0x610780 | the local `is_over` | both editions of 3.0, for seven spellings with the call in the condition |
+| `t_combat_creature::append_handler` 0x5f4660 | the closing `return;` | all five releases, for five other forms |
+| `t_summon_obstacle::execute` 0x87a770 | `!total` | Complete and 2.2; the debug build takes `total == 0`, too |
+| `t_adventure_enemy_marker::mark_enemies` 0x498460 | parentheses at both iterators | the Chinese edition |
+| `t_adventure_map::remove_by_deletion_marker` 0x4df4b0 | the list is `const` | the Chinese edition |
+| `t_adventure_map::remove_visibility` 0x4e0a60 | `tile` is a `t_abstract_tile` | the Chinese edition, and all for a `t_adventure_tile` |
+| `t_new_map_dialog::create_controls` 0x7b3ce0 | `m_background` and `m_grid` are `t_window` | both editions of 3.0 |
+
+**Several forms fit every program that has the function.** The comments name them, so nobody has to ask again: `mark_gate`,
+`give_hero_gem_bonus`, `do_apply_lighting`, `t_town::read`, `update_text_and_creators`, `t_dialog_caravan_creation::init_dialog`,
+`t_player::read`, `create_artifacts` of the creature banks, `assign_global_id`, `record_placement_event`, `should_retreat`,
+`t_battlefield::initialize`, `choose_skill`, `buy_clicked` of the seminary, `display_skill`, `create_spell_icons`,
+`t_adventure_tile::is_blocked`, `t_vector_set::insert`, `compute_tile_point_margin_type`, the carry-over of a campaign 0x5aa960,
+the options of a new map 0x7c1e20 and the four edges of the border (`draw_bottom_edge` and its neighbours).
+
+**No release has the function**, not even one of the editors, so only the size in the debug build speaks: `t_hero::ai_start_turn`,
+`calculate_mage_guild_level`, `build_distance_points`, `ai_value_of_additional_hit_points`, `is_ownable`, `contains_water`,
+`validate_water_step`, `t_palette_creator::find`, `t_main_menu::click`, `t_bink_wrapper::draw_to`, `check_iso_cell`,
+`check_iso_cell_alpha`, `initialize_passability_map` and `t_simple_adv_object_image_24::set_frames`.
+
+What helped:
+
+- **Begin with the text that is equal to the debug build** and ask how many tuples the releases want on top
+  (`homm4 vc6 predict-inline`). Then look for a type or a conversion. The progress bar and both functions of the map renderer were
+  found so: their chosen forms had moved away from the debug build to win those tuples.
+- **A variable of the base class is a cause worth trying first.** `t_window* window = new t_bitmap_layer_window(...)` costs 2 to 3 tuples for
+  each assignment and leaves no trace, and it was right in the progress bar and in the dialog of a new map.
+- **Braces round single statements are not the common cause.** With them at every `if` of ten units 28 of 660 functions lose a call.

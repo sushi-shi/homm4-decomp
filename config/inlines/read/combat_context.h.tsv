@@ -1,3 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_combat_context::t_combat_context()	f456a2bff401	2002 leaves out the two last members (13 and 10 bytes), calls equal
+t_combat_context::t_combat_context()	f456a2bff401	changed: 2002 leaves out the two last members (13 and 10 bytes), calls equal

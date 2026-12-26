@@ -196,8 +196,10 @@ namespace
 	// `!= 0` in the tests of the masks.
 	//
 	// Evidence: the Chinese edition calls this function in 0x70d2e0, so it costs 28 or 29 tuples
-	// more than without these forms, which make no code and bring 29. Others fill the gap as well,
-	// for example `long more` with the breaks. Complete's compiler is content with all of them.
+	// more than without these forms, which make no code and bring 29. Without any one of the
+	// three it copies the call. One `break` less, in the second `default`, fits as well, and so
+	// does `long more` with the breaks. Complete, the campaign editor and the debug build fit
+	// all of them.
 	VA(0x00709820, 0x6f0)
 	inline unsigned short do_apply_lighting(unsigned short color, int light, bool is_odd_row, bool is_odd_column)
 	{

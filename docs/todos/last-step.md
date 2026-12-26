@@ -200,6 +200,10 @@ original shows: `typedef t_bound_handler_1<t_army_dialog, t_button*> t_named_cla
 keys, so it fits. In `army_dialog` the row alone is enough. It is a lever, 10 to 20 lines that nobody would write; but it says what to
 look for: something in the original that names all these classes once, in this order, before the functions use them.
 
+**`battlefield`**: `_Construct` of a `t_screen_rect` stood behind `copy_backward` of the castle's models, since only `set_transparency`
+asked for it. With `#include "rect_list_cache.h"` it stands where the original has it, and no function changes. Tried without success:
+`rects.insert(rects.end(), rect)` for `push_back` (the compiler expands `insert` then, and two functions of the object are gone).
+
 **`adventure_ai`** has two pairs of classes that lie in the precompiled header, and they are wrong. They stand as with us in six
 of the seven other editions, so this does not refute `<string>` as the only header there. For Complete `basic_ios` has to lie
 13,100 to 16,072 bytes into the 16 KB that the key covers; with us it lies at 252. Six or seven typedefs in front of `<string>`

@@ -648,4 +648,5 @@ heroes4_sources(Heroes4
 )
 heroes4_game(Heroes4)
 set_target_properties(Heroes4 PROPERTIES OUTPUT_NAME heroes4)
+target_sources(Heroes4 PRIVATE $<TARGET_OBJECTS:platform_main>)
 heroes4_program(Heroes4)

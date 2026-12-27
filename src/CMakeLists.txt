@@ -12,8 +12,12 @@ add_library(zlib STATIC
   ../vendor/zlib-1.1.3/infcodes.c
   ../vendor/zlib-1.1.3/inftrees.c
   ../vendor/zlib-1.1.3/infutil.c
-  ../vendor/zlib-1.1.3/inffast.c)
+  ../vendor/zlib-1.1.3/inffast.c
+  # Not in the original game: the platform packs its recordings with it.
+  ../vendor/zlib-1.1.3/gzio.c)
 target_compile_options(zlib PRIVATE -std=gnu89 -w)
+# The original compiles zlib with the register calling convention of Visual C++, and its zconf.h says so.
+target_compile_definitions(zlib PUBLIC ZEXPORT=)
 target_include_directories(zlib PUBLIC ../vendor/zlib-1.1.3)
 
 add_subdirectory(platform)

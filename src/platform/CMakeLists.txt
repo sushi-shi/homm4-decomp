@@ -7,9 +7,23 @@
 include("${HOMM4_PLATFORM}/platform.cmake")
 
 add_library(platform STATIC
+  hosted/files.cpp
+  hosted/host.cpp
+  hosted/input_replay.cpp
+  hosted/memory.cpp
+  hosted/notice.cpp
   hosted/random.cpp
   hosted/runtime.cpp
+  hosted/session.cpp
+  hosted/settings.cpp
+  hosted/task.cpp
+  hosted/sdl3/window.cpp
   ${HOMM4_PLATFORM_SOURCES})
 target_include_directories(platform PUBLIC "${PROJECT_SOURCE_DIR}/include")
-target_link_libraries(platform PUBLIC ${HOMM4_PLATFORM_LIBRARIES})
+# The game sees none of these: it has the one door, include/platform.
+target_link_libraries(platform PRIVATE ${HOMM4_PLATFORM_LIBRARIES} zlib)
 heroes4_port(platform)
+
+# The program's entry: main starts the platform, then the game.
+add_library(platform_main OBJECT hosted/main.cpp)
+heroes4_port(platform_main)

@@ -97,9 +97,9 @@ t_path_arrow::t_path_arrow(t_direction direction, t_direction next_direction, t_
 {
 }
 
-std::auto_ptr<t_abstract_adv_object> t_path_arrow::clone() const
+std::unique_ptr<t_abstract_adv_object> t_path_arrow::clone() const
 {
-	return std::auto_ptr<t_abstract_adv_object>(new t_path_arrow(*this));
+	return std::unique_ptr<t_abstract_adv_object>(new t_path_arrow(*this));
 }
 
 std::string t_path_arrow::get_name() const

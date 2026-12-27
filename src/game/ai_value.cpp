@@ -2078,7 +2078,7 @@ float ai_give_artifact_to_army(t_creature_array& army, t_artifact const& artifac
 // Never called: what the army gains if its heroes exchange their artifacts, too.
 float ai_value_of_artifact_complex(t_creature_array const& army, t_artifact const& artifact)
 {
-	std::auto_ptr<t_creature_array> copy = ai_deep_copy_of_creature_array(army);
+	std::unique_ptr<t_creature_array> copy = ai_deep_copy_of_creature_array(army);
 
 	return ai_give_artifact_to_army(*copy, artifact);
 }

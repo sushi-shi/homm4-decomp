@@ -265,8 +265,158 @@ The platform's part:
 
 ## The game's source
 
-(Added with the branch that makes the source ready for Clang, C++20, 64
-bits and the host's library.)
+The game's files (`src/game`, `include/game`) include `platform/*.h` and
+the C++ standard library, nothing of a system, and have no `#if` for a
+system or a compiler. They are C++20 for Clang with libstdc++ (Linux) and
+libc++ (the browser), and they are merged from `engine-complete-3.0` again
+and again, so a line that need not change does not.
+
+### Changes that a script makes
+
+[tools/standard_cxx.py](../tools/standard_cxx.py) makes the changes that
+touch many files. `convert` can run again and then changes nothing;
+`check` lists what it would change.
+
+| Original | Here | Why |
+| --- | --- | --- |
+| `enum t_x` | `enum t_x : int` | All enums of Visual C++ 6.0 are `int`. Without the type Clang makes an enum without negative values `unsigned int`: it cannot be declared before it is defined (41 places do), a bit-field of it is unsigned, and a -1 kept in it becomes 4294967295 on the way into a 64-bit integer or a `double`. In a file it has four bytes either way. |
+| `long`, `unsigned long`, `1L` | `i32`, `u32`, `1` | `long` has 64 bits on 64-bit Linux and 32 in the browser. The game writes it into maps, saved games and messages (235 `get` and `put`), wraps it in its random numbers and counts times with it. The names come from [fixed_ints.h](../include/game/fixed_ints.h), which `precompiled.h` includes. |
+| `__int64` | `long long` | |
+| `std::_cpp_min`, `std::_cpp_max` | `std::min`, `std::max` | names of the old library |
+| `stricmp`, `strnicmp`, `memicmp`, `_vsnprintf` | `platform::stricmp` ... | The Microsoft runtime's functions, with the same results (`platform/runtime.h`). |
+| `std::auto_ptr<t_x>`, `std::auto_ptr<t_x>(0)` | `std::unique_ptr<t_x>`, `std::unique_ptr<t_x>()` | libc++ has no `auto_ptr` in C++20. One place hands such a pointer on and says `std::move`. |
+
+**Merging the engine.** Every such line would conflict with the next
+change of the engine in it. So merge with
+
+```sh
+python3 tools/standard_cxx.py merge engine-complete-3.0
+sh tools/after_merge.sh
+git commit
+```
+
+`merge` converts the common ancestor and the incoming branch first and
+merges those, so only real changes meet; the commit still has the engine's
+commit as its second parent. A file that this branch has not converted is
+merged as it is.
+
+### Changes by hand
+
+- Members of a base class that depends on a template parameter are named
+  through `this->`, dependent types say `typename`, and
+  `read_resource` (abstract_resource_cache.h) finds the `read` of a cached
+  type by the type of its data.
+- **Iterators are no pointers.** Where the game took the iterator of a
+  vector or a string for a pointer it asks for `data()`, and
+  `data() + size()` for the end.
+- **A list position that is none** was `0`. It is a new iterator
+  (`std::list<...>::iterator()`), which both libraries compare with a
+  position in a list without complaint in a release build.
+- **`std::vector<bool>`** was an ordinary vector in the old library: its
+  elements had addresses, and the game writes it into maps and saved games
+  as memory. [bool_vector.h](../include/game/bool_vector.h) has
+  `t_bool_vector`, a byte for each flag with pointers as iterators. The
+  flag arrays of maps, the footprints of combat and the visited places of
+  a hero and of a creature bank use it. The other vectors of bool are only
+  set and asked and stay the library's.
+- `setp` has two arguments, `bitset::at` is `test`, `what()` is
+  `noexcept`, `requires` (a keyword of C++20) is `required` in three
+  locals of town.cpp, and files include `<string.h>`, `<cmath>` and
+  `<algorithm>` themselves, which the old `<string>` brought along.
+- A size that goes into a stream says `u32(x.size())`: `size_t` has 64
+  bits, and the stream has no operator for it any more.
+- `k_text_communications_failure` is declared `extern` and was defined
+  `static` in combat_window.cpp, which Visual C++ 6.0 took for the extern
+  one. It is that.
+
+### What the old library decided
+
+[vc6_algorithm.h](../include/game/vc6_algorithm.h) has the algorithms
+whose result the standard leaves open, done as the library of Visual C++
+6.0 did them: `vc6_sort` (which of two equal elements comes first),
+`vc6_push_heap`, `vc6_pop_heap` and `t_vc6_priority_queue` (which of two
+equally near points a path search takes first) and `vc6_random_shuffle`
+(which numbers it asks the generator for). They are written from what
+the original program's own instantiations of these functions do. Those
+instantiations, run in an emulator on 146 cases (sorts with many equal
+keys, series of pushes and pops, shuffles), give the same result as this
+header on Linux and as wasm32. With the same cases libstdc++'s
+`std::sort` differs in 56 of 102, and libc++'s heap in 16 of 35 too.
+
+**Not done yet: no call uses the header.** The calls and what is known of
+them:
+
+| Call | Equal elements | Use |
+| --- | --- | --- |
+| `std::priority_queue` of the adventure and the combat path finder | everywhere | `t_vc6_priority_queue`: decides paths |
+| `std::push_heap`, `std::pop_heap` in carryover_data.cpp | heroes of equal power | `vc6_`: decides who comes along |
+| `std::random_shuffle` in metatile_map.cpp | | `vc6_random_shuffle`: the look of the terrain |
+| sorts by one number: gate pairs (adv_subterranean_gate.cpp, by distance), production options (player.cpp, adventure_ai.cpp, by value; sold-out ones are all 0), terrain costs (combat_terrain_map.cpp), icons of the world view (dialog_view_world.cpp, by depth), players by team (dialog_network_setup.cpp), servers (dialog_network_join.cpp) | common | `vc6_sort` |
+| attack angles (ai_combat_data_cache.cpp) | two targets seen under the same angle from one cell | `vc6_sort` |
+| sorts by a name without regard to case: layers (bitmap_group.cpp, bitmap_pool.cpp), spells (mage_guild_window.cpp, spellbook_window.cpp), skills (skill_properties.cpp), string table (string_table.cpp) | if the data has a name twice | `vc6_sort` |
+| heroes for the lord of a town (dialog_choose_lord.cpp) | equal power and priority | `vc6_sort` |
+| setups of a new map, creatures by experience (score_computer.cpp), metatiles by ordinal (metatile_map.cpp), biographies (default_heroes.cpp), skills of the creature display | none: the comparison ends with a number that is different for each | stays `std::sort` |
+| the lists of maps and of saved games (new_map_dialog.cpp, dialog_file.cpp), profile.cpp | common | `vc6_sort`; files of the platform side |
+| `std::stable_sort` in dialog_caravan_creation.cpp | | has one right result; stays |
+
+**Order of evaluation.** Visual C++ 6.0 evaluates the arguments of a call
+from right to left, Clang on Linux and for the browser from left to
+right. A scan of every call and construction for two arguments that draw
+a random number, read a stream or change a variable finds one that
+matters, `t_map_point_2d offset(random_number_generator() % 3,
+random_number_generator() % 3)` in metatile_map.cpp (the original draws
+the column first); the 46 other statements with two reads or draws are
+ordered by `&&`, `||` or `if`. Not changed yet. Calls whose effects have
+other names than `random*`, `rand`, `get<>`, `read*`, `++`, `--`, `pop*`
+and `next` were not looked for.
+
+**Order between files.** The original makes the global objects of its
+files in link order, and the build keeps that order (the list of
+src/game/CMakeLists.txt). No global is initialized from a global of
+another file (a scan of all initializers). What depends on the order:
+the factories of map objects and of combat spells register themselves,
+and for one type the last registration wins (object_registration.cpp);
+the processors of network messages are asked in the order of their files.
+
+**Containers ordered by an address.** 25 maps and sets have a pointer or
+a counted pointer as key, and `t_counted_ptr_base::operator<` compares
+addresses. Where the game walks through one, the order is that of the
+memory manager's addresses: in the original another one after each start,
+and not to be repeated by any port. Open: which of them are walked through
+and decide something (candidates: the creatures of an area effect
+(`t_combat_creature_set`), `t_effect_map` of an attack, the losers of a
+day in town.cpp, the visiting armies of the town window), and an order
+that does not depend on the host for those.
+
+### Open
+
+- The browser build: 127 of 638 sources passed the syntax check with
+  libc++ before `auto_ptr` went; the rest was that and what follows from
+  it. Left: `binary_function` (adv_map_point.h), `std::bind2nd` (hero.cpp),
+  and a new pass.
+- `-ffp-eval-method=double` gives a float expression the type `double`.
+  Three calls of `maximum` and `std::max` no longer compile and say
+  `<float>` (platform branch). To find: a float expression that goes to an
+  overloaded or templated function and silently takes the `double` one
+  (`put(stream, a * b)`, `stream << a * b`, `abs`, `minimum`).
+- The engine's float work (functions that return a float unrounded, float
+  locals that the original kept in a register, numbers too large for an
+  `int`) and its test of 26 kinds of expression come by a merge.
+- All integers by size (`int` to `i32` and so on) come from the engine
+  with its `fixed_ints.py`; `standard_cxx.py` then leaves the integers to
+  it and keeps fixed_ints.h identical to the engine's.
+- Tasks not begun: sizes of what goes into files with 64-bit pointers
+  ([engine_types.cpp](../tests/engine_types.cpp) is still the 32-bit one:
+  its checks of library classes, pointers to members and `long` have to
+  go, the records stay), `get<bool>` of a byte that is neither 0 nor 1,
+  bit-fields and `-mms-bitfields`, `%ld` in texts of the data, code pages
+  and the case of letters.
+
+### Divergences of the source
+
+| Behaviour | Original | Here | Why |
+| --- | --- | --- | --- |
+| The weight the combat AI gives to freeing its creatures from an enemy (`t_combat_ai::get_zoc_change_weight`) | starts from a variable that was never set: the address of the target, another number in each run | starts from 16,777,216 | an address has 64 bits here, and a combat has to go the same way each time it is replayed |
 
 ## Build and run
 

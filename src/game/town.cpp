@@ -2354,7 +2354,7 @@ bool t_town::read_from_map(std::streambuf& stream, t_progress_handler* handler)
 
 	if (version < 0 || version > k_map_version)
 		return false;
-	m_temp_read_from_map_data = std::auto_ptr<t_temp_read_from_map_data>(new t_temp_read_from_map_data);
+	m_temp_read_from_map_data = std::unique_ptr<t_temp_read_from_map_data>(new t_temp_read_from_map_data);
 	if (version >= 4)
 	{
 		if (!::read(stream, m_temp_read_from_map_data->required_spells)

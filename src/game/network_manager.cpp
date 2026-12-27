@@ -190,7 +190,7 @@ void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u3
 			data += sizeof(u32);
 			partial_message.size = *reinterpret_cast<u32 const*>(data);
 			data += sizeof(u32);
-			partial_message.buffer = std::auto_ptr<t_memory_buffer>(new t_memory_buffer);
+			partial_message.buffer = std::unique_ptr<t_memory_buffer>(new t_memory_buffer);
 			if (g_network_log_enabled)
 			{
 				g_network_receive_log << format_string("Started building msg *%d* : (%d) %d\n", get_time() / 100, player_id,

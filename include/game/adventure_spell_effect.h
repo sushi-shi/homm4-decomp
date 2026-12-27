@@ -22,7 +22,7 @@ public:
 	virtual void                                 accept(t_abstract_adv_object_visitor& visitor);
 	virtual void                                 accept(t_abstract_adv_object_visitor& visitor) const;
 	virtual bool                                 animates() const;
-	virtual std::auto_ptr<t_abstract_adv_object> clone() const;
+	virtual std::unique_ptr<t_abstract_adv_object> clone() const;
 	virtual void               draw_shadow_to(u32 time, t_screen_rect const& clip,
 	                                          t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const;
 	virtual void               draw_subimage_to(int subimage, u32 time, t_screen_rect const& clip,

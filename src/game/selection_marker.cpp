@@ -12,9 +12,9 @@ t_selection_marker::t_selection_marker(int type)
 {
 }
 
-std::auto_ptr<t_abstract_adv_object> t_selection_marker::clone() const
+std::unique_ptr<t_abstract_adv_object> t_selection_marker::clone() const
 {
-	return std::auto_ptr<t_abstract_adv_object>(new t_selection_marker(*this));
+	return std::unique_ptr<t_abstract_adv_object>(new t_selection_marker(*this));
 }
 
 std::string t_selection_marker::get_name() const

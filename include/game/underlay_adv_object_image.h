@@ -156,8 +156,8 @@ public:
 
 	virtual void                                 accept(t_adv_object_image_visitor_24& visitor);
 	virtual void                                 accept(t_adv_object_image_visitor_24& visitor) const;
-	virtual std::auto_ptr<t_adv_object_image_24> clone() const;
-	virtual std::auto_ptr<t_adv_object_image>    clone_as_16() const;
+	virtual std::unique_ptr<t_adv_object_image_24> clone() const;
+	virtual std::unique_ptr<t_adv_object_image>    clone_as_16() const;
 	bool                                         read(std::streambuf& stream);
 	bool                                         read_version(std::streambuf& stream, int version);
 	bool                                         write(std::streambuf& stream) const;
@@ -175,7 +175,7 @@ public:
 
 	virtual void                              accept(t_adv_object_image_visitor& visitor);
 	virtual void                              accept(t_adv_object_image_visitor& visitor) const;
-	virtual std::auto_ptr<t_adv_object_image> clone() const;
+	virtual std::unique_ptr<t_adv_object_image> clone() const;
 };
 
 #endif

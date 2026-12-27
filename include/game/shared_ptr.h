@@ -18,7 +18,7 @@ class t_shared_ptr : public t_shared_ptr_base
 public:
 	t_shared_ptr();
 	t_shared_ptr(t_type* ptr);
-	t_shared_ptr(std::auto_ptr<t_type> ptr);
+	t_shared_ptr(std::unique_ptr<t_type> ptr);
 	// This compiler takes the template only in front of the copy constructor.
 	template <class t_other_type>
 	t_shared_ptr(t_shared_ptr<t_other_type> const& other)
@@ -31,7 +31,7 @@ public:
 
 	t_type* get() const;
 	// The object is only given away when no other pointer shares it.
-	std::auto_ptr<t_type> release();
+	std::unique_ptr<t_type> release();
 	bool                  unique() const;
 	t_shared_ptr&         operator=(t_type* ptr);
 	t_shared_ptr&         operator=(t_shared_ptr const& other);
@@ -65,7 +65,7 @@ t_shared_ptr<t_type>::t_shared_ptr(t_type* ptr)
 }
 
 template <class t_type>
-t_shared_ptr<t_type>::t_shared_ptr(std::auto_ptr<t_type> ptr)
+t_shared_ptr<t_type>::t_shared_ptr(std::unique_ptr<t_type> ptr)
 {
 	construct(ptr.release());
 }
@@ -147,13 +147,13 @@ t_type* t_shared_ptr<t_type>::operator->() const
 }
 
 template <class t_type>
-std::auto_ptr<t_type> t_shared_ptr<t_type>::release()
+std::unique_ptr<t_type> t_shared_ptr<t_type>::release()
 {
 	if (get() == 0)
-		return std::auto_ptr<t_type>(0);
+		return std::unique_ptr<t_type>();
 	if (m_next == this)
 	{
-		std::auto_ptr<t_type> result(get());
+		std::unique_ptr<t_type> result(get());
 
 		set(0);
 		return result;
@@ -161,7 +161,7 @@ std::auto_ptr<t_type> t_shared_ptr<t_type>::release()
 	m_previous->m_next = m_next;
 	m_next->m_previous = m_previous;
 	set(0);
-	return std::auto_ptr<t_type>(0);
+	return std::unique_ptr<t_type>();
 }
 
 template <class t_type>

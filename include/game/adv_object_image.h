@@ -47,7 +47,7 @@ public:
 
 	virtual void                   accept(t_visitor& visitor) = 0;
 	virtual void                   accept(t_visitor& visitor) const = 0;
-	virtual std::auto_ptr<t_image> clone() const = 0;
+	virtual std::unique_ptr<t_image> clone() const = 0;
 	virtual int                    get_frame_count() const = 0;
 	virtual t_screen_point         get_offset() const = 0;
 	virtual t_screen_rect          get_rect() const = 0;
@@ -76,7 +76,7 @@ class t_adv_object_image_24
 {
 public:
 	virtual void                              get_frames(t_bitmap_group_24& frames) const = 0;
-	virtual std::auto_ptr<t_adv_object_image> clone_as_16() const = 0;
+	virtual std::unique_ptr<t_adv_object_image> clone_as_16() const = 0;
 };
 
 // In the colors of the screen.

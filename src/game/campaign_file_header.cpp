@@ -42,7 +42,7 @@ namespace
 	class t_campaign_file_opener : private t_campaign_file_ref_accessor
 	{
 	public:
-		std::auto_ptr<std::streambuf> operator()(t_campaign_file_ref const& ref);
+		std::unique_ptr<std::streambuf> operator()(t_campaign_file_ref const& ref);
 
 	private:
 		static std::string get_resource_name(t_standard_campaign_id id);
@@ -127,10 +127,10 @@ std::string t_campaign_file_opener::get_resource_name(t_standard_campaign_id id)
 	return result;
 }
 
-std::auto_ptr<std::streambuf> t_campaign_file_opener::operator()(t_campaign_file_ref const& ref)
+std::unique_ptr<std::streambuf> t_campaign_file_opener::operator()(t_campaign_file_ref const& ref)
 {
 	ref.accept(*this);
-	std::auto_ptr<std::streambuf> result(m_stream.release());
+	std::unique_ptr<std::streambuf> result(m_stream.release());
 
 	return result;
 }
@@ -703,7 +703,7 @@ create_multi_scenario_campaign_file_header(t_campaign_file_ref const& ref, t_pro
 	return create_and_read<t_multi_scenario_campaign_file_header>(*stream, handler);
 }
 
-std::auto_ptr<std::streambuf> open_campaign_file(t_campaign_file_ref const& ref)
+std::unique_ptr<std::streambuf> open_campaign_file(t_campaign_file_ref const& ref)
 {
 	return t_campaign_file_opener()(ref);
 }

@@ -46,6 +46,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Dead hero's eyes | Hide an army from one whose only hero with Scouting is dead ([get_anti_stealth_level](../src/game/creature_array.cpp)). | The dead hero still sees it. | Does not. |
 | Lodges and camps | Let an army of the computer visit a Winter Lodge or another [place that teaches a ground](../src/game/adv_move_booster.cpp). | Only the dialog of a human adds the 200 points of movement. | The computer's army gets them, too. |
 | Luck as a mastery of the ground | Move a hero with a bonus to luck over one of the last three kinds of ground ([get_stat_type](../src/game/creature_stack.cpp)). | Two tables have each other's size. For these grounds the game reads behind one of them, finds the number of luck, and takes the hero for a master of the ground. | Each table has its own size, and these grounds have no mastery. |
+| Difficulty, twice | Start a map on which a hero without a portrait stands in an army without an owner ([t_creature::preplacement](../src/game/creature.cpp)). | The army waits for its hero and is asked again, so the creatures beside the hero are multiplied by the difficulty twice: nine times as many for a champion, 44 percent for a novice. | Once. |
 
 ## Battles
 
@@ -125,6 +126,11 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Growth after a new governor | Choose a governor and point at a dwelling ([choose_lord](../src/game/town_window.cpp)). | The balloon keeps the old growth. | Shows the new one. |
 | Enemy who surrenders | Win a fight by the enemy's surrender ([dialog_combat_results.cpp](../src/game/dialog_combat_results.cpp)). | The text is the one for a retreat. | The text for a surrender, which the game has. |
 | High score by the button | Type a name into the high scores and close with the button ([dialog_high_score.cpp](../src/game/dialog_high_score.cpp)). | The name is dropped; only the Enter key keeps it. | The button keeps it, too. |
+| Hero in the kingdom overview | Select a hero in the [kingdom overview](../src/game/kingdom_overview_window.cpp). | The damage is that of a hero of level 0 or 1, and the experience shown is what the hero is worth to an enemy. | The damage and the experience that the other windows show. |
+| Army that is not in the list | Select a town, or an army that the list of armies does not hold ([select_army](../src/game/army_list_window.cpp)). | The list jumps to its top. | The list stays where it is. |
+| Page keys in the list of towns | Press Page Up or Page Down in the [list of towns](../src/game/town_list_window.cpp). | Only the frame moves, and the town under it is not chosen. | The town is chosen. |
+| Text after a scrolled one | Give a [text window](../src/game/text_window.cpp) a long text, scroll down, and then a text that fits. | The new text stands too high by as many pixels as the old one was scrolled by rows. | It begins at its beginning. |
+| Texts that drift one way | Watch a text over the battlefield that is to move only up or only across ([t_timed_window](../src/game/timed_window.cpp)). | It stays where it is. | It moves. |
 
 ## Network
 
@@ -144,6 +150,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Game that has started | Search for games while one of them starts ([add_host](../src/game/network_peer.cpp)). | Its answer takes the first game off the list, not itself. | Takes itself off before it is listed anew as started. |
 | Goals during another's turn | Open the scenario information during the turn of a player elsewhere ([scenario_info_window.cpp](../src/game/scenario_info_window.cpp)). | Shows how the opponent wins and loses. | Shows the goals of the player at this computer. |
 | Places that need a turn | Leave a sanctuary, or open the skeleton transformer of a town, during the turn of a player elsewhere ([sanctuary.cpp](../src/game/sanctuary.cpp), [town_window.cpp](../src/game/town_window.cpp)). | It seems to work, and the next map from that player undoes it. | Says that it is not this player's turn, as the other buttons do. |
+| Full army | Let an army of a player elsewhere get more creatures than it has room for ([dialog_full_army.cpp](../src/game/dialog_full_army.cpp)). | A condition lacks its `!`: after the other player's answer a new army is made even with nothing left for it, and after a failure only if something is left. One computer decides this. | The answer is taken as an answer. |
 
 ## Files
 
@@ -163,7 +170,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 
 ## What stays
 
-The source marks 515 places with `Retail bug:`. The tables above fix 126 of them. The others stay as the original has them, also
+The source marks 515 places with `Retail bug:`. The tables above fix 134 of them. The others stay as the original has them, also
 with the option on. The numbers are rounded.
 
 | Kind | Places | Why it stays |
@@ -173,5 +180,5 @@ with the option on. The numbers are rounded.
 | Saved games and messages | 15 | Things that are not saved (a sleeping army, the cheater's mark, who visited a dwelling) or are saved too narrow (script numbers, adjustments). A fix changes the file or the message. |
 | Quick combat | 12 | What it leaves out against a fight that is played. [Quick combat](quick-combat.md) lists it. |
 | Nothing to see, or open to argument | 93 | Functions that nobody calls, cut artifacts and spells, values that are computed and not used, and rules that could be meant either way, such as Sorrow over the Crusader's Mirth. |
-| Network play | 33 | Most need both computers to do the same, and a game between two of them to try it. |
-| Not written yet | 101 | Plain mistakes whose fix needs more than a few lines or a look at the running game. Some of them: the days left to a team with all towns, the Great Library in the player's other towns, a fight at the end of a day that skips the next player's start, a creature bank that fills up for one guard, a ship that digs (it needs a text), the cloud potion at the edge of the battlefield, the models of ten artifacts that a random draw can ask for, the keys of the number pad. |
+| Network play | 32 | Most need both computers to do the same, and a game between two of them to try it. |
+| Not written yet | 94 | Plain mistakes whose fix needs more than a few lines or a look at the running game. Some of them: the days left to a team with all towns, the Great Library in the player's other towns, a fight at the end of a day that skips the next player's start, a creature bank that fills up for one guard, a ship that digs (it needs a text), the cloud potion at the edge of the battlefield, the models of ten artifacts that a random draw can ask for, the keys of the number pad. |

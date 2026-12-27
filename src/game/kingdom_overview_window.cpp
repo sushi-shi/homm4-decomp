@@ -900,8 +900,13 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 	int         artifact_damage = get_artifact_damage(*hero, is_ranged);
 
 	// Retail bug: the damage is that of a hero of level 0 or 1, for a flag is taken for the level.
+#if HOMM4_FIX_BUGS
+	int damage_low = hero->get_damage_low() + artifact_damage;
+	int damage_high = hero->get_damage_high() + artifact_damage;
+#else
 	int damage_low = hero->get_damage_low(is_ranged) + artifact_damage;
 	int damage_high = hero->get_damage_high(is_ranged) + artifact_damage;
+#endif
 
 	m_damage_text->set_text(format_string("%i-%i", damage_low, damage_high));
 	if (hero->get_wounds() > 0)
@@ -912,7 +917,11 @@ void t_kingdom_overview_window::display_hero_stats(t_hero const* hero, t_creatur
 	m_spell_points_text->set_text(format_string("%i", hero->get_spell_points()));
 	// Retail bug: shows what the hero is worth to an enemy, 100 for each level and 100 more, where
 	// the other windows show the experience.
+#if HOMM4_FIX_BUGS
+	m_experience_text->set_text(format_string("%i", hero->get_experience()));
+#else
 	m_experience_text->set_text(format_string("%i", hero->get_experience_value(-1)));
+#endif
 
 	std::string help;
 	int         needed_experience = hero->get_experience_needed_for_next_level();

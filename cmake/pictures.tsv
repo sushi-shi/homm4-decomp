@@ -1,4 +1,3 @@
-# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
 # The pictures that src/game/heroes4.rc names. Without your heroes4.exe tools/retail_inputs.py makes grey ones of this size.
 file	kind	width	height	bits	hot_x	hot_y
 heroes4.ico	icon	16	16	24	-	-

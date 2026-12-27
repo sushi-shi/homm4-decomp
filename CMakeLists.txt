@@ -10,11 +10,6 @@
 
 cmake_minimum_required(VERSION 3.20)
 
-option(HOMM4_EXACT "Build the original, byte for byte (docs/exact-build.md); needs Wine and your heroes4.exe" OFF)
-if(HOMM4_EXACT AND CMAKE_HOST_WIN32)
-  message(FATAL_ERROR "HOMM4_EXACT needs the Wine toolchain on Linux.")
-endif()
-
 if(NOT CMAKE_TOOLCHAIN_FILE AND NOT CMAKE_HOST_WIN32)
   set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/cmake/vc6-wine.cmake")
 endif()

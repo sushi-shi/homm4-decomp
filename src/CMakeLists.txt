@@ -1,5 +1,3 @@
-# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
-
 set(HEROES4_INCLUDES
   "${PROJECT_SOURCE_DIR}/include/game"
   "${PROJECT_SOURCE_DIR}/include"
@@ -8,7 +6,7 @@ set(HEROES4_INCLUDES
   "${PROJECT_SOURCE_DIR}/vendor/miles-6.1c/include"
 )
 
-# zlib 1.1.3. The original was compiled with Service Pack 3, the game with Service Pack 5.
+# zlib 1.1.3.
 add_library(zlib STATIC)
 heroes4_compile(zlib FLAGS /O2 /MT /Gr /TC
   SOURCES
@@ -26,9 +24,8 @@ heroes4_compile(zlib FLAGS /O2 /MT /Gr /TC
     ../vendor/zlib-1.1.3/infutil.c
     ../vendor/zlib-1.1.3/inffast.c
 )
-heroes4_compiler(zlib HOMM4_MSVC_SP3_DIR msvc6-sp3)
 
-# SmartHeap 6.01, the memory manager. The game's makers got it compiled, by Visual C++ 5.0.
+# SmartHeap 6.01, the memory manager.
 add_library(haw32m STATIC)
 heroes4_compile(haw32m FLAGS /Ox /Gy /MT
   SOURCES
@@ -51,7 +48,6 @@ heroes4_compile(haw32m FLAGS /Ox /Gy /MT
     ../vendor/smartheap-6.01/check.c
     ../vendor/smartheap-6.01/iowinapi.c
 )
-heroes4_compiler(haw32m HOMM4_MSVC5_DIR msvc5.0-rtm)
 
 # The one function of the Miles Sound System that is not in its DLL. It stands in mss32.lib, behind the imports.
 add_library(mss32 OBJECT)
@@ -59,6 +55,5 @@ heroes4_compile(mss32 FLAGS /O2 /MT
   SOURCES
     ../vendor/miles-6.1c/cleanup.c
 )
-heroes4_sign(mss32 48 9044)
 
 add_subdirectory(game)

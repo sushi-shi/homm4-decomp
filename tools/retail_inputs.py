@@ -1,16 +1,13 @@
 #!/usr/bin/env python3
 """Write what the build needs beside the sources.
 
-    retail_inputs.py [heroes4.exe] [--out FOLDER] [--exact]
+    retail_inputs.py [heroes4.exe] [--out FOLDER]
 
     heroes4.ico, hand.cur     the pictures of src/game/heroes4.rc: those of your heroes4.exe, or grey ones without it
-
---exact: only from heroes4.exe of the English Complete 3.0 of GOG, which the exact build is compared with.
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import re
 import struct
 import sys
@@ -19,7 +16,7 @@ from pathlib import Path
 
 from heroes4 import resources, tsv
 from heroes4.pe import Pe
-from heroes4.project import ROOT, SPEC
+from heroes4.project import ROOT
 
 SCRIPT = ROOT / "src/game/heroes4.rc"
 GROUPS = {"ICON": resources.GROUP_ICON, "CURSOR": resources.GROUP_CURSOR}
@@ -61,12 +58,8 @@ def grey_pictures() -> dict[str, bytes]:
     return found
 
 
-def write(executable: Path | None, exact: bool, out: Path) -> None:
-    if exact and executable is None:
-        raise SystemExit("--exact needs your heroes4.exe")
+def write(executable: Path | None, out: Path) -> None:
     image = Pe(executable) if executable else None
-    if exact and hashlib.sha256(image.data).hexdigest() != SPEC["inputs"]["retail"]["sha256"]:
-        raise SystemExit(f"{executable} is not heroes4.exe of the English Complete 3.0 of GOG (SHA-256 {SPEC['inputs']['retail']['sha256']})")
     files = pictures(image) if image else grey_pictures()
     out.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
@@ -77,9 +70,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("executable", type=Path, nargs="?", metavar="heroes4.exe")
     parser.add_argument("--out", type=Path, default=ROOT / "retail", help="default: retail/ in the root of the source")
-    parser.add_argument("--exact", action="store_true")
     args = parser.parse_args()
-    write(args.executable, args.exact, args.out)
+    write(args.executable, args.out)
     return 0
 
 

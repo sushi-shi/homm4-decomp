@@ -33,7 +33,6 @@ maps, graphics and sound.
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
 - [File formats](docs/formats/README.md), [what goes along in a campaign](docs/formats/campaigns.md) and the [messages of the network game](docs/formats/network.md)
-- [How to build the original file, byte for byte](docs/exact-build.md)
 
 The names of classes, functions and global variables are nearly all the
 original ones. Most names of headers, members, parameters and local variables
@@ -96,7 +95,6 @@ in front on `INCLUDE` and `LIB`, and leave out the two folders.
 | `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your executable. |
 | `-DHOMM4_FIX_BUGS=ON` | Fix [these bugs](docs/optional-fixes.md). |
 | `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` beside the program. |
-| `-DHOMM4_EXACT=ON` | Build [the original file, byte for byte](docs/exact-build.md). |
 
 ### Visual Studio
 

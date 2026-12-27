@@ -170,6 +170,12 @@ t_combat_ai::t_combat_ai(t_combat_creature& actor)
 {
 }
 
+// Offers the shots of a creature of the computer for a choice; none if it cannot shoot or is
+// under Song of Peace. A plain shooter gets a shot at each living enemy in range that is not
+// under Sanctuary and that Cowardice does not forbid. A shooter whose shot covers an area gets
+// the places that hit an enemy, sorted by the range factor of the cells seen from where it
+// stands (doubled if the view is obscured); of the places with one factor only those stay that
+// no other beats by hitting all of their enemies and no friend more.
 VA(0x005dff50, 0x83c)
 void t_combat_ai::generate_ranged()
 {

@@ -1286,6 +1286,12 @@ void t_spellbook_detail_window::scroll_up(t_button* button)
 	}
 }
 
+// Shows the spell's help text from the first line scrolled to and, 20 pixels below it, as many
+// lines of the flavor text as still fit; if not even one fits, the flavor text is hidden.
+// Scrolling past the end of the help hides it and takes the gap away, one line of the help font
+// at a time. The flavor text always starts with its own first line, so scrolling further down
+// changes nothing, although the down button stays enabled as long as some of its lines do not
+// fit.
 VA(0x00871890, 0x3a1)
 void t_spellbook_detail_window::set_text_windows()
 {

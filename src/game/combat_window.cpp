@@ -2067,6 +2067,11 @@ void t_combat_window::create_buttons(t_window* background)
 	set_cursor_mode(k_combat_cursor_mode_ranged);
 }
 
+// The windows that show the creature whose turn it is, each at its layer of the layout: its
+// icon, the icons and numbers for hit points, spell points and shots, the icons of its spells
+// from "spell_1" on, and the text of the action, which starts hidden. Only the icon of the
+// creature and the text of the action must be in the layout; the others are left out if their
+// layer is missing.
 VA(0x006307b0, 0x118c)
 void t_combat_window::create_displays(t_window* background)
 {
@@ -2205,6 +2210,11 @@ void t_combat_window::update_status_icons()
 	m_action_text->set_visible(shows_action);
 }
 
+// Shows the numbers of the creature whose turn it is: hit points left, spell points and shots.
+// For unlimited shots the game writes its text for infinity, and for a creature that does not
+// shoot the one for "not applicable". The four icons show its active spells; the Robe of the
+// Guardian comes first as long as it still takes blows. Without a creature the old numbers
+// stay, and only the icons of the status are brought up to date.
 VA(0x00631a70, 0x304)
 void t_combat_window::display_creature_ready(t_combat_creature const* creature)
 {
@@ -2691,6 +2701,12 @@ void t_combat_window::set_new_army_ptr(t_counted_ptr<t_army>& army)
 	m_new_army = army;
 }
 
+// The keys of the combat. The chat key opens and closes the chat if the game has one, F4
+// switches the full screen, F10 the shading of the movement and a key from the texts the grid;
+// Tab opens the input for cheats, but in a network game it only closes one that is open.
+// F5, F6 and F7 choose the attack hand to hand, the move and the spell, and F8 the shot if the
+// creature can shoot, else strike and return if it has that. F9, the arrows up and down and 8
+// and 2 of the keypad are taken and do nothing.
 VA(0x00633600, 0x40b)
 bool t_combat_window::key_down(t_key_event event)
 {
@@ -2863,6 +2879,12 @@ void t_combat_window::process_start_messages()
 	}
 }
 
+// Carries out what the player at the other machine did, message by message, while it is that
+// player's turn: moves, attacks, spells, waiting, defending, auto combat, retreat and the
+// request to surrender. It stops before a message that starts an action or ends auto combat,
+// which the start of a turn reads, and puts a request to surrender back while dialogs have to
+// wait. It never runs inside itself, and an unknown message or one that cannot be read shows
+// the text about failed communications.
 VA(0x00634140, 0x4a8)
 void t_combat_window::process_action_messages()
 {

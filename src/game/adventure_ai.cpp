@@ -1122,6 +1122,12 @@ bool t_adventure_ai::get_next_army()
 	return best != 0;
 }
 
+// One move of the computer's current army. An alternate destination noted before is tried first
+// and nothing else. Otherwise the army looks for the best destination within the movement it
+// has left, and after a failure looks farther by twice its full movement, in five searches at
+// most and four if it has moved already; the last army that has not moved yet, an army in
+// danger and a player about to lose look without a limit at once. An army that finds nothing,
+// or that has moved before and now stays where it was, sleeps.
 VA(0x0047d340, 0x369)
 void t_adventure_ai::move_current_army()
 {

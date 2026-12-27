@@ -35,6 +35,11 @@ std::string t_single_use_object::add_icons(t_basic_dialog* dialog, std::string c
 	return text;
 }
 
+// An army comes to an object that a hero can use once. Every living hero who has not been here
+// visits it and is marked first; only then a human player is told the outcome, the first that
+// applies of: all heroes ineligible, no heroes, all dead (with a general text if the object has
+// none), all visited before, or the text for one or for several heroes. The checks for a new
+// level follow the last text only; after one of the earlier messages they are left out.
 VA(0x00849520, 0x98d)
 void t_single_use_object::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                            t_adventure_frame* frame)

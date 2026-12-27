@@ -688,6 +688,10 @@ t_town_window::~t_town_window()
 	}
 }
 
+// The fixed buttons of the town screen. The two buttons that switch the creature detail between
+// numbers and skill icons are made only if the layout has them. Enter closes the screen, the up
+// and down arrow keys move troops between visiting army and garrison, and the lord's portrait
+// is itself the button that opens the choice of a lord.
 VA(0x008ad9d0, 0xe84)
 void t_town_window::create_buttons()
 {
@@ -1034,6 +1038,13 @@ t_screen_point t_town_window::get_interface_origin() const
 	return to_client(m_background->get_screen_rect().top_left());
 }
 
+// Builds the rows of troops at the bottom of the town screen. Without a visiting army the
+// garrison stands alone, moved down to the middle of the room for both rows, and the two move
+// buttons are hidden; with one the garrison is the upper row and the army the lower, their
+// selections are linked, and the army's first stack is selected if the garrison has none to
+// select. The rows are locked when the town or the army is not the local player's or the player
+// may not act now: then moving up needs the army to be the player's own, and moving down the
+// town.
 VA(0x008b0210, 0xc3e)
 void t_town_window::create_garrison_window()
 {
@@ -1329,6 +1340,11 @@ static t_external_string const k_text_handle_arriving_caravans("town_handle_arri
 DATA_AT(0x00ad06b0)
 static t_external_string const k_text_build_all_buildings("town_build_all_buildings_cheat");
 
+// Opens the town's menu at the button. Buying a building, hiring creatures and choosing a lord
+// are always there; tavern, mage guild, blacksmith (under the name this kind of town gives it),
+// prison, transformer, seminary, university and shipyard add their item only once built, and a
+// caravan adds three. The marketplace is offered only while it is the local player's turn, and
+// the item that builds everything only when the cheat menus are shown.
 VA(0x008b2b60, 0x10d6)
 void t_town_window::town_menu(t_button* button)
 {
@@ -1827,6 +1843,13 @@ void t_town_window::enter_town()
 	update_nobility_display();
 }
 
+// Shows a town in the window: the first one, or another in place of the present one. On a
+// change the old garrison rows are closed and the old town brought up to date, and the visiting
+// army is the one remembered for the new town or else one found standing next to it. Only what
+// differs is loaded again: layout, highlights and building windows when the kind of town
+// changes, the backdrop when the kind or the terrain does, and the music only with the kind.
+// The first layer of the backdrop is the picture itself, set with its bottom on that of
+// "town_image"; the others lie on top of it.
 VA(0x008b64b0, 0x51c)
 void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 {

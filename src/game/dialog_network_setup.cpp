@@ -472,6 +472,11 @@ void t_network_setup::create_game_type_icon()
 	}
 }
 
+// The player panels, numbered from one, and the game settings below them. Only the host of a
+// new game gets working difficulty arrows, guard and password switches and the scrollbar for
+// the turn limit; for a guest or for a loaded game the arrows are hidden, the two switches are
+// locked and there is no scrollbar. A guest sees the icon for a new or a loaded game instead,
+// and a host who shows addresses gets the own IP address as a first line in the chat.
 VA(0x006dee60, 0x159a)
 void t_network_setup::create_controls()
 {

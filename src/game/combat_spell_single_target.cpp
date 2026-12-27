@@ -1436,6 +1436,12 @@ protected:
 t_combat_spell_registration<t_spell_fire_aura> k_fire_aura_registration(k_spell_firebreathing);
 }
 
+// What the spell is worth to the computer on the creature that gets it: nothing if the creature
+// can shoot or is incapacitated. Otherwise the most that the fire adds against one enemy,
+// which is its damage to that enemy, but no more than the enemy has left after the creature's
+// own attack, weighed with the enemy's defense. If the creature is worth more than its attack
+// does, the difference is taken off. The rest counts for the share of the battle that the
+// creature is expected to live.
 VA(0x00618570, 0x307)
 double t_spell_fire_aura::get_value(t_combat_creature const& target, int power) const
 {

@@ -1,9 +1,10 @@
 # The game has one door to the system: include/platform (docs/porting.md, "The rules of the interface"). This
 # script fails when a file goes around it:
 #
-#   the game, include/platform, tests     only headers of the C and C++ standard and their own
+#   the game, include/platform            only headers of the C and C++ standard and their own; so the tests that
+#                                         stand in the game's place or check its records
 #   src/platform/hosted                   also SDL3, FFmpeg, zlib and the files of POSIX, which Linux and the
-#                                         browser have alike
+#                                         browser have alike; so the tests that look into that library
 #   all of them                           no #if that asks for a system or a compiler
 #
 # Only src/platform/linux and src/platform/web may name their system.
@@ -42,9 +43,13 @@ function(check_files kind)
   set(problems "${problems}" PARENT_SCOPE)
 endfunction()
 
+set(tests_of_the_door "${SOURCE}/tests/engine_types.cpp" "${SOURCE}/tests/platform.cpp" "${SOURCE}/tests/window.cpp")
 file(GLOB_RECURSE game "${SOURCE}/src/game/*.cpp" "${SOURCE}/src/game/*.h" "${SOURCE}/include/game/*.h"
-     "${SOURCE}/include/platform/*.h" "${SOURCE}/tests/*.cpp")
-file(GLOB_RECURSE hosted "${SOURCE}/src/platform/hosted/*.cpp" "${SOURCE}/src/platform/hosted/*.h")
+     "${SOURCE}/include/platform/*.h")
+list(APPEND game ${tests_of_the_door})
+file(GLOB_RECURSE hosted "${SOURCE}/src/platform/hosted/*.cpp" "${SOURCE}/src/platform/hosted/*.h"
+     "${SOURCE}/tests/*.cpp")
+list(REMOVE_ITEM hosted ${tests_of_the_door})
 check_files(game ${game})
 check_files(hosted ${hosted})
 if(problems)

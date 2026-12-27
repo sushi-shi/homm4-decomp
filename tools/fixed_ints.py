@@ -18,7 +18,7 @@ import tempfile
 from pathlib import Path
 
 HEADER = "fixed_ints.h"
-# The game's own code. vendor/, include/smrtheap.h and src/libraries keep the types of their makers.
+# The game's own code. vendor/ and include/smrtheap.h keep the types of their makers.
 FOLDERS = ("include/game", "src/game", "tests")
 SUFFIXES = (".h", ".cpp", ".c", ".inl")
 

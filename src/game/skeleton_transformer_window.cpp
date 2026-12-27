@@ -309,11 +309,20 @@ void t_skeleton_transformer_window::do_transform(t_creature_array* army, int ind
 			new_creature.add(creature->get_backpack_slot(i), true);
 		items[index].portrait->set_bitmap(get_creature_portrait(new_type, k_small_portrait_size), false);
 		items[index].button->set_help_balloon_text(get_creature_name(new_type, new_number, false, false));
+#if HOMM4_FIX_BUGS
+		// The picture lies over the button and has the balloon that is seen.
+		items[index].portrait->set_help_balloon_text(get_creature_name(new_type, new_number, false, false));
+#endif
 		items[index].button->enable(false);
 		items[index].number->set_text(format_string("%d", new_number));
 	}
 	else
+	{
 		items[index].button->set_help_balloon_text(k_text_transform_denied);
+#if HOMM4_FIX_BUGS
+		items[index].portrait->set_help_balloon_text(k_text_transform_denied);
+#endif
+	}
 }
 
 void t_skeleton_transformer_window::transform_click(t_button* button)

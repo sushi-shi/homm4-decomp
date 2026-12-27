@@ -3276,6 +3276,11 @@ void t_town::pathing_destination_query(t_adventure_path_point const& point, t_ad
 	{
 		if (!same_team(get_owner(), finder.get_army()->get_owner()))
 		{
+#if HOMM4_FIX_BUGS
+			// Without a hero the army cannot take the town, as a shipyard knows.
+			if (finder.get_army()->get_living_hero_count() == 0)
+				return;
+#endif
 			t_adventure_tile& tile = get_map()->get_adv_tile(point); // Never read: only get_map() is called
 			t_adv_map_point   position;
 

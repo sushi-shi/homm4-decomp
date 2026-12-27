@@ -478,6 +478,25 @@ void t_kingdom_overview_window::show_army_list_screen(int position)
 		else
 			m_army_frames[i]->set_visible(false);
 	}
+#if HOMM4_FIX_BUGS
+	// The frame of the selection goes with its army, and is hidden while the army is out of sight.
+	if (m_army_highlight != 0)
+	{
+		int row = m_selected_army - position;
+
+		if (row >= 0 && row < k_visible_armies && m_selected_army < m_army_frames.size())
+		{
+			t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
+			                      - m_army_layout->find("army_1")->get_rect().top_left();
+
+			offset += m_army_layout->find(format_string("army_%d", row + 1))->get_rect().top_left();
+			m_army_highlight->move(offset);
+			m_army_highlight->set_visible(true);
+		}
+		else
+			m_army_highlight->set_visible(false);
+	}
+#endif
 
 	int limit = 0;
 
@@ -1292,7 +1311,12 @@ void t_kingdom_overview_window::hero_portrait_clicked(t_button* button, int inde
 
 	t_adventure_map* map = m_frame->get_map();
 
+#if HOMM4_FIX_BUGS
+	// Only a click of the player moves the map, not the choice of a hero that the window makes.
+	if (button != 0 && m_hero_positions[index].row != -1 && m_hero_positions[index].column != -1)
+#else
 	if (m_hero_positions[index].row != -1 && m_hero_positions[index].column != -1)
+#endif
 	{
 		t_screen_point point = map->get_screen_point(m_hero_positions[index]);
 

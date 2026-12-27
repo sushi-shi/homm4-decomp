@@ -119,7 +119,11 @@ bool t_text_edit_window::key_down(t_key_event event)
 			m_change_handler(this);
 			return true;
 		case VK_LEFT:
+#if !HOMM4_FIX_BUGS
+		// With the fix these two keys only type their digits. They have this code only while
+		// Num Lock is on; without it the same keys come as the arrows.
 		case VK_NUMPAD4:
+#endif
 			if (m_caret_position > 0)
 			{
 				m_caret_position--;
@@ -127,7 +131,9 @@ bool t_text_edit_window::key_down(t_key_event event)
 			}
 			return true;
 		case VK_RIGHT:
+#if !HOMM4_FIX_BUGS
 		case VK_NUMPAD6:
+#endif
 			if (m_caret_position < m_text.size())
 			{
 				m_caret_position++;

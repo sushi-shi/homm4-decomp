@@ -1,0 +1,25 @@
+# Paths of engine-complete-3.0 that this branch does not have: the files of Visual C++ 6.0, clang-cl and Windows.
+# A merge from engine brings a changed one back as a conflict (modified there, deleted here). tools/after_merge.sh
+# removes them again. One path or folder a line.
+cmake/clang-cl.cmake
+cmake/clang-sdk.cmake
+cmake/heroes4.cmake
+cmake/pictures.tsv
+cmake/vc6-wine.cmake
+cmake/vc6-wine.py
+cmake/windows-rules.cmake
+include/smrtheap.h
+src/heroes4.dsw
+src/libraries
+src/zlib
+src/game/clang_vc6.cpp
+src/game/heroes4.dsp
+src/game/heroes4.rc
+tools/clang_imports.py
+tools/clang_rc.py
+tools/clang_vc6.py
+tools/heroes4
+tools/retail_inputs.py
+vendor/bink-1.0j
+vendor/miles-6.1c
+vendor/smartheap-6.01

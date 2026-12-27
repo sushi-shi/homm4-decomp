@@ -1,49 +1,38 @@
-# Heroes of Might and Magic IV Complete 3.0: heroes4.exe, built with Visual
-# C++ 6.0 SP5 like the original, or as C++17 with Clang and the library of
-# Visual C++ 6.0. README.md, "Build", has the details.
+# Heroes of Might and Magic IV Complete 3.0 for Linux and the browser: one build with Clang, C++20 and the host's
+# standard library. docs/porting.md describes it.
 #
-# Linux (Wine; cmake/vc6-wine.cmake is selected on a non-Windows host):
-#   cmake -G Ninja -S . -B build -DHOMM4_MSVC_DIR=... -DHOMM4_DIRECTX_DIR=...
-#   cmake --build build
-# Windows (from a Visual C++ 6.0 command prompt with the DirectX 8.0 SDK):
-#   cmake -G Ninja -S . -B build
-#   cmake --build build
-# C++17 (clang-cl, lld-link and the other tools of LLVM on PATH):
-#   cmake -G Ninja -S . -B build/cxx17 -DHOMM4_CXX17=ON -DHOMM4_MSVC_DIR=... -DHOMM4_DIRECTX_DIR=...
-#   cmake --build build/cxx17
-
-cmake_minimum_required(VERSION 3.20)
-
-option(HOMM4_CXX17 "Build with clang-cl in C++17 mode and the library of Visual C++ 6.0" OFF)
-
-if(HOMM4_CXX17)
-  set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/cmake/clang-cl.cmake")
-elseif(NOT CMAKE_TOOLCHAIN_FILE AND NOT CMAKE_HOST_WIN32)
-  set(CMAKE_TOOLCHAIN_FILE "${CMAKE_CURRENT_LIST_DIR}/cmake/vc6-wine.cmake")
-endif()
-set(CMAKE_USER_MAKE_RULES_OVERRIDE "${CMAKE_CURRENT_LIST_DIR}/cmake/windows-rules.cmake")
-
+#   cmake --preset linux && cmake --build --preset linux && ctest --preset linux
+#   emcmake cmake --preset web && cmake --build --preset web
+cmake_minimum_required(VERSION 3.25)
 project(Heroes4 LANGUAGES C CXX)
 
-find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
-if(HOMM4_CXX17)
-  if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-    message(FATAL_ERROR "Use a separate build directory for clang-cl.")
-  endif()
-  include(cmake/clang-sdk.cmake)
+option(HOMM4_FIX_BUGS "Fix the bugs of the original that docs/optional-fixes.md lists" OFF)
+option(HOMM4_WARNINGS_AS_ERRORS "Stop at a warning in the platform library and the tests" OFF)
+set(HOMM4_DATA "$ENV{HOMM4_DATA}" CACHE PATH "An installed Heroes IV Complete, for the tests that play; empty skips them")
+
+# The system the game is built for: a folder of src/platform (docs/porting.md).
+if(EMSCRIPTEN)
+  set(HOMM4_PLATFORM web)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  set(HOMM4_PLATFORM linux)
 else()
-  enable_language(RC)
-  if(NOT MSVC_VERSION EQUAL 1200)
-    message(FATAL_ERROR "Use Visual C++ 6.0, or -DHOMM4_CXX17=ON in a fresh directory.")
-  endif()
+  message(FATAL_ERROR "No folder in src/platform for ${CMAKE_SYSTEM_NAME} yet (docs/porting.md, Layers).")
+endif()
+if(NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+  message(FATAL_ERROR "This build needs Clang, not ${CMAKE_CXX_COMPILER_ID}: the game relies on its floating-point options.")
 endif()
 
-set(HOMM4_GAME_EXE "$ENV{HOMM4_GAME_EXE}" CACHE FILEPATH
-    "Your heroes4.exe, for its pictures; empty for grey ones")
-set(HOMM4_RETAIL_DIR "${CMAKE_BINARY_DIR}/retail")
-option(HOMM4_LINK_MAP "Write heroes4.map beside the program" OFF)
-option(HOMM4_FIX_BUGS "Fix the bugs of the original that docs/optional-fixes.md lists" OFF)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Build configuration" FORCE)
+endif()
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
 add_compile_definitions("HOMM4_FIX_BUGS=$<BOOL:${HOMM4_FIX_BUGS}>")
 
+include(CTest)
 include(cmake/heroes4.cmake)
 add_subdirectory(src)
+add_subdirectory(tests)

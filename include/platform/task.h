@@ -20,11 +20,9 @@ namespace platform
 	uint32_t const k_wait_forever = 0xffffffff;
 
 	// CreateThread: the task first runs when the caller waits.
-	t_task* start_task(unsigned long (*run)(void* argument), void* argument);
+	t_task* start_task(uint32_t (*run)(void* argument), void* argument);
 	bool    task_is_running(t_task* task);
 	void    wait_for_task(t_task* task);
-	// What run returned, 0 while it runs.
-	unsigned long task_result(t_task* task);
 	// The task must have ended.
 	void close_task(t_task* task);
 

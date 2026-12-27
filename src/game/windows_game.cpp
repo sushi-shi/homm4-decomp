@@ -832,9 +832,10 @@ void set_resolution(int width, int height, bool repaint, bool full_screen)
 	main_window->move(t_screen_rect(0, 0, width, height));
 	t_window::invalidate_main_window(t_screen_rect(0, 0, width, height));
 }
+
 void fatal_error(std::string const& message)
 {
-	platform::show_notice(message.c_str(), "Fatal Error");| MB_ICONSTOP);
+	platform::show_notice(message.c_str(), "Fatal Error");
 	exit(0);
 }
 

@@ -165,7 +165,10 @@ void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u3
 
 		// The four bytes of the size are counted too. That does no harm: the
 		// compressed data knows its end.
-		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &message_size, data, size - 1);
+		uLongf expanded_size = message_size;
+
+		uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &expanded_size, data, size - 1);
+		message_size = expanded_size;
 		if (g_network_log_enabled)
 		{
 			g_network_receive_log << format_string("Receiving unfragmented msg *%d* : (%d) - %d\n", get_time(), player_id, size - 1);
@@ -180,7 +183,7 @@ void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u3
 	else
 	{
 		std::pair<t_partial_message_map::iterator, bool> position =
-			m_partial_messages.insert(t_partial_message_map::value_type(player_id, t_partial_message()));
+			m_partial_messages.try_emplace(player_id);
 
 		t_partial_message& partial_message = (*position.first).second;
 
@@ -224,8 +227,11 @@ void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u3
 			int                 compressed_size = partial_message.buffer->size();
 			t_owned_array<char> buffer(new char[partial_message.size]);
 
-			uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &partial_message.size,
+			uLongf expanded_size = partial_message.size;
+
+			uncompress(reinterpret_cast<unsigned char*>(buffer.get()), &expanded_size,
 			           reinterpret_cast<unsigned char*>(partial_message.buffer->get_buffer()), compressed_size);
+			partial_message.size = expanded_size;
 
 			t_network_message* message = new t_network_message(buffer.get(), partial_message.size);
 

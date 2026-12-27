@@ -80,7 +80,7 @@ unit_94d70	0x94d70	-	-
 compressed_filter	0x94db0	-	name
 configuration	0x966e0	-	order
 convert_16_bit	0x96720	-	name
-unit_96ca0	0x96ca0	-	-
+convert_newlines	0x96ca0	-	ours
 create_default_army	0x97210	-	class
 create_editor_artifact	0x99010	-	class
 unit_99f90	0x99f90	-	-

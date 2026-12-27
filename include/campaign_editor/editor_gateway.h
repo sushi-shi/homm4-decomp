@@ -25,6 +25,16 @@ public:
 	virtual bool                                 read(std::streambuf& stream);
 	virtual bool                                 write(std::streambuf& stream) const;
 
+	// The name that the map's maker gave it; empty for a random one.
+	std::string const& get_custom_name() const
+	{
+		return m_name;
+	}
+	void set_custom_name(std::string const& name)
+	{
+		m_name = name;
+	}
+
 private:
 	std::string m_name;
 };

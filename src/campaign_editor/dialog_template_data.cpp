@@ -68,7 +68,7 @@ namespace
 	inline void write_binary(std::vector<BYTE>& buffer, t_type const& value)
 	{
 		buffer.resize(buffer.size() + sizeof(t_type));
-		*reinterpret_cast<t_type*>(buffer.end() - sizeof(t_type)) = value;
+		memcpy(buffer.end() - sizeof(t_type), &value, sizeof(t_type));
 	}
 
 	// Moves the pointer to the next multiple of the alignment behind the start.
@@ -308,9 +308,9 @@ struct t_dialog_template_data::t_impl
 	{
 		return is_extended() ? m_header.extended.item_count : m_header.plain.cdit;
 	}
-	DWORD get_style() const
+	bool has_font() const
 	{
-		return is_extended() ? m_header.extended.style : m_header.plain.style;
+		return ((is_extended() ? m_header.extended.style : m_header.plain.style) & DS_SETFONT) != 0;
 	}
 
 	union
@@ -332,31 +332,41 @@ struct t_dialog_template_data::t_impl
 	std::vector<t_shared_ptr<t_item> > m_items;
 };
 
+// The dialog in the resources of the program, or NULL.
+//
+// Chosen for the match, not proven: this function and find_mnemonic below, and both names. The
+// original jumps from each failed step straight to the throw of the constructor.
+static BYTE const* load_dialog(UINT id)
+{
+	HINSTANCE instance = AfxGetResourceHandle();
+
+	if (instance == NULL)
+		return NULL;
+
+	HRSRC resource = FindResource(instance, MAKEINTRESOURCE(id), RT_DIALOG);
+
+	if (resource == NULL)
+		return NULL;
+
+	HGLOBAL global = LoadResource(instance, resource);
+
+	if (global == NULL)
+		return NULL;
+	return static_cast<BYTE const*>(LockResource(global));
+}
+
 VA(0x004d7180, 0x427)
 t_dialog_template_data::t_dialog_template_data(UINT id)
 	: m_impl(new t_impl)
 {
-	HINSTANCE   instance = AfxGetResourceHandle();
-	BYTE const* ptr = NULL;
+	BYTE const* start = load_dialog(id);
 
-	if (instance != NULL)
-	{
-		HRSRC resource = FindResource(instance, MAKEINTRESOURCE(id), RT_DIALOG);
-
-		if (resource != NULL)
-		{
-			HGLOBAL global = LoadResource(instance, resource);
-
-			if (global != NULL)
-				ptr = static_cast<BYTE const*>(LockResource(global));
-		}
-	}
-	if (ptr == NULL)
+	if (start == NULL)
 		throw t_constructor_failure<t_dialog_template_data>();
 
-	BYTE const* start = ptr;
 	t_impl&     impl = *m_impl;
-	bool        extended = reinterpret_cast<t_dialog_template_ex const*>(ptr)->signature == k_ordinal_marker;
+	bool        extended = reinterpret_cast<t_dialog_template_ex const*>(start)->signature == k_ordinal_marker;
+	BYTE const* ptr = start;
 
 	if (extended)
 		read_binary(ptr, impl.m_header.extended);
@@ -394,7 +404,7 @@ t_dialog_template_data::t_dialog_template_data(UINT id)
 
 	to_narrow(read_string(ptr)).swap(impl.m_title);
 
-	if ((impl.get_style() & DS_SETFONT) != 0)
+	if (impl.has_font())
 	{
 		read_binary(ptr, impl.m_font_size);
 		if (extended)
@@ -432,10 +442,15 @@ void t_dialog_template_data::create_template(t_owned_ptr<DLGTEMPLATE>& result) c
 	bool              extended = impl.is_extended();
 	std::vector<BYTE> buffer;
 
+	// Chosen for the match, not proven: the braces.
 	if (extended)
+	{
 		write_binary(buffer, impl.m_header.extended);
+	}
 	else
+	{
 		write_binary(buffer, impl.m_header.plain);
+	}
 	align(buffer, sizeof(WORD));
 
 	if (impl.m_menu_is_string)
@@ -460,7 +475,7 @@ void t_dialog_template_data::create_template(t_owned_ptr<DLGTEMPLATE>& result) c
 
 	write_string(buffer, to_wide(impl.m_title));
 
-	if ((impl.get_style() & DS_SETFONT) != 0)
+	if (impl.has_font())
 	{
 		write_binary(buffer, impl.m_font_size);
 		if (extended)
@@ -479,13 +494,11 @@ void t_dialog_template_data::create_template(t_owned_ptr<DLGTEMPLATE>& result) c
 		impl.m_items[i]->write(buffer, extended);
 	}
 
-	void* memory = malloc(buffer.size());
+	void*                    memory = malloc(buffer.size());
+	t_owned_ptr<DLGTEMPLATE> new_template(static_cast<DLGTEMPLATE*>(memory));
 
 	if (memory == NULL)
 		throw std::bad_alloc();
-
-	t_owned_ptr<DLGTEMPLATE> new_template(static_cast<DLGTEMPLATE*>(memory));
-
 	memcpy(memory, buffer.begin(), buffer.size());
 	result.swap(new_template);
 }
@@ -513,24 +526,23 @@ int t_dialog_template_data::find_item(t_dialog_template_data const& data, int id
 {
 	t_impl const& impl = *data.m_impl;
 	bool          extended = impl.is_extended();
-	int           count = impl.get_item_count();
+	int           count = data.get_item_count();
 
-	for (int i = 0; i < count; i++)
+	for (int i = 0; true; i++)
 	{
-		t_item const& item = *impl.m_items[i];
-
+		if (i >= count)
+			return -1;
 		if (extended)
 		{
-			if (item.m_header.extended.id == id)
+			if (impl.m_items[i]->m_header.extended.id == id)
 				return i;
 		}
 		else
 		{
-			if (item.m_header.plain.id == id)
+			if (impl.m_items[i]->m_header.plain.id == id)
 				return i;
 		}
 	}
-	return -1;
 }
 
 int t_dialog_template_data::get_item_count() const
@@ -577,6 +589,22 @@ void create_dialog_template(UINT id, std::string const& table_name, t_owned_ptr<
 	data.create_template(result);
 }
 
+// The place of the first letter or digit with an ampersand in front, or npos.
+static std::string::size_type find_mnemonic(std::string const& text)
+{
+	std::string::size_type size = text.size();
+	std::string::size_type pos = text.find('&');
+
+	while (pos != std::string::npos && pos != size - 1)
+	{
+		pos++;
+		if (isalnum(text[pos]))
+			return pos;
+		pos = text.find('&', pos);
+	}
+	return std::string::npos;
+}
+
 VA(0x004d8520, 0x1e2)
 t_vector_set<char> get_mnemonics(t_dialog_template_data const& data)
 {
@@ -585,23 +613,14 @@ t_vector_set<char> get_mnemonics(t_dialog_template_data const& data)
 
 	for (int i = 0; i < count; i++)
 	{
-		if (!data.item_has_text(i))
-			continue;
-
-		std::string const&     text = data.get_item_text(i);
-		std::string::size_type last = text.size() - 1;
-		std::string::size_type pos = text.find('&');
-
-		while (pos != std::string::npos && pos != last)
+		if (data.item_has_text(i))
 		{
-			pos++;
-			if (isalnum(text[pos]))
-				break;
-			pos = text.find('&', pos);
+			std::string const&     text = data.get_item_text(i);
+			std::string::size_type pos = find_mnemonic(text);
+
+			if (pos != std::string::npos)
+				result.insert(toupper(text[pos]));
 		}
-		if (pos == std::string::npos || pos == last)
-			continue;
-		result.insert(toupper(text[pos]));
 	}
 	return result;
 }
@@ -612,15 +631,16 @@ std::string add_mnemonic(std::string const& text, t_vector_set<char>& used)
 	std::string::size_type size = text.size();
 	std::string::size_type i;
 
-	for (i = 0; i < size; i++)
+	for (i = 0; true; i++)
 	{
+		if (i >= size)
+			return text;
+
 		char character = toupper(text[i]);
 
 		if (isalnum(character) && used.find(character) == used.end())
 			break;
 	}
-	if (i >= size)
-		return text;
 
 	used.insert(toupper(text[i]));
 

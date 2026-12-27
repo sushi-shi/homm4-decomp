@@ -70,7 +70,7 @@ campaign_editor	0x700a0	-	class
 campaign_editor_strings	0x724d0	-	ours
 campaign_position_choice	0x8e090	-	name
 campaign_view	0x8efd0	-	class
-unit_92660	0x92660	-	-
+capitalize	0x92660	-	ours
 child_frame	0x928a0	-	ours
 clip_list	0x92e50	-	name
 unit_94d10	0x94d10	-	-
@@ -113,7 +113,7 @@ edit_conservatory	0x117650	-	class
 edit_creature_stack	0x1195a0	-	class
 edit_deletion_marker	0x119f00	-	class
 edit_garrisoned_adv_object	0x11a640	-	class
-edit_gateway	0x11d550	-	class
+edit_gateway	0x11d8f0	-	class
 edit_global_event	0x11e390	-	class
 edit_hero	0x1212c0	-	class
 edit_linked_object	0x1278d0	-	class

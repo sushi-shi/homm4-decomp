@@ -1,6 +1,6 @@
 // The numbers of the editor's own commands. The names are ours: the original header is lost. A
 // command of a menu has the name of its item; the commands of MFC's own range have MFC's names,
-// from afxres.h. Dialogs and controls still stand as numbers in the script.
+// from afxres.h. The script itself still has numbers for dialogs and controls.
 #ifndef RESOURCE_H
 #define RESOURCE_H
 
@@ -8,6 +8,30 @@
 #define IDI_CHECK_LISTBOX_UNCHECKED                  278
 #define IDI_CHECK_LISTBOX_CHECKED                    279
 #define IDI_CHECK_LISTBOX_DISABLED                   280
+
+// Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
+// number can belong to controls of several dialogs.
+#define IDD_OWNABLE_PROPERTIES                       258
+#define IDD_GATEWAY_PROPERTIES                       319
+#define IDD_DELETION_MARKER_PROPERTIES               320
+#define IDD_SIGN_PROPERTIES                          355
+#define IDD_PLACED_EVENT_TRIGGER_PROPERTIES          358
+#define IDD_OWNABLE_OWNER                            383
+
+#define IDC_OWNER_NO_PLAYER                          1020
+#define IDC_OWNER_RED                                1021
+#define IDC_OWNER_BLUE                               1022
+#define IDC_OWNER_GREEN                              1023
+#define IDC_OWNER_ORANGE                             1024
+#define IDC_OWNER_PURPLE                             1025
+#define IDC_OWNER_TEAL                               1026
+#define IDC_NAME                                     1028
+#define IDC_PANE                                     1041
+#define IDC_RANDOM_NAME                              1182
+#define IDC_CUSTOM_NAME                              1183
+#define IDC_DELETION_MARKER_NAME                     1185
+#define IDC_EVENT_NAME                               1195
+#define IDC_MESSAGE                                  1251
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

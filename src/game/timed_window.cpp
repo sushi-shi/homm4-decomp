@@ -47,8 +47,13 @@ void t_timed_window::on_idle()
 		close();
 		return;
 	}
+#if HOMM4_FIX_BUGS
+	if (m_drift.x == 0 && m_drift.y == 0)
+		return;
+#else
 	if (m_drift.x == 0 || m_drift.y == 0)
 		return;
+#endif
 	if (elapsed_time(m_last_drift_time) < m_drift_delay)
 		return;
 	m_last_drift_time = get_time();

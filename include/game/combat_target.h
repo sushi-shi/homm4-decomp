@@ -14,7 +14,7 @@
 
 class t_battlefield;
 
-enum t_combat_target_type
+enum t_combat_target_type : int
 {
 	k_combat_target_none,
 	k_combat_target_position,

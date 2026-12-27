@@ -235,7 +235,7 @@ void t_chat_window::change_target_click(t_window* window)
 		t_network_peer::t_player_map const& players = peer->get_players();
 		t_scroll_menu*                      menu = new t_scroll_menu(get_parent());
 
-		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), 0ul));
+		menu->add_item(k_text_everyone, add_argument(bound_handler(*this, &t_chat_window::set_target), 0u));
 
 		t_network_peer::t_player_map::const_iterator player;
 		t_network_peer::t_player_map::const_iterator end;
@@ -263,7 +263,7 @@ void t_chat_window::change_target_click(t_window* window)
 	}
 }
 
-void t_chat_window::set_target(unsigned long player_id)
+void t_chat_window::set_target(u32 player_id)
 {
 	m_target = player_id;
 
@@ -356,7 +356,7 @@ t_chat_processor::~t_chat_processor()
 	get_network_manager()->remove_message_processor(this);
 }
 
-void t_chat_processor::add_message(unsigned long player_id, bool is_whisper, std::string const& text)
+void t_chat_processor::add_message(u32 player_id, bool is_whisper, std::string const& text)
 {
 	std::string name;
 
@@ -401,7 +401,19 @@ bool t_chat_processor::process_message(t_counted_ptr<t_network_message> message)
 
 		bool is_whisper = false;
 
+#if HOMM4_FIX_BUGS
+		// A line from the setup ends here.
+		try
+		{
+			*message >> is_whisper;
+		}
+		catch (...)
+		{
+			is_whisper = false;
+		}
+#else
 		*message >> is_whisper;
+#endif
 
 		add_message(message->get_sender_id(), is_whisper, text);
 		return true;

@@ -8,6 +8,7 @@
 #include "progress_handler.h"
 #include "resource_traits.h"
 #include "streambuf_operators.h"
+#include "platform/runtime.h"
 
 char const t_resource_traits<t_bitmap_group_24>::prefix[] = "layers";
 char const t_resource_traits<t_bitmap_group_24>::extension[] = "psd";
@@ -20,7 +21,7 @@ class t_find_operator
 public:
 	bool operator()(t_shared_ptr<t_bitmap_layer> const& layer, char const* name)
 	{
-		return stricmp(layer->get_name().c_str(), name) < 0;
+		return platform::stricmp(layer->get_name().c_str(), name) < 0;
 	}
 };
 
@@ -29,7 +30,7 @@ class t_sort_by_name
 public:
 	bool operator()(t_bitmap_layer_24 const& left, t_bitmap_layer_24 const& right)
 	{
-		return stricmp(left.get_name().c_str(), right.get_name().c_str()) < 0;
+		return platform::stricmp(left.get_name().c_str(), right.get_name().c_str()) < 0;
 	}
 };
 
@@ -177,7 +178,7 @@ t_bitmap_layer* t_bitmap_group::find(std::string const& name)
 
 	if (ptr == end())
 		return 0;
-	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
+	if (platform::stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr->get();
 	return 0;
 }
@@ -188,7 +189,7 @@ t_bitmap_layer const* t_bitmap_group::find(std::string const& name) const
 
 	if (ptr == end())
 		return 0;
-	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
+	if (platform::stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr->get();
 	return 0;
 }
@@ -199,7 +200,7 @@ t_bitmap_group::iterator t_bitmap_group::find_iterator(std::string const& name)
 
 	if (ptr == end())
 		return ptr;
-	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
+	if (platform::stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr;
 	return end();
 }
@@ -211,7 +212,7 @@ t_bitmap_group::const_iterator t_bitmap_group::find_iterator(std::string const& 
 
 	if (ptr == end())
 		return ptr;
-	if (stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
+	if (platform::stricmp((*ptr)->get_name().c_str(), name.c_str()) == 0)
 		return ptr;
 	return end();
 }

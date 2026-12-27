@@ -82,11 +82,11 @@ public:
 	// From the farthest to the nearest.
 	t_object_subimage_info const* object_subimage_begin() const
 	{
-		return m_object_subimages->begin();
+		return m_object_subimages->data();
 	}
 	t_object_subimage_info const* object_subimage_end() const
 	{
-		return m_object_subimages->end();
+		return m_object_subimages->data() + m_object_subimages->size();
 	}
 	bool object_subimage_empty() const
 	{
@@ -102,29 +102,35 @@ public:
 	}
 	t_object_subimage_info* object_subimage_begin()
 	{
-		return m_object_subimages->begin();
+		return m_object_subimages->data();
 	}
 	t_object_subimage_info* object_subimage_end()
 	{
-		return m_object_subimages->end();
+		return m_object_subimages->data() + m_object_subimages->size();
 	}
 	t_object_subimage_info* object_subimage_erase(t_object_subimage_info* position)
 	{
-		return m_object_subimages->erase(position);
+		int index = position - m_object_subimages->data();
+
+		m_object_subimages->erase(m_object_subimages->begin() + index);
+		return m_object_subimages->data() + index;
 	}
 	t_object_subimage_info* object_subimage_insert(t_object_subimage_info* position, t_object_subimage_info info)
 	{
-		return m_object_subimages->insert(position, info);
+		int index = position - m_object_subimages->data();
+
+		m_object_subimages->insert(m_object_subimages->begin() + index, info);
+		return m_object_subimages->data() + index;
 	}
 
 	// The numbers of the objects whose shadows reach into the cell.
 	int const* shadow_begin() const
 	{
-		return m_shadows->begin();
+		return m_shadows->data();
 	}
 	int const* shadow_end() const
 	{
-		return m_shadows->end();
+		return m_shadows->data() + m_shadows->size();
 	}
 	void       shadow_erase(int object_id);
 	int const* shadow_insert(int object_id); // each object is there once
@@ -141,7 +147,7 @@ public:
 	{
 		int  size;
 		int  num_levels;
-		long terrain_random_seed;
+		i32  terrain_random_seed;
 	};
 
 	// What a new ground changes.
@@ -152,7 +158,7 @@ public:
 	};
 
 	t_abstract_adventure_map(t_params const& params);
-	t_abstract_adventure_map(int size, int num_levels, long terrain_random_seed);
+	t_abstract_adventure_map(int size, int num_levels, i32 terrain_random_seed);
 	t_abstract_adventure_map(t_abstract_adventure_map const& other);
 
 	virtual ~t_abstract_adventure_map();
@@ -208,7 +214,7 @@ public:
 	int                              get_row_start(int row) const;
 	t_screen_point                   get_screen_point(t_map_point_2d point) const;
 	int                              get_size() const;
-	long                             get_terrain_random_seed() const;
+	i32                              get_terrain_random_seed() const;
 	int                              get_vertex_row_end(int row) const;
 	int                              get_vertex_row_start(int row) const;
 	t_adventure_map_view_cell const& get_view_cell(int level, t_screen_point point) const;

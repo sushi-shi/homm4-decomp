@@ -8,7 +8,7 @@
 #include "screen_point.h"
 
 // The width of the screen that a view of the battlefield is for.
-enum t_battlefield_view_size_id
+enum t_battlefield_view_size_id : int
 {
 	k_battlefield_view_800,
 	k_battlefield_view_1024,

@@ -17,7 +17,7 @@ public:
 	t_password_challenge_listener();
 	~t_password_challenge_listener();
 
-	void         add_player(t_player_color color, unsigned long network_id, std::string const& password);
+	void         add_player(t_player_color color, u32 network_id, std::string const& password);
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 	bool         wait_for_passwords(); // false if somebody gave up
 
@@ -25,7 +25,7 @@ private:
 	struct t_entry
 	{
 		std::string   password;
-		unsigned long network_id;
+		u32           network_id;
 		bool          has_answered; // with the right password
 	};
 

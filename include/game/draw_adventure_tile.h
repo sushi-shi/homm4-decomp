@@ -56,16 +56,16 @@ class t_composite_transition_mask
 public:
 	t_composite_transition_mask()
 	{
-		std::fill_n(m_columns, k_adventure_tile_width, 0xfffffffful);
+		std::fill_n(m_columns, k_adventure_tile_width, 0xffffffffu);
 	}
 
 	void           exclude(t_transition_mask const& mask);
-	unsigned long& get_column_mask(int column)
+	u32& get_column_mask(int column)
 	{
 		assert(column >= 0 && column < k_adventure_tile_width);
 		return m_columns[column];
 	}
-	unsigned long get_column_mask(int column) const
+	u32 get_column_mask(int column) const
 	{
 		assert(column >= 0 && column < k_adventure_tile_width);
 		return m_columns[column];
@@ -74,7 +74,7 @@ public:
 	t_composite_transition_mask& operator&=(t_transition_mask const& mask);
 
 private:
-	unsigned long m_columns[k_adventure_tile_width];
+	u32 m_columns[k_adventure_tile_width];
 };
 
 // Makes a color darker or lighter. The light goes from 0, black, over 0x8000, which leaves the

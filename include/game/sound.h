@@ -6,7 +6,7 @@
 #include "counted_object.h"
 #include "counted_ptr.h"
 
-enum t_play_state
+enum t_play_state : int
 {
 	k_play_state_none = 0,
 	k_play_state_first_half = 3,

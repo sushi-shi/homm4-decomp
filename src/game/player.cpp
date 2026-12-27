@@ -789,7 +789,7 @@ bool t_player::read(std::streambuf& stream, int map_version)
 			m_max_level = std::numeric_limits<unsigned short>::max();
 	}
 	if (version >= 6)
-		m_network_id = get<unsigned long>(stream);
+		m_network_id = get<u32>(stream);
 	if (version < 7)
 		m_ai_importance = k_ai_importance_normal;
 	else

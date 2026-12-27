@@ -14,9 +14,9 @@ class t_ownable_garrisonable_adv_object;
 class t_saved_combat;
 class t_town;
 
-enum t_combat_result;
+enum t_combat_result : int;
 
-enum t_combat_context_type
+enum t_combat_context_type : int
 {
 	k_combat_context_adv_object,
 	k_combat_context_army,

@@ -6,6 +6,7 @@
 #include <string.h>
 
 #include "enum_operators.h"
+#include "platform/runtime.h"
 
 namespace
 {
@@ -48,11 +49,11 @@ t_adv_actor_action_id get_adv_action(std::string const& name)
 {
 	t_adv_actor_action_id action;
 
-	if (stricmp(name.c_str(), "stand") == 0)
+	if (platform::stricmp(name.c_str(), "stand") == 0)
 		return k_adv_actor_action_wait;
 	for (action = t_adv_actor_action_id(0); action < k_adv_actor_action_count; enum_incr(action))
 	{
-		if (stricmp(name.c_str(), get_adv_action_name(action).c_str()) == 0)
+		if (platform::stricmp(name.c_str(), get_adv_action_name(action).c_str()) == 0)
 			return action;
 	}
 	return k_adv_actor_action_count;

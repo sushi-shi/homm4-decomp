@@ -37,7 +37,7 @@ struct t_resource_dir_entry
 	{
 		return m_length;
 	}
-	unsigned long get_uncompressed_size() const
+	u32 get_uncompressed_size() const
 	{
 		return m_uncompressed_size;
 	}
@@ -45,21 +45,21 @@ struct t_resource_dir_entry
 	{
 		m_length = length;
 	}
-	void set_uncompressed_size(unsigned long size)
+	void set_uncompressed_size(u32 size)
 	{
 		m_uncompressed_size = size;
 	}
 
 	int         m_offset;
-	long        m_date;
+	i32         m_date;
 	std::string m_name;
 	std::string m_directory;
 	std::string m_alias;                 // of an entry that has no data of its own: the name of the one it stands for
-	long        m_compression;
+	i32         m_compression;
 
 private:
 	int           m_length;
-	unsigned long m_uncompressed_size;
+	u32           m_uncompressed_size;
 };
 
 class t_resource_file_dir

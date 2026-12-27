@@ -28,8 +28,8 @@ t_scrollbar_cache g_horizontal_scroll("horizontal_scroll");
 
 namespace
 {
-	unsigned long const k_first_delay = 500; // milliseconds
-	unsigned long const k_repeat_delay = 10;
+	u32 const k_first_delay = 500; // milliseconds
+	u32 const k_repeat_delay = 10;
 
 	// Tells when the mouse leaves it.
 	class t_scrollbar_button : public t_button

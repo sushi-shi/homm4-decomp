@@ -37,13 +37,13 @@ bool t_standard_c_file::close()
 	return true;
 }
 
-long t_standard_c_file::filesize()
+i32 t_standard_c_file::filesize()
 {
 	if (m_state == k_file_closed)
 		return 0;
 
-	long position = ftell(m_file);
-	long result;
+	i32 position = ftell(m_file);
+	i32 result;
 
 	if (position < 0)
 		return 0;
@@ -54,21 +54,21 @@ long t_standard_c_file::filesize()
 	return result;
 }
 
-long t_standard_c_file::seek(long offset, int origin)
+i32 t_standard_c_file::seek(i32 offset, int origin)
 {
 	if (m_state == k_file_closed)
 		return 0;
 	return fseek(m_file, offset, origin);
 }
 
-unsigned long t_standard_c_file::read(void* data, unsigned long size, unsigned long count)
+u32 t_standard_c_file::read(void* data, u32 size, u32 count)
 {
 	if (m_state == k_file_closed)
 		return 0;
 	return fread(data, size, count, m_file);
 }
 
-unsigned long t_standard_c_file::write(void const* data, unsigned long size, unsigned long count)
+u32 t_standard_c_file::write(void const* data, u32 size, u32 count)
 {
 	if (m_state == k_file_closed)
 		return 0;

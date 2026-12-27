@@ -17,7 +17,7 @@
 class t_scrolling_text_window;
 
 // The frame around the film.
-enum t_cinematic_frame
+enum t_cinematic_frame : int
 {
 	k_cinematic_frame_prologue,
 	k_cinematic_frame_logo,

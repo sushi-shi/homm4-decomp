@@ -97,8 +97,8 @@ unsigned int const* t_string_table::do_find(std::string const& key) const
 	    = std::lower_bound(m_index.begin(), m_index.end(), key, t_compare_keys(m_table));
 
 	if (position == m_index.end() || string_insensitive_compare(m_table[*position][0], key) != 0)
-		return m_index.end();
-	return position;
+		return m_index.data() + m_index.size();
+	return m_index.data() + (position - m_index.begin());
 }
 
 // Never called.

@@ -534,8 +534,8 @@ bool t_creature_array::write(std::streambuf& stream) const
 		}
 		put<unsigned char>(stream, 0);
 	}
-	put<long>(stream, m_initial_location.row);
-	put<long>(stream, m_initial_location.column);
+	put<i32>(stream, m_initial_location.row);
+	put<i32>(stream, m_initial_location.column);
 	put<signed char>(stream, m_initial_location.level);
 	put<unsigned char>(stream, m_initial_location.on_bridge);
 	put<unsigned char>(stream, m_patrol_type);
@@ -577,8 +577,8 @@ bool t_creature_array::read_version(std::streambuf& stream, int version)
 	}
 	if (version >= 1)
 	{
-		m_initial_location.row = get<long>(stream);
-		m_initial_location.column = get<long>(stream);
+		m_initial_location.row = get<i32>(stream);
+		m_initial_location.column = get<i32>(stream);
 		m_initial_location.level = get<signed char>(stream);
 		m_initial_location.on_bridge = get<unsigned char>(stream) != 0;
 		m_patrol_type = t_patrol_type(get<unsigned char>(stream));

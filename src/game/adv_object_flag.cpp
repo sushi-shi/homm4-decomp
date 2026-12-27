@@ -71,7 +71,7 @@ t_adv_object_flag::~t_adv_object_flag()
 {
 }
 
-int t_adv_object_flag::compute_frame(unsigned long time) const
+int t_adv_object_flag::compute_frame(u32 time) const
 {
 	t_animation const& animation = *m_animation;
 
@@ -152,7 +152,7 @@ void t_adv_object_flag::set_color(t_player_color color)
 	}
 }
 
-unsigned long t_adv_object_flag::pick_time_offset() const
+u32 t_adv_object_flag::pick_time_offset() const
 {
 	t_animation const& animation = *m_animation;
 

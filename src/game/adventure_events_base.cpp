@@ -19,7 +19,7 @@
 
 namespace
 {
-	long const k_compression = 3;
+	i32 const k_compression = 3;
 }
 
 namespace t_adventure_event_functions

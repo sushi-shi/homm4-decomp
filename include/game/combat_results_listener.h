@@ -17,7 +17,7 @@ struct t_combat_escape_data;
 class t_combat_results_listener : public t_network_message_processor
 {
 public:
-	t_combat_results_listener(t_combat_context& context, unsigned long player_id, t_combat_escape_data const& escape_data);
+	t_combat_results_listener(t_combat_context& context, u32 player_id, t_combat_escape_data const& escape_data);
 	~t_combat_results_listener();
 
 	virtual void message_processed();
@@ -43,7 +43,7 @@ private:
 	t_counted_ptr<t_network_message> m_message;   // with the results
 	t_counted_ptr<t_army>            m_new_army;
 	bool                             m_player_left;
-	unsigned long                    m_player_id; // of the defender, whose computer has the combat
+	u32                              m_player_id; // of the defender, whose computer has the combat
 	t_combat_escape_data const&      m_escape_data;
 	t_combat_result                  m_result;
 	t_counted_ptr<t_basic_dialog>    m_dialog;

@@ -75,14 +75,14 @@ private:
 		k_visible_count = 4
 	};
 
-	enum t_location_type
+	enum t_location_type : int
 	{
 		k_to_town, // from other places to the town of the dialog
 		k_from_town,
 		k_location_type_count
 	};
 
-	enum t_pathfind_result
+	enum t_pathfind_result : int
 	{
 		k_reachable,
 		k_blocked_by_enemy,

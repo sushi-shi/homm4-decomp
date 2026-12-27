@@ -23,7 +23,7 @@ class t_town;
 class t_adv_object_list_image
 {
 public:
-	enum t_mode
+	enum t_mode : int
 	{
 		k_mode_small,
 		k_mode_large

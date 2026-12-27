@@ -49,7 +49,7 @@ bool t_animation_24::read(std::streambuf& stream, t_progress_handler* handler)
 		else
 		{
 			m_frame_order.resize(count);
-			::read(stream, m_frame_order.begin(), count * sizeof(int));
+			::read(stream, m_frame_order.data(), count * sizeof(int));
 		}
 	}
 	if (version < 2)
@@ -76,7 +76,7 @@ bool t_animation_24::write(std::streambuf& stream) const
 	put<unsigned short>(stream, 2);
 	put<unsigned short>(stream, m_frame_delay);
 	put<int>(stream, m_frame_order.size());
-	::write(stream, m_frame_order.begin(), m_frame_order.size() * sizeof(int));
+	::write(stream, m_frame_order.data(), m_frame_order.size() * sizeof(int));
 	put(stream, m_x_is_valid);
 	put(stream, m_y_is_valid);
 	put(stream, m_base_point);

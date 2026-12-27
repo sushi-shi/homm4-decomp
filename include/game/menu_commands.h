@@ -5,7 +5,7 @@
 int const k_menu_with_cheats = 109;
 int const k_menu_without_cheats = 133;
 
-enum t_menu_command
+enum t_menu_command : int
 {
 	k_menu_quit = 0x69,
 	k_menu_load_game = 0x8060,

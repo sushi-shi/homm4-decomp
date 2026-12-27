@@ -58,7 +58,7 @@ public:
 class t_spellbook_window : public t_window, public t_adventure_frame_listener
 {
 public:
-	enum t_open_mode
+	enum t_open_mode : int
 	{
 		k_open_all_spells,
 		k_open_combat_spells,
@@ -82,7 +82,7 @@ protected:
 		k_spells_per_page = 12
 	};
 
-	enum t_tab
+	enum t_tab : int
 	{
 		k_tab_damage,
 		k_tab_curses,

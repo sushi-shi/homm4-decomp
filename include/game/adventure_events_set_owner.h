@@ -20,7 +20,7 @@ public:
 	virtual void undo_event(t_adventure_map* map, t_saved_game_header const& header);
 
 protected:
-	enum t_object_kind
+	enum t_object_kind : int
 	{
 		k_army = 1,
 		k_owned_object

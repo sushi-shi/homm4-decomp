@@ -5,7 +5,7 @@
 #ifndef PATH_SEARCH_TYPE_H
 #define PATH_SEARCH_TYPE_H
 
-enum t_path_search_type
+enum t_path_search_type : int
 {
 	k_path_search_visible,          // as the player sees the map; visible armies, garrisons of enemies and unexplored cells block
 	k_path_search_enemy_attack,     // of an enemy army that attacks; every army blocks

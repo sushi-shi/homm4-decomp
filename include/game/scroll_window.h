@@ -30,7 +30,7 @@ public:
 	void              set_text(std::string const& text);
 
 protected:
-	enum t_state
+	enum t_state : int
 	{
 		k_state_open,
 		k_state_closing,

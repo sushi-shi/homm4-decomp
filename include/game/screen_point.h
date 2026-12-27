@@ -132,16 +132,16 @@ inline std::streambuf& operator>>(std::streambuf& stream, t_screen_point& point)
 {
 	t_screen_point result;
 
-	result.x = get<long>(stream);
-	result.y = get<long>(stream);
+	result.x = get<i32>(stream);
+	result.y = get<i32>(stream);
 	point = result;
 	return stream;
 }
 
 inline std::streambuf& operator<<(std::streambuf& stream, t_screen_point const& point)
 {
-	put<long>(stream, point.x);
-	put<long>(stream, point.y);
+	put<i32>(stream, point.x);
+	put<i32>(stream, point.y);
 	return stream;
 }
 

@@ -13,7 +13,7 @@
 
 // The standard events of a mine or a garrison in the campaign editor: Attacked, Captured,
 // Victorious, Entered. The names follow the keywords of its texts (garrison_event.begin_combat).
-enum t_garrison_scriptable_event
+enum t_garrison_scriptable_event : int
 {
 	k_garrison_event_begin_combat,
 	k_garrison_event_lose_combat,

@@ -5,7 +5,7 @@
 #ifndef SCRIPT_CONTEXT_TYPE_H
 #define SCRIPT_CONTEXT_TYPE_H
 
-enum t_script_context
+enum t_script_context : int
 {
 	k_script_context_hero,
 	k_script_context_hero_and_enemy,

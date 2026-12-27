@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "artifact.h"
+#include "bool_vector.h"
 #include "counted_ptr.h"
 #include "creature_stack.h"
 #include "hero_class.h"
@@ -31,13 +32,13 @@ class t_single_use_object;
 class t_window;
 struct t_default_hero;
 
-enum t_offense_type;
+enum t_offense_type : int;
 
 // The message for a hero who has all the experience that a map allows.
 extern t_external_string const k_max_level_reached;
 extern t_external_string const k_max_level_reached_title;
 
-enum t_gender
+enum t_gender : int
 {
 	k_gender_unknown = -1, // until the map is ready
 	k_gender_female,
@@ -390,7 +391,7 @@ private:
 	std::vector<t_counted_ptr<t_ownable_triggerable_event> > m_triggerable_events;
 	t_university_diploma_array                               m_diplomas;
 	bool                                                     m_uses_spellcaster_model;
-	std::vector<bool>                                        m_visited; // by the numbers of the single use objects
+	t_bool_vector                                            m_visited; // by the numbers of the single use objects
 	// The spell points that wells have given today, in percent of the maximum.
 	int                                                      m_well_recharge_level;
 	int                                                      m_wounds;

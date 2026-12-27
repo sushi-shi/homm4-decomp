@@ -243,6 +243,11 @@ void t_high_score_dialog::t_impl::campaign_clicked(t_button* button)
 // Retail bug: a new name gets into the file only with the key Enter. This button drops it.
 void t_high_score_dialog::t_impl::ok_clicked(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	// As the Enter key does.
+	store_player_name();
+	write_high_scores_file(m_high_scores);
+#endif
 	m_dialog->close();
 }
 

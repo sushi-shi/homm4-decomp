@@ -885,8 +885,17 @@ void t_army_dialog_base::select(t_creature_array_window* window, int slot)
 			return;
 		else
 		{
+#if HOMM4_FIX_BUGS
+			// The scrollbar goes back to the top with the backpack.
+			if (army != m_selected_army || slot != m_selected_slot)
+			{
+				m_backpack_offset = 0;
+				m_scrollbar->set_position(0);
+			}
+#else
 			if (army != m_selected_army || slot != m_selected_slot)
 				m_backpack_offset = 0;
+#endif
 			m_selected_army = army;
 			m_selected_slot = slot;
 			m_selected_window = window;
@@ -1116,6 +1125,9 @@ void t_army_dialog_base::set_artifact_icons(t_creature_stack& stack)
 	else
 	{
 		m_backpack_offset = 0;
+#if HOMM4_FIX_BUGS
+		m_scrollbar->set_position(0);
+#endif
 		m_scrollbar->set_visible(false);
 	}
 	if (hero != 0)
@@ -1405,8 +1417,21 @@ void t_army_dialog_base::scrollbar_move(t_scrollbar* scrollbar, int position)
 // Retail bug: the keys work while a creature hangs on the mouse. If the space key, or the key of a
 // button that moves the creatures, fills the place that it came from, it is lost when it is dropped
 // where it cannot stay.
+#if HOMM4_FIX_BUGS
+static bool has_creatures(t_creature_array_window* window)
+{
+	return window != 0 && window->get_army() != 0 && !window->get_army()->empty();
+}
+#endif
+
 bool t_army_dialog_base::key_down(t_key_event event)
 {
+#if HOMM4_FIX_BUGS
+	// While a creature or an artifact hangs on the mouse the window takes no key, as its buttons
+	// take no click. The place that the thing came from stays free for it.
+	if (get_drag_object() != 0)
+		return true;
+#endif
 	if (event.check_key_event(' '))
 	{
 		t_adventure_map* map = m_frame->get_map();
@@ -1421,6 +1446,24 @@ bool t_army_dialog_base::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_right])
 		{
+#if HOMM4_FIX_BUGS
+			// The row that holds the selection is the active one, whoever chose it, and a row
+			// without creatures is passed over.
+			m_army_is_active = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_army_is_active)
+			{
+				if (m_army_window->select_next() && has_creatures(m_creature_window.get()))
+				{
+					m_army_is_active = false;
+					m_creature_window->select_first_valid(0, false);
+				}
+			}
+			else if (m_creature_window->select_next() && has_creatures(m_army_window.get()))
+			{
+				m_army_is_active = true;
+				m_army_window->select_first_valid(0, false);
+			}
+#else
 			if (m_army_is_active && m_army_window != 0)
 			{
 				if (m_army_window->select_next())
@@ -1434,6 +1477,7 @@ bool t_army_dialog_base::key_down(t_key_event event)
 				m_army_is_active = true;
 				m_army_window->select_first_valid(0, false);
 			}
+#endif
 		}
 		return true;
 	}
@@ -1441,6 +1485,22 @@ bool t_army_dialog_base::key_down(t_key_event event)
 	{
 		if (g_game_keys[k_game_key_left])
 		{
+#if HOMM4_FIX_BUGS
+			m_army_is_active = m_army_window != 0 && m_army_window->get_selected_slot() >= 0;
+			if (m_army_is_active)
+			{
+				if (m_army_window->select_prev() && has_creatures(m_creature_window.get()))
+				{
+					m_army_is_active = false;
+					m_creature_window->select_first_valid(t_creature_array::k_size - 1, true);
+				}
+			}
+			else if (m_creature_window->select_prev() && has_creatures(m_army_window.get()))
+			{
+				m_army_is_active = true;
+				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
+			}
+#else
 			if (m_army_is_active && m_army_window != 0)
 			{
 				if (m_army_window->select_prev())
@@ -1454,6 +1514,7 @@ bool t_army_dialog_base::key_down(t_key_event event)
 				m_army_is_active = true;
 				m_army_window->select_first_valid(t_creature_array::k_size - 1, true);
 			}
+#endif
 		}
 		return true;
 	}

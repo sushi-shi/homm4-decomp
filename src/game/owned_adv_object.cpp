@@ -7,6 +7,7 @@
 #include "footprint.h"
 #include "player.h"
 #include "streambuf_operators.h"
+#include <algorithm>
 
 void t_owned_adv_object::destroy()
 {
@@ -93,7 +94,7 @@ int t_owned_adv_object::compute_scouting_range() const
 {
 	t_map_point_2d const& size = get_footprint().get_size();
 
-	return __max(size.row, size.column) / 2 + 3;
+	return std::max(size.row, size.column) / 2 + 3;
 }
 
 void t_owned_adv_object::update_state()

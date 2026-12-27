@@ -7,7 +7,7 @@
 
 #include "terrain_type.h"
 
-enum t_road_type
+enum t_road_type : int
 {
 	k_road_none,
 	k_road_gravel, // the game shows it as "Stone"
@@ -17,7 +17,7 @@ enum t_road_type
 };
 
 // The kinds of rock below the ground.
-enum t_rock_terrain_type
+enum t_rock_terrain_type : int
 {
 	k_rock_none,
 	k_rock_cave,
@@ -59,7 +59,7 @@ inline bool is_water_terrain(t_terrain_type type)
 }
 
 // The terrains of the first maps, which had none for the caves.
-enum t_old_terrain_type
+enum t_old_terrain_type : int
 {
 	k_old_terrain_count = 19
 };

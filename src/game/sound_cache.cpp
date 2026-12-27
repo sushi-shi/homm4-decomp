@@ -33,7 +33,7 @@ namespace
 	public:
 		t_wave_disk_stream(t_shared_ptr<std::streambuf> stream);
 
-		virtual int read(void* data, unsigned long size);
+		virtual int read(void* data, u32 size);
 
 	protected:
 		t_shared_ptr<std::streambuf> m_stream;
@@ -44,7 +44,7 @@ namespace
 	{
 	}
 
-	int t_wave_disk_stream::read(void* data, unsigned long size)
+	int t_wave_disk_stream::read(void* data, u32 size)
 	{
 		return ::read(*m_stream, data, size);
 	}
@@ -138,7 +138,7 @@ namespace
 	public:
 		t_mp3_data_stream(t_shared_ptr<std::streambuf> stream, int size);
 
-		virtual long read(void* data, long size);
+		virtual i32 read(void* data, i32 size);
 
 	protected:
 		int                          m_size; // what is left
@@ -155,7 +155,7 @@ namespace
 
 		get<unsigned char>(*stream);
 		header.read(*stream);
-		get<unsigned long>(*stream);
+		get<u32>(*stream);
 		return new t_mp3_stream(new t_mp3_data_stream(stream, m_size), *this);
 	}
 
@@ -168,7 +168,7 @@ namespace
 	{
 		if (!t_sound_header::read(stream))
 			return false;
-		m_compressed_size = get<unsigned long>(stream);
+		m_compressed_size = get<u32>(stream);
 		return true;
 	}
 
@@ -211,7 +211,7 @@ namespace
 		m_size = size;
 	}
 
-	long t_mp3_data_stream::read(void* data, long size)
+	i32 t_mp3_data_stream::read(void* data, i32 size)
 	{
 		if (m_size == 0)
 			return 0;

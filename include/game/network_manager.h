@@ -24,11 +24,11 @@ class t_network_peer;
 class t_notification_handler
 {
 public:
-	virtual void connected(long result) = 0;
-	virtual void disconnected(long result) = 0;
-	virtual void create_player(unsigned long player_id) = 0;
-	virtual void destroy_player(unsigned long player_id, unsigned long reason) = 0;
-	virtual void receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle) = 0;
+	virtual void connected(i32 result) = 0;
+	virtual void disconnected(i32 result) = 0;
+	virtual void create_player(u32 player_id) = 0;
+	virtual void destroy_player(u32 player_id, u32 reason) = 0;
+	virtual void receive(u32 player_id, unsigned char* data, u32 size, u32 handle) = 0;
 };
 
 class t_network_manager : public t_notification_handler, public t_counted_object, public t_idle_processor
@@ -40,9 +40,9 @@ public:
 	void          add_message_processor(t_network_message_processor* processor);
 	bool          create_peer(t_notification_handler* handler); // without a handler the manager itself hears what happens
 	bool          enumerate_hosts(t_network_address const& address);
-	unsigned long get_host_player_id() const;
+	u32           get_host_player_id() const;
 	bool          get_local_ip_address(std::string& result) const;
-	unsigned long get_local_player_id() const
+	u32           get_local_player_id() const
 	{
 		return m_local_player_id;
 	}
@@ -51,12 +51,12 @@ public:
 		return m_max_payload;
 	}
 	t_network_peer* get_peer() const;
-	bool            get_player_name(unsigned long player_id, std::string& result) const;
+	bool            get_player_name(u32 player_id, std::string& result) const;
 	bool            is_active() const;
-	void            kick_player(unsigned long player_id);
+	void            kick_player(u32 player_id);
 	void            remove_message_processor(t_network_message_processor* processor);
 	// A message goes in one piece, or in pieces that DirectPlay can send at once.
-	bool send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece = false,
+	bool send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece = false,
 	          bool returns_at_once = true);
 	void set_accepting_players(bool accepting_players);
 	void set_max_payload(int max_payload)
@@ -70,11 +70,11 @@ public:
 	void suspend_messages(bool suspended);
 	void terminate();
 
-	virtual void connected(long result);
-	virtual void disconnected(long result);
-	virtual void create_player(unsigned long player_id);
-	virtual void destroy_player(unsigned long player_id, unsigned long reason);
-	virtual void receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle);
+	virtual void connected(i32 result);
+	virtual void disconnected(i32 result);
+	virtual void create_player(u32 player_id);
+	virtual void destroy_player(u32 player_id, u32 reason);
+	virtual void receive(u32 player_id, unsigned char* data, u32 size, u32 handle);
 
 protected:
 	virtual void on_idle();
@@ -83,27 +83,27 @@ private:
 	// A message of which not all pieces have arrived. It is compressed.
 	struct t_partial_message
 	{
-		unsigned long                  bytes_left;
-		unsigned long                  size; // when it is no longer compressed
+		u32                            bytes_left;
+		u32                            size; // when it is no longer compressed
 		std::auto_ptr<t_memory_buffer> buffer;
 	};
 
 	typedef std::list<t_counted_ptr<t_network_message> > t_message_list;
-	typedef std::map<unsigned long, t_partial_message>   t_partial_message_map;
+	typedef std::map<u32, t_partial_message>             t_partial_message_map;
 	typedef std::list<t_network_message_processor*>      t_processor_list;
 
 	void add_message(t_counted_ptr<t_network_message> message);
 	void disconnect();
 
 	bool                           m_accepts_players;
-	unsigned long                  m_operation; // that DirectPlay has not finished
+	u32                            m_operation; // that DirectPlay has not finished
 	t_notification_handler*        m_handler;
 	bool                           m_is_connected;
 	bool                           m_host_search_finished;
 	std::list<t_network_host_info> m_hosts;       // Unused
-	unsigned long                  m_host_search; // the operation
+	u32                            m_host_search; // the operation
 	t_partial_message_map          m_partial_messages; // by the number of the sender
-	unsigned long                  m_local_player_id;
+	u32                            m_local_player_id;
 	t_data_lock                    m_lock;        // of the messages
 	int                            m_max_payload; // the bytes in one piece of a message
 	bool                           m_is_suspended;

@@ -8,4 +8,7 @@
 #include <string>
 #endif
 
+// i32 and u32, which the sources say for the original's long.
+#include "fixed_ints.h"
+
 #endif

@@ -31,7 +31,7 @@ template <class t_type>
 t_ptr_cache_data<t_type>::t_ptr_cache_data(std::string const& name, t_resource_directory& directory)
 	: t_abstract_resource_cache_data<t_type>(name)
 {
-	find_resource(&directory);
+	this->find_resource(&directory);
 }
 
 template <class t_type>
@@ -45,7 +45,7 @@ t_type* t_ptr_cache_data<t_type>::do_read(std::streambuf& stream, t_progress_han
 {
 	t_owned_ptr<t_type> result(new t_type);
 
-	if (!::read(stream, *result))
+	if (!read_resource(stream, *result))
 		result.reset();
 	return result.release();
 }

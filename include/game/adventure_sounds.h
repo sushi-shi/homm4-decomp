@@ -20,7 +20,7 @@ class t_sound;
 // Retail bug: the table has the sounds in the order of their names, shipyard, shrine, sign, but the
 // numbers are given as here: a sign (0x14), a shipyard and a ferry (0x15) and a shrine (0x16) each
 // play the sound of another.
-enum t_dialog_sound_type
+enum t_dialog_sound_type : int
 {
 	k_dialog_sound_abandoned_mine,
 	k_dialog_sound_artifact,
@@ -65,7 +65,7 @@ enum t_dialog_sound_type
 	k_dialog_sound_count
 };
 
-enum t_adventure_sound_type
+enum t_adventure_sound_type : int
 {
 	k_adventure_sound_town_build,
 	k_adventure_sound_dig,

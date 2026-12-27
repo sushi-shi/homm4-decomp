@@ -386,8 +386,8 @@ void t_attack::resolve()
 		        || (m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged)))
 		{
 			int  hits = target->get_total_hits() + m_damage;
-			long attacker_id = m_attacker->get_battlefield_id();
-			long target_id = target->get_battlefield_id();
+			i32  attacker_id = m_attacker->get_battlefield_id();
+			i32 target_id = target->get_battlefield_id();
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_stun) < m_damage * 100 / hits - 5)
 			{
@@ -404,8 +404,8 @@ void t_attack::resolve()
 			cast_and_mirror(m_attacker, target, k_spell_aging, "");
 		if (m_attacker->has_ability(k_ability_blinding))
 		{
-			long attacker_id = m_attacker->get_battlefield_id();
-			long target_id = target->get_battlefield_id();
+			i32 attacker_id = m_attacker->get_battlefield_id();
+			i32 target_id = target->get_battlefield_id();
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_blinding) < 30)
 				cast_and_mirror(m_attacker, target, k_spell_blind, "");
@@ -422,8 +422,8 @@ void t_attack::resolve()
 			{
 				for (i = 0; i < k_max_attacker_rolls; i++)
 				{
-					long attacker_id = m_attacker->get_battlefield_id();
-					long target_id = target->get_battlefield_id();
+					i32 attacker_id = m_attacker->get_battlefield_id();
+					i32 target_id = target->get_battlefield_id();
 
 					if (m_battlefield->get_random()(10, target_id, attacker_id, k_combat_random_devouring) == 0)
 						count++;
@@ -434,8 +434,8 @@ void t_attack::resolve()
 			{
 				for (i = 0; i < m_attacker_count; i++)
 				{
-					long attacker_id = m_attacker->get_battlefield_id();
-					long target_id = target->get_battlefield_id();
+					i32 attacker_id = m_attacker->get_battlefield_id();
+					i32 target_id = target->get_battlefield_id();
 
 					if (m_battlefield->get_random()(10, target_id, attacker_id, k_combat_random_devouring) == 0)
 						count++;

@@ -11,9 +11,9 @@
 #include "copy_on_write_ptr.h"
 #include "terrain.h"
 
-enum t_skill_mastery;
+enum t_skill_mastery : int;
 
-enum t_tile_visibility
+enum t_tile_visibility : int
 {
 	k_tile_unexplored,
 	k_tile_explored,
@@ -205,7 +205,7 @@ private:
 		std::vector<t_road_transition>    road_vector;
 	};
 
-	static unsigned long compute_default_visibility_data();
+	static u32 compute_default_visibility_data();
 
 	unsigned                               m_terrain : 5;
 	unsigned                               m_terrain_subtype : 1;

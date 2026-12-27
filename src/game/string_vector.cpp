@@ -22,7 +22,7 @@ bool read(std::streambuf& stream, t_string_vector& result)
 	{
 		stream >> length;
 		result[i].resize(length);
-		if (stream.sgetn(result[i].begin(), length) != length)
+		if (stream.sgetn(result[i].data(), length) != length)
 			return false;
 	}
 	return true;
@@ -40,7 +40,7 @@ bool write(std::streambuf& stream, t_string_vector const& value)
 	{
 		length = value[i].length();
 		stream << length;
-		stream.sputn(value[i].begin(), length);
+		stream.sputn(value[i].data(), length);
 	}
 	return true;
 }

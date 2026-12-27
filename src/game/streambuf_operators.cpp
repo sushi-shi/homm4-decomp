@@ -4,12 +4,12 @@
 
 #include <algorithm>
 
-char const* t_streambuf_read_failure::what() const
+char const* t_streambuf_read_failure::what() const noexcept
 {
 	return "";
 }
 
-char const* t_streambuf_write_failure::what() const
+char const* t_streambuf_write_failure::what() const noexcept
 {
 	return "";
 }

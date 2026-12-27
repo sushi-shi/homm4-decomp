@@ -464,18 +464,18 @@ bool t_abstract_combat_creature::read(std::streambuf& stream)
 	m_has_moved = get<unsigned char>(stream) != 0;
 	m_has_retaliated = get<unsigned char>(stream) != 0;
 	m_magic_resistance = get<short>(stream);
-	m_number = get<unsigned long>(stream);
+	m_number = get<u32>(stream);
 	m_original_place = get<signed char>(stream);
-	m_permanent_deaths = get<unsigned long>(stream);
+	m_permanent_deaths = get<u32>(stream);
 	m_shots = get<unsigned short>(stream);
 	if (!read_immunity_map(stream, m_immunities))
 		return false;
-	m_spell_points = get<unsigned long>(stream);
+	m_spell_points = get<u32>(stream);
 	::read(stream, m_spell_effects, sizeof(m_spell_effects));
 	if (version < 1)
 		m_wounds = 0;
 	else
-		m_wounds = get<unsigned long>(stream);
+		m_wounds = get<u32>(stream);
 	return read_immunity_map(stream, m_influence_immunities);
 }
 
@@ -489,14 +489,14 @@ bool t_abstract_combat_creature::write(std::streambuf& stream) const
 	put<unsigned char>(stream, m_has_moved);
 	put<unsigned char>(stream, m_has_retaliated);
 	put<short>(stream, m_magic_resistance);
-	put<unsigned long>(stream, m_number);
+	put<u32>(stream, m_number);
 	put<signed char>(stream, m_original_place);
-	put<unsigned long>(stream, m_permanent_deaths);
+	put<u32>(stream, m_permanent_deaths);
 	put<unsigned short>(stream, m_shots);
 	if (!write_immunity_map(stream, m_immunities))
 		return false;
-	put<unsigned long>(stream, m_spell_points);
+	put<u32>(stream, m_spell_points);
 	::write(stream, m_spell_effects, sizeof(m_spell_effects));
-	put<unsigned long>(stream, m_wounds);
+	put<u32>(stream, m_wounds);
 	return write_immunity_map(stream, m_immunities);
 }

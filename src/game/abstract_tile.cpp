@@ -15,7 +15,7 @@ namespace
 	// How many bits the state of a tile for one team has: a t_tile_visibility, or for a visible
 	// tile also the mastery of the best scout who sees it.
 	int const           k_visibility_bits = 3;
-	unsigned long const k_visibility_mask = 7;
+	u32 const k_visibility_mask = 7;
 
 	// Flat ground has the middle of the two, 0x8000.
 	int const k_minimum_light = 0x1555;
@@ -33,12 +33,12 @@ namespace
 		return value;
 	}
 
-	inline unsigned long get_default_visibility_data()
+	inline u32 get_default_visibility_data()
 	{
 		return k_tile_visible << (k_max_players * k_visibility_bits);
 	}
 
-	inline int get_visibility_state(unsigned long data, int team_num)
+	inline int get_visibility_state(u32 data, int team_num)
 	{
 		assert(team_num >= 0 && team_num < k_player_color_count);
 		return (data >> (team_num * k_visibility_bits)) & k_visibility_mask;
@@ -55,15 +55,15 @@ namespace
 		return result;
 	}
 
-	unsigned long read_visibility_data(std::streambuf& stream, int version)
+	u32 read_visibility_data(std::streambuf& stream, int version)
 	{
 		if (version < 3)
 			return get_default_visibility_data();
 		if (version >= 4)
-			return get<unsigned long>(stream);
+			return get<u32>(stream);
 
 		// Version 3 has two bits for each team, and nothing about stealth.
-		unsigned long  result = get_default_visibility_data();
+		u32            result = get_default_visibility_data();
 		unsigned short data = get<unsigned short>(stream);
 		int            shift = 0;
 
@@ -115,7 +115,7 @@ void t_abstract_tile::set_anti_stealth(int team_num, t_skill_mastery level)
 
 	new_state += k_tile_visible + 1;
 
-	unsigned long data = m_visibility_data;
+	u32           data = m_visibility_data;
 	int           state = get_visibility_state(data, team_num);
 
 	if (state >= k_tile_visible)
@@ -146,7 +146,7 @@ void t_abstract_tile::set_visibility(int team_num, t_tile_visibility visibility,
 
 	assert(new_state > k_tile_visible); // as above
 
-	unsigned long data = m_visibility_data;
+	u32 data = m_visibility_data;
 
 	if (visibility >= k_tile_visible)
 		state = new_state;
@@ -168,7 +168,7 @@ bool t_abstract_tile::write(std::streambuf& stream) const
 		put<unsigned char>(stream, get_road_type());
 		put<unsigned char>(stream, get_rock_terrain_type());
 		put<unsigned char>(stream, has_rock_terrain_transition());
-		put<unsigned long>(stream, m_visibility_data);
+		put<u32>(stream, m_visibility_data);
 		count = get_terrain_transition_count();
 		put<unsigned char>(stream, count);
 		for (i = 0; i < count; i++)
@@ -207,7 +207,7 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 	t_road_type                       road_type;
 	t_rock_terrain_type               rock_terrain_type;
 	bool                              has_rock_terrain_transition;
-	unsigned long                     visibility_data;
+	u32                               visibility_data;
 	std::vector<t_terrain_transition> terrain_transitions;
 	std::vector<t_road_transition>    road_transitions;
 
@@ -284,7 +284,7 @@ bool t_abstract_tile::read(std::streambuf& stream, int version)
 	return true;
 }
 
-unsigned long t_abstract_tile::compute_default_visibility_data()
+u32 t_abstract_tile::compute_default_visibility_data()
 {
 	return get_default_visibility_data();
 }

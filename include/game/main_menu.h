@@ -34,8 +34,8 @@ class t_owned_ptr;
 struct t_network_game_info;
 struct t_player_setup;
 
-enum t_difficulty;
-enum t_expansion_version;
+enum t_difficulty : int;
+enum t_expansion_version : int;
 
 extern t_sound_cache const k_main_menu_music;
 
@@ -101,8 +101,8 @@ protected:
 	void         load_game_clicked(t_button* button);
 	virtual bool menu_click(int item);
 	void         multiplayer_clicked(t_button* button);
-	bool         net_async_connected(long result);
-	bool         net_async_disconnected(long reason);
+	bool         net_async_connected(i32 result);
+	bool         net_async_disconnected(i32 reason);
 	void         net_choose_password(t_network_message* message);
 	void         net_enter_password(t_network_message* message);
 	void         net_host(bool is_new_game);
@@ -146,13 +146,13 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
                                               t_player_setup* setups, int turn_duration,
                                               t_counted_const_ptr<t_carryover_data> carryover, bool guards_can_move,
                                               bool is_password_protected);
-t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, unsigned long player_id, std::streambuf& stream,
+t_counted_ptr<t_adventure_map> read_network_game(t_window* parent, u32 player_id, std::streambuf& stream,
                                                  t_owned_ptr<t_memory_buffer>& buffer);
 t_counted_ptr<t_adventure_map> read_new_game(t_window* parent);
 t_counted_ptr<t_adventure_map> read_next_scenario(t_window* parent, t_adventure_map& map, bool* is_finished);
 t_counted_ptr<t_adventure_map> read_restarted_game(t_window* parent, t_adventure_map* map);
 t_counted_ptr<t_adventure_map> read_saved_game(t_window* parent);
-void                           set_local_player(unsigned long player_id, t_counted_ptr<t_adventure_map> map);
+void                           set_local_player(u32 player_id, t_counted_ptr<t_adventure_map> map);
 bool                           start_new_campaign(t_counted_ptr<t_adventure_map>& map, t_expansion_version version);
 void                           verify_external_strings();
 

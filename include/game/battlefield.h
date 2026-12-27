@@ -86,7 +86,7 @@ struct t_pixel_24;
 struct t_screen_point;
 
 // The little picture beside a text that rises from a creature.
-enum t_message_icon
+enum t_message_icon : int
 {
 	k_message_icon_none = -1,
 	k_message_icon_damage,
@@ -102,7 +102,7 @@ enum t_message_icon
 	k_message_icon_count
 };
 
-enum t_wall_bonus
+enum t_wall_bonus : int
 {
 	k_wall_bonus_none,
 	k_wall_bonus_attacker, // a wall lies between them, and who strikes stands inside: more damage
@@ -110,7 +110,7 @@ enum t_wall_bonus
 };
 
 // What a missile meets on its way to a target.
-enum t_ranged_result
+enum t_ranged_result : int
 {
 	k_ranged_result_clear,
 	k_ranged_result_obscured, // by a wall, by the tower that the target stands on or by an obstacle: half of the effect
@@ -119,7 +119,7 @@ enum t_ranged_result
 
 // 1 lasts from the beginning of a turn until it is known who decides: 2 a person at this computer,
 // 3 the other computer, 4 the computer player.
-enum t_combat_state
+enum t_combat_state : int
 {
 	k_combat_state_none,
 	k_combat_state_turn_start,
@@ -253,7 +253,7 @@ public:
 	t_quad<t_battlefield_cell_vertex&>       get_cell_vertex_quad(t_map_point_2d const& position);
 	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const;
 	t_combat_spell*                          get_default_spell() const;
-	long                                     get_last_battlefield_id() const;
+	i32                                      get_last_battlefield_id() const;
 	t_mouse_window*                          get_info_cursor() const;
 	t_mouse_window*           get_melee_cursor(t_screen_point point, t_attackable_object* target, std::string& text);
 	t_mouse_window*           get_move_cursor(t_map_point_2d const& position, std::string& text);
@@ -279,7 +279,7 @@ public:
 	void                      open_spellbook(t_window* window);
 	void                      preload_flinch(t_combat_creature& creature);
 	void                      preload_flinch(t_combat_creature& creature, t_direction direction);
-	void                      remote_action_started(unsigned long action_id);
+	void                      remote_action_started(u32 action_id);
 	void                      sanctuary_cast(bool defender);
 	void                      select_next_creature();
 	void                      select_targets(t_combat_creature_list const& targets);
@@ -329,10 +329,10 @@ public:
 	t_combat_creature_list              get_creatures_with_casualties(t_screen_point const& point, bool attackers, bool defenders) const;
 	t_combat_creature_list              get_resurrection_targets(t_screen_point const& point, bool defender, t_spell spell) const;
 	std::list<t_counted_ptr<t_abstract_combat_object> >::iterator
-	                                    object_hit_test(unsigned long time, t_screen_point const& point);
+	                                    object_hit_test(u32 time, t_screen_point const& point);
 	std::list<t_counted_ptr<t_abstract_combat_object> >::const_iterator
-	                                    object_hit_test(unsigned long time, t_screen_point const& point) const;
-	bool                                object_hit_test(t_abstract_combat_object const& object, unsigned long time,
+	                                    object_hit_test(u32 time, t_screen_point const& point) const;
+	bool                                object_hit_test(t_abstract_combat_object const& object, u32 time,
 	                                                    t_screen_point const& point) const;
 	t_mouse_window*                     get_spell_cannot_cast_cursor() const;
 	t_mouse_window*                     get_spell_cursor() const;
@@ -447,7 +447,7 @@ public:
 	std::list<t_attackable_object*>     get_multi_attack_targets(t_combat_creature const& attacker, t_attackable_object const& target,
 	                                                             t_attack_angle const& angle, bool hits_friends,
 	                                                             bool ignores_fire_resistance) const;
-	long                                get_new_battlefield_id();
+	i32                                 get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
 	t_player_color                      get_player_color(bool defender) const;
 	t_player**                          get_players()
@@ -460,7 +460,7 @@ public:
 		return *m_random;
 	}
 	// So that both computers of a network game throw the same numbers.
-	void set_random_seed(long seed)
+	void set_random_seed(i32 seed)
 	{
 		m_random->set_seed(seed);
 	}
@@ -568,7 +568,7 @@ public:
 	                                                   t_map_point_3d const& end,
 	                                                   t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler,
 	                                                   t_combat_action_message const& message);
-	long                                get_new_stationary_object_id();
+	i32                                 get_new_stationary_object_id();
 	void                                remove_object(t_counted_ptr<t_abstract_combat_object> object);
 	bool                                read(std::streambuf& stream, t_combat_context* context);
 	void                                remove_creature_label(t_abstract_combat_object* label);
@@ -705,8 +705,8 @@ protected:
 	t_bitmap_cursor                                      m_info_cursor;
 	bool                                                 m_is_sea_battle;
 	bool                                                 m_is_town_battle;
-	unsigned long                                        m_remote_action_id;
-	unsigned long                                        m_action_id;
+	u32                                                  m_remote_action_id;
+	u32                                                  m_action_id;
 	t_counted_ptr<t_combat_creature>                     m_last_moused_creature;
 	bool                                                 m_last_side_is_defender;
 	t_owned_ptr<t_combat_random_number_generator>        m_random;
@@ -715,8 +715,8 @@ protected:
 	int                                 m_morale_changes[2];
 	t_counted_ptr<t_combat_area_shader> m_area_shader;
 	t_timed_callback                    m_shading_callback;
-	unsigned long                       m_next_battlefield_id;
-	unsigned long                       m_next_stationary_object_id;
+	u32                                 m_next_battlefield_id;
+	u32                                 m_next_stationary_object_id;
 	t_bitmap_cursor                     m_normal_cursor;
 	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // in the order of drawing, the farthest first
 	int                                                 m_initial_hits[2];

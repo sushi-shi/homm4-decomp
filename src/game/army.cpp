@@ -1792,7 +1792,7 @@ float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i
 				if (value == 0.0f)
 					return 0.0f;
 
-				float larger_value = std::_cpp_max(own_value, army_value);
+				float larger_value = std::max(own_value, army_value);
 				float ratio = value / larger_value;
 
 				if (move_cost > 500 || ratio < 0.2f)
@@ -2015,8 +2015,8 @@ bool write_events(std::streambuf& stream, std::vector<t_counted_ptr<t_event> > c
 {
 	put<unsigned short>(stream, events.size());
 
-	std::vector<t_counted_ptr<t_event> >::const_iterator end = events.end();
-	std::vector<t_counted_ptr<t_event> >::const_iterator event;
+	typename std::vector<t_counted_ptr<t_event> >::const_iterator end = events.end();
+	typename std::vector<t_counted_ptr<t_event> >::const_iterator event;
 
 	for (event = events.begin(); event != end; ++event)
 	{

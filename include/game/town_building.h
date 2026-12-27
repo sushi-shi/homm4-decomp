@@ -2,7 +2,7 @@
 #ifndef TOWN_BUILDING_H
 #define TOWN_BUILDING_H
 
-enum t_town_building
+enum t_town_building : int
 {
 	k_building_none = -1,
 	k_building_village_hall,

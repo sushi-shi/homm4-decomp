@@ -651,7 +651,7 @@ void t_dialog_caravan_creation::on_towns_changed()
 	if (!changed)
 		return;
 
-	int count = std::_cpp_min<int>(k_visible_count, location_count - position);
+	int count = std::min<int>(k_visible_count, location_count - position);
 	int i;
 
 	for (i = 0; i < count; i++)
@@ -690,7 +690,7 @@ void t_dialog_caravan_creation::scroll(t_scrollbar* scrollbar, int position)
 	assert(position == 0 || position <= location_count - k_visible_count);
 
 	int available = location_count - position;
-	int count = std::_cpp_min<int>(k_visible_count, available);
+	int count = std::min<int>(k_visible_count, available);
 
 	for (int i = 0; i < count; i++)
 	{

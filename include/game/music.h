@@ -7,7 +7,7 @@
 
 class t_playing_sound;
 
-enum t_terrain_type;
+enum t_terrain_type : int;
 
 t_sound_cache                  get_music_playing();
 t_counted_ptr<t_playing_sound> get_music_playing_pointer();

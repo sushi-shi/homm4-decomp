@@ -45,7 +45,7 @@ namespace
 {
 	// In the order of their importance: a button shows the first of its buildings that has the
 	// greatest one, and of those that the town has the last.
-	enum t_button_state
+	enum t_button_state : int
 	{
 		k_state_none,
 		k_state_built,

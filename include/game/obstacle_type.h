@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_obstacle_type
+enum t_obstacle_type : int
 {
 	k_obstacle_none = -1,
 	k_obstacle_autumn_tree,

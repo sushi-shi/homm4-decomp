@@ -3,7 +3,7 @@
 #define SKILL_TYPE_H
 
 // The first nine are the primary skills; each of the others belongs to one of them, three to each.
-enum t_skill_type
+enum t_skill_type : int
 {
 	k_skill_none = -1,
 	k_skill_tactics,
@@ -47,7 +47,7 @@ enum t_skill_type
 	k_skill_type_count
 };
 
-enum t_skill_mastery
+enum t_skill_mastery : int
 {
 	k_mastery_none = -1,
 	k_mastery_basic,

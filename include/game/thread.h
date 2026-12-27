@@ -10,9 +10,9 @@ public:
 	t_thread();
 	virtual ~t_thread();
 
-	virtual unsigned long run() = 0;
+	virtual u32 run() = 0;
 
-	unsigned long get_exit_code() const;
+	u32           get_exit_code() const;
 	bool          is_running() const;
 	void          start();
 	void          stop(bool wait);

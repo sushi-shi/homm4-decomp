@@ -7,7 +7,6 @@
 #include <functional>
 #include <limits>
 #include <math.h>
-#include <strstream>
 
 #include "adv_dwelling.h"
 #include "adv_shipyard.h"
@@ -2793,7 +2792,7 @@ bool t_adventure_ai::choose_alternate_destination(t_adv_map_point& destination, 
 {
 	std::vector<t_adv_map_point> destinations;
 
-	find_potential_destinations(destinations, std::_cpp_min(m_army->get_movement(), 600), true);
+	find_potential_destinations(destinations, std::min(m_army->get_movement(), 600), true);
 	if (m_army_data->is_sleeping())
 		return false;
 

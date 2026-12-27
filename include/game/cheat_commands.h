@@ -7,7 +7,7 @@
 #ifndef CHEAT_COMMANDS_H
 #define CHEAT_COMMANDS_H
 
-enum t_cheat_command
+enum t_cheat_command : int
 {
 	k_cheat_free_materials = 0x8004,
 	k_cheat_unlimited_movement = 0x8005,

@@ -4,7 +4,7 @@
 
 #include "adventure_events_base.h"
 
-enum k_spell_effects_event_id
+enum k_spell_effects_event_id : int
 {
 	k_spell_effect_none,
 	k_spell_effect_magic_resistance,

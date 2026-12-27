@@ -21,7 +21,7 @@
 
 namespace
 {
-	enum t_movement_booster_type
+	enum t_movement_booster_type : int
 	{
 		k_stables,
 		k_oasis,
@@ -29,7 +29,7 @@ namespace
 		k_rally_flag
 	};
 
-	enum t_pathfinder_type
+	enum t_pathfinder_type : int
 	{
 		k_brimstone_lodge,
 		k_winter_lodge,

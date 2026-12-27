@@ -2,7 +2,7 @@
 #ifndef MAP_SIZE_H
 #define MAP_SIZE_H
 
-enum t_map_size
+enum t_map_size : int
 {
 	k_map_size_small,
 	k_map_size_medium,

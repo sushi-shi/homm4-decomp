@@ -2,7 +2,7 @@
 #ifndef STAT_TYPE_H
 #define STAT_TYPE_H
 
-enum t_stat_type
+enum t_stat_type : int
 {
 	k_stat_luck,
 	k_stat_morale,

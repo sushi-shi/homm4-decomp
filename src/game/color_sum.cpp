@@ -18,13 +18,13 @@ t_color_sum::t_color_sum()
 }
 
 // Never called.
-__int64 t_color_sum::get_delta() const
+long long t_color_sum::get_delta() const
 {
-	__int64 total = 0;
+	long long total = 0;
 
 	for (int i = 0; i < ELEMENTS_OF(m_sum); i++)
 	{
-		__int64 value = m_sum[i];
+		long long value = m_sum[i];
 
 		total += value * value;
 	}

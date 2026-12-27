@@ -17,7 +17,7 @@ namespace
 {
 	// The subtypes of the object. Two more, the fountains of fortune and of
 	// youth, are in luck_object.cpp.
-	enum t_fountain_type
+	enum t_fountain_type : int
 	{
 		k_fountain_of_strength,
 		k_spring_of_speed,
@@ -137,6 +137,10 @@ void t_adv_fountain::activate_trigger(t_army* army, t_adv_map_point const& point
 	}
 	if (army->get_owner()->is_computer())
 		return;
+#if HOMM4_FIX_BUGS
+	// Somebody got something if an icon was added, not only if the last hero did.
+	is_new = has_icons;
+#endif
 
 	t_sound_cache music = get_music_playing();
 

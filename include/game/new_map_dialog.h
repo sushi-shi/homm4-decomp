@@ -116,7 +116,7 @@ public:
 	}
 
 protected:
-	enum t_sort_order
+	enum t_sort_order : int
 	{
 		k_sort_allies,
 		k_sort_difficulty,

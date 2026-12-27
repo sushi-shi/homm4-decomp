@@ -22,12 +22,12 @@ t_skill_type select_skill_from_set(t_skill_set const& skills, t_skill_set const&
 	unsigned int choice = random(0, set->count() - 1);
 	t_skill_type skill = k_skill_tactics;
 
-	while (skill < k_skill_type_count && !set->at(skill))
+	while (skill < k_skill_type_count && !set->test(skill))
 		enum_incr(skill);
 	while (choice != 0)
 	{
 		enum_incr(skill);
-		while (skill < k_skill_type_count && !set->at(skill))
+		while (skill < k_skill_type_count && !set->test(skill))
 			enum_incr(skill);
 		choice--;
 	}

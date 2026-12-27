@@ -3,7 +3,7 @@
 #ifndef ABSTRACT_COMBAT_AI_ACTION_H
 #define ABSTRACT_COMBAT_AI_ACTION_H
 
-#include <float.h>
+#include <cmath>
 
 #include <limits>
 #include <string>
@@ -43,7 +43,7 @@ public:
 	}
 	bool   has_been_weighed() const
 	{
-		return !_isnan(m_weight);
+		return !std::isnan(m_weight);
 	}
 
 protected:

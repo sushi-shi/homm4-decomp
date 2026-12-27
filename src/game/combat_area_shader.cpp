@@ -67,7 +67,7 @@ static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned 
 // too large (t_combat_area_shader_map::set).
 void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battlefield& battlefield)
 {
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
 	if (m_layer.get() != 0)
 		m_layer.reset();
@@ -195,13 +195,13 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 
 	m_layer.reset(new t_paletted_16_layer("", rect, 1, map.get_colors(), rows.get(), data, alpha_mask));
 	set_screen_position(t_screen_point(0, 0));
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
 }
 
 void t_combat_area_shader::clear(t_battlefield& battlefield)
 {
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
 	if (m_layer.get() != 0)
 		m_layer.reset();
@@ -212,24 +212,24 @@ bool t_combat_area_shader::blocks_movement() const
 	return false;
 }
 
-void t_combat_area_shader::draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_area_shader::draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
                                           t_screen_point const& position) const
 {
 }
 
-void t_combat_area_shader::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_area_shader::draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
                                           t_screen_point const& position) const
 {
 }
 
-void t_combat_area_shader::draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_area_shader::draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
                                    t_screen_point const& position) const
 {
 	if (m_layer.get() != 0)
 		m_layer->draw_to(source, bitmap, position, get_alpha());
 }
 
-void t_combat_area_shader::draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+void t_combat_area_shader::draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
                                    t_screen_point const& position) const
 {
 	if (m_layer.get() != 0)
@@ -265,7 +265,7 @@ t_screen_rect t_combat_area_shader::get_rect() const
 	return m_layer->get_rect();
 }
 
-t_screen_rect t_combat_area_shader::get_rect(unsigned long time) const
+t_screen_rect t_combat_area_shader::get_rect(u32 time) const
 {
 	return get_rect();
 }
@@ -275,12 +275,12 @@ t_screen_rect t_combat_area_shader::get_shadow_rect() const
 	return t_screen_rect();
 }
 
-t_screen_rect t_combat_area_shader::get_shadow_rect(unsigned long time) const
+t_screen_rect t_combat_area_shader::get_shadow_rect(u32 time) const
 {
 	return t_screen_rect();
 }
 
-bool t_combat_area_shader::hit_test(unsigned long time, t_screen_point const& point) const
+bool t_combat_area_shader::hit_test(u32 time, t_screen_point const& point) const
 {
 	return false;
 }
@@ -295,7 +295,7 @@ bool t_combat_area_shader::is_underlay() const
 	return false;
 }
 
-bool t_combat_area_shader::needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_combat_area_shader::needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return false;
 }

@@ -11,7 +11,7 @@
 class t_creature_array;
 
 // How an army comes to a cell.
-enum t_army_path_state
+enum t_army_path_state : int
 {
 	k_army_path_on_land,    // over land
 	k_army_path_state_1,

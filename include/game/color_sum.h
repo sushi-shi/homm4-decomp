@@ -21,8 +21,8 @@ public:
 	{
 		return m_count;
 	}
-	__int64 get_delta() const;
-	__int64 get_variance() const
+	long long get_delta() const;
+	long long get_variance() const
 	{
 		return m_variance;
 	}
@@ -34,8 +34,8 @@ public:
 protected:
 	int     m_count;
 	int     m_sum[3]; // red, green, blue
-	__int64 m_squares;
-	__int64 m_variance;
+	long long m_squares;
+	long long m_variance;
 };
 
 #endif

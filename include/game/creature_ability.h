@@ -2,7 +2,7 @@
 #ifndef CREATURE_ABILITY_H
 #define CREATURE_ABILITY_H
 
-enum t_creature_ability
+enum t_creature_ability : int
 {
 	k_ability_none = -1,
 	k_ability_3_headed_attack,

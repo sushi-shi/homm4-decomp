@@ -7,7 +7,7 @@
 
 #include "counted_object.h"
 
-enum t_file_state
+enum t_file_state : int
 {
 	k_file_closed = 1,
 	k_file_open = 2
@@ -26,10 +26,10 @@ public:
 
 	virtual bool          open(char const* name, char const* mode) = 0;
 	virtual bool          close() = 0;
-	virtual long          filesize() = 0;
-	virtual long          seek(long offset, int origin) = 0;
-	virtual unsigned long read(void* data, unsigned long size, unsigned long count) = 0;
-	virtual unsigned long write(void const* data, unsigned long size, unsigned long count) = 0;
+	virtual i32           filesize() = 0;
+	virtual i32           seek(i32 offset, int origin) = 0;
+	virtual u32           read(void* data, u32 size, u32 count) = 0;
+	virtual u32           write(void const* data, u32 size, u32 count) = 0;
 	virtual FILE*         get_file_handle() = 0;
 
 	bool is_open()

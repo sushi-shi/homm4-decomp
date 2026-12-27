@@ -86,7 +86,7 @@ void t_mp3_stream::shutdown_miles()
 	}
 }
 
-long __stdcall t_mp3_stream::stream_callback(unsigned long user, void* data, long size, long offset)
+i32 __stdcall t_mp3_stream::stream_callback(u32 user, void* data, i32 size, i32 offset)
 {
 	t_mp3_stream* stream = reinterpret_cast<t_mp3_stream*>(user);
 
@@ -120,7 +120,7 @@ bool t_mp3_stream::get_mp3_stream(t_mp3_stream* stream, t_sound_header const& he
 	if (!intitialize_asi_interface())
 		return false;
 
-	HASISTREAM asi_stream = ASI_stream_open(reinterpret_cast<unsigned long>(stream), stream_callback, 0);
+	HASISTREAM asi_stream = ASI_stream_open(reinterpret_cast<u32>(stream), stream_callback, 0);
 
 	if (asi_stream == 0)
 		return false;
@@ -151,7 +151,7 @@ t_mp3_stream::~t_mp3_stream()
 		ASI_stream_close(m_stream);
 }
 
-int t_mp3_stream::read(void* data, unsigned long size)
+int t_mp3_stream::read(void* data, u32 size)
 {
 	if (m_stream == 0 || !is_asi_active())
 		return 0;

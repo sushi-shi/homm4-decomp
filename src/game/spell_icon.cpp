@@ -63,10 +63,10 @@ static t_spell_definitions const& get_definitions()
 
 t_cached_ptr<t_bitmap_layer> get_spell_icon(t_spell spell, int size)
 {
-	static t_bitmap_pool s_icons_52(k_icons_52, get_definitions().m_definitions.begin(),
-	                                get_definitions().m_definitions.end());
-	static t_bitmap_pool s_icons_180(k_icons_180, get_definitions().m_definitions.begin(),
-	                                 get_definitions().m_definitions.end());
+	static t_bitmap_pool s_icons_52(k_icons_52, get_definitions().m_definitions.data(),
+	                                get_definitions().m_definitions.data() + get_definitions().m_definitions.size());
+	static t_bitmap_pool s_icons_180(k_icons_180, get_definitions().m_definitions.data(),
+	                                 get_definitions().m_definitions.data() + get_definitions().m_definitions.size());
 
 	if (size < 100)
 		return s_icons_52.get(spell);

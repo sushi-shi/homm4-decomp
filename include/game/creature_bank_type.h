@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_creature_bank_type
+enum t_creature_bank_type : int
 {
 	k_bank_pirate_islands,
 	k_bank_dragon_city,

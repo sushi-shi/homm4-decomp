@@ -5,7 +5,7 @@
 
 #include "town_type.h"
 
-enum t_alignment_relationship
+enum t_alignment_relationship : int
 {
 	k_alignment_same,
 	k_alignment_adjacent, // neighbors in the circle

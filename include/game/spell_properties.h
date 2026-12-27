@@ -40,7 +40,7 @@ int const k_spell_property_targets_bodies = 0x8000000;
 int const k_spell_property_teachable = 0x10000000; // a hero can learn it
 
 // The kinds of spells between which the computer chooses.
-enum t_ai_spell_type
+enum t_ai_spell_type : int
 {
 	k_ai_spell_none = -1,
 	k_ai_spell_blessing,

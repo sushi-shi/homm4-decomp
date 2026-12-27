@@ -316,7 +316,7 @@ void t_combat_path_finder::initialize()
 	}
 	terrain_map.refresh(m_creature);
 
-	unsigned long all_bits = 0;
+	u32           all_bits = 0;
 	int           i = costs.size();
 
 	while (i--)
@@ -338,7 +338,7 @@ void t_combat_path_finder::initialize()
 				data->move_cost = k_step_cost;
 				if (!data->is_obstacle)
 				{
-					unsigned long bits = terrain_map.get(point);
+					u32 bits = terrain_map.get(point);
 
 					if (bits & all_bits)
 					{

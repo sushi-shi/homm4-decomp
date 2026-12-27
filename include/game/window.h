@@ -24,7 +24,7 @@ struct t_mouse_event;
 class t_window : public t_counted_object, private t_uncopyable
 {
 public:
-	enum t_transparency
+	enum t_transparency : int
 	{
 		k_opaque,
 		k_transparent, // shows what lies behind it in places

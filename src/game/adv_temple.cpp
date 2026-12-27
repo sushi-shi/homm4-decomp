@@ -29,7 +29,7 @@
 
 #include <assert.h>
 
-enum t_temple_result
+enum t_temple_result : int
 {
 	k_temple_negative, // nobody can pray here
 	k_temple_empty,    // all have done it

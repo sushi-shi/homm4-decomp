@@ -10,7 +10,7 @@
 #include "script_context_type.h"
 #include "streambuf_operators.h"
 
-enum t_script_army_target
+enum t_script_army_target : int
 {
 	k_script_army_target_this,
 	k_script_army_target_garrison,
@@ -18,7 +18,7 @@ enum t_script_army_target
 	k_script_army_target_count
 };
 
-enum t_script_hero_target
+enum t_script_hero_target : int
 {
 	k_script_hero_target_this,
 	k_script_hero_target_this_army_any,
@@ -33,7 +33,7 @@ enum t_script_hero_target
 	k_script_hero_target_count
 };
 
-enum t_script_player_target
+enum t_script_player_target : int
 {
 	k_script_player_target_owner,
 	k_script_player_target_current,
@@ -43,7 +43,7 @@ enum t_script_player_target
 };
 
 // The hero itself, or all creatures of an army.
-enum t_script_stack_target
+enum t_script_stack_target : int
 {
 	k_script_stack_target_this,
 	k_script_stack_target_this_army,
@@ -53,7 +53,7 @@ enum t_script_stack_target
 };
 
 // The numbers in maps before version 2, which could not name the current player.
-enum t_old_script_player_target
+enum t_old_script_player_target : int
 {
 	k_old_script_player_target_owner,
 	k_old_script_player_target_other,

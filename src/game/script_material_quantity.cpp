@@ -54,7 +54,11 @@ int t_script_material_quantity::evaluate(t_expression_context_town const& contex
 
 int t_script_material_quantity::evaluate(t_expression_context_object const& context) const
 {
+#if HOMM4_FIX_BUGS
+	t_player const* player = select_player_by_target(get_target(), context.adventure_map, context.object, 0, 0);
+#else
 	t_player const* player = select_player_by_target(get_target(), context.adventure_map, 0, 0, 0);
+#endif
 
 	return player != 0 ? player->get_funds()[get_material()] : 0;
 }

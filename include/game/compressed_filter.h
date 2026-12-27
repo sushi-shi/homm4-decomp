@@ -14,7 +14,7 @@
 class t_deflate_filter : public std::streambuf
 {
 public:
-	t_deflate_filter(std::streambuf& stream, long compression = k_default_compression);
+	t_deflate_filter(std::streambuf& stream, i32 compression = k_default_compression);
 	virtual ~t_deflate_filter();
 
 	int close();
@@ -33,7 +33,7 @@ private:
 	}
 	int overflow_compress(int c);
 	int overflow_raw(int c);
-	int put(unsigned long value);
+	int put(u32 value);
 	int sync_compressed();
 	int sync_raw();
 
@@ -45,8 +45,8 @@ private:
 	std::streambuf&     m_stream;
 	z_stream            m_zlib;
 	t_owned_array<char> m_buffer;
-	unsigned long       m_crc;
-	long                m_compression;
+	u32                 m_crc;
+	i32                 m_compression;
 	bool                m_is_open;
 };
 
@@ -60,7 +60,7 @@ public:
 		t_data_error();
 	};
 
-	t_inflate_filter(std::streambuf& stream, long compression = k_default_compression);
+	t_inflate_filter(std::streambuf& stream, i32 compression = k_default_compression);
 	virtual ~t_inflate_filter();
 
 	int close();
@@ -85,9 +85,9 @@ private:
 			throw t_data_error();
 		return c;
 	}
-	unsigned long must_get_long()
+	u32 must_get_long()
 	{
-		unsigned long result = must_get_char();
+		u32 result = must_get_char();
 
 		result += must_get_char() << 8;
 		result += must_get_char() << 16;
@@ -108,8 +108,8 @@ private:
 	t_owned_array<char> m_buffer;
 	int                 m_unknown_78; // Unused: only the places of these two are known
 	int                 m_unknown_7c; // Unused
-	unsigned long       m_crc;
-	long                m_compression;
+	u32                 m_crc;
+	i32                 m_compression;
 	bool                m_is_compressed;
 	bool                m_at_end;
 	bool                m_is_inflating;

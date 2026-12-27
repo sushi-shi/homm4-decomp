@@ -14,11 +14,11 @@ class t_artifact;
 class t_bitmap_layer;
 class t_hero;
 
-enum t_artifact_slot;
-enum t_creature_ability;
-enum t_skill_mastery;
-enum t_skill_type;
-enum t_terrain_type;
+enum t_artifact_slot : int;
+enum t_creature_ability : int;
+enum t_skill_mastery : int;
+enum t_skill_type : int;
+enum t_terrain_type : int;
 
 class t_has_defense
 {

@@ -5,7 +5,7 @@
 #ifndef SPELL_H
 #define SPELL_H
 
-enum t_spell
+enum t_spell : int
 {
 	k_spell_none = -1,
 	k_spell_acid,

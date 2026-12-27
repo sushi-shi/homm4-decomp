@@ -15,7 +15,7 @@ class t_linkage_data
 {
 public:
 	// The first six are the alignments in the order of t_town_type.
-	enum t_link_alignment
+	enum t_link_alignment : int
 	{
 		k_link_life,
 		k_link_order,

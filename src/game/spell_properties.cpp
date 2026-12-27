@@ -16,7 +16,7 @@
 namespace
 {
 	// The columns of the table of the spells.
-	enum t_spell_column
+	enum t_spell_column : int
 	{
 		k_column_keyword,
 		k_column_name,

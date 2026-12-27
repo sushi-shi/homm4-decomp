@@ -13,7 +13,7 @@ class t_creature_array;
 class t_ownable_garrisonable_adv_object;
 class t_town;
 
-enum t_town_gate_status
+enum t_town_gate_status : int
 {
 	k_town_gate_possible,
 	k_town_gate_not_available,
@@ -26,7 +26,7 @@ enum t_town_gate_status
 };
 
 // Whether a side can retreat or surrender.
-enum t_escape_status
+enum t_escape_status : int
 {
 	k_escape_possible,
 	k_escape_not_available,

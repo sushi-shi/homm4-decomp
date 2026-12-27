@@ -9,6 +9,7 @@
 #include "elements_of.h"
 #include "pointer_cache.h"
 #include "table.h"
+#include "platform/runtime.h"
 
 namespace
 {
@@ -281,7 +282,7 @@ static t_building_traits* find_traits(t_town_type town, std::string const& name)
 {
 	for (int i = 0; i < k_town_building_count; i++)
 	{
-		if (k_building_traits[town][i].layer_name != 0 && stricmp(k_building_traits[town][i].layer_name, name.c_str()) == 0)
+		if (k_building_traits[town][i].layer_name != 0 && platform::stricmp(k_building_traits[town][i].layer_name, name.c_str()) == 0)
 			return &k_building_traits[town][i];
 	}
 	return 0;

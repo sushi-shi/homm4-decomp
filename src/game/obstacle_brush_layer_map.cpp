@@ -11,7 +11,7 @@ t_vector_set<t_map_point_2d> get_differing_points(t_isometric_map<int> const& le
 {
 	t_vector_set<t_map_point_2d> result;
 	t_level_map_point_2d         point;
-	int                          levels = std::_cpp_min(left.get_levels(), right.get_levels());
+	int                          levels = std::min(left.get_levels(), right.get_levels());
 
 	for (point.level = 0; point.level < levels; point.level++)
 	{

@@ -52,7 +52,7 @@ public:
 	void up_button_down_clicked(t_button* button);
 
 protected:
-	enum t_pressed_button
+	enum t_pressed_button : int
 	{
 		k_no_button = -1,
 		k_up_button,

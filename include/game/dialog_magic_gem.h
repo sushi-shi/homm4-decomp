@@ -19,7 +19,7 @@ class t_hero;
 class t_stationary_adventure_object;
 
 // The names are those of the kinds of the adventure object.
-enum t_magic_gem_type
+enum t_magic_gem_type : int
 {
 	k_opal_of_magic,
 	k_sapphire_of_health,

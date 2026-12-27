@@ -15,7 +15,7 @@ public:
 
 	t_direction const* get_angles() const
 	{
-		return m_angles.begin();
+		return m_angles.data();
 	}
 
 private:

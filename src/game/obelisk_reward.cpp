@@ -75,7 +75,7 @@ t_obelisk_reward_artifact::t_obelisk_reward_artifact()
 {
 }
 
-t_obelisk_reward_artifact::t_obelisk_reward_artifact(t_artifact_type type, unsigned long count)
+t_obelisk_reward_artifact::t_obelisk_reward_artifact(t_artifact_type type, u32 count)
 	: m_artifact(get_default_artifact(type)), m_count(count)
 {
 }
@@ -84,7 +84,7 @@ bool t_obelisk_reward_artifact::read_data(std::streambuf& stream, int version)
 {
 	if (!m_artifact.read(stream))
 		return false;
-	m_count = get<unsigned long>(stream);
+	m_count = get<u32>(stream);
 	return true;
 }
 
@@ -92,7 +92,7 @@ bool t_obelisk_reward_artifact::read_data_from_map(std::streambuf& stream, int v
 {
 	if (!::read_from_map(stream, m_artifact))
 		return false;
-	m_count = get<unsigned long>(stream);
+	m_count = get<u32>(stream);
 	return true;
 }
 
@@ -103,7 +103,7 @@ bool t_obelisk_reward_artifact::write(std::streambuf& stream) const
 		return false;
 	if (!m_artifact.write(stream))
 		return false;
-	put<unsigned long>(stream, m_count);
+	put<u32>(stream, m_count);
 	return true;
 }
 
@@ -123,7 +123,7 @@ t_obelisk_reward_material::t_obelisk_reward_material()
 {
 }
 
-t_obelisk_reward_material::t_obelisk_reward_material(t_material material, unsigned long amount)
+t_obelisk_reward_material::t_obelisk_reward_material(t_material material, u32 amount)
 	: m_amount(amount), m_material(material)
 {
 }
@@ -131,14 +131,14 @@ t_obelisk_reward_material::t_obelisk_reward_material(t_material material, unsign
 bool t_obelisk_reward_material::read_data(std::streambuf& stream, int version)
 {
 	m_material = static_cast<t_material>(get<unsigned char>(stream));
-	m_amount = get<unsigned long>(stream);
+	m_amount = get<u32>(stream);
 	return true;
 }
 
 bool t_obelisk_reward_material::read_data_from_map(std::streambuf& stream, int version)
 {
 	m_material = static_cast<t_material>(get<unsigned char>(stream));
-	m_amount = get<unsigned long>(stream);
+	m_amount = get<u32>(stream);
 	return true;
 }
 
@@ -148,7 +148,7 @@ bool t_obelisk_reward_material::write(std::streambuf& stream) const
 	if (!write_string16(stream, k_obelisk_reward_keywords[k_obelisk_reward_material]))
 		return false;
 	put<unsigned char>(stream, m_material);
-	put<unsigned long>(stream, m_amount);
+	put<u32>(stream, m_amount);
 	return true;
 }
 

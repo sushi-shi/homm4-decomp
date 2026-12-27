@@ -14,12 +14,12 @@ void set_fast_memory_debug()
 {
 }
 
-unsigned long get_allocated_memory()
+u32 get_allocated_memory()
 {
 	return platform::allocated_memory();
 }
 
-unsigned long get_total_physical_memory()
+u32 get_total_physical_memory()
 {
 	return platform::total_memory();
 }

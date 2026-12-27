@@ -12,7 +12,7 @@ public:
 
 	virtual void on_idle();
 
-	void start(unsigned long delay, t_handler handler);
+	void start(u32 delay, t_handler handler);
 	void stop();
 
 private:

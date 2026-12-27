@@ -7,6 +7,7 @@
 #include "combat_object_model.h"
 #include "compound_object_model.h"
 #include "resource_traits.h"
+#include "platform/runtime.h"
 
 namespace
 {
@@ -53,7 +54,7 @@ namespace
 	{
 		bool operator<(t_key const& other) const
 		{
-			int result = stricmp(name.c_str(), other.name.c_str());
+			int result = platform::stricmp(name.c_str(), other.name.c_str());
 
 			if (result < 0)
 				return true;

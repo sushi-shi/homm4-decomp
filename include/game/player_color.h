@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_player_color
+enum t_player_color : int
 {
 	k_player_none = -1,
 	k_player_red,

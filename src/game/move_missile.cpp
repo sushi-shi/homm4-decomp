@@ -45,7 +45,7 @@ t_move_missile::t_move_missile(t_combat_actor& missile, t_combat_creature& creat
 
 void t_move_missile::on_idle()
 {
-	unsigned long now = get_time();
+	u32 now = get_time();
 
 	if (elapsed_time(now, m_last_frame_time) >= m_frame_delay)
 	{
@@ -59,7 +59,7 @@ void t_move_missile::on_idle()
 	}
 
 	t_map_point_3d position;
-	unsigned long  time = get_next_time() - get_delay();
+	u32            time = get_next_time() - get_delay();
 	int            steps = 1;
 
 	while (elapsed_time(now, time) >= 0 && steps-- > 0)

@@ -83,12 +83,12 @@ class t_town;
 struct t_map_rect_2d;
 struct t_player_setup;
 
-enum k_spell_effects_event_id;
+enum k_spell_effects_event_id : int;
 
 extern t_external_string const k_text_password_incorrect;
 
 // Which of the points increase_visibility() shows.
-enum t_increase_visibility_type
+enum t_increase_visibility_type : int
 {
 	k_increase_visibility_all,  // land and water
 	k_increase_visibility_land, // only the land
@@ -111,7 +111,7 @@ public:
 
 	t_adventure_map();
 	t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-	                bool guards_can_move, long expansion);
+	                bool guards_can_move, i32 expansion);
 	virtual ~t_adventure_map();
 
 	virtual int                          compute_height(t_abstract_adv_object const& object, t_level_map_point_2d const& point) const;
@@ -312,7 +312,7 @@ public:
 	{
 		m_turn_time += time;
 	}
-	unsigned long get_turn_time() const
+	u32 get_turn_time() const
 	{
 		return m_turn_time;
 	}
@@ -502,7 +502,7 @@ public:
 			return 0;
 		return result->second;
 	}
-	unsigned long get_new_caravan_id()
+	u32 get_new_caravan_id()
 	{
 		return m_next_caravan_id++;
 	}
@@ -726,7 +726,7 @@ protected:
 	                                      std::map<t_adv_ferry const*, t_level_map_point_2d_list> const& ferry_points) const;
 	void initialize();
 	void initialize(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-	                long expansion);
+	                i32 expansion);
 	void process_new_day();
 	void begin_neutral_turn(); // of the objects that have no owner
 	int  get_next_player() const;
@@ -880,7 +880,7 @@ private:
 	int                                             m_saved_game_version; // of the file that the map comes from; -1 for none
 	bool                                            m_can_choose_position;
 	bool                                            m_is_multi_scenario;
-	unsigned long                                   m_next_caravan_id;
+	u32                                             m_next_caravan_id;
 	t_creature_type                                 m_next_month_creature; // the wandering armies of the next month
 	std::vector<t_adv_obelisk>                      m_obelisks;
 	t_level_map_point_2d                            m_obelisk_artifact_positions[k_obelisk_color_count];
@@ -914,8 +914,8 @@ private:
 	t_timed_event_vector                                             m_timed_events;
 	int                        m_total_income; // in gold a day, of all towns and mines on the map, whoever owns them
 	t_town_list                m_towns;
-	unsigned long              m_turn_duration;
-	unsigned long              m_turn_time; // what the player has used of it
+	u32                        m_turn_duration;
+	u32                        m_turn_time; // what the player has used of it
 	t_triggerable_event_vector m_triggerable_events;
 	t_continuous_event_vector  m_continuous_events;
 	t_artifact_set             m_used_artifacts; // they are not found again before all others were

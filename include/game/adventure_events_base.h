@@ -12,7 +12,7 @@ class t_adventure_event_playback_base;
 class t_adventure_map;
 struct t_saved_game_header;
 
-enum t_adventure_event_type
+enum t_adventure_event_type : int
 {
 	k_adventure_event_mover = 1,
 	k_adventure_event_place,
@@ -73,7 +73,7 @@ protected:
 	bool                             m_is_finished;
 	bool                             m_is_valid;
 	int                              m_player_number;
-	unsigned long                    m_end_time; // when the event has been shown long enough
+	u32                              m_end_time; // when the event has been shown long enough
 };
 
 #endif

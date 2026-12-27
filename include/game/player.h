@@ -156,7 +156,7 @@ public:
 		return m_name;
 	}
 	int           get_necromancy_amplifier_bonus() const;
-	unsigned long get_network_id() const
+	u32           get_network_id() const
 	{
 		return m_network_id;
 	}
@@ -241,7 +241,7 @@ public:
 	}
 	void set_funds(t_material_array const& funds);
 	void set_key(int color, bool value);
-	void set_network_player_id(unsigned long id)
+	void set_network_player_id(u32 id)
 	{
 		m_network_id = id;
 	}
@@ -280,7 +280,7 @@ public:
 	{
 		m_can_be_human = value;
 	}
-	void set_to_player(bool is_computer, bool is_local, unsigned long network_id)
+	void set_to_player(bool is_computer, bool is_local, u32 network_id)
 	{
 		m_is_local = is_local;
 		m_is_computer = is_computer;
@@ -339,7 +339,7 @@ private:
 	unsigned short                                      m_max_level; // 65535 without a limit
 	std::vector<t_counted_ptr<t_mine> >                 m_mines;
 	std::string                                         m_name;
-	unsigned long                                       m_network_id;
+	u32                                                 m_network_id;
 	int                                                 m_quests_completed;
 	int                                                 m_obelisk_counts[k_obelisk_color_count]; // that the player visited
 	t_garrison_list                                     m_garrisons;

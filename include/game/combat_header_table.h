@@ -23,8 +23,8 @@ public:
 	bool read(std::streambuf& stream);
 	// The length takes 32 bits here.
 	void read_string(std::streambuf& stream, std::string& text);
-	void set_date(long month, long day, long year, long hour, long minute);
-	long size() const;
+	void set_date(i32 month, i32 day, i32 year, i32 hour, i32 minute);
+	i32  size() const;
 	bool write(std::streambuf& stream) const;
 	void write_string(std::streambuf& stream, std::string const& text) const;
 

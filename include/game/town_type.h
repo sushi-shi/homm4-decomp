@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_town_type
+enum t_town_type : int
 {
 	k_town_none = -1,
 	k_town_life,

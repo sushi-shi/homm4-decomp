@@ -169,7 +169,7 @@ public:
 	float                       scale_for_combat_aggression(t_player const* attacker, t_player const* defender) const;
 
 protected:
-	enum t_wander_target
+	enum t_wander_target : int
 	{
 		k_wander_nowhere,
 		k_wander_free_cell,

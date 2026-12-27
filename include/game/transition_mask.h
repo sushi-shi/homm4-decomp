@@ -45,12 +45,12 @@ public:
 	}
 	// The pixels of a column, one bit for each; the lowest is the topmost pixel. Only a
 	// mask of one bit has them.
-	unsigned long get_column_mask(int column) const
+	u32 get_column_mask(int column) const
 	{
 		// The last columns have only a byte each, and nothing stands behind them.
 		if (column > 60)
 			return *get_column(column);
-		return *reinterpret_cast<unsigned long const*>(get_column(column));
+		return *reinterpret_cast<u32 const*>(get_column(column));
 	}
 
 protected:

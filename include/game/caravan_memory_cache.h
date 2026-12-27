@@ -46,7 +46,7 @@ public:
 	bool                    write(std::streambuf& stream);
 
 private:
-	typedef std::map<unsigned long, t_counted_ptr<t_caravan_memory_cache> > t_cache_map;
+	typedef std::map<u32, t_counted_ptr<t_caravan_memory_cache> > t_cache_map;
 
 	t_cache_map m_caches; // by the number of the caravan
 };

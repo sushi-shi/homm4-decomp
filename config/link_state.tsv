@@ -1,14 +1,13 @@
 # Written by `homm4 link-diff --write`; do not edit. The linked program against the original, at the same file offsets.
-# linked: 2026-12-26 from eadc9242d
+# linked: 2026-12-27 from 432e7f90b with changes
 # same    equal bytes, of `bytes`
 # size    of the part in the file; memory: when loaded, 0 for what is no section. The size in memory of .data includes .bss.
 # beside  equal bytes when each function and variable lies beside the one of its name; unknown: they refer to something without a name.
 #         0 for what holds neither.
-# cut     bytes that `homm4 link` cuts out of the original, because we have neither source nor library. Counted nowhere else.
-part	same	bytes	size	our_size	memory	our_memory	beside	unknown	cut
-headers	4092	4096	4096	4096	0	0	0	0	0
-.text	305799	5697536	5697536	5697536	5694194	5694226	5556370	106299	24368
-.rdata	763549	876544	876544	876544	873690	873690	863801	8634	148
-.data	74873	294912	294912	294912	587557	587525	277786	15264	1116
-.rsrc	12288	12288	12288	12288	11128	11128	0	0	0
-whole file	1160601	6885376	6885376	6885376	0	0	0	0	25632
+part	same	bytes	size	our_size	memory	our_memory	beside	unknown
+headers	4092	4096	4096	4096	0	0	0	0
+.text	264955	5697536	5697536	5697536	5694194	5694242	5580734	106314
+.rdata	762682	876544	876544	876544	873690	873690	863953	8634
+.data	75754	294912	294912	294912	587557	587525	278902	15264
+.rsrc	12288	12288	12288	12288	11128	11128	0	0
+whole file	1119771	6885376	6885376	6885376	0	0	0	0

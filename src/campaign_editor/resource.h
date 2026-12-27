@@ -61,7 +61,14 @@
 #define IDD_RANDOM_DWELLING_LINKAGE                  391
 #define IDD_LINKED_OBJECT_LINK                       392
 #define IDD_RANDOM_MONSTER_PROPERTIES                393
+#define IDD_GARRISON_PROPERTIES                      394
+#define IDD_GARRISON_EVENTS                          395
+#define IDD_GARRISON_TROOPS                          396
+#define IDD_GARRISON_BUILT_IN_EVENT_LIST             397
+#define IDD_GARRISON_TIMED_EVENT_LIST                398
+#define IDD_GARRISON_NAMED_EVENT_LIST                399
 #define IDD_PATROL_INFO                              400
+#define IDD_OWNABLE_GARRISON_PROPERTIES              401
 #define IDD_NEW_MAP                                  403
 #define IDD_RANDOM_MONSTER_STRENGTH                  404
 #define IDD_CARRYOVER_HERO_PROPERTIES                406
@@ -191,8 +198,10 @@
 #define IDC_BAD_TYPE_MESSAGE                         1281
 #define IDC_BAD_TYPE_ICON                            1282
 #define IDC_CUSTOM_STRENGTH                          1353
+#define IDC_CUSTOM_GARRISON                          1353
 #define IDC_LINK_PANE                                1354
 #define IDC_ARMY_PATROL_INFO_PANE                    1354
+#define IDC_CAN_REMOVE_GARRISON                      1357
 #define IDC_NEW_CAMPAIGN_SINGLE_SCENARIO             1363
 #define IDC_NEW_CAMPAIGN_MULTI_SCENARIO              1364
 #define IDC_MINIMUM_STRENGTH                         1366

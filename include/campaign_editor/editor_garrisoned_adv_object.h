@@ -85,6 +85,35 @@ public:
 	{
 		return m_has_garrison;
 	}
+	void remove_garrison()
+	{
+		m_has_garrison = false;
+		m_garrison.reset();
+	}
+	void set_built_in_event(int event, t_editor_ownable_built_in_event const& new_event)
+	{
+		m_built_in_events->at(event) = new_event;
+	}
+	void set_continuous_events(t_continuous_event_vector& events) // the vector is empty then
+	{
+		m_continuous_events->swap(events);
+		events.clear();
+	}
+	void set_garrison(t_editor_army_troops const& garrison)
+	{
+		m_has_garrison = true;
+		*m_garrison = garrison;
+	}
+	void set_timed_events(t_timed_event_vector& events) // the vector is empty then
+	{
+		m_timed_events->swap(events);
+		events.clear();
+	}
+	void set_triggerable_events(t_triggerable_event_vector& events) // the vector is empty then
+	{
+		m_triggerable_events->swap(events);
+		events.clear();
+	}
 
 protected:
 	// The part of the file behind the number of its version.

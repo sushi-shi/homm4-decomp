@@ -28,7 +28,7 @@ from homm4 import model
 from homm4.cleanliness import scan
 from homm4.compare import normalize, report
 from homm4.compile.claims import CLAIMS
-from homm4.core import hold, tables, tsv
+from homm4.core import hold, image, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
@@ -109,7 +109,7 @@ def movements(units: list[str]) -> None:
 
 
 def require_build() -> None:
-    done = subprocess.run(["ninja", "-n", "all"], cwd=ROOT, capture_output=True, text=True)
+    done = subprocess.run(["ninja", "-f", image.path("build.ninja"), "-n", "all"], cwd=ROOT, capture_output=True, text=True)
     if done.returncode or "no work to do" not in done.stdout:
         raise SystemExit("[status] the scores are older than the tree: run `homm4 build`\n"
                          + "\n".join((done.stdout + done.stderr).splitlines()[:5]))
@@ -204,12 +204,15 @@ def update() -> int:
     require_build()
     before, rows = ledger.read(), projected()
     ledger.write(rows)
-    page.write(rows)
-    open_functions.write(rows)
+    pages = ""
+    if image.IS_GAME:                   # the pages of the scores are the game's
+        page.write(rows)
+        open_functions.write(rows)
+        pages = f", {page.PAGE.relative_to(ROOT)}, {open_functions.PAGE.relative_to(ROOT)}"
     print(f"[status] baseline: {len(rows.keys() - before.keys())} added, "
           f"{sum(rva in before and row.max > before[rva].max for rva, row in rows.items())} checkpoint(s) raised, "
           f"{sum(rva in before and row.max < before[rva].max for rva, row in rows.items())} MAX reset(s) by source edit "
-          f"-> {ledger.LEDGER.name} ({len(rows)} rows), {page.PAGE.relative_to(ROOT)}, {open_functions.PAGE.relative_to(ROOT)}")
+          f"-> {ledger.LEDGER.name} ({len(rows)} rows){pages}")
     print(f"[status] {overall_line(totals(rows)[0])}")
     return 0
 

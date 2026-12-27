@@ -11,10 +11,10 @@ import tempfile
 from pathlib import Path
 
 from homm4.compare.normalize import NORMALIZED
-from homm4.core import tsv
+from homm4.core import image, tsv
 from homm4.core.project import ROOT
 
-REPORT = ROOT / "build/objdiff/report"
+REPORT = ROOT / image.path("build/objdiff/report")
 #: "all": the names and the addends of both sides have to be equal.
 OPTIONS = {"functionRelocDiffs": "all"}
 

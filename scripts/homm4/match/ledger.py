@@ -9,10 +9,10 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from homm4.core import tsv
+from homm4.core import image, tsv
 from homm4.core.project import ROOT
 
-LEDGER = ROOT / "config/match_baseline.tsv"
+LEDGER = ROOT / image.path("config/match_baseline.tsv")
 HEADER = ["unit", "fn", "cur_fuzzy", "max_fuzzy", "rva", "src_hash"]
 BANNER = """\
 Written by `homm4 status update`; do not edit.
@@ -64,6 +64,8 @@ def parse(text: str, where: str) -> dict[int, Row]:
 
 
 def read(path: Path = LEDGER) -> dict[int, Row]:
+    if not image.IS_GAME and not path.is_file():        # an image whose scores nobody has banked yet
+        return {}
     return parse(path.read_text(), str(path))
 
 

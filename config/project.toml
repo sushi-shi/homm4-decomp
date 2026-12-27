@@ -71,8 +71,14 @@ image_base = 0x400000
 
 # The same source as the game, compiled for the editor four days earlier: `homm4 second-target --editor`. flags_more and flags_less say
 # what the flags of a unit are there: homm4.build.fastcall compiles with them, homm4.sema.editor_target tells how that can be seen.
+# It is an image of its own, too: `homm4 --image editor COMMAND` (homm4.core.image, docs/tooling/images.md).
 [inputs.editor-3_0]
 name = "Campaign editor of Complete 3.0 (English GOG)"
+image = "editor"
+# Where its makers compiled it, and the folders of ours with its own sources and headers beside those of the game: the copies of
+# the game's files stood in the same folder (the names of its unnamed namespaces, C:\Work\campaign_editor\x.cpp).
+folder = "Work/campaign_editor"
+sources = "campaign_editor"
 optional = true
 path = "build/orig/editor-3.0/campaign_editor.exe"
 size = 4513792

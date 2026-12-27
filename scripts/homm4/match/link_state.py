@@ -12,12 +12,12 @@ import datetime
 from pathlib import Path
 from typing import NamedTuple
 
-from homm4.core import resources, tsv
+from homm4.core import image, resources, tsv
 from homm4.core.pe import Pe
 from homm4.core.project import ROOT
 
 SOURCE = "source.txt"                                    # beside an image: the commit that its objects were compiled from
-STATE = ROOT / "config/link_state.tsv"
+STATE = ROOT / image.path("config/link_state.tsv")
 EXACT = ROOT / "config/exact/link_state.tsv"           # the same of `homm4 link --exact`, as long as there is one
 HEADER = ["part", "same", "bytes", "size", "our_size", "memory", "our_memory", "beside", "unknown"]
 BANNER = """Written by `{command}`; do not edit. The linked program against the original, at the same file offsets.

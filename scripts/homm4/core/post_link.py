@@ -13,19 +13,19 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 
-from homm4.core import tsv
-from homm4.core.project import ROOT, SPEC
+from homm4.core import image, tables, tsv
+from homm4.core.project import ROOT
 
-EDITS = ROOT / "config/retail/post-link-edits.tsv"
-VIEW = ROOT / "build/gen/link_view.exe"
+EDITS = ROOT / image.path("config/retail/post-link-edits.tsv")
+VIEW = ROOT / image.path("build/gen/link_view.exe")
 
 
 def main(argv: list[str] | None = None) -> int:
     argparse.ArgumentParser(prog="homm4 link-view", description=__doc__,
                             formatter_class=argparse.RawDescriptionHelpFormatter).parse_args(argv)
-    retail = SPEC["inputs"]["retail"]
+    retail = image.pin()
     data, count, changed = bytearray((ROOT / retail["path"]).read_bytes()), Counter(), 0
-    for row in tsv.read(EDITS):
+    for row in tables.rows(EDITS):
         # File offset and RVA are equal in this executable up to .data's end.
         at, size = int(row["rva"], 16), int(row["size"])
         before, after = bytes.fromhex(row["retail"]), bytes.fromhex(row["link"])

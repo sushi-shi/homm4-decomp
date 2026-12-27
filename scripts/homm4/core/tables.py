@@ -6,10 +6,10 @@ from dataclasses import dataclass
 from fnmatch import fnmatchcase
 from functools import cache
 
-from homm4.core import tsv
+from homm4.core import image, tsv
 from homm4.core.project import ROOT, sources
 
-RETAIL = ROOT / "config/retail"
+RETAIL = ROOT / image.path("config/retail")
 FUNCTIONS = RETAIL / "functions.tsv"
 RELOCS = RETAIL / "relocs.tsv"
 RUNTIME_MAP = RETAIL / "runtime-map.tsv"
@@ -20,7 +20,7 @@ BY_HAND = RETAIL / "names.tsv"
 SMARTHEAP = RETAIL / "smartheap.tsv"
 VENDOR_OBJECTS = RETAIL / "vendor-objects.tsv"
 GAPS = RETAIL / "gaps.tsv"
-SYMBOLS = ROOT / "config/symbols"
+SYMBOLS = ROOT / image.path("config/symbols")
 CHANGED = ROOT / "config/reviews/debug_map.tsv"
 ABSENT = ROOT / "config/reviews/absent.tsv"
 
@@ -101,6 +101,12 @@ def changes() -> list[Change]:
                if row["verdict"] != "open"])
 
 
+def rows(path) -> list[dict[str, str]]:
+    """The rows of a table that somebody keeps by hand or imports. An image other than the game may not have it yet: then it is empty.
+    The tables that a census writes are never read this way: without them nothing can be said."""
+    return tsv.read(path) if image.IS_GAME or path.is_file() else []
+
+
 @cache
 def functions() -> list[Function]:
     return [Function(int(row["rva"], 16), int(row["size"], 16), int(row["code"], 16)) for row in tsv.read(FUNCTIONS)]
@@ -116,12 +122,12 @@ def relocs() -> list[int]:
 def names() -> dict[int, Name]:
     """The imported names of functions."""
     return {int(row["rva"], 16): Name(int(row["rva"], 16), row["tier"], row["kind"], row["unit"], row["name"])
-            for row in tsv.read(SYMBOLS / "functions.tsv")}
+            for row in rows(SYMBOLS / "functions.tsv")}
 
 
 @cache
 def data_names() -> dict[int, str]:
-    return {int(row["rva"], 16): row["name"] for row in tsv.read(SYMBOLS / "data.tsv")}
+    return {int(row["rva"], 16): row["name"] for row in rows(SYMBOLS / "data.tsv")}
 
 
 @cache
@@ -131,25 +137,25 @@ def runtime() -> dict[int, str]:
 
 @cache
 def folds() -> list[tuple[int, str]]:
-    return [(int(row["rva"], 16), row["name"]) for row in tsv.read(FOLDS)]
+    return [(int(row["rva"], 16), row["name"]) for row in rows(FOLDS)]
 
 
 @cache
 def gaps() -> list[Gap]:
     return [Gap(row["section"], int(row["start"], 16), int(row["end"], 16), row["before"], row["after"], row["read"],
-                row["conclusion"]) for row in tsv.read(GAPS)]
+                row["conclusion"]) for row in rows(GAPS)]
 
 
 @cache
 def by_hand() -> list[tuple[int, str, str, str]]:
     """(rva, kind, unit of a static or `-`, name)"""
-    return [(int(row["rva"], 16), row["kind"], row["unit"], row["name"]) for row in tsv.read(BY_HAND)]
+    return [(int(row["rva"], 16), row["kind"], row["unit"], row["name"]) for row in rows(BY_HAND)]
 
 
 @cache
 def smartheap() -> dict[int, str]:
     """The vendor's names of the functions of SmartHeap that the program kept."""
-    return {int(row["rva"], 16): row["name"] for row in tsv.read(SMARTHEAP) if "-" not in (row["rva"], row["name"])}
+    return {int(row["rva"], 16): row["name"] for row in rows(SMARTHEAP) if "-" not in (row["rva"], row["name"])}
 
 
 @cache
@@ -157,7 +163,7 @@ def library_units(library: str) -> dict[str, int | None]:
     """The units of haw32m (SmartHeap) or mss32 (Miles) in the order in which LINK loaded their objects, and where the code of each
     begins: None if it is all data. Those have no place in link-order.tsv."""
     found: dict[str, int | None] = {}
-    for row in tsv.read(VENDOR_OBJECTS):
+    for row in rows(VENDOR_OBJECTS):
         if row["library"] == library:
             found.setdefault(row["unit"], None)
             if row["section"] == ".text":
@@ -167,7 +173,7 @@ def library_units(library: str) -> dict[str, int | None]:
 
 def signature(library: str) -> tuple[int, int] | None:
     """Which compiler signed the objects of haw32m or mss32, as @comp.id says it: product and build."""
-    signed, = {row["compiler"] for row in tsv.read(VENDOR_OBJECTS) if row["library"] == library}
+    signed, = {row["compiler"] for row in rows(VENDOR_OBJECTS) if row["library"] == library}
     return None if signed == "-" else tuple(map(int, signed.split("/")))
 
 
@@ -189,13 +195,13 @@ def has_code(unit: str) -> bool:
 @cache
 def debug_units() -> list[tuple[str, str, bool]]:
     """(unit, library, ends with the template statics) of the debug map, in link order."""
-    return [(row["unit"], row["lib"], row["template_statics"] == "yes") for row in tsv.read(SYMBOLS / "units.tsv")]
+    return [(row["unit"], row["lib"], row["template_statics"] == "yes") for row in rows(SYMBOLS / "units.tsv")]
 
 
 @cache
 def shapes() -> list[Shape]:
     """The game's functions of the debug build, in the order of its objects."""
-    rows, found = tsv.read(SYMBOLS / "shapes.tsv"), []
+    rows, found = rows(SYMBOLS / "shapes.tsv"), []
     for row, after in zip(rows, [*rows[1:], None]):
         # Ordinary functions of an object follow each other without a gap. Behind the last one, and behind
         # each inline function, the linker filled up to the next multiple of 16.
@@ -210,7 +216,7 @@ def shapes() -> list[Shape]:
 def places() -> list[Place]:
     """The data with a name of the debug build, by address."""
     return [Place(row["unit"], row["section"], int(row["at"], 16), int(row["size"], 16), row["name"])
-            for row in tsv.read(SYMBOLS / "places.tsv")]
+            for row in rows(SYMBOLS / "places.tsv")]
 
 
 @cache
@@ -225,7 +231,7 @@ def link_order() -> list[Unit]:
 @cache
 def unit_names() -> dict[int, str]:
     """The start of a unit that no symbol names -> its name."""
-    return {int(row["start"], 16): row["unit"] for row in tsv.read(UNIT_NAMES)}
+    return {int(row["start"], 16): row["unit"] for row in rows(UNIT_NAMES)}
 
 
 def unit_of(rva: int) -> str:

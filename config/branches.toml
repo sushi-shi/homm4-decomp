@@ -30,7 +30,7 @@ about = "Small C++ improvements and optional bug fixes. Keep Complete behavior, 
 
 [branch.new-world]
 planned = true
-about = "Large-scale refactoring and cross-platform support. Preserve the original gameplay."
+about = "Large-scale refactoring and cross-platform support, with one modern build and without Visual C++ 6.0. Preserve the original gameplay."
 
 [[edge]]
 from = "decomp"

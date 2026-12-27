@@ -181,9 +181,9 @@ editor_placed_event_trigger	0x182330	-	ours
 unit_182a50	0x182a50	-	-
 editor_prison	0x182ce0	-	ours
 editor_quest_origin_site	0x1835d0	-	ours
-editor_random_altar	0x187650	-	ours
-editor_random_monster	0x1888a0	-	ours
-editor_random_temple	0x189e60	-	ours
+editor_random_altar	0x187cd0	-	ours
+editor_random_monster	0x1888c0	-	ours
+editor_random_temple	0x18a040	-	ours
 editor_rock_terrain_wall	0x18a9b0	-	ours
 editor_scenario_cut_scene_info	0x18ae60	-	ours
 editor_school_of_magic	0x195750	-	ours

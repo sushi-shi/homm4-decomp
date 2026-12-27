@@ -409,6 +409,16 @@ source = "src/campaign_editor/editor_placed_event_trigger.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_random_altar"
+source = "src/campaign_editor/editor_random_altar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_random_temple"
+source = "src/campaign_editor/editor_random_temple.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_rock_terrain_wall"
 source = "src/campaign_editor/editor_rock_terrain_wall.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

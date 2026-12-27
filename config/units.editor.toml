@@ -374,6 +374,11 @@ source = "src/campaign_editor/editor_global_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_hero"
+source = "src/campaign_editor/editor_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_lighthouse"
 source = "src/campaign_editor/editor_lighthouse.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

@@ -43,6 +43,7 @@ of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv
 ## Tooling and reference
 
 - [Data flow](tooling/data-flow.md) through the tools
+- [Images](tooling/images.md): the campaign editor as a second program, `homm4 --image editor`
 - [The source branch](tooling/clean-source.md), and how `homm4 clean` makes it
 - [The tables in `config`](../config/README.md)
 - [Versions of the game](reference/retail-versions.md)

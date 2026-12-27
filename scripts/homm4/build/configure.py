@@ -86,7 +86,8 @@ def graph(units: list[str]) -> str:
         ninja.rule(rule, f"{chosen}PYTHONPATH=scripts python3 -m {module} $unit", description=f"{rule} $unit", restat=True, **extra)
     # Tables that somebody keeps by hand or imports: another image may not have them yet (homm4.core.tables.rows).
     optional = set() if image.IS_GAME else {post_link.EDITS, cc.TIMES, tables.BY_HAND, tables.SMARTHEAP, tables.FOLDS,
-                                            tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv", placements.TABLE}
+                                            tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv", placements.TABLE,
+                                            placements.BY_HAND}
 
     def stage(rule: str, outputs: list[Path], inputs: list[Path], unit: str = "") -> None:
         inputs = [path for path in inputs if path not in optional or path.is_file()]
@@ -107,12 +108,12 @@ def graph(units: list[str]) -> str:
     for unit in units:
         object_, record = cc.BASE / f"{unit}.obj", cc.BASE / f"{unit}.obj.key"
         stage("claims", [claims.CLAIMS / f"{unit}.tsv"],
-              [object_, record, post_link.VIEW, tables.FUNCTIONS, tables.LINK_ORDER, *([] if image.IS_GAME else [placements.TABLE])], unit)
+              [object_, record, post_link.VIEW, tables.FUNCTIONS, tables.LINK_ORDER, *([] if image.IS_GAME else [placements.TABLE, placements.BY_HAND])], unit)
     known = [unit for unit in project.sources() if unit in units or is_compiled(unit)]
     stage("model", [model.OUTPUT], [*(claims.CLAIMS / f"{unit}.tsv" for unit in known), post_link.VIEW, tables.FUNCTIONS,
                                     tables.LINK_ORDER, tables.RUNTIME_MAP, tables.BY_HAND, tables.SMARTHEAP, tables.FOLDS,
                                     tables.SYMBOLS / "functions.tsv", tables.SYMBOLS / "data.tsv",
-                                    *([] if image.IS_GAME else [placements.TABLE])])
+                                    *([] if image.IS_GAME else [placements.TABLE, placements.BY_HAND])])
     for unit in units:
         if not tables.has_code(unit):
             ninja.build(unit, "phony", name(claims.CLAIMS / f"{unit}.tsv"))

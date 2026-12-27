@@ -16,13 +16,14 @@
 #include "resource_traits.h"
 #include "strip_resource_name.h"
 #include "tile_size.h"
+#include "platform/random.h"
 
 namespace
 {
 
 u32 pick_time_offset(i32 frames_per_second, i32 frame_count)
 {
-	return rand() % (1000 / frames_per_second * frame_count);
+	return platform::msvc_rand() % (1000 / frames_per_second * frame_count);
 }
 
 // The flag gets the depth of the foremost picture that it touches, and so it is drawn over it.

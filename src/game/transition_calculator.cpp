@@ -19,6 +19,7 @@
 #include "terrain.h"
 #include "tile_size.h"
 #include "transition_coordinates.h"
+#include "platform/random.h"
 
 using transition_calculator_details::t_abstract_terrain_map;
 
@@ -170,22 +171,22 @@ void initialize_transition_ids()
 
 inline i32 select_water_to_land_set()
 {
-	return rand() % k_mask_sets_per_group;
+	return platform::msvc_rand() % k_mask_sets_per_group;
 }
 
 inline i32 select_land_to_water_set()
 {
-	return rand() % k_mask_sets_per_group + k_first_land_to_water_set;
+	return platform::msvc_rand() % k_mask_sets_per_group + k_first_land_to_water_set;
 }
 
 inline i32 select_land_set()
 {
-	return rand() % k_mask_sets_per_group + k_first_land_set;
+	return platform::msvc_rand() % k_mask_sets_per_group + k_first_land_set;
 }
 
 inline i32 select_road_set()
 {
-	return rand() % k_mask_sets_per_group + k_first_road_set;
+	return platform::msvc_rand() % k_mask_sets_per_group + k_first_road_set;
 }
 
 // The set of masks for a transition into a tile of the first kind from one of the second kind.

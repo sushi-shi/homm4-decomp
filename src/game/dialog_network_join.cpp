@@ -37,6 +37,7 @@
 #include "streambuf_operators.h"
 #include "text_edit_window.h"
 #include "text_window.h"
+#include "platform/random.h"
 
 static t_bitmap_group_cache const k_bitmaps("dialog.multiplayer.join");
 static t_bitmap_group_cache const k_difficulty_icons("icons.difficulty");
@@ -787,7 +788,7 @@ void t_network_join::create_server_rows()
 		name = format_string("%s%i", prefix.c_str(), i);
 		rect = m_bitmaps->find(name)->get_rect() + m_offset;
 
-		t_bitmap_group_window* icon = new t_bitmap_group_window(k_difficulty_icons.get(), rect.top_left(), rand() % 5, this);
+		t_bitmap_group_window* icon = new t_bitmap_group_window(k_difficulty_icons.get(), rect.top_left(), platform::msvc_rand() % 5, this);
 
 		icon->set_visible(false);
 		m_difficulty_windows[i] = icon;

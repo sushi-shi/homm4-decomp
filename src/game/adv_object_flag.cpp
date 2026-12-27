@@ -7,6 +7,7 @@
 
 #include "animation_cache.h"
 #include "enum_operators.h"
+#include "platform/random.h"
 
 namespace
 {
@@ -156,5 +157,5 @@ u32 t_adv_object_flag::pick_time_offset() const
 {
 	t_animation const& animation = *m_animation;
 
-	return rand() % (animation.get_frame_count() * animation.get_frame_delay());
+	return platform::msvc_rand() % (animation.get_frame_count() * animation.get_frame_delay());
 }

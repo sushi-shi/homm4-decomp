@@ -35400,8 +35400,6 @@ site_rva	kind
 0x2172c3	dir32
 0x2172d7	dir32
 0x217344	dir32
-0x2173c9	dir32
-0x217413	dir32
 0x21749e	dir32
 0x2175f6	dir32
 0x2175fb	dir32
@@ -46252,7 +46250,6 @@ site_rva	kind
 0x2ab5d4	dir32
 0x2ab5e9	dir32
 0x2ab654	dir32
-0x2ab6a8	dir32
 0x2ab702	dir32
 0x2ab7a1	dir32
 0x2ab7b5	dir32

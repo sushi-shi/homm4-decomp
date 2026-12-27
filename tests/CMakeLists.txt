@@ -21,8 +21,20 @@ heroes4_program(homm4_window)
 add_library(homm4_float_types OBJECT float_types.cpp)
 heroes4_game(homm4_float_types)
 
-# A page's programs run in a browser, which the browser's own test starts.
+# A page's programs run in a browser. The game's page is played in a headless Chromium with the sound muted: a new
+# game with two turns and a save, then the page loaded again and that save loaded, then the page as a player
+# starts it, with a real click and key. Without an installed game or a Chromium the test says so and passes.
 if(HOMM4_PLATFORM STREQUAL "web")
+  set(HOMM4_CHROMIUM "$ENV{HOMM4_CHROMIUM}" CACHE FILEPATH "A Chromium for the browser's test; empty skips it")
+  find_program(HOMM4_NODE node REQUIRED)
+  add_test(NAME browser
+    COMMAND "${HOMM4_NODE}" "${PROJECT_SOURCE_DIR}/web/test/browser-test.mjs" --page "$<TARGET_FILE_DIR:Heroes4>"
+            --data "${HOMM4_DATA}" --chromium "${HOMM4_CHROMIUM}" --work "${CMAKE_CURRENT_BINARY_DIR}/browser"
+            --run "new-game=${CMAKE_CURRENT_SOURCE_DIR}/replay/browser/new-game.replay"
+            --saved "new-game=games/browser.h4s" --differ "new-game=00-menu,01-map"
+            --run "load-game=${CMAKE_CURRENT_SOURCE_DIR}/replay/browser/load-game.replay"
+            --differ "load-game=01-menu,02-loaded" --input)
+  set_tests_properties(browser PROPERTIES TIMEOUT 1800 SKIP_REGULAR_EXPRESSION "skipped:")
   return()
 endif()
 

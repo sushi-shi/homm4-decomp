@@ -1,0 +1,47 @@
+# The browser's test, first visit (web/test/browser-test.mjs): a new game on a single map, two ends of a
+# turn with the computer players' moves, and the game saved as "browser". The numbers are places on the game's
+# screen of 1024x768.
+#
+# The logos and the film, cut short.
+1500 key Escape
++2000 key Escape
++2500 shot 00-menu
+# New Game, Scenarios, the map, Next, Begin.
++500 move 905 110
++300 click 905 110
++1000 move 657 189
++300 click 657 189
++2000 move 300 350
++300 click 300 350
++300 move 802 643
++300 click 802 643
++2000 move 808 645
++300 click 808 645
++5000 move 500 300
++1000 shot 01-map
+# The hourglass ends the turn; the check confirms that armies can still move.
++300 move 985 715
++300 click 985 715
++1500 move 925 648
++300 click 925 648
++7000 move 500 300
+# The hourglass ends the turn; the check confirms that armies can still move.
++300 move 985 715
++300 click 985 715
++1500 move 925 648
++300 click 925 648
++7000 move 500 300
++700 shot 02-day-3
+# The system menu, Save Game, the name, Save.
++500 move 983 45
++500 click 983 45
++1500 move 830 240
++500 click 830 240
++1500 move 330 640
++300 click 330 640
++500 type browser
++500 move 807 640
++300 click 807 640
++3000 move 500 300
++1000 shot 03-saved
++100 exit 0

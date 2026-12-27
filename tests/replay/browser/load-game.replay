@@ -1,0 +1,21 @@
+# The browser's test, second visit: the page was loaded again, and the game that the first visit saved is loaded
+# from the main menu and goes on for a turn.
+1500 key Escape
++2000 key Escape
++3000 shot 01-menu
+# Load Game; the third line of the list, after the two saves that the game makes by itself; Load.
++500 move 905 245
++300 click 905 245
++2500 move 370 304
++300 click 370 304
++500 move 737 640
++300 click 737 640
++8000 move 500 300
++1000 shot 02-loaded
++300 move 985 715
++300 click 985 715
++1500 move 925 648
++300 click 925 648
++7000 move 500 300
++700 shot 03-day-4
++100 exit 0

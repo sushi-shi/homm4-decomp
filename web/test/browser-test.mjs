@@ -4,10 +4,12 @@
 //
 //     node web/test/browser-test.mjs --page DIR --data HOMM4_DATA --chromium PATH --work DIR
 //         --run NAME=FILE.replay [--run NAME=FILE.replay ...]
-//         [--user DIR] [--reference DIR] [--input] [--pace NAME] [--limit SECONDS]
+//         [--user DIR] [--reference DIR] [--input] [--pace NAME] [--sound NAME] [--limit SECONDS]
+//         [--saved NAME=FILE] [--differ NAME=SHOT,SHOT] [--folder]
 //
 // The installed game is packaged as links by tools/package_web_data.py and
-// served by web/serve.mjs. Each --run loads the page anew in the same
+// served by web/serve.mjs; with --folder it is not packaged, and the page
+// gets its folder as the player's choice, read through File objects. Each --run loads the page anew in the same
 // browser and plays one input replay on the game's own clock. The player's
 // folder is IndexedDB and stays from run to run, so a game saved in one
 // run can be loaded in the next. The page writes the screenshots to its
@@ -20,7 +22,11 @@
 // differs; that does not fail the test. --input loads the page once more
 // without a replay and presses Start, a menu button and a key with real
 // pointer and keyboard events. --pace NAME plays that run at the host's
-// pace. A run that has not ended after --limit seconds (600) fails, and the
+// pace, --sound NAME also writes that run's sound to WORK/NAME/shots/mix.wav.
+// --saved NAME=FILE fails unless that run leaves FILE in the player's folder,
+// --differ NAME=SHOT,SHOT unless those two screenshots of it show different
+// screens.
+// A run that has not ended after --limit seconds (600) fails, and the
 // game's screen of that moment is written to WORK/NAME/stuck.bmp.
 //
 // Without data or a browser the test says "skipped:" and passes.
@@ -35,13 +41,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const source = path.resolve(here, '../..');
 
 function options() {
-  const values = { python: 'python3', run: [] };
+  const values = { python: 'python3', run: [], saved: [], differ: [] };
   const args = process.argv.slice(2);
   for (let i = 0; i < args.length; i++) {
     const name = args[i].replace(/^--/, '');
     const next = args[i + 1];
     const value = next === undefined || next.startsWith('--') ? '' : args[++i];
-    if (name === 'run') values.run.push(value);
+    if (Array.isArray(values[name])) values[name].push(value);
     else values[name] = value;
   }
   return values;
@@ -312,11 +318,20 @@ async function compare(name, shots, referenceFolder) {
 
 // --- The runs --------------------------------------------------------------
 
-async function replay(session, base, name, replayFile, work, paced, option) {
+async function replay(session, base, name, replayFile, work, option) {
+  const paced = option.pace === name;
+  const sound = option.sound === name;
   log(`${name}: ${path.basename(replayFile)}${paced ? ' at the host\'s pace' : ''}`);
   const started = Date.now();
   await session.send('Page.navigate',
-    { url: `${base}/heroes4.html?replay=replays/${encodeURIComponent(path.basename(replayFile))}${paced ? '&pace' : ''}` });
+    { url: `${base}/heroes4.html?replay=replays/${encodeURIComponent(path.basename(replayFile))}${paced ? '&pace' : ''}${sound ? '&sound' : ''}` });
+  if (option.folder !== undefined) {
+    // What <input webkitdirectory> gives when the player picks the folder of the installed game.
+    await waitFor(session, ['ready'], 120 * 1000);
+    const { root } = await session.send('DOM.getDocument');
+    const { nodeId } = await session.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#picker' });
+    await session.send('DOM.setFileInputFiles', { nodeId, files: [path.resolve(option.data)] });
+  }
   // A run that stands still is stopped, with the game's screen and the last lines of its output as evidence.
   const limit = Number(option.limit || 600) * 1000;
   let end;
@@ -460,9 +475,12 @@ async function main() {
     const link = path.join(site, 'replays', path.basename(file));
     if (!existsSync(link)) symlinkSync(file, link);
   }
-  const packaged = spawnSync(option.python, [path.join(source, 'tools/package_web_data.py'),
-    '--game-data', option.data, '--output', site, '--link'], { stdio: 'inherit' });
-  if (packaged.status !== 0) throw new Error('tools/package_web_data.py failed');
+  // With --folder the page gets no packaged data, and each run chooses the installation as the player would.
+  if (option.folder === undefined) {
+    const packaged = spawnSync(option.python, [path.join(source, 'tools/package_web_data.py'),
+      '--game-data', option.data, '--output', site, '--link'], { stdio: 'inherit' });
+    if (packaged.status !== 0) throw new Error('tools/package_web_data.py failed');
+  }
 
   const server = await serve(site);
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -477,8 +495,19 @@ async function main() {
       log(`the player's folder got ${Object.keys(files).join(', ')}`);
     }
     for (const { name, file } of runs) {
-      const run = await replay(session, base, name, file, work, option.pace === name, option);
+      const run = await replay(session, base, name, file, work, option);
       if (run.status !== 0) failures.push(`${name} ended with status ${run.status}`);
+      for (const [, file] of option.saved.map((entry) => entry.split('=')).filter(([run]) => run === name)) {
+        const found = Object.keys(run.user).find((written) => written.toLowerCase() === file.toLowerCase());
+        log(`${name}: the player's folder ${found ? 'has' : 'DOES NOT HAVE'} ${file}`);
+        if (!found) failures.push(`${name} left no ${file} in the player's folder`);
+      }
+      for (const [, shots] of option.differ.map((entry) => entry.split('=')).filter(([run]) => run === name)) {
+        const [first, second] = shots.split(',').map((shot) => run.shots[`${shot}.bmp`]);
+        const pixels = first && second ? pixelDifference(first, second).pixels : 0;
+        log(`${name}: the screenshots ${shots} differ in ${pixels} pixels`);
+        if (pixels < 100000) failures.push(`${name}: the screen did not change from ${shots.replace(',', ' to ')}`);
+      }
       if (option.reference) await compare(name, run.shots, path.join(option.reference, name, 'shots'));
     }
     if (option.input !== undefined && !await inputTest(session, base, work)) {

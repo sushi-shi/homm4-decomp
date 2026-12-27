@@ -2,6 +2,7 @@
 #ifndef ABSTRACT_FILE_H
 #define ABSTRACT_FILE_H
 
+#include <stdio.h>
 #include <string>
 
 #include "counted_object.h"
@@ -29,7 +30,7 @@ public:
 	virtual long          seek(long offset, int origin) = 0;
 	virtual unsigned long read(void* data, unsigned long size, unsigned long count) = 0;
 	virtual unsigned long write(void const* data, unsigned long size, unsigned long count) = 0;
-	virtual char*         get_file_handle() = 0;
+	virtual FILE*         get_file_handle() = 0;
 
 	bool is_open()
 	{

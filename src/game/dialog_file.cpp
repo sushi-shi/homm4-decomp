@@ -23,9 +23,10 @@
 #include "windows_game.h"
 
 #include <algorithm>
-#include <direct.h>
 #include <fstream>
-#include <io.h>
+
+#include "platform/clock.h"
+#include "platform/file.h"
 #include <string.h>
 
 extern t_external_string const k_text_read_failed("file.file_bad");
@@ -184,9 +185,9 @@ void t_dialog_file::file_scroll(t_scrollbar* scrollbar, int position)
 		else
 		{
 			char buffer[40];
-			tm*  local_time = localtime(&data.time);
+			tm   local_time = platform::local_time(data.time);
 
-			strftime(buffer, sizeof(buffer), "%x %I:%M %p", local_time);
+			strftime(buffer, sizeof(buffer), "%x %I:%M %p", &local_time);
 			time_text = buffer;
 		}
 		file_button.name->set_text(name);
@@ -222,21 +223,20 @@ class t_directory_changer
 public:
 	explicit t_directory_changer(char const* path, bool* succeeded = 0)
 	{
-		_getcwd(m_old_path, sizeof(m_old_path));
-		m_old_path[sizeof(m_old_path) - 1] = 0;
+		m_old_path = platform::current_folder();
 
-		bool result = _chdir(path) == 0;
+		bool result = platform::change_folder(path);
 
 		if (succeeded != 0)
 			*succeeded = result;
 	}
 	~t_directory_changer()
 	{
-		_chdir(m_old_path);
+		platform::change_folder(m_old_path.c_str());
 	}
 
 private:
-	char m_old_path[_MAX_PATH];
+	std::string m_old_path;
 };
 
 void t_dialog_file::double_click(t_button* button, int number)
@@ -273,19 +273,19 @@ void t_dialog_file::read_directory(std::string const& path)
 	t_file_dialog_data  data;
 	std::filebuf        file;
 	t_directory_changer changer(path.c_str());
-	_finddata_t         find_data;
-	long                handle;
+	platform::t_found_file   find_data;
+	platform::t_file_search* handle;
 
 	m_directory = get_current_folder();
 	if (m_directory[m_directory.length() - 1] != '\\')
 		m_directory += '\\';
-	handle = _findfirst("*.*", &find_data);
+	handle = platform::find_first("*.*", find_data);
 	m_files.clear();
-	if (handle != -1)
+	if (handle != 0)
 	{
 		do
 		{
-			if (find_data.attrib & _A_SUBDIR)
+			if (find_data.is_folder)
 			{
 				if (strcmp(find_data.name, ".") == 0)
 					continue;
@@ -299,7 +299,7 @@ void t_dialog_file::read_directory(std::string const& path)
 
 			if (extension == 0 || stricmp(extension, ".h4s") != 0)
 				continue;
-			if (file.open(find_data.name, std::ios_base::in | std::ios_base::binary) == 0)
+			if (file.open(platform::file_to_read(find_data.name).c_str(), std::ios_base::in | std::ios_base::binary) == 0)
 				continue;
 			try
 			{
@@ -320,9 +320,9 @@ void t_dialog_file::read_directory(std::string const& path)
 				ok_dialog(replace_keywords(k_text_read_failed, "%file", find_data.name));
 			}
 			file.close();
-		} while (_findnext(handle, &find_data) == 0);
+		} while (platform::find_next(handle, find_data));
 #if HOMM4_FIX_BUGS
-		_findclose(handle);
+		platform::close_find(handle);
 #endif
 	}
 	m_scrollbar->set_limits(0, m_files.size() - m_file_buttons.size());

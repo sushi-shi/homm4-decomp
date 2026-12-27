@@ -2,28 +2,27 @@
 #ifndef DIRECTORY_CHANGER_H
 #define DIRECTORY_CHANGER_H
 
-#include <direct.h>
-#include <stdlib.h>
+#include <string>
 
 #include "constructor_failure.h"
+#include "platform/file.h"
 
 class t_directory_changer
 {
 public:
 	t_directory_changer(char const* path)
 	{
-		getcwd(m_old_path, sizeof(m_old_path));
-		m_old_path[sizeof(m_old_path) - 1] = 0;
-		if (chdir(path) != 0)
+		m_old_path = platform::current_folder();
+		if (!platform::change_folder(path))
 			throw t_constructor_failure<t_directory_changer>();
 	}
 	~t_directory_changer()
 	{
-		chdir(m_old_path);
+		platform::change_folder(m_old_path.c_str());
 	}
 
 private:
-	char m_old_path[_MAX_PATH];
+	std::string m_old_path;
 };
 
 #endif

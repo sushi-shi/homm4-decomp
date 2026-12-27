@@ -1,5 +1,5 @@
-// The program as Windows sees it, the handlers of the mouse and the keys, and what
-// the game asks of Windows.
+// The program as the system sees it, the handlers of the mouse and the keys, and what
+// the game asks of the system. The names are those of the original, which was written for Windows.
 #ifndef WINDOWS_GAME_H
 #define WINDOWS_GAME_H
 
@@ -11,7 +11,7 @@
 
 struct t_mouse_event;
 
-// The program as Windows sees it. The game has one object of a class that is derived from it.
+// The program as the system sees it. The game has one object of a class that is derived from it.
 class t_windows_game : public t_game_application
 {
 public:
@@ -57,11 +57,8 @@ void        enable_menu_item(int id, bool enabled);
 void        fatal_error(std::string const& message);
 std::string get_current_folder();
 std::string get_product_version();
-void        initialize_platform();
 void        load_cheat_menu();
 void        load_menu_without_cheats();
 bool        run_program(std::string const& command_line);
-void        set_hardware_cursor_visible(bool visible);
-void        shut_down();
 
 #endif

@@ -13,7 +13,6 @@
 #include "idle_processor.h"
 #include "memory_buffer.h"
 #include "network_host_info.h"
-#include "network_lobby.h"
 #include "network_message.h"
 #include "owned_ptr.h"
 
@@ -21,7 +20,7 @@ class t_network_application_description;
 class t_network_message_processor;
 class t_network_peer;
 
-// Hears what happens to a connection.
+// Hears what happens to a connection. What carries the messages tells it; on the port nothing does yet.
 class t_notification_handler
 {
 public:
@@ -93,9 +92,6 @@ private:
 	typedef std::map<unsigned long, t_partial_message>   t_partial_message_map;
 	typedef std::list<t_network_message_processor*>      t_processor_list;
 
-	static long __stdcall DirectPlayMessageHandler(void* context, unsigned long message_id, void* message);
-
-	long handle_message(unsigned long message_id, void* message);
 	void add_message(t_counted_ptr<t_network_message> message);
 	void disconnect();
 
@@ -107,7 +103,6 @@ private:
 	std::list<t_network_host_info> m_hosts;       // Unused
 	unsigned long                  m_host_search; // the operation
 	t_partial_message_map          m_partial_messages; // by the number of the sender
-	t_owned_ptr<t_network_lobby>   m_lobby;       // never set
 	unsigned long                  m_local_player_id;
 	t_data_lock                    m_lock;        // of the messages
 	int                            m_max_payload; // the bytes in one piece of a message

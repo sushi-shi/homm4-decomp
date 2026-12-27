@@ -4,7 +4,6 @@
 
 #include <stdlib.h>
 #include <string>
-#include <windows.h>
 
 #include "windows_game.h"
 

@@ -1,5 +1,6 @@
 #include "host.h"
 
+#include "files.h"
 #include "session.h"
 #include "system.h"
 #include "window.h"
@@ -40,12 +41,8 @@ namespace
 
 	std::uint32_t g_now = k_clock_start;
 	int           g_reads = 0;
-	bool          g_unattended = false;
 	// Each wait also lasts that long on the host.
 	bool g_paced = true;
-	// 2000-01-01 00:00:00 UTC.
-	std::int64_t g_start_date = 946684800LL;
-
 	// The host's time that the clock's start stands for. When the game computes, the host gets ahead. With a
 	// person the clock then steps on (clock_lag); a replay has its script for that and only moves the origin.
 	std::chrono::steady_clock::time_point g_pace_origin;
@@ -213,7 +210,7 @@ namespace
 				system::sleep_until(moment);
 			now = std::chrono::steady_clock::now();
 		}
-		else if (g_unattended && now - moment > k_pace_slack)
+		else if (unattended() && now - moment > k_pace_slack)
 			g_pace_origin += now - moment;
 		if (now >= moment)
 		{
@@ -285,12 +282,14 @@ std::uint32_t clock_unread()
 
 bool unattended()
 {
-	return g_unattended;
+	static bool const value = !environment("HOMM4_INPUT_REPLAY").empty();
+
+	return value;
 }
 
 std::uint32_t clock_lag()
 {
-	if (g_unattended)
+	if (unattended())
 		return 0;
 
 	auto const lag = std::chrono::steady_clock::now() - host_time_of(g_now);
@@ -305,14 +304,16 @@ void advance_clock(std::uint32_t milliseconds)
 	g_reads = 0;
 }
 
-void set_start_date(std::int64_t seconds)
-{
-	g_start_date = seconds;
-}
-
 std::int64_t start_date()
 {
-	return g_start_date;
+	static std::int64_t const date = [] {
+		if (!unattended())
+			return static_cast<std::int64_t>(std::time(nullptr)) - k_clock_start / 1000;
+		// 2000-01-01 00:00:00 UTC.
+		return window::replay_date().value_or(946684800LL);
+	}();
+
+	return date;
 }
 
 t_task_id start_task(std::function<void()> body)
@@ -456,7 +457,7 @@ namespace
 	{
 		std::string const choice = environment("HOMM4_INPUT_RECORD");
 
-		if (choice == "off" || choice == "0" || (choice.empty() && g_unattended))
+		if (choice == "off" || choice == "0" || (choice.empty() && unattended()))
 			return std::nullopt;
 		if (!choice.empty())
 			return choice;
@@ -468,10 +469,7 @@ bool startup()
 {
 	g_task = &main_task();
 
-	std::string const replay = environment("HOMM4_INPUT_REPLAY");
-
-	g_unattended = !replay.empty();
-	g_paced = !g_unattended || environment("HOMM4_REPLAY_PACE") == "1";
+	g_paced = !unattended() || environment("HOMM4_REPLAY_PACE") == "1";
 
 	std::optional<std::string> data = data_folder();
 
@@ -492,13 +490,14 @@ bool startup()
 		return false;
 	}
 
+	// The installer of the original makes the folder of the saved games.
+	if (!files::for_reading("games"))
+		fs::create_directory(fs::path(g_user_root) / "games", error);
+
 	std::optional<std::string> const record = recording_path();
 
-	// The game's time of day starts at the host's.
-	if (!g_unattended)
-		g_start_date = static_cast<std::int64_t>(std::time(nullptr)) - k_clock_start / 1000;
 	g_pace_origin = std::chrono::steady_clock::now();
-	if (!window::startup(replay, record.value_or(""), environment("HOMM4_SCREENSHOT")))
+	if (!window::startup(record.value_or(""), environment("HOMM4_SCREENSHOT")))
 		return false;
 	session::describe_host();
 	return true;
@@ -508,7 +507,7 @@ void shutdown()
 {
 	session::finish();
 	window::shutdown();
-	if (g_unattended && reported())
+	if (unattended() && reported())
 	{
 		std::fflush(nullptr);
 		std::_Exit(k_reported_status);

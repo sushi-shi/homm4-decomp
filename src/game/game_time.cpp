@@ -2,14 +2,13 @@
 
 #include "game_time.h"
 
-#include <windows.h>
-#include <mmsystem.h>
+#include "platform/clock.h"
 
 #include "signal.h"
 
 unsigned long get_time()
 {
-	return timeGetTime();
+	return platform::milliseconds();
 }
 
 // Never called.

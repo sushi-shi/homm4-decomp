@@ -9,7 +9,8 @@
       pkgs = import nixpkgs { inherit system; };
       llvm = pkgs.llvmPackages_21;
 
-      tools = [ pkgs.cmake pkgs.ninja pkgs.pkg-config ];
+      # tools/standard_cxx.py is Python.
+      tools = [ pkgs.cmake pkgs.ninja pkgs.pkg-config pkgs.python3 ];
       # The game's window, input, sound and films.
       libraries = [ pkgs.sdl3 pkgs.ffmpeg-headless ];
       # nixpkgs' hardening without the overflow checks that the game was built without (cmake/heroes4.cmake).

@@ -1,15 +1,13 @@
 #include "precompiled.h"
 
 #include "abstract_bitmap.h"
-#include "device_context.h"
 #include "dib_section.h"
-#include "direct_device_context.h"
 // Ours, not proven: the place of this line among the others.
 #include "paint_surface.h"
 #include "shared_ptr.h"
 
-t_paint_surface::t_paint_surface(t_screen_point surface_origin, IDirectDrawSurface7* surface, t_screen_point window_origin,
-                                 t_screen_rect const& screen_rect)
+t_paint_surface::t_paint_surface(t_screen_point surface_origin, t_abstract_bitmap<unsigned short>* surface,
+                                 t_screen_point window_origin, t_screen_rect const& screen_rect)
 {
 	m_surface_origin = surface_origin;
 	m_surface = surface;
@@ -31,6 +29,7 @@ void t_paint_surface::draw(t_screen_point const& point, t_abstract_bitmap<unsign
 	::draw(*surface_bitmap, dest_point, bitmap, rect);
 }
 
+// Copies the picture to the surface itself, past the bitmap that is being painted.
 void t_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<unsigned short> const& bitmap,
                                   t_screen_rect const& rect)
 {
@@ -41,12 +40,5 @@ void t_paint_surface::draw_direct(t_screen_point const& point, t_dib_section<uns
 	if (dest_rect.width() <= 0 || dest_rect.height() <= 0)
 		return;
 	else
-	{
-		t_direct_device_context surface_dc(m_surface);
-		t_compatible_dc         bitmap_dc(surface_dc);
-		t_gdi_selector<HBITMAP> selector(bitmap_dc, bitmap.get_handle());
-
-		BitBlt(surface_dc, dest_rect.left, dest_rect.top, dest_rect.width(), dest_rect.height(), bitmap_dc,
-		       dest_rect.left - offset.x, dest_rect.top - offset.y, SRCCOPY);
-	}
+		::draw(*m_surface, dest_rect.top_left(), bitmap, dest_rect - offset);
 }

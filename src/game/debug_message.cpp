@@ -3,12 +3,14 @@
 #include "debug_message.h"
 
 #include <fstream>
-#include <windows.h>
+
+#include "platform/file.h"
+#include "platform/notice.h"
 
 // Never called.
 void do_debug_message(std::string const& place, char const* text)
 {
-	OutputDebugString((place + " : " + text + "\n").c_str());
+	platform::debug_output((place + " : " + text + "\n").c_str());
 }
 
 std::ofstream debug_logfile;
@@ -17,7 +19,7 @@ std::ofstream debug_logfile;
 void release_debug_open_log()
 {
 	debug_logfile.clear();
-	debug_logfile.open("debug.log");
+	debug_logfile.open(platform::file_to_write("debug.log").c_str());
 }
 
 // Never called.

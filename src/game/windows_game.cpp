@@ -1,37 +1,30 @@
 #include "precompiled.h"
 
-#define _WIN32_DCOM // for CoInitializeEx
-
 #include "windows_game.h"
 
 #include "adventure_sounds.h"
 #include "configuration.h"
 #include "convert_16_bit.h"
 #include "debug_message.h"
-#include "dib_section.h"
 #include "direct_paint_surface.h"
 #include "direct_surface_16.h"
 #include "elements_of.h"
 #include "main_window.h"
 #include "menu_commands.h"
-#include "operating_system_interface.h"
 #include "override_input_handler.h"
 #include "owned_ptr.h"
 #include "screen_resolution.h"
 #include "shared_ptr.h"
-#include "surface_description.h"
 #include "window.h"
-#include "window_paint_surface.h"
-#include "windows_rect.h"
 
-#include <direct.h>
-#include <fcntl.h>
-#include <io.h>
-#include <malloc.h>
-#include <objbase.h>
 #include <stdlib.h>
 #include <string.h>
-#include <sys/stat.h>
+
+#include "platform/file.h"
+#include "platform/keys.h"
+#include "platform/notice.h"
+#include "platform/screen.h"
+#include "platform/window.h"
 
 // Windows are painted in pieces of this size.
 int const k_paint_buffer_width = 400;
@@ -45,56 +38,29 @@ struct t_key_code_pair
 
 static t_windows_game* g_windows_game = 0;
 
-static HINSTANCE g_instance = 0;
-
-static HWND g_main_window = 0;
-
-static HACCEL g_accelerators = 0;
-
-static int g_show_command = 0;
-
 static bool g_mouse_is_captured = false;
 
-static IDirectDrawClipper* g_clipper = 0;
-
-static IDirectDraw7* g_direct_draw = 0;
-
-static IDirectDrawSurface7* g_primary_surface = 0;
-
-static IDirectDrawSurface7* g_back_buffer = 0;
-
-static bool g_paint_directly = false; // the pixels of the screen have 15 or 16 bits
+// What the windows are painted on. What changed in it is copied to the screen of the platform, which the player
+// sees: on Windows that was the primary surface of Direct Draw.
+static t_owned_ptr<t_memory_bitmap<unsigned short> > g_back_buffer;
 
 static bool g_full_screen = false;
 
 static bool g_changing_resolutions = false;
 
-static bool g_was_inactive = false; // another program was in front of the full screen
-
-static bool g_desktop_has_changed = false; // the surfaces have to be made again
-
 static bool g_drag_may_begin = false; // the left button went down and the mouse has not moved since
-
-static t_shared_ptr<t_dib_section<unsigned short> > g_paint_buffer;
-
-static t_screen_point g_back_buffer_size;
 
 static t_screen_point g_resolution;
 
-static t_screen_point g_desktop_size;
+// The desktop that the game is told of is always the same and large enough for a window of each of the game's
+// sizes. So the game never chooses by the monitor of the computer it happens to run on.
+static t_screen_point g_desktop_size(1600, 1200);
 
 static bool g_is_inactive = true;
-
-static int g_desktop_color_bits = 16;
 
 t_graphics_mode g_game_graphics_modes[k_game_graphics_mode_count] = {
 	{ 800, 600, false }, { 1024, 768, false }, { 1280, 1024, false }
 };
-
-// Where the resources of the program keep its version.
-static char g_unicode_version_name[] = "\\StringFileInfo\\040904B0\\ProductVersion";
-
-static char g_ansi_version_name[] = "\\StringFileInfo\\040904e4\\ProductVersion";
 
 static t_key_code_pair k_key_codes[] = {
 	{ VK_BACK, k_key_backspace },
@@ -140,22 +106,10 @@ static t_key_code_pair k_key_codes[] = {
 	{ VK_F12, k_key_f12 }
 };
 
-static HANDLE g_mutex; // exists while the game runs, so that it cannot be started twice
-
-static std::string g_product_version;
+// The version that the resources of heroes4.exe name.
+static std::string g_product_version = "3.0WoW";
 
 bool g_game_keys[k_game_key_count];
-
-HWND t_operating_system_interface::get_game_windows_handle()
-{
-	return g_main_window;
-}
-
-// Never called.
-HINSTANCE t_operating_system_interface::get_game_windows_instance()
-{
-	return g_instance;
-}
 
 namespace
 {
@@ -256,14 +210,8 @@ t_char_pressed_handler get_char_pressed_handler()
 	return g_char_pressed_handler;
 }
 
-// Never called.
-HWND get_main_window_handle()
-{
-	return g_main_window;
-}
-
 // What the windows are painted on: the back buffer if there is one.
-static IDirectDrawSurface7* g_paint_surface;
+static t_abstract_bitmap<unsigned short>* g_paint_surface;
 
 static t_screen_point g_paint_origin; // the point of the screen that the upper left corner of the surface shows
 
@@ -271,54 +219,19 @@ void paint_windows()
 {
 	if (!t_window::painting_needed())
 		return;
-
-	HRESULT result;
-
-	if (g_back_buffer != 0)
-	{
-		if (g_back_buffer->IsLost() != DD_OK)
-			result = g_back_buffer->Restore();
-		result = g_back_buffer->GetBltStatus(DDGBS_CANBLT);
-		if (result == DDERR_SURFACEBUSY || result == DDERR_WASSTILLDRAWING)
-			return;
-		if (result == DDERR_SURFACELOST)
-			result = g_back_buffer->Restore();
-	}
-
-	g_paint_surface = g_primary_surface;
-	g_paint_origin.x = 0;
-	g_paint_origin.y = 0;
+	g_paint_surface = g_back_buffer.get();
+	g_paint_origin = t_window::get_main_window()->get_screen_rect().top_left();
 
 	t_screen_rect rect(0, 0, 0, 0);
 
-	if (g_primary_surface->IsLost() != DD_OK)
-		result = g_primary_surface->Restore();
-	if (g_back_buffer != 0)
-	{
-		g_paint_surface = g_back_buffer;
-		g_paint_origin = t_window::get_main_window()->get_screen_rect().top_left();
-	}
 	t_window::paint_windows(rect);
-	if (g_back_buffer != 0 && rect.width() != 0)
+	if (rect.width() != 0)
 	{
-		RECT destination = to_windows_rect(rect);
-		RECT source = to_windows_rect(rect - g_paint_origin);
+		t_screen_rect source = rect - g_paint_origin;
 
-		result = g_primary_surface->GetBltStatus(DDGBS_CANBLT);
-		if (result == DDERR_SURFACELOST)
-			result = g_primary_surface->Restore();
-		if (g_full_screen)
-		{
-			result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, 0);
-			if (result == DDERR_WASSTILLDRAWING)
-				result = g_primary_surface->BltFast(destination.left, destination.top, g_back_buffer, &source, DDBLTFAST_WAIT);
-		}
-		else
-		{
-			result = g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_ASYNC, 0);
-			if (result == DDERR_WASSTILLDRAWING)
-				result = g_primary_surface->Blt(&destination, g_back_buffer, &source, DDBLT_WAIT, 0);
-		}
+		platform::copy_to_screen(rect.left, rect.top, rect.width(), rect.height(),
+		                         g_back_buffer->advance_line(g_back_buffer->get_data_ptr(), source.top) + source.left,
+		                         g_back_buffer->get_pitch());
 	}
 }
 
@@ -343,30 +256,16 @@ t_direction get_key_direction()
 	return k_direction_count;
 }
 
+static void window_handler(platform::t_event const& input);
+
 // Returns false if there is no message.
 static bool process_one_windows_message()
 {
-	MSG message;
+	platform::t_event event;
 
-	if (PeekMessage(&message, 0, 0, 0, PM_REMOVE))
+	if (platform::next_event(event))
 	{
-		switch (message.message)
-		{
-			case WM_LBUTTONDOWN:
-			case WM_RBUTTONDOWN:
-			case WM_MBUTTONDOWN:
-				if (g_main_window != 0 && GetActiveWindow() != g_main_window)
-					SetActiveWindow(g_main_window);
-				break;
-			case WM_QUIT:
-				t_game_application::exit(message.wParam);
-				break;
-		}
-		if (!TranslateAccelerator(message.hwnd, g_accelerators, &message))
-		{
-			TranslateMessage(&message);
-			DispatchMessage(&message);
-		}
+		window_handler(event);
 		return true;
 	}
 	return false;
@@ -390,47 +289,20 @@ t_windows_game::t_windows_game(std::string const& name, int icon, int menu)
 	g_windows_game = this;
 }
 
+// The window of the port has no menu bar. Its File menu repeats buttons of the game. Its Cheat menu, which the
+// original shows when the command line asks for it, is not there yet.
 void t_windows_game::load_menu(int id)
 {
-	HMENU old_menu = GetMenu(g_main_window);
-	HMENU menu = LoadMenu(g_instance, MAKEINTRESOURCE(id));
-
-	if (menu != 0 && menu != old_menu)
-	{
-		SetMenu(g_main_window, menu);
-		DestroyMenu(old_menu);
-	}
+	if (id == k_menu_with_cheats)
+		platform::report("cheat menu", "the window has no menu bar");
 }
 
 void check_menu_item(int id, bool checked)
 {
-	HMENU menu = GetMenu(g_main_window);
-
-	if (checked)
-		CheckMenuItem(menu, id, MF_CHECKED);
-	else
-		CheckMenuItem(menu, id, MF_UNCHECKED);
 }
 
 void enable_menu_item(int id, bool enabled)
 {
-	HMENU menu = GetMenu(g_main_window);
-
-	if (enabled)
-		EnableMenuItem(menu, id, MF_ENABLED);
-	else
-		EnableMenuItem(menu, id, MF_GRAYED);
-}
-
-// Never called: the game draws its cursors itself.
-void set_hardware_cursor_visible(bool visible)
-{
-	static bool is_visible = true;
-
-	if (visible == is_visible)
-		return;
-	ShowCursor(visible);
-	is_visible = visible;
 }
 
 void load_cheat_menu()
@@ -445,17 +317,10 @@ void load_menu_without_cheats()
 		g_windows_game->load_menu(k_menu_without_cheats);
 }
 
+// The original destroys its window here, and the window ends the game when it goes.
 void close_game()
 {
-	DestroyWindow(g_main_window);
-	g_main_window = 0;
-}
-
-void initialize_platform()
-{
-	CoInitializeEx(0, COINIT_MULTITHREADED);
-	ShowWindow(g_main_window, g_show_command);
-	UpdateWindow(g_main_window);
+	t_game_application::exit(0);
 }
 
 void process_message()
@@ -467,25 +332,25 @@ void process_message()
 	unsigned long time = g_windows_game->idle();
 
 	if (!processed)
-		DWORD result = MsgWaitForMultipleObjects(0, 0, FALSE, time, QS_ALLEVENTS); // Never read
+		platform::wait_for_event(time);
 }
 
 t_screen_point get_mouse_screen_position()
 {
-	POINT point;
+	t_screen_point point;
 
-	GetCursorPos(&point);
-	return t_screen_point(point.x, point.y);
+	platform::get_mouse_position(point.x, point.y);
+	return point;
 }
 
 t_screen_point get_mouse_position(t_window const* window)
 {
-	POINT point;
+	t_screen_point point;
 
-	GetCursorPos(&point);
+	platform::get_mouse_position(point.x, point.y);
 	if (window == 0)
 		window = t_window::get_main_window();
-	return window->to_client(t_screen_point(point.x, point.y));
+	return window->to_client(point);
 }
 
 t_screen_point get_desktop_size()
@@ -493,42 +358,16 @@ t_screen_point get_desktop_size()
 	return g_desktop_size;
 }
 
-static void handle_move(int x, int y)
-{
-	t_window* main_window = t_window::get_main_window();
-
-	if (main_window == 0 || g_changing_resolutions || g_full_screen)
-		return;
-
-	POINT origin;
-	RECT  client_rect;
-
-	origin.x = 0;
-	origin.y = 0;
-	ClientToScreen(g_main_window, &origin);
-	GetClientRect(g_main_window, &client_rect);
-	DEBUG_MESSAGE(format_string("handle_move: %i, %i, %i, %i, %i, %i\n", origin.x, origin.y, client_rect.left,
-	                            client_rect.top, client_rect.right, client_rect.bottom).c_str());
-	if (client_rect.left == 0 && client_rect.right == 0 && client_rect.top == 0 && client_rect.bottom == 0)
-		return;
-	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + client_rect.right, origin.y + client_rect.bottom));
-}
-
 // Fills the event and returns the window that the mouse is on.
-static t_window* create_mouse_event(HWND window_handle, UINT keys, LPARAM position, t_mouse_event& event)
+static t_window* create_mouse_event(platform::t_event const& input, t_mouse_event& event)
 {
-	POINT point;
-
-	point.x = LOWORD(position);
-	point.y = HIWORD(position);
-	ClientToScreen(window_handle, &point);
-	event.screen_point.x = point.x;
-	event.screen_point.y = point.y;
-	event.control_key = (keys & MK_CONTROL) != 0;
-	event.left_button = (keys & MK_LBUTTON) != 0;
-	event.middle_button = (keys & MK_MBUTTON) != 0;
-	event.right_button = (keys & MK_RBUTTON) != 0;
-	event.shift_key = (keys & MK_SHIFT) != 0;
+	event.screen_point.x = input.x;
+	event.screen_point.y = input.y;
+	event.control_key = input.control_key;
+	event.left_button = input.left_button;
+	event.middle_button = input.middle_button;
+	event.right_button = input.right_button;
+	event.shift_key = input.shift_key;
 
 	t_window* window = t_window::get_mouse_window(event.screen_point);
 
@@ -537,39 +376,20 @@ static t_window* create_mouse_event(HWND window_handle, UINT keys, LPARAM positi
 	return window;
 }
 
-static void mouse_move(HWND window_handle, UINT keys, LPARAM position)
+// The original keeps the mouse for itself while it is over the window. The platform tells of the mouse only
+// inside the screen, so it is over the window from its first move on.
+static void mouse_move(platform::t_event const& input)
 {
 	t_mouse_event event;
 
 	t_game_application::close_help_balloon();
 
-	t_window* window = create_mouse_event(window_handle, keys, position, event);
-	RECT      window_rect;
+	t_window* window = create_mouse_event(input, event);
 
-	GetWindowRect(window_handle, &window_rect);
-
-	t_screen_rect rect = from_windows_rect(window_rect);
-	POINT         point;
-
-	point.x = event.screen_point.x;
-	point.y = event.screen_point.y;
-	if (is_point_in_rect(event.screen_point, rect) && WindowFromPoint(point) == window_handle)
+	if (!g_mouse_is_captured)
 	{
-		if (!g_mouse_is_captured)
-		{
-			SetCapture(window_handle);
-			g_mouse_is_captured = true;
-			t_game_application::update_cursor();
-		}
-	}
-	else
-	{
-		if (g_mouse_is_captured)
-		{
-			ReleaseCapture();
-			g_mouse_is_captured = false;
-			t_game_application::update_cursor();
-		}
+		g_mouse_is_captured = true;
+		t_game_application::update_cursor();
 	}
 	g_windows_game->mouse_move(window, event);
 	if (g_drag_may_begin && window != 0)
@@ -577,10 +397,10 @@ static void mouse_move(HWND window_handle, UINT keys, LPARAM position)
 	g_drag_may_begin = false;
 }
 
-static void left_button_down(HWND window_handle, UINT keys, LPARAM position)
+static void left_button_down(platform::t_event const& input)
 {
 	t_mouse_event           event;
-	t_counted_ptr<t_window> window = create_mouse_event(window_handle, keys, position, event);
+	t_counted_ptr<t_window> window = create_mouse_event(input, event);
 
 	t_game_application::close_help_balloon();
 
@@ -594,10 +414,10 @@ static void left_button_down(HWND window_handle, UINT keys, LPARAM position)
 	g_drag_may_begin = true;
 }
 
-static void left_button_up(HWND window_handle, UINT keys, LPARAM position)
+static void left_button_up(platform::t_event const& input)
 {
 	t_mouse_event           event;
-	t_counted_ptr<t_window> window = create_mouse_event(window_handle, keys, position, event);
+	t_counted_ptr<t_window> window = create_mouse_event(input, event);
 
 	g_drag_may_begin = false;
 	t_game_application::close_help_balloon();
@@ -616,10 +436,10 @@ static void left_button_up(HWND window_handle, UINT keys, LPARAM position)
 	}
 }
 
-static void left_double_click(HWND window_handle, UINT keys, LPARAM position)
+static void left_double_click(platform::t_event const& input)
 {
 	t_mouse_event           event;
-	t_counted_ptr<t_window> window = create_mouse_event(window_handle, keys, position, event);
+	t_counted_ptr<t_window> window = create_mouse_event(input, event);
 	bool                    handled = false;
 
 	g_left_button_double_clicked_handler(&event, &handled);
@@ -629,10 +449,10 @@ static void left_double_click(HWND window_handle, UINT keys, LPARAM position)
 		window->left_double_click(event);
 }
 
-static void right_button_down(HWND window_handle, UINT keys, LPARAM position)
+static void right_button_down(platform::t_event const& input)
 {
 	t_mouse_event           event;
-	t_counted_ptr<t_window> window = create_mouse_event(window_handle, keys, position, event);
+	t_counted_ptr<t_window> window = create_mouse_event(input, event);
 
 	t_game_application::close_help_balloon();
 
@@ -645,10 +465,10 @@ static void right_button_down(HWND window_handle, UINT keys, LPARAM position)
 		window->right_button_down(event);
 }
 
-static void right_button_up(HWND window_handle, UINT keys, LPARAM position)
+static void right_button_up(platform::t_event const& input)
 {
 	t_mouse_event           event;
-	t_counted_ptr<t_window> window = create_mouse_event(window_handle, keys, position, event);
+	t_counted_ptr<t_window> window = create_mouse_event(input, event);
 
 	t_game_application::close_help_balloon();
 
@@ -661,10 +481,10 @@ static void right_button_up(HWND window_handle, UINT keys, LPARAM position)
 		window->right_button_up(event);
 }
 
-static void right_double_click(HWND window_handle, UINT keys, LPARAM position)
+static void right_double_click(platform::t_event const& input)
 {
 	t_mouse_event           event;
-	t_counted_ptr<t_window> window = create_mouse_event(window_handle, keys, position, event);
+	t_counted_ptr<t_window> window = create_mouse_event(input, event);
 
 	t_game_application::close_help_balloon();
 
@@ -679,61 +499,7 @@ static void right_double_click(HWND window_handle, UINT keys, LPARAM position)
 
 static void create_back_buffer()
 {
-	t_surface_description description;
-	RECT                  rect;
-	HRESULT               result;
-
-	if (g_full_screen)
-	{
-		rect.left = 0;
-		rect.top = 0;
-		rect.bottom = g_resolution.y;
-		rect.right = g_resolution.x;
-	}
-	else
-	{
-		if (GetClientRect(g_main_window, &rect))
-			DEBUG_MESSAGE(format_string("create_back_buffer: %i, %i, %i, %i\n", rect.left, rect.top, rect.right,
-			                            rect.bottom).c_str());
-	}
-	set_capabilities(description, DDSCAPS_OFFSCREENPLAIN | DDSCAPS_VIDEOMEMORY);
-	set_size(description, rect.right, rect.bottom);
-	g_back_buffer_size.x = rect.right;
-	g_back_buffer_size.y = rect.bottom;
-	result = g_direct_draw->CreateSurface(&description, &g_back_buffer, 0);
-	if (result != DD_OK)
-		g_back_buffer = 0;
-}
-
-static void change_frame_size(int width, int height)
-{
-	if (g_back_buffer == 0)
-		return;
-	if (width > g_back_buffer_size.x || height > g_back_buffer_size.y)
-	{
-		g_back_buffer->Release();
-		g_back_buffer = 0;
-		create_back_buffer();
-	}
-}
-
-static void handle_size(int type, int width, int height)
-{
-	if (type == SIZE_MINIMIZED)
-		return;
-
-	t_window* main_window = t_window::get_main_window();
-
-	if (main_window == 0 || g_changing_resolutions)
-		return;
-	change_frame_size(width, height);
-
-	POINT origin;
-
-	origin.x = 0;
-	origin.y = 0;
-	ClientToScreen(g_main_window, &origin);
-	main_window->move(t_screen_rect(origin.x, origin.y, origin.x + width, origin.y + height));
+	g_back_buffer.reset(new t_memory_bitmap<unsigned short>(g_resolution.x, g_resolution.y));
 }
 
 int const k_windows_key_count = 256;
@@ -767,75 +533,47 @@ bool g_ignore_input = false; // while the pending messages are cleared
 static void get_game_keys()
 {
 	memset(g_game_keys, 0, sizeof(g_game_keys));
-	g_game_keys[k_game_key_up] = GetKeyState(VK_UP) < 0 || GetKeyState(VK_NUMPAD8) < 0;
-	g_game_keys[k_game_key_down] = GetKeyState(VK_DOWN) < 0 || GetKeyState(VK_NUMPAD2) < 0;
-	g_game_keys[k_game_key_left] = GetKeyState(VK_LEFT) < 0 || GetKeyState(VK_NUMPAD4) < 0;
-	g_game_keys[k_game_key_right] = GetKeyState(VK_RIGHT) < 0 || GetKeyState(VK_NUMPAD6) < 0;
-	g_game_keys[k_game_key_down_left] = GetKeyState(VK_NUMPAD1) < 0;
-	g_game_keys[k_game_key_down_right] = GetKeyState(VK_NUMPAD3) < 0;
-	g_game_keys[k_game_key_up_left] = GetKeyState(VK_NUMPAD7) < 0;
-	g_game_keys[k_game_key_up_right] = GetKeyState(VK_NUMPAD9) < 0;
-	g_game_keys[k_game_key_page_up] = GetKeyState(VK_PRIOR) < 0;
-	g_game_keys[k_game_key_page_down] = GetKeyState(VK_NEXT) < 0;
+	g_game_keys[k_game_key_up] = platform::is_key_down(VK_UP) || platform::is_key_down(VK_NUMPAD8);
+	g_game_keys[k_game_key_down] = platform::is_key_down(VK_DOWN) || platform::is_key_down(VK_NUMPAD2);
+	g_game_keys[k_game_key_left] = platform::is_key_down(VK_LEFT) || platform::is_key_down(VK_NUMPAD4);
+	g_game_keys[k_game_key_right] = platform::is_key_down(VK_RIGHT) || platform::is_key_down(VK_NUMPAD6);
+	g_game_keys[k_game_key_down_left] = platform::is_key_down(VK_NUMPAD1);
+	g_game_keys[k_game_key_down_right] = platform::is_key_down(VK_NUMPAD3);
+	g_game_keys[k_game_key_up_left] = platform::is_key_down(VK_NUMPAD7);
+	g_game_keys[k_game_key_up_right] = platform::is_key_down(VK_NUMPAD9);
+	g_game_keys[k_game_key_page_up] = platform::is_key_down(VK_PRIOR);
+	g_game_keys[k_game_key_page_down] = platform::is_key_down(VK_NEXT);
 }
 
-static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param, LPARAM l_param)
+static void window_handler(platform::t_event const& input)
 {
 	bool handled = false;
 
-	switch (message)
+	switch (input.kind)
 	{
-		case WM_CHAR:
+		case platform::k_event_character:
 			if (g_ignore_input)
 				break;
 			{
-				char character = w_param;
+				char character = input.key;
 
 				g_char_pressed_handler(&character, &handled);
 			}
 			if (handled)
-				return 0;
+				return;
 			if (t_window::get_keyboard_focus() != 0)
-				t_window::get_keyboard_focus()->key_press(w_param);
-			return 0;
+				t_window::get_keyboard_focus()->key_press(input.key);
+			return;
 
-		case WM_SYSCOMMAND:
-			if (w_param == SC_CLOSE)
-			{
-				t_game_application::exit(0);
-				PostQuitMessage(0);
-				return 0;
-			}
-			break;
-
-		case WM_COMMAND:
-			if (g_ignore_input)
-				break;
-			if (t_window::get_modal_window() != 0)
-			{
-				if (t_window::get_modal_window()->menu_click(LOWORD(w_param)))
-					return 0;
-			}
-			else if (t_window::get_main_window() != 0)
-			{
-				if (t_window::get_main_window()->menu_click(LOWORD(w_param)))
-					return 0;
-			}
-			else if (g_windows_game != 0 && g_windows_game->menu_click(LOWORD(w_param)))
-				return 0;
-			break;
-
-		case WM_DESTROY:
+		case platform::k_event_close:
 			t_game_application::exit(0);
-			PostQuitMessage(0);
-			return 0;
+			return;
 
-		case WM_KEYDOWN:
-		case WM_SYSKEYDOWN:
+		case platform::k_event_key_down:
 			if (g_ignore_input)
 				break;
 			{
-				t_key_code code = translate_key_code(w_param);
+				t_key_code code = translate_key_code(input.key);
 
 				g_key_pressed_handler(&code, &handled);
 				if (handled)
@@ -855,10 +593,14 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 		// Retail bug: the break is missing, so each released key also counts as a double click of
 		// the left button. The place that the flags of the key give lies below the screen: only a
 		// window that holds the mouse, and t_override_input, get it.
-		case WM_KEYUP:
-		case WM_SYSKEYUP:
+		//
+		// Windows gives the message of a key its number where one of the mouse has the buttons that
+		// are held, and the count of its repeats and its place on the keyboard where that has the
+		// position. So the click is at x 1, with the buttons and keys that the bits of the number
+		// stand for. Its y is 49152 here; the original adds the key's place on the keyboard, 1 to 339.
+		case platform::k_event_key_up:
 		{
-			t_key_code code = translate_key_code(w_param);
+			t_key_code code = translate_key_code(input.key);
 
 			if (code != k_key_none)
 			{
@@ -868,311 +610,87 @@ static LRESULT CALLBACK window_handler(HWND window, UINT message, WPARAM w_param
 
 				t_window::get_modal_window()->key_up(event);
 			}
+
+			platform::t_event click = input;
+
+			click.x = 1;
+			click.y = 0xc000;
+			click.left_button = (input.key & 0x01) != 0;
+			click.right_button = (input.key & 0x02) != 0;
+			click.shift_key = (input.key & 0x04) != 0;
+			click.control_key = (input.key & 0x08) != 0;
+			click.middle_button = (input.key & 0x10) != 0;
+			if (g_ignore_input)
+				break;
+			left_double_click(click);
+			return;
 		}
 
-		case WM_LBUTTONDBLCLK:
+		case platform::k_event_left_double_click:
 			if (g_ignore_input)
 				break;
-			left_double_click(window, w_param, l_param);
-			return 0;
+			left_double_click(input);
+			return;
 
-		case WM_LBUTTONDOWN:
+		case platform::k_event_left_button_down:
 			if (g_ignore_input)
 				break;
-			left_button_down(window, w_param, l_param);
-			return 0;
+			left_button_down(input);
+			return;
 
-		case WM_LBUTTONUP:
+		case platform::k_event_left_button_up:
 			if (g_ignore_input)
 				break;
-			left_button_up(window, w_param, l_param);
-			return 0;
+			left_button_up(input);
+			return;
 
-		case WM_MOVE:
-			if (g_full_screen)
-				break;
-			handle_move(LOWORD(l_param), HIWORD(l_param));
-			return 0;
+		case platform::k_event_mouse_move:
+			mouse_move(input);
+			return;
 
-		case WM_MOUSEMOVE:
-			mouse_move(window, w_param, l_param);
-			return 0;
-
-		case WM_PAINT:
-		{
-			PAINTSTRUCT paint;
-
-			HDC context = BeginPaint(window, &paint); // Never read: paint.hdc is the same
-
-			t_screen_rect rect = from_windows_rect(paint.rcPaint);
-
-			EndPaint(window, &paint);
-			t_window::invalidate_main_window(rect);
-			paint_windows();
-			return 0;
-		}
-
-		case WM_RBUTTONDBLCLK:
+		case platform::k_event_right_double_click:
 			if (g_ignore_input)
 				break;
-			right_double_click(window, w_param, l_param);
-			return 0;
+			right_double_click(input);
+			return;
 
-		case WM_RBUTTONDOWN:
+		case platform::k_event_right_button_down:
 			if (g_ignore_input)
 				break;
-			right_button_down(window, w_param, l_param);
-			return 0;
+			right_button_down(input);
+			return;
 
-		case WM_RBUTTONUP:
+		case platform::k_event_right_button_up:
 			if (g_ignore_input)
 				break;
-			right_button_up(window, w_param, l_param);
-			return 0;
+			right_button_up(input);
+			return;
 
-		case WM_SIZE:
-			handle_size(w_param, LOWORD(l_param), HIWORD(l_param));
-			return 0;
-
-		case WM_ACTIVATE:
-			if (LOWORD(w_param) == WA_ACTIVE || LOWORD(w_param) == WA_CLICKACTIVE)
-			{
-				if (g_full_screen)
-				{
-					set_resolution(g_resolution.x, g_resolution.y, true, false);
-					toggle_fullscreen();
-				}
-				else
-					set_resolution(g_resolution.x, g_resolution.y, true, false);
-				g_is_inactive = false;
-				handle_adventure_sound_minimization(false);
-			}
-			if (LOWORD(w_param) == WA_INACTIVE)
-			{
-				if (g_full_screen)
-				{
-					handle_size(SIZE_RESTORED, g_resolution.x, g_resolution.y);
-					g_was_inactive = true;
-				}
-				g_is_inactive = true;
-				handle_adventure_sound_minimization(true);
-			}
+		// The original also makes its surfaces again here, which Windows takes from a program that is not in front.
+		case platform::k_event_activate:
+			g_is_inactive = false;
+			handle_adventure_sound_minimization(false);
 			break;
 
-		// Retail bug: the new size and colors of the desktop are noted only after
-		// set_resolution has looked at the old ones, so a window that is too large for the
-		// new desktop stays a window.
-		case WM_DISPLAYCHANGE:
-			if (!g_full_screen && g_primary_surface != 0)
-			{
-				g_desktop_has_changed = true;
-				set_resolution(g_resolution.x, g_resolution.y, true, false);
-				g_desktop_has_changed = false;
-				t_window::get_main_window()->invalidate();
-			}
-			if (g_changing_resolutions)
-				break;
-			g_desktop_size.x = LOWORD(l_param);
-			g_desktop_size.y = HIWORD(l_param);
-			g_desktop_color_bits = w_param;
+		case platform::k_event_deactivate:
+			g_is_inactive = true;
+			handle_adventure_sound_minimization(true);
 			break;
 	}
-	return DefWindowProc(window, message, w_param, l_param);
-}
-
-static ATOM register_window_class(HINSTANCE instance, char const* name, int icon, int menu)
-{
-	WNDCLASSEX window_class;
-	HCURSOR    cursor = static_cast<HCURSOR>(
-        LoadImage(instance, MAKEINTRESOURCE(132), IMAGE_CURSOR, 32, 32, LR_CREATEDIBSECTION));
-
-	if (cursor == 0)
-	{
-#ifdef _DEBUG
-		void* message = 0;
-
-		FormatMessage(FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM | FORMAT_MESSAGE_IGNORE_INSERTS, 0,
-		              GetLastError(), 0, reinterpret_cast<char*>(&message), 0, 0);
-
-		std::string text("LoadImage: ");
-
-		text += static_cast<char const*>(message);
-		text += "\n";
-		LocalFree(message);
-		DEBUG_MESSAGE(text.c_str());
-#endif
-		cursor = LoadCursor(0, IDC_ARROW);
-	}
-	window_class.cbSize = sizeof(window_class);
-	window_class.style = CS_HREDRAW | CS_VREDRAW | CS_DBLCLKS;
-	window_class.lpfnWndProc = window_handler;
-	window_class.cbClsExtra = 0;
-	window_class.cbWndExtra = 0;
-	window_class.hInstance = instance;
-	window_class.hIcon = LoadIcon(instance, MAKEINTRESOURCE(icon));
-	window_class.hCursor = cursor;
-	window_class.hbrBackground = 0;
-	window_class.lpszMenuName = MAKEINTRESOURCE(menu);
-	window_class.lpszClassName = name;
-	window_class.hIconSm = 0;
-	return RegisterClassEx(&window_class);
 }
 
 void t_windows_game::create_window()
 {
-	register_window_class(g_instance, m_name.c_str(), m_icon, m_menu);
-	g_main_window = CreateWindow(m_name.c_str(), get_main_window_caption().c_str(),
-	                             WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX, CW_USEDEFAULT, CW_USEDEFAULT, 800, 600, 0, 0,
-	                             g_instance, 0);
-	g_accelerators = LoadAccelerators(g_instance, reinterpret_cast<char const*>(m_menu));
+	platform::open_window(get_main_window_caption().c_str());
 }
-
 static t_owned_ptr<t_direct_surface_16> g_direct_paint_buffer;
 
-// Returns false if the game runs already.
-bool create_mutex()
+int game_main(char const* command_line)
 {
-	g_mutex = CreateMutex(0, TRUE, "heroes4_execution");
-	if (g_mutex == 0)
-		return false;
-
-	DWORD error = GetLastError();
-
-	if (error == ERROR_ALREADY_EXISTS)
-	{
-		ReleaseMutex(g_mutex);
-		g_mutex = 0;
-		return false;
-	}
-	return true;
-}
-
-// Reads the version of the program from its resources.
-static void read_product_version()
-{
-	t_owned_array<char> file_name;
-	int                 size = 127;
-
-	do
-	{
-		size *= 2;
-		file_name.reset(new char[size]);
-	} while (size <= GetModuleFileName(g_instance, file_name.get(), size));
-
-	DWORD handle;
-	DWORD info_size = GetFileVersionInfoSize(file_name.get(), &handle);
-
-	if (info_size == 0)
-		return;
-
-	t_owned_array<char> info(new char[info_size]);
-
-	if (!GetFileVersionInfo(file_name.get(), 0, info_size, info.get()))
-		return;
-
-	void* text = 0;
-	UINT  length;
-
-	if (!VerQueryValue(info.get(), g_unicode_version_name, &text, &length)
-	    && !VerQueryValue(info.get(), g_ansi_version_name, &text, &length))
-		return;
-	if (text == 0)
-		return;
-	g_product_version.assign(static_cast<char*>(text), length);
-}
-
-// Notes which of the resolutions of the game exist, and what the pixels look like there.
-static HRESULT WINAPI check_display_mode_bits(DDSURFACEDESC2* mode, void* context)
-{
-	if ((mode->dwWidth != 800 || mode->dwHeight != 600) && (mode->dwWidth != 1024 || mode->dwHeight != 768)
-	    && (mode->dwWidth != 1280 || mode->dwHeight != 1024))
-		return DDENUMRET_OK;
-
-	DDPIXELFORMAT format = mode->ddpfPixelFormat;
-
-	if (format.dwRGBBitCount != 16)
-		return DDENUMRET_OK;
-
-	int i;
-
-	set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
-	for (i = 0; i < k_game_graphics_mode_count; i++)
-	{
-		if (mode->dwWidth == g_game_graphics_modes[i].width && mode->dwHeight == g_game_graphics_modes[i].height)
-			g_game_graphics_modes[i].is_available = true;
-	}
-	return DDENUMRET_OK;
-}
-
-static void set_pixel_masks(IDirectDraw7* direct_draw, IDirectDrawSurface7* surface)
-{
-	t_pixel_format format;
-
-	direct_draw->EnumDisplayModes(0, 0, 0, check_display_mode_bits);
-	surface->GetPixelFormat(&format);
-	if (format.dwRGBBitCount == 16)
-		set_pixel_masks(format.dwRBitMask, format.dwGBitMask, format.dwBBitMask);
-}
-
-static void create_surfaces()
-{
-	static bool           desktop_is_known = false;
-	t_surface_description description;
-	HRESULT               result;
-
-	set_primary_surface(description);
-	result = g_direct_draw->CreateSurface(&description, &g_primary_surface, 0);
-	if (g_primary_surface == 0)
-		return;
-	if (!desktop_is_known)
-	{
-		DDPIXELFORMAT desktop_format;
-
-		desktop_is_known = true;
-		clear(description);
-		g_primary_surface->GetSurfaceDesc(&description);
-		g_desktop_size.x = description.dwWidth;
-		g_desktop_size.y = description.dwHeight;
-		desktop_format.dwSize = sizeof(desktop_format);
-		g_primary_surface->GetPixelFormat(&desktop_format);
-		g_desktop_color_bits = desktop_format.dwRGBBitCount;
-	}
-	if (!g_full_screen)
-	{
-		result = g_direct_draw->CreateClipper(0, &g_clipper, 0);
-		result = g_clipper->SetHWnd(0, g_main_window);
-	}
-	create_back_buffer();
-	if (g_back_buffer != 0 && g_clipper != 0)
-		g_primary_surface->SetClipper(g_clipper);
-	if (g_full_screen)
-	{
-		g_paint_directly = true;
-		return;
-	}
-
-	t_pixel_format surface_format;
-
-	g_primary_surface->GetPixelFormat(&surface_format);
-	g_paint_directly = surface_format.dwRGBBitCount == 16 || surface_format.dwRGBBitCount == 15;
-}
-
-int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR command_line, int show_command)
-{
-	HRESULT result; // Never read
-
-	timeBeginPeriod(1);
-	g_instance = instance;
-	g_show_command = show_command;
-	if (!create_mutex())
-		return 0;
 	if (g_windows_game == 0)
 		return 0;
 	g_windows_game->create_arguments_map(command_line);
-	read_product_version();
 	g_windows_game->create_window();
-	if (g_main_window == 0)
-		return 0;
 #ifdef _DEBUG
 	{
 		t_game_application::t_argument_map const&          arguments = t_game_application::get().get_command_line_arguments_map();
@@ -1187,63 +705,25 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous_instance, LPSTR comman
 		}
 	}
 #endif
-	result = DirectDrawCreateEx(0, reinterpret_cast<void**>(&g_direct_draw), IID_IDirectDraw7, 0);
-	if (g_direct_draw != 0)
-	{
-		g_direct_draw->SetCooperativeLevel(g_main_window, DDSCL_NORMAL);
-		g_full_screen = false;
-	}
-	create_surfaces();
-	set_pixel_masks(g_direct_draw, g_primary_surface);
-	g_direct_paint_buffer.reset(new t_direct_surface_16(k_paint_buffer_width, k_paint_buffer_height, g_direct_draw,
-	                                                    g_red_16_bit_mask, g_green_16_bit_mask, g_blue_16_bit_mask));
-	g_paint_buffer = new t_dib_section<unsigned short>(k_paint_buffer_width, k_paint_buffer_height, g_red_16_bit_mask,
-	                                                   g_green_16_bit_mask, g_blue_16_bit_mask);
+	// The screen of the platform has each of the game's sizes, and its pixels are always the same.
+	set_pixel_masks(platform::k_red_mask, platform::k_green_mask, platform::k_blue_mask);
+	for (int i = 0; i < k_game_graphics_mode_count; i++)
+		g_game_graphics_modes[i].is_available = true;
+	g_direct_paint_buffer.reset(new t_direct_surface_16(k_paint_buffer_width, k_paint_buffer_height));
 	g_windows_game->run();
-	timeEndPeriod(1);
 	return 0;
 }
-
 t_screen_rect get_main_window_rect()
 {
-	POINT origin;
-	RECT  rect;
-
-	origin.x = 0;
-	origin.y = 0;
-	ClientToScreen(g_main_window, &origin);
-	GetClientRect(g_main_window, &rect);
-	DEBUG_MESSAGE(format_string("get_main_window_rect: %i, %i, %i, %i, %i, %i\n", origin.x, origin.y, rect.left,
-	                            rect.top, rect.right, rect.bottom).c_str());
-	return t_screen_rect(origin.x, origin.y, origin.x + rect.right, origin.y + rect.bottom);
+	return t_screen_rect(0, 0, g_resolution.x, g_resolution.y);
 }
 
+// Nothing covers a part of the window.
 void get_main_window_visible_rects(std::vector<t_screen_rect>& rects)
 {
 	t_window* main_window = t_window::get_main_window();
-	RECT      windows_rect = to_windows_rect(main_window->get_screen_rect());
 
-	if (g_clipper == 0)
-	{
-		rects.push_back(main_window->get_screen_rect());
-		return;
-	}
-
-	DWORD size;
-
-	if (g_clipper->GetClipList(&windows_rect, 0, &size) != DD_OK)
-		return;
-
-	RGNDATA* data = static_cast<RGNDATA*>(malloc(size));
-	RECT*    visible_rects;
-	int      i;
-
-	g_clipper->GetClipList(&windows_rect, data, &size);
-	visible_rects = reinterpret_cast<RECT*>(data->Buffer);
-	rects.clear();
-	for (i = 0; i < data->rdh.nCount; i++)
-		rects.push_back(from_windows_rect(visible_rects[i]));
-	free(data);
+	rects.push_back(main_window->get_screen_rect());
 }
 
 // Paints the window piece by piece, as large as the buffer of the surface.
@@ -1270,24 +750,13 @@ void paint_window(t_window* window, t_screen_point origin, t_screen_rect const& 
 {
 	if (rect.width() <= 0 || rect.height() <= 0)
 		return;
-	if (g_paint_directly)
-	{
-		int                    width = g_direct_paint_buffer->get_width();
-		int                    height = g_direct_paint_buffer->get_height();
-		t_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
-		                               t_screen_rect(0, 0, width, height));
 
-		paint_window(window, surface, rect);
-	}
-	else
-	{
-		int                    width = g_paint_buffer->get_width();
-		int                    height = g_paint_buffer->get_height();
-		t_window_paint_surface surface(g_paint_origin, g_paint_surface, origin, t_screen_rect(0, 0, width, height),
-		                               g_paint_buffer);
+	int                    width = g_direct_paint_buffer->get_width();
+	int                    height = g_direct_paint_buffer->get_height();
+	t_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
+	                               t_screen_rect(0, 0, width, height));
 
-		paint_window(window, surface, rect);
-	}
+	paint_window(window, surface, rect);
 }
 
 static void paint_transparency(t_window* window, t_paint_surface& surface, t_window_rect& rect)
@@ -1314,48 +783,13 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 {
 	if (rect.width() <= 0 || rect.height() <= 0)
 		return;
-	if (g_paint_directly)
-	{
-		int                             width = g_direct_paint_buffer->get_width();
-		int                             height = g_direct_paint_buffer->get_height();
-		t_buffered_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(),
-		                                        origin, t_screen_rect(0, 0, width, height));
 
-		paint_transparency(window, surface, rect);
-	}
-	else
-	{
-		int                             width = g_paint_buffer->get_width();
-		int                             height = g_paint_buffer->get_height();
-		t_buffered_window_paint_surface surface(g_paint_origin, g_paint_surface, origin,
-		                                        t_screen_rect(0, 0, width, height), g_paint_buffer);
+	int                             width = g_direct_paint_buffer->get_width();
+	int                             height = g_direct_paint_buffer->get_height();
+	t_buffered_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
+	                                        t_screen_rect(0, 0, width, height));
 
-		paint_transparency(window, surface, rect);
-	}
-}
-
-// Never called: the game leaves by t_game_application::exit. Gives back the
-// surfaces, DirectDraw and COM.
-void shut_down()
-{
-	if (g_clipper != 0)
-	{
-		g_clipper->Release();
-		g_clipper = 0;
-	}
-	if (g_primary_surface != 0)
-	{
-		g_primary_surface->Release();
-		g_primary_surface = 0;
-	}
-	if (g_back_buffer != 0)
-	{
-		g_back_buffer->Release();
-		g_back_buffer = 0;
-	}
-	g_direct_draw->Release();
-	g_direct_draw = 0;
-	CoUninitialize();
+	paint_transparency(window, surface, rect);
 }
 
 bool in_full_screen_mode()
@@ -1375,30 +809,10 @@ void toggle_fullscreen()
 	set_resolution(g_resolution.x, g_resolution.y, true, !g_full_screen);
 }
 
-static void release_surfaces()
-{
-	if (g_clipper != 0)
-	{
-		g_primary_surface->SetClipper(0);
-		g_clipper->Release();
-		g_clipper = 0;
-	}
-	if (g_primary_surface != 0)
-	{
-		g_primary_surface->Release();
-		g_primary_surface = 0;
-	}
-	if (g_back_buffer != 0)
-	{
-		g_back_buffer->Release();
-		g_back_buffer = 0;
-	}
-}
-
-// A window may only be shown on a desktop that is large enough and has more than 256 colors.
+// A window may only be shown on a desktop that is large enough.
 void set_resolution(int width, int height, bool repaint, bool full_screen)
 {
-	if (width == g_resolution.x && height == g_resolution.y && full_screen == g_full_screen && !g_desktop_has_changed)
+	if (width == g_resolution.x && height == g_resolution.y && full_screen == g_full_screen)
 		return;
 
 	t_window* main_window = t_window::get_main_window();
@@ -1408,84 +822,25 @@ void set_resolution(int width, int height, bool repaint, bool full_screen)
 	g_resolution.y = height;
 	if (width + 10 > g_desktop_size.x || height + 60 > g_desktop_size.y)
 		full_screen = true;
-	if (g_primary_surface != 0 && g_desktop_color_bits <= 8)
-		full_screen = true;
 	main_window->set_visible(false);
-	if (full_screen != g_full_screen || g_was_inactive || g_desktop_has_changed)
-	{
-		g_full_screen = full_screen;
-		release_surfaces();
-		g_was_inactive = false;
-		if (full_screen)
-		{
-			SetWindowLong(g_main_window, GWL_STYLE, WS_POPUP | WS_VISIBLE);
-			SetWindowLong(g_main_window, GWL_EXSTYLE, WS_EX_TOPMOST);
-			g_direct_draw->SetCooperativeLevel(g_main_window, DDSCL_EXCLUSIVE | DDSCL_FULLSCREEN | DDSCL_ALLOWREBOOT);
-			g_paint_directly = true;
-		}
-		else
-		{
-			SetWindowLong(g_main_window, GWL_STYLE, WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_VISIBLE);
-			SetWindowLong(g_main_window, GWL_EXSTYLE, 0);
-			g_direct_draw->SetCooperativeLevel(g_main_window, DDSCL_NORMAL);
-			create_surfaces();
-		}
-	}
-	if (full_screen)
-	{
-		release_surfaces();
-		if (g_direct_draw->SetDisplayMode(width, height, 16, 0, 0) == DDERR_INVALIDMODE)
-			g_direct_draw->SetDisplayMode(width, height, 15, 0, 0);
-		create_surfaces();
-	}
-
-	RECT window_rect;
-	RECT rect;
-
-	GetWindowRect(g_main_window, &window_rect);
-	rect.left = 0;
-	rect.top = 0;
-	rect.right = width;
-	rect.bottom = height;
-	if (full_screen)
-	{
-		AdjustWindowRectEx(&rect, WS_POPUP | WS_VISIBLE, TRUE, 0);
-		window_rect = rect;
-	}
-	else
-	{
-		AdjustWindowRectEx(&rect, WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_VISIBLE, TRUE, 0);
-
-		int window_width = rect.right - rect.left;
-		int window_height = rect.bottom - rect.top;
-
-		int x = GetSystemMetrics(SM_CXSCREEN) / 2 - window_width / 2;
-		int y = GetSystemMetrics(SM_CYSCREEN) / 2 - window_height / 2;
-
-		window_rect.left = x;
-		window_rect.top = y;
-		if (window_rect.left < 0)
-			window_rect.left = 0;
-		if (window_rect.top < 0)
-			window_rect.top = 0;
-	}
+	g_full_screen = full_screen;
+	platform::open_screen(width, height, full_screen);
+	create_back_buffer();
 	main_window->set_visible(true);
 	g_changing_resolutions = false;
-	MoveWindow(g_main_window, window_rect.left, window_rect.top, rect.right - rect.left, rect.bottom - rect.top, repaint);
+	// Windows tells the window of its new size and has it painted again.
+	main_window->move(t_screen_rect(0, 0, width, height));
+	t_window::invalidate_main_window(t_screen_rect(0, 0, width, height));
 }
-
 void fatal_error(std::string const& message)
 {
-	MessageBox(0, message.c_str(), "Fatal Error", MB_OK | MB_ICONSTOP);
+	platform::show_notice(message.c_str(), "Fatal Error");| MB_ICONSTOP);
 	exit(0);
 }
 
 std::string get_current_folder()
 {
-	char buffer[512];
-
-	_getcwd(buffer, sizeof(buffer));
-	return buffer;
+	return platform::current_folder();
 }
 
 bool is_game_inactive()
@@ -1495,19 +850,7 @@ bool is_game_inactive()
 
 bool run_program(std::string const& command_line)
 {
-	STARTUPINFO         startup_info;
-	PROCESS_INFORMATION process;
-	char*               buffer;
-	bool                result;
-
-	memset(&startup_info, 0, sizeof(startup_info));
-	startup_info.cb = sizeof(startup_info);
-	memset(&process, 0, sizeof(process));
-	buffer = new char[command_line.size() + 1];
-	strcpy(buffer, command_line.c_str());
-	result = CreateProcess(0, buffer, 0, 0, FALSE, 0, 0, 0, &startup_info, &process) != 0;
-	delete[] buffer;
-	return result;
+	return platform::run_program(command_line.c_str());
 }
 
 std::string get_product_version()
@@ -1515,10 +858,13 @@ std::string get_product_version()
 	return g_product_version;
 }
 
+// Makes the file if there is none.
 void create_empty_file(std::string const& name)
 {
-	int file = _open(name.c_str(), _O_CREAT | _O_EXCL | _O_RDWR, _S_IREAD | _S_IWRITE);
+	FILE* file = platform::open_file(name.c_str(), "rb");
 
-	if (file >= 0)
-		_close(file);
+	if (file == 0)
+		file = platform::open_file(name.c_str(), "wb");
+	if (file != 0)
+		fclose(file);
 }

@@ -6,10 +6,12 @@
 
 #include <assert.h>
 
+#include "platform/file.h"
+
 t_os_file::t_os_file()
 {
 	m_state = k_file_closed;
-	m_handle = INVALID_HANDLE_VALUE;
+	m_handle = 0;
 }
 
 t_os_file::~t_os_file()
@@ -17,37 +19,26 @@ t_os_file::~t_os_file()
 	close();
 }
 
-// Retail bug: a mode without "r" and "w" opens the file with whatever `access` happens to hold.
+// The original opens the file with Windows' own call: for reading with "r", for writing alone with "w", and only
+// "w+" makes a file that is not there; none of them empties one.
+//
+// Retail bug: a mode without "r" and "w" opens the file with whatever `access` happens to hold. Here it is opened
+// for reading.
 bool t_os_file::open(char const* name, char const* mode)
 {
-	LPCTSTR             file_name;
-	DWORD               access;
-	DWORD               share_mode;
-	SECURITY_ATTRIBUTES attributes;
-	DWORD               creation;
-	DWORD               flags;
-	HANDLE              template_file;
-	HANDLE              handle;
+	FILE* handle;
 
 	close();
-	file_name = name;
 	assert(name != 0 && mode != 0);
-	if (strstr(mode, "r"))
-		access = GENERIC_READ;
 	if (strstr(mode, "w"))
-		access = GENERIC_WRITE;
-	share_mode = FILE_SHARE_READ | FILE_SHARE_WRITE;
-	attributes.bInheritHandle = FALSE;
-	attributes.lpSecurityDescriptor = 0;
-	attributes.nLength = sizeof(attributes);
-	if (strstr(mode, "w+"))
-		creation = OPEN_ALWAYS;
+	{
+		handle = platform::open_file(name, "r+b");
+		if (handle == 0 && strstr(mode, "w+"))
+			handle = platform::open_file(name, "w+b");
+	}
 	else
-		creation = OPEN_EXISTING;
-	flags = FILE_ATTRIBUTE_NORMAL | FILE_FLAG_RANDOM_ACCESS;
-	template_file = 0;
-	handle = CreateFile(file_name, access, share_mode, &attributes, creation, flags, template_file);
-	if (handle == INVALID_HANDLE_VALUE)
+		handle = platform::open_file(name, "rb");
+	if (handle == 0)
 		return false;
 	m_state = k_file_open;
 	m_handle = handle;
@@ -56,55 +47,46 @@ bool t_os_file::open(char const* name, char const* mode)
 
 bool t_os_file::close()
 {
-	HANDLE handle = m_handle;
+	FILE* handle = m_handle;
 
 	if (m_state == k_file_open)
 	{
-		BOOL result = CloseHandle(handle);
-
-		if (!result)
+		if (fclose(handle) != 0)
 			return false;
 	}
 	m_state = k_file_closed;
-	m_handle = INVALID_HANDLE_VALUE;
+	m_handle = 0;
 	return true;
 }
 
 long t_os_file::filesize()
 {
-	HANDLE handle = m_handle;
-	DWORD  result = GetFileSize(handle, 0);
+	FILE* handle = m_handle;
+	long  position = ftell(handle);
+	long  result;
 
-	if (result == INVALID_FILE_SIZE)
+	if (fseek(handle, 0, SEEK_END) != 0)
 		return -1;
+	result = ftell(handle);
+	fseek(handle, position, SEEK_SET);
 	return result;
 }
 
 // As fseek: 0 when it succeeds. Any other origin than the three gives -1.
 long t_os_file::seek(long offset, int origin)
 {
-	HANDLE handle = m_handle;
-	LONG   distance = offset;
-	PLONG  high_distance = 0;
-	DWORD  method;
-	DWORD  result;
+	FILE* handle = m_handle;
 
 	switch (origin)
 	{
 	case SEEK_SET:
-		method = FILE_BEGIN;
-		break;
 	case SEEK_CUR:
-		method = FILE_CURRENT;
-		break;
 	case SEEK_END:
-		method = FILE_END;
 		break;
 	default:
 		return -1;
 	}
-	result = SetFilePointer(handle, distance, high_distance, method);
-	if (result == 0xffffffff)
+	if (fseek(handle, offset, origin) != 0)
 		return 1;
 	return 0;
 }
@@ -112,31 +94,19 @@ long t_os_file::seek(long offset, int origin)
 // Unlike fread both return the number of bytes, not of items.
 unsigned long t_os_file::read(void* data, unsigned long size, unsigned long count)
 {
-	HANDLE       handle = m_handle;
-	LPVOID       buffer = data;
-	DWORD        byte_count = size * count;
-	DWORD        bytes_read = 0;
-	LPOVERLAPPED overlapped = 0;
-	BOOL         result; // Never read: the caller gets the number of bytes
+	FILE* handle = m_handle;
 
-	result = ReadFile(handle, buffer, byte_count, &bytes_read, overlapped);
-	return bytes_read;
+	return fread(data, 1, size * count, handle);
 }
 
 unsigned long t_os_file::write(void const* data, unsigned long size, unsigned long count)
 {
-	HANDLE       handle = m_handle;
-	LPCVOID      buffer = data;
-	DWORD        byte_count = size * count;
-	DWORD        bytes_written = 0;
-	LPOVERLAPPED overlapped = 0;
-	BOOL         result; // Never read: the caller gets the number of bytes
+	FILE* handle = m_handle;
 
-	result = WriteFile(handle, buffer, byte_count, &bytes_written, overlapped);
-	return bytes_written;
+	return fwrite(data, 1, size * count, handle);
 }
 
-char* t_os_file::get_file_handle()
+FILE* t_os_file::get_file_handle()
 {
-	return static_cast<char*>(m_handle);
+	return m_handle;
 }

@@ -2,7 +2,7 @@
 #ifndef OS_FILE_H
 #define OS_FILE_H
 
-#include <windows.h>
+#include <stdio.h>
 
 #include "abstract_file.h"
 
@@ -18,10 +18,10 @@ public:
 	virtual long          seek(long offset, int origin);
 	virtual unsigned long read(void* data, unsigned long size, unsigned long count);
 	virtual unsigned long write(void const* data, unsigned long size, unsigned long count);
-	virtual char*         get_file_handle();
+	virtual FILE*         get_file_handle();
 
 private:
-	HANDLE m_handle;
+	FILE* m_handle;
 };
 
 #endif

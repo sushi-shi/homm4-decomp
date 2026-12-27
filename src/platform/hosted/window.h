@@ -9,11 +9,13 @@
 
 namespace platform::window
 {
-	// Reads the replay's script, if there is one, and starts SDL's video. A replay drives the game alone: the
-	// host's own mouse and keys are ignored, and a script that cannot be read stops the program. A record path
-	// names the file that keeps the input.
-	bool startup(std::string const& replay_path, std::string const& record_path,
-	             std::string const& screenshot_prefix);
+	// Starts SDL's video. A replay (HOMM4_INPUT_REPLAY) drives the game alone: the host's own mouse and keys are
+	// ignored, and a script that cannot be read stops the program. A record path names the file that keeps the
+	// input.
+	bool startup(std::string const& record_path, std::string const& screenshot_prefix);
+
+	// The date that the replay's script gives, if there is a replay and it has one.
+	std::optional<std::int64_t> replay_date();
 	void shutdown();
 
 	// Whether next_event has one. Takes in what the host and the replay have up to the clock's time, and the

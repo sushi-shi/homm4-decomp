@@ -7,14 +7,13 @@
 #include "screen_point.h"
 #include "screen_rect.h"
 
-struct IDirectDrawSurface7;
 template <class t_type> class t_shared_ptr;
 
 class t_paint_surface
 {
 public:
-	t_paint_surface(t_screen_point surface_origin, IDirectDrawSurface7* surface, t_screen_point window_origin,
-	                t_screen_rect const& screen_rect);
+	t_paint_surface(t_screen_point surface_origin, t_abstract_bitmap<unsigned short>* surface,
+	                t_screen_point window_origin, t_screen_rect const& screen_rect);
 	virtual ~t_paint_surface();
 
 	// Shows what has been painted.
@@ -50,7 +49,7 @@ public:
 	}
 
 protected:
-	IDirectDrawSurface7* m_surface;
+	t_abstract_bitmap<unsigned short>* m_surface; // what the player sees after the next copy to the screen
 	t_screen_point       m_window_origin;
 	t_screen_point       m_surface_origin;
 	bool                 m_is_changed; // someone has asked for the bitmap since it was shown

@@ -36,8 +36,8 @@
 
 #include <algorithm>
 #include <assert.h>
-#include <direct.h>
-#include <io.h>
+
+#include "platform/file.h"
 #include <string.h>
 
 extern t_bitmap_group_cache const k_new_map_bitmaps("dialog.new_game");
@@ -817,7 +817,7 @@ void t_new_map_dialog::create_controls()
 
 void t_new_map_dialog::read_directory(std::string const& path)
 {
-	long        handle;
+	platform::t_file_search* handle;
 	char const* extension;
 
 	{
@@ -828,15 +828,15 @@ void t_new_map_dialog::read_directory(std::string const& path)
 			m_folder += '\\';
 
 		std::vector<t_counted_ptr<t_new_map_file_info> > files;
-		_finddata_t                                      data;
+		platform::t_found_file                           data;
 
 		// The search is never closed.
-		handle = _findfirst("*.*", &data);
-		if (handle != -1)
+		handle = platform::find_first("*.*", data);
+		if (handle != 0)
 		{
 			do
 			{
-				if (data.attrib & _A_SUBDIR)
+				if (data.is_folder)
 				{
 					if (strcmp(data.name, ".") == 0)
 						continue;
@@ -867,9 +867,9 @@ void t_new_map_dialog::read_directory(std::string const& path)
 					if (header.get() != 0)
 						files.push_back(new t_campaign_file_info(data.name, header));
 				}
-			} while (_findnext(handle, &data) == 0);
+			} while (platform::find_next(handle, data));
 #if HOMM4_FIX_BUGS
-			_findclose(handle);
+			platform::close_find(handle);
 #endif
 		}
 		m_folder_entries.swap(files);
@@ -1046,9 +1046,9 @@ void t_new_map_dialog::file_double_clicked(int line)
 	{
 		std::string old_folder = get_current_folder();
 
-		_chdir(m_folder.c_str());
+		platform::change_folder(m_folder.c_str());
 		read_directory(m_folder_entries[index]->get_name());
-		_chdir(old_folder.c_str());
+		platform::change_folder(old_folder.c_str());
 		return;
 	}
 

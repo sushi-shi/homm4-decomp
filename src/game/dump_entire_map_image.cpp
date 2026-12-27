@@ -6,11 +6,11 @@
 #include <fstream>
 #include <memory>
 #include <string.h>
-#include <windows.h>
 
 #include "abstract_adventure_map.h"
 #include "convert_16_bit.h"
 #include "map_renderer.h"
+#include "platform/file.h"
 #include "streambuf_operators.h"
 #include "tile_size.h"
 
@@ -30,6 +30,35 @@ namespace
 		t_shared_ptr<t_memory_bitmap<unsigned short> > m_back_buffer;
 		t_map_renderer*                                m_map_renderer;
 	};
+
+	// The two headers of a bitmap file, as Windows declares them.
+#pragma pack(push, 2)
+	struct BITMAPFILEHEADER
+	{
+		unsigned short bfType;
+		unsigned int   bfSize;
+		unsigned short bfReserved1;
+		unsigned short bfReserved2;
+		unsigned int   bfOffBits;
+	};
+#pragma pack(pop)
+
+	struct BITMAPINFOHEADER
+	{
+		unsigned int   biSize;
+		int            biWidth;
+		int            biHeight;
+		unsigned short biPlanes;
+		unsigned short biBitCount;
+		unsigned int   biCompression;
+		unsigned int   biSizeImage;
+		int            biXPelsPerMeter;
+		int            biYPelsPerMeter;
+		unsigned int   biClrUsed;
+		unsigned int   biClrImportant;
+	};
+
+	int const BI_RGB = 0;
 
 	char const k_file_name[] = "entire_map.bmp";
 	int const  k_top_margin = 255; // The picture begins this far above the map, because high ground is drawn there.
@@ -113,7 +142,7 @@ namespace
 	{
 		std::filebuf file;
 
-		if (file.open(k_file_name, std::ios::out | std::ios::binary) != 0)
+		if (file.open(platform::file_to_write(k_file_name).c_str(), std::ios::out | std::ios::binary) != 0)
 			write_bitmap(file, bitmap);
 	}
 }

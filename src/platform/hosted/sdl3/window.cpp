@@ -683,6 +683,31 @@ namespace
 		return true;
 	}
 
+	// The script that HOMM4_INPUT_REPLAY names, read when it is first asked for: the game asks for the date before
+	// the program's main runs.
+	struct t_script
+	{
+		std::vector<t_replay_action> actions;
+		std::string                  error;
+	};
+
+	t_script const& script_of_replay()
+	{
+		static t_script const script = [] {
+			t_script          result;
+			std::string const path = host::environment("HOMM4_INPUT_REPLAY");
+			std::string       text;
+
+			if (!read_file(path, text))
+				result.error = "cannot read " + path;
+			else if (!parse_replay(text, result.actions, result.error))
+				result.error = path + ": " + result.error;
+			return result;
+		}();
+
+		return script;
+	}
+
 	// The header of a 24-bit BMP of the screen's size.
 	void bmp_header(unsigned char* header)
 	{
@@ -751,32 +776,21 @@ namespace
 	std::uint64_t       g_last_present = 0;
 }
 
-bool startup(std::string const& replay_path, std::string const& record_path, std::string const& screenshot_prefix)
+bool startup(std::string const& record_path, std::string const& screenshot_prefix)
 {
 	g_shot_prefix = screenshot_prefix;
 	g_replay_start = host::clock_unread();
-	if (!replay_path.empty())
+	if (host::unattended())
 	{
-		std::string text;
-		std::string error;
-		t_replay    replay;
+		t_script const& script = script_of_replay();
 
-		if (!read_file(replay_path, text))
+		if (!script.error.empty())
 		{
-			host::log("HOMM4_INPUT_REPLAY: cannot read %s", replay_path.c_str());
+			host::log("HOMM4_INPUT_REPLAY: %s", script.error.c_str());
 			return false;
 		}
-		if (!parse_replay(text, replay.actions, error))
-		{
-			host::log("HOMM4_INPUT_REPLAY %s: %s", replay_path.c_str(), error.c_str());
-			return false;
-		}
-		for (t_replay_action const& action : replay.actions)
-		{
-			if (action.kind == t_kind::date)
-				host::set_start_date(action.amount);
-		}
-		g_replay = std::move(replay);
+		g_replay.emplace();
+		g_replay->actions = script.actions;
 	}
 	if (!record_path.empty())
 	{
@@ -837,6 +851,16 @@ void shutdown()
 	if (g_sdl_video)
 		SDL_Quit();
 	g_sdl_video = false;
+}
+
+std::optional<std::int64_t> replay_date()
+{
+	for (t_replay_action const& action : script_of_replay().actions)
+	{
+		if (action.kind == t_kind::date)
+			return action.amount;
+	}
+	return std::nullopt;
 }
 
 bool has_event()

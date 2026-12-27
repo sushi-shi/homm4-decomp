@@ -7,6 +7,10 @@
 #   -fno-delete-null-pointer-checks     a member function may be called on no object and ask whether `this` is null
 #   -ffp-eval-method=double             float expressions are computed as double, as on the x87 at 53 bits,
 #   -ffp-contract=off                   and no multiplication is fused with an addition
+#   -fno-strict-return                  a function that ends without a return, after a switch over all the values it
+#                                       knows, returns something and does not run on into the next function
+#   -ftrivial-auto-var-init=zero        a local that is read before it is set is zero in every run
+#   -fno-operator-names                 `and`, `or` and `not` are names of functions of the game
 #   no fortify, no stack protector      the game was built without them, and they stop the program where a reader of
 #                                       the original writes past a buffer into the next field
 function(heroes4_game target)
@@ -18,6 +22,7 @@ function(heroes4_game target)
   target_compile_options(${target} PRIVATE
     -fsigned-char -fwrapv -fno-strict-aliasing -fno-delete-null-pointer-checks
     -ffp-eval-method=double -ffp-contract=off
+    -fno-strict-return -ftrivial-auto-var-init=zero -fno-operator-names
     -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0 -fno-stack-protector
     ${HOMM4_PLATFORM_CXX})
   target_link_libraries(${target} PRIVATE platform zlib)

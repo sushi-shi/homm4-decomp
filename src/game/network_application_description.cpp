@@ -2,45 +2,20 @@
 
 #include "network_application_description.h"
 
-#include <algorithm>
-#include <dplay8.h>
 #include <stddef.h>
 #include <string.h>
 
-#include "get_application_guid.h"
-
-void t_network_application_description::initialize(bool can_migrate_host)
-{
-	if (m_description.get() == 0)
-		m_description.reset(new char[sizeof(DPN_APPLICATION_DESC)]);
-	memset(m_description.get(), 0, sizeof(DPN_APPLICATION_DESC));
-	get_description()->dwSize = sizeof(DPN_APPLICATION_DESC);
-	get_description()->dwFlags = can_migrate_host ? DPNSESSION_MIGRATE_HOST : 0;
-	get_description()->guidApplication = get_application_guid();
-}
-
 t_network_application_description::t_network_application_description(bool can_migrate_host)
 {
-	initialize(can_migrate_host);
+	m_can_migrate_host = can_migrate_host;
+	m_max_players = 0;
 }
 
 t_network_application_description::t_network_application_description(std::string const& name, bool can_migrate_host)
 {
-	initialize(can_migrate_host);
-
-	int length = name.length();
-
-	m_name.reset(new unsigned short[length + 1]);
-	std::copy(name.begin(), name.end(), m_name.get());
-	m_name[length] = 0;
-	get_description()->pwszSessionName = m_name.get();
-}
-
-t_network_application_description::t_network_application_description(unsigned long size)
-{
-	m_description.reset(new char[size]);
-	memset(m_description.get(), 0, size);
-	get_description()->dwSize = sizeof(DPN_APPLICATION_DESC);
+	m_can_migrate_host = can_migrate_host;
+	m_max_players = 0;
+	m_name = name;
 }
 
 void t_network_application_description::set_application_data(std::string const& map_name, std::string const& map_description,
@@ -58,35 +33,20 @@ void t_network_application_description::set_application_data(std::string const& 
 	data->expansion = expansion;
 	strcpy(data->text, map_name.c_str());
 	strcpy(data->text + name_size, map_description.c_str());
-	get_description()->pvApplicationReservedData = m_application_data.get();
-	get_description()->dwApplicationReservedDataSize = size;
 	data->is_started = false;
 }
 
 void t_network_application_description::set_password(std::string const& password)
 {
-	int length = password.length();
-
-	m_password.reset(new unsigned short[length + 1]);
-	std::copy(password.begin(), password.end(), m_password.get());
-	m_password[length] = 0;
-	get_description()->pwszPassword = m_password.get();
-	get_description()->dwFlags |= DPNSESSION_REQUIREPASSWORD;
+	m_password = password;
 }
 
 void t_network_application_description::set_max_players(int max_players)
 {
-	get_description()->dwMaxPlayers = max_players;
+	m_max_players = max_players;
 }
 
 t_network_application_data* t_network_application_description::get_application_data() const
 {
-	if (m_description.get() == 0)
-		return 0;
-	return static_cast<t_network_application_data*>(get_description()->pvApplicationReservedData);
-}
-
-DPN_APPLICATION_DESC* t_network_application_description::get_description() const
-{
-	return reinterpret_cast<DPN_APPLICATION_DESC*>(m_description.get());
+	return reinterpret_cast<t_network_application_data*>(m_application_data.get());
 }

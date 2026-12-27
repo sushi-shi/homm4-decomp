@@ -2,7 +2,6 @@
 
 #include "main_menu.h"
 
-#include <dplay8.h>
 #include <fstream>
 #include <map>
 #include <stdlib.h>
@@ -54,6 +53,8 @@
 #include "network_game_info.h"
 #include "network_manager.h"
 #include "network_message.h"
+#include "network_peer.h"
+#include "platform/file.h"
 #include "network_player_map.h"
 #include "network_setup.h"
 #include "new_map_dialog.h"
@@ -997,7 +998,7 @@ t_counted_ptr<t_adventure_map> read_saved_game_file(t_window* parent, t_saved_ga
 {
 	std::filebuf file;
 
-	if (file.open(file_name.c_str(), std::ios_base::in | std::ios_base::binary) == 0)
+	if (file.open(platform::file_to_read(file_name.c_str()).c_str(), std::ios_base::in | std::ios_base::binary) == 0)
 	{
 		file_open_failure(file_name);
 		return 0;
@@ -1767,7 +1768,7 @@ bool t_main_menu::net_async_connected(long result)
 			m_message_dialog->close_click_result(0, k_result_connected);
 		else
 			m_message_dialog->close_click_result(
-				0, result == DPNERR_INVALIDPASSWORD ? k_result_invalid_password : k_result_failed);
+				0, result == k_network_invalid_password ? k_result_invalid_password : k_result_failed);
 	}
 	return true;
 }

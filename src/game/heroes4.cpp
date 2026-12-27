@@ -32,10 +32,11 @@
 #include "windows_game.h"
 
 #include <algorithm>
-#include <direct.h>
 #include <iostream>
 #include <stdlib.h>
-#include <windows.h>
+
+#include "platform/file.h"
+#include "platform/settings.h"
 
 t_button_cache g_large_button("large_button");
 t_button_cache g_ok_button("button.ok");
@@ -162,33 +163,18 @@ void t_game::initialize()
 	enable_menu_item(k_menu_new_game, false);
 	enable_menu_item(k_menu_load_game, false);
 	enable_menu_item(k_menu_save_game, false);
-	if (_chdir("data") != 0)
+	if (!platform::change_folder("data"))
 	{
-		HKEY          key;
-		char          buffer[400];
-		unsigned long size;
-		unsigned long type;
-		long          result;
-		char const*   name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
+		std::string buffer;
+		char const* name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
 
-		result = RegOpenKeyEx(HKEY_LOCAL_MACHINE, name, 0, KEY_READ, &key);
-		if (result != ERROR_SUCCESS)
+		if (!platform::read_setting(platform::k_settings_computer, name, "apppath", buffer))
 			exit(1);
-
-		size = 390;
-
-		result = RegQueryValueEx(key, "apppath", 0, &type, reinterpret_cast<unsigned char*>(buffer), &size);
-
-		RegCloseKey(key);
-		if (result != ERROR_SUCCESS)
-			exit(1);
-		if (type != REG_SZ)
-			exit(1);
-		if (_chdir(buffer) != 0)
+		if (!platform::change_folder(buffer.c_str()))
 			exit(1);
 	}
 	else
-		_chdir("..");
+		platform::change_folder("..");
 
 	bool has_storm = get_installed_expansion() >= 1;
 	bool has_x2 = get_installed_expansion() >= 2;
@@ -302,7 +288,6 @@ void t_game::initialize()
 	if (desktop_size.x <= width)
 		full_screen = 1;
 	set_resolution(width, height, false, full_screen != 0);
-	initialize_platform();
 
 	t_sound_cache music = get_music_playing();
 

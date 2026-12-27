@@ -39,9 +39,6 @@ from homm4.core.post_link import VIEW
 from homm4.core.project import ROOT, sources
 
 OUTPUT = ROOT / image_path("build/gen/symbol_names.tsv")
-#: A deleting destructor, and what only one for arrays has: test bl, 2.
-DELETING = re.compile(r"\?\?_E.*@@[A-Z]AEPAXI@Z$")
-ARRAYS = re.compile(rb"\xf6(?:[\xc0-\xc7]|\x44\x24.)\x02", re.S)
 #: How a member's name spells its access: private, protected, public virtual.
 ACCESS = re.compile(r"@@([EMU])(?=[A-D]E)")
 #: How a DLL names a __stdcall function that it exports without a .def file: _AIL_startup@0.
@@ -81,12 +78,6 @@ def thunk(name: str, code: bytes) -> str | None:
     table = "PPPPPPPM@" if by_table else ""
     result, count = ACCESS.subn(lambda match: f"@@{access[match[1]]}{table}{encoded(change)}", name, count=1)
     return result if count else None
-
-
-def destructor(name: str, code: bytes) -> str:
-    """`??_E`, the deleting destructor for arrays, is mostly a second name of `??_G`, the one for
-    a single object. The debug map lists both, and homm4-symbols may keep either."""
-    return "??_G" + name[4:] if DELETING.match(name) and not ARRAYS.search(code) else name
 
 
 class Names:
@@ -185,7 +176,7 @@ def main(argv: list[str] | None = None) -> int:
         elif not re.match(r"[?_@](?!_[a-z]+call )", text) or name.kind == "init":
             text = None                     # a description, or a name of homm4-symbols' own
         elif rva in functions:
-            text = destructor(text, image.read(rva, functions[rva].size))
+            text = placements.destructor(text, image.read(rva, functions[rva].size))
         if text is None:
             untranslated += 1
         else:

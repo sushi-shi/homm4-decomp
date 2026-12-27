@@ -10,12 +10,14 @@
 // The status is 1 if anything failed, and the last lines count the failures of each kind. The two hashes are for
 // comparing one system's decoders with another's.
 #include "platform/movie.h"
+#include "platform/runtime.h"
 #include "platform/sound.h"
 
 #include "film.h"
 #include "host.h"
 
-#include <zlib.h>
+// The game's own zlib.
+#include "zlib.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -25,8 +27,6 @@
 #include <map>
 #include <string>
 #include <vector>
-
-#include <strings.h>
 
 namespace
 {
@@ -336,7 +336,7 @@ namespace
 
 	bool begins_with(std::string const& name, char const* kind)
 	{
-		return strncasecmp(name.c_str(), kind, strlen(kind)) == 0;
+		return platform::strnicmp(name.c_str(), kind, strlen(kind)) == 0;
 	}
 
 	void check_archive(fs::path const& path, t_totals& totals)
@@ -384,10 +384,10 @@ int main(int argument_count, char** arguments)
 	// The archives are in the folder Data, whatever the case of the names.
 	for (fs::directory_entry const& folder : fs::directory_iterator(arguments[1]))
 	{
-		if (!folder.is_directory() || strcasecmp(folder.path().filename().c_str(), "data") != 0)
+		if (!folder.is_directory() || platform::stricmp(folder.path().filename().c_str(), "data") != 0)
 			continue;
 		for (fs::directory_entry const& entry : fs::directory_iterator(folder.path()))
-			if (strcasecmp(entry.path().extension().c_str(), ".h4r") == 0)
+			if (platform::stricmp(entry.path().extension().c_str(), ".h4r") == 0)
 				archives.push_back(entry.path());
 	}
 	std::sort(archives.begin(), archives.end());

@@ -189,23 +189,64 @@ session folder.
 The game mixes nothing itself. It gives each sound a DirectSound buffer,
 fills it with samples (from a WAV, or from MP3 data through Miles'
 decoder), plays it once or in a loop and asks for its position to refill
-the half that was played. The platform has the same kind of buffer, and a
-mixer that plays all buffers through SDL at 44.1 kHz. A buffer's position
-is reckoned from the game's clock, not from what the host has played, so
-the game does the same thing whether or not anyone listens. Volumes are
-hundredths of a decibel as in DirectSound. `HOMM4_AUDIO_RENDER` writes the
-mix to a WAV file instead of a device. FFmpeg's MP3 decoder stands where
-Miles' was; its samples may differ in the last bit, and the game never
-reads them back.
+the half that was played. The platform has the same kind of buffer
+(`sound.cpp`), and a mixer that plays all buffers at 44.1 kHz in integer
+arithmetic. Volumes and the balance are hundredths of a decibel as in
+DirectSound.
+
+A buffer that plays is in two places. The game is told where it is by the
+game's clock, whether or not anyone listens, so a replay is the same every
+time. The device (`sdl3/audio.cpp`) asks for the mix block by block and
+hears a buffer from the next block on, at its own pace; nothing is queued
+ahead. What the game writes over before the device has played it is kept
+for the device. The device never plays on into what was not written
+again: there it is silent, and goes on where the game is when the game
+writes. A music buffer holds 4 s and is refilled by halves by the game's
+thread four times a second, so a stretch of about 1.7 s in which that
+thread gets no turn is not heard. `HOMM4_AUDIO_RENDER` names a WAV file
+that takes the mix instead of a device, written up to the game's clock at
+every call of the game's sound.
+
+FFmpeg's MP3 decoder stands where Miles' was: the one that computes in
+integers, which gives the same samples on every system. It gives the
+samples as the data hold them, as the original does: the game asks Miles'
+decoder for the header's format by names that decoder does not have. One
+sound, `sound.Dialogue.View_World`, holds one channel under a header of
+two and plays twice as fast in both. The headers of 83 of the 144 MP3
+sounds are one to three frames (26 to 78 ms) shorter than their data; the
+game plays the length of the header. Whether Miles' decoder leaves those
+frames out at the start or the end is not known, so the port may be up to
+78 ms ahead of the original there.
 
 ### Films
 
 `t_bink_wrapper` opens a film at its place in a resource file. FFmpeg's
-Bink demuxer and decoder read it from there, with the arithmetic of
-`binkw32.dll` for the colours and Bink's own schedule on the game's clock
-(Heroes III's port has both, checked against the original pictures). The
-film's sound is a buffer of the mixer; a film with several sound tracks
-plays the one the game selects.
+Bink reader and decoders read it from there, in the game's own task as the
+game asks for each picture (`ffmpeg/bink.cpp`), so the same code serves
+the browser. A picture is due on Bink's schedule on the game's clock
+(`movie.cpp`): the clock starts with the first picture, a film with sound
+that is late shows its pictures one after another until it has caught up,
+a silent one starts its clock again when it is more than two pictures
+late. The pictures become 5:6:5 pixels with the arithmetic that Heroes
+III's port took from its `binkw32.dll`; it is not yet compared with the
+library of this game. The whole picture counts as changed.
+
+The film's sound is a buffer of the mixer. The file has the sound of each
+picture in front of it and 0.78 s more from the start on, so decoding a
+picture brings the sound that plays with and after it; what is decoded
+after its time is left out. A round of a looping film is cut to the
+length of its pictures, which its sound exceeds by 7 to 40 ms. Bink's
+sound is decoded in floating point and may differ in the last bit between
+systems. A film with several sound tracks plays the one the game selects.
+
+`tests/sound_files.cpp` decodes every sound, MP3 and film of an installed
+game through these and counts each kind of failure: 917 sounds, 144 of
+MP3 data and 22 films with 7,381 pictures in the nine archives of
+Complete 3.0, none failing.
+
+Still to do here: a test that plays through the game's own classes under
+a replay and compares two runs of the mix; the browser build of this
+folder; the comparison of the colours with this game's `binkw32.dll`.
 
 ### Network
 

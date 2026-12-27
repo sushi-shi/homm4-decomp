@@ -19,6 +19,7 @@
 #define IDD_LINKED_OBJECT_PROPERTIES                 360
 #define IDD_OWNABLE_OWNER                            383
 #define IDD_LINKED_OBJECT_LINK                       392
+#define IDD_PATROL_INFO                              400
 
 #define IDC_OWNER_NO_PLAYER                          1020
 #define IDC_OWNER_RED                                1021
@@ -29,6 +30,15 @@
 #define IDC_OWNER_TEAL                               1026
 #define IDC_NAME                                     1028
 #define IDC_PANE                                     1041
+#define IDC_PATROL_GUARD                             1093
+#define IDC_PATROL_WANDER                            1094
+#define IDC_PATROL_RADIUS_SLIDER                     1095
+#define IDC_PATROL_RADIUS                            1096
+#define IDC_PATROL_MIN_RADIUS                        1097
+#define IDC_PATROL_MAX_RADIUS                        1098
+#define IDC_CUSTOM_PATROL                            1099
+#define IDC_PATROL_TYPE_LABEL                        1100
+#define IDC_PATROL_RADIUS_LABEL                      1101
 #define IDC_RANDOM_NAME                              1182
 #define IDC_CUSTOM_NAME                              1183
 #define IDC_DELETION_MARKER_NAME                     1185

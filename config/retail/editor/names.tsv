@@ -9,3 +9,4 @@ rva	kind	unit	name
 0x11d8f0	function	edit_gateway	?GetMessageMap@t_gateway_properties_dialog@?%C:\Work\campaign_editor\edit_gateway.cpp456826267@@MBEPBUAFX_MSGMAP@@XZ
 0x132d10	function	edit_sign	?GetMessageMap@t_sign_properties_dialog@?%C:\Work\campaign_editor\edit_sign.cpp150149474@@MBEPBUAFX_MSGMAP@@XZ
 0x1ca640	function	linked_object_link_pane	?GetMessageMap@t_linked_object_link_pane@@MBEPBUAFX_MSGMAP@@XZ
+0x215dc0	function	patrol_info_pane	?GetMessageMap@t_patrol_info_pane@@MBEPBUAFX_MSGMAP@@XZ

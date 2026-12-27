@@ -609,6 +609,11 @@ source = "src/campaign_editor/ownable_owner_pane.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "patrol_info_pane"
+source = "src/campaign_editor/patrol_info_pane.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "player_color"
 source = "src/game/player_color.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

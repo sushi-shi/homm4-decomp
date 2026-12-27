@@ -2,11 +2,12 @@
 
 #include "sequence_loader.h"
 
-// Retail bug: nobody stops the thread before. Only the destructor of t_thread does, when the queue,
-// the locks and the signal are gone already and the thread may still use them. It is nearly always
-// asleep in the signal then, so it goes well.
+// The original did not stop the thread here. Only the destructor of t_thread did, when the queue, the
+// locks and the signal were gone already. There the thread was nearly always asleep and all went well.
+// Here it wakes to look at the signal, and a fight that came out of a saved game ended with a crash.
 t_sequence_loader::~t_sequence_loader()
 {
+	stop(true);
 }
 
 void t_sequence_loader::add(t_abstract_cache<t_actor_sequence> const& cache)

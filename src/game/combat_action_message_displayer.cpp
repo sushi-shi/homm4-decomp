@@ -23,7 +23,9 @@ void t_combat_action_message_displayer::display_action_message(t_combat_action_m
 
 	t_combat_window* window = m_battlefield.get_combat_window();
 
-	window->display_creature_action(*this, message);
+	// While a saved fight is read there is no window yet, and the message is empty.
+	if (window != 0)
+		window->display_creature_action(*this, message);
 	m_is_displayed = true;
 }
 

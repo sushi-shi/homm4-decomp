@@ -214,6 +214,11 @@ source = "src/game/cache_base.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "campaign_editor_strings"
+source = "src/campaign_editor/campaign_editor_strings.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "campaign_position_choice"
 source = "src/game/campaign_position_choice.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

@@ -55,6 +55,7 @@ backwards:
 
 | Evidence | What it means |
 | --- | --- |
+| `claim` | A function of the editor's own sources stands where its `VA` line or `names.tsv` says. It has no row; what it refers to has. |
 | `body` | Outside of its relocated fields the function has the bytes of exactly one function of the editor. One that fits several places is placed in its own unit if only one of them lies there. |
 | `table` | The initializers of a unit stand in the editor's table of initializers in the order of our object. |
 | `referent` | A field of a placed piece refers to the name: the editor's bytes in that field give the address. Every field has one voice, and a place needs more voices than any other. Only a piece whose other bytes the editor has is asked. |
@@ -69,6 +70,28 @@ for byte wherever it was placed.
 
 A function of a shared source that only the editor has, or that it compiled from another text, gets a row in
 `config/retail/editor/placements-by-hand.tsv` (`rva size kind name unit`), which goes before the derived table. `include/game/va.h` is read by every unit of the game, so it gets no macro for this.
+
+## A unit of the editor's own
+
+`listbox_with_delete_handler` is the example: one source, one header, three functions.
+
+1. The object has a row in `config/retail/editor/link-order.tsv`; its name is the unit's name.
+2. The source goes to `src/campaign_editor/<unit>.cpp`, its header to `include/campaign_editor/`. The first line is
+   `#include "stdafx.h"`: MFC's headers, `<string>` and `va.h`. Headers of the game are included by their bare names,
+   `#include "handler.h"`: the compiler sees all four folders as one.
+3. A row in `config/units.editor.toml`, in the alphabet: `unit`, `source` and `flags = "editor_own_o2_ob2_mt_gx_gr"`. These are
+   the flags of the shared units, `/Gr` among them, and `stdafx.h` precompiled (`stdafx` is the unit that makes it). MFC's headers
+   are found by `toolchain_includes` of that file.
+4. Above each function stands `VA(0x005cb000, 0x27)`: address and size in the editor, as
+   `config/retail/editor/functions.tsv` has them. A function that a macro of MFC writes cannot carry a line, `GetMessageMap` of
+   `BEGIN_MESSAGE_MAP`: it gets a row in `config/retail/editor/names.tsv` (`rva kind unit name`, the name as the compiler
+   decorates it; the build's `extra` findings spell it).
+5. `homm4 --image editor build --fast <unit>` compiles and compares. `unnamed: ... has no address` are the things the functions
+   refer to: `homm4 --image editor placements --write` names them from the functions that are claimed and exact (functions of
+   MFC, `messageMap`, variables), then the build again.
+
+What is chosen and not proven says so in the files: the name `stdafx.h`, what it includes, and that own units read it precompiled.
+The trial unit comes out the same with and without the precompiled header.
 
 ## The census of another image
 

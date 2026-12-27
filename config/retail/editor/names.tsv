@@ -1,0 +1,5 @@
+# Names found by hand that no source line can claim: in the editor these are the functions that a macro of MFC writes,
+# GetMessageMap of BEGIN_MESSAGE_MAP. What stands in src/campaign_editor is claimed there, with VA(address, size).
+# unit: the unit of a static, or `-` for a name that every unit may use.
+rva	kind	unit	name
+0x1caff0	function	-	?GetMessageMap@t_listbox_with_delete_handler@@MBEPBUAFX_MSGMAP@@XZ

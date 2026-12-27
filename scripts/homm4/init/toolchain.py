@@ -67,12 +67,7 @@ def create_prefix(force: bool) -> None:
         log("creating build/wineprefix")
         wine.run(["wineboot", "--init"], cwd=ROOT, outputs=[wine.PREFIX / "drive_c/windows/system.ini"])
         wine.server("-k")            # it saves the registry and leaves; waiting for it takes its 60 idle seconds
-    for name, place in wine.links().items():
-        link = wine.PREFIX / "drive_c" / name
-        link.parent.mkdir(parents=True, exist_ok=True)
-        if not (link.is_symlink() and link.readlink() == place):
-            link.unlink(missing_ok=True)
-            link.symlink_to(place)
+    wine.link()
 
 
 def build_number(obj: bytes) -> int | None:

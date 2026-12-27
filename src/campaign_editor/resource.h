@@ -1,6 +1,6 @@
-// The numbers of the editor's own commands. The names are ours: the original header is lost. A command of a menu has the name
-// of its item; the commands of MFC's own range have MFC's names, from afxres.h. Dialogs and controls still stand as numbers in
-// the script.
+// The numbers of the editor's own commands. The names are ours: the original header is lost. A
+// command of a menu has the name of its item; the commands of MFC's own range have MFC's names,
+// from afxres.h. Dialogs and controls still stand as numbers in the script.
 #ifndef RESOURCE_H
 #define RESOURCE_H
 

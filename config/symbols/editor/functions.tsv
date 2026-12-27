@@ -13546,7 +13546,7 @@ rva	tier	kind	unit	name	proof
 0x2378c0	B	ordinary	standard_c_file	?read@t_standard_c_file@@UAEKPAXKK@Z	shared with the game: our source gives its bytes with the editor's flags; 2 of our functions have this code
 0x2378f0	B	ordinary	standard_c_file	?read@t_standard_c_file@@UAEKPAXKK@Z	shared with the game: our source gives its bytes with the editor's flags; 2 of our functions have this code
 0x237920	A	init	standard_c_file	standard_c_file$tinit1	the table of initializers; of template statics
-0x237940	A	init	unit_237940	unit_237940$tinit1	the table of initializers; of template statics
+0x237940	A	init	stdafx	stdafx$tinit1	the table of initializers; of template statics
 0x237960	C	ordinary	streambuf_operators	?what@t_streambuf_read_failure@@UBEPBDXZ	shared with the game: the same code as its function, a short one
 0x237970	A	ordinary	streambuf_operators	?read_string16@@YA_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	shared with the game: our source gives its bytes with the editor's flags
 0x237b50	B	init	streambuf_operators	streambuf_operators$tinit	shared with the game: the same code as its function

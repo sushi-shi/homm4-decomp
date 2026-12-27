@@ -2170,6 +2170,7 @@ rva	size	kind	name	unit	evidence
 0x1ca5c0	0x20	function	_$E36	keyword_replacer	body
 0x1ca5e0	0x31	function	?get_link_type@@YI?AW4t_random_object_link_type@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	-	body
 0x1ca620	0x20	function	_$E19	link_type	body
+0x1cb030	0x20	function	_$E212	listbox_with_delete_handler	body
 0x1cb490	0x15a	function	??0?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@QAE@ABV0@@Z	-	referent
 0x1cb5f0	0x8	function	??1t_directory_changer@@QAE@XZ	-	referent
 0x1d0510	0xad	function	??0?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@QAE@XZ	-	referent
@@ -3213,6 +3214,7 @@ rva	size	kind	name	unit	evidence
 0x2378c0	0x29	function	?read@t_standard_c_file@@UAEKPAXKK@Z	-	referent
 0x2378f0	0x29	function	?write@t_standard_c_file@@UAEKPBXKK@Z	-	referent
 0x237920	0x20	function	_$E19	standard_c_file	body
+0x237940	0x20	function	_$E210	stdafx	body
 0x237960	0x6	function	?what@t_streambuf_read_failure@@UBEPBDXZ	-	referent
 0x237960	0x6	function	?what@t_streambuf_write_failure@@UBEPBDXZ	-	referent
 0x237970	0x1d7	function	?read_string16@@YI_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	-	body
@@ -3721,6 +3723,7 @@ rva	size	kind	name	unit	evidence
 0x275e50	0x43	function	??1Init@ios_base@std@@QAE@XZ	-	referent
 0x276216	0x181	function	??0_Winit@std@@QAE@XZ	-	referent
 0x276397	0x43	function	??1_Winit@std@@QAE@XZ	-	referent
+0x2bf494	0x27	function	?Default@CWnd@@IAEJXZ	-	referent
 0x31e0d4	0x0	data	__imp__CreateDIBSection@24	-	referent
 0x31e280	0x0	data	__imp__CreateEventA@16	-	referent
 0x31e284	0x0	data	__imp__WriteFile@20	-	referent
@@ -3897,6 +3900,8 @@ rva	size	kind	name	unit	evidence
 0x346af4	0x0	data	??_7t_idle_processor@@6B@	-	referent
 0x346b0c	0x0	data	??_7t_image_sequence@@6B@	-	referent
 0x346b28	0x0	data	?k_link_type_keyword@@3QBQBDB	-	referent
+0x346c90	0x0	data	?messageMap@t_listbox_with_delete_handler@@1UAFX_MSGMAP@@B	-	referent
+0x346c98	0x0	data	?_messageEntries@t_listbox_with_delete_handler@@0QBUAFX_MSGMAP_ENTRY@@B	-	referent
 0x347280	0x0	data	??_7?$t_constructor_failure@Vt_directory_changer@@Vruntime_error@std@@@@6B@	-	referent
 0x3476b4	0x0	data	??_7t_shroud_bitmap@?%c:\work\campaign_editor\map_renderer.cpp@@6Bt_pixel_mask_viewer@@@	-	referent
 0x3476c0	0x0	data	??_7t_shroud_bitmap@?%c:\work\campaign_editor\map_renderer.cpp@@6B?$t_memory_bitmap@G@@@	-	referent
@@ -4063,6 +4068,7 @@ rva	size	kind	name	unit	evidence
 0x34cb48	0x0	data	??_7t_underlay_adv_object_subimage_24@@6B@	-	referent
 0x34cb60	0x0	data	??_7t_underlay_adv_object_image@@6B@	-	referent
 0x34cbb4	0x0	data	??_7t_underlay_adv_object_subimage@@6B@	-	referent
+0x34de48	0x0	data	?messageMap@CWnd@@1UAFX_MSGMAP@@B	-	referent
 0x35294c	0x0	data	??_7type_info@@6B@	-	referent
 0x3547d0	0x0	data	?_Fpz@std@@3_JB	-	referent
 0x35c590	0x0	data	??_R4?$t_conversion_cache_data@Vt_animation_24@@Vt_animation@@@@6Bt_abstract_resource_cache_base@@@	-	referent

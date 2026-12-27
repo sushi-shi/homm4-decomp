@@ -9311,10 +9311,10 @@ rva	tier	kind	unit	name	proof
 0x172330	B	inline	editor_coliseum	?$t_editor_adv_object_type_factory@Vt_editor_coliseum::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x172420	B	inline	editor_coliseum	?$t_editor_adv_object_type_factory@Vt_editor_coliseum::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x172510	A	init	editor_coliseum	editor_coliseum$tinit1	the table of initializers; of template statics
-0x172530	A	ordinary	editor_conservatory	t_editor_coliseum::{deleting destructor}	type information: a slot of its table
-0x172540	A	inline	editor_conservatory	t_editor_coliseum::{deleting destructor}	type information: a slot of its table
-0x172570	-	inline	editor_conservatory	-	-
-0x1725c0	B	ordinary	editor_conservatory	t_editor_coliseum::virtual_5_at_20	type information: slot 5 of the table at offset 20; the member's name is ours
+0x172530	A	ordinary	editor_coliseum	t_editor_coliseum::{deleting destructor}	type information: a slot of its table
+0x172540	A	inline	editor_coliseum	t_editor_coliseum::{deleting destructor}	type information: a slot of its table
+0x172570	-	inline	editor_coliseum	-	-
+0x1725c0	B	ordinary	editor_coliseum	t_editor_coliseum::virtual_5_at_20	type information: slot 5 of the table at offset 20; the member's name is ours
 0x1725d0	A	init	editor_conservatory	editor_conservatory$init1	the table of initializers
 0x1725f0	-	init	editor_conservatory	-	-
 0x172600	-	init	editor_conservatory	-	-

@@ -319,6 +319,11 @@ source = "src/campaign_editor/editor_coliseum.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_conservatory"
+source = "src/campaign_editor/editor_conservatory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_continuous_event"
 source = "src/campaign_editor/editor_continuous_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

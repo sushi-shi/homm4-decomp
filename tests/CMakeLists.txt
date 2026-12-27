@@ -17,6 +17,10 @@ target_link_libraries(homm4_window PRIVATE platform)
 heroes4_port(homm4_window)
 heroes4_program(homm4_window)
 
+# What the game's options promise about numbers with a point: checked when this file compiles, with those options.
+add_library(homm4_float_types OBJECT float_types.cpp)
+heroes4_game(homm4_float_types)
+
 # A page's programs run in a browser, which the browser's own test starts.
 if(HOMM4_PLATFORM STREQUAL "web")
   return()

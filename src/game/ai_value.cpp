@@ -1060,7 +1060,7 @@ float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army
 
 float ai_value_of_generic_damage_spell_amount(t_hero const* hero, i32 amount)
 {
-	float value = sqrt(float(amount * 2 * hero->ai_get_total_defense()));
+	float value = sqrt(double(float(amount * 2 * hero->ai_get_total_defense())));
 
 	return value - hero->ai_value();
 }
@@ -1112,7 +1112,7 @@ float ai_value_of_generic_healing_spell(t_hero const* hero, t_spell spell, t_cre
 	if (amount > most_hit_points)
 		amount = most_hit_points;
 
-	float value = sqrt(float((best->ai_get_total_offense(false) + amount) * best->ai_get_total_defense(false)));
+	float value = sqrt(double(float((best->ai_get_total_offense(false) + amount) * best->ai_get_total_defense(false))));
 
 	return value - best->ai_value();
 }
@@ -1135,7 +1135,7 @@ float ai_value_of_generic_mass_healing_spell(t_hero const* hero, t_spell spell, 
 		else
 			healing = hit_points;
 
-		float value = sqrt(float((stack.ai_get_total_offense(false) + amount) * stack.ai_get_total_defense(false)));
+		float value = sqrt(double(float((stack.ai_get_total_offense(false) + amount) * stack.ai_get_total_defense(false))));
 
 		result += value - stack.ai_value();
 	}

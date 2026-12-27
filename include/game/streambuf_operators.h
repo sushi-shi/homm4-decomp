@@ -56,6 +56,15 @@ inline void put(std::streambuf& stream, t_type const& value)
 		throw t_streambuf_write_failure();
 }
 
+// The build computes like the x87 of the original (-ffp-eval-method=double), and there a float expression such
+// as `a * b` has the type double. put takes the type of its argument, so it would write eight bytes where the
+// original wrote four, and no one would see it. A double therefore has no put without its type, and >> and <<
+// have none at all: write put<float>(stream, a * b).
+void            put(std::streambuf& stream, double const& value) = delete;
+void            put(std::streambuf& stream, long double const& value) = delete;
+std::streambuf& operator>>(std::streambuf& stream, double& value) = delete;
+std::streambuf& operator<<(std::streambuf& stream, double const& value) = delete;
+
 bool read_string16(std::streambuf& stream, std::string& result);
 
 inline bool write_string16(std::streambuf& stream, std::string const& value)

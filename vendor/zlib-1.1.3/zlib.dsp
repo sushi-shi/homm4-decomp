@@ -61,55 +61,55 @@ LIB32=link.exe -lib
 # Name "zlib - Win32 Debug"
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\deflate.c
+SOURCE=.\deflate.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\crc32.c
+SOURCE=.\crc32.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\inflate.c
+SOURCE=.\inflate.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\uncompr.c
+SOURCE=.\uncompr.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\compress.c
+SOURCE=.\compress.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\zutil.c
+SOURCE=.\zutil.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\adler32.c
+SOURCE=.\adler32.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\trees.c
+SOURCE=.\trees.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\infblock.c
+SOURCE=.\infblock.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\infcodes.c
+SOURCE=.\infcodes.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\inftrees.c
+SOURCE=.\inftrees.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\infutil.c
+SOURCE=.\infutil.c
 # End Source File
 # Begin Source File
 
-SOURCE=..\..\vendor\zlib-1.1.3\inffast.c
+SOURCE=.\inffast.c
 # End Source File
 # End Target
 # End Project

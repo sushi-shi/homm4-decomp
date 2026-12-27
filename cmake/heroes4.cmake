@@ -22,8 +22,8 @@ add_custom_command(
 # The import libraries of Bink and Miles. Their makers got them from the linker, beside the DLL. So does the build: the linker makes a
 # DLL with the same exports and empty functions, which nobody uses, and the library.
 #
-#   src/libraries/binkw32.c --cl--> binkw32.obj --link /dll--+--> binkw32.lib
-#                                                            +--> binkw32.dll
+#   vendor/bink-1.0j/binkw32.c --cl--> binkw32.obj --link /dll--+--> binkw32.lib
+#                                                               +--> binkw32.dll
 set(HEROES4_MADE_LIBRARIES "")
 set(_heroes4_compile /nologo /c /Zl)
 set(_heroes4_link /nologo /dll /noentry /link50compat)
@@ -31,8 +31,9 @@ if(HOMM4_CXX17)
   set(_heroes4_compile --target=${CMAKE_C_COMPILER_TARGET} /nologo /c /Zl)
   set(_heroes4_link /nologo /dll /noentry /machine:x86 /safeseh:no)
 endif()
-foreach(_heroes4_library binkw32 mss32)
-  set(_heroes4_source "${PROJECT_SOURCE_DIR}/src/libraries/${_heroes4_library}")
+foreach(_heroes4_source vendor/bink-1.0j/binkw32 vendor/miles-6.1c/mss32)
+  get_filename_component(_heroes4_library "${_heroes4_source}" NAME)
+  set(_heroes4_source "${PROJECT_SOURCE_DIR}/${_heroes4_source}")
   set(_heroes4_out "${CMAKE_BINARY_DIR}/libraries")
   file(MAKE_DIRECTORY "${_heroes4_out}")
   set(_heroes4_names "")

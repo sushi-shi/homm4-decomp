@@ -31,6 +31,7 @@ public:
 
 	t_string_table_const_iterator begin() const;
 	t_string_table_const_iterator end() const;
+	t_string_table_const_iterator find(std::string const& key) const;
 	u32                  size() const
 	{
 		return m_index.size();
@@ -84,6 +85,26 @@ public:
 
 		return std::pair<std::string, std::string>(row[0], row[1]);
 	}
+	class t_pointer
+	{
+	public:
+		t_pointer(std::pair<std::string, std::string> const& value)
+			: m_value(value)
+		{
+		}
+
+		std::pair<std::string, std::string> const* operator->() const
+		{
+			return &m_value;
+		}
+
+	private:
+		std::pair<std::string, std::string> m_value;
+	};
+	t_pointer operator->() const
+	{
+		return t_pointer(**this);
+	}
 
 	friend bool operator==(t_string_table_const_iterator const& left, t_string_table_const_iterator const& right);
 
@@ -110,6 +131,11 @@ inline t_string_table_const_iterator t_string_table::begin() const
 inline t_string_table_const_iterator t_string_table::end() const
 {
 	return t_string_table_const_iterator(*this, m_index.size());
+}
+
+inline t_string_table_const_iterator t_string_table::find(std::string const& key) const
+{
+	return t_string_table_const_iterator(*this, do_find(key) - m_index.begin());
 }
 
 inline bool read(std::streambuf& stream, t_string_table& table)

@@ -46,7 +46,7 @@ LINK counts in the Rich header how many objects it met of each compiler, also th
 | 14/7299 | 37 | 35 | the runtime in assembler |
 | 12/7291 | 2 | | a second name of a runtime function, as all of `OLDNAMES.LIB` |
 | 11/8447 | 48 | | C++ of another party: the toolkit |
-| 10/8447 | 12 | 11 | zlib; the twelfth is not known |
+| 10/8447 | 12 | 11 | zlib, and one more: the Russian editor of 2003, where zlib is built anew, still has one, and `UUID.LIB` holds one such object |
 | 0/0 | 106 | | without a compiler: SmartHeap (18 in the game), the objects of `UUID.LIB` with one identifier each, HTML Help |
 | 1/0 | 622 | | one for each imported function |
 | 19/8022, 19/8034 | 37, 21 | | import libraries |
@@ -116,8 +116,9 @@ editor's own code calls 70 of them directly, at 123 places; everything else is r
 
 [toolkit-classes.tsv](../../config/retail/editor/toolkit-classes.tsv) lists the 104 classes: 99 with type information, 55
 with the size of an object from MFC's record of `DECLARE_DYNAMIC`, each with its bases, the length of its virtual table and how many
-of the table's functions are the toolkit's own. Its resources came whole: 12 dialogs for toolbars, shortcut keys, workspaces and
-windows, 9 of other parts that the editor never shows, and about 340 texts with numbers from 20526.
+of the table's functions are the toolkit's own. Its resources came whole: 21 dialogs (toolbars, shortcut keys, workspaces, the
+list of windows, a tip of the day, and those of parts such as scripted forms and Microsoft Agent) and 270 texts, numbered from
+20526 and from 43004.
 
 **Nine classes of the editor derive from it**:
 
@@ -158,5 +159,5 @@ ten times as large: 2,040 functions against 141, in C++ on MFC against C, a seve
 
 - The toolkit's version, its objects and their borders.
 - Which 8 objects of MFC and 33 of the runtime the Rich header counts beyond those with code here.
-- The twelfth C object of build 8447, and how the 106 objects without a compiler divide.
+- How the 106 objects without a compiler divide.
 - The three functions of SmartHeap that the game does not have.

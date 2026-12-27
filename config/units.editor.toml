@@ -636,6 +636,11 @@ source = "src/campaign_editor/editor_rock_terrain_wall.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_scenario_cut_scene_info"
+source = "src/campaign_editor/editor_scenario_cut_scene_info.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_school_of_magic"
 source = "src/campaign_editor/editor_school_of_magic.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

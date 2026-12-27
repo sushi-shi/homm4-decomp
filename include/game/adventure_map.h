@@ -83,12 +83,12 @@ class t_town;
 struct t_map_rect_2d;
 struct t_player_setup;
 
-enum k_spell_effects_event_id;
+enum k_spell_effects_event_id : int;
 
 extern t_external_string const k_text_password_incorrect;
 
 // Which of the points increase_visibility() shows.
-enum t_increase_visibility_type
+enum t_increase_visibility_type : int
 {
 	k_increase_visibility_all,  // land and water
 	k_increase_visibility_land, // only the land

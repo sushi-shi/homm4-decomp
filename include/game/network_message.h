@@ -6,7 +6,7 @@
 #include "memory_buffer.h"
 
 // The first six come from the connection.
-enum t_network_message_type
+enum t_network_message_type : int
 {
 	k_message_connected = 0,              // followed by the result
 	k_message_disconnected = 1,           // followed by the reason

@@ -11,9 +11,9 @@
 #include "copy_on_write_ptr.h"
 #include "terrain.h"
 
-enum t_skill_mastery;
+enum t_skill_mastery : int;
 
-enum t_tile_visibility
+enum t_tile_visibility : int
 {
 	k_tile_unexplored,
 	k_tile_explored,

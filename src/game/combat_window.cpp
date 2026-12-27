@@ -103,7 +103,7 @@ static int const k_arrange_order[2][t_creature_array::k_size] = {{2, 4, 0, 6, 3,
 
 namespace
 {
-	enum t_combat_type
+	enum t_combat_type : int
 	{
 		k_combat_lower_ship, // the ship of the attacker
 		k_combat_upper_ship,

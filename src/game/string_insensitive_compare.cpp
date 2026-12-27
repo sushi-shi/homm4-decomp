@@ -1,13 +1,14 @@
 #include "precompiled.h"
 
 #include "string_insensitive_compare.h"
+#include "platform/runtime.h"
 
 namespace
 {
 	inline int do_compare(char const* left, unsigned int left_length, char const* right, unsigned int right_length)
 	{
 		unsigned int length = left_length < right_length ? left_length : right_length;
-		int          result = _memicmp(left, right, length);
+		int          result = platform::memicmp(left, right, length);
 
 		if (result != 0)
 			return result;

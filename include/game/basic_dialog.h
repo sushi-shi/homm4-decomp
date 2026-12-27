@@ -39,7 +39,7 @@ struct t_skill;
 
 // The side of a dialog that lies at the point where it opens, and the side on which the windows of
 // a row stand in line.
-enum t_vertical_alignment
+enum t_vertical_alignment : int
 {
 	k_align_top,
 	k_align_center,

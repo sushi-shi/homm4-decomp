@@ -5,7 +5,7 @@
 
 namespace
 {
-	enum t_compare
+	enum t_compare : int
 	{
 		k_less = -1,
 		k_equal,

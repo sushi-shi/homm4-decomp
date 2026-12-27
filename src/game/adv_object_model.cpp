@@ -21,7 +21,7 @@ namespace
 	int const k_version = 6;
 	int const k_footprint_version = 1;
 
-	enum t_adv_object_image_type
+	enum t_adv_object_image_type : int
 	{
 		k_overlay_image,
 		k_underlay_image,

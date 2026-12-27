@@ -340,7 +340,7 @@ bool t_memory_buffer::operator==(t_memory_buffer const& other) const
 
 	while (true)
 	{
-		int length = std::_cpp_min(block->end() - ptr, other_block->end() - other_ptr);
+		int length = std::min(block->end() - ptr, other_block->end() - other_ptr);
 
 		if (!std::equal(ptr, ptr + length, other_ptr))
 			return false;

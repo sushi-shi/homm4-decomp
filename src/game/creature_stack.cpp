@@ -404,7 +404,7 @@ int t_creature_stack::ai_get_total_offense() const
 	float ranged_offense = get_offense(true);
 	float melee_offense = get_offense(false);
 
-	return damage * std::_cpp_max(ranged_offense, melee_offense) * get_number();
+	return damage * std::max(ranged_offense, melee_offense) * get_number();
 }
 
 int t_creature_stack::ai_get_total_defense(bool ranged) const

@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_random_object_link_type
+enum t_random_object_link_type : int
 {
 	k_link_none,
 	k_link_player,

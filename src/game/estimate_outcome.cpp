@@ -12,7 +12,7 @@
 #include "replace_keywords.h"
 #include "simulated_combat.h"
 
-enum t_estimated_outcome
+enum t_estimated_outcome : int
 {
 	k_outcome_severe_loss,
 	k_outcome_loss,

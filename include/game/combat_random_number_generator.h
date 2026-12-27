@@ -10,7 +10,7 @@
 class t_battlefield;
 
 // What a number is for.
-enum t_combat_random_purpose
+enum t_combat_random_purpose : int
 {
 	k_combat_random_damage              = 0,
 	k_combat_random_magic_resistance    = 1,

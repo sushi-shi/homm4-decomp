@@ -20,6 +20,7 @@
 #include "simple_dialog.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "platform/runtime.h"
 
 static int const k_score_multiplier = 5;
 
@@ -158,7 +159,7 @@ void t_dialog_campaign_score::create_buttons()
 	{
 		t_bitmap_layer const& layer = (*m_bitmaps)[i];
 
-		if (strnicmp(layer.get_name().c_str(), "line_", 5) != 0)
+		if (platform::strnicmp(layer.get_name().c_str(), "line_", 5) != 0)
 			continue;
 
 		t_line_display display;

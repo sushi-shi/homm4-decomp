@@ -10,6 +10,7 @@
 #include "scale_bitmap.h"
 #include "screen_point.h"
 #include "streambuf_operators.h"
+#include "platform/runtime.h"
 
 bool g_disable_base_frames_drawing = false;
 bool g_disable_base_shadow_drawing = false;
@@ -19,7 +20,7 @@ bool g_disable_frames_drwaing = false;
 namespace
 {
 
-enum t_layer_type
+enum t_layer_type : int
 {
 	k_layer_none = -1,
 	k_layer_frame,
@@ -45,12 +46,12 @@ bool parse_layer_name(char const* name, t_layer_info& info)
 	std::vector<int> frames;
 	t_layer_type     type;
 
-	if (memicmp(name, "frame ", 6) == 0)
+	if (platform::memicmp(name, "frame ", 6) == 0)
 	{
 		type = k_layer_frame;
 		name += 6;
 	}
-	else if (memicmp(name, "shadow ", 7) == 0)
+	else if (platform::memicmp(name, "shadow ", 7) == 0)
 	{
 		type = k_layer_shadow;
 		name += 7;
@@ -445,7 +446,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 		}
 		else
 		{
-			if (memicmp(layer->get_name().c_str(), "base_shadow", 11) == 0)
+			if (platform::memicmp(layer->get_name().c_str(), "base_shadow", 11) == 0)
 			{
 				m_sequence_type = 2;
 				m_base_shadow = layer_count;
@@ -453,7 +454,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 				layer_count++;
 				base_shadow_rect = layer->get_rect();
 			}
-			if (memicmp(layer->get_name().c_str(), "base_frame", 10) == 0)
+			if (platform::memicmp(layer->get_name().c_str(), "base_frame", 10) == 0)
 			{
 				m_sequence_type = 2;
 				m_base_frame = layer_count;

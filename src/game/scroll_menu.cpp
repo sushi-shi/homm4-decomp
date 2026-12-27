@@ -14,6 +14,7 @@
 #include "mouse_event.h"
 #include "standard_fonts.h"
 #include "text_window.h"
+#include "platform/runtime.h"
 
 static t_bitmap_group_cache const k_scroll_menu_bitmaps("scroll_menu");
 
@@ -56,7 +57,7 @@ t_scroll_menu::t_scroll_menu(t_window* parent)
 	m_position.x = m_text_rect.left;
 	for (int i = 0; i < m_bitmaps->size(); i++)
 	{
-		if (strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
+		if (platform::strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
 			m_frames.push_back(&(*m_bitmaps)[i]);
 	}
 }

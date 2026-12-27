@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_obelisk_reward_type
+enum t_obelisk_reward_type : int
 {
 	k_obelisk_reward_artifact,
 	k_obelisk_reward_material,

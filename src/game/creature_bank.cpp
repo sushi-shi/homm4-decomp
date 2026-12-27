@@ -48,7 +48,7 @@ namespace
 	double const k_value_of_experience = 3.0;
 
 	// The artifacts of a reward in the order of their values.
-	enum t_reward_artifact_type
+	enum t_reward_artifact_type : int
 	{
 		k_reward_parchment_1,
 		k_reward_parchment_2,

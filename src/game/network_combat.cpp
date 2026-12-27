@@ -72,7 +72,7 @@ namespace
 	};
 
 	// What the combat window has to know about the place.
-	enum t_combat_place
+	enum t_combat_place : int
 	{
 		k_place_town,
 		k_place_garrison,

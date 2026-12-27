@@ -6,7 +6,7 @@
 
 #include "counted_object.h"
 
-enum t_file_state
+enum t_file_state : int
 {
 	k_file_closed = 1,
 	k_file_open = 2

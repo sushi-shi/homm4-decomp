@@ -40,11 +40,11 @@ struct t_attack_angle;
 struct t_combat_creature_ai_data;
 struct t_pixel_24;
 
-enum t_wall_bonus;
+enum t_wall_bonus : int;
 
 // The two models that a hero gets by a cheat. The first moves 15000 farther, the second at most
 // 1200, and both have abilities.
-enum t_cheating_state
+enum t_cheating_state : int
 {
 	k_cheating_none,
 	k_cheating_adam,

@@ -2,7 +2,7 @@
 #ifndef MATERIAL_H
 #define MATERIAL_H
 
-enum t_material
+enum t_material : int
 {
 	k_gold,
 	k_wood,

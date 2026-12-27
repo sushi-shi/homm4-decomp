@@ -9,6 +9,7 @@
 #include "pointer_cache.h"
 #include "tile_size.h"
 #include "transition_mask.h"
+#include "platform/runtime.h"
 
 // The set of masks for each number. Some numbers share a set.
 static char const* k_names[] = {
@@ -44,7 +45,7 @@ void t_transition_set_group::initialize() const
 		{
 			t_transition_set const& set = (*sets)[j];
 
-			if (stricmp(k_names[i], set.get_name().c_str()) == 0)
+			if (platform::stricmp(k_names[i], set.get_name().c_str()) == 0)
 				transition_masks[i] = set;
 		}
 	}

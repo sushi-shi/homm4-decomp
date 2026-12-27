@@ -10,7 +10,7 @@
 #include "color_sum.h"
 #include "counted_ptr.h"
 
-enum t_axis
+enum t_axis : int
 {
 	k_axis_red,
 	k_axis_green,
@@ -36,7 +36,7 @@ public:
 
 protected:
 	void cut(int axis, t_color_cube& other, int value);
-	int  find_best_cut(int axis, t_color_sum& best_sum, __int64& best_delta) const;
+	int  find_best_cut(int axis, t_color_sum& best_sum, long long& best_delta) const;
 
 	int m_min_color[3];
 	int m_max_color[3];

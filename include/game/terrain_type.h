@@ -3,7 +3,7 @@
 #ifndef TERRAIN_TYPE_H
 #define TERRAIN_TYPE_H
 
-enum t_terrain_type
+enum t_terrain_type : int
 {
 	k_terrain_water,
 	k_terrain_grass,

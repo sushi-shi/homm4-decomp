@@ -100,6 +100,7 @@
 #include <string.h>
 #include <string>
 #include <vector>
+#include "platform/runtime.h"
 
 t_button_cache g_divide_button("button.split");
 t_button_cache g_divide_single_button("button.split_single");
@@ -186,7 +187,7 @@ namespace
 		{
 			bool operator()(t_layer_origin const& layer, std::string const& name)
 			{
-				return stricmp(layer.name.c_str(), name.c_str()) < 0;
+				return platform::stricmp(layer.name.c_str(), name.c_str()) < 0;
 			}
 		};
 

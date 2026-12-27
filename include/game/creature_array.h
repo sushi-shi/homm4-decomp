@@ -19,7 +19,7 @@ class t_ai_army_data_cache;
 
 // How the army stands at the begin of a battle. The names are those of the buttons
 // in the dialog of the army.
-enum t_formation_type
+enum t_formation_type : int
 {
 	k_formation_loose,
 	k_formation_tight,
@@ -31,7 +31,7 @@ enum t_formation_type
 };
 
 // What an army that no person leads does while it waits. A number from 0.
-enum t_patrol_type
+enum t_patrol_type : int
 {
 	k_patrol_none,  // no choice: it wanders freely
 	k_patrol_guard, // attacks what comes near and goes back; the radius is 3, or 1 where guards cannot move, whatever the map says

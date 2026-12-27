@@ -9,8 +9,8 @@
 
 class t_material_array;
 
-enum t_creature_type;
-enum t_material;
+enum t_creature_type : int;
+enum t_material : int;
 
 class t_keyword_replacer
 {

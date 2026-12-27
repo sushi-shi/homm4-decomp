@@ -5,7 +5,7 @@
 #ifndef COMBAT_CURSOR_MODE_H
 #define COMBAT_CURSOR_MODE_H
 
-enum t_combat_cursor_mode
+enum t_combat_cursor_mode : int
 {
 	k_combat_cursor_mode_none = -1,
 	k_combat_cursor_mode_ranged,

@@ -13,7 +13,7 @@ class t_scaled_adventure_map_drawer
 {
 public:
 	// Every n-th pixel of every n-th row is drawn.
-	enum t_scale
+	enum t_scale : int
 	{
 		k_scale_1,
 		k_scale_2,

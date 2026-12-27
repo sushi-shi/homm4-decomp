@@ -6,7 +6,7 @@
 
 struct t_map_point_2d;
 
-enum t_direction
+enum t_direction : int
 {
 	k_direction_northeast,
 	k_direction_east,

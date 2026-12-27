@@ -18,7 +18,7 @@
 class t_bitmap_layer;
 
 // The article in front of the name of a crowd: none, "a" or "the".
-enum t_article_type
+enum t_article_type : int
 {
 	k_article_none,
 	k_article_indefinite,

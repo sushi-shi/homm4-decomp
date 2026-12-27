@@ -10,6 +10,7 @@
 #include "resource_directory.h"
 #include "resource_traits.h"
 #include "screen_rect.h"
+#include "platform/runtime.h"
 
 // The name of the resource file: a name that begins with the prefix counts as complete.
 std::string get_bink_resource_name(std::string name)
@@ -18,7 +19,7 @@ std::string get_bink_resource_name(std::string name)
 	char const* prefix = t_resource_traits<t_bink_wrapper>::prefix;
 	int         length = strlen(prefix);
 
-	if (strnicmp(name.c_str(), prefix, length) != 0)
+	if (platform::strnicmp(name.c_str(), prefix, length) != 0)
 		result = format_string("%s.%s.h4d", prefix, name.c_str());
 	else
 		result = name;

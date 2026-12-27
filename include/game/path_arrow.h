@@ -5,7 +5,7 @@
 #include "direction.h"
 #include "stationary_adventure_object.h"
 
-enum t_path_arrow_color
+enum t_path_arrow_color : int
 {
 	k_path_arrow_green,
 	k_path_arrow_yellow,

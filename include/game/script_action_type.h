@@ -6,7 +6,7 @@
 
 #include "script_context_type.h"
 
-enum t_script_action_type
+enum t_script_action_type : int
 {
 	k_script_build_building,
 	k_script_change_owner,

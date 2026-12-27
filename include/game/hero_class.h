@@ -3,7 +3,7 @@
 #ifndef HERO_CLASS_H
 #define HERO_CLASS_H
 
-enum t_hero_class
+enum t_hero_class : int
 {
 	k_hero_class_none = -1,
 	k_hero_class_knight,

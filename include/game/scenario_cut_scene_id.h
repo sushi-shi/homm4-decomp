@@ -6,7 +6,7 @@
 
 // The first 24 are of the game itself, the next 28 of The Gathering Storm, the
 // last 22 of Winds of War.
-enum t_scenario_cut_scene_image_id
+enum t_scenario_cut_scene_image_id : int
 {
 	k_scenario_cut_scene_image_none = -1,
 	k_scenario_cut_scene_image_ambush,
@@ -88,7 +88,7 @@ enum t_scenario_cut_scene_image_id
 
 // The first 38 are of the game itself, the next 12 of The Gathering Storm, the
 // last 22 of Winds of War.
-enum t_scenario_cut_scene_voice_over_id
+enum t_scenario_cut_scene_voice_over_id : int
 {
 	k_scenario_cut_scene_voice_over_none = -1,
 	k_scenario_cut_scene_voice_over_chaos_a_prologue,

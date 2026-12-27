@@ -608,7 +608,7 @@ protected:
 	void calculate_transitions(t_map const& map, t_level_map_point_2d const& point, std::vector<t_transition>& transitions);
 
 private:
-	enum t_edge
+	enum t_edge : int
 	{
 		k_edge_left = 1,
 		k_edge_right = 2,

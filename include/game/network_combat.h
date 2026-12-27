@@ -11,7 +11,7 @@ class t_creature_array;
 class t_saved_combat;
 struct t_combat_escape_data;
 
-enum t_combat_result;
+enum t_combat_result : int;
 
 // False if the other computer does not answer.
 bool send_combat_start(unsigned long player_id, t_combat_context const& context, t_combat_escape_data const& escape_data, long seed,

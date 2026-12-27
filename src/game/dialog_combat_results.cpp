@@ -27,7 +27,7 @@
 
 namespace
 {
-enum t_combat_cinematic_result
+enum t_combat_cinematic_result : int
 {
 	k_cinematic_unused,
 	k_cinematic_lose_battle,

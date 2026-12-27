@@ -15,7 +15,7 @@
 #include "screen_point.h"
 #include "stationary_adventure_object.h"
 
-enum t_tile_visibility;
+enum t_tile_visibility : int;
 
 class t_shroud_remover : public t_stationary_adventure_object
 {

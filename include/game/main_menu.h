@@ -34,8 +34,8 @@ class t_owned_ptr;
 struct t_network_game_info;
 struct t_player_setup;
 
-enum t_difficulty;
-enum t_expansion_version;
+enum t_difficulty : int;
+enum t_expansion_version : int;
 
 extern t_sound_cache const k_main_menu_music;
 

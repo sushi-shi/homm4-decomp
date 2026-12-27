@@ -22,7 +22,7 @@ class t_drag_creature;
 class t_drag_object;
 
 // What the change handler gets.
-enum t_creature_array_window_change_type
+enum t_creature_array_window_change_type : int
 {
 	k_creature_array_change_dragged,
 	k_creature_array_change_dropped,
@@ -33,7 +33,7 @@ enum t_creature_array_window_change_type
 class t_creature_array_window : public t_window
 {
 public:
-	enum t_layout
+	enum t_layout : int
 	{
 		k_layout_single, // a row that stands alone
 		k_layout_upper,  // the upper one of two rows

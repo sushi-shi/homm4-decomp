@@ -3,12 +3,13 @@
 #include "format_string.h"
 
 #include <stdio.h>
+#include "platform/runtime.h"
 
 static char g_buffer[1024];
 
 std::string format_string_va_list(char const* format, va_list arguments)
 {
-	_vsnprintf(g_buffer, sizeof(g_buffer) - 1, format, arguments);
+	platform::vsnprintf(g_buffer, sizeof(g_buffer) - 1, format, arguments);
 	return g_buffer;
 }
 
@@ -29,7 +30,7 @@ std::string format_string(std::string format, ...)
 	va_list arguments;
 
 	va_start(arguments, format);
-	_vsnprintf(g_buffer, sizeof(g_buffer) - 1, format.c_str(), arguments);
+	platform::vsnprintf(g_buffer, sizeof(g_buffer) - 1, format.c_str(), arguments);
 
 	std::string result = g_buffer;
 

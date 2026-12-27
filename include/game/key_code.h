@@ -2,7 +2,7 @@
 #ifndef KEY_CODE_H
 #define KEY_CODE_H
 
-enum t_key_code
+enum t_key_code : int
 {
 	k_key_none = -1,
 	k_key_backspace = 8,

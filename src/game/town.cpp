@@ -62,6 +62,7 @@
 #include <math.h>
 #include <set>
 #include <string.h>
+#include "platform/runtime.h"
 
 std::bitset<k_spell_count> const k_town_default_required_spells = std::bitset<k_spell_count>();
 std::bitset<k_spell_count> const k_town_default_potential_spells = ~std::bitset<k_spell_count>();
@@ -2479,7 +2480,7 @@ bool t_town::update_model()
 	char const*        model_name = get_town_model_name(m_type, level, facing);
 	bool               result;
 
-	if (stricmp(model_name, get_model_name().c_str()) == 0)
+	if (platform::stricmp(model_name, get_model_name().c_str()) == 0)
 		result = false;
 	else
 	{

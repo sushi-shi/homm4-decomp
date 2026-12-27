@@ -6,7 +6,7 @@
 #include "elements_of.h"
 #include "enum_operators.h"
 
-enum t_color_channel
+enum t_color_channel : int
 {
 	k_red,
 	k_green,

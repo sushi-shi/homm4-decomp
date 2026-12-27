@@ -14,6 +14,7 @@
 #include "convert_16_bit.h"
 #include "standard_fonts.h"
 #include "streambuf_operators.h"
+#include "platform/runtime.h"
 
 int const k_label_height = 52;    // above the creature
 int const k_label_depth = 10000;  // in front of all that stands on the battlefield
@@ -80,9 +81,9 @@ void t_combat_label::set_creature(t_combat_creature const* creature, t_player_co
 	m_is_selected = false;
 	for (i = 0; i < m_bitmaps->size(); i++)
 	{
-		if (strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
+		if (platform::strnicmp((*m_bitmaps)[i].get_name().c_str(), "frame", 5) == 0)
 			m_frames[0].push_back(i);
-		if (strnicmp((*m_bitmaps)[i].get_name().c_str(), "selected", 8) == 0)
+		if (platform::strnicmp((*m_bitmaps)[i].get_name().c_str(), "selected", 8) == 0)
 			m_frames[1].push_back(i);
 	}
 	m_offset.x = 0;

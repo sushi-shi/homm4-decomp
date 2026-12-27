@@ -2,7 +2,7 @@
 #ifndef TOWN_IMAGE_LEVEL_H
 #define TOWN_IMAGE_LEVEL_H
 
-enum t_town_image_level
+enum t_town_image_level : int
 {
 	k_town_image_village,
 	k_town_image_fort,

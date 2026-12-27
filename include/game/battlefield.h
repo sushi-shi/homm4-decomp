@@ -86,7 +86,7 @@ struct t_pixel_24;
 struct t_screen_point;
 
 // The little picture beside a text that rises from a creature.
-enum t_message_icon
+enum t_message_icon : int
 {
 	k_message_icon_none = -1,
 	k_message_icon_damage,
@@ -102,7 +102,7 @@ enum t_message_icon
 	k_message_icon_count
 };
 
-enum t_wall_bonus
+enum t_wall_bonus : int
 {
 	k_wall_bonus_none,
 	k_wall_bonus_attacker, // a wall lies between them, and who strikes stands inside: more damage
@@ -110,7 +110,7 @@ enum t_wall_bonus
 };
 
 // What a missile meets on its way to a target.
-enum t_ranged_result
+enum t_ranged_result : int
 {
 	k_ranged_result_clear,
 	k_ranged_result_obscured, // by a wall, by the tower that the target stands on or by an obstacle: half of the effect
@@ -119,7 +119,7 @@ enum t_ranged_result
 
 // 1 lasts from the beginning of a turn until it is known who decides: 2 a person at this computer,
 // 3 the other computer, 4 the computer player.
-enum t_combat_state
+enum t_combat_state : int
 {
 	k_combat_state_none,
 	k_combat_state_turn_start,

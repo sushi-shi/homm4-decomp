@@ -64,13 +64,13 @@ class t_town_list_window;
 struct t_adv_map_point;
 struct t_spellbook_window_data;
 
-enum t_creature_array_window_change_type;
-enum t_expansion_version;
-enum t_direction;
+enum t_creature_array_window_change_type : int;
+enum t_expansion_version : int;
+enum t_direction : int;
 
 extern t_external_string const k_text_marketplace;
 
-enum t_game_over_result
+enum t_game_over_result : int
 {
 	k_game_over_lost,
 	k_game_over_won

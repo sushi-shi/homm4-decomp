@@ -21,7 +21,7 @@
 namespace
 {
 	// The columns of the table of creatures.
-	enum t_creature_column
+	enum t_creature_column : int
 	{
 		k_column_keyword,
 		k_column_name,

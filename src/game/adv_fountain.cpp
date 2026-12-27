@@ -17,7 +17,7 @@ namespace
 {
 	// The subtypes of the object. Two more, the fountains of fortune and of
 	// youth, are in luck_object.cpp.
-	enum t_fountain_type
+	enum t_fountain_type : int
 	{
 		k_fountain_of_strength,
 		k_spring_of_speed,

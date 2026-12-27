@@ -14,6 +14,7 @@
 #include "pointer_cache.h"
 #include "streambuf_operators.h"
 #include "table.h"
+#include "platform/runtime.h"
 
 namespace
 {
@@ -76,8 +77,8 @@ namespace
 			biography.keyword = (*row)[0];
 			biography.portrait_id = find_hero_portrait(biography.keyword);
 			biography.name = (*row)[1];
-			biography.is_male = stricmp((*row)[2].c_str(), "male") == 0;
-			biography.is_generic = stricmp((*row)[3].c_str(), "generic") == 0;
+			biography.is_male = platform::stricmp((*row)[2].c_str(), "male") == 0;
+			biography.is_generic = platform::stricmp((*row)[3].c_str(), "generic") == 0;
 			biography.hero_class = get_hero_class((*row)[3]);
 			biography.text = (*row)[4];
 

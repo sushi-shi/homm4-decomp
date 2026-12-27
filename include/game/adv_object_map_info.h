@@ -16,7 +16,7 @@ class t_ownable_garrisonable_adv_object;
 class t_player;
 class t_town;
 
-enum t_town_image_level;
+enum t_town_image_level : int;
 
 class t_adv_object_map_info
 {

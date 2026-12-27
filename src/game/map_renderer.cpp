@@ -100,7 +100,7 @@ namespace
 		stop_column = m_map.get_row_end(row);
 	}
 
-	enum t_map_margin_type
+	enum t_map_margin_type : int
 	{
 		k_map_margin_none,
 		k_map_margin_top,
@@ -1162,7 +1162,7 @@ namespace
 		}
 	}
 
-	enum t_passability_color
+	enum t_passability_color : int
 	{
 		k_passability_color_none,
 		k_passability_color_impassable,

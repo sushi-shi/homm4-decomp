@@ -9,7 +9,7 @@
 
 class t_combat_creature;
 
-enum t_combat_action_message_priority
+enum t_combat_action_message_priority : int
 {
 	k_combat_action_message_priority_0 = 0, // of a creature that defends or waits
 	k_combat_action_message_priority_1 = 1, // of an attack

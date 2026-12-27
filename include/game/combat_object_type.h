@@ -2,7 +2,7 @@
 #ifndef COMBAT_OBJECT_TYPE_H
 #define COMBAT_OBJECT_TYPE_H
 
-enum t_combat_object_type
+enum t_combat_object_type : int
 {
 	k_combat_object_none,
 	k_combat_object_compound,

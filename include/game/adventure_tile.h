@@ -12,7 +12,7 @@
 class t_adventure_map;
 class t_creature_array;
 
-enum t_path_search_type;
+enum t_path_search_type : int;
 
 // A corner of the tiles.
 class t_adventure_tile_vertex : public t_abstract_adventure_tile_vertex

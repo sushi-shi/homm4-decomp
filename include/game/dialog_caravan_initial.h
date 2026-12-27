@@ -15,7 +15,7 @@ class t_town_window;
 class t_dialog_caravan_initial : public t_window, public t_adventure_frame_listener
 {
 public:
-	enum t_result // what run_modal() returns
+	enum t_result : int // what run_modal() returns
 	{
 		k_result_close,
 		k_result_create,

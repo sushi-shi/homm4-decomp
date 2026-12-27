@@ -4,7 +4,7 @@
 
 #include "key_code.h"
 
-enum t_key_modifier
+enum t_key_modifier : int
 {
 	k_control_modifier = 1,
 	k_alt_modifier = 2,

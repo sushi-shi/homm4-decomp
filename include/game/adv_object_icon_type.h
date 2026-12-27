@@ -3,7 +3,7 @@
 #ifndef ADV_OBJECT_ICON_TYPE_H
 #define ADV_OBJECT_ICON_TYPE_H
 
-enum t_adv_object_icon_type
+enum t_adv_object_icon_type : int
 {
 	k_adv_object_icon_none = -1,
 	k_adv_object_icon_alchemist_lab,

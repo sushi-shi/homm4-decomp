@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_standard_campaign_id
+enum t_standard_campaign_id : int
 {
 	k_standard_campaign_none = -1,
 	k_standard_campaign_tutorial,

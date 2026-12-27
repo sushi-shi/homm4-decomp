@@ -31,13 +31,13 @@ class t_single_use_object;
 class t_window;
 struct t_default_hero;
 
-enum t_offense_type;
+enum t_offense_type : int;
 
 // The message for a hero who has all the experience that a map allows.
 extern t_external_string const k_max_level_reached;
 extern t_external_string const k_max_level_reached_title;
 
-enum t_gender
+enum t_gender : int
 {
 	k_gender_unknown = -1, // until the map is ready
 	k_gender_female,

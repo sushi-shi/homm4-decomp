@@ -4,7 +4,7 @@
 
 #include <string>
 
-enum t_adv_actor_action_id
+enum t_adv_actor_action_id : int
 {
 	k_adv_actor_action_wait,
 	k_adv_actor_action_wait_and_base,

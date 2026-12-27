@@ -12,7 +12,7 @@ class t_combat_creature;
 
 // The kinds of terrain under a creature follow each other, first the bare ones,
 // then those with brush.
-enum t_terrain_bit
+enum t_terrain_bit : int
 {
 	k_terrain_bit_water          = 0x1,
 	k_terrain_bit_grass          = 0x2,

@@ -25,7 +25,7 @@ class t_ai_town_data_cache;
 class t_network_message;
 class t_army;
 class t_army_array;
-enum t_combat_result;
+enum t_combat_result : int;
 
 extern t_external_string const          k_text_resurrect_heroes;
 extern std::bitset<k_spell_count> const k_town_default_required_spells;

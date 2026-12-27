@@ -6,6 +6,7 @@
 #include <string.h>
 
 #include "external_string.h"
+#include "platform/runtime.h"
 
 // The words of the terrains in the tables of the game.
 char const* const k_terrain_keyword[k_terrain_count] = {
@@ -105,7 +106,7 @@ t_terrain_type get_terrain_type(std::string const& keyword)
 {
 	for (int terrain = 0; terrain < k_terrain_count; terrain++)
 	{
-		if (stricmp(keyword.c_str(), k_terrain_keyword[terrain]) == 0)
+		if (platform::stricmp(keyword.c_str(), k_terrain_keyword[terrain]) == 0)
 			return static_cast<t_terrain_type>(terrain);
 	}
 	return k_terrain_count;

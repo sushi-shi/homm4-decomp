@@ -22,7 +22,7 @@ class t_host_game : public t_window
 {
 public:
 	// The results of the modal dialog, 0 after a cancel.
-	enum t_result
+	enum t_result : int
 	{
 		k_result_new_game = 1,
 		k_result_load_game

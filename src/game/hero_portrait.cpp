@@ -11,6 +11,7 @@
 #include "installed_expansion.h"
 #include "portrait_size.h"
 #include "string_pair.h"
+#include "platform/runtime.h"
 
 static int const k_hero_portrait_count = 312;
 
@@ -419,7 +420,7 @@ bool is_hero_portrait_available(int portrait_id)
 
 inline int compare_names(char const* left, char const* right)
 {
-	return _strcmpi(left, right);
+	return platform::stricmp(left, right);
 }
 
 void initialize_available_portraits()

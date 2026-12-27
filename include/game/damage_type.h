@@ -2,7 +2,7 @@
 #ifndef DAMAGE_TYPE_H
 #define DAMAGE_TYPE_H
 
-enum t_damage_type
+enum t_damage_type : int
 {
 	k_damage_normal, // more of what the hero does anyway: the ring of light, the tiger helm
 	k_damage_unknown_1,

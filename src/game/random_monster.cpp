@@ -66,7 +66,7 @@ void add_random_helpers(t_army* army, bool in_water, int experience, int expansi
 
 		minimum_level = level - 1;
 		maximum_level = level;
-		maximum_experience = std::_cpp_min(experience, get_traits(leader_type).experience);
+		maximum_experience = std::min(experience, get_traits(leader_type).experience);
 	}
 	else
 	{

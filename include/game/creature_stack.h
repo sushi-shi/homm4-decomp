@@ -24,8 +24,8 @@ class t_player;
 class t_sound;
 class t_town;
 
-enum t_adv_actor_action_id;
-enum t_missile_type;
+enum t_adv_actor_action_id : int;
+enum t_missile_type : int;
 
 // A bonus that lasts until the next combat is over, and the place that gave it.
 struct t_temporary_bonus

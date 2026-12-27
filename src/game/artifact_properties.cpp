@@ -17,11 +17,12 @@
 #include "pointer_cache.h"
 #include "string_pair.h"
 #include "table.h"
+#include "platform/runtime.h"
 
 namespace
 {
 	// The resource files with the pictures of the artifacts.
-	enum t_artifact_file
+	enum t_artifact_file : int
 	{
 		k_file_none = -1,
 		k_file_armor,
@@ -123,7 +124,7 @@ static t_artifact_file read_file_id(std::string keyword)
 {
 	for (t_artifact_file i = t_artifact_file(0); i < ELEMENTS_OF(k_file_keywords); enum_incr(i))
 	{
-		if (stricmp(k_file_keywords[i], keyword.c_str()) == 0)
+		if (platform::stricmp(k_file_keywords[i], keyword.c_str()) == 0)
 			return i;
 	}
 	return k_file_none;

@@ -283,12 +283,10 @@ unit = "draw_terrain"
 source = "src/game/draw_terrain.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
-# edit_adv_object waits for the headers of eight map objects (editor_windmill.h and the others that its source includes): its
-# visitor hands sixteen classes on as their bases. With stand-ins for them all 33 functions are the editor's.
-# [[unit]]
-# unit = "edit_adv_object"
-# source = "src/campaign_editor/edit_adv_object.cpp"
-# flags = "editor_own_o2_ob2_mt_gx_gr"
+[[unit]]
+unit = "edit_adv_object"
+source = "src/campaign_editor/edit_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "editor_adv_object"

@@ -1,0 +1,59 @@
+# object 875, quest_gate, row 37, column 72, level 0
+
+at 1 0x00012e93
+quest "Guard Gate"
+    log <text, 52 letters>
+    proposal <text, 79 letters>
+    progress <text, 72 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak")
+
+# object 1092, quest_gate, row 91, column 100, level 0
+
+at 1 0x000168a9
+quest "Guard Gate"
+    log <text, 52 letters>
+    proposal <text, 79 letters>
+    progress <text, 62 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak")
+
+# object 1587, quest_gate, row 51, column 44, level 0
+
+at 1 0x0001edc3
+quest "Guard Gate"
+    log <text, 52 letters>
+    proposal ""
+    progress <text, 66 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak")
+
+# object 2070, quest_guard, row 64, column 71, level 0
+
+at 1 0x00028173
+quest "Druid's Gate"
+    log <text, 37 letters>
+    proposal <text, 444 letters>
+    progress <text, 49 letters>
+    triggered {}
+    condition is_eliminated(teal)
+    question ""
+    completion {
+        text(<text, 121 letters>)
+        gosub("Waejak town 3")
+    }
+
+# object 2191, quest_guard, row 109, column 47, level 0
+
+at 1 0x0002a950
+quest "Shaman's Gate"
+    log <text, 43 letters>
+    proposal <text, 348 letters>
+    progress <text, 90 letters>
+    triggered {}
+    condition is_eliminated(purple)
+    question ""
+    completion {
+        text(<text, 161 letters>)
+        gosub("Waerjak take Town 2")
+    }

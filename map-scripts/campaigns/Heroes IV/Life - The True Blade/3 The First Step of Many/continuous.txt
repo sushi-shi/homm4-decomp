@@ -1,0 +1,6 @@
+at 2 0x00003048
+continuous "BawdoandMottarehired"
+if ($BawdoandMottareHired + 1 == day) {
+    text(<text, 1674 letters>)
+    rem_event
+}

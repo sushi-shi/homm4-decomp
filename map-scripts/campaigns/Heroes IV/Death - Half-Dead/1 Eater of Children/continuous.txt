@@ -1,0 +1,6 @@
+at 0 0x00002443
+continuous "Event 6"
+if (is_eliminated(green)) {
+    text(<text, 833 letters>)
+    rem_event
+}

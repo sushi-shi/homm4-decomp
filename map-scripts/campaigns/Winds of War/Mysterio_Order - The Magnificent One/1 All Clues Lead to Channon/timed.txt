@@ -1,0 +1,39 @@
+at 0 0x000003fc
+timed "Take town variable" day 1 for red blue green orange purple teal
+set_num($Town_capture_count, 0)
+
+at 0 0x0000045e
+timed "Intro" day 1 for red blue green orange purple teal humans
+    message <text, 1606 letters>
+{}
+
+at 0 0x00000ada
+timed "More info" day 8 for red blue green orange purple teal humans
+    message <text, 265 letters>
+{}
+
+at 0 0x00000c1d
+timed "Go get those towns" day 15 for red blue green orange purple teal humans
+    message <text, 350 letters>
+{}
+
+# object 1319, town, row 79, column 10, level 0
+
+at 0 0x00018e8c
+timed "Comp bonus" day 1 for everybody computers
+    gives gold 1500 wood 4 ore 4 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, squire, 10)
+    give_creature(garrison, crossbowman, 15)
+}
+
+# object 2268, town, row 125, column 76, level 0
+
+at 0 0x0002bc5b
+timed "Timed Event" day 7 every 7 for everybody computers
+    gives gold 1500
+{
+    give_creature(garrison, squire, 15)
+    give_creature(garrison, crossbowman, 15)
+    inc_level(garrison_any, 1)
+}

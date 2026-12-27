@@ -1,0 +1,19 @@
+# object 2679, town, row 76, column 7, level 0
+
+at 5 0x000324da
+lose_combat for everybody humans
+    message <text, 584 letters>
+rem_event
+
+# object 2942, carryover_hero, row 72, column 147, level 0
+
+at 5 0x00037374
+lose_combat for everybody
+lose(purple)
+
+# object 3827, town, row 127, column 61, level 0
+
+at 5 0x000468a4
+lose_combat for everybody
+    message <text, 201 letters>
+rem_event

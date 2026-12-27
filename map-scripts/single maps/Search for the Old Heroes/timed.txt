@@ -1,0 +1,24 @@
+at 0 0x000001f5
+timed "Starting event." day 1 for red blue green orange purple teal
+    message <text, 654 letters>
+no_op
+
+at 0 0x000004c3
+timed "Spies!" day 2 for red blue green orange purple teal
+    message <text, 184 letters>
+no_op
+
+at 0 0x000005b2
+timed "Ryanthis Info." day 3 for red blue green orange purple teal
+    message <text, 472 letters>
+no_op
+
+at 0 0x000007c9
+timed "Underground goes to war." day 7 for red blue green orange purple teal
+    message <text, 253 letters>
+no_op
+
+at 0 0x0000090f
+timed "Invaders Win!!" day 168 for red blue green orange purple teal
+    message <text, 169 letters>
+lose(current)

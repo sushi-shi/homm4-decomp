@@ -1,0 +1,14 @@
+at 3 0x000003e8
+timed "Starting Text 1." day 1 for red blue green orange purple teal humans
+    message <text, 1601 letters>
+rem_event
+
+at 3 0x00000a6e
+timed "Meet the scout." day 6 for red blue green orange purple teal humans
+    message <text, 1714 letters>
+rem_event
+
+at 3 0x00001164
+timed "Dinner with scout." day 10 for red blue green orange purple teal humans
+    message <text, 835 letters>
+rem_event

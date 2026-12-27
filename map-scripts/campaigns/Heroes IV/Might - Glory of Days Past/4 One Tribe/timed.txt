@@ -1,0 +1,34 @@
+at 3 0x00000506
+timed "Event 1." day 1 for red blue green orange purple teal
+    message <text, 1195 letters>
+disable_vc(red)
+
+at 3 0x000009f0
+timed "Event 2." day 3 for red blue green orange purple teal
+    message <text, 916 letters>
+text("")
+
+at 3 0x00000dc0
+timed "Event 3." day 4 for red blue green orange purple teal
+text(<text, 3058 letters>)
+
+at 3 0x000019ee
+timed "Computer bonus." day 7 every 7 for blue computers
+    gives gold 1000
+{}
+
+at 3 0x00001a2e
+timed "Event 4." day 10 for red blue green orange purple teal
+    message <text, 446 letters>
+no_op
+
+at 3 0x00001c25
+timed "Event 5." day 16 for red blue green orange purple teal
+    message <text, 315 letters>
+no_op
+
+# object 2655, carryover_hero, row 81, column 15, level 0
+
+at 3 0x000333ce
+timed "Centaur addition" day 1 for everybody
+give_creature(this_army, centaur, 12)

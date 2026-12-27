@@ -1,0 +1,22 @@
+at 0 0x00000a3e
+continuous "Lose"
+{
+    if (is_dead("George DeGnome")) lose(blue)
+}
+
+at 0 0x00000a7a
+continuous "Winning"
+if (owns_hero(blue, "Homesweet DeGnome") and owns_hero(blue, "Garden DeGnome") and owns_hero(blue, "Jerome DeGnome")) {
+    text(<text, 1080 letters>)
+    win(blue)
+    rem_event
+}
+
+# object 1133, army, row 48, column 64, level 0
+
+at 0 0x000161dd
+continuous "Give Devils" own_turn for blue humans
+if ($Devils) {
+    if ($Devils) give_creature(this_army, archdevil, 3)
+    rem_event
+}

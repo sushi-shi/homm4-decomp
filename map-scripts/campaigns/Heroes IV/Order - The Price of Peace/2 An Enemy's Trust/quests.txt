@@ -1,0 +1,98 @@
+# object 2379, quest_guard, row 120, column 84, level 0
+
+at 1 0x0002c8a6
+quest "Swamp Guard"
+    log <text, 31 letters>
+    proposal <text, 466 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition creatures(this_army, medusa) >= 10
+    question ""
+    completion {
+        text(<text, 266 letters>)
+        take_creature(this_army, medusa, 10)
+        rem_event
+    }
+
+# object 2440, seers_hut, row 96, column 81, level 0
+
+at 1 0x0002dd99
+quest "The Armorer"
+    log <text, 71 letters>
+    proposal <text, 1126 letters>
+    progress <text, 180 letters>
+    triggered {}
+    condition owns_town(current, "Bleak") and owns_town(current, "Dredge")
+    question <text, 262 letters>
+    completion give_artifact(this_army, armor_of_order)
+    completed <text, 24 letters>
+
+# object 2746, quest_gate, row 101, column 73, level 0
+
+at 1 0x00033f79
+quest "Sollington Gate"
+    log <text, 28 letters>
+    proposal <text, 63 letters>
+    progress <text, 59 letters>
+    triggered {}
+    condition owns_town(current, "Sollington")
+
+# object 2909, quest_gate, row 94, column 73, level 0
+
+at 1 0x00036fa1
+quest "Sollington Gate"
+    log <text, 28 letters>
+    proposal <text, 63 letters>
+    progress <text, 59 letters>
+    triggered {}
+    condition owns_town(current, "Sollington")
+
+# object 3385, seers_hut, row 59, column 71, level 0
+
+at 1 0x0003fb62
+quest "Wizard's Home"
+    log <text, 47 letters>
+    proposal <text, 944 letters>
+    progress <text, 428 letters>
+    triggered {}
+    condition creatures(this_army, dwarf) >= 40
+    question <text, 911 letters>
+    completion {
+        give_artifact(this_army, wand_of_haste)
+        take_creature(this_army, dwarf, 40)
+        rem_event
+    }
+    completed <text, 25 letters>
+
+# object 3463, seers_hut, row 36, column 67, level 0
+
+at 1 0x00041aed
+quest "The Odd Shoppe"
+    log <text, 41 letters>
+    proposal <text, 949 letters>
+    progress <text, 219 letters>
+    triggered {}
+    condition materials(current, gold) >= 4000
+    question <text, 1193 letters>
+    completion {
+        take_material(current, gold 4000)
+        give_creature(this_army, medusa, 10)
+        rem_event
+    }
+    completed <text, 25 letters>
+
+# object 3675, quest_guard, row 115, column 95, level 0
+
+at 1 0x00046552
+quest "Swamp Guard"
+    log <text, 30 letters>
+    proposal <text, 466 letters>
+    progress <text, 64 letters>
+    triggered {}
+    condition creatures(this_army, medusa) >= 10
+    question ""
+    completion {
+        text(<text, 266 letters>)
+        take_creature(this_army, medusa, 10)
+        rem_event
+    }

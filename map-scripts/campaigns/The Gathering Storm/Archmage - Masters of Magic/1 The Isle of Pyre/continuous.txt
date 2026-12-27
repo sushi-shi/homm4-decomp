@@ -1,0 +1,5 @@
+at 0 0x000005b6
+continuous "Continuous Event - Check for win"
+{
+    if (has_artifact(blue, wayfaring_boots)) win(blue)
+}

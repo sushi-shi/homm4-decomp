@@ -1,0 +1,34 @@
+at 0 0x000000ab
+timed "Starting event." day 1 for red blue green orange purple teal
+    message <text, 195 letters>
+{}
+
+# object 0, town, row 199, column 101, level 0
+
+at 0 0x000003bc
+timed "Green comp bonus." day 7 every 7 for green computers
+    gives gold 1500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, sprite, 15)
+    give_creature(garrison, wolf, 15)
+}
+
+# object 1, town, row 115, column 19, level 0
+
+at 0 0x00000569
+timed "Red comp bonus." day 7 every 7 for red computers
+    gives gold 1500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, orc, 10)
+    give_creature(garrison, bandit, 15)
+}
+
+# object 585, town, row 120, column 201, level 0
+
+at 0 0x0000b666
+timed "Blue comp bonus." day 7 every 7 for blue computers
+    gives gold 1500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, dwarf, 15)
+    give_creature(garrison, halfling, 15)
+}

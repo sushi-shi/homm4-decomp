@@ -1,0 +1,12 @@
+# object 1602, seers_hut, row 99, column 87, level 0
+
+at 1 0x0001ca34
+quest ""
+    log ""
+    proposal ""
+    progress ""
+    triggered {}
+    condition false
+    question ""
+    completion {}
+    completed ""

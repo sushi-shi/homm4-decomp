@@ -1,0 +1,33 @@
+# object 216, town, row 57, column 28, level 0
+
+at 4 0x0000651c
+entered for everybody
+{
+    text(<text, 817 letters>)
+    rem_event
+}
+
+# object 1313, town, row 28, column 60, level 0
+
+at 4 0x000194c7
+lose_combat for everybody
+{
+    text(<text, 638 letters>)
+    rem_event
+}
+
+# object 1483, carryover_hero, row 10, column 33, level 1
+
+at 4 0x0001d629
+lose_combat for everybody
+lose(red)
+
+# object 1529, carryover_hero, row 16, column 52, level 1
+
+at 4 0x0001eecc
+lose_combat for everybody
+    message <text, 344 letters>
+{
+    set_bool($DefeatedHero, true)
+    rem_event
+}

@@ -1,0 +1,7 @@
+at 0 0x00000150
+timed "Starting text" day 1 for red blue green orange purple teal
+text(<text, 550 letters>)
+
+at 0 0x000003b7
+timed "Red (human) win text" day 1 for red blue green orange purple teal
+set_v_msg(red, <text, 112 letters>)

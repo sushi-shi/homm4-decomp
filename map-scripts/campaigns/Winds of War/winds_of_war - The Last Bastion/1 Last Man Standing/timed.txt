@@ -1,0 +1,114 @@
+at 0 0x000003c3
+timed "Intro - Mongo" day 1 for red humans
+    message <text, 910 letters>
+{}
+
+at 0 0x0000078f
+timed "Intro - Mysterio" day 1 for blue humans
+    message <text, 1163 letters>
+{}
+
+at 0 0x00000c5b
+timed "Intro - Tarkin" day 1 for teal humans
+    message <text, 1111 letters>
+{}
+
+at 0 0x000010f1
+timed "Intro - Spazz" day 1 for orange humans
+    message <text, 657 letters>
+{}
+
+at 0 0x000013c0
+timed "Intro - Erutan" day 1 for green humans
+    message <text, 802 letters>
+{}
+
+at 0 0x00001721
+timed "Evil daily resources for computer" day 1 every 1 for purple computers
+    gives wood 4 ore 4 crystal 2 sulfur 2 mercury 2 gems 2
+{}
+
+at 0 0x00001773
+timed "Evil starting resources for computer" day 1 for purple computers
+    gives gold 10000 wood 50 ore 50
+{}
+
+at 0 0x000017c8
+timed "News - Mongo" day 4 for red humans
+    message <text, 634 letters>
+{}
+
+at 0 0x00001a7f
+timed "News - Mysterio" day 4 for blue humans
+    message <text, 935 letters>
+{}
+
+at 0 0x00001e66
+timed "News - Tarkin" day 4 for teal humans
+    message <text, 879 letters>
+{}
+
+at 0 0x00002213
+timed "News - Spazz" day 4 for orange humans
+    message <text, 551 letters>
+{}
+
+at 0 0x00002477
+timed "News - Erutan" day 4 for green humans
+    message <text, 607 letters>
+{}
+
+at 0 0x00002714
+timed "More news - Mongo" day 8 for red humans
+    message <text, 684 letters>
+{}
+
+at 0 0x00002a02
+timed "More news - Mysterio" day 8 for blue humans
+    message <text, 584 letters>
+{}
+
+at 0 0x00002c8f
+timed "More news - Spazz" day 8 for orange humans
+    message <text, 591 letters>
+{}
+
+at 0 0x00002f20
+timed "More news - Tarkin" day 8 for teal humans
+    message <text, 800 letters>
+{}
+
+at 0 0x00003283
+timed "More news - Erutan" day 8 for green
+    message <text, 749 letters>
+{}
+
+# object 0, town, row 32, column 136, level 0
+
+at 0 0x000048a5
+timed "Creature growth" day 8 every 7 for blue
+give_creature(garrison, evil_sorceress, 2)
+
+# object 1, town, row 109, column 209, level 0
+
+at 0 0x00004a3e
+timed "Creature growth" day 8 every 7 for teal
+give_creature(garrison, dark_champion, 2)
+
+# object 2, town, row 186, column 134, level 0
+
+at 0 0x00004bd6
+timed "Creature growth" day 15 every 14 for orange
+give_creature(garrison, mega_dragon, 1)
+
+# object 3, town, row 161, column 54, level 0
+
+at 0 0x00004d71
+timed "Creature growth" day 8 every 7 for green
+give_creature(garrison, gargantuan, 2)
+
+# object 4, town, row 70, column 47, level 0
+
+at 0 0x00004f0a
+timed "Creature growth" day 8 every 7 for red
+give_creature(garrison, frenzied_gnasher, 3)

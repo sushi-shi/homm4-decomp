@@ -1,0 +1,34 @@
+at 0 0x000000aa
+timed "Starting event" day 1 for red blue green orange purple teal
+    message <text, 276 letters>
+{}
+
+# object 80, town, row 42, column 85, level 0
+
+at 0 0x00001d5c
+timed "Comp bonus 3" day 7 every 7 for everybody computers
+    gives gold 1000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, bandit, 20)
+    give_creature(garrison, orc, 15)
+}
+
+# object 1430, town, row 95, column 107, level 0
+
+at 0 0x0001a8ee
+timed "Comp bonus 1" day 1 every 14 for everybody computers
+if (is_eliminated(green)) {
+    give_creature(garrison, black_dragon, 2)
+    give_creature(garrison, bandit, 35)
+}
+
+# object 1430, town, row 95, column 107, level 0
+
+at 0 0x0001a96e
+timed "Comp bonus 2" day 7 every 7 for everybody computers
+    gives gold 2000 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, orc, 20)
+    give_creature(garrison, bandit, 30)
+    give_creature(garrison, minotaur, 7)
+}

@@ -1,0 +1,99 @@
+at 1 0x000014d1
+continuous "Player loses"
+if ($days_remaining == 0) {
+    text(<text, 302 letters>)
+    lose(red)
+}
+
+at 1 0x00001656
+continuous "Player notification of time limit"
+if ($days_remaining == 56) {
+    text(<text, 617 letters>)
+    gosub("Win/loss condition change w/time limit")
+    rem_event
+}
+
+at 1 0x0000195e
+continuous "Player wins"
+if ((owns_town(red, "Highgate") and owns_town(red, "Lakeview")) and owns_town(red, "Westlake")) {
+    text(<text, 269 letters>)
+    win(red)
+}
+
+at 1 0x00001aea
+continuous "Sawmill check, 1 of 3"
+if ($sawmill_count == 1) {
+    text(<text, 330 letters>)
+    rem_event
+}
+
+at 1 0x00001c97
+continuous "Sawmill check, 2 of 3"
+if ($sawmill_count == 2) {
+    text(<text, 225 letters>)
+    rem_event
+}
+
+at 1 0x00001ddb
+continuous "Sawmill check, 3 of 3"
+if ($sawmill_count == 3) {
+    text(<text, 221 letters>)
+    gosub("Catapult quest reward")
+    rem_event
+}
+
+at 1 0x00001f39
+continuous "Warning 1 - 6 weeks"
+if ($days_remaining == 42) {
+    text(<text, 159 letters>)
+    rem_event
+}
+
+at 1 0x0000203a
+continuous "Warning 2 - 4 weeks"
+if ($days_remaining == 28) {
+    text(<text, 231 letters>)
+    rem_event
+}
+
+at 1 0x00002183
+continuous "Warning 3 - 3 weeks"
+if ($days_remaining == 21) {
+    text(<text, 112 letters>)
+    rem_event
+}
+
+at 1 0x00002255
+continuous "Warning 4 - 2 weeks"
+if ($days_remaining == 14) {
+    text(<text, 154 letters>)
+    rem_event
+}
+
+at 1 0x00002351
+continuous "Warning 5 - 1 week"
+if ($days_remaining == 7) {
+    text(<text, 145 letters>)
+    rem_event
+}
+
+at 1 0x00002443
+continuous "Warning 6 - 3 days"
+if ($days_remaining == 3) {
+    text(<text, 145 letters>)
+    rem_event
+}
+
+at 1 0x00002535
+continuous "Warning 7 - 2 days"
+if ($days_remaining == 2) {
+    text(<text, 40 letters>)
+    rem_event
+}
+
+at 1 0x000025be
+continuous "Warning 8 - 1 day"
+if ($days_remaining == 1) {
+    text(<text, 150 letters>)
+    rem_event
+}

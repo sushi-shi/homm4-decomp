@@ -1,0 +1,9 @@
+version 29, expansion 2, 152 x 152 x 1, seed of the terrain 0x1267
+name Flies in the Ointment
+difficulty 2, standard victory false, for several people false
+  colour 2: computer 0, towns [4]
+  colour 4: computer 0, towns [0]
+  colour 5: human 0, towns [2]
+  team [5]
+  team [2, 4]
+events: 1 timed, 0 triggerable, 0 continuous, 4 placed

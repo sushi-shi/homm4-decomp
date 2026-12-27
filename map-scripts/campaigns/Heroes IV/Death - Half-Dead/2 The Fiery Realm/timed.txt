@@ -1,0 +1,44 @@
+at 1 0x00000322
+timed "Opening Text" day 1 for red blue green orange purple teal
+    message <text, 828 letters>
+rem_event
+
+at 1 0x0000069f
+timed "Event 2" day 5 for red blue green orange purple teal
+    message <text, 2370 letters>
+{}
+
+at 1 0x00001019
+timed "resources" day 7 every 14 for red blue green orange purple teal computers
+    gives gold 10000 wood 10 ore 10 crystal 10 sulfur 10 mercury 10 gems 10
+{}
+
+at 1 0x00001053
+timed "Event 3" day 8 for red blue green orange purple teal
+    message <text, 1196 letters>
+{}
+
+at 1 0x00001537
+timed "Event 4" day 13 for red blue green orange purple teal
+    message <text, 1277 letters>
+{}
+
+at 1 0x00001a6c
+timed "Event 5" day 16 for red blue green orange purple teal
+    message <text, 1651 letters>
+{}
+
+at 1 0x00002117
+timed "Event 6" day 17 for red blue green orange purple teal
+    message <text, 296 letters>
+{}
+
+at 1 0x00002277
+timed "Event 7" day 22 for red blue green orange purple teal
+    message <text, 1006 letters>
+{}
+
+at 1 0x0000269d
+timed "Event 8" day 30 for red blue green orange purple teal
+    message <text, 2424 letters>
+{}

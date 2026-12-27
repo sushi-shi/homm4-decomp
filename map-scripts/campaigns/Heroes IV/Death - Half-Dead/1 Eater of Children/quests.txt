@@ -1,0 +1,31 @@
+# object 845, quest_gate, row 42, column 35, level 0
+
+at 0 0x0001317a
+quest "Red Teleporter Gate"
+    log <text, 43 letters>
+    proposal <text, 109 letters>
+    progress <text, 77 letters>
+    triggered {}
+    condition is_color(current, blue)
+
+# object 850, quest_gate, row 18, column 51, level 0
+
+at 0 0x000133d7
+quest "Nature's Gate"
+    log <text, 53 letters>
+    proposal <text, 140 letters>
+    progress <text, 82 letters>
+    triggered {}
+    condition is_color(current, red) or is_color(current, green)
+
+# object 864, quest_guard, row 17, column 30, level 1
+
+at 0 0x00013b31
+quest "Underground Caves"
+    log <text, 67 letters>
+    proposal <text, 67 letters>
+    progress <text, 96 letters>
+    triggered {}
+    condition has_hero(this_army, "Gauldoth Half-Dead") and is_eliminated(green)
+    question <text, 108 letters>
+    completion {}

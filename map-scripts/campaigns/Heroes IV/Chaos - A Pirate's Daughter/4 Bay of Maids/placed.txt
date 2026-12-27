@@ -1,0 +1,34 @@
+at 3 0x00002c21
+placed "Cave" for red blue green orange purple teal humans
+{
+    text(<text, 1557 letters>)
+    rem_event
+}
+
+at 3 0x0000327c
+placed "First Town" for red blue green orange purple teal humans
+{
+    text(<text, 1272 letters>)
+    rem_event
+}
+
+at 3 0x000037c0
+placed "Pete Girly" for red blue green orange purple teal humans
+{
+    text(<text, 1102 letters>)
+    rem_event
+}
+
+at 3 0x00003c5a
+placed "Three Ships" for red blue green orange purple teal humans
+{
+    text(<text, 1949 letters>)
+    rem_event
+}
+
+at 3 0x00004444
+placed "Tunnels" for red blue green orange purple teal humans
+{
+    text(<text, 297 letters>)
+    rem_event
+}

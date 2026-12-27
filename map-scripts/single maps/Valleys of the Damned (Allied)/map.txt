@@ -1,0 +1,13 @@
+version 29, expansion 1, 228 x 228 x 2, seed of the terrain 0x49f7
+name Valleys of the Damned (Allied)
+difficulty 1, standard victory true, for several people true
+  colour 0: human 0, towns [5]
+  colour 1: human 0, towns [1]
+  colour 2: human 0, towns [4]
+  colour 3: human 0, towns [3]
+  colour 4: human 0, towns [2]
+  colour 5: human 0, towns [0]
+  team [0, 2]
+  team [1, 3]
+  team [4, 5]
+events: 1 timed, 0 triggerable, 0 continuous, 0 placed

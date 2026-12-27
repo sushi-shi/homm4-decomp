@@ -1,0 +1,23 @@
+# hero "Captain Swift" of object 2528, army, row 174, column 104, level 0
+
+at 1 0x00035803
+lose_combat for everybody
+{
+    win(orange)
+}
+
+# object 5313, carryover_hero, row 40, column 82, level 0
+
+at 1 0x00064592
+lose_combat for everybody
+{
+    lose(orange)
+}
+
+# object 5333, carryover_hero, row 41, column 78, level 0
+
+at 1 0x00064c8b
+lose_combat for everybody
+{
+    lose(orange)
+}

@@ -1,0 +1,19 @@
+# object 2005, quest_gate, row 72, column 138, level 0
+
+at 2 0x00026cf2
+quest "Guard Gate"
+    log <text, 32 letters>
+    proposal <text, 90 letters>
+    progress <text, 53 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak") and not $Point_of_no_Return
+
+# object 2011, quest_gate, row 34, column 98, level 0
+
+at 2 0x00026f6d
+quest "Guard Gate"
+    log <text, 23 letters>
+    proposal <text, 90 letters>
+    progress <text, 50 letters>
+    triggered {}
+    condition has_hero(this_army, "Waerjak")

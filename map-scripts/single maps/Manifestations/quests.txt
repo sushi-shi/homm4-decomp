@@ -1,0 +1,51 @@
+# object 451, seers_hut, row 39, column 34, level 0
+
+at 0 0x00007d18
+quest "Riverside Hut"
+    log <text, 44 letters>
+    proposal <text, 269 letters>
+    progress <text, 62 letters>
+    triggered {}
+    condition materials(current, gold) >= 10000
+    question <text, 315 letters>
+    completion {
+        take_material(current, gold 10000)
+        inc_exp(this_army_most_powerful, 20000)
+    }
+    completed <text, 83 letters>
+
+# object 683, quest_gate, row 10, column 46, level 0
+
+at 0 0x0000c48f
+quest "Spider's Death"
+    log <text, 51 letters>
+    proposal <text, 203 letters>
+    progress <text, 90 letters>
+    triggered {}
+    condition has_artifact(current, spiders_silk_arrow)
+
+# object 717, quest_gate, row 59, column 33, level 0
+
+at 0 0x0000d1ac
+quest "Spider's Life"
+    log <text, 51 letters>
+    proposal <text, 175 letters>
+    progress <text, 75 letters>
+    triggered {}
+    condition has_artifact(this_army, spiders_silk_arrow)
+
+# object 1086, seers_hut, row 39, column 60, level 0
+
+at 0 0x00014b96
+quest "Cave"
+    log <text, 44 letters>
+    proposal <text, 183 letters>
+    progress <text, 110 letters>
+    triggered {}
+    condition materials(current, gold) >= 10000
+    question <text, 179 letters>
+    completion {
+        take_material(current, gold 10000)
+        inc_exp(this_army_most_powerful, 20000)
+    }
+    completed <text, 110 letters>

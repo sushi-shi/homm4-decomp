@@ -1,0 +1,19 @@
+at 3 0x0000044c
+timed "Starting Event" day 1 for purple humans
+    message <text, 2540 letters>
+{}
+
+at 3 0x00000e77
+timed "Timed Event" day 1 for blue purple humans
+    message <text, 1505 letters>
+{}
+
+at 3 0x00001494
+timed "Timed Event" day 4 for purple
+    message <text, 659 letters>
+{}
+
+at 3 0x00001763
+timed "Timed Event" day 7 for purple humans
+    message <text, 1612 letters>
+{}

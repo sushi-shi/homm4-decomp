@@ -1,0 +1,27 @@
+at 1 0x00000781
+placed "Druid through the tree." for red blue green orange purple teal humans
+{
+    text(<text, 176 letters>)
+    rem_event
+}
+
+at 1 0x0000088a
+placed "Intruder alert 1" for red blue green orange purple teal humans
+{
+    text(<text, 147 letters>)
+    gosub("Alarm goes off, creatures added.")
+    rem_event
+}
+
+at 1 0x00000998
+placed "Intruder Alert 2" for red blue green orange purple teal humans
+{
+    text(<text, 115 letters>)
+    gosub("Forest garrison breached.")
+    rem_event
+}
+
+at 1 0x00000a7f
+placed "Winning event" for red blue green orange purple teal humans
+    message <text, 192 letters>
+win(current)

@@ -1,0 +1,60 @@
+# object 74, seers_hut, row 117, column 78, level 0
+
+at 0 0x000020ad
+quest "Troglodyte quest."
+    log <text, 113 letters>
+    proposal <text, 263 letters>
+    progress <text, 86 letters>
+    triggered {}
+    condition materials(current, gold) >= 10000 and materials(current, wood) >= 10 and materials(current, ore) >= 10 and materials(current, crystal) >= 10 and materials(current, sulfur) >= 10 and materials(current, mercury) >= 10 and materials(current, gems) >= 10
+    question <text, 62 letters>
+    completion {
+        take_material(current, gold 10000 wood 10 ore 10 crystal 10 sulfur 10 mercury 10 gems 10)
+        detonate("Empty Lava pool quest.")
+    }
+    completed <text, 41 letters>
+
+# object 75, seers_hut, row 47, column 78, level 0
+
+at 0 0x0000247a
+quest "Farmers family will fill in the crack."
+    log <text, 90 letters>
+    proposal <text, 285 letters>
+    progress <text, 83 letters>
+    triggered {}
+    condition materials(current, gold) >= 9000 and creatures(this_army, peasant) >= 40
+    question <text, 109 letters>
+    completion {
+        take_creature(this_army, peasant, 40)
+        take_material(current, gold 9000)
+        detonate("Fill in crack quest.")
+    }
+    completed <text, 35 letters>
+
+# object 660, quest_guard, row 78, column 113, level 0
+
+at 0 0x0000d2d3
+quest "Chaos and artifact gate."
+    log <text, 125 letters>
+    proposal <text, 224 letters>
+    progress <text, 75 letters>
+    triggered {}
+    condition has_hero(this_army, "Agraynel") and has_hero(this_army, "Alita Eventide") and has_hero(this_army, "Bohb") and has_hero(this_army, "Dogwoggle") and has_hero(this_army, "Kozuss") and has_hero(this_army, "Agraynel") and has_artifact(this_army, cloak_of_darkness) and has_artifact(this_army, ring_of_light) and has_artifact(this_army, frost_hammer) and has_artifact(this_army, tiger_armor) and has_artifact(this_army, tiger_helm) and has_artifact(this_army, harmonic_chainmail) and has_artifact(this_army, necklace_of_muses) and has_artifact(this_army, aiffes_mandolin) and has_artifact(this_army, flame_of_chaos) and has_artifact(this_army, ice_scales) and has_artifact(this_army, necklace_of_balance) and has_artifact(this_army, archmages_hat) and has_artifact(this_army, staff_of_disruption) and has_artifact(this_army, wayfaring_boots) and has_artifact(this_army, ring_of_flares) and has_artifact(this_army, angelfeather_cloak) and is_eliminated(red)
+    question ""
+    completion text(<text, 92 letters>)
+
+# object 2063, seers_hut, row 65, column 134, level 0
+
+at 0 0x00026535
+quest "Dwarf Sapper Quest."
+    log <text, 90 letters>
+    proposal <text, 288 letters>
+    progress <text, 109 letters>
+    triggered {}
+    condition materials(current, gold) >= 15000 and materials(current, gems) >= 40 and materials(current, sulfur) >= 40
+    question <text, 98 letters>
+    completion {
+        take_material(current, gold 15000 sulfur 40 gems 40)
+        detonate("Destroy rock quest.")
+    }
+    completed <text, 41 letters>

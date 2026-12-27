@@ -1,0 +1,20 @@
+at 1 0x000003ec
+timed "Event 1." day 1 for red blue green orange purple teal
+    message <text, 1302 letters>
+{}
+
+at 1 0x0000093b
+timed "Boars Hoof Captured." day 1 every 1 for red blue green orange purple teal
+if ($Boars_Hoof_Capture and is_color(current, red)) {
+    text(<text, 579 letters>)
+    rem_event
+}
+
+at 1 0x00000c0d
+timed "Event 2." day 3 for red blue green orange purple teal
+    message <text, 1429 letters>
+no_op
+
+at 1 0x000011db
+timed "Event 3." day 7 for red blue green orange purple teal
+text(<text, 989 letters>)

@@ -1,0 +1,44 @@
+# object 2322, quest_guard, row 74, column 14, level 0
+
+at 5 0x0002ba54
+quest "Brookside Gate"
+    log <text, 28 letters>
+    proposal <text, 477 letters>
+    progress <text, 116 letters>
+    triggered {}
+    condition owns_town(purple, "Brookside")
+    question <text, 435 letters>
+    completion {}
+
+# object 3833, seers_hut, row 108, column 91, level 0
+
+at 5 0x00046dd0
+quest "Emilia's Helper"
+    log <text, 72 letters>
+    proposal <text, 646 letters>
+    progress <text, 124 letters>
+    triggered {}
+    condition owns_town(purple, "Cauldron Hill")
+    question <text, 1044 letters>
+    completion {
+        detonate("Look at Emilia")
+        rem_event
+    }
+    completed <text, 25 letters>
+
+# object 3987, seers_hut, row 69, column 9, level 0
+
+at 5 0x0004a639
+quest "Rendezvous Point"
+    log <text, 59 letters>
+    proposal <text, 957 letters>
+    progress <text, 137 letters>
+    triggered {}
+    condition creatures(this_army, genie) >= 50
+    question <text, 750 letters>
+    completion {
+        detonate("Path to Emillia ")
+        take_creature(this_army, genie, 50)
+        rem_event
+    }
+    completed <text, 25 letters>

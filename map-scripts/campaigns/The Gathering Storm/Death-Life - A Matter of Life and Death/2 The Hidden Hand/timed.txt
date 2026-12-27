@@ -1,0 +1,23 @@
+at 1 0x00000345
+timed "Starting event." day 1 for red blue green orange purple teal
+    message <text, 225 letters>
+{}
+
+# object 64, town, row 42, column 47, level 0
+
+at 1 0x00001fc2
+timed "Computer Bonus." day 7 every 7 for everybody computers
+    gives gold 1000
+{
+    give_creature(garrison, pikeman, 20)
+    give_creature(garrison, crossbowman, 15)
+}
+
+# hero "Ebis High Hand" of object 2172, army, row 65, column 53, level 0
+
+at 1 0x00029cc7
+timed "Comp bonus." day 14 every 14 for everybody
+{
+    give_creature(this_army, archangel, 1)
+    give_creature(this_army, squire, 40)
+}

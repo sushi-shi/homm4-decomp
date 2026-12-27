@@ -1,0 +1,36 @@
+at 0 0x00000140
+timed "Starting Event." day 1 for red blue green orange purple teal
+    message <text, 361 letters>
+{}
+
+# object 380, town, row 33, column 65, level 0
+
+at 0 0x000086ab
+timed "Comp bonus." day 7 every 7 for red computers
+    gives gold 1000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, orc, 10)
+    give_creature(garrison, bandit, 10)
+    give_creature(garrison, efreet, 1)
+}
+
+# hero "Erena Firesoul" of object 405, army, row 2, column 39, level 0
+
+at 0 0x0000911e
+timed "Erena Bonus." day 7 every 7 for everybody
+{
+    give_creature(this_army, orc, 14)
+    give_creature(this_army, efreet, 2)
+    inc_exp(this, 2000)
+}
+
+# object 405, army, row 2, column 39, level 0
+
+at 0 0x00009242
+timed "Erena Bonus." day 7 every 7 for everybody computers
+    gives gold 1000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(this_army, orc, 15)
+    give_creature(this_army, beholder, 8)
+    give_creature(this_army, nightmare, 2)
+}

@@ -1,0 +1,10 @@
+at 0 0x00000111
+timed "Starting event." day 1 for red blue green orange purple teal
+    message <text, 81 letters>
+{}
+
+at 0 0x000001a2
+timed "Comp Event for free stuff." day 7 every 7 for red blue green orange purple teal computers
+    message <text, 27 letters>
+    gives gold 1500 wood 5 ore 5 crystal 2 sulfur 2 mercury 2 gems 2
+{}

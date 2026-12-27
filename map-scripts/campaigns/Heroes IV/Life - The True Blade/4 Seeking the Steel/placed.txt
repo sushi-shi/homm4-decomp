@@ -1,0 +1,4 @@
+at 3 0x00001df1
+placed "Medusa Beholder Ambush" for purple humans
+    message <text, 274 letters>
+combat(this_army, medusa 60, beholder 40) rem_event else rem_event

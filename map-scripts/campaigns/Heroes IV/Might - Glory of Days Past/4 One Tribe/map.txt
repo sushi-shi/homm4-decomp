@@ -1,0 +1,8 @@
+version 27, expansion 0, 152 x 152 x 2, seed of the terrain 0x7233
+name One Tribe
+difficulty 2, standard victory false, for several people false
+  colour 0: human 0, towns [5]
+  colour 1: computer 0, towns [5]
+  team [0]
+  team [1]
+events: 6 timed, 0 triggerable, 0 continuous, 5 placed

@@ -1,0 +1,35 @@
+# object 945, town, row 101, column 101, level 0
+
+at 0 0x0001109b
+lose_combat for blue humans
+{
+    set_num($Town_capture_count, $Town_capture_count + 1)
+    rem_event
+}
+
+# object 985, town, row 105, column 41, level 0
+
+at 0 0x00011fa0
+lose_combat for blue humans
+{
+    set_num($Town_capture_count, $Town_capture_count + 1)
+    rem_event
+}
+
+# object 1319, town, row 79, column 10, level 0
+
+at 0 0x00018dbc
+lose_combat for blue humans
+{
+    set_num($Town_capture_count, $Town_capture_count + 1)
+    rem_event
+}
+
+# object 2268, town, row 125, column 76, level 0
+
+at 0 0x0002bb8b
+lose_combat for blue humans
+{
+    set_num($Town_capture_count, $Town_capture_count + 1)
+    rem_event
+}

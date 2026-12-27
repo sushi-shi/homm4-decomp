@@ -1,0 +1,57 @@
+at 0 0x00001210
+placed "Bad guy side" for red blue green orange purple teal humans
+    message <text, 397 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 0 0x000013eb
+placed "Crossing Bridge" for red blue green orange purple teal humans
+    message <text, 390 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 0 0x000015c2
+placed "In Verdigris" for red blue green orange purple teal
+    message <text, 491 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 0 0x000017fb
+placed "In view of the prison" for red blue green orange purple teal humans
+    message <text, 408 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 0 0x000019ea
+placed "To Davenport" for red blue green orange purple teal humans
+    message <text, 582 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 0 0x00001c7e
+placed "Viewing Verdigris" for red blue green orange purple teal humans
+    message <text, 513 letters>
+{
+    rem_event
+    rem_this
+}
+
+at 0 0x00001ed2
+placed "Yay a prisoner" for red blue green orange purple teal humans
+{
+    if (owns_hero(green, "Larinath")) {
+        text(<text, 459 letters>)
+        rem_event
+        rem_this
+    }
+}

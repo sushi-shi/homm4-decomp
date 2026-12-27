@@ -1,0 +1,102 @@
+# object 1225, quest_guard, row 130, column 94, level 0
+
+at 1 0x000181b0
+quest "Orc Tower"
+    log <text, 60 letters>
+    proposal <text, 1140 letters>
+    progress <text, 103 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin") and is_eliminated(orange)
+    question <text, 174 letters>
+    completion {}
+
+# object 1857, seers_hut, row 55, column 50, level 0
+
+at 1 0x00023d88
+quest "Cheerful Hut"
+    log <text, 51 letters>
+    proposal <text, 279 letters>
+    progress <text, 122 letters>
+    triggered {}
+    condition materials(current, wood) >= 15
+    question <text, 54 letters>
+    completion {
+        text(<text, 58 letters>)
+        take_material(current, wood 15)
+        give_skill(this_army_any, herbalism, master)
+    }
+    completed <text, 45 letters>
+
+# object 1966, seers_hut, row 24, column 88, level 0
+
+at 1 0x000260cc
+quest "Old Woman's Hut"
+    log <text, 52 letters>
+    proposal <text, 258 letters>
+    progress <text, 112 letters>
+    triggered {}
+    condition materials(current, wood) >= 15
+    question <text, 55 letters>
+    completion {
+        text(<text, 98 letters>)
+        take_material(current, wood 15)
+        give_skill(this_army_any, meditation, master)
+    }
+    completed <text, 38 letters>
+
+# object 2086, seers_hut, row 130, column 85, level 0
+
+at 1 0x00028668
+quest "Tiger's Den"
+    log <text, 49 letters>
+    proposal <text, 826 letters>
+    progress <text, 19 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin")
+    question ""
+    completion {
+        text(<text, 742 letters>)
+        detonate("Open way to underground")
+        rem_event
+    }
+    completed <text, 89 letters>
+
+# object 2798, quest_gate, row 10, column 78, level 0
+
+at 1 0x00035850
+quest "Arena Gate"
+    log <text, 22 letters>
+    proposal <text, 20 letters>
+    progress <text, 18 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin")
+
+# object 2813, quest_gate, row 71, column 43, level 0
+
+at 1 0x00035e1a
+quest "Steadfast Gate"
+    log <text, 22 letters>
+    proposal <text, 20 letters>
+    progress <text, 18 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin")
+
+# object 2831, quest_gate, row 128, column 60, level 0
+
+at 1 0x000363d6
+quest "Crystal Gate"
+    log <text, 22 letters>
+    proposal <text, 20 letters>
+    progress <text, 18 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin")
+
+# object 2859, quest_gate, row 91, column 127, level 0
+
+at 1 0x00036ee2
+quest "Hideous Gate"
+    log <text, 22 letters>
+    proposal <text, 20 letters>
+    progress <text, 18 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin")

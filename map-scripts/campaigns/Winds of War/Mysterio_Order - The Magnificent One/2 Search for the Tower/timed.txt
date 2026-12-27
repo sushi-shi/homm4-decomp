@@ -1,0 +1,68 @@
+at 1 0x00000337
+timed "Intro" day 1 for red blue green orange purple teal humans
+    message <text, 1045 letters>
+{}
+
+at 1 0x00000782
+timed "The messenger" day 4 for red blue green orange purple teal humans
+    message <text, 547 letters>
+{}
+
+at 1 0x000009e3
+timed "Time for a new plan" day 8 for red blue green orange purple teal humans
+    message <text, 557 letters>
+{}
+
+at 1 0x00000c54
+timed "Must destroy the pools" day 15 for red blue green orange purple teal humans
+    message <text, 490 letters>
+{}
+
+at 1 0x00000e85
+timed "Found the tower" day 22 for red blue green orange purple teal humans
+    message <text, 508 letters>
+{}
+
+at 1 0x000010c1
+timed "Trouble at home" day 29 for red blue green orange purple teal humans
+    message <text, 759 letters>
+{}
+
+# object 370, town, row 21, column 69, level 0
+
+at 1 0x00007f58
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 6 ore 6 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, crossbowman, 15)
+    give_creature(garrison, crusader, 4)
+}
+
+# object 1273, town, row 95, column 31, level 0
+
+at 1 0x00017661
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 2500 wood 7 ore 7 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, bandit, 15)
+    give_creature(garrison, orc, 15)
+    give_creature(garrison, medusa, 2)
+    inc_level(garrison_any, 1)
+}
+
+# object 1366, town, row 67, column 104, level 0
+
+at 1 0x00019899
+timed "Naga's Join" day 7 every 7 for everybody humans
+    message <text, 100 letters>
+give_creature(garrison, naga, 5)
+
+# object 1562, town, row 60, column 20, level 0
+
+at 1 0x0001e7a4
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 8 ore 8 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, medusa, 2)
+    give_creature(garrison, orc, 30)
+}

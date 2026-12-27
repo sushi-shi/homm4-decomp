@@ -1,0 +1,18 @@
+# object 1153, seers_hut, row 64, column 137, level 0
+
+at 1 0x00013ff5
+quest "Cave of the Megadragon King"
+    log <text, 149 letters>
+    proposal <text, 193 letters>
+    progress <text, 138 letters>
+    triggered {}
+    condition is_color(current, orange) and has_artifact(this_army, dragon_scale_armor) and has_artifact(this_army, dragon_scale_shield) and materials(current, sulfur) >= 100
+    question <text, 102 letters>
+    completion {
+        rem_artifact(this_army, dragon_scale_armor, dragon_scale_shield)
+        take_material(current, sulfur 100)
+        give_creature(this_army, mega_dragon, 1)
+        set_bool($Helped_Megadragon_King, true)
+        rem_event
+    }
+    completed <text, 96 letters>

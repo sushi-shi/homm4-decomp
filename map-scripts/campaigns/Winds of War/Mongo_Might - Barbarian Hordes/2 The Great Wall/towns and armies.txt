@@ -1,0 +1,26 @@
+# object 1642, abandoned_mine, row 55, column 27, level 0
+
+at 1 0x0001d2ef
+lose_combat for everybody
+{
+    set_num($sawmill_count, $sawmill_count + 1)
+    rem_event
+}
+
+# object 1643, abandoned_mine, row 67, column 14, level 0
+
+at 1 0x0001d43d
+lose_combat for everybody
+{
+    set_num($sawmill_count, $sawmill_count + 1)
+    rem_event
+}
+
+# object 2917, abandoned_mine, row 35, column 46, level 0
+
+at 1 0x00032a70
+lose_combat for everybody
+{
+    set_num($sawmill_count, $sawmill_count + 1)
+    rem_event
+}

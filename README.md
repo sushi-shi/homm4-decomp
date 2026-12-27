@@ -17,6 +17,7 @@ maps, graphics and sound.
 | [src/game](src/game) | The game: adventure map, towns, combat, computer players, campaigns, network play |
 | [include/game](include/game) | Its headers |
 | [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and of Bink and Miles the headers and the names that their DLLs export |
+| [map-scripts](map-scripts/README.md) | What the events and quests of the game's 156 maps do, one folder for each map |
 
 - [Errors in the original game](docs/bugs.md) and [the ones this branch can fix](docs/optional-fixes.md)
 - [How a hero grows](docs/heroes.md)
@@ -32,7 +33,6 @@ maps, graphics and sound.
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
 - [Integer types](docs/integer-types.md): `i32`, `u8` and the other names by size
-- [Scripts of the game's 156 maps](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0/map-scripts)
 - [File formats](docs/formats/README.md), [what goes along in a campaign](docs/formats/campaigns.md) and the [messages of the network game](docs/formats/network.md)
 
 The names of classes, functions and global variables are nearly all the

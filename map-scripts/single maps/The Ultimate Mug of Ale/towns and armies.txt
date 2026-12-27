@@ -1,0 +1,7 @@
+# hero "George DeGnome" of object 1133, army, row 48, column 64, level 0
+
+at 0 0x000160eb
+lose_combat for everybody
+{
+    lose(red)
+}

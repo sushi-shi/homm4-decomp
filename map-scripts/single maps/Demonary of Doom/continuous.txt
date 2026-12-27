@@ -1,0 +1,6 @@
+at 0 0x00000270
+continuous "Losing the game."
+if (is_imprisoned("Talbot")) {
+    text(<text, 186 letters>)
+    lose(current)
+}

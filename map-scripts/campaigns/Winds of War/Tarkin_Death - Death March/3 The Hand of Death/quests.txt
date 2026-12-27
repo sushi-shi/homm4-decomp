@@ -1,0 +1,44 @@
+# object 2322, seers_hut, row 30, column 79, level 0
+
+at 2 0x0002a786
+quest "Dwelling guard."
+    log <text, 132 letters>
+    proposal <text, 380 letters>
+    progress <text, 201 letters>
+    triggered {}
+    condition owns_town(current, "New Haven") and materials(current, gold) >= 10000 and materials(current, wood) >= 20 and materials(current, ore) >= 20 and materials(current, crystal) >= 20 and materials(current, sulfur) >= 20 and materials(current, mercury) >= 20 and materials(current, gems) >= 20
+    question <text, 132 letters>
+    completion {
+        take_material(current, gold 10000 wood 20 ore 20 crystal 20 sulfur 20 mercury 20 gems 20)
+        detonate("Opening the prisoned generators")
+    }
+    completed <text, 183 letters>
+
+# object 2499, seers_hut, row 102, column 102, level 0
+
+at 2 0x0002e359
+quest "Vampire in hiding."
+    log <text, 125 letters>
+    proposal <text, 296 letters>
+    progress <text, 49 letters>
+    triggered {}
+    condition materials(current, gold) >= 10000 and materials(current, gems) >= 25 and materials(current, crystal) >= 25
+    question <text, 109 letters>
+    completion {
+        gosub("Building of the Vampire dwelling.")
+        take_material(current, gold 10000 crystal 25 gems 25)
+    }
+    completed <text, 41 letters>
+
+# object 2640, seers_hut, row 35, column 108, level 0
+
+at 2 0x00031064
+quest "Troglodyte builders"
+    log <text, 137 letters>
+    proposal <text, 150 letters>
+    progress <text, 96 letters>
+    triggered {}
+    condition materials(current, gold) >= 14000 and materials(current, wood) >= 40 and materials(current, ore) >= 40
+    question <text, 117 letters>
+    completion gosub("Building the Bone dragon dwelling,")
+    completed <text, 70 letters>

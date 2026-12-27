@@ -1,0 +1,19 @@
+# object 101, garrison, row 77, column 106, level 0
+
+at 1 0x00002667
+triggerable "Catapault removal" for purple computers
+if ($Green_Take_Town) {} else {
+    text(<text, 117 letters>)
+    take_creature(garrison, archangel, 7)
+    take_creature(garrison, catapult, 7)
+}
+
+# object 363, town, row 113, column 84, level 0
+
+at 1 0x00007714
+triggerable "Player arrival." for everybody computers
+{
+    give_creature(garrison, monk, 10)
+    give_creature(garrison, crossbowman, 55)
+    rem_event
+}

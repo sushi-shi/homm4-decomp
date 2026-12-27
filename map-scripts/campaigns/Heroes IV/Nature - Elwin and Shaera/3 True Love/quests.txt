@@ -1,0 +1,81 @@
+# object 1833, seers_hut, row 76, column 5, level 0
+
+at 2 0x00023aa4
+quest "Jeweler's shop"
+    log <text, 64 letters>
+    proposal <text, 569 letters>
+    progress <text, 127 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin") and materials(current, gems) >= 40
+    question ""
+    completion {
+        text(<text, 286 letters>)
+        take_material(current, gems 40)
+        detonate("Open way to Merchant's hut")
+    }
+    completed <text, 20 letters>
+
+# object 1837, seers_hut, row 59, column 98, level 0
+
+at 2 0x00024097
+quest "Merchant's shop"
+    log <text, 70 letters>
+    proposal <text, 523 letters>
+    progress <text, 67 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin") and materials(current, gold) >= 10000
+    question ""
+    completion {
+        text(<text, 648 letters>)
+        take_material(current, gold 10000)
+        detonate("Open way to Red Dragon's Cave")
+    }
+    completed <text, 20 letters>
+
+# object 2064, seers_hut, row 114, column 60, level 0
+
+at 2 0x00029a9a
+quest "Alchemist's hut"
+    log <text, 110 letters>
+    proposal <text, 1104 letters>
+    progress <text, 142 letters>
+    triggered if (has_hero(this_army, "Elwin")) {
+        detonate("Alchemist hut has been visited")
+        rem_event
+    }
+    condition has_hero(this_army, "Elwin") and (has_artifact(this_army, potion_of_endurance) and has_artifact(this_army, potion_of_mirth)) and has_artifact(this_army, potion_of_resistance) and has_artifact(this_army, potion_of_quickness)
+    question ""
+    completion {
+        text(<text, 585 letters>)
+        rem_artifact(this_army, potion_of_mirth, potion_of_quickness, potion_of_endurance, potion_of_resistance)
+        detonate("Open way to Jeweler's shop")
+        detonate("bomb blue tent")
+        rem_event
+    }
+    completed <text, 89 letters>
+
+# object 2181, quest_gate, row 31, column 78, level 0
+
+at 2 0x0002c9cd
+quest "Northeast Gate"
+    log <text, 57 letters>
+    proposal <text, 164 letters>
+    progress <text, 18 letters>
+    triggered {}
+    condition has_hero(this_army, "Elwin") and $Elwin_visited_dragon_cave
+
+# object 2515, seers_hut, row 37, column 111, level 0
+
+at 2 0x00032dac
+quest "Red Dragon's Cave"
+    log <text, 50 letters>
+    proposal <text, 1196 letters>
+    progress <text, 140 letters>
+    triggered if (has_hero(this_army, "Elwin")) set_bool($Elwin_visited_dragon_cave, true)
+    condition has_hero(this_army, "Elwin") and creatures(this_army, black_dragon) == 1
+    question ""
+    completion {
+        text(<text, 479 letters>)
+        win(current)
+    }
+    completed <text, 19 letters>

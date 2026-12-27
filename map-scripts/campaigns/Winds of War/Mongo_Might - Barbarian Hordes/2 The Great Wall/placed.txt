@@ -1,0 +1,8 @@
+at 1 0x000026b6
+placed "Catapult Quest" for red humans
+if (creatures(this_army, catapult) == 2) {
+    text(<text, 386 letters>)
+    detonate("Wallbomb")
+    set_num($days_remaining, 60)
+    rem_event
+} else gosub("Catapult event check")

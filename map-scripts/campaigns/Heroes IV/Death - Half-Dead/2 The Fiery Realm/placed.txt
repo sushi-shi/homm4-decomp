@@ -1,0 +1,13 @@
+at 1 0x0000308a
+placed "Exit GateWay" for red blue green orange purple teal
+{
+    text(<text, 290 letters>)
+    rem_event
+}
+
+at 1 0x000031fa
+placed "Summon Devil Altar" for red blue green orange purple teal humans
+{
+    text(<text, 1218 letters>)
+    rem_event
+}

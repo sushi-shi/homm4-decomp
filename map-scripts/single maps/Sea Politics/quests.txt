@@ -1,0 +1,16 @@
+# object 3528, seers_hut, row 109, column 222, level 0
+
+at 0 0x000408c2
+quest "Green Hag on Island."
+    log <text, 69 letters>
+    proposal <text, 176 letters>
+    progress <text, 56 letters>
+    triggered {}
+    condition creatures(this_army, orc) >= 50
+    question <text, 94 letters>
+    completion {
+        take_creature(this_army, orc, 50)
+        give_material(current, gold 10000)
+        give_artifact(this_army, potion_of_health, potion_of_healing, potion_of_healing, potion_of_healing, potion_of_healing, wizards_ring)
+    }
+    completed <text, 47 letters>

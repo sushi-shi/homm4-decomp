@@ -1,0 +1,48 @@
+at 1 0x0000034b
+timed "Set initial sawmill variable for catapult quest" day 1 for red humans
+set_num($sawmill_count, 0)
+
+at 1 0x000003c5
+timed "Set initial hill visit variable for catapult quest" day 1 for red humans
+set_num($hill_visits, 0)
+
+at 1 0x00000440
+timed "Set initial daily visit variable for catapult quest" day 1 every 1 for red humans
+set_num($visited_today, 0)
+
+at 1 0x000004be
+timed "Set initial countdown variable for timed win condition" day 1 for red humans
+set_num($days_remaining, 61)
+
+at 1 0x00000540
+timed "Intro" day 1 for red humans
+    message <text, 1114 letters>
+{}
+
+at 1 0x000009d0
+timed "Countdown timer after catapult quest complete" day 2 every 1 for red humans
+if ($days_remaining <= 60) set_num($days_remaining, $days_remaining - 1)
+
+at 1 0x00000a8e
+timed "Scouting the wall" day 4 for red humans
+    message <text, 239 letters>
+{}
+
+at 1 0x00000bbf
+timed "Report from the south" day 8 for red humans
+    message <text, 620 letters>
+{}
+
+at 1 0x00000e71
+timed "All still quiet" day 15 for red humans
+    message <text, 158 letters>
+{}
+
+# object 150, town, row 18, column 69, level 0
+
+at 1 0x00005396
+timed "Weekly gnasher supply for player" day 8 every 7 for red humans
+{
+    text(<text, 112 letters>)
+    give_creature(garrison, frenzied_gnasher, 1)
+}

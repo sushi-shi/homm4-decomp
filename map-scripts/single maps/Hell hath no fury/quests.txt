@@ -1,0 +1,35 @@
+# object 184, quest_guard, row 44, column 63, level 0
+
+at 0 0x00004723
+quest "Brow beaten guards."
+    log <text, 61 letters>
+    proposal <text, 302 letters>
+    progress <text, 100 letters>
+    triggered {}
+    condition has_artifact(this_army, armor_of_order) and has_artifact(this_army, shield_of_order)
+    question ""
+    completion {
+        text(<text, 245 letters>)
+        inc_luck(this_army, 3)
+        inc_morale(this_army, 3)
+    }
+
+# object 217, quest_gate, row 24, column 56, level 0
+
+at 0 0x000054eb
+quest "Erena Gate"
+    log <text, 44 letters>
+    proposal <text, 59 letters>
+    progress <text, 67 letters>
+    triggered {}
+    condition is_computer(current)
+
+# object 402, quest_gate, row 5, column 38, level 0
+
+at 0 0x00008d9a
+quest "Firesoul Gate."
+    log <text, 47 letters>
+    proposal <text, 104 letters>
+    progress <text, 24 letters>
+    triggered {}
+    condition owns_town(blue, "Firesoul Castle")

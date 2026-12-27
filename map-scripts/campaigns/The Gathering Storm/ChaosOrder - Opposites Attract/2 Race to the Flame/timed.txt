@@ -1,0 +1,24 @@
+at 1 0x000002ed
+timed "Intro" day 1 for red humans
+    message <text, 711 letters>
+{}
+
+at 1 0x000005ea
+timed "The Rival" day 8 for red humans
+    message <text, 416 letters>
+{}
+
+at 1 0x000007c4
+timed "The Idols" day 15 for red humans
+    message <text, 307 letters>
+{}
+
+at 1 0x00000931
+timed "The Jungle" day 29 for red humans
+    message <text, 326 letters>
+{}
+
+at 1 0x00000ab2
+timed "Still no win (repeating)" day 57 every 28 for red
+    message <text, 304 letters>
+{}

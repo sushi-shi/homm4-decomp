@@ -1,0 +1,75 @@
+# object 131, town, row 58, column 121, level 0
+
+at 0 0x00002604
+entered for purple computers
+{
+    give_creature(this_army, mage, 13)
+    give_creature(this_army, dwarf, 10)
+    rem_event
+}
+
+# object 192, town, row 76, column 3, level 0
+
+at 0 0x000039d2
+entered for blue computers
+{
+    give_creature(this_army, ballista, 15)
+    give_creature(this_army, crossbowman, 8)
+    rem_event
+}
+
+# object 289, town, row 135, column 63, level 0
+
+at 0 0x0000682b
+entered for green computers
+{
+    give_creature(this_army, medusa, 14)
+    give_creature(this_army, bandit, 10)
+    rem_event
+}
+
+# object 310, army, row 61, column 128, level 0
+
+at 0 0x00007689
+begin_combat for purple computers
+{
+    inc_level(this_army_any, 9)
+    rem_event
+}
+
+# object 311, army, row 11, column 79, level 0
+
+at 0 0x00007830
+begin_combat for teal computers
+{
+    inc_level(this_army_any, 9)
+    rem_event
+}
+
+# object 683, army, row 80, column 11, level 0
+
+at 0 0x0000e663
+begin_combat for blue computers
+{
+    inc_level(this_army_any, 9)
+    rem_event
+}
+
+# object 1344, army, row 138, column 69, level 0
+
+at 0 0x0001b79b
+begin_combat for green computers
+{
+    inc_level(this_army_any, 9)
+    rem_event
+}
+
+# object 1379, town, row 3, column 75, level 0
+
+at 0 0x0001c2fa
+entered for teal computers
+{
+    give_creature(this_army, gargoyle, 15)
+    give_creature(this_army, imp, 14)
+    rem_event
+}

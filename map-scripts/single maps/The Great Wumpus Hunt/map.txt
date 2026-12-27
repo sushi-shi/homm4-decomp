@@ -1,0 +1,8 @@
+version 29, expansion 2, 152 x 152 x 2, seed of the terrain 0x29a1
+name The Great Wumpus Hunt
+difficulty 1, standard victory false, for several people false
+  colour 0: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 2: computer 0, towns [4]
+  team [0]
+  team [2]
+events: 3 timed, 0 triggerable, 0 continuous, 0 placed

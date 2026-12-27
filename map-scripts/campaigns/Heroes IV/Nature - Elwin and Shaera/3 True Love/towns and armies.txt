@@ -1,0 +1,26 @@
+# object 1788, town, row 114, column 47, level 0
+
+at 2 0x00022757
+lose_combat for everybody
+if (has_hero(opposing_army, "Elwin")) {
+    text(<text, 1129 letters>)
+    set_num($Elwin_takes_first_town, day)
+    rem_event
+}
+
+# object 2137, town, row 15, column 76, level 0
+
+at 2 0x0002bad3
+lose_combat for everybody
+{
+    give_creature(opposing_army, black_dragon, 1)
+    text(<text, 353 letters>)
+    set_bool($Elwin_has_dragon, true)
+    set_lc_text(owner, <text, 45 letters>)
+}
+
+# object 2330, carryover_hero, row 138, column 72, level 0
+
+at 2 0x0002f579
+lose_combat for everybody
+lose(purple)

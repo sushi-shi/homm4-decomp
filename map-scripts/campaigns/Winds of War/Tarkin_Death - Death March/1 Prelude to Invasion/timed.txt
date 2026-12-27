@@ -1,0 +1,76 @@
+at 0 0x000003b5
+timed "Intro" day 1 for red blue green orange purple teal humans
+    message <text, 1823 letters>
+{}
+
+at 0 0x00000b0a
+timed "News of the north" day 8 for teal humans
+    message <text, 738 letters>
+{}
+
+at 0 0x00000e2e
+timed "Bad timing" day 15 for teal humans
+    message <text, 454 letters>
+{
+    clear_vc_text(teal)
+    set_vc_text(teal, <text, 122 letters>)
+}
+
+at 0 0x000010c9
+timed "Time passes (repeating)" day 29 every 28 for teal humans
+    message <text, 140 letters>
+{}
+
+# object 1827, town, row 128, column 60, level 0
+
+at 0 0x00020fed
+timed "Comp Bonus." day 7 every 7 for everybody computers
+    gives gold 1500 wood 8 ore 8 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, halfling, 20)
+    give_creature(garrison, dwarf, 15)
+}
+
+# object 1827, town, row 128, column 60, level 0
+
+at 0 0x00021051
+timed "2nd bonus." day 30 for everybody computers
+{
+    give_creature(garrison, genie, 10)
+}
+
+# object 1828, town, row 54, column 28, level 0
+
+at 0 0x000211e1
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, gold_golem, 5)
+    give_creature(garrison, halfling, 23)
+}
+
+# object 2086, town, row 40, column 43, level 0
+
+at 0 0x00025e5a
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 3000 wood 6 ore 6 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, gold_golem, 4)
+    give_creature(garrison, mage, 3)
+}
+
+# object 3241, town, row 110, column 42, level 0
+
+at 0 0x0003ca95
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 2000 wood 8 ore 8 crystal 4 sulfur 4 mercury 4 gems 4
+{
+    give_creature(garrison, mage, 4)
+    give_creature(garrison, dwarf, 10)
+}
+
+# object 3241, town, row 110, column 42, level 0
+
+at 0 0x0003caf8
+timed "Second bonus" day 42 for everybody computers
+give_creature(garrison, naga, 15)

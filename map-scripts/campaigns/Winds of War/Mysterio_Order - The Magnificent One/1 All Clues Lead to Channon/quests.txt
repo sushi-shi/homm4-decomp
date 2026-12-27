@@ -1,0 +1,45 @@
+# object 1115, seers_hut, row 122, column 52, level 0
+
+at 0 0x00014860
+quest "Lord Erin knows the way"
+    log <text, 109 letters>
+    proposal <text, 170 letters>
+    progress <text, 88 letters>
+    triggered {}
+    condition has_hero(this_army, "Mysterio the Magnificent")
+    question ""
+    completion {
+        text(<text, 1429 letters>)
+        win(current)
+    }
+    completed ""
+
+# object 2207, quest_guard, row 123, column 57, level 0
+
+at 0 0x0002a0d5
+quest "Password Gate"
+    log <text, 73 letters>
+    proposal <text, 232 letters>
+    progress <text, 261 letters>
+    triggered {}
+    condition $Town_capture_count == 4
+    question ""
+    completion {
+        text(<text, 137 letters>)
+    }
+
+# object 2267, seers_hut, row 77, column 49, level 0
+
+at 0 0x0002b85e
+quest "Farmer Help"
+    log <text, 118 letters>
+    proposal <text, 213 letters>
+    progress <text, 71 letters>
+    triggered {}
+    condition creatures(this_army, peasant) >= 90
+    question <text, 85 letters>
+    completion {
+        take_creature(this_army, peasant, 90)
+        give_artifact(this_army, horseshoe, tavins_sling)
+    }
+    completed <text, 39 letters>

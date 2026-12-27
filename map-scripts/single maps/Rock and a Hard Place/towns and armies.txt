@@ -1,0 +1,27 @@
+# object 4697, random_monster, row 51, column 103, level 0
+
+at 0 0x000513cb
+lose_combat for everybody
+    gives gold 2000
+{}
+
+# object 4711, random_monster, row 62, column 91, level 0
+
+at 0 0x0005182f
+lose_combat for everybody
+    gives gold 2000
+{}
+
+# object 4716, random_monster, row 61, column 101, level 0
+
+at 0 0x00051a23
+lose_combat for everybody
+    gives gold 2000
+{}
+
+# object 4727, random_monster, row 45, column 115, level 0
+
+at 0 0x00051dbd
+lose_combat for everybody
+    gives gold 2000
+{}

@@ -1,0 +1,31 @@
+at 2 0x000003e3
+timed "Event 1." day 1 for red blue green orange purple teal
+    message <text, 2801 letters>
+disable_vc(red)
+
+at 2 0x00000f13
+timed "Event 2." day 2 for red blue green orange purple teal
+    message <text, 1129 letters>
+{}
+
+at 2 0x000013b5
+timed "Event 3." day 3 for red blue green orange purple teal
+    message <text, 797 letters>
+set_lc_text(red, <text, 42 letters>)
+
+at 2 0x0000173e
+timed "Event 4." day 34 for red blue green orange purple teal
+    message <text, 2155 letters>
+{}
+
+at 2 0x00001fe2
+timed "Event 5." day 37 for red blue green orange purple teal
+    message <text, 3424 letters>
+    gives gold -2000 gems -6
+{}
+
+# object 2050, carryover_hero, row 44, column 39, level 0
+
+at 2 0x00027c73
+timed "Timed Event" day 1 for everybody
+give_creature(this_army, berserker, 15)

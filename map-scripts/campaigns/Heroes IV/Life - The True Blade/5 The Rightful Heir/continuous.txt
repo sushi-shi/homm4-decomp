@@ -1,0 +1,13 @@
+at 4 0x00003474
+continuous "Barrington"
+if ($Boolean1 and day == $RasanHill + 2) {
+    gosub("Barrington")
+    rem_event
+}
+
+at 4 0x000034ed
+continuous "Muldroon"
+if ($Boolean1 and day == $RasanHill + 5) {
+    gosub("Muldroon")
+    rem_event
+}

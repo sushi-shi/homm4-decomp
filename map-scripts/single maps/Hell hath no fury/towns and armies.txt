@@ -1,0 +1,13 @@
+# hero "Erena Firesoul" of object 405, army, row 2, column 39, level 0
+
+at 0 0x00008fbc
+lose_combat for everybody
+    message <text, 153 letters>
+win(blue)
+
+# hero "Erena Firesoul" of object 405, army, row 2, column 39, level 0
+
+at 0 0x0000907f
+win_combat for everybody
+    message <text, 114 letters>
+lose(blue)

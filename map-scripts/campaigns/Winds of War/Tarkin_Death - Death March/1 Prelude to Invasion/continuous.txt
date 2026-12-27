@@ -1,0 +1,6 @@
+at 0 0x000011a1
+continuous "Check for win"
+if (((($Barrow_number_one and $Barrow_two_found) and $Burrow_three_found) and $Burrow_four_found and $Found_fifth_barrow) and ((owns_town(teal, "Kalindra") and owns_town(teal, "Lassiter")) and owns_town(teal, "Mellos") and owns_town(teal, "North Elmore")) and (owns_town(teal, "Plamindor") and owns_town(teal, "South Elmore")) and owns_town(teal, "Sulinn") and owns_town(teal, "Trakash")) {
+    text(<text, 188 letters>)
+    win(teal)
+}

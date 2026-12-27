@@ -1,0 +1,41 @@
+at 4 0x00000580
+timed "Opening Text" day 1 for red blue green orange purple teal
+    message <text, 1013 letters>
+{
+    set_num($Event_4, -32767)
+}
+
+at 4 0x000009cd
+timed "Follow Up" day 1 for red blue green orange purple teal
+    message <text, 2620 letters>
+{}
+
+at 4 0x00001443
+timed "Initialize Var" day 1 for red blue green orange purple teal
+set_bool($Enemy_Coming, false)
+
+at 4 0x0000149a
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(red)
+}
+
+at 4 0x000014fa
+timed "ComputerResources" day 1 every 7 for purple computers
+    gives gold 15000 wood 50 ore 50 crystal 10 sulfur 10 mercury 10 gems 10
+{}
+
+at 4 0x0000153c
+timed "Event 3" day 3 for red blue green orange purple teal
+    message <text, 662 letters>
+{}
+
+# object 1529, carryover_hero, row 16, column 52, level 1
+
+at 4 0x0001f0a5
+timed "Troops" day 1 for everybody
+{
+    give_creature(this_army, ice_demon, 20)
+    give_creature(this_army, archdevil, 7)
+    give_creature(this_army, venom_spawn, 25)
+}

@@ -1,0 +1,21 @@
+at 4 0x0000299b
+placed "News from Great Arcan" for red blue green orange purple teal humans
+    message <text, 471 letters>
+rem_event
+
+at 4 0x00002bb8
+placed "Teal Player" for red blue green orange purple teal
+{
+    text(<text, 1041 letters>)
+    rem_event
+}
+
+at 4 0x00003016
+placed "Thief in the Area" for red blue green orange purple teal humans
+    message <text, 602 letters>
+rem_event
+
+at 4 0x000032b2
+placed "Witness to Mind Control" for red blue green orange purple teal humans
+    message <text, 1693 letters>
+rem_event

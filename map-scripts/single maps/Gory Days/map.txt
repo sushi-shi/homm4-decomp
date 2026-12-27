@@ -1,0 +1,14 @@
+version 29, expansion 2, 152 x 152 x 1, seed of the terrain 0x28bc
+name Gory Days
+difficulty 1, standard victory true, for several people true
+  colour 0: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 1: computer 0, towns [3]
+  colour 2: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 3: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 4: human 0, towns [0, 1, 2, 3, 4, 5]
+  team [0]
+  team [2]
+  team [3]
+  team [4]
+  team [1]
+events: 2 timed, 0 triggerable, 0 continuous, 4 placed

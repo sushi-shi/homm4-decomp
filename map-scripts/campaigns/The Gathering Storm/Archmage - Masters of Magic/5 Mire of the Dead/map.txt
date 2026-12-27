@@ -1,0 +1,8 @@
+version 29, expansion 1, 152 x 152 x 1, seed of the terrain 0x6d44
+name Mire of the Dead
+difficulty 1, standard victory false, for several people false
+  colour 0: computer 0, towns [2]
+  colour 1: human 0, towns [3]
+  team [1]
+  team [0]
+events: 1 timed, 0 triggerable, 1 continuous, 0 placed

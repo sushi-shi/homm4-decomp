@@ -1,0 +1,14 @@
+at 0 0x00000201
+continuous "Player finds Dragon artifacts."
+if (is_color(current, blue) and has_artifact(blue, dragon_scale_armor) and has_artifact(blue, dragon_scale_shield)) {
+    text(<text, 196 letters>)
+    set_lc_text(current, <text, 106 letters>)
+    rem_event
+}
+
+at 0 0x000003c4
+continuous "Player loses artifacts."
+if (has_artifact(red, dragon_scale_armor) or has_artifact(red, dragon_scale_shield)) {
+    text(<text, 81 letters>)
+    lose(blue)
+}

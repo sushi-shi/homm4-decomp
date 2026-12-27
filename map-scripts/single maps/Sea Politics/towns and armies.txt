@@ -1,0 +1,27 @@
+# object 3591, army, row 106, column 114, level 0
+
+at 0 0x00041ccb
+lose_combat for everybody
+    gives gold 3000
+{}
+
+# object 3592, army, row 144, column 145, level 0
+
+at 0 0x00041d79
+lose_combat for everybody
+    gives gold 2500
+{}
+
+# object 3666, army, row 105, column 192, level 0
+
+at 0 0x00043499
+lose_combat for everybody
+    gives gold 4000
+{}
+
+# object 3694, army, row 84, column 139, level 0
+
+at 0 0x000440f9
+lose_combat for everybody
+    gives gold 2000
+{}

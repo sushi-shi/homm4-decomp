@@ -1,0 +1,4 @@
+at 0 0x00000199
+timed "Negotiations." day 1 for red blue green orange purple teal
+    message <text, 938 letters>
+text("")

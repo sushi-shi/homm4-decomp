@@ -1,0 +1,15 @@
+at 1 0x000003b4
+timed "Harke envies Shaera's admiration of Elwin" day 1 for red blue green orange purple teal
+    message <text, 1927 letters>
+{}
+
+at 1 0x00000b95
+timed "Elwin is chosen to unite the White Tigers and Aranorn" day 1 for red blue green orange purple teal
+    message <text, 1668 letters>
+{}
+
+# object 1527, town, row 26, column 63, level 0
+
+at 1 0x0001daac
+timed "Give extra wood" day 1 for everybody
+give_material(owner, wood 10)

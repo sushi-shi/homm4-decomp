@@ -1,0 +1,25 @@
+at 0 0x000000c3
+timed "First Day Event." day 1 for red blue green orange purple teal
+    message <text, 195 letters>
+{}
+
+# object 1916, town, row 77, column 77, level 1
+
+at 0 0x000269f5
+timed "Computer Bonus." day 7 every 7 for purple nobody computers
+    gives gold 2000 wood 5 ore 5 crystal 5 sulfur 5 mercury 5 gems 5
+{
+    give_creature(garrison, berserker, 30)
+    give_creature(garrison, nomad, 6)
+}
+
+# object 1916, town, row 77, column 77, level 1
+
+at 0 0x00026a5d
+timed "Barbarian revolt." day 20 every 20 for everybody humans
+if (is_human(owner)) {
+    text(<text, 87 letters>)
+    change_owner(nobody)
+    give_creature(garrison, berserker, 80)
+    give_creature(garrison, harpy, 20)
+}

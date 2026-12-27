@@ -1,0 +1,25 @@
+# object 1410, town, row 76, column 134, level 0
+
+at 2 0x0001874e
+triggerable "Building of the Vampire dwelling." for everybody
+{
+    build(dwelling_5)
+    give_creature(garrison, vampire, 4)
+    rem_event
+}
+
+# object 1410, town, row 76, column 134, level 0
+
+at 2 0x000187c3
+triggerable "Building the Bone dragon dwelling," for everybody
+{
+    build(dwelling_7)
+    give_creature(garrison, bone_dragon, 2)
+    rem_event
+}
+
+# object 1410, town, row 76, column 134, level 0
+
+at 2 0x00018839
+triggerable "Changing allegiance to Tarkin." for everybody
+change_owner(teal)

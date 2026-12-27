@@ -1,0 +1,27 @@
+# object 0, town, row 75, column 26, level 0
+
+at 0 0x0000028a
+entered for blue computers
+    gives gold 2500 wood 12 ore 12 crystal 7 sulfur 4 mercury 10 gems 10
+{}
+
+# object 13, town, row 29, column 72, level 0
+
+at 0 0x0000074f
+entered for orange computers
+    gives gold 2500 wood 12 ore 12 crystal 7 sulfur 11 mercury 6 gems 7
+{}
+
+# object 36, town, row 119, column 71, level 0
+
+at 0 0x00000f1f
+entered for red computers
+    gives gold 2500 wood 10 ore 10 crystal 4 sulfur 5 mercury 2 gems 6
+{}
+
+# object 1014, town, row 72, column 120, level 0
+
+at 0 0x00014ed6
+entered for green computers
+    gives gold 2500 wood 15 ore 16 crystal 10 sulfur 4 mercury 5 gems 7
+{}

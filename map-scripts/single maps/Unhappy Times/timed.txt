@@ -1,0 +1,22 @@
+at 0 0x000001ac
+timed "Opening Text" day 1 for red blue green orange purple teal
+text(<text, 448 letters>)
+
+at 0 0x000003ac
+timed "Initialize" day 1 for red blue green orange purple teal
+{
+    set_num($Sea_Monster, -1)
+}
+
+at 0 0x00000406
+timed "Disable Standard Victory Condition" day 1 for red blue green orange purple teal humans
+{
+    disable_vc(red)
+    disable_vc(blue)
+    disable_vc(green)
+    disable_vc(orange)
+}
+
+at 0 0x0000048d
+timed "Follow Up" day 5 for red blue green orange purple teal
+text(<text, 743 letters>)

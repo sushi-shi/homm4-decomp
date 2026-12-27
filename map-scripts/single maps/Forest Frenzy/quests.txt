@@ -1,0 +1,9 @@
+# object 1752, quest_gate, row 23, column 39, level 1
+
+at 0 0x0001eb91
+quest "Computer only gate."
+    log <text, 37 letters>
+    proposal <text, 82 letters>
+    progress <text, 61 letters>
+    triggered {}
+    condition is_computer(current)

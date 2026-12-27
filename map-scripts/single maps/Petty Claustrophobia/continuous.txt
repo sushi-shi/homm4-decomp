@@ -1,0 +1,20 @@
+at 0 0x00000929
+continuous "Blue wins"
+if (is_eliminated(red) and is_eliminated(green)) {
+    gosub("Loss message - all")
+    win(blue)
+}
+
+at 0 0x00000990
+continuous "Green wins"
+if (is_eliminated(red) and is_eliminated(blue)) {
+    gosub("Loss message - all")
+    win(green)
+}
+
+at 0 0x000009f8
+continuous "Red wins"
+if (is_eliminated(green) and is_eliminated(blue)) {
+    gosub("Loss message - all")
+    win(red)
+}

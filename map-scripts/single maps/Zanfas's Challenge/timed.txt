@@ -1,0 +1,45 @@
+at 0 0x00000210
+timed "The offer letter." day 1 for red blue green orange purple teal
+text(<text, 603 letters>)
+
+# object 7175, random_town, row 143, column 286, level 0
+
+at 0 0x00083baf
+timed "Comp stuff." day 1 every 7 for orange computers
+    gives gold 2000 wood 7 ore 7 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+# object 7176, random_town, row 90, column 218, level 0
+
+at 0 0x00083cfb
+timed "Comp stuff." day 1 every 7 for purple computers
+    gives gold 2000 wood 7 ore 7 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+# object 7177, random_town, row 35, column 128, level 0
+
+at 0 0x00083e47
+timed "Comp stuff." day 1 every 7 for teal computers
+    gives gold 2000 wood 7 ore 7 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+# object 8651, random_town, row 253, column 173, level 0
+
+at 0 0x000a21af
+timed "Comp stuff." day 1 every 7 for green computers
+    gives gold 2000 wood 7 ore 7 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+# object 8721, random_town, row 226, column 83, level 0
+
+at 0 0x000a37a8
+timed "Timed Event" day 1 every 7 for blue computers
+    gives gold 2000 wood 7 ore 7 crystal 3 sulfur 3 mercury 3 gems 3
+{}
+
+# object 8739, random_town, row 120, column 38, level 0
+
+at 0 0x000a40d1
+timed "Comp stuff." day 1 every 7 for red computers
+    gives gold 2000 wood 7 ore 7 crystal 3 sulfur 3 mercury 3 gems 3
+{}

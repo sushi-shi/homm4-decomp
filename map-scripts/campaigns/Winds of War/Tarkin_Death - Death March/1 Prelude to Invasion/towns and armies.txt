@@ -1,0 +1,9 @@
+# object 1833, town, row 59, column 92, level 0
+
+at 0 0x0002141c
+lose_combat for everybody humans
+{
+    give_creature(garrison, vampire, 2)
+    give_creature(garrison, ghost, 8)
+    rem_event
+}

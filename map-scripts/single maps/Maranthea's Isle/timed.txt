@@ -1,0 +1,4 @@
+at 0 0x00000157
+timed "Day 1 text - both" day 1 for red blue green orange purple teal
+    message <text, 190 letters>
+{}

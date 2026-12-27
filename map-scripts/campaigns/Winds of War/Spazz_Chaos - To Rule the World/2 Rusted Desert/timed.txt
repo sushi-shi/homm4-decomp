@@ -1,0 +1,20 @@
+at 1 0x00000435
+timed "Computer Bonus" day 1 every 1 for red computers
+    gives wood 2 ore 2 crystal 1 sulfur 1 mercury 1 gems 1
+{}
+
+at 1 0x00000474
+timed "Blah" day 1 for orange humans
+    message <text, 370 letters>
+{}
+
+at 1 0x0000061b
+timed "Player Sulfur Shipment" day 7 every 7 for orange humans
+    message <text, 62 letters>
+    gives sulfur 7
+{}
+
+at 1 0x000006a0
+timed "Timed Event" day 29 for orange humans
+    message <text, 522 letters>
+{}

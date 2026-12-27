@@ -1,0 +1,8 @@
+at 0 0x00001683
+triggerable "Changing of the victory condition"
+{
+    clear_vc_text(red)
+    clear_lc_text(red)
+    set_vc_text(red, <text, 93 letters>)
+    set_lc_text(red, <text, 148 letters>)
+}

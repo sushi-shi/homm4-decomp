@@ -1,0 +1,11 @@
+version 27, expansion 0, 152 x 152 x 1, seed of the terrain 0x1220
+name The Drawing of the Blade
+difficulty 0, standard victory false, for several people false
+  colour 0: computer 0, towns [0]
+  colour 2: computer 0, towns [5]
+  colour 3: computer 0, towns [3]
+  colour 4: human 0, towns [0]
+  colour 5: computer 0, towns [0]
+  team [0, 2, 3, 5]
+  team [4]
+events: 3 timed, 0 triggerable, 0 continuous, 3 placed

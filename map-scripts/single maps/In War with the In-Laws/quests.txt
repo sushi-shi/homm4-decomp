@@ -1,0 +1,59 @@
+# object 1757, quest_gate, row 72, column 68, level 1
+
+at 0 0x000216c0
+quest "Dactyl pass guard"
+    log <text, 62 letters>
+    proposal <text, 130 letters>
+    progress <text, 52 letters>
+    triggered {}
+    condition has_hero(this_army, "Sir Edward Dactyl") and $Underground_Quest_guard
+
+# object 2394, quest_guard, row 121, column 92, level 0
+
+at 0 0x0002d566
+quest "Donation guard"
+    log <text, 43 letters>
+    proposal <text, 113 letters>
+    progress <text, 92 letters>
+    triggered {}
+    condition materials(current, gold) >= 3000
+    question <text, 199 letters>
+    completion take_material(current, gold 3000)
+
+# object 2403, seers_hut, row 21, column 73, level 0
+
+at 0 0x0002d9d8
+quest "Moonara's mothers house "
+    log <text, 77 letters>
+    proposal <text, 859 letters>
+    progress <text, 239 letters>
+    triggered set_bool($Underground_Quest_guard, true)
+    condition has_hero(this_army, "Sir Edward Dactyl") and is_eliminated(teal)
+    question ""
+    completion {
+        text(<text, 914 letters>)
+        set_num($Keytomoonarasheart, 1)
+    }
+    completed <text, 82 letters>
+
+# object 2404, quest_guard, row 28, column 90, level 0
+
+at 0 0x0002e353
+quest "Margery's approval gate"
+    log <text, 48 letters>
+    proposal <text, 424 letters>
+    progress <text, 130 letters>
+    triggered {}
+    condition has_hero(this_army, "Sir Edward Dactyl") and $Keytomoonarasheart == 1
+    question ""
+    completion text(<text, 282 letters>)
+
+# object 2736, quest_gate, row 24, column 72, level 0
+
+at 0 0x00034731
+quest "Dactyl Gate "
+    log <text, 52 letters>
+    proposal <text, 97 letters>
+    progress <text, 58 letters>
+    triggered {}
+    condition has_hero(this_army, "Sir Edward Dactyl") and total_creatures(this_army) == 0 and total_heroes(this_army) == 1

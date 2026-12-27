@@ -1,0 +1,16 @@
+version 29, expansion 2, 228 x 228 x 1, seed of the terrain 0xd10
+name Last Man Standing
+difficulty 1, standard victory true, for several people false
+  colour 0: human 0, towns [5]
+  colour 1: human 0, towns [1]
+  colour 2: human 0, towns [4]
+  colour 3: human 0, towns [3]
+  colour 4: computer 0, towns [0]
+  colour 5: human 0, towns [2]
+  team [0]
+  team [1]
+  team [5]
+  team [3]
+  team [2]
+  team [4]
+events: 17 timed, 10 triggerable, 10 continuous, 0 placed

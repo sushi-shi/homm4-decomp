@@ -1,0 +1,31 @@
+at 0 0x000004ce
+continuous "Blue Death"
+{
+    if (is_eliminated(blue)) set_num($Deaths, $Deaths + 1)
+    if (is_eliminated(blue)) rem_event
+}
+
+at 0 0x00000550
+continuous "Kill Sanral"
+if ((is_dead("Lord Sanral") or is_imprisoned("Lord Sanral")) and is_human(current)) win(current)
+
+at 0 0x000005b8
+continuous "Orange Death"
+{
+    if (is_eliminated(orange)) set_num($Deaths, $Deaths + 1)
+    if (is_eliminated(orange)) rem_event
+}
+
+at 0 0x0000063c
+continuous "Purple Death"
+{
+    if (is_eliminated(purple)) set_num($Deaths, $Deaths + 1)
+    if (is_eliminated(purple)) rem_event
+}
+
+at 0 0x000006c0
+continuous "Red Death"
+{
+    if (is_eliminated(red)) set_num($Deaths, $Deaths + 1)
+    if (is_eliminated(red)) rem_event
+}

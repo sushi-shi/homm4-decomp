@@ -1,0 +1,20 @@
+at 0 0x00000609
+placed "Gargantuan comming through 2" for red blue green orange purple teal humans
+if (is_human(current) and creatures(this_army, gargantuan) >= 1) {
+    gosub("Bonus if Gargantuan attacks 2.")
+    rem_event
+}
+
+at 0 0x000006ba
+placed "Gargantuan comming through." for red blue green orange purple teal humans
+if (is_human(current) and creatures(this_army, gargantuan) >= 1) {
+    gosub("Gargantuan comming through.")
+    rem_event
+}
+
+at 0 0x00000767
+placed "Player comming through." for red blue green orange purple teal humans
+{
+    gosub("Player comming through.")
+    rem_event
+}

@@ -1,0 +1,22 @@
+# object 3468, town, row 135, column 30, level 0
+
+at 0 0x00041aca
+lose_combat for everybody
+if (is_human(owner)) {
+    text(<text, 2922 letters>)
+    rem_event
+}
+
+# hero "Tawni Balfour" of object 5214, army, row 188, column 110, level 0
+
+at 0 0x00061b1b
+lose_combat for everybody
+{
+    lose(orange)
+}
+
+# hero "Pete Girly" of object 5214, army, row 188, column 110, level 0
+
+at 0 0x00061c00
+lose_combat for everybody
+lose(orange)

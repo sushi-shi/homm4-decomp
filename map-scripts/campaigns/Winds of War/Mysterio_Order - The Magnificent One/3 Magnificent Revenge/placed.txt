@@ -1,0 +1,7 @@
+at 2 0x0000102e
+placed "South Bend Alarm" for red blue green orange purple teal humans
+{
+    text(<text, 174 letters>)
+    gosub("Alarm sounding with added troops.")
+    rem_event
+}

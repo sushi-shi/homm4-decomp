@@ -1,0 +1,15 @@
+at 2 0x000004b4
+placed "Exit the region, win the game." for red blue green orange purple teal humans
+if (has_hero(this_army, "Alita Eventide") and has_hero(this_army, "Allenvale")) {
+    text(<text, 146 letters>)
+    win(current)
+}
+
+at 2 0x000005e2
+placed "Final Ambush." for red blue green orange purple teal
+{
+    if (has_hero(this_army, "Alita Eventide")) {
+        text(<text, 65 letters>)
+        combat(this_army, none, vampire 20, bone_dragon 5, skeleton 150, zombie 150) {} else rem_event
+    }
+}

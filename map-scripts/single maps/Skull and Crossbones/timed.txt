@@ -1,0 +1,44 @@
+at 0 0x000000c2
+timed "First day event. " day 1 for red blue green orange purple teal
+    message <text, 192 letters>
+{}
+
+# object 988, town, row 74, column 4, level 0
+
+at 0 0x00010578
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 1500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, skeleton, 10)
+    give_creature(garrison, imp, 20)
+}
+
+# object 989, town, row 6, column 74, level 0
+
+at 0 0x00010714
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 1500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, skeleton, 10)
+    give_creature(garrison, imp, 20)
+}
+
+# object 990, town, row 69, column 140, level 0
+
+at 0 0x000108ac
+timed "Comp Bonus" day 7 every 7 for everybody computers
+    gives gold 1500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, bandit, 15)
+    give_creature(garrison, orc, 15)
+}
+
+# object 991, town, row 141, column 71, level 0
+
+at 0 0x00010a47
+timed "Comp bonus" day 7 every 7 for everybody computers
+    gives gold 1500 wood 5 ore 5 crystal 3 sulfur 3 mercury 3 gems 3
+{
+    give_creature(garrison, orc, 15)
+    give_creature(garrison, bandit, 15)
+}

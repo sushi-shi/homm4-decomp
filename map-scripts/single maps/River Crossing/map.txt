@@ -1,0 +1,10 @@
+version 29, expansion 0, 152 x 152 x 1, seed of the terrain 0x1d2e
+name River Crossing
+difficulty 1, standard victory true, for several people true
+  colour 0: human 0, towns [4]
+  colour 1: human 0, towns [1]
+  colour 2: human 0, towns [5]
+  team [0]
+  team [2]
+  team [1]
+events: 0 timed, 0 triggerable, 0 continuous, 0 placed

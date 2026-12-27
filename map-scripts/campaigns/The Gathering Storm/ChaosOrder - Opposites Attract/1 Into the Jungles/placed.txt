@@ -1,0 +1,6 @@
+at 0 0x00000ef0
+placed "Trigger the minotaurs" for red humans
+{
+    gosub("Minotaurs join red player")
+    rem_event
+}

@@ -1,0 +1,45 @@
+# object 693, quest_guard, row 35, column 95, level 0
+
+at 0 0x0000c515
+quest "Druid guards"
+    log <text, 70 letters>
+    proposal <text, 202 letters>
+    progress <text, 33 letters>
+    triggered {}
+    condition owns_town(green, "Acorn Grove") and owns_town(current, "Amber") and owns_town(current, "Tall Tree")
+    question ""
+    completion {
+        text(<text, 70 letters>)
+    }
+
+# object 2529, seers_hut, row 68, column 135, level 0
+
+at 0 0x0002d63f
+quest "Retired Gladiators"
+    log <text, 139 letters>
+    proposal <text, 214 letters>
+    progress <text, 51 letters>
+    triggered {}
+    condition materials(current, gold) >= 10000
+    question <text, 96 letters>
+    completion {
+        take_material(current, gold 10000)
+        give_artifact(this_army, equestrians_gloves, poison_arrow)
+    }
+    completed <text, 41 letters>
+
+# object 2684, seers_hut, row 117, column 60, level 0
+
+at 0 0x000302a7
+quest "Gargantuan trainer."
+    log <text, 75 letters>
+    proposal <text, 148 letters>
+    progress <text, 53 letters>
+    triggered {}
+    condition creatures(this_army, sprite) >= 150
+    question <text, 72 letters>
+    completion {
+        take_creature(this_army, sprite, 150)
+        give_creature(this_army, gargantuan, 1)
+    }
+    completed <text, 104 letters>

@@ -1,0 +1,11 @@
+version 29, expansion 1, 152 x 152 x 1, seed of the terrain 0x4a2e
+name Shadow of Merlion
+difficulty 3, standard victory false, for several people false
+  colour 0: human 0, towns [1]
+  colour 1: human 0, towns [1]
+  colour 2: human 0, towns [1]
+  colour 5: human 0, towns [5]
+  team [0]
+  team [1, 2]
+  team [5]
+events: 6 timed, 0 triggerable, 1 continuous, 1 placed

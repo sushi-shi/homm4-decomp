@@ -1,0 +1,6 @@
+at 4 0x00002492
+continuous "Reed"
+if (owns_hero(purple, "Reed")) {
+    text(<text, 1220 letters>)
+    rem_event
+}

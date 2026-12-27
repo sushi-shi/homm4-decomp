@@ -1,0 +1,9 @@
+version 29, expansion 2, 152 x 152 x 1, seed of the terrain 0x4cad
+name Head of the Dragon
+difficulty 2, standard victory true, for several people false
+  colour 0: computer 0, towns [3]
+  colour 1: human 0, towns [0, 1, 2, 3, 4, 5]
+  colour 2: computer 0, towns [3]
+  team [1]
+  team [0, 2]
+events: 1 timed, 0 triggerable, 2 continuous, 2 placed

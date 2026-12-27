@@ -59,7 +59,7 @@ The order that came out of the first 15 objects:
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
 | `stdafx` (our name) | `0x637940` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `listbox_with_delete_handler` (our name) | `0x5caff0` | 3 | 77 | 2 | 45 | 0 | 0 | 0 |
-| `editor_ownable_adv_object` (our name) | `0x580450` | 6 | 98 | 5 | 66 | 0 | 0 | 0 |
+| `editor_ownable_adv_object` (our name) | `0x580470` | 6 | 98 | 5 | 66 | 0 | 0 | 0 |
 | `editor_system_adv_object` (our name) | `0x5b5fd0` | 3 | 98 | 2 | 66 | 0 | 0 | 0 |
 | `focus_rect_static` (our name) | `0x5c2830` | 4 | 272 | 3 | 240 | 0 | 0 | 1 |
 | `discrete_event_properties_sheet` (our name) | `0x4dae50` | 6 | 394 | 3 | 214 | 0 | 0 | 2 |
@@ -84,7 +84,7 @@ The order that came out of the first 15 objects:
 | `edit_sign` | `0x532cf0` | 7 | 1,145 | 5 | 1,083 | 0 | 0 | 1 |
 | `editor_adv_artifact` (our name) | `0x53e330` | 13 | 1,149 | 4 | 376 | 2 | 472 | 3 |
 | `eraser_tool_options_dialog` (our name) | `0x5bf0f0` | 12 | 1,156 | 9 | 748 | 1 | 346 | 4 |
-| `editor_ownable_scriptable_stationary_adv_object` (our name) | `0x581700` | 15 | 1,190 | 11 | 1,117 | 1 | 25 | 1 |
+| `editor_ownable_scriptable_stationary_adv_object` (our name) | `0x581750` | 15 | 1,190 | 11 | 1,117 | 1 | 25 | 1 |
 | `new_map_dialog` (our name) | `0x5fff90` | 18 | 1,196 | 8 | 946 | 1 | 88 | 3 |
 | `edit_obelisk_marker` | `0x527f60` | 9 | 1,208 | 7 | 1,146 | 0 | 0 | 3 |
 | `editor_ownable_scriptable_stationary_adv_object_events_page` (our name) | `0x581c10` | 5 | 1,259 | 4 | 1,227 | 0 | 0 | 1 |
@@ -112,7 +112,7 @@ The order that came out of the first 15 objects:
 | `edit_random_dwelling` | `0x52f5d0` | 15 | 2,490 | 10 | 2,188 | 1 | 180 | 3 |
 | `editor_sign` (our name) | `0x5b50e0` | 50 | 2,529 | 13 | 840 | 4 | 1,163 | 7 |
 | `editor_random_temple` (our name) | `0x589e60` | 47 | 2,531 | 14 | 1,166 | 3 | 921 | 4 |
-| `editor_global_player_filtered_event` (our name) | `0x57a250` | 17 | 2,600 | 12 | 2,327 | 2 | 148 | 8 |
+| `editor_global_event` (our name) | `0x57a320` | 17 | 2,600 | 12 | 2,327 | 2 | 148 | 8 |
 | `editor_adv_object_visitor` (our name) | `0x544210` | 64 | 2,675 | 55 | 1,878 | 2 | 541 | 5 |
 | `editor_ownable_garrisoned_adv_object` (our name) | `0x580a90` | 26 | 2,989 | 13 | 1,625 | 4 | 928 | 7 |
 | `enter_string` | `0x5bdf60` | 13 | 3,237 | 11 | 3,175 | 0 | 0 | 6 |
@@ -234,7 +234,7 @@ The order that came out of the first 15 objects:
 
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
-| `editor_script_action_factory` (our name) | `0x598160` | 40 | 1,576 | 20 | 451 | 9 | 666 | 12 |
+| `editor_script_action_factory` (our name) | `0x598700` | 40 | 1,576 | 20 | 451 | 9 | 666 | 12 |
 | `editor_script_event` (our name) | `0x5a7730` | 18 | 1,698 | 13 | 1,158 | 4 | 508 | 13 |
 | `editor_script_expression_subtypes` | `0x5a8150` | 184 | 43,804 | 60 | 15,769 | 103 | 25,253 | 118 |
 | `editor_script_action_subtypes` | `0x598be0` | 269 | 57,454 | 130 | 29,721 | 114 | 24,101 | 134 |
@@ -262,38 +262,38 @@ The order that came out of the first 15 objects:
 | `unit_1e4220` | `0x5e4220` | 2 | 40 | 1 | 8 | 0 | 0 | 1 |
 | `unit_218ac0` | `0x618ac0` | 2 | 51 | 0 | 0 | 0 | 0 | 0 |
 | `unit_94d70` | `0x494d70` | 2 | 58 | 1 | 26 | 0 | 0 | 1 |
-| `unit_182110` | `0x582110` | 3 | 66 | 2 | 34 | 0 | 0 | 1 |
+| `editor_ownable_stationary_adv_object` (our name) | `0x582110` | 3 | 66 | 2 | 34 | 0 | 0 | 1 |
 | `unit_16e770` | `0x56e770` | 3 | 82 | 2 | 50 | 0 | 0 | 2 |
 | `unit_e9af0` | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |
 | `unit_17cd80` | `0x57cd80` | 2 | 336 | 0 | 0 | 1 | 304 | 1 |
 | `unit_23aa80` | `0x63aa80` | 2 | 410 | 0 | 0 | 1 | 378 | 0 |
 | `unit_1ffd50` | `0x5ffd50` | 6 | 437 | 5 | 405 | 0 | 0 | 5 |
 | `unit_1f29f0` | `0x5f29f0` | 2 | 442 | 0 | 0 | 0 | 0 | 0 |
-| `unit_17e110` | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |
+| `editor_named_event` (our name) | `0x57e110` | 4 | 544 | 3 | 512 | 0 | 0 | 3 |
 | `unit_92660` | `0x492660` | 2 | 575 | 1 | 543 | 0 | 0 | 1 |
 | `unit_127d00` | `0x527d00` | 2 | 603 | 1 | 571 | 0 | 0 | 1 |
 | `unit_182a50` | `0x582a50` | 6 | 624 | 3 | 424 | 1 | 123 | 2 |
 | `unit_2056e0` | `0x6056e0` | 2 | 624 | 1 | 592 | 0 | 0 | 1 |
 | `unit_1b6050` | `0x5b6050` | 3 | 643 | 2 | 611 | 0 | 0 | 2 |
 | `unit_dd1c0` | `0x4dd1c0` | 4 | 665 | 3 | 633 | 0 | 0 | 2 |
-| `unit_1a7e70` | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
+| `editor_script_expression_factory` (our name) | `0x5a7e70` | 7 | 684 | 4 | 608 | 0 | 0 | 6 |
 | `unit_218310` | `0x618310` | 4 | 766 | 2 | 704 | 0 | 0 | 3 |
-| `unit_198880` | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |
+| `editor_script_action_io` (our name) | `0x598880` | 9 | 808 | 6 | 732 | 2 | 44 | 4 |
 | `unit_20d360` | `0x60d360` | 10 | 989 | 8 | 911 | 0 | 0 | 7 |
 | `unit_2186b0` | `0x6186b0` | 4 | 1,028 | 2 | 991 | 0 | 0 | 2 |
 | `unit_12c490` | `0x52c490` | 8 | 1,058 | 5 | 964 | 1 | 25 | 5 |
 | `unit_218b60` | `0x618b60` | 11 | 1,221 | 8 | 1,079 | 0 | 0 | 8 |
 | `unit_171ac0` | `0x571ac0` | 33 | 1,327 | 8 | 1,103 | 0 | 0 | 3 |
-| `unit_1bb890` | `0x5bb890` | 63 | 1,361 | 11 | 921 | 0 | 0 | 4 |
-| `unit_1739d0` | `0x5739d0` | 38 | 1,366 | 11 | 1,052 | 0 | 0 | 3 |
+| `editor_triggerable_event` (our name) | `0x5bbc40` | 63 | 1,361 | 11 | 921 | 0 | 0 | 4 |
+| `editor_continuous_event` (our name) | `0x573c60` | 38 | 1,366 | 11 | 1,052 | 0 | 0 | 3 |
 | `unit_17e790` | `0x57e790` | 9 | 1,411 | 5 | 1,207 | 2 | 127 | 4 |
-| `unit_1804e0` | `0x5804e0` | 8 | 1,417 | 6 | 1,292 | 0 | 0 | 3 |
+| `editor_ownable_event` (our name) | `0x5804e0` | 8 | 1,417 | 6 | 1,292 | 0 | 0 | 3 |
 | `unit_214d50` | `0x614d50` | 16 | 1,431 | 3 | 165 | 0 | 0 | 3 |
 | `unit_544f0` | `0x4544f0` | 8 | 1,442 | 5 | 886 | 1 | 220 | 5 |
 | `unit_99f90` | `0x499f90` | 6 | 1,506 | 1 | 1,333 | 1 | 29 | 1 |
 | `unit_20d790` | `0x60d790` | 14 | 1,609 | 7 | 1,331 | 1 | 90 | 9 |
-| `unit_176e90` | `0x576e90` | 42 | 1,751 | 14 | 1,133 | 2 | 349 | 12 |
-| `unit_1b62e0` | `0x5b62e0` | 6 | 1,895 | 5 | 1,863 | 0 | 0 | 3 |
+| `editor_discrete_event` (our name) | `0x5770e0` | 42 | 1,751 | 14 | 1,133 | 2 | 349 | 12 |
+| `editor_timed_event` (our name) | `0x5b62e0` | 6 | 1,895 | 5 | 1,863 | 0 | 0 | 3 |
 | `unit_1bf5c0` | `0x5bf5c0` | 6 | 2,010 | 4 | 1,909 | 1 | 69 | 5 |
 | `unit_17f370` | `0x57f370` | 9 | 2,429 | 7 | 2,352 | 0 | 0 | 4 |
 | `unit_2004a0` | `0x6004a0` | 37 | 2,876 | 0 | 0 | 0 | 0 | 24 |

@@ -324,8 +324,18 @@ source = "src/campaign_editor/editor_adv_object_visitor.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_continuous_event"
+source = "src/campaign_editor/editor_continuous_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_deletion_marker"
 source = "src/campaign_editor/editor_deletion_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_discrete_event"
+source = "src/campaign_editor/editor_discrete_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -334,13 +344,78 @@ source = "src/campaign_editor/editor_gateway.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_global_event"
+source = "src/campaign_editor/editor_global_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_named_event"
+source = "src/campaign_editor/editor_named_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_adv_object"
+source = "src/campaign_editor/editor_ownable_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_event"
+source = "src/campaign_editor/editor_ownable_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_scriptable_stationary_adv_object"
+source = "src/campaign_editor/editor_ownable_scriptable_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_ownable_stationary_adv_object"
+source = "src/campaign_editor/editor_ownable_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_patroller"
+source = "src/campaign_editor/editor_patroller.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_placed_event_trigger"
 source = "src/campaign_editor/editor_placed_event_trigger.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_script_action_factory"
+source = "src/campaign_editor/editor_script_action_factory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_action_io"
+source = "src/campaign_editor/editor_script_action_io.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_event"
+source = "src/campaign_editor/editor_script_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_script_expression_factory"
+source = "src/campaign_editor/editor_script_expression_factory.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_stationary_adv_object"
 source = "src/campaign_editor/editor_stationary_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_timed_event"
+source = "src/campaign_editor/editor_timed_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_triggerable_event"
+source = "src/campaign_editor/editor_triggerable_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

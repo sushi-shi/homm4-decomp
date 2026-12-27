@@ -13,6 +13,8 @@
 // number can belong to controls of several dialogs.
 #define IDD_SHRINE_PROPERTIES                        257
 #define IDD_OWNABLE_PROPERTIES                       258
+#define IDD_SELECT_SPELL                             260
+#define IDD_SELECT_SKILL                             270
 #define IDD_GATEWAY_PROPERTIES                       319
 #define IDD_DELETION_MARKER_PROPERTIES               320
 #define IDD_SIGN_PROPERTIES                          355
@@ -35,6 +37,8 @@
 #define IDC_OWNER_TEAL                               1026
 #define IDC_NAME                                     1028
 #define IDC_PANE                                     1041
+#define IDC_SELECT_SKILL_SKILLS                      1067
+#define IDC_SELECT_SKILL_BASIC                       1068
 #define IDC_PATROL_GUARD                             1093
 #define IDC_PATROL_WANDER                            1094
 #define IDC_PATROL_RADIUS_SLIDER                     1095

@@ -429,6 +429,11 @@ source = "src/campaign_editor/editor_rock_terrain_wall.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_school_of_magic"
+source = "src/campaign_editor/editor_school_of_magic.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_script_action_factory"
 source = "src/campaign_editor/editor_script_action_factory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

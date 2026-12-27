@@ -8,4 +8,7 @@
 #include <string>
 #endif
 
+// The names of the integers, i8 to u64, for every source file.
+#include "fixed_ints.h"
+
 #endif

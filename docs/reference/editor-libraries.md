@@ -171,8 +171,11 @@ ten times as large: 1,983 functions against 141, in C++ on MFC against C, a seve
 - **The order of work**: the editor's own code first. It shows how the nine base classes are used, and the 70 functions that it
   calls give parameters and return types. Then the docking classes that the editor derives from, then toolbars and the menu bar.
 - **The model** is `vendor/smartheap-6.01`: one file for each object of the library, a README that says what is the program's and
-  what is ours, the library made by LIB and taken by LINK as the original was. The 48 objects are not yet told apart: the
-  library is packed, so no padding marks a border.
+  what is ours, the library made by LIB and taken by LINK as the original was. The 48 objects are told apart as far as the
+  classes show it: the library is packed, so no padding marks a border.
+
+[The list for whoever rebuilds it](../todos/objective-toolkit.md) has the classes in the order of the code, what the editor uses
+and what MFC's own source gives.
 
 ## What is not known
 

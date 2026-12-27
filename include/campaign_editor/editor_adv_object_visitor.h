@@ -3,7 +3,8 @@
 //
 // Evidence: the table of the class has 100 slots, two for each of fifty classes in the reverse
 // order of their names; the functions that the editor keeps stand in the order of the names. The
-// names of the members are ours.
+// names of the members are ours. The destructor is not virtual and stands here: a function that
+// has a visitor as a local sets the table of this class when it unwinds.
 #ifndef EDITOR_ADV_OBJECT_VISITOR_H
 #define EDITOR_ADV_OBJECT_VISITOR_H
 
@@ -61,6 +62,10 @@ class t_editor_witchs_hut;
 class t_editor_adv_object_visitor
 {
 public:
+	~t_editor_adv_object_visitor()
+	{
+	}
+
 	virtual bool visit(t_editor_adv_actor& object);
 	virtual bool visit(t_editor_adv_actor const& object)
 	{

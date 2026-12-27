@@ -539,6 +539,11 @@ t_combat_object_list& t_battlefield_window::get_objects(t_screen_point const& po
 	return m_cells.get(point >> k_view_cell_shift);
 }
 
+// Shows or hides the grid of the battlefield. Its two colours and its strength depend on the
+// ground of the place on the adventure map where the fight is, with water for a fight at sea
+// and a set of their own on a bridge; the cells take them in turn like a chessboard, and one
+// of the two may be transparent. Cells that are no part of the battlefield and cells marked to
+// have no grid stay clear.
 void t_battlefield_window::show_combat_grid(bool show)
 {
 	if (show)

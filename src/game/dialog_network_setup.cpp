@@ -235,6 +235,10 @@ t_screen_rect t_network_setup::find_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
+// Shows a map that was chosen for a new game: its name, the two conditions, and one panel for
+// each colour that takes part, sorted by team. Every panel starts as a computer, so the seat of
+// the local player is given up too, and the panels that are left over are hidden. A map
+// without players hides them all.
 void t_network_setup::set_map_header(t_map_header const& header)
 {
 	m_local_panel = 0;
@@ -429,6 +433,11 @@ void t_network_setup::create_game_type_icon()
 	}
 }
 
+// The player panels, numbered from one, and the game settings below them. Only the host of a
+// new game gets working difficulty arrows, guard and password switches and the scrollbar for
+// the turn limit; for a guest or for a loaded game the arrows are hidden, the two switches are
+// locked and there is no scrollbar. A guest sees the icon for a new or a loaded game instead,
+// and a host who shows addresses gets the own IP address as a first line in the chat.
 void t_network_setup::create_controls()
 {
 	t_help_block const& shared_help = get_help_block("shared");

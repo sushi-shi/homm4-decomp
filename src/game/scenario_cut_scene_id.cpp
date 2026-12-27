@@ -27,6 +27,10 @@ namespace
 		return s_empty_string;
 	}
 
+	// The pictures of the cut scenes; the number of a row is the number of the picture. Each
+	// has the keyword by which maps and saved games name it, the resource with the picture and
+	// the first expansion that has it. The 24 of the game stand by the alphabet; those of the
+	// first expansion and then of the second follow, in the order of their campaigns.
 	t_properties const& get_properties(t_scenario_cut_scene_image_id id)
 	{
 		assert(id >= 0 && id < k_scenario_cut_scene_image_count);
@@ -111,6 +115,10 @@ namespace
 		return s_image_properties[id];
 	}
 
+	// The spoken texts of the cut scenes, laid out like the pictures above. Only for those of
+	// the game the resource has another name than the keyword: "chaos_a_prologue" is "Chaos A",
+	// and the epilogue of a campaign is named after its last map. The rows go by the keywords,
+	// so the epilogue of Order stands between its maps E and F.
 	t_properties const& get_properties(t_scenario_cut_scene_voice_over_id id)
 	{
 		assert(id >= 0 && id < k_scenario_cut_scene_voice_over_count);

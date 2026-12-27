@@ -20,7 +20,7 @@
 
 int const k_metatile_texture_full_size = 10;
 
-// The size of the picture of a metatile in pixels.
+// The size of the picture of a metatile in pixels. Unused.
 static t_screen_point const k_metatile_size(k_adventure_tile_width * k_metatile_texture_full_size,
                                             k_adventure_tile_height * k_metatile_texture_full_size);
 

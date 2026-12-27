@@ -567,6 +567,10 @@ t_server_info t_network_join::get_server(int id) const
 	return t_server_info();
 }
 
+// The buttons of the server list. The five column titles sort the list when clicked: players
+// and difficulty are real buttons, server name, ping and map name are invisible areas over the
+// titles in the picture. Six more invisible areas, numbered from one, select a row of the list
+// and join on a double click. The scrollbar starts hidden with a range of one to two.
 void t_network_join::create_buttons()
 {
 	t_help_block const& shared_help = get_help_block("shared");
@@ -723,6 +727,10 @@ void t_network_join::create_text()
 	show_password(false);
 }
 
+// The five fields of each visible row of the server list, at the layout's "Server_N",
+// "Map_Name_N", "Ping_N", "Players_N" and "Difficulty_N", rows numbered from one. All start
+// hidden with stand-in contents: the texts "test" and "4", and a difficulty icon drawn at
+// random from the five.
 void t_network_join::create_server_rows()
 {
 	std::string    name;

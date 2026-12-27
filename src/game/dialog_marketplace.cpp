@@ -52,6 +52,12 @@ static t_button* create_marketplace_player_button(t_screen_point const& point, t
 	return button;
 }
 
+// Builds the marketplace for the local player: a row of resource buttons for what the kingdom
+// gives and a second row for what the market gives, each with its amount or rate text. Both
+// selection frames are copies of the one "frame" layer and start hidden; the place a frame
+// takes around an icon is that icon's place less the distance the layout has between the frame
+// and the wood icon. Buy (at the layout's "sell_button") and max start disabled and the
+// scrollbar has no range until a pair is chosen.
 void t_dialog_marketplace::init_dialog(t_window* parent, std::string const& title, std::string const& text,
                                        int exchange_rate)
 {

@@ -1271,6 +1271,11 @@ float ai_value_of_damage_spell(t_hero const* hero, t_spell spell, t_creature_arr
 	return ai_value_of_generic_damage_spell(hero, spell, 1.0f);
 }
 
+// What a spell that helps the caster's side is worth to the computer, as a share of the worth
+// of the army: a spell for one target counts on the strongest stack, a mass spell on the whole
+// army. Most have a fixed share, such as 9% for Bless, 25% for Fortune and 7% for Spiritual
+// Fervor. The rest get a tenth for each level of the spell, on the strongest stack if they
+// are listed here and on the whole army if not.
 float ai_value_of_bless_spell(t_hero const* hero, t_spell spell, t_creature_array const* army)
 {
 	float                   best;

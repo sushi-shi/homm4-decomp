@@ -519,6 +519,7 @@ rva	size	kind	name	unit	evidence
 0x12b30	0x6c	function	_$E15	actor_sequence_cache	body
 0x12ba0	0x9b	function	??0t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABUt_screen_point@@@Z	-	body
 0x12c40	0x1e	function	??_Gt_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@UAEPAXI@Z	-	referent
+0x12c60	0xd7	function	??1t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@UAE@XZ	-	referent
 0x12d40	0x9c	function	?do_read@t_sequence_cache_data@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@EAEPAVt_actor_sequence@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	-	body
 0x12de0	0x1e	function	??_Gt_actor_sequence@@UAEPAXI@Z	-	name
 0x12e00	0x4c	function	??1?$t_image_sequence_base@Vt_bitmap_group@@@@UAE@XZ	-	body
@@ -591,7 +592,9 @@ rva	size	kind	name	unit	evidence
 0x14e50	0x1e	function	??_G?$t_conversion_cache_data@Vt_actor_sequence_24@@Vt_actor_sequence@@@@UAEPAXI@Z	-	name
 0x14e70	0xd7	function	??1?$t_conversion_cache_data@Vt_actor_sequence_24@@Vt_actor_sequence@@@@UAE@XZ	-	referent
 0x14f50	0x1d	function	??1?$t_abstract_cache@Vt_actor_sequence@@@@UAE@XZ	-	referent
+0x14f50	0x1d	function	??1?$t_conversion_cache@Vt_actor_sequence_24@@Vt_actor_sequence@@@@UAE@XZ	-	referent
 0x14f50	0x1d	function	??1?$t_resource_cache@Vt_actor_sequence@@@@UAE@XZ	-	referent
+0x14f50	0x1d	function	??1t_sequence_cache@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@UAE@XZ	-	referent
 0x14f70	0x122	function	??0t_sequence_cache_key@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@QAE@ABU01@@Z	-	body
 0x150a0	0x1e	function	??_G?$pair@$$CBUt_sequence_cache_key@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@V?$t_shared_ptr@Vt_sequence_cache@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@@@@std@@QAEPAXI@Z	-	referent
 0x150c0	0x1e	function	??_G?$pair@$$CBUt_scaled_sequence_cache_key@?%c:\work\campaign_editor\actor_sequence_cache.cpp@@Vt_scaled_sequence_cache_ptr@2@@std@@QAEPAXI@Z	-	referent
@@ -697,6 +700,7 @@ rva	size	kind	name	unit	evidence
 0x19350	0x49	function	??1?$t_abstract_cache_data@Vt_adv_actor_model@@@@UAE@XZ	-	referent
 0x193a0	0x196	function	?get@?$t_abstract_cache@Vt_adv_actor_model_definition@@@@QBE?AV?$t_cached_ptr@Vt_adv_actor_model_definition@@@@PAVt_progress_handler@@@Z	-	referent
 0x19540	0x1d	function	??1?$t_abstract_cache@Vt_adv_actor_model@@@@UAE@XZ	-	referent
+0x19540	0x1d	function	??1t_cache@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@UAE@XZ	-	referent
 0x19560	0x196	function	?get@?$t_abstract_cache@Vt_adv_actor_model@@@@QBE?AV?$t_cached_ptr@Vt_adv_actor_model@@@@PAVt_progress_handler@@@Z	-	name
 0x19700	0x53	function	?make_pair@std@@YA?AU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$t_shared_ptr@Vt_cache@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@@@@1@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABV?$t_shared_ptr@Vt_cache@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@@@@Z	-	body
 0x19760	0x74	function	??1?$t_cached_ptr@Vt_adv_actor_model@@@@QAE@XZ	-	referent
@@ -1411,6 +1415,7 @@ rva	size	kind	name	unit	evidence
 0x57790	0x1e	function	??_Gt_bitmap_group_cache_data@@UAEPAXI@Z	-	name
 0x577b0	0xd7	function	??1t_bitmap_group_cache_data@@UAE@XZ	-	referent
 0x57890	0x1e	function	??_Gt_scaled_bitmap_group_cache_data@?%c:\work\campaign_editor\bitmap_group_cache.cpp@@UAEPAXI@Z	-	referent
+0x578b0	0xd7	function	??1t_scaled_bitmap_group_cache_data@?%c:\work\campaign_editor\bitmap_group_cache.cpp@@UAE@XZ	-	referent
 0x57990	0x49	function	??1?$t_abstract_cache_data@Vt_bitmap_group@@@@UAE@XZ	-	referent
 0x579e0	0x1e	function	??_G?$t_abstract_cache_data@Vt_bitmap_group@@@@UAEPAXI@Z	-	name
 0x57a00	0x1e	function	??_G?$t_abstract_resource_cache_data@Vt_bitmap_group@@@@UAEPAXI@Z	-	name
@@ -4602,6 +4607,7 @@ rva	size	kind	name	unit	evidence
 0x1d2b70	0x13a	function	?get_internal_map_list@?%c:\work\campaign_editor\map_renderer.cpp@@YI?AV?$t_counted_ptr@Vt_internal_map_data_map@?%c:\work\campaign_editor\map_renderer.cpp@@@@XZ	-	body
 0x1d2cb0	0xa	function	_$E48	map_renderer	referent
 0x1d2cc0	0x1e	function	??_Gt_internal_map_data_map@?%c:\work\campaign_editor\map_renderer.cpp@@UAEPAXI@Z	-	referent
+0x1d2ce0	0x123	function	??1t_internal_map_data_map@?%c:\work\campaign_editor\map_renderer.cpp@@UAE@XZ	-	referent
 0x1d2e10	0x72	function	?clip_to_dest@?%c:\work\campaign_editor\map_renderer.cpp@@YIXABUt_screen_point@@AAU2@11@Z	-	body
 0x1d2e90	0x82	function	?clip@?%c:\work\campaign_editor\map_renderer.cpp@@YIXABUt_screen_point@@0AAU2@11@Z	-	body
 0x1d2f20	0x9f	function	?clip_horizontal_source@?%c:\work\campaign_editor\map_renderer.cpp@@YIXABUt_screen_point@@HAAU2@AAH1@Z	-	body
@@ -4691,6 +4697,7 @@ rva	size	kind	name	unit	evidence
 0x1dc270	0x1eb	function	?set_num_levels@t_internal_map_data@map_renderer_details@@QAEXH@Z	-	body
 0x1dc460	0x7	function	??1t_adventure_map_adapter@t_adventure_metatile_map@?%c:\work\campaign_editor\map_renderer.cpp@@QAE@XZ	-	referent
 0x1dc470	0x1e	function	??_Gt_adventure_metatile_map@?%c:\work\campaign_editor\map_renderer.cpp@@UAEPAXI@Z	-	referent
+0x1dc490	0x5	function	??1t_adventure_metatile_map@?%c:\work\campaign_editor\map_renderer.cpp@@UAE@XZ	-	referent
 0x1dc4a0	0x1e	function	??_Gt_map_renderer@@UAEPAXI@Z	-	name
 0x1dc4c0	0x69	function	??0t_map_renderer@@QAE@AAVt_map_renderer_client@@ABVt_abstract_adventure_map@@@Z	-	body
 0x1dc530	0x14	function	??1t_map_renderer@@UAE@XZ	-	body
@@ -4747,6 +4754,7 @@ rva	size	kind	name	unit	evidence
 0x1dffc0	0x264	function	?_Insert@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@IAE?AViterator@12@PAU_Node@12@0ABU?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@2@@Z	-	referent
 0x1e0230	0x52	function	?_Lrotate@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@IAEXPAU_Node@12@@Z	-	referent
 0x1e0290	0x56	function	?_Rrotate@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@IAEXPAU_Node@12@@Z	-	referent
+0x1e02f0	0x56	function	??Eiterator@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@QAE?AV012@H@Z	-	referent
 0x1e0350	0x1b	function	?_Buynode@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z	-	body
 0x1e0350	0x1b	function	?_Buynode@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@map_renderer_details@@@@@3@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z	-	body
 0x1e0350	0x1b	function	?_Buynode@?$_Tree@PBVt_abstract_adventure_map@@U?$pair@QBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@std@@U_Kfn@?$map@PBVt_abstract_adventure_map@@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@U?$less@PBVt_abstract_adventure_map@@@std@@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@4@@3@U?$less@PBVt_abstract_adventure_map@@@3@V?$allocator@V?$t_counted_ptr@Vt_internal_map_data@mini_map_renderer_details@@@@@3@@std@@IAEPAU_Node@12@PAU312@W4_Redbl@12@@Z	-	body
@@ -5003,6 +5011,7 @@ rva	size	kind	name	unit	evidence
 0x1faff0	0x137	function	?get_map_data_map_ptr@?%c:\work\campaign_editor\mini_map_renderer.cpp@@YI?AV?$t_counted_ptr@Vt_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@@@XZ	-	body
 0x1fb130	0xa	function	?map_data_map_ptr@?1??get_map_data_map_ptr@?%c:\work\campaign_editor\mini_map_renderer.cpp@@YI?AV?$t_counted_ptr@Vt_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@@@XZ@$AV2@A	-	referent
 0x1fb140	0x1e	function	??_Gt_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@UAEPAXI@Z	-	referent
+0x1fb160	0x123	function	??1t_map_data_map@?%c:\work\campaign_editor\mini_map_renderer.cpp@@UAE@XZ	-	referent
 0x1fb290	0x4c3	function	?get_terrain_color_source_table@?%c:\work\campaign_editor\mini_map_renderer.cpp@@YIAAY0BD@QBUt_pixel_24@@XZ	-	body
 0x1fb760	0x1	function	_$E50	mini_map_renderer	referent
 0x1fb770	0x1	function	_$E49	mini_map_renderer	referent
@@ -5030,6 +5039,7 @@ rva	size	kind	name	unit	evidence
 0x1fba20	0x193	function	??0t_player_color_table_maintainer@?%c:\work\campaign_editor\mini_map_renderer.cpp@@QAE@AAY06G@Z	-	body
 0x1fbbc0	0x19	function	??0t_pixel_24@@QAE@EEE@Z	-	body
 0x1fbbe0	0x5	function	??1t_local_pixel_mask_viewer@?%c:\work\campaign_editor\draw_adventure_tile.cpp@@UAE@XZ	-	referent
+0x1fbbe0	0x5	function	??1t_passability_color_maintainer@?%c:\work\campaign_editor\map_renderer.cpp@@UAE@XZ	-	referent
 0x1fbbe0	0x5	function	??1t_player_color_table_maintainer@?%c:\work\campaign_editor\mini_map_renderer.cpp@@UAE@XZ	-	referent
 0x1fbbe0	0x5	function	??1t_terrain_color_table_maintainer@?%c:\work\campaign_editor\mini_map_renderer.cpp@@UAE@XZ	-	referent
 0x1fbbf0	0x153	function	?on_pixel_masks_changed@t_player_color_table_maintainer@?%c:\work\campaign_editor\mini_map_renderer.cpp@@EAEXXZ	-	body
@@ -5934,6 +5944,7 @@ rva	size	kind	name	unit	evidence
 0x23fec0	0x7b	function	?get_rock_terrain_type_description@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_rock_terrain_type@@@Z	-	body
 0x23fec0	0x7b	function	?get_rock_terrain_type_name@@YIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_rock_terrain_type@@@Z	-	body
 0x23ff40	0x20	function	_$E394	terrain	body
+0x245c50	0x7	function	??1?$codecvt@DDH@std@@UAE@XZ	-	referent
 0x245c50	0x7	function	??1codecvt_base@std@@UAE@XZ	-	referent
 0x247570	0x421	function	?get_alignment_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@@Z	-	body
 0x2479a0	0x14	function	_$E17	town_properties	referent
@@ -6076,6 +6087,7 @@ rva	size	kind	name	unit	evidence
 0x24c800	0x7	function	??1t_overlay_adv_object_subimage@@UAE@XZ	-	referent
 0x24c800	0x7	function	??1t_overlay_adv_object_subimage_24@@UAE@XZ	-	referent
 0x24c800	0x7	function	??1t_underlay_adv_object_subimage@@UAE@XZ	-	referent
+0x24c800	0x7	function	??1t_underlay_adv_object_subimage_24@@UAE@XZ	-	referent
 0x24c810	0x1e	function	??_Gt_underlay_adv_object_image_24@@UAEPAXI@Z	-	name
 0x24c830	0x96	function	??1t_underlay_adv_object_image_24@@UAE@XZ	-	body
 0x24c8d0	0xf	function	?accept@t_underlay_adv_object_image@@UBEXAAVt_adv_object_image_visitor@@@Z	-	body

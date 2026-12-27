@@ -239,7 +239,7 @@
         dontStrip = true;
       };
 
-      webTools = [ pkgs.cmake pkgs.ninja pkgs.emscripten pkgs.nodejs ];
+      webTools = [ pkgs.cmake pkgs.ninja pkgs.emscripten pkgs.nodejs pkgs.python3 ];
       webEnvironment = ''
         export HOMM4_WEB_SDL3=${sdl3Web}
         export HOMM4_WEB_FFMPEG=${ffmpegWeb}

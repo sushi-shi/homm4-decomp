@@ -1,5 +1,7 @@
-// What the page sees of the program in the browser.
+// What the page sees of the program in the browser (web/shell.html).
 #include "fixed_ints.h"
+
+#include "../hosted/window.h"
 
 #include <emscripten.h>
 #include <wasi/api.h>
@@ -31,5 +33,13 @@ extern "C"
 	{
 		homm4_exited(static_cast<i32>(status));
 		__real___wasi_proc_exit(status);
+	}
+
+	// Writes the game's screen as a BMP file of the browser's file system, as a replay's shot line does, for a test
+	// that drives the page with real input (web/test/browser-test.mjs). The page may call it while the program waits
+	// for the browser.
+	EMSCRIPTEN_KEEPALIVE void homm4_save_screen(char const* path)
+	{
+		platform::window::save_screen_in_handler(path);
 	}
 }

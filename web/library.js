@@ -269,7 +269,11 @@ addToLibrary({
     }
   }),
 
+  // The game has ended (src/platform/web/page.cpp). From here on the runtime
+  // may end too, which the page had forbidden.
   homm4_exited: (status) => {
+    noExitRuntime = false;
+    runtimeKeepaliveCounter = 0;
     Module['homm4Exited']?.(status);
   },
 });

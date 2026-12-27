@@ -41,7 +41,7 @@ target_link_options(web_link INTERFACE
   "SHELL:-s EXIT_RUNTIME=1"
   "SHELL:-s INVOKE_RUN=0"
   "SHELL:-s FORCE_FILESYSTEM=1"
-  "SHELL:-s EXPORTED_RUNTIME_METHODS=callMain,ccall,FS,IDBFS,ENV,addRunDependency,removeRunDependency"
+  "SHELL:-s EXPORTED_RUNTIME_METHODS=callMain,ccall,FS,IDBFS,ENV,addRunDependency,removeRunDependency,getExceptionMessage,decrementExceptionRefcount"
   -lidbfs.js
   # The names of the functions, for the stacks in the browser's console.
   --profiling-funcs
@@ -49,8 +49,10 @@ target_link_options(web_link INTERFACE
   "SHELL:-Wl,--wrap=__wasi_fd_read,--wrap=__wasi_fd_pread,--wrap=__wasi_proc_exit,--wrap=exit")
 set_property(TARGET web_link APPEND PROPERTY INTERFACE_LINK_DEPENDS "${PROJECT_SOURCE_DIR}/web/library.js")
 
-# <name>.html, .js and .wasm.
+# <name>.html, .js and .wasm: the page of web/shell.html.
 function(heroes4_program target)
   target_link_libraries(${target} PRIVATE web_link)
   set_target_properties(${target} PROPERTIES SUFFIX ".html")
+  target_link_options(${target} PRIVATE "SHELL:--shell-file ${PROJECT_SOURCE_DIR}/web/shell.html")
+  set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS "${PROJECT_SOURCE_DIR}/web/shell.html")
 endfunction()

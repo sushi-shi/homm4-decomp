@@ -105,6 +105,9 @@ what LINK does not read: line numbers, which ours have from `/Zd`, the time in t
 
 ## Publishing
 
+The sources of the campaign editor and its toolkit stay here until the editor is a whole program (`UNFINISHED` in
+`scripts/homm4/clean/source.py`).
+
 `--publish` wants a checkout without changes. It commits on top of the last commit of the branch and names the commit that the tree was
 made from. It refuses a branch that is checked out or that has a commit of another origin. `source-complete-3.0` is the default
 branch of the repository since 27 December 2026.

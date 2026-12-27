@@ -227,7 +227,7 @@
             --disable-pthreads --disable-w32threads --disable-os2threads \
             --disable-iconv --disable-runtime-cpudetect \
             --enable-static --disable-shared \
-            --enable-avcodec --enable-avformat --enable-avutil --enable-swresample \
+            --enable-avcodec --enable-avformat --enable-avutil --disable-swresample \
             --enable-demuxer=bink,mp3 \
             --enable-decoder=bink,binkaudio_dct,binkaudio_rdft,mp3float,mp3 \
             --enable-parser=mpegaudio \

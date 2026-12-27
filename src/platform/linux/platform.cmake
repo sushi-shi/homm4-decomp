@@ -2,7 +2,7 @@
 find_package(SDL3 REQUIRED CONFIG COMPONENTS SDL3-shared)
 find_package(Threads REQUIRED)
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET libavformat libavcodec libswresample libavutil)
+pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET libavformat libavcodec libavutil)
 set(HOMM4_PLATFORM_LIBRARIES SDL3::SDL3 PkgConfig::FFMPEG Threads::Threads)
 set(HOMM4_PLATFORM_SOURCES linux/crash.cpp linux/flow.cpp linux/system.cpp linux/writer.cpp)
 set(HOMM4_PLATFORM_CXX "")

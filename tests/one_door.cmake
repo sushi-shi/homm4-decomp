@@ -17,7 +17,7 @@ set(standard
   exception filesystem fstream functional ios iostream iterator limits list map memory mutex new numeric optional
   ostream queue set sstream stdexcept streambuf string strstream system_error typeinfo utility variant vector)
 set(hosted_too dirent.h fcntl.h strings.h sys/stat.h unistd.h zlib.h)
-set(hosted_folders SDL3 libavcodec libavformat libavutil libswresample)
+set(hosted_folders SDL3 libavcodec libavformat libavutil)
 set(system_names "_WIN32|WIN32|_MSC_VER|__linux__|__unix__|__APPLE__|__ANDROID__|__EMSCRIPTEN__|__GNUC__|__clang__")
 
 set(problems "")

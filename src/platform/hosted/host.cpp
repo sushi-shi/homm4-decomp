@@ -1,5 +1,6 @@
 #include "host.h"
 
+#include "audio.h"
 #include "files.h"
 #include "session.h"
 #include "system.h"
@@ -505,6 +506,8 @@ bool startup()
 
 void shutdown()
 {
+	// What sounded after the last call of the game for sound.
+	audio::render();
 	session::finish();
 	window::shutdown();
 	if (unattended() && reported())

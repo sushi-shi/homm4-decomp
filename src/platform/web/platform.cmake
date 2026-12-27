@@ -10,7 +10,7 @@ find_package(SDL3 REQUIRED CONFIG COMPONENTS SDL3-static
              PATHS "${HOMM4_WEB_SDL3}/lib/cmake/SDL3" NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
 add_library(ffmpeg INTERFACE)
 target_include_directories(ffmpeg SYSTEM INTERFACE "${HOMM4_WEB_FFMPEG}/include")
-foreach(library avformat avcodec swresample avutil)
+foreach(library avformat avcodec avutil)
   target_link_libraries(ffmpeg INTERFACE "${HOMM4_WEB_FFMPEG}/lib/lib${library}.a")
 endforeach()
 set(HOMM4_PLATFORM_LIBRARIES SDL3::SDL3 ffmpeg)

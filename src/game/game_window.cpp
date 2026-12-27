@@ -45,7 +45,7 @@ t_window::t_window(t_screen_rect const& rect, t_transparency transparency, t_win
 	m_has_mouse = false;
 	m_is_invalid = false;
 	m_transparency = transparency;
-	m_position = 0;
+	m_position = t_window_list::iterator();
 	m_parent = parent;
 	if (m_parent == 0)
 		m_parent = g_main_window;
@@ -63,7 +63,7 @@ t_window::t_window(t_transparency transparency, t_window* parent)
 	m_has_mouse = false;
 	m_is_invalid = false;
 	m_transparency = transparency;
-	m_position = 0;
+	m_position = t_window_list::iterator();
 	m_parent = parent;
 	if (m_parent == 0)
 		m_parent = g_main_window;
@@ -119,7 +119,7 @@ t_window* t_window::get_main_window()
 
 void t_window::add_child(t_window* child)
 {
-	if (child->m_position != 0)
+	if (child->m_position != t_window_list::iterator())
 		return;
 	m_children.push_back(child);
 	child->m_position = m_children.end();
@@ -298,16 +298,16 @@ void t_window::remove_child(t_window* child)
 {
 	t_window_list::iterator position = child->m_position;
 
-	assert(position != 0);
+	assert(position != t_window_list::iterator());
 	m_children.erase(position);
-	child->m_position = 0;
+	child->m_position = t_window_list::iterator();
 }
 
 void t_window::move_to_front()
 {
 	if (m_parent != 0)
 	{
-		assert(m_position != 0);
+		assert(m_position != t_window_list::iterator());
 		move_before(m_parent->m_children.end());
 	}
 }
@@ -316,7 +316,7 @@ void t_window::move_to_back()
 {
 	if (m_parent != 0)
 	{
-		assert(m_position != 0);
+		assert(m_position != t_window_list::iterator());
 		move_before(m_parent->m_children.begin());
 	}
 }

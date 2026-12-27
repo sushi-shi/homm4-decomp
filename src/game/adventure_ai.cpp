@@ -1787,7 +1787,7 @@ void t_adventure_ai::apply_trim(int step, int last_step, t_adv_map_point const& 
 			return;
 		}
 	}
-	m_path.erase(&m_path[0], &m_path[step]);
+	m_path.erase(m_path.begin(), m_path.begin() + step);
 }
 
 void t_adventure_ai::log_path(int trimmed_step)

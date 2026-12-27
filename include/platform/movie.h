@@ -32,7 +32,8 @@ namespace platform
 	int movie_frame_count(t_movie* movie);
 	// The picture that decode_movie_frame decodes next, counted from 1 as Bink does.
 	int movie_frame_number(t_movie* movie);
-	// Whole pictures a second, as Bink's summary gives them.
+	// The first of the two numbers of the film's rate, which Bink's summary calls the frame rate: 15 of 15 / 1,
+	// but 50000 of 50000 / 3333.
 	int movie_frame_rate(t_movie* movie);
 
 	// True while the time of the next picture has not come (BinkWait).

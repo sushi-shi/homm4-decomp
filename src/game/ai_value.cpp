@@ -611,7 +611,7 @@ float ai_value_of_magic_skill_increase(t_town_type alignment, t_hero const* hero
 		float additional_power = hero->get_level() + 10 + power;
 		float value = ai_value_of_generic_damage_spell_amount(hero, additional_power * additional_bonus);
 
-		return maximum(army->ai_value() * k_minimum_magic_value, value);
+		return maximum<float>(army->ai_value() * k_minimum_magic_value, value);
 	}
 
 	float value = ai_value_of_generic_damage_spell_amount(hero, power * bonus);
@@ -1055,7 +1055,7 @@ float ai_value_of_generic_spell(t_hero const* hero, t_creature_array const* army
 	float power = mastery * 10 + (mastery + 3) * hero->get_level() + 30;
 	float value = ai_value_of_generic_damage_spell_amount(hero, power * bonus);
 
-	return maximum(army->ai_value() * k_minimum_magic_value, value);
+	return maximum<float>(army->ai_value() * k_minimum_magic_value, value);
 }
 
 float ai_value_of_generic_damage_spell_amount(t_hero const* hero, int amount)

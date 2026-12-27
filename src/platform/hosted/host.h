@@ -49,8 +49,8 @@ namespace platform::host
 	void          advance_clock(std::uint32_t milliseconds);
 
 	// The time of day in seconds since 1970 at which the clock started: 2000-01-01 under a replay, or the date of
-	// its recording; the host's time when a person plays.
-	void         set_start_date(std::int64_t seconds);
+	// its recording; the host's time when a person plays. The game asks before the program's main runs (its random
+	// numbers start from the time), so this and unattended() answer from the environment at the first question.
 	std::int64_t start_date();
 
 	// --- Tasks -------------------------------------------------------------------------------------------------

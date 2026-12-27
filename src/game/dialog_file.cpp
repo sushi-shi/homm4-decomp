@@ -23,10 +23,12 @@
 #include "windows_game.h"
 
 #include <algorithm>
-#include <direct.h>
 #include <fstream>
-#include <io.h>
+
+#include "platform/clock.h"
+#include "platform/file.h"
 #include <string.h>
+#include "platform/runtime.h"
 
 extern t_external_string const k_text_read_failed("file.file_bad");
 
@@ -100,7 +102,7 @@ void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 		t_bitmap_layer const& layer = (*m_bitmaps)[i];
 
 		name = layer.get_name();
-		if (strnicmp(name.c_str(), "line", 4) != 0)
+		if (platform::strnicmp(name.c_str(), "line", 4) != 0)
 			continue;
 
 		t_file_button file_button;
@@ -184,9 +186,9 @@ void t_dialog_file::file_scroll(t_scrollbar* scrollbar, int position)
 		else
 		{
 			char buffer[40];
-			tm*  local_time = localtime(&data.time);
+			tm   local_time = platform::local_time(data.time);
 
-			strftime(buffer, sizeof(buffer), "%x %I:%M %p", local_time);
+			strftime(buffer, sizeof(buffer), "%x %I:%M %p", &local_time);
 			time_text = buffer;
 		}
 		file_button.name->set_text(name);
@@ -222,21 +224,20 @@ class t_directory_changer
 public:
 	explicit t_directory_changer(char const* path, bool* succeeded = 0)
 	{
-		_getcwd(m_old_path, sizeof(m_old_path));
-		m_old_path[sizeof(m_old_path) - 1] = 0;
+		m_old_path = platform::current_folder();
 
-		bool result = _chdir(path) == 0;
+		bool result = platform::change_folder(path);
 
 		if (succeeded != 0)
 			*succeeded = result;
 	}
 	~t_directory_changer()
 	{
-		_chdir(m_old_path);
+		platform::change_folder(m_old_path.c_str());
 	}
 
 private:
-	char m_old_path[_MAX_PATH];
+	std::string m_old_path;
 };
 
 void t_dialog_file::double_click(t_button* button, int number)
@@ -262,7 +263,7 @@ inline bool operator<(t_file_dialog_data const& left, t_file_dialog_data const& 
 	if (left.is_directory != right.is_directory)
 		return left.is_directory;
 	if (left.is_directory)
-		return stricmp(left.name.c_str(), right.name.c_str()) < 0;
+		return platform::stricmp(left.name.c_str(), right.name.c_str()) < 0;
 	return left.time > right.time;
 }
 
@@ -273,19 +274,19 @@ void t_dialog_file::read_directory(std::string const& path)
 	t_file_dialog_data  data;
 	std::filebuf        file;
 	t_directory_changer changer(path.c_str());
-	_finddata_t         find_data;
-	long                handle;
+	platform::t_found_file   find_data;
+	platform::t_file_search* handle;
 
 	m_directory = get_current_folder();
 	if (m_directory[m_directory.length() - 1] != '\\')
 		m_directory += '\\';
-	handle = _findfirst("*.*", &find_data);
+	handle = platform::find_first("*.*", find_data);
 	m_files.clear();
-	if (handle != -1)
+	if (handle != 0)
 	{
 		do
 		{
-			if (find_data.attrib & _A_SUBDIR)
+			if (find_data.is_folder)
 			{
 				if (strcmp(find_data.name, ".") == 0)
 					continue;
@@ -297,9 +298,9 @@ void t_dialog_file::read_directory(std::string const& path)
 
 			char* extension = strrchr(find_data.name, '.');
 
-			if (extension == 0 || stricmp(extension, ".h4s") != 0)
+			if (extension == 0 || platform::stricmp(extension, ".h4s") != 0)
 				continue;
-			if (file.open(find_data.name, std::ios_base::in | std::ios_base::binary) == 0)
+			if (file.open(platform::file_to_read(find_data.name).c_str(), std::ios_base::in | std::ios_base::binary) == 0)
 				continue;
 			try
 			{
@@ -320,9 +321,9 @@ void t_dialog_file::read_directory(std::string const& path)
 				ok_dialog(replace_keywords(k_text_read_failed, "%file", find_data.name));
 			}
 			file.close();
-		} while (_findnext(handle, &find_data) == 0);
+		} while (platform::find_next(handle, find_data));
 #if HOMM4_FIX_BUGS
-		_findclose(handle);
+		platform::close_find(handle);
 #endif
 	}
 	m_scrollbar->set_limits(0, m_files.size() - m_file_buttons.size());
@@ -400,7 +401,7 @@ bool read(std::streambuf& stream, t_saved_game_header& header, t_progress_handle
 		header.turn_duration = 0;
 	}
 	else
-		header.turn_duration = get<unsigned long>(stream);
+		header.turn_duration = get<u32>(stream);
 	if (header.version < 33)
 		header.guards_can_move = true;
 	else
@@ -476,7 +477,7 @@ bool write(std::streambuf& stream, t_saved_game_header const& header)
 	put<unsigned char>(stream, header.map_difficulty);
 	write_string16(stream, header.description);
 	put<unsigned char>(stream, header.difficulty);
-	put<unsigned long>(stream, header.turn_duration);
+	put<u32>(stream, header.turn_duration);
 	put<unsigned char>(stream, header.guards_can_move);
 	put(stream, header.is_network_game);
 	put(stream, k_max_players);

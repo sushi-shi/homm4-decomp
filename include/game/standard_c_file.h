@@ -14,11 +14,11 @@ public:
 
 	virtual bool          open(char const* name, char const* mode);
 	virtual bool          close();
-	virtual long          filesize();
-	virtual long          seek(long offset, int origin);
-	virtual unsigned long read(void* data, unsigned long size, unsigned long count);
-	virtual unsigned long write(void const* data, unsigned long size, unsigned long count);
-	virtual char*         get_file_handle();
+	virtual i32           filesize();
+	virtual i32           seek(i32 offset, int origin);
+	virtual u32           read(void* data, u32 size, u32 count);
+	virtual u32           write(void const* data, u32 size, u32 count);
+	virtual FILE*         get_file_handle();
 
 private:
 	FILE* m_file;

@@ -1,11 +1,8 @@
 #include "precompiled.h"
 
-#include <winsock2.h>
-
 #include "network_manager.h"
 
 #include <algorithm>
-#include <dplay8.h>
 
 #include "constructor_failure.h"
 #include "flag_guard.h"
@@ -78,7 +75,7 @@ bool t_network_manager::create_peer(t_notification_handler* handler)
 
 	try
 	{
-		peer = new t_network_peer(&DirectPlayMessageHandler, this);
+		peer = new t_network_peer;
 	}
 	catch (t_constructor_failure<t_network_peer> const&)
 	{
@@ -104,7 +101,7 @@ bool t_network_manager::start_join(std::string const& player_name, t_network_app
 	return m_peer->connect(description, address, &m_operation);
 }
 
-bool t_network_manager::send(unsigned long player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
+bool t_network_manager::send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                              bool returns_at_once)
 {
 	if (m_peer.get() == 0)
@@ -112,76 +109,7 @@ bool t_network_manager::send(unsigned long player_id, t_counted_ptr<t_network_me
 	return m_peer->send(player_id, message, in_one_piece, returns_at_once);
 }
 
-long __stdcall t_network_manager::DirectPlayMessageHandler(void* context, unsigned long message_id, void* message)
-{
-	if (context != 0)
-		return static_cast<t_network_manager*>(context)->handle_message(message_id, message);
-	return E_POINTER;
-}
-
-long t_network_manager::handle_message(unsigned long message_id, void* message)
-{
-	switch (message_id)
-	{
-	case DPN_MSGID_HOST_MIGRATE:
-		m_peer->set_host_player_id(static_cast<DPNMSG_HOST_MIGRATE*>(message)->dpnidNewHost);
-		break;
-
-	case DPN_MSGID_CONNECT_COMPLETE:
-		m_is_connected = true;
-		m_handler->connected(static_cast<DPNMSG_CONNECT_COMPLETE*>(message)->hResultCode);
-		break;
-
-	case DPN_MSGID_INDICATE_CONNECT:
-		return m_accepts_players ? DPN_OK : DPNERR_HOSTREJECTEDCONNECTION;
-
-	case DPN_MSGID_TERMINATE_SESSION:
-		m_is_connected = false;
-		m_handler->disconnected(static_cast<DPNMSG_TERMINATE_SESSION*>(message)->hResultCode);
-		break;
-
-	case DPN_MSGID_CREATE_PLAYER:
-		m_handler->create_player(static_cast<DPNMSG_CREATE_PLAYER*>(message)->dpnidPlayer);
-		break;
-
-	case DPN_MSGID_DESTROY_PLAYER:
-	{
-		DPNMSG_DESTROY_PLAYER* details = static_cast<DPNMSG_DESTROY_PLAYER*>(message);
-
-		m_handler->destroy_player(details->dpnidPlayer, details->dwReason);
-		break;
-	}
-
-	case DPN_MSGID_RECEIVE:
-	{
-		DPNMSG_RECEIVE* details = static_cast<DPNMSG_RECEIVE*>(message);
-
-		m_handler->receive(details->dpnidSender, details->pReceiveData, details->dwReceiveDataSize, details->hBufferHandle);
-		break;
-	}
-
-	case DPN_MSGID_ENUM_HOSTS_RESPONSE:
-		m_peer->add_host(static_cast<DPNMSG_ENUM_HOSTS_RESPONSE*>(message));
-		add_message(new t_network_message(k_message_host_found));
-		break;
-
-	case DPN_MSGID_ASYNC_OP_COMPLETE:
-		if (static_cast<DPNMSG_ASYNC_OP_COMPLETE*>(message)->hAsyncOp == m_host_search)
-		{
-			// Never read: neither the member nor the message.
-			m_host_search_finished = true;
-			m_host_search = 0;
-			add_message(new t_network_message(k_message_host_search_finished));
-		}
-		break;
-
-	case DPN_MSGID_ENUM_HOSTS_QUERY:
-		return DPN_OK;
-	}
-	return DPN_OK;
-}
-
-void t_network_manager::connected(long result)
+void t_network_manager::connected(i32 result)
 {
 	t_network_message* message = new t_network_message(k_message_connected);
 
@@ -189,7 +117,7 @@ void t_network_manager::connected(long result)
 	add_message(message);
 }
 
-void t_network_manager::disconnected(long result)
+void t_network_manager::disconnected(i32 result)
 {
 	t_network_message* message = new t_network_message(k_message_disconnected);
 
@@ -197,7 +125,7 @@ void t_network_manager::disconnected(long result)
 	add_message(message);
 }
 
-void t_network_manager::create_player(unsigned long player_id)
+void t_network_manager::create_player(u32 player_id)
 {
 	t_network_player_info info = m_peer->add_player(player_id);
 
@@ -210,7 +138,7 @@ void t_network_manager::create_player(unsigned long player_id)
 	add_message(message);
 }
 
-void t_network_manager::destroy_player(unsigned long player_id, unsigned long reason)
+void t_network_manager::destroy_player(u32 player_id, u32 reason)
 {
 	if (m_peer.get() == 0)
 		return;
@@ -223,13 +151,13 @@ void t_network_manager::destroy_player(unsigned long player_id, unsigned long re
 	add_message(message);
 }
 
-void t_network_manager::receive(unsigned long player_id, unsigned char* data, unsigned long size, unsigned long handle)
+void t_network_manager::receive(u32 player_id, unsigned char* data, u32 size, u32 handle)
 {
 	bool is_piece = *data++ != 0;
 
 	if (!is_piece)
 	{
-		unsigned long message_size = *reinterpret_cast<unsigned long const*>(data);
+		u32 message_size = *reinterpret_cast<u32 const*>(data);
 
 		data += sizeof(message_size);
 
@@ -258,10 +186,10 @@ void t_network_manager::receive(unsigned long player_id, unsigned char* data, un
 
 		if (position.second == true)
 		{
-			partial_message.bytes_left = *reinterpret_cast<unsigned long const*>(data);
-			data += sizeof(unsigned long);
-			partial_message.size = *reinterpret_cast<unsigned long const*>(data);
-			data += sizeof(unsigned long);
+			partial_message.bytes_left = *reinterpret_cast<u32 const*>(data);
+			data += sizeof(u32);
+			partial_message.size = *reinterpret_cast<u32 const*>(data);
+			data += sizeof(u32);
 			partial_message.buffer = std::auto_ptr<t_memory_buffer>(new t_memory_buffer);
 			if (g_network_log_enabled)
 			{
@@ -396,7 +324,7 @@ void t_network_manager::terminate()
 	disconnect();
 }
 
-bool t_network_manager::get_player_name(unsigned long player_id, std::string& result) const
+bool t_network_manager::get_player_name(u32 player_id, std::string& result) const
 {
 	t_network_player_info info;
 
@@ -422,56 +350,20 @@ t_network_peer* t_network_manager::get_peer() const
 	return m_peer.get();
 }
 
-unsigned long t_network_manager::get_host_player_id() const
+u32 t_network_manager::get_host_player_id() const
 {
 	if (m_peer.get() != 0)
 		return m_peer->get_host_player_id();
 	return 0;
 }
 
+// The original asks Windows for the address of this computer, if there is a connection.
 bool t_network_manager::get_local_ip_address(std::string& result) const
 {
-	if (m_peer.get() == 0)
-		return false;
-
-	char        name[256];
-	sockaddr_in address;
-
-	address.sin_addr.s_addr = 0;
-	if (gethostname(name, sizeof(name) - 1) != SOCKET_ERROR)
-	{
-		hostent* host = gethostbyname(name);
-
-		if (host != 0)
-			address.sin_addr = *reinterpret_cast<in_addr*>(host->h_addr_list[0]);
-	}
-	if (address.sin_addr.s_addr == 0)
-	{
-		// The connection only tells through which of its own addresses this
-		// computer reaches others.
-		SOCKET connection = socket(AF_INET, SOCK_DGRAM, 0);
-
-		if (connection != INVALID_SOCKET)
-		{
-			sockaddr_in remote_address;
-
-			remote_address.sin_family = AF_INET;
-			remote_address.sin_port = htons(IPPORT_ECHO);
-			remote_address.sin_addr.s_addr = inet_addr("128.127.50.1");
-			if (::connect(connection, reinterpret_cast<sockaddr*>(&remote_address), sizeof(remote_address)) != SOCKET_ERROR)
-			{
-				int length = sizeof(address);
-
-				getsockname(connection, reinterpret_cast<sockaddr*>(&address), &length);
-			}
-			closesocket(connection);
-		}
-	}
-	result = inet_ntoa(address.sin_addr);
-	return true;
+	return false;
 }
 
-void t_network_manager::kick_player(unsigned long player_id)
+void t_network_manager::kick_player(u32 player_id)
 {
 	if (m_peer.get() != 0)
 		m_peer->destroy_peer(player_id);

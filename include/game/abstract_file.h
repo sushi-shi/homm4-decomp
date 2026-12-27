@@ -2,6 +2,7 @@
 #ifndef ABSTRACT_FILE_H
 #define ABSTRACT_FILE_H
 
+#include <stdio.h>
 #include <string>
 
 #include "counted_object.h"
@@ -29,7 +30,7 @@ public:
 	virtual i32           seek(i32 offset, int origin) = 0;
 	virtual u32           read(void* data, u32 size, u32 count) = 0;
 	virtual u32           write(void const* data, u32 size, u32 count) = 0;
-	virtual char*         get_file_handle() = 0;
+	virtual FILE*         get_file_handle() = 0;
 
 	bool is_open()
 	{

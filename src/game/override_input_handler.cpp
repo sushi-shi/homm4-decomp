@@ -2,8 +2,8 @@
 
 #include "override_input_handler.h"
 
-#include <windows.h>
-
+#include "platform/keys.h"
+#include "platform/window.h"
 #include "windows_game.h"
 
 t_override_input::t_override_input()
@@ -151,11 +151,11 @@ unsigned int build_extended_key_flags()
 {
 	unsigned int modifiers = 0;
 
-	if (GetKeyState(VK_CONTROL) < 0)
+	if (platform::is_key_down(VK_CONTROL))
 		modifiers |= k_control_modifier;
-	if (GetKeyState(VK_MENU) < 0)
+	if (platform::is_key_down(VK_MENU))
 		modifiers |= k_alt_modifier;
-	if (GetKeyState(VK_SHIFT) < 0)
+	if (platform::is_key_down(VK_SHIFT))
 		modifiers |= k_shift_modifier;
 	return modifiers;
 }

@@ -1,4 +1,4 @@
-// What DirectPlay and the players who look for a game are told about a game.
+// What the players who look for a game are told about a game.
 #ifndef NETWORK_APPLICATION_DESCRIPTION_H
 #define NETWORK_APPLICATION_DESCRIPTION_H
 
@@ -6,9 +6,7 @@
 
 #include "owned_ptr.h"
 
-struct _DPN_APPLICATION_DESC;
-
-// The part that DirectPlay only hands on.
+// The part that the network only hands on.
 struct t_network_application_data
 {
 	int  map_difficulty;
@@ -23,7 +21,6 @@ class t_network_application_description
 public:
 	t_network_application_description(bool can_migrate_host);
 	t_network_application_description(std::string const& name, bool can_migrate_host);
-	t_network_application_description(unsigned long size); // for DirectPlay to fill
 
 	void set_application_data(std::string const& map_name, std::string const& map_description, int map_difficulty,
 	                          bool has_password, int expansion);
@@ -31,15 +28,13 @@ public:
 	void set_max_players(int max_players);
 
 	t_network_application_data* get_application_data() const;
-	_DPN_APPLICATION_DESC*      get_description() const;
 
 private:
-	void initialize(bool can_migrate_host);
-
-	t_owned_array<char>           m_description;
-	t_owned_array<char>           m_application_data;
-	t_owned_array<unsigned short> m_password;
-	t_owned_array<unsigned short> m_name;
+	bool                m_can_migrate_host;
+	std::string         m_name;
+	std::string         m_password;
+	int                 m_max_players;
+	t_owned_array<char> m_application_data;
 };
 
 #endif

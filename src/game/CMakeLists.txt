@@ -334,7 +334,6 @@ heroes4_sources(Heroes4
     dialog_tree_of_knowledge.cpp
     dialog_view_world.cpp
     dialog_war_institute.cpp
-    dib_section.cpp
     diff.cpp
     direct_paint_surface.cpp
     direct_surface_16.cpp
@@ -426,7 +425,6 @@ heroes4_sources(Heroes4
     network_application_description.cpp
     network_combat.cpp
     network_event_playback.cpp
-    network_lobby.cpp
     network_manager.cpp
     network_message.cpp
     network_peer.cpp
@@ -461,7 +459,6 @@ heroes4_sources(Heroes4
     network_player_map.cpp
     path_arrow.cpp
     persistant_grail_data_source.cpp
-    pixel_format.cpp
     placed_event_trigger.cpp
     play_combat_animation.cpp
     play_combat_flight.cpp
@@ -603,7 +600,6 @@ heroes4_sources(Heroes4
     strip_resource_name.cpp
     summon_obstacle.cpp
     summoning_spell.cpp
-    surface_description.cpp
     table.cpp
     teleport_ability.cpp
     teleport_spell.cpp
@@ -641,7 +637,6 @@ heroes4_sources(Heroes4
     weekly_generator.cpp
     window_background.cpp
     window_clip_list.cpp
-    window_paint_surface.cpp
     windows_game.cpp
     unit_4d3e30.cpp
     unit_4d3e50.cpp

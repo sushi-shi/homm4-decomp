@@ -2,30 +2,30 @@
 
 #include "data_lock.h"
 
-#include <windows.h>
+#include "platform/task.h"
 
 struct t_data_lock::t_data
 {
-	CRITICAL_SECTION m_section;
+	platform::t_task_lock* m_section;
 };
 
 t_data_lock::t_data_lock()
 	: m_data(new t_data)
 {
-	InitializeCriticalSection(&m_data->m_section);
+	m_data->m_section = platform::create_lock();
 }
 
 t_data_lock::~t_data_lock()
 {
-	DeleteCriticalSection(&m_data->m_section);
+	platform::close_lock(m_data->m_section);
 }
 
 void t_data_lock::lock()
 {
-	EnterCriticalSection(&m_data->m_section);
+	platform::lock(m_data->m_section);
 }
 
 void t_data_lock::unlock()
 {
-	LeaveCriticalSection(&m_data->m_section);
+	platform::unlock(m_data->m_section);
 }

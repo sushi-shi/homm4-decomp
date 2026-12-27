@@ -3,7 +3,6 @@
 # removes them again. One path or folder a line.
 cmake/clang-cl.cmake
 cmake/clang-sdk.cmake
-cmake/heroes4.cmake
 cmake/pictures.tsv
 cmake/vc6-wine.cmake
 cmake/vc6-wine.py
@@ -23,3 +22,16 @@ tools/retail_inputs.py
 vendor/bink-1.0j
 vendor/miles-6.1c
 vendor/smartheap-6.01
+include/game/device_context.h
+include/game/direct_device_context.h
+include/game/network_lobby.h
+include/game/operating_system_interface.h
+include/game/pixel_format.h
+include/game/surface_description.h
+include/game/window_paint_surface.h
+include/game/windows_rect.h
+src/game/dib_section.cpp
+src/game/network_lobby.cpp
+src/game/pixel_format.cpp
+src/game/surface_description.cpp
+src/game/window_paint_surface.cpp

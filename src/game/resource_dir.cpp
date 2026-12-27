@@ -3,11 +3,11 @@
 #include "resource_directory.h"
 
 #include <fstream>
-#include <io.h>
 
 #include "directory_changer.h"
 #include "external_resource.h"
 #include "os_file.h"
+#include "platform/file.h"
 #include "resource_file.h"
 #include "resource_file_dir.h"
 #include "shared_file.h"
@@ -78,12 +78,12 @@ void add_resource_folder(char const* folder)
 {
 	t_resource_entry                                                entry;
 	std::map<std::string, int, t_string_insensitive_less>::iterator found;
-	long                                                            handle;
+	platform::t_file_search*                                        handle;
 	t_directory_changer                                             directory_changer(folder);
-	_finddata_t                                                     file_struct;
+	platform::t_found_file                                          file_struct;
 
-	handle = _findfirst("*.h4d", &file_struct);
-	if (handle != -1)
+	handle = platform::find_first("*.h4d", file_struct);
+	if (handle != 0)
 	{
 		do
 		{
@@ -92,12 +92,12 @@ void add_resource_folder(char const* folder)
 			found = g_directory.m_indices.find(file_struct.name);
 			if (found != g_directory.m_indices.end())
 				continue;
-			if (file_struct.attrib & _A_SUBDIR)
+			if (file_struct.is_folder)
 				continue;
 
 			std::filebuf file;
 
-			if (!file.open(file_struct.name, std::ios_base::in | std::ios_base::binary))
+			if (!file.open(platform::file_to_read(file_struct.name).c_str(), std::ios_base::in | std::ios_base::binary))
 				continue;
 			entry.m_name = file_struct.name;
 			entry.m_offset = 0;
@@ -117,7 +117,7 @@ void add_resource_folder(char const* folder)
 				{
 					entry.m_offset = file_dir[0].m_offset;
 					file.pubseekpos(entry.m_offset + file_dir[0].get_length() - 4);
-					entry.m_uncompressed_size = get<unsigned long>(file);
+					entry.m_uncompressed_size = get<u32>(file);
 				}
 			}
 			entry.m_file = new t_external_resource(folder, file_struct.name);
@@ -127,9 +127,9 @@ void add_resource_folder(char const* folder)
 			g_directory.m_entries.push_back(entry);
 			g_directory.m_indices.insert(std::make_pair(entry.m_name, index));
 		}
-		while (_findnext(handle, &file_struct) == 0);
+		while (platform::find_next(handle, file_struct));
 #if HOMM4_FIX_BUGS
-		_findclose(handle);
+		platform::close_find(handle);
 #endif
 	}
 }

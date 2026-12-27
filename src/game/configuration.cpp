@@ -3,7 +3,8 @@
 #include "configuration.h"
 
 #include <string.h>
-#include <windows.h>
+
+#include "platform/settings.h"
 
 namespace
 {
@@ -12,9 +13,6 @@ class t_registry_key
 {
 public:
 	t_registry_key(bool for_user, char const* name);
-	t_registry_key(HKEY parent, char const* name); // Never called
-	t_registry_key(t_registry_key const& parent, char const* name); // Never called
-	~t_registry_key();
 
 	bool get_int(char const* name, int& value) const;
 	bool get_string(char const* name, std::string& value) const;
@@ -22,87 +20,42 @@ public:
 	void set_value(char const* name, char const* value);
 
 protected:
-	void open(HKEY parent, char const* name);
-
-	HKEY m_key;
+	platform::t_settings_root m_root;
+	std::string               m_key;
 };
 
 t_registry_key::t_registry_key(bool for_user, char const* name)
 {
 	if (for_user)
-		open(HKEY_CURRENT_USER, name);
+		m_root = platform::k_settings_user;
 	else
-		open(HKEY_LOCAL_MACHINE, name);
-}
-
-t_registry_key::t_registry_key(HKEY parent, char const* name)
-{
-	open(parent, name);
-}
-
-t_registry_key::t_registry_key(t_registry_key const& parent, char const* name)
-{
-	open(parent.m_key, name);
-}
-
-t_registry_key::~t_registry_key()
-{
-	RegCloseKey(m_key);
+		m_root = platform::k_settings_computer;
+	m_key = name;
 }
 
 bool t_registry_key::get_int(char const* name, int& value) const
 {
-	DWORD type;
-	DWORD size = sizeof(int);
-	long  result = RegQueryValueEx(m_key, name, 0, &type, reinterpret_cast<BYTE*>(&value), &size);
-
-	if (result != ERROR_SUCCESS)
-		return false;
-	if (type != REG_DWORD)
-		return false;
-	return true;
+	return platform::read_setting(m_root, m_key.c_str(), name, value);
 }
 
 // Retail bug: the size counts the zero at the end of the text, so the string gets it as a
 // last character of its own.
 bool t_registry_key::get_string(char const* name, std::string& value) const
 {
-	DWORD type;
-	DWORD size = 0;
-	long  result = RegQueryValueEx(m_key, name, 0, &type, 0, &size);
-
-	if (result != ERROR_SUCCESS)
+	if (!platform::read_setting(m_root, m_key.c_str(), name, value))
 		return false;
-	if (type != REG_SZ)
-		return false;
-	value.resize(size);
-	result = RegQueryValueEx(m_key, name, 0, &type, reinterpret_cast<BYTE*>(value.begin()), &size);
-	if (result != ERROR_SUCCESS)
-		return false;
+	value += '\0';
 	return true;
 }
 
 void t_registry_key::set_value(char const* name, int value)
 {
-	RegSetValueEx(m_key, name, 0, REG_DWORD, reinterpret_cast<BYTE*>(&value), sizeof(value));
+	platform::write_setting(m_root, m_key.c_str(), name, value);
 }
 
 void t_registry_key::set_value(char const* name, char const* value)
 {
-	BYTE const* data = reinterpret_cast<BYTE const*>(value);
-
-	RegSetValueEx(m_key, name, 0, REG_SZ, data, strlen(value) + 1);
-}
-
-// Makes the key if there is none.
-//
-// Retail bug: nobody asks whether that worked. If it did not, m_key has no value, and the functions
-// above go on with it.
-void t_registry_key::open(HKEY parent, char const* name)
-{
-	DWORD disposition;
-
-	RegCreateKeyEx(parent, name, 0, "", REG_OPTION_NON_VOLATILE, KEY_ALL_ACCESS, 0, &m_key, &disposition);
+	platform::write_setting(m_root, m_key.c_str(), name, value);
 }
 
 }

@@ -2,6 +2,7 @@
 
 #include "string_insensitive_compare.h"
 #include "platform/runtime.h"
+#include <string.h>
 
 namespace
 {

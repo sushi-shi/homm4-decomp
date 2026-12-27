@@ -245,7 +245,7 @@ t_cached_ptr<t_bitmap_layer> get_icon(t_artifact_type artifact)
 			else
 				pair.value = 0;
 		}
-		s_icons = t_bitmap_pool(s_icon_groups, names.begin(), names.end());
+		s_icons = t_bitmap_pool(s_icon_groups, names.data(), names.data() + names.size());
 	}
 	return s_icons.get(artifact);
 }

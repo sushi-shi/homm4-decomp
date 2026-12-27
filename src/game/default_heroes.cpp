@@ -300,9 +300,9 @@ std::vector<t_default_hero> t_default_hero_list::get_unused(t_hero_class hero_cl
 bool t_default_hero_list::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, m_portrait_count.size());
-	::write(stream, m_portrait_count.begin(), m_portrait_count.size() * sizeof(int));
+	::write(stream, m_portrait_count.data(), m_portrait_count.size() * sizeof(int));
 	put<unsigned short>(stream, m_biography_count.size());
-	::write(stream, m_biography_count.begin(), m_biography_count.size() * sizeof(int));
+	::write(stream, m_biography_count.data(), m_biography_count.size() * sizeof(int));
 	return true;
 }
 
@@ -312,10 +312,10 @@ bool t_default_hero_list::read(std::streambuf& stream)
 
 	size = get<unsigned short>(stream);
 	m_portrait_count.resize(size);
-	::read(stream, m_portrait_count.begin(), size * sizeof(int));
+	::read(stream, m_portrait_count.data(), size * sizeof(int));
 	size = get<unsigned short>(stream);
 	m_biography_count.resize(size);
-	::read(stream, m_biography_count.begin(), size * sizeof(int));
+	::read(stream, m_biography_count.data(), size * sizeof(int));
 	return true;
 }
 

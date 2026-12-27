@@ -167,11 +167,11 @@ public:
 	}
 	int const* triggers_begin(bool on_bridge) const // the numbers of the objects that an army here sets off
 	{
-		return m_triggers[on_bridge].begin();
+		return m_triggers[on_bridge].data();
 	}
 	int const* triggers_end(bool on_bridge) const
 	{
-		return m_triggers[on_bridge].end();
+		return m_triggers[on_bridge].data() + m_triggers[on_bridge].size();
 	}
 
 private:

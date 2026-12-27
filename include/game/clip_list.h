@@ -10,7 +10,7 @@
 #include <list>
 
 // Keeps the nodes of cleared lists for the next ones.
-class t_rect_list_cache;
+#include "rect_list_cache.h"
 
 class t_clip_list
 {

@@ -282,7 +282,7 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 			unsigned short*       dest = &data[offset];
 			int                   dest_offset = offset >> 1;
 			int                   dest_shift = (offset & 1) << 2;
-			unsigned char*        alpha_dest = alpha_mask.begin() + dest_offset;
+			unsigned char*        alpha_dest = alpha_mask.data() + dest_offset;
 
 			if (m_alpha_mask.get() == 0)
 			{
@@ -391,16 +391,16 @@ t_bitmap_layer* t_bitmap_layer_16::copy(t_screen_point const& origin, std::vecto
 	if (offset > 0)
 	{
 		new_data = new unsigned short[offset];
-		memcpy(new_data.get(), data.begin(), offset << 1);
+		memcpy(new_data.get(), data.data(), offset << 1);
 		if (alpha_depth > 0)
 		{
 			int alpha_size = (offset + 1) >> 1;
 
 			new_alpha_data = new unsigned char[alpha_size];
-			memcpy(new_alpha_data.get(), alpha_mask.begin(), alpha_size);
+			memcpy(new_alpha_data.get(), alpha_mask.data(), alpha_size);
 		}
 	}
-	return new t_bitmap_layer_16(m_name, rect, alpha_depth, rows.begin(), new_data, new_alpha_data);
+	return new t_bitmap_layer_16(m_name, rect, alpha_depth, rows.data(), new_data, new_alpha_data);
 }
 
 bool t_bitmap_layer_16::data_contains(int offset) const
@@ -743,7 +743,7 @@ t_bitmap_layer* t_paletted_16_layer::adjust_brightness(int brightness) const
 	if (brightness == 0x100)
 		return result;
 
-	unsigned short* color = result->m_palette.begin();
+	unsigned short* color = result->m_palette.data();
 	int             count = result->m_palette.size();
 	t_hue_pixel     pixel;
 
@@ -759,7 +759,7 @@ t_bitmap_layer* t_paletted_16_layer::adjust_brightness(int brightness) const
 t_bitmap_layer* t_paletted_16_layer::adjust_color(int hue, int hue_amount, int saturation, int brightness) const
 {
 	t_paletted_16_layer* result = new t_paletted_16_layer(*this);
-	unsigned short*      color = result->m_palette.begin();
+	unsigned short*      color = result->m_palette.data();
 	int                  count = result->m_palette.size();
 	t_hue_pixel          pixel;
 
@@ -781,7 +781,7 @@ t_bitmap_layer* t_paletted_16_layer::adjust_saturation(int saturation) const
 	if (saturation == 0x100)
 		return result;
 
-	unsigned short* color = result->m_palette.begin();
+	unsigned short* color = result->m_palette.data();
 	int             count = result->m_palette.size();
 	t_hue_pixel     pixel;
 
@@ -861,7 +861,7 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 			unsigned char*       dest = &data[offset];
 			int                  dest_offset = offset >> 1;
 			int                  dest_shift = (offset & 1) << 2;
-			unsigned char*       alpha_dest = alpha_mask.begin() + dest_offset;
+			unsigned char*       alpha_dest = alpha_mask.data() + dest_offset;
 
 			if (m_alpha_mask.get() == 0)
 			{
@@ -969,16 +969,16 @@ t_bitmap_layer* t_paletted_16_layer::copy(t_screen_point const& origin, std::vec
 	if (offset > 0)
 	{
 		new_data = new unsigned char[offset];
-		memcpy(new_data.get(), data.begin(), offset);
+		memcpy(new_data.get(), data.data(), offset);
 		if (alpha_depth > 0)
 		{
 			int alpha_size = (offset + 1) >> 1;
 
 			new_alpha_data = new unsigned char[alpha_size];
-			memcpy(new_alpha_data.get(), alpha_mask.begin(), alpha_size);
+			memcpy(new_alpha_data.get(), alpha_mask.data(), alpha_size);
 		}
 	}
-	return new t_paletted_16_layer(m_name, rect, alpha_depth, m_palette, rows.begin(), new_data, new_alpha_data);
+	return new t_paletted_16_layer(m_name, rect, alpha_depth, m_palette, rows.data(), new_data, new_alpha_data);
 }
 
 static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_screen_point dest_point,
@@ -1272,13 +1272,13 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 	switch (m_alpha_depth)
 	{
 	case 0:
-		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin());
+		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.data());
 		break;
 	case 1:
-		::draw_transparent(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin());
+		::draw_transparent(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.data());
 		break;
 	case 4:
-		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), m_alpha_mask.get(), m_block_alpha.get());
+		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.data(), m_alpha_mask.get(), m_block_alpha.get());
 		break;
 	}
 }
@@ -1452,13 +1452,13 @@ void t_paletted_16_layer::draw(t_screen_rect rect, t_abstract_bitmap<unsigned sh
 	switch (m_alpha_depth)
 	{
 	case 0:
-		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), opacity);
+		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.data(), opacity);
 		break;
 	case 1:
-		::draw_transparent(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), opacity);
+		::draw_transparent(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.data(), opacity);
 		break;
 	case 4:
-		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.begin(), m_alpha_mask.get(), opacity);
+		::draw(rect, bitmap, point, m_rect, m_rows.get(), m_data.get(), m_palette.data(), m_alpha_mask.get(), opacity);
 		break;
 	}
 }
@@ -1527,7 +1527,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(int brightness) const
 	if (brightness == 0x100)
 		return result;
 
-	t_pixel_24* color = result->m_palette.begin();
+	t_pixel_24* color = result->m_palette.data();
 	int         count = result->m_palette.size();
 	t_hue_pixel pixel;
 
@@ -1543,7 +1543,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_brightness(int brightness) const
 t_bitmap_layer* t_bitmap_layer_24::adjust_color(int hue, int hue_amount, int saturation, int brightness) const
 {
 	t_bitmap_layer_24* result = new t_bitmap_layer_24(*this);
-	t_pixel_24*        color = result->m_palette.begin();
+	t_pixel_24*        color = result->m_palette.data();
 	int                count = result->m_palette.size();
 	t_hue_pixel        pixel;
 
@@ -1565,7 +1565,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_saturation(int saturation) const
 	if (saturation == 0x100)
 		return result;
 
-	t_pixel_24* color = result->m_palette.begin();
+	t_pixel_24* color = result->m_palette.data();
 	int         count = result->m_palette.size();
 	t_hue_pixel pixel;
 
@@ -1613,7 +1613,7 @@ bool t_bitmap_layer_24::read(std::streambuf& stream, t_progress_handler* handler
 	int version = get<unsigned short>(stream);
 
 	m_palette.resize(palette_size);
-	::read(stream, m_palette.begin(), m_palette.size() * sizeof(t_pixel_24), handler);
+	::read(stream, m_palette.data(), m_palette.size() * sizeof(t_pixel_24), handler);
 	if (!read_string16(stream, m_name))
 		return false;
 	m_alpha_depth = stream.sbumpc();
@@ -1660,7 +1660,7 @@ bool t_bitmap_layer_24::write(std::streambuf& stream) const
 {
 	put<unsigned short>(stream, m_palette.size());
 	put<unsigned short>(stream, 1);
-	::write(stream, m_palette.begin(), m_palette.size() * sizeof(t_pixel_24));
+	::write(stream, m_palette.data(), m_palette.size() * sizeof(t_pixel_24));
 	if (!write_string16(stream, m_name))
 		return false;
 	stream.sputc(m_alpha_depth);
@@ -1869,7 +1869,7 @@ void draw_layer(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_s
 
 void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point) const
 {
-	t_paletted_24_source source(m_palette.begin());
+	t_paletted_24_source source(m_palette.data());
 
 	switch (m_alpha_depth)
 	{
@@ -1899,7 +1899,7 @@ void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned shor
 
 void t_bitmap_layer_24::draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, int opacity) const
 {
-	t_blended_paletted_24_source source(m_palette.begin(), opacity);
+	t_blended_paletted_24_source source(m_palette.data(), opacity);
 
 	switch (m_alpha_depth)
 	{

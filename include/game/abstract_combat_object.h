@@ -177,7 +177,7 @@ protected:
 private:
 	int                                  m_alpha; // 0 to 15
 	t_counted_ptr<t_combat_object_fader> m_fader;
-	t_combat_object_list::iterator       m_list_position; // among the objects of the battlefield; 0 while it is not there
+	t_combat_object_list::iterator       m_list_position; // among the objects of the battlefield; iterator() while it is not there
 	int                                  m_maximum_alpha; // 15, goes into a saved game behind the alpha
 	bool                                 m_is_on_draw_list;
 	t_screen_point                       m_screen_position;

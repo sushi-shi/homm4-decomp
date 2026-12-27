@@ -1160,7 +1160,7 @@ void t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object> object,
 {
 	object->move(*this, position);
 	assert(object->get_position() == position);
-	assert(object->get_list_position() == 0);
+	assert(object->get_list_position() == t_combat_object_list::iterator());
 
 	int                            depth = object->get_depth();
 	t_combat_object_list::iterator place = m_objects.begin();
@@ -1183,7 +1183,7 @@ void t_battlefield::place_object(t_counted_ptr<t_abstract_combat_object> object,
 
 void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 {
-	assert(object.get_list_position() != 0);
+	assert(object.get_list_position() != t_combat_object_list::iterator());
 
 	int                                                 depth = object.get_depth();
 	t_combat_object_list::iterator                      position = object.get_list_position();
@@ -1213,7 +1213,7 @@ void t_battlefield::set_drawing_order(t_abstract_combat_object& object)
 
 void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_combat_actor_model> model)
 {
-	assert(creature.get_list_position() != 0);
+	assert(creature.get_list_position() != t_combat_object_list::iterator());
 	invalidate(creature);
 
 	int old_size = creature.get_footprint_size();
@@ -1246,7 +1246,7 @@ void t_battlefield::change_model(t_combat_creature& creature, t_cached_ptr<t_com
 
 void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d const& position)
 {
-	assert(object.get_list_position() != 0);
+	assert(object.get_list_position() != t_combat_object_list::iterator());
 	if (position == object.get_position())
 		return;
 
@@ -1278,10 +1278,10 @@ void t_battlefield::move_object(t_abstract_combat_object& object, t_map_point_3d
 
 void t_battlefield::remove_object(t_counted_ptr<t_abstract_combat_object> object)
 {
-	if (object->get_list_position() == 0)
+	if (object->get_list_position() == t_combat_object_list::iterator())
 		return;
 	m_objects.erase(object->get_list_position());
-	object->set_list_position(0);
+	object->set_list_position(t_combat_object_list::iterator());
 	unstamp(object, object->get_footprint(), object->get_cell_position());
 	object->on_removed();
 	invalidate(*object);

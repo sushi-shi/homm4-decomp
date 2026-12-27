@@ -201,7 +201,7 @@ static t_hero_class_keyword_list const& get_keyword_list()
 static t_enum_map<t_hero_class> const& get_map()
 {
 	static t_enum_map<t_hero_class> s_map(
-		get_keyword_list().begin(), get_keyword_list().end(), k_hero_class_count, k_hero_class_none);
+		get_keyword_list().data(), get_keyword_list().data() + get_keyword_list().size(), k_hero_class_count, k_hero_class_none);
 
 	return s_map;
 }

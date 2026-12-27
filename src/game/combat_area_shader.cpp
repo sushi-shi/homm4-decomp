@@ -67,7 +67,7 @@ static void fill_trapezoid(unsigned char* mask, int width, int height, unsigned 
 // too large (t_combat_area_shader_map::set).
 void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battlefield& battlefield)
 {
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
 	if (m_layer.get() != 0)
 		m_layer.reset();
@@ -195,13 +195,13 @@ void t_combat_area_shader::set_area(t_combat_area_shader_map const& map, t_battl
 
 	m_layer.reset(new t_paletted_16_layer("", rect, 1, map.get_colors(), rows.get(), data, alpha_mask));
 	set_screen_position(t_screen_point(0, 0));
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
 }
 
 void t_combat_area_shader::clear(t_battlefield& battlefield)
 {
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
 	if (m_layer.get() != 0)
 		m_layer.reset();

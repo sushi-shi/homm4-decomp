@@ -324,7 +324,7 @@ static void compute_view_rect(t_screen_rect const& rect, t_screen_rect& view_rec
 // The greatest depth comes first. Objects of the same depth keep the order of the battlefield.
 static void insert_in_draw_order(t_battlefield& battlefield, t_abstract_combat_object* object, t_combat_object_list& list)
 {
-	if (object->get_list_position() == 0)
+	if (object->get_list_position() == t_combat_object_list::iterator())
 		return;
 
 	t_combat_object_list::iterator position;
@@ -391,7 +391,7 @@ void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
 	point = object.get_shadow_screen_point();
 	rect = object.get_shadow_rect(0) + point;
 	invalidate(rect);
-	if (object.get_alpha() == 0 || object.get_list_position() == 0)
+	if (object.get_alpha() == 0 || object.get_list_position() == t_combat_object_list::iterator())
 		view_rect = t_screen_rect(0, 0, 0, 0);
 	else
 		compute_view_rect(rect, view_rect, m_cells.get_size());
@@ -400,7 +400,7 @@ void t_battlefield_window::invalidate_object(t_abstract_combat_object& object)
 	point = object.get_screen_position();
 	rect = object.get_rect(0) + point;
 	invalidate(rect);
-	if (object.get_alpha() == 0 || object.get_list_position() == 0)
+	if (object.get_alpha() == 0 || object.get_list_position() == t_combat_object_list::iterator())
 		view_rect = t_screen_rect(0, 0, 0, 0);
 	else
 		compute_view_rect(rect, view_rect, m_cells.get_size());
@@ -432,7 +432,7 @@ static void create_draw_list(t_battlefield& battlefield, t_screen_rect const& vi
 			{
 				t_abstract_combat_object* object = *position;
 
-				if (!object->is_on_draw_list() && object->get_list_position() != 0)
+				if (!object->is_on_draw_list() && object->get_list_position() != t_combat_object_list::iterator())
 				{
 					insert_in_draw_order(battlefield, object, list);
 					object->set_on_draw_list(true);

@@ -18,7 +18,7 @@ void t_font_bitmap::create(int width, int height, int leading_space, int trailin
 	m_leading_space = leading_space;
 	m_trailing_space = trailing_space;
 	m_data.resize(width * height);
-	init(width, height, width, m_data.begin());
+	init(width, height, width, m_data.data());
 }
 
 void t_font_bitmap::draw_to(t_abstract_bitmap<unsigned short>& bitmap, t_screen_point point, unsigned short color,
@@ -68,14 +68,14 @@ bool t_font_bitmap::read(std::streambuf& stream, int version)
 	int size = width * height;
 
 	m_data.resize(size);
-	init(width, height, width, m_data.begin());
-	::read(stream, m_data.begin(), size);
+	init(width, height, width, m_data.data());
+	::read(stream, m_data.data(), size);
 	if (version == 0)
 	{
 		// The old fonts have only three colors.
-		unsigned char* ptr = m_data.begin();
+		unsigned char* ptr = m_data.data();
 
-		while (ptr != m_data.end())
+		while (ptr != (m_data.data() + m_data.size()))
 		{
 			switch (*ptr)
 			{
@@ -99,7 +99,7 @@ bool t_font_bitmap::write(std::streambuf& stream) const
 	int height = get_height();
 
 	stream << width << height << m_leading_space << m_trailing_space;
-	::write(stream, m_data.begin(), get_width() * get_height());
+	::write(stream, m_data.data(), get_width() * get_height());
 	return true;
 }
 

@@ -7,7 +7,6 @@
 #include <functional>
 #include <limits>
 #include <math.h>
-#include <strstream>
 
 #include "adv_dwelling.h"
 #include "adv_shipyard.h"

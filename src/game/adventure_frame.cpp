@@ -10,7 +10,6 @@
 #include <stdio.h>
 // The game does not use it any more, but the place of the constructor of streambuf shows that
 // it still reads the header.
-#include <strstream>
 
 #include "adventure_ai.h"
 #include "adventure_event_playback_base.h"

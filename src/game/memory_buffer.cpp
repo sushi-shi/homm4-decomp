@@ -61,26 +61,26 @@ std::string t_memory_buffer::copy_buffer()
 	t_block_list::iterator i;
 	std::string            result;
 	int                    length = 0;
-	int                    put_length = pptr() - m_put_buffer.begin();
+	int                    put_length = pptr() - m_put_buffer.data();
 	char*                  output;
 
 	length = put_length;
 	for (i = m_blocks.begin(); i != m_blocks.end(); i++)
 		length += i->size();
 	result.resize(length);
-	output = result.begin();
+	output = result.data();
 	for (i = m_blocks.begin(); i != m_blocks.end(); i++)
 	{
-		memcpy(output, i->begin(), i->size());
+		memcpy(output, i->data(), i->size());
 		output += i->size();
 	}
-	memcpy(output, m_put_buffer.begin(), put_length);
+	memcpy(output, m_put_buffer.data(), put_length);
 	return result;
 }
 
 void t_memory_buffer::flush_buffer()
 {
-	int length = pptr() - m_put_buffer.begin();
+	int length = pptr() - m_put_buffer.data();
 
 	if (length == 0)
 	{
@@ -102,7 +102,7 @@ void t_memory_buffer::flush_buffer()
 		std::string block;
 
 		block.resize(length);
-		memcpy(block.begin(), m_put_buffer.begin(), length);
+		memcpy(block.data(), m_put_buffer.data(), length);
 		m_blocks.push_back(block);
 	}
 	if (m_blocks.size() > 1)
@@ -127,7 +127,7 @@ int t_memory_buffer::size()
 
 	for (i = m_blocks.begin(); i != m_blocks.end(); ++i)
 		result += i->size();
-	result += pptr() - m_put_buffer.begin();
+	result += pptr() - m_put_buffer.data();
 	return result;
 }
 
@@ -197,7 +197,7 @@ std::streampos t_memory_buffer::seekoff(std::streamoff offset, std::ios_base::se
 	}
 	if (position < 0 || position > size)
 		return -1;
-	setg(m_get_buffer.begin(), m_get_buffer.begin() + position, m_get_buffer.end());
+	setg(m_get_buffer.data(), m_get_buffer.data() + position, m_get_buffer.data() + m_get_buffer.size());
 	return position;
 }
 
@@ -212,7 +212,7 @@ void t_memory_buffer::reset_for_read()
 	if (m_current_block != m_blocks.end())
 	{
 		reset_get_stream_ptrs(m_current_block->size());
-		memcpy(m_get_buffer.begin(), m_current_block->begin(), m_current_block->size());
+		memcpy(m_get_buffer.data(), m_current_block->data(), m_current_block->size());
 	}
 	else
 		reset_get_stream_ptrs(0);
@@ -231,12 +231,12 @@ void t_memory_buffer::resize_working_buffer(int size)
 void t_memory_buffer::reset_get_stream_ptrs(int size)
 {
 	m_get_buffer.resize(size);
-	setg(m_get_buffer.begin(), m_get_buffer.begin(), m_get_buffer.end());
+	setg(m_get_buffer.data(), m_get_buffer.data(), m_get_buffer.data() + m_get_buffer.size());
 }
 
 void t_memory_buffer::reset_put_stream_ptrs()
 {
-	setp(m_put_buffer.begin(), m_put_buffer.begin(), m_put_buffer.end());
+	setp(m_put_buffer.data(), m_put_buffer.data() + m_put_buffer.size());
 }
 
 int t_memory_buffer::sync()
@@ -253,7 +253,7 @@ int t_memory_buffer::underflow()
 	if (m_current_block == m_blocks.end())
 		return traits_type::eof();
 	reset_get_stream_ptrs(m_current_block->size());
-	memcpy(m_get_buffer.begin(), m_current_block->begin(), m_current_block->size());
+	memcpy(m_get_buffer.data(), m_current_block->data(), m_current_block->size());
 	if (egptr() > eback())
 		return traits_type::to_int_type(*gptr());
 	return traits_type::eof();
@@ -272,7 +272,7 @@ bool t_memory_buffer::read(std::streambuf& stream)
 		std::string block;
 
 		block.resize(length);
-		stream.sgetn(block.begin(), length);
+		stream.sgetn(block.data(), length);
 		m_blocks.push_back(block);
 	}
 	m_put_buffer = "";
@@ -299,7 +299,7 @@ bool t_memory_buffer::write(std::streambuf& stream) const
 	if (has_put_buffer == true)
 	{
 		put<unsigned long>(stream, m_put_buffer.size());
-		stream.sputn(m_put_buffer.begin(), m_put_buffer.size());
+		stream.sputn(m_put_buffer.data(), m_put_buffer.size());
 	}
 
 	t_block_list::const_iterator i;
@@ -307,7 +307,7 @@ bool t_memory_buffer::write(std::streambuf& stream) const
 	for (i = m_blocks.begin(); i != m_blocks.end(); i++)
 	{
 		put<unsigned long>(stream, i->size());
-		stream.sputn(i->begin(), i->size());
+		stream.sputn(i->data(), i->size());
 	}
 	return true;
 }
@@ -320,19 +320,19 @@ void t_memory_buffer::dump_memory(std::streambuf& stream) const
 	if (m_put_buffer.size() > 0)
 		has_put_buffer = true;
 	if (has_put_buffer == true)
-		stream.sputn(m_put_buffer.begin(), m_put_buffer.size());
+		stream.sputn(m_put_buffer.data(), m_put_buffer.size());
 
 	t_block_list::const_iterator i;
 
 	for (i = m_blocks.begin(); i != m_blocks.end(); i++)
-		stream.sputn(i->begin(), i->size());
+		stream.sputn(i->data(), i->size());
 }
 
 // Compares the bytes; how they are cut into blocks does not matter.
 bool t_memory_buffer::operator==(t_memory_buffer const& other) const
 {
-	char const*                  ptr = m_put_buffer.begin();
-	char const*                  other_ptr = other.m_put_buffer.begin();
+	char const*                  ptr = m_put_buffer.data();
+	char const*                  other_ptr = other.m_put_buffer.data();
 	std::string const*           block = &m_put_buffer;
 	std::string const*           other_block = &other.m_put_buffer;
 	t_block_list::const_iterator next = m_blocks.begin();
@@ -340,7 +340,7 @@ bool t_memory_buffer::operator==(t_memory_buffer const& other) const
 
 	while (true)
 	{
-		int length = std::min(block->end() - ptr, other_block->end() - other_ptr);
+		int length = std::min((block->data() + block->size()) - ptr, (other_block->data() + other_block->size()) - other_ptr);
 
 		if (!std::equal(ptr, ptr + length, other_ptr))
 			return false;
@@ -349,23 +349,23 @@ bool t_memory_buffer::operator==(t_memory_buffer const& other) const
 
 		bool at_end = false;
 
-		if (ptr == block->end())
+		if (ptr == (block->data() + block->size()))
 		{
 			if (next == m_blocks.end())
 				at_end = true;
 			else
 			{
 				block = &*next;
-				ptr = block->begin();
+				ptr = block->data();
 				++next;
 			}
 		}
-		if (other_ptr == other_block->end())
+		if (other_ptr == (other_block->data() + other_block->size()))
 		{
 			if (other_next == other.m_blocks.end())
 				return at_end;
 			other_block = &*other_next;
-			other_ptr = other_block->begin();
+			other_ptr = other_block->data();
 			++other_next;
 		}
 		if (at_end)
@@ -376,7 +376,7 @@ bool t_memory_buffer::operator==(t_memory_buffer const& other) const
 char* t_memory_buffer::get_buffer()
 {
 	merge_buffers_for_read();
-	return m_blocks.begin()->begin();
+	return m_blocks.begin()->data();
 }
 
 // Never called.
@@ -400,7 +400,7 @@ t_counted_ptr<t_memory_buffer_counted> t_memory_buffer_counted::clone()
 
 	flush_buffer();
 	for (i = m_blocks.begin(); i != m_blocks.end(); i++)
-		result->sputn(i->begin(), i->size());
+		result->sputn(i->data(), i->size());
 	compact();
 	result->compact();
 	return result;

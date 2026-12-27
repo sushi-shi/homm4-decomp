@@ -23,6 +23,7 @@
 #include "spell_set.h"
 #include "streambuf_operators.h"
 #include "terrain_type.h"
+#include <string.h>
 
 int const k_version = 23;
 

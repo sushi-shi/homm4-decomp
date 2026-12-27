@@ -308,7 +308,7 @@ static void set_creature_dwellings()
 
 static t_bitmap_pool& get_portraits_52()
 {
-	static t_bitmap_pool s_portraits_52(&k_portraits_52, get_definitions().begin(), get_definitions().end());
+	static t_bitmap_pool s_portraits_52(&k_portraits_52, get_definitions().data(), get_definitions().data() + get_definitions().size());
 
 	return s_portraits_52;
 }
@@ -444,7 +444,7 @@ std::string get_creature_name(t_creature_type type, int count, bool with_article
 
 static t_bitmap_pool& get_portraits_82()
 {
-	static t_bitmap_pool s_portraits_82(&k_portraits_82, get_definitions().begin(), get_definitions().end());
+	static t_bitmap_pool s_portraits_82(&k_portraits_82, get_definitions().data(), get_definitions().data() + get_definitions().size());
 
 	return s_portraits_82;
 }

@@ -15,7 +15,7 @@ t_abstract_combat_object::t_abstract_combat_object(t_battlefield* battlefield)
 	m_alpha = k_opaque_alpha;
 	m_maximum_alpha = k_opaque_alpha;
 	m_shadow_displacement = 0;
-	m_list_position = t_combat_object_list::iterator(0);
+	m_list_position = t_combat_object_list::iterator();
 	m_is_on_draw_list = false;
 }
 
@@ -211,7 +211,7 @@ void t_abstract_combat_object::set_alpha(t_battlefield& battlefield, int alpha)
 	if (alpha == get_alpha())
 		return;
 	m_alpha = alpha;
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		battlefield.invalidate(*this);
 }
 

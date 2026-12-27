@@ -30,6 +30,7 @@
 #include "toggle_button.h"
 
 #include <algorithm>
+#include <string.h>
 
 extern t_pointer_cache<t_font> k_script_font;
 
@@ -1231,9 +1232,9 @@ void t_spellbook_detail_window::set_text_windows()
 		m_help_text->set_visible(true);
 
 		t_string_vector lines;
-		std::string*    first = m_help_lines.begin() + m_first_line;
+		std::string*    first = m_help_lines.data() + m_first_line;
 
-		lines.assign(first, m_help_lines.end());
+		lines.assign(first, m_help_lines.data() + m_help_lines.size());
 		m_help_text->set_wrapped_text(lines, m_text_width);
 
 		t_screen_rect text_rect = rect;
@@ -1269,9 +1270,9 @@ void t_spellbook_detail_window::set_text_windows()
 			count = m_flavor_lines.size();
 
 		t_string_vector lines;
-		std::string*    last = m_flavor_lines.begin() + count;
+		std::string*    last = m_flavor_lines.data() + count;
 
-		lines.assign(m_flavor_lines.begin(), last);
+		lines.assign(m_flavor_lines.data(), last);
 		m_flavor_text->set_wrapped_text(lines, m_text_width);
 		m_down_button->enable(count < m_flavor_lines.size());
 	}

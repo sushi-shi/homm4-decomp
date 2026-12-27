@@ -415,7 +415,7 @@ void initialize_available_portraits();
 bool is_hero_portrait_available(int portrait_id)
 {
 	initialize_available_portraits();
-	return g_available_portraits.at(portrait_id);
+	return g_available_portraits.test(portrait_id);
 }
 
 inline int compare_names(char const* left, char const* right)

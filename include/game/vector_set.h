@@ -61,8 +61,8 @@ private:
 };
 
 template <class t_key, class t_less, class t_allocator>
-inline std::pair<t_vector_set<t_key, t_less, t_allocator>::const_iterator,
-                 t_vector_set<t_key, t_less, t_allocator>::const_iterator>
+inline std::pair<typename t_vector_set<t_key, t_less, t_allocator>::const_iterator,
+                 typename t_vector_set<t_key, t_less, t_allocator>::const_iterator>
 t_vector_set<t_key, t_less, t_allocator>::equal_range(t_key const& key) const
 {
 	return std::equal_range(begin(), end(), key, key_comp());
@@ -112,7 +112,7 @@ t_vector_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 }
 
 template <class t_key, class t_less, class t_allocator>
-inline std::pair<t_vector_set<t_key, t_less, t_allocator>::iterator, bool>
+inline std::pair<typename t_vector_set<t_key, t_less, t_allocator>::iterator, bool>
 t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 {
 	iterator i = lower_bound(key);

@@ -27,6 +27,7 @@
 
 #include <algorithm>
 #include <vector>
+#include <string.h>
 
 t_external_string const k_text_hero_level("hero_level.dialog");
 t_external_string const k_text_movement("movement.dialog");

@@ -50,7 +50,7 @@ static void draw_scan_line(t_bitmap_layer_24 const& layer, int row_num, t_int_pi
 	int                  max_weight = amount << k_scale_shift;
 	int                  alpha_depth = layer.get_alpha_depth();
 	int                  alpha = k_opaque_alpha;
-	t_pixel_24 const*    palette = layer.get_palette().begin();
+	t_pixel_24 const*    palette = layer.get_palette().data();
 	int                  dest_weight = (x * scale) & (k_scale_unit - 1);
 	int                  remaining = pixel_weight;
 	t_pixel_24           color;
@@ -286,7 +286,7 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 {
 	int                       int_scale = scale * k_scale_unit;
 	std::vector<t_bitmap_row> rows;
-	t_pixel_24 const*         palette = layer.get_palette().begin(); // Never read
+	t_pixel_24 const*         palette = layer.get_palette().data(); // Never read
 	std::vector<t_int_pixel>  scan_line;
 	t_screen_rect             rect = layer.get_rect();
 	int                       height = layer.get_height();
@@ -319,7 +319,7 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 
 	if (rows.size() > 0)
 		result_row = rows[0];
-	memset(scan_line.begin(), 0, scan_line.size() * sizeof(t_int_pixel));
+	memset(scan_line.data(), 0, scan_line.size() * sizeof(t_int_pixel));
 	int                 amount;
 	t_bitmap_row const* source;
 	int                 x;
@@ -337,7 +337,7 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 		dest_left = ((x * int_scale) >> k_scale_shift) - dest_rect.left;
 
 		if (x < source->right + rect.left)
-			draw_scan_line(layer, y, scan_line.begin() + dest_left, int_scale, amount);
+			draw_scan_line(layer, y, scan_line.data() + dest_left, int_scale, amount);
 		coverage += amount;
 		remaining -= amount;
 		if (remaining == 0)
@@ -347,7 +347,7 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 		}
 		if (coverage == k_scale_unit || (y == height && coverage > 0))
 		{
-			t_int_pixel* pixels = scan_line.begin() + result_row.left;
+			t_int_pixel* pixels = scan_line.data() + result_row.left;
 			int          width = result_row.right - result_row.left;
 
 			assert(result_row.right <= scan_line.size());
@@ -362,7 +362,7 @@ t_bitmap_layer* scale_bitmap_layer(t_bitmap_layer_24 const& layer, double scale)
 			coverage = 0;
 		}
 	}
-	return new t_bitmap_layer_16(layer.get_name(), dest_rect, dest_depth, rows.begin(), data, alpha_mask);
+	return new t_bitmap_layer_16(layer.get_name(), dest_rect, dest_depth, rows.data(), data, alpha_mask);
 }
 
 void scale_group(t_bitmap_group_24 const& group, t_bitmap_group& result, double scale)

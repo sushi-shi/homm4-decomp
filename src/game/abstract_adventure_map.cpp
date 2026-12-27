@@ -323,9 +323,10 @@ int const* t_adventure_map_view_cell::shadow_insert(int object_id)
 		int               index = position - shadows.begin();
 		std::vector<int>& new_shadows = *m_shadows;
 
-		position = new_shadows.insert(new_shadows.begin() + index, object_id);
+		new_shadows.insert(new_shadows.begin() + index, object_id);
+		return new_shadows.data() + index;
 	}
-	return position;
+	return shadows.data() + (position - shadows.begin());
 }
 
 // Which sides and corners of the tile the other terrain reaches into.

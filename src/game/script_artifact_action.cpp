@@ -40,9 +40,9 @@ bool t_script_artifact_action::read_from_map(std::streambuf& stream, int version
 
 	m_artifacts.resize(count);
 
-	t_artifact* end = m_artifacts.end();
+	t_artifact* end = m_artifacts.data() + m_artifacts.size();
 
-	for (t_artifact* current = m_artifacts.begin(); current != end; current++)
+	for (t_artifact* current = m_artifacts.data(); current != end; current++)
 	{
 		if (!::read_from_map(stream, *current))
 			return false;
@@ -59,9 +59,9 @@ bool t_script_artifact_action::read(std::streambuf& stream, int version)
 
 	m_artifacts.resize(count);
 
-	t_artifact* end = m_artifacts.end();
+	t_artifact* end = m_artifacts.data() + m_artifacts.size();
 
-	for (t_artifact* current = m_artifacts.begin(); current != end; current++)
+	for (t_artifact* current = m_artifacts.data(); current != end; current++)
 	{
 		if (!current->read(stream))
 			return false;
@@ -75,9 +75,9 @@ bool t_script_artifact_action::write(std::streambuf& stream) const
 		return false;
 	put<unsigned short>(stream, m_artifacts.size());
 
-	t_artifact const* end = m_artifacts.end();
+	t_artifact const* end = m_artifacts.data() + m_artifacts.size();
 
-	for (t_artifact const* current = m_artifacts.begin(); current != end; current++)
+	for (t_artifact const* current = m_artifacts.data(); current != end; current++)
 	{
 		if (!current->write(stream))
 			return false;
@@ -94,7 +94,7 @@ void t_script_artifact_action::add_icons(t_basic_dialog*                        
 	{
 		t_artifact_list const& artifacts = context->get_artifacts();
 
-		for (t_artifact const* current = artifacts.begin(); current != artifacts.end(); current++)
+		for (t_artifact const* current = artifacts.data(); current != (artifacts.data() + artifacts.size()); current++)
 			dialog->add_artifact(*current, 1, false);
 	}
 }

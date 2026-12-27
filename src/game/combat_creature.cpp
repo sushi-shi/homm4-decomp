@@ -805,7 +805,7 @@ void t_combat_creature::on_placed()
 	if (get_number() > 0)
 	{
 		m_battlefield.add_threat(this);
-		if (m_label != 0 && m_label->get_list_position() == 0)
+		if (m_label != 0 && m_label->get_list_position() == t_combat_object_list::iterator())
 			m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->compute_position(true));
 	}
 }
@@ -2709,7 +2709,7 @@ void t_combat_creature::resurrect(int hit_points, bool show)
 	hit_points += count * maximum;
 	if (hit_points > 0 && show)
 		m_battlefield.add_text(*this, format_string("+%i", hit_points), get_message_color(), k_message_icon_heal);
-	if (m_label->get_list_position() == 0)
+	if (m_label->get_list_position() == t_combat_object_list::iterator())
 		m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->get_position());
 	m_battlefield.invalidate(*m_label);
 }
@@ -2815,7 +2815,7 @@ void t_combat_creature::check_blocking()
 void t_combat_creature::set_underlay(bool underlay)
 {
 	m_is_underlay = underlay;
-	if (get_list_position() != 0)
+	if (get_list_position() != t_combat_object_list::iterator())
 		m_battlefield.set_drawing_order(*this);
 }
 
@@ -3009,7 +3009,7 @@ void t_combat_creature::show_resurrection(t_combat_action_message const& message
 	animation->display_action_message(message);
 	t_combat_actor::set_animation(animation);
 	set_underlay(false);
-	if (m_label->get_list_position() == 0)
+	if (m_label->get_list_position() == t_combat_object_list::iterator())
 		m_battlefield.place_object(t_counted_ptr<t_abstract_combat_object>(m_label), m_label->compute_position(true));
 	set_influence();
 }

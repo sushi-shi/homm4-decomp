@@ -53,7 +53,7 @@ protected:
 	unsigned long                          m_delay;
 	t_counted_ptr<t_idle_list>             m_active_processors; // sorted by their next times
 	t_counted_ptr<t_idle_list>             m_running_processors;
-	std::list<t_idle_processor*>::iterator m_position; // among the active ones; 0 while it is not one of them
+	std::list<t_idle_processor*>::iterator m_position; // among the active ones; iterator() while it is not one of them
 	unsigned long                          m_next_time;
 	unsigned long                          m_suspend_count;
 };

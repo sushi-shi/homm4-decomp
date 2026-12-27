@@ -255,7 +255,7 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 	m_offset = allocate(m_length);
 	stream << m_offset;
 	stream.pubseekpos(m_offset);
-	::write(stream, data.begin(), m_length);
+	::write(stream, data.data(), m_length);
 	return true;
 }
 
@@ -326,7 +326,7 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 		write(stream);
 	assert(entry.m_alias.empty());
 
-	char const* size_position = data.begin() + data.size() - 4; // Never read
+	char const* size_position = data.data() + data.size() - 4; // Never read
 
 	if (data.size() > 0 && entry.m_compression == k_uncompressed)
 		entry.set_uncompressed_size(data.size());
@@ -334,7 +334,7 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	         && (entry.m_compression == k_fastest_compression || entry.m_compression == k_default_compression
 	             || entry.m_compression == k_best_compression))
 	{
-		unsigned long const* size = reinterpret_cast<unsigned long const*>(data.begin() + data.size() - 4);
+		unsigned long const* size = reinterpret_cast<unsigned long const*>(data.data() + data.size() - 4);
 
 		entry.set_uncompressed_size(*size);
 	}
@@ -347,7 +347,7 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	int position = stream.pubseekpos(i->m_offset);
 
 	assert(position == i->m_offset);
-	::write(stream, data.begin(), data.size());
+	::write(stream, data.data(), data.size());
 	entry = *i;
 	return true;
 }

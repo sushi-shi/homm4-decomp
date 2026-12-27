@@ -12,13 +12,13 @@
 class t_streambuf_read_failure : public std::exception
 {
 public:
-	virtual char const* what() const;
+	virtual char const* what() const noexcept;
 };
 
 class t_streambuf_write_failure : public std::exception
 {
 public:
-	virtual char const* what() const;
+	virtual char const* what() const noexcept;
 };
 
 // Both return the number of bytes that were read or written.

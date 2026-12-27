@@ -83,7 +83,7 @@ bool t_metatile_texture_24::read(std::streambuf& stream)
 	}
 	stream >> size;
 	m_palette.resize(size);
-	if (::read(stream, m_palette.begin(), size * sizeof(t_pixel_24)) != size * sizeof(t_pixel_24))
+	if (::read(stream, m_palette.data(), size * sizeof(t_pixel_24)) != size * sizeof(t_pixel_24))
 		return false;
 	return true;
 }
@@ -97,7 +97,7 @@ bool t_metatile_texture_24::write(std::streambuf& stream) const
 			return false;
 	}
 	stream << m_palette.size();
-	if (::write(stream, m_palette.begin(), m_palette.size() * sizeof(t_pixel_24)) != m_palette.size() * sizeof(t_pixel_24))
+	if (::write(stream, m_palette.data(), m_palette.size() * sizeof(t_pixel_24)) != m_palette.size() * sizeof(t_pixel_24))
 		return false;
 	return true;
 }

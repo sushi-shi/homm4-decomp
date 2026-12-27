@@ -197,6 +197,11 @@ namespace
 
 	typedef t_abstract_icon_window_factory const* const t_icon_window_factory_ptr_table[k_icon_type_count];
 
+	// How the icon of each kind of object is made, in the order of the kinds, which is the
+	// alphabet. What a player can own (mines, the sawmill, dwellings, armies, towns) gets its
+	// picture before a flag in the colour of the owner; resources, artifacts, gates and
+	// teleporters get the picture alone. A mine has the picture of its resource: the lab that
+	// of mercury, the sawmill that of wood.
 	VA(0x006fde90, 0x36a)
 	t_icon_window_factory_ptr_table& get_icon_window_factory_ptr_table()
 	{
@@ -494,6 +499,10 @@ namespace
 		}
 	}
 
+	// Scrolls the map. The buffer is used as a ring: its origin moves on by the offset in
+	// pixels of the zoom and wraps round, and only the column and the row that have come into
+	// view are drawn anew; a move by the size of the buffer or more draws all of it from its
+	// start. The icons are moved the other way. A move of less than a pixel is only noted.
 	VA(0x006fe950, 0x276)
 	void t_map_pane::move_viewport(t_screen_point const& point)
 	{
@@ -567,6 +576,9 @@ namespace
 		move_icons(-offset);
 	}
 
+	// Copies the wanted part of the buffer to the screen. The buffer is a ring that begins at
+	// its origin, so the part can lie there in up to four pieces: the one from the origin on,
+	// and those that wrap round at the right edge, at the lower edge and at both.
 	VA(0x006febd0, 0x3af)
 	void t_map_pane::paint(t_paint_surface& surface)
 	{
@@ -734,6 +746,9 @@ namespace
 		m_move_handler(viewport_pos);
 	}
 
+	// Draws a part of the view into the ring buffer at the zoom of the pane. As in paint() the
+	// part can fall into up to four pieces, which wrap round at the right and the lower edge
+	// of the buffer; the map is drawn into each one for itself.
 	VA(0x006ff670, 0x3d1)
 	void t_map_pane::draw_map_to_buffer(t_screen_rect const& rect)
 	{

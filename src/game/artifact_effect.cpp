@@ -18,6 +18,9 @@ namespace
 {
 	typedef t_artifact_effect* (*t_creator)();
 
+	// One maker for each kind of effect that an artifact can have. Their order here does not
+	// matter: at the first use the game makes an effect with each of them, asks it for its kind
+	// and files the maker under that.
 	DATA_AT(0x00a559c0)
 	t_creator k_create_funcs[] = {
 		t_effect<t_movement, k_artifact_effect_movement>::create,

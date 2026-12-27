@@ -113,6 +113,11 @@ void t_creature_detail_display::create(t_cached_ptr<t_bitmap_group> bitmaps, t_w
 		window = new t_bitmap_layer_window(layer, -icon_origin, icon_parent);
 }
 
+// Fills the detail panel from one slot of an army; no slot or an empty one hides the texts and
+// clears the skill icons. A hero shows "level and class" and the skills, a creature its count
+// before the name and its abilities. The damage range includes what the artifacts add (those for
+// ranged attacks if the stack shoots), and movement is shown as "left / most" in hundredths of the
+// stored points.
 VA(0x0064cc00, 0x87c)
 void t_creature_detail_display::select_creature(t_creature_array_window* window, int slot)
 {

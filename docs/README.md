@@ -46,6 +46,7 @@ of each function are in [config/match_baseline.tsv](../config/match_baseline.tsv
 - [The source branch](tooling/clean-source.md), and how `homm4 clean` makes it
 - [The tables in `config`](../config/README.md)
 - [Versions of the game](reference/retail-versions.md)
+- [The campaign editor](reference/campaign-editor.md): the second program, its objects, sizes and names; [what to match, and in which order](todos/editor.md)
 - [Objects by compiler](reference/linked-objects.md): which libraries our link still lacks
 - [The exact link](reference/exact-link.md): our objects with what only chance decided told to LINK, the byte-identical executable
 - [Vendor dependencies](../vendor/README.md)

@@ -77,6 +77,11 @@ void t_dialog_file::create_title(std::string const& title)
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 }
 
+// The cancel button and the rows of the file list. There is one row for every layer of the
+// layout whose name begins with "line", in the order of the layers, so the layout decides how
+// many files show at once; the name and time fields keep the places they have in "line 01". A
+// row is a toggle button of one group: plain text when released, white text on a blue wash when
+// it is the selected one.
 VA(0x006afa30, 0x1266)
 void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 {

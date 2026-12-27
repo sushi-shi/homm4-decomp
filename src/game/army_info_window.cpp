@@ -82,6 +82,10 @@ t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery i
 	init(rect);
 }
 
+// The icons of the statistics, each at its layer on the background. The four for attack and
+// defense take their help from the block of the army screen, the others from the shared block;
+// morale and luck have windows of their own. Five places of 52 by 52 for skills follow, at
+// "skill_1" to "skill_5", and the frame for the skills comes over them last.
 VA(0x0053a7d0, 0x11da)
 void t_army_info_window::create_icons()
 {
@@ -192,6 +196,11 @@ static t_external_string const k_text_your_army("right_click_title.your_army");
 DATA_AT(0x00a99e20)
 static t_external_string const k_text_other_army("right_click_title.other_army");
 
+// The title and the text windows for the statistics, each in the rectangle of its layer and,
+// except for the damage with 14, in a font as high as that rectangle. The title says whether
+// the army is the local player's, neutral or of another colour; creatures that are no army get
+// the name of their object. The expected outcome of a fight stands in the layer "stealth" and
+// is filled in only from the expert level of information on.
 VA(0x0053c480, 0x2226)
 void t_army_info_window::create_text_windows()
 {

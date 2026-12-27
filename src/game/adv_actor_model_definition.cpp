@@ -13,6 +13,10 @@ char const t_resource_traits<t_adv_actor_model_definition>::prefix[] = "adv_acto
 DATA_AT(0x00971d3c)
 char const t_resource_traits<t_adv_actor_model_definition>::extension[] = "aac";
 
+// Reads the model of a figure that walks on the adventure map. Version 1 brings the offset of
+// the picture, version 2 the lengths of the three parts of a walk (older files get the defaults)
+// and version 3 the offset of the flag. An action with a name the game does not know is read
+// and left out.
 VA(0x0042cfc0, 0x406)
 bool read(std::streambuf& stream, t_adv_actor_model_definition& definition)
 {

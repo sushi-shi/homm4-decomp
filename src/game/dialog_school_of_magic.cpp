@@ -48,6 +48,10 @@ void t_dialog_school_of_magic::create_skill_toggle_buttons(t_screen_rect rect, t
 	m_skill_buttons.add(button);
 }
 
+// Builds the dialog of a school that teaches one of two skills at basic level: the two skills
+// as a pair of toggle buttons, and the heroes of the army, all disabled at first. Choosing the
+// first skill at the end enables and selects every hero who may learn it; the price, 2000 gold
+// for each selected hero, and the state of the learn button follow from that.
 VA(0x006f0040, 0x1be2)
 t_dialog_school_of_magic::init_dialog(std::vector<t_hero*> const& heroes, t_single_use_object const& object,
                                       t_army* army, t_skill_type first_skill, t_skill_type second_skill)

@@ -26,7 +26,10 @@ decomp --export--> source --merge--> engine --merge--> new-world*
 ```
 
 An asterisk marks a planned branch: `new-world`, for large refactors and
-other platforms, stands in the file and nothing is made for it yet.
+other platforms, stands in the file and nothing is made for it yet. It will
+have one build with a modern compiler, without Visual C++ 6.0 and Wine. The
+engine branch keeps both compilers, so that a change can be compared with the
+original there before it goes on.
 [config/branches.toml](../../config/branches.toml) defines each step. The
 [ripple skill](../../.agents/skills/ripple/SKILL.md) covers the publication
 procedure.

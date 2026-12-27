@@ -226,6 +226,10 @@ void t_adv_abandoned_mine::right_click(t_mouse_event const& event, t_adventure_f
 	show_popup_text(text, event.screen_point);
 }
 
+// The guards of a mine for which the map gives none: one of three or four groups, drawn by the
+// resource. Skeletons with ghosts are always among the groups; wood adds bandits or wolves,
+// mercury imps or orcs, and the other resources troglodytes, trolls or gargoyles. A gold mine
+// has the most guards, wood and ore have the fewest.
 VA(0x00425340, 0x6c0)
 void t_adv_abandoned_mine::default_garrison()
 {

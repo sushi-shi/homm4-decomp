@@ -1,2 +1,3 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+operator<<(std::ostream &, const std::string &)	b33015da773c	read: one statement, nothing that could be a helper written out

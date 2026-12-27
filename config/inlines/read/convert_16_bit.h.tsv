@@ -1,8 +1,11 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+alpha_1(int)	b199f814df9a	read: dead in retail, the body is chosen; one mask and one shift
+alpha_2(int)	b1745e0529bb	read: dead in retail, the body is chosen; one mask and one shift
 alpha_4(int)	4a36b0d1b2fe	equal to 2002
 alpha_8(int)	a203924433b0	equal to 2002
 alpha_blend16(int, int, int)	e3c051b0da40	equal to 2002
+alpha_blend16_by_channel(int, int, int)	b03acc0dcf47	read: dead in retail, the body is chosen; masks and shifts only, no helper fits
 blue_channel(unsigned short)	571f0f7801fd	equal to 2002
 convert_to_16_bit(const t_pixel_24 &)	0837ad2be9b1	equal to 2002
 convert_to_16_bit(int, int, int)	89d7216efa55	equal to 2002

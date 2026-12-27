@@ -2,7 +2,7 @@
 name	hash	note
 -::t_boulder_animation::end_animation()	265450fd4784	only in Complete, no helper fits
 -::t_boulder_animation::on_idle()	bc5b42c64543	only in Complete, no helper fits
--::t_boulder_animation::t_boulder_animation(t_battlefield &, t_combat_actor &)	b60fc0d84f65	only in Complete, no helper fits
+-::t_boulder_animation::t_boulder_animation(t_battlefield &, t_combat_actor &)	9fe760716a3c	read again: the delay is taken from the member m_actor, not from the parameter; nothing else changed; before: only in Complete, no helper fits
 start_boulder_animation(t_combat_creature *, t_battlefield &, t_map_point_2d)	f504aac8064a	only in Complete, no helper fits
 start_cloud_animation(t_combat_creature *, t_battlefield &, t_cached_ptr<t_combat_actor_model>, t_map_point_2d)	6790bf7d19e4	only in Complete, no helper fits
 t_cloud_animation::end_animation()	8bbe66799296	equal to 2002, which has the class in the unnamed namespace of fireball

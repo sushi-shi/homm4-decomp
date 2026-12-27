@@ -634,6 +634,11 @@ bool t_adventure_map_window::is_visible(t_level_map_point_2d const& point) const
 	return is_visible(screen_point);
 }
 
+// The text for the place under the cursor. The balloon help of an object that the team can see
+// comes first, also on unexplored ground. Otherwise unexplored ground says only that, and
+// explored ground names its road, or without one its rock terrain, or without that its terrain.
+// The coordinates stand in front if the option for them is on, and a bridge is hit before the
+// ground unless the selected army is a boat.
 VA(0x004f7840, 0x667)
 std::string t_adventure_map_window::get_help_text(t_screen_point point) const
 {

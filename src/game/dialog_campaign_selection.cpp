@@ -138,6 +138,12 @@ void t_campaign_selection_dialog::cancel_clicked(t_button* button)
 	close();
 }
 
+// One button for each campaign of the chosen version, showing the first frame of its splash screen.
+// A campaign whose file cannot be read or which still requires other campaigns gets the grayed
+// picture and is disabled, but only if a grayed picture exists: without one the button stays
+// usable. The original game takes the help from the help file, the expansions show the campaign's
+// own name and description. A completed campaign gets the "Completed" mark, at the offset measured
+// on the first button.
 VA(0x00680ec0, 0xb45)
 void t_campaign_selection_dialog::create_buttons()
 {

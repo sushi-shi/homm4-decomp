@@ -44,6 +44,9 @@ bool t_adv_shipyard::read_from_map(std::streambuf& stream, t_progress_handler* h
 	return t_owned_scriptable_adv_object::read_from_map(stream, handler, to_base_class_map_format_version(version));
 }
 
+// Builds a ship for the current player for 1000 gold and 10 wood. The player is asked first;
+// if no place at the shipyard is free or the funds are too small, the dialog only says so. The
+// computer gets no dialog and builds whenever it can pay and a place is free.
 VA(0x00469ca0, 0x701)
 void t_adv_shipyard::build_ship(t_town_type type)
 {

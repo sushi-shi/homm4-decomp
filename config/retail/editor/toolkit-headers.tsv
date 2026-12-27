@@ -1,0 +1,35 @@
+# Kept by hand. The header that the vendor's published class reference names for a class ("Defined in"). The reference describes
+# a later version than the editor's 7.0, so a header here is likely, not proven. Classes of one header are taken to be one object
+# in toolkit-classes.tsv. Only names: nothing here is the vendor's text.
+class	header
+SECBar	secbar.h
+SECControlBarManager	sbarmgr.h
+SECControlBar	sbarcore.h
+SECCustomizeToolBar	tbarpage.h
+SECCustomToolBar	tbarcust.h
+SECDialogBar	sbardlg.h
+SECDockBar	sbardock.h
+SECFrameWnd	swinfrm.h
+SECListBar	listbar.h
+SECListBoxEditor	lstbxedt.h
+SECListCtrl	slstctl.h
+SECMDIChildWnd	swinmdi.h
+SECMDIFrameWnd	swinmdi.h
+SECMDIMenuBar	tmenufrm.h
+SECMenuBar	tmenufrm.h
+SECMultiDocTemplate	sdocmult.h
+SECPersistentTreeNode	perstree.h
+SECPTNFactory	perstree.h
+SECReBar	sbarcore.h
+SECRegistry	secreg.h
+SECShortcutBar	olbar.h
+SECStatusBar	sbarstat.h
+SECStdBtn	tbtnstd.h
+SECToolBarCmdPage	tbarpage.h
+SECToolBarManager	tbarmgr.h
+SECToolBar	sbartool.h
+SECToolBarSheet	tbarpage.h
+SECToolBarsPage	tbarsdlg.h
+SECWorkbookClient	secwb.h
+SECWorkbook	secwb.h
+SECWorksheet	secwb.h

@@ -4,11 +4,13 @@
     compare.py BUILT ORIGINAL [--gog FILE]
 
 ORIGINAL is heroes4.exe of the English Complete 3.0 of GOG. GOG and the copy protection of the disc changed it after the linker had
-written it; cmake/post-link-edits.tsv lists these changes, and they are undone first. What the exact build cuts out of the original
-proves nothing and counts as different.
+written it; cmake/post-link-edits.tsv lists these changes, and they are undone first. In the table, what the exact build cuts out of
+the original proves nothing and counts as different.
 
---gog makes the same changes to BUILT and writes the result to FILE: GOG's own heroes4.exe, once the build is identical to what the
-linker wrote. As long as it is not, the changes have no place in it, and nothing is written.
+--gog makes the same changes to BUILT and writes the result to FILE: GOG's own heroes4.exe, if the build is identical to what the
+linker wrote. If it is not, the changes have no place in it, and nothing is written.
+
+The exit code is 0 if BUILT is what the linker wrote, and FILE the original itself; 1 if not.
 """
 from __future__ import annotations
 
@@ -79,18 +81,19 @@ def main() -> int:
     parser.add_argument("--gog", type=Path, metavar="FILE")
     args = parser.parse_args()
     original, built = Pe(args.original), Pe(args.built)
-    report(original, built)
+    identical = report(original, built)
     if args.gog:
         args.gog.unlink(missing_ok=True)
         data, lost = edited(built.data, edits("link", "retail"))
         if lost:
-            print(f"{args.gog.name} is not written: {lost} of the {len(edits('link', 'retail'))} changes made after the link have no place in this file yet.")
-            return 0
+            print(f"{args.gog.name} is not written: {lost} of the {len(edits('link', 'retail'))} changes made after the link have no place in this file.")
+            return 1
         section = original.section(".rsrc")
         data = data[:section.raw] + original.data[section.raw:]
         args.gog.write_bytes(data)
+        identical = identical and data == original.data
         print(f"{args.gog.name} is " + ("identical to" if data == original.data else "not identical to") + f" {args.original}")
-    return 0
+    return 0 if identical else 1
 
 
 if __name__ == "__main__":

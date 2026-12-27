@@ -3,8 +3,11 @@
 The C++ source of Heroes IV Complete 3.0 for Windows, English version, with
 both add-ons, The Gathering Storm and Winds of War. It was reconstructed from
 the released program. Every function compiles to the machine code of the
-original, but the finished file is not identical to it yet: see the
-[state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0).
+original, and the [exact build](docs/exact-build.md) gives `heroes4.exe` as
+the original linker wrote it, byte for byte. That page says what the exact
+build adds to the sources; the
+[state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0)
+is on the branch of the decompilation.
 
 You need your own copy of the game for the maps, graphics and sound.
 
@@ -34,7 +37,7 @@ This branch is generated. To change something, see
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
 - [File formats](docs/formats/README.md), [what goes along in a campaign](docs/formats/campaigns.md) and the [messages of the network game](docs/formats/network.md)
-- [How to build the closest version to the original](docs/exact-build.md)
+- [How to build the original file, byte for byte](docs/exact-build.md)
 
 The names of classes, functions and global variables are nearly all the
 original ones. Most names of headers, members, parameters and local variables
@@ -96,7 +99,7 @@ in front on `INCLUDE` and `LIB`, and leave out the two folders.
 | --- | --- |
 | `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your executable. |
 | `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` beside the program. |
-| `-DHOMM4_EXACT=ON` | Build [the closest version to the original](docs/exact-build.md). |
+| `-DHOMM4_EXACT=ON` | Build [the original file, byte for byte](docs/exact-build.md). |
 
 ### Visual Studio
 

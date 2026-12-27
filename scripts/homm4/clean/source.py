@@ -45,6 +45,7 @@ class Count:
     rules: Counter[str] = field(default_factory=Counter)            # rule -> sentences and paragraphs that went
     lines: Counter[str] = field(default_factory=Counter)            # before, after, claims
     sentences: list[tuple[str, str, str]] = field(default_factory=list)     # (rule, place, sentence)
+    moved: set[str] = field(default_factory=set)                    # the files that have a line behind 127 or read va.h
 
 
 def tracked(*folders: str) -> list[str]:
@@ -126,8 +127,9 @@ def anchor(title: str) -> str:
 CLAIMS = {
     "Every function compiles": lambda: all(readme.exact(row.cur) for row in ledger.read().values()),
     "**Two blocks of ours**": lambda: [row.name for row in levers.rows() if row.address and row.exact] == ["do_turn"],
-    "is not identical to it yet": lambda: (state := link_state.read()) is None or state.parts[-1].same < state.parts[-1].bytes,
-    "`heroes4.exe` yet": lambda: (state := link_state.read()) is None or state.parts[-1].same < state.parts[-1].bytes,
+    # The exact link is the original but for what it cuts out of it, which no comparison of ours counts.
+    "wrote it, byte for byte": lambda: (state := link_state.read(link_state.EXACT)) is not None
+    and state.parts[-1].same + state.parts[-1].cut == state.parts[-1].bytes,
 }
 
 
@@ -152,7 +154,8 @@ def sync(tree: dict[str, bytes]) -> None:
         tsv.write_if_changed(OUT / name, data)
 
 
-def generate() -> Count:
+def generate(lines: bool = True) -> Count:
+    """`lines`: with the empty lines of the exact build, in the files that need them. Without them the tree is one to measure with."""
     count, wrong, tree, moved = Count(), [], {}, []
     for file in tracked(*FOLDERS, *IMPORTS):
         if file in LEFT_OUT:
@@ -168,7 +171,8 @@ def generate() -> Count:
     for path in sorted(PROJECT.rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts:
             tree[{"gitignore": ".gitignore"}.get(path.name, str(path.relative_to(PROJECT)))] = build_files.filled(path.read_text()).encode()
-    tree |= build_files.files(moved)
+    count.moved, wanted = {row[0] for row in moved}, exact_lines.needed() if lines else set()
+    tree |= build_files.files([row for row in moved if wanted is None or row[0] in wanted])
     for name, text in guide.pages().items():
         wrong += check(name, text)
         tree[name] = text.encode()

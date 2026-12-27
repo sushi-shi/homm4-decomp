@@ -1,4 +1,4 @@
-# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK, and no other step reads it (homm4.build.exact).
+# GENERATED: `homm4 link --exact --write` makes it again. What the exact link tells LINK (homm4.build.exact, homm4.core.exact_link); `homm4 clean` copies it for the source branch, and no other step reads it.
 # What stands at another place inside its object than in the original, by blocks: sections that stand side by
 # side in ours and in the original, in the same order. rva is the place of the first one there. The block from `name` through `last`
 # (empty for a block of one) goes behind `behind`, - for the front, row by row. In ours it stands behind `was`.

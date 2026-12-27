@@ -129,7 +129,10 @@ calculated and compiled again: one unit for a name in one source, nearly all for
 2. Done on 26 December 2026: the macro `DATA` of `va.h` is `DATA_AT`, in the sources, the scripts that read the claims, and the
    pages. The exact build of the source branch needs no macros any more, which its next whole proof has to show. The line
    `#include "va.h"` stays, there and here, or two functions get other code
-   ([which](../matching/README.md#the-precompiled-header)).
+   ([which](../matching/README.md#the-precompiled-header)). For the branch that is open again since 27 December: 35 units of it,
+   those of the two functions among them, gave our objects without the line and without the empty lines of its exact build.
+   `homm4 clean --without-lines --verify` asks all units and notes the files that need either
+   ([the source branch](../tooling/clean-source.md#the-exact-build)).
 3. `homm4 link`, then `homm4 order --states`. The first run takes about twenty minutes on six cores. The table says which units
    are right and gives a state for the others.
 4. For each unit of the table that is not right, one change in its own source, so no unit disturbs another. `homm4 order

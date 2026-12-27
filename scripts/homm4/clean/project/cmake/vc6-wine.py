@@ -19,6 +19,7 @@ The exact build. The result depends on more than the sources (docs/exact-build.m
     clock           it stands still, for each source at the second of cmake/build-times.tsv
     lost functions  three objects get functions without code, which the linker drops again: cmake/stand-ins/gamespy.tsv
     C runtime       the linker runs on Microsoft's MSVCRT.DLL, all other tools on Wine's
+    the link        a copy of the linker reads copies of some objects, in which the tables of cmake/exact-link are written
 
 Under load Wine sometimes loses a run without a word: success without the file, or failure without text. Only such a run is repeated.
 """
@@ -45,6 +46,8 @@ INCLUDE = re.compile(rb'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', re.M)
 LONGEST = 16000
 #: The clock of a source without a time of its own: midnight of 24 December 2002, UTC.
 CLOCK = 1040688000
+#: The program whose link is told what cmake/exact-link says, and the folder beside it for the copies that this link reads.
+GAME_EXE, TOLD = "heroes4.exe", "exact-link"
 #: Folder of the source tree -> its place on drive C:. The original had the headers beside the sources.
 GAME = "Work/game"
 PLACES = {"src/game": GAME, "include/game": GAME, "include": "Work/include", "vendor": "Work/vendor"}
@@ -83,10 +86,14 @@ def translate(argument: str) -> str:
     return f'"{text}"' if '"' in argument else text
 
 
+def words(argument: str) -> list[str]:
+    """The arguments that `@file` stands for."""
+    return re.findall(r'(?:[^\s"]+|"[^"]*")+', Path(argument[1:]).read_text("latin-1"))
+
+
 def response_file(argument: str, scratch: Path) -> str:
     """`@file` -> a copy of the file with translated paths."""
-    words = re.findall(r'(?:[^\s"]+|"[^"]*")+', Path(argument[1:]).read_text("latin-1"))
-    return listed(list(map(translate, words)), scratch / Path(argument[1:]).name)
+    return listed(list(map(translate, words(argument))), scratch / Path(argument[1:]).name)
 
 
 def listed(arguments: list[str], file: Path) -> str:
@@ -233,6 +240,38 @@ def exact_compile(arguments: list[str], environment: dict[str, str], msvc: Path)
     return ["/nologo", "/c", *flags, f"/Fo{object_.name}", on_drive_c(source)], object_.parent
 
 
+def exact_link(arguments: list[str], environment: dict[str, str], msvc: Path, folder: Path) -> tuple[list[str], Path]:
+    """The link of the game with what the tables of cmake/exact-link say, and the linker to run.
+
+        x.cpp.obj --+-- no table names it ------------------------------> x.cpp.obj
+                    +-- order, mark, fold, checksum --> exact-link/x.cpp.obj     the same code and data, other numbers in its tables
+        LIBCMT.LIB, LIBCPMT.LIB ----- fold ----------> exact-link/*.LIB         found first, by LIB
+        LINK.EXE -------------------------------------> exact-link/link.exe      moves the functions of fold.tsv to the front
+
+    The objects of the build and the compiler's files stay as they are (tools/heroes4/exact_link.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    from heroes4 import exact_link as told
+    decisions, doubts = told.read(ROOT / "cmake" / TOLD), told.Doubts()
+    folder.mkdir(parents=True, exist_ok=True)
+    for at, argument in enumerate(arguments):
+        path = Path(argument.strip('"'))
+        if path.suffix.lower() == ".obj":
+            data = told.changed(path.name.partition(".")[0], path.read_bytes(), decisions, doubts)
+            if data is not None:
+                (folder / path.name).write_bytes(data)
+                arguments[at] = str(folder / path.name)
+    for name in told.RUNTIME:
+        library = find(msvc / "lib", f"{name}.lib")
+        (folder / library.name).write_bytes(told.library(name, library, decisions, doubts))
+    for name in told.PARTS:
+        shutil.copyfile(find(msvc / "bin", name), folder / name)
+    (folder / TOOLS["link"]).write_bytes(told.linker(find(msvc / "bin", TOOLS["link"]).read_bytes()))
+    environment["LIB"] = f"{windows(folder)};{environment['LIB']}"
+    for line in doubts.lines:           # a table that does not fit the objects: the program will differ, and the comparison says where
+        print(f"vc6-wine: cmake/{TOLD}: {line}", file=sys.stderr)
+    return arguments, folder / TOOLS["link"]
+
+
 # Running
 
 def run(command: list[str], environment: dict[str, str], folder: Path) -> tuple[int, str]:
@@ -246,7 +285,7 @@ def run(command: list[str], environment: dict[str, str], folder: Path) -> tuple[
 def main() -> int:
     tool, arguments = sys.argv[1], sys.argv[2:]
     msvc, directx = Path(os.environ["VC6WINE_MSVC_DIR"]), Path(os.environ["VC6WINE_DIRECTX_DIR"])
-    folder, expected, given = Path.cwd(), outputs(arguments), arguments
+    folder, expected, given, program = Path.cwd(), outputs(arguments), arguments, find(msvc / "bin", TOOLS[tool])
     environment = {"WINEDEBUG": "-all", "WINEDLLOVERRIDES": "mscoree,mshtml=", **os.environ,
                    "INCLUDE": f"{windows(directx)}\\include;{windows(msvc)}\\include",
                    "LIB": f"{windows(directx)}\\lib;{windows(msvc)}\\lib"}
@@ -256,6 +295,10 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="vc6wine-") as scratch:
         if exact and tool == "cl" and on_drive_c(Path(arguments[-1])):
             arguments, folder = exact_compile(arguments, environment, msvc)
+        elif exact and tool == "link" and expected and expected[0].name == GAME_EXE:
+            arguments = [word for argument in arguments for word in (words(argument) if argument.startswith("@") else [argument])]
+            arguments, program = exact_link(arguments, environment, msvc, expected[0].resolve().parent / TOLD)
+            arguments = list(map(translate, arguments))
         else:
             arguments = [response_file(argument, Path(scratch)) if argument.startswith("@") else translate(argument) for argument in arguments]
         if sum(map(len, arguments)) > LONGEST:
@@ -266,7 +309,7 @@ def main() -> int:
         for _attempt in range(3):
             for path in expected if tool == "cl" else ():
                 path.unlink(missing_ok=True)
-            code, text = run(["wine", str(find(msvc / "bin", TOOLS[tool])), *arguments], environment, folder)
+            code, text = run(["wine", str(program), *arguments], environment, folder)
             said = "".join(line for line in text.splitlines(True) if not NOISE.match(line))
             written = all(path.is_file() for path in expected)
             if (code == 0 and written) or (code != 0 and said):

@@ -12,12 +12,17 @@ A clean file gives the same code, but Visual C++ 6.0 can write some functions of
     | VA(...)       +-- line 90: a();   |
     +-- 127 --      |                   +-- 127 --        38 empty lines in front of line 90
     | 128: a();     +-- 127 --          | 128: a();
+
+Which files need this is measured: `homm4 clean --without-lines --verify` builds the tree without any of it and writes the files
+that a unit with another object reads into config/exact/clean-lines.tsv. As long as that table is missing, every file gets its lines.
 """
 from __future__ import annotations
 
 import re
 
 from homm4.clean import comments
+from homm4.core import tsv
+from homm4.core.project import ROOT, includes, sources
 
 #: The first number that takes three bytes.
 LONG = 128
@@ -25,6 +30,34 @@ LINE = re.compile(r"[ \t]*#[ \t]*line[ \t]+(\d+)")
 #: The header of the claims, `VA(address, size)` and `DATA_AT(address)`. Only the exact build has a copy, cmake/va.h.
 VA_H = re.compile(r'[ \t]*#[ \t]*include[ \t]*"va\.h"[ \t]*')
 CLAIM = re.compile(r"([ \t]*)(?:VA|DATA_AT)\([^()\n]*\)[ \t]*")
+INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]*[<"]([^>"]+)[>"]', re.M)
+NEEDED = ROOT / "config/exact/clean-lines.tsv"
+NEEDED_HEAD = """GENERATED: `homm4 clean --without-lines --verify` makes it again. The files of the source branch whose copies in its exact
+build get empty lines, or the include of va.h (homm4.clean.exact_lines): those that `unit` reads, whose object is another one
+without them. Measured on all units; a table without rows says that no file needs them."""
+
+
+def needed() -> set[str] | None:
+    """The files that get what `rows` finds for them; all of them as long as nobody has measured."""
+    return {row["file"] for row in tsv.read(NEEDED)} if NEEDED.is_file() else None
+
+
+def read_by(unit: str) -> set[str]:
+    """The files of the tree that a unit reads, whatever `#if` says."""
+    found, waiting = set(), [sources()[unit].path]
+    while waiting:
+        file = waiting.pop()
+        found.add(str(file.relative_to(ROOT)))
+        for name in INCLUDE.findall(file.read_text("latin-1")):
+            header = next((path for folder in (file.parent, *includes()) if (path := folder / name).is_file()), None)
+            if header and header.is_relative_to(ROOT) and str(header.relative_to(ROOT)) not in found:
+                waiting.append(header)
+    return found
+
+
+def measured(differ: list[str], files: set[str]) -> None:
+    """Write the table: `differ` are the units whose objects are other ones without the lines, `files` those that have a row."""
+    tsv.write(NEEDED, ["file", "unit"], sorted((file, unit) for unit in differ for file in read_by(unit) & files), NEEDED_HEAD)
 
 
 def code_lines(text: str) -> list[tuple[int, int, str]]:

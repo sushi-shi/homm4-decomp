@@ -20,8 +20,8 @@ abstract_adventure_map	0x3a50	-	name
 abstract_bitmap	0xc160	-	name
 unit_c3c0	0xc3c0	-	-
 abstract_resource_cache	0xc3e0	-	name
-abstract_script_action	0xcdc0	-	order
-abstract_script_expression	0xcde0	-	order
+abstract_scriptable_army_traits	0xcdc0	-	ours
+abstract_scriptable_hero_traits	0xcde0	-	ours
 abstract_stationary_adv_object	0xce00	-	name
 abstract_tile	0xe8d0	-	name
 actor_sequence	0xfed0	-	name
@@ -76,7 +76,7 @@ clip_list	0x92e50	-	name
 unit_94d10	0x94d10	-	-
 unit_94d30	0x94d30	-	-
 unit_94d50	0x94d50	-	-
-unit_94d70	0x94d70	-	-
+complex_scriptable_event_category	0x94d70	-	ours
 compressed_filter	0x94db0	-	name
 configuration	0x966e0	-	order
 convert_16_bit	0x96720	-	name

@@ -26,3 +26,4 @@ rva	kind	unit	name
 0x1bf0f0	function	-	?GetMessageMap@t_eraser_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ
 0x1bd970	function	-	?GetMessageMap@t_elevation_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ
 0x217660	function	-	?GetMessageMap@t_portrait_control@@MBEPBUAFX_MSGMAP@@XZ
+0x130300	function	edit_random_monster	?GetMessageMap@t_strength_page_base@?%C:\Work\campaign_editor\edit_random_monster.cpp1940715370@@MBEPBUAFX_MSGMAP@@XZ

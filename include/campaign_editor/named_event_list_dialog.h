@@ -50,8 +50,8 @@ class t_named_event_list_dialog : public t_named_event_list_dialog_base
 public:
 	typedef std::vector<t_event> t_event_vector;
 
-	t_named_event_list_dialog(CWnd* parent, t_event_vector& events, t_script_context script_context,
-	                          t_edit_script_context_info const& context);
+	t_named_event_list_dialog(UINT id, char const* table_name, CWnd* parent, t_script_context script_context,
+	                          t_edit_script_context_info const& context, t_event_vector& events);
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);
@@ -76,12 +76,13 @@ private:
 }; // SIZE(t_named_event_list_dialog, 0x15c)
 
 template <class t_event>
-t_named_event_list_dialog<t_event>::t_named_event_list_dialog(CWnd* parent, t_event_vector& events,
+t_named_event_list_dialog<t_event>::t_named_event_list_dialog(UINT id, char const* table_name, CWnd* parent,
                                                               t_script_context                  script_context,
-                                                              t_edit_script_context_info const& context)
+                                                              t_edit_script_context_info const& context,
+                                                              t_event_vector&                   events)
 	: m_script_context(script_context), m_context(context), m_events(events)
 {
-	create_dialog_template(IDD_NAMED_EVENT_LIST, "event_list", m_template);
+	create_dialog_template(id, table_name, m_template);
 	if (!CreateIndirect(m_template.get(), parent))
 		throw t_constructor_failure<t_named_event_list_dialog>();
 }

@@ -66,6 +66,16 @@ source = "src/game/abstract_resource_cache.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "abstract_scriptable_army_traits"
+source = "src/campaign_editor/abstract_scriptable_army_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "abstract_scriptable_hero_traits"
+source = "src/campaign_editor/abstract_scriptable_hero_traits.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "abstract_stationary_adv_object"
 source = "src/game/abstract_stationary_adv_object.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -246,6 +256,11 @@ source = "src/game/clip_list.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "complex_scriptable_event_category"
+source = "src/campaign_editor/complex_scriptable_event_category.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "compressed_filter"
 source = "src/game/compressed_filter.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -393,6 +408,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "edit_random_dwelling"
 source = "src/campaign_editor/edit_random_dwelling.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_random_monster"
+source = "src/campaign_editor/edit_random_monster.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

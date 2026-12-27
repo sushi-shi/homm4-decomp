@@ -74,6 +74,40 @@ public:
 	virtual t_editor_army_events&       get_events() = 0;
 	virtual t_editor_army_events const& get_events() const = 0;
 
+	t_editor_ownable_built_in_event const& get_built_in_event(int event) const
+	{
+		return get_events().get_built_in_event(event);
+	}
+	t_editor_army_events::t_continuous_event_vector const& get_continuous_events() const
+	{
+		return get_events().get_continuous_events();
+	}
+	t_editor_army_events::t_timed_event_vector const& get_timed_events() const
+	{
+		return get_events().get_timed_events();
+	}
+	t_editor_army_events::t_triggerable_event_vector const& get_triggerable_events() const
+	{
+		return get_events().get_triggerable_events();
+	}
+	void set_built_in_event(int event, t_editor_ownable_built_in_event const& new_event)
+	{
+		get_events().set_built_in_event(event, new_event);
+	}
+	// These three take the events out of the vector that they get.
+	void set_continuous_events(t_editor_army_events::t_continuous_event_vector& events)
+	{
+		get_events().set_continuous_events(events);
+	}
+	void set_timed_events(t_editor_army_events::t_timed_event_vector& events)
+	{
+		get_events().set_timed_events(events);
+	}
+	void set_triggerable_events(t_editor_army_events::t_triggerable_event_vector& events)
+	{
+		get_events().set_triggerable_events(events);
+	}
+
 protected:
 	~t_editor_abstract_scriptable_army()
 	{

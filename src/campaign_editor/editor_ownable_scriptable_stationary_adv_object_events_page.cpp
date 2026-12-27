@@ -17,7 +17,8 @@ BOOL t_editor_ownable_scriptable_stationary_adv_object_events_page::OnInitDialog
 
 	BOOL result = CPropertyPage::OnInitDialog();
 
-	m_event_list.reset(new t_event_list_dialog(this, m_events, m_object.get_script_context(), m_context));
+	m_event_list.reset(new t_event_list_dialog(IDD_OWNABLE_SCRIPTABLE_EVENT_LIST, "event_list", this,
+	                                           m_object.get_script_context(), m_context, m_events));
 	replace_dlg_item(*this, IDC_PANE, *m_event_list);
 	return result;
 }

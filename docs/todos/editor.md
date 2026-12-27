@@ -264,7 +264,7 @@ with a string (the order in which the template's members are defined), the loops
 | `unit_24ccc0` | `0x64ccc0` | 2 | 38 | 0 | 0 | 0 | 0 | 0 |
 | `unit_1e4220` | `0x5e4220` | 2 | 40 | 1 | 8 | 0 | 0 | 1 |
 | `unit_218ac0` | `0x618ac0` | 2 | 51 | 0 | 0 | 0 | 0 | 0 |
-| `unit_94d70` | `0x494d70` | 2 | 58 | 1 | 26 | 0 | 0 | 1 |
+| `complex_scriptable_event_category` (our name) | `0x494d70` | 2 | 58 | 1 | 26 | 0 | 0 | 1 |
 | `editor_ownable_stationary_adv_object` (our name) | `0x582110` | 3 | 66 | 2 | 34 | 0 | 0 | 1 |
 | `unit_16e770` | `0x56e770` | 3 | 82 | 2 | 50 | 0 | 0 | 2 |
 | `unit_e9af0` | `0x4e9af0` | 2 | 201 | 1 | 169 | 0 | 0 | 1 |

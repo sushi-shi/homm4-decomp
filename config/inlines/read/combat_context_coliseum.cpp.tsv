@@ -8,6 +8,6 @@ t_combat_context_coliseum::on_combat_end(t_combat_result)	dba9e98242c8	Complete'
 t_combat_context_coliseum::read(std::streambuf &, t_adventure_map &, t_saved_combat &)	063661b5cc8e	Complete's own, read: no helper is written out
 t_combat_context_coliseum::save_allowed() const	11664b9bcd20	Complete's own, read: no helper is written out
 t_combat_context_coliseum::t_combat_context_coliseum()	b4f911769096	Complete's own, read: no helper is written out
-t_combat_context_coliseum::t_combat_context_coliseum(t_army *, t_hero *, t_adv_coliseum *)	fc436ba1ef6c	Complete's own, read: no helper is written out
+t_combat_context_coliseum::t_combat_context_coliseum(t_army *, t_hero *, t_adv_coliseum *)	18d485302fed	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: Complete's own, read: no helper is written out
 t_combat_context_coliseum::write(std::streambuf &) const	8c3792400d76	Complete's own, read: no helper is written out
 t_combat_context_coliseum::~t_combat_context_coliseum()	b4f911769096	Complete's own, read: no helper is written out

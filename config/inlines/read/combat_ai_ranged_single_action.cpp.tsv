@@ -3,4 +3,4 @@ name	hash	note
 should_wait(const t_combat_creature &, const t_combat_creature &)	5c4b43a66409	equal to 2002
 t_combat_ai_ranged_single_action::get_attack_weight(const t_combat_creature &, const t_combat_creature &, int)	f261dc11b134	equal as it stands: battlefield is a local of 2002 that nothing reads; compiled: equal, 4 calls
 t_combat_ai_ranged_single_action::perform_action()	a14375a3f118	equal to 2002
-t_combat_ai_ranged_single_action::weigh_action(const t_combat_ai &)	f26d08002c23	equal to 2002 but for the ids and the purpose that set_weight gets for the random numbers, Complete's own; compiled so: equal
+t_combat_ai_ranged_single_action::weigh_action(const t_combat_ai &)	c4137a542834	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: equal to 2002 but for the ids and the purpose that set_weight gets for the random numbers, Complete's own; compiled so: equal

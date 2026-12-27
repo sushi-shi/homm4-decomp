@@ -19,6 +19,7 @@ name	hash	note
 -::t_terrain_color_table_maintainer::t_terrain_color_table_maintainer(unsigned short *(&)[19])	99a860ce81d1	equal to 2002
 -::transitions_to_unexplored(const t_shroud_transition_map &, const t_level_map_point_2d &)	9a4a8229ac53	equal to 2002
 mini_map_renderer_details::t_internal_map_data::add_renderer(t_mini_map_renderer *, t_counted_ptr<t_obstacle_brush_layer_map> &)	4e41d981659d	changed: the color map is Complete's, else equal to 2002
+mini_map_renderer_details::t_internal_map_data::clear_obstacle_brush_layer_map()	9f6c91cba88a	read beside the functions of the same names in map_renderer.cpp: only the editor calls it; get_differing_points and get_map_data_ptr are the helpers, nothing written out
 mini_map_renderer_details::t_internal_map_data::on_adv_object_moved(int)	0e4b0d356d33	equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_adv_object_placed(int)	c6ce7da8a0a0	equal to 2002
 mini_map_renderer_details::t_internal_map_data::on_moving_adv_object(int)	32c36952b1af	equal to 2002
@@ -27,7 +28,9 @@ mini_map_renderer_details::t_internal_map_data::on_terrain_changed(int, const t_
 mini_map_renderer_details::t_internal_map_data::on_visibility_changed(int, int, const t_vector_set<t_map_point_2d> &)	2bc6b31dc0c1	equal to 2002
 mini_map_renderer_details::t_internal_map_data::refresh()	24aec2f6ea1c	equal to 2002
 mini_map_renderer_details::t_internal_map_data::remove_renderer(t_mini_map_renderer *)	514bff73830c	equal to 2002
+mini_map_renderer_details::t_internal_map_data::set_obstacle_brush_layer_map(const t_obstacle_brush_layer_map &)	8d66cce4f518	read beside the functions of the same names in map_renderer.cpp: only the editor calls it; get_differing_points and get_map_data_ptr are the helpers, nothing written out
 mini_map_renderer_details::t_internal_map_data::t_internal_map_data(const t_abstract_adventure_map &)	fea1708472cd	compiled without the color map, which is Complete's: equal, 3 calls
+t_mini_map_renderer::clear_obstacle_brush_layer_map(const t_abstract_adventure_map &)	48fe5ac0a854	read beside the functions of the same names in map_renderer.cpp: only the editor calls it; get_differing_points and get_map_data_ptr are the helpers, nothing written out
 t_mini_map_renderer::create_back_buffer(const t_screen_point &)	285165291342	equal to 2002
 t_mini_map_renderer::get_adventure_map() const	4347db9a1a4c	equal to 2002
 t_mini_map_renderer::get_tile_rect(const t_map_point_2d &) const	28725d376ee7	equal to 2002, 4 calls: the y axis is multiplied out as in get_object_extent, exact in Complete too; before: compiled with the y axis multiplied out as in get_object_extent: equal, 4 calls; here the x axis would have the same length
@@ -47,6 +50,7 @@ t_mini_map_renderer::on_view_resized(const t_screen_point &)	7c837027783e	equal 
 t_mini_map_renderer::on_visibility_changed(const t_abstract_adventure_map &, int, int, const t_vector_set<t_map_point_2d> &)	cc9a469b1261	equal to 2002
 t_mini_map_renderer::refresh(const t_abstract_adventure_map &)	e67ecb652dd5	equal to 2002
 t_mini_map_renderer::resize(const t_screen_point &)	53ec1068dafd	equal to 2002
+t_mini_map_renderer::set_obstacle_brush_layer_map(const t_abstract_adventure_map &, const t_obstacle_brush_layer_map &)	dc2c52f59672	read beside the functions of the same names in map_renderer.cpp: only the editor calls it; get_differing_points and get_map_data_ptr are the helpers, nothing written out
 t_mini_map_renderer::set_team_view(int)	f9880b9cd209	equal to 2002
 t_mini_map_renderer::set_view_level(int)	ce6e2190cff5	equal to 2002
 t_mini_map_renderer::set_viewport_rect(const t_screen_rect &)	2c09ca79ace9	equal to 2002

@@ -1,6 +1,14 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
+operator==(const t_campaign_position_choice &, const t_campaign_position_choice &)	cde5a2dc671e	read: the campaign editor's, where it is exact; it asks the getters of the class for every field, nothing written out
 t_campaign_position_choice::clear()	63e42797bd8a	new in Complete, read without 2002
 t_campaign_position_choice::clear_custom_text(t_player_color)	3c2dd20d2952	new in Complete, read without 2002
-t_campaign_position_choice::read(std::streambuf &)	15879e01a652	k_version is a member: Complete has its 1 in .rdata; 2002 has no such class; before: new in Complete, read without 2002
+t_campaign_position_choice::read(std::streambuf &)	3a83cfb98390	read again: since the note only the types that get and put are called with changed, to those of the instances; the place that looks like the setters and getters of the class has no witness and stays as it is; before: k_version is a member: Complete has its 1 in .rdata; 2002 has no such class; before: new in Complete, read without 2002
+t_campaign_position_choice::set_custom_text(t_player_color, const std::string &, const std::string &)	8db88db0dfd8	read: the campaign editor's, where it is exact; one member set, nothing written out
+t_campaign_position_choice::set_enabled(bool)	cf58bf66c12f	read: the campaign editor's, where it is exact; one member set, nothing written out
+t_campaign_position_choice::set_enabled(t_player_color, bool)	2a0f7928a65e	read: the campaign editor's, where it is exact; one member set, nothing written out
+t_campaign_position_choice::set_maximum_count(unsigned char)	3467ae5542af	read: the campaign editor's, where it is exact; one member set, nothing written out
+t_campaign_position_choice::set_portrait(t_player_color, int)	be640e987c2e	read: the campaign editor's, where it is exact; one member set, nothing written out
+t_campaign_position_choice::set_text(const std::string &)	a8440779ca17	read: the campaign editor's, where it is exact; one member set, nothing written out
 t_campaign_position_choice::t_campaign_position_choice()	da51565b7ac7	new in Complete, read without 2002
+t_campaign_position_choice::write(std::streambuf &) const	8f4c59c4516f	read: the campaign editor's, where it is exact; it asks the getters of the class for every field, nothing written out

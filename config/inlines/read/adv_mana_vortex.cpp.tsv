@@ -1,6 +1,6 @@
 # Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
 name	hash	note
-t_adv_mana_vortex::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	dbbd6c7e4c81	every distance accounted for: the array is hero_array (its bucket puts it behind all others); Complete: ok_dialog has one parameter more (4 times 2) and the constructor of the dialog too (4; one parameter by its name in 2002); exact with both; compiled so: equal
+t_adv_mana_vortex::activate_trigger(t_army *, const t_adv_map_point &, t_direction, t_adventure_frame *)	35f2a4177af4	read again: the text is as it was read, only a declaration that it uses has changed; before: every distance accounted for: the array is hero_array (its bucket puts it behind all others); Complete: ok_dialog has one parameter more (4 times 2) and the constructor of the dialog too (4; one parameter by its name in 2002); exact with both; compiled so: equal
 t_adv_mana_vortex::get_version() const	e8bbd2f875d0	equal to 2002
 t_adv_mana_vortex::process_new_day()	eda3cf58491b	equal to 2002
 t_adv_mana_vortex::read(std::streambuf &, const t_qualified_adv_object_type &, int)	5bedeb87722b	equal to 2002

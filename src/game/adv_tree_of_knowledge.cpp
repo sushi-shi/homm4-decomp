@@ -41,6 +41,9 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 	bool                 has_buyer = false;
 	bool                 has_learner = false;
 	bool                 are_dead = true;
+#if HOMM4_FIX_BUGS
+	bool                 has_heroes = false;
+#endif
 	t_creature_array&    creatures = army->get_creatures();
 	t_player*            player = army->get_owner();
 	t_hero*              hero;
@@ -51,6 +54,9 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 		hero = creatures[i].get_hero();
 		if (hero == 0)
 			continue;
+#if HOMM4_FIX_BUGS
+		has_heroes = true;
+#endif
 		if (hero->is_dead())
 			continue;
 		are_dead = false;
@@ -82,6 +88,10 @@ void t_adv_tree_of_knowledge::activate_trigger(t_army* army, t_adv_map_point con
 		text = get_text("heroes_dead");
 		if (text == "")
 			text = k_text_dead_heroes_ineligible;
+#if HOMM4_FIX_BUGS
+		if (!has_heroes)
+			text = get_text("no_heroes");
+#endif
 		ok_dialog(text, get_dialog_bottom(point));
 		play_music(music);
 		return;

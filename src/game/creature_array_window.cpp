@@ -788,7 +788,11 @@ bool t_creature_array_window::split_dialog(t_drag_creature* drag, int slot, int 
 		// Retail bug: this is the slot in this window, not the one in the window that they go back
 		// to (source_slot). In the other army they come to the opposite place. If other creatures
 		// stand there, those that go back are lost. Inside of one army nothing changes at all.
+#if HOMM4_FIX_BUGS
+		source->add(creatures, source_slot, other_cost, m_windows[slot].m_transfer_charge);
+#else
 		source->add(creatures, slot, other_cost, m_windows[slot].m_transfer_charge);
+#endif
 		m_army->remove(-moved, slot);
 	}
 	source->update();

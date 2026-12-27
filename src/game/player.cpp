@@ -388,6 +388,12 @@ t_player::t_creature_stack_set t_player::build_creature_stack_set() const
 
 	for (t_caravan_set::const_iterator caravan = m_caravans.begin(); caravan != caravan_end; ++caravan)
 		add_creature_stacks_to_set(**caravan, stacks);
+#if HOMM4_FIX_BUGS
+	t_sanctuary_list::const_iterator sanctuary_end = m_sanctuaries.end();
+
+	for (t_sanctuary_list::const_iterator sanctuary = m_sanctuaries.begin(); sanctuary != sanctuary_end; ++sanctuary)
+		add_creature_stacks_to_set(**sanctuary, stacks);
+#endif
 	return stacks;
 }
 

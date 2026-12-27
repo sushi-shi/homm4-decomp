@@ -152,8 +152,13 @@ bool t_text_edit_window::key_press(char character)
 		release_keyboard_focus();
 		return false;
 	}
+#if HOMM4_FIX_BUGS
+	if (static_cast<unsigned char>(character) < ' ')
+		return true;
+#else
 	if (character < ' ')
 		return true;
+#endif
 
 	std::string text;
 
@@ -258,6 +263,10 @@ void t_text_edit_window::build_caret_window()
 void t_text_edit_window::on_text_change()
 {
 	m_max_rows = get_client_rect().height() / m_font->get_height();
+#if HOMM4_FIX_BUGS
+	if (m_caret_position > m_text.size())
+		m_caret_position = m_text.size();
+#endif
 	if (m_is_editing)
 		position_caret();
 }

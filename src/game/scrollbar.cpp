@@ -143,6 +143,15 @@ void t_scrollbar::set_limits(int min_value, int max_value)
 	m_max_value = max_value;
 	if (m_max_value < min_value)
 		m_max_value = min_value;
+#if HOMM4_FIX_BUGS
+	// A page of nothing gets the fifth of the new limits that init() gives, and at least one step.
+	if (m_page_size <= 0 && m_max_value > m_min_value)
+	{
+		m_page_size = (m_max_value - m_min_value) / 5;
+		if (m_page_size <= 0)
+			m_page_size = 1;
+	}
+#endif
 	set_position(m_position);
 }
 

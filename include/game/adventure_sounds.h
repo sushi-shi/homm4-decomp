@@ -42,9 +42,15 @@ enum t_dialog_sound_type
 	k_dialog_sound_quest,
 	k_dialog_sound_recruit,
 	k_dialog_sound_sanctuary,
+#if HOMM4_FIX_BUGS
+	k_dialog_sound_shipyard,
+	k_dialog_sound_shrine,
+	k_dialog_sound_sign,
+#else
 	k_dialog_sound_sign,
 	k_dialog_sound_shipyard,
 	k_dialog_sound_shrine,
+#endif
 	k_dialog_sound_stables,
 	k_dialog_sound_tavern,
 	k_dialog_sound_thieves_guild,

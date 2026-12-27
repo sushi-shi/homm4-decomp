@@ -213,6 +213,9 @@ t_cached_ptr<t_sound> t_major_type_sounds::get_major_sound(t_qualified_adv_objec
 		m_sound = default_sound;
 		result = default_sound.get();
 	}
+#if HOMM4_FIX_BUGS
+	minor_sound = m_sound;
+#endif
 	return result;
 }
 

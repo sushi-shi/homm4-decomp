@@ -204,6 +204,10 @@ void t_adv_pathfinder::activate_trigger(t_army* army, t_adv_map_point const& poi
 
 	if (player != 0 && !player->is_computer())
 		show_dialog(army, 200, k_days_in_week, point);
+#if HOMM4_FIX_BUGS
+	else
+		creatures.add_move_bonus(200, get_type(), k_days_in_week);
+#endif
 }
 
 void t_adv_pathfinder::get_bonus(t_creature_array const& army, int& amount, int& days) const

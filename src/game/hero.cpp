@@ -353,6 +353,9 @@ t_hero::t_hero(t_hero_carryover_data const& data)
 		if (bonus != 0)
 			add_bonus(stat, bonus);
 	}
+#if HOMM4_FIX_BUGS
+	update_artifact_spells();
+#endif
 }
 
 t_hero::~t_hero()
@@ -1098,11 +1101,22 @@ void t_hero::check_level(t_adventure_map const& map, t_window* window, t_adventu
 		}
 
 		int health = (get_hit_points() - get_wounds()) * 100 / get_hit_points();
+#if HOMM4_FIX_BUGS
+		bool has_health = get_wounds() < get_hit_points();
+#endif
 
 		m_level++;
 		if (skill.type != k_skill_none)
 			learn_skill(skill, player, ask);
 		set_wounds(get_hit_points() - get_hit_points() * health / 100);
+#if HOMM4_FIX_BUGS
+		// Less than one percent of health is still some.
+		if (has_health && get_wounds() >= get_hit_points())
+			set_wounds(get_hit_points() - 1);
+		// A hero who is not asked gets the new class without a message.
+		if (!ask && skill.type != k_skill_none)
+			update_class();
+#endif
 	}
 	if (player != 0 && player->has_max_level() && m_experience > get_experience(player->get_max_level()))
 	{
@@ -2560,7 +2574,11 @@ void t_hero::execute_script(t_hero_scriptable_event event_type, t_script_context
 	if (t_abstract_script_action::pending_removal())
 	{
 		t_abstract_script_action::clear_removal();
+#if HOMM4_FIX_BUGS
+		m_built_in_events[event_type] = new t_ownable_built_in_event;
+#else
 		event = new t_ownable_built_in_event;
+#endif
 	}
 }
 

@@ -46,6 +46,10 @@ void t_script_build_building::execute(t_script_context_town const& context,
 		assert(false);
 		return;
 	}
+#if HOMM4_FIX_BUGS
+	if (town->has(get_building()))
+		return;
+#endif
 	town->create_building(get_building());
 }
 

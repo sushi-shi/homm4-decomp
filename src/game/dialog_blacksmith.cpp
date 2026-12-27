@@ -421,6 +421,9 @@ void t_dialog_blacksmith::creature_double_click(t_creature_array_window* window,
 		return;
 	}
 	m_army_was_shown = true;
+#if HOMM4_FIX_BUGS
+	m_creature_window->update();
+#endif
 	m_selected_slot = m_creature_window->get_selected_slot();
 	t_creature_array* army = m_creature_window->get_army();
 

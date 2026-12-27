@@ -393,8 +393,17 @@ void t_sea_sanctuary::dump_visitors()
 	army = new t_army(this);
 	army->set_boat_type(army->get_creatures().get_leader().get_alignment());
 	army->set_owner(get_owner_number());
+#if HOMM4_FIX_BUGS
+	// Without a free cell they stay inside, as in the sanctuary on land.
+	if (!find_adjacent_space(point, *army))
+	{
+		swap_creatures(*army);
+		return;
+	}
+#else
 	if (!find_adjacent_space(point, *army))
 		return;
+#endif
 	army->place(*m_map, point);
 	set_owner(-1);
 	get_adventure_frame()->select_army(army);

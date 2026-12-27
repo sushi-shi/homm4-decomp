@@ -30,6 +30,12 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Dead heroes at school | Visit a [Magic University](../src/game/magic_university.cpp), a [Witch's Hut](../src/game/beastmaster_hut.cpp) or a town's [seminary](../src/game/seminary_window.cpp) with a dead hero in the army. | The dead hero is offered a skill beside the living ones, and a dead hero of the computer learns. | Only the living learn. |
 | Healing on the map | Cast Heal or a spell like it on the [adventure map](../src/game/adventure_spell.cpp) when only a dead hero has wounds. | Takes the spell points and heals nobody. | Says that there is nobody to heal. |
 | Visions twice | Cast [Visions](../src/game/adventure_spell.cpp) a second time on the same day. | Takes the spell points for nothing. | Refuses, as Pathfinding does. |
+| Spells of worn artifacts | Take a hero who wears a spell book or a scroll into the next map of a campaign ([t_hero](../src/game/hero.cpp)). | The spells are missing until the hero puts something on or takes something off. | They are there from the start. |
+| Level with a last breath | Let a hero gain a level after a fight that left less than one percent of the hit points ([check_level](../src/game/hero.cpp)). | The hero has no health left: not dead, but in no fight until the next day. | Keeps one hit point. |
+| Class of a hero who is not asked | Let a hero of the computer gain levels until the skills fit an advanced class ([check_level](../src/game/hero.cpp)). | The hero keeps the first class and goes without what the new one gives, until a school or an altar is visited. | Gets the class with the skill. The computer's heroes get a little stronger by it. |
+| Hero's event that removes itself | Give a hero an event with the action that removes the event, and fight twice ([execute_script](../src/game/hero.cpp)). | Only a copy of the pointer is replaced, so the event runs again. | The hero's own event is replaced. |
+| Heroes in a sanctuary | Win a map of a campaign while a hero waits in a [sanctuary](../src/game/player.cpp). | The hero does not go along to the next map. | Goes along like those in towns and garrisons. |
+| Building twice | Let a script [build](../src/game/script_build_building.cpp) a building that the town has. | The waiting creatures of a dwelling are replaced by half a week's growth, and an academy, grove, arena or training grounds can be used again. | Nothing happens. |
 
 ## Armies and computer players
 
@@ -38,6 +44,7 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Dead heroes in an army | Look at the attack, defense and speed of creatures in an army whose hero with Tactics or a fitting artifact is dead ([creature.cpp](../src/game/creature.cpp)). | The window still counts the bonus, which the fight will not give. | Counts living heroes only. |
 | Dead hero's alignment | Keep a dead hero of another alignment in an army ([get_morale](../src/game/creature_array.cpp)). | The dead hero still lowers the morale of the others, in combat too. | Does not count. Morale in combat can differ, the number of random draws does not. |
 | Dead hero's eyes | Hide an army from one whose only hero with Scouting is dead ([get_anti_stealth_level](../src/game/creature_array.cpp)). | The dead hero still sees it. | Does not. |
+| Lodges and camps | Let an army of the computer visit a Winter Lodge or another [place that teaches a ground](../src/game/adv_move_booster.cpp). | Only the dialog of a human adds the 200 points of movement. | The computer's army gets them, too. |
 
 ## Battles
 
@@ -71,6 +78,12 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Teleporter | Scroll the list of exits of a [teleporter](../src/game/dialog_teleporter_entrance.cpp), a ferry or a gateway and cancel. | Sends the army to the exit above the first one shown. | Sends it nowhere. |
 | Scripts: division | Use `/`, `%` or a negative sign in a [script](../src/game/script_arithmetic_expression.cpp). | `7 / 2` is 2 and `1 / 2` is 1, `x % 2` is 2 or 1, `-x` is 1 or 0, and a division by 0 ends the game. | Divides, with 1 in place of a divisor 0, and negates. Maps whose scripts were tried out with the old results behave differently. |
 | Scripts: combat | Give a combat [script](../src/game/script_combat.cpp) an action for victory and one for defeat. | Runs the action for defeat whoever wins. | Runs the one that fits. A map that put its reward under defeat on purpose gives it only after a defeat. |
+| Sea chest | Find an artifact in a [sea chest](../src/game/adv_sea_chest.cpp). | "You find Ring of Speed inside": the name comes without its article. | With the article, as in the other chests. |
+| Abandoned mine | Let an army of the computer without a hero clear an [abandoned mine](../src/game/adv_abandoned_mine.cpp). | The human at the computer reads that the army has no hero. | Only the army's own player reads it. |
+| Tree of Knowledge | Visit a [Tree of Knowledge](../src/game/adv_tree_of_knowledge.cpp) without a hero. | Says that dead heroes are ineligible. | Shows the text for an army without heroes, which the game has. |
+| Signs, shipyards and shrines | Visit a sign, a shipyard, a ferry or a shrine ([adventure_sounds.h](../include/game/adventure_sounds.h)). | Each plays the sound of another. | Each plays its own. |
+| Mines to the left and right | Listen to mines of one kind that look to different sides ([adventure_sounds.cpp](../src/game/adventure_sounds.cpp)). | The side that is asked for first is heard once and then stays silent. | Both are heard. |
+| Sea sanctuary | Fail to pay for a full [sea sanctuary](../src/game/sanctuary.cpp) with no free water beside it. | The guests are lost. | They stay inside, as in the sanctuary on land. |
 
 ## Interface
 
@@ -85,6 +98,13 @@ Nobody has played these fixes yet. Each one was read against the callers of its 
 | Campaign without a text | Press Pause or Replay in the window of a scenario that has no text ([dialog_campaign.cpp](../src/game/dialog_campaign.cpp)). | Asks a text window that was never made, and the program ends. | Pauses and replays the voice alone. |
 | Folder without maps | Open the list of maps on a folder that holds only folders and press the button to go on ([new_map_dialog.cpp](../src/game/new_map_dialog.cpp)). | Takes the folder for a map and crashes. | Does nothing. |
 | Teams of the options window | Open the options of a new map ([new_map_options_dialog.cpp](../src/game/new_map_options_dialog.cpp)). | Two loops also look at the gray of no player, behind the arrays of the map's header. | They stop at the last color. |
+| Movement after digging | Dig with an army and look at the [list of armies](../src/game/adventure_frame.cpp). | The list still shows the movement from before. | Shows that none is left. |
+| Spell book key | Press the key of the spell book with a creature selected that casts nothing ([spellbook_click](../src/game/adventure_frame.cpp)). | Opens an empty book. | Does nothing, like the button. |
+| Split dialog, back | Drag creatures onto the same kind in another army and move the slider so that some go back ([creature_array_window.cpp](../src/game/creature_array_window.cpp)). | They go to the place of that number in the other army. If other creatures stand there, they are lost. | They go back to the stack that they came from. |
+| Blacksmith after a dismissal | Open the army from a [blacksmith](../src/game/dialog_blacksmith.cpp), dismiss the selected stack and buy. | The stack still stands in the blacksmith's row, and the gold is spent for nothing. | The row is drawn anew. |
+| Scrollbars of short lists | Click beside the thumb in the list of saved games, the quest log, the backpack or another list that began empty ([set_limits](../src/game/scrollbar.cpp)). | A page is 0 lines, and the click does nothing. | A page is a fifth of the list, at least one line. |
+| Letters with accents | Type a letter above 127 into a [text field](../src/game/text_edit_window.cpp). | It counts as less than a space and is dropped. | It is typed. |
+| Caret behind the text | Type a name in the tavern and choose another hero ([on_text_change](../src/game/text_edit_window.cpp)). | The caret stands behind the shorter text, and backspace does nothing at first. | The caret goes to the end of the text. |
 
 ## Network
 

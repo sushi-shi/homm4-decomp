@@ -1258,6 +1258,9 @@ void t_adventure_frame::dig()
 	}
 	army->expend_all_movement();
 	refresh_path();
+#if HOMM4_FIX_BUGS
+	update_armies();
+#endif
 
 	int                 number = random(2);
 	t_adventure_object* hole = new t_stationary_adventure_object(k_dig_holes[number]);
@@ -1327,6 +1330,10 @@ void t_adventure_frame::spellbook_click(t_button* button)
 
 	if (slot < 0)
 		return;
+#if HOMM4_FIX_BUGS
+	if (!(*army)[slot].can_cast_spells())
+		return;
+#endif
 
 	t_counted_ptr<t_spellbook_window> window;
 

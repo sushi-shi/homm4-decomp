@@ -62,7 +62,11 @@ void t_adv_sea_chest::activate_trigger(t_army* army, t_adv_map_point const& poin
 			text = get_text("Artifact");
 			// Retail bug: the name comes without its article, unlike in the other chests: "you
 			// find Ring of Speed inside".
+#if HOMM4_FIX_BUGS
+			text = replace_keywords(text, "%an_artifact", artifact.get_name(true));
+#else
 			text = replace_keywords(text, "%an_artifact", artifact.get_name(false));
+#endif
 			dialog->set_text(text);
 			icon_window = new t_bitmap_layer_cache_window(icon, t_screen_point(0, 0), dialog, false);
 			icon_window->set_help_balloon_text(artifact.get_name(false));

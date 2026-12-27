@@ -147,7 +147,12 @@ void t_adv_abandoned_mine::visit(t_army* army, t_adventure_frame* frame, t_creat
 	if (army->get_living_hero_count() == 0)
 	{
 		mine->set_owner(-1);
+#if HOMM4_FIX_BUGS
+		if (army->is_local_human())
+			ok_dialog(mine->get_text("no_heroes"));
+#else
 		ok_dialog(mine->get_text("no_heroes"));
+#endif
 		return;
 	}
 	else

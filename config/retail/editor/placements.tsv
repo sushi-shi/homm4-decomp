@@ -836,6 +836,7 @@ rva	size	kind	name	unit	evidence
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_highlight_subimage@?%c:\work\campaign_editor\abstract_adv_actor.cpp@@@@QAE@XZ	-	referent
 0x222e0	0xd	function	??1?$t_owned_ptr@Vt_metatile_map@@@@QAE@XZ	-	referent
 0x222f0	0xb	function	??0?$t_owned_ptr@Vt_adv_object_flag@@@@QAE@V?$auto_ptr@Vt_adv_object_flag@@@std@@@Z	-	body
+0x222f0	0xb	function	??0?$t_owned_ptr@Vt_editor_artifact@@@@QAE@V?$auto_ptr@Vt_editor_artifact@@@std@@@Z	-	body
 0x222f0	0xb	function	??0?$t_owned_ptr@Vt_editor_script_action@@@@QAE@V?$auto_ptr@Vt_editor_script_action@@@std@@@Z	-	body
 0x222f0	0xb	function	??0?$t_owned_ptr@Vt_editor_script_boolean_expression@@@@QAE@V?$auto_ptr@Vt_editor_script_boolean_expression@@@std@@@Z	-	body
 0x22300	0x1e	function	??_G?$t_mfc_dib_section@G@@UAEPAXI@Z	-	referent
@@ -3404,10 +3405,14 @@ rva	size	kind	name	unit	evidence
 0xec880	0xee	function	??8@YI_NABVt_editor_triggerable_event@@0@Z	-	body
 0xec970	0x152	function	??8@YI_NABV?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@0@Z	-	body
 0xed0e0	0x12	function	??0CListBox@@QAE@XZ	-	referent
+0xee590	0x1b	function	?get_artifact@t_editor_obelisk_reward@@QBE?AV?$t_polymorphic_copy_on_write_ptr@Vt_editor_artifact@@V?$t_cloner@Vt_editor_artifact@@@@@@XZ	-	body
+0xeeed0	0x46	function	??0t_editor_obelisk_reward@@QAE@V?$t_polymorphic_copy_on_write_ptr@Vt_editor_artifact@@V?$t_cloner@Vt_editor_artifact@@@@@@K@Z	-	body
+0xeef20	0x2d	function	??1t_editor_obelisk_reward@@QAE@XZ	-	body
 0xf27a0	0x1e	function	??_GCCheckListBox@@UAEPAXI@Z	-	referent
 0xf27a0	0x1e	function	??_Gt_disabled_check_listbox@@UAEPAXI@Z	-	referent
 0xf4260	0x7	function	??_F?$t_owned_ptr@Vt_editor_army_stack@@@@QAEXXZ	-	referent
 0xf6600	0x16	function	??0?$auto_ptr@Vt_adv_object_image_24@@@std@@QAE@ABV01@@Z	-	body
+0xf6600	0x16	function	??0?$auto_ptr@Vt_editor_artifact@@@std@@QAE@ABV01@@Z	-	body
 0xf6600	0x16	function	??0?$auto_ptr@Vt_editor_script_action@@@std@@QAE@ABV01@@Z	-	body
 0xf6620	0x5d	function	?set@?$bitset@$05@std@@QAEAAV12@I_N@Z	-	body
 0xf6680	0x15	function	?any@?$bitset@$01@std@@QBE_NXZ	-	body
@@ -3442,6 +3447,8 @@ rva	size	kind	name	unit	evidence
 0xf72c0	0x4e	function	??1t_editor_discrete_event@@QAE@XZ	-	body
 0xf78c0	0x12	function	?_Tidy@?$bitset@$05@std@@AAEXK@Z	-	body
 0xf78e0	0xdc	function	?_Xran@?$bitset@$05@std@@ABEXXZ	-	referent
+0xf79c0	0x56	function	?insert@?$list@Vt_editor_obelisk_reward@@V?$allocator@Vt_editor_obelisk_reward@@@std@@@std@@QAE?AViterator@12@V312@ABVt_editor_obelisk_reward@@@Z	-	body
+0xf7a20	0x5a	function	?erase@?$list@Vt_editor_obelisk_reward@@V?$allocator@Vt_editor_obelisk_reward@@@std@@@std@@QAE?AViterator@12@V312@0@Z	-	referent
 0xf7a80	0x25	function	?_Tidy@?$bitset@$0LM@@std@@AAEXK@Z	-	body
 0xf7ab0	0xdc	function	?_Xran@?$bitset@$0CE@@std@@ABEXXZ	-	referent
 0xf7b90	0xe	function	?begin@?$_Tree@HU?$pair@$$CBHH@std@@U_Kfn@?$map@HHU?$less@H@std@@V?$allocator@H@2@@2@U?$less@H@2@V?$allocator@H@2@@std@@QAE?AViterator@12@XZ	-	body
@@ -3474,12 +3481,17 @@ rva	size	kind	name	unit	evidence
 0xfa330	0x9	function	??0?$t_counted_ptr@Vt_abstract_cache_base@@@@QAE@XZ	-	body
 0xfa330	0x9	function	??0?$t_counted_ptr@Vt_abstract_resource_file@@@@QAE@XZ	-	body
 0xfa330	0x9	function	??0?$t_counted_ptr@Vt_obstacle_brush_layer_map@@@@QAE@XZ	-	body
+0xfa340	0x93	function	??0?$t_polymorphic_copy_on_write_ptr@Vt_editor_artifact@@V?$t_cloner@Vt_editor_artifact@@@@@@QAE@V?$auto_ptr@Vt_editor_artifact@@@std@@ABV?$t_cloner@Vt_editor_artifact@@@@@Z	-	referent
 0xfa800	0x41	function	?swap@t_editor_discrete_event@@QAEXAAV1@@Z	-	body
 0xfa850	0x28	function	?swap_ranges@std@@YIPAHPAH00@Z	-	body
 0xfad00	0x167	function	??0t_editor_discrete_event@@QAE@ABV0@@Z	-	body
 0xfbab0	0x2a	function	?on_event_double_clicked@?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@MAEXXZ	-	body
 0xfc260	0x52	function	?DoDataExchange@?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@@MAEXPAVCDataExchange@@@Z	-	body
+0xfcbe0	0x22	function	?_Construct@std@@YIXPAVt_editor_obelisk_reward@@ABV2@@Z	-	body
+0xfd7b0	0xe	function	??1?$t_body@Vt_editor_artifact@@V?$t_cloner@Vt_editor_artifact@@@@@polymorphic_copy_on_write_ptr_details@@QAE@XZ	-	body
 0xfd7b0	0xe	function	??1?$t_body@Vt_editor_script_action@@V?$t_cloner@Vt_editor_script_action@@@@@polymorphic_copy_on_write_ptr_details@@QAE@XZ	-	body
+0xfe720	0xac	function	?split@?$t_polymorphic_copy_on_write_ptr@Vt_editor_artifact@@V?$t_cloner@Vt_editor_artifact@@@@@@AAEXXZ	-	body
+0xfe7d0	0x64	function	??0?$t_body@Vt_editor_artifact@@V?$t_cloner@Vt_editor_artifact@@@@@polymorphic_copy_on_write_ptr_details@@QAE@V?$auto_ptr@Vt_editor_artifact@@@std@@ABV?$t_cloner@Vt_editor_artifact@@@@@Z	-	referent
 0x1004a0	0x16	function	??0?$pair@HH@std@@QAE@ABH0@Z	-	body
 0x1004a0	0x16	function	??0?$pair@PBHPBH@std@@QAE@ABQBH0@Z	-	body
 0x1004a0	0x16	function	??0?$pair@PBV?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@PBV1@@std@@QAE@ABQBV?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@0@Z	-	body
@@ -4125,6 +4137,7 @@ rva	size	kind	name	unit	evidence
 0x15eb10	0xf	function	??0?$t_copy_on_write_ptr@V?$vector@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_ownable_continuous_event_base@@Ut_editor_ownable_continuous_event_traits@@@@@std@@@std@@@@QAE@ABV0@@Z	-	referent
 0x15eb10	0xf	function	??0?$t_copy_on_write_ptr@V?$vector@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_timed_event@@Ut_editor_ownable_timed_event_traits@@@@@std@@@std@@@@QAE@ABV0@@Z	-	referent
 0x15eb10	0xf	function	??0?$t_copy_on_write_ptr@V?$vector@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@V?$allocator@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits@@@@@std@@@std@@@@QAE@ABV0@@Z	-	referent
+0x15eb10	0xf	function	??0?$t_polymorphic_copy_on_write_ptr@Vt_editor_artifact@@V?$t_cloner@Vt_editor_artifact@@@@@@QAE@ABV0@@Z	-	referent
 0x15f880	0x15	function	_$E212	editor_army	body
 0x15f8a0	0xa	function	_$E217	editor_army	referent
 0x160790	0x19	function	??0t_read_failure@t_impl@t_editor_army@@QAE@ABV012@@Z	-	referent
@@ -5953,6 +5966,8 @@ rva	size	kind	name	unit	evidence
 0x17e7a0	0x2d	function	??_Gt_editor_obelisk@@UAEPAXI@Z	-	referent
 0x17e7d0	0x41	function	??1t_editor_obelisk@@UAE@XZ	-	referent
 0x17e820	0x8	function	?clone@t_editor_obelisk@@$4PPPPPPPM@A@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ	-	referent
+0x17ecf0	0x3e	function	?erase@?$list@Vt_editor_obelisk_reward@@V?$allocator@Vt_editor_obelisk_reward@@@std@@@std@@QAE?AViterator@12@V312@@Z	-	referent
+0x17ed30	0x20	function	_$E210	editor_obelisk_data	body
 0x17ed50	0x18	function	_$E209	editor_obelisk_marker	body
 0x17ed70	0xa	function	_$E207	editor_obelisk_marker	referent
 0x17ed80	0x43	function	??1?$t_editor_adv_object_type_registration@Vt_editor_obelisk_marker@@@@QAE@XZ	-	referent
@@ -5964,6 +5979,7 @@ rva	size	kind	name	unit	evidence
 0x17f380	0x2d	function	??_Gt_editor_obelisk_marker@@UAEPAXI@Z	-	referent
 0x17f3b0	0x4a	function	??1t_editor_obelisk_marker@@UAE@XZ	-	referent
 0x17f400	0x8	function	?clone@t_editor_obelisk_marker@@$4PPPPPPPM@A@BE?AV?$auto_ptr@Vt_abstract_adv_object@@@std@@XZ	-	referent
+0x17fd00	0x20	function	_$E210	editor_obelisk_reward	body
 0x17fd20	0x18	function	_$E209	editor_outpost	body
 0x17fd40	0xa	function	_$E207	editor_outpost	referent
 0x17fd50	0x43	function	??1?$t_editor_adv_object_type_registration@Vt_editor_outpost@@@@QAE@XZ	-	referent
@@ -6346,10 +6362,12 @@ rva	size	kind	name	unit	evidence
 0x1a42c0	0x4	function	?end@?$t_static_vector@Ut_material_range@@$06@@QAEPAUt_material_range@@XZ	-	referent
 0x1a7be0	0x13	function	??0?$auto_ptr@Vt_editor_script_action@@@std@@QAE@PAVt_editor_script_action@@@Z	-	body
 0x1a7c00	0x93	function	??0?$t_polymorphic_copy_on_write_ptr@Vt_editor_script_action@@V?$t_cloner@Vt_editor_script_action@@@@@@QAE@V?$auto_ptr@Vt_editor_script_action@@@std@@ABV?$t_cloner@Vt_editor_script_action@@@@@Z	-	referent
+0x1a7ca0	0x25	function	??1?$t_polymorphic_copy_on_write_ptr@Vt_editor_artifact@@V?$t_cloner@Vt_editor_artifact@@@@@@QAE@XZ	-	referent
 0x1a7ca0	0x25	function	??1?$t_polymorphic_copy_on_write_ptr@Vt_editor_script_action@@V?$t_cloner@Vt_editor_script_action@@@@@@QAE@XZ	-	referent
 0x1a7cd0	0xe5	function	?reset@?$t_polymorphic_copy_on_write_ptr@Vt_editor_script_action@@V?$t_cloner@Vt_editor_script_action@@@@@@QAEXV?$auto_ptr@Vt_editor_script_action@@@std@@@Z	-	body
 0x1a7dc0	0x64	function	??0?$t_body@Vt_editor_script_action@@V?$t_cloner@Vt_editor_script_action@@@@@polymorphic_copy_on_write_ptr_details@@QAE@V?$auto_ptr@Vt_editor_script_action@@@std@@ABV?$t_cloner@Vt_editor_script_action@@@@@Z	-	referent
 0x1a7e30	0x20	function	_$E210	editor_script_event	body
+0x1a7e50	0x1f	function	??R?$t_cloner@Vt_editor_artifact@@@@QBE?AV?$auto_ptr@Vt_editor_artifact@@@std@@PBVt_editor_artifact@@@Z	-	body
 0x1a7e50	0x1f	function	??R?$t_cloner@Vt_editor_script_action@@@@QBE?AV?$auto_ptr@Vt_editor_script_action@@@std@@PBVt_editor_script_action@@@Z	-	body
 0x1a7fd0	0xb1	function	?read@t_editor_script_boolean_expression@@SI?AV?$auto_ptr@Vt_editor_script_boolean_expression@@@std@@AAV?$basic_streambuf@DU?$char_traits@D@std@@@3@H@Z	-	referent
 0x1a8090	0x7f	function	?write@t_editor_script_boolean_expression@@QBE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@@Z	-	referent
@@ -6440,6 +6458,7 @@ rva	size	kind	name	unit	evidence
 0x1b5e60	0x149	function	?get_name@t_editor_stationary_adv_object@@UBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ	-	referent
 0x1b5fb0	0x20	function	_$E213	editor_stationary_adv_object	body
 0x1b6030	0x20	function	_$E211	editor_system_adv_object	body
+0x1b62c0	0x20	function	_$E210	editor_team_list	body
 0x1b6a40	0x20	function	_$E210	editor_timed_event	body
 0x1b6a60	0x18	function	_$E212	editor_town	body
 0x1b6a80	0xa	function	_$E210	editor_town	referent
@@ -7653,6 +7672,7 @@ rva	size	kind	name	unit	evidence
 0x21eb40	0x209	function	?insert@?$vector@PAVt_map_renderer@@V?$allocator@PAVt_map_renderer@@@std@@@std@@QAEXPAPAVt_map_renderer@@IABQAV3@@Z	-	body
 0x21eb40	0x209	function	?insert@?$vector@PAVt_mini_map_renderer@@V?$allocator@PAVt_mini_map_renderer@@@std@@@std@@QAEXPAPAVt_mini_map_renderer@@IABQAV3@@Z	-	body
 0x21eb40	0x209	function	?insert@?$vector@PAVt_pixel_mask_viewer@@V?$allocator@PAVt_pixel_mask_viewer@@@std@@@std@@QAEXPAPAVt_pixel_mask_viewer@@IABQAV3@@Z	-	body
+0x21eb40	0x209	function	?insert@?$vector@V?$bitset@$05@std@@V?$allocator@V?$bitset@$05@std@@@2@@std@@QAEXPAV?$bitset@$05@2@IABV32@@Z	-	body
 0x21eb40	0x209	function	?insert@?$vector@Vt_terrain_transition@@V?$allocator@Vt_terrain_transition@@@std@@@std@@QAEXPAVt_terrain_transition@@IABV3@@Z	-	body
 0x21eb40	0x209	function	?insert@?$vector@W4t_creature_ability@@V?$allocator@W4t_creature_ability@@@std@@@std@@QAEXPAW4t_creature_ability@@IABW43@@Z	-	body
 0x21eec0	0x3f	function	?_Lower_bound@std@@YIPBHPBH0ABHU?$less@H@1@PAH@Z	-	body
@@ -8889,6 +8909,7 @@ rva	size	kind	name	unit	evidence
 0x332860	0x0	data	_k_winds_of_war_creatures	creature_traits	referent
 0x332870	0x0	data	__real@8@3ffbccccccccccccd000	-	referent
 0x332878	0x0	data	_k_creature_keywords	creature_type	referent
+0x332ad8	0x0	data	?k_default_obelisk_artifact@@3QBW4t_artifact_type@@B	-	referent
 0x332b08	0x0	data	?npos@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@2IB	-	referent
 0x332b0c	0x0	data	?_C@?1??_Nullstr@?$basic_string@GU?$char_traits@G@std@@V?$allocator@G@2@@std@@CAPBGXZ@4GB	-	referent
 0x332b14	0x0	data	??_7?$t_constructor_failure@Vt_dialog_template_data@@Vruntime_error@std@@@@6B@	-	referent
@@ -9392,11 +9413,13 @@ rva	size	kind	name	unit	evidence
 0x342ad4	0x0	data	??_8t_editor_obelisk@@7Bt_abstract_stationary_adv_object@@@	-	referent
 0x342adc	0x0	data	??_8t_editor_obelisk@@7Bt_editor_adv_object@@@	-	referent
 0x342ae8	0x0	data	??_7?$t_editor_adv_object_type_factory@Vt_editor_obelisk@@@@6B@	-	referent
+0x342af0	0x0	data	_k_version	editor_obelisk_data	referent
 0x342b04	0x0	data	??_7t_editor_obelisk_marker@@6Bt_abstract_adv_object@@@	-	referent
 0x342b84	0x0	data	??_7t_editor_obelisk_marker@@6Bt_editor_adv_object@@@	-	referent
 0x342ba4	0x0	data	??_8t_editor_obelisk_marker@@7Bt_abstract_stationary_adv_object@@@	-	referent
 0x342bac	0x0	data	??_8t_editor_obelisk_marker@@7Bt_editor_adv_object@@@	-	referent
 0x342bb8	0x0	data	??_7?$t_editor_adv_object_type_factory@Vt_editor_obelisk_marker@@@@6B@	-	referent
+0x342bc0	0x0	data	_k_version	editor_obelisk_reward	referent
 0x342bd4	0x0	data	??_7t_editor_outpost@@6Bt_abstract_adv_object@@@	-	referent
 0x342c54	0x0	data	??_7t_editor_outpost@@6B@	-	referent
 0x342c68	0x0	data	??_7t_editor_outpost@@6Bt_editor_adv_object@@@	-	referent
@@ -9573,6 +9596,7 @@ rva	size	kind	name	unit	evidence
 0x344a94	0x0	data	??_8t_editor_sign@@7Bt_editor_adv_object@@@	-	referent
 0x344aa0	0x0	data	??_7?$t_typed_import_text_error@Vt_editor_sign@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@6B@	-	referent
 0x344ab0	0x0	data	??_7?$t_editor_adv_object_type_factory@Vt_editor_sign@@@@6B@	-	referent
+0x344ac8	0x0	data	_k_version	editor_team_list	referent
 0x344ad8	0x0	data	_k_built_in_event_context	editor_town	referent
 0x344aec	0x0	data	??_7t_editor_town_base@@6Bt_abstract_adv_object@@@	-	referent
 0x344b6c	0x0	data	??_7t_editor_town_base@@6Bt_editor_hero_holder@@@	-	referent
@@ -15010,6 +15034,9 @@ rva	size	kind	name	unit	evidence
 0x4085c0	0x0	data	??_R0?AV?$t_editor_adv_object_type_factory@Vt_editor_obelisk@@@@@8	-	referent
 0x408608	0x0	data	??_R0?AVt_editor_obelisk_marker@@@8	-	referent
 0x408630	0x0	data	??_R0?AV?$t_editor_adv_object_type_factory@Vt_editor_obelisk_marker@@@@@8	-	referent
+0x40867c	0x0	data	??_C@_0N@GKKM@?$CFreward_name?$AA@	-	referent
+0x40868c	0x0	data	??_C@_07LIFO@?$CFamount?$AA@	-	referent
+0x408694	0x0	data	??_C@_03NMFM@?$DP?$DP?$DP?$AA@	-	referent
 0x408698	0x0	data	??_R0?AVt_editor_outpost@@@8	-	referent
 0x4086b8	0x0	data	??_R0?AV?$t_editor_adv_object_type_factory@Vt_editor_outpost@@@@@8	-	referent
 0x408700	0x0	data	??_R0?AVt_editor_ownable_garrisoned_adv_object@@@8	-	referent

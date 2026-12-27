@@ -334,6 +334,11 @@ source = "src/campaign_editor/edit_random_altar.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_shrine"
+source = "src/campaign_editor/edit_shrine.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_sign"
 source = "src/campaign_editor/edit_sign.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

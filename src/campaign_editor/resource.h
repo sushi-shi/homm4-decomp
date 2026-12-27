@@ -11,11 +11,13 @@
 
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
+#define IDD_SHRINE_PROPERTIES                        257
 #define IDD_OWNABLE_PROPERTIES                       258
 #define IDD_GATEWAY_PROPERTIES                       319
 #define IDD_DELETION_MARKER_PROPERTIES               320
 #define IDD_SIGN_PROPERTIES                          355
 #define IDD_PLACED_EVENT_TRIGGER_PROPERTIES          358
+#define IDD_RANDOM_SHRINE_PROPERTIES                 359
 #define IDD_LINKED_OBJECT_PROPERTIES                 360
 #define IDD_RANDOM_ALTAR_PROPERTIES                  361
 #define IDD_OBELISK_MARKER_PROPERTIES                364
@@ -23,6 +25,7 @@
 #define IDD_LINKED_OBJECT_LINK                       392
 #define IDD_PATROL_INFO                              400
 
+#define IDC_SPELLS                                   1017
 #define IDC_OWNER_NO_PLAYER                          1020
 #define IDC_OWNER_RED                                1021
 #define IDC_OWNER_BLUE                               1022

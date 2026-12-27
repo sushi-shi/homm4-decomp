@@ -33,7 +33,6 @@ namespace
 		DECLARE_MESSAGE_MAP()
 
 	private:
-		void enable_skills();
 
 		t_edit_adv_object_context const&       m_context;
 		t_dialog_template                      m_template;
@@ -67,29 +66,6 @@ void t_random_altar_properties_dialog::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_SKILLS, m_skill_list);
 }
 
-// The last skill that is checked cannot be taken away.
-inline void t_random_altar_properties_dialog::enable_skills()
-{
-	int count = m_skill_list.GetCount();
-	int checked_count = 0;
-	int i;
-
-	for (i = 0; i < count; i++)
-	{
-		if (m_skill_list.GetCheck(i))
-			checked_count++;
-	}
-
-	bool is_last = checked_count <= 1;
-
-	for (i = 0; i < count; i++)
-	{
-		if (is_last && m_skill_list.GetCheck(i))
-			m_skill_list.Enable(i, false);
-		else
-			m_skill_list.Enable(i, true);
-	}
-}
 
 VA(0x0052f070, 0x20a)
 BOOL t_random_altar_properties_dialog::OnInitDialog()
@@ -106,7 +82,7 @@ BOOL t_random_altar_properties_dialog::OnInitDialog()
 		m_skill_list.SetItemData(index, skill);
 		m_skill_list.SetCheck(index, m_object.is_skill_allowed(skill));
 	}
-	enable_skills();
+	on_skill_checked();
 
 	m_link_pane.reset(new t_linked_object_link_pane(this, m_object, m_context));
 	replace_dlg_item(*this, IDC_PANE, *m_link_pane);
@@ -136,10 +112,29 @@ void t_random_altar_properties_dialog::OnOK()
 	}
 }
 
+// The last skill that is checked cannot be taken away.
 VA(0x0052f390, 0x7c)
 void t_random_altar_properties_dialog::on_skill_checked()
 {
-	enable_skills();
+	int count = m_skill_list.GetCount();
+	int checked_count = 0;
+	int i;
+
+	for (i = 0; i < count; i++)
+	{
+		if (m_skill_list.GetCheck(i))
+			checked_count++;
+	}
+
+	bool is_last = checked_count <= 1;
+
+	for (i = 0; i < count; i++)
+	{
+		if (is_last && m_skill_list.GetCheck(i))
+			m_skill_list.Enable(i, false);
+		else
+			m_skill_list.Enable(i, true);
+	}
 }
 
 VA(0x0052f410, 0xbf)

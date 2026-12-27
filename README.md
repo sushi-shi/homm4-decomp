@@ -1,18 +1,14 @@
-# Heroes of Might and Magic IV Complete
+# Heroes of Might and Magic IV Complete, engine branch
 
-The C++ source of Heroes IV Complete 3.0 for Windows, English version, with
-both add-ons, The Gathering Storm and Winds of War. It was reconstructed from
-the released program. Every function compiles to the machine code of the
-original, and the [exact build](docs/exact-build.md) gives `heroes4.exe` as
-the original linker wrote it, byte for byte. That page says what the exact
-build adds to the sources; the
-[state of the work](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0)
-is on the branch of the decompilation.
+The C++ source of Heroes IV Complete 3.0 with small improvements. The game
+plays the same as the original and uses the same maps, saved games and network
+messages. Compared with the
+[original source](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0),
+this branch can fix some of the original bugs when you turn on
+[`HOMM4_FIX_BUGS`](docs/optional-fixes.md).
 
-You need your own copy of the game for the maps, graphics and sound.
-
-This branch is generated. To change something, see
-[Contributing](#contributing).
+It is a 32-bit Windows program. You need your own copy of the game for the
+maps, graphics and sound.
 
 ## Reading the source
 
@@ -23,7 +19,7 @@ This branch is generated. To change something, see
 | [src/libraries](src/libraries) | What Bink and Miles export, for their import libraries |
 | [vendor](vendor) | The libraries: zlib, [SmartHeap](vendor/smartheap-6.01/README.md) (reconstructed, like the game), and the headers of Bink and Miles |
 
-- [Errors in the original game](docs/bugs.md)
+- [Errors in the original game](docs/bugs.md) and [the ones this branch can fix](docs/optional-fixes.md)
 - [How a hero grows](docs/heroes.md)
 - [What the places on the map give](docs/places.md)
 - [What a town brings, and what it costs](docs/towns.md)
@@ -98,6 +94,7 @@ in front on `INCLUDE` and `LIB`, and leave out the two folders.
 | Option | Meaning |
 | --- | --- |
 | `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your executable. |
+| `-DHOMM4_FIX_BUGS=ON` | Fix [these bugs](docs/optional-fixes.md). |
 | `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` beside the program. |
 | `-DHOMM4_EXACT=ON` | Build [the original file, byte for byte](docs/exact-build.md). |
 
@@ -115,12 +112,15 @@ files were not tried in Developer Studio yet.
 
 ## Contributing
 
-Changes made here are overwritten by the next export. Choose the branch
-that fits:
+Send small C++ improvements and optional bug fixes to this branch, and say how
+you checked that the game still behaves the same. For example, an integer that
+becomes an enum must keep the numbers used in maps and saved games, and a
+rewritten combat loop must draw the same random numbers in the same order.
+
+Put a bug fix inside `#if HOMM4_FIX_BUGS` and add it to
+[the list](docs/optional-fixes.md). [AGENTS.md](AGENTS.md) has the rules.
 
 | Branch | What to send there |
 | --- | --- |
-| [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Corrections to this source, its comments and these pages. It also has the evidence behind each name and each function, and the tools that compare them with the original. |
-| [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
-
-Each branch is merged into the next: decomp, this one, engine.
+| [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Mistakes in the reconstruction. They reach this branch from there. |
+| [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | Nothing. It is generated from the first branch. |

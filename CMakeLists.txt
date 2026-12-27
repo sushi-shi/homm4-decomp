@@ -33,6 +33,8 @@ set(HOMM4_GAME_EXE "$ENV{HOMM4_GAME_EXE}" CACHE FILEPATH
     "Your heroes4.exe, for its pictures; empty for grey ones")
 set(HOMM4_RETAIL_DIR "${CMAKE_BINARY_DIR}/retail")
 option(HOMM4_LINK_MAP "Write heroes4.map beside the program" OFF)
+option(HOMM4_FIX_BUGS "Fix the bugs of the original that docs/optional-fixes.md lists" OFF)
+add_compile_definitions("HOMM4_FIX_BUGS=$<BOOL:${HOMM4_FIX_BUGS}>")
 
 include(cmake/heroes4.cmake)
 add_subdirectory(src)

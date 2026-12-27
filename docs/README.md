@@ -5,6 +5,7 @@ These notes follow the English Complete 3.0 for Windows.
 | Question | Where to start |
 | --- | --- |
 | Which mistakes does the original game make? | [Errors in the original game](bugs.md) |
+| Which of them can this branch fix? | [Optional fixes](optional-fixes.md) |
 | How do heroes get their class and their skills? | [How a hero grows](heroes.md) |
 | What does a place on the map give, to whom, and how often? | [What the places on the map give](places.md) |
 | How fast do creatures and money grow? | [What a town brings, and what it costs](towns.md) |

@@ -851,7 +851,7 @@ void t_main_menu::start_tutorial()
 	if (!dialog->run_modal())
 		return;
 
-	t_counted_ptr<t_adventure_map> map = read_game_file(parent, file_header, ref, 0, k_difficulty_novice, setups.begin(), 0,
+	t_counted_ptr<t_adventure_map> map = read_game_file(parent, file_header, ref, 0, k_difficulty_novice, setups.data(), 0,
 	                                                    t_counted_ptr<t_carryover_data>(), true, false);
 
 #if HOMM4_FIX_BUGS
@@ -949,7 +949,7 @@ t_counted_ptr<t_adventure_map> read_game_file(t_window* parent, t_campaign_file_
 	try
 	{
 		// The size of the map stands behind its data.
-		stream->pubseekpos(header.get_map_data_end(scenario) - 4);
+		stream->pubseekpos(header.get_map_data_end(scenario) - std::streamoff(4));
 
 		int data_size = get<int>(*stream);
 

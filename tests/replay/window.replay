@@ -1,0 +1,27 @@
+# What tests/window.cpp is told, and when.
+0 date 1766836800
+100 move 400 300
++50 click 400 300
++100 shot 1-click
++200 click 401 301
++300 right-down 10 590
++50 right-up 10 590
++1000 key-down "Left Shift"
++20 key-down A U+0041
++20 key-up A
++20 key-up "Left Shift"
++100 key-down E U+00E9
++10 key-up E
++100 key-down "Left Ctrl"
++10 key-down S
++10 key-up S
++10 key-up "Left Ctrl"
++100 key Return
++100 type "Hi 4"
++100 focus-lost
++100 focus-gained
++100 key F5
++100 click 799 599
++10 shot 2-end
++1000 key Escape
++5000 exit 3

@@ -1,0 +1,48 @@
+arguments [one two=2], time of day 1766837800, random 41
+setting 1 1024 maps\Tutorial.h4c
+folder C:\Heroes4, change 1 C:\Heroes4\GAMES
+found ./ 0
+found ../ 0
+found Test.h4s 5
+deleted 1 0
+     0 activate     key   0 at   0,  0 buttons 000 ctrl 0 shift 0; mouse   0,  0; beats 0
+   100 mouse-move   key   0 at 400,300 buttons 000 ctrl 0 shift 0; mouse 400,300; beats 1
+   150 left-down    key   0 at 400,300 buttons 100 ctrl 0 shift 0; mouse 400,300; beats 1
+   150 left-up      key   0 at 400,300 buttons 000 ctrl 0 shift 0; mouse 400,300; beats 1
+   450 mouse-move   key   0 at 401,301 buttons 000 ctrl 0 shift 0; mouse 401,301; beats 2
+   450 left-double  key   0 at 401,301 buttons 100 ctrl 0 shift 0; mouse 401,301; beats 2
+   450 left-up      key   0 at 401,301 buttons 000 ctrl 0 shift 0; mouse 401,301; beats 2
+   750 mouse-move   key   0 at  10,590 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 4
+   750 right-down   key   0 at  10,590 buttons 010 ctrl 0 shift 0; mouse  10,590; beats 4
+   800 right-up     key   0 at  10,590 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 4
+  1800 key-down     key  16 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 8
+  1820 key-down     key  65 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 8
+  1820 character    key  65 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 8
+  1840 key-up       key  65 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 8
+  1860 key-up       key  16 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 8
+  1960 key-down     key  69 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 8
+  1960 character    key 233 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 8
+  1970 key-up       key  69 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 8
+  2070 key-down     key  17 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 9
+  2080 key-down     key  83 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 9
+  2080 character    key  19 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 9
+  2090 key-up       key  83 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 9
+  2100 key-up       key  17 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 9
+  2200 key-down     key  13 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 9
+  2200 character    key  13 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 9
+  2200 key-up       key  13 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 9
+  2300 character    key  72 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 10
+  2300 character    key 105 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 10
+  2300 character    key  32 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 10
+  2300 character    key  52 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 10
+  2400 deactivate   key   0 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 10
+  2500 activate     key   0 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 11
+  2600 key-down     key 116 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 11
+  2600 key-up       key 116 at   0,  0 buttons 000 ctrl 0 shift 0; mouse  10,590; beats 11
+  2700 mouse-move   key   0 at 799,599 buttons 000 ctrl 0 shift 0; mouse 799,599; beats 11
+  2700 left-down    key   0 at 799,599 buttons 100 ctrl 0 shift 0; mouse 799,599; beats 11
+  2700 left-up      key   0 at 799,599 buttons 000 ctrl 0 shift 0; mouse 799,599; beats 11
+  3710 key-down     key  27 at   0,  0 buttons 000 ctrl 0 shift 0; mouse 799,599; beats 15
+  3710 character    key  27 at   0,  0 buttons 000 ctrl 0 shift 0; mouse 799,599; beats 15
+  3710 key-up       key  27 at   0,  0 buttons 000 ctrl 0 shift 0; mouse 799,599; beats 15
+the end at 3710, Shift is up

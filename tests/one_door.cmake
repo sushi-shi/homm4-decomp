@@ -1,0 +1,55 @@
+# The game has one door to the system: include/platform (docs/porting.md, "The rules of the interface"). This
+# script fails when a file goes around it:
+#
+#   the game, include/platform, tests     only headers of the C and C++ standard and their own
+#   src/platform/hosted                   also SDL3, FFmpeg, zlib and the files of POSIX, which Linux and the
+#                                         browser have alike
+#   all of them                           no #if that asks for a system or a compiler
+#
+# Only src/platform/linux and src/platform/web may name their system.
+#
+#   cmake -DSOURCE=<root of the tree> -P one_door.cmake
+set(standard
+  # C
+  assert.h ctype.h errno.h float.h limits.h math.h memory.h stdarg.h stddef.h stdint.h stdio.h stdlib.h string.h time.h
+  # C++
+  algorithm array bitset cassert cctype cerrno chrono cmath cstdarg cstddef cstdint cstdio cstdlib cstring ctime deque
+  exception filesystem fstream functional ios iostream iterator limits list map memory mutex new numeric optional
+  ostream queue set sstream stdexcept streambuf string strstream system_error typeinfo utility variant vector)
+set(hosted_too dirent.h fcntl.h strings.h sys/stat.h unistd.h zlib.h)
+set(hosted_folders SDL3 libavcodec libavformat libavutil libswresample)
+set(system_names "_WIN32|WIN32|_MSC_VER|__linux__|__unix__|__APPLE__|__ANDROID__|__EMSCRIPTEN__|__GNUC__|__clang__")
+
+set(problems "")
+function(check_files kind)
+  foreach(file IN LISTS ARGN)
+    file(STRINGS "${file}" lines REGEX "^[ \t]*#[ \t]*(include[ \t]*<|if|elif)")
+    file(RELATIVE_PATH name "${SOURCE}" "${file}")
+    foreach(line IN LISTS lines)
+      if(line MATCHES "#[ \t]*include[ \t]*<([^>]+)>")
+        set(header "${CMAKE_MATCH_1}")
+        string(REGEX REPLACE "/.*" "" folder "${header}")
+        if(header IN_LIST standard)
+        elseif(kind STREQUAL "hosted" AND (header IN_LIST hosted_too OR folder IN_LIST hosted_folders))
+        else()
+          string(APPEND problems "  ${name}: <${header}> is the system's own\n")
+        endif()
+      elseif(line MATCHES "(^|[^A-Za-z0-9_])(${system_names})([^A-Za-z0-9_]|$)")
+        string(APPEND problems "  ${name}: ${line}\n")
+      endif()
+    endforeach()
+  endforeach()
+  set(problems "${problems}" PARENT_SCOPE)
+endfunction()
+
+file(GLOB_RECURSE game "${SOURCE}/src/game/*.cpp" "${SOURCE}/src/game/*.h" "${SOURCE}/include/game/*.h"
+     "${SOURCE}/include/platform/*.h" "${SOURCE}/tests/*.cpp")
+file(GLOB_RECURSE hosted "${SOURCE}/src/platform/hosted/*.cpp" "${SOURCE}/src/platform/hosted/*.h")
+check_files(game ${game})
+check_files(hosted ${hosted})
+if(problems)
+  message(FATAL_ERROR "These go around include/platform (docs/porting.md, The rules of the interface):\n${problems}")
+endif()
+list(LENGTH game game_count)
+list(LENGTH hosted hosted_count)
+message(STATUS "${game_count} files of the game and ${hosted_count} of the hosted library keep to the one door")

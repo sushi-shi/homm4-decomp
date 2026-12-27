@@ -6,7 +6,6 @@
 struct platform::t_task
 {
 	host::t_task_id id;
-	unsigned long   result;
 };
 
 struct platform::t_task_signal
@@ -21,12 +20,9 @@ struct platform::t_task_lock
 	int             count;
 };
 
-platform::t_task* platform::start_task(unsigned long (*run)(void* argument), void* argument)
+platform::t_task* platform::start_task(uint32_t (*run)(void* argument), void* argument)
 {
-	t_task* task = new t_task { 0, 0 };
-
-	task->id = host::start_task([task, run, argument] { task->result = run(argument); });
-	return task;
+	return new t_task { host::start_task([run, argument] { run(argument); }) };
 }
 
 bool platform::task_is_running(t_task* task)

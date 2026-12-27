@@ -1,7 +1,9 @@
 // An event of the editor's map that happens at one moment: beside its script it gives or takes
 // materials and shows a message.
 //
-// Evidence: the class is in the type information; the names of the members are ours.
+// Evidence: the class is in the type information; the names of the members are ours. That the copy
+// constructor and the comparison were written out, with the members and not their getters, follows from
+// what the compiler copied in the events of armies and heroes.
 #ifndef EDITOR_DISCRETE_EVENT_H
 #define EDITOR_DISCRETE_EVENT_H
 
@@ -32,6 +34,10 @@ public:
 	{
 	}
 	t_editor_discrete_event(std::streambuf& stream, int version);
+	t_editor_discrete_event(t_editor_discrete_event const& other)
+		: t_editor_script_event(other), m_message(other.m_message), m_materials(other.m_materials)
+	{
+	}
 
 	void               export_text(std::ostream& stream) const;
 	t_materials const& get_materials() const
@@ -61,9 +67,18 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 
+	friend bool operator==(t_editor_discrete_event const& left, t_editor_discrete_event const& right);
+
 private:
 	std::string m_message;
 	t_materials m_materials;
 }; // SIZE(t_editor_discrete_event, 0x30)
+
+inline bool operator==(t_editor_discrete_event const& left, t_editor_discrete_event const& right)
+{
+	return static_cast<t_editor_script_event const&>(left) == static_cast<t_editor_script_event const&>(right)
+	    && left.m_message == right.m_message
+	    && left.m_materials == right.m_materials;
+}
 
 #endif

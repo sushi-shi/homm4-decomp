@@ -22,4 +22,10 @@ public:
 	bool write(std::streambuf& stream) const;
 }; // SIZE(t_editor_continuous_event, 0x14)
 
+inline bool operator==(t_editor_continuous_event const& left, t_editor_continuous_event const& right)
+{
+	return static_cast<t_editor_script_event const&>(left) == static_cast<t_editor_script_event const&>(right)
+	    && static_cast<t_editor_named_event const&>(left) == static_cast<t_editor_named_event const&>(right);
+}
+
 #endif

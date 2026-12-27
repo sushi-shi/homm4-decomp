@@ -349,6 +349,16 @@ source = "src/campaign_editor/edit_sign.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_abstract_scriptable_army"
+source = "src/campaign_editor/editor_abstract_scriptable_army.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_abstract_scriptable_hero"
+source = "src/campaign_editor/editor_abstract_scriptable_hero.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_adv_actor"
 source = "src/campaign_editor/editor_adv_actor.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -366,6 +376,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_adv_object_visitor"
 source = "src/campaign_editor/editor_adv_object_visitor.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_army_stack"
+source = "src/campaign_editor/editor_army_stack.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -391,6 +406,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_creature_dwelling"
 source = "src/campaign_editor/editor_creature_dwelling.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_creature_stack"
+source = "src/campaign_editor/editor_creature_stack.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
@@ -476,6 +496,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_random_altar"
 source = "src/campaign_editor/editor_random_altar.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_random_monster"
+source = "src/campaign_editor/editor_random_monster.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

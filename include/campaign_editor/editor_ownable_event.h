@@ -4,7 +4,8 @@
 // Evidence: the type information has the template, its four instances, the four structures of
 // traits and t_editor_ownable_continuous_event_base, through the errors of their texts and the
 // windows of their lists. The base with the players has no type information: its name is ours, and
-// so are those of the members.
+// so are those of the members. The copy constructor of the base is a function that the editor has at
+// 0x005026a0, so it was written out.
 #ifndef EDITOR_OWNABLE_EVENT_H
 #define EDITOR_OWNABLE_EVENT_H
 
@@ -26,6 +27,10 @@ public:
 	typedef std::bitset<k_event_player_type_count> t_player_type_set;
 
 	t_editor_ownable_event_base();
+	t_editor_ownable_event_base(t_editor_ownable_event_base const& other)
+		: m_players(other.m_players), m_player_types(other.m_player_types)
+	{
+	}
 	~t_editor_ownable_event_base()
 	{
 	}
@@ -54,10 +59,18 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 
+	friend bool operator==(t_editor_ownable_event_base const& left, t_editor_ownable_event_base const& right);
+
 private:
 	t_player_set      m_players;
 	t_player_type_set m_player_types;
 }; // SIZE(t_editor_ownable_event_base, 0x8)
+
+inline bool operator==(t_editor_ownable_event_base const& left, t_editor_ownable_event_base const& right)
+{
+	return left.m_players == right.m_players
+	    && left.m_player_types == right.m_player_types;
+}
 
 class t_editor_ownable_continuous_event_base : public t_editor_continuous_event
 {
@@ -84,9 +97,17 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 
+	friend bool operator==(t_editor_ownable_continuous_event_base const& left, t_editor_ownable_continuous_event_base const& right);
+
 private:
 	bool m_run_only_during_owners_turn;
 }; // SIZE(t_editor_ownable_continuous_event_base, 0x18)
+
+inline bool operator==(t_editor_ownable_continuous_event_base const& left, t_editor_ownable_continuous_event_base const& right)
+{
+	return static_cast<t_editor_continuous_event const&>(left) == static_cast<t_editor_continuous_event const&>(right)
+	    && left.m_run_only_during_owners_turn == right.m_run_only_during_owners_turn;
+}
 
 // The version that an event has in the file, and those of its two parts that belong to it.
 struct t_editor_ownable_built_in_event_traits
@@ -128,7 +149,14 @@ public:
 	}
 	t_editor_ownable_event(std::streambuf& stream);
 
+	t_editor_ownable_event const& operator=(t_editor_ownable_event const& other)
+	{
+		t_editor_ownable_event(other).swap(*this);
+		return *this;
+	}
+
 	void import_text(std::istream& stream);
+	bool read(std::streambuf& stream);
 	void swap(t_editor_ownable_event& other)
 	{
 		t_base::swap(other);
@@ -136,6 +164,13 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 };
+
+template <class t_base, class t_traits>
+inline bool operator==(t_editor_ownable_event<t_base, t_traits> const& left, t_editor_ownable_event<t_base, t_traits> const& right)
+{
+	return static_cast<t_base const&>(left) == static_cast<t_base const&>(right)
+	    && static_cast<t_editor_ownable_event_base const&>(left) == static_cast<t_editor_ownable_event_base const&>(right);
+}
 
 template <class t_base, class t_traits>
 t_editor_ownable_event<t_base, t_traits>::t_editor_ownable_event(std::streambuf& stream)
@@ -167,6 +202,20 @@ void t_editor_ownable_event<t_base, t_traits>::import_text(std::istream& stream)
 	{
 		throw t_typed_import_text_error<t_editor_ownable_event, t_base_import_error>();
 	}
+}
+
+template <class t_base, class t_traits>
+bool t_editor_ownable_event<t_base, t_traits>::read(std::streambuf& stream)
+{
+	try
+	{
+		t_editor_ownable_event(stream).swap(*this);
+	}
+	catch (t_editor_script_event::t_read_failure const&)
+	{
+		return false;
+	}
+	return true;
 }
 
 template <class t_base, class t_traits>

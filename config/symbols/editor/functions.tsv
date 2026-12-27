@@ -9814,8 +9814,8 @@ rva	tier	kind	unit	name	proof
 0x1801d0	B	inline	editor_outpost	?$t_editor_adv_object_type_factory@Vt_editor_outpost::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x180300	B	inline	editor_outpost	?$t_editor_adv_object_type_factory@Vt_editor_outpost::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x180430	A	init	editor_outpost	editor_outpost$tinit1	the table of initializers; of template statics
-0x180450	A	ordinary	editor_ownable_adv_object	t_editor_outpost::{deleting destructor}	type information: a slot of its table
-0x180460	B	ordinary	editor_ownable_adv_object	t_editor_outpost::virtual_5_at_28	type information: slot 5 of the table at offset 28; the member's name is ours
+0x180450	A	ordinary	editor_outpost	t_editor_outpost::{deleting destructor}	type information: a slot of its table
+0x180460	B	ordinary	editor_outpost	t_editor_outpost::virtual_5_at_28	type information: slot 5 of the table at offset 28; the member's name is ours
 0x180470	C	ordinary	editor_ownable_adv_object	t_editor_ownable_adv_object::{constructor or destructor}	type information: it sets the table of the class
 0x180480	C	ordinary	editor_ownable_adv_object	t_editor_playable_adv_object::{constructor or destructor}	type information: it sets the table of the class
 0x1804b0	B	ordinary	editor_ownable_adv_object	t_editor_playable_adv_object::virtual_3_at_8	type information: slot 3 of the table at offset 8; the member's name is ours
@@ -9854,11 +9854,11 @@ rva	tier	kind	unit	name	proof
 0x1815f0	-	inline	editor_ownable_garrisoned_adv_object	-	-
 0x181640	A	init	editor_ownable_garrisoned_adv_object	editor_ownable_garrisoned_adv_object$tinit1	the table of initializers; of template statics
 0x181660	A	init	editor_ownable_garrisoned_adv_object	editor_ownable_garrisoned_adv_object$tinit2	the table of initializers; of template statics
-0x181700	B	thunk	editor_ownable_scriptable_stationary_adv_object	[thunk]: t_editor_ownable_garrisoned_adv_object::virtual_1_at_48 `adjustor{8}'	a thunk: it jumps to the function at 0x180fb0
-0x181710	B	thunk	editor_ownable_scriptable_stationary_adv_object	[thunk]: t_editor_ownable_garrisoned_adv_object::virtual_3_at_48 `adjustor{8}'	a thunk: it jumps to the function at 0x181120
-0x181720	A	ordinary	editor_ownable_scriptable_stationary_adv_object	t_editor_ownable_garrisoned_adv_object::{deleting destructor}	type information: a slot of its table
-0x181730	B	ordinary	editor_ownable_scriptable_stationary_adv_object	t_editor_ownable_garrisoned_adv_object::virtual_5_at_68	type information: slot 5 of the table at offset 68; the member's name is ours
-0x181740	A	ordinary	editor_ownable_scriptable_stationary_adv_object	t_editor_ownable_garrisoned_adv_object::get_depth_offset	type information: slot 13 of the table at offset 68, which the game's t_abstract_adv_object has too
+0x181700	B	thunk	editor_ownable_garrisoned_adv_object	[thunk]: t_editor_ownable_garrisoned_adv_object::virtual_1_at_48 `adjustor{8}'	a thunk: it jumps to the function at 0x180fb0
+0x181710	B	thunk	editor_ownable_garrisoned_adv_object	[thunk]: t_editor_ownable_garrisoned_adv_object::virtual_3_at_48 `adjustor{8}'	a thunk: it jumps to the function at 0x181120
+0x181720	A	ordinary	editor_ownable_garrisoned_adv_object	t_editor_ownable_garrisoned_adv_object::{deleting destructor}	type information: a slot of its table
+0x181730	B	ordinary	editor_ownable_garrisoned_adv_object	t_editor_ownable_garrisoned_adv_object::virtual_5_at_68	type information: slot 5 of the table at offset 68; the member's name is ours
+0x181740	A	ordinary	editor_ownable_garrisoned_adv_object	t_editor_ownable_garrisoned_adv_object::get_depth_offset	type information: slot 13 of the table at offset 68, which the game's t_abstract_adv_object has too
 0x181750	-	ordinary	editor_ownable_scriptable_stationary_adv_object	-	-
 0x181940	C	inline	editor_ownable_scriptable_stationary_adv_object	t_editor_ownable_scriptable_stationary_adv_object::t_state::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
 0x181960	B	ordinary	editor_ownable_scriptable_stationary_adv_object	t_editor_ownable_scriptable_stationary_adv_object::virtual_0_at_24	type information: slot 0 of the table at offset 24; the member's name is ours
@@ -9876,9 +9876,9 @@ rva	tier	kind	unit	name	proof
 0x1820f0	A	init	editor_ownable_scriptable_stationary_adv_object_events_page	editor_ownable_scriptable_stationary_adv_object_events_page$tinit1	the table of initializers; of template statics
 0x182110	A	ordinary	editor_ownable_stationary_adv_object	t_editor_ownable_stationary_adv_object::get_depth_offset	type information: slot 13 of the table at offset 28, which the game's t_abstract_adv_object has too
 0x182120	-	ordinary	editor_ownable_stationary_adv_object	-	-
-0x182140	A	init	editor_ownable_stationary_adv_object	unit_182110$tinit1	the table of initializers; of template statics
-0x182160	B	ordinary	editor_placed_event_trigger	t_streambuf_read_failure::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x182260	C	ordinary	editor_placed_event_trigger	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
+0x182140	A	init	editor_ownable_stationary_adv_object	editor_ownable_stationary_adv_object$tinit1	the table of initializers; of template statics
+0x182160	B	ordinary	editor_patroller	t_streambuf_read_failure::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x182260	C	ordinary	editor_patroller	t_streambuf_write_failure::{constructor or destructor}	type information: it sets the table of the class
 0x182330	A	init	editor_placed_event_trigger	editor_placed_event_trigger$init1	the table of initializers
 0x182350	-	init	editor_placed_event_trigger	-	-
 0x182360	-	init	editor_placed_event_trigger	-	-

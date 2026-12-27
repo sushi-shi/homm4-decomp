@@ -121,6 +121,8 @@ template <class t_base, class t_traits>
 class t_editor_ownable_event : public t_base, public t_editor_ownable_event_base
 {
 public:
+	typedef typename t_base::t_import_error t_base_import_error;
+
 	t_editor_ownable_event()
 	{
 	}
@@ -161,9 +163,9 @@ void t_editor_ownable_event<t_base, t_traits>::import_text(std::istream& stream)
 	{
 		t_base::import_text(stream);
 	}
-	catch (typename t_base::t_import_error const&)
+	catch (t_base_import_error const&)
 	{
-		throw t_typed_import_text_error<t_editor_ownable_event, typename t_base::t_import_error>();
+		throw t_typed_import_text_error<t_editor_ownable_event, t_base_import_error>();
 	}
 }
 

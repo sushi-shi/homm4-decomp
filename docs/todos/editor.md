@@ -59,7 +59,7 @@ The order that came out of the first 15 objects:
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
 | `stdafx` (our name) | `0x637940` | 1 | 32 | 0 | 0 | 0 | 0 | 0 |
 | `listbox_with_delete_handler` (our name) | `0x5caff0` | 3 | 77 | 2 | 45 | 0 | 0 | 0 |
-| `editor_ownable_adv_object` (our name) | `0x580450` | 6 | 98 | 5 | 66 | 0 | 0 | 0 |
+| `editor_ownable_adv_object` (our name) | `0x580470` | 6 | 98 | 5 | 66 | 0 | 0 | 0 |
 | `editor_system_adv_object` (our name) | `0x5b5fd0` | 3 | 98 | 2 | 66 | 0 | 0 | 0 |
 | `focus_rect_static` (our name) | `0x5c2830` | 4 | 272 | 3 | 240 | 0 | 0 | 1 |
 | `discrete_event_properties_sheet` (our name) | `0x4dae50` | 6 | 394 | 3 | 214 | 0 | 0 | 2 |
@@ -84,7 +84,7 @@ The order that came out of the first 15 objects:
 | `edit_sign` | `0x532cf0` | 7 | 1,145 | 5 | 1,083 | 0 | 0 | 1 |
 | `editor_adv_artifact` (our name) | `0x53e330` | 13 | 1,149 | 4 | 376 | 2 | 472 | 3 |
 | `eraser_tool_options_dialog` (our name) | `0x5bf0f0` | 12 | 1,156 | 9 | 748 | 1 | 346 | 4 |
-| `editor_ownable_scriptable_stationary_adv_object` (our name) | `0x581700` | 15 | 1,190 | 11 | 1,117 | 1 | 25 | 1 |
+| `editor_ownable_scriptable_stationary_adv_object` (our name) | `0x581750` | 15 | 1,190 | 11 | 1,117 | 1 | 25 | 1 |
 | `new_map_dialog` (our name) | `0x5fff90` | 18 | 1,196 | 8 | 946 | 1 | 88 | 3 |
 | `edit_obelisk_marker` | `0x527f60` | 9 | 1,208 | 7 | 1,146 | 0 | 0 | 3 |
 | `editor_ownable_scriptable_stationary_adv_object_events_page` (our name) | `0x581c10` | 5 | 1,259 | 4 | 1,227 | 0 | 0 | 1 |

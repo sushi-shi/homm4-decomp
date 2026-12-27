@@ -170,12 +170,13 @@ unit_17e790	0x17e790	-	-
 editor_obelisk_marker	0x17ed50	-	ours
 unit_17f370	0x17f370	-	-
 editor_outpost	0x17fd20	-	ours
-editor_ownable_adv_object	0x180450	-	ours
+editor_ownable_adv_object	0x180470	-	ours
 editor_ownable_event	0x1804e0	-	ours
 editor_ownable_garrisoned_adv_object	0x180a90	-	ours
-editor_ownable_scriptable_stationary_adv_object	0x181700	-	ours
+editor_ownable_scriptable_stationary_adv_object	0x181750	-	ours
 editor_ownable_scriptable_stationary_adv_object_events_page	0x181c10	-	ours
 editor_ownable_stationary_adv_object	0x182110	-	ours
+editor_patroller	0x182160	-	ours
 editor_placed_event_trigger	0x182330	-	ours
 unit_182a50	0x182a50	-	-
 editor_prison	0x182ce0	-	ours

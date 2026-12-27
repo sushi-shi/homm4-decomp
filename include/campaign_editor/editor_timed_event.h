@@ -39,10 +39,20 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 
+	friend bool operator==(t_editor_timed_event const& left, t_editor_timed_event const& right);
+
 private:
 	int m_first_occurrence;    // counted from 1
 	int m_recurrence_interval; // 0 if it happens only once
 }; // SIZE(t_editor_timed_event, 0x48)
+
+inline bool operator==(t_editor_timed_event const& left, t_editor_timed_event const& right)
+{
+	return static_cast<t_editor_discrete_event const&>(left) == static_cast<t_editor_discrete_event const&>(right)
+	    && static_cast<t_editor_named_event const&>(left) == static_cast<t_editor_named_event const&>(right)
+	    && left.m_first_occurrence == right.m_first_occurrence
+	    && left.m_recurrence_interval == right.m_recurrence_interval;
+}
 
 // Of a map or a town of an old map, which has neither message nor materials.
 bool read_old_timed_event(std::streambuf& stream, t_editor_timed_event& event);

@@ -7364,12 +7364,12 @@ rva	tier	kind	unit	name	proof
 0x139d90	B	inline	edit_town	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_town_base@@$03::virtual_55	type information: slot 55 of the table; the member's name is ours
 0x139ed0	A	init	edit_town	edit_town$tinit1	the table of initializers; of template statics
 0x139ef0	A	inline	edit_town	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_town_base@@$03::{deleting destructor}	type information: a slot of its table
-0x139f10	C	inline	editor_abstract_scriptable_army	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_town_base@@$03@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x13a070	-	inline	editor_abstract_scriptable_army	-	-
-0x13a0e0	A	inline	editor_abstract_scriptable_army	std::runtime_error::{deleting destructor}	type information: a slot of its table
-0x13a100	B	inline	editor_abstract_scriptable_army	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_town_base@@$03@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x13a1b0	-	ordinary	editor_abstract_scriptable_army	-	-
-0x13a2d0	-	thunk	editor_abstract_scriptable_army	-	-
+0x139f10	C	inline	edit_town	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_town_base@@$03@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x13a070	-	inline	edit_town	-	-
+0x13a0e0	A	inline	edit_town	std::runtime_error::{deleting destructor}	type information: a slot of its table
+0x13a100	B	inline	edit_town	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_town_base@@$03@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x13a1b0	-	ordinary	edit_town	-	-
+0x13a2d0	-	thunk	edit_town	-	-
 0x13a2e0	B	ordinary	editor_abstract_scriptable_army	t_editor_army_events::t_read_failure::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
 0x13a410	C	inline	editor_abstract_scriptable_army	t_editor_army_events::t_read_failure::{constructor or destructor}	type information: it sets the table of the class
 0x13a430	-	inline	editor_abstract_scriptable_army	-	-

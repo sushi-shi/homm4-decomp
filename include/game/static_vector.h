@@ -57,6 +57,11 @@ public:
 		return begin()[index];
 	}
 
+	bool operator==(t_static_vector const& other) const
+	{
+		return std::equal(begin(), end(), other.begin());
+	}
+
 private:
 	t_type m_first;
 	char   m_rest[(t_size - 1) * sizeof(t_type)];

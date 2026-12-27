@@ -34,8 +34,15 @@ public:
 	}
 	bool write(std::streambuf& stream) const;
 
+	friend bool operator==(t_editor_named_event const& left, t_editor_named_event const& right);
+
 private:
 	std::string m_name;
 }; // SIZE(t_editor_named_event, 0x10)
+
+inline bool operator==(t_editor_named_event const& left, t_editor_named_event const& right)
+{
+	return left.m_name == right.m_name;
+}
 
 #endif

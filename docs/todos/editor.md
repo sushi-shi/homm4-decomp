@@ -188,7 +188,7 @@ The order that came out of the first 15 objects:
 | `editor_garrisoned_adv_object` (our name) | `0x5776a0` | 38 | 7,904 | 23 | 6,045 | 8 | 1,470 | 16 |
 | `editor_hero` (our name) | `0x57ace0` | 33 | 8,099 | 27 | 6,812 | 4 | 1,225 | 16 |
 | `editor_campaign` (our name) | `0x56e7d0` | 53 | 8,721 | 38 | 8,136 | 7 | 214 | 30 |
-| `editor_abstract_scriptable_army` (our name) | `0x539f10` | 41 | 8,750 | 26 | 6,650 | 10 | 1,981 | 20 |
+| `editor_abstract_scriptable_army` (our name) | `0x53a2e0` | 41 | 8,750 | 26 | 6,650 | 10 | 1,981 | 20 |
 | `editor_school_of_magic` (our name) | `0x595750` | 83 | 9,915 | 27 | 1,324 | 23 | 7,079 | 28 |
 | `editor_army` | `0x55f880` | 64 | 10,074 | 53 | 8,603 | 5 | 1,196 | 19 |
 | `editor_quest_origin_site` (our name) | `0x5835d0` | 119 | 15,678 | 69 | 12,601 | 11 | 2,187 | 37 |

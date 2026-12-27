@@ -65,7 +65,7 @@ enum t_combat_random_purpose : int
 class t_combat_random_number_generator
 {
 public:
-	t_combat_random_number_generator(long seed, t_battlefield const* battlefield);
+	t_combat_random_number_generator(i32 seed, t_battlefield const* battlefield);
 
 	// 0 to 32767. The ids are those of two creatures, 0 for none, or a row and a column.
 	int operator()(int id_1, int id_2, int purpose);
@@ -83,11 +83,11 @@ public:
 	}
 	double operator()(double maximum, int id_1, int id_2, int purpose); // 0 to the maximum, both possible
 
-	long get_seed() const
+	i32 get_seed() const
 	{
 		return m_seed;
 	}
-	void set_seed(long seed);
+	void set_seed(i32 seed);
 
 private:
 	struct t_key
@@ -107,9 +107,9 @@ private:
 	typedef std::map<t_key, int> t_counts;
 
 	t_battlefield const* m_battlefield;
-	long                 m_seed;
+	i32                  m_seed;
 	t_counts             m_counts; // how many numbers were asked for
-	std::vector<long>    m_seeds;  // after every 128 numbers
+	std::vector<i32>     m_seeds;  // after every 128 numbers
 };
 
 #endif

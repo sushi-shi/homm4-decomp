@@ -147,7 +147,7 @@ public:
 	{
 		int  size;
 		int  num_levels;
-		long terrain_random_seed;
+		i32  terrain_random_seed;
 	};
 
 	// What a new ground changes.
@@ -158,7 +158,7 @@ public:
 	};
 
 	t_abstract_adventure_map(t_params const& params);
-	t_abstract_adventure_map(int size, int num_levels, long terrain_random_seed);
+	t_abstract_adventure_map(int size, int num_levels, i32 terrain_random_seed);
 	t_abstract_adventure_map(t_abstract_adventure_map const& other);
 
 	virtual ~t_abstract_adventure_map();
@@ -214,7 +214,7 @@ public:
 	int                              get_row_start(int row) const;
 	t_screen_point                   get_screen_point(t_map_point_2d point) const;
 	int                              get_size() const;
-	long                             get_terrain_random_seed() const;
+	i32                              get_terrain_random_seed() const;
 	int                              get_vertex_row_end(int row) const;
 	int                              get_vertex_row_start(int row) const;
 	t_adventure_map_view_cell const& get_view_cell(int level, t_screen_point point) const;

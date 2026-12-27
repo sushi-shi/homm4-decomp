@@ -32,24 +32,24 @@ public:
 	virtual ~t_combat_actor();
 
 	virtual bool          blocks_movement() const;
-	virtual void          draw_shadow_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+	virtual void          draw_shadow_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
 	                                     t_screen_point const& position) const;
-	virtual void          draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap,
+	virtual void          draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap,
 	                                     t_screen_point const& position) const;
-	virtual void          draw_to(unsigned long time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
+	virtual void          draw_to(u32 time, t_screen_rect const& source, t_abstract_bitmap<unsigned short>& bitmap,
 	                              t_screen_point const& position) const;
-	virtual void          draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const;
+	virtual void          draw_to(u32 time, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& position) const;
 	virtual int           get_footprint_size() const;
 	virtual int           get_height() const;
 	virtual t_screen_rect get_rect() const;
-	virtual t_screen_rect get_rect(unsigned long time) const;
+	virtual t_screen_rect get_rect(u32 time) const;
 	virtual t_screen_rect get_shadow_rect() const;
-	virtual t_screen_rect get_shadow_rect(unsigned long time) const;
-	virtual bool          hit_test(unsigned long time, t_screen_point const& point) const;
+	virtual t_screen_rect get_shadow_rect(u32 time) const;
+	virtual bool          hit_test(u32 time, t_screen_point const& point) const;
 	virtual bool          is_animated() const;
 	virtual bool          is_permanent() const;
 	virtual bool          is_underlay() const;
-	virtual bool          needs_redrawing(unsigned long old_time, unsigned long new_time) const;
+	virtual bool          needs_redrawing(u32 old_time, u32 new_time) const;
 
 	void                               enable_shadow(bool enabled)
 	{

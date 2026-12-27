@@ -10,7 +10,7 @@ t_combat_non_blocking_message_displayer::t_combat_non_blocking_message_displayer
 {
 }
 
-void t_combat_non_blocking_message_displayer::display_action_message(t_combat_action_message const& message, unsigned long duration)
+void t_combat_non_blocking_message_displayer::display_action_message(t_combat_action_message const& message, u32 duration)
 {
 	// Retail bug: a message of higher priority than the shown one is refused, not one of
 	// lower priority. The two messages that come here, defend and wait, have the same

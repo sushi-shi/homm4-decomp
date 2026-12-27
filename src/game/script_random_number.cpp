@@ -6,10 +6,10 @@
 
 bool t_script_random_number::read_values(std::streambuf& stream)
 {
-	m_min_value = get<long>(stream);
+	m_min_value = get<i32>(stream);
 	if (m_min_value < 0)
 		return false;
-	m_max_value = get<long>(stream);
+	m_max_value = get<i32>(stream);
 	return m_max_value >= m_min_value;
 }
 
@@ -27,8 +27,8 @@ bool t_script_random_number::write(std::streambuf& stream) const
 {
 	if (!t_abstract_script_numeric_expression::write(stream))
 		return false;
-	put<long>(stream, m_min_value);
-	put<long>(stream, m_max_value);
+	put<i32>(stream, m_min_value);
+	put<i32>(stream, m_max_value);
 	return true;
 }
 

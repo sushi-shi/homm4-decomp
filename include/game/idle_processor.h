@@ -13,15 +13,15 @@ class t_idle_list;
 class t_idle_processor
 {
 public:
-	t_idle_processor(unsigned long suspend_count, unsigned long delay);
+	t_idle_processor(u32 suspend_count, u32 delay);
 	t_idle_processor(t_idle_processor const& other);
 	virtual ~t_idle_processor();
 
-	unsigned long get_delay() const
+	u32 get_delay() const
 	{
 		return m_delay;
 	}
-	unsigned long get_next_time() const
+	u32 get_next_time() const
 	{
 		return m_next_time;
 	}
@@ -32,8 +32,8 @@ public:
 	void resume_idle_processing();
 	// Calls the processor that is due next. Returns how long the caller may wait
 	// before the next call.
-	static unsigned long run();
-	void                 set_delay(unsigned long delay)
+	static u32           run();
+	void                 set_delay(u32 delay)
 	{
 		set_next_time(m_next_time - m_delay + delay);
 		m_delay = delay;
@@ -42,7 +42,7 @@ public:
 	{
 		set_next_time(m_next_time + m_delay);
 	}
-	void set_next_time(unsigned long time);
+	void set_next_time(u32 time);
 	void suspend_idle_processing();
 
 protected:
@@ -50,19 +50,19 @@ protected:
 	virtual void on_idle() = 0;
 	void         remove();
 
-	unsigned long                          m_delay;
+	u32                                    m_delay;
 	t_counted_ptr<t_idle_list>             m_active_processors; // sorted by their next times
 	t_counted_ptr<t_idle_list>             m_running_processors;
 	std::list<t_idle_processor*>::iterator m_position; // among the active ones; iterator() while it is not one of them
-	unsigned long                          m_next_time;
-	unsigned long                          m_suspend_count;
+	u32                                    m_next_time;
+	u32                                    m_suspend_count;
 };
 
 // One that is called whenever the game is idle.
 class t_idle_processor_no_delay : public t_idle_processor
 {
 public:
-	t_idle_processor_no_delay(unsigned long suspend_count);
+	t_idle_processor_no_delay(u32 suspend_count);
 	t_idle_processor_no_delay(t_idle_processor const& other);
 };
 

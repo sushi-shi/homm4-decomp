@@ -40,8 +40,8 @@ protected:
 	int                    m_drift_delay;
 	t_handler_1<t_window*> m_end_handler;
 	int                    m_duration; // what is left of it
-	unsigned long          m_last_drift_time;
-	unsigned long          m_last_time;
+	u32                    m_last_drift_time;
+	u32                    m_last_time;
 };
 
 #endif

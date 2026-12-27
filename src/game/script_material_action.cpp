@@ -17,7 +17,7 @@ bool t_script_material_action::read(std::streambuf& stream, int version)
 	if (!t_script_targeted_action<t_script_player_target>::read(stream, version))
 		return false;
 	for (t_material i = k_gold; i < k_material_count; enum_incr(i))
-		m_materials[i] = get<unsigned long>(stream);
+		m_materials[i] = get<u32>(stream);
 	return true;
 }
 
@@ -26,7 +26,7 @@ bool t_script_material_action::write(std::streambuf& stream) const
 	if (!t_script_targeted_action<t_script_player_target>::write(stream))
 		return false;
 	for (t_material i = k_gold; i < k_material_count; enum_incr(i))
-		put<unsigned long>(stream, m_materials[i]);
+		put<u32>(stream, m_materials[i]);
 	return true;
 }
 
@@ -41,7 +41,7 @@ bool t_script_take_material::read_from_map(std::streambuf& stream, int version)
 	if (!t_script_material_action::read_from_map(stream, version))
 		return false;
 	for (t_material i = k_gold; i < k_material_count; enum_incr(i))
-		m_materials[i] = -get<unsigned long>(stream);
+		m_materials[i] = -get<u32>(stream);
 	return true;
 }
 
@@ -50,7 +50,7 @@ bool t_script_give_material::read_from_map(std::streambuf& stream, int version)
 	if (!t_script_material_action::read_from_map(stream, version))
 		return false;
 	for (t_material i = k_gold; i < k_material_count; enum_incr(i))
-		m_materials[i] = get<unsigned long>(stream);
+		m_materials[i] = get<u32>(stream);
 	return true;
 }
 

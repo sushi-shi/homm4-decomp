@@ -236,7 +236,7 @@ bool t_abstract_combat_object::read_data(std::streambuf& stream, unsigned short 
 		return false;
 	m_alpha = get<unsigned char>(stream);
 	if (version == 0)
-		get<long>(stream); // a number that is no longer used
+		get<i32>(stream); // a number that is no longer used
 	m_maximum_alpha = get<unsigned char>(stream);
 	::read(stream, &m_position, sizeof(m_position));
 	return true;

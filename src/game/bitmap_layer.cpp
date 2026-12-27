@@ -1160,21 +1160,21 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<unsigned short>& dest, t_
 
 					offset += count;
 
-					static unsigned long        background;
-					static unsigned long        source_high;
-					static unsigned long        source_low;
-					static unsigned long        alpha;
-					static unsigned long        pixels;
-					static unsigned long*       dest_pair;
-					static unsigned long const* source_long;
-					static unsigned long const* alpha_long;
+					static u32                  background;
+					static u32                  source_high;
+					static u32                  source_low;
+					static u32                  alpha;
+					static u32                  pixels;
+					static u32*                 dest_pair;
+					static u32 const* source_long;
+					static u32 const* alpha_long;
 
 					int odd = count & 1;
 
 					count >>= 1;
-					alpha_long = reinterpret_cast<unsigned long const*>(alpha_ptr);
-					source_long = reinterpret_cast<unsigned long const*>(source);
-					dest_pair = reinterpret_cast<unsigned long*>(dest_ptr);
+					alpha_long = reinterpret_cast<u32 const*>(alpha_ptr);
+					source_long = reinterpret_cast<u32 const*>(source);
+					dest_pair = reinterpret_cast<u32*>(dest_ptr);
 					pixels = 0;
 
 					int pairs = count;
@@ -1579,7 +1579,7 @@ t_bitmap_layer* t_bitmap_layer_24::adjust_saturation(int saturation) const
 }
 
 // Reads in parts of 64 KB, so that the progress shows. A stream that ends early ends the reading.
-int read(std::streambuf& stream, void* data, unsigned long size, t_progress_handler* handler)
+int read(std::streambuf& stream, void* data, u32 size, t_progress_handler* handler)
 {
 	if (handler == 0)
 		return read(stream, data, size);

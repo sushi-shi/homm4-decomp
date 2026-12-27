@@ -180,7 +180,7 @@ namespace
 		if (::read(stream, signature, sizeof(signature)) != sizeof(signature)
 		    || memcmp(signature, k_signature, sizeof(signature)) != 0)
 			return false;
-		version = get<long>(stream);
+		version = get<i32>(stream);
 		return version >= k_minimum_version && version <= k_current_version;
 	}
 
@@ -438,19 +438,19 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	if (map_count <= 0)
 		return false;
 
-	std::vector<long>       map_lengths(map_count);
+	std::vector<i32>        map_lengths(map_count);
 	std::vector<t_map_info> map_info(map_count);
 	int                     i;
 
 	for (i = 0; i < map_count; i++)
-		map_lengths[i] = get<unsigned long>(stream);
+		map_lengths[i] = get<u32>(stream);
 
 	std::streampos start = stream.pubseekoff(0, std::ios::cur);
 
 	i = 0;
 	while (true)
 	{
-		std::streampos end = start + map_lengths[i];
+		std::streampos end = start + std::streamoff(map_lengths[i]);
 		t_map_info&    info = map_info[i];
 
 		info.start = start;

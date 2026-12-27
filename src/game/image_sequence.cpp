@@ -147,9 +147,9 @@ template <class t_group>
 void compute_extents(t_group const& group, std::vector<t_image_sequence_frame_info> const& frame_info,
                      t_screen_rect& frame_extent, t_screen_rect& shadow_extent)
 {
-	static unsigned long const                               k_invalid_index = std::numeric_limits<unsigned long>::max();
+	static u32 const                                         k_invalid_index = std::numeric_limits<u32>::max();
 	std::vector<t_image_sequence_frame_info>::const_iterator info;
-	unsigned long                                            index;
+	u32                                                      index;
 	t_screen_rect                                            frame_rect(0, 0, 0, 0);
 
 	for (info = frame_info.begin(); info != frame_info.end(); info++)
@@ -263,7 +263,7 @@ void t_image_sequence_base_base::duplicate_shadow(int frame_num)
 void t_image_sequence_base_base::move_frame(int from, int to)
 {
 	int           i;
-	unsigned long frame;
+	u32           frame;
 
 	assert(from >= 0 && from < get_frame_count());
 	assert(to >= 0 && to < get_frame_count());
@@ -289,7 +289,7 @@ void t_image_sequence_base_base::move_frame(int from, int to)
 void t_image_sequence_base_base::move_shadow(int from, int to)
 {
 	int           i;
-	unsigned long shadow;
+	u32           shadow;
 
 	assert(from >= 0 && from < get_frame_count());
 	assert(to >= 0 && to < get_frame_count());
@@ -359,14 +359,14 @@ void t_image_sequence_base_base::resync_frames()
 			for (j = i; j < layer_count; j++)
 			{
 				t_layer_info& layer = info[j];
-				unsigned long t_image_sequence_frame_info::*member =
+				u32           t_image_sequence_frame_info::*member =
 					layer.type == k_layer_frame ? &t_image_sequence_frame_info::frame : &t_image_sequence_frame_info::shadow;
 				std::vector<int>::iterator frame = layer.frames.begin();
 				std::vector<int>::iterator end = layer.frames.end();
 
 				for (; frame != end; frame++)
 				{
-					unsigned long& layer_num = m_frame_info_vector[*frame].*member;
+					u32& layer_num = m_frame_info_vector[*frame].*member;
 
 					assert(layer_num == j + 1);
 					layer_num--;
@@ -431,13 +431,13 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 			for (; frame != end; frame++)
 			{
 				t_image_sequence_frame_info& layers = frame_info[*frame];
-				unsigned long*               index;
+				u32*                         index;
 
 				if (info.type == k_layer_frame)
 					index = &layers.frame;
 				else
 					index = &layers.shadow;
-				if (*index != std::numeric_limits<unsigned long>::max())
+				if (*index != std::numeric_limits<u32>::max())
 					return false;
 				*index = new_frames.size();
 			}

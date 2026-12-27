@@ -2958,7 +2958,7 @@ bool t_town::read(std::streambuf& stream, t_qualified_adv_object_type const& typ
 	}
 	else
 	{
-		m_treasury_income = get<unsigned long>(stream);
+		m_treasury_income = get<u32>(stream);
 	}
 	if (version < 14)
 	{

@@ -13,7 +13,7 @@
 class t_metatile_map::t_impl
 {
 public:
-	t_impl(t_abstract_tile_map const& tile_map, long seed);
+	t_impl(t_abstract_tile_map const& tile_map, i32 seed);
 
 	t_metatile_info& get_metatile_info(t_level_map_point_2d const& metatile_point)
 	{
@@ -44,7 +44,7 @@ public:
 	};
 
 	int  compute_metatile_index(t_level_map_point_2d const& metatile_point) const;
-	void randomize_metatile_data(long seed);
+	void randomize_metatile_data(i32 seed);
 
 private:
 	int                          m_num_levels;
@@ -89,7 +89,7 @@ inline int t_metatile_map::t_impl::compute_metatile_index(t_level_map_point_2d c
 	return metatile_point.level * m_metatiles_per_level + row_data.offset + metatile_point.column;
 }
 
-t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
+t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, i32 seed)
 	: m_metatiles_per_level(0)
 {
 	int tile_row_count;
@@ -139,7 +139,7 @@ t_metatile_map::t_impl::t_impl(t_abstract_tile_map const& tile_map, long seed)
 //
 // In front of each neighbor stands a test whether it could reach the tile with any shift. With a
 // shift of 0 to 2 tiles and an edge of 2 it always can.
-void t_metatile_map::t_impl::randomize_metatile_data(long seed)
+void t_metatile_map::t_impl::randomize_metatile_data(i32 seed)
 {
 	t_random_number_generator random_number_generator(seed);
 	std::vector<int>          ordinals(m_metatiles_per_level * m_num_levels);
@@ -401,7 +401,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(long seed)
 	}
 }
 
-t_metatile_map::t_metatile_map(t_abstract_tile_map const& tile_map, long seed)
+t_metatile_map::t_metatile_map(t_abstract_tile_map const& tile_map, i32 seed)
 	: m_impl(new t_impl(tile_map, seed))
 {
 }

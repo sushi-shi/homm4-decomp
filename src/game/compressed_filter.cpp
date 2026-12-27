@@ -20,7 +20,7 @@ enum
 	k_reserved = 0xe0
 };
 
-t_deflate_filter::t_deflate_filter(std::streambuf& stream, long compression)
+t_deflate_filter::t_deflate_filter(std::streambuf& stream, i32 compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_is_open(false)
 {
 	int   level;
@@ -141,7 +141,7 @@ int t_deflate_filter::close()
 }
 
 // The lowest byte first.
-int t_deflate_filter::put(unsigned long value)
+int t_deflate_filter::put(u32 value)
 {
 	if (m_stream.sputc(value & 0xff) == traits_type::eof())
 		return -1;
@@ -293,7 +293,7 @@ void t_inflate_filter::put_back_char(char c)
 }
 
 // A stream without the two bytes of a .gz file is read as it is.
-t_inflate_filter::t_inflate_filter(std::streambuf& stream, long compression)
+t_inflate_filter::t_inflate_filter(std::streambuf& stream, i32 compression)
 	: m_stream(stream), m_buffer(new char[2 * k_buffer_size]), m_crc(crc32(0, 0, 0)), m_compression(compression),
 	  m_is_compressed(true), m_at_end(false), m_is_inflating(false), m_is_open(false)
 {

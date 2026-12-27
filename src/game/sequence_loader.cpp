@@ -26,7 +26,7 @@ void t_sequence_loader::clear()
 	m_loaded.clear();
 }
 
-unsigned long t_sequence_loader::run()
+u32 t_sequence_loader::run()
 {
 	while (!stop_requested())
 	{

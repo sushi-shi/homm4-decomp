@@ -85,11 +85,11 @@ public:
 	t_network_message(t_network_message_type type);
 
 	int           get_type(); // reads it from the message
-	unsigned long get_sender_id() const; // the number of the computer
-	void          set_sender_id(unsigned long sender_id);
+	u32           get_sender_id() const; // the number of the computer
+	void          set_sender_id(u32 sender_id);
 
 private:
-	unsigned long m_sender_id;
+	u32 m_sender_id;
 };
 
 #endif

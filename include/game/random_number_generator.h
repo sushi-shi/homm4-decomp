@@ -6,16 +6,16 @@
 class t_random_number_generator
 {
 public:
-	t_random_number_generator(long seed)
+	t_random_number_generator(i32 seed)
 		: m_seed(seed)
 	{
 	}
 
-	long get_seed() const
+	i32 get_seed() const
 	{
 		return m_seed;
 	}
-	void set_seed(long seed)
+	void set_seed(i32 seed)
 	{
 		m_seed = seed;
 	}
@@ -23,7 +23,7 @@ public:
 	// 0 to 32767
 	int operator()()
 	{
-		m_seed = m_seed * 214013L + 2531011L;
+		m_seed = m_seed * 214013 + 2531011;
 		return (m_seed >> 16) & 0x7fff;
 	}
 	// 0 to count - 1
@@ -40,7 +40,7 @@ public:
 	}
 
 private:
-	long m_seed;
+	i32 m_seed;
 };
 
 #endif

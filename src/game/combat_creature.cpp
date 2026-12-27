@@ -4308,7 +4308,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	if (place < 0)
 	{
 		t_creature_type type = t_creature_type(get<short>(stream));
-		int             number = get<unsigned long>(stream);
+		int             number = get<u32>(stream);
 
 		m_creature_stack = new t_creature(type, number);
 	}
@@ -4350,7 +4350,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	if (version < 2)
 		m_battlefield_id = m_battlefield.get_new_battlefield_id();
 	else
-		m_battlefield_id = get<unsigned long>(stream);
+		m_battlefield_id = get<u32>(stream);
 
 	read_abilities(stream, m_abilities);
 	m_is_underlay = get<unsigned char>(stream) != 0;
@@ -4381,7 +4381,7 @@ bool t_combat_creature::read(t_combat_reader& reader)
 	m_plague_checked = get<unsigned char>(stream) != 0;
 	m_poison_checked = get<unsigned char>(stream) != 0;
 	m_preferred_action = t_combat_cursor_mode(get<signed char>(stream));
-	m_retaliation_time = get<long>(stream);
+	m_retaliation_time = get<i32>(stream);
 	m_robe_blocked_damage = false;
 	m_is_selected = get<unsigned char>(stream) != 0;
 	m_selection_shadow = reader.read_abstract_object();
@@ -4479,7 +4479,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	if (place < 0)
 	{
 		put<short>(stream, get_creature_type());
-		put<unsigned long>(stream, get_original_number());
+		put<u32>(stream, get_original_number());
 	}
 	else
 		put<unsigned char>(stream, defender);
@@ -4523,7 +4523,7 @@ bool t_combat_creature::write(t_combat_writer& writer) const
 	put<unsigned char>(stream, m_plague_checked);
 	put<unsigned char>(stream, m_poison_checked);
 	put<signed char>(stream, m_preferred_action);
-	put<long>(stream, m_retaliation_time);
+	put<i32>(stream, m_retaliation_time);
 	put<unsigned char>(stream, m_is_selected);
 	writer.write(m_selection_shadow.get());
 	put<short>(stream, m_speed_bonus);

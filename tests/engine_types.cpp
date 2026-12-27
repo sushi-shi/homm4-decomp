@@ -43,7 +43,7 @@
 namespace
 {
 	// The language. A pointer to a member function has the size of its class's kind of inheritance.
-	static_assert(sizeof(bool) == 1 && sizeof(wchar_t) == 2 && sizeof(long) == 4 && sizeof(long double) == 8);
+	static_assert(sizeof(bool) == 1 && sizeof(wchar_t) == 2 && sizeof(i32) == 4 && sizeof(long double) == 8);
 	static_assert(sizeof(t_skill_type) == 4);
 	static_assert(sizeof(void (t_window::*)()) == 8 && sizeof(void (t_hero::*)()) == 12);
 

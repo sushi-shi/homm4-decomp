@@ -48,7 +48,7 @@ class t_sound_stream : public t_counted_object
 {
 public:
 	// Returns the number of bytes, which is less than size at the end.
-	virtual int read(void* data, unsigned long size) = 0;
+	virtual int read(void* data, u32 size) = 0;
 };
 
 // A sound in one of the formats that the game knows.

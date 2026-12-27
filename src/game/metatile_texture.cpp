@@ -48,7 +48,7 @@ bool t_adventure_tile_texture::write(std::streambuf& stream) const
 {
 	try
 	{
-		stream << m_data.size();
+		stream << u32(m_data.size());
 		if (::write(stream, &m_data[0], m_data.size()) != m_data.size())
 			return false;
 		for (int i = 0; i < k_adventure_tile_width; i++)
@@ -96,7 +96,7 @@ bool t_metatile_texture_24::write(std::streambuf& stream) const
 		if (!m_tiles[i].write(stream))
 			return false;
 	}
-	stream << m_palette.size();
+	stream << u32(m_palette.size());
 	if (::write(stream, m_palette.data(), m_palette.size() * sizeof(t_pixel_24)) != m_palette.size() * sizeof(t_pixel_24))
 		return false;
 	return true;

@@ -205,7 +205,7 @@ private:
 		std::vector<t_road_transition>    road_vector;
 	};
 
-	static unsigned long compute_default_visibility_data();
+	static u32 compute_default_visibility_data();
 
 	unsigned                               m_terrain : 5;
 	unsigned                               m_terrain_subtype : 1;

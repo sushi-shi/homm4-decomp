@@ -99,7 +99,7 @@ inline std::streambuf& operator>>(std::streambuf& stream, std::string& value)
 	return stream;
 }
 
-inline std::streambuf& operator>>(std::streambuf& stream, unsigned long& value)
+inline std::streambuf& operator>>(std::streambuf& stream, u32& value)
 {
 	if (read(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_read_failure();
@@ -127,12 +127,6 @@ inline std::streambuf& operator<<(std::streambuf& stream, int const& value)
 	return stream;
 }
 
-inline std::streambuf& operator<<(std::streambuf& stream, unsigned int const& value)
-{
-	if (write(stream, &value, sizeof(value)) != sizeof(value))
-		throw t_streambuf_write_failure();
-	return stream;
-}
 
 inline std::streambuf& operator<<(std::streambuf& stream, bool const& value)
 {
@@ -148,7 +142,7 @@ inline std::streambuf& operator<<(std::streambuf& stream, std::string const& val
 	return stream;
 }
 
-inline std::streambuf& operator<<(std::streambuf& stream, unsigned long const& value)
+inline std::streambuf& operator<<(std::streambuf& stream, u32 const& value)
 {
 	if (write(stream, &value, sizeof(value)) != sizeof(value))
 		throw t_streambuf_write_failure();

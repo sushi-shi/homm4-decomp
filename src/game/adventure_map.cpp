@@ -538,7 +538,7 @@ t_adventure_map::t_adventure_map()
 
 // Never read: guards_can_move. read_from_map and read set the member.
 t_adventure_map::t_adventure_map(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-                                 bool guards_can_move, long expansion)
+                                 bool guards_can_move, i32 expansion)
 {
 	initialize();
 	initialize(size, level_count, terrain_random_seed, difficulty, turn_duration, expansion);
@@ -606,7 +606,7 @@ float t_adventure_map::get_percent_explored(int team) const
 }
 
 void t_adventure_map::initialize(int size, int level_count, int terrain_random_seed, t_difficulty difficulty, int turn_duration,
-                                 long expansion)
+                                 i32 expansion)
 {
 	t_params params;
 
@@ -808,7 +808,7 @@ namespace
 {
 	bool read_objects(std::streambuf& stream, t_object_position_list& objects, t_progress_handler* handler, int version)
 	{
-		int                  count = get<unsigned long>(stream);
+		int                  count = get<u32>(stream);
 		t_level_map_point_2d position;
 		std::string          name;
 		int                  progress;
@@ -820,9 +820,9 @@ namespace
 		{
 			t_counted_ptr<t_adventure_object> object;
 
-			position.row = get<unsigned long>(stream);
-			position.column = get<unsigned long>(stream);
-			position.level = get<unsigned long>(stream);
+			position.row = get<u32>(stream);
+			position.column = get<u32>(stream);
+			position.level = get<u32>(stream);
 
 			bool is_army = get<unsigned char>(stream) != 0;
 
@@ -1467,7 +1467,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put<signed char>(stream, m_current_player);
 	put<signed char>(stream, m_local_player);
 	put<unsigned char>(stream, m_is_neutral_turn);
-	put<unsigned long>(stream, m_next_single_use_id);
+	put<u32>(stream, m_next_single_use_id);
 	put<unsigned short>(stream, m_day);
 	put<unsigned char>(stream, m_can_choose_position);
 	write_terrain_map(stream);
@@ -1594,7 +1594,7 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 			object_count++;
 	}
 	handler->increment((m_objects.size() - object_count) * k_progress_per_object);
-	put<unsigned long>(stream, object_count);
+	put<u32>(stream, object_count);
 	for (node = m_objects.begin(); node != m_objects.end(); node++)
 	{
 		if (node->object != 0)
@@ -1639,8 +1639,8 @@ void t_adventure_map::write(std::streambuf& stream, t_progress_handler* handler,
 	put_bitset(stream, m_obelisk_completed);
 	for (t_obelisk_color color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 	{
-		put<long>(stream, m_obelisk_artifact_positions[color].row);
-		put<long>(stream, m_obelisk_artifact_positions[color].column);
+		put<i32>(stream, m_obelisk_artifact_positions[color].row);
+		put<i32>(stream, m_obelisk_artifact_positions[color].column);
 		put<signed char>(stream, m_obelisk_artifact_positions[color].level);
 	}
 	put(stream, m_turn_duration);
@@ -1689,9 +1689,9 @@ bool t_adventure_map::write_adventure_object(std::streambuf& stream, t_saved_gam
 	t_adv_map_point position;
 
 	position = object->get_position();
-	put<unsigned long>(stream, position.row);
-	put<unsigned long>(stream, position.column);
-	put<unsigned long>(stream, position.level);
+	put<u32>(stream, position.row);
+	put<u32>(stream, position.column);
+	put<u32>(stream, position.level);
 	put<bool>(stream, position.on_bridge);
 	put<unsigned short>(stream, object->get_version());
 	write_adventure_global_id(stream, object->get_global_id());
@@ -1703,13 +1703,13 @@ bool t_adventure_map::write_replay_events(std::streambuf& stream) const
 {
 	unsigned int count = m_events.size();
 
-	put<unsigned long>(stream, count);
+	put<u32>(stream, count);
 
 	std::list<t_counted_ptr<t_adventure_event_base> >::const_iterator event;
 
 	for (event = m_events.begin(); event != m_events.end(); event++)
 	{
-		put<unsigned long>(stream, (*event)->get_event_type());
+		put<u32>(stream, (*event)->get_event_type());
 		if (!(*event)->write(stream))
 			return false;
 	}
@@ -1731,9 +1731,9 @@ bool t_adventure_map::read_and_place_adventure_object(std::streambuf& stream, t_
 	std::string     name;
 	unsigned int    global_id;
 
-	position.row = get<unsigned long>(stream);
-	position.column = get<unsigned long>(stream);
-	position.level = get<unsigned long>(stream);
+	position.row = get<u32>(stream);
+	position.column = get<u32>(stream);
+	position.level = get<u32>(stream);
 	if (header.version >= 5)
 		position.on_bridge = get<bool>(stream);
 	else
@@ -1882,14 +1882,14 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		m_is_neutral_turn = false;
 	else
 		m_is_neutral_turn = get<signed char>(stream) != 0;
-	m_next_single_use_id = get<unsigned long>(stream);
+	m_next_single_use_id = get<u32>(stream);
 	m_day = get<unsigned short>(stream);
 	if (header.version >= 58)
 		m_can_choose_position = get<signed char>(stream) != 0;
 	else
 		m_can_choose_position = false;
 	if (header.version == 50 || header.version == 51)
-		get<long>(stream);
+		get<i32>(stream);
 	read_terrain_map(stream, header.version);
 	read_heights(stream, handler);
 	mark_lava_rivers(*this);
@@ -1950,7 +1950,7 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 		return false;
 
 	std::string name;
-	int         object_count = get<unsigned long>(stream);
+	int         object_count = get<u32>(stream);
 	int         progress;
 
 	if (object_count > 0)
@@ -2052,15 +2052,15 @@ bool t_adventure_map::read(std::streambuf& stream, t_progress_handler* handler, 
 
 		for (color = k_obelisk_gold; color < k_obelisk_color_count; enum_incr(color))
 		{
-			m_obelisk_artifact_positions[color].row = get<long>(stream);
-			m_obelisk_artifact_positions[color].column = get<long>(stream);
+			m_obelisk_artifact_positions[color].row = get<i32>(stream);
+			m_obelisk_artifact_positions[color].column = get<i32>(stream);
 			m_obelisk_artifact_positions[color].level = get<signed char>(stream);
 		}
 	}
 	if (header.version >= 53)
 	{
-		m_turn_duration = get<unsigned long>(stream);
-		m_turn_time = get<unsigned long>(stream);
+		m_turn_duration = get<u32>(stream);
+		m_turn_time = get<u32>(stream);
 	}
 	else
 	{
@@ -2080,12 +2080,12 @@ bool t_adventure_map::read_replay_events(std::streambuf& stream)
 
 bool t_adventure_map::read_replay_events(std::streambuf& stream, int version)
 {
-	int                                   count = get<unsigned long>(stream);
+	int                                   count = get<u32>(stream);
 	t_counted_ptr<t_adventure_event_base> event;
 
 	for (int i = 0; i < count; i++)
 	{
-		int type = get<unsigned long>(stream);
+		int type = get<u32>(stream);
 
 		switch (type)
 		{
@@ -5567,8 +5567,8 @@ void t_adventure_map::send_event(t_adventure_event_base* event)
 	{
 		t_counted_ptr<t_network_message> message = new t_network_message(k_message_adventure_event);
 
-		put<unsigned long>(*message, 1);
-		put<unsigned long>(*message, event->get_event_type());
+		put<u32>(*message, 1);
+		put<u32>(*message, event->get_event_type());
 		if (!event->write(*message))
 			return;
 		get_network_manager()->send(0, message);
@@ -5997,9 +5997,9 @@ bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 	if (version < 54)
 		m_next_caravan_id = 1;
 	else
-		m_next_caravan_id = get<unsigned long>(stream);
+		m_next_caravan_id = get<u32>(stream);
 
-	unsigned int count = get<unsigned long>(stream);
+	unsigned int count = get<u32>(stream);
 
 	if (count > 0)
 	{
@@ -6030,7 +6030,7 @@ bool t_adventure_map::read_caravans(std::streambuf& stream, int version)
 bool t_adventure_map::write_caravans(std::streambuf& stream) const
 {
 	put(stream, m_next_caravan_id);
-	put<unsigned long>(stream, m_caravans.size());
+	put<u32>(stream, m_caravans.size());
 	if (!m_caravans.empty())
 	{
 		put<unsigned short>(stream, t_caravan::get_caravan_version());

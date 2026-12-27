@@ -65,8 +65,8 @@ t_map_point_3d t_play_combat_flight::advance()
 
 void t_play_combat_flight::on_idle()
 {
-	unsigned long  now = get_time();
-	unsigned long  time = get_next_time() - get_delay();
+	u32            now = get_time();
+	u32            time = get_next_time() - get_delay();
 	t_battlefield& battlefield = m_battlefield;
 
 	while (elapsed_time(now, time) >= 0)

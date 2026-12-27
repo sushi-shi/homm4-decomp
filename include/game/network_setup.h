@@ -54,7 +54,7 @@ public:
 		t_player_color      get_color() const;
 		t_toggle_button*    get_human_button() const;
 		t_text_edit_window* get_name_window() const;
-		unsigned long       get_network_id() const;
+		u32                 get_network_id() const;
 		t_toggle_button*    get_ready_button() const;
 		void                get_setup(t_player_setup& setup) const;
 		bool                is_ready() const;
@@ -70,7 +70,7 @@ public:
 		void                set_human_button_locked(bool locked);
 		void                set_name(std::string name);
 		void                set_name_dimmed(bool dimmed);
-		void                set_network_id(unsigned long id);
+		void                set_network_id(u32 id);
 		void                set_ready(bool ready);
 		void                set_ready_button_locked(bool locked);
 		void                set_taken(bool taken);
@@ -99,7 +99,7 @@ public:
 		bool                   m_is_ready;
 		bool                   m_is_visible;
 		int                    m_unknown_34; // Unused: only its place is known
-		unsigned long          m_network_id;
+		u32                    m_network_id;
 		t_text_edit_window*    m_name_window;
 		t_bitmap_layer_window* m_name_background;
 		t_toggle_button*       m_ready_button;
@@ -166,7 +166,7 @@ private:
 	void            create_text();
 	void            decrease_difficulty(t_button* button);
 	t_screen_point  find_location(std::string const& name) const;
-	t_player_panel* find_panel(unsigned long id);
+	t_player_panel* find_panel(u32 id);
 	void            guards_clicked(t_button* button);
 	void            human_clicked(int index, t_button* button);
 	void            increase_difficulty(t_button* button);
@@ -185,10 +185,10 @@ private:
 	void            receive_position_request(t_counted_ptr<t_network_message> message);
 	void            receive_ready(t_counted_ptr<t_network_message> message);
 	bool            receive_setup(t_counted_ptr<t_network_message> message_ptr);
-	void            add_player(unsigned long id);
-	void            drop_player(unsigned long id);
-	void            remove_player(unsigned long id);
-	bool            send_setup(unsigned long id);
+	void            add_player(u32 id);
+	void            drop_player(u32 id);
+	void            remove_player(u32 id);
+	bool            send_setup(u32 id);
 	void            set_difficulty(t_difficulty difficulty);
 	void            set_guards_move(bool guards_move);
 	void            set_map_header(t_map_header const& header);
@@ -211,7 +211,7 @@ private:
 	t_difficulty                         m_difficulty;
 	t_bitmap_group_window*               m_difficulty_icon;
 	t_text_window*                       m_difficulty_text;
-	unsigned long                        m_host_id;
+	u32                                  m_host_id;
 	t_button*                            m_harder_button;
 	bool                                 m_is_host;
 	bool                                 m_is_saved_game;
@@ -225,10 +225,10 @@ private:
 	std::vector<t_player_panel>          m_panels;
 	int                                  m_player_count; // of the map
 	std::vector<t_unknown_item>          m_unknown_14c; // Unused: the constructor and the destructor show these two
-	std::map<unsigned long, std::string> m_unknown_15c; // Unused
+	std::map<u32, std::string> m_unknown_15c; // Unused
 	std::vector<t_button*>               m_kick_buttons;
 	std::vector<t_text_window*>          m_player_windows; // the names of the other players
-	std::vector<unsigned long>           m_player_ids;
+	std::vector<u32>                     m_player_ids;
 	std::string                          m_unknown_19c; // Unused
 	t_player_setup                       m_player_setup[k_max_players];
 	bool                                 m_shows_address;    // of this computer, for those that shall join

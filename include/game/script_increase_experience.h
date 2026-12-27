@@ -4,7 +4,7 @@
 
 #include "script_hero_adjustment_action.h"
 
-class t_script_increase_experience : public t_script_hero_adjustment_action<unsigned long>
+class t_script_increase_experience : public t_script_hero_adjustment_action<u32>
 {
 protected:
 	virtual void add_icons(t_basic_dialog* dialog, t_counted_ptr<t_script_action_execution_context> execution) const;

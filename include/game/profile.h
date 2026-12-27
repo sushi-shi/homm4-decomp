@@ -22,21 +22,21 @@ public:
 	{
 		return m_label.c_str();
 	}
-	long get_hits() const
+	i32 get_hits() const
 	{
 		return m_hits;
 	}
-	long get_time_total() const
+	i32 get_time_total() const
 	{
 		return m_time_total;
 	}
-	void update(long time);
+	void update(i32 time);
 
 private:
 	std::string m_file_line;
 	std::string m_label;
-	long        m_hits;
-	long        m_time_total; // in milliseconds
+	i32         m_hits;
+	i32         m_time_total; // in milliseconds
 };
 
 class t_profile_timer
@@ -50,7 +50,7 @@ public:
 
 private:
 	t_profile_marker& m_marker;
-	unsigned long     m_start_time;
+	u32               m_start_time;
 	bool              m_is_running;
 };
 

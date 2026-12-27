@@ -158,10 +158,10 @@ public:
 	void                                 marketplace();
 	virtual bool                         menu_click(int item);
 	virtual void                         mouse_move(t_mouse_event const& event);
-	bool                                 net_async_drop_player(unsigned long player_id);
+	bool                                 net_async_drop_player(u32 player_id);
 	void                                 net_send_begin_turn(int player_number);
-	void                                 net_send_delta_update(unsigned long player_id, bool returns_at_once);
-	void         net_send_full_update(unsigned long player_id, bool returns_at_once); // to all with player_id 0
+	void                                 net_send_delta_update(u32 player_id, bool returns_at_once);
+	void         net_send_full_update(u32 player_id, bool returns_at_once); // to all with player_id 0
 	void         net_send_hold_updates(bool held);
 	void         net_send_player_retired(int player_number);
 	virtual void message_processed();
@@ -172,7 +172,7 @@ public:
 	void         play_win_lose_cinematic();
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 	void         process_queued_messages();
-	void         process_queued_messages(unsigned long player_id);
+	void         process_queued_messages(u32 player_id);
 	void         puzzle_window();
 	void         puzzle_window_click(t_button* button);
 	void         quest_log_click(t_button* button);
@@ -245,12 +245,12 @@ protected:
 	void        load_game();
 	void        materials_cheat();
 	void        net_adventure_event(t_counted_ptr<t_network_message> message);
-	bool        net_async_disconnected(long reason);
+	bool        net_async_disconnected(i32 reason);
 	void        net_connection_lost();
 	void        net_drop(char const* text);
-	void        net_drop_player(unsigned long player_id);
+	void        net_drop_player(u32 player_id);
 	void        net_game_over(t_counted_ptr<t_network_message> message);
-	void        net_handoff_turn(unsigned long player_id, bool returns_at_once); // to the computer of the next player
+	void        net_handoff_turn(u32 player_id, bool returns_at_once); // to the computer of the next player
 	void        net_hold_updates(t_network_message* message);
 	void        net_map_delta(t_counted_ptr<t_network_message> message);
 	void        net_map_replace(t_counted_ptr<t_network_message> message);
@@ -297,7 +297,7 @@ protected:
 private:
 	typedef std::list<t_adventure_frame_listener*>                                        t_listener_list;
 	typedef std::list<t_counted_ptr<t_network_message> >                                  t_message_list;
-	typedef std::map<unsigned long, t_message_list>                                       t_message_map;
+	typedef std::map<u32, t_message_list>                                                 t_message_map;
 	typedef std::list<t_counted_ptr<t_bitmap_layer_cache_window> >                        t_layer_window_list;
 
 	t_counted_ptr<t_adventure_map>         m_map;        // the one that is shown

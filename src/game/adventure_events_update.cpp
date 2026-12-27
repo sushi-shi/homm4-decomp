@@ -68,12 +68,12 @@ bool t_adventure_event_update::read(std::streambuf& stream, int version)
 	m_old_state->clear_buffer();
 	m_new_state->clear_buffer();
 
-	int has_old_state = get<unsigned long>(stream);
+	int has_old_state = get<u32>(stream);
 
 	if (has_old_state != 0)
 		m_old_state->read(stream);
 
-	int has_new_state = get<unsigned long>(stream);
+	int has_new_state = get<u32>(stream);
 
 	if (has_new_state != 0)
 		m_new_state->read(stream);
@@ -88,18 +88,18 @@ bool t_adventure_event_update::write(std::streambuf& stream)
 {
 	if (m_old_state.get() != 0)
 	{
-		put<unsigned long>(stream, 1);
+		put<u32>(stream, 1);
 		m_old_state->write(stream);
 	}
 	else
-		put<unsigned long>(stream, 0);
+		put<u32>(stream, 0);
 	if (m_new_state.get() != 0)
 	{
-		put<unsigned long>(stream, 1);
+		put<u32>(stream, 1);
 		m_new_state->write(stream);
 	}
 	else
-		put<unsigned long>(stream, 0);
+		put<u32>(stream, 0);
 	put(stream, m_has_new_model);
 	return t_adventure_event_base::write(stream);
 }

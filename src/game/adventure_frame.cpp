@@ -265,7 +265,7 @@ bool g_enter_down_was_pressed = false;
 
 int get_local_player_number(t_counted_ptr<t_adventure_map> map)
 {
-	unsigned long player_id = get_network_manager()->get_local_player_id();
+	u32           player_id = get_network_manager()->get_local_player_id();
 	int           count = map->get_player_count();
 	int           result = -1;
 
@@ -817,7 +817,7 @@ void t_adventure_frame::retire()
 
 	if (!next_player.is_local())
 	{
-		unsigned long player_id = player.get_network_id();
+		u32 player_id = player.get_network_id();
 
 		for (int i = 0; i < m_map->get_player_count(); i++)
 		{
@@ -3280,7 +3280,7 @@ void t_adventure_frame::replay_turn()
 	}
 }
 
-static unsigned long const k_no_sender = 0; // the messages of the connection itself
+static u32 const k_no_sender = 0; // the messages of the connection itself
 
 // The creatures of the cheat menu. Rows of command and t_creature_type: VC6 would put an array of
 // structures at a multiple of 8.
@@ -4323,7 +4323,7 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 		// it. If a player retires and the others have read that before the map comes, the sender
 		// is no player any more. Then the map waits in a list that nobody reads, and so does the
 		// game.
-		unsigned long player_id = message->get_sender_id();
+		u32 player_id = message->get_sender_id();
 
 		if (i == count)
 			player_id = m_map->get_current_player().get_network_id();
@@ -4374,14 +4374,14 @@ bool t_adventure_frame::process_message(t_counted_ptr<t_network_message> message
 	return false;
 }
 
-bool t_adventure_frame::net_async_disconnected(long reason)
+bool t_adventure_frame::net_async_disconnected(i32 reason)
 {
 	DEBUG_MESSAGE("net_async_disconnected\n");
 	net_drop(0);
 	return true;
 }
 
-bool t_adventure_frame::net_async_drop_player(unsigned long player_id)
+bool t_adventure_frame::net_async_drop_player(u32 player_id)
 {
 	if (player_id == get_network_manager()->get_local_player_id())
 		net_connection_lost();
@@ -4390,7 +4390,7 @@ bool t_adventure_frame::net_async_drop_player(unsigned long player_id)
 	return true;
 }
 
-void t_adventure_frame::process_queued_messages(unsigned long player_id)
+void t_adventure_frame::process_queued_messages(u32 player_id)
 {
 	t_message_map::iterator position = m_messages.find(player_id);
 
@@ -4447,7 +4447,7 @@ void t_adventure_frame::process_queued_messages(unsigned long player_id)
 			net_async_disconnected(get<int>(*message));
 			break;
 		case k_message_player_left:
-			net_async_drop_player(get<unsigned long>(*message));
+			net_async_drop_player(get<u32>(*message));
 			break;
 		case k_message_game_over:
 			net_game_over(message);
@@ -4540,7 +4540,7 @@ void t_adventure_frame::process_queued_messages()
 		return;
 
 	t_flag_guard  guard(is_running);
-	unsigned long player_id;
+	u32           player_id;
 
 	process_queued_messages(k_no_sender);
 	do
@@ -4561,7 +4561,7 @@ void t_adventure_frame::net_game_over(t_counted_ptr<t_network_message> message)
 	*message >> team;
 
 	t_player*                                      player = 0; // of this computer
-	unsigned long                                  player_id = get_network_manager()->get_local_player_id();
+	u32                                            player_id = get_network_manager()->get_local_player_id();
 	std::vector<t_counted_ptr<t_player> > const&   players = m_map->get_players();
 
 	for (int i = 0; i < players.size(); i++)
@@ -4668,7 +4668,7 @@ void t_adventure_frame::net_connection_lost()
 	if (m_is_out_of_game[m_map->get_current_player_number()])
 		return;
 
-	unsigned long player_id = get_network_manager()->get_local_player_id();
+	u32 player_id = get_network_manager()->get_local_player_id();
 
 	if (current_player.is_local())
 	{
@@ -4713,7 +4713,7 @@ void t_adventure_frame::net_connection_lost()
 // Retail bug: get_local_player_number gives the first player of this computer, and that can be one
 // of the computer's or one who is out of the game. If it stands before the human in the list, the
 // next human is the wrong one, nobody takes over the turn, and the game stands still.
-void t_adventure_frame::net_drop_player(unsigned long player_id)
+void t_adventure_frame::net_drop_player(u32 player_id)
 {
 	std::vector<t_counted_ptr<t_player> > const& players = m_map->get_players();
 	int                                          count = players.size();
@@ -4741,7 +4741,7 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 	t_player& current_player = m_map->get_current_player();
 
 	// Unused.
-	unsigned long this_id = get_network_manager()->get_local_player_id();
+	u32 this_id = get_network_manager()->get_local_player_id();
 
 	if (current_player.is_local())
 	{
@@ -4790,7 +4790,7 @@ void t_adventure_frame::net_drop_player(unsigned long player_id)
 		if (next == -1)
 			return;
 
-		unsigned long local_id = get_network_manager()->get_local_player_id();
+		u32 local_id = get_network_manager()->get_local_player_id();
 
 		if (m_map->get_player(next).get_network_id() == player_id)
 		{
@@ -4842,7 +4842,7 @@ void t_adventure_frame::net_send_begin_turn(int player_number)
 	}
 }
 
-void t_adventure_frame::net_send_full_update(unsigned long player_id, bool returns_at_once)
+void t_adventure_frame::net_send_full_update(u32 player_id, bool returns_at_once)
 {
 	m_map->clear_path();
 	m_map->clear_selection();
@@ -4872,7 +4872,7 @@ void t_adventure_frame::net_send_full_update(unsigned long player_id, bool retur
 
 // Retail bug: if the message cannot be sent, the window stays open and the cursor hidden. The same
 // in net_send_full_update and game_over.
-void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool returns_at_once)
+void t_adventure_frame::net_send_delta_update(u32 player_id, bool returns_at_once)
 {
 	m_map->clear_path();
 	m_map->clear_selection();
@@ -4903,7 +4903,7 @@ void t_adventure_frame::net_send_delta_update(unsigned long player_id, bool retu
 	}
 }
 
-void t_adventure_frame::net_handoff_turn(unsigned long player_id, bool returns_at_once)
+void t_adventure_frame::net_handoff_turn(u32 player_id, bool returns_at_once)
 {
 	show_player_scroll_window();
 	if (m_full_update_needed)
@@ -4948,7 +4948,7 @@ void t_adventure_frame::net_player_retired(t_network_message* message)
 
 	int           next_player_number = m_map->get_next_human_player();
 	t_player&     next_player = m_map->get_player(next_player_number);
-	unsigned long player_id = player.get_network_id();
+	u32           player_id = player.get_network_id();
 
 	for (int i = 0; i < m_map->get_player_count(); i++)
 	{
@@ -5165,7 +5165,7 @@ void t_adventure_frame::evaluate_victory_condition()
 						// this computer ran.
 						if (player.is_local())
 						{
-							unsigned long player_id = player.get_network_id();
+							u32           player_id = player.get_network_id();
 							int           next_player_number = m_map->get_next_human_player();
 							t_player&     next_player = m_map->get_player(next_player_number);
 
@@ -5184,7 +5184,7 @@ void t_adventure_frame::evaluate_victory_condition()
 						else
 						{
 							int           previous = player_number;
-							unsigned long player_id = player.get_network_id();
+							u32           player_id = player.get_network_id();
 
 							do
 							{
@@ -5411,7 +5411,7 @@ struct t_saved_player
 {
 	bool          is_computer;
 	bool          is_local;
-	unsigned long network_id;
+	u32           network_id;
 };
 
 static t_saved_player s_saved_players[k_player_color_count];

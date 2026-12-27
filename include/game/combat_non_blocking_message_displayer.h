@@ -11,7 +11,7 @@ public:
 	t_combat_non_blocking_message_displayer(t_battlefield& battlefield);
 
 	// The duration is that at the normal speed of combat animations.
-	void         display_action_message(t_combat_action_message const& message, unsigned long duration);
+	void         display_action_message(t_combat_action_message const& message, u32 duration);
 	virtual void erase_action_message();
 
 private:

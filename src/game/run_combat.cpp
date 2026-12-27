@@ -36,7 +36,7 @@ namespace
 	class t_quick_combat_response_listener : public t_network_message_processor
 	{
 	public:
-		t_quick_combat_response_listener(unsigned long player_id);
+		t_quick_combat_response_listener(u32 player_id);
 		~t_quick_combat_response_listener();
 
 		virtual bool process_message(t_counted_ptr<t_network_message> message);
@@ -57,11 +57,11 @@ namespace
 	private:
 		bool          m_response;
 		bool          m_is_finished;
-		unsigned long m_player_id;
+		u32           m_player_id;
 		bool          m_is_player_gone;
 	};
 
-	t_quick_combat_response_listener::t_quick_combat_response_listener(unsigned long player_id)
+	t_quick_combat_response_listener::t_quick_combat_response_listener(u32 player_id)
 		: m_player_id(player_id)
 	{
 		get_network_manager()->add_message_processor(this);
@@ -86,7 +86,7 @@ namespace
 				m_is_finished = true;
 				return true;
 			case k_message_player_left:
-				if (get<unsigned long>(*message) == m_player_id)
+				if (get<u32>(*message) == m_player_id)
 				{
 					m_is_player_gone = true;
 					m_response = false;

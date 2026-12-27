@@ -62,9 +62,9 @@ namespace
 			{
 			}
 
-			unsigned long red;
-			unsigned long green;
-			unsigned long blue;
+			u32 red;
+			u32 green;
+			u32 blue;
 		};
 
 		void accumulate_src_row(unsigned short const* src, int height);

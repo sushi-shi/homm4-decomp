@@ -72,7 +72,7 @@ bool t_actor::do_visible_through_obstacles() const
 	return true;
 }
 
-void t_actor::draw_shadow_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
+void t_actor::draw_shadow_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
                              t_screen_point const& point) const
 {
 	t_adv_actor_model const& model = get_model();
@@ -81,14 +81,14 @@ void t_actor::draw_shadow_to(unsigned long time, t_screen_rect const& clip, t_ab
 	                     point + m_frame_offset, k_opaque_alpha);
 }
 
-void t_actor::draw_shadow_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const
+void t_actor::draw_shadow_to(u32 time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const
 {
 	t_adv_actor_model const& model = get_model();
 
 	model.draw_shadow_to(m_action, m_direction, get_frame(time), destination, point + m_frame_offset, k_opaque_alpha);
 }
 
-void t_actor::do_draw_to(unsigned long time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
+void t_actor::do_draw_to(u32 time, t_screen_rect const& clip, t_abstract_bitmap<unsigned short>& destination,
                          t_screen_point const& point, int opacity) const
 {
 	t_adv_actor_model const& model = get_model();
@@ -97,7 +97,7 @@ void t_actor::do_draw_to(unsigned long time, t_screen_rect const& clip, t_abstra
 	              opacity);
 }
 
-void t_actor::do_draw_to(unsigned long time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const
+void t_actor::do_draw_to(u32 time, t_abstract_bitmap<unsigned short>& destination, t_screen_point const& point) const
 {
 	t_adv_actor_model const& model = get_model();
 
@@ -112,7 +112,7 @@ t_screen_rect t_actor::do_get_rect() const
 	return rect + m_frame_offset;
 }
 
-t_screen_rect t_actor::do_get_rect(unsigned long time) const
+t_screen_rect t_actor::do_get_rect(u32 time) const
 {
 	t_adv_actor_model const& model = get_model();
 	t_screen_rect            rect = model.get_rect(m_action, m_direction, get_frame(time));
@@ -128,7 +128,7 @@ t_screen_rect t_actor::get_shadow_rect() const
 	return rect + m_frame_offset;
 }
 
-t_screen_rect t_actor::get_shadow_rect(unsigned long time) const
+t_screen_rect t_actor::get_shadow_rect(u32 time) const
 {
 	t_adv_actor_model const& model = get_model();
 	t_screen_rect            rect = model.get_shadow_rect(m_action, m_direction, get_frame(time));
@@ -136,7 +136,7 @@ t_screen_rect t_actor::get_shadow_rect(unsigned long time) const
 	return rect + m_frame_offset;
 }
 
-bool t_actor::do_hit_test(unsigned long time, t_screen_point const& point) const
+bool t_actor::do_hit_test(u32 time, t_screen_point const& point) const
 {
 	t_adv_actor_model const& model = get_model();
 
@@ -145,13 +145,13 @@ bool t_actor::do_hit_test(unsigned long time, t_screen_point const& point) const
 	return model.hit_test(m_action, m_direction, get_frame(time), position);
 }
 
-bool t_actor::do_needs_redrawing(unsigned long old_time, unsigned long new_time) const
+bool t_actor::do_needs_redrawing(u32 old_time, u32 new_time) const
 {
 	return get_frame(old_time) != get_frame(new_time);
 }
 
 // Only who waits moves by itself. The frames of the other actions come from set_frame.
-int t_actor::get_frame(unsigned long time) const
+int t_actor::get_frame(u32 time) const
 {
 	if (m_action == k_adv_actor_action_wait)
 		return (time - m_frame_time) / m_frame_delay % m_frame_count;

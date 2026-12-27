@@ -28,7 +28,7 @@ protected:
 	t_adventure_frame*           m_frame;
 	t_adventure_map*             m_map;
 	int                          m_seconds; // what the window shows
-	unsigned long                m_last_time; // when the time was counted for the last time
+	u32                          m_last_time; // when the time was counted for the last time
 	int                          m_suspend_count;
 };
 

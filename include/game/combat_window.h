@@ -74,7 +74,7 @@ public:
 	{
 		return m_context;
 	}
-	unsigned long get_remote_opponent_player_id() const
+	u32 get_remote_opponent_player_id() const
 	{
 		return m_remote_opponent_player_id;
 	}
@@ -126,7 +126,7 @@ public:
 	void show_communications_failure();
 	void start();
 
-	void net_send_action_started(unsigned long action_id);
+	void net_send_action_started(u32 action_id);
 	void net_send_auto_combat();
 	void net_send_begin_move(t_map_point_2d const& position);
 	void net_send_begin_ranged_attack(t_combat_target const& target);
@@ -159,7 +159,7 @@ private:
 	void cancel_spell_click(t_button* button);
 	void cast_spell_click(t_button* button);
 	void create_battlefield(t_battlefield_creator& creator, bool in_town, t_town_type attacker_boat_type,
-	                        t_town_type defender_boat_type, long seed);
+	                        t_town_type defender_boat_type, i32 seed);
 	void create_buttons(t_window* background);
 	void create_displays(t_window* background);
 	void defend_click(t_button* button);
@@ -209,7 +209,7 @@ private:
 	t_button*                                m_options_button;
 	t_message_list                           m_messages; // that wait until the battlefield is ready
 	t_counted_const_ptr<t_combat_creature>   m_ready_creature;
-	unsigned long                            m_remote_opponent_player_id;
+	u32                                      m_remote_opponent_player_id;
 	t_combat_result                          m_result;
 	t_button*                                m_retreat_button;
 	t_bitmap_layer_window*                   m_shots_icon;

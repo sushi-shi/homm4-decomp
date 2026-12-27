@@ -77,7 +77,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 		if (m_version < 4)
 			entry.set_uncompressed_size(0);
 		else
-			entry.set_uncompressed_size(get<unsigned long>(stream));
+			entry.set_uncompressed_size(get<u32>(stream));
 		::read(stream, &entry.m_date, sizeof(entry.m_date));
 		if (!read_string16(stream, entry.m_name))
 			return false;
@@ -95,7 +95,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 			entry.set_length(0);
 		}
 		if (m_version > 4)
-			entry.m_compression = get<unsigned long>(stream);
+			entry.m_compression = get<u32>(stream);
 		m_entries.push_back(entry);
 	}
 	m_length = tell(stream) - m_offset;
@@ -107,7 +107,7 @@ bool t_resource_file_dir::read(std::streambuf& stream)
 			if (m_entries[i].m_alias.empty())
 			{
 				stream.pubseekpos(m_entries[i].m_offset + m_entries[i].get_length() - 4);
-				m_entries[i].set_uncompressed_size(get<unsigned long>(stream));
+				m_entries[i].set_uncompressed_size(get<u32>(stream));
 			}
 		}
 	}
@@ -232,12 +232,12 @@ bool t_resource_file_dir::write(std::streambuf& stream)
 
 	t_memory_buffer buffer;
 
-	buffer << m_entries.size();
+	buffer << u32(m_entries.size());
 	for (unsigned int index = 0; index < m_entries.size(); index++)
 	{
 		buffer << m_entries[index].m_offset;
 		buffer << m_entries[index].get_length();
-		put<unsigned long>(buffer, m_entries[index].get_uncompressed_size());
+		put<u32>(buffer, m_entries[index].get_uncompressed_size());
 		::write(buffer, &m_entries[index].m_date, sizeof(m_entries[index].m_date));
 		if (!write_string16(buffer, m_entries[index].m_name))
 			return false;
@@ -334,7 +334,7 @@ bool t_resource_file_dir::write(std::streambuf& stream, t_resource_dir_entry& en
 	         && (entry.m_compression == k_fastest_compression || entry.m_compression == k_default_compression
 	             || entry.m_compression == k_best_compression))
 	{
-		unsigned long const* size = reinterpret_cast<unsigned long const*>(data.data() + data.size() - 4);
+		u32 const* size = reinterpret_cast<u32 const*>(data.data() + data.size() - 4);
 
 		entry.set_uncompressed_size(*size);
 	}

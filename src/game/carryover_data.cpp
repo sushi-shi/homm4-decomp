@@ -273,7 +273,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 	if (!read_string16(stream, m_biography))
 		return false;
 	m_biography_id = get<short>(stream);
-	m_experience = get<unsigned long>(stream);
+	m_experience = get<u32>(stream);
 	m_class = static_cast<t_hero_class>(get<unsigned char>(stream));
 	if (m_class < 0 || m_class >= k_hero_class_count)
 		return false;
@@ -305,7 +305,7 @@ bool t_hero_carryover_data::read(std::streambuf& stream, int forced_version)
 		t_stat_type stat;
 
 		for (stat = static_cast<t_stat_type>(0); stat < k_stat_type_count; enum_incr(stat))
-			m_bonuses[stat] = get<long>(stream);
+			m_bonuses[stat] = get<i32>(stream);
 	}
 	else
 		std::fill(m_bonuses, m_bonuses + k_stat_type_count, 0);
@@ -341,7 +341,7 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 	if (!write_string16(stream, m_biography))
 		return false;
 	put<short>(stream, m_biography_id);
-	put<unsigned long>(stream, m_experience);
+	put<u32>(stream, m_experience);
 	put<unsigned char>(stream, m_class);
 	put<signed char>(stream, m_is_male);
 	if (!write_string16(stream, m_name))
@@ -354,7 +354,7 @@ bool t_hero_carryover_data::write(std::streambuf& stream) const
 	if (!::write(stream, m_spellbook))
 		return false;
 	for (stat = static_cast<t_stat_type>(0); stat < k_stat_type_count; enum_incr(stat))
-		put<long>(stream, m_bonuses[stat]);
+		put<i32>(stream, m_bonuses[stat]);
 	put<unsigned char>(stream, m_player_color);
 	return true;
 }
@@ -484,9 +484,9 @@ bool t_carryover_data::append(std::streambuf& stream)
 		{
 			t_scenario_score score;
 
-			score.score = get<long>(stream);
+			score.score = get<i32>(stream);
 			if (version >= 4)
-				score.days = get<long>(stream);
+				score.days = get<i32>(stream);
 			else
 				score.days = 0;
 			m_scenario_scores.push_back(score);
@@ -637,8 +637,8 @@ bool t_carryover_data::write(std::streambuf& stream, bool with_scores) const
 		end = m_scenario_scores.end();
 		for (score = m_scenario_scores.begin(); score != end; score++)
 		{
-			put<long>(stream, score->score);
-			put<long>(stream, score->days);
+			put<i32>(stream, score->score);
+			put<i32>(stream, score->days);
 		}
 	}
 	else

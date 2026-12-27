@@ -67,7 +67,7 @@ private:
 	t_battlefield&                 m_battlefield;
 	t_counted_ptr<t_combat_window> m_window;
 	bool                           m_done;
-	unsigned long                  m_player_id;
+	u32                            m_player_id;
 };
 
 t_suggest_retreat_done_listener::t_suggest_retreat_done_listener(t_battlefield& battlefield, t_combat_window* window)
@@ -107,7 +107,7 @@ bool t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_me
 		return true;
 
 	case k_message_player_left:
-		if (get<unsigned long>(*message) == m_player_id)
+		if (get<u32>(*message) == m_player_id)
 		{
 			m_result = true;
 			m_done = true;
@@ -566,7 +566,7 @@ static bool should_retreat(t_battlefield& battlefield, bool defender)
 			return false;
 
 		case k_difficulty_intermediate:
-			if (battlefield.get_random()(100L, 0, defender, k_combat_random_ai_retreat) >= 50L)
+			if (battlefield.get_random()(100, 0, defender, k_combat_random_ai_retreat) >= 50)
 				return false;
 			break;
 		}

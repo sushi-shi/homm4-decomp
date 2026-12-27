@@ -12,7 +12,7 @@
 #include "streambuf_operators.h"
 #include "debug_message.h"
 
-t_combat_results_listener::t_combat_results_listener(t_combat_context& context, unsigned long player_id,
+t_combat_results_listener::t_combat_results_listener(t_combat_context& context, u32 player_id,
                                                      t_combat_escape_data const& escape_data)
 	: m_results_applied(false), m_context(context), m_player_left(false), m_player_id(player_id), m_escape_data(escape_data),
 	  m_result(k_combat_result_none)
@@ -99,7 +99,7 @@ bool t_combat_results_listener::process_message(t_counted_ptr<t_network_message>
 	switch (message->get_type())
 	{
 	case k_message_player_left:
-		if (get<unsigned long>(*message) == m_player_id)
+		if (get<u32>(*message) == m_player_id)
 		{
 			m_player_left = true;
 			m_dialog->close();

@@ -110,7 +110,7 @@ bool t_saved_combat::read(std::streambuf& stream, t_adventure_map* map)
 			m_seed = random();
 	}
 	else
-		m_seed = get<long>(stream);
+		m_seed = get<i32>(stream);
 	m_battlefield = new t_battlefield(m_context->get_attacker(), m_context->get_defender(), m_escape_data, m_seed);
 	return m_battlefield->read(stream, m_context);
 }

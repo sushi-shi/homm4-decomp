@@ -74,7 +74,7 @@ public:
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 
 private:
-	unsigned long                   m_player_id;
+	u32                             m_player_id;
 	bool                            m_has_failed;
 	t_creature_array*               m_army;
 	t_turn_duration_timer_suspender m_timer_suspender;
@@ -264,7 +264,7 @@ bool t_full_army_listener::process_message(t_counted_ptr<t_network_message> mess
 	switch (message->get_type())
 	{
 	case k_message_player_left:
-		if (get<unsigned long>(*message) == m_player_id)
+		if (get<u32>(*message) == m_player_id)
 		{
 			m_has_failed = true;
 			m_dialog->close();

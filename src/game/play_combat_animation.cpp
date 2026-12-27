@@ -60,8 +60,8 @@ void t_play_combat_animation::set_reverse(bool reverse)
 
 void t_play_combat_animation::on_idle()
 {
-	unsigned long                           now = get_time();
-	unsigned long                           time = get_next_time() - get_delay();
+	u32                                     now = get_time();
+	u32                                     time = get_next_time() - get_delay();
 	t_battlefield&                          battlefield = m_battlefield;
 	t_counted_ptr<t_counted_idle_processor> self(this); // the creature lets it go
 

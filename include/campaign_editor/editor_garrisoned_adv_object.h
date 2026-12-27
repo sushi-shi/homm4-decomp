@@ -92,9 +92,16 @@ protected:
 	bool write_data(std::streambuf& stream) const;
 
 private:
+	bool read_built_in_events(std::streambuf& stream, unsigned short version);
 	bool read_continuous_events(std::streambuf& stream, unsigned short version);
+	bool read_garrison(std::streambuf& stream, unsigned short version);
 	bool read_timed_events(std::streambuf& stream, unsigned short version);
 	bool read_triggerable_events(std::streambuf& stream, unsigned short version);
+	bool write_built_in_events(std::streambuf& stream) const;
+	bool write_continuous_events(std::streambuf& stream) const;
+	bool write_garrison(std::streambuf& stream) const;
+	bool write_timed_events(std::streambuf& stream) const;
+	bool write_triggerable_events(std::streambuf& stream) const;
 
 	bool                                            m_has_garrison;
 	t_copy_on_write_ptr<t_editor_army_troops>       m_garrison;
@@ -102,6 +109,6 @@ private:
 	t_copy_on_write_ptr<t_continuous_event_vector>  m_continuous_events;
 	t_copy_on_write_ptr<t_timed_event_vector>       m_timed_events;
 	t_copy_on_write_ptr<t_triggerable_event_vector> m_triggerable_events;
-}; // SIZE(t_editor_garrisoned_adv_object, 0x48)
+}; // SIZE(t_editor_garrisoned_adv_object, 0x38)
 
 #endif

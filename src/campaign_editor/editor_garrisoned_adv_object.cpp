@@ -11,7 +11,7 @@
 
 namespace
 {
-	unsigned short const k_version = 1;
+	int const k_version = 1;
 
 	t_editor_adv_object_type_registration<t_editor_garrisoned_adv_object> const k_registration(k_adv_object_abandoned_mine);
 
@@ -24,20 +24,28 @@ namespace
 	};
 }
 
+template <class t_iterator>
+static void enumerate_scripts(t_editor_script_action_enumeration_client& client, t_iterator event, t_iterator const end,
+                              t_script_context context)
+{
+	for (; event != end; ++event)
+		client.receive(event->get_script(), context);
+}
+
 VA(0x00577730, 0x8)
 t_script_context t_editor_garrisoned_adv_object::get_script_context(int event)
 {
 	return k_built_in_event_context[event];
 }
 
-VA(0x00577770, 0x24)
+VA(0x00577740, 0x24)
 void t_editor_garrisoned_adv_object::accept(t_editor_adv_object_visitor& visitor)
 {
 	if (!visitor.visit(*this))
 		t_editor_stationary_adv_object::accept(visitor);
 }
 
-VA(0x00577740, 0x24)
+VA(0x00577770, 0x24)
 void t_editor_garrisoned_adv_object::accept(t_editor_adv_object_visitor& visitor) const
 {
 	if (!visitor.visit(*this))
@@ -60,10 +68,10 @@ VA(0x00577940, 0xe0)
 void t_editor_garrisoned_adv_object::enumerate_script_actions(t_editor_script_action_enumeration_client& client) const
 {
 	for (int event = 0; event < k_garrison_scriptable_event_count; ++event)
-		client.receive(m_built_in_events->at(event).get_script(), k_built_in_event_context[event]);
-	enumerate_scripts(client, *m_continuous_events, k_script_context_garrison);
-	enumerate_scripts(client, *m_timed_events, k_script_context_garrison);
-	enumerate_scripts(client, *m_triggerable_events, k_script_context_garrison);
+		client.receive(m_built_in_events->at(event).get_script(), get_script_context(event));
+	enumerate_scripts(client, m_continuous_events->begin(), m_continuous_events->end(), k_script_context_garrison);
+	enumerate_scripts(client, m_timed_events->begin(), m_timed_events->end(), k_script_context_garrison);
+	enumerate_scripts(client, m_triggerable_events->begin(), m_triggerable_events->end(), k_script_context_garrison);
 	::enumerate_script_actions(*m_garrison, client);
 }
 
@@ -123,6 +131,16 @@ bool t_editor_garrisoned_adv_object::read(std::streambuf& stream)
 	return read(stream, version);
 }
 
+bool t_editor_garrisoned_adv_object::read_built_in_events(std::streambuf& stream, unsigned short version)
+{
+	t_built_in_event_vector::iterator const end = m_built_in_events->end();
+
+	for (t_built_in_event_vector::iterator event = m_built_in_events->begin(); event != end; ++event)
+		if (!event->read(stream))
+			return false;
+	return true;
+}
+
 VA(0x00578030, 0x20f)
 bool t_editor_garrisoned_adv_object::read_continuous_events(std::streambuf& stream, unsigned short version)
 {
@@ -130,9 +148,16 @@ bool t_editor_garrisoned_adv_object::read_continuous_events(std::streambuf& stre
 
 	m_continuous_events->clear();
 	m_continuous_events->reserve(count);
-	for (; count > 0; --count)
+	for (; count != 0; --count)
 		m_continuous_events->push_back(t_editor_ownable_continuous_event(stream));
 	return true;
+}
+
+bool t_editor_garrisoned_adv_object::read_garrison(std::streambuf& stream, unsigned short version)
+{
+	m_garrison.reset();
+	m_has_garrison = get<unsigned char>(stream) != 0;
+	return !m_has_garrison || m_garrison->read(stream);
 }
 
 VA(0x00578240, 0x268)
@@ -142,7 +167,7 @@ bool t_editor_garrisoned_adv_object::read_timed_events(std::streambuf& stream, u
 
 	m_timed_events->clear();
 	m_timed_events->reserve(count);
-	for (; count > 0; --count)
+	for (; count != 0; --count)
 		m_timed_events->push_back(t_editor_ownable_timed_event(stream));
 	return true;
 }
@@ -154,7 +179,7 @@ bool t_editor_garrisoned_adv_object::read_triggerable_events(std::streambuf& str
 
 	m_triggerable_events->clear();
 	m_triggerable_events->reserve(count);
-	for (; count > 0; --count)
+	for (; count != 0; --count)
 		m_triggerable_events->push_back(t_editor_ownable_triggerable_event(stream));
 	return true;
 }
@@ -166,20 +191,8 @@ bool t_editor_garrisoned_adv_object::read(std::streambuf& stream, unsigned short
 		return false;
 	if (version == 0)
 		return true;
-
-	t_built_in_event_vector::iterator const end = m_built_in_events->end();
-
-	for (t_built_in_event_vector::iterator event = m_built_in_events->begin(); event != end; ++event)
-		if (!event->read(stream))
-			return false;
-	if (!read_continuous_events(stream, version) || !read_timed_events(stream, version)
-	    || !read_triggerable_events(stream, version))
-		return false;
-	m_garrison = t_copy_on_write_ptr<t_editor_army_troops>();
-	m_has_garrison = get<bool>(stream);
-	if (m_has_garrison && !m_garrison->read(stream))
-		return false;
-	return true;
+	return read_built_in_events(stream, version) && read_continuous_events(stream, version) && read_timed_events(stream, version)
+	    && read_triggerable_events(stream, version) && read_garrison(stream, version);
 }
 
 VA(0x00578880, 0x22d)
@@ -189,14 +202,63 @@ bool t_editor_garrisoned_adv_object::write(std::streambuf& stream) const
 	return write_data(stream);
 }
 
+bool t_editor_garrisoned_adv_object::write_built_in_events(std::streambuf& stream) const
+{
+	t_built_in_event_vector::const_iterator const end = m_built_in_events->end();
+
+	for (t_built_in_event_vector::const_iterator event = m_built_in_events->begin(); event != end; ++event)
+		if (!event->write(stream))
+			return false;
+	return true;
+}
+
+bool t_editor_garrisoned_adv_object::write_continuous_events(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, m_continuous_events->size());
+
+	t_continuous_event_vector::const_iterator const end = m_continuous_events->end();
+
+	for (t_continuous_event_vector::const_iterator event = m_continuous_events->begin(); event != end; ++event)
+		if (!event->write(stream))
+			return false;
+	return true;
+}
+
+bool t_editor_garrisoned_adv_object::write_timed_events(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, m_timed_events->size());
+
+	t_timed_event_vector::const_iterator const end = m_timed_events->end();
+
+	for (t_timed_event_vector::const_iterator event = m_timed_events->begin(); event != end; ++event)
+		if (!event->write(stream))
+			return false;
+	return true;
+}
+
+bool t_editor_garrisoned_adv_object::write_triggerable_events(std::streambuf& stream) const
+{
+	put<unsigned short>(stream, m_triggerable_events->size());
+
+	t_triggerable_event_vector::const_iterator const end = m_triggerable_events->end();
+
+	for (t_triggerable_event_vector::const_iterator event = m_triggerable_events->begin(); event != end; ++event)
+		if (!event->write(stream))
+			return false;
+	return true;
+}
+
 VA(0x00578ab0, 0x1fa)
 bool t_editor_garrisoned_adv_object::write_data(std::streambuf& stream) const
 {
-	if (!write_events(stream, *m_built_in_events) || !write_vector(stream, *m_continuous_events)
-	    || !write_vector(stream, *m_timed_events) || !write_vector(stream, *m_triggerable_events))
-		return false;
-	put<bool>(stream, m_has_garrison);
-	if (m_has_garrison && !m_garrison->write(stream))
-		return false;
+	return write_built_in_events(stream) && write_continuous_events(stream) && write_timed_events(stream)
+	    && write_triggerable_events(stream) && write_garrison(stream);
+}
+
+bool t_editor_garrisoned_adv_object::write_garrison(std::streambuf& stream) const
+{
+	put<unsigned char>(stream, m_has_garrison);
+	if (m_has_garrison)
+		return m_garrison->write(stream);
 	return true;
 }

@@ -84,15 +84,7 @@ public:
 	{
 		return get();
 	}
-	void reset() // to the default value
-	{
-		t_body* new_body = get_default_body();
-
-		new_body->count++;
-		if (--m_body->count == 0)
-			delete m_body;
-		m_body = new_body;
-	}
+	void reset(); // to the default value
 	void swap(t_copy_on_write_ptr& other)
 	{
 		std::swap(m_body, other.m_body);
@@ -165,6 +157,17 @@ inline void t_copy_on_write_ptr<t_type>::split()
 	t_body* new_body = new t_body(m_body->value);
 
 	m_body->count--;
+	m_body = new_body;
+}
+
+template <class t_type>
+inline void t_copy_on_write_ptr<t_type>::reset()
+{
+	t_body* new_body = get_default_body();
+
+	new_body->count++;
+	if (--m_body->count == 0)
+		delete m_body;
 	m_body = new_body;
 }
 

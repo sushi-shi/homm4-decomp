@@ -324,6 +324,11 @@ source = "src/campaign_editor/editor_adv_object_visitor.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_army_stack"
+source = "src/campaign_editor/editor_army_stack.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_coliseum"
 source = "src/campaign_editor/editor_coliseum.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -341,6 +346,11 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_creature_dwelling"
 source = "src/campaign_editor/editor_creature_dwelling.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_creature_stack"
+source = "src/campaign_editor/editor_creature_stack.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

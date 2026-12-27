@@ -142,7 +142,7 @@ editor_adv_object_type_factory	0x1404e0	-	ours
 editor_adv_object_visitor	0x144210	-	ours
 editor_adventure_map	0x144d30	-	class
 editor_army	0x15f880	-	class
-editor_army_stack	0x1621f0	-	ours
+editor_army_stack	0x162450	-	ours
 editor_army_stack_equivalent	0x162c70	-	class
 editor_army_troops	0x162e30	-	class
 editor_artifact	0x163d00	-	class
@@ -154,7 +154,7 @@ editor_coliseum	0x1720f0	-	ours
 editor_conservatory	0x1725d0	-	ours
 editor_continuous_event	0x173c60	-	ours
 editor_creature_dwelling	0x174030	-	ours
-editor_creature_stack	0x175d80	-	ours
+editor_creature_stack	0x176490	-	ours
 editor_deletion_marker	0x1767a0	-	ours
 editor_discrete_event	0x1770e0	-	ours
 editor_garrisoned_adv_object	0x1776a0	-	ours

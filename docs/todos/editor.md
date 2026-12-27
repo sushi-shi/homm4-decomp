@@ -107,7 +107,7 @@ The order that came out of the first 15 objects:
 | `editor_prison` (our name) | `0x582ce0` | 17 | 2,144 | 9 | 1,003 | 3 | 931 | 3 |
 | `ownable_owner_pane` (our name) | `0x615360` | 7 | 2,208 | 4 | 1,800 | 1 | 346 | 2 |
 | `edit_creature_stack` | `0x5195a0` | 14 | 2,312 | 12 | 2,250 | 0 | 0 | 4 |
-| `editor_army_stack` (our name) | `0x5621f0` | 46 | 2,343 | 19 | 2,048 | 0 | 0 | 5 |
+| `editor_army_stack` (our name) | `0x562450` | 46 | 2,343 | 19 | 2,048 | 0 | 0 | 5 |
 | `linked_object_link_pane` (our name) | `0x5ca640` | 13 | 2,385 | 10 | 2,027 | 0 | 0 | 3 |
 | `edit_random_dwelling` | `0x52f5d0` | 15 | 2,490 | 10 | 2,188 | 1 | 180 | 3 |
 | `editor_sign` (our name) | `0x5b5370` | 50 | 2,529 | 13 | 840 | 4 | 1,163 | 7 |
@@ -174,7 +174,7 @@ The order that came out of the first 15 objects:
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
 | `editor_army_stack_equivalent` | `0x562c70` | 8 | 405 | 3 | 99 | 4 | 274 | 0 |
 | `editor_deletion_marker` (our name) | `0x5767a0` | 12 | 1,685 | 2 | 72 | 5 | 1,403 | 3 |
-| `editor_creature_stack` (our name) | `0x575d80` | 118 | 1,691 | 18 | 867 | 0 | 0 | 3 |
+| `editor_creature_stack` (our name) | `0x576490` | 118 | 1,691 | 18 | 867 | 0 | 0 | 3 |
 | `editor_shipyard` (our name) | `0x5b32b0` | 14 | 2,055 | 2 | 66 | 6 | 1,737 | 3 |
 | `editor_windmill` (our name) | `0x5bd080` | 19 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
 | `editor_placed_event_trigger` (our name) | `0x582160` | 16 | 2,160 | 4 | 513 | 5 | 1,403 | 4 |

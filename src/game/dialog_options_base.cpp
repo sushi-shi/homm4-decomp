@@ -18,6 +18,7 @@
 #include "text_window.h"
 #include "toggle_button.h"
 
+#include <limits.h>
 #include <math.h>
 
 static double const k_logarithm_of_2 = 0.69314718055994530942;
@@ -90,6 +91,11 @@ void t_dialog_options_base::set_text_value(t_text_window* window, i32 value)
 
 i32 t_dialog_options_base::convert_speed_from_linear(i32 speed)
 {
+	// A sound volume of 0 comes through here too, for a text that is replaced at once. Its logarithm lies below every
+	// integer, and the original's conversion gave the smallest one.
+	if (speed <= 0)
+		return INT_MIN;
+
 	double position = log(speed * 0.01) * 2.0 / k_logarithm_of_2;
 
 	if (position > 0.0)

@@ -20,10 +20,9 @@ editor_o2_ob2_mt_gx_gr = [
   "/DNDEBUG",
   "/Gr",
 ]
-# The editor's own sources: the same flags, and stdafx.h precompiled.
-# Chosen, not proven: the trial unit comes out the same with and without it. MFC's AppWizard sets a project up so, and the
-# editor has the object of such a header (include/campaign_editor/stdafx.h). The order of a unit's uninitialized variables
-# will tell (docs/matching/README.md, What .bss says).
+# The editor's own sources: the same flags, so no precompiled header for them either, though stdafx.h stands first in each.
+# Proven twice: portrait_control has the original's order of functions and states only so, and the variables of
+# campaign_editor_strings stand in the order of a source without such a header (docs/matching/README.md, What .bss says).
 editor_own_o2_ob2_mt_gx_gr = [
   "/nologo",
   "/c",
@@ -34,29 +33,12 @@ editor_own_o2_ob2_mt_gx_gr = [
   "/MT",
   "/DNDEBUG",
   "/Gr",
-  "/Yustdafx.h",
-  "/Fpstdafx.pch",
 ]
-# The same for the one source that makes the precompiled header.
-editor_own_o2_ob2_mt_gx_gr_yc = [
-  "/nologo",
-  "/c",
-  "/O2",
-  "/Ob2",
-  "/GX",
-  "/GR",
-  "/MT",
-  "/DNDEBUG",
-  "/Gr",
-  "/Ycstdafx.h",
-  "/Fpstdafx.pch",
-]
+
 [debug]
-# No debug build of the editor is known: the flags stand for themselves, without the precompiled header, which only one
-# compile of a unit can write or read.
+# No debug build of the editor is known: the flags stand for themselves.
 editor_o2_ob2_mt_gx_gr = "editor_o2_ob2_mt_gx_gr"
 editor_own_o2_ob2_mt_gx_gr = "editor_o2_ob2_mt_gx_gr"
-editor_own_o2_ob2_mt_gx_gr_yc = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "abstract_adv_actor"
@@ -966,7 +948,7 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "stdafx"
 source = "src/campaign_editor/stdafx.cpp"
-flags = "editor_own_o2_ob2_mt_gx_gr_yc"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "streambuf_operators"

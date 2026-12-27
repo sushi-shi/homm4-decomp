@@ -6101,7 +6101,7 @@ int t_battlefield::calculate_surrender_cost(bool defender) const
 
 	if (percentage > get_diplomacy_surrender_percentage(diplomacy))
 		percentage = get_diplomacy_surrender_percentage(diplomacy);
-	cost = cost * percentage / 100.0;
+	cost = cost * percentage * (1.0 / 100.0);
 	return cost;
 }
 

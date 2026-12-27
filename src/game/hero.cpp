@@ -2473,7 +2473,7 @@ float t_hero::get_defense_bonus(bool ranged) const
 	float result = k_toughness_defense[get_skill(k_skill_toughness) + 1];
 
 	result += m_bonuses[k_stat_defense] * 0.1;
-	result += get_artifact_armor_value(*this, ranged) / 100.0f;
+	result += get_artifact_armor_value(*this, ranged) * 0.01f;
 	if (result < 0.5)
 		result = 0.5;
 	return result;

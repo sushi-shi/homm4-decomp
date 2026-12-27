@@ -1257,7 +1257,7 @@ float t_adventure_ai::calculate_value_of_location(t_adv_map_point const& point)
 
 	if (!m_urgent_destinations.empty()
 	    && std::find(m_urgent_destinations.begin(), m_urgent_destinations.end(), point) != m_urgent_destinations.end())
-		return data.value - data.move_cost / 10000.0f;
+		return data.value - data.move_cost * 0.0001f;
 
 	float danger = (*m_danger_map)[danger_index];
 	float total_danger = danger + data.danger;
@@ -2692,7 +2692,7 @@ float t_adventure_ai::get_product_value(t_town* town, t_town_building building)
 	case k_building_fort:
 	case k_building_citadel:
 	case k_building_castle:
-		result += town->ai_value(true) / 100.0f;
+		result += town->ai_value(true) * 0.01f;
 		break;
 	case k_building_dwelling_1:
 	case k_building_dwelling_2:

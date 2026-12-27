@@ -9,7 +9,7 @@ static double const k_pi = 3.14159265358979323846;
 // Never called.
 inline double to_radians(double degrees)
 {
-	return degrees * k_pi / 180.0;
+	return degrees * k_pi * (1.0 / 180.0);
 }
 
 struct t_screen_point

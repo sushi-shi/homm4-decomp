@@ -153,7 +153,7 @@ float t_adv_move_booster::ai_value(t_adventure_ai const& ai, t_creature_array co
 
 	float value = army.ai_value();
 	int   max_movement = army.get_max_movement();
-	float weight = days / 14.0f;
+	float weight = days * 0.071428575f;
 
 	weight *= 0.3f;
 	return weight * (static_cast<float>(amount) / max_movement) * value;

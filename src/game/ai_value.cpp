@@ -126,23 +126,23 @@ float ai_get_spell_power_bonus(t_spell spell, t_hero const* hero)
 	case k_town_life:
 		return (hero->get_skill(k_skill_spirit) + hero->get_skill(k_skill_healing) + 2
 		        + get_artifact_spell_power_modifier(*hero, spell))
-		     / 10.0f;
+		     * 0.1f;
 	case k_town_order:
 		return (hero->get_skill(k_skill_mind) + hero->get_skill(k_skill_enchantment) + 2
 		        + get_artifact_spell_power_modifier(*hero, spell))
-		     / 10.0f;
+		     * 0.1f;
 	case k_town_death:
 		return (hero->get_skill(k_skill_demonology) + hero->get_skill(k_skill_black) + 2
 		        + get_artifact_spell_power_modifier(*hero, spell))
-		     / 10.0f;
+		     * 0.1f;
 	case k_town_chaos:
 		return (hero->get_skill(k_skill_pyromancy) + hero->get_skill(k_skill_conjuration)
 		        + (hero->get_skill(k_skill_sorcery) + 1) * 2 + 2 + get_artifact_spell_power_modifier(*hero, spell))
-		     / 10.0f;
+		     * 0.1f;
 	case k_town_nature:
 		return (hero->get_skill(k_skill_meditation) + hero->get_skill(k_skill_herbalism) + 2
 		        + get_artifact_spell_power_modifier(*hero, spell))
-		     / 10.0f;
+		     * 0.1f;
 	default:
 		assert(false);
 		return 0;
@@ -181,7 +181,7 @@ float ai_bonus_for_luck(int luck)
 		luck = k_max_luck;
 	else if (luck < -k_max_luck)
 		luck = -k_max_luck;
-	return k_value_of_luck * (luck / 10.0f);
+	return k_value_of_luck * (luck * 0.1f);
 }
 
 float ai_bonus_for_morale(int morale)
@@ -192,7 +192,7 @@ float ai_bonus_for_morale(int morale)
 		morale = k_max_morale;
 	else if (morale < -k_max_morale)
 		morale = -k_max_morale;
-	return k_value_of_morale * (morale / 10.0f);
+	return k_value_of_morale * (morale * 0.1f);
 }
 
 float ai_bonus_for_luck_change(int old_luck, int new_luck)
@@ -1631,7 +1631,7 @@ bool t_artifact_value_visitor::visit_income(t_artifact_prop::t_income& effect)
 // much water.
 bool t_artifact_value_visitor::visit_movement(t_artifact_prop::t_movement& effect)
 {
-	float value = effect.get_amount() / 200.0f;
+	float value = effect.get_amount() * 0.005f;
 	bool  at_sea;
 
 	if (!effect.affects_land() || !(at_sea = effect.affects_sea()))

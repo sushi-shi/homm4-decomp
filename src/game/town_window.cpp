@@ -298,7 +298,7 @@ namespace
 // The pictures of the towns are made for the widest screen.
 double const get_scale_factor()
 {
-	return get_main_window_rect().width() / 1280.0;
+	return get_main_window_rect().width() * (1.0 / 1280.0);
 }
 
 t_backdrop_caches::t_backdrop_caches(double scale)

@@ -779,7 +779,7 @@ int get_linear_volume(int volume)
 		return 0;
 	if (volume >= DSBVOLUME_MAX)
 		return 100;
-	return exp(volume * k_log_2 / 1000.0) * 100.0;
+	return exp(volume * k_log_2 * (1.0 / 1000.0)) * 100.0;
 }
 
 void stop_all_sounds()

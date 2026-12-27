@@ -1212,7 +1212,7 @@ static int adjust_projected_damage(t_combat_creature const& attacker, int number
 
 			if (chance * number >= 500)
 			{
-				double factor = chance / 1000.0 * number;
+				double factor = chance * (1.0 / 1000.0) * number;
 
 				damage += int(factor * creature->get_hit_points());
 			}

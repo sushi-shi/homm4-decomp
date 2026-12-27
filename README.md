@@ -141,3 +141,4 @@ Put a bug fix inside `#if HOMM4_FIX_BUGS` and add it to
 | --- | --- |
 | [`decomp-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/decomp-complete-3.0) | Mistakes in the reconstruction. They reach this branch from there. |
 | [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | Nothing. It is generated from the first branch. |
+| [`new-world`](https://github.com/sushi-shi/homm4-decomp/tree/new-world) | What only Linux or the browser needs. |

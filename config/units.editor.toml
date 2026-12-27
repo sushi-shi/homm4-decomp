@@ -329,6 +329,11 @@ source = "src/campaign_editor/editor_army_stack.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_army_stack_equivalent"
+source = "src/campaign_editor/editor_army_stack_equivalent.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_coliseum"
 source = "src/campaign_editor/editor_coliseum.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

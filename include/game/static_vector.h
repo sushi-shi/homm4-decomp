@@ -61,6 +61,10 @@ public:
 	{
 		return std::equal(begin(), end(), other.begin());
 	}
+	bool operator!=(t_static_vector const& other) const
+	{
+		return !(*this == other);
+	}
 
 private:
 	t_type m_first;

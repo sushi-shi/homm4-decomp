@@ -24,7 +24,15 @@
 #include "spell.h"
 #include "static_vector.h"
 
-typedef t_static_vector<t_skill_mastery, k_skill_type_count> t_skill_masteries;
+// How well a hero masters each skill.
+class t_skill_masteries : public t_static_vector<t_skill_mastery, k_skill_type_count>
+{
+public:
+	t_skill_masteries()
+		: t_static_vector<t_skill_mastery, k_skill_type_count>(k_mastery_none)
+	{
+	}
+};
 
 extern t_hero_class const k_random_hero_class;
 
@@ -121,9 +129,17 @@ public:
 private:
 	typedef t_static_vector<t_owned_ptr<t_editor_artifact>, k_artifact_slot_hero_count> t_artifacts;
 
+	// These throw t_streambuf_read_failure, or an error of their own if a number is out of its range.
+	void read_artifacts(std::streambuf& stream, int version);
+	void read_biography(std::streambuf& stream);
 	void read_bonuses(std::streambuf& stream, int version);
+	void read_name(std::streambuf& stream);
 	void read_skills(std::streambuf& stream, int version);
+	void read_spells(std::streambuf& stream, int version);
 	void write_artifacts(std::streambuf& stream) const;
+	void write_bonuses(std::streambuf& stream) const;
+	void write_skills(std::streambuf& stream) const;
+	void write_spells(std::streambuf& stream) const;
 
 	t_ai_importance                m_ai_importance;
 	std::string                    m_biography;

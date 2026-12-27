@@ -100,6 +100,7 @@ function	to_radians	include/game/screen_point.h	-
 function	can_resist_if_enemy	include/game/spell_properties.h	-
 function	t_split_creatures_dialog::set_can_be_interrupted	include/game/split_creatures_dialog.h	-
 function	t_stationary_combat_object::get_id	include/game/stationary_combat_object.h	-
+function	t_string_table::find	include/game/string_table.h	-
 function	t_text_window::get_row_count	include/game/text_window.h	-
 function	t_text_window::get_scroll_range	include/game/text_window.h	-
 function	t_toggle_button::set_locked	include/game/toggle_button.h	-
@@ -1060,6 +1061,7 @@ class	t_script_action_execution_context	include/game/script_action_execution_con
 class	t_scroll_window	include/game/scroll_window.h	-
 class	t_shared_ptr_base	include/game/shared_ptr.h	-
 class	t_spellbook_window::t_spell_entry	include/game/spellbook_window.h	-
+class	t_string_table_const_iterator::t_pointer	include/game/string_table.h	-
 class	t_timed_callback	include/game/timed_callback.h	-
 class	t_guild_spell	include/game/town.h	-
 class	t_town_drawing_order	include/game/town_drawing.h	-
@@ -9833,6 +9835,7 @@ member	t_string_table::m_index	include/game/string_table.h	-
 member	t_string_table::m_table	include/game/string_table.h	-
 member	t_string_table_const_iterator::m_index	include/game/string_table.h	-
 member	t_string_table_const_iterator::m_table	include/game/string_table.h	-
+member	t_string_table_const_iterator::t_pointer::m_value	include/game/string_table.h	-
 member	t_summoning_spell::m_creature	include/game/summoning_spell.h	-
 member	t_teleport_ability::m_creature	include/game/teleport_ability.h	-
 member	t_teleport_ability::m_destination	include/game/teleport_ability.h	-

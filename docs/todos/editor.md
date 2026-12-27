@@ -193,7 +193,7 @@ with a string (the order in which the template's members are defined), the loops
 | `editor_abstract_scriptable_army` (our name) | `0x53a2e0` | 41 | 8,750 | 26 | 6,650 | 10 | 1,981 | 20 |
 | `editor_school_of_magic` (our name) | `0x595750` | 83 | 9,915 | 27 | 1,324 | 23 | 7,079 | 28 |
 | `editor_army` | `0x55f880` | 64 | 10,074 | 53 | 8,603 | 5 | 1,196 | 19 |
-| `editor_quest_origin_site` (our name) | `0x5835d0` | 119 | 15,678 | 69 | 12,601 | 11 | 2,187 | 37 |
+| `editor_quest_origin_site` (our name) | `0x5838f0` | 119 | 15,678 | 69 | 12,601 | 11 | 2,187 | 37 |
 | `editor_town` (our name) | `0x5b6a60` | 116 | 19,114 | 89 | 16,653 | 7 | 1,432 | 71 |
 | `editor_artifact` | `0x563d00` | 775 | 38,206 | 247 | 3,086 | 526 | 35,058 | 72 |
 | `editor_scenario_cut_scene_info` (our name) | `0x58ae60` | 216 | 41,194 | 207 | 40,299 | 6 | 773 | 204 |

@@ -181,7 +181,7 @@ editor_patroller	0x182160	-	ours
 editor_placed_event_trigger	0x182330	-	ours
 unit_182a50	0x182a50	-	-
 editor_prison	0x182ce0	-	ours
-editor_quest_origin_site	0x1835d0	-	ours
+editor_quest_origin_site	0x1838f0	-	ours
 editor_random_altar	0x187cd0	-	ours
 editor_random_monster	0x1888c0	-	ours
 editor_random_temple	0x18a040	-	ours

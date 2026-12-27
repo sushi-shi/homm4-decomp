@@ -541,6 +541,11 @@ source = "src/campaign_editor/editor_ownable_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_ownable_garrisoned_adv_object"
+source = "src/campaign_editor/editor_ownable_garrisoned_adv_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_ownable_scriptable_stationary_adv_object"
 source = "src/campaign_editor/editor_ownable_scriptable_stationary_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

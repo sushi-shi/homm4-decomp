@@ -9916,35 +9916,35 @@ rva	tier	kind	unit	name	proof
 0x183350	B	inline	editor_prison	?$t_editor_adv_object_type_factory@Vt_editor_prison::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x183480	B	inline	editor_prison	?$t_editor_adv_object_type_factory@Vt_editor_prison::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x1835b0	A	init	editor_prison	editor_prison$tinit1	the table of initializers; of template statics
-0x1835d0	A	ordinary	editor_quest_origin_site	t_editor_prison::{deleting destructor}	type information: a slot of its table
-0x1835e0	A	ordinary	editor_quest_origin_site	t_editor_prison::{deleting destructor}	type information: a slot of its table
-0x183620	-	ordinary	editor_quest_origin_site	-	-
-0x183740	-	inline	editor_quest_origin_site	-	-
-0x183760	A	thunk	editor_quest_origin_site	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd760
-0x183770	A	thunk	editor_quest_origin_site	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd740
-0x183780	A	thunk	editor_quest_origin_site	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{184}'	a thunk: it jumps to the function at 0xd780
-0x183790	B	ordinary	editor_quest_origin_site	t_editor_prison::virtual_5_at_204	type information: slot 5 of the table at offset 204; the member's name is ours
-0x1837a0	A	thunk	editor_quest_origin_site	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd820
-0x1837b0	A	thunk	editor_quest_origin_site	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd7c0
-0x1837c0	A	thunk	editor_quest_origin_site	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd910
-0x1837d0	A	thunk	editor_quest_origin_site	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd880
-0x1837e0	A	thunk	editor_quest_origin_site	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xda20
-0x1837f0	A	thunk	editor_quest_origin_site	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd990
-0x183800	C	thunk	editor_quest_origin_site	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{184}'	a thunk: it jumps to the function at 0xdaa0
-0x183810	A	thunk	editor_quest_origin_site	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{184}'	a thunk: it jumps to the function at 0xdea0
-0x183820	A	thunk	editor_quest_origin_site	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{184}'	a thunk: it jumps to the function at 0xde00
-0x183830	A	thunk	editor_quest_origin_site	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{184}'	a thunk: it jumps to the function at 0xdfa0
-0x183840	A	thunk	editor_quest_origin_site	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{184}'	a thunk: it jumps to the function at 0xdf80
-0x183850	A	thunk	editor_quest_origin_site	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{184}'	a thunk: it jumps to the function at 0xe000
-0x183860	A	thunk	editor_quest_origin_site	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe020
-0x183870	A	thunk	editor_quest_origin_site	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe0b0
-0x183880	A	thunk	editor_quest_origin_site	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe060
-0x183890	A	thunk	editor_quest_origin_site	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe130
-0x1838a0	A	thunk	editor_quest_origin_site	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{184}'	a thunk: it jumps to the function at 0xe1c0
-0x1838b0	A	thunk	editor_quest_origin_site	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe1d0
-0x1838c0	A	thunk	editor_quest_origin_site	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe250
-0x1838d0	A	thunk	editor_quest_origin_site	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe290
-0x1838e0	A	thunk	editor_quest_origin_site	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe2d0
+0x1835d0	A	ordinary	editor_prison	t_editor_prison::{deleting destructor}	type information: a slot of its table
+0x1835e0	A	ordinary	editor_prison	t_editor_prison::{deleting destructor}	type information: a slot of its table
+0x183620	-	ordinary	editor_prison	-	-
+0x183740	-	inline	editor_prison	-	-
+0x183760	A	thunk	editor_prison	[thunk]: ?accept@t_abstract_stationary_adv_object@@UBEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd760
+0x183770	A	thunk	editor_prison	[thunk]: ?accept@t_abstract_stationary_adv_object@@UAEXAAVt_abstract_adv_object_visitor@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd740
+0x183780	A	thunk	editor_prison	[thunk]: ?animates@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{184}'	a thunk: it jumps to the function at 0xd780
+0x183790	B	ordinary	editor_prison	t_editor_prison::virtual_5_at_204	type information: slot 5 of the table at offset 204; the member's name is ours
+0x1837a0	A	thunk	editor_prison	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd820
+0x1837b0	A	thunk	editor_prison	[thunk]: ?draw_shadow_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd7c0
+0x1837c0	A	thunk	editor_prison	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd910
+0x1837d0	A	thunk	editor_prison	[thunk]: ?draw_subimage_to@t_abstract_stationary_adv_object@@UBEXHKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@H@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd880
+0x1837e0	A	thunk	editor_prison	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKAAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xda20
+0x1837f0	A	thunk	editor_prison	[thunk]: ?draw_to@t_abstract_stationary_adv_object@@UBEXKABUt_screen_rect@@AAV?$t_abstract_bitmap@G@@ABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xd990
+0x183800	C	thunk	editor_prison	[thunk]: ?get_footprint@t_abstract_stationary_adv_object@@UBEABVt_footprint@@XZ `adjustor{184}'	a thunk: it jumps to the function at 0xdaa0
+0x183810	A	thunk	editor_prison	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{184}'	a thunk: it jumps to the function at 0xdea0
+0x183820	A	thunk	editor_prison	[thunk]: ?get_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{184}'	a thunk: it jumps to the function at 0xde00
+0x183830	A	thunk	editor_prison	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@K@Z `adjustor{184}'	a thunk: it jumps to the function at 0xdfa0
+0x183840	A	thunk	editor_prison	[thunk]: ?get_shadow_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@XZ `adjustor{184}'	a thunk: it jumps to the function at 0xdf80
+0x183850	A	thunk	editor_prison	[thunk]: ?get_subimage_count@t_abstract_stationary_adv_object@@UBEHXZ `adjustor{184}'	a thunk: it jumps to the function at 0xe000
+0x183860	A	thunk	editor_prison	[thunk]: ?get_subimage_depth_offset@t_abstract_stationary_adv_object@@UBEHH@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe020
+0x183870	A	thunk	editor_prison	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@HK@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe0b0
+0x183880	A	thunk	editor_prison	[thunk]: ?get_subimage_rect@t_abstract_stationary_adv_object@@UBE?AUt_screen_rect@@H@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe060
+0x183890	A	thunk	editor_prison	[thunk]: ?hit_test@t_abstract_stationary_adv_object@@UBE_NKABUt_screen_point@@@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe130
+0x1838a0	A	thunk	editor_prison	[thunk]: ?is_decorative@t_abstract_stationary_adv_object@@UBE_NXZ `adjustor{184}'	a thunk: it jumps to the function at 0xe1c0
+0x1838b0	A	thunk	editor_prison	[thunk]: ?needs_redrawing@t_abstract_stationary_adv_object@@UBE_NKK@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe1d0
+0x1838c0	A	thunk	editor_prison	[thunk]: ?subimage_animates@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe250
+0x1838d0	A	thunk	editor_prison	[thunk]: ?subimage_is_underlay@t_abstract_stationary_adv_object@@UBE_NH@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe290
+0x1838e0	A	thunk	editor_prison	[thunk]: ?subimage_needs_redrawing@t_abstract_stationary_adv_object@@UBE_NHKK@Z `adjustor{184}'	a thunk: it jumps to the function at 0xe2d0
 0x1838f0	A	init	editor_quest_origin_site	editor_quest_origin_site$init1	the table of initializers
 0x183910	-	init	editor_quest_origin_site	-	-
 0x183920	-	init	editor_quest_origin_site	-	-

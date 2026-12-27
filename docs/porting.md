@@ -44,45 +44,114 @@ has a `platform.cmake`.
 
 ## The interface
 
-Each header says what the game asks for. The files named are the game's
-that call it; before the port they called Windows or a library themselves.
+### The rules of the interface
 
-| Header | The game asks | Called by |
-| --- | --- | --- |
-| `clock.h` | the millisecond clock (`timeGetTime`), a sleep, the time of day | `game_time.cpp`, `sound.cpp`, `random.cpp`, `dialog_file.cpp`, `campaign_file_header.cpp` |
-| `random.h` | the Microsoft runtime's `rand` and `srand`, one state for each task | six files that pick a picture with `rand()` |
-| `runtime.h` | the Microsoft runtime's names that the host's C library lacks: `stricmp`, `strnicmp`, `memicmp`, `itoa`, `_vsnprintf` | throughout |
-| `file.h` | to open a game path as a `FILE*` or by a handle, the host's name of a game path for a stream, the current folder, a folder's entries, to delete a file | `os_file.cpp`, `standard_c_file.cpp`, `resource_dir.cpp`, `dialog_file.cpp`, `new_map_dialog.cpp`, `directory_changer.h`, `windows_game.cpp`, every file that opens a `std::fstream` |
-| `settings.h` | named numbers and texts under a key, for the user or for the computer | `configuration.cpp`, `heroes4.cpp` |
-| `notice.h` | a message outside the game's screen and the end of the program, a line for the developer, another program to start | `windows_game.cpp` (`fatal_error`, `run_program`), `debug_message.cpp`, `profile.cpp` |
-| `task.h` | a thread, a signal to wait for, a lock that one thread may take twice | `thread.cpp`, `signal.cpp`, `data_lock.cpp` |
-| `window.h` | the one window with its title, the next event of the mouse, the keys and the window itself, a wait for one, the place of the mouse, which keys are down | `windows_game.cpp`, `override_input_handler.cpp`, `text_edit_window.cpp` |
-| `keys.h` | the numbers of Windows' virtual keys under their Windows names (`VK_BACK`), which the game's tables hold | the same three |
-| `screen.h` | a screen of a size, in a window or full, and a copy of pixels to it | `windows_game.cpp` |
-| `sound.h` | a buffer of samples that plays once or in a loop, its position, volume and balance; a decoder that turns MP3 data into samples | `sound.cpp`, `mp3_stream.cpp` |
-| `movie.h` | a Bink film at a place in an open file: its size, whether the next picture is due, the picture as 16-bit pixels, what it changed, a sound track, the volume, a pause | `bink_wrapper.cpp` |
-| `memory.h` | how much memory the computer has and how much the game holds | `memory_manager.cpp` |
+1. One door. The game includes only `platform/*.h`. The library `platform`
+   links SDL3, FFmpeg and the system's libraries privately, and the test
+   `one_door` ([tests/one_door.cmake](../tests/one_door.cmake)) fails when a
+   file of the game includes a header of a system, or when any file outside
+   `src/platform/linux` and `src/platform/web` asks which system or
+   compiler it is built for.
+2. One library for each system, chosen by one CMake variable
+   (`HOMM4_PLATFORM`). `src/platform/<system>` holds all that is its own,
+   with its `platform.cmake`. [system.h](../src/platform/hosted/system.h)
+   is the complete list of what differs, and each folder defines all of
+   it. What Linux and the browser do alike is in `hosted`.
+3. A header speaks of what the game wants, not of how a system does it. It
+   says which part of the game uses it and what holds under a replay. A
+   function that nobody calls goes out. No signature has a name of Windows;
+   a comment may say what the original called. The keys keep the numbers
+   and names of Windows' virtual keys, because the game's own tables hold
+   them.
+4. What is made is given back by one owner. The game's own classes are
+   those owners, as in the original: `t_thread`, `t_signal`, `t_data_lock`,
+   `t_sound_player`, `t_mp3_stream`, `t_bink_wrapper`, and the file dialogs
+   for a search of a folder. A new thing that no class of the game wraps
+   gets a type that gives itself back.
+
+### The headers
+
+The files in the third column are the game's that call the header; before
+the port they called Windows or a library themselves. The last column is
+the file of `src/platform/hosted` that answers.
+
+| Header | The game asks | Called by | Answered in |
+| --- | --- | --- | --- |
+| `clock.h` | the millisecond clock, a sleep, the time of day | `game_time.cpp`, `random.cpp`, `dialog_file.cpp`, `sound.cpp` | `host.cpp` |
+| `random.h` | the Microsoft runtime's `rand` and `srand`, one state for each task | the files that pick a picture with `rand()` | `random.cpp` |
+| `runtime.h` | the Microsoft runtime's names that the host's C library lacks: `stricmp`, `strnicmp`, `memicmp`, `itoa`, `_vsnprintf` | throughout | `runtime.cpp` |
+| `file.h` | a game path as a `FILE*` or as the host's name for a stream, the current folder, a folder's entries, the end of a file | `os_file.cpp`, `standard_c_file.cpp`, `resource_dir.cpp`, `dialog_file.cpp`, `new_map_dialog.cpp`, `directory_changer.h`, `windows_game.cpp`, every file that opens a stream | `files.cpp` |
+| `settings.h` | named numbers and texts under a key, for the user or for the computer | `configuration.cpp`, `heroes4.cpp` | `settings.cpp` |
+| `notice.h` | a message outside the game's screen, a line for the developer, another program to start, and the report of what the port cannot do | `windows_game.cpp`, `debug_message.cpp`, `profile.cpp`, the network's files | `notice.cpp`, `host.cpp` |
+| `task.h` | a thread, a signal to wait for, a lock that its holder may take again | `thread.cpp`, `signal.cpp`, `data_lock.cpp` | `task.cpp` |
+| `window.h` | the window with its title, the next event of the mouse, the keys and the window itself, a wait for one, the place of the mouse, which keys are down; and the game's own entry, `game_main` | `windows_game.cpp`, `override_input_handler.cpp` | `sdl3/window.cpp`, `main.cpp` |
+| `keys.h` | the numbers of the keys | `windows_game.cpp`, `override_input_handler.cpp`, `text_edit_window.cpp` | (numbers only) |
+| `screen.h` | a screen of a size, in a window or full, and a copy of pixels to it | `windows_game.cpp` | `sdl3/window.cpp` |
+| `sound.h` | a buffer of samples that plays once or round and round, its place, volume and balance; a decoder that turns MP3 data into samples | `sound.cpp`, `mp3_stream.cpp` | `sound.cpp`, `sdl3/audio.cpp`, `ffmpeg/mp3.cpp` |
+| `movie.h` | a Bink film at a place in an open file: its size, whether the next picture is due, the picture as 16-bit pixels, what it changed, a sound track, the volume, a pause | `bink_wrapper.cpp` | `movie.cpp`, `ffmpeg/bink.cpp` |
+| `memory.h` | how much memory the computer has and how much the game holds | `memory_manager.cpp` | `memory.cpp` |
 
 The game keeps its own classes above these (`t_thread`, `t_signal`,
 `t_data_lock`, `t_os_file`, `t_paint_surface`, `t_sound_player`,
-`t_bink_wrapper`, `t_network_peer`): the original was cut from Windows
-there, and what the game does with an event or a sound is not Windows' own.
+`t_bink_wrapper`, `t_network_peer`, and `windows_game.cpp` with the game's
+handling of each event): the original was cut from Windows there, and what
+the game does with an event or a sound is not Windows' own.
+
+### Another system
+
+Windows or the Mac is one more folder, `src/platform/<system>`, and a line
+in the top `CMakeLists.txt` that names it. Nothing else changes. In the
+order in which it can be tried:
+
+1. `platform.cmake`: where SDL3 and FFmpeg are, the sources of the folder,
+   and `heroes4_program`, which makes a target a program of that system.
+   `tests/platform.cpp` then builds and runs.
+2. `system.cpp`: `sleep_until`, `rest_until`, `give_turn`, the player's
+   folder, where an installed game may be, the kind of window, SDL's hints
+   and the memory in use.
+3. The flows (`t_flow`): threads that take turns as in `linux/flow.cpp`,
+   which any system with threads can take over nearly as it is, or the
+   system's fibers. `tests/window.cpp` then runs under its replay and must
+   print [tests/replay/window.txt](../tests/replay/window.txt).
+4. `t_writer`, the crash report, and the folders. `hosted` reads folders
+   with the calls of POSIX (`dirent.h`, `sys/stat.h`, `unistd.h`); on
+   Windows those few functions of `files.cpp` move behind `system.h`.
+5. The game itself, with the replays of the tests.
 
 ## What goes out of the tree
 
-`cmake/vc6-wine.*`, `cmake/clang-*.cmake`, `cmake/windows-rules.cmake`,
-`tools/clang_*.py`, `tools/retail_inputs.py` with `tools/heroes4` and
-`cmake/pictures.tsv`, `src/heroes4.dsw`, `src/game/heroes4.dsp`,
-`src/game/heroes4.rc`, `src/game/clang_vc6.cpp`, `src/libraries` (the import
-files of Bink and Miles), `vendor/bink-1.0j`, `vendor/miles-6.1c`,
-`vendor/smartheap-6.01` and `include/smrtheap.h`. The memory comes from the
-host's `operator new`. zlib 1.1.3 stays in `vendor`: saved games and maps
-are written with it.
+[tools/removed-paths.txt](../tools/removed-paths.txt) is the list: the
+files of Visual C++ 6.0 and of clang-cl (`cmake/vc6-wine.*`,
+`cmake/clang-*.cmake`, `tools/clang_*.py`, the project files, the resource
+script), the import files and headers of Bink and Miles, SmartHeap, and
+the game's own files that were only Windows': the device contexts, the
+descriptions of Direct Draw's surfaces and pixels, the window paint surface
+of GDI, `t_operating_system_interface` and `t_network_lobby`. The memory
+comes from the host's `operator new`. zlib 1.1.3 stays in `vendor`: saved
+games and maps are written with it.
 
 The game's menu bar goes with the resource script. Its File menu repeats
 buttons of the game. The cheat menu, which the original shows with a
-command line argument, is not there yet, and the game says so when asked
-for it.
+command line argument, is not there yet, and the port reports it when it is
+asked for. The cheats that a player types work as they did.
+
+### Merging the engine branch
+
+`engine-complete-3.0` is still compiled by Visual C++ 6.0, and its fixes
+are merged into this branch again and again:
+
+```sh
+python3 tools/standard_cxx.py merge engine-complete-3.0
+tools/after_merge.sh
+git commit
+```
+
+The first converts the base and the incoming files as this branch's are
+converted (`long` to `i32`, the enums, the runtime's names) before the
+merge, so that only real changes conflict. The second removes again what
+the list above names. A fix of the engine inside code that this branch no
+longer has (DirectPlay's calls in `network_peer.cpp`, Windows' in
+`os_file.cpp` and `windows_game.cpp`) has no place here and is left out.
 
 ## How each part answers
 
@@ -321,21 +390,52 @@ By hand: `nix develop`, then `cmake --preset linux` and `cmake --build
 --preset linux`; `nix develop .#web` and `emcmake cmake --preset web` for
 the browser. `HOMM4_DATA` names the installed game.
 
-A run without a window, as the tests do it:
+A run without a window, as the tests do it (here the program that stands in the game's place; the game takes the
+same variables):
 
 ```sh
 SDL_VIDEODRIVER=offscreen SDL_AUDIODRIVER=dummy HOMM4_DATA=... HOMM4_USER_DATA=/tmp/player \
-  HOMM4_INPUT_REPLAY=tests/replay/menu.replay HOMM4_SCREENSHOT=out/ build/linux/heroes4
+  HOMM4_INPUT_REPLAY=tests/replay/window.replay HOMM4_SCREENSHOT=out/ build/linux/homm4_window
 ```
 
 ## Stages
 
-1. This design.
+1. This design. Done.
 2. The build: presets `linux` and `web`, the flake, the old compilers out.
-3. The interface and the hosted library: files, clock, random, settings,
-   notices, tasks; then window, input, screen; then sound, MP3 and films.
-   The game links on Linux.
+   Done.
+3. The interface and the hosted library. Done: the whole game compiles
+   and links on Linux (`build/linux/heroes4`), with the clock, the tasks,
+   the files, the settings, the window, the input, the screen, the sound,
+   MP3 and the films behind `include/platform`. The tests `platform`,
+   `window` and `one_door` pass; `tests/window.cpp` also links for the
+   browser. The linked game has not been started yet.
 4. The main menu without a window, with a screenshot. Then a new game, the
    end of a turn, a fight, save and load, by recorded input under the
-   virtual clock.
-5. The browser.
+   virtual clock. Not begun.
+5. The browser: `src/platform/web` and `web/library.js` are there and
+   link with the window's test program; the game itself, the page, its
+   server and its test are not there yet.
+
+Open, and known:
+
+- `-ffp-eval-method=double` is honoured by Clang for x86_64 and by
+  Emscripten for wasm32 alike (`FLT_EVAL_METHOD` is 1, and a sum of three
+  floats keeps the bit that single precision loses). But Clang gives a
+  float expression the type `double`: a template or an overloaded function
+  that gets such an expression sees a double. Three calls of `maximum` and
+  `std::max` said so at compile time; the silent cases are being looked
+  for. The engine branch has a test with the numbers of Visual C++ 6.0 for
+  26 kinds of expression, which is to be run here for x86_64 and wasm32.
+- The sound thread refills its buffers when the main task waits. A load
+  that takes longer than about 1.7 s without a wait would leave a gap in
+  the music. To be measured on the running game.
+- The loader of a fight's animations loads everything in one turn
+  (Threads, above). To be measured as well.
+- Clang works out the arguments of a call from left to right, the original
+  from right to left.
+- Names of saved games with letters outside ASCII: Linux takes the bytes
+  as they are; the browser's files have Unicode names and need a
+  translation.
+- Without `HOMM4_DATA` the Linux program takes the folder that
+  `nix run .#play` remembered, or its own. It does not ask with a dialog
+  yet.

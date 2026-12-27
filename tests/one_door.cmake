@@ -35,6 +35,8 @@ function(check_files kind)
         else()
           string(APPEND problems "  ${name}: <${header}> is the system's own\n")
         endif()
+      elseif(name STREQUAL "include/game/fixed_ints.h")
+        # The engine branch shares this one header, and Visual C++ 6.0 has no <stdint.h>.
       elseif(line MATCHES "(^|[^A-Za-z0-9_])(${system_names})([^A-Za-z0-9_]|$)")
         string(APPEND problems "  ${name}: ${line}\n")
       endif()

@@ -299,7 +299,7 @@ namespace
 // The pictures of the towns are made for the widest screen.
 double const get_scale_factor()
 {
-	return get_main_window_rect().width() / 1280.0;
+	return get_main_window_rect().width() * (1.0 / 1280.0);
 }
 
 t_backdrop_caches::t_backdrop_caches(double scale)
@@ -644,6 +644,10 @@ t_town_window::~t_town_window()
 	}
 }
 
+// The fixed buttons of the town screen. The two buttons that switch the creature detail between
+// numbers and skill icons are made only if the layout has them. Enter closes the screen, the up
+// and down arrow keys move troops between visiting army and garrison, and the lord's portrait
+// is itself the button that opens the choice of a lord.
 void t_town_window::create_buttons()
 {
 	t_screen_point         position;
@@ -978,6 +982,13 @@ t_screen_point t_town_window::get_interface_origin() const
 	return to_client(m_background->get_screen_rect().top_left());
 }
 
+// Builds the rows of troops at the bottom of the town screen. Without a visiting army the
+// garrison stands alone, moved down to the middle of the room for both rows, and the two move
+// buttons are hidden; with one the garrison is the upper row and the army the lower, their
+// selections are linked, and the army's first stack is selected if the garrison has none to
+// select. The rows are locked when the town or the army is not the local player's or the player
+// may not act now: then moving up needs the army to be the player's own, and moving down the
+// town.
 void t_town_window::create_garrison_window()
 {
 	t_screen_rect                     rect;
@@ -1250,6 +1261,11 @@ static t_external_string const k_text_view_caravans("town_view_caravans.misc");
 static t_external_string const k_text_handle_arriving_caravans("town_handle_arriving_caravans.misc");
 static t_external_string const k_text_build_all_buildings("town_build_all_buildings_cheat");
 
+// Opens the town's menu at the button. Buying a building, hiring creatures and choosing a lord
+// are always there; tavern, mage guild, blacksmith (under the name this kind of town gives it),
+// prison, transformer, seminary, university and shipyard add their item only once built, and a
+// caravan adds three. The marketplace is offered only while it is the local player's turn, and
+// the item that builds everything only when the cheat menus are shown.
 void t_town_window::town_menu(t_button* button)
 {
 	t_scroll_menu* menu = new t_scroll_menu(this);
@@ -1730,6 +1746,13 @@ void t_town_window::enter_town()
 	update_nobility_display();
 }
 
+// Shows a town in the window: the first one, or another in place of the present one. On a
+// change the old garrison rows are closed and the old town brought up to date, and the visiting
+// army is the one remembered for the new town or else one found standing next to it. Only what
+// differs is loaded again: layout, highlights and building windows when the kind of town
+// changes, the backdrop when the kind or the terrain does, and the music only with the kind.
+// The first layer of the backdrop is the picture itself, set with its bottom on that of
+// "town_image"; the others lie on top of it.
 void t_town_window::set_new_town(t_town* town, t_progress_handler* handler)
 {
 	t_town_type    old_type = k_town_type_count;
@@ -2186,6 +2209,11 @@ static t_external_string const k_town_mana_vortex_initial("mana_vortex.initial.t
 static t_external_string const k_town_mana_vortex_accepted("mana_vortex.accepted.town");
 static t_external_string const k_town_mana_vortex_not_owner("mana_vortex.not_owner.town");
 
+// The mana vortex of the town was clicked. The reasons against it come in this order: it is
+// used up for some more days, the player cannot act now, the town is not the local player's,
+// neither the garrison nor the visiting army has anyone (then the building is only described),
+// they have no hero, or every hero has twice the maximum of spell points or more. Otherwise
+// the dialog offers the heroes below that mark, and if it is confirmed the vortex is used up.
 void t_town_window::mana_vortex(t_button* button)
 {
 	t_creature_array         garrison_creatures;

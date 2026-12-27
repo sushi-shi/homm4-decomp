@@ -57,7 +57,7 @@ namespace
 	private:
 		bool          m_response;
 		bool          m_is_finished;
-		u32           m_player_id;
+		u32 m_player_id;
 		bool          m_is_player_gone;
 	};
 

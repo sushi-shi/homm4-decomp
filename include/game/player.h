@@ -157,7 +157,7 @@ public:
 		return m_name;
 	}
 	i32           get_necromancy_amplifier_bonus() const;
-	u32           get_network_id() const
+	u32 get_network_id() const
 	{
 		return m_network_id;
 	}
@@ -340,7 +340,7 @@ private:
 	u16                                      m_max_level; // 65535 without a limit
 	std::vector<t_counted_ptr<t_mine> >                 m_mines;
 	std::string                                         m_name;
-	u32                                                 m_network_id;
+	u32                                       m_network_id;
 	i32                                                 m_quests_completed;
 	i32                                                 m_obelisk_counts[k_obelisk_color_count]; // that the player visited
 	t_garrison_list                                     m_garrisons;

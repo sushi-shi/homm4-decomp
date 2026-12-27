@@ -12,7 +12,7 @@ t_network_address::t_network_address()
 t_network_address::t_network_address(t_network_protocol protocol)
 {
 	platform::report("network", "nothing carries the messages of a network game yet");
-	throw t_constructor_failure<t_network_address>();
+		throw t_constructor_failure<t_network_address>();
 }
 
 bool t_network_address::set_port(i32 port)
@@ -22,5 +22,5 @@ bool t_network_address::set_port(i32 port)
 
 bool t_network_address::set_host_name(std::string const& name)
 {
-	return false;
+		return false;
 }

@@ -28,8 +28,8 @@ public:
 	}
 
 private:
-	i32                             m_width;
-	i32                             m_height;
+	i32                  m_width;
+	i32                  m_height;
 	t_memory_bitmap<u16> m_surface;
 };
 

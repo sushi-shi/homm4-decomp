@@ -46,8 +46,8 @@ private:
 	std::streambuf&     m_stream;
 	z_stream            m_zlib;
 	t_owned_array<char> m_buffer;
-	u32                 m_crc;
-	i32                 m_compression;
+	u32       m_crc;
+	i32                m_compression;
 	bool                m_is_open;
 };
 
@@ -109,8 +109,8 @@ private:
 	t_owned_array<char> m_buffer;
 	i32                 m_unknown_78; // Unused: only the places of these two are known
 	i32                 m_unknown_7c; // Unused
-	u32                 m_crc;
-	i32                 m_compression;
+	u32       m_crc;
+	i32                m_compression;
 	bool                m_is_compressed;
 	bool                m_at_end;
 	bool                m_is_inflating;

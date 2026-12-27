@@ -31,7 +31,8 @@ endfunction()
 # heroes4_port(<target>): code written for the port, the platform library and the tests. char is signed there too,
 # as in the game.
 function(heroes4_port target)
-  target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/include")
+  # include/game is there for fixed_ints.h alone, the names of the sized integers, which both sides use.
+  target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/include" "${PROJECT_SOURCE_DIR}/include/game")
   target_compile_options(${target} PRIVATE -fsigned-char -Wall -Wextra -Wpedantic -Wshadow ${HOMM4_PLATFORM_CXX})
   if(HOMM4_WARNINGS_AS_ERRORS)
     target_compile_options(${target} PRIVATE -Werror)

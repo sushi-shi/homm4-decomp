@@ -236,6 +236,11 @@ t_hero_carryover_data::t_hero_carryover_data()
 	std::fill(m_skills, m_skills + k_skill_type_count, k_mastery_none);
 }
 
+// Reads a hero who goes on into a later map of a campaign. Version 1 brings whether the hero
+// looks like a spellcaster (before that the class decides), version 2 the bonuses to the
+// statistics and version 3 the colour of the player. The version in the data is always read
+// and checked, but one that the caller gives counts instead of it: data of the campaign in its
+// version 1 asks for 1. An alignment, a class or a level of a skill out of range refuses it.
 bool t_hero_carryover_data::read(std::streambuf& stream, i32 forced_version)
 {
 	i32 version = get<u16>(stream);

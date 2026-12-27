@@ -386,10 +386,10 @@ static void mouse_move(platform::t_event const& input)
 
 	t_window* window = create_mouse_event(input, event);
 
-	if (!g_mouse_is_captured)
-	{
-		g_mouse_is_captured = true;
-		t_game_application::update_cursor();
+		if (!g_mouse_is_captured)
+		{
+			g_mouse_is_captured = true;
+			t_game_application::update_cursor();
 	}
 	g_windows_game->mouse_move(window, event);
 	if (g_drag_may_begin && window != 0)
@@ -566,7 +566,7 @@ static void window_handler(platform::t_event const& input)
 			return;
 
 		case platform::k_event_close:
-			t_game_application::exit(0);
+				t_game_application::exit(0);
 			return;
 
 		case platform::k_event_key_down:
@@ -668,8 +668,8 @@ static void window_handler(platform::t_event const& input)
 
 		// The original also makes its surfaces again here, which Windows takes from a program that is not in front.
 		case platform::k_event_activate:
-			g_is_inactive = false;
-			handle_adventure_sound_minimization(false);
+				g_is_inactive = false;
+				handle_adventure_sound_minimization(false);
 			break;
 
 		case platform::k_event_deactivate:
@@ -723,7 +723,7 @@ void get_main_window_visible_rects(std::vector<t_screen_rect>& rects)
 {
 	t_window* main_window = t_window::get_main_window();
 
-	rects.push_back(main_window->get_screen_rect());
+		rects.push_back(main_window->get_screen_rect());
 }
 
 // Paints the window piece by piece, as large as the buffer of the surface.
@@ -751,12 +751,12 @@ void paint_window(t_window* window, t_screen_point origin, t_screen_rect const& 
 	if (rect.width() <= 0 || rect.height() <= 0)
 		return;
 
-	i32                    width = g_direct_paint_buffer->get_width();
-	i32                    height = g_direct_paint_buffer->get_height();
-	t_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
-                                t_screen_rect(0, 0, width, height));
+		i32                    width = g_direct_paint_buffer->get_width();
+		i32                    height = g_direct_paint_buffer->get_height();
+		t_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
+                                 t_screen_rect(0, 0, width, height));
 
-	paint_window(window, surface, rect);
+		paint_window(window, surface, rect);
 }
 
 static void paint_transparency(t_window* window, t_paint_surface& surface, t_window_rect& rect)
@@ -784,12 +784,12 @@ void paint_window_transparency(t_window* window, t_screen_point origin, t_window
 	if (rect.width() <= 0 || rect.height() <= 0)
 		return;
 
-	i32                             width = g_direct_paint_buffer->get_width();
-	i32                             height = g_direct_paint_buffer->get_height();
+		i32                             width = g_direct_paint_buffer->get_width();
+		i32                             height = g_direct_paint_buffer->get_height();
 	t_buffered_direct_paint_surface surface(g_paint_origin, g_paint_surface, g_direct_paint_buffer->get_surface(), origin,
                                          t_screen_rect(0, 0, width, height));
 
-	paint_transparency(window, surface, rect);
+		paint_transparency(window, surface, rect);
 }
 
 bool in_full_screen_mode()
@@ -823,7 +823,7 @@ void set_resolution(i32 width, i32 height, bool repaint, bool full_screen)
 	if (width + 10 > g_desktop_size.x || height + 60 > g_desktop_size.y)
 		full_screen = true;
 	main_window->set_visible(false);
-	g_full_screen = full_screen;
+		g_full_screen = full_screen;
 	platform::open_screen(width, height, full_screen);
 	create_back_buffer();
 	main_window->set_visible(true);

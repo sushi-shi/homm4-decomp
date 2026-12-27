@@ -227,7 +227,7 @@ public:
 	i32                        get_attack_range() const;
 	i32                        get_attacks(bool ranged) const;
 	i32                        get_base_luck() const;
-	i32                        get_battlefield_id() const;
+	i32                       get_battlefield_id() const;
 	t_battlefield&             get_battlefield() const;
 	t_combat_creature*         get_closest_melee_target() const;
 	double                     get_combat_value() const;
@@ -427,7 +427,7 @@ private:
 	bool                                    m_is_blocking;
 	i32                                     m_block_chance;
 	t_cheating_state                        m_cheating_state;
-	u32                                     m_battlefield_id; // the random numbers of the combat depend on it
+	u32                           m_battlefield_id; // the random numbers of the combat depend on it
 	t_spell                                 m_default_spell;
 	bool                                    m_is_defending;
 	i32                                     m_defense_bonus;

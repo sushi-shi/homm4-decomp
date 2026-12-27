@@ -247,7 +247,7 @@ bool receive_combat_start(t_adventure_frame* frame, std::streambuf& stream)
 		boat_types[i] = static_cast<t_town_type>(get<i16>(stream));
 	}
 
-	i32                seed = get<i32>(stream);
+	i32               seed = get<i32>(stream);
 	i32                place = get<u8>(stream);
 	t_town_image_level castle_level;
 	t_town_type        town_type;

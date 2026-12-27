@@ -58,7 +58,7 @@ struct t_terrain_bit_cost
 	{
 	}
 
-	u32           bits;
+	u32 bits;
 	i32           cost; // of a step, 100 on good ground
 };
 

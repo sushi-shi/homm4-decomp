@@ -39,7 +39,7 @@ public:
 
 private:
 	t_counted_ptr<t_battlefield>             m_battlefield;
-	i32                                      m_seed; // of the random numbers
+	i32                                     m_seed; // of the random numbers
 	t_counted_ptr<t_combat_context>          m_context;
 	bool                                     m_is_remote; // the adventure map of the combat is at another computer
 	t_combat_escape_data                     m_escape_data;

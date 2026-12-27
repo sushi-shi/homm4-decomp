@@ -15,10 +15,10 @@ public:
 
 	virtual bool          open(char const* name, char const* mode);
 	virtual bool          close();
-	virtual i32           filesize();
-	virtual i32           seek(i32 offset, i32 origin);
-	virtual u32           read(void* data, u32 size, u32 count);
-	virtual u32           write(void const* data, u32 size, u32 count);
+	virtual i32          filesize();
+	virtual i32          seek(i32 offset, i32 origin);
+	virtual u32 read(void* data, u32 size, u32 count);
+	virtual u32 write(void const* data, u32 size, u32 count);
 	virtual FILE*         get_file_handle();
 
 private:

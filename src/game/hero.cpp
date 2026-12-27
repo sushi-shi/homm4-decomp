@@ -201,7 +201,7 @@ public:
 private:
 	t_skill                         m_skill;
 	bool                            m_has_failed;
-	u32                             m_player_id;
+	u32                   m_player_id;
 	t_turn_duration_timer_suspender m_timer_suspender;
 	t_counted_ptr<t_basic_dialog>   m_dialog;
 };
@@ -1220,6 +1220,7 @@ std::string t_hero::get_possessive_pronoun() const
 }
 
 static t_external_string const k_him("him.hero");
+// Unused.
 static t_external_string const k_accusative_her("her.accusative.hero");
 
 // Retail bug: it answers with the possessive form, and k_accusative_her is never used.
@@ -1531,6 +1532,14 @@ bool t_hero::write(std::streambuf& stream) const
 	return true;
 }
 
+// Reads a hero of a saved game; what the version of the file does not have yet gets a default.
+// Version 3 brings death and wounds, 8 whether the map named the hero, 11 the nobility
+// priority, 12 the last offer of toughness, 15 the number of the biography, 17 the diplomas, 19
+// the armies eluded, 20 imprisonment, 21 the summoning points and 22 the flag of the experience
+// limit. The town the hero governs is a position on the map from version 9 and the id of the
+// town from 14, which also brings the importance for the computer player. Before 16 the class
+// decides whether the spellcaster model is used, and before 23 the two model names come from
+// the standard hero of that biography, or stay empty without one.
 bool t_hero::read(std::streambuf& stream)
 {
 	i32 version;
@@ -2473,7 +2482,7 @@ float t_hero::get_defense_bonus(bool ranged) const
 	float result = k_toughness_defense[get_skill(k_skill_toughness) + 1];
 
 	result += m_bonuses[k_stat_defense] * 0.1;
-	result += get_artifact_armor_value(*this, ranged) / 100.0f;
+	result += get_artifact_armor_value(*this, ranged) * 0.01f;
 	if (result < 0.5)
 		result = 0.5;
 	return result;

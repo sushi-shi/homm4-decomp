@@ -67,7 +67,7 @@ private:
 	t_battlefield&                 m_battlefield;
 	t_counted_ptr<t_combat_window> m_window;
 	bool                           m_done;
-	u32                            m_player_id;
+	u32                  m_player_id;
 };
 
 t_suggest_retreat_done_listener::t_suggest_retreat_done_listener(t_battlefield& battlefield, t_combat_window* window)
@@ -164,6 +164,12 @@ t_combat_ai::t_combat_ai(t_combat_creature& actor)
 {
 }
 
+// Offers the shots of a creature of the computer for a choice; none if it cannot shoot or is
+// under Song of Peace. A plain shooter gets a shot at each living enemy in range that is not
+// under Sanctuary and that Cowardice does not forbid. A shooter whose shot covers an area gets
+// the places that hit an enemy, sorted by the range factor of the cells seen from where it
+// stands (doubled if the view is obscured); of the places with one factor only those stay that
+// no other beats by hitting all of their enemies and no friend more.
 void t_combat_ai::generate_ranged()
 {
 	t_battlefield& battlefield = m_actor.get_battlefield();

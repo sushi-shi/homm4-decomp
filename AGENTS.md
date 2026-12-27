@@ -13,6 +13,14 @@ release. Machine code may change.
   messages and random number consumption. For example, an early return that
   skips a random draw can change every later battle roll. Keep the results of
   floating-point arithmetic, which the computer players compare.
+- Floating point: the original works every float expression out in double and
+  rounds it only where it stores the value. Keep a multiplication by a
+  reciprocal (`x * 0.01f`, `x * (1.0 / 200.0)`) as it is: the original never
+  divides by a constant, and the quotient differs in the last bit. In new
+  code, calculate in `double`, use `float` only for what is stored, and take
+  a number that can pass the range of `int` through a 64-bit integer first.
+- Name integers by size, `i32`, `u8` and so on ([Integer types](docs/integer-types.md)).
+  Merge a branch that has the original types with `tools/fixed_ints.py merge`.
 - Keep documented bugs in the default build. Use `#if HOMM4_FIX_BUGS` for all
   optional fixes. Document each trigger in
   [Optional fixes](docs/optional-fixes.md) and check both settings. The switch

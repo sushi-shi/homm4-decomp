@@ -74,7 +74,7 @@ protected:
 	bool                             m_is_finished;
 	bool                             m_is_valid;
 	i32                              m_player_number;
-	u32                              m_end_time; // when the event has been shown long enough
+	u32                    m_end_time; // when the event has been shown long enough
 };
 
 #endif

@@ -292,7 +292,7 @@ void t_adventure_animation_spell_effect::on_idle()
 	if (m_frame >= m_animation->get_frame_count())
 		return;
 
-	u32           time = get_time() - m_start_time;
+	u32 time = get_time() - m_start_time;
 	i32           frame = time / m_animation->get_frame_delay();
 
 	if (frame != m_frame)

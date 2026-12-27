@@ -43,7 +43,7 @@ i32 t_standard_c_file::filesize()
 		return 0;
 
 	i32 position = ftell(m_file);
-	i32 result;
+	i32   result;
 
 	if (position < 0)
 		return 0;

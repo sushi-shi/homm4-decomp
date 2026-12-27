@@ -1134,7 +1134,7 @@ double t_spell_weakness::ai_weight(t_combat_creature const& target) const
 		return 0.0;
 
 	double average = (target.get_damage_low() + target.get_damage_high()) * 0.5;
-	double decrease = average - average / 1.25;
+	double decrease = average - average * (1.0 / 1.25);
 
 	return target.get_damage_decrease_ai_value(decrease) * m_caster->get_spell_chance(target, m_spell) * 0.01;
 }
@@ -1191,6 +1191,13 @@ public:
 t_combat_spell_registration<t_spell_fear> k_fear_registration(k_spell_fear);
 }
 
+// How much the computer wants the spell on a creature. Nothing for one that shoots, that has
+// the ability of no retaliation or of panic, or that is expected to last less than 2, and
+// nothing when casting is not worthwhile. Otherwise it takes the enemy that scores most by
+// half its average damage with its offense, divided by the time the creature needs to attack
+// it, but no more than the creature scores itself; this is halved for a summoned creature and
+// counts by the share of the living enemies that qualify. An enemy does not qualify if it is
+// stunned or frozen, if the fear cannot affect it, or if its reach is shorter.
 double t_spell_fear::ai_weight(t_combat_creature const& target) const
 {
 	t_battlefield& battlefield = m_battlefield;
@@ -1380,6 +1387,12 @@ protected:
 t_combat_spell_registration<t_spell_fire_aura> k_fire_aura_registration(k_spell_firebreathing);
 }
 
+// What the spell is worth to the computer on the creature that gets it: nothing if the creature
+// can shoot or is incapacitated. Otherwise the most that the fire adds against one enemy,
+// which is its damage to that enemy, but no more than the enemy has left after the creature's
+// own attack, weighed with the enemy's defense. If the creature is worth more than its attack
+// does, the difference is taken off. The rest counts for the share of the battle that the
+// creature is expected to live.
 double t_spell_fire_aura::get_value(t_combat_creature const& target, i32 power) const
 {
 	t_battlefield& battlefield = m_battlefield;

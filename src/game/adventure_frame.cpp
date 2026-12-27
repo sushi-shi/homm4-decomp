@@ -204,6 +204,9 @@ static t_external_string const k_text_eliminated("eliminated.adventure_map");
 
 namespace
 {
+	// The keys of the commands of the adventure map. Each is the first character of a text of the
+	// game, so a translation can change it. New scenario, new campaign, load, save, options,
+	// quit, restart and the main menu want Alt held; the others are plain keys.
 	t_external_string const k_hot_key_new_scenario("new_scenario.hot_keys");
 	t_external_string const k_hot_key_new_campaign("new_campaign.hot_keys");
 	t_external_string const k_hot_key_load_game("load_game.hot_keys");
@@ -265,7 +268,7 @@ bool g_enter_down_was_pressed = false;
 
 i32 get_local_player_number(t_counted_ptr<t_adventure_map> map)
 {
-	u32           player_id = get_network_manager()->get_local_player_id();
+	u32 player_id = get_network_manager()->get_local_player_id();
 	i32           count = map->get_player_count();
 	i32           result = -1;
 
@@ -766,6 +769,12 @@ static t_external_string const k_text_retire_confirm_no_password("retire_confirm
 static t_external_string const k_text_retire_confirm_password("retire_confirm_password");
 static t_external_string const k_text_retire_error_one_human("retire_error_one_human");
 
+// The current player gives up and the computer takes the side over. Refused if no other human
+// is left in the game. If the next human plays at another machine, the sides with the network
+// id of the one who retires become computer players under the id of that machine and the turn
+// is handed over; otherwise the next human takes the seat here, the computer plays the rest of
+// the retired side's turn and the turn ends. If no other human plays at this machine, the game
+// ends here and goes to the main menu.
 void t_adventure_frame::retire()
 {
 	if (!can_act())
@@ -1102,6 +1111,11 @@ t_button* t_adventure_frame::create_button(char const* name, t_button_cache cons
 	return button;
 }
 
+// The buttons of the right panel. Except for the system menu, each one stands where the frame's
+// bitmaps have a layer of its name and is left out if they have none; the game menu button is
+// made at "gold_background" and again at "game_menu_button". The surface button starts hidden,
+// and the underground button is disabled on a map with one level. The hourglass, hidden at
+// first, goes to the place of the end turn button, or of the last layer found if there is none.
 void t_adventure_frame::create_buttons()
 {
 	t_bitmap_layer const* layer;
@@ -1238,6 +1252,11 @@ void t_adventure_frame::dig()
 
 	t_adv_map_point position = army->get_position();
 
+#if HOMM4_FIX_BUGS
+	// A ship does not dig. The game has no text for that.
+	if (army->is_boat())
+		return;
+#endif
 	if (position.on_bridge)
 	{
 		ok_dialog(k_text_dig_on_bridge, false);
@@ -1498,6 +1517,11 @@ void t_adventure_frame::set_resolution(i32 resolution)
 		point = layer->get_rect().top_left() - right_layer->get_rect().top_left();
 		m_army_window = new t_creature_array_window(point, army, t_creature_array_window::k_layout_columns, 0,
                                               m_right_window, this, true);
+#if HOMM4_FIX_BUGS
+		// While the turn of another player is shown nothing is dragged, in a new window either.
+		if (m_playback != 0)
+			m_army_window->set_allow_drags(false);
+#endif
 		m_army_window->set_select_handler(bound_handler(*this, &t_adventure_frame::select_creature));
 		m_army_window->set_double_click_handler(bound_handler(*this, &t_adventure_frame::creature_double_click));
 		m_army_window->set_change_handler(bound_handler(*this, &t_adventure_frame::creature_array_changed));
@@ -1526,6 +1550,10 @@ void t_adventure_frame::set_resolution(i32 resolution)
 	m_army_list->set_double_click_handler(bound_handler(*this, &t_adventure_frame::show_army_dialog));
 	m_army_list->set_army_array(player.get_armies());
 	m_army_list->attach(m_army_scrollbar);
+#if HOMM4_FIX_BUGS
+	// The list is new, so it is told the selection again.
+	m_army_list->select_army(m_selected_army.get());
+#endif
 	m_army_scrollbar->set_page_size(rect.height() / frame_rect.height());
 	for (child = windows.begin(); child != windows.end(); child++)
 		(*child)->move_to_front();
@@ -1646,6 +1674,11 @@ static bool place_outside_town(t_adventure_map& map, t_caravan* caravan, t_town*
 	return result;
 }
 
+// Sets the caravans that have arrived and are still left down as armies beside their towns. In
+// one round the caravans to a town share one new army; those that do not fit wait for the next
+// round, which starts another army, until all stand there, no place near the town is free or
+// the player has the most armies allowed. That limit does not count at a town that is no longer
+// the player's. Towns and counts come back in two groups: the player's own and the others.
 void t_adventure_frame::process_arriving_caravans_generate_external_armies(t_town_list& occupied_towns, i32& occupied_count,
                                                                            t_town_list& full_towns, i32& full_count,
                                                                            std::list<t_counted_ptr<t_army> >& armies)
@@ -1868,6 +1901,11 @@ void t_adventure_frame::process_arriving_caravans()
 		}
 		if (!dropped_full_list.empty())
 		{
+#if HOMM4_FIX_BUGS
+			if (!text.empty())
+				text += k_caravan_arrival_separator;
+#endif
+
 			t_keyword_replacer replacer;
 
 			for (i32 i = 0; i < dropped_full_list.size(); i++)
@@ -2041,6 +2079,12 @@ void t_adventure_frame::set_day(i32 day)
 	m_day_window->new_day(day);
 }
 
+// Passes the turn on until a human at this machine is to play. The turns of the computer run
+// here one after another (caravans, timed events, then its moves), and for a player at another
+// machine the turn is handed over and the frame starts to play back what that player does.
+// With is_resumed the first round leaves out the end of the previous turn, the change of the
+// player and the start of the new turn. The game saves itself at the start of a human's turn,
+// and after a computer's turn only in auto play.
 void t_adventure_frame::do_end_turn(bool is_resumed)
 {
 	while (!m_map->is_game_over())
@@ -2190,6 +2234,21 @@ void t_adventure_frame::start_human_turn()
 	{
 		i32 days = m_map->get_victory_timer();
 
+#if HOMM4_FIX_BUGS
+		// The team wins when the first of its players begins a turn with no day left. Who plays
+		// before that player has one turn more than the days say.
+		i32 first;
+
+		for (first = 0; first < m_map->get_player_count(); first++)
+		{
+			t_player const& player = m_map->get_player(first);
+
+			if (!player.is_eliminated() && player.get_team() == victory_team)
+				break;
+		}
+		if (m_map->get_current_player_number() < first)
+			days++;
+#endif
 		if (days == 1)
 			ok_dialog(k_defeat_pending_singular, false);
 		else
@@ -2482,8 +2541,16 @@ void t_adventure_frame::update_buttons()
 		}
 		else
 		{
+#if HOMM4_FIX_BUGS
+			// A hero in the garrison of the selected town can open the book, too.
+			t_creature_stack* creature = get_selected_creature();
+
+			if (m_spell_button)
+				m_spell_button->enable(creature != 0 && creature->can_cast_spells());
+#else
 			if (m_spell_button)
 				m_spell_button->enable(false);
+#endif
 			if (m_move_army_button)
 				m_move_army_button->enable(false);
 		}
@@ -2960,6 +3027,11 @@ static bool possible_skill_cheat(t_hero* hero, t_skill_type primary_skill)
 	return false;
 }
 
+// The cheat that teaches the hero in the slot a skill: a menu of the nine primary skills, then
+// of the skills under the chosen one, then of the levels above the hero's. A primary skill is
+// left out if all its skills are at grandmaster, or if the hero lacks it and has the most
+// primary skills allowed. The first two menus are skipped if they have one entry. The nine
+// names here are fixed English and no texts of the game.
 void learn_skill_cheat(t_army* army, i32 slot, t_window* window)
 {
 	t_hero* hero = (*army)[slot].get_hero();
@@ -3430,6 +3502,8 @@ void disable_newer_creature_cheats()
 	}
 }
 
+// Turns a command of the cheat menu into the artifact that it gives, in its default form. The
+// adventure map and the army dialogs both ask here. False if the command is none of these.
 bool create_artifact_cheat(i32 command, t_artifact& artifact)
 {
 	switch (command)
@@ -4540,7 +4614,7 @@ void t_adventure_frame::process_queued_messages()
 		return;
 
 	t_flag_guard  guard(is_running);
-	u32           player_id;
+	u32 player_id;
 
 	process_queued_messages(k_no_sender);
 	do
@@ -4561,7 +4635,7 @@ void t_adventure_frame::net_game_over(t_counted_ptr<t_network_message> message)
 	*message >> team;
 
 	t_player*                                      player = 0; // of this computer
-	u32                                            player_id = get_network_manager()->get_local_player_id();
+	u32                                  player_id = get_network_manager()->get_local_player_id();
 	std::vector<t_counted_ptr<t_player> > const&   players = m_map->get_players();
 
 	for (i32 i = 0; i < players.size(); i++)
@@ -4948,7 +5022,7 @@ void t_adventure_frame::net_player_retired(t_network_message* message)
 
 	i32           next_player_number = m_map->get_next_human_player();
 	t_player&     next_player = m_map->get_player(next_player_number);
-	u32           player_id = player.get_network_id();
+	u32 player_id = player.get_network_id();
 
 	for (i32 i = 0; i < m_map->get_player_count(); i++)
 	{
@@ -4982,8 +5056,13 @@ void t_adventure_frame::net_player_eliminated(t_counted_ptr<t_network_message> m
 	if (!get_network_manager()->get_player_name(player.get_network_id(), name))
 		name = player.get_name();
 
+#if HOMM4_FIX_BUGS
+	std::string text
+		= replace_keywords(k_text_eliminated, "%name", name, "%color", get_player_color_name(player.get_color()));
+#else
 	std::string text = replace_keywords(k_text_eliminated, "%name", player.get_name(), "%color",
                                      get_player_color_name(player.get_color()));
+#endif
 
 	ok_dialog(text);
 }
@@ -5165,7 +5244,7 @@ void t_adventure_frame::evaluate_victory_condition()
 						// this computer ran.
 						if (player.is_local())
 						{
-							u32           player_id = player.get_network_id();
+							u32 player_id = player.get_network_id();
 							i32           next_player_number = m_map->get_next_human_player();
 							t_player&     next_player = m_map->get_player(next_player_number);
 
@@ -5184,7 +5263,7 @@ void t_adventure_frame::evaluate_victory_condition()
 						else
 						{
 							i32           previous = player_number;
-							u32           player_id = player.get_network_id();
+							u32 player_id = player.get_network_id();
 
 							do
 							{
@@ -5237,8 +5316,13 @@ void t_adventure_frame::evaluate_victory_condition()
 					// Retail bug: with several humans at one computer the player whose turn it is
 					// may be the one who has just lost the last army. The game then ends with that
 					// team as the winner.
+#if HOMM4_FIX_BUGS
+					if (!m_map->is_network())
+						game_over(k_game_over_won, team, true);
+#else
 					if (!m_map->is_network())
 						game_over(k_game_over_won, m_map->get_current_player().get_team(), true);
+#endif
 					else
 						game_over(m_map->get_current_player().get_team() == team ? k_game_over_won : k_game_over_lost, team, true);
 					return;
@@ -5411,7 +5495,7 @@ struct t_saved_player
 {
 	bool          is_computer;
 	bool          is_local;
-	u32           network_id;
+	u32 network_id;
 };
 
 static t_saved_player s_saved_players[k_player_color_count];

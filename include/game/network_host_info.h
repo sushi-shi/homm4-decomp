@@ -17,7 +17,7 @@ struct t_network_host_info
 	GUID              id;
 	std::string       map_name;
 	bool              has_password;
-	u32               ping; // milliseconds for one way
+	u32     ping; // milliseconds for one way
 	i32               player_count;
 	std::string       name;
 	i32               expansion; // the addition to the game that the map needs

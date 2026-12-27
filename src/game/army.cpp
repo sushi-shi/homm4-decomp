@@ -1763,6 +1763,13 @@ void t_army::ai_set_wander_direction(i32 direction)
 	m_ai_wander_direction = direction;
 }
 
+// What it is worth to the computer to send `army` to this one. An army of its own with only
+// dead in it counts three times its worth plus that of 2500 gold, but nothing if the visitor
+// has heroes and no room for one more. A living army of its own counts what an exchange of
+// creatures gains; if that is under a fifth of the stronger army or the way costs more than
+// 500, only the last army to move goes, for 5% of it. A foreign army counts as the combat,
+// scaled by the aggression towards its owner, plus the bounty on it, and as nothing if stealth
+// hides it from the visitor's team.
 float t_army::ai_value(t_adventure_ai const& ai, t_creature_array const& army, i32 move_cost) const
 {
 	if (army.get_owner() == get_owner())

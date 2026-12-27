@@ -1,6 +1,9 @@
 #include "precompiled.h"
 
 #include "adventure_map.h"
+#if HOMM4_FIX_BUGS
+#include "configuration.h"
+#endif
 #include "bitmap_group_cache.h"
 #include "bitmap_group_window.h"
 #include "bitmap_layer_window.h"
@@ -295,7 +298,16 @@ void t_scenario_dialog::create_icons()
 	{
 		t_handler_1<t_button*> handler;
 
+#if HOMM4_FIX_BUGS
+		// From the second scenario on the campaign keeps what it began with, as initialize()
+		// knows for the difficulty.
+		if (m_scenario > 0 && m_map != 0)
+			m_guards_can_move = m_map->guards_can_move();
+		else
+			m_guards_can_move = get_guard_move_preference();
+#else
 		m_guards_can_move = get_guard_move_preference();
+#endif
 
 		t_toggle_button* button = new t_toggle_button(find_location("creature_guard_released"), this, false);
 
@@ -405,6 +417,10 @@ void t_scenario_dialog::initialize()
 	if (volume < k_silent)
 		volume = k_silent;
 	set_music_volume(minimum(volume, g_old_music_volume));
+#if HOMM4_FIX_BUGS
+	// The quieter music is for this window only. The configuration keeps the player's volume.
+	set_config_value("music_volume", g_old_music_volume);
+#endif
 	play_music(k_main_menu_music);
 	init_voice_over();
 	assert(m_header != 0);

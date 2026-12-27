@@ -42,6 +42,12 @@
 
 namespace
 {
+	// The names of fixed_ints.h.
+	static_assert(sizeof(i8) == 1 && sizeof(u8) == 1 && sizeof(i16) == 2 && sizeof(u16) == 2);
+	static_assert(sizeof(i32) == 4 && sizeof(u32) == 4 && sizeof(i64) == 8 && sizeof(u64) == 8);
+	static_assert(static_cast<i8>(-1) < 0 && static_cast<u8>(-1) > 0);
+	static_assert(sizeof(intptr_t) == sizeof(void*) && sizeof(uintptr_t) == sizeof(void*));
+
 	// The language. A pointer to a member function has the size of its class's kind of inheritance.
 	static_assert(sizeof(bool) == 1 && sizeof(wchar_t) == 2 && sizeof(i32) == 4 && sizeof(long double) == 8);
 	static_assert(sizeof(t_skill_type) == 4);

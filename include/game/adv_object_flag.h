@@ -40,7 +40,7 @@ private:
 	t_screen_point            m_base_point; // of the animation
 	t_screen_point            m_position;
 	i32                       m_depth_offset;
-	u32                       m_time_offset; // so that not all flags move in step
+	u32             m_time_offset; // so that not all flags move in step
 };
 
 #endif

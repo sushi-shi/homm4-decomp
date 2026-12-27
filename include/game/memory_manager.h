@@ -5,8 +5,8 @@
 #include "fixed_ints.h"
 
 void          discard_free_memory();
-u32           get_allocated_memory();
-u32           get_total_physical_memory();
+u32 get_allocated_memory();
+u32 get_total_physical_memory();
 void          set_fast_memory_debug(); // does nothing
 
 #endif

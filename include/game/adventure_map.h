@@ -881,7 +881,7 @@ private:
 	i32                                             m_saved_game_version; // of the file that the map comes from; -1 for none
 	bool                                            m_can_choose_position;
 	bool                                            m_is_multi_scenario;
-	u32                                             m_next_caravan_id;
+	u32                                   m_next_caravan_id;
 	t_creature_type                                 m_next_month_creature; // the wandering armies of the next month
 	std::vector<t_adv_obelisk>                      m_obelisks;
 	t_level_map_point_2d                            m_obelisk_artifact_positions[k_obelisk_color_count];
@@ -915,8 +915,8 @@ private:
 	t_timed_event_vector                                             m_timed_events;
 	i32                        m_total_income; // in gold a day, of all towns and mines on the map, whoever owns them
 	t_town_list                m_towns;
-	u32                        m_turn_duration;
-	u32                        m_turn_time; // what the player has used of it
+	u32              m_turn_duration;
+	u32              m_turn_time; // what the player has used of it
 	t_triggerable_event_vector m_triggerable_events;
 	t_continuous_event_vector  m_continuous_events;
 	t_artifact_set             m_used_artifacts; // they are not found again before all others were

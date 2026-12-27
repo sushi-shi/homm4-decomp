@@ -36,7 +36,7 @@ public:
 
 	bool          add_caravan_to_army(t_creature_array& army); // true if nothing is left
 	void          assign_id();
-	u32           get_id() const
+	u32 get_id() const
 	{
 		return m_id;
 	}
@@ -60,7 +60,7 @@ public:
 private:
 	i32                   m_arrival_day;
 	t_counted_ptr<t_town> m_destination;
-	u32                   m_id;
+	u32         m_id;
 	t_adventure_map*      m_map;
 	std::string           m_origin_name;
 	i32                   m_owner_number;

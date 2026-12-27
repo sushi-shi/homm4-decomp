@@ -254,7 +254,7 @@ public:
 	t_quad<t_battlefield_cell_vertex&>       get_cell_vertex_quad(t_map_point_2d const& position);
 	t_quad<t_battlefield_cell_vertex const&> get_cell_vertex_quad(t_map_point_2d const& position) const;
 	t_combat_spell*                          get_default_spell() const;
-	i32                                      get_last_battlefield_id() const;
+	i32                                     get_last_battlefield_id() const;
 	t_mouse_window*                          get_info_cursor() const;
 	t_mouse_window*           get_melee_cursor(t_screen_point point, t_attackable_object* target, std::string& text);
 	t_mouse_window*           get_move_cursor(t_map_point_2d const& position, std::string& text);
@@ -448,7 +448,7 @@ public:
 	std::list<t_attackable_object*>     get_multi_attack_targets(t_combat_creature const& attacker, t_attackable_object const& target,
                                                               t_attack_angle const& angle, bool hits_friends,
                                                               bool ignores_fire_resistance) const;
-	i32                                 get_new_battlefield_id();
+	i32                                get_new_battlefield_id();
 	t_mouse_window*                     get_new_cursor(t_screen_point point);
 	t_player_color                      get_player_color(bool defender) const;
 	t_player**                          get_players()
@@ -569,7 +569,7 @@ public:
                                                     t_map_point_3d const& end,
                                                     t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> handler,
                                                     t_combat_action_message const& message);
-	i32                                 get_new_stationary_object_id();
+	i32                                get_new_stationary_object_id();
 	void                                remove_object(t_counted_ptr<t_abstract_combat_object> object);
 	bool                                read(std::streambuf& stream, t_combat_context* context);
 	void                                remove_creature_label(t_abstract_combat_object* label);
@@ -706,8 +706,8 @@ protected:
 	t_bitmap_cursor                                      m_info_cursor;
 	bool                                                 m_is_sea_battle;
 	bool                                                 m_is_town_battle;
-	u32                                                  m_remote_action_id;
-	u32                                                  m_action_id;
+	u32                                        m_remote_action_id;
+	u32                                        m_action_id;
 	t_counted_ptr<t_combat_creature>                     m_last_moused_creature;
 	bool                                                 m_last_side_is_defender;
 	t_owned_ptr<t_combat_random_number_generator>        m_random;
@@ -716,8 +716,8 @@ protected:
 	i32                                 m_morale_changes[2];
 	t_counted_ptr<t_combat_area_shader> m_area_shader;
 	t_timed_callback                    m_shading_callback;
-	u32                                 m_next_battlefield_id;
-	u32                                 m_next_stationary_object_id;
+	u32                       m_next_battlefield_id;
+	u32                       m_next_stationary_object_id;
 	t_bitmap_cursor                     m_normal_cursor;
 	std::list<t_counted_ptr<t_abstract_combat_object> > m_objects; // in the order of drawing, the farthest first
 	i32                                                 m_initial_hits[2];

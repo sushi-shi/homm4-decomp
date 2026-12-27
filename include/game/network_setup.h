@@ -55,7 +55,7 @@ public:
 		t_player_color      get_color() const;
 		t_toggle_button*    get_human_button() const;
 		t_text_edit_window* get_name_window() const;
-		u32                 get_network_id() const;
+		u32       get_network_id() const;
 		t_toggle_button*    get_ready_button() const;
 		void                get_setup(t_player_setup& setup) const;
 		bool                is_ready() const;
@@ -100,7 +100,7 @@ public:
 		bool                   m_is_ready;
 		bool                   m_is_visible;
 		i32                    m_unknown_34; // Unused: only its place is known
-		u32                    m_network_id;
+		u32          m_network_id;
 		t_text_edit_window*    m_name_window;
 		t_bitmap_layer_window* m_name_background;
 		t_toggle_button*       m_ready_button;
@@ -212,7 +212,7 @@ private:
 	t_difficulty                         m_difficulty;
 	t_bitmap_group_window*               m_difficulty_icon;
 	t_text_window*                       m_difficulty_text;
-	u32                                  m_host_id;
+	u32                        m_host_id;
 	t_button*                            m_harder_button;
 	bool                                 m_is_host;
 	bool                                 m_is_saved_game;
@@ -229,7 +229,7 @@ private:
 	std::map<u32, std::string> m_unknown_15c; // Unused
 	std::vector<t_button*>               m_kick_buttons;
 	std::vector<t_text_window*>          m_player_windows; // the names of the other players
-	std::vector<u32>                     m_player_ids;
+	std::vector<u32>           m_player_ids;
 	std::string                          m_unknown_19c; // Unused
 	t_player_setup                       m_player_setup[k_max_players];
 	bool                                 m_shows_address;    // of this computer, for those that shall join

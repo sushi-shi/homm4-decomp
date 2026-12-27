@@ -91,6 +91,10 @@ t_dialog_combat_creature::t_dialog_combat_creature(t_combat_creature const* crea
 	button->add_hotkey(t_key_event(k_key_enter));
 }
 
+// The fixed pictures of the creature sheet in combat: one icon for each value, each with a copy
+// of the one value background that the layout draws beside the shots icon, moved to that icon.
+// Morale and luck are live icons instead of pictures, the curse and bless icons get no value
+// background, and the skill icons are 52 pixels square at the "skill_N" places.
 void t_dialog_combat_creature::create_stats_icons()
 {
 	t_screen_rect         rect;
@@ -385,6 +389,10 @@ void t_dialog_combat_creature::show_blessed_spells(t_scrollbar* scrollbar, i32 r
 	}
 }
 
+// Collects the curses and the blessings that are active on the creature and shows the first
+// four of each. The Robe of the Guardian leads the blessings whenever the creature has that
+// protection. Icons are made only for spells that exist, and a list of more than four gets a
+// scrollbar that moves a whole row of four at a time.
 void t_dialog_combat_creature::create_spells(t_combat_creature const* creature)
 {
 	t_screen_rect rect;

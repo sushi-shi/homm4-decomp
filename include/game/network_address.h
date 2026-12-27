@@ -22,8 +22,8 @@ public:
 	t_network_address();
 	t_network_address(t_network_protocol protocol); // throws t_constructor_failure<t_network_address>
 
-	bool set_port(i32 port);
-	bool set_host_name(std::string const& name);
+	bool                  set_port(i32 port);
+	bool                  set_host_name(std::string const& name);
 };
 
 #endif

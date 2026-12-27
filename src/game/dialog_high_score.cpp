@@ -220,7 +220,16 @@ void t_high_score_dialog::t_impl::initialize()
 	show_scores(true);
 	// Retail bug: with a new result that is not the best of all this moves the bar, and
 	// scrollbar_move() ends the editing of the name, which show_scores() has just begun.
+#if HOMM4_FIX_BUGS
+	i32 old_position = m_scrollbar->get_position();
+
 	m_scrollbar->set_position(m_position);
+	// The bar has moved and its handler has shown the list without the editing. Begin it anew.
+	if (m_scrollbar->get_position() != old_position)
+		show_scores(true);
+#else
+	m_scrollbar->set_position(m_position);
+#endif
 }
 
 void t_high_score_dialog::t_impl::player_name_change(t_text_edit_window* window)

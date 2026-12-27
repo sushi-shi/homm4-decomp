@@ -47,7 +47,7 @@ protected:
 
 private:
 	t_artifact    m_artifact;
-	u32           m_count;
+	u32 m_count;
 };
 
 class t_obelisk_reward_material : public t_obelisk_reward
@@ -65,7 +65,7 @@ protected:
 	virtual bool read_data_from_map(std::streambuf& stream, i32 version);
 
 private:
-	u32           m_amount;
+	u32 m_amount;
 	t_material    m_material;
 };
 

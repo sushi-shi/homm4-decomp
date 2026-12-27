@@ -366,7 +366,7 @@ u32 t_network_manager::get_host_player_id() const
 // The original asks Windows for the address of this computer, if there is a connection.
 bool t_network_manager::get_local_ip_address(std::string& result) const
 {
-	return false;
+		return false;
 }
 
 void t_network_manager::kick_player(u32 player_id)

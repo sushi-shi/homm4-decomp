@@ -410,7 +410,7 @@ public:
 		t_screen_point          m_view_size;
 		std::vector<t_row_info> m_rows;
 		std::vector<t_row_info> m_vertex_rows;
-		i32                     m_terrain_random_seed;
+		i32                    m_terrain_random_seed;
 		std::string             m_map_name;
 		std::string             m_map_description;
 		t_difficulty            m_map_difficulty;

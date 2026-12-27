@@ -148,7 +148,7 @@ public:
 	{
 		i32  size;
 		i32  num_levels;
-		i32  terrain_random_seed;
+		i32 terrain_random_seed;
 	};
 
 	// What a new ground changes.
@@ -215,7 +215,7 @@ public:
 	i32                              get_row_start(i32 row) const;
 	t_screen_point                   get_screen_point(t_map_point_2d point) const;
 	i32                              get_size() const;
-	i32                              get_terrain_random_seed() const;
+	i32                             get_terrain_random_seed() const;
 	i32                              get_vertex_row_end(i32 row) const;
 	i32                              get_vertex_row_start(i32 row) const;
 	t_adventure_map_view_cell const& get_view_cell(i32 level, t_screen_point point) const;

@@ -76,6 +76,11 @@ void t_dialog_file::create_title(std::string const& title)
 	window->set_drop_shadow(true, t_pixel_24(200, 200, 200));
 }
 
+// The cancel button and the rows of the file list. There is one row for every layer of the
+// layout whose name begins with "line", in the order of the layers, so the layout decides how
+// many files show at once; the name and time fields keep the places they have in "line 01". A
+// row is a toggle button of one group: plain text when released, white text on a blue wash when
+// it is the selected one.
 void t_dialog_file::create_buttons(t_window* parent, t_screen_point offset)
 {
 	t_screen_point      position;
@@ -203,6 +208,19 @@ void t_dialog_file::file_scroll(t_scrollbar* scrollbar, i32 position)
 		i++;
 	}
 	i = m_selected_file - m_first_file;
+#if HOMM4_FIX_BUGS
+	// After a step of the scrollbar the button is pressed again without its handler: the file is
+	// selected already, and the name that the player has typed for a saved game stays.
+	if (scrollbar != 0 && i >= 0 && i < m_file_buttons.size())
+	{
+		t_handler_1<t_button*> handler = m_file_buttons[i].button->get_click_handler();
+
+		m_file_buttons[i].button->set_click_handler(0);
+		m_file_buttons[i].button->set_pressed(true);
+		m_file_buttons[i].button->set_click_handler(handler);
+		return;
+	}
+#endif
 	if (i >= 0 && i < m_file_buttons.size())
 		m_file_buttons[i].button->set_pressed(true);
 }

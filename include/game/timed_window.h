@@ -41,8 +41,8 @@ protected:
 	i32                    m_drift_delay;
 	t_handler_1<t_window*> m_end_handler;
 	i32                    m_duration; // what is left of it
-	u32                    m_last_drift_time;
-	u32                    m_last_time;
+	u32          m_last_drift_time;
+	u32          m_last_time;
 };
 
 #endif

@@ -5,6 +5,8 @@
 
 namespace
 {
+	// The comparisons that order the caravans of a set: by the destination first, then by the
+	// owner, the day of arrival and the name of the place they come from.
 	enum t_compare : i32
 	{
 		k_less = -1,
@@ -24,6 +26,9 @@ namespace
 		return k_equal;
 	}
 
+	// No object comes before any object, and objects go by their names. Two of the same name go
+	// by where they lie in memory, the higher one first, so the caravans to one town stay
+	// together.
 	inline t_compare compare_objects(t_adventure_object const* left, t_adventure_object const* right)
 	{
 		if (left == 0)

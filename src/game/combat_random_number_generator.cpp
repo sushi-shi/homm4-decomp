@@ -83,7 +83,7 @@ void t_combat_random_number_generator::set_seed(i32 seed)
 
 double t_combat_random_number_generator::operator()(double maximum, i32 id_1, i32 id_2, i32 purpose)
 {
-	double div = (*this)(id_1, id_2, purpose) / 32767.0;
+	double div = (*this)(id_1, id_2, purpose) * (1.0 / 32767.0);
 
 	assert(div >= 0.0);
 	assert(div <= 1.0);

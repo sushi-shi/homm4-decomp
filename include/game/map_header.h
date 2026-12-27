@@ -25,7 +25,7 @@ public:
 	i32                       expansion;          // from 28: the addition to the game that the map needs
 	i32                       size;               // rows, and columns
 	i32                       level_count;
-	i32                       terrain_random_seed;
+	i32                      terrain_random_seed;
 	i32                       player_count;
 	i32                       human_player_count; // the most that can be
 	i32                       human_team_count;   // teams that a human can play in

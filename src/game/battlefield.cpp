@@ -1445,7 +1445,7 @@ t_battlefield::object_hit_test(u32 time, t_screen_point const& point)
 
 bool t_battlefield::cell_hit_test(t_screen_point const& point, t_map_point_2d& cell) const
 {
-	u32                                          time = get_time();
+	u32                                time = get_time();
 	t_combat_object_list const&                  objects = m_window->get_objects(point);
 	t_combat_object_list::const_reverse_iterator position;
 	t_combat_object_list::const_reverse_iterator stop;
@@ -2027,6 +2027,12 @@ void t_battlefield::remote_action_started(u32 action_id)
 static t_spell k_incapacitating_spells[]
 	= { k_spell_blind, k_spell_stun, k_spell_terror, k_spell_confusion, k_spell_summon_stinkbug };
 
+// Gives the turn to the creature and plays what comes before it, one thing at each call: the
+// animations of good and of bad morale, regeneration, the damage of poison and then of plague,
+// each once, and the animation of one of the five spells above that keep it from acting.
+// False if the creature does not act after all and the caller has to take the next one: the
+// morale that was shown leaves it out, or it is incapacitated by something else. Otherwise it
+// is selected and its side chooses the action.
 bool t_battlefield::set_acting(t_combat_creature* creature)
 {
 	assert(creature != 0);
@@ -2886,7 +2892,7 @@ t_combat_creature* t_battlefield::creature_hit_test(t_screen_point const& point)
 
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
 	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
-	u32                                            time = get_time();
+	u32                                  time = get_time();
 
 	for (; position != stop; ++position)
 	{
@@ -3592,6 +3598,12 @@ t_mouse_window* t_battlefield::get_melee_cursor(t_screen_point point, t_attackab
 	return m_melee_cursors[index].window;
 }
 
+// Follows the line of a shot from the shooter to the position and finds whom it hits: the first
+// creature that is not under Sanctuary and not of the shooter's side, unless one of the two is
+// berserk or it is `wanted`; a creature in a tower farther on replaces it. `result` tells how
+// free the line is. Any obstacle obscures it. A castle wall or a closed gate, for a shooter
+// outside a tower, blocks a shot towards lower rows if the target is more than four steps
+// behind the wall, and one towards higher rows if the wall is more than four steps away.
 t_combat_creature* t_battlefield::get_ranged_target(t_combat_creature const& creature, t_map_point_2d const& position,
                                                     t_ranged_result& result, bool only_at_position,
                                                     t_combat_creature const* wanted) const
@@ -5469,7 +5481,7 @@ t_combat_creature_list t_battlefield::get_creatures_with_casualties(t_screen_poi
 	t_combat_creature_list                         result;
 	t_combat_creature_list::const_reverse_iterator stop = m_creatures.rend();
 	t_combat_creature_list::const_reverse_iterator position = m_creatures.rbegin();
-	u32                                            time = get_time();
+	u32                                  time = get_time();
 	bool                                           is_on_map = cell_hit_test(point, cell);
 
 	for (; position != stop; ++position)
@@ -5754,11 +5766,17 @@ static bool read_vertex_map(std::streambuf& stream, t_isometric_vertex_map<t_bat
 	return true;
 }
 
+// Reads a combat from a saved game. Version 1 brings the two flags about a checked retreat,
+// version 2 the row where the inside of the castle ends (before that the first row outside
+// less three), version 4 the bonuses of the magic dampener (before that asked from the
+// armies), version 5 the two counters for ids and the version of the objects, and version 6
+// the limits on Sanctuary. Without these a side that has a Sanctuary now may cast no new one
+// for three turns from here, and the other side is free.
 bool t_battlefield::read(std::streambuf& stream, t_combat_context* context)
 {
 	i32            version = get<u16>(stream);
 	u16 object_version;
-	i32            count = 0;
+	i32           count = 0;
 	i32            i;
 
 	if (version < 0 || version > k_battlefield_version)
@@ -6101,7 +6119,7 @@ i32 t_battlefield::calculate_surrender_cost(bool defender) const
 
 	if (percentage > get_diplomacy_surrender_percentage(diplomacy))
 		percentage = get_diplomacy_surrender_percentage(diplomacy);
-	cost = cost * percentage / 100.0;
+	cost = cost * percentage * (1.0 / 100.0);
 	return cost;
 }
 
@@ -6162,6 +6180,10 @@ static t_external_string const k_text_concede("concede.combat"); // Never read
 static t_external_string const k_text_no_heroes("no_heroes.misc");
 static t_external_string const k_text_town_too_close("town_too_close.combat");
 
+// Whether the side may retreat, with the question to ask or the reason why not in `text`.
+// What the adventure map decided before the combat comes first. Where that allows it, the
+// Shackles of War on any living hero of either side forbid it, and so does a side without a
+// living hero. An empty text means that there is nothing to say.
 bool t_battlefield::can_retreat(bool defender, std::string* text) const
 {
 	t_escape_status status = m_escape_data->retreat_status[defender];
@@ -6239,6 +6261,10 @@ static t_external_string const k_town_blocked_surrender("town_blocked_surrender.
 static t_external_string const k_wish_to_surrender("wish_to_surrender.combat");
 static t_external_string const k_text_insufficient_gold("insufficient_gold.combat");
 
+// Whether the side may surrender, with the question to ask or the reason why not in `text`.
+// What the adventure map decided before the combat comes first. Where that allows it, the
+// Shackles of War on any living hero of either side forbid it, and so does a price above the
+// gold of the player. Unlike a retreat it needs no living hero.
 bool t_battlefield::can_surrender(bool defender, std::string* text) const
 {
 	t_escape_status status = m_escape_data->surrender_status[defender];

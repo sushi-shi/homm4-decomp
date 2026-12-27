@@ -83,7 +83,7 @@ private:
 
 	t_cached_ptr<t_animation> m_animation;
 	i32                       m_frame;
-	u32                       m_start_time;
+	u32             m_start_time;
 };
 
 class t_adv_magic_resistance_effect : public t_adventure_animation_spell_effect

@@ -56,6 +56,9 @@ namespace
 	};
 }
 
+// The name of the resource with a campaign that comes with the game. There are three groups,
+// "campaign", "storm_campaign" and "wow_campaign"; the tutorial is the exception and stands
+// among the single maps. Empty for any other number.
 std::string t_campaign_file_opener::get_resource_name(t_standard_campaign_id id)
 {
 	std::string result;
@@ -397,6 +400,11 @@ bool t_multi_scenario_campaign_file_header::has_been_completed() const
 	return cache.get() != 0;
 }
 
+// Reads the head of a campaign file. Version 1 brings the description, version 2 the campaigns
+// whose heroes and artifacts it takes and whether others may take its own, and version 3 the
+// choice of the position. Each map is compressed for itself, so the game notes where each one
+// lies and reads only its header. Name, description and maps change only if all of it could
+// be read; the fields of versions 2 and 3 change at once.
 bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progress_handler* handler)
 {
 	i32 const k_current_version = 3;
@@ -438,7 +446,7 @@ bool t_multi_scenario_campaign_file_header::read(std::streambuf& stream, t_progr
 	if (map_count <= 0)
 		return false;
 
-	std::vector<i32>        map_lengths(map_count);
+	std::vector<i32>       map_lengths(map_count);
 	std::vector<t_map_info> map_info(map_count);
 	i32                     i;
 

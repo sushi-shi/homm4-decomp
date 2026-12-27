@@ -291,7 +291,7 @@ bool t_memory_buffer::read(std::streambuf& stream)
 bool t_memory_buffer::write(std::streambuf& stream) const
 {
 	bool          has_put_buffer = false;
-	u32           count;
+	u32 count;
 
 	if (m_put_buffer.size() > 0)
 		has_put_buffer = true;

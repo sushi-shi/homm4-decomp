@@ -69,7 +69,7 @@ private:
 	t_adventure_map*                m_map;
 	t_creature_array*               m_creatures;
 	bool                            m_has_failed;
-	u32                             m_player_id;
+	u32                   m_player_id;
 	t_turn_duration_timer_suspender m_timer_suspender;
 	t_counted_ptr<t_basic_dialog>   m_dialog;
 };

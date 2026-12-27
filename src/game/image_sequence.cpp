@@ -147,9 +147,9 @@ template <class t_group>
 void compute_extents(t_group const& group, std::vector<t_image_sequence_frame_info> const& frame_info,
                      t_screen_rect& frame_extent, t_screen_rect& shadow_extent)
 {
-	static u32 const                                         k_invalid_index = std::numeric_limits<u32>::max();
+	static u32 const                               k_invalid_index = std::numeric_limits<u32>::max();
 	std::vector<t_image_sequence_frame_info>::const_iterator info;
-	u32                                                      index;
+	u32                                            index;
 	t_screen_rect                                            frame_rect(0, 0, 0, 0);
 
 	for (info = frame_info.begin(); info != frame_info.end(); info++)
@@ -263,7 +263,7 @@ void t_image_sequence_base_base::duplicate_shadow(i32 frame_num)
 void t_image_sequence_base_base::move_frame(i32 from, i32 to)
 {
 	i32           i;
-	u32           frame;
+	u32 frame;
 
 	assert(from >= 0 && from < get_frame_count());
 	assert(to >= 0 && to < get_frame_count());
@@ -289,7 +289,7 @@ void t_image_sequence_base_base::move_frame(i32 from, i32 to)
 void t_image_sequence_base_base::move_shadow(i32 from, i32 to)
 {
 	i32           i;
-	u32           shadow;
+	u32 shadow;
 
 	assert(from >= 0 && from < get_frame_count());
 	assert(to >= 0 && to < get_frame_count());
@@ -359,7 +359,7 @@ void t_image_sequence_base_base::resync_frames()
 			for (j = i; j < layer_count; j++)
 			{
 				t_layer_info& layer = info[j];
-				u32           t_image_sequence_frame_info::*member =
+				u32 t_image_sequence_frame_info::*member =
 					layer.type == k_layer_frame ? &t_image_sequence_frame_info::frame : &t_image_sequence_frame_info::shadow;
 				std::vector<i32>::iterator frame = layer.frames.begin();
 				std::vector<i32>::iterator end = layer.frames.end();
@@ -387,6 +387,11 @@ void t_image_sequence_base_base::caluate_frame_rect_lists()
 {
 }
 
+// Builds the sequence from the layers of a bitmap group. A layer whose name gives frame numbers
+// is the picture or the shadow of those frames; a layer whose name begins with "base_frame" or
+// "base_shadow" lies under all frames and makes the sequence one of type 2; any other layer is
+// left out. It fails when two layers want to be the picture, or the shadow, of the same frame,
+// and when no layer names a frame.
 bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 {
 	t_bitmap_group_24::const_iterator layer;
@@ -431,7 +436,7 @@ bool t_image_sequence_24::set_frames(t_bitmap_group_24 const& frames)
 			for (; frame != end; frame++)
 			{
 				t_image_sequence_frame_info& layers = frame_info[*frame];
-				u32*                         index;
+				u32*               index;
 
 				if (info.type == k_layer_frame)
 					index = &layers.frame;

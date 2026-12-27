@@ -40,9 +40,9 @@ u32 t_idle_processor::run()
 	if (active_processors.empty())
 		return k_wait_without_processors;
 
-	u32               time = get_time();
+	u32     time = get_time();
 	t_idle_processor* processor = active_processors.front();
-	i32               delay = elapsed_time(processor->get_next_time(), time);
+	i32              delay = elapsed_time(processor->get_next_time(), time);
 
 	if (delay > 0)
 	{

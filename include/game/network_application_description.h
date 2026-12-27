@@ -35,7 +35,7 @@ private:
 	std::string         m_name;
 	std::string         m_password;
 	i32                 m_max_players;
-	t_owned_array<char> m_application_data;
+	t_owned_array<char>           m_application_data;
 };
 
 #endif

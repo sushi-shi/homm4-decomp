@@ -30,7 +30,7 @@ void t_cloud_animation::on_idle()
 {
 	i32           frame = m_actor.get_current_frame_num();
 	i32           frame_count = m_actor.get_frame_count();
-	u32           time = get_next_time() - get_delay();
+	u32 time = get_next_time() - get_delay();
 	u32 now = get_time();
 
 	while (elapsed_time(now, time) >= 0)
@@ -130,7 +130,7 @@ void t_boulder_animation::on_idle()
 {
 	i32           frame = m_actor.get_current_frame_num();
 	i32           frame_count = m_actor.get_frame_count();
-	u32           time = get_next_time() - get_delay();
+	u32 time = get_next_time() - get_delay();
 	u32 now = get_time();
 
 	while (elapsed_time(now, time) >= 0)

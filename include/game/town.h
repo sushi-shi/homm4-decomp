@@ -198,6 +198,9 @@ protected:
 	void set_terrain();
 	bool update_model();
 	void update_spells();
+#if HOMM4_FIX_BUGS
+	void update_spells_of_order_towns(bool teach); // of the owner, for the Great Library
+#endif
 	void visit_booster(bool visit_garrison, t_army* army, t_town_building building, t_window* window);
 	void visit_single_use(bool visit_garrison, t_army* army, i32 id, t_town_building building, t_window* window);
 	void warn_of_approaching_caravans();
@@ -217,9 +220,9 @@ private:
 	t_owned_ptr<t_ai_town_data_cache>      m_ai_data_cache;
 	u8                          m_building_delay; // in days, until the town can build again
 	t_counted_ptr<t_army>                  m_last_visiting_army;
-	u32                                    m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
+	u32                          m_treasury_income; // paid on the last new day, in parts of 256 of a gold piece
 	u8                          m_mana_vortex_delay;
-	i32                                    m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
+	i32                                   m_population[k_dwelling_count]; // of each dwelling, in parts of a creature
 	i32                                    m_portal_experience; // for the creatures of the portal, 100 more each day
 	t_creature_type                        m_portal_creature;
 	std::vector<t_town_prisoner>           m_prisoners;

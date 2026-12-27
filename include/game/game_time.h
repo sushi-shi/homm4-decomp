@@ -4,7 +4,7 @@
 
 #include "fixed_ints.h"
 
-u32           get_time();
+u32 get_time();
 void          sleep_for(u32 milliseconds);
 
 // The clock starts again at 0 after 49 days: compare two times only by their difference.

@@ -33,6 +33,10 @@ t_dialog_blacksmith::t_dialog_blacksmith(t_adventure_frame* frame)
 {
 }
 
+// Builds the blacksmith's shop for an army, centred in the parent, with the picture that follows
+// the pictures of the town types. The second item place always shows the special item; the other
+// three places take the item list in order, and the five potions have places of their own. The
+// buy button starts disabled, and the kingdom's gold is shortened to fit its field.
 void t_dialog_blacksmith::init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
                                  t_artifact const* special_item, std::string const& title)
 {

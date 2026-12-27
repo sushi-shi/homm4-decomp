@@ -74,7 +74,7 @@ public:
 	virtual bool process_message(t_counted_ptr<t_network_message> message);
 
 private:
-	u32                             m_player_id;
+	u32                   m_player_id;
 	bool                            m_has_failed;
 	t_creature_array*               m_army;
 	t_turn_duration_timer_suspender m_timer_suspender;

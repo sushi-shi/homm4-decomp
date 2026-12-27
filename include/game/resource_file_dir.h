@@ -52,15 +52,15 @@ struct t_resource_dir_entry
 	}
 
 	i32         m_offset;
-	i32         m_date;
+	i32        m_date;
 	std::string m_name;
 	std::string m_directory;
 	std::string m_alias;                 // of an entry that has no data of its own: the name of the one it stands for
-	i32         m_compression;
+	i32        m_compression;
 
 private:
 	i32           m_length;
-	u32           m_uncompressed_size;
+	u32 m_uncompressed_size;
 };
 
 class t_resource_file_dir

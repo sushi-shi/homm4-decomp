@@ -59,7 +59,7 @@ void t_move_missile::on_idle()
 	}
 
 	t_map_point_3d position;
-	u32            time = get_next_time() - get_delay();
+	u32  time = get_next_time() - get_delay();
 	i32            steps = 1;
 
 	while (elapsed_time(now, time) >= 0 && steps-- > 0)

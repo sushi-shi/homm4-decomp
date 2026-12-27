@@ -421,6 +421,10 @@ void t_network_join::show_password(bool is_visible)
 // of a double click does that, so whoever has typed the password can join only with "Go".
 void t_network_join::select_server(i32 row)
 {
+#if HOMM4_FIX_BUGS
+	i32 old_id = m_selected_id;
+
+#endif
 	m_selection->move(m_row_positions[row]);
 	m_selected_id = m_server_ids[row];
 	show_servers(m_first_server);
@@ -430,7 +434,13 @@ void t_network_join::select_server(i32 row)
 		std::string   text = format_string("%s:\n%s", k_text_description.c_str(), server.description.c_str());
 
 		m_description_window->set_text(text);
+#if HOMM4_FIX_BUGS
+		// A game that was selected already keeps the password that is typed.
+		if (m_selected_id != old_id)
+			show_password(server.has_password);
+#else
 		show_password(server.has_password);
+#endif
 	}
 	else
 		m_description_window->set_text("");
@@ -557,6 +567,10 @@ t_server_info t_network_join::get_server(i32 id) const
 	return t_server_info();
 }
 
+// The buttons of the server list. The five column titles sort the list when clicked: players
+// and difficulty are real buttons, server name, ping and map name are invisible areas over the
+// titles in the picture. Six more invisible areas, numbered from one, select a row of the list
+// and join on a double click. The scrollbar starts hidden with a range of one to two.
 void t_network_join::create_buttons()
 {
 	t_help_block const& shared_help = get_help_block("shared");
@@ -713,6 +727,10 @@ void t_network_join::create_text()
 	show_password(false);
 }
 
+// The five fields of each visible row of the server list, at the layout's "Server_N",
+// "Map_Name_N", "Ping_N", "Players_N" and "Difficulty_N", rows numbered from one. All start
+// hidden with stand-in contents: the texts "test" and "4", and a difficulty icon drawn at
+// random from the five.
 void t_network_join::create_server_rows()
 {
 	std::string    name;

@@ -220,13 +220,13 @@ t_player_setup const* find_player_setup(t_counted_ptr<t_adventure_map> map, t_pl
 // human player before it, or by that of the first human if there is none before it.
 void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup const* setups)
 {
-	u32                   local_id = get_network_manager()->get_local_player_id();
+	u32         local_id = get_network_manager()->get_local_player_id();
 	i32                   count = map->get_player_count();
 	t_player_setup const* setup;
 	i32                   i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	u32                                          last_id = 0;
+	u32                                last_id = 0;
 
 	for (i = 0; i < count; i++)
 	{
@@ -244,7 +244,7 @@ void set_loaded_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup 
 		setup = find_player_setup(map, setups, player.get_color());
 
 		bool          is_computer = !setup->is_human;
-		u32           id = is_computer ? last_id : setup->network_id;
+		u32 id = is_computer ? last_id : setup->network_id;
 		bool          is_local = id == local_id;
 
 		if (!is_computer)
@@ -266,7 +266,7 @@ void set_new_game_players(t_counted_ptr<t_adventure_map> map, t_player_setup con
 	i32 i;
 
 	std::vector<t_counted_ptr<t_player> > const& players = map->get_players();
-	u32                                          last_id = 0;
+	u32                                last_id = 0;
 
 	for (i = 0; i < count; i++)
 	{

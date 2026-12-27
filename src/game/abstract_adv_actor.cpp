@@ -61,7 +61,7 @@ private:
 
 	t_cached_ptr<t_animation> m_animation;
 	t_screen_point            m_base_point; // of the animation
-	u32                       m_time_offset;
+	u32             m_time_offset;
 };
 
 t_highlight_subimage::t_highlight_subimage()

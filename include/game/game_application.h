@@ -38,7 +38,7 @@ public:
 		return m_arguments;
 	}
 	// Returns how many milliseconds the caller may wait before the next call.
-	virtual u32           idle();
+	virtual u32 idle();
 	static bool           is_cursor_visible();
 	virtual bool          menu_click(i32 item);
 	void                  mouse_move(t_window* window, t_mouse_event& event);

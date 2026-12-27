@@ -41,9 +41,9 @@ public:
 	void          add_message_processor(t_network_message_processor* processor);
 	bool          create_peer(t_notification_handler* handler); // without a handler the manager itself hears what happens
 	bool          enumerate_hosts(t_network_address const& address);
-	u32           get_host_player_id() const;
+	u32 get_host_player_id() const;
 	bool          get_local_ip_address(std::string& result) const;
-	u32           get_local_player_id() const
+	u32 get_local_player_id() const
 	{
 		return m_local_player_id;
 	}
@@ -84,27 +84,27 @@ private:
 	// A message of which not all pieces have arrived. It is compressed.
 	struct t_partial_message
 	{
-		u32                            bytes_left;
-		u32                            size; // when it is no longer compressed
+		u32                  bytes_left;
+		u32                  size; // when it is no longer compressed
 		std::unique_ptr<t_memory_buffer> buffer;
 	};
 
 	typedef std::list<t_counted_ptr<t_network_message> > t_message_list;
-	typedef std::map<u32, t_partial_message>             t_partial_message_map;
+	typedef std::map<u32, t_partial_message>   t_partial_message_map;
 	typedef std::list<t_network_message_processor*>      t_processor_list;
 
 	void add_message(t_counted_ptr<t_network_message> message);
 	void disconnect();
 
 	bool                           m_accepts_players;
-	u32                            m_operation; // that DirectPlay has not finished
+	u32                  m_operation; // that DirectPlay has not finished
 	t_notification_handler*        m_handler;
 	bool                           m_is_connected;
 	bool                           m_host_search_finished;
 	std::list<t_network_host_info> m_hosts;       // Unused
-	u32                            m_host_search; // the operation
+	u32                  m_host_search; // the operation
 	t_partial_message_map          m_partial_messages; // by the number of the sender
-	u32                            m_local_player_id;
+	u32                  m_local_player_id;
 	t_data_lock                    m_lock;        // of the messages
 	i32                            m_max_payload; // the bytes in one piece of a message
 	bool                           m_is_suspended;

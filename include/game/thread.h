@@ -13,7 +13,7 @@ public:
 
 	virtual u32 run() = 0;
 
-	u32           get_exit_code() const;
+	u32 get_exit_code() const;
 	bool          is_running() const;
 	void          start();
 	void          stop(bool wait);

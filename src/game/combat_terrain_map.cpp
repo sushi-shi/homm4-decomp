@@ -88,7 +88,7 @@ static u32 get_terrain_flags(t_battlefield& battlefield, t_map_point_2d const& p
 	t_map_point_2d offset;
 	t_map_point_2d point;
 	bool const*    cells = footprint.get();
-	u32            result = 0;
+	u32  result = 0;
 
 	for (offset.row = 0; offset.row < size; offset.row++)
 	{

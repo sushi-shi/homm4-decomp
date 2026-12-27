@@ -210,6 +210,10 @@ void t_center_map_window::center_view(t_screen_point point)
 	m_adventure_map_window->center_view(point);
 }
 
+// Builds the kingdom overview of a player, centred in the parent. Each resource shows what the
+// kingdom owns and, as "amount/day", what it earns on the present day, both shortened to fit; a
+// right click on its icon gives the text of that income. The lists of armies, heroes and towns
+// are all built here, and the window opens on the towns.
 t_kingdom_overview_window::t_kingdom_overview_window(t_window* parent, t_adventure_frame* frame, t_player* player)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame)
 {
@@ -327,6 +331,10 @@ void t_kingdom_overview_window::create_army_list_screen()
 	m_army_highlight = new t_bitmap_layer_window(layer, t_screen_point(0, 0), m_army_list_window);
 }
 
+// One row of the army list: the leader's portrait, the seven creature slots, in which stacks
+// can be dragged only if the player may act now, and a small map of the army's level with a
+// marker on its tile. Every row is made at the place of "army_1". Portrait and small map share
+// the click that selects the army; only the portrait has a double click.
 void t_kingdom_overview_window::create_army_frame(t_army* army, i32 index)
 {
 	t_screen_point         origin(0, 0);
@@ -478,6 +486,25 @@ void t_kingdom_overview_window::show_army_list_screen(i32 position)
 		else
 			m_army_frames[i]->set_visible(false);
 	}
+#if HOMM4_FIX_BUGS
+	// The frame of the selection goes with its army, and is hidden while the army is out of sight.
+	if (m_army_highlight != 0)
+	{
+		i32 row = m_selected_army - position;
+
+		if (row >= 0 && row < k_visible_armies && m_selected_army < m_army_frames.size())
+		{
+			t_screen_point offset = m_army_layout->find("army_frame_highlight")->get_rect().top_left()
+			                      - m_army_layout->find("army_1")->get_rect().top_left();
+
+			offset += m_army_layout->find(format_string("army_%d", row + 1))->get_rect().top_left();
+			m_army_highlight->move(offset);
+			m_army_highlight->set_visible(true);
+		}
+		else
+			m_army_highlight->set_visible(false);
+	}
+#endif
 
 	i32 limit = 0;
 
@@ -685,6 +712,10 @@ void t_kingdom_overview_window::create_hero_list_screen()
 		hero_portrait_clicked(0, 0);
 }
 
+// One row of the hero list, made at the place of "hero_1": the portrait with the biography on
+// right click, the name and the hero's primary skills as icons of 52 pixels, as many as the
+// layout has rows for. The toggle button around the portrait only shows the selection and takes
+// no clicks. The position passed in is kept beside the row.
 void t_kingdom_overview_window::create_hero_frame(t_hero* hero, t_level_map_point_2d position, i32 index)
 {
 	t_screen_rect         portrait_rect = m_hero_layout->find("hero_portrait")->get_rect();
@@ -1292,7 +1323,12 @@ void t_kingdom_overview_window::hero_portrait_clicked(t_button* button, i32 inde
 
 	t_adventure_map* map = m_frame->get_map();
 
+#if HOMM4_FIX_BUGS
+	// Only a click of the player moves the map, not the choice of a hero that the window makes.
+	if (button != 0 && m_hero_positions[index].row != -1 && m_hero_positions[index].column != -1)
+#else
 	if (m_hero_positions[index].row != -1 && m_hero_positions[index].column != -1)
+#endif
 	{
 		t_screen_point point = map->get_screen_point(m_hero_positions[index]);
 

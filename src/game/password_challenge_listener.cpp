@@ -75,7 +75,7 @@ bool t_password_challenge_listener::process_message(t_counted_ptr<t_network_mess
 	{
 		std::string           password;
 		t_player_color        color;
-		u32                   player_id;
+		u32         player_id;
 		t_entry_map::iterator entry;
 
 		switch (message->get_type())

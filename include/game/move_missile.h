@@ -22,13 +22,13 @@ public:
 
 protected:
 	t_counted_ptr<t_combat_creature>                              m_creature; // that shoots
-	u32                                                           m_frame_delay;
+	u32                                                 m_frame_delay;
 	t_map_point_3d                                                m_offset; // of the end from the start
 	i32                                                           m_distance;
 	i32                                                           m_distance_left;
 	t_handler_2<t_counted_ptr<t_combat_creature>, t_map_point_2d> m_handler; // is called at the end
 	bool                                                          m_is_arcing;
-	u32                                                           m_last_frame_time;
+	u32                                                 m_last_frame_time;
 	t_combat_actor&                                               m_missile;
 	i32                                                           m_speed;
 	t_map_point_3d                                                m_remainder; // of the last step, times the distance

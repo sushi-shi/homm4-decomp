@@ -68,7 +68,7 @@ public:
 
 	void                  free_materials();
 	virtual std::string   get_main_window_caption() const;
-	virtual u32           idle();
+	virtual u32 idle();
 	virtual void          initialize();
 	virtual bool          menu_click(i32 item);
 
@@ -166,7 +166,7 @@ void t_game::initialize()
 	if (!platform::change_folder("data"))
 	{
 		std::string buffer;
-		char const* name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
+		char const*   name = "SOFTWARE\\New World Computing\\Heroes of Might and Magic IV\\1.0";
 
 		if (!platform::read_setting(platform::k_settings_computer, name, "apppath", buffer))
 			exit(1);

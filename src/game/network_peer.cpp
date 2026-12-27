@@ -13,44 +13,44 @@ t_network_peer::t_network_peer()
 	: m_host_player_id(0)
 {
 	platform::report("network", "nothing carries the messages of a network game yet");
-	throw t_constructor_failure<t_network_peer>();
+		throw t_constructor_failure<t_network_peer>();
 }
 
 bool t_network_peer::cancel_async_operation(u32 operation)
 {
-	return false;
+		return false;
 }
 
 bool t_network_peer::connect(t_network_application_description const& description, t_network_address const& address,
                              u32* operation) const
 {
-	return false;
+		return false;
 }
 
 bool t_network_peer::set_player_name(std::string const& name)
 {
-	return false;
+		return false;
 }
 
 bool t_network_peer::host(t_network_application_description const& description, t_network_address const& address) const
 {
-	return false;
+		return false;
 }
 
 bool t_network_peer::send(u32 player_id, t_counted_ptr<t_network_message> message, bool in_one_piece,
                           bool returns_at_once)
 {
-	return false;
+		return false;
 }
 
 bool t_network_peer::get_player_info(u32 player_id, t_network_player_info& result) const
 {
-	return false;
+		return false;
 }
 
 bool t_network_peer::set_session_description(t_network_application_description const& description) const
 {
-	return false;
+		return false;
 }
 
 bool t_network_peer::enumerate_hosts(t_network_address const& address, u32* operation)

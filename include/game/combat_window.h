@@ -210,7 +210,7 @@ private:
 	t_button*                                m_options_button;
 	t_message_list                           m_messages; // that wait until the battlefield is ready
 	t_counted_const_ptr<t_combat_creature>   m_ready_creature;
-	u32                                      m_remote_opponent_player_id;
+	u32                            m_remote_opponent_player_id;
 	t_combat_result                          m_result;
 	t_button*                                m_retreat_button;
 	t_bitmap_layer_window*                   m_shots_icon;

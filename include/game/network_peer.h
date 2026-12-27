@@ -60,14 +60,14 @@ public:
 	std::unique_ptr<t_network_application_description> get_session_description() const;
 	void                                             destroy_peer(u32 player_id);
 	void                                             set_host_player_id(u32 player_id);
-	u32                                              get_host_player_id() const;
+	u32                                    get_host_player_id() const;
 	t_host_list const&                               get_hosts() const;
 
 private:
-	t_host_list   m_hosts;
-	u32           m_host_player_id;
-	t_data_lock   m_lock;
-	t_player_map  m_players;
+	t_host_list                   m_hosts;
+	u32                 m_host_player_id;
+	t_data_lock                   m_lock;
+	t_player_map                  m_players;
 };
 
 #endif

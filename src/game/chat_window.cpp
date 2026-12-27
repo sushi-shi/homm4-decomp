@@ -167,6 +167,21 @@ void t_chat_window::initialize()
 		rect += t_screen_point(x, y);
 	else
 		rect += t_screen_point((limits.width() - rect.width()) / 2, limits.height() - rect.height() - 10);
+#if HOMM4_FIX_BUGS
+	// A place that was kept for a larger screen is moved into this one.
+	i32 move_x = 0;
+	i32 move_y = 0;
+
+	if (rect.right > limits.right)
+		move_x = limits.right - rect.right;
+	if (rect.left + move_x < limits.left)
+		move_x = limits.left - rect.left;
+	if (rect.bottom > limits.bottom)
+		move_y = limits.bottom - rect.bottom;
+	if (rect.top + move_y < limits.top)
+		move_y = limits.top - rect.top;
+	rect += t_screen_point(move_x, move_y);
+#endif
 	m_background = new t_bitmap_layer_window(m_bitmaps->find("background"), t_screen_point(0, 0), this);
 
 	t_pixel_24    color(0, 0, 0);

@@ -26,7 +26,7 @@ private:
 	struct t_entry
 	{
 		std::string   password;
-		u32           network_id;
+		u32 network_id;
 		bool          has_answered; // with the right password
 	};
 

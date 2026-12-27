@@ -109,9 +109,9 @@ private:
 	typedef std::map<t_key, i32> t_counts;
 
 	t_battlefield const* m_battlefield;
-	i32                  m_seed;
+	i32                 m_seed;
 	t_counts             m_counts; // how many numbers were asked for
-	std::vector<i32>     m_seeds;  // after every 128 numbers
+	std::vector<i32>    m_seeds;   // after every 128 numbers
 };
 
 #endif

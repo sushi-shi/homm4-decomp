@@ -63,7 +63,7 @@ namespace
 			return get<u32>(stream);
 
 		// Version 3 has two bits for each team, and nothing about stealth.
-		u32            result = get_default_visibility_data();
+		u32  result = get_default_visibility_data();
 		u16 data = get<u16>(stream);
 		i32            shift = 0;
 
@@ -115,7 +115,7 @@ void t_abstract_tile::set_anti_stealth(i32 team_num, t_skill_mastery level)
 
 	new_state += k_tile_visible + 1;
 
-	u32           data = m_visibility_data;
+	u32 data = m_visibility_data;
 	i32           state = get_visibility_state(data, team_num);
 
 	if (state >= k_tile_visible)
@@ -198,6 +198,10 @@ bool t_abstract_tile::write(std::streambuf& stream) const
 	return true;
 }
 
+// Reads the tile into temporary values and changes the tile only if all of them were valid.
+// Version 1 brings the rock terrain, version 2 the new numbers of the terrains (older ones are
+// translated), version 3 what each team sees with two bits a team, and version 4 the wider form
+// that also holds how well a team sees through stealth.
 bool t_abstract_tile::read(std::streambuf& stream, i32 version)
 {
 	assert(version >= 0 && version <= 4);
@@ -207,7 +211,7 @@ bool t_abstract_tile::read(std::streambuf& stream, i32 version)
 	t_road_type                       road_type;
 	t_rock_terrain_type               rock_terrain_type;
 	bool                              has_rock_terrain_transition;
-	u32                               visibility_data;
+	u32                     visibility_data;
 	std::vector<t_terrain_transition> terrain_transitions;
 	std::vector<t_road_transition>    road_transitions;
 

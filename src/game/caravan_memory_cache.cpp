@@ -100,7 +100,7 @@ t_caravan_memory_cache* t_caravan_cache_manager::get_memory_cache(t_caravan* car
 
 void t_caravan_cache_manager::insert(t_caravan* caravan)
 {
-	u32                     id = caravan->get_id();
+	u32           id = caravan->get_id();
 	t_cache_map::value_type value(id, new t_caravan_memory_cache);
 	t_caravan_memory_cache* cache = m_caches.insert(value).first->second;
 
@@ -131,7 +131,7 @@ bool t_caravan_cache_manager::read(std::streambuf& stream)
 
 	while (count != 0)
 	{
-		u32                                   id = get<u32>(stream);
+		u32                         id = get<u32>(stream);
 		t_counted_ptr<t_caravan_memory_cache> cache = new t_caravan_memory_cache;
 
 		if (!cache->read(stream))

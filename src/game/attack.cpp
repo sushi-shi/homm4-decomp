@@ -386,7 +386,7 @@ void t_attack::resolve()
           || (m_attacker->has_ability(k_ability_ranged_stun) && m_is_ranged)))
 		{
 			i32  hits = target->get_total_hits() + m_damage;
-			i32  attacker_id = m_attacker->get_battlefield_id();
+			i32 attacker_id = m_attacker->get_battlefield_id();
 			i32 target_id = target->get_battlefield_id();
 
 			if (m_battlefield->get_random()(100, target_id, attacker_id, k_combat_random_stun) < m_damage * 100 / hits - 5)

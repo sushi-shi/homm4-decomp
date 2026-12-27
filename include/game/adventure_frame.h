@@ -287,6 +287,15 @@ protected:
 	void        show_town_dialog(t_town* town);
 	void        spellbook_click(t_button* button);
 	void        show_local_player();
+#if HOMM4_FIX_BUGS
+public:
+	void show_new_local_player() // for request_player(), which is no member
+	{
+		show_local_player();
+	}
+
+protected:
+#endif
 	void        start_human_turn();
 	void        system_menu(t_button* button);
 	void        thieves_guild();
@@ -298,7 +307,7 @@ protected:
 private:
 	typedef std::list<t_adventure_frame_listener*>                                        t_listener_list;
 	typedef std::list<t_counted_ptr<t_network_message> >                                  t_message_list;
-	typedef std::map<u32, t_message_list>                                                 t_message_map;
+	typedef std::map<u32, t_message_list>                                       t_message_map;
 	typedef std::list<t_counted_ptr<t_bitmap_layer_cache_window> >                        t_layer_window_list;
 
 	t_counted_ptr<t_adventure_map>         m_map;        // the one that is shown

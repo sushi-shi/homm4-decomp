@@ -83,7 +83,7 @@ public:
 	t_cached_ptr<t_adv_object_model> m_model;
 	i32                              m_flag_subimage;
 	std::string                      m_model_name; // of the resource
-	u32                              m_time_offset; // so that not all objects of a kind move in step
+	u32                    m_time_offset; // so that not all objects of a kind move in step
 	t_player_color                   m_flag_color;
 	t_owned_ptr<t_adv_object_flag>   m_flag; // 0 without a flag
 };

@@ -165,7 +165,7 @@ protected:
 	}
 	virtual t_bitmap_layer&       get_layer_base(u32 layer_index) = 0;
 	virtual t_bitmap_layer const& get_layer_base(u32 layer_index) const = 0;
-	virtual u32                   get_layer_count() const = 0;
+	virtual u32         get_layer_count() const = 0;
 	void                          resync_frames();
 
 	std::vector<t_image_sequence_frame_info> m_frame_info_vector;
@@ -208,7 +208,7 @@ protected:
 	}
 	virtual t_bitmap_layer&       get_layer_base(u32 layer_index);
 	virtual t_bitmap_layer const& get_layer_base(u32 layer_index) const;
-	virtual u32                   get_layer_count() const;
+	virtual u32         get_layer_count() const;
 
 	t_group m_frames;
 };

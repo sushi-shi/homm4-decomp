@@ -621,7 +621,7 @@ t_combat_creature_list t_acid::get_targets(t_screen_point const& point) const
 	t_combat_creature_list           targets;
 	t_combat_creature_list::iterator end = m_battlefield.creatures_end();
 	t_combat_creature_list::iterator iterator = m_battlefield.creatures_begin();
-	u32                              time = get_time();
+	u32                    time = get_time();
 	bool                             is_over_cell = m_battlefield.cell_hit_test(point, position);
 
 	for (; iterator != end; ++iterator)

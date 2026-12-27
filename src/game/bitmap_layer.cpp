@@ -1160,12 +1160,12 @@ static void draw(t_screen_rect rect, t_abstract_bitmap<u16>& dest, t_screen_poin
 
 					offset += count;
 
-					static u32                  background;
-					static u32                  source_high;
-					static u32                  source_low;
-					static u32                  alpha;
-					static u32                  pixels;
-					static u32*                 dest_pair;
+					static u32        background;
+					static u32        source_high;
+					static u32        source_low;
+					static u32        alpha;
+					static u32        pixels;
+					static u32*       dest_pair;
 					static u32 const* source_long;
 					static u32 const* alpha_long;
 

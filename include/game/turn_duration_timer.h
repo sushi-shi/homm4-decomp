@@ -29,7 +29,7 @@ protected:
 	t_adventure_frame*           m_frame;
 	t_adventure_map*             m_map;
 	i32                          m_seconds; // what the window shows
-	u32                          m_last_time; // when the time was counted for the last time
+	u32                m_last_time; // when the time was counted for the last time
 	i32                          m_suspend_count;
 };
 

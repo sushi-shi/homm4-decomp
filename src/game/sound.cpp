@@ -53,7 +53,7 @@ namespace
 
 	protected:
 		std::vector<platform::t_task_signal*> m_events;
-		std::vector<t_handler>                m_handlers;
+		std::vector<t_handler> m_handlers;
 	};
 
 	// Looks after the sounds that play, four times a second.
@@ -71,13 +71,13 @@ public:
 	t_direct_sound_object();
 	virtual ~t_direct_sound_object();
 
-	void                      add(t_sound_player* player);
+	void                add(t_sound_player* player);
 	platform::t_sound_buffer* create_buffer(i32 channels, i32 samples_per_second, i32 bits_per_sample, i32 size,
                                          i32 is_streamed);
-	bool                      is_shut_down() const;
-	void                      remove(t_sound_player* player);
-	void                      service_sounds();
-	void                      stop_sounds();
+	bool                is_shut_down() const;
+	void                remove(t_sound_player* player);
+	void                service_sounds();
+	void                stop_sounds();
 
 	// False if the system cannot play sound.
 	bool is_open() const
@@ -134,7 +134,7 @@ namespace
 		i32                                  m_buffer_size;
 		bool                                 m_is_finished;  // the half that was filled last holds only silence
 		i32                                  m_last_position; // where the sound ends in the buffer
-		u32                                  m_fade_time;
+		u32                        m_fade_time;
 		i32                                  m_half_size;
 		bool                                 m_is_streamed;
 		i32                                  m_half_size_percent; // Never read
@@ -515,7 +515,7 @@ namespace
 			// DirectSound the sound's priority, which is always 0.
 			platform::play_sound_buffer(m_buffer, m_loop || m_is_streamed);
 			m_is_playing = true;
-			get_direct_sound().add(this);
+				get_direct_sound().add(this);
 		}
 	}
 

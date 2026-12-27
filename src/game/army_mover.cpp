@@ -514,8 +514,8 @@ void t_army_mover::do_movement()
 	i32                              frame = m_army->get_frame();
 	i32                              frame_count = m_army->get_frame_count();
 	t_adv_actor_action_id            action = m_army->get_action();
-	u32                              time = get_time();
-	u32                              next_time = get_next_time() - get_delay();
+	u32                    time = get_time();
+	u32                    next_time = get_next_time() - get_delay();
 	t_counted_ptr<t_army_mover>      self = this;
 	t_counted_ptr<t_adventure_frame> adventure_frame = m_window->get_frame();
 	bool                             new_square = false;

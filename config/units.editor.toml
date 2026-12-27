@@ -319,6 +319,16 @@ source = "src/campaign_editor/disabled_check_listbox.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "discrete_event_properties_effects_page"
+source = "src/campaign_editor/discrete_event_properties_effects_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "discrete_event_properties_sheet"
+source = "src/campaign_editor/discrete_event_properties_sheet.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "drag_listbox"
 source = "src/campaign_editor/drag_listbox.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -877,6 +887,16 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "script_action_type"
 source = "src/game/script_action_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_event_properties_script_page"
+source = "src/campaign_editor/script_event_properties_script_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "script_event_properties_sheet"
+source = "src/campaign_editor/script_event_properties_sheet.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "script_expression_type"

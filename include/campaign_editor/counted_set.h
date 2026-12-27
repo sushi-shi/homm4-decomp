@@ -61,6 +61,24 @@ public:
 	{
 		return m_map.end();
 	}
+	size_t erase(t_key const& key) // how many keys were found, as std::set has it
+	{
+		t_map::iterator iterator = m_map.find(key);
+
+		if (iterator == m_map.end())
+			return 0;
+		if (--iterator->second == 0)
+			m_map.erase(iterator);
+		return 1;
+	}
+	std::pair<const_iterator, bool> insert(t_key const& key)
+	{
+		std::pair<t_map::iterator, bool> result = m_map.insert(std::make_pair(key, 1));
+
+		if (!result.second)
+			++result.first->second;
+		return std::make_pair(const_iterator(result.first), true);
+	}
 
 private:
 	t_map m_map;

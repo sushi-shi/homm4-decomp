@@ -441,6 +441,11 @@ source = "src/campaign_editor/editor_adv_spell_artifact.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_adventure_map"
+source = "src/campaign_editor/editor_adventure_map.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_army"
 source = "src/campaign_editor/editor_army.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

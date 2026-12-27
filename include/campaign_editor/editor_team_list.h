@@ -10,6 +10,15 @@
 
 #include "player_color.h"
 
+class t_editor_team : public std::bitset<k_max_players>
+{
+public:
+	t_editor_team(t_player_color color) // of this player alone
+	{
+		set(color);
+	}
+}; // SIZE(t_editor_team, 0x4)
+
 class t_editor_team_list : public std::vector<std::bitset<k_max_players> >
 {
 public:

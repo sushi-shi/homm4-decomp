@@ -429,6 +429,11 @@ public:
 	virtual void visit(t_editor_script_simple_player_action<k_script_win> const& action)
 	{
 	}
+
+protected:
+	~t_editor_script_action_visitor()
+	{
+	}
 };
 
 #endif

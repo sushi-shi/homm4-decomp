@@ -199,6 +199,11 @@ public:
 	virtual void visit(t_editor_script_simple_numeric_expression<k_script_numeric_week_of_month> const& expression)
 	{
 	}
+
+protected:
+	~t_editor_script_numeric_expression_visitor()
+	{
+	}
 };
 
 class t_editor_script_boolean_expression_visitor
@@ -370,6 +375,11 @@ public:
 		visit(static_cast<t_editor_script_boolean_variable const&>(expression));
 	}
 	virtual void visit(t_editor_script_boolean_variable const& expression)
+	{
+	}
+
+protected:
+	~t_editor_script_boolean_expression_visitor()
 	{
 	}
 }; // SIZE(t_editor_script_boolean_expression_visitor, 0x4)

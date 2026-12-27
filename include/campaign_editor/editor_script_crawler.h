@@ -44,6 +44,11 @@ public:
 	virtual void visit(t_editor_script_unary_logical_expression<k_script_boolean_not> const& expression);
 	virtual void visit(t_editor_script_binary_logical_expression<k_script_boolean_or> const& expression);
 
+protected:
+	~t_editor_script_crawler()
+	{
+	}
+
 private:
 	void crawl(t_editor_script_branch_action_base const& action);
 	void crawl(t_editor_script_sequence_base const& action);

@@ -61,6 +61,7 @@ public:
 	// The members that are not constant give this pointer an object of its own first.
 	t_type*                          get();
 	t_polymorphic_copy_on_write_ptr& operator=(t_polymorphic_copy_on_write_ptr const& other);
+	std::auto_ptr<t_type>            release(); // the others keep theirs
 	void                             reset(std::auto_ptr<t_type> value);
 	void                             swap(t_polymorphic_copy_on_write_ptr& other)
 	{
@@ -136,6 +137,16 @@ inline t_type* t_polymorphic_copy_on_write_ptr<t_type, t_copier>::get()
 	if (m_body->value.get() != 0 && m_body->count > 1)
 		split();
 	return m_body->value.get();
+}
+
+template <class t_type, class t_copier>
+std::auto_ptr<t_type> t_polymorphic_copy_on_write_ptr<t_type, t_copier>::release()
+{
+	if (m_body->value.get() == 0)
+		return std::auto_ptr<t_type>();
+	if (m_body->count > 1)
+		split();
+	return std::auto_ptr<t_type>(m_body->value.release());
 }
 
 template <class t_type, class t_copier>

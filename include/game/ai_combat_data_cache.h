@@ -83,9 +83,11 @@ private:
 				return false;
 			if (attacker < other.attacker)
 				return true;
-			// Retail bug: two attackers of the same target are each smaller than the other.
+			// The original answered true here too, so that two attackers of one target were each smaller than the
+			// other. That is no order: the map of today's library lost entries over it and then wrote through its own
+			// head into the battlefield.
 			if (attacker > other.attacker)
-				return true;
+				return false;
 			return ignores_targets < other.ignores_targets;
 		}
 

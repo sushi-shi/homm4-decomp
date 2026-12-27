@@ -148,6 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     # address, the others are folds.
     folded_here: list[tuple[int, str, str]] = []
     placed = placements.read()
+    derived: set[int] = set()               # claimed by that table, not by a VA line
     for unit in compiled:
         for row in tsv.read(CLAIMS / f"{unit}.tsv"):
             if row["rva"] == "-":
@@ -174,6 +175,8 @@ def main(argv: list[str] | None = None) -> int:
                 known = f"has size {functions[rva].size:#x}" if rva in functions else "is no function"
                 raise SystemExit(f"[model] {where}: VA({rva + image.base:#010x}, {row['size']}): the address {known}")
             table[rva], owner[rva] = entry, unit
+            if row["file"] != "-" and not of_image(ROOT / row["file"]):
+                derived.add(rva)
     imported, statics, untranslated = {}, set(), 0
     for rva, name in tables.names().items():
         text = name.name
@@ -189,7 +192,8 @@ def main(argv: list[str] | None = None) -> int:
             imported[rva] = text
             if name.kind == "static":
                 statics.add(rva)
-    rows = [(rva, "function", scope, "source", name) for rva, (scope, name, _) in claimed.items()]
+    rows = [(rva, "function", scope, "placement" if rva in derived else "source", name)
+            for rva, (scope, name, _) in claimed.items()]
     rows += [(rva, "data", scope, "source", name) for rva, (scope, name, _) in data.items()]
     taken = claimed.keys() | data.keys()
     units = {"-"} | {unit.unit for unit in tables.link_order()}
@@ -218,8 +222,10 @@ def main(argv: list[str] | None = None) -> int:
             taken.add(rva)
         elif kind == "function":
             folded_here.append((rva, scope, name))
+    # What our objects say of the image goes before a name that was imported for it.
+    named = {(row[2], plain(row[4])) for row in rows} if placed else set()
     rows += [(rva, "function", tables.unit_of(rva) if rva in statics else "-", "symbols", name)
-             for rva, name in imported.items() if rva in functions and rva not in taken]
+             for rva, name in imported.items() if rva in functions and rva not in taken and ("-", plain(name)) not in named]
     taken |= imported.keys()
     rows += [(rva, "function", "-", "retail", name) for rva, name in tables.smartheap().items() if rva not in taken]
     rows += [(rva, "function", "-", "runtime", name) for rva, name in tables.runtime().items() if rva not in taken]

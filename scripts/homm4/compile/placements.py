@@ -8,11 +8,14 @@ LINK's work done backwards. A piece is a section of an object; a section of data
 the compiler orders the variables of a unit by its state.
 
     body       the section of a function of ours has, outside of its relocated fields, the bytes of exactly one function of the
-               census. One that fits several places is placed in its own unit if only one of them lies there
+               census. A function that only its unit can define is looked for in the unit's stretch alone; an inline function
+               or a copy of a template, which LINK takes from any object, in the whole program
     table      the initializers of a unit stand in the image's table (.CRT$XCU, at the start of .data) in the order of its object,
                and those of its own statics come first: the entries that point into the unit, when each points to a function of
                the size of ours
     claim      a function of the image's own sources stands where its VA line or the image's names.tsv says
+    name       the image's table of imported names (config/symbols/KEY/functions.tsv) has the function's name at an address
+               where a copy of ours has the image's bytes: one voice, as if a field named it
     referent   a field of a placed piece refers to a name or to another piece of the object: the image's bytes in the field give
                the address. Only a piece whose other bytes the image has there is asked, so a function that differs gets its place
                from those that call it and gives none. Two functions that differ in a field alone can stand for each other, so
@@ -49,8 +52,12 @@ BY_HAND = tables.RETAIL / "placements-by-hand.tsv"
 ENOUGH = 8
 #: Names that the compiler numbers anew with every change, other than the initializers: no row.
 NUMBERED = re.compile(r"_?\$(?:[STL]|SG)\d+$|__(?:ehhandler|unwindfunclet|catch|ehfuncinfo|unwindtable|tryblocktable)\$")
+#: How LINK chooses among COMDAT sections of one name: any of them, the mark of an inline function and of a template's copy.
+ANY = 2
 #: The voices of a piece that was found by its body or in the table, and the rounds after which the voices have to agree.
-SEED, ROUNDS = 1000, 40
+SEED, ROUNDS = 1000, 60
+#: The round from which a place that still changes is taken for one that never settles.
+SETTLED = 12
 
 Key = tuple[str, int, int]                      # unit, number of the section, where the piece begins in it
 
@@ -134,6 +141,10 @@ class Placer:
         self.seeds: dict[Key, tuple[int, str]] = {}         # piece -> rva, body or table
         self.places: dict[Key, int] = {}
         self.names: dict[str, int] = {}
+        self.hints = {plain(name.name): rva for rva, name in tables.names().items()
+                      if rva in self.census and any(self.fits(self.pieces[key], rva - offset) is not None
+                                                    for key, offset in self.defined.get(plain(name.name), ()))}
+        self.alone: set[str] = set()                        # names that only the table of names places
         self.split = 0                                      # names whose voices did not agree
         self.asked: dict[tuple[Key, int], list[tuple[str | Key, int]] | None] = {}
 
@@ -158,13 +169,17 @@ class Placer:
         begins = [unit.start for unit in units]
         entries = {(unit, symbol.section) for unit, object_ in self.objects.items() for symbol in object_.symbols
                    if symbol.type == coff.FUNCTION_TYPE and symbol.value == 0}
+        # The section's own symbol says how LINK chooses among several of its name: 2, any of them.
+        shared = {(unit, symbol.section) for unit, object_ in self.objects.items() for symbol in object_.symbols
+                  if symbol.section > 0 and symbol.name == object_.sections[symbol.section - 1].name and len(symbol.aux) > 14
+                  and symbol.aux[14] == ANY}
         for key, piece in self.pieces.items():
             if piece.section != ".text" or key[:2] not in entries or len(piece.data) - 4 * len(piece.fields) < ENOUGH:
                 continue
             head = min([field.offset for field in piece.fields] + [4])
             near = first[piece.data[:4]] if head >= 4 else self.census
             found = [rva for rva in near if 0 <= self.census[rva].size - len(piece.data) < 4 and self.fits(piece, rva)]
-            if len(found) > 1:
+            if key[:2] not in shared:
                 found = [rva for rva in found if units[bisect_right(begins, rva) - 1].unit == key[0]]
             if len(found) == 1:
                 self.seeds[key] = (found[0], "body")
@@ -239,31 +254,41 @@ class Placer:
 
         places = {key: rva for key, (rva, _) in self.seeds.items()}
         names: dict[str, int] = {}
-        for _ in range(ROUNDS):
+        swinging: set[str | Key] = set()                    # what goes to and fro between two places gets none
+        for count in range(ROUNDS):
             for_piece: dict[Key, Counter] = defaultdict(Counter)
             for_name: dict[str, Counter] = defaultdict(Counter)
             for key, (rva, _) in self.seeds.items():
                 for_piece[key][rva] += SEED
+            for name, rva in self.hints.items():
+                for_name[name][rva] += 1
             for key, rva in places.items():
                 for target, address in self.ask(key, rva):
                     (for_name if isinstance(target, str) else for_piece)[target][address] += 1
             new_names = {name: rva for name, voices in for_name.items() if (rva := chosen(voices)) is not None}
-            self.split = len(for_name) - len(new_names)
+            self.split = len(for_name) - len(new_names) + len(swinging)
             for name, rva in new_names.items():
                 for key, offset in self.defined.get(name, ()):
                     for_piece[key][rva - offset] += for_name[name][rva]
-            new_places = {key: rva for key, voices in for_piece.items() if (rva := chosen(voices)) is not None}
+            new_places = {key: rva for key, voices in for_piece.items()
+                          if key not in swinging and (rva := chosen(voices)) is not None}
+            new_names = {name: rva for name, rva in new_names.items() if name not in swinging}
             if (new_places, new_names) == (places, names):
                 break
+            if count >= SETTLED:
+                for old, new in ((places, new_places), (names, new_names)):
+                    swinging |= {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
             places, names = new_places, new_names
         else:
             raise SystemExit(f"[placements] the places still move after {ROUNDS} rounds")
         self.places, self.names = places, names
+        self.alone = {name for name, rva in self.hints.items() if names.get(name) == rva and for_name[name][rva] == 1}
 
     def rows(self) -> list[tuple[int, int, str, str, str, str]]:
         """Every name with one address: those of the placed pieces, and those that our objects only refer to."""
         where: dict[tuple[str, str], set[int]] = defaultdict(set)
         code: set[tuple[str, str]] = set()
+        equal: set[tuple[str, str]] = set()             # functions of which a copy of ours has the image's bytes
         seeded: dict[tuple[str, str], str] = {}
         for key, rva in self.places.items():
             piece = self.pieces[key]
@@ -271,21 +296,28 @@ class Placer:
                 where[scope, name].add(rva + offset)
                 if piece.code:
                     code.add((scope, name))
+                    if self.fits(piece, rva) is not None:
+                        equal.add((scope, name))
                 if key in self.seeds:
                     seeded[scope, name] = self.seeds[key][1]
         for name, rva in self.names.items():
             if not NUMBERED.match(name):
                 where["-", name].add(rva)
+        # Where one of our functions has the image's bytes, another of ours that differs is not that function: its callers in
+        # the image call the first. So the second has no address, and those callers show the difference.
+        taken = {next(iter(addresses)) for key, addresses in where.items() if key in equal and len(addresses) == 1}
         found = []
         for (scope, name), addresses in where.items():
             if len(addresses) != 1 or ((scope, name) in code and not addresses <= self.census.keys()):
                 continue
             rva, = addresses
+            if (scope, name) in code and (scope, name) not in equal and rva in taken:
+                continue
             if seeded.get((scope, name)) == "claim":
                 continue
             kind = "function" if rva in self.census else "data"
             found.append((rva, self.census[rva].size if kind == "function" else 0, kind, name, scope,
-                          seeded.get((scope, name), "referent")))
+                          seeded.get((scope, name), "name" if scope == "-" and name in self.alone else "referent")))
         return sorted(found)
 
 

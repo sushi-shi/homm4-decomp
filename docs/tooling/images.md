@@ -56,8 +56,9 @@ backwards:
 | Evidence | What it means |
 | --- | --- |
 | `claim` | A function of the editor's own sources stands where its `VA` line or `names.tsv` says. It has no row; what it refers to has. |
-| `body` | Outside of its relocated fields the function has the bytes of exactly one function of the editor. One that fits several places is placed in its own unit if only one of them lies there. |
+| `body` | Outside of its relocated fields the function has the bytes of exactly one function of the editor. A function that only its unit can define is looked for in the unit's stretch of `link-order.tsv` alone, an inline function or a copy of a template in the whole program. |
 | `table` | The initializers of a unit stand in the editor's table of initializers in the order of our object. |
+| `name` | The editor's table of imported names has the name at an address where our function has the editor's bytes. It counts as one voice. |
 | `referent` | A field of a placed piece refers to the name: the editor's bytes in that field give the address. Every field has one voice, and a place needs more voices than any other. Only a piece whose other bytes the editor has is asked. |
 
 The claims of a shared source take their addresses from this table, and the model names from it what no claim names. Several of

@@ -220,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
         if rva not in taken:
             rows.append((rva, kind, scope, "placement", name))
             taken.add(rva)
-        elif kind == "function":
+        else:                           # also two names of one variable: a text and an array that holds it
             folded_here.append((rva, scope, name))
     # What our objects say of the image goes before a name that was imported for it.
     named = {(row[2], plain(row[4])) for row in rows} if placed else set()

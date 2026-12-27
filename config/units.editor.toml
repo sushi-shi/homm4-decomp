@@ -359,6 +359,16 @@ source = "src/campaign_editor/editor_global_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_lighthouse"
+source = "src/campaign_editor/editor_lighthouse.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_linked_object"
+source = "src/campaign_editor/editor_linked_object.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_named_event"
 source = "src/campaign_editor/editor_named_event.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -414,6 +424,11 @@ source = "src/campaign_editor/editor_script_expression_factory.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "editor_shipyard"
+source = "src/campaign_editor/editor_shipyard.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_stationary_adv_object"
 source = "src/campaign_editor/editor_stationary_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
@@ -426,6 +441,16 @@ flags = "editor_own_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "editor_triggerable_event"
 source = "src/campaign_editor/editor_triggerable_event.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_weekly_material_generator"
+source = "src/campaign_editor/editor_weekly_material_generator.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "editor_windmill"
+source = "src/campaign_editor/editor_windmill.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

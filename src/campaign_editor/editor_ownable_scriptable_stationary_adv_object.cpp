@@ -32,10 +32,10 @@ t_editor_ownable_scriptable_stationary_adv_object::t_state::t_state(std::streamb
 VA(0x00581960, 0x3a)
 void t_editor_ownable_scriptable_stationary_adv_object::enumerate_script_actions(t_editor_script_action_enumeration_client& client) const
 {
-	t_script_context                                 context = get_script_context();
-	t_triggerable_event_vector::const_iterator const end = m_state.m_triggerable_events.end();
+	t_script_context                           context = get_script_context();
+	t_triggerable_event_vector::const_iterator const end = m_triggerable_events.end();
 
-	for (t_triggerable_event_vector::const_iterator event = m_state.m_triggerable_events.begin(); event != end; ++event)
+	for (t_triggerable_event_vector::const_iterator event = m_triggerable_events.begin(); event != end; ++event)
 		client.receive(event->get_script(), context);
 }
 
@@ -43,9 +43,9 @@ VA(0x005819a0, 0x2d)
 void t_editor_ownable_scriptable_stationary_adv_object::enumerate_triggerable_event_names(
 	t_editor_triggerable_event_name_enumeration_client& client) const
 {
-	t_triggerable_event_vector::const_iterator const end = m_state.m_triggerable_events.end();
+	t_triggerable_event_vector::const_iterator const end = m_triggerable_events.end();
 
-	for (t_triggerable_event_vector::const_iterator event = m_state.m_triggerable_events.begin(); event != end; ++event)
+	for (t_triggerable_event_vector::const_iterator event = m_triggerable_events.begin(); event != end; ++event)
 		client.receive(event->get_name());
 }
 
@@ -54,9 +54,9 @@ void t_editor_ownable_scriptable_stationary_adv_object::export_text(std::ostream
 {
 	t_editor_ownable_stationary_adv_object::export_text(stream);
 
-	t_triggerable_event_vector::const_iterator const end = m_state.m_triggerable_events.end();
+	t_triggerable_event_vector::const_iterator const end = m_triggerable_events.end();
 
-	for (t_triggerable_event_vector::const_iterator event = m_state.m_triggerable_events.begin(); event != end; ++event)
+	for (t_triggerable_event_vector::const_iterator event = m_triggerable_events.begin(); event != end; ++event)
 		event->export_text(stream);
 }
 
@@ -66,9 +66,9 @@ bool t_editor_ownable_scriptable_stationary_adv_object::has_text() const
 	if (t_editor_ownable_stationary_adv_object::has_text())
 		return true;
 
-	t_triggerable_event_vector::const_iterator const end = m_state.m_triggerable_events.end();
+	t_triggerable_event_vector::const_iterator const end = m_triggerable_events.end();
 
-	for (t_triggerable_event_vector::const_iterator event = m_state.m_triggerable_events.begin(); event != end; ++event)
+	for (t_triggerable_event_vector::const_iterator event = m_triggerable_events.begin(); event != end; ++event)
 		if (event->has_text())
 			return true;
 	return false;
@@ -81,9 +81,9 @@ void t_editor_ownable_scriptable_stationary_adv_object::import_text(std::istream
 	{
 		t_editor_ownable_stationary_adv_object::import_text(stream);
 
-		t_triggerable_event_vector::iterator const end = m_state.m_triggerable_events.end();
+		t_triggerable_event_vector::iterator const end = m_triggerable_events.end();
 
-		for (t_triggerable_event_vector::iterator event = m_state.m_triggerable_events.begin(); event != end; ++event)
+		for (t_triggerable_event_vector::iterator event = m_triggerable_events.begin(); event != end; ++event)
 			event->import_text(stream);
 	}
 	catch (t_import_text_error const&)
@@ -98,11 +98,11 @@ bool t_editor_ownable_scriptable_stationary_adv_object::write_state(std::streamb
 {
 	try
 	{
-		put<unsigned short>(stream, m_state.m_triggerable_events.size());
+		put<unsigned short>(stream, m_triggerable_events.size());
 
-		t_triggerable_event_vector::const_iterator const end = m_state.m_triggerable_events.end();
+		t_triggerable_event_vector::const_iterator const end = m_triggerable_events.end();
 
-		for (t_triggerable_event_vector::const_iterator event = m_state.m_triggerable_events.begin(); event != end; ++event)
+		for (t_triggerable_event_vector::const_iterator event = m_triggerable_events.begin(); event != end; ++event)
 			if (!event->write(stream))
 				return false;
 	}

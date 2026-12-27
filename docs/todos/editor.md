@@ -103,7 +103,7 @@ The order that came out of the first 15 objects:
 | `select_skill` | `0x62b280` | 12 | 1,946 | 10 | 1,884 | 0 | 0 | 5 |
 | `edit_ownable_scriptable_stationary_adv_object` | `0x52b830` | 12 | 1,990 | 7 | 1,724 | 1 | 144 | 3 |
 | `edit_random_altar` | `0x52ed60` | 11 | 2,106 | 8 | 1,824 | 1 | 220 | 3 |
-| `editor_linked_object_no_town` (our name) | `0x57d850` | 15 | 2,112 | 12 | 1,480 | 2 | 600 | 7 |
+| `editor_linked_object` (our name) | `0x57d870` | 15 | 2,112 | 12 | 1,480 | 2 | 600 | 7 |
 | `editor_prison` (our name) | `0x582ce0` | 17 | 2,144 | 9 | 1,003 | 3 | 931 | 3 |
 | `ownable_owner_pane` (our name) | `0x615360` | 7 | 2,208 | 4 | 1,800 | 1 | 346 | 2 |
 | `edit_creature_stack` | `0x5195a0` | 14 | 2,312 | 12 | 2,250 | 0 | 0 | 4 |
@@ -176,7 +176,7 @@ The order that came out of the first 15 objects:
 | `editor_deletion_marker` (our name) | `0x5767a0` | 12 | 1,685 | 2 | 72 | 5 | 1,403 | 3 |
 | `editor_creature_stack` (our name) | `0x575d80` | 118 | 1,691 | 18 | 867 | 0 | 0 | 3 |
 | `editor_shipyard` (our name) | `0x5b32b0` | 14 | 2,055 | 2 | 66 | 6 | 1,737 | 3 |
-| `editor_windmill` (our name) | `0x5bd030` | 19 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
+| `editor_windmill` (our name) | `0x5bd080` | 19 | 2,104 | 7 | 115 | 6 | 1,737 | 3 |
 | `editor_placed_event_trigger` (our name) | `0x582160` | 16 | 2,160 | 4 | 513 | 5 | 1,403 | 4 |
 | `editor_lighthouse` (our name) | `0x57ced0` | 15 | 2,316 | 4 | 663 | 5 | 1,401 | 3 |
 | `editor_gateway` (our name) | `0x5796d0` | 23 | 2,763 | 7 | 684 | 6 | 1,756 | 7 |

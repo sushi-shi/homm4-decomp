@@ -58,6 +58,11 @@ then builds the game with `nix run .`, and as C++17 with `nix run .#cxx17`
 once the branch has that build. Changed machine code is allowed. Check
 behavior and file compatibility for the affected code.
 
+Source keeps the original integer types and the engine names them by size.
+The command merges with the engine's `tools/fixed_ints.py`, which converts
+what comes in, and its first check finds old types that are left. Write the
+engine's names when you resolve a conflict.
+
 On conflicts, keep the intent of both changes. Adapt source fixes to engine
 refactors in `build/ripple/merge-engine`. Never replace the branch with the
 exported tree. Commit the resolution in that checkout and repeat the same

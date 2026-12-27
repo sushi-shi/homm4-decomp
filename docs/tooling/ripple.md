@@ -53,7 +53,7 @@ exists. `[[edge]]` joins two branches with a `kind`:
 | Kind | Edge today | The downstream branch takes upstream's work by |
 |---|---|---|
 | `export` | decomp -> source | `homm4 clean --publish`: one generated commit on top of the last, recording `Source-Commit: <decomp commit>` ([clean-source.md](clean-source.md#publishing)) |
-| `merge` | source -> engine | a Git merge of the immediate upstream tip that keeps downstream work |
+| `merge` | source -> engine | a Git merge of the immediate upstream tip that keeps downstream work, made by the branch's own script where `merge_with` names one ([merge](#merge)) |
 | `none` | none | nothing: reported only |
 
 An export or merge edge lists its checks, each run in a fresh checkout of
@@ -209,6 +209,22 @@ no digest of the original: machine code may change there.
   source corrects a comparison that engine has moved into a typed helper,
   apply the correction inside that helper. Never replace the branch with the
   exported tree. Repeat the same command to check the resolved commit.
+- **Integer types.** Decomp and source keep `long` and `unsigned`; the engine
+  says `i32` and `u32`. An ordinary merge would conflict wherever source
+  changed a line with such a type, and could bring old types in without a
+  conflict. The edge therefore names the engine's own script:
+
+  ```toml
+  merge_with = "tools/fixed_ints.py"
+  ```
+
+  The command calls `SCRIPT merge COMMIT` instead of `git merge`. The script
+  puts the common ancestor and the upstream into the engine's names first, so
+  that only real changes meet, and the command commits the result. Its first
+  check is `SCRIPT check`, which finds types that somebody wrote in the old
+  way, also while resolving a conflict. The engine's
+  [notes](https://github.com/sushi-shi/homm4-decomp/blob/engine-complete-3.0/docs/integer-types.md)
+  explain the script. A branch without it is merged as usual.
 - **Failed check.** The checkout and merge stay local for inspection.
   Correct the problem on the branch that owns it and run the step again.
 

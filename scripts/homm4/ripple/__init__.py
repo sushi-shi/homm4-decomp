@@ -95,6 +95,7 @@ class Edge:
     kind: str
     checks: tuple[Check, ...] = ()
     note: str = ""
+    merge_with: str | None = None    # a script of the downstream branch
 
     @property
     def planned(self) -> bool:
@@ -167,7 +168,13 @@ def load(text: str) -> Graph:
                                   "`output` go together")
             checks.append(Check(check["name"], tuple(check["run"]), check.get("needs"),
                                 check.get("output"), check.get("sha256")))
-        edges.append(Edge(up, down, kind, tuple(checks), entry.get("note", "")))
+        script = entry.get("merge_with")
+        if script:
+            if kind != "merge":
+                raise RippleError(f"{CONFIG}: a {kind} edge has no `merge_with`")
+            checks.insert(0, Check(f"{script} check", (sys.executable, "-I", script, "check"),
+                                   needs=script))
+        edges.append(Edge(up, down, kind, tuple(checks), entry.get("note", ""), script))
     return Graph(data.get("remote", "origin"), branches, tuple(edges))
 
 
@@ -757,6 +764,31 @@ def conflicted(git: Git, tree: Path) -> list[str]:
 
 # ------------------------------------------------------------------ merge
 
+def start_merge(git: Git, edge: Edge, tree: Path, up: str, message: str,
+                log) -> subprocess.CompletedProcess:
+    """Merge `up` in `tree` and commit it; exit 1 leaves conflicts there.
+
+    A branch that spells its code in another way than its upstream (the
+    engine's integer types) has a script for its merges. `SCRIPT merge REF`
+    puts base and upstream into the branch's spelling first, so that only real
+    changes meet, and leaves the merge uncommitted.
+    """
+    if not (edge.merge_with and (tree / edge.merge_with).is_file()):
+        return git.run("merge", "--no-ff", "--no-edit", "-m", message, up, cwd=tree, check=False)
+    log(f"merging with {edge.merge_with} of {edge.down.ref}")
+    done = subprocess.run([sys.executable, "-I", edge.merge_with, "merge", up], cwd=tree,
+                          text=True, capture_output=True)
+    if operation_in_progress(git, tree) is None:
+        return done if done.returncode else subprocess.CompletedProcess(
+            done.args, 2, done.stdout, f"{edge.merge_with} began no merge. {done.stderr}")
+    # `git commit` after a conflict takes the message from here.
+    Path(git.out("rev-parse", "--path-format=absolute", "--git-path", "MERGE_MSG",
+                 cwd=tree)).write_text(message + "\n")
+    if done.returncode or conflicted(git, tree):
+        return subprocess.CompletedProcess(done.args, 1, done.stdout, done.stderr)
+    return git.run("commit", "-q", "--no-edit", cwd=tree, check=False)
+
+
 def merge(root: Path, graph: Graph, name: str, *, push: bool, fetch_first: bool, log,
           runner=run_check) -> int:
     edge = graph.edge_into(name, "merge")
@@ -783,12 +815,11 @@ def merge(root: Path, graph: Graph, name: str, *, push: bool, fetch_first: bool,
         recorded = recorded_source(git, up)
         message = (f"Merge {edge.up.ref} {short(up)} into {edge.down.ref}"
                    + (f"\n\nThe export of decomp {short(recorded)}." if recorded else ""))
-        done = git.run("merge", "--no-ff", "--no-edit", "-m", message, up, cwd=tree,
-                       check=False)
+        done = start_merge(git, edge, tree, up, message, log)
         if done.returncode:
             files = conflicted(git, tree)
             if not files:
-                raise RippleError(f"git merge failed in {tree}: "
+                raise RippleError(f"the merge failed in {tree}: "
                                   f"{(done.stderr or done.stdout).strip()}")
             log(f"STOPPED: merging {edge.up.ref} {short(up)} into {edge.down.ref} conflicts "
                 f"in {len(files)} file(s):")

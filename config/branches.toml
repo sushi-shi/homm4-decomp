@@ -9,6 +9,8 @@
 #   export  generated from the upstream (`homm4 clean --publish`)
 #   merge   merges the upstream tip
 #   none    shares history but is not kept in step; reported only
+# `merge_with` names a script of the downstream branch for its merges: it puts
+# the upstream's code into the branch's spelling first.
 # A check runs in a fresh checkout of the result: `run` is the command
 # (`{exe:KEY}` is the staged executable `[inputs.KEY]` of config/project.toml
 # pins), `needs` a path the tree must have for the check to apply, `output`
@@ -53,6 +55,8 @@ run = ["nix", "run", ".", "--", "{exe:retail}"]
 from = "source"
 to = "engine"
 kind = "merge"
+# The engine names its integers by size (docs/integer-types.md there).
+merge_with = "tools/fixed_ints.py"
 
 # Check that the game still builds as the engine evolves. Only the generated
 # source above must reproduce the original game link.

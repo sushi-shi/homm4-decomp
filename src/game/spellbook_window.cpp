@@ -1327,7 +1327,7 @@ void t_spellbook_detail_window::set_text_windows()
 			count = line_count - first_line;
 
 		t_string_vector lines;
-		std::string*    first = m_flavor_lines.begin() + first_line;
+		t_string_vector::iterator first = m_flavor_lines.begin() + first_line;
 
 		lines.assign(first, first + count);
 		m_flavor_text->set_wrapped_text(lines, m_text_width);

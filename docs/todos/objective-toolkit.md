@@ -155,7 +155,7 @@ used through the shortcut bar).
 
 ## What is open
 
-- 7.0 or 7.01: no released DLL of either was found.
+- 7.0 or 7.01: a released DLL of 7.0.000 agrees in every class size. No DLL of 7.01 was found.
 - The borders of the 48 objects, and which of them are the Foundation Library's.
 - The names of the toolkit's own 2,481 slots, of its non-virtual functions and of all its variables.
 - The compiler's options beyond what the code shows, and the version of MFC's headers that the library was built with.

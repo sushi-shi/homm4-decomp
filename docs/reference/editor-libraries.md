@@ -115,7 +115,8 @@ from what released DLLs of the toolkit show, which other programs of that time s
 | docking views, the scripted forms and Microsoft Agent are there | the Pro edition: the maker gave these to the plain edition only with 7.11, of September 2001 |
 | the editor of March 2002 has the same 48 objects | not 8.0, which came in June 2002 |
 
-Whether it is 7.0 or 7.01 is open: no DLL of either was found, and class sizes may not tell them apart. The second stretch,
+A released DLL of 7.0.000 (June 2000) agrees with the editor: all 47 comparable classes have the expected sizes. 7.01 stays
+possible, since no DLL of it was found and class sizes may not tell the two apart. The second stretch,
 with `SECWndPlugIn` and `SECMemDC`, is the Foundation Library that belongs to it, a library of its own, compiled for speed.
 
 Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, which the maker names as the least it supports; its installation offered

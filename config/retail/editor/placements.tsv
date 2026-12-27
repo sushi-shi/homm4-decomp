@@ -5867,10 +5867,14 @@ rva	size	kind	name	unit	evidence
 0x183a10	0xa	function	_$E217	editor_quest_origin_site	referent
 0x183a20	0x43	function	??1?$t_editor_adv_object_type_registration@Vt_editor_seers_hut@@@@QAE@XZ	-	referent
 0x184600	0x161	function	??0?$t_typed_import_text_error@Vt_editor_quest_origin_site@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@QAE@ABV0@@Z	-	referent
+0x185090	0x11d	function	??1t_state@t_editor_quest_origin_site@@QAE@XZ	-	referent
+0x185390	0x11d	function	??1t_base_state@t_editor_quest_site@@QAE@XZ	-	referent
 0x185c60	0x15e	function	??0?$t_typed_import_text_error@Vt_editor_quest_site@@V?$t_typed_import_text_error@Vt_editor_quest_origin_site@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@@@QAE@ABV0@@Z	-	referent
+0x186190	0x1d	function	??0t_editor_script_sequence@@QAE@XZ	-	referent
 0x1861b0	0x14f	function	??1t_state@t_editor_quest_site@@QAE@XZ	-	body
 0x186820	0x174	function	??0t_import_text_error@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	-	body
 0x1869a0	0x130	function	??0?$t_typed_import_text_error@Vt_editor_seers_hut@@V?$t_typed_import_text_error@Vt_editor_quest_site@@V?$t_typed_import_text_error@Vt_editor_quest_origin_site@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@@@@@QAE@ABV0@@Z	-	body
+0x186f50	0x19	function	??1?$t_owned_ptr@Ut_data@t_editor_quest_origin_site@@@@QAE@XZ	-	referent
 0x186f70	0x4d	function	??0?$t_editor_adv_object_type_registration@Vt_editor_quest_gate@@@@QAE@W4t_adv_object_type@@@Z	-	referent
 0x186fc0	0xb8	function	?create@?$t_editor_adv_object_type_factory@Vt_editor_quest_gate@@@@UBE?AV?$auto_ptr@Vt_editor_adv_object@@@std@@ABV?$t_resource_cache@Vt_adv_object_model@@@@@Z	-	referent
 0x187080	0xb8	function	?create@?$t_editor_adv_object_type_factory@Vt_editor_quest_gate@@@@UBE?AV?$auto_ptr@Vt_editor_adv_object@@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z	-	referent
@@ -5880,6 +5884,7 @@ rva	size	kind	name	unit	evidence
 0x187310	0x4d	function	??0?$t_editor_adv_object_type_registration@Vt_editor_seers_hut@@@@QAE@W4t_adv_object_type@@@Z	-	referent
 0x187360	0xc3	function	?create@?$t_editor_adv_object_type_factory@Vt_editor_seers_hut@@@@UBE?AV?$auto_ptr@Vt_editor_adv_object@@@std@@ABV?$t_resource_cache@Vt_adv_object_model@@@@@Z	-	referent
 0x187430	0xc3	function	?create@?$t_editor_adv_object_type_factory@Vt_editor_seers_hut@@@@UBE?AV?$auto_ptr@Vt_editor_adv_object@@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@3@@Z	-	referent
+0x187500	0x1e	function	??_Gt_data@t_editor_quest_origin_site@@QAEPAXI@Z	-	referent
 0x187520	0x10c	function	??1t_data@t_editor_quest_origin_site@@QAE@XZ	-	body
 0x187630	0x20	function	_$E226	editor_quest_origin_site	body
 0x187650	0x8	function	??_Et_editor_quest_guard@@$4PPPPPPPM@A@AEPAXI@Z	-	referent

@@ -71,13 +71,8 @@ public:
 	void                                      set_triggered_script(std::auto_ptr<t_editor_script_action> script);
 
 protected:
-	void swap(t_state& state)
-	{
-		m_data.swap(state.m_data);
-	}
 	bool write_data(std::streambuf& stream) const;
 
-private:
 	t_owned_ptr<t_data> m_data;
 }; // SIZE(t_editor_quest_origin_site, 0x20)
 
@@ -106,14 +101,21 @@ public:
 class t_editor_quest_site : public t_editor_quest_origin_site
 {
 public:
-	struct t_state
+	// Chosen for the match, not proven: the class in between. Without it the constructor of the
+	// site's data is copied into the readers of the guard and of the hut. A class named t_state has
+	// a reason for it: this compiler takes t_editor_quest_origin_site::t_state::read() in it for a
+	// call without an object.
+	struct t_base_state : public t_editor_quest_origin_site::t_state
+	{
+	};
+
+	struct t_state : public t_base_state
 	{
 		t_state();
 
 		bool read(std::streambuf& stream, int version);
 		bool read_completion_script(std::streambuf& stream);
 
-		t_editor_quest_origin_site::t_state m_origin_state;
 		std::string                         m_completion_question;
 		t_owned_ptr<t_editor_script_action> m_completion_script;
 	}; // SIZE(t_editor_quest_site::t_state, 0x18)

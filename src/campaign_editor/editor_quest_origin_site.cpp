@@ -340,7 +340,7 @@ bool t_editor_quest_gate::read(std::streambuf& stream)
 
 		if (!state.read(stream, quest_gate_details::to_base_format_version(version)))
 			return false;
-		swap(state);
+		m_data.swap(state.m_data);
 	}
 	catch (t_streambuf_read_failure const&)
 	{
@@ -379,7 +379,7 @@ t_editor_quest_site::t_state::t_state()
 // The question came with version 1, the script with version 2.
 bool t_editor_quest_site::t_state::read(std::streambuf& stream, int version)
 {
-	if (!m_origin_state.read(stream, quest_site_details::to_base_format_version(version)))
+	if (!t_base_state::read(stream, quest_site_details::to_base_format_version(version)))
 		return false;
 	if (version < 1)
 		return true;
@@ -481,7 +481,7 @@ void t_editor_quest_site::set_completion_script(std::auto_ptr<t_editor_script_ac
 
 void t_editor_quest_site::swap(t_state& state)
 {
-	t_editor_quest_origin_site::swap(state.m_origin_state);
+	m_data.swap(state.m_data);
 	m_completion_question.swap(state.m_completion_question);
 	m_completion_script.swap(state.m_completion_script);
 }
@@ -626,9 +626,8 @@ bool t_editor_seers_hut::read(std::streambuf& stream)
 
 		if (version >= 1)
 		{
-			if (!read_string16(stream, completed_message))
-				return false;
-			if (version < 2 && !state.read_completion_script(stream))
+			if (!read_string16(stream, completed_message)
+			    || version < 2 && !state.read_completion_script(stream))
 				return false;
 		}
 		swap(state);

@@ -1,0 +1,1192 @@
+# The dialogs of the campaign editor's resources: which class shows each one, and what the class knows of each control.
+# Generated from the executable's resources and code.
+#
+# class     the class whose constructor hands the dialog's number to CDialog or CPropertyPage (how = constructor), or the only
+#           class whose controls all stand in this dialog (how = controls); several classes can share a dialog
+# control   its number; `-` in the row of the dialog itself. text: the caption, mostly a key of the text table (%ok_button)
+# member    how DoDataExchange binds it, and the offset of the member in the class: DDX_Control 0x74
+# handlers  the functions that the class's message map names for it
+dialog	class	how	control	kind	text	place	member	handlers
+100	t_editor_random_conservatory	constructor	-	-	%title	235x55	-	-
+100	t_editor_random_conservatory	constructor	65535	STATIC	128	11,17 20x20	-	-
+100	t_editor_random_conservatory	constructor	65535	STATIC	%text	40,7 131x16	-	-
+100	t_editor_random_conservatory	constructor	65535	STATIC	%copyright	40,25 131x16	-	-
+100	t_editor_random_conservatory	constructor	1	BUTTON	%ok_button	178,7 50x14	-	-
+252	t_new_campaign_dialog	controls	-	-	%title	214x111	-	-
+252	t_new_campaign_dialog	controls	65535	BUTTON	%type_label	7,7 143x40	-	-
+252	t_new_campaign_dialog	controls	1363	BUTTON	%single_scenario	15,17 127x10	DDX_Radio	-
+252	t_new_campaign_dialog	controls	1364	BUTTON	%multi_scenario	15,30 127x10	-	-
+252	t_new_campaign_dialog	controls	65535	BUTTON	%map_size	7,51 143x40	-	-
+252	t_new_campaign_dialog	controls	1000	BUTTON	%small	15,61 60x10	DDX_Radio 0xa0	-
+252	t_new_campaign_dialog	controls	1001	BUTTON	%medium	15,74 60x10	-	-
+252	t_new_campaign_dialog	controls	1002	BUTTON	%large	82,61 60x10	-	-
+252	t_new_campaign_dialog	controls	1003	BUTTON	%extra_large	82,74 60x10	-	-
+252	t_new_campaign_dialog	controls	1004	BUTTON	%two_level	7,95 143x10	DDX_Control 0x64	-
+252	t_new_campaign_dialog	controls	1	BUTTON	%ok_button	157,7 50x14	-	-
+252	t_new_campaign_dialog	controls	2	BUTTON	%cancel_button	157,24 50x14	-	-
+253	t_adv_object_palette_metagroup_page	controls	-	-	%title	251x181	-	-
+253	t_adv_object_palette_metagroup_page	controls	1009	BUTTON	%reset_button	7,7 50x14	-	on_reset_button_clicked
+253	t_adv_object_palette_metagroup_page	controls	1005	LISTBOX	-	7,27 115x147	-	on_1005_sel_change
+253	t_adv_object_palette_metagroup_page	controls	1006	LISTBOX	-	129,27 115x147	-	-
+254	t_edit_adv_object_palette_dialog	controls	-	-	%title	252x226	-	-
+254	t_edit_adv_object_palette_dialog	controls	1007	SysListView32	List1	7,7 115x191	DDX_Control	on_notify_1007_code_65427 on_notify_1007_code_65533
+254	t_edit_adv_object_palette_dialog	controls	1008	STATIC	-	130,7 115x191	-	-
+254	t_edit_adv_object_palette_dialog	controls	8	BUTTON	%close_button	195,205 50x14	DDX_Control 0x5c	on_close_button_clicked
+255	t_rock_terrain_tool_options_dialog t_road_tool_options_dialog t_eraser_tool_options_dialog t_terrain_tool_options_dialog	controls	-	-	-	100x87	-	-
+255	t_rock_terrain_tool_options_dialog t_road_tool_options_dialog t_eraser_tool_options_dialog t_terrain_tool_options_dialog	controls	1018	STATIC	%terrain_type_label	0,0 100x8	DDX_Control 0x6c	-
+255	t_rock_terrain_tool_options_dialog t_road_tool_options_dialog t_eraser_tool_options_dialog t_terrain_tool_options_dialog	controls	1010	COMBOBOX	-	0,10 100x300	DDX_Control 0xa8	on_1010_sel_change
+255	t_rock_terrain_tool_options_dialog t_road_tool_options_dialog t_eraser_tool_options_dialog t_terrain_tool_options_dialog	controls	65535	BUTTON	%brush_size_label	0,26 100x61	-	-
+255	t_rock_terrain_tool_options_dialog t_road_tool_options_dialog t_eraser_tool_options_dialog t_terrain_tool_options_dialog	controls	1012	BUTTON	%small_brush	6,36 88x10	DDX_Radio	on_small_brush_clicked
+255	t_rock_terrain_tool_options_dialog t_road_tool_options_dialog t_eraser_tool_options_dialog t_terrain_tool_options_dialog	controls	1013	BUTTON	%medium_brush	6,48 88x10	-	on_small_brush_clicked
+255	t_rock_terrain_tool_options_dialog t_road_tool_options_dialog t_eraser_tool_options_dialog t_terrain_tool_options_dialog	controls	1014	BUTTON	%large_brush	6,60 88x10	-	on_small_brush_clicked
+255	t_rock_terrain_tool_options_dialog t_road_tool_options_dialog t_eraser_tool_options_dialog t_terrain_tool_options_dialog	controls	1015	BUTTON	%extra_large_brush	6,72 88x10	-	on_small_brush_clicked
+256	t_elevation_tool_options_dialog	controls	-	-	-	100x87	-	-
+256	t_elevation_tool_options_dialog	controls	65535	BUTTON	%brush_size	0,0 100x34	-	-
+256	t_elevation_tool_options_dialog	controls	65535	STATIC	%small_brush	3,9 46x8	-	-
+256	t_elevation_tool_options_dialog	controls	65535	STATIC	%large_brush	51,9 46x8	-	-
+256	t_elevation_tool_options_dialog	controls	1017	msctls_trackbar32	Slider1	3,17 94x15	DDX_Control	-
+256	t_elevation_tool_options_dialog	controls	65535	BUTTON	%max_distance	0,36 100x34	-	-
+256	t_elevation_tool_options_dialog	controls	65535	STATIC	%small_distance	3,46 46x8	-	-
+256	t_elevation_tool_options_dialog	controls	65535	STATIC	%unlimited_distance	51,46 46x8	-	-
+256	t_elevation_tool_options_dialog	controls	1016	msctls_trackbar32	Slider1	3,54 94x15	DDX_Control 0x5c	-
+257	t_shrine_properties_dialog@`edit_shrine`	constructor	-	-	%title	186x138	-	-
+257	t_shrine_properties_dialog@`edit_shrine`	constructor	65535	STATIC	%spells_label	7,7 115x8	-	-
+257	t_shrine_properties_dialog@`edit_shrine`	constructor	1017	LISTBOX	-	7,17 115x114	-	on_1017_code_28
+257	t_shrine_properties_dialog@`edit_shrine`	constructor	1	BUTTON	%ok_button	129,7 50x14	-	-
+257	t_shrine_properties_dialog@`edit_shrine`	constructor	2	BUTTON	%cancel_button	129,24 50x14	-	-
+258	t_ownable_properties_dialog@`edit_ownable_adv_object`	constructor	-	-	%title	162x111	-	-
+258	t_ownable_properties_dialog@`edit_ownable_adv_object`	constructor	1041	STATIC	-	7,7 91x98	-	-
+258	t_ownable_properties_dialog@`edit_ownable_adv_object`	constructor	1	BUTTON	%ok_button	105,7 50x14	-	-
+258	t_ownable_properties_dialog@`edit_ownable_adv_object`	constructor	2	BUTTON	%cancel_button	105,24 50x14	-	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	-	-	%title	230x202	-	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	65535	STATIC	%alignment_label	7,7 55x8	-	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	1030	STATIC	-	69,7 154x8	DDX_Control 0xbc	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	65535	STATIC	%owner_label	7,20 55x8	-	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	1027	COMBOBOX	-	69,18 90x100	DDX_Control 0x170	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	65535	STATIC	%name_label	7,36 55x8	-	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	1028	EDIT	-	69,33 90x14	DDX_Control 0x1ac	on_1028_change
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	1029	BUTTON	%custom_name	166,35 57x10	DDX_Control 0x1e8	on_custom_name_clicked
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	65535	BUTTON	%garrison_label	7,50 216x107	-	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	1046	BUTTON	%custom_garrison	15,61 200x10	DDX_Control 0x224	on_custom_garrison_clicked
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	1041	STATIC	-	15,73 200x77	-	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	1262	BUTTON	%link_to_player	10,165 210x10	DDX_Control 0xf8	-
+259	t_town_general_page@`edit_town` t_general_page_base@`edit_town`	controls	1260	COMBOBOX	-	20,175 145x70	DDX_Control 0x134	-
+260	?$basic_filebuf@DU?$char_traits@D@std@@@std	constructor	-	-	%title	186x125	-	-
+260	?$basic_filebuf@DU?$char_traits@D@std@@@std	constructor	65535	STATIC	%spells_label	7,7 115x8	-	-
+260	?$basic_filebuf@DU?$char_traits@D@std@@@std	constructor	1017	LISTBOX	-	7,17 115x101	-	-
+260	?$basic_filebuf@DU?$char_traits@D@std@@@std	constructor	1	BUTTON	%ok_button	129,7 50x14	-	-
+260	?$basic_filebuf@DU?$char_traits@D@std@@@std	constructor	2	BUTTON	%cancel_button	129,24 50x14	-	-
+261	t_artifact_dialog@`create_editor_artifact`	controls	-	-	%title	186x147	-	-
+261	t_artifact_dialog@`create_editor_artifact`	controls	65535	STATIC	%artifacts_label	7,7 115x8	-	-
+261	t_artifact_dialog@`create_editor_artifact`	controls	1032	LISTBOX	-	7,17 115x101	DDX_Control 0xec	on_1032_dbl_clk on_1166_change
+261	t_artifact_dialog@`create_editor_artifact`	controls	1	BUTTON	%ok_button	129,7 50x14	DDX_Control	-
+261	t_artifact_dialog@`create_editor_artifact`	controls	2	BUTTON	%cancel_button	129,24 50x14	-	-
+261	t_artifact_dialog@`create_editor_artifact`	controls	1278	STATIC	%amount_label	10,125 15x10	DDX_Control 0x74	-
+261	t_artifact_dialog@`create_editor_artifact`	controls	1166	EDIT	-	30,125 50x12	DDX_Control 0xb0	on_1166_change
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	-	-	%title	247x143	-	-
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	65535	STATIC	%type_label	7,9 50x8	-	-
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	1033	COMBOBOX	-	64,7 119x96	DDX_Control 0x68	-
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	65535	STATIC	%quantity_label	7,25 50x8	-	-
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	1034	EDIT	-	64,22 40x14	DDX_Control 0xa4	on_1034_kill_focus
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	1035	msctls_updown32	Spin1	95,22 9x14	DDX_Control 0xe0	-
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	1040	BUTTON	%custom_quantity	108,24 75x10	DDX_Control	on_custom_quantity_clicked
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	65535	BUTTON	%artifacts_label	7,39 176x98	-	-
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	1041	STATIC	-	15,51 160x78	-	-
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	1	BUTTON	%ok_button	190,7 50x14	-	-
+262	t_creature_stack_properties_dialog@`edit_creature_stack`	controls	2	BUTTON	%cancel_button	190,24 50x14	-	-
+263	-	-	-	-	-	160x78	-	-
+263	-	-	1032	LISTBOX	-	0,0 160x60	-	-
+263	-	-	1037	BUTTON	%new_button	0,64 50x14	-	-
+263	-	-	1038	BUTTON	%remove_button	55,64 50x14	-	-
+263	-	-	1039	BUTTON	%remove_all_button	110,64 50x14	-	-
+264	-	-	-	-	-	216x77	-	-
+264	-	-	1042	LISTBOX	-	0,0 216x59	-	-
+264	-	-	1043	BUTTON	%new_edit_button	28,62 50x14	-	-
+264	-	-	1038	BUTTON	%remove_button	83,62 50x14	-	-
+264	-	-	1039	BUTTON	%remove_all_button	138,62 50x14	-	-
+265	t_general_page@`edit_hero`	controls	-	-	%title	230x198	-	-
+265	t_general_page@`edit_hero`	controls	65535	STATIC	%base_class_label	7,9 55x8	-	-
+265	t_general_page@`edit_hero`	controls	1054	COMBOBOX	-	69,7 90x96	DDX_Control 0xb4	on_1054_sel_change
+265	t_general_page@`edit_hero`	controls	65535	STATIC	%actual_class_label	7,23 55x8	-	-
+265	t_general_page@`edit_hero`	controls	1056	STATIC	-	69,23 154x8	DDX_Control 0xf0	-
+265	t_general_page@`edit_hero`	controls	65535	STATIC	%gender_label	7,37 55x8	-	-
+265	t_general_page@`edit_hero`	controls	1055	COMBOBOX	-	69,35 90x96	DDX_Control 0x12c	on_1055_sel_change
+265	t_general_page@`edit_hero`	controls	65535	STATIC	%portrait_label	7,65 55x8	-	-
+265	t_general_page@`edit_hero`	controls	1053	STATIC	-	69,52 38x35	-	-
+265	t_general_page@`edit_hero`	controls	1049	msctls_updown32	Spin1	107,52 9x35	DDX_Control 0x16c	-
+265	t_general_page@`edit_hero`	controls	1057	BUTTON	%custom_portrait	123,64 100x10	DDX_Control 0x1ac	on_custom_portrait_clicked
+265	t_general_page@`edit_hero`	controls	1029	BUTTON	%custom_name	69,91 154x10	DDX_Control 0x1e8	on_custom_name_clicked
+265	t_general_page@`edit_hero`	controls	65535	STATIC	%name_label	7,99 55x8	-	-
+265	t_general_page@`edit_hero`	controls	1028	EDIT	-	69,101 154x14	DDX_Control 0x224	on_1028_change
+265	t_general_page@`edit_hero`	controls	1060	BUTTON	%custom_biography	69,119 154x10	DDX_Control 0x260	on_custom_biography_clicked
+265	t_general_page@`edit_hero`	controls	65535	STATIC	%biography_label	7,151 55x8	-	-
+265	t_general_page@`edit_hero`	controls	1061	EDIT	-	69,129 154x62	DDX_Control	on_1061_change
+267	t_artifacts_page@`edit_hero`	controls	-	-	%title	230x210	-	-
+267	t_artifacts_page@`edit_hero`	controls	65535	BUTTON	%equipped_label	7,7 216x97	-	-
+267	t_artifacts_page@`edit_hero`	controls	1062	LISTBOX	-	15,19 200x60	DDX_Control 0xf0	on_1062_dbl_clk on_1062_sel_change
+267	t_artifacts_page@`edit_hero`	controls	1043	BUTTON	%new_edit_button	35,83 50x14	DDX_Control 0x12c	on_new_edit_button_clicked
+267	t_artifacts_page@`edit_hero`	controls	1038	BUTTON	%remove_button	90,83 50x14	DDX_Control 0x168	on_1038_clicked
+267	t_artifacts_page@`edit_hero`	controls	1039	BUTTON	%remove_all_button	145,83 50x14	DDX_Control	on_remove_all_button_clicked
+267	t_artifacts_page@`edit_hero`	controls	65535	BUTTON	%backpack_label	7,107 216x97	-	-
+267	t_artifacts_page@`edit_hero`	controls	1041	STATIC	-	15,119 200x78	-	-
+268	-	-	-	-	-	200x78	-	-
+268	-	-	1032	LISTBOX	-	0,0 200x60	-	-
+268	-	-	1037	BUTTON	%new_button	20,64 50x14	-	-
+268	-	-	1038	BUTTON	%remove_button	75,64 50x14	-	-
+268	-	-	1039	BUTTON	%remove_all_button	130,64 50x14	-	-
+269	t_skills_page@`edit_hero`	controls	-	-	%title	230x210	-	-
+269	t_skills_page@`edit_hero`	controls	65535	STATIC	%exp_level_label	7,10 70x8	-	-
+269	t_skills_page@`edit_hero`	controls	1080	EDIT	-	84,7 25x14	DDX_Control 0x138	on_1080_kill_focus
+269	t_skills_page@`edit_hero`	controls	1081	msctls_updown32	Spin1	99,7 10x14	DDX_Control 0x174	-
+269	t_skills_page@`edit_hero`	controls	1082	BUTTON	%custom_exp_level	116,9 107x10	DDX_Control 0x1b0	on_custom_exp_level_clicked
+269	t_skills_page@`edit_hero`	controls	65535	BUTTON	%skills_label	7,25 216x178	-	-
+269	t_skills_page@`edit_hero`	controls	1074	BUTTON	%custom_skills	15,36 200x10	DDX_Control 0x1ec	on_custom_skills_clicked
+269	t_skills_page@`edit_hero`	controls	1073	LISTBOX	-	15,48 200x130	DDX_Control 0x228	on_1073_dbl_clk on_1073_sel_change
+269	t_skills_page@`edit_hero`	controls	1037	BUTTON	%new_button	15,182 47x14	DDX_Control 0x264	on_1037_clicked
+269	t_skills_page@`edit_hero`	controls	1076	BUTTON	%edit_button	66,182 47x14	DDX_Control 0x2a0	on_1076_clicked
+269	t_skills_page@`edit_hero`	controls	1038	BUTTON	%remove_button	117,182 47x14	DDX_Control 0x2dc	on_1038_clicked
+269	t_skills_page@`edit_hero`	controls	1039	BUTTON	%remove_all_button	168,182 47x14	DDX_Control	on_remove_all_button_clicked
+270	t_select_skill_dialog@`select_skill`	controls	-	-	%title	221x122	-	-
+270	t_select_skill_dialog@`select_skill`	controls	65535	STATIC	%skill_label	7,7 115x8	-	-
+270	t_select_skill_dialog@`select_skill`	controls	1067	LISTBOX	-	7,17 115x99	DDX_Control	on_1067_sel_change
+270	t_select_skill_dialog@`select_skill`	controls	65535	BUTTON	%mastery_label	129,41 85x75	-	-
+270	t_select_skill_dialog@`select_skill`	controls	1068	BUTTON	%basic	137,52 70x10	DDX_Radio	-
+270	t_select_skill_dialog@`select_skill`	controls	1069	BUTTON	%advanced	137,64 70x10	-	-
+270	t_select_skill_dialog@`select_skill`	controls	1070	BUTTON	%expert	137,76 70x10	-	-
+270	t_select_skill_dialog@`select_skill`	controls	1071	BUTTON	%master	137,88 70x10	-	-
+270	t_select_skill_dialog@`select_skill`	controls	1072	BUTTON	%grandmaster	137,100 70x10	-	-
+270	t_select_skill_dialog@`select_skill`	controls	1	BUTTON	%ok_button	164,7 50x14	DDX_Control 0x6c	-
+270	t_select_skill_dialog@`select_skill`	controls	2	BUTTON	%cancel_button	164,24 50x14	-	-
+271	-	-	-	-	%title	230x210	-	-
+271	-	-	1079	LISTBOX	-	7,7 216x196	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	-	-	%title	230x82	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	65535	STATIC	%damage_label	7,10 70x8	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	65535	STATIC	+	80,10 8x8	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	1083	EDIT	-	88,7 25x14	DDX_Control 0x98	on_1083_kill_focus
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	1084	msctls_updown32	Spin1	104,7 9x14	DDX_Control 0xd4	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	65535	STATIC	%hit_point_label	7,28 70x8	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	65535	STATIC	+	80,28 8x8	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	1085	EDIT	-	88,25 25x14	DDX_Control 0x110	on_1085_kill_focus
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	1086	msctls_updown32	Spin2	104,25 9x14	DDX_Control 0x14c	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	65535	STATIC	%spell_point_label	7,46 70x8	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	65535	STATIC	+	80,46 8x8	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	1087	EDIT	-	88,43 25x14	DDX_Control 0x188	on_1087_kill_focus
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	1088	msctls_updown32	Spin3	104,43 9x14	DDX_Control 0x1c4	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	65535	STATIC	%speed_label	7,64 70x8	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	65535	STATIC	+	80,64 8x8	-	-
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	1089	EDIT	-	88,61 25x14	DDX_Control 0x200	on_1089_kill_focus
+272	t_campaign_properties_sheet@`edit_campaign_properties` t_bonuses_page@`edit_hero`	constructor controls	1090	msctls_updown32	Spin4	104,61 9x14	DDX_Control	-
+273	t_general_page@`edit_army`	controls	-	-	%title	230x212	-	-
+273	t_general_page@`edit_army`	controls	65535	STATIC	%owner_label	7,9 65x8	-	-
+273	t_general_page@`edit_army`	controls	1027	COMBOBOX	-	79,7 90x100	DDX_Control 0xe0	-
+273	t_general_page@`edit_army`	controls	65535	STATIC	%ship_alignment_label	7,24 65x8	-	-
+273	t_general_page@`edit_army`	controls	1028	COMBOBOX	-	79,22 90x100	DDX_Control	on_1028_sel_change
+273	t_general_page@`edit_army`	controls	1041	STATIC	-	7,41 216x77	-	-
+273	t_general_page@`edit_army`	controls	1354	STATIC	-	7,122 216x67	-	-
+273	t_general_page@`edit_army`	controls	1387	BUTTON	%give_starting_troops_label	15,195 135x10	DDX_Control 0xa4	-
+276	t_building_page_base@`edit_town`	controls	-	-	%title	230x194	-	-
+276	t_building_page_base@`edit_town`	controls	1103	BUTTON	%custom_buildings	7,7 60x10	DDX_Control 0x9c	on_custom_buildings_clicked
+276	t_building_page_base@`edit_town`	controls	1104	BUTTON	%has_fort	74,7 149x10	DDX_Control 0xd8	on_has_fort_clicked
+276	t_building_page_base@`edit_town`	controls	1102	SysTreeView32	Tree1	7,19 216x168	DDX_Control	-
+281	t_spells_page@`edit_town`	controls	-	-	%title	230x194	-	-
+281	t_spells_page@`edit_town`	controls	1105	COMBOBOX	-	7,7 100x96	DDX_Control 0xc8	on_1105_sel_change
+281	t_spells_page@`edit_town`	controls	65535	STATIC	%spell_level_label	114,9 45x8	-	-
+281	t_spells_page@`edit_town`	controls	1106	COMBOBOX	-	166,7 25x96	DDX_Control 0x104	on_1105_sel_change
+281	t_spells_page@`edit_town`	controls	65535	STATIC	-	7,23 216x1	-	-
+281	t_spells_page@`edit_town`	controls	65535	STATIC	-	114,28 1x159	-	-
+281	t_spells_page@`edit_town`	controls	65535	STATIC	%required_spells_label	7,28 100x8	-	-
+281	t_spells_page@`edit_town`	controls	1107	LISTBOX	-	7,38 100x149	DDX_Control 0x140	on_1107_code_28
+281	t_spells_page@`edit_town`	controls	65535	STATIC	%potential_spells_label	122,28 101x8	-	-
+281	t_spells_page@`edit_town`	controls	1108	LISTBOX	-	122,38 101x149	DDX_Control	on_1108_code_28
+282	-	-	-	-	%title	230x162	-	-
+282	-	-	1041	STATIC	-	7,7 216x131	-	-
+282	-	-	1	BUTTON	%ok_button	118,142 50x14	-	-
+282	-	-	2	BUTTON	%cancel_button	173,142 50x14	-	-
+283	?$t_binary_expression_dialog_base@Vt_numeric_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_boolean_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_numeric_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_boolean_expression@@@`create_script_expression`	controls	-	-	-	216x94	-	-
+283	?$t_binary_expression_dialog_base@Vt_numeric_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_boolean_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_numeric_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_boolean_expression@@@`create_script_expression`	controls	1110	EDIT	-	0,0 161x39	-	-
+283	?$t_binary_expression_dialog_base@Vt_numeric_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_boolean_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_numeric_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_boolean_expression@@@`create_script_expression`	controls	1111	BUTTON	%edit_button_no_hot_key	166,12 50x14	-	on_edit_button_no_hot_key_clicked
+283	?$t_binary_expression_dialog_base@Vt_numeric_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_boolean_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_numeric_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_boolean_expression@@@`create_script_expression`	controls	1114	STATIC	-	0,43 161x8	-	-
+283	?$t_binary_expression_dialog_base@Vt_numeric_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_boolean_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_numeric_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_boolean_expression@@@`create_script_expression`	controls	1112	EDIT	-	0,55 161x39	-	-
+283	?$t_binary_expression_dialog_base@Vt_numeric_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_boolean_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_numeric_expression@@@`create_script_expression` t_numeric_binary_expression_dialog_base@`create_script_expression` ?$t_binary_expression_dialog_base@Vt_boolean_binary_expression_dialog_base@`create_script_expression`@Vt_editor_script_boolean_expression@@@`create_script_expression`	controls	1113	BUTTON	%edit_button_no_hot_key	166,67 50x14	-	on_edit_button_no_hot_key_clicked
+284	?$t_unary_arithmetic_expression_dialog@$09@`create_script_expression` ?$t_unary_logical_expression_dialog@$0N@@`create_script_expression`	constructor	-	-	-	216x94	-	-
+284	?$t_unary_arithmetic_expression_dialog@$09@`create_script_expression` ?$t_unary_logical_expression_dialog@$0N@@`create_script_expression`	constructor	1114	STATIC	-	0,0 160x8	-	-
+284	?$t_unary_arithmetic_expression_dialog@$09@`create_script_expression` ?$t_unary_logical_expression_dialog@$0N@@`create_script_expression`	constructor	1115	EDIT	-	0,12 160x82	-	-
+284	?$t_unary_arithmetic_expression_dialog@$09@`create_script_expression` ?$t_unary_logical_expression_dialog@$0N@@`create_script_expression`	constructor	1116	BUTTON	%edit_button_no_hot_key	166,46 50x14	-	on_edit_button_no_hot_key_clicked
+285	-	-	-	-	-	216x94	-	-
+286	-	-	-	-	-	216x94	-	-
+286	-	-	1117	COMBOBOX	-	0,10 216x96	-	-
+286	-	-	65535	STATIC	%name	0,0 215x8	-	-
+287	t_numeric_literal_dialog@`create_script_expression`	controls	-	-	-	216x94	-	-
+287	t_numeric_literal_dialog@`create_script_expression`	controls	65535	STATIC	%number	0,0 215x8	-	-
+287	t_numeric_literal_dialog@`create_script_expression`	controls	1118	EDIT	-	0,10 60x14	DDX_Control 0x64	on_1118_kill_focus
+287	t_numeric_literal_dialog@`create_script_expression`	controls	1119	msctls_updown32	Spin1	50,10 10x14	DDX_Control 0xa0	-
+287	t_numeric_literal_dialog@`create_script_expression`	controls	1120	BUTTON	%negative	65,12 150x10	DDX_Control 0xdc	-
+288	-	-	-	-	%title	230x217	-	-
+288	-	-	1041	STATIC	-	7,7 216x185	-	-
+288	-	-	1	BUTTON	%ok_button	118,196 50x14	-	-
+288	-	-	2	BUTTON	%cancel_button	173,196 50x14	-	-
+289	t_conditional_dialog@`create_script_action`	controls	-	-	-	216x154	-	-
+289	t_conditional_dialog@`create_script_action`	controls	65535	STATIC	%if	0,0 161x8	-	-
+289	t_conditional_dialog@`create_script_action`	controls	1122	EDIT	-	0,10 161x40	DDX_Control	-
+289	t_conditional_dialog@`create_script_action`	controls	1123	BUTTON	%edit_button_no_hot_key	166,23 50x14	-	on_edit_button_no_hot_key_clicked
+289	t_conditional_dialog@`create_script_action`	controls	65535	STATIC	%then	0,52 161x8	-	-
+289	t_conditional_dialog@`create_script_action`	controls	1134	EDIT	-	0,62 161x40	DDX_Control 0x70	-
+289	t_conditional_dialog@`create_script_action`	controls	1136	BUTTON	%edit_button_no_hot_key	166,75 50x14	-	-
+289	t_conditional_dialog@`create_script_action`	controls	65535	STATIC	%else	0,104 161x8	-	-
+289	t_conditional_dialog@`create_script_action`	controls	1135	EDIT	-	0,114 161x40	DDX_Control 0xac	-
+289	t_conditional_dialog@`create_script_action`	controls	1137	BUTTON	%edit_button_no_hot_key	166,127 50x14	-	-
+290	-	-	-	-	-	216x154	-	-
+291	-	-	-	-	-	216x154	-	-
+291	-	-	65535	STATIC	%player	0,0 215x8	-	-
+291	-	-	1164	COMBOBOX	-	0,10 215x96	-	-
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	-	-	-	216x154	-	-
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	65535	STATIC	%ask	0,0 161x8	-	-
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	1129	EDIT	-	0,10 161x40	DDX_Control 0xf8	-
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	65535	STATIC	%if_yes	0,52 161x8	-	-
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	1134	EDIT	-	0,62 161x40	DDX_Control 0x70	-
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	1136	BUTTON	%edit_button_no_hot_key	166,75 50x14	-	on_edit_button_no_hot_key_clicked
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	65535	STATIC	%if_no	0,104 161x8	-	-
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	1135	EDIT	-	0,114 161x40	DDX_Control 0xac	-
+292	?$t_binary_logical_expression_dialog@$0A@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$02@`create_script_expression` ?$t_relational_expression_dialog@$03@`create_script_expression` ?$t_relational_expression_dialog@$05@`create_script_expression` ?$t_relational_expression_dialog@$06@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$07@`create_script_expression` ?$t_relational_expression_dialog@$0L@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0M@@`create_script_expression` ?$t_relational_expression_dialog@$0M@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0O@@`create_script_expression` ?$t_binary_logical_expression_dialog@$0O@@`create_script_expression` ?$t_binary_arithmetic_expression_dialog@$0P@@`create_script_expression` t_question_dialog@`create_script_action`	constructor controls	1137	BUTTON	%edit_button_no_hot_key	166,127 50x14	-	on_edit_button_no_hot_key_clicked
+293	?$t_set_variable_dialog@$0CL@Vt_editor_script_boolean_expression@@@`create_script_action` t_set_variable_dialog_base@`create_script_action` ?$t_set_variable_dialog@$0CO@Vt_editor_script_numeric_expression@@@`create_script_action`	controls	-	-	-	216x154	-	-
+293	?$t_set_variable_dialog@$0CL@Vt_editor_script_boolean_expression@@@`create_script_action` t_set_variable_dialog_base@`create_script_action` ?$t_set_variable_dialog@$0CO@Vt_editor_script_numeric_expression@@@`create_script_action`	controls	65535	STATIC	%name	0,0 216x8	-	-
+293	?$t_set_variable_dialog@$0CL@Vt_editor_script_boolean_expression@@@`create_script_action` t_set_variable_dialog_base@`create_script_action` ?$t_set_variable_dialog@$0CO@Vt_editor_script_numeric_expression@@@`create_script_action`	controls	1117	COMBOBOX	-	0,10 215x96	DDX_Control 0x70	on_1117_code_4
+293	?$t_set_variable_dialog@$0CL@Vt_editor_script_boolean_expression@@@`create_script_action` t_set_variable_dialog_base@`create_script_action` ?$t_set_variable_dialog@$0CO@Vt_editor_script_numeric_expression@@@`create_script_action`	controls	65535	STATIC	%new	0,26 161x8	-	-
+293	?$t_set_variable_dialog@$0CL@Vt_editor_script_boolean_expression@@@`create_script_action` t_set_variable_dialog_base@`create_script_action` ?$t_set_variable_dialog@$0CO@Vt_editor_script_numeric_expression@@@`create_script_action`	controls	1131	EDIT	-	0,36 161x40	-	-
+293	?$t_set_variable_dialog@$0CL@Vt_editor_script_boolean_expression@@@`create_script_action` t_set_variable_dialog_base@`create_script_action` ?$t_set_variable_dialog@$0CO@Vt_editor_script_numeric_expression@@@`create_script_action`	controls	1132	BUTTON	%edit_button_no_hot_key	166,49 50x14	-	on_edit_button_no_hot_key_clicked
+294	-	-	-	-	-	216x154	-	-
+294	-	-	65535	STATIC	%player	0,0 215x8	-	-
+294	-	-	1164	COMBOBOX	-	0,10 215x96	-	-
+294	-	-	65535	STATIC	%new	0,26 215x8	-	-
+294	-	-	1133	EDIT	-	0,36 215x40	-	-
+295	-	-	-	-	-	216x154	-	-
+295	-	-	1138	LISTBOX	-	0,0 216x136	-	-
+295	-	-	1037	BUTTON	%new	28,139 50x14	-	-
+295	-	-	1076	BUTTON	%edit_button_no_hot_key	83,139 50x14	-	-
+295	-	-	1038	BUTTON	%remove	138,139 50x14	-	-
+296	t_increase_cur_movement_dialog@`create_script_action` t_increase_experience_dialog@`create_script_action` t_increase_experience_level_dialog@`create_script_action`	constructor	-	-	%title	230x210	-	-
+296	t_increase_cur_movement_dialog@`create_script_action` t_increase_experience_dialog@`create_script_action` t_increase_experience_level_dialog@`create_script_action`	constructor	65535	STATIC	%category_label	7,7 216x8	-	-
+296	t_increase_cur_movement_dialog@`create_script_action` t_increase_experience_dialog@`create_script_action` t_increase_experience_level_dialog@`create_script_action`	constructor	1193	COMBOBOX	-	7,17 216x96	-	-
+296	t_increase_cur_movement_dialog@`create_script_action` t_increase_experience_dialog@`create_script_action` t_increase_experience_level_dialog@`create_script_action`	constructor	65535	STATIC	-	7,34 216x1	-	-
+296	t_increase_cur_movement_dialog@`create_script_action` t_increase_experience_dialog@`create_script_action` t_increase_experience_level_dialog@`create_script_action`	constructor	1041	STATIC	-	7,39 216x164	-	-
+298	-	-	-	-	-	216x164	-	-
+298	-	-	1160	LISTBOX	-	0,0 216x148	-	-
+298	-	-	1037	BUTTON	%new_button	0,150 50x14	-	-
+298	-	-	1076	BUTTON	%edit_button	55,150 50x14	-	-
+298	-	-	1038	BUTTON	%remove_button	110,150 50x14	-	-
+298	-	-	1039	BUTTON	%remove_all_button	165,150 50x14	-	-
+300	-	-	-	-	%title	230x194	-	-
+300	-	-	65535	STATIC	%category_label	7,7 216x8	-	-
+300	-	-	1193	COMBOBOX	-	7,17 216x96	-	-
+300	-	-	65535	STATIC	-	7,34 216x1	-	-
+300	-	-	1041	STATIC	-	7,40 216x147	-	-
+301	-	-	-	-	-	216x147	-	-
+301	-	-	1160	LISTBOX	-	0,0 216x131	-	-
+301	-	-	1037	BUTTON	%new_button	1,133 50x14	-	-
+301	-	-	1076	BUTTON	%edit_button	57,133 50x14	-	-
+301	-	-	1038	BUTTON	%remove_button	111,133 50x14	-	-
+301	-	-	1039	BUTTON	%remove_all_button	166,133 50x14	-	-
+302	t_display_text_dialog@`create_script_action`	constructor	-	-	-	216x154	-	-
+302	t_display_text_dialog@`create_script_action`	constructor	65535	STATIC	%message	0,0 216x8	-	-
+302	t_display_text_dialog@`create_script_action`	constructor	1163	EDIT	-	0,10 216x65	DDX_Control 0x15c	-
+302	t_display_text_dialog@`create_script_action`	constructor	65535	STATIC	%subtractions	0,79 216x8	-	-
+302	t_display_text_dialog@`create_script_action`	constructor	1138	LISTBOX	-	0,89 216x48	DDX_Control 0x88	on_1138_dbl_clk on_1138_sel_change
+302	t_display_text_dialog@`create_script_action`	constructor	1037	BUTTON	%new	28,139 50x14	-	on_1037_clicked
+302	t_display_text_dialog@`create_script_action`	constructor	1076	BUTTON	%edit_button_no_hot_key	83,139 50x14	DDX_Control 0xd4	on_1076_clicked
+302	t_display_text_dialog@`create_script_action`	constructor	1038	BUTTON	%remove	138,139 50x14	DDX_Control 0x110	on_1038_clicked
+303	-	-	-	-	-	216x154	-	-
+303	-	-	65535	STATIC	%target	0,0 216x8	-	-
+303	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+303	-	-	65535	STATIC	%artifacts	0,26 216x8	-	-
+303	-	-	1041	STATIC	-	0,36 216x117	-	-
+304	-	-	-	-	-	216x117	-	-
+304	-	-	1032	LISTBOX	-	0,0 216x99	-	-
+304	-	-	1037	BUTTON	%new_button	27,103 50x14	-	-
+304	-	-	1038	BUTTON	%remove_button	82,103 50x14	-	-
+304	-	-	1039	BUTTON	%remove_all_button	137,103 50x14	-	-
+305	-	-	-	-	-	216x154	-	-
+305	-	-	65535	STATIC	%target	0,0 216x8	-	-
+305	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+305	-	-	65535	STATIC	%amount	0,26 40x8	-	-
+305	-	-	1166	EDIT	-	0,36 40x14	-	-
+305	-	-	1167	msctls_updown32	Spin1	30,36 10x14	-	-
+305	-	-	65535	BUTTON	%duration	47,26 100x37	-	-
+305	-	-	1168	BUTTON	%next_battle	52,36 90x10	-	-
+305	-	-	1169	BUTTON	%permanent	52,48 90x10	-	-
+306	-	-	-	-	-	216x154	-	-
+306	-	-	65535	STATIC	%target	0,0 216x8	-	-
+306	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+306	-	-	65535	STATIC	%amount	0,26 216x8	-	-
+306	-	-	1166	EDIT	-	0,36 40x14	-	-
+306	-	-	1167	msctls_updown32	Spin1	30,36 10x14	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	-	-	-	216x154	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	65535	STATIC	%target	0,0 216x8	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1164	COMBOBOX	-	0,10 216x96	DDX_Control 0x68	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	65535	STATIC	%gold	0,31 36x8	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1170	EDIT	-	42,28 50x14	-	on_1170_kill_focus
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1171	msctls_updown32	Spin1	83,28 9x14	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	65535	STATIC	%wood	0,49 36x8	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1172	EDIT	-	42,46 40x14	-	on_1172_kill_focus
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1173	msctls_updown32	Spin1	73,46 9x14	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	65535	STATIC	%ore	0,67 36x8	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1174	EDIT	-	42,64 40x14	-	on_1174_kill_focus
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1175	msctls_updown32	Spin1	73,64 9x14	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	65535	STATIC	%ore	0,85 36x8	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1176	EDIT	-	42,82 40x14	-	on_advanced_kill_focus
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1177	msctls_updown32	Spin1	73,82 9x14	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	65535	STATIC	%sulfur	108,31 36x8	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1178	EDIT	-	150,28 40x14	-	on_master_kill_focus
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1179	msctls_updown32	Spin1	182,28 9x14	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	65535	STATIC	%mercury	108,49 36x8	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1180	EDIT	-	150,46 40x14	-	on_1180_kill_focus
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1181	msctls_updown32	Spin1	181,46 9x14	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	65535	STATIC	%gems	108,67 36x8	-	-
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1182	EDIT	-	150,64 40x14	-	on_random_kill_focus
+307	t_material_action_dialog_base@`create_script_action` ?$t_material_action_dialog@$0BG@@`create_script_action` ?$t_material_action_dialog@$0DD@@`create_script_action`	controls	1183	msctls_updown32	Spin1	181,64 9x14	-	-
+308	-	-	-	-	-	216x154	-	-
+308	-	-	65535	STATIC	%target	0,0 216x8	-	-
+308	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+308	-	-	65535	STATIC	%spell	0,26 216x8	-	-
+308	-	-	1173	COMBOBOX	-	0,36 216x96	-	-
+309	-	-	-	-	-	216x154	-	-
+309	-	-	65535	STATIC	%target	0,0 216x8	-	-
+309	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+309	-	-	65535	STATIC	%amount	0,26 40x8	-	-
+309	-	-	1166	EDIT	-	0,36 30x14	-	-
+309	-	-	1167	msctls_updown32	Spin1	20,36 10x14	-	-
+310	-	-	-	-	-	216x154	-	-
+310	-	-	65535	STATIC	%target	0,0 216x8	-	-
+310	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+310	-	-	65535	STATIC	%amount	0,26 216x8	-	-
+310	-	-	1166	EDIT	-	0,36 40x14	-	-
+310	-	-	1167	msctls_updown32	Spin1	30,36 10x14	-	-
+311	-	-	-	-	-	216x154	-	-
+311	-	-	65535	STATIC	%target	0,0 216x8	-	-
+311	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+311	-	-	65535	STATIC	%amount	0,26 216x8	-	-
+311	-	-	1166	EDIT	-	0,36 50x14	-	-
+311	-	-	1167	msctls_updown32	Spin1	40,36 10x14	-	-
+312	-	-	-	-	-	216x154	-	-
+312	-	-	65535	STATIC	%target	0,0 216x8	-	-
+312	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+312	-	-	65535	STATIC	%amount	0,26 216x8	-	-
+312	-	-	1166	EDIT	-	0,36 30x14	-	-
+312	-	-	1167	msctls_updown32	Spin1	20,36 10x14	-	-
+313	-	-	-	-	-	216x154	-	-
+313	-	-	65535	STATIC	%select	0,0 216x8	-	-
+313	-	-	1174	COMBOBOX	-	0,10 216x96	-	-
+314	t_increase_skill_dialog@`create_script_action`	controls	-	-	-	216x154	-	-
+314	t_increase_skill_dialog@`create_script_action`	controls	65535	STATIC	%target	0,0 216x8	-	-
+314	t_increase_skill_dialog@`create_script_action`	controls	1164	COMBOBOX	-	0,10 216x96	DDX_Control 0x68	-
+314	t_increase_skill_dialog@`create_script_action`	controls	65535	STATIC	%skill	0,26 216x8	-	-
+314	t_increase_skill_dialog@`create_script_action`	controls	1165	COMBOBOX	-	0,35 216x96	DDX_Control 0x12c	-
+314	t_increase_skill_dialog@`create_script_action`	controls	65535	STATIC	%amount	0,51 216x8	-	-
+314	t_increase_skill_dialog@`create_script_action`	controls	1166	EDIT	-	0,61 25x14	DDX_Control 0xb0	-
+314	t_increase_skill_dialog@`create_script_action`	controls	1167	msctls_updown32	Spin1	15,61 10x14	DDX_Control 0xec	-
+315	-	-	-	-	-	216x154	-	-
+315	-	-	65535	STATIC	%target	0,0 216x8	-	-
+315	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+315	-	-	65535	STATIC	%skill	0,26 216x8	-	-
+315	-	-	1165	COMBOBOX	-	0,35 216x96	-	-
+315	-	-	65535	BUTTON	%mastery	0,51 156x49	-	-
+315	-	-	1175	BUTTON	%basic	6,61 70x10	-	-
+315	-	-	1176	BUTTON	%advanced	6,73 70x10	-	-
+315	-	-	1177	BUTTON	%expert	6,85 70x10	-	-
+315	-	-	1178	BUTTON	%master	80,61 70x10	-	-
+315	-	-	1179	BUTTON	%grandmaster	80,73 70x10	-	-
+316	-	-	-	-	-	216x154	-	-
+316	-	-	65535	STATIC	%target	0,0 216x8	-	-
+316	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+316	-	-	65535	STATIC	%type	0,26 216x8	-	-
+316	-	-	1033	COMBOBOX	-	0,35 216x96	-	-
+316	-	-	65535	STATIC	%quantity	0,51 216x8	-	-
+316	-	-	1034	EDIT	-	0,61 40x14	-	-
+316	-	-	1181	msctls_updown32	Spin1	30,61 10x14	-	-
+317	-	-	-	-	%title	230x170	-	-
+317	-	-	65535	STATIC	%category	7,7 216x8	-	-
+317	-	-	1193	COMBOBOX	-	7,17 216x96	-	-
+317	-	-	65535	STATIC	-	7,34 216x1	-	-
+317	-	-	1041	STATIC	-	7,40 216x123	-	-
+318	-	-	-	-	-	216x123	-	-
+318	-	-	1160	LISTBOX	-	0,0 216x106	-	-
+318	-	-	1037	BUTTON	%new_button	0,108 50x14	-	-
+318	-	-	1076	BUTTON	%edit_button	55,108 50x14	-	-
+318	-	-	1038	BUTTON	%remove_button	110,108 50x14	-	-
+318	-	-	1039	BUTTON	%remove_all_button	165,108 50x14	-	-
+319	t_gateway_properties_dialog@`edit_gateway`	controls	-	-	%title	186x68	-	-
+319	t_gateway_properties_dialog@`edit_gateway`	controls	65535	BUTTON	%name	7,7 117x54	-	-
+319	t_gateway_properties_dialog@`edit_gateway`	controls	1182	BUTTON	%random	14,16 103x10	DDX_Control 0xa8	on_random_clicked
+319	t_gateway_properties_dialog@`edit_gateway`	controls	1183	BUTTON	%custom	14,28 103x10	DDX_Control 0xe4	on_random_clicked
+319	t_gateway_properties_dialog@`edit_gateway`	controls	1028	EDIT	-	14,40 103x14	DDX_Control	on_1028_change
+319	t_gateway_properties_dialog@`edit_gateway`	controls	1	BUTTON	%ok_button	129,7 50x14	DDX_Control 0x6c	-
+319	t_gateway_properties_dialog@`edit_gateway`	controls	2	BUTTON	%cancel_button	129,24 50x14	-	-
+320	-	-	-	-	%title	186x55	-	-
+320	-	-	65535	STATIC	%name	7,7 172x8	-	-
+320	-	-	1185	COMBOBOX	-	7,17 172x96	-	-
+320	-	-	1	BUTTON	%ok_button	40,34 50x14	-	-
+320	-	-	2	BUTTON	%cancel_button	95,34 50x14	-	-
+321	-	-	-	-	-	216x154	-	-
+321	-	-	65535	STATIC	%name	0,0 216x8	-	-
+321	-	-	1186	COMBOBOX	-	0,10 216x96	-	-
+322	t_random_number_dialog@`create_script_expression`	controls	-	-	-	216x94	-	-
+322	t_random_number_dialog@`create_script_expression`	controls	65535	STATIC	%min	0,3 55x8	-	-
+322	t_random_number_dialog@`create_script_expression`	controls	1187	EDIT	-	60,0 40x14	DDX_Control 0x68	on_1187_kill_focus
+322	t_random_number_dialog@`create_script_expression`	controls	1188	msctls_updown32	Spin1	90,0 10x14	DDX_Control 0xa4	-
+322	t_random_number_dialog@`create_script_expression`	controls	65535	STATIC	%max	0,19 55x8	-	-
+322	t_random_number_dialog@`create_script_expression`	controls	1189	EDIT	-	60,16 40x14	DDX_Control 0xe0	on_1189_kill_focus
+322	t_random_number_dialog@`create_script_expression`	controls	1190	msctls_updown32	Spin2	90,16 10x14	DDX_Control 0x11c	-
+324	-	-	-	-	-	216x164	-	-
+324	-	-	1194	LISTBOX	-	0,0 216x148	-	-
+324	-	-	1037	BUTTON	%new_button	0,150 50x14	-	-
+324	-	-	1076	BUTTON	%edit_button	55,150 50x14	-	-
+324	-	-	1038	BUTTON	%remove_button	110,150 50x14	-	-
+324	-	-	1039	BUTTON	%remove_all_button	165,150 50x14	-	-
+325	-	-	-	-	-	216x147	-	-
+325	-	-	1194	LISTBOX	-	0,0 216x131	-	-
+325	-	-	1037	BUTTON	%new_button	1,133 50x14	-	-
+325	-	-	1076	BUTTON	%edit_button	57,133 50x14	-	-
+325	-	-	1038	BUTTON	%remove_button	111,133 50x14	-	-
+325	-	-	1039	BUTTON	%remove_all_button	166,133 50x14	-	-
+326	-	-	-	-	-	216x154	-	-
+326	-	-	65535	STATIC	%name	0,0 216x8	-	-
+326	-	-	1195	COMBOBOX	-	0,10 216x96	-	-
+327	-	-	-	-	-	216x123	-	-
+327	-	-	1194	LISTBOX	-	0,0 216x106	-	-
+327	-	-	1037	BUTTON	%new_button	0,108 50x14	-	-
+327	-	-	1076	BUTTON	%edit_button	55,108 50x14	-	-
+327	-	-	1038	BUTTON	%remove_button	110,108 50x14	-	-
+327	-	-	1039	BUTTON	%remove_all_button	165,108 50x14	-	-
+328	t_streambuf_read_failure	constructor	-	-	-	217x100	-	-
+328	t_streambuf_read_failure	constructor	65535	STATIC	%target	0,0 216x8	-	-
+328	t_streambuf_read_failure	constructor	1164	COMBOBOX	-	0,10 216x96	-	-
+328	t_streambuf_read_failure	constructor	65535	STATIC	%skill	0,26 216x8	-	-
+328	t_streambuf_read_failure	constructor	1165	COMBOBOX	-	0,35 216x96	-	-
+328	t_streambuf_read_failure	constructor	65535	BUTTON	%mastery	0,51 156x49	-	-
+328	t_streambuf_read_failure	constructor	1175	BUTTON	%basic	6,61 70x10	-	-
+328	t_streambuf_read_failure	constructor	1176	BUTTON	%advanced	6,73 70x10	-	-
+328	t_streambuf_read_failure	constructor	1177	BUTTON	%expert	6,85 70x10	-	-
+328	t_streambuf_read_failure	constructor	1178	BUTTON	%master	80,61 70x10	-	-
+328	t_streambuf_read_failure	constructor	1179	BUTTON	%grandmaster	80,73 70x10	-	-
+329	-	-	-	-	-	216x100	-	-
+329	-	-	65535	STATIC	%target	0,0 216x8	-	-
+329	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+330	-	-	-	-	-	216x100	-	-
+330	-	-	65535	STATIC	%target	0,0 216x8	-	-
+330	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+330	-	-	65535	STATIC	%alignment	0,26 216x8	-	-
+330	-	-	1165	COMBOBOX	-	0,35 216x96	-	-
+331	t_player_is_color_dialog@`create_script_expression`	controls	-	-	-	216x100	-	-
+331	t_player_is_color_dialog@`create_script_expression`	controls	65535	STATIC	%target	0,0 216x8	-	-
+331	t_player_is_color_dialog@`create_script_expression`	controls	1164	COMBOBOX	-	0,10 216x96	DDX_Control 0x68	-
+331	t_player_is_color_dialog@`create_script_expression`	controls	65535	STATIC	%color	0,26 216x8	-	-
+331	t_player_is_color_dialog@`create_script_expression`	controls	1197	COMBOBOX	-	0,35 216x96	DDX_Control 0xa8	-
+332	t_sequence_dialog@`create_script_action` ?$t_targeted_specific_hero_boolean_expression_dialog@$01W4t_script_army_target@@@`create_script_expression` ?$t_targeted_specific_hero_boolean_expression_dialog@$0BE@W4t_script_player_target@@@`create_script_expression`	constructor controls	-	-	-	216x100	-	-
+332	t_sequence_dialog@`create_script_action` ?$t_targeted_specific_hero_boolean_expression_dialog@$01W4t_script_army_target@@@`create_script_expression` ?$t_targeted_specific_hero_boolean_expression_dialog@$0BE@W4t_script_player_target@@@`create_script_expression`	constructor controls	65535	STATIC	%target	0,0 216x8	-	-
+332	t_sequence_dialog@`create_script_action` ?$t_targeted_specific_hero_boolean_expression_dialog@$01W4t_script_army_target@@@`create_script_expression` ?$t_targeted_specific_hero_boolean_expression_dialog@$0BE@W4t_script_player_target@@@`create_script_expression`	constructor controls	1164	COMBOBOX	-	0,10 216x96	DDX_Control 0x68	-
+332	t_sequence_dialog@`create_script_action` ?$t_targeted_specific_hero_boolean_expression_dialog@$01W4t_script_army_target@@@`create_script_expression` ?$t_targeted_specific_hero_boolean_expression_dialog@$0BE@W4t_script_player_target@@@`create_script_expression`	constructor controls	65535	STATIC	%name	0,26 216x8	-	-
+332	t_sequence_dialog@`create_script_action` ?$t_targeted_specific_hero_boolean_expression_dialog@$01W4t_script_army_target@@@`create_script_expression` ?$t_targeted_specific_hero_boolean_expression_dialog@$0BE@W4t_script_player_target@@@`create_script_expression`	constructor controls	1198	COMBOBOX	-	0,36 216x96	DDX_Control 0xb8	-
+333	t_player_owns_town_dialog@`create_script_expression`	controls	-	-	-	216x100	-	-
+333	t_player_owns_town_dialog@`create_script_expression`	controls	65535	STATIC	%target	0,0 216x8	-	-
+333	t_player_owns_town_dialog@`create_script_expression`	controls	1164	COMBOBOX	-	0,10 216x96	DDX_Control 0x68	-
+333	t_player_owns_town_dialog@`create_script_expression`	controls	65535	STATIC	%name	0,26 216x8	-	-
+333	t_player_owns_town_dialog@`create_script_expression`	controls	1199	COMBOBOX	-	0,36 216x96	DDX_Control 0xb8	-
+334	-	-	-	-	-	216x100	-	-
+334	-	-	65535	STATIC	%target	0,0 216x8	-	-
+334	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+334	-	-	65535	STATIC	%type	0,26 216x8	-	-
+334	-	-	1033	COMBOBOX	-	0,35 216x96	-	-
+335	-	-	-	-	-	216x100	-	-
+335	-	-	65535	STATIC	%target	0,0 216x8	-	-
+335	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+335	-	-	65535	STATIC	%skill	0,26 216x8	-	-
+335	-	-	1165	COMBOBOX	-	0,35 216x96	-	-
+336	t_material_quantity_dialog@`create_script_expression`	controls	-	-	-	216x100	-	-
+336	t_material_quantity_dialog@`create_script_expression`	controls	65535	STATIC	%target	0,0 216x8	-	-
+336	t_material_quantity_dialog@`create_script_expression`	controls	1164	COMBOBOX	-	0,10 216x96	DDX_Control 0x68	-
+336	t_material_quantity_dialog@`create_script_expression`	controls	65535	STATIC	%type	0,26 216x8	-	-
+336	t_material_quantity_dialog@`create_script_expression`	controls	1200	COMBOBOX	-	0,35 216x96	DDX_Control 0xa8	-
+337	-	-	-	-	-	216x100	-	-
+337	-	-	65535	STATIC	%name	0,0 216x8	-	-
+337	-	-	1198	COMBOBOX	-	0,10 216x96	-	-
+338	t_has_artifact_dialog@`create_script_expression`	controls	-	-	-	216x100	-	-
+338	t_has_artifact_dialog@`create_script_expression`	controls	65535	STATIC	%target	0,0 216x8	-	-
+338	t_has_artifact_dialog@`create_script_expression`	controls	1164	COMBOBOX	-	0,10 216x96	DDX_Control 0x70	-
+338	t_has_artifact_dialog@`create_script_expression`	controls	65535	BUTTON	%artifact	0,26 216x41	-	-
+338	t_has_artifact_dialog@`create_script_expression`	controls	1201	STATIC	-	7,36 202x8	DDX_Control 0xac	-
+338	t_has_artifact_dialog@`create_script_expression`	controls	1202	BUTTON	%change	7,46 50x14	-	on_change_clicked
+339	-	-	-	-	-	216x154	-	-
+339	-	-	65535	STATIC	%dwelling	0,0 216x8	-	-
+339	-	-	1203	COMBOBOX	-	0,10 216x96	-	-
+339	-	-	65535	STATIC	%amount	0,26 216x8	-	-
+339	-	-	1166	EDIT	-	0,36 40x14	-	-
+339	-	-	1167	msctls_updown32	Spin1	30,36 10x14	-	-
+340	t_random_town_building_page@`edit_town`	constructor	-	-	-	216x154	-	-
+340	t_random_town_building_page@`edit_town`	constructor	65535	STATIC	%select	0,0 216x8	-	-
+340	t_random_town_building_page@`edit_town`	constructor	1204	COMBOBOX	-	0,10 216x96	-	-
+341	-	-	-	-	-	216x154	-	-
+341	-	-	1041	STATIC	-	7,19 202x128	-	-
+341	-	-	1207	SysTabControl32	Tab1	0,0 216x154	-	-
+342	-	-	-	-	-	202x140	-	-
+342	-	-	1164	COMBOBOX	-	0,0 202x96	-	-
+343	-	-	-	-	-	202x141	-	-
+343	-	-	1041	STATIC	-	1,0 200x77	-	-
+344	t_town_building_page@`edit_town`	constructor	-	-	-	202x140	-	-
+344	t_town_building_page@`edit_town`	constructor	65535	STATIC	%victorious	0,0 147x8	-	-
+344	t_town_building_page@`edit_town`	constructor	1134	EDIT	-	0,10 147x40	-	-
+344	t_town_building_page@`edit_town`	constructor	1136	BUTTON	%edit_button_no_hot_key	152,23 50x14	-	-
+344	t_town_building_page@`edit_town`	constructor	65535	STATIC	%defeated	0,52 147x8	-	-
+344	t_town_building_page@`edit_town`	constructor	1135	EDIT	-	0,62 147x40	-	-
+344	t_town_building_page@`edit_town`	constructor	1137	BUTTON	%edit_button_no_hot_key	152,74 50x14	-	-
+345	t_action_pane@`create_script_action`	controls	-	-	-	216x185	-	-
+345	t_action_pane@`create_script_action`	controls	65535	STATIC	%action_type	0,0 216x8	-	-
+345	t_action_pane@`create_script_action`	controls	1121	COMBOBOX	-	0,10 216x96	DDX_Control 0x7c	on_1121_sel_change
+345	t_action_pane@`create_script_action`	controls	65535	STATIC	-	0,26 216x1	-	-
+345	t_action_pane@`create_script_action`	controls	1041	STATIC	-	0,31 216x154	-	-
+346	-	-	-	-	%title	230x199	-	-
+346	-	-	1041	STATIC	-	7,7 216x185	-	-
+347	-	-	-	-	-	216x51	-	-
+347	-	-	1194	LISTBOX	-	0,0 216x35	-	-
+347	-	-	1076	BUTTON	%edit_button	0,37 50x14	-	-
+348	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits	constructor	-	-	-	216x43	-	-
+348	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits	constructor	1194	LISTBOX	-	0,0 216x27	-	on_1194_dbl_clk on_1194_sel_change
+348	?$t_named_event_list_dialog@V?$t_editor_ownable_event@Vt_editor_triggerable_event@@Ut_editor_ownable_triggerable_event_traits	constructor	1076	BUTTON	%edit_button	0,29 50x14	-	on_edit_button_no_hot_key_clicked
+349	-	-	-	-	%title	230x199	-	-
+349	-	-	65535	STATIC	%name_label	7,7 216x8	-	-
+349	-	-	1028	EDIT	-	7,17 216x14	-	-
+349	-	-	65535	BUTTON	%first_occurrence_label	7,35 72x41	-	-
+349	-	-	65535	STATIC	%day_label	15,48 25x8	-	-
+349	-	-	1151	EDIT	-	42,45 30x14	-	-
+349	-	-	1152	msctls_updown32	Spin1	63,45 9x14	-	-
+349	-	-	65535	BUTTON	%subsequent_occurrences_label	86,35 137x41	-	-
+349	-	-	1153	BUTTON	%never_recur_radio_button	94,45 121x10	-	-
+349	-	-	1154	BUTTON	%recur_radio_button	94,59 45x10	-	-
+349	-	-	1155	EDIT	-	141,57 30x14	-	-
+349	-	-	1156	msctls_updown32	Spin2	162,57 9x14	-	-
+349	-	-	65535	STATIC	%days_label	173,60 42x8	-	-
+349	-	-	65535	BUTTON	%owner_filter_label	7,80 216x69	-	-
+349	-	-	1210	BUTTON	%red_player_checkbox	14,91 63x10	-	-
+349	-	-	1211	BUTTON	%blue_player_checkbox	14,103 63x10	-	-
+349	-	-	1212	BUTTON	%green_player_checkbox	14,115 63x10	-	-
+349	-	-	1213	BUTTON	%orange_player_checkbox	84,91 63x10	-	-
+349	-	-	1214	BUTTON	%purple_player_checkbox	84,103 63x10	-	-
+349	-	-	1215	BUTTON	%teal_player_checkbox	154,91 63x10	-	-
+349	-	-	1216	BUTTON	%nobody_checkbox	154,103 63x10	-	-
+349	-	-	65535	STATIC	-	14,129 202x1	-	-
+349	-	-	1217	BUTTON	%human_checkbox	14,134 97x10	-	-
+349	-	-	1218	BUTTON	%computer_checkbox	120,134 97x10	-	-
+350	-	-	-	-	%title	230x199	-	-
+350	-	-	65535	STATIC	%name_label	7,7 216x8	-	-
+350	-	-	1028	EDIT	-	7,17 216x14	-	-
+350	-	-	65535	BUTTON	%owner_filter_label	7,35 216x69	-	-
+350	-	-	1210	BUTTON	%red_player_checkbox	14,46 63x10	-	-
+350	-	-	1211	BUTTON	%blue_player_checkbox	14,58 63x10	-	-
+350	-	-	1212	BUTTON	%green_player_checkbox	14,70 63x10	-	-
+350	-	-	1213	BUTTON	%orange_player_checkbox	84,46 63x10	-	-
+350	-	-	1214	BUTTON	%purple_player_checkbox	84,58 63x10	-	-
+350	-	-	1215	BUTTON	%teal_player_checkbox	154,46 63x10	-	-
+350	-	-	1216	BUTTON	%nobody_checkbox	154,58 63x10	-	-
+350	-	-	65535	STATIC	-	14,84 202x1	-	-
+350	-	-	1217	BUTTON	%human_checkbox	14,89 97x10	-	-
+350	-	-	1218	BUTTON	%computer_checkbox	120,89 97x10	-	-
+351	-	-	-	-	%title	230x199	-	-
+351	-	-	65535	BUTTON	%owner_filter_label	7,7 216x69	-	-
+351	-	-	1210	BUTTON	%red_player_checkbox	14,18 63x10	-	-
+351	-	-	1211	BUTTON	%blue_player_checkbox	14,30 63x10	-	-
+351	-	-	1212	BUTTON	%green_player_checkbox	14,42 63x10	-	-
+351	-	-	1213	BUTTON	%orange_player_checkbox	84,18 63x10	-	-
+351	-	-	1214	BUTTON	%purple_player_checkbox	84,30 63x10	-	-
+351	-	-	1215	BUTTON	%teal_player_checkbox	154,18 63x10	-	-
+351	-	-	1216	BUTTON	%nobody_checkbox	154,30 63x10	-	-
+351	-	-	65535	STATIC	-	14,56 202x1	-	-
+351	-	-	1217	BUTTON	%human_checkbox	14,61 97x10	-	-
+351	-	-	1218	BUTTON	%computer_checkbox	120,61 97x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	-	-	%title	230x199	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	65535	STATIC	%name_label	7,7 216x8	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1028	EDIT	-	7,17 216x14	DDX_Control 0x2dc	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	65535	BUTTON	%owner_filter_label	7,35 216x69	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1210	BUTTON	%red_player_checkbox	14,46 63x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1211	BUTTON	%blue_player_checkbox	14,58 63x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1212	BUTTON	%green_player_checkbox	14,70 63x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1213	BUTTON	%orange_player_checkbox	84,46 63x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1214	BUTTON	%purple_player_checkbox	84,58 63x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1215	BUTTON	%teal_player_checkbox	154,46 63x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1216	BUTTON	%nobody_checkbox	154,58 63x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	65535	STATIC	-	14,84 202x1	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1217	BUTTON	%human_checkbox	14,89 97x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1218	BUTTON	%computer_checkbox	120,89 97x10	-	-
+352	?$t_creature_action_dialog@$0BF@@`create_script_action` ?$t_creature_action_dialog@$0DC@@`create_script_action` t_continuous_event_general_page@`edit_ownable_event`	constructor controls	1220	BUTTON	%owners_turn_checkbox	7,108 216x10	DDX_Control	-
+353	-	-	-	-	%title	230x199	-	-
+353	-	-	65535	STATIC	%name_label	7,7 216x8	-	-
+353	-	-	1028	EDIT	-	7,17 216x14	-	-
+354	-	-	-	-	%title	230x199	-	-
+354	-	-	65535	STATIC	%name_label	7,7 216x8	-	-
+354	-	-	1028	EDIT	-	7,17 216x14	-	-
+354	-	-	65535	BUTTON	%first_occurrence_label	7,35 72x41	-	-
+354	-	-	65535	STATIC	%day_label	15,48 25x8	-	-
+354	-	-	1151	EDIT	-	42,45 30x14	-	-
+354	-	-	1152	msctls_updown32	Spin1	63,45 9x14	-	-
+354	-	-	65535	BUTTON	%subsequent_occurrences_label	86,35 137x41	-	-
+354	-	-	1153	BUTTON	%never_recur_radio_button	94,45 121x10	-	-
+354	-	-	1154	BUTTON	%recur_radio_button	94,59 45x10	-	-
+354	-	-	1155	EDIT	-	141,57 30x14	-	-
+354	-	-	1156	msctls_updown32	Spin2	162,57 9x14	-	-
+354	-	-	65535	STATIC	%days_label	173,60 42x8	-	-
+354	-	-	65535	BUTTON	%player_filter_label	7,80 216x57	-	-
+354	-	-	1210	BUTTON	%red_player_checkbox	14,91 63x10	-	-
+354	-	-	1211	BUTTON	%blue_player_checkbox	14,103 63x10	-	-
+354	-	-	1212	BUTTON	%green_player_checkbox	84,91 63x10	-	-
+354	-	-	1213	BUTTON	%orange_player_checkbox	84,103 63x10	-	-
+354	-	-	1214	BUTTON	%purple_player_checkbox	154,91 63x10	-	-
+354	-	-	1215	BUTTON	%teal_player_checkbox	154,103 63x10	-	-
+354	-	-	65535	STATIC	-	14,117 202x1	-	-
+354	-	-	1217	BUTTON	%human_checkbox	14,122 97x10	-	-
+354	-	-	1218	BUTTON	%computer_checkbox	120,122 97x10	-	-
+355	t_sign_properties_dialog@`edit_sign`	constructor	-	-	%title	245x252	-	-
+355	t_sign_properties_dialog@`edit_sign`	constructor	1	BUTTON	%ok_button	64,231 50x14	-	-
+355	t_sign_properties_dialog@`edit_sign`	constructor	2	BUTTON	%cancel_button	130,231 50x14	-	-
+355	t_sign_properties_dialog@`edit_sign`	constructor	1251	EDIT	-	15,25 215x186	DDX_Text	-
+355	t_sign_properties_dialog@`edit_sign`	constructor	65535	STATIC	%message_label	15,10 215x10	-	-
+356	-	-	-	-	%title	229x199	-	-
+356	-	-	65535	STATIC	%display_message	7,7 216x8	-	-
+356	-	-	1221	EDIT	-	7,17 216x46	-	-
+356	-	-	65535	STATIC	-	7,67 216x1	-	-
+356	-	-	65535	STATIC	%adjust_materials	7,72 216x8	-	-
+356	-	-	65535	STATIC	%gold	7,85 40x8	-	-
+356	-	-	1222	EDIT	-	54,82 50x14	-	-
+356	-	-	1243	msctls_updown32	Spin1	94,82 10x14	-	-
+356	-	-	1223	BUTTON	+	108,86 20x10	-	-
+356	-	-	1224	BUTTON	-	136,86 18x10	-	-
+356	-	-	65535	STATIC	/	128,87 8x8	-	-
+356	-	-	65535	STATIC	%wood	7,101 40x8	-	-
+356	-	-	1225	EDIT	-	64,98 40x14	-	-
+356	-	-	1245	msctls_updown32	Spin1	95,98 9x14	-	-
+356	-	-	1226	BUTTON	+	108,102 20x10	-	-
+356	-	-	1227	BUTTON	-	136,102 18x10	-	-
+356	-	-	65535	STATIC	/	128,103 8x8	-	-
+356	-	-	65535	STATIC	%ore	7,117 40x8	-	-
+356	-	-	1228	EDIT	-	64,114 40x14	-	-
+356	-	-	1246	msctls_updown32	Spin1	95,114 9x14	-	-
+356	-	-	1229	BUTTON	+	108,118 20x10	-	-
+356	-	-	1230	BUTTON	-	136,118 18x10	-	-
+356	-	-	65535	STATIC	/	128,119 8x8	-	-
+356	-	-	65535	STATIC	%crystal	7,133 40x8	-	-
+356	-	-	1231	EDIT	-	64,130 40x14	-	-
+356	-	-	1247	msctls_updown32	Spin1	95,130 9x14	-	-
+356	-	-	1232	BUTTON	+	108,134 20x10	-	-
+356	-	-	1233	BUTTON	-	136,134 18x10	-	-
+356	-	-	65535	STATIC	/	128,135 8x8	-	-
+356	-	-	65535	STATIC	%sulfur	7,149 40x8	-	-
+356	-	-	1234	EDIT	-	64,146 40x14	-	-
+356	-	-	1248	msctls_updown32	Spin1	95,146 9x14	-	-
+356	-	-	1235	BUTTON	+	108,150 20x10	-	-
+356	-	-	1236	BUTTON	-	136,150 18x10	-	-
+356	-	-	65535	STATIC	/	128,151 8x8	-	-
+356	-	-	65535	STATIC	%mercury	7,165 40x8	-	-
+356	-	-	1237	EDIT	-	64,162 40x14	-	-
+356	-	-	1249	msctls_updown32	Spin1	95,162 9x14	-	-
+356	-	-	1238	BUTTON	+	108,166 20x10	-	-
+356	-	-	1239	BUTTON	-	136,166 18x10	-	-
+356	-	-	65535	STATIC	/	128,167 8x8	-	-
+356	-	-	65535	STATIC	%gems	7,181 40x8	-	-
+356	-	-	1240	EDIT	-	64,178 40x14	-	-
+356	-	-	1250	msctls_updown32	Spin1	95,178 9x14	-	-
+356	-	-	1241	BUTTON	+	108,182 20x10	-	-
+356	-	-	1242	BUTTON	-	136,182 18x10	-	-
+356	-	-	65535	STATIC	/	128,183 8x8	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	-	-	%title	214x217	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	65535	STATIC	%skills_label	5,5 145x8	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	1252	LISTBOX	-	5,17 145x112	DDX_Control	-
+357	t_school_properties_dialog@`edit_school`	constructor	1	BUTTON	%ok_button	157,7 50x14	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	2	BUTTON	%cancel_button	157,24 50x14	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	65535	STATIC	280	5,135 20x20	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	65535	STATIC	%disabled_explanation	25,135 185x20	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	65535	STATIC	278	5,160 20x20	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	65535	STATIC	%unchecked_explanation	25,160 185x20	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	65535	STATIC	279	5,185 20x20	-	-
+357	t_school_properties_dialog@`edit_school`	constructor	65535	STATIC	%checked_explanation	25,185 185x20	-	-
+358	-	-	-	-	%title	186x54	-	-
+358	-	-	65535	STATIC	%name	7,7 172x8	-	-
+358	-	-	1195	COMBOBOX	-	7,17 172x96	-	-
+358	-	-	1	BUTTON	%ok_button	74,33 50x14	-	-
+358	-	-	2	BUTTON	%cancel_button	129,33 50x14	-	-
+359	t_random_shrine_properties_dialog@`edit_shrine`	constructor	-	-	%title	186x231	-	-
+359	t_random_shrine_properties_dialog@`edit_shrine`	constructor	65535	STATIC	%spells_label	7,7 115x8	-	-
+359	t_random_shrine_properties_dialog@`edit_shrine`	constructor	1017	LISTBOX	-	7,17 115x114	-	on_1017_code_28
+359	t_random_shrine_properties_dialog@`edit_shrine`	constructor	1041	STATIC	-	7,134 170x90	-	-
+359	t_random_shrine_properties_dialog@`edit_shrine`	constructor	1	BUTTON	%ok_button	129,7 50x14	-	-
+359	t_random_shrine_properties_dialog@`edit_shrine`	constructor	2	BUTTON	%cancel_button	129,24 50x14	-	-
+360	t_linked_object_properties_dialog@`edit_linked_object`	constructor	-	-	%title	184x127	-	-
+360	t_linked_object_properties_dialog@`edit_linked_object`	constructor	1041	STATIC	-	7,7 170x90	-	-
+360	t_linked_object_properties_dialog@`edit_linked_object`	constructor	1	BUTTON	%ok_button	35,106 50x14	-	-
+360	t_linked_object_properties_dialog@`edit_linked_object`	constructor	2	BUTTON	%cancel_button	101,106 50x14	-	-
+361	-	-	-	-	%title	184x234	-	-
+361	-	-	65535	STATIC	%type_label	7,7 170x10	-	-
+361	-	-	1261	LISTBOX	-	7,17 170x95	-	-
+361	-	-	1041	STATIC	-	7,115 170x90	-	-
+361	-	-	1	BUTTON	%ok_button	35,213 50x14	-	-
+361	-	-	2	BUTTON	%cancel_button	101,213 50x14	-	-
+363	-	-	-	-	%title	230x199	-	-
+363	-	-	65535	STATIC	%name_label	7,7 216x8	-	-
+363	-	-	1028	EDIT	-	7,17 216x14	-	-
+363	-	-	65535	BUTTON	%player_filter_label	7,35 216x57	-	-
+363	-	-	1210	BUTTON	%red_player_checkbox	14,46 63x10	-	-
+363	-	-	1211	BUTTON	%blue_player_checkbox	14,58 63x10	-	-
+363	-	-	1212	BUTTON	%green_player_checkbox	84,46 63x10	-	-
+363	-	-	1213	BUTTON	%orange_player_checkbox	84,58 63x10	-	-
+363	-	-	1214	BUTTON	%purple_player_checkbox	154,46 63x10	-	-
+363	-	-	1215	BUTTON	%teal_player_checkbox	154,58 63x10	-	-
+363	-	-	65535	STATIC	-	14,72 202x1	-	-
+363	-	-	1217	BUTTON	%human_checkbox	14,77 97x10	-	-
+363	-	-	1218	BUTTON	%computer_checkbox	120,77 97x10	-	-
+364	-	-	-	-	%title	164x62	-	-
+364	-	-	65535	STATIC	%radius_title	5,5 95x10	-	-
+364	-	-	1264	EDIT	-	15,15 65x12	-	-
+364	-	-	1	BUTTON	%ok_button	107,7 50x14	-	-
+364	-	-	2	BUTTON	%cancel_button	107,24 50x14	-	-
+365	-	-	-	-	-	216x131	-	-
+365	-	-	65535	STATIC	%expression_type_label	0,0 216x8	-	-
+365	-	-	1108	COMBOBOX	-	0,10 216x96	-	-
+365	-	-	65535	STATIC	-	0,26 216x1	-	-
+365	-	-	1041	STATIC	-	0,31 216x100	-	-
+366	-	-	-	-	-	216x131	-	-
+366	-	-	65535	STATIC	%expression_type_label	0,0 216x8	-	-
+366	-	-	1108	COMBOBOX	-	0,10 216x96	-	-
+366	-	-	65535	STATIC	-	0,26 216x1	-	-
+366	-	-	1041	STATIC	-	0,31 216x100	-	-
+367	-	-	-	-	%title	230x162	-	-
+367	-	-	1041	STATIC	-	7,7 216x131	-	-
+367	-	-	1	BUTTON	%ok_button	118,142 50x14	-	-
+367	-	-	2	BUTTON	%cancel_button	173,142 50x14	-	-
+368	t_general_page@`edit_quest_site`	controls	-	-	%title	230x199	-	-
+368	t_general_page@`edit_quest_site`	controls	65535	STATIC	%name	7,7 216x8	-	-
+368	t_general_page@`edit_quest_site`	controls	1028	EDIT	-	7,17 216x14	DDX_Control 0x98	-
+368	t_general_page@`edit_quest_site`	controls	65535	STATIC	%entry	7,35 216x8	-	-
+368	t_general_page@`edit_quest_site`	controls	1266	EDIT	-	7,45 216x147	DDX_Control	-
+369	-	-	-	-	%title	230x199	-	-
+369	-	-	1221	EDIT	-	7,7 216x185	-	-
+370	-	-	-	-	%title	230x199	-	-
+370	-	-	1041	STATIC	-	7,7 216x185	-	-
+371	t_script_page_base@`edit_quest_site`	constructor	-	-	%title	230x199	-	-
+371	t_script_page_base@`edit_quest_site`	constructor	1041	STATIC	-	7,7 216x185	-	-
+372	t_obelisk_page@`edit_adventure_map`	controls	-	-	%title	239x197	-	-
+372	t_obelisk_page@`edit_adventure_map`	controls	65535	STATIC	%color_title	5,5 185x10	-	-
+372	t_obelisk_page@`edit_adventure_map`	controls	1197	COMBOBOX	-	5,15 185x75	DDX_Control 0x104	on_1197_sel_change
+372	t_obelisk_page@`edit_adventure_map`	controls	1267	LISTBOX	-	15,50 155x100	DDX_Control	on_1267_code_3 on_edit_reward_clicked
+372	t_obelisk_page@`edit_adventure_map`	controls	1268	BUTTON	%add_artifact	180,55 50x15	DDX_Control 0x8c	on_add_artifact_clicked
+372	t_obelisk_page@`edit_adventure_map`	controls	1269	BUTTON	%add_material	180,80 50x15	DDX_Control 0xc8	on_add_material_clicked
+372	t_obelisk_page@`edit_adventure_map`	controls	1270	BUTTON	%edit_reward	180,105 50x15	DDX_Control 0x1b8	on_edit_reward_clicked
+372	t_obelisk_page@`edit_adventure_map`	controls	1271	BUTTON	%delete_reward	180,130 50x15	DDX_Control 0x17c	on_delete_reward_clicked
+372	t_obelisk_page@`edit_adventure_map`	controls	1272	BUTTON	%number_needed_check	5,165 225x10	DDX_Control 0x1f4	on_number_needed_check_clicked
+372	t_obelisk_page@`edit_adventure_map`	controls	1273	EDIT	-	15,175 45x12	DDX_Control 0x230	on_1273_change
+372	t_obelisk_page@`edit_adventure_map`	controls	65535	STATIC	%number_needed_continued	60,175 170x12	-	-
+372	t_obelisk_page@`edit_adventure_map`	controls	1279	BUTTON	%reward_checkbox	5,40 175x10	DDX_Control 0x140	on_reward_checkbox_clicked
+373	t_material_reward_dialog@`edit_adventure_map`	controls	-	-	%title	187x82	-	-
+373	t_material_reward_dialog@`edit_adventure_map`	controls	1	BUTTON	%ok_button	130,7 50x14	DDX_Control	-
+373	t_material_reward_dialog@`edit_adventure_map`	controls	2	BUTTON	%cancel_button	130,24 50x14	-	-
+373	t_material_reward_dialog@`edit_adventure_map`	controls	1275	COMBOBOX	-	5,15 105x75	DDX_Control 0x98	-
+373	t_material_reward_dialog@`edit_adventure_map`	controls	65535	STATIC	%material_type_caption	5,5 105x10	-	-
+373	t_material_reward_dialog@`edit_adventure_map`	controls	65535	STATIC	%amount_caption	5,50 50x15	-	-
+373	t_material_reward_dialog@`edit_adventure_map`	controls	1166	EDIT	-	55,50 45x15	DDX_Control 0x5c	on_1166_change
+374	t_bad_type_in_file_dialog@`bad_type_dialog`	controls	-	-	%title	249x152	-	-
+374	t_bad_type_in_file_dialog@`bad_type_dialog`	controls	2	BUTTON	%no_button	99,131 50x14	-	on_2_clicked
+374	t_bad_type_in_file_dialog@`bad_type_dialog`	controls	1280	BUTTON	%yes_all_button	165,131 50x14	-	on_yes_all_button_clicked
+374	t_bad_type_in_file_dialog@`bad_type_dialog`	controls	1282	STATIC	-	5,5 16x16	DDX_Control 0x5c	-
+374	t_bad_type_in_file_dialog@`bad_type_dialog`	controls	1281	STATIC	-	30,5 205x110	DDX_Control	-
+374	t_bad_type_in_file_dialog@`bad_type_dialog`	controls	6	BUTTON	%yes_button	33,131 50x14	-	on_yes_button_clicked
+375	-	-	-	-	-	200x77	-	-
+375	-	-	1042	LISTBOX	-	0,0 200x59	-	-
+375	-	-	1043	BUTTON	%new_edit_button	20,62 50x14	-	-
+375	-	-	1038	BUTTON	%remove_button	75,62 50x14	-	-
+375	-	-	1039	BUTTON	%remove_all_button	130,62 50x14	-	-
+376	-	-	-	-	-	200x77	-	-
+376	-	-	1042	LISTBOX	-	0,0 200x59	-	-
+376	-	-	1043	BUTTON	%new_edit_button	20,62 50x14	-	-
+376	-	-	1038	BUTTON	%remove_button	75,62 50x14	-	-
+376	-	-	1039	BUTTON	%remove_all_button	130,62 50x14	-	-
+377	-	-	-	-	%title	230x196	-	-
+377	-	-	65535	STATIC	%category_label	7,7 216x8	-	-
+377	-	-	1193	COMBOBOX	-	7,17 216x96	-	-
+377	-	-	65535	STATIC	-	7,34 216x1	-	-
+377	-	-	1041	STATIC	-	7,39 216x150	-	-
+378	-	-	-	-	-	216x43	-	-
+378	-	-	1194	LISTBOX	-	0,0 216x27	-	-
+378	-	-	1076	BUTTON	%edit_button	0,29 50x14	-	-
+379	-	-	-	-	-	216x150	-	-
+379	-	-	1194	LISTBOX	-	0,0 216x134	-	-
+379	-	-	1037	BUTTON	%new_button	0,136 50x14	-	-
+379	-	-	1076	BUTTON	%edit_button	56,136 50x14	-	-
+379	-	-	1038	BUTTON	%remove_button	110,136 50x14	-	-
+379	-	-	1039	BUTTON	%remove_all_button	166,136 50x14	-	-
+380	t_map_renderer	constructor	-	-	-	216x150	-	-
+380	t_map_renderer	constructor	1160	LISTBOX	-	0,0 216x134	-	-
+380	t_map_renderer	constructor	1037	BUTTON	%new_button	0,136 50x14	-	-
+380	t_map_renderer	constructor	1076	BUTTON	%edit_button	55,136 50x14	-	-
+380	t_map_renderer	constructor	1038	BUTTON	%remove_button	110,136 50x14	-	-
+380	t_map_renderer	constructor	1039	BUTTON	%remove_all_button	165,136 50x14	-	-
+381	t_town_skills_page@`edit_town` t_skills_page_base@`edit_town` t_random_town_skills_page@`edit_town`	controls	-	-	%title	230x202	-	-
+381	t_town_skills_page@`edit_town` t_skills_page_base@`edit_town` t_random_town_skills_page@`edit_town`	controls	65535	STATIC	%skill_label	10,10 210x10	-	-
+381	t_town_skills_page@`edit_town` t_skills_page_base@`edit_town` t_random_town_skills_page@`edit_town`	controls	1284	BUTTON	%customize	15,20 205x10	DDX_Control 0x9c	on_1073_code_28
+381	t_town_skills_page@`edit_town` t_skills_page_base@`edit_town` t_random_town_skills_page@`edit_town`	controls	1073	LISTBOX	-	15,35 205x155	DDX_Control	on_1073_code_28
+382	t_general_page@`edit_adventure_map`	controls	-	-	%title	239x206	-	-
+382	t_general_page@`edit_adventure_map`	controls	65535	STATIC	%map_name_label	7,2 225x8	-	-
+382	t_general_page@`edit_adventure_map`	controls	1028	EDIT	-	7,12 225x15	DDX_Text 0x8c	on_1028_change
+382	t_general_page@`edit_adventure_map`	controls	65535	BUTTON	%map_difficulty_label	7,31 225x35	-	-
+382	t_general_page@`edit_adventure_map`	controls	1287	BUTTON	%easy_diff	14,41 65x10	DDX_Radio 0x90	-
+382	t_general_page@`edit_adventure_map`	controls	1288	BUTTON	%normal_diff	14,51 65x10	-	-
+382	t_general_page@`edit_adventure_map`	controls	1289	BUTTON	%hard_diff	86,41 65x10	-	-
+382	t_general_page@`edit_adventure_map`	controls	1290	BUTTON	%expert_diff	86,51 65x10	-	-
+382	t_general_page@`edit_adventure_map`	controls	1291	BUTTON	%impossible_diff	158,41 65x10	-	-
+382	t_general_page@`edit_adventure_map`	controls	65535	STATIC	%map_description_label	7,70 225x8	-	-
+382	t_general_page@`edit_adventure_map`	controls	1292	EDIT	-	7,80 225x50	DDX_Text 0x94	-
+382	t_general_page@`edit_adventure_map`	controls	65535	STATIC	%carryover_description_label	7,134 225x8	-	-
+382	t_general_page@`edit_adventure_map`	controls	1293	EDIT	-	7,144 225x50	DDX_Text 0x98	-
+382	t_general_page@`edit_adventure_map`	controls	1400	BUTTON	%intended_for_multiplayer	7,195 220x10	DDX_Check	-
+383	t_ownable_owner_pane	controls	-	-	-	91x98	-	-
+383	t_ownable_owner_pane	controls	65535	BUTTON	%owner_label	0,0 91x98	-	-
+383	t_ownable_owner_pane	controls	1020	BUTTON	%no_player	8,10 75x10	DDX_Radio	-
+383	t_ownable_owner_pane	controls	1021	BUTTON	-	8,22 75x8	DDX_Control 0xa4	-
+383	t_ownable_owner_pane	controls	1022	BUTTON	-	8,34 75x8	DDX_Control 0xe0	-
+383	t_ownable_owner_pane	controls	1023	BUTTON	-	8,46 75x8	DDX_Control 0x11c	-
+383	t_ownable_owner_pane	controls	1024	BUTTON	-	8,58 75x8	DDX_Control 0x158	-
+383	t_ownable_owner_pane	controls	1025	BUTTON	-	8,70 75x8	DDX_Control 0x194	-
+383	t_ownable_owner_pane	controls	1026	BUTTON	-	8,82 75x8	DDX_Control 0x1d0	-
+384	-	-	-	-	%title	230x146	-	-
+384	-	-	1041	STATIC	-	7,7 216x132	-	-
+385	-	-	-	-	%title	230x146	-	-
+385	-	-	1041	STATIC	-	7,7 216x132	-	-
+386	t_player_page@`edit_adventure_map`	controls	-	-	%title	199x207	-	-
+386	t_player_page@`edit_adventure_map`	controls	1305	STATIC	%player_label	10,10 70x15	-	-
+386	t_player_page@`edit_adventure_map`	controls	1019	COMBOBOX	-	80,10 100x65	DDX_Control 0x2b0	on_1019_sel_change
+386	t_player_page@`edit_adventure_map`	controls	1217	BUTTON	%human_label	15,35 160x10	DDX_Check 0x26c	-
+386	t_player_page@`edit_adventure_map`	controls	1295	BUTTON	%level_cap_label	15,55 105x10	DDX_Check 0x270	on_level_cap_label_clicked
+386	t_player_page@`edit_adventure_map`	controls	1296	EDIT	-	30,65 50x12	DDX_Control 0x274	-
+386	t_player_page@`edit_adventure_map`	controls	1030	BUTTON	%alignment_label	10,85 170x85	-	-
+386	t_player_page@`edit_adventure_map`	controls	1304	BUTTON	%custom_alignments	20,100 145x10	DDX_Control 0x230	on_level_cap_label_clicked
+386	t_player_page@`edit_adventure_map`	controls	1297	BUTTON	Life	20,120 65x10	DDX_Control 0xc8	on_level_cap_label_clicked
+386	t_player_page@`edit_adventure_map`	controls	1298	BUTTON	Order	105,120 65x10	DDX_Control	on_level_cap_label_clicked
+386	t_player_page@`edit_adventure_map`	controls	1299	BUTTON	Death	20,135 65x10	DDX_Control 0x140	on_level_cap_label_clicked
+386	t_player_page@`edit_adventure_map`	controls	1300	BUTTON	Chaos	105,135 65x10	DDX_Control 0x17c	on_level_cap_label_clicked
+386	t_player_page@`edit_adventure_map`	controls	1301	BUTTON	Nature	20,150 65x10	DDX_Control 0x1b8	on_level_cap_label_clicked
+386	t_player_page@`edit_adventure_map`	controls	1302	BUTTON	Might	105,150 65x10	DDX_Control 0x1f4	on_level_cap_label_clicked
+386	t_player_page@`edit_adventure_map`	controls	65535	STATIC	%ai_priority_label	10,175 90x10	-	-
+386	t_player_page@`edit_adventure_map`	controls	1380	COMBOBOX	-	20,185 125x40	DDX_Control 0x8c	-
+387	t_teams_page@`edit_adventure_map`	controls	-	-	%title	179x177	-	-
+387	t_teams_page@`edit_adventure_map`	controls	1306	BUTTON	%enable_teams	5,5 115x10	DDX_Control 0x8c	on_enable_teams_clicked
+387	t_teams_page@`edit_adventure_map`	controls	65535	BUTTON	%number_teams_label	5,20 135x25	-	-
+387	t_teams_page@`edit_adventure_map`	controls	1351	BUTTON	&1	15,30 20x10	DDX_Control 0xc8	on_enable_teams_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1307	BUTTON	&2	40,30 20x10	DDX_Control 0x104	on_enable_teams_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1308	BUTTON	&3	65,30 20x10	DDX_Control 0x140	on_enable_teams_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1309	BUTTON	&4	90,30 20x10	DDX_Control 0x17c	on_enable_teams_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1310	BUTTON	&5	115,30 20x10	DDX_Control 0x1b8	on_enable_teams_clicked
+387	t_teams_page@`edit_adventure_map`	controls	65535	BUTTON	%team_assignment_label	5,50 165x120	-	-
+387	t_teams_page@`edit_adventure_map`	controls	65535	STATIC	%team_number_label	10,60 70x10	-	-
+387	t_teams_page@`edit_adventure_map`	controls	65535	STATIC	1	85,60 10x10	-	-
+387	t_teams_page@`edit_adventure_map`	controls	65535	STATIC	2	100,60 10x10	-	-
+387	t_teams_page@`edit_adventure_map`	controls	65535	STATIC	3	115,60 10x10	-	-
+387	t_teams_page@`edit_adventure_map`	controls	65535	STATIC	4	130,60 10x10	-	-
+387	t_teams_page@`edit_adventure_map`	controls	65535	STATIC	5	145,60 10x10	-	-
+387	t_teams_page@`edit_adventure_map`	controls	1313	STATIC	Player label	10,75 70x10	DDX_Control 0x1f4	on_1313_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1314	BUTTON	-	85,75 8x10	DDX_Control 0x374	on_1314_code_6 on_1314_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1327	BUTTON	-	100,75 8x10	DDX_Control 0x4dc	on_1314_code_6 on_1314_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1328	BUTTON	-	115,75 8x10	DDX_Control 0x644	on_1314_code_6 on_1314_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1329	BUTTON	-	130,75 8x10	DDX_Control 0x7ac	on_1314_code_6 on_1314_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1330	BUTTON	-	145,75 8x10	DDX_Control 0x914	on_1314_code_6 on_1314_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1315	STATIC	Player label	10,90 70x10	DDX_Control 0x234	on_1315_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1322	BUTTON	-	85,90 8x10	DDX_Control 0x3b0	on_1322_code_6 on_1322_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1331	BUTTON	-	100,90 8x10	DDX_Control 0x518	on_1322_code_6 on_1322_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1332	BUTTON	-	115,90 8x10	DDX_Control 0x680	on_1322_code_6 on_1322_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1333	BUTTON	-	130,90 8x10	DDX_Control 0x7e8	on_1322_code_6 on_1322_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1334	BUTTON	-	145,90 8x10	DDX_Control 0x950	on_1322_code_6 on_1322_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1316	STATIC	Player label	10,105 70x10	DDX_Control 0x274	on_1316_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1323	BUTTON	-	85,105 8x10	DDX_Control 0x3ec	on_1323_code_6 on_1323_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1335	BUTTON	-	100,105 8x10	DDX_Control 0x554	on_1323_code_6 on_1323_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1336	BUTTON	-	115,105 8x10	DDX_Control 0x6bc	on_1323_code_6 on_1323_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1337	BUTTON	-	130,105 8x10	DDX_Control 0x824	on_1323_code_6 on_1323_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1338	BUTTON	-	145,105 8x10	DDX_Control 0x98c	on_1323_code_6 on_1323_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1317	STATIC	Player label	10,120 70x10	DDX_Control 0x2b4	on_1317_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1324	BUTTON	-	85,120 8x10	DDX_Control 0x428	on_1324_code_6 on_1324_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1339	BUTTON	-	100,120 8x10	DDX_Control 0x590	on_1324_code_6 on_1324_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1340	BUTTON	-	115,120 8x10	DDX_Control 0x6f8	on_1324_code_6 on_1324_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1341	BUTTON	-	130,120 8x10	DDX_Control 0x860	on_1324_code_6 on_1324_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1342	BUTTON	-	145,120 8x10	DDX_Control 0x9c8	on_1324_code_6 on_1324_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1318	STATIC	Player label	10,135 70x10	DDX_Control 0x2f4	on_1318_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1325	BUTTON	-	85,135 8x10	DDX_Control 0x464	on_1325_code_6 on_1325_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1343	BUTTON	-	100,135 8x10	DDX_Control 0x5cc	on_1325_code_6 on_1325_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1344	BUTTON	-	115,135 8x10	DDX_Control 0x734	on_1325_code_6 on_1325_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1345	BUTTON	-	130,135 8x10	DDX_Control 0x89c	on_1325_code_6 on_1325_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1346	BUTTON	-	145,135 8x10	DDX_Control 0xa04	on_1325_code_6 on_1325_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1319	STATIC	Player label	10,150 70x10	DDX_Control 0x334	on_1319_clicked
+387	t_teams_page@`edit_adventure_map`	controls	1326	BUTTON	-	85,150 8x10	DDX_Control 0x4a0	on_1326_code_6 on_1326_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1347	BUTTON	-	100,150 8x10	DDX_Control 0x608	on_1326_code_6 on_1326_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1348	BUTTON	-	115,150 8x10	DDX_Control 0x770	on_1326_code_6 on_1326_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1349	BUTTON	-	130,150 8x10	DDX_Control 0x8d8	on_1326_code_6 on_1326_code_7
+387	t_teams_page@`edit_adventure_map`	controls	1350	BUTTON	-	145,150 8x10	DDX_Control	on_1326_code_6 on_1326_code_7
+388	-	-	-	-	-	216x132	-	-
+388	-	-	1194	LISTBOX	-	0,0 216x116	-	-
+388	-	-	1037	BUTTON	%new_button	0,118 50x14	-	-
+388	-	-	1076	BUTTON	%edit_button	56,118 50x14	-	-
+388	-	-	1038	BUTTON	%remove_button	110,118 50x14	-	-
+388	-	-	1039	BUTTON	%remove_all_button	166,118 50x14	-	-
+389	t_allowed_heroes_page@`edit_adventure_map`	controls	-	-	%title	239x197	-	-
+389	t_allowed_heroes_page@`edit_adventure_map`	controls	1352	LISTBOX	-	10,15 220x170	-	on_1352_code_28
+389	t_allowed_heroes_page@`edit_adventure_map`	controls	1353	BUTTON	%custom_label	5,5 180x10	-	on_1352_code_28
+390	-	-	-	-	%title	109x122	-	-
+390	-	-	1041	STATIC	-	7,7 91x98	-	-
+391	-	-	-	-	%title	184x103	-	-
+391	-	-	1041	STATIC	-	7,7 170x90	-	-
+392	t_linked_object_link_pane	controls	-	-	-	170x90	-	-
+392	t_linked_object_link_pane	controls	65535	BUTTON	%link_title	0,0 170x90	-	-
+392	t_linked_object_link_pane	controls	1257	BUTTON	%link_none	5,15 160x10	DDX_Control 0x64	on_link_none_clicked
+392	t_linked_object_link_pane	controls	1258	BUTTON	%link_town	5,30 160x10	DDX_Control 0xdc	on_link_town_clicked
+392	t_linked_object_link_pane	controls	1256	COMBOBOX	-	20,40 145x80	DDX_Control 0xa0	-
+392	t_linked_object_link_pane	controls	1259	BUTTON	%link_player	5,60 160x10	DDX_Control	on_link_player_clicked
+392	t_linked_object_link_pane	controls	1260	COMBOBOX	-	20,70 145x70	DDX_Control 0x118	-
+393	-	-	-	-	%title	230x174	-	-
+393	-	-	1008	STATIC	-	7,7 216x67	-	-
+393	-	-	1354	STATIC	-	7,77 170x90	-	-
+394	-	-	-	-	%title	230x107	-	-
+394	-	-	1353	BUTTON	%custom_label	5,10 85x10	-	-
+394	-	-	1041	STATIC	-	5,20 216x77	-	-
+395	-	-	-	-	%title	230x194	-	-
+395	-	-	65535	STATIC	%category_label	7,7 216x8	-	-
+395	-	-	1193	COMBOBOX	-	7,17 216x96	-	-
+395	-	-	65535	STATIC	-	7,34 216x1	-	-
+395	-	-	1041	STATIC	-	7,40 216x147	-	-
+396	-	-	-	-	-	200x77	-	-
+396	-	-	1042	LISTBOX	-	0,0 200x59	-	-
+396	-	-	1043	BUTTON	%new_edit_button	20,62 50x14	-	-
+396	-	-	1038	BUTTON	%remove_button	75,62 50x14	-	-
+396	-	-	1039	BUTTON	%remove_all_button	130,62 50x14	-	-
+397	-	-	-	-	-	216x51	-	-
+397	-	-	1194	LISTBOX	-	0,0 216x35	-	-
+397	-	-	1076	BUTTON	%edit_button	0,37 50x14	-	-
+398	-	-	-	-	-	216x147	-	-
+398	-	-	1160	LISTBOX	-	0,0 216x131	-	-
+398	-	-	1037	BUTTON	%new_button	1,133 50x14	-	-
+398	-	-	1076	BUTTON	%edit_button	57,133 50x14	-	-
+398	-	-	1038	BUTTON	%remove_button	111,133 50x14	-	-
+398	-	-	1039	BUTTON	%remove_all_button	166,133 50x14	-	-
+399	-	-	-	-	-	216x147	-	-
+399	-	-	1194	LISTBOX	-	0,0 216x131	-	-
+399	-	-	1037	BUTTON	%new_button	1,133 50x14	-	-
+399	-	-	1076	BUTTON	%edit_button	57,133 50x14	-	-
+399	-	-	1038	BUTTON	%remove_button	111,133 50x14	-	-
+399	-	-	1039	BUTTON	%remove_all_button	166,133 50x14	-	-
+400	t_patrol_info_pane	controls	-	-	-	216x67	-	-
+400	t_patrol_info_pane	controls	65535	BUTTON	%patrol_label	0,0 216x67	-	-
+400	t_patrol_info_pane	controls	1099	BUTTON	%custom_patrol	8,10 200x10	DDX_Control 0x68	on_custom_patrol_clicked
+400	t_patrol_info_pane	controls	1100	STATIC	%patrol_type	8,26 37x8	DDX_Control 0xa4	-
+400	t_patrol_info_pane	controls	1093	BUTTON	%guard	52,24 50x10	DDX_Control 0xe4	on_guard_clicked
+400	t_patrol_info_pane	controls	1094	BUTTON	%wander	102,24 106x10	DDX_Control 0x120	on_guard_clicked
+400	t_patrol_info_pane	controls	1101	STATIC	%patrol_radius	8,45 37x8	DDX_Control 0x15c	-
+400	t_patrol_info_pane	controls	1095	msctls_trackbar32	Slider1	52,39 116x15	DDX_Control 0x198	-
+400	t_patrol_info_pane	controls	1096	STATIC	radius	168,42 40x8	DDX_Control 0x1d4	-
+400	t_patrol_info_pane	controls	1097	STATIC	min radius	52,53 58x8	DDX_Control	-
+400	t_patrol_info_pane	controls	1098	STATIC	max radius	110,53 58x8	DDX_Control 0x24c	-
+401	t_ownable_garrison_page@`edit_garrisoned_adv_object`	controls	-	-	%title	230x147	-	-
+401	t_ownable_garrison_page@`edit_garrisoned_adv_object`	controls	65535	STATIC	%owner_label	5,5 50x10	-	-
+401	t_ownable_garrison_page@`edit_garrisoned_adv_object`	controls	1027	COMBOBOX	-	55,5 85x85	DDX_Control 0x11c	on_1027_sel_change
+401	t_ownable_garrison_page@`edit_garrisoned_adv_object`	controls	1353	BUTTON	%custom_label	5,30 85x10	DDX_Control 0x90	-
+401	t_ownable_garrison_page@`edit_garrisoned_adv_object`	controls	1041	STATIC	-	5,40 216x77	-	-
+401	t_ownable_garrison_page@`edit_garrisoned_adv_object`	controls	1357	BUTTON	%can_remove_label	5,125 200x10	DDX_Control	-
+402	t_winloss_page@`edit_adventure_map`	controls	-	-	%title	239x206	-	-
+402	t_winloss_page@`edit_adventure_map`	controls	1388	BUTTON	%enable_standard_victory_checkbox	7,7 225x10	DDX_Control 0x8c	-
+402	t_winloss_page@`edit_adventure_map`	controls	1360	BUTTON	%victory_customize_checkbox	7,19 225x10	DDX_Control 0x140	on_victory_customize_checkbox_clicked
+402	t_winloss_page@`edit_adventure_map`	controls	1359	EDIT	-	13,29 219x75	DDX_Control	-
+402	t_winloss_page@`edit_adventure_map`	controls	65535	STATIC	-	7,108 225x1	-	-
+402	t_winloss_page@`edit_adventure_map`	controls	1362	BUTTON	%loss_customize_checkbox	7,113 225x10	DDX_Control 0xc8	on_victory_customize_checkbox_clicked
+402	t_winloss_page@`edit_adventure_map`	controls	1358	EDIT	-	13,123 219x75	DDX_Control 0x104	-
+403	-	-	-	-	%title	214x68	-	-
+403	-	-	65535	BUTTON	%map_size	7,7 143x40	-	-
+403	-	-	1000	BUTTON	%small	15,17 60x10	-	-
+403	-	-	1001	BUTTON	%medium	15,30 60x10	-	-
+403	-	-	1002	BUTTON	%large	82,17 60x10	-	-
+403	-	-	1003	BUTTON	%extra_large	82,30 60x10	-	-
+403	-	-	1004	BUTTON	%two_level	7,50 143x10	-	-
+403	-	-	1	BUTTON	%ok_button	157,7 50x14	-	-
+403	-	-	2	BUTTON	%cancel_button	157,24 50x14	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	-	-	%title	230x196	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	1353	BUTTON	%custom	7,7 216x10	DDX_Control 0xa0	on_1353_clicked
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	65535	STATIC	%min_strength	7,24 80x8	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	1366	EDIT	-	94,21 40x14	DDX_Control 0xdc	on_1366_kill_focus
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	1368	msctls_updown32	Spin1	125,21 9x14	DDX_Control 0x118	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	65535	STATIC	%peons	141,24 82x8	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	65535	STATIC	%max_strength	7,40 80x8	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	1367	EDIT	-	94,37 40x14	DDX_Control 0x154	on_1367_kill_focus
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	1369	msctls_updown32	Spin2	125,37 9x14	DDX_Control 0x190	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	65535	STATIC	%peons	141,40 82x8	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	65535	STATIC	%peon_description	7,54 216x8	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	65535	STATIC	-	7,66 216x1	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	65535	STATIC	%configurations	7,71 216x8	-	-
+404	t_strength_page_base@`edit_random_monster` t_random_strength_page@`edit_random_monster` t_random_random_strength_page@`edit_random_monster`	controls	1370	EDIT	-	7,81 216x108	DDX_Control	-
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	-	-	Prologue	239x197	-	-
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	1375	BUTTON	%enable	7,7 225x10	DDX_Control 0x98	on_enable_clicked
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	65535	BUTTON	%image	7,21 225x92	-	-
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	1371	LISTBOX	-	14,31 102x75	DDX_Control 0xd4	on_1371_sel_change
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	1374	STATIC	-	123,31 102x75	DDX_Control 0x110	-
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	65535	STATIC	%voice_over	7,119 50x8	-	-
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	1372	COMBOBOX	-	64,117 168x96	DDX_Control 0x278	-
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	65535	STATIC	%message	7,133 225x8	-	-
+405	t_cut_scene_info_page_base@`edit_adventure_map` t_epilogue_info_page@`edit_adventure_map` t_prologue_info_page@`edit_adventure_map`	controls	1221	EDIT	-	7,143 225x46	DDX_Control	-
+406	t_general_page@`edit_carryover_hero`	controls	-	-	%title	230x153	-	-
+406	t_general_page@`edit_carryover_hero`	controls	65535	STATIC	%owner	7,9 55x8	-	-
+406	t_general_page@`edit_carryover_hero`	controls	1027	COMBOBOX	-	69,7 154x100	DDX_Control 0xa0	-
+406	t_general_page@`edit_carryover_hero`	controls	65535	BUTTON	%identity	7,23 216x52	-	-
+406	t_general_page@`edit_carryover_hero`	controls	1376	BUTTON	%any_hero	14,33 202x10	DDX_Control 0xdc	on_any_hero_clicked
+406	t_general_page@`edit_carryover_hero`	controls	1377	BUTTON	%specific_hero	14,45 202x10	DDX_Control 0x118	on_any_hero_clicked
+406	t_general_page@`edit_carryover_hero`	controls	1198	COMBOBOX	-	25,55 191x96	DDX_Control	on_1198_code_5 on_1198_sel_change
+406	t_general_page@`edit_carryover_hero`	controls	1008	STATIC	-	7,79 216x67	-	-
+407	t_carryover_artifacts_page@`edit_adventure_map`	controls	-	-	%title	239x197	-	-
+407	t_carryover_artifacts_page@`edit_adventure_map`	controls	65535	BUTTON	%previous	7,7 225x90	-	-
+407	t_carryover_artifacts_page@`edit_adventure_map`	controls	65535	BUTTON	%subsequent	7,99 225x91	-	-
+407	t_carryover_artifacts_page@`edit_adventure_map`	controls	1379	LISTBOX	-	14,18 211x72	DDX_Control 0x98	-
+407	t_carryover_artifacts_page@`edit_adventure_map`	controls	1380	LISTBOX	-	14,111 211x72	DDX_Control	-
+408	-	-	-	-	%title	169x52	-	-
+408	-	-	65535	STATIC	%ai_importance_label	10,5 85x10	-	-
+408	-	-	1380	COMBOBOX	-	15,15 135x60	-	-
+409	t_artifact_ai_importance_page@`edit_adventure_map`	controls	-	-	%title	234x197	-	-
+409	t_artifact_ai_importance_page@`edit_adventure_map`	controls	65535	STATIC	%label	5,5 220x8	-	-
+409	t_artifact_ai_importance_page@`edit_adventure_map`	controls	1383	LISTBOX	-	10,15 220x150	DDX_Control 0x8c	on_1383_dbl_clk on_1383_sel_change
+409	t_artifact_ai_importance_page@`edit_adventure_map`	controls	1382	BUTTON	%add_button	15,170 50x15	-	on_add_button_clicked
+409	t_artifact_ai_importance_page@`edit_adventure_map`	controls	1076	BUTTON	%edit_button	95,170 50x15	DDX_Control 0xc8	on_1076_clicked
+409	t_artifact_ai_importance_page@`edit_adventure_map`	controls	1038	BUTTON	%remove_button	175,170 50x15	DDX_Control	on_1038_clicked
+410	t_artifact_ai_importance_dialog@`edit_adventure_map`	controls	-	-	%title	186x157	-	-
+410	t_artifact_ai_importance_dialog@`edit_adventure_map`	controls	65535	STATIC	%artifacts_label	7,7 115x8	-	-
+410	t_artifact_ai_importance_dialog@`edit_adventure_map`	controls	1032	LISTBOX	-	7,17 115x101	DDX_Control 0x5c	on_1032_dbl_clk
+410	t_artifact_ai_importance_dialog@`edit_adventure_map`	controls	65535	STATIC	%importance_label	10,125 125x10	-	-
+410	t_artifact_ai_importance_dialog@`edit_adventure_map`	controls	1380	COMBOBOX	-	15,135 120x35	DDX_Control	-
+410	t_artifact_ai_importance_dialog@`edit_adventure_map`	controls	1	BUTTON	%ok_button	129,7 50x14	-	-
+410	t_artifact_ai_importance_dialog@`edit_adventure_map`	controls	2	BUTTON	%cancel_button	129,24 50x14	-	-
+411	-	-	-	-	%title	307x201	-	-
+411	-	-	65535	STATIC	%name	7,7 216x8	-	-
+411	-	-	1028	EDIT	-	7,17 283x14	-	-
+411	-	-	65535	STATIC	%description	7,35 216x8	-	-
+411	-	-	1292	EDIT	-	7,45 283x145	-	-
+412	t_enter_string_dialog@`enter_string`	controls	-	-	-	192x71	-	-
+412	t_enter_string_dialog@`enter_string`	controls	1398	STATIC	-	5,5 180x20	DDX_Text 0x98	-
+412	t_enter_string_dialog@`enter_string`	controls	1399	EDIT	-	5,25 180x15	DDX_Control	on_1399_change
+412	t_enter_string_dialog@`enter_string`	controls	1	BUTTON	%ok_button	38,50 50x14	DDX_Control 0x5c	-
+412	t_enter_string_dialog@`enter_string`	controls	2	BUTTON	%cancel_button	104,50 50x14	-	-
+413	t_obstacle_tool_options_dialog	controls	-	-	-	100x71	-	-
+413	t_obstacle_tool_options_dialog	controls	1018	STATIC	%obstacle_brush_label	0,0 100x8	-	-
+413	t_obstacle_tool_options_dialog	controls	1401	COMBOBOX	-	0,10 100x300	DDX_Control 0x150	on_1401_sel_change
+413	t_obstacle_tool_options_dialog	controls	1402	BUTTON	-	5,25 15x15	DDX_Control 0x18c	on_1402_clicked
+413	t_obstacle_tool_options_dialog	controls	1403	BUTTON	-	35,25 15x15	DDX_Control	on_1403_clicked
+413	t_obstacle_tool_options_dialog	controls	1404	BUTTON	-	65,25 15x15	DDX_Control 0x114	on_1404_clicked
+413	t_obstacle_tool_options_dialog	controls	1405	BUTTON	-	80,25 15x15	DDX_Control 0xd8	on_1405_clicked
+413	t_obstacle_tool_options_dialog	controls	65535	STATIC	%brush_size_label	0,45 95x10	-	-
+413	t_obstacle_tool_options_dialog	controls	1406	COMBOBOX	-	0,55 100x55	DDX_Control 0x60	on_1406_sel_change
+416	t_obstacle_brush_customize_page	controls	-	-	%title	251x181	-	-
+416	t_obstacle_brush_customize_page	controls	1407	BUTTON	%change_button	170,25 80x15	DDX_Control 0x104	on_change_button_clicked
+416	t_obstacle_brush_customize_page	controls	1409	BUTTON	%add_button	170,40 80x15	-	on_add_button_clicked
+416	t_obstacle_brush_customize_page	controls	1411	BUTTON	%copy_button	170,55 80x15	DDX_Control	on_copy_button_clicked
+416	t_obstacle_brush_customize_page	controls	1410	BUTTON	%delete_button	170,70 80x15	DDX_Control 0xc8	on_delete_button_clicked
+416	t_obstacle_brush_customize_page	controls	1009	BUTTON	%reset_button	7,7 50x14	-	on_reset_button_clicked
+416	t_obstacle_brush_customize_page	controls	1408	LISTBOX	-	7,27 153x147	DDX_Control 0x8c	on_change_button_clicked on_1408_sel_change
+416	t_obstacle_brush_customize_page	controls	1429	BUTTON	%export_brush	170,95 80x15	DDX_Control 0x140	on_export_brush_clicked
+416	t_obstacle_brush_customize_page	controls	1430	BUTTON	%import_brush	170,110 80x15	-	on_import_brush_clicked
+416	t_obstacle_brush_customize_page	controls	1431	BUTTON	%export_brush_text	170,135 80x15	-	on_export_brush_text_clicked
+416	t_obstacle_brush_customize_page	controls	1432	BUTTON	%import_brush_text	170,150 80x15	-	on_import_brush_text_clicked
+419	t_obstacle_brush_properties_dialog	controls	-	-	%title	532x341	-	-
+419	t_obstacle_brush_properties_dialog	controls	65535	STATIC	%name	0,5 125x15	-	-
+419	t_obstacle_brush_properties_dialog	controls	1411	EDIT	-	130,5 280x15	DDX_Text 0x60	-
+419	t_obstacle_brush_properties_dialog	controls	65535	STATIC	%description	0,25 125x15	-	-
+419	t_obstacle_brush_properties_dialog	controls	1292	EDIT	-	130,25 280x30	DDX_Text 0x5c	-
+419	t_obstacle_brush_properties_dialog	controls	1412	COMBOBOX	-	5,65 75x85	DDX_Control 0x194	on_1412_sel_change
+419	t_obstacle_brush_properties_dialog	controls	1413	BUTTON	%add_layer	85,65 55x15	-	on_add_layer_clicked
+419	t_obstacle_brush_properties_dialog	controls	1414	BUTTON	%delete_layer	145,65 55x15	DDX_Control 0x64	on_delete_layer_clicked
+419	t_obstacle_brush_properties_dialog	controls	1415	BUTTON	%move_layer	205,65 55x15	DDX_Control 0x24c	on_move_layer_clicked
+419	t_obstacle_brush_properties_dialog	controls	65535	STATIC	%fill_factor	0,80 110x15	-	-
+419	t_obstacle_brush_properties_dialog	controls	1419	EDIT	-	115,80 45x15	DDX_Text 0x154	-
+419	t_obstacle_brush_properties_dialog	controls	1420	msctls_updown32	Spin2	130,80 11x15	DDX_Control 0x158	-
+419	t_obstacle_brush_properties_dialog	controls	65535	STATIC	%layer_width	0,95 110x15	-	-
+419	t_obstacle_brush_properties_dialog	controls	1427	EDIT	-	115,95 45x15	DDX_Text	-
+419	t_obstacle_brush_properties_dialog	controls	1428	msctls_updown32	Spin1	150,95 11x14	DDX_Control 0x1d4	-
+419	t_obstacle_brush_properties_dialog	controls	1421	BUTTON	%extend_past_outer	0,110 110x15	DDX_Control 0x118	on_extend_past_outer_clicked
+419	t_obstacle_brush_properties_dialog	controls	1422	EDIT	-	115,110 45x15	DDX_Control 0xa0	-
+419	t_obstacle_brush_properties_dialog	controls	1423	msctls_updown32	Spin3	150,110 11x14	DDX_Control 0xdc	-
+419	t_obstacle_brush_properties_dialog	controls	65535	STATIC	%extend_outer_amount	165,110 95x15	-	-
+419	t_obstacle_brush_properties_dialog	controls	1416	BUTTON	Layer entries go here	0,130 260x180	-	-
+419	t_obstacle_brush_properties_dialog	controls	1417	BUTTON	Palettes go here	270,65 260x245	-	-
+419	t_obstacle_brush_properties_dialog	controls	1	BUTTON	%ok_button	208,320 50x14	-	-
+419	t_obstacle_brush_properties_dialog	controls	2	BUTTON	%cancel_button	274,320 50x14	-	-
+420	?$t_adjust_hero_attribute_dialog@$08@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0L@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0M@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0P@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0BL@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0BP@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0CA@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0CE@@`create_script_action`	constructor	-	-	%find_dialog_caption	215x47	-	-
+420	?$t_adjust_hero_attribute_dialog@$08@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0L@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0M@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0P@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0BL@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0BP@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0CA@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0CE@@`create_script_action`	constructor	1440	BUTTON	%find_next	156,7 50x14	-	-
+420	?$t_adjust_hero_attribute_dialog@$08@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0L@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0M@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0P@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0BL@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0BP@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0CA@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0CE@@`create_script_action`	constructor	1441	BUTTON	%find_prev	156,26 50x14	-	-
+420	?$t_adjust_hero_attribute_dialog@$08@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0L@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0M@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0P@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0BL@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0BP@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0CA@@`create_script_action` ?$t_adjust_hero_attribute_dialog@$0CE@@`create_script_action`	constructor	32884	COMBOBOX	-	7,7 142x264	-	-
+421	-	-	-	-	-	216x43	-	-
+421	-	-	1194	LISTBOX	-	0,0 216x27	-	-
+421	-	-	1076	BUTTON	%edit_button	0,29 50x14	-	-
+422	t_random_conservatory_properties_dialog@`edit_conservatory`	constructor	-	-	%title	316x322	-	-
+422	t_random_conservatory_properties_dialog@`edit_conservatory`	constructor	1435	STATIC	-	7,225 170x90	-	-
+422	t_random_conservatory_properties_dialog@`edit_conservatory`	constructor	1	BUTTON	%ok_button	259,7 50x14	-	-
+422	t_random_conservatory_properties_dialog@`edit_conservatory`	constructor	2	BUTTON	%cancel_button	259,24 50x14	-	-
+422	t_random_conservatory_properties_dialog@`edit_conservatory`	constructor	1432	STATIC	-	7,7 246x214	-	-
+423	t_conservatory_properties_dialog@`edit_conservatory`	constructor	-	-	%title	317x228	-	-
+423	t_conservatory_properties_dialog@`edit_conservatory`	constructor	1	BUTTON	%ok_button	260,7 50x14	-	-
+423	t_conservatory_properties_dialog@`edit_conservatory`	constructor	2	BUTTON	%cancel_button	260,24 50x14	-	-
+423	t_conservatory_properties_dialog@`edit_conservatory`	constructor	1432	STATIC	-	7,7 246x214	-	-
+424	-	-	-	-	%title	230x107	-	-
+424	-	-	1353	BUTTON	%custom_label	5,10 85x10	-	-
+424	-	-	1041	STATIC	-	5,20 216x77	-	-
+425	-	-	-	-	-	216x154	-	-
+425	-	-	65535	STATIC	%target	0,0 216x8	-	-
+425	-	-	1164	COMBOBOX	-	0,10 216x96	-	-
+425	-	-	65535	STATIC	%amount	0,26 216x8	-	-
+425	-	-	1166	EDIT	-	0,36 40x14	-	-
+425	-	-	1167	msctls_updown32	Spin1	30,36 10x14	-	-
+426	t_spells_pane@`edit_conservatory`	controls	-	-	-	230x194	-	-
+426	t_spells_pane@`edit_conservatory`	controls	1165	COMBOBOX	-	7,7 100x96	DDX_Control 0x94	on_1106_sel_change
+426	t_spells_pane@`edit_conservatory`	controls	65535	STATIC	%spell_level_label	114,9 45x8	-	-
+426	t_spells_pane@`edit_conservatory`	controls	1106	COMBOBOX	-	166,7 25x96	DDX_Control 0xd0	on_1106_sel_change
+426	t_spells_pane@`edit_conservatory`	controls	65535	STATIC	-	7,23 216x1	-	-
+426	t_spells_pane@`edit_conservatory`	controls	65535	STATIC	-	114,28 1x159	-	-
+426	t_spells_pane@`edit_conservatory`	controls	65535	STATIC	%required_spells_label	7,28 100x8	-	-
+426	t_spells_pane@`edit_conservatory`	controls	1107	LISTBOX	-	7,38 100x149	DDX_Control 0x10c	on_1107_code_28
+426	t_spells_pane@`edit_conservatory`	controls	65535	STATIC	%potential_spells_label	122,28 101x8	-	-
+426	t_spells_pane@`edit_conservatory`	controls	1108	LISTBOX	-	122,38 101x149	DDX_Control	on_1108_code_28
+427	t_cross_campaign_carryover_page@`edit_campaign_properties`	controls	-	-	%title	307x201	-	-
+427	t_cross_campaign_carryover_page@`edit_campaign_properties`	controls	1389	BUTTON	%carryout	10,10 280x10	DDX_Control 0x9c	-
+427	t_cross_campaign_carryover_page@`edit_campaign_properties`	controls	1391	BUTTON	%carryin	10,30 280x10	DDX_Control 0xd8	on_1397_code_3
+427	t_cross_campaign_carryover_page@`edit_campaign_properties`	controls	1393	STATIC	%carryin_data_name_label	15,39 275x10	DDX_Control 0x114	-
+427	t_cross_campaign_carryover_page@`edit_campaign_properties`	controls	1397	LISTBOX	-	15,50 275x115	DDX_Control 0x150	on_1397_code_3 on_edit_button_clicked
+427	t_cross_campaign_carryover_page@`edit_campaign_properties`	controls	1394	BUTTON	%new_button	70,175 50x14	DDX_Control 0x190	on_new_button_clicked
+427	t_cross_campaign_carryover_page@`edit_campaign_properties`	controls	1395	BUTTON	%edit_button	125,175 50x14	DDX_Control 0x1cc	on_edit_button_clicked
+427	t_cross_campaign_carryover_page@`edit_campaign_properties`	controls	1396	BUTTON	%remove_button	180,175 50x14	DDX_Control	on_remove_button_clicked
+431	t_choose_position_page@`edit_campaign_properties`	controls	-	-	%title	307x206	-	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1433	BUTTON	%choose_position_enable	5,5 295x15	DDX_Control 0x8c	on_1217_clicked
+431	t_choose_position_page@`edit_campaign_properties`	controls	1447	STATIC	%choose_position_text_label	25,20 255x10	DDX_Control 0x108	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1438	EDIT	-	45,30 250x25	DDX_Control 0xcc	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1448	STATIC	%max_human_positions_label	25,60 130x10	DDX_Control 0x2f0	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1443	EDIT	-	160,60 35x15	DDX_Control 0x2b4	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1445	msctls_updown32	Spin1	185,60 11x14	DDX_Control 0x32c	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	65535	BUTTON	-	25,75 275x130	-	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1305	STATIC	%player_label	35,85 70x15	DDX_Control 0x3a4	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1019	COMBOBOX	-	105,85 100x65	DDX_Control 0x368	on_1019_sel_change
+431	t_choose_position_page@`edit_campaign_properties`	controls	1217	BUTTON	%human_label	35,105 160x10	DDX_Control 0x23c	on_1217_clicked
+431	t_choose_position_page@`edit_campaign_properties`	controls	1449	STATIC	%select_portrait_from	50,120 205x10	DDX_Control 0x424	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1054	COMBOBOX	-	55,135 100x120	DDX_Control 0x278	on_1054_sel_change
+431	t_choose_position_page@`edit_campaign_properties`	controls	1055	COMBOBOX	-	170,135 100x50	DDX_Control 0x200	on_1054_sel_change
+431	t_choose_position_page@`edit_campaign_properties`	controls	1053	STATIC	-	45,160 38x35	-	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1049	msctls_updown32	Spin1	83,160 11x35	DDX_Control 0x3e4	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1452	BUTTON	%customize_help_strings	105,155 175x10	DDX_Control 0x180	on_1217_clicked
+431	t_choose_position_page@`edit_campaign_properties`	controls	65535	STATIC	%balloon_help	110,165 65x15	-	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1453	EDIT	-	175,165 115x15	DDX_Control 0x144	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	65535	STATIC	%right_click_text	110,180 65x15	-	-
+431	t_choose_position_page@`edit_campaign_properties`	controls	1454	EDIT	-	175,180 115x15	DDX_Control	-
+2000	-	-	-	-	Select Directory	187x138	-	-
+2000	-	-	1090	STATIC	File &name:	44,64 76x9	-	-
+2000	-	-	1152	EDIT	-	44,48 90x12	-	-
+2000	-	-	1120	LISTBOX	-	64,40 90x68	-	-
+2000	-	-	65535	STATIC	&Folders:	8,8 96x9	-	-
+2000	-	-	1088	STATIC	-	8,20 112x9	-	-
+2000	-	-	1121	LISTBOX	-	8,34 116x68	-	-
+2000	-	-	1089	STATIC	List files of &type:	40,76 90x9	-	-
+2000	-	-	1136	COMBOBOX	-	40,84 90x36	-	-
+2000	-	-	1091	STATIC	Dri&ves:	8,106 92x9	-	-
+2000	-	-	1137	COMBOBOX	-	8,116 116x68	-	-
+2000	-	-	1	BUTTON	OK	132,8 50x14	-	-
+2000	-	-	2	BUTTON	Cancel	132,28 50x14	-	-
+2000	-	-	1038	BUTTON	&Help	132,48 50x14	-	-
+2000	-	-	1040	BUTTON	&Read only	100,72 50x12	-	-
+2000	-	-	1037	BUTTON	Net&work...	132,116 50x14	-	-

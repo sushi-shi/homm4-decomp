@@ -162,14 +162,14 @@ int __stdcall _dbgMemProtectPtr(void* block, int access, char const* file, int l
 int __stdcall _dbgMemPtrInfo(void* block, void* info, char const* file, int line);
 int __stdcall _dbg_MemPoolInfo(t_pool* pool, void* info, char const* file, int line);
 int __stdcall _dbg_MemCheckPtr(t_pool* pool, void* block, int flags, char const* file, int line);
-/* for all of them, */
-int __stdcall _dbgMemFreeDeferred(char const* file, int line);
-int __stdcall _dbgMemReportLeakage(t_pool* pool, unsigned long from, unsigned long to, char const* file, int line);
-int __stdcall _dbgMemBreakpoint(char const* file, int line);
-int __stdcall _dbgMemCheckAll(char const* file, int line);
-unsigned long __stdcall _dbgMemTotalSize(char const* file, int line);
-unsigned long __stdcall _dbgMemTotalCount(char const* file, int line);
-int __stdcall _dbgMemSettingsInfo(void* info, char const* file, int line);
+/* for all of them (the parameters have no names here, because a name counts: README.md, "The number of declarations"), */
+int __stdcall _dbgMemFreeDeferred(char const*, int);
+int __stdcall _dbgMemReportLeakage(t_pool*, unsigned long, unsigned long, char const*, int);
+int __stdcall _dbgMemBreakpoint(char const*, int);
+int __stdcall _dbgMemCheckAll(char const*, int);
+unsigned long __stdcall _dbgMemTotalSize(char const*, int);
+unsigned long __stdcall _dbgMemTotalCount(char const*, int);
+int __stdcall _dbgMemSettingsInfo(void*, char const*, int);
 /* and how it works. */
 int __stdcall dbgMemSetSafetyLevel(int level);
 int __stdcall dbgMemSetStackChecking(int level);

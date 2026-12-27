@@ -21,7 +21,7 @@ of the mutexes (`syswin32.c`). Every comment and every declaration is ours.
 
 ## What is exact
 
-139 of the 141 functions that the program has of SmartHeap, and all of its data: `.data`, `.rdata` and `.bss` of the 18 objects
+140 of the 141 functions that the program has of SmartHeap, and all of its data: `.data`, `.rdata` and `.bss` of the 18 objects
 have the original's contents and order.
 
 | # | File | Functions | Exact | Dropped, in the source | Dropped, only named | What it does |
@@ -29,7 +29,7 @@ have the original's contents and order.
 | 1 | `shmaljmp.c` | | | | | the mark that `malloc` is SmartHeap's, and the table of the C functions |
 | 2 | `shnew.cpp` | 1 | 1 | 1 | | operator new and delete |
 | 3 | `defpool.c` | 1 | 1 | | 1 | the pool that `malloc` and operator new use |
-| 4 | `heap.c` | 31 | 30 | 7 | | blocks: taken from the pages of a pool, given back, changed in size |
+| 4 | `heap.c` | 31 | 31 | 7 | | blocks: taken from the pages of a pool, given back, changed in size |
 | 5 | `info.c` | 10 | 10 | | 7 | the size of a pool and the walk through its blocks |
 | 6 | `shmalloc.c` | 12 | 12 | | | `malloc` and its family |
 | 7 | `shi_new.cpp` | 1 | 1 | | | what operator new calls; the maker's name of the file is not known |
@@ -42,54 +42,38 @@ have the original's contents and order.
 | 16 | `shnewhnd.cpp` | 1 | 1 | | | the handler of operator new |
 | 17 | `check.c` | 9 | 9 | | | looks for damage in a pool and around a block |
 | 18 | `iowinapi.c` | 1 | 1 | | | the message box of an error |
-| | | 141 | 139 | 11 | 33 | |
+| | | 141 | 140 | 11 | 33 | |
 
 "Exact" is: the section of the function has the program's bytes but for the fields that LINK fills in.
 `homm4 build --fast heap` and so on compare them, and `homm4 link-diff` shows that the fields lead to the right places.
 
 ### What is not exact
 
-For these two `homm4 link` puts the bytes of the original into the object, 1,120 in all, and says so each time. They are the only
-bytes of SmartHeap that still come out of the original program.
+For one function `homm4 link` puts the bytes of the original into the object, 624 of them, and says so each time. They are the
+only bytes of SmartHeap that still come out of the original program.
 
-| Function | File | Bytes | Where it differs |
-|---|---|--:|---|
-| `_shi_initPageHeaders` | `heap.c` | 496 | four instructions of one sum: which of its two sides is computed first |
-| `_shi_sysAllocPool1` | `region.c` | 624 | the program has `ring` in a register and the rounded length in the frame, ours the other way round |
+`_shi_sysAllocPool1` (`region.c`): the program has `ring` in a register and the rounded length in the frame, ours the other way
+round. The statements are most likely right. Version 6.02 of the library has the same function and was compiled with Visual C++ 6. Our
+text, compiled with Visual C++ 6, gives its code byte for byte, but for the limit on a pool's memory that 6.02 added. What is left in
+6.01 is a decision of the 1997 compiler.
 
-The statements are most likely right. Version 6.02 of the library has the same two functions and was compiled with Visual C++ 6. Our
-text, compiled with Visual C++ 6, gives its code byte for byte: `_shi_initPageHeaders` with the four offsets of its larger pool and one
-more flag, `_shi_sysAllocPool1` with the limit on a pool's memory that 6.02 added. What is left in 6.01 is a decision of the 1997
-compiler. Version 6.00.3 was made with that compiler, too, and has the sum in the same order as the game.
-
-What the other versions prove, so it must stay:
-
-- `_shi_initPageHeaders`: the locals are declared in the order `end`, `header`, `before`, `length`, `block`, `free`. Every other
-  order changes the frame in 6.00.3 or in 6.01.
-- `_shi_sysAllocPool1`: the segment is read first, then what is committed of it and the size (either order), then the lesser of the
-  two. What is committed first of all gives 70 differences in 6.02.
+What 6.02 proves, so it must stay: the segment is read first, then what is committed of it and the size (either order), then the
+lesser of the two. What is committed first of all gives 70 differences there.
 
 Tried without a hit, so that nobody tries it twice:
 
-- Both: 0 to 512 more declarations in front of the file, in steps of 8 and 16 (see [the number of
-  declarations](#the-number-of-declarations)); every switch of the compiler; the files as C++.
-- `_shi_initPageHeaders`. The program computes `length = before + (before & 0xffff)` with `before` copied into the register of `length`
-  and the low word in a register of its own; ours masks in the register of `length` and adds `before`. About 17,000 texts of
-  the block, each against 6.01 and 6.00.3:
-  - the sum as `+`, `+=`, with a mask, a cast, `%`, `LOWORD`, a pointer, constants that cancel each other, in either order, in one
-    statement or two, in the call or in front of it, with a local for the low word in one block or in both;
-  - the condition as one, as nested `if`s, with `goto`, with the limit as `min` in every direction, with other limits, with tests
-    that are always true, with an inline function that has a flag or a local of its own;
-  - `before` and `length` set in either order, in one statement or two, and in all integer types.
+- 0 to 512 more declarations in front of the function, in steps of 16 (see [the number of
+  declarations](#the-number-of-declarations)); every switch of the compiler; the file as C++;
+- the rounded length in the parameter `size`, `needed` in a statement of its own, 40 orders of the locals, the first extent looked at
+  in front of the loop, `unsigned int` for `unsigned long` in every local and field, 30 spellings of the rounding, the search as a
+  function of its own, and about 25,000 combinations of the spellings that 6.02 allows and of others.
 
-  Two things do give the program's order, and neither can be the source: `before - (before & 0xffff)`, and a second use of the low
-  word. The compiler resolves a copy `length = before` before it chooses the order, and it drops a test that it knows before that, too.
-- `_shi_sysAllocPool1`. The rounded length in the parameter `size`, `needed` in a statement of its own, 40 orders of the locals, the
-  first extent looked at in front of the loop, and about 14,000 combinations of the spellings that 6.02 allows and of others: `ring`
-  never gets the register. It does as soon as the rounded length has two uses fewer between the growth of the pool and the next call, so
-  the two values are close, and the program's compiler saw a little less of the one or a little more of the other.
+Two things give `ring` the register, and neither can be the source: a rounded length with two uses fewer between the growth of the
+pool and the next call, and a copy `first = ring` inside of the loop. With the copy all but four instructions are those of the
+program, and two of the four are there because of the copy. So the two values are close, and the program's compiler saw a little less
+of the one or a little more of the other.
 
-What made `_shi_resizeVar` exact may help with them: the structure, not the spelling. The part that makes a block shorter jumps
+What made `_shi_resizeVar` exact may help with it: the structure, not the spelling. The part that makes a block shorter jumps
 into the middle of the part that makes it longer (`goto split`), the segment is a local that each part sets for itself, and what
 is left is computed in the comparison with the least that may be left. Only then does the compiler read that limit into a
 register first.
@@ -160,22 +144,36 @@ it has to choose between two operands that are otherwise equal, the number decid
 differ in the order of two instructions, and which one it is turns with the number of names in front of it. Measured with empty
 declarations put in front of a file, the form changes with a period of 512:
 
-- `shi_commit` and `shi_decommit` (`syswin32.c`) are both exact for about half of all numbers;
+- `shi_commit` and `shi_decommit` (`syswin32.c`) are both exact for about half of all numbers, and so is `_shi_initPageHeaders`
+  (`heap.c`);
 - `_shi_initPageVariable`, `shi_allocSmallSize` and `_shi_resizeExternal` (`heap.c`) are exact together for about one number in
-  twenty.
+  twenty;
+- all four of `heap.c` are exact together for about eight numbers of the 512.
+
+A variable, a function, a type, a tag, an enumerator and a named parameter count one each, also a parameter whose name was there
+before. Macros, fields and parameters without a name do not count.
+
+Why it decides anything can be read in the compiler. It sorts the two sides of an addition: first the one that needs more registers,
+then the one with more variables in it, then the one with the larger hash, and the hash of a variable is its number. A conversion
+such as `(unsigned short)before` is one variable, as `before` is, so in `before + (unsigned short)before` the hash decides, and with
+it bit 8 of the number of `before`. A mask such as `before & 0xffff` always goes first. `_shi_initPageHeaders` adds the low
+word to `before` twice, and the program has the two orders, so it was most likely written in two ways: a mask in the first sum, a conversion in the
+second.
 
 So the bytes of the program say how many names the maker's files had in front of these functions, modulo 512, and nothing more.
-Three things of this folder decide the number, and with all three every one of these five is exact:
+Four things of this folder decide the number, and with all four every one of these six is exact:
 
 1. `shi.h` defines `WIN32_LEAN_AND_MEAN` in front of `windows.h`, which leaves out about 14,000 names. Without it
    `_shi_initPageVariable` is not exact.
-2. `smartheap.h` declares all functions that the DLLs export, the debugging ones too: 139 names more than without it. Without
+2. `smartheap.h` declares all functions that the DLLs export, the debugging ones too. Without
    the debugging ones `_shi_initPageVariable`, `_shi_resizeExternal`, `shi_commit` and `shi_decommit` are not exact.
 3. The seven dropped functions of `heap.c` stand at their places. Without them `shi_allocSmallSize` and `_shi_resizeExternal`
    are not exact; `shi_allocSmall` alone decides the first.
+4. Seven of the debugging functions in `smartheap.h` have parameters without names. With names there are 18 more, and
+   `_shi_initPageHeaders` is not exact.
 
-Each of the three is what a library of that time would have: a lean `windows.h`, its public header in front of its own code, and
-the functions that the linker dropped. But that the numbers come out is a fit, and it does not prove the single declarations. Any
+The first three are what a library of that time would have: a lean `windows.h`, its public header in front of its own code, and
+the functions that the linker dropped. The fourth is only chosen so that the number comes out. But that the numbers come out is a fit, and it does not prove the single declarations. Any
 other set of declarations with the same number would give the same bytes.
 
 ## What is ours

@@ -240,8 +240,8 @@ int __fastcall _shi_initPageHeaders(t_pool* pool)
 	else
 	{
 		block = pool->header_blocks;
-		if (block && (before = length = _shi_sysSize(block)) < LARGEST_PAGE
-			&& _shi_sysResizePool(pool, block, length = before + (before & 0xffff), pool->flags | REGION_ONE_PAGE))
+		if (block && (before = _shi_sysSize(block)) < LARGEST_PAGE
+			&& _shi_sysResizePool(pool, block, length = before + (unsigned short)before, pool->flags | REGION_ONE_PAGE))
 			header = (t_page_header*)((char*)block + 0x14) + HEADERS_IN_BLOCK(before);
 		else
 		{

@@ -19,10 +19,10 @@ t_scenario_dialog::add_text(const std::string &, const std::string &, int, bool,
 t_scenario_dialog::begin_clicked(t_button *)	696eb509cbcf	read beside 2002, nothing lost
 t_scenario_dialog::cancel_clicked(t_button *)	1f86eef780bd	read beside 2002, nothing lost
 t_scenario_dialog::create_buttons()	6c01e438db73	equal to 2002 now: origin(0, 0)
-t_scenario_dialog::create_icons()	9a51062ce0b8	compiled without is_available and without the disabled button: equal, after image_id got its value in an if and an else (as there) in place of a question mark; Complete is exact with that when the tests of layer are if (layer), which costs less than layer != 0 and is the same code; before: point(0, 0); is_available and the disabled button are Complete's additions
+t_scenario_dialog::create_icons()	43add0abb158	read again: since the note a pointer is handed over as it is, without get(); nothing else changed; before: compiled without is_available and without the disabled button: equal, after image_id got its value in an if and an else (as there) in place of a question mark; Complete is exact with that when the tests of layer are if (layer), which costs less than layer != 0 and is the same code; before: point(0, 0); is_available and the disabled button are Complete's additions
 t_scenario_dialog::create_scenario_details_controls()	ceab5732ef2b	equal to 2002 now: origin(0, 0)
 t_scenario_dialog::create_scenario_info_controls()	24711466548f	read beside 2002, nothing lost
-t_scenario_dialog::create_text()	4a052ccb1a0e	compiled without m_has_voice_over, the time of the text as m_voice_over_time * 1000 in the call: equal
+t_scenario_dialog::create_text()	3fa64cb5f341	read again: since the note a pointer is handed over as it is, without get(); nothing else changed; before: compiled without m_has_voice_over, the time of the text as m_voice_over_time * 1000 in the call: equal
 t_scenario_dialog::find_location(const std::string &) const	2f1657c1ee3a	read beside 2002, nothing lost
 t_scenario_dialog::guard_clicked(t_button *)	6890f71914c3	compiled without set_guard_move_preference, which is Complete's: equal
 t_scenario_dialog::initialize()	3a1f19c1b17e	compiled without play_music, one call at its end: equal. The call without arguments can be init_voice_over() or play_voice_over_sound(), the length is the same

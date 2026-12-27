@@ -43,6 +43,10 @@ static char const* k_ring_names[] = { "vertical_top", "vertical_middle", "vertic
 
 int const k_ring_count = ELEMENTS_OF(k_ring_names);
 
+// Shows the heroes held in the town's prison. With no prisoner the constructor only says so and
+// closes the window again before anything is built. Otherwise one frame is made for each
+// prisoner up to the number the dialog has room for, a scrollbar only if there are more, and
+// the first prisoner is selected and shown with portrait, flag, name, class and level.
 VA(0x008a68c0, 0x1337)
 t_town_prison_window::t_town_prison_window(t_town* town, t_adventure_frame* frame, t_window* parent)
 	: t_window(k_invisible, parent), t_adventure_frame_listener(frame), m_town(town)

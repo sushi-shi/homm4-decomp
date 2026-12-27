@@ -7,5 +7,5 @@ t_score_dialog::create_text()	cab9b3163c66	put in: a second int beside left, set
 t_score_dialog::initialize()	d2b6c42dc472	explained: a form of the debug build's branch alone: compiled with get_screen_rect() for m_parent->get_screen_rect(), twice: equal, 44 calls; Complete: 92. 1.0, 1.1 and 2.2 ask the parent as Complete does
 t_score_dialog::name_change(t_text_edit_window *)	b4f911769096	read beside 2002, nothing lost
 t_score_dialog::name_finished(t_text_edit_window *)	b4f911769096	read beside 2002, nothing lost
-t_score_dialog::ok_clicked(t_button *)	19b43c802293	compiled without the last argument of ok_dialog: equal
+t_score_dialog::ok_clicked(t_button *)	9e5cc226feed	read again: since the note only names of members, constants and texts changed; no call came or went, so the note stands; before: compiled without the last argument of ok_dialog: equal
 t_score_dialog::t_score_dialog(t_window *, const t_adventure_map &, int)	458c85babe10	read beside 2002, nothing lost

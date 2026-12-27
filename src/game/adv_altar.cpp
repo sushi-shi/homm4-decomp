@@ -319,6 +319,11 @@ bool t_random_altar::read_from_map(std::streambuf& stream, t_progress_handler* h
 	return true;
 }
 
+// Draws the skill that the altar teaches. A link to a player or a town narrows the draw to the
+// school of magic of that alignment, or for Might to the four skills that are no magic; of
+// these the game takes the ones that the map allows. If none is left it draws among all that
+// the map allows. A link to a town is answered only from the second pass on: true means that
+// the altar has to wait for it.
 VA(0x0042e5c0, 0x240)
 bool t_random_altar::preplacement(t_adventure_map& map, int pass)
 {

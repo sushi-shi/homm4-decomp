@@ -122,6 +122,10 @@ t_skill_type t_adv_shrine::get_skill_type() const
 	return static_cast<t_skill_type>(get_alignment() + k_skill_life);
 }
 
+// Every living hero of the army who does not have the spell in the book and can learn it
+// learns it, and the shrine counts as visited by the owner. Only a player gets a dialog: it
+// shows the spell and the heroes who have learned it. If nobody has, it says that the spell is
+// known when one of them had it already, and else shows the skill that the spell asks for.
 VA(0x0046b8a0, 0x788)
 void t_adv_shrine::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                     t_adventure_frame* frame)

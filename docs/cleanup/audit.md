@@ -12,12 +12,12 @@ command or the page that gives the present one.
 
 | Task | What is missing | Present number |
 | --- | --- | --- |
-| Long functions and tables say what they do | 101 of 452 functions of 60 lines or more have no comment | |
-| Written-out helpers become calls | 10,486 of 12,986 functions have every call of the debug build, so none is lost in them. The other 2,500 were read beside the inline functions of the game, but 172 of them changed since | `homm4 inlines --progress` |
+| Long functions and tables say what they do | Every function or table of 60 lines or more has a comment (27 December): the 100 that the list named and 22 more that stand inside a namespace, which the count had taken as one block each. What the readers found odd in the game on the way is not yet looked into | |
+| Written-out helpers become calls | 10,486 of 12,986 functions have every call of the debug build, so none is lost in them. The other 2,500 were read beside the inline functions of the game, all of them in their text of 27 December: the 172 that had changed since differ by names, types of get and put, comments or a declaration, and no call was lost in them | `homm4 inlines --progress` |
 | Every name of ours says what speaks for it | 10,970 of 22,258 names are ours, 970 of them functions, and nothing that we know can prove them. All are listed, 2,372 of them with a hint | `homm4 name-review`, [name-review.md](name-review.md) |
 | Tricks that steer the compiler are flagged and listed | 4 are left, each with a row that says what was tried. 140 ordinary forms are chosen and not proven, and say so | `homm4 debt --sites flagged`, [levers.md](levers.md) |
 | Classes have the size that the executable proves: `// SIZE(t_x, 0x10)` | 1,060 of 1,524 have the mark. Nothing that we know proves the others | `homm4 sizes` |
-| No constant, type or declaration that nobody uses | Of 6 such constants of the original 5 say that they are dead, one does not yet. 2 typedefs and 5 forward declarations have not been judged | |
+| No constant, type or declaration that nobody uses | 69 constants of the original that nobody uses all say that they are dead, 5 of them since 27 December. Two forward declarations went out, since no object changes without them; the typedef `t_result_type` stays as chosen, since four objects have another order without it. Not tried, because the whole tree reads their headers: the typedef `t_layer_window_list` in adventure_frame.h and two forward declarations in abstract_stationary_adv_object.h | [leads.md](../todos/leads.md) |
 | One order of the includes | 326 files have the standard headers first, 356 those of the game. Heroes III is no better | [code-form.md](code-form.md) |
 | A page for each tool | each of the 36 commands is explained somewhere, most of them on one page | [data-flow.md](../tooling/data-flow.md) |
 

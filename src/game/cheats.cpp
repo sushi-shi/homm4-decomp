@@ -15,6 +15,8 @@ static int const k_height = 50;
 
 namespace
 {
+// The words that a player types for the cheats. They are texts of the game, so a translation
+// can have its own.
 DATA_AT(0x00aa6750)
 t_external_string const k_text_free_materials("free_materials.cheats");
 DATA_AT(0x00aa6738)
@@ -136,6 +138,10 @@ void t_dialog_cheat::cheat_input_change(t_text_edit_window* window)
 {
 }
 
+// The player has ended the input: the window closes and the text is compared with the words
+// for the cheats, without regard to case. A match marks the map as one of a cheater and goes
+// to the window behind as a command of its menu. Any other text does nothing, and so does
+// every text if there is no such window.
 VA(0x005cf240, 0xb4f)
 void t_dialog_cheat::cheat_input_finished(t_text_edit_window* window)
 {

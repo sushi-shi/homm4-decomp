@@ -1,0 +1,5 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+receive_new_class(std::streambuf &)	39a5caf18f45	read: Complete's own; replace_keywords, the dialog, the sound and the network message are calls already, nothing written out
+send_new_class(t_player *, t_hero *)	def916bee0f0	read: Complete's own; replace_keywords, the dialog, the sound and the network message are calls already, nothing written out
+show_new_class(t_hero *)	100f274a30cc	read: Complete's own; replace_keywords, the dialog, the sound and the network message are calls already, nothing written out

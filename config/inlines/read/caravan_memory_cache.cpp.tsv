@@ -7,7 +7,7 @@ t_caravan_cache_manager::read(std::streambuf &)	db05f7852a2d	not in 2002 with th
 t_caravan_cache_manager::remove(t_caravan *)	bd981f10812a	not in 2002 with this signature; read, no helper is written out
 t_caravan_cache_manager::t_caravan_cache_manager()	b4f911769096	not in 2002 with this signature; read, no helper is written out
 t_caravan_cache_manager::update(t_caravan *)	d714af92f8fa	not in 2002 with this signature; read, no helper is written out
-t_caravan_cache_manager::write(std::streambuf &)	80c0007e8348	not in 2002 with this signature; read, no helper is written out
+t_caravan_cache_manager::write(std::streambuf &)	d6bab428712c	read again: the count is written as unsigned long and the loop has a const_iterator; nothing else changed; before: not in 2002 with this signature; read, no helper is written out
 t_caravan_cache_manager::~t_caravan_cache_manager()	b4f911769096	not in 2002 with this signature; read, no helper is written out
 t_caravan_memory_cache::get_data_buffer()	fea222b13ed7	not in 2002 with this signature; read, no helper is written out
 t_caravan_memory_cache::get_version() const	705aa11d87e5	not in 2002 with this signature; read, no helper is written out

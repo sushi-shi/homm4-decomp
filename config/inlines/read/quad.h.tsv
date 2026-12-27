@@ -1,0 +1,3 @@
+# Functions that somebody has read beside the database of inlines: `homm4 sema inlines --read`.
+name	hash	note
+t_quad::t_quad<t_type>(const t_quad<t_type> &)	d87caac37b89	read: four members copied, nothing written out

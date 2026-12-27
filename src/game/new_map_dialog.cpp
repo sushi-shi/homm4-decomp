@@ -442,6 +442,12 @@ inline t_new_map_item::t_new_map_item(t_new_map_dialog* dialog, t_cached_ptr<t_b
 {
 }
 
+// One line of the map list: a hidden toggle button of the list's group with every text twice,
+// black on the released image and white over a blue wash on the pressed one. The name starts at
+// its own x and ends 8 pixels before the right edge; the four number columns are all made at
+// the left edge with one width and are put in place later, by the columns of the dialog. The
+// icons of map type and difficulty are separate windows of the parent, empty for now, at the
+// line's height.
 VA(0x007b08d0, 0x1006)
 void t_new_map_item::init(t_screen_point point, t_window* parent, t_button_group& group, t_screen_rect rect, int name_x,
                           int index, t_handler_1<int> click_handler, t_handler_1<int> double_click_handler,
@@ -914,6 +920,11 @@ void t_new_map_dialog::read_directory(std::string const& path)
 	}
 }
 
+// Lays out the columns of the map list from the right edge leftwards: map type, allies, humans,
+// players, difficulty, size, each as wide as one column plus a dividing line, and only those
+// that are switched on. A column that is off gets an x of -100, which hides its heading and its
+// texts. The name takes all that is left, and a dividing line shows only if it does not lie
+// left of the first column.
 VA(0x007b60b0, 0x4d2)
 void t_new_map_dialog::set_columns()
 {
@@ -1145,6 +1156,10 @@ void t_new_map_dialog::scenario_details(t_button* button)
 	set_columns();
 }
 
+// Sorts the list by one column. A second click on the same column turns the whole list round,
+// folders and all, and a third sorts it upwards again. The selected map, or without one the
+// map in the top line, is looked for again by the name of its file, and the list is scrolled
+// so that it stands in the line where it stood, as far as the end of the list allows.
 VA(0x007b71a0, 0x2f4)
 void t_new_map_dialog::sort_maps(t_button* button, t_sort_order order)
 {

@@ -1,16 +1,27 @@
 # The few tests that guard a contract (docs/porting.md).
 
+# The one door: nothing but the platform's own folders names a system or its headers.
+add_test(NAME one_door
+  COMMAND "${CMAKE_COMMAND}" "-DSOURCE=${PROJECT_SOURCE_DIR}" -P "${CMAKE_CURRENT_SOURCE_DIR}/one_door.cmake")
+
 # What the platform promises without an installed game: the runtime's names, the random sequence.
 add_executable(homm4_platform_tests platform.cpp)
 target_link_libraries(homm4_platform_tests PRIVATE platform)
 heroes4_port(homm4_platform_tests)
-add_test(NAME platform COMMAND homm4_platform_tests)
 
 # The window, the screen, the input of a replay, the clock, the tasks, the files and the settings, through the same
 # door as the game: a small program in the game's place, without a window on the host's screen.
 add_executable(homm4_window window.cpp $<TARGET_OBJECTS:platform_main>)
 target_link_libraries(homm4_window PRIVATE platform)
 heroes4_port(homm4_window)
+heroes4_program(homm4_window)
+
+# A page's programs run in a browser, which the browser's own test starts.
+if(HOMM4_PLATFORM STREQUAL "web")
+  return()
+endif()
+
+add_test(NAME platform COMMAND homm4_platform_tests)
 add_test(NAME window
   COMMAND "${CMAKE_COMMAND}" "-DPROGRAM=$<TARGET_FILE:homm4_window>"
           "-DREPLAY=${CMAKE_CURRENT_SOURCE_DIR}/replay/window.replay" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/window"

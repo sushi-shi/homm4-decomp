@@ -34,5 +34,8 @@ add_compile_definitions("HOMM4_FIX_BUGS=$<BOOL:${HOMM4_FIX_BUGS}>")
 
 include(CTest)
 include(cmake/heroes4.cmake)
+# What the build does differently for this system: its libraries, its own sources of the platform library, options
+# for all C++, and heroes4_program(<target>), which makes a target a program of that system.
+include("src/platform/${HOMM4_PLATFORM}/platform.cmake")
 add_subdirectory(src)
 add_subdirectory(tests)

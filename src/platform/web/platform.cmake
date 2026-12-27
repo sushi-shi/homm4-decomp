@@ -14,14 +14,43 @@ foreach(library avformat avcodec swresample avutil)
   target_link_libraries(ffmpeg INTERFACE "${HOMM4_WEB_FFMPEG}/lib/lib${library}.a")
 endforeach()
 set(HOMM4_PLATFORM_LIBRARIES SDL3::SDL3 ffmpeg)
-set(HOMM4_PLATFORM_SOURCES)
+set(HOMM4_PLATFORM_SOURCES web/data.cpp web/flow.cpp web/page.cpp web/system.cpp web/writer.cpp)
 
 # C++ exceptions are caught through JavaScript, the kind of exception handling that Asyncify can unwind through
 # (docs/porting.md).
 set(HOMM4_PLATFORM_CXX -fexceptions)
 
-# heroes4.html, .js and .wasm.
+# How the browser runs the game (docs/porting.md):
+# - Asyncify lets the game keep its own loops. The program returns to the browser at its waits (web/system.cpp) and
+#   while a piece of an installed file is on its way (web/data.cpp), and the game's tasks are fibers on the same
+#   mechanism (web/flow.cpp).
+# - No threads, so the page needs no special headers of its server.
+# - Memory grows as the game needs it, up to 2 GiB, so that no address reads as negative where the game keeps one
+#   in a signed number.
+# - The installed game is mounted from web/library.js, and the player's folder is IndexedDB.
+add_library(web_link INTERFACE)
+target_link_options(web_link INTERFACE
+  -fexceptions
+  "SHELL:-s ASYNCIFY=1"
+  "SHELL:-s ASYNCIFY_STACK_SIZE=1048576"
+  "SHELL:-s STACK_SIZE=1048576"
+  "SHELL:-s INITIAL_MEMORY=268435456"
+  "SHELL:-s ALLOW_MEMORY_GROWTH=1"
+  "SHELL:-s MAXIMUM_MEMORY=2147483648"
+  "SHELL:-s ENVIRONMENT=web"
+  "SHELL:-s EXIT_RUNTIME=1"
+  "SHELL:-s INVOKE_RUN=0"
+  "SHELL:-s FORCE_FILESYSTEM=1"
+  "SHELL:-s EXPORTED_RUNTIME_METHODS=callMain,ccall,FS,IDBFS,ENV,addRunDependency,removeRunDependency"
+  -lidbfs.js
+  # The names of the functions, for the stacks in the browser's console.
+  --profiling-funcs
+  "SHELL:--js-library ${PROJECT_SOURCE_DIR}/web/library.js"
+  "SHELL:-Wl,--wrap=__wasi_fd_read,--wrap=__wasi_fd_pread,--wrap=__wasi_proc_exit,--wrap=exit")
+set_property(TARGET web_link APPEND PROPERTY INTERFACE_LINK_DEPENDS "${PROJECT_SOURCE_DIR}/web/library.js")
+
+# <name>.html, .js and .wasm.
 function(heroes4_program target)
-  target_link_options(${target} PRIVATE -fexceptions)
+  target_link_libraries(${target} PRIVATE web_link)
   set_target_properties(${target} PROPERTIES SUFFIX ".html")
 endfunction()

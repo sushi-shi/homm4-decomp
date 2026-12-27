@@ -1,10 +1,9 @@
 # The library behind include/platform: `hosted` on every system, and the folder of the system the build is for
-# (docs/porting.md). That folder's platform.cmake gives
+# (docs/porting.md). That folder's platform.cmake, which the top CMakeLists.txt reads, gives
 #   HOMM4_PLATFORM_SOURCES     its own sources
 #   HOMM4_PLATFORM_LIBRARIES   the libraries of the system
 #   HOMM4_PLATFORM_CXX         options for all C++ of the build
-#   heroes4_program(<target>)  makes the game a program of that system
-include("${HOMM4_PLATFORM}/platform.cmake")
+#   heroes4_program(<target>)  makes a target a program of that system
 
 add_library(platform STATIC
   hosted/files.cpp

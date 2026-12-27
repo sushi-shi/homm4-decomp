@@ -750,7 +750,7 @@ void t_internal_map_data::clear_obstacle_brush_layer_map()
 		t_isometric_map<int> const& layers = m_obstacle_brush_layer_map->get_layers();
 		t_isometric_map<int>        no_layers(layers.get_size(), layers.get_levels(), 1, -1);
 
-		points.swap(get_differing_points(layers, no_layers));
+		get_differing_points(layers, no_layers).swap(points);
 		m_obstacle_brush_layer_map = 0;
 
 		t_vector_set<t_mini_map_renderer*>::const_iterator renderer;
@@ -844,10 +844,10 @@ void t_internal_map_data::set_obstacle_brush_layer_map(t_obstacle_brush_layer_ma
 	{
 		t_isometric_map<int> const& old_layers = m_obstacle_brush_layer_map->get_layers();
 
-		points.swap(get_differing_points(old_layers, layers));
+		get_differing_points(old_layers, layers).swap(points);
 	}
 	else
-		points.swap(get_differing_points(layers, t_isometric_map<int>(layers.get_size(), layers.get_levels(), 1, -1)));
+		get_differing_points(layers, t_isometric_map<int>(layers.get_size(), layers.get_levels(), 1, -1)).swap(points);
 	m_obstacle_brush_layer_map = new t_obstacle_brush_layer_map(layer_map);
 
 	t_vector_set<t_mini_map_renderer*>::const_iterator renderer;

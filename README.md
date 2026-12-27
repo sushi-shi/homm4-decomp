@@ -33,7 +33,6 @@ maps, graphics and sound.
 - [What changed since the first release](docs/versions.md)
 - [Limits of the engine](docs/engine-limits.md)
 - [File formats](docs/formats/README.md), [what goes along in a campaign](docs/formats/campaigns.md) and the [messages of the network game](docs/formats/network.md)
-- [How to build the original file, byte for byte](docs/exact-build.md)
 
 The names of classes, functions and global variables are nearly all the
 original ones. Most names of headers, members, parameters and local variables
@@ -43,17 +42,22 @@ are not known, so they are ours.
 
 On Linux with [Nix](https://nixos.org/download):
 
+| Command | Compiler | Folder |
+| --- | --- | --- |
+| `nix run .` | Visual C++ 6.0 SP5 under Wine | `build` |
+| `nix run .#cxx17` | Clang 21 | `build/cxx17` |
+
+Both write `src/game/heroes4.exe` in the folder from the table. Add the path
+of your English GOG executable to get its icon and its cursor. Without it they
+are grey.
+
 ```sh
-nix run . -- /path/to/heroes4.exe
+nix run .#cxx17 -- /path/to/heroes4.exe
 ```
 
-This writes `build/src/game/heroes4.exe`. The first run downloads
-Visual C++ 6.0, which runs under Wine. The path is your English GOG
-executable, and only its icon and its cursor are used. `nix run .` alone
-gives the game grey ones.
-
-If Nix says that `nix-command` or `flakes` is disabled, add
-`--extra-experimental-features 'nix-command flakes'` after `nix`.
+The first run downloads Visual C++ 6.0. If Nix says that `nix-command` or
+`flakes` is disabled, add `--extra-experimental-features 'nix-command flakes'`
+after `nix`.
 
 ## Run
 
@@ -70,35 +74,47 @@ wine explorer /desktop=heroes4,1024x768 heroes4.exe
 
 The original keeps its settings in the registry, and so does the built game.
 
+The Clang build also needs `VCRUNTIME140.dll`. On Windows, install the x86
+Visual C++ Redistributable. On Linux, Wine has its own version.
+
 ## Build without Nix
 
 You need CMake 3.20 or newer, Ninja, Python 3.11 or newer and two archives of
 the [toolchain](https://github.com/sushi-shi/homm4-decomp/releases/tag/toolchain-vc6-sp5):
-Visual C++ 6.0 SP5 and the DirectX 8.0 SDK. On Linux you also need Wine with
-32-bit support. `nix develop` opens a shell that has all of this, and there
-you can leave out the two folders.
+Visual C++ 6.0 SP5 and the DirectX 8.0 SDK. `nix develop` opens a shell that
+has all of this, with the two variables set.
 
 ```sh
-cmake -S . -B build -G Ninja \
-  -DHOMM4_MSVC_DIR=/path/to/homm4-toolchain-vc6-sp5/msvc \
-  -DHOMM4_DIRECTX_DIR=/path/to/homm4-toolchain-directx-8.0/directx
+export HOMM4_MSVC_DIR=/path/to/homm4-toolchain-vc6-sp5/msvc
+export HOMM4_DIRECTX_DIR=/path/to/homm4-toolchain-directx-8.0/directx
+
+# Visual C++ 6.0. On Linux this needs Wine with 32-bit support.
+cmake -S . -B build -G Ninja
 cmake --build build
+
+# Clang. This needs clang-cl, lld-link and the other LLVM 21 tools, but not Wine.
+cmake -S . -B build/cxx17 -G Ninja -DHOMM4_CXX17=ON
+cmake --build build/cxx17
 ```
 
-Linking comes last and can take some minutes without a word. Wine uses its
-normal folder, `~/.wine`, unless you set `WINEPREFIX`.
+With Visual C++ 6.0, linking comes last and can take some minutes without a
+word. Wine uses its normal folder, `~/.wine`, unless you set `WINEPREFIX`.
 
-On Windows, run this in a Visual C++ 6.0 command prompt with the DirectX SDK
-in front on `INCLUDE` and `LIB`, and leave out the two folders.
+On Windows, run the Visual C++ 6.0 commands in its own command prompt with the
+DirectX SDK in front on `INCLUDE` and `LIB`, and leave out the two variables.
 
 | Option | Meaning |
 | --- | --- |
 | `-DHOMM4_GAME_EXE=...` | Take the icon and the cursor from your executable. |
 | `-DHOMM4_FIX_BUGS=ON` | Fix [these bugs](docs/optional-fixes.md). |
 | `-DHOMM4_LINK_MAP=ON` | Write `heroes4.map` beside the program. |
-| `-DHOMM4_EXACT=ON` | Build [the original file, byte for byte](docs/exact-build.md). |
 
-### Visual Studio
+The Clang build uses the C++17 language with the standard library of
+Visual C++ 6.0, so newer library headers are not available. It checks at
+compile time that what goes into saved games and network messages has the
+sizes that Visual C++ 6.0 gives it ([tests/engine_types.cpp](tests/engine_types.cpp)).
+
+### Visual C++ 6.0
 
 Write the icon and the cursor first. Without the path they are grey:
 

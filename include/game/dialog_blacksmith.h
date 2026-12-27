@@ -32,8 +32,8 @@ public:
 	t_dialog_blacksmith(t_adventure_frame* frame);
 
 	// The second item is the special one; the items have the three others.
-	// Without a result type in the original too, so that it returns int.
-	init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
+	// Without a result type in the original too, where it was int: it sets no result, and nothing reads one.
+	void init_dialog(t_window* parent, t_army* army, t_artifact const* potions, t_artifact const* items,
 	            t_artifact const* special_item, std::string const& title);
 
 	virtual void close_dialog();

@@ -14,7 +14,7 @@
 
 t_bitmap_group_cache const k_arrow_button_bitmaps("control.button_scroll");
 
-t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
+t_text_window::t_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
                              t_pixel_24 const& color, bool scrolls_by_itself, bool start_at_bottom)
 	: t_window(k_transparent, parent), m_scrolls_by_itself(scrolls_by_itself), m_font(font), m_text(text),
 	  m_start_at_bottom(start_at_bottom), m_scrollbar_is_visible(false)
@@ -49,7 +49,7 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& re
 
 // Retail bug: here and in the next constructor m_scrolls_by_itself gets no value. Only a later text
 // that is too high for a window of 60 pixels or more would read it.
-t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_point point, t_window* parent, std::string const& text,
+t_text_window::t_text_window(t_cached_ptr<t_font> const& font, t_screen_point point, t_window* parent, std::string const& text,
                              t_pixel_24 const& color)
 	: t_window(k_transparent, parent), m_font(font), m_text(text), m_start_at_bottom(false), m_scrollbar_is_visible(false)
 {
@@ -69,7 +69,7 @@ t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_screen_point point, t
 	m_text_width = m_font->wrap_text(m_wrapped_text, m_text.c_str(), get_screen_rect().width());
 }
 
-t_text_window::t_text_window(t_cached_ptr<t_font>& font, t_window* parent, char const* text, t_pixel_24 color)
+t_text_window::t_text_window(t_cached_ptr<t_font> const& font, t_window* parent, char const* text, t_pixel_24 color)
 	: t_window(k_transparent, parent), m_font(font), m_text(text), m_start_at_bottom(false), m_scrollbar_is_visible(false)
 {
 #if HOMM4_FIX_BUGS
@@ -223,7 +223,7 @@ void t_text_window::on_text_change()
 {
 }
 
-void t_text_window::set_font(t_cached_ptr<t_font>& font)
+void t_text_window::set_font(t_cached_ptr<t_font> const& font)
 {
 	m_font = font;
 	m_text_width = m_font->wrap_text(m_wrapped_text, m_text.c_str(), get_screen_rect().width());
@@ -372,7 +372,7 @@ int t_text_window::get_text_height() const
 
 static int const k_minimum_delay = 50; // between two calls of on_idle
 
-t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent,
+t_scrolling_text_window::t_scrolling_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
                                                  std::string const& text, t_pixel_24 const& color, int time)
 	: t_text_window(font, rect, parent, text, color, true, true), t_idle_processor(0, 20), m_delay(k_minimum_delay),
 	  m_time(time)

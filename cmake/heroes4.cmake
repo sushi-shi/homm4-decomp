@@ -1,5 +1,5 @@
-# The functions that src/CMakeLists.txt and src/game/CMakeLists.txt call. `homm4 clean` writes those two files from the tables
-# that the decompilation is built with: every source with its own flags, in the order in which the original was linked.
+# The functions that src/CMakeLists.txt and src/game/CMakeLists.txt call. Those two files list every source with its own flags, in
+# the order in which the original was linked.
 
 # What the build takes out of heroes4.exe: the pictures of the resource script.
 set(HEROES4_PICTURES "${HOMM4_RETAIL_DIR}/heroes4.ico" "${HOMM4_RETAIL_DIR}/hand.cur")
@@ -11,12 +11,6 @@ if(HOMM4_GAME_EXE)
   list(PREPEND _heroes4_arguments "${HOMM4_GAME_EXE}")
 else()
   message(STATUS "Grey pictures: set HOMM4_GAME_EXE to your heroes4.exe for the original ones")
-endif()
-if(HOMM4_EXACT)
-  if(NOT HOMM4_GAME_EXE)
-    message(FATAL_ERROR "HOMM4_EXACT needs HOMM4_GAME_EXE: the original's pictures, and the original to compare with.")
-  endif()
-  list(APPEND _heroes4_arguments --exact)
 endif()
 file(GLOB _heroes4_inputs CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/tools/heroes4/*.py" "${PROJECT_SOURCE_DIR}/cmake/pictures.tsv")
 add_custom_command(
@@ -31,21 +25,35 @@ add_custom_command(
 #   src/libraries/binkw32.c --cl--> binkw32.obj --link /dll--+--> binkw32.lib
 #                                                            +--> binkw32.dll
 set(HEROES4_MADE_LIBRARIES "")
+set(_heroes4_compile /nologo /c /Zl)
+set(_heroes4_link /nologo /dll /noentry /link50compat)
+if(HOMM4_CXX17)
+  set(_heroes4_compile --target=${CMAKE_C_COMPILER_TARGET} /nologo /c /Zl)
+  set(_heroes4_link /nologo /dll /noentry /machine:x86 /safeseh:no)
+endif()
 foreach(_heroes4_library binkw32 mss32)
   set(_heroes4_source "${PROJECT_SOURCE_DIR}/src/libraries/${_heroes4_library}")
   set(_heroes4_out "${CMAKE_BINARY_DIR}/libraries")
   file(MAKE_DIRECTORY "${_heroes4_out}")
   set(_heroes4_names "")
   set(_heroes4_def "")
+  set(_heroes4_plain "")
   if(EXISTS "${_heroes4_source}.def")
     set(_heroes4_def "${_heroes4_source}.def")
     set(_heroes4_names "/def:${_heroes4_def}")
+    if(HOMM4_CXX17)
+      # lld-link would write two imports for a function of the .def file: tools/clang_imports.py
+      set(_heroes4_names "")
+      set(_heroes4_plain COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tools/clang_imports.py" --def "${_heroes4_def}"
+                         --library "${_heroes4_out}/${_heroes4_library}.lib")
+    endif()
   endif()
   add_custom_command(
     OUTPUT "${_heroes4_out}/${_heroes4_library}.lib"
-    COMMAND "${CMAKE_C_COMPILER}" /nologo /c /Zl "/Fo${_heroes4_out}/${_heroes4_library}.obj" "${_heroes4_source}.c"
-    COMMAND "${CMAKE_LINKER}" /nologo /dll /noentry /link50compat ${_heroes4_names} "/out:${_heroes4_out}/${_heroes4_library}.dll"
+    COMMAND "${CMAKE_C_COMPILER}" ${_heroes4_compile} "/Fo${_heroes4_out}/${_heroes4_library}.obj" "${_heroes4_source}.c"
+    COMMAND "${CMAKE_LINKER}" ${_heroes4_link} ${_heroes4_names} "/out:${_heroes4_out}/${_heroes4_library}.dll"
             "/implib:${_heroes4_out}/${_heroes4_library}.lib" "${_heroes4_out}/${_heroes4_library}.obj"
+    ${_heroes4_plain}
     DEPENDS "${_heroes4_source}.c" ${_heroes4_def}
     COMMENT "Writing the import library ${_heroes4_library}.lib" VERBATIM)
   list(APPEND HEROES4_MADE_LIBRARIES "${_heroes4_library}.lib")
@@ -67,48 +75,24 @@ foreach(_heroes4_library IN LISTS HEROES4_MADE_LIBRARIES)
 endforeach()
 add_custom_target(heroes4_libraries DEPENDS ${HEROES4_PICTURES} ${_heroes4_libraries})
 
-# What an object of the exact build depends on besides its source.
-if(HOMM4_EXACT)
-  set(HEROES4_EXACT_INPUTS vc6-wine.py exact-lines.tsv va.h build-times.tsv)
-  list(TRANSFORM HEROES4_EXACT_INPUTS PREPEND "${PROJECT_SOURCE_DIR}/cmake/")
-  # The sources of heroes4_exact_only() stand for vendors' files, and get functions without code (cmake/vc6-wine.py).
-  set(HEROES4_DROPPED cmake/gamespy.tsv tools/heroes4/placeholders.py)
-  list(TRANSFORM HEROES4_DROPPED PREPEND "${PROJECT_SOURCE_DIR}/")
-  # What its link reads besides the objects: the tables of the decisions, and what writes them into copies of the objects.
-  file(GLOB HEROES4_EXACT_LINK CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/cmake/exact-link/*.tsv")
-  list(APPEND HEROES4_EXACT_LINK "${PROJECT_SOURCE_DIR}/cmake/vc6-wine.py" "${PROJECT_SOURCE_DIR}/cmake/build-times.tsv"
-       "${PROJECT_SOURCE_DIR}/tools/heroes4/exact_link.py")
-endif()
-
-# heroes4_exact_only(<file>...)
-#
-# The sources that heroes4_compile() leaves out of the usual build.
-function(heroes4_exact_only)
-  set_property(GLOBAL PROPERTY HEROES4_EXACT_ONLY ${ARGN})
-endfunction()
-
 # heroes4_compile(<target> FLAGS <flag>... SOURCES <file>...)
 #
 # Adds the sources and gives each exactly these flags. A later call for a source of the target only changes its flags.
+# Clang gets them without the precompiled header and with its own way to say /GX, which cmake/clang-sdk.cmake gives to all.
 function(heroes4_compile target)
   cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "FLAGS;SOURCES")
   set(header "${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/${target}.dir/precompiled.pch")
   get_target_property(known ${target} SOURCES)
-  get_property(exact_only GLOBAL PROPERTY HEROES4_EXACT_ONLY)
   foreach(source IN LISTS arg_SOURCES)
-    set(reads ${HEROES4_EXACT_INPUTS})
-    if(source IN_LIST exact_only)
-      if(NOT HOMM4_EXACT)
-        continue()
-      endif()
-      list(APPEND reads ${HEROES4_DROPPED})
-    endif()
+    set(reads "")
     if(NOT source IN_LIST known)
       target_sources(${target} PRIVATE "${source}")
     endif()
     set(flags ${arg_FLAGS})
     set(writes "")
-    if(flags MATCHES "(^|;)/Yu")
+    if(HOMM4_CXX17)
+      list(FILTER flags EXCLUDE REGEX "^/(Yu|Yc|GX$)")
+    elseif(flags MATCHES "(^|;)/Yu")
       list(APPEND flags "/Fp${header}")
       list(APPEND reads "${header}")
     elseif(flags MATCHES "(^|;)/Yc")
@@ -120,38 +104,22 @@ function(heroes4_compile target)
   target_include_directories(${target} PRIVATE ${HEROES4_INCLUDES})
 endfunction()
 
-# heroes4_compiler(<target> <variable> <folder>)
-#
-# The target was compiled with another compiler, which the variable names. Where it is empty the target takes the usual one: only the
-# exact build needs all of them. There the compiler stands in this folder of drive C:.
-function(heroes4_compiler target variable folder)
-  if(NOT ${variable})
-    if(HOMM4_EXACT)
-      message(FATAL_ERROR "HOMM4_EXACT needs ${variable} for ${target}.")
-    endif()
-    return()
-  endif()
-  if(HOMM4_VC6WINE_SHIMS)
-    set(launcher "${CMAKE_COMMAND}" -E env "VC6WINE_MSVC_DIR=${${variable}}" "VC6WINE_HOME=${folder}")
-    set_target_properties(${target} PROPERTIES C_COMPILER_LAUNCHER "${launcher}" CXX_COMPILER_LAUNCHER "${launcher}")
-  endif()
-endfunction()
-
-# heroes4_sign(<target> <product> <build>)
-#
-# Another compiler made the original's objects and signed them. Ours writes the same code, so the exact build only writes the other
-# signature into its objects: the linker counts them in the header of the program.
-function(heroes4_sign target product build)
-  if(HOMM4_EXACT)
-    set(launcher "${CMAKE_COMMAND}" -E env "VC6WINE_SIGNATURE=${product}/${build}")
-    set_target_properties(${target} PROPERTIES C_COMPILER_LAUNCHER "${launcher}" CXX_COMPILER_LAUNCHER "${launcher}")
-  endif()
-endfunction()
-
 # heroes4_resources(<target> <script>)
 function(heroes4_resources target script)
-  target_sources(${target} PRIVATE "${script}")
-  set_source_files_properties("${script}" PROPERTIES COMPILE_OPTIONS "/i;${HOMM4_RETAIL_DIR}" OBJECT_DEPENDS "${HEROES4_PICTURES}")
+  if(HOMM4_CXX17)
+    set(res "${CMAKE_CURRENT_BINARY_DIR}/${target}.res")
+    set(helper "${PROJECT_SOURCE_DIR}/tools/clang_rc.py")
+    set(rc "${CMAKE_CURRENT_SOURCE_DIR}/${script}")
+    add_custom_command(OUTPUT "${res}"
+      COMMAND "${Python3_EXECUTABLE}" "${helper}" --rc "${HOMM4_LLVM_RC}" --sdk "${HOMM4_SDK}" --pictures "${HOMM4_RETAIL_DIR}"
+              --input "${rc}" --output "${res}"
+      DEPENDS "${rc}" "${helper}" ${HEROES4_PICTURES} VERBATIM)
+    set_source_files_properties("${res}" PROPERTIES EXTERNAL_OBJECT TRUE)
+    target_sources(${target} PRIVATE "${res}")
+  else()
+    target_sources(${target} PRIVATE "${script}")
+    set_source_files_properties("${script}" PROPERTIES COMPILE_OPTIONS "/i;${HOMM4_RETAIL_DIR}" OBJECT_DEPENDS "${HEROES4_PICTURES}")
+  endif()
 endfunction()
 
 # heroes4_link(<target> OPTIONS <option>... LIBRARIES <file or target>...)
@@ -159,6 +127,10 @@ function(heroes4_link target)
   cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "OPTIONS;LIBRARIES")
   set_target_properties(${target} PROPERTIES OUTPUT_NAME heroes4 LINKER_LANGUAGE CXX)
   add_dependencies(${target} heroes4_libraries)
+  if(HOMM4_CXX17)
+    target_sources(${target} PRIVATE $<TARGET_OBJECTS:Win32Runtime> "${HOMM4_SDK}/lib/wincrt0.obj")
+    target_link_libraries(${target} PRIVATE "${HOMM4_SDK}/lib/vcruntime140.lib")
+  endif()
   foreach(library IN LISTS arg_LIBRARIES)
     if(library IN_LIST HEROES4_MADE_LIBRARIES)
       set(library "${HEROES4_FILE_${library}}")
@@ -167,20 +139,7 @@ function(heroes4_link target)
   endforeach()
   target_link_options(${target} PRIVATE ${arg_OPTIONS})
   set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${_heroes4_libraries})
-  if(HOMM4_LINK_MAP OR HOMM4_EXACT)
+  if(HOMM4_LINK_MAP)
     target_link_options(${target} PRIVATE "/map:$<TARGET_FILE_DIR:${target}>/heroes4.map")
-  endif()
-  if(HOMM4_EXACT)
-    set_property(TARGET ${target} APPEND PROPERTY LINK_DEPENDS ${HEROES4_EXACT_LINK})
-    # The exact build ends with the comparison. It fails unless the program is your executable as the linker wrote it, and then
-    # writes heroes4-gog.exe, which is your executable itself.
-    set(gog "${CMAKE_CURRENT_BINARY_DIR}/heroes4-gog.exe")
-    add_custom_command(
-      OUTPUT "${gog}"
-      COMMAND "${Python3_EXECUTABLE}" -B "${PROJECT_SOURCE_DIR}/tools/compare.py" "$<TARGET_FILE:${target}>" "${HOMM4_GAME_EXE}"
-              --gog "${gog}"
-      DEPENDS ${target} "${PROJECT_SOURCE_DIR}/tools/compare.py" "${PROJECT_SOURCE_DIR}/cmake/post-link-edits.tsv" "${HOMM4_GAME_EXE}"
-      COMMENT "Comparing heroes4.exe with the original" VERBATIM)
-    add_custom_target(heroes4_compared ALL DEPENDS "${gog}")
   endif()
 endfunction()

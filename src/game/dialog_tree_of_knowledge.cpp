@@ -34,7 +34,7 @@ t_dialog_tree_of_knowledge::t_dialog_tree_of_knowledge(t_adventure_frame* frame)
 {
 }
 
-t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std::string const& title,
+void t_dialog_tree_of_knowledge::init_dialog(std::vector<t_hero*> const& heroes, std::string const& title,
                                         std::string const& text, std::string const& disabled_help,
                                         t_single_use_object const& object, t_army* army, int price_type)
 {

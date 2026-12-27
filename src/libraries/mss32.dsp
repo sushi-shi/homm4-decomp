@@ -2,8 +2,6 @@
 # Microsoft Developer Studio Generated Build File, Format Version 6.00
 # ** DO NOT EDIT **
 
-# Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost.
-
 # TARGTYPE "Win32 (x86) Dynamic-Link Library" 0x0102
 
 CFG=mss32 - Win32 Debug

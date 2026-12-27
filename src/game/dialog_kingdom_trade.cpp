@@ -32,7 +32,7 @@ t_dialog_kingdom_trade::t_dialog_kingdom_trade(t_window* parent)
 	m_amount = 0;
 }
 
-static t_button* create_kingdom_trade_player_button(t_screen_point& point, t_window* parent, t_player_color color,
+static t_button* create_kingdom_trade_player_button(t_screen_point const& point, t_window* parent, t_player_color color,
                                                     t_help_block const& help)
 {
 	t_screen_point               origin(0, 0);
@@ -48,7 +48,7 @@ static t_button* create_kingdom_trade_player_button(t_screen_point& point, t_win
 	return button;
 }
 
-static t_button* create_kingdom_trade_material_button(t_screen_point& point, t_window* parent, int material,
+static t_button* create_kingdom_trade_material_button(t_screen_point const& point, t_window* parent, int material,
                                                       std::string keyword, t_help_block const& help)
 {
 	t_screen_point               origin(0, 0);

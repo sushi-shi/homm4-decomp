@@ -29,7 +29,7 @@ t_dialog_mana_vortex::t_dialog_mana_vortex(t_window* parent, t_adventure_frame* 
 {
 }
 
-t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* second_army, std::string const& title,
+void t_dialog_mana_vortex::init_dialog(t_creature_array* army, t_creature_array* second_army, std::string const& title,
                                   std::string const& text, std::string const& result_text)
 {
 	t_screen_point        origin(0, 0);

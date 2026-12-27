@@ -64,7 +64,7 @@ void t_caret_window::paint(t_paint_surface& surface)
 	fill(*bitmap, rect, m_color);
 }
 
-t_text_edit_window::t_text_edit_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent,
+t_text_edit_window::t_text_edit_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent,
                                        std::string const& text, t_pixel_24 const& color)
 	: t_text_window(font, rect, parent, text, color)
 {

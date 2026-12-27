@@ -2091,7 +2091,8 @@ void t_hero::learn_skill(t_skill const& skill, t_player* player, bool update)
 	std::vector<t_automatic_spell_set> const& sets = get_automatic_spells();
 	std::vector<t_spell>                      spells;
 
-	for (int i = 0; i < sets.size(); i++)
+	int i;
+	for (i = 0; i < sets.size(); i++)
 	{
 		t_automatic_spell_set const& set = sets[i];
 		int                          j;

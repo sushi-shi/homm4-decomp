@@ -82,7 +82,8 @@ void t_dialog_campaign_score::gather_data(t_adventure_map const* map)
 
 	m_days = 0;
 	m_score = 0;
-	for (int i = 0; i < header->get_map_count(); i++)
+	int i;
+	for (i = 0; i < header->get_map_count(); i++)
 	{
 		t_line_data         line;
 		t_map_header const& map_header = header->get_map_header(i);

@@ -30,9 +30,9 @@ enum t_justification
 class t_text_window : public t_window
 {
 public:
-	t_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
+	t_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
 	              t_pixel_24 const& color, bool scrolls_by_itself = false, bool start_at_bottom = false);
-	t_text_window(t_cached_ptr<t_font>& font, t_screen_point point, t_window* parent, std::string const& text,
+	t_text_window(t_cached_ptr<t_font> const& font, t_screen_point point, t_window* parent, std::string const& text,
 	              t_pixel_24 const& color);
 
 	t_cached_ptr<t_font> const& get_font() const
@@ -67,7 +67,7 @@ public:
 	}
 	void set_color(t_pixel_24 color);
 	void set_drop_shadow(bool enabled, t_pixel_24 const& color);
-	void set_font(t_cached_ptr<t_font>& font);
+	void set_font(t_cached_ptr<t_font> const& font);
 	void set_justification(t_justification justification)
 	{
 		m_justification = justification;
@@ -91,7 +91,7 @@ public:
 	void set_wrapped_text(t_string_vector const& text, int width);
 
 protected:
-	t_text_window(t_cached_ptr<t_font>& font, t_window* parent, char const* text, t_pixel_24 color);
+	t_text_window(t_cached_ptr<t_font> const& font, t_window* parent, char const* text, t_pixel_24 color);
 
 	void           button_scroll_down_arrow(t_button* button);
 	void           button_scroll_up_arrow(t_button* button);
@@ -126,7 +126,7 @@ class t_scrolling_text_window : public t_text_window, public t_idle_processor
 {
 public:
 	// The time is that of the whole text, in milliseconds.
-	t_scrolling_text_window(t_cached_ptr<t_font>& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
+	t_scrolling_text_window(t_cached_ptr<t_font> const& font, t_screen_rect const& rect, t_window* parent, std::string const& text,
 	                        t_pixel_24 const& color, int time);
 
 	// The handler is called at the end of the text.

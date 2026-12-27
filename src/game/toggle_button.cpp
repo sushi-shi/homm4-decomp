@@ -9,7 +9,7 @@
 #include "sound.h"
 #include "sound_configurations.h"
 
-t_toggle_button::t_toggle_button(t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point, t_window* parent,
+t_toggle_button::t_toggle_button(t_cached_ptr<t_button_bitmaps> const& bitmaps, t_screen_point point, t_window* parent,
                                  bool stays_pressed, std::string const& text)
 	: t_button(bitmaps, point, parent, text)
 {

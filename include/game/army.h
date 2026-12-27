@@ -34,7 +34,7 @@ public:
 	typedef std::vector<t_counted_ptr<t_ownable_triggerable_event> > t_triggerable_event_vector;
 
 	// The events as a map has them.
-	class t_events : private t_uncopyable
+	class t_events : private ::t_uncopyable
 	{
 		friend class t_army;
 

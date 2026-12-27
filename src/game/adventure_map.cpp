@@ -3128,7 +3128,8 @@ void t_adventure_map::choose_next_month_creature()
 	std::list<t_creature_type> creatures;
 	int                        total = 0;
 
-	for (int group = 0; group < k_group_count; group++)
+	int group;
+	for (group = 0; group < k_group_count; group++)
 	{
 		if (possible_groups[group])
 			total += group_experience[group];
@@ -4410,7 +4411,8 @@ void t_adventure_map::process_placed_events(std::string const& name, t_army& arm
 
 			t_abstract_script_action const& script = event->get_script();
 
-			script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &army.get_position(), object.get()));
+			t_adv_map_point map_position = army.get_position();
+			script.execute(t_script_context_army(this, &army.get_creatures(), army.get_owner(), 0, 0, &map_position, object.get()));
 			if (is_game_over())
 				return;
 			frame->update();

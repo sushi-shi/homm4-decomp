@@ -22,7 +22,7 @@ class t_text_window;
 class t_button : public t_window
 {
 public:
-	t_button(t_cached_ptr<t_button_bitmaps>& bitmaps, t_screen_point point, t_window* parent, std::string const& text);
+	t_button(t_cached_ptr<t_button_bitmaps> const& bitmaps, t_screen_point point, t_window* parent, std::string const& text);
 	t_button(t_screen_point point, t_window* parent);
 
 	void add_hotkey(t_key_event const& hotkey);

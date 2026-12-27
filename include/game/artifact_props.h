@@ -30,43 +30,43 @@ namespace t_artifact_prop
 		}
 		t_effect(t_artifact_target target, int amount)
 		{
-			init(target, amount);
+			this->init(target, amount);
 		}
 		t_effect(t_artifact_target target, int amount, int percentage)
 		{
-			init(target, amount, percentage);
+			this->init(target, amount, percentage);
 		}
 		t_effect(int amount, bool land, bool sea)
 		{
-			init(amount, land, sea);
+			this->init(amount, land, sea);
 		}
 		t_effect(int amount, int additional_bonus, int levels_per_bonus, bool melee, bool ranged, t_damage_type type)
 		{
-			init(amount, additional_bonus, levels_per_bonus, melee, ranged, type);
+			this->init(amount, additional_bonus, levels_per_bonus, melee, ranged, type);
 		}
 		t_effect(bool melee, bool ranged, t_artifact_target target, int amount)
 		{
-			init(melee, ranged, target, amount);
+			this->init(melee, ranged, target, amount);
 		}
 		t_effect(t_skill_type skill, int amount)
 		{
-			init(skill, amount);
+			this->init(skill, amount);
 		}
 		t_effect(t_spell spell, bool melee, bool ranged, int amount)
 		{
-			init(spell, melee, ranged, amount);
+			this->init(spell, melee, ranged, amount);
 		}
 		t_effect(t_spell spell, int charges, int points_per_round)
 		{
-			init(spell, charges, points_per_round);
+			this->init(spell, charges, points_per_round);
 		}
 		t_effect(t_spell spell, t_artifact_target target, int amount)
 		{
-			init(spell, target, amount);
+			this->init(spell, target, amount);
 		}
 		t_effect(t_town_type alignment, int damage, int hit_points, int speed, t_artifact_target target)
 		{
-			init(alignment, damage, hit_points, speed, target);
+			this->init(alignment, damage, hit_points, speed, target);
 		}
 
 		static t_artifact_effect* create();

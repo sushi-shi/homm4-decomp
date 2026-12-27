@@ -174,7 +174,7 @@ t_type& t_basic_isometric_map<t_base, t_type>::get(t_map_point_2d const& point)
 {
 	assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
 	assert(m_levels == 1);
-	return m_values[point.column + get_row_offset(point.row)];
+	return m_values[point.column + this->get_row_offset(point.row)];
 }
 
 template <class t_base, class t_type>
@@ -182,7 +182,7 @@ t_type const& t_basic_isometric_map<t_base, t_type>::get(t_map_point_2d const& p
 {
 	assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
 	assert(m_levels == 1);
-	return m_values[point.column + get_row_offset(point.row)];
+	return m_values[point.column + this->get_row_offset(point.row)];
 }
 
 template <class t_base, class t_type>
@@ -190,7 +190,7 @@ t_type& t_basic_isometric_map<t_base, t_type>::get(t_level_map_point_2d const& p
 {
 	assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
 	assert(point.level >= 0 && point.level < m_levels);
-	return m_values[point.column + get_row_offset(point.row) + point.level * m_cell_count];
+	return m_values[point.column + this->get_row_offset(point.row) + point.level * this->m_cell_count];
 }
 
 template <class t_base, class t_type>
@@ -198,7 +198,7 @@ t_type const& t_basic_isometric_map<t_base, t_type>::get(t_level_map_point_2d co
 {
 	assert(point.row >= 0 && point.row < get_size() && point.column >= get_row_start( point.row ) && point.column < get_row_end( point.row ));
 	assert(point.level >= 0 && point.level < m_levels);
-	return m_values[point.column + get_row_offset(point.row) + point.level * m_cell_count];
+	return m_values[point.column + this->get_row_offset(point.row) + point.level * this->m_cell_count];
 }
 
 template <class t_base, class t_type>
@@ -224,7 +224,7 @@ void t_basic_isometric_map<t_base, t_type>::initialize(int size, int tile_height
 {
 	m_levels = levels;
 	t_base::initialize(size, tile_height);
-	m_values.resize(m_cell_count * levels, value);
+	m_values.resize(this->m_cell_count * levels, value);
 }
 
 template <class t_base, class t_type>
@@ -232,7 +232,7 @@ void t_basic_isometric_map<t_base, t_type>::initialize(int size, int tile_height
 {
 	m_levels = 1;
 	t_base::initialize(size, tile_height, view_size);
-	m_values.resize(m_cell_count, value);
+	m_values.resize(this->m_cell_count, value);
 }
 
 template <class t_base, class t_type>
@@ -240,7 +240,7 @@ void t_basic_isometric_map<t_base, t_type>::initialize(t_screen_point const& vie
 {
 	m_levels = 1;
 	t_base::initialize(view_size, tile_height);
-	m_values.resize(m_cell_count, value);
+	m_values.resize(this->m_cell_count, value);
 }
 
 template <class t_base, class t_type>

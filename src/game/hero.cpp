@@ -2831,8 +2831,8 @@ namespace
 template <class t_bonus>
 void subtract_temporary_bonuses(int (&bonuses)[k_stat_type_count], std::vector<t_bonus> const& temporary_bonuses)
 {
-	std::vector<t_bonus>::const_iterator end = temporary_bonuses.end();
-	std::vector<t_bonus>::const_iterator bonus = temporary_bonuses.begin();
+	typename std::vector<t_bonus>::const_iterator end = temporary_bonuses.end();
+	typename std::vector<t_bonus>::const_iterator bonus = temporary_bonuses.begin();
 
 	for (; bonus != end; ++bonus)
 	{

@@ -156,13 +156,13 @@ t_memory_bitmap<t_pixel>::t_memory_bitmap(int width, int height)
 template <class t_pixel>
 t_memory_bitmap<t_pixel>::~t_memory_bitmap()
 {
-	delete[] get_data_ptr();
+	delete[] this->get_data_ptr();
 }
 
 template <class t_pixel>
 void t_memory_bitmap<t_pixel>::init(int width, int height)
 {
-	t_pixel* data = get_data_ptr();
+	t_pixel* data = this->get_data_ptr();
 
 	delete[] data;
 	data = new t_pixel[width * height];

@@ -205,7 +205,7 @@ t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::t_overlay_adv_obje
 	t_overlay_adv_object_image_base const& other, t_image const& image)
 	: t_base(other), t_overlay_adv_object_image_base_base(other), m_image(image)
 {
-	std::vector<t_subimage>::const_iterator subimage;
+	typename std::vector<t_subimage>::const_iterator subimage;
 
 	m_subimage_vector.reserve(other.m_subimage_vector.size());
 	for (subimage = other.m_subimage_vector.begin(); subimage != other.m_subimage_vector.end(); subimage++)
@@ -262,7 +262,7 @@ void t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::build_subimag
 template <class t_base, class t_image, class t_subimage>
 t_screen_rect t_overlay_adv_object_image_base<t_base, t_image, t_subimage>::get_image_rect() const
 {
-	return get_rect();
+	return this->get_rect();
 }
 
 class t_overlay_adv_object_image_24

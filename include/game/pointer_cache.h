@@ -31,7 +31,7 @@ template <class t_type>
 t_ptr_cache_data<t_type>::t_ptr_cache_data(std::string const& name, t_resource_directory& directory)
 	: t_abstract_resource_cache_data<t_type>(name)
 {
-	find_resource(&directory);
+	this->find_resource(&directory);
 }
 
 template <class t_type>

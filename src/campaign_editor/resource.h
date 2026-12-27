@@ -12,10 +12,16 @@
 // Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
 // number can belong to controls of several dialogs.
 #define IDD_GATEWAY_PROPERTIES                       319
+#define IDD_DELETION_MARKER_PROPERTIES               320
+#define IDD_SIGN_PROPERTIES                          355
+#define IDD_PLACED_EVENT_TRIGGER_PROPERTIES          358
 
 #define IDC_NAME                                     1028
 #define IDC_RANDOM_NAME                              1182
 #define IDC_CUSTOM_NAME                              1183
+#define IDC_DELETION_MARKER_NAME                     1185
+#define IDC_EVENT_NAME                               1195
+#define IDC_MESSAGE                                  1251
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

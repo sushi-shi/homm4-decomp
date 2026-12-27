@@ -294,8 +294,23 @@ source = "src/campaign_editor/edit_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_deletion_marker"
+source = "src/campaign_editor/edit_deletion_marker.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "edit_gateway"
 source = "src/campaign_editor/edit_gateway.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_placed_event_trigger"
+source = "src/campaign_editor/edit_placed_event_trigger.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "edit_sign"
+source = "src/campaign_editor/edit_sign.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

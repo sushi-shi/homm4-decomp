@@ -44,6 +44,17 @@ function comes to stand where it belongs; it ends only if GameSpy's library is f
 list in hand, and four files of that library, whose functions stood in the list and were dropped, are unknown. Until then the choice
 among equal functions stays told, as in Heroes III.
 
+## The same link in the source branch
+
+The exact build of [the source branch](../tooling/clean-source.md) ends with this link, by the same code. What writes the copies
+of the objects, of the runtime's two libraries and of LINK is [homm4.core.exact_link](../../scripts/homm4/core/exact_link.py);
+`homm4 link --exact` calls it for `build/link/exact`, and the branch has the file as `tools/heroes4/exact_link.py`, called where its
+CMake build links the game. `homm4 clean` copies the four tables with the columns that the link reads. So a table made again here
+is the branch's table after the next `homm4 clean`, and the two links cannot differ in what they tell LINK.
+
+Checked on 27 December 2026 with the objects of the exact link of that day: the branch's own step wrote the same 243 copies, the
+same libraries and the same LINK, byte for byte, and a link through the branch's wrapper gave the same image.
+
 ## Its tables
 
 `config/exact` holds names and addresses, no code: `fold.tsv`, `checksum.tsv`, `order.tsv` and `mark.tsv`. All four are generated, and

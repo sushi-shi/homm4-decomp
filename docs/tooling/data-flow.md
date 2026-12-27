@@ -158,10 +158,10 @@ It reads the objects, too: ask right after the link.
 ```
  src/  include/  vendor/  docs/ --+
  the tables of the link ----------+--> clean ------------> build/clean/ --publish--> the branch source-complete-3.0
+ config/exact/*.tsv --------------+                             |
+ core/exact_link.py --------------+                       CMake, Ninja
  scripts/homm4/clean/project/ ----+                             |
-                                                          CMake, Ninja
-                                                                |
- objdiff/base/*.obj  link/heroes4.exe ----> clean --verify <----+--> build/clean-exact/
+ objdiff/base/*.obj  link/exact/heroes4.exe --> clean --verify <+--> build/clean-exact/
 ```
 
 What the cleanup reads, `homm4 debt`: one line for each kind of thing that a reconstruction leaves in the source and its authors

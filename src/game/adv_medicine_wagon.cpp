@@ -40,6 +40,10 @@ t_adv_medicine_wagon::t_adv_medicine_wagon(std::string const& model_name)
 {
 }
 
+// The army takes all potions of the wagon, and the wagon is gone. A player gets them into the
+// army and sees a dialog with their pictures and their names, the last two joined by the text
+// for "and"; the computer has each one handed out among its army and sees nothing. An army
+// without an owner leaves the wagon as it is.
 VA(0x00446b30, 0x9a6)
 void t_adv_medicine_wagon::activate_trigger(t_army* army, t_adv_map_point const& point, t_direction direction,
                                             t_adventure_frame* frame)

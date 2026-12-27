@@ -2329,6 +2329,11 @@ static t_external_string const k_town_mana_vortex_accepted("mana_vortex.accepted
 DATA_AT(0x00ad04b8)
 static t_external_string const k_town_mana_vortex_not_owner("mana_vortex.not_owner.town");
 
+// The mana vortex of the town was clicked. The reasons against it come in this order: it is
+// used up for some more days, the player cannot act now, the town is not the local player's,
+// neither the garrison nor the visiting army has anyone (then the building is only described),
+// they have no hero, or every hero has twice the maximum of spell points or more. Otherwise
+// the dialog offers the heroes below that mark, and if it is confirmed the vortex is used up.
 VA(0x008b9f40, 0x917)
 void t_town_window::mana_vortex(t_button* button)
 {

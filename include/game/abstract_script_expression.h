@@ -25,7 +25,7 @@ class t_abstract_script_expression_base : public t_counted_object
 {
 public:
 	typedef t_type   t_expression_type;
-	typedef t_result t_result_type;
+	typedef t_result t_result_type; // Chosen for the order, not proven: nobody uses the name
 
 	virtual ~t_abstract_script_expression_base()
 	{

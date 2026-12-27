@@ -1307,6 +1307,7 @@ std::string t_hero::get_possessive_pronoun() const
 
 DATA_AT(0x00abadc0)
 static t_external_string const k_him("him.hero");
+// Dead in retail (never used).
 DATA_AT(0x00abada8)
 static t_external_string const k_accusative_her("her.accusative.hero");
 

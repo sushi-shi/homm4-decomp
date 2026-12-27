@@ -1156,6 +1156,10 @@ void t_new_map_dialog::scenario_details(t_button* button)
 	set_columns();
 }
 
+// Sorts the list by one column. A second click on the same column turns the whole list round,
+// folders and all, and a third sorts it upwards again. The selected map, or without one the
+// map in the top line, is looked for again by the name of its file, and the list is scrolled
+// so that it stands in the line where it stood, as far as the end of the list allows.
 VA(0x007b71a0, 0x2f4)
 void t_new_map_dialog::sort_maps(t_button* button, t_sort_order order)
 {

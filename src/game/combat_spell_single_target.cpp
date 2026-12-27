@@ -1243,6 +1243,13 @@ public:
 t_combat_spell_registration<t_spell_fear> k_fear_registration(k_spell_fear);
 }
 
+// How much the computer wants the spell on a creature. Nothing for one that shoots, that has
+// the ability of no retaliation or of panic, or that is expected to last less than 2, and
+// nothing when casting is not worthwhile. Otherwise it takes the enemy that scores most by
+// half its average damage with its offense, divided by the time the creature needs to attack
+// it, but no more than the creature scores itself; this is halved for a summoned creature and
+// counts by the share of the living enemies that qualify. An enemy does not qualify if it is
+// stunned or frozen, if the fear cannot affect it, or if its reach is shorter.
 VA(0x00617ef0, 0x31e)
 double t_spell_fear::ai_weight(t_combat_creature const& target) const
 {

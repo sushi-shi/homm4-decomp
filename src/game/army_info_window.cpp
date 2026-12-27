@@ -82,6 +82,10 @@ t_army_info_window::t_army_info_window(t_creature_array* army, t_skill_mastery i
 	init(rect);
 }
 
+// The icons of the statistics, each at its layer on the background. The four for attack and
+// defense take their help from the block of the army screen, the others from the shared block;
+// morale and luck have windows of their own. Five places of 52 by 52 for skills follow, at
+// "skill_1" to "skill_5", and the frame for the skills comes over them last.
 VA(0x0053a7d0, 0x11da)
 void t_army_info_window::create_icons()
 {

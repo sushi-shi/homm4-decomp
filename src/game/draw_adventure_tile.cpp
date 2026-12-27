@@ -67,6 +67,11 @@ namespace
 	DATA_AT(0x00aba5ec)
 	t_local_pixel_mask_viewer g_pixel_mask_viewer;
 
+	// Blends the flat tile of a terrain into a composite tile through a mask of four bits a
+	// pixel, 15 covering what is there. The tile is the diamond drawn above the
+	// draw_adventure_tile that sends such a mask here, and a column is walked by its runs as
+	// there. The mask has two pixels in a byte, the low half first, and moves on through the
+	// transparent runs as well.
 	VA(0x00707550, 0x28d)
 	void draw_adventure_tile_4_bit_mask(t_adventure_tile_texture const& source, unsigned short const* palette,
 	                                    t_composite_tile_texture& dest, int start_column, int stop_column,
@@ -673,6 +678,11 @@ namespace
 		}
 	}
 
+	// Tints the left half of a tile on the map, the right half or both: every pixel becomes
+	// half the colour and half of what is there. The tile hangs between its four corners as
+	// drawn above the masked draw_adventure_tile onto a bitmap. A column of a half runs from
+	// the upper edge down to the lower one, is cut to clip_rect, and is left out if the lower
+	// edge is not below the upper one there.
 	VA(0x00709370, 0x3c1)
 	void shade_adventure_tile_helper(unsigned short color, t_abstract_bitmap<unsigned short>& bitmap, t_screen_point const& pos,
 	                                 t_screen_rect const& clip_rect, t_quad<int> const& heights, bool left, bool right)

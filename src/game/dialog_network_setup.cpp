@@ -274,6 +274,10 @@ t_screen_rect t_network_setup::find_rect(std::string const& name) const
 	return layer->get_rect();
 }
 
+// Shows a map that was chosen for a new game: its name, the two conditions, and one panel for
+// each colour that takes part, sorted by team. Every panel starts as a computer, so the seat of
+// the local player is given up too, and the panels that are left over are hidden. A map
+// without players hides them all.
 VA(0x006ddd20, 0x33c)
 void t_network_setup::set_map_header(t_map_header const& header)
 {

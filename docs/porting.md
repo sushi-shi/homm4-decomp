@@ -503,17 +503,46 @@ and decide something (candidates: the creatures of an area effect
 day in town.cpp, the visiting armies of the town window), and an order
 that does not depend on the host for those.
 
+### Numbers with a point
+
+The game's sources are compiled with `-ffp-eval-method=double`: a float
+expression is worked out in double and rounded where it is stored, as on
+the x87 of the original. Clang then also gives the expression the *type*
+double: `sizeof(a * b)` is 8 for two floats, and a template or an
+overloaded function sees a double. For a file or a message that would be
+eight bytes for four, without a word from the compiler. How it was looked
+for, by the compiler:
+
+- every source compiled twice without optimization, with
+  `-ffp-eval-method=double` and `=source`, and the functions of the two
+  sets of objects compared: they are the same, so no template and no
+  overloaded function is chosen differently (three calls of `maximum` and
+  `std::max` were, and say `<float>` since the first link);
+- the syntax tree of every source asked ([tools/float_types.cq](../tools/float_types.cq))
+  for `sizeof` of such an expression, for calls of a template made for
+  double, and for `<<` and `>>` with a number with a point: nothing in
+  the game's code but `pow(4.0, i)`.
+
+Floats go into files through `put<float>` and `get<float>` alone, seven
+times in three files, each with its type. So that it stays so,
+streambuf_operators.h deletes `put` for a double without a named type and
+`<<` and `>>` for every number with a point, and
+[tests/float_types.cpp](../tests/float_types.cpp) is compiled with the
+game's options in every build: it fails if a float expression is not a
+double, or if one of those calls compiles.
+
+The library differs too: Visual C++ 6.0 has `sqrt` for double only, the
+host's `<math.h>` also for float. `sqrt(float(x))` therefore took the
+float one in four places of hero.cpp and ai_value.cpp and says
+`sqrt(double(float(x)))` now. No other function of `<math.h>` is called
+with a float (the objects name the functions they call).
+
 ### Open
 
 - The browser build: 127 of 638 sources passed the syntax check with
   libc++ before `auto_ptr` went; the rest was that and what follows from
   it. Left: `binary_function` (adv_map_point.h), `std::bind2nd` (hero.cpp),
   and a new pass.
-- `-ffp-eval-method=double` gives a float expression the type `double`.
-  Three calls of `maximum` and `std::max` no longer compile and say
-  `<float>` (platform branch). To find: a float expression that goes to an
-  overloaded or templated function and silently takes the `double` one
-  (`put(stream, a * b)`, `stream << a * b`, `abs`, `minimum`).
 - The engine's float work (functions that return a float unrounded, float
   locals that the original kept in a register, numbers too large for an
   `int`) and its test of 26 kinds of expression come by a merge.

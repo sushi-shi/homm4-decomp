@@ -2038,7 +2038,7 @@ float t_hero::ai_value(t_creature_array const* army) const
 
 float t_hero::ai_value_including_dead() const
 {
-	return sqrt(float(ai_get_total_offense() * ai_get_total_defense())) * k_ai_creature_value_modifier;
+	return sqrt(double(float(ai_get_total_offense() * ai_get_total_defense()))) * k_ai_creature_value_modifier;
 }
 
 i32 t_hero::ai_get_total_defense() const

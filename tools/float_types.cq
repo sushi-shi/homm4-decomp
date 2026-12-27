@@ -1,0 +1,14 @@
+# Places where the type of a float expression decides something. In the game's build a float expression has the type
+# double (-ffp-eval-method=double), docs/porting.md, "Numbers with a point".
+#
+#   clang-query -p build/linux -f tools/float_types.cq src/game/*.cpp | grep -A3 -E '(src|include)/game/.*binds here'
+#
+# What it may print: calls of the library's own templates for a double (std::pow<double, int>). Anything that writes.
+set output diag
+set bind-root true
+# sizeof of an expression with a point that is no variable, member or element
+match unaryExprOrTypeTraitExpr(ofKind("UETT_SizeOf"), has(expr(hasType(realFloatingPointType()), unless(ignoringParenImpCasts(declRefExpr())), unless(ignoringParenImpCasts(memberExpr())), unless(ignoringParenImpCasts(arraySubscriptExpr())))))
+# a call of a template that was made for double
+match callExpr(callee(functionDecl(isTemplateInstantiation(), hasAnyTemplateArgument(refersToType(asString("double"))))))
+# << or >> with a number with a point on its right
+match cxxOperatorCallExpr(hasAnyOverloadedOperatorName("<<", ">>"), hasArgument(1, expr(hasType(realFloatingPointType()))))

@@ -1132,6 +1132,9 @@ void t_network_setup::remove_player(u32 id)
 		}
 	}
 	lock_free_panels(m_local_panel != 0);
+#if HOMM4_FIX_BUGS
+	update_begin_button();
+#endif
 }
 
 void t_network_setup::update_player_list()

@@ -109,7 +109,12 @@ bool t_suggest_retreat_done_listener::process_message(t_counted_ptr<t_network_me
 	case k_message_player_left:
 		if (get<u32>(*message) == m_player_id)
 		{
+#if HOMM4_FIX_BUGS
+			// Nobody is left to say yes, and the computer plays on for that side.
+			m_result = false;
+#else
 			m_result = true;
+#endif
 			m_done = true;
 		}
 		return false;
@@ -449,7 +454,9 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 
 	t_combat_creature_list const&          creatures = battlefield.get_data_cache().get_creature_interferes_with_list(target);
 	t_combat_creature_list::const_iterator iter;
-	int                                    remaining; // not set, see above
+	// Not set in the original, see above. The register held the address of the target there, and the engine says so: a
+	// newer compiler may take any number, or none, for a variable without a value.
+	int remaining = reinterpret_cast<int>(&target);
 
 	for (iter = creatures.begin(); iter != creatures.end(); iter++)
 	{

@@ -465,6 +465,11 @@ bool t_creature::preplacement(t_adventure_map& map, int pass, t_player* player)
 		return true;
 	if (player != 0)
 		return false;
+#if HOMM4_FIX_BUGS
+	// An army that waits for its hero comes here a second time.
+	if (pass != 0)
+		return false;
+#endif
 
 	int number = (m_number << 8) + m_fraction;
 

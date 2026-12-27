@@ -314,8 +314,13 @@ void run_full_army_dialog(t_player* player, t_adventure_frame* frame, t_creature
 			// Retail bug: the last condition lacks its `!`. After the answer of the other
 			// player a new army is made even if no creature is left for it, and after a
 			// failure only if one is left.
+#if HOMM4_FIX_BUGS
+			if (!army.write(*message) || !creatures.write(*message)
+			    || !get_network_manager()->send(player->get_network_id(), message) || !listener.wait_for_answer())
+#else
 			if (!army.write(*message) || !creatures.write(*message)
 			    || !get_network_manager()->send(player->get_network_id(), message) || listener.wait_for_answer())
+#endif
 				failed = true;
 			else if (!creatures.empty())
 				create_army(army, creatures);

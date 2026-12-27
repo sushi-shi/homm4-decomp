@@ -2435,8 +2435,13 @@ void t_adventure_map::unstamp_object(int object_id)
 			if (footprint.is_left_edge_blocked(point, height == 0))
 				tile->change_edge_block_count(false, height == 1, -1);
 		}
+#if HOMM4_FIX_BUGS
+		if (is_ramp && !footprint.is_edge_blocked(point, false, true))
+			tile->change_ramp_open_count(false, -1);
+#else
 		if (is_ramp && !footprint.is_edge_blocked(point, false, true))
 			tile->change_ramp_open_count(false, 1);
+#endif
 	}
 	point.row = size.row;
 	for (point.column = 0; point.column < size.column; point.column++)
@@ -2454,8 +2459,13 @@ void t_adventure_map::unstamp_object(int object_id)
 			if (footprint.is_right_edge_blocked(point, height == 0))
 				tile->change_edge_block_count(true, height == 1, -1);
 		}
+#if HOMM4_FIX_BUGS
+		if (is_ramp && !footprint.is_edge_blocked(point, true, true))
+			tile->change_ramp_open_count(true, -1);
+#else
 		if (is_ramp && !footprint.is_edge_blocked(point, true, true))
 			tile->change_ramp_open_count(true, 1);
+#endif
 	}
 }
 

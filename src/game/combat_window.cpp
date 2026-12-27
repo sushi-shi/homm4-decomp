@@ -2391,11 +2391,18 @@ void t_combat_window::retreat_click(t_button*)
 {
 	bool        is_defender = m_battlefield->get_acting_side();
 	std::string text;
+#if HOMM4_FIX_BUGS
+	t_counted_ptr<t_combat_window> self = this; // the window may close while the question stands
+#endif
 
 	if (m_battlefield->can_retreat(is_defender, &text))
 	{
 		if (yes_no_dialog(text, true))
 		{
+#if HOMM4_FIX_BUGS
+			if (!is_open())
+				return;
+#endif
 			net_send_retreat();
 			if (is_defender)
 				force_combat_termination(k_combat_result_defender_retreated);
@@ -2417,8 +2424,15 @@ void t_combat_window::surrender_click(t_button*)
 		ok_dialog(text);
 		return;
 	}
+#if HOMM4_FIX_BUGS
+	t_counted_ptr<t_combat_window> self = this; // the window may close while the question stands
+#endif
 	if (yes_no_dialog(text, true))
 	{
+#if HOMM4_FIX_BUGS
+		if (!is_open())
+			return;
+#endif
 		if (is_network_game() && !net_request_surrender())
 			return;
 		m_battlefield->surrender();

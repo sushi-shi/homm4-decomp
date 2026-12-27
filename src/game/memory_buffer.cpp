@@ -249,6 +249,10 @@ int t_memory_buffer::sync()
 // ring.
 int t_memory_buffer::underflow()
 {
+#if HOMM4_FIX_BUGS
+	if (m_current_block == m_blocks.end())
+		return traits_type::eof();
+#endif
 	m_current_block++;
 	if (m_current_block == m_blocks.end())
 		return traits_type::eof();

@@ -13,7 +13,7 @@ class t_viewed_list : public std::vector<t_type>
 	typedef std::vector<t_type> t_base;
 
 public:
-	typedef typename t_base::iterator iterator;
+	typedef typename std::vector<t_type>::iterator iterator;
 
 	t_viewed_list();
 	virtual ~t_viewed_list();
@@ -59,7 +59,7 @@ t_viewed_list<t_type>::~t_viewed_list()
 }
 
 template <class t_type>
-void t_viewed_list<t_type>::erase(typename t_viewed_list<t_type>::iterator position)
+void t_viewed_list<t_type>::erase(iterator position)
 {
 	int                                   index = position - this->begin();
 	std::vector<t_list_viewer*>::iterator i;
@@ -70,7 +70,7 @@ void t_viewed_list<t_type>::erase(typename t_viewed_list<t_type>::iterator posit
 }
 
 template <class t_type>
-void t_viewed_list<t_type>::insert(typename t_viewed_list<t_type>::iterator position, t_type const& value)
+void t_viewed_list<t_type>::insert(iterator position, t_type const& value)
 {
 	int                                   index = position - this->begin();
 	std::vector<t_list_viewer*>::iterator i;

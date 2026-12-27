@@ -330,7 +330,14 @@ void t_army_list_window::select_army(t_army* army)
 		if ((*m_armies)[i].get() == army)
 			break;
 	}
+#if HOMM4_FIX_BUGS
+	// An army that is not in the list leaves the list where it is.
+	if (i < 0)
+		;
+	else if (i < m_first_visible)
+#else
 	if (i < m_first_visible)
+#endif
 		set_first_visible(i);
 	else if (i >= m_first_visible + m_items.size())
 		set_first_visible(i - m_items.size() + 1);

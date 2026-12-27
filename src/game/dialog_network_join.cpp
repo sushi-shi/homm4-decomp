@@ -294,12 +294,24 @@ void t_network_join::lan_clicked(t_button* button)
 // one. Long messages, such as the game itself at the start, never become complete.
 void t_network_join::specific_ip_clicked(t_button* button)
 {
+#if HOMM4_FIX_BUGS
+	bool was_tcp_ip = m_is_tcp_ip;
+#endif
+
 	m_is_tcp_ip = true;
 
 	t_counted_ptr<t_network_direct_connect> dialog = new t_network_direct_connect(this);
 
+#if HOMM4_FIX_BUGS
+	if (!dialog->run_modal())
+	{
+		m_is_tcp_ip = was_tcp_ip;
+		return;
+	}
+#else
 	if (!dialog->run_modal())
 		return;
+#endif
 	try
 	{
 		m_address.reset(new t_network_address(k_network_protocol_tcp_ip));
@@ -323,6 +335,9 @@ void t_network_join::enumerate_servers()
 	if (m_address.get() == 0)
 		return;
 	m_servers.clear();
+#if HOMM4_FIX_BUGS
+	m_selected_id = 0;
+#endif
 	m_scrollbar->set_visible(false);
 	show_servers(1);
 

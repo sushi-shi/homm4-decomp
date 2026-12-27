@@ -183,6 +183,13 @@ void t_sanctuary::left_double_click(t_mouse_event const& event, t_adventure_fram
 		return;
 	if (empty())
 		return;
+#if HOMM4_FIX_BUGS
+	if (frame != 0 && !frame->can_act())
+	{
+		ok_dialog(frame->get_cannot_act_text(), true, "", true);
+		return;
+	}
+#endif
 	if (!yes_no_dialog(get_text("exit"), false, false))
 		return;
 	dump_visitors();

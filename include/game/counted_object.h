@@ -28,15 +28,15 @@ public:
 private:
 	friend class t_counted_ptr_base;
 
-	// Both may be called for a null pointer.
+	// The pointer asks whether it is null before it calls these: the original asked `this` here, which a newer compiler
+	// may take for never null.
 	void add_reference() const
 	{
-		if (this != 0)
-			m_reference_count++;
+		m_reference_count++;
 	}
 	void remove_reference() const
 	{
-		if (this && --m_reference_count == 0)
+		if (--m_reference_count == 0)
 			delete this;
 	}
 

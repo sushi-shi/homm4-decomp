@@ -67,7 +67,12 @@ t_scenario_info_window::t_scenario_info_window(t_adventure_frame* frame, t_adven
 	set_text("map_difficulty_text", k_text_map_difficulty, 0, true);
 	set_text("teams", k_text_teams, 0, true);
 
+#if HOMM4_FIX_BUGS
+	// During the turn of somebody elsewhere the window is for the player at this computer.
+	t_player&      player = map->get_current_player().is_local() ? map->get_current_player() : map->get_local_player();
+#else
 	t_player&      player = map->get_current_player();
+#endif
 	t_text_window* text_window;
 
 	rect = m_bitmaps->find("victory_condition")->get_rect();

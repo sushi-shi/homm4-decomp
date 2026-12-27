@@ -2015,8 +2015,8 @@ bool write_events(std::streambuf& stream, std::vector<t_counted_ptr<t_event> > c
 {
 	put<unsigned short>(stream, events.size());
 
-	std::vector<t_counted_ptr<t_event> >::const_iterator end = events.end();
-	std::vector<t_counted_ptr<t_event> >::const_iterator event;
+	typename std::vector<t_counted_ptr<t_event> >::const_iterator end = events.end();
+	typename std::vector<t_counted_ptr<t_event> >::const_iterator event;
 
 	for (event = events.begin(); event != end; ++event)
 	{

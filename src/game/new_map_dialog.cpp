@@ -530,6 +530,14 @@ void t_new_map_item::set_columns(int name_width, int size_x, int players_x, int 
 	// they are those of the maps that stood there.
 	move_column(m_difficulty_window.get(), difficulty_x, column_width, true);
 	move_column(m_map_type_window.get(), map_type_x, column_width, true);
+#if HOMM4_FIX_BUGS
+	// The pictures of a line that is not shown stay hidden.
+	if (!m_button->is_visible())
+	{
+		m_difficulty_window->set_visible(false);
+		m_map_type_window->set_visible(false);
+	}
+#endif
 }
 
 extern t_external_string const k_text_parent_folder("parent_folder");
@@ -725,7 +733,11 @@ void t_new_map_dialog::create_controls()
 	m_sort_order = k_sort_map_type;
 	// Retail bug: this button stays pressed, unlike those of the other columns, so a second click
 	// does not turn the order round.
+#if HOMM4_FIX_BUGS
+	m_name_button = new t_toggle_button(point, m_grid.get(), false);
+#else
 	m_name_button = new t_toggle_button(point, m_grid.get(), true);
+#endif
 
 	t_text_window* title = new t_text_window(get_font(40), t_screen_rect(0, 0, layer->get_width() - 8, 44),
 	                                         m_name_button.get(), k_text_map_name, t_pixel_24(0, 0, 0));
@@ -1161,6 +1173,11 @@ void t_new_map_dialog::sort_maps(t_button* button, t_sort_order order)
 		std::sort(m_folder_entries.begin(), m_folder_entries.end(), t_sort_map_type());
 		break;
 	}
+#if HOMM4_FIX_BUGS
+	// The column that the player has chosen is that of the next folder, too.
+	if (button != 0)
+		m_sort_order = order;
+#endif
 	if (m_last_sort_order == order)
 	{
 		std::reverse(m_folder_entries.begin(), m_folder_entries.end());

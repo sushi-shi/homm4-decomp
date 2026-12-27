@@ -39,12 +39,16 @@ public:
 	{
 		return m_data.end();
 	}
-	std::pair<const_iterator, const_iterator> equal_range(t_key const& key) const;
+	// Names for the two results that are pairs: Visual C++ 6.0 takes no `typename` inside the pair where the function is
+	// defined.
+	typedef std::pair<const_iterator, const_iterator> t_const_range;
+	typedef std::pair<iterator, bool>                 t_insert_result;
+	t_const_range                             equal_range(t_key const& key) const;
 	iterator                                  erase(iterator first, iterator last);
 	iterator                                  erase(iterator position);
 	size_type                                 erase(t_key const& key);
 	const_iterator                            find(t_key const& key) const;
-	std::pair<iterator, bool>                 insert(t_key const& key);
+	t_insert_result                           insert(t_key const& key);
 	t_less                                    key_comp() const
 	{
 		return *this;
@@ -61,8 +65,7 @@ private:
 };
 
 template <class t_key, class t_less, class t_allocator>
-inline std::pair<typename t_vector_set<t_key, t_less, t_allocator>::const_iterator,
-                 typename t_vector_set<t_key, t_less, t_allocator>::const_iterator>
+inline typename t_vector_set<t_key, t_less, t_allocator>::t_const_range
 t_vector_set<t_key, t_less, t_allocator>::equal_range(t_key const& key) const
 {
 	return std::equal_range(begin(), end(), key, key_comp());
@@ -112,7 +115,7 @@ t_vector_set<t_key, t_less, t_allocator>::find(t_key const& key) const
 }
 
 template <class t_key, class t_less, class t_allocator>
-inline std::pair<typename t_vector_set<t_key, t_less, t_allocator>::iterator, bool>
+inline typename t_vector_set<t_key, t_less, t_allocator>::t_insert_result
 t_vector_set<t_key, t_less, t_allocator>::insert(t_key const& key)
 {
 	iterator i = lower_bound(key);

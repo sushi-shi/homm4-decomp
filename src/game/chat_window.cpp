@@ -401,7 +401,19 @@ bool t_chat_processor::process_message(t_counted_ptr<t_network_message> message)
 
 		bool is_whisper = false;
 
+#if HOMM4_FIX_BUGS
+		// A line from the setup ends here.
+		try
+		{
+			*message >> is_whisper;
+		}
+		catch (...)
+		{
+			is_whisper = false;
+		}
+#else
 		*message >> is_whisper;
+#endif
 
 		add_message(message->get_sender_id(), is_whisper, text);
 		return true;

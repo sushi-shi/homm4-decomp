@@ -2015,6 +2015,7 @@ rva	size	kind	name	unit	evidence
 0x1c1160	0x24a	function	?copy@std@@YIPAU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@1@PAU21@00@Z	-	body
 0x1c13b0	0x1ba	function	?copy@std@@YIPAU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@1@Vt_string_table_const_iterator@@0PAU21@@Z	-	body
 0x1c1570	0x20	function	_$E27	external_string	body
+0x1c2930	0x20	function	_$E212	focus_rect_static	body
 0x1c2950	0x7	function	??1t_footprint@@UAE@XZ	-	referent
 0x1c2960	0x73	function	?are_any_cells_flat@t_footprint@@UBE_NXZ	-	body
 0x1c29e0	0x73	function	?are_any_cells_impassable@t_footprint@@UBE_NXZ	-	body
@@ -3724,6 +3725,10 @@ rva	size	kind	name	unit	evidence
 0x276216	0x181	function	??0_Winit@std@@QAE@XZ	-	referent
 0x276397	0x43	function	??1_Winit@std@@QAE@XZ	-	referent
 0x2bf494	0x27	function	?Default@CWnd@@IAEJXZ	-	referent
+0x2c6ee5	0x40	function	?SelectClipRgn@CDC@@QAEHPAVCRgn@@@Z	-	referent
+0x2c6fa9	0x42	function	?IntersectClipRect@CDC@@QAEHPBUtagRECT@@@Z	-	referent
+0x2c7267	0x56	function	??0CClientDC@@QAE@PAVCWnd@@@Z	-	referent
+0x2c72d9	0x42	function	??1CClientDC@@UAE@XZ	-	referent
 0x31e0d4	0x0	data	__imp__CreateDIBSection@24	-	referent
 0x31e280	0x0	data	__imp__CreateEventA@16	-	referent
 0x31e284	0x0	data	__imp__WriteFile@20	-	referent
@@ -3740,8 +3745,12 @@ rva	size	kind	name	unit	evidence
 0x31e2d8	0x0	data	__imp__InitializeCriticalSection@4	-	referent
 0x31e58c	0x0	data	__imp__PeekMessageA@20	-	referent
 0x31e590	0x0	data	__imp__MsgWaitForMultipleObjects@20	-	referent
+0x31e5b8	0x0	data	__imp__GetUpdateRect@12	-	referent
 0x31e638	0x0	data	__imp__GetDC@4	-	referent
 0x31e63c	0x0	data	__imp__ReleaseDC@8	-	referent
+0x31e6a0	0x0	data	__imp__DrawFocusRect@8	-	referent
+0x31e6a8	0x0	data	__imp__GetClientRect@8	-	referent
+0x31e6b0	0x0	data	__imp__InvalidateRect@12	-	referent
 0x31e7ac	0x0	data	__imp__timeGetTime@0	-	referent
 0x31e84c	0x0	data	??_7t_animation_cache@@6B@	-	referent
 0x31e854	0x0	data	??_7?$t_conversion_cache_data@Vt_animation_24@@Vt_animation@@@@6Bt_abstract_resource_cache_base@@@	-	referent
@@ -3890,6 +3899,8 @@ rva	size	kind	name	unit	evidence
 0x33344c	0x0	data	??_7t_local_pixel_mask_viewer@?%c:\work\campaign_editor\draw_adventure_tile.cpp@@6B@	-	referent
 0x345688	0x0	data	??_7t_external_resource@@6B@	-	referent
 0x345698	0x0	data	??_7t_inflate_buffer@@6B@	-	referent
+0x345a40	0x0	data	?messageMap@t_focus_rect_static@@1UAFX_MSGMAP@@B	-	referent
+0x345a48	0x0	data	?_messageEntries@t_focus_rect_static@@0QBUAFX_MSGMAP_ENTRY@@B	-	referent
 0x345a98	0x0	data	_k_class_data	hero_class_properties	referent
 0x346098	0x0	data	_k_skill_count_penalty	hero_class_properties	referent
 0x3460ac	0x0	data	_k_spellcasters	hero_class_properties	referent

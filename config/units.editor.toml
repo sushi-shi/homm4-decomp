@@ -284,6 +284,11 @@ source = "src/game/external_string.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "focus_rect_static"
+source = "src/campaign_editor/focus_rect_static.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "footprint"
 source = "src/game/footprint.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

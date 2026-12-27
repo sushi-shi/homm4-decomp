@@ -21,8 +21,7 @@ of the mutexes (`syswin32.c`). Every comment and every declaration is ours.
 
 ## What is exact
 
-140 of the 141 functions that the program has of SmartHeap, and all of its data: `.data`, `.rdata` and `.bss` of the 18 objects
-have the original's contents and order.
+All 141 functions that the program has of SmartHeap, and all of its data: `.data`, `.rdata` and `.bss` of the 18 objects have the original's contents and order.
 
 | # | File | Functions | Exact | Dropped, in the source | Dropped, only named | What it does |
 |--:|---|--:|--:|--:|--:|---|
@@ -38,47 +37,32 @@ have the original's contents and order.
 | 10 to 12 | `defsizfs.c`, `defpagsz.c`, `defflags.c` | | | | | one default each of the default pool |
 | 13 | `task.c` | 4 | 4 | | 4 | the pools of the program and the threads that report an error |
 | 14 | `error.c` | 5 | 5 | | 1 | the error handler |
-| 15 | `region.c` | 20 | 19 | | 5 | the memory that comes from Windows, cut into segments |
+| 15 | `region.c` | 20 | 20 | | 5 | the memory that comes from Windows, cut into segments |
 | 16 | `shnewhnd.cpp` | 1 | 1 | | | the handler of operator new |
 | 17 | `check.c` | 9 | 9 | | | looks for damage in a pool and around a block |
 | 18 | `iowinapi.c` | 1 | 1 | | | the message box of an error |
-| | | 141 | 140 | 11 | 33 | |
+| | | 141 | 141 | 11 | 33 | |
 
 "Exact" is: the section of the function has the program's bytes but for the fields that LINK fills in.
 `homm4 build --fast heap` and so on compare them, and `homm4 link-diff` shows that the fields lead to the right places.
 
-### What is not exact
+### Exact, but not proven
 
-For one function `homm4 link` puts the bytes of the original into the object, 624 of them, and says so each time. They are the
-only bytes of SmartHeap that still come out of the original program.
+The bytes prove what a function does, and seldom how its author wrote it. For two functions the spelling took thousands of trials, so
+here is what is known of them:
 
-`_shi_sysAllocPool1` (`region.c`): the program has `ring` in a register and the rounded length in the frame, ours the other way
-round. The statements are most likely right. Version 6.02 of the library has the same function and was compiled with Visual C++ 6. Our
-text, compiled with Visual C++ 6, gives its code byte for byte, but for the limit on a pool's memory that 6.02 added. What is left in
-6.01 is a decision of the 1997 compiler.
+- **`_shi_sysAllocPool1`** (`region.c`) finds a free segment and cuts off what is too much. The compiler gives a register to the value
+  that counts most, and `ring` and the rounded length are close. The length loses a little for every block of code that it only lives
+  through. So it takes all of these together to get the original's registers: the call that gives memory back has a variable for its
+  answer, a missing extent is grown in a `? :`, the length is rounded a second time inside of `min`, and what was committed is read
+  into two variables. The first three are ordinary code. The two variables, `kept` and `committed`, are chosen for the match.
+- **Version 6.02** has the same function, compiled with Visual C++ 6. There the segment is read first, then what is committed of it,
+  and both are written plainly; with these three lines our text gives 6.02's code byte for byte, but for the limit on a pool's
+  memory that 6.02 added. In 6.01 what is committed is read first. None of 3,744 texts that begin with the segment gives its code.
+- **`_shi_initPageHeaders`** (`heap.c`) depends on [the number of declarations](#the-number-of-declarations) in front of it.
 
-What 6.02 proves, so it must stay: the segment is read first, then what is committed of it and the size (either order), then the
-lesser of the two. What is committed first of all gives 70 differences there.
-
-Tried without a hit, so that nobody tries it twice:
-
-- 0 to 512 more declarations in front of the function, in steps of 16 (see [the number of
-  declarations](#the-number-of-declarations)); every switch of the compiler; the file as C++;
-- the rounded length in the parameter `size`, `needed` in a statement of its own, 40 orders of the locals, the first extent looked at
-  in front of the loop, `unsigned int` for `unsigned long` in every local and field, 30 spellings of the rounding, the search as a
-  function of its own, and about 39,000 combinations of the spellings that 6.02 allows and of others;
-- what a macro of a debug build may leave behind: tests with an empty body, values that nobody reads, `do ... while (0)`, unused labels,
-  at eleven places. The compiler drops all of it before it gives out the registers.
-
-Two things give `ring` the register, and neither can be the source: a rounded length with two uses fewer between the growth of the
-pool and the next call, and a copy `first = ring` inside of the loop. With the copy all but four instructions are those of the
-program, and two of the four are there because of the copy. So the two values are close, and the program's compiler saw a little less
-of the one or a little more of the other. One more test behind the rounding does it, too, but its code stays.
-
-What made `_shi_resizeVar` exact may help with it: the structure, not the spelling. The part that makes a block shorter jumps
-into the middle of the part that makes it longer (`goto split`), the segment is a local that each part sets for itself, and what
-is left is computed in the comparison with the least that may be left. Only then does the compiler read that limit into a
-register first.
+What a macro of a debug build may leave behind has no effect on either: tests with an empty body, values that nobody reads,
+`do ... while (0)`, unused labels. The compiler drops all of it before it gives out the registers.
 
 ## What is dropped
 
@@ -123,7 +107,7 @@ Why these ten and not all:
 
   | Flags | Not exact | |
   |---|--:|---|
-  | `/Ox /Gy /MT` | 4 | the four above |
+  | `/Ox /Gy /MT` | 4 | the four that were open then |
   | `/O2 /MT` | 4 | the code is the same: `/O2` is `/Ox /Gy /Gf`. But with `/Gf` the two texts of `error.c` stand the other way round in the object, and the program has them as without it |
   | `/Ox /Gy /ML`, or no library named | 4 | the code does not show which static C library was named. `/MT` is chosen: it is the game's |
   | `/Ox /Gy /MD` | 8 | |

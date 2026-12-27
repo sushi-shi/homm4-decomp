@@ -67,15 +67,13 @@ executable has between our pieces, for example another row of a table:
 
 The link, `homm4 link`. It takes the objects of the last build, compiles nothing, and sorts what LINK does not find by its cause.
 LINK runs on Microsoft's MSVCRT.DLL, because its qsort decides the order of the imports and which of several equal functions stays.
-SmartHeap comes from our source in `vendor/smartheap-6.01`: LIB makes `haw32m.lib` of its 18 objects as the compiler wrote them.
-Only for a function that is not exact `homm4.build.rebuilt` puts the original's bytes into the object, and the one object of Miles
-gets the signature of its maker's compiler (both from `stand-ins.tsv`). The command prints how many bytes that is, and which functions:
+SmartHeap comes from our source in `vendor/smartheap-6.01`: LIB makes `haw32m.lib` of its 18 objects as the compiler wrote them. The
+one object of Miles gets the signature of its maker's compiler (`vendor-objects.tsv`). No byte comes out of the original:
 
 ```
  objdiff/base/  link-order.tsv --------------------------+
- objdiff/base/, SmartHeap's units  ------------+         |
- smartheap.tsv  gen/symbol_names.tsv ----------+         |
- gen/link_view.exe  relocs.tsv  stand-ins.tsv -+         |
+ objdiff/base/, SmartHeap and Miles -----------+         |
+ vendor-objects.tsv ---------------------------+         |
  retail/imports/*.c --> CL --> LINK /IMPLIB ---+--> *.lib +--> LINK --> link/heroes4.exe  link/heroes4.map
                                                          |                  |
  src/game/gamespy_*.c, smart_heap*.c --> link/*.obj -----+                  |
@@ -131,7 +129,7 @@ the address that its names have in the original, translates the addresses in it,
 file, header and resources included (`homm4.build.laid`; the data in `homm4.build.in_order`). What is not equal then does not come from
 the order, and it has a cause: a function that is not exact, another of several equal functions, a mark in the type information, the
 order of the imports. .bss has no bytes to compare, but a variable that is missing or too small leaves a gap there. It also says where
-each byte of the file comes from, because what is cut out of the original for a stand-in proves nothing. The one number stands last.
+each byte of the file comes from. The one number stands last.
 
 ```
  link\/heroes4.exe  .map  .rsp  objdiff\/base\/*.obj  *.lib --> sections, sizes, alignments, header, resources ---+

@@ -23,7 +23,7 @@ between its neighbours, if it fills it to the byte.
     contents    everything else. It is a mistake of ours, also where the function itself is exact: the table of its exception
                 handlers shows the order of two equal cleanups, and so which of two branches the source has first
 
-The libraries' objects are laid, too. What is cut out of the original counts for nothing (config/retail/stand-ins.tsv).
+The libraries' objects are laid, too.
 """
 from __future__ import annotations
 
@@ -97,7 +97,6 @@ class InOrder:
         self.place()
         self.read_objects(objects, folder)
         self.findings: list[Finding] = []
-        self.cut = [(part.start, part.end) for parts in vendor.originals().values() for part in parts]
         self.shuffled = self.check_imports()
         self.rows = self.lay()
         self.check()
@@ -296,8 +295,6 @@ class InOrder:
     def between(self, section: str, end: int, after: int, part: Part, next_: Part) -> None:
         """What stands between two parts there."""
         wanted = round_up(end, next_.align)
-        if any(low < after and end < high for low, high in self.cut):
-            return
         if wanted == after and (section == ".bss" or not any(self.theirs.read(end, after - end))):
             return
         if (here := self.as_ours(end, after, part, next_, section)) is not None:

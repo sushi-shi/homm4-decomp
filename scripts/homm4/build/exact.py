@@ -10,7 +10,7 @@ Structure that is recovered goes into the source and shortens them; a line that 
         |  LINK merges, lays out, pads and fills in the addresses
     build/link/exact/heroes4.exe     `homm4 link-diff --image build/link/exact` compares it with the original
 
-This step takes no byte from the original; the stand-ins for SmartHeap and Miles that `homm4 link` cuts out of it are in both images.
+This step takes no byte from the original.
 What the copies have otherwise is only in the tables of the objects:
 
     fold        LINK keeps one of several equal functions: the first one of a list that it sorts by length and number of relocations.

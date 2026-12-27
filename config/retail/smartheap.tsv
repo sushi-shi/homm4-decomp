@@ -4,7 +4,7 @@
 # 6.00.3 and 6.01.3, from the debugging DLL HA312W32.DLL, and from the decompilation of LEGO Island, which was linked with an older
 # library. Names, lengths and counts only: nothing here is the vendor's code or text.
 #
-# object, unit   the number in stand-ins.tsv and the object's name. No library has an object like shi_new, a name of ours.
+# object, unit   the number in vendor-objects.tsv and the object's name. No library has an object like shi_new, a name of ours.
 # position       in the object, the dropped ones counted in. 5.0 and 1996 keep the order that the program shows.
 # name           `-`: the vendor's name is not known
 # rva            `-`: LINK dropped the function. The length and the relocations of the others are in functions.tsv and relocs.tsv.

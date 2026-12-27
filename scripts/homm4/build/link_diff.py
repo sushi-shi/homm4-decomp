@@ -57,7 +57,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 from homm4 import model
-from homm4.build import merged, vendor
+from homm4.build import merged
 from homm4.build.beside import EQUAL, UNKNOWN, Beside
 from homm4.build.causes import Causes
 from homm4.build.laid import Laid
@@ -230,9 +230,7 @@ def whole(images: Images) -> None:
         f"{product}/{build} {rich[0].get((product, build), 0)} there {rich[1].get((product, build), 0)} here"
         for product, build in sorted(rich[0].keys() | rich[1].keys())
         if rich[0].get((product, build)) != rich[1].get((product, build))) or "the same"))
-    cut = sum(end - start for rows in vendor.cut_out().values() for start, end in rows)
-    print(f"[link-diff] stand-ins, not recovered: {cut:,} bytes "
-          f"cut out of the original ({tables.STAND_INS.name}); C files stand for GameSpy's library (docs/cleanup/levers.md)")
+    print("[link-diff] C files stand for GameSpy's library (docs/cleanup/levers.md)")
     for gap in tables.gaps():
         print(f"[link-diff] known gap: {gap.section} {gap.start + theirs.base:#x}, {gap.end - gap.start:,} bytes between "
               f"{gap.before} and {gap.after}: {gap.conclusion}")
@@ -265,12 +263,11 @@ def main(argv: list[str] | None = None) -> int:
         if kept and options.image.resolve() != (FOLDER / "exact").resolve():
             raise SystemExit("[link-diff] --write is for the last `homm4 link` and the last `homm4 link --exact`")
         sections = {name: (row[EQUAL], row[UNKNOWN]) for name, row in Beside(images).measure().items() if name != ".rsrc"}
-        state = link_state.measure(images.theirs, images.ours, sections, vendor.cut_out())
+        state = link_state.measure(images.theirs, images.ours, sections)
         link_state.write(state, link_state.EXACT if kept else link_state.STATE)
         for part in state.parts:
             print(f"[link-diff] {part.name:<10} {part.same:>9,} of {part.bytes:>9,} bytes are the original's"
-                  + (f"; beside each other by name {part.beside:,}, unknown {part.unknown:,}" if part.beside else "")
-                  + (f"; {part.cut:,} cut out of it" if part.cut else ""))
+                  + (f"; beside each other by name {part.beside:,}, unknown {part.unknown:,}" if part.beside else ""))
         return 0
     if options.beside:
         for line in Beside(images).lines():

@@ -18,7 +18,7 @@ UNIT_NAMES = RETAIL / "unit-names.tsv"
 FOLDS = RETAIL / "folds.tsv"
 BY_HAND = RETAIL / "names.tsv"
 SMARTHEAP = RETAIL / "smartheap.tsv"
-STAND_INS = RETAIL / "stand-ins.tsv"
+VENDOR_OBJECTS = RETAIL / "vendor-objects.tsv"
 GAPS = RETAIL / "gaps.tsv"
 SYMBOLS = ROOT / "config/symbols"
 CHANGED = ROOT / "config/reviews/debug_map.tsv"
@@ -157,12 +157,18 @@ def library_units(library: str) -> dict[str, int | None]:
     """The units of haw32m (SmartHeap) or mss32 (Miles) in the order in which LINK loaded their objects, and where the code of each
     begins: None if it is all data. Those have no place in link-order.tsv."""
     found: dict[str, int | None] = {}
-    for row in tsv.read(STAND_INS):
+    for row in tsv.read(VENDOR_OBJECTS):
         if row["library"] == library:
             found.setdefault(row["unit"], None)
             if row["section"] == ".text":
                 found[row["unit"]] = int(row["start"], 16)
     return found
+
+
+def signature(library: str) -> tuple[int, int] | None:
+    """Which compiler signed the objects of haw32m or mss32, as @comp.id says it: product and build."""
+    signed, = {row["compiler"] for row in tsv.read(VENDOR_OBJECTS) if row["library"] == library}
+    return None if signed == "-" else tuple(map(int, signed.split("/")))
 
 
 def vendor_units() -> dict[str, int | None]:

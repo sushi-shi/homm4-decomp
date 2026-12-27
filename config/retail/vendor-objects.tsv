@@ -1,6 +1,5 @@
-# The objects of two vendors' libraries, which we do not have, by the ranges that the program kept of them. `unit` is our source in
-# vendor/smartheap-6.01 and vendor/miles-6.1c, and `homm4 link` cuts out of the executable only those of its functions that are not
-# exact (homm4.build.rebuilt).
+# The objects of two vendors' libraries, by the ranges that the program kept of them. `unit` is our source in vendor/smartheap-6.01
+# and vendor/miles-6.1c.
 # `compiler` is what @comp.id says, from the Rich header: product/build, `-` for an object without one.
 # SmartHeap has 18 objects, by the Rich header. Which functions stand in one is known from other versions of the library
 # (docs/reference/linked-objects.md); smartheap.tsv has them one by one, with those that LINK dropped.

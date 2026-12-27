@@ -3,11 +3,18 @@
     config/retail/imports/*.c, *.def   Bink and Miles: only the DLLs hold code
         --> build/link/binkw32.lib, mss32.lib       import libraries, written by LINK
     vendor/smartheap-6.01              SmartHeap, reconstructed
-        --> build/link/haw32m.lib                   homm4.build.rebuilt: what is not exact is cut out of the executable
+        --> build/link/haw32m.lib                   by LIB
     vendor/miles-6.1c/cleanup.c        the one object of Miles that is no import, reconstructed
-        --> build/link/mss32.lib                    homm4.build.rebuilt, too
+        --> build/link/mss32.lib                    behind the imports
 
 The libraries of DirectX 8.0 are the SDK's own.
+
+An object may say which compiler made it, in the symbol @comp.id, and LINK counts these numbers in the program's Rich header. Miles'
+one object came from the compiler of the Processor Pack. Ours writes the same code, so the object gets the maker's number and nothing
+else of it changes:
+
+    cleanup.c  --CL-->  mss_cleanup.obj   @comp.id 10/8966   | .text MSS_auto_cleanup | .text MSS_cleanup |
+                        in mss32.lib      @comp.id 48/9044   | .text MSS_auto_cleanup | .text MSS_cleanup |
 
 GameSpy's library is another case. Of three files the program has only the data, which our C files hold. The functions are in
 config/retail/gamespy.tsv, all of them dropped, and homm4.core.placeholders puts them behind the data:
@@ -27,12 +34,10 @@ objects, 22 of LINK 6.00.8447: 2 + 13 of Bink, 2 + 4 of Miles, and one more impo
 from __future__ import annotations
 
 import shutil
-from collections import defaultdict
 from pathlib import Path
 
-from homm4.build import rebuilt, stand_ins
-from homm4.build.stand_ins import Range
-from homm4.core import tables, wine
+from homm4.compile import cc
+from homm4.core import coff, tables, wine
 from homm4.core.project import SPEC, directx, toolchain
 
 IMPORTS = tables.RETAIL / "imports"
@@ -52,33 +57,30 @@ def import_library(dll: str, folder: Path) -> Path:
     return made
 
 
-def originals() -> dict[str, list[Range]]:
-    """Library -> what of it is cut out of the executable."""
-    return {library: [part for one in rebuilt.objects(library) for part in one.cut] for library in stand_ins.ranges()}
-
-
-def cut_out() -> dict[str, list[tuple[int, int]]]:
-    """Section -> the ranges of the executable that ours has from there: nothing of them is recovered, no figure may count them."""
-    found = defaultdict(list)
-    for part in (part for parts in originals().values() for part in parts):
-        if part.section not in (".bss", "common"):
-            found[part.section].append((part.start, part.end))
+def objects(library: str) -> dict[str, bytes]:
+    """The objects of haw32m or mss32 that we compile, in the maker's order, with the signature of the maker's compiler."""
+    found, compiler = {}, tables.signature(library)
+    for unit in tables.library_units(library):
+        path = cc.BASE / f"{unit}.obj"
+        if not path.is_file():
+            raise SystemExit(f"[link] {path} is missing: homm4 build --fast {unit}")
+        object_ = coff.Coff.read(path)
+        found[path.name] = object_.write() if coff.sign(object_, compiler) else path.read_bytes()
     return found
 
 
-def libraries(folder: Path) -> dict[str, int]:
-    """Write every library into `folder`; name -> how many of its bytes are the original's own."""
-    imports, own = {dll.partition(".")[0]: import_library(dll, folder) for dll in DLLS}, {}
+def libraries(folder: Path) -> list[str]:
+    """Write every library into `folder`: their names."""
+    imports = {dll.partition(".")[0]: import_library(dll, folder) for dll in DLLS}
     for library, made in imports.items():
         shutil.copyfile(made, folder / f"{library}.lib")
-    for library, parts in originals().items():
-        own[library] = sum(part.end - part.start for part in parts if part.section not in (".bss", "common"))
-        objects = {one.file: one.data for one in rebuilt.objects(library)}
-        for file, data in objects.items():
+    for library in ("mss32", "haw32m"):
+        compiled = objects(library)
+        for file, data in compiled.items():
             (folder / file).write_bytes(data)
         both = [wine.windows(imports[library])] if library in imports else []
-        wine.tool("lib.exe", [f"/out:{library}.lib", *both, *objects], folder / f"{library}.lib")
-    return {library: own.get(library, 0) for library in (*imports, *own)}
+        wine.tool("lib.exe", [f"/out:{library}.lib", *both, *compiled], folder / f"{library}.lib")
+    return [*imports, "haw32m"]
 
 
 def places() -> list[Path]:

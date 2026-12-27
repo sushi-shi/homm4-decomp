@@ -45,7 +45,7 @@ Facts, each stored once. `build/` is made from them and from the source.
 | `retail/gamespy.tsv` | the functions of three files of GameSpy's library, all dropped by LINK: `object position name state length relocs refers_to` | hand, measured on the published kit |
 | `retail/folds.tsv` | further names of functions that the linker folded, with the reason | hand |
 | `retail/imports/*.c`, `*.def` | the exports of the DLLs of Bink and Miles as empty functions: LINK makes the import libraries from them | from the two DLLs of the game |
-| `retail/stand-ins.tsv` | the ranges of SmartHeap's 18 objects, with the unit of our source for each, and of one object of Miles | hand |
+| `retail/vendor-objects.tsv` | the ranges of SmartHeap's 18 objects, with the unit of our source for each, and of one object of Miles | hand |
 | `retail/bss-order.tsv` | the variables of each unit in the order that they have in `.bss` of the programs without a precompiled header, each by its address in Complete: `unit program namespace variables`; read by `homm4 name-guess` | a script, from the pairs of the functions |
 | `retail/gaps.tsv` | data of the executable for which our source has no variable: `section start end before after read conclusion` | hand |
 | `retail/second-pairs.tsv` | functions of the Chinese edition whose pair the two programs do not tell by themselves: `rva there what` | hand |

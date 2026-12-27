@@ -22,7 +22,6 @@ from heroes4.pe import Pe
 from heroes4.project import ROOT
 
 EDITS = ROOT / "cmake/post-link-edits.tsv"
-NOT_EXACT = ROOT / "cmake/not-exact.tsv"
 
 
 def edits(before: str, after: str) -> list[tuple[int, bytes, bytes]]:
@@ -64,8 +63,6 @@ def report(original: Pe, built: Pe) -> bool:
         print(f"{name:12}{same:>12,}{size:>12,}{100 * same / size:>10.2f}%")
     if theirs == built.data:
         print("The file is identical to what the original linker wrote.")
-        for row in tsv.read(NOT_EXACT) if NOT_EXACT.is_file() else ():
-            print(f"{row['size']} bytes of it came out of your executable: {row['name']} of SmartHeap, whose source is not exact yet.")
         return True
     print("Each byte is compared with the one at the same place, so one function of another length moves all that follow.")
     return False

@@ -129,9 +129,8 @@ def anchor(title: str) -> str:
 CLAIMS = {
     "Every function compiles": lambda: all(readme.exact(row.cur) for row in ledger.read().values()),
     "**Two blocks of ours**": lambda: [row.name for row in levers.rows() if row.address and row.exact] == ["do_turn"],
-    # The exact link is the original but for what it cuts out of it, which no comparison of ours counts.
     "wrote it, byte for byte": lambda: (state := link_state.read(link_state.EXACT)) is not None
-    and state.parts[-1].same + state.parts[-1].cut == state.parts[-1].bytes,
+    and state.parts[-1].same == state.parts[-1].bytes,
 }
 
 

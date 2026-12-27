@@ -63,8 +63,7 @@ from our source, which goes over without its claims like the game's (`RECONSTRUC
 [source.py](../../scripts/homm4/clean/source.py)); SmartHeap gets [a page of its own](../../scripts/homm4/clean/project/vendor/smartheap-6.01/README.md)
 there. In the usual build the game's compiler takes both. The exact build has the compiler of each library: `heroes4_compiler()` in
 `cmake/heroes4.cmake` names it, and `cmake/vc6-wine.py` puts it on drive C: under the name that it has with us, since the folder of
-the headers is a part of what it reads. A function of SmartHeap that is not exact yet comes out of the reader's executable
-(`cmake/not-exact.tsv`, by the same [not_exact.py](../../scripts/homm4/core/not_exact.py) as in `homm4 link`). Miles' object gets the signature of the maker's compiler (`heroes4_sign()`), as `homm4 link`
+the headers is a part of what it reads. Miles' object gets the signature of the maker's compiler (`heroes4_sign()`), as `homm4 link`
 writes it.
 
 The dropped functions of GameSpy go into the objects of three C files right after the compiler, in `cmake/vc6-wine.py`. Both branches use

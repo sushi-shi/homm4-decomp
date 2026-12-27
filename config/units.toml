@@ -1,6 +1,6 @@
 # The units that have source: which file, which compiler, which flags.
 # Every other unit of config/retail/link-order.tsv has a target only.
-# Those of SmartHeap that hold only data have no place in that table, which goes by .text: config/retail/stand-ins.tsv has them.
+# Those of SmartHeap that hold only data have no place in that table, which goes by .text: config/retail/vendor-objects.tsv has them.
 
 [build]
 includes = ["include/game", "include", "vendor/zlib-1.1.3", "vendor/bink-1.0j/include", "vendor/miles-6.1c/include"]
@@ -84,8 +84,8 @@ smartheap_ox_gy_mt = [
   "/MT",
 ]
 
-# The one object of Miles in the program. Its maker had the compiler of the Processor Pack (config/retail/stand-ins.tsv, `compiler`);
-# ours writes the same code, and homm4.build.rebuilt puts the number of the maker's into the copy that LINK gets.
+# The one object of Miles in the program. Its maker had the compiler of the Processor Pack (config/retail/vendor-objects.tsv, `compiler`);
+# ours writes the same code, and homm4.build.vendor puts the number of the maker's into the copy that LINK gets.
 miles_o2_mt = [
   "/nologo",
   "/c",

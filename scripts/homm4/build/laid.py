@@ -25,7 +25,6 @@ Each byte of the file has one source, and the sums are printed:
     laid        ours, from an object, a library, the header or the resources, with its addresses translated
     filler      LINK's between two sections, and zeros behind the last one
     contents    ours, but no name leads there: it was looked for between its neighbours and has the original's bytes
-    cut out     the original's own, for a stand-in (config/retail/stand-ins.tsv). It proves nothing
 
 A section of .text without a name goes into a gap of its length between the things of its unit, whatever it contains: the cleanups of a
 function that is not exact. Two things are not decided, and they are counted by themselves: an address of a function that LINK merged in
@@ -46,8 +45,8 @@ from homm4.match import link_state
 FILLER = 0xCC                           # LINK's between two sections of .text
 FIRST = 0x1000                          # the RVA of the first section, and the length of the header in the file
 #: Where a byte of the file comes from.
-LAID, CONTENTS, CUT = 1, 2, 3           # 0 is filler
-SOURCES = {LAID: "laid", 0: "filler", CONTENTS: "contents", CUT: "cut out"}
+LAID, CONTENTS = 1, 2                   # 0 is filler
+SOURCES = {LAID: "laid", 0: "filler", CONTENTS: "contents"}
 JUMP = b"\xff\x25"                      # what a DLL's import library has for a function: jmp dword ptr [slot]
 #: The fields of the optional header that follow from the sections: offset, size, name. Behind them come the directories, then the
 #: sections, each with its length in memory, its address, its length in the file, and its place there.
@@ -243,8 +242,6 @@ class Laid:
         for here, there, end in self.data.shuffled_tables:
             self.findings.append(Finding("imports", there, end - there, "-", "the tables of the DLLs whose functions have another order"))
             self.write(file, there, self.ours.read(here, end - there), LAID)
-        for low, high in self.data.cut:
-            self.write(file, low, self.theirs.read(low, high - low), CUT)
         return file
 
     def write(self, file: bytearray, there: int, data: bytes, source: int) -> None:

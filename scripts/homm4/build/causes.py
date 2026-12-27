@@ -36,7 +36,6 @@ from collections import defaultdict
 from collections.abc import Iterator
 from typing import NamedTuple
 
-from homm4.build import vendor
 from homm4.build.beside import DIFFERENT, EQUAL, UNKNOWN, Beside, Piece
 from homm4.build.steps import Walk
 from homm4.census.link_order import in_order
@@ -73,7 +72,6 @@ class Hole(NamedTuple):
 class Causes:
     def __init__(self, beside: Beside):
         self.beside, self.theirs, self.ours = beside, beside.theirs, beside.ours
-        self.cut = sorted(part for name, parts in vendor.cut_out().items() for part in parts if name in SECTIONS)
         self.cleanups: dict[int, list[tuple[int, int]]] = defaultdict(list)     # function -> (address, size)
         for row in tsv.read(FUNCLETS):
             self.cleanups[int(row["owner"], 16)].append((int(row["rva"], 16), int(row["size"], 16)))
@@ -82,18 +80,15 @@ class Causes:
         self.symbols, self.libraries = [symbol.rva for symbol in symbols], [
             symbol.library != "-" or symbol.object == "<common>" and symbol.name.startswith("_") for symbol in symbols]
         self.pieces = [piece for piece in everything if (section := self.theirs.section_at(piece.rva)).name in SECTIONS
-                       and piece.rva < section.rva + section.stored and not self.is_cut(piece.rva)]
+                       and piece.rva < section.rva + section.stored]
         self.data = [piece for piece in everything if not self.theirs.in_text(piece.rva)]
         self.wrong = {piece.rva: piece for piece in self.pieces if piece.differs}
         self.shares = [share for piece in self.pieces for share in self.of_piece(piece)]
-        # What of ours lies beside something. What is cut out of the original stands in ours, too.
+        # What of ours lies beside something.
         self.laid = [(piece.here, piece.here + self.end(piece) - piece.rva) for piece in everything]
         holes = list(self.holes())
         owners = self.owners(holes)
         self.shares += (self.of_hole(hole, owners.get(hole.rva)) for hole in holes)
-
-    def is_cut(self, rva: int) -> bool:
-        return any(start <= rva < end for start, end in self.cut)
 
     def end(self, piece: Piece) -> int:
         """The end of what is judged with a piece. The filler behind a function belongs to it, also if its code differs."""
@@ -143,7 +138,6 @@ class Causes:
     def holes(self) -> Iterator[Hole]:
         for section in (self.theirs.section(name) for name in SECTIONS):
             parts = [(piece.rva, self.end(piece), piece) for piece in self.pieces if self.theirs.section_at(piece.rva) is section]
-            parts += [(start, end, None) for start, end in self.cut if start in range(section.rva, section.end)]
             at, before = section.rva, None
             for start, end, piece in sorted(parts, key=lambda part: part[:2]):
                 if start > at:

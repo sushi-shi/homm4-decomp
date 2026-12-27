@@ -113,12 +113,6 @@ three of these files without code, by [a table](../cmake/gamespy.tsv) of names
 and lengths. Which other files of the library there were is not known.
 `gamespy_rest_1.c` stands for them and only names what they called.
 
-One function is not exact yet, `_shi_sysAllocPool1` of SmartHeap. Its source
-does the same, but the compiler keeps two values in other places than the
-original has them. The exact build takes the 624 bytes of this function out
-of your executable, as [not-exact.tsv](../cmake/not-exact.tsv) says, and names
-them at the end.
-
 ## Changes after the link
 
 The file that GOG sells is not what the linker wrote. The copy protection of

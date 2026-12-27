@@ -23,11 +23,10 @@ from homm4.match.ledger import Row
 README = ROOT / "README.md"
 START, END = "<!-- match-score:start -->", "<!-- match-score:end -->"
 #: What we compile, by the library that the linker map names: `-` are the objects of the program itself.
-MODULES = {"-": "game", "zlib": "zlib-1.1.3"}
+MODULES = {"-": "game", "haw32m": "smartheap-6.01", "zlib": "zlib-1.1.3"}
 #: The rest comes as objects.
 LIBRARIES = {
     "libcmt": ("C and C++ runtime", "linked from Visual C++'s own `LIBCMT.LIB` and `LIBCPMT.LIB`"),
-    "haw32m": ("SmartHeap 6.01", "[reconstructed](vendor/smartheap-6.01/README.md); what is not exact yet is cut out of the program"),
     "mss32": ("Miles Sound System", "[reconstructed](vendor/miles-6.1c/README.md), but for the jumps into `Mss32.dll`"),
     "version": ("Windows", "linked from Visual C++'s own `VERSION.LIB`"),
     "directx": ("DirectX 8", "linked from the SDK's own `ddraw.lib`, `dsound.lib` and `dxguid.lib`"),
@@ -103,14 +102,13 @@ def linked(state: link_state.State | None) -> tuple[str, list[str]]:
         "counts as different with all its bytes. Unknown is what refers to something that has no name in the original, mostly in the",
         "libraries. Type information without a name there is equal if all that it holds is, down to the names of the classes. What",
         "nothing refers to counts as different. `homm4 link-diff --beside` lists all of it.", "",
-        "Stand-ins are not recovered and count as equal in neither table: the functions of SmartHeap whose",
-        "[source](vendor/smartheap-6.01/README.md) is not exact yet. `homm4 link` cuts them out of the original. Seven small C files stand for GameSpy's library,",
+        "Nothing of the program is copied from the original. Seven small C files stand for GameSpy's library,",
         "whose functions LINK dropped: its data, 2,876 bytes of `.bss`, the lengths of 47 functions, and the names of what they",
         "called. What of this is proven, what only GameSpy's own kit shows and what is chosen stands in",
         "[docs/cleanup/levers.md](docs/cleanup/levers.md#placeholders-of-the-link).", "",
-        *table("lrrrr", ("Section", "Equal", "Unknown", "Different", "Stand-ins"),
+        *table("lrrr", ("Section", "Equal", "Unknown", "Different"),
                *((f"`{p.name}`", *(f"{count:,} ({percent(100.0 * count / size)}%)"
-                                         for count in (p.beside, p.unknown, size - p.beside - p.unknown - p.cut, p.cut)))
+                                         for count in (p.beside, p.unknown, size - p.beside - p.unknown)))
                  for p in state.parts if p.beside for size in [min(p.size, p.memory)])), "",
         *(("Known gaps: data of the original for which we have no variable, listed in",
            "[config/retail/gaps.tsv](config/retail/gaps.tsv). Nothing is put in their place.", "",
@@ -123,8 +121,7 @@ def exact_link(state: link_state.State | None) -> list[str]:
     """The line about `homm4 link --exact`, with its limits."""
     if state is None:
         return []
-    whole = state.parts[-1]
-    wrong = [(part.bytes - part.same - part.cut, part.name) for part in state.parts[:-1]]
+    wrong = [(part.bytes - part.same, part.name) for part in state.parts[:-1]]
     left = ", ".join(f"{count:,} in {f'`{name}`' if name.startswith('.') else f'the {name}'}" for count, name in wrong if count)
     table = link_state.EXACT.with_name
     choices, checksums, moved, marks = (len(list(tsv.read(table(f"{name}.tsv")))) if table(f"{name}.tsv").is_file() else 0
@@ -132,8 +129,7 @@ def exact_link(state: link_state.State | None) -> list[str]:
     return [f"- Exact link: the same objects with [what only chance decided told to a copy of LINK](docs/reference/exact-link.md). Recovered "
             f"structure goes into the source and shortens its tables ({choices:,} choices among equal functions, {checksums} checksums, "
             f"{moved:,} blocks of sections moved inside their objects, {marks} marks of the type information): "
-            f"{'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.linked}. "
-            f"{whole.cut:,} bytes of SmartHeap and Miles come out of the original here, too, and placeholders stand for GameSpy"]
+            f"{'wrong bytes: ' + left if left else 'no byte is wrong'}, linked {state.linked}"]
 
 
 def block(rows: dict[int, Row], state: link_state.State | None) -> str:

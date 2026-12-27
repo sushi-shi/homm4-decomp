@@ -17,20 +17,20 @@ import struct
 from collections import Counter
 from pathlib import Path
 
-from homm4.build import link, projects, rebuilt, stand_ins, vendor
-from homm4.core import coff, exact_link, not_exact, resources, tables, tsv
+from homm4.build import link, projects, vendor
+from homm4.core import exact_link, resources, tables, tsv
 from homm4.core.pe import Pe
 from homm4.core.post_link import EDITS, VIEW
 from homm4.core.project import ROOT, SPEC, includes, sources
 
 WRITTEN = "Written by `homm4 clean` on the branch decomp-complete-3.0; changes made here are lost."
 #: What the tools of the source branch take over from ours, and how the package is called there.
-CORE, PACKAGE = ("coff", "exact_link", "not_exact", "pe", "placeholders", "resources", "tsv"), "heroes4"
+CORE, PACKAGE = ("coff", "exact_link", "pe", "placeholders", "resources", "tsv"), "heroes4"
 #: The tables of `homm4 link --exact`, and where the source branch has them.
 EXACT, EXACT_THERE = ROOT / "config/exact", "cmake/exact-link"
 ZLIB, SMARTHEAP, MILES = "zlib", "haw32m", "mss32"
 #: The compiler that signed the object of Miles: that of the Processor Pack.
-SIGNED = next(part.compiler for part in stand_ins.ranges()[MILES] if part.compiler)
+SIGNED = tables.signature(MILES)
 #: The flags of link.compile_c.
 C_FLAGS = ("/O2", "/MT", "/DNDEBUG")
 OPTIONS_OF_LINK = [option.lower() for option in link.OPTIONS if option not in ("/NOLOGO", "/MACHINE:IX86")]
@@ -69,14 +69,12 @@ def compile_calls(target: str, names: list[str], folder: Path) -> list[str]:
 def cmake() -> dict[str, bytes]:
     game, zlib = linked()
     folders = (path.relative_to(ROOT) for path in includes())
-    open_ = sorted({Path(projects.os.path.relpath(sources()[row[0]].path, ROOT / "src")).as_posix() for row in borrowed()})
     top = [f"# {WRITTEN}", "", "set(HEROES4_INCLUDES", *(f'  "${{PROJECT_SOURCE_DIR}}/{folder}"' for folder in folders), ")", "",
            "# zlib 1.1.3. The original was compiled with Service Pack 3, the game with Service Pack 5.",
            "add_library(zlib STATIC)", *compile_calls("zlib", zlib, ROOT / "src"), "heroes4_compiler(zlib HOMM4_MSVC_SP3_DIR msvc6-sp3)", "",
            "# SmartHeap 6.01, the memory manager. The game's makers got it compiled, by Visual C++ 5.0.",
            f"add_library({SMARTHEAP} STATIC)", *compile_calls(SMARTHEAP, list(tables.library_units(SMARTHEAP)), ROOT / "src"),
-           f"heroes4_compiler({SMARTHEAP} HOMM4_MSVC5_DIR msvc5.0-rtm)",
-           *([f"heroes4_not_exact({SMARTHEAP} {' '.join(open_)})"] if open_ else []), "",
+           f"heroes4_compiler({SMARTHEAP} HOMM4_MSVC5_DIR msvc5.0-rtm)", "",
            "# The one function of the Miles Sound System that is not in its DLL. It stands in mss32.lib, behind the imports.",
            f"add_library({MILES} OBJECT)", *compile_calls(MILES, list(tables.library_units(MILES)), ROOT / "src"),
            f"heroes4_sign({MILES} {SIGNED[0]} {SIGNED[1]})", "",
@@ -195,26 +193,6 @@ def retail_tables() -> dict[str, bytes]:
             "length and relocs, the number of the relocations: measured on the published library, compiled with this compiler.")}
 
 
-def borrowed() -> list[tuple]:
-    """The functions of SmartHeap whose source is not exact: where the exact build finds them in the reader's executable."""
-    found = []
-    for one in rebuilt.objects(SMARTHEAP):
-        object_ = coff.Coff.parse(one.data, one.file)
-        for part in one.cut:
-            section = object_.sections[rebuilt.section_of(object_, part.function) - 1]
-            refers = [f"{field.offset:#x}:{field.kind}:{not_exact.unnumbered(field.symbol.name)}:{struct.unpack_from('<I', section.data, field.offset)[0]}"
-                      for field in section.relocations]
-            found.append((one.file.partition(".")[0], part.function, f"{part.start:#x}", section.size, " ".join(refers)))
-    return found
-
-
-def not_exact_table() -> dict[str, bytes]:
-    rows = borrowed()
-    return {"cmake/not-exact.tsv": table(["object", "name", "rva", "size", "refers_to"], rows,
-        "Functions of SmartHeap whose source does not give the original's code yet. The exact build takes them out of your executable:\n"
-        "tools/heroes4/not_exact.py. refers_to: the places that the linker fills in, each as offset:kind:symbol:distance.")} if rows else {}
-
-
 def exact_tables() -> dict[str, bytes]:
     """What the exact link tells the linker: our four tables with the columns that the link reads. The places in the original stay
     here, except where the place is the number that the link writes."""
@@ -293,4 +271,4 @@ def filled(text: str) -> str:
 
 def files(moved: list[tuple[str, int, str]]) -> dict[str, bytes]:
     return {**cmake(), **workspace(), **retail_tables(), "cmake/exact-lines.tsv": lines(moved), "cmake/pictures.tsv": pictures(), **exact_tables(),
-            **not_exact_table(), **tools()}
+            **tools()}

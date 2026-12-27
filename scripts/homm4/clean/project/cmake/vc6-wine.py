@@ -10,7 +10,6 @@ cmake/vc6-wine.cmake writes one script for each tool into the build directory, w
     VC6WINE_FAKETIME, VC6WINE_RUNTIME, WINEPREFIX     only for the exact build
     VC6WINE_HOME, VC6WINE_SIGNATURE                   only there, for a library: where its compiler stands on drive C:, and the number of
                                                       the compiler (product/build) that signed the original's objects
-    VC6WINE_ORIGINAL                                  only there, for a library with a function that is not exact yet: heroes4.exe
 
 The usual build. The tools cannot read Linux paths, so an argument that is one, or an option followed by one (`/Fo/home/...`, `-I/nix/...`),
 also inside a response file, gets the name that Wine has for it: Z:\\home\\...
@@ -329,10 +328,6 @@ def main() -> int:
         sys.path.insert(0, str(ROOT / "tools"))
         from heroes4 import placeholders
         placeholders.add(expected[0], ROOT / "cmake/gamespy.tsv")
-    if code == 0 and tool == "cl" and expected and "VC6WINE_ORIGINAL" in os.environ:
-        sys.path.insert(0, str(ROOT / "tools"))
-        from heroes4 import not_exact
-        not_exact.replace(expected[0], ROOT / "cmake/not-exact.tsv", Path(os.environ["VC6WINE_ORIGINAL"]))
     if code == 0 and tool == "cl" and expected and "VC6WINE_SIGNATURE" in os.environ:
         sys.path.insert(0, str(ROOT / "tools"))
         from heroes4 import coff

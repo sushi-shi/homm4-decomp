@@ -137,19 +137,6 @@ function(heroes4_compiler target variable folder)
   endif()
 endfunction()
 
-# heroes4_not_exact(<target> <file>...)
-#
-# Files with a function that does not compile to the original's code yet. The exact build takes the function out of the executable.
-function(heroes4_not_exact target)
-  if(HOMM4_EXACT)
-    foreach(language C CXX)
-      set_property(TARGET ${target} APPEND PROPERTY ${language}_COMPILER_LAUNCHER "VC6WINE_ORIGINAL=${HOMM4_GAME_EXE}")
-    endforeach()
-    set(reads "${PROJECT_SOURCE_DIR}/cmake/not-exact.tsv" "${PROJECT_SOURCE_DIR}/tools/heroes4/not_exact.py")
-    set_property(SOURCE ${ARGN} APPEND PROPERTY OBJECT_DEPENDS "${reads}")
-  endif()
-endfunction()
-
 # heroes4_sign(<target> <product> <build>)
 #
 # Another compiler made the original's objects and signed them. Ours writes the same code, so the exact build only writes the other

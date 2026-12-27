@@ -8,7 +8,7 @@
 
     objdiff/base/*.obj  in the order of link-order.tsv --+
     zlib's objects ------------------------> zlib.lib ---+
-    imports/, stand-ins.tsv --------------> *.lib ------+--LINK 6.00--> build/link/heroes4.exe, heroes4.map
+    imports/, vendor/, vendor-objects.tsv -> *.lib ------+--LINK 6.00--> build/link/heroes4.exe, heroes4.map
     src/game/heroes4.rc --RC.EXE---------> heroes4.res --+               build/link/unresolved.tsv
     C_FILES of src/game --CL.EXE---------> *.obj --------+
     the libraries of Visual C++ and of DirectX 8.0 ------+
@@ -175,11 +175,7 @@ def prepare(force: bool) -> None:
     FOLDER.mkdir(parents=True, exist_ok=True)
     coff.archive(FOLDER / "zlib.lib", [(f"{unit.unit}.obj", (cc.BASE / f"{unit.unit}.obj").read_bytes())
                                        for unit in order if unit.lib == "zlib"])
-    own = vendor.libraries(FOLDER)
-    print("[link] cut out of the original: " + ", ".join(f"{name} {size:,} bytes" for name, size in own.items() if size))
-    if functions := [part.function for parts in vendor.originals().values() for part in parts if part.function]:
-        print("[link] because our source is not exact there: " + " ".join(functions))
-    libraries = vendor.command(LIBRARIES, {"zlib", *own})
+    libraries = vendor.command(LIBRARIES, {"zlib", *vendor.libraries(FOLDER)})
     lines = [*OPTIONS, *(["/FORCE:UNRESOLVED"] if force else []), f"/OUT:{IMAGE.name}", f"/MAP:{IMAGE.stem}.map",
              *objects([unit.unit for unit in order if unit.lib == "-"]), compile_script().name, *libraries]
     (FOLDER / "heroes4.rsp").write_text("\n".join(lines) + "\n")

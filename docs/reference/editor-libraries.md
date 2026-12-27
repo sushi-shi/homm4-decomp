@@ -1,7 +1,7 @@
 # The libraries inside the campaign editor
 
 `campaign_editor.exe` of Complete imports neither MFC nor the C runtime: both are linked in, with zlib, SmartHeap, a toolkit for
-docking windows and toolbars, and Microsoft's HTML Help. Its own objects end at 0x24ccf0, the exception band starts at 0x2df9c0;
+docking windows and toolbars, Microsoft's three-dimensional controls and its HTML Help. Its own objects end at 0x24ccf0, the exception band starts at 0x2df9c0;
 between them stand 601,296 bytes of libraries, almost a fifth of `.text`. All addresses here are RVAs.
 
 `homm4 --image editor library-objects` finds the sections of Visual C++'s libraries there and prints the counts of this page;
@@ -24,7 +24,8 @@ places.
 | 0x260169 | C runtime | 565 | 82,824 | `LIBCMT.LIB` |
 | 0x27461c | imports | 12 | 72 | jumps through the import table |
 | 0x274664 | C++ runtime | 432 | 47,585 | `LIBCPMT.LIB` |
-| 0x280045 | the toolkit | 2,023 | 241,012 | the classes `SEC*`, packed without padding as MFC is |
+| 0x280045 | the toolkit | 1,966 | 227,254 | the classes `SEC*`, packed without padding as MFC is: five bytes of padding in all |
+| 0x2b7800 | 3D controls | 57 | 13,758 | `CTL3D32S.LIB`, which MFC asks for; one object |
 | 0x2baf37 | MFC, `.text` | 5 | 135 | `appmodul.obj` and `ppgpict.obj`, which only the toolkit asked for |
 | 0x2bafbe | C runtime | 8 | 1,488 | `ungetwc`, `fgetwc`, `strtod`, `mbsicmp`, `_filwbuf`, `cfin`, asked for behind the toolkit |
 | 0x2bb590 | the toolkit | 17 | 1,746 | `SECWndPlugIn` and `SECMemDC` of the namespace `stingray::foundation`, each function on a multiple of 16 |
@@ -47,7 +48,7 @@ LINK counts in the Rich header how many objects it met of each compiler, also th
 | 12/7291 | 2 | | a second name of a runtime function, as all of `OLDNAMES.LIB` |
 | 11/8447 | 48 | | C++ of another party: the toolkit |
 | 10/8447 | 12 | 11 | zlib, and one more: the Russian editor of 2003, where zlib is built anew, still has one, and `UUID.LIB` holds one such object |
-| 0/0 | 106 | | without a compiler: SmartHeap (18 in the game), the objects of `UUID.LIB` with one identifier each, HTML Help |
+| 0/0 | 106 | | without a compiler: SmartHeap (18 in the game), the objects of `UUID.LIB` with one identifier each, `CTL3D32S.LIB`, HTML Help |
 | 1/0 | 622 | | one for each imported function |
 | 19/8022, 19/8034 | 37, 21 | | import libraries |
 | 6/1735 | 1 | | the resources |
@@ -57,15 +58,16 @@ needs the data sections, or a model of LINK's search as the game has it.
 
 ## Microsoft's libraries are those of the toolchain
 
-`NAFXCW.LIB`, `LIBCMT.LIB` and `LIBCPMT.LIB` of Visual C++ 6.0 Service Pack 5 are in the toolchain release of this project, in the
-folders `mfc/LIB` and `lib`. Service Pack 4 has the same `NAFXCW.LIB`; the one of the first release is another file. Every code
-section of the three libraries was held against the program with its relocated fields left out:
+`NAFXCW.LIB`, `LIBCMT.LIB`, `LIBCPMT.LIB` and `CTL3D32S.LIB` of Visual C++ 6.0 Service Pack 5 are in the toolchain release of this
+project, in the folders `mfc/LIB` and `lib`. Service Pack 4 has the same `NAFXCW.LIB`; the one of the first release is another file. Every code
+section of the four libraries was held against the program with its relocated fields left out:
 
 | Library | Objects with code here | Functions | Bytes | Of them found by their bytes alone |
 | --- | ---: | ---: | ---: | ---: |
 | `NAFXCW.LIB` | 121 | 2,047 | 176,682 | 1,360 |
 | `LIBCMT.LIB` | 194 | 569 | 84,290 | 506 |
 | `LIBCPMT.LIB` | 17 | 424 | 47,113 | 123 |
+| `CTL3D32S.LIB` | 1 | 57 | 13,758 | 55 |
 
 A function is found by its bytes when its section fits at one place of the program only. MFC's functions are sections of their
 own, and a destructor of 28 bytes fits a hundred classes; such a one is taken where it stands between found sections of its own
@@ -81,11 +83,11 @@ object, in the object's order. So all of MFC's and the runtime's stretches are c
   exceptions, which the program has twice with the same bytes), `_Getcvt` or `_Getcoll` at its end, and one of 22 bytes in
   `LIBCMT.LIB`. Each fits a section of its library; the place alone does not say which.
 
-The names of 2,887 relocations of the placed sections stand at one address each in the program. 44 stand at several: they
+The names of 2,934 relocations of the placed sections stand at one address each in the program. 44 stand at several: they
 are functions of the same bytes that the place alone cannot tell apart, and the copies named above.
 
 **What the toolchain release lacks for the editor** is `htmlhelp.lib` with `htmlhelp.h`, of Microsoft's HTML Help Workshop, and the
-toolkit. Everything else that the editor's link needs of Microsoft is in it.
+toolkit with its Foundation Library. Everything else that the editor's link needs of Microsoft is in it.
 
 ## zlib and SmartHeap are the game's
 
@@ -101,22 +103,39 @@ Both are units of [our source](../../vendor/README.md), so the editor's link tak
 
 ## The toolkit
 
-**It is Stingray's.** The program registers a window message under the name `Stingray::WM_SYSCOMMANDEX`, and two of the classes
-stand in the namespace `stingray::foundation`. The classes begin with `SEC`, as those of Stingray's Objective Toolkit do, whose
-published class reference has classes of these names with the bases that the program shows (`SECControlBar` from `CControlBar`,
-`SECShortcutBar` from `CWnd`, `SECBar` from `CObject`, `SECToolBarManager` from `SECControlBarManager`). The product's name and
-the version are nowhere in the program: no text, no version resource of its own. Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, as for zlib, so the library was built once
-by the game's developers and not with the editor; the toolkit is sold with its source and built by its user. The Russian Winds
-of War editor of April 2003 has no object of that build: there the library was built anew with the editor's compiler, and its
-classes stand in the same order.
+**It is Stingray's Objective Toolkit, the Pro edition of a version 7.0.** The program registers a window message under the
+name `Stingray::WM_SYSCOMMANDEX`, two of the classes stand in the namespace `stingray::foundation`, and the others begin with
+`SEC`. The product's name and the version are nowhere in the program: no text, no version resource of its own. The version follows
+from what released DLLs of the toolkit show, which other programs of that time shipped, and from the maker's own pages of 2000 to 2002:
 
-**What the program has of it**: 2,040 functions and 242,758 bytes in the two stretches, half of them short (the median is 56
-bytes, 689 are under 32), 76 over 500 bytes with a quarter of the code. 1,047 are virtual functions of its classes. The
+| Evidence | What it says |
+| --- | --- |
+| `SECWndPlugIn` stands in `stingray::foundation` | 7.0 or later: with 7.0 the Stingray Foundation Library replaced the older common library, where a released DLL of 6.1 has the class without a namespace |
+| the sizes of 47 classes, from MFC's records in the program and in the DLLs | all as in a released DLL of 6.03; 7.1 has `SECCustomToolBar`, `SECMenuBar` and `SECMDIMenuBar` 4 bytes larger and `SECMultiDocTemplate` 16; 6.02 has `SECDockBar` and three more smaller |
+| docking views, the scripted forms and Microsoft Agent are there | the Pro edition: the maker gave these to the plain edition only with 7.11, of September 2001 |
+| the editor of March 2002 has the same 48 objects | not 8.0, which came in June 2002 |
+
+Whether it is 7.0 or 7.01 is open: no DLL of either was found, and class sizes may not tell them apart. The second stretch,
+with `SECWndPlugIn` and `SECMemDC`, is the Foundation Library that belongs to it, a library of its own, compiled for speed.
+
+Compiler build 8447 is Visual C++ 6.0 with Service Pack 3, which the maker names as the least it supports; its installation offered
+libraries built in advance, and the developers could build them themselves, since the toolkit is sold with its source. The Russian
+Winds of War editor of April 2003 has no object of that build: there the library was built anew with the editor's compiler, and
+its classes stand in the same order.
+
+The released DLLs export their functions by number, as MFC's do, so they give no names of members. What they give is the
+classes, the sizes and the virtual tables of each version.
+
+**What the program has of it**: 1,983 functions and 229,000 bytes in the two stretches, half of them short (the median is 55
+bytes, 686 are under 32), 69 over 500 bytes with a quarter of the code. 1,047 are virtual functions of its classes. The
 editor's own code calls 70 of them directly, at 123 places; everything else is reached through virtual tables and message maps.
 
 [toolkit-classes.tsv](../../config/retail/editor/toolkit-classes.tsv) lists the 104 classes: 99 with type information, 55
 with the size of an object from MFC's record of `DECLARE_DYNAMIC`, each with its bases, the length of its virtual table and how many
-of the table's functions are the toolkit's own. Its resources came whole: 21 dialogs (toolbars, shortcut keys, workspaces, the
+of the table's functions are the toolkit's own.
+[toolkit-virtuals.tsv](../../config/retail/editor/toolkit-virtuals.tsv) has the 4,308 slots of their virtual tables: 1,815 are
+slots of an MFC class, named by MFC's own table in the library, and 2,481 are slots that the toolkit introduced, which have no
+name in the program. Its resources came whole: 21 dialogs (toolbars, shortcut keys, workspaces, the
 list of windows, a tip of the day, and those of parts such as scripted forms and Microsoft Agent) and 270 texts, numbered from
 20526 and from 43004.
 
@@ -139,7 +158,7 @@ Beside these the editor creates the toolkit's toolbars, menu bar and status bar 
 
 The exact link of the editor needs every byte of the toolkit, and nothing of it may be copied from the program or from the
 vendor's source. So it is the task that SmartHeap was for the game ([vendor/smartheap-6.01](../../vendor/smartheap-6.01/README.md)),
-ten times as large: 2,040 functions against 141, in C++ on MFC against C, a seventh of what the editor's own code is.
+ten times as large: 1,983 functions against 141, in C++ on MFC against C, a seventh of what the editor's own code is.
 
 - **What is known without the vendor**: the names, sizes and bases of the classes, the virtual tables, the message maps, the
   texts and keys that the code names, the resources, and from the published class reference the public members and the names of
@@ -157,7 +176,7 @@ ten times as large: 2,040 functions against 141, in C++ on MFC against C, a seve
 
 ## What is not known
 
-- The toolkit's version, its objects and their borders.
+- Whether the toolkit is 7.0 or 7.01, its objects and their borders, and the names of the virtual functions that it introduced.
 - Which 8 objects of MFC and 33 of the runtime the Rich header counts beyond those with code here.
 - How the 106 objects without a compiler divide.
 - The three functions of SmartHeap that the game does not have.

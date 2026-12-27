@@ -29,6 +29,15 @@ Prints the counts by library and compiler beside those of the program's Rich hea
 
 `own` of the `slots` functions of its first table stand in the toolkit's stretches, the others are MFC's; `derived` are the
 classes of the program itself that name it as a base.
+
+It writes the virtual tables too, slot by slot (toolkit-virtuals.tsv):
+
+    class        slot  rva       introduced  member                                    code
+    SECWorkbook  12    0x2c1a55  CWnd        ?PreTranslateMessage@CWnd@@UAEHPAUtagMSG@@@Z  SECMDIFrameWnd
+
+`introduced` is the first class down the chain of first bases whose table has the slot. For a slot of an MFC class, `member` is
+what MFC's own table has there, from the library; a slot that the toolkit introduced has no name in the program. `code` is the
+class in that chain whose table first holds this function: the class that wrote it.
 """
 from __future__ import annotations
 
@@ -46,6 +55,7 @@ from homm4.core.project import ROOT
 TABLE = tables.RETAIL / "library-objects.tsv"
 ZONES = tables.RETAIL / "library-zones.tsv"
 CLASSES = tables.RETAIL / "toolkit-classes.tsv"
+VIRTUALS = tables.RETAIL / "toolkit-virtuals.tsv"
 TOOLKIT = "toolkit"
 #: How the toolkit's classes begin, also inside a namespace or another class: `Splitter@SECDockBar@@`.
 PREFIXES = ("SEC", "Scx")
@@ -122,11 +132,9 @@ def runtime_classes(program: Pe) -> dict[str, tuple[int, str]]:
     return {name: (size, records[base][0] if base in records else "-") for name, size, base in records.values()}
 
 
-def classes(program: Pe, end: int) -> list[list]:
-    """Rows of toolkit-classes.tsv."""
-    types, sizes = Types(program), runtime_classes(program)
-    stretches = [(start, stop) for lib, start, stop in zones(end) if lib == TOOLKIT]
-    slots, derived = {}, defaultdict(list)
+def first_tables(program: Pe, types: Types) -> dict[str, list[int]]:
+    """Class -> the functions of its first virtual table, by slot."""
+    slots = {}
     for rva in sorted(types.tables):
         table = types.tables[rva]
         if table.offset == 0 and table.class_ not in slots:
@@ -135,6 +143,46 @@ def classes(program: Pe, end: int) -> list[list]:
                 found.append(program.dword(at) - program.base)
                 at += 4
             slots[table.class_] = found
+    return slots
+
+
+def library_tables() -> dict[str, list[str]]:
+    """Class -> the decorated names of its virtual table in a library, by slot: `??_7CWnd@@6B@` and its relocations."""
+    found = {}
+    for compiler, path in libraries.archives():
+        for member, body in coff.members(libraries.toolchain(compiler) / path):
+            object_ = coff.Coff.parse(body, member)
+            for number, section in enumerate(object_.sections, 1):
+                for symbol in object_.defined(number):
+                    if symbol.name.startswith("??_7") and symbol.name.endswith("@@6B@"):
+                        names = [fixup.symbol.name for fixup in sorted(section.relocations, key=lambda fixup: fixup.offset)
+                                 if fixup.offset >= symbol.value]
+                        found.setdefault(symbol.name[4:-3], names)
+    return found
+
+
+def virtuals(program: Pe) -> list[list]:
+    """Rows of toolkit-virtuals.tsv."""
+    types = Types(program)
+    slots, known = first_tables(program, types), library_tables()
+    rows = []
+    for class_ in sorted(filter(of_toolkit, slots)):
+        chain = [class_]
+        while chain[-1] in types.bases and (bases := types.direct(chain[-1])):
+            chain.append(bases[0].class_)
+        for slot, rva in enumerate(slots[class_]):
+            having = [base for base in chain if slot < len(slots.get(base, known.get(base, ())))]
+            named = next((known[base][slot] for base in having if base in known and slot < len(known[base])), "-")
+            wrote = [base for base in having if base in slots and slots[base][slot] == rva]
+            rows.append([class_.rstrip("@"), slot, f"{rva:#x}", having[-1].rstrip("@"), named, wrote[-1].rstrip("@")])
+    return rows
+
+
+def classes(program: Pe, end: int) -> list[list]:
+    """Rows of toolkit-classes.tsv."""
+    types, sizes = Types(program), runtime_classes(program)
+    stretches = [(start, stop) for lib, start, stop in zones(end) if lib == TOOLKIT]
+    slots, derived = first_tables(program, types), defaultdict(list)
     for class_ in types.bases:
         if not of_toolkit(class_):
             for base in types.direct(class_):
@@ -185,6 +233,14 @@ def main(argv: list[str] | None = None) -> int:
                   "The classes of the toolkit, as the program's type information, MFC's records of DECLARE_DYNAMIC (`size`) and\n"
                   "library-zones.tsv show them. `own` of the `slots` functions of the class's first virtual table stand in the\n"
                   "toolkit's stretches, the lowest at `first`. `derived`: the classes of the program itself that name it as a base.")
+        slots = virtuals(program)
+        tsv.write(VIRTUALS, ["class", "slot", "rva", "introduced", "member", "code"], slots,
+                  f"Written by `homm4 library-objects --classes` from {Path(image.pin()['path']).name}. Do not edit.\n\n"
+                  "The first virtual table of each class of the toolkit, slot by slot. `introduced`: the first class down the chain\n"
+                  "of first bases whose table has the slot. `member`: what the table of an MFC class has there in the library; `-` for\n"
+                  "a slot that the toolkit introduced. `code`: the class in that chain whose table first holds this function.")
+        print(f"[library-objects] wrote {VIRTUALS.relative_to(ROOT)}: {len(slots):,} slots, "
+              f"{sum(row[4] != '-' for row in slots):,} with MFC's name, {sum(of_toolkit(row[3]) for row in slots):,} introduced by the toolkit")
         used = [row for row in rows if row[6] != "-"]
         print(f"[library-objects] wrote {CLASSES.relative_to(ROOT)}: {len(rows)} classes, {sum(row[1] != '-' for row in rows)} with a "
               f"size, {len(used)} with a class of the program derived from them")

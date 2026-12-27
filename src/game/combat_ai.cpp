@@ -440,6 +440,9 @@ double t_combat_ai::would_interfere(t_combat_creature const& creature, t_combat_
 	return get_difference(creature_angle, angle) * 2 <= creature.get_arc_threat();
 }
 
+// What `remaining` starts with below.
+static int const k_address_of_target_in_original = 0x01000000;
+
 // Retail bug: nothing sets `remaining` to 0 before it adds up the hit points. It starts as the
 // address of the target, a number in the millions, and next to that the hit points count for
 // nothing. So the weight comes out near 0, and the computer sees hardly any gain in freeing its
@@ -454,9 +457,9 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 
 	t_combat_creature_list const&          creatures = battlefield.get_data_cache().get_creature_interferes_with_list(target);
 	t_combat_creature_list::const_iterator iter;
-	// Not set in the original, see above. The register held the address of the target there, and the engine says so: a
-	// newer compiler may take any number, or none, for a variable without a value.
-	int remaining = reinterpret_cast<int>(&target);
+	// Not set in the original, see above. The register held the address of the target there, another number in
+	// every game. Here it is one number of that size, so that a combat goes the same way each time it is played.
+	int remaining = k_address_of_target_in_original;
 
 	for (iter = creatures.begin(); iter != creatures.end(); iter++)
 	{

@@ -2637,7 +2637,7 @@ bool t_combat_window::key_down(t_key_event event)
 	return t_window::key_down(event);
 }
 
-static t_external_string const k_text_communications_failure("multiplayer_msg_communications_failure");
+t_external_string const k_text_communications_failure("multiplayer_msg_communications_failure");
 
 void t_combat_window::show_communications_failure()
 {

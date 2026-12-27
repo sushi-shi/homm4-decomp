@@ -41,7 +41,6 @@
 #include "shroud_transition_map.h"
 #include "sorted_clip_list.h"
 // Ours, not proven: nothing here needs this header.
-#include "surface_description.h"
 #include "tile_size.h"
 #include "transitions.h"
 #include "uncopyable.h"

@@ -75,6 +75,16 @@ public:
 	{
 		m_size = 0;
 	}
+	void reserve(int count)
+	{
+		int size = m_size;
+
+		if (count > size)
+		{
+			resize(count);
+			m_size = size;
+		}
+	}
 	// New elements get the value, the others keep theirs.
 	void resize(int count, bool value = false)
 	{

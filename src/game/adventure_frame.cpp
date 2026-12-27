@@ -2191,6 +2191,21 @@ void t_adventure_frame::start_human_turn()
 	{
 		int days = m_map->get_victory_timer();
 
+#if HOMM4_FIX_BUGS
+		// The team wins when the first of its players begins a turn with no day left. Who plays
+		// before that player has one turn more than the days say.
+		int first;
+
+		for (first = 0; first < m_map->get_player_count(); first++)
+		{
+			t_player const& player = m_map->get_player(first);
+
+			if (!player.is_eliminated() && player.get_team() == victory_team)
+				break;
+		}
+		if (m_map->get_current_player_number() < first)
+			days++;
+#endif
 		if (days == 1)
 			ok_dialog(k_defeat_pending_singular, false);
 		else

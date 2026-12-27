@@ -197,6 +197,9 @@ protected:
 	void set_terrain();
 	bool update_model();
 	void update_spells();
+#if HOMM4_FIX_BUGS
+	void update_spells_of_order_towns(bool teach); // of the owner, for the Great Library
+#endif
 	void visit_booster(bool visit_garrison, t_army* army, t_town_building building, t_window* window);
 	void visit_single_use(bool visit_garrison, t_army* army, int id, t_town_building building, t_window* window);
 	void warn_of_approaching_caravans();

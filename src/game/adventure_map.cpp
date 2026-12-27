@@ -6349,8 +6349,26 @@ void t_adventure_map::set_next_player(t_adventure_frame* frame)
 // save are lost. See t_saved_combat::launch.
 void t_adventure_map::resume_turn(t_adventure_frame* frame)
 {
+#if HOMM4_FIX_BUGS
+	if (m_is_neutral_turn)
+	{
+		process_day_end(frame);
+		if (is_game_over())
+			return;
+		// The day that has begun needs what do_end_turn() does for its first player after
+		// set_next_player(). A player at another computer is left as before: start_saved_game()
+		// begins the playback for that one.
+		if (get_current_player().is_local())
+		{
+			get_current_player().on_begin_turn();
+			frame->do_end_turn(true);
+			return;
+		}
+	}
+#else
 	if (m_is_neutral_turn)
 		process_day_end(frame);
+#endif
 	if (is_game_over())
 		return;
 

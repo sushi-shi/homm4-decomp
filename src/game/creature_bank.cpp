@@ -338,6 +338,10 @@ void t_creature_bank::on_combat_end(t_army* army, t_combat_result result, t_crea
 	clear();
 	m_artifacts.clear();
 	m_materials.set(0);
+#if HOMM4_FIX_BUGS
+	// The reward is gone with the guards. add_value() counts what comes after them.
+	m_value = 0;
+#endif
 	m_empty_days = k_days_after_defeat;
 }
 
@@ -703,6 +707,14 @@ void t_creature_bank::set_reward()
 	int                  growth_shares = 0;
 	t_bank_traits const& traits = get_traits(m_type);
 	int                  start_value = traits.value;
+#if HOMM4_FIX_BUGS
+	// A bank that fills again after its defeat is worth less than a new one at first. Its reward
+	// is then that share of a new one's, and nothing while it is worth nothing.
+	if (m_value <= 0)
+		return;
+	if (start_value > m_value)
+		start_value = m_value;
+#endif
 	int                  growth_value = m_value - start_value;
 
 	start_shares = traits.start_artifacts + traits.start_materials.get_sum();

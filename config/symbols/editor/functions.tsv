@@ -11358,11 +11358,11 @@ rva	tier	kind	unit	name	proof
 0x1bcd90	B	inline	editor_weekly_material_generator	?$t_editor_adv_object_type_factory@Vt_editor_random_weekly_material_generator::virtual_0	type information: slot 0 of the table; the member's name is ours
 0x1bced0	B	inline	editor_weekly_material_generator	?$t_editor_adv_object_type_factory@Vt_editor_random_weekly_material_generator::virtual_1	type information: slot 1 of the table; the member's name is ours
 0x1bd010	A	init	editor_weekly_material_generator	editor_weekly_material_generator$tinit1	the table of initializers; of template statics
-0x1bd030	A	ordinary	editor_windmill	t_editor_weekly_material_generator::{deleting destructor}	type information: a slot of its table
-0x1bd040	B	ordinary	editor_windmill	t_editor_weekly_material_generator::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
-0x1bd050	A	ordinary	editor_windmill	t_editor_weekly_material_generator_base::{deleting destructor}	type information: a slot of its table
-0x1bd060	A	ordinary	editor_windmill	t_editor_random_weekly_material_generator::{deleting destructor}	type information: a slot of its table
-0x1bd070	B	ordinary	editor_windmill	t_editor_random_weekly_material_generator::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
+0x1bd030	A	ordinary	editor_weekly_material_generator	t_editor_weekly_material_generator::{deleting destructor}	type information: a slot of its table
+0x1bd040	B	ordinary	editor_weekly_material_generator	t_editor_weekly_material_generator::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
+0x1bd050	A	ordinary	editor_weekly_material_generator	t_editor_weekly_material_generator_base::{deleting destructor}	type information: a slot of its table
+0x1bd060	A	ordinary	editor_weekly_material_generator	t_editor_random_weekly_material_generator::{deleting destructor}	type information: a slot of its table
+0x1bd070	B	ordinary	editor_weekly_material_generator	t_editor_random_weekly_material_generator::virtual_5_at_48	type information: slot 5 of the table at offset 48; the member's name is ours
 0x1bd080	A	init	editor_windmill	editor_windmill$init1	the table of initializers
 0x1bd0a0	-	init	editor_windmill	-	-
 0x1bd0b0	-	init	editor_windmill	-	-

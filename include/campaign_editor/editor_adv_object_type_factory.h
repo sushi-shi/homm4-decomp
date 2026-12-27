@@ -41,15 +41,22 @@ template <class t_object>
 class t_editor_adv_object_type_factory : public t_abstract_editor_adv_object_type_factory
 {
 public:
-	virtual std::auto_ptr<t_editor_adv_object> create(std::string const& model_name) const
-	{
-		return std::auto_ptr<t_editor_adv_object>(new t_object(model_name));
-	}
-	virtual std::auto_ptr<t_editor_adv_object> create(t_resource_cache<t_adv_object_model> const& model) const
-	{
-		return std::auto_ptr<t_editor_adv_object>(new t_object(model));
-	}
+	virtual std::auto_ptr<t_editor_adv_object> create(std::string const& model_name) const;
+	virtual std::auto_ptr<t_editor_adv_object> create(t_resource_cache<t_adv_object_model> const& model) const;
 };
+
+template <class t_object>
+std::auto_ptr<t_editor_adv_object> t_editor_adv_object_type_factory<t_object>::create(
+	t_resource_cache<t_adv_object_model> const& model) const
+{
+	return std::auto_ptr<t_editor_adv_object>(new t_object(model));
+}
+
+template <class t_object>
+std::auto_ptr<t_editor_adv_object> t_editor_adv_object_type_factory<t_object>::create(std::string const& model_name) const
+{
+	return std::auto_ptr<t_editor_adv_object>(new t_object(model_name));
+}
 
 // What the source of a class of objects has once: the factory of the class, entered for a type.
 //

@@ -138,6 +138,11 @@ class Placer:
             for scope, name, offset in piece.names:
                 if scope == "-":
                     self.defined[name].append((key, offset))
+        # A deleting destructor is called as ??_E, which its object has as a weak name of its ??_G: the calls speak for that one.
+        for object_ in self.objects.values():
+            for symbol in object_.symbols:
+                if symbol.storage == coff.WEAK and symbol.name.startswith("??_E") and plain(symbol.name) not in self.defined:
+                    self.defined[plain(symbol.name)] = self.defined.get(plain("??_G" + symbol.name[4:]), [])
         self.seeds: dict[Key, tuple[int, str]] = {}         # piece -> rva, body or table
         self.places: dict[Key, int] = {}
         self.names: dict[str, int] = {}

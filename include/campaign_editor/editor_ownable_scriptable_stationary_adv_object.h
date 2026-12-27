@@ -34,35 +34,32 @@ public:
 	virtual t_script_context get_script_context() const;
 	t_triggerable_event_vector const& get_triggerable_events() const
 	{
-		return m_state.m_triggerable_events;
+		return m_triggerable_events;
 	}
 	virtual bool has_text() const;
 	virtual void import_text(std::istream& stream);
 
 protected:
-	// What a derived class reads before it changes the object.
+	// What a derived class reads before it changes the object. The object itself holds the vector: the state is only for reading.
 	struct t_state
 	{
 		class t_read_failure : public std::exception
 		{
 		};
 
-		t_state()
-		{
-		}
 		t_state(std::streambuf& stream, int version);
-
-		void swap(t_state& other)
-		{
-			m_triggerable_events.swap(other.m_triggerable_events);
-		}
 
 		t_triggerable_event_vector m_triggerable_events;
 	};
 
+	void swap(t_state& state)
+	{
+		m_triggerable_events.swap(state.m_triggerable_events);
+	}
 	bool write_state(std::streambuf& stream) const;
 
-	t_state m_state;
+private:
+	t_triggerable_event_vector m_triggerable_events;
 }; // SIZE(t_editor_ownable_scriptable_stationary_adv_object, 0x34)
 
 #endif

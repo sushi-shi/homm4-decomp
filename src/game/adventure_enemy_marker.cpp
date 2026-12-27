@@ -155,6 +155,8 @@ t_adventure_enemy_marker::t_adventure_enemy_marker(t_adventure_map& map)
 	: m_path_map(map.get_size(), map.get_num_levels())
 {
 	m_map = &map;
+	// The original left the army unset until set_army.
+	m_army = 0;
 	m_initialized = false;
 	m_path_type = k_path_search_visible;
 	m_path_map.set_parent(this);

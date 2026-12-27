@@ -13,6 +13,7 @@
 
 #include "fixed_ints.h"
 #include "counted_ptr.h"
+#include "names_static_member.h"
 #include "script_action_type.h"
 #include "script_context.h"
 #include "uncopyable.h"
@@ -132,6 +133,10 @@ public:
 
 private:
 	static t_script_action_factory<t_type> const k_factory;
+#ifdef __clang__
+	// Enters the factory in its table in every program that sees the class.
+	typedef t_names_static_member<k_factory> t_factory_is_entered;
+#endif
 };
 
 template <t_script_action_type t_type, class t_base>

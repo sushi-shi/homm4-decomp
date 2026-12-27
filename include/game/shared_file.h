@@ -80,7 +80,7 @@ private:
 	t_counted_ptr<t_shared_file> m_shared_file;
 	u32                 m_position;                 // of the end of the buffer in the file
 	u32                 m_size;
-	t_owned_ptr<char>            m_buffer;
+	t_owned_array<char>          m_buffer;
 	i32                          m_unknown_48;      // Unused
 };
 

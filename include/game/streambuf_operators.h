@@ -49,6 +49,14 @@ inline t_type get(std::streambuf& stream)
 	return result;
 }
 
+// A file can hold any byte where a bool stands, and every byte but 0 means true: the table of the fields of battle
+// has a 36. A bool of today's compilers holds 0 or 1 and nothing else.
+template <>
+inline bool get<bool>(std::streambuf& stream)
+{
+	return get<u8>(stream) != 0;
+}
+
 template <class t_type>
 inline void put(std::streambuf& stream, t_type const& value)
 {

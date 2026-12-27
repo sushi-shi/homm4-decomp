@@ -438,6 +438,9 @@ t_adventure_frame::t_adventure_frame(t_adventure_map* map, t_window* parent)
 	m_scroll_direction = k_direction_count;
 	m_border_distance = 0;
 	m_army_window = 0;
+	// The original left this unset until the first selection, and asked for it before. With a byte that is neither 0
+	// nor 1 today's compiler reads far beside the two selections.
+	m_army_mode = false;
 	m_is_replaying = false;
 	m_in_combat = false;
 	m_path_finder = 0;

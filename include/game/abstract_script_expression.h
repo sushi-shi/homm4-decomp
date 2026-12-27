@@ -14,6 +14,7 @@
 
 #include "fixed_ints.h"
 #include "counted_ptr.h"
+#include "names_static_member.h"
 #include "script_context.h"
 #include "script_expression_type.h"
 #include "streambuf_operators.h"
@@ -182,6 +183,10 @@ public:
 
 private:
 	static t_script_numeric_expression_factory<t_type> const k_factory;
+#ifdef __clang__
+	// Enters the factory in its table in every program that sees the class.
+	typedef t_names_static_member<k_factory> t_factory_is_entered;
+#endif
 };
 
 template <t_script_numeric_expression_type t_type, class t_base>
@@ -213,6 +218,10 @@ public:
 
 private:
 	static t_script_boolean_expression_factory<t_type> const k_factory;
+#ifdef __clang__
+	// Enters the factory in its table in every program that sees the class.
+	typedef t_names_static_member<k_factory> t_factory_is_entered;
+#endif
 };
 
 template <t_script_boolean_expression_type t_type, class t_base>

@@ -635,8 +635,8 @@ template <class t_traits>
 void t_calculator_base<t_traits>::merge_equivalent_transitions(std::vector<t_transition> const& old_transitions,
                                                                std::vector<t_transition>&       new_transitions)
 {
-	std::vector<t_transition>::iterator       transition;
-	std::vector<t_transition>::const_iterator old_transition;
+	typename std::vector<t_transition>::iterator       transition;
+	typename std::vector<t_transition>::const_iterator old_transition;
 
 	for (transition = new_transitions.begin(); transition != new_transitions.end(); transition++)
 	{
@@ -660,8 +660,8 @@ bool t_calculator_base<t_traits>::transition_vectors_differ(std::vector<t_transi
 	if (left.size() != right.size())
 		return true;
 
-	std::vector<t_transition>::const_iterator left_transition = left.begin();
-	std::vector<t_transition>::const_iterator right_transition = right.begin();
+	typename std::vector<t_transition>::const_iterator left_transition = left.begin();
+	typename std::vector<t_transition>::const_iterator right_transition = right.begin();
 
 	for (; left_transition != left.end(); left_transition++, right_transition++)
 	{
@@ -678,24 +678,24 @@ void t_calculator_base<t_traits>::calculate_transitions(t_map const& map, t_leve
 {
 	t_direction direction;
 
-	m_type = t_traits::get_type(m_tile);
-	m_diagonal_priority = get_diagonal_priority(m_type);
-	m_edge_priority = get_edge_priority(m_type);
-	m_shift = 0;
+	m_type = t_traits::get_type(this->m_tile);
+	this->m_diagonal_priority = get_diagonal_priority(m_type);
+	this->m_edge_priority = get_edge_priority(m_type);
+	this->m_shift = 0;
 	m_transitions.clear();
 	m_mask_codes.clear();
-	for (direction = k_direction_east; direction < k_direction_count; enum_incr(direction, 2), m_shift += 2)
+	for (direction = k_direction_east; direction < k_direction_count; enum_incr(direction, 2), this->m_shift += 2)
 	{
 		t_tile left_tile = t_traits::get_tile(map, point, counter_clockwise(direction, 1));
 		t_tile corner_tile = t_traits::get_tile(map, point, direction);
 		t_tile right_tile = t_traits::get_tile(map, point, clockwise(direction, 1));
 
 		m_left_type = t_traits::get_type(left_tile);
-		m_left_priority = get_edge_priority(m_left_type);
+		this->m_left_priority = get_edge_priority(m_left_type);
 		m_corner_type = t_traits::get_type(corner_tile);
-		m_corner_priority = get_edge_priority(m_corner_type);
+		this->m_corner_priority = get_edge_priority(m_corner_type);
 		m_right_type = t_traits::get_type(right_tile);
-		m_right_priority = get_edge_priority(m_right_type);
+		this->m_right_priority = get_edge_priority(m_right_type);
 		if (m_left_type == m_type)
 			left_is_same();
 		else if (m_right_type == m_type)
@@ -706,12 +706,12 @@ void t_calculator_base<t_traits>::calculate_transitions(t_map const& map, t_leve
 			left_matches_right();
 		else
 		{
-			if (m_left_priority > m_edge_priority)
+			if (this->m_left_priority > this->m_edge_priority)
 				add_transition(m_left_type, k_edge_left);
-			if (m_right_priority > m_edge_priority)
+			if (this->m_right_priority > this->m_edge_priority)
 				add_transition(m_right_type, k_edge_right);
-			if (m_corner_priority > m_edge_priority && m_corner_priority > m_left_priority
-			    && m_corner_priority > m_right_priority)
+			if (this->m_corner_priority > this->m_edge_priority && this->m_corner_priority > this->m_left_priority
+			    && this->m_corner_priority > this->m_right_priority)
 				add_transition(m_corner_type, k_edge_corner);
 		}
 	}
@@ -726,27 +726,27 @@ void t_calculator_base<t_traits>::add_transition(t_type type, int edge)
 		t_transition transition;
 
 		t_traits::set_type(transition, type);
-		transition.set_id(g_corner_transitions[m_shift / 2]);
+		transition.set_id(g_corner_transitions[this->m_shift / 2]);
 		transition.set_mask_set(choose_set(m_type, type));
 		m_transitions.push_back(transition);
 	}
 	else
-		m_mask_codes[type] |= edge << m_shift;
+		m_mask_codes[type] |= edge << this->m_shift;
 }
 
 template <class t_traits>
 void t_calculator_base<t_traits>::corner_is_same()
 {
-	if (get_diagonal_priority(m_right_type) < m_diagonal_priority && get_diagonal_priority(m_left_type) < m_diagonal_priority)
+	if (get_diagonal_priority(m_right_type) < this->m_diagonal_priority && get_diagonal_priority(m_left_type) < this->m_diagonal_priority)
 		return;
 	if (m_left_type == m_right_type)
 	{
 		add_transition(m_left_type, k_edge_both);
 		return;
 	}
-	if (m_left_priority > m_edge_priority)
+	if (this->m_left_priority > this->m_edge_priority)
 		add_transition(m_left_type, k_edge_left);
-	if (m_right_priority > m_edge_priority)
+	if (this->m_right_priority > this->m_edge_priority)
 		add_transition(m_right_type, k_edge_right);
 }
 
@@ -757,13 +757,13 @@ void t_calculator_base<t_traits>::left_is_same()
 		return;
 	if (m_corner_type == m_type)
 		return;
-	if (m_right_priority > m_edge_priority)
+	if (this->m_right_priority > this->m_edge_priority)
 		add_transition(m_right_type, k_edge_right);
 	if (m_corner_type != m_right_type)
 	{
-		if (m_corner_priority > m_right_priority)
+		if (this->m_corner_priority > this->m_right_priority)
 		{
-			if (m_corner_priority > m_edge_priority)
+			if (this->m_corner_priority > this->m_edge_priority)
 				add_transition(m_corner_type, k_edge_corner);
 		}
 	}
@@ -777,15 +777,15 @@ void t_calculator_base<t_traits>::left_matches_right()
 		add_transition(m_left_type, k_edge_both);
 		return;
 	}
-	if (get_diagonal_priority(m_left_type) > m_diagonal_priority
+	if (get_diagonal_priority(m_left_type) > this->m_diagonal_priority
 	    && get_diagonal_priority(m_left_type) > get_diagonal_priority(m_corner_type))
 	{
 		add_transition(m_left_type, k_edge_both);
 		return;
 	}
-	if (m_left_priority > m_edge_priority)
+	if (this->m_left_priority > this->m_edge_priority)
 		add_transition(m_left_type, k_edge_both);
-	if (m_corner_priority > m_edge_priority && m_corner_priority > m_left_priority)
+	if (this->m_corner_priority > this->m_edge_priority && this->m_corner_priority > this->m_left_priority)
 		add_transition(m_corner_type, k_edge_corner);
 }
 
@@ -794,13 +794,13 @@ void t_calculator_base<t_traits>::right_is_same()
 {
 	if (m_corner_type == m_type)
 		return;
-	if (m_left_priority > m_edge_priority)
+	if (this->m_left_priority > this->m_edge_priority)
 		add_transition(m_left_type, k_edge_left);
 	if (m_corner_type != m_left_type)
 	{
-		if (m_corner_priority > m_left_priority)
+		if (this->m_corner_priority > this->m_left_priority)
 		{
-			if (m_corner_priority > m_edge_priority)
+			if (this->m_corner_priority > this->m_edge_priority)
 				add_transition(m_corner_type, k_edge_corner);
 		}
 	}

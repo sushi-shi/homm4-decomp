@@ -15,22 +15,22 @@ public:
 	t_counted_ptr_base(t_counted_object const* object)
 		: m_object(object)
 	{
-		object->add_reference();
+		add_reference(object);
 	}
 	t_counted_ptr_base(t_counted_ptr_base const& other)
 		: m_object(other.m_object)
 	{
-		m_object->add_reference();
+		add_reference(m_object);
 	}
 	~t_counted_ptr_base()
 	{
-		m_object->remove_reference();
+		remove_reference(m_object);
 	}
 
 	t_counted_ptr_base& operator=(t_counted_object const* object)
 	{
-		object->add_reference();
-		m_object->remove_reference();
+		add_reference(object);
+		remove_reference(m_object);
 		m_object = object;
 		return *this;
 	}
@@ -38,8 +38,8 @@ public:
 	{
 		t_counted_object* object = const_cast<t_counted_object*>(other.m_object);
 
-		object->add_reference();
-		m_object->remove_reference();
+		add_reference(object);
+		remove_reference(m_object);
 		m_object = object;
 		return *this;
 	}
@@ -71,6 +71,19 @@ public:
 
 protected:
 	t_counted_object const* m_object;
+
+private:
+	// The pointer may be null, so the question stands here and not in the object.
+	static void add_reference(t_counted_object const* object)
+	{
+		if (object != 0)
+			object->add_reference();
+	}
+	static void remove_reference(t_counted_object const* object)
+	{
+		if (object != 0)
+			object->remove_reference();
+	}
 };
 
 template <class t_type>

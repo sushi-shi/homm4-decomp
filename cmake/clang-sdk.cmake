@@ -29,6 +29,21 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_compile_options(
   /W3 -fms-compatibility-version=12.00 "/imsvc${HOMM4_SDK}/include"
   "$<$<COMPILE_LANGUAGE:CXX>:/EHsc;/Zc:wchar_t-;/Zc:sizedDealloc-;/Zc:threadSafeInit-;/clang:-fno-operator-names>")
+# Visual C++ 6.0 compiled what the code says, and the game relies on that in places. Clang would use what the language
+# leaves open to build something else, so it gets the same assumptions:
+#   -fno-delete-null-pointer-checks  a member function can be called for a null pointer, and a test of `this` or of a
+#                                    pointer that was used before stays
+#   -fwrapv                          a sum or product of ints that overflows wraps round
+#   -fno-strict-return               a function that ends without `return` gives back what the register holds, and
+#                                    everything in front of that end is done
+#   -ftrivial-auto-var-init=zero     a local variable that is read before it is set is 0. Visual C++ 6.0 read what the
+#                                    stack or the register held; Clang would be free to drop the code that reads it
+# clang-cl already has two more by itself: pointers of different types may name the same memory
+# (-fno-strict-aliasing), and an enum can hold every number of its size (no -fstrict-enums).
+add_compile_options(/clang:-fno-delete-null-pointer-checks /clang:-fwrapv /clang:-fno-strict-return
+                    /clang:-ftrivial-auto-var-init=zero)
+# Extensions of Visual C++ that the whole source uses and that change nothing: an enum is named before it is defined.
+add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-Wno-microsoft-enum-forward-reference>")
 add_link_options("/LIBPATH:${HOMM4_SDK}/lib")
 add_library(Win32Runtime OBJECT src/game/clang_vc6.cpp)
 target_compile_options(Win32Runtime PRIVATE /O2 /MT)

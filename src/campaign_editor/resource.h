@@ -54,6 +54,9 @@
 #define IDD_NEW_MAP                                  403
 #define IDD_AI_DATA_PROPERTY_PAGE                    408
 #define IDD_ENTER_STRING                             412
+#define IDD_RANDOM_CONSERVATORY_PROPERTIES           422
+#define IDD_CONSERVATORY_PROPERTIES                  423
+#define IDD_CONSERVATORY_SPELLS                      426
 
 #define IDC_NEW_MAP_SMALL                            1000
 #define IDC_NEW_MAP_MEDIUM                           1001
@@ -98,12 +101,16 @@
 #define IDC_CUSTOM_PATROL                            1099
 #define IDC_PATROL_TYPE_LABEL                        1100
 #define IDC_PATROL_RADIUS_LABEL                      1101
+#define IDC_SPELL_LEVEL                              1106
+#define IDC_REQUIRED_SPELLS                          1107
+#define IDC_POTENTIAL_SPELLS                         1108
 #define IDC_FIRST_OCCURRENCE                         1151
 #define IDC_FIRST_OCCURRENCE_SPIN                    1152
 #define IDC_NEVER_RECUR                              1153
 #define IDC_RECUR                                    1154
 #define IDC_RECURRENCE_INTERVAL                      1155
 #define IDC_RECURRENCE_INTERVAL_SPIN                 1156
+#define IDC_SPELL_ALIGNMENT                          1165
 #define IDC_CREATE_ARTIFACT_AMOUNT                   1166
 #define IDC_RANDOM_NAME                              1182
 #define IDC_CUSTOM_NAME                              1183
@@ -167,6 +174,8 @@
 #define IDC_AI_IMPORTANCE                            1380
 #define IDC_ENTER_STRING_PROMPT                      1398
 #define IDC_ENTER_STRING_TEXT                        1399
+#define IDC_CONSERVATORY_SPELLS_PANE                 1432
+#define IDC_CONSERVATORY_LINK_PANE                   1435
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

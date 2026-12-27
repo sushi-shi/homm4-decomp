@@ -2,6 +2,7 @@
 
 #include "editor_conservatory.h"
 
+#include "adv_object_model.h"
 #include "editor_adv_object_type_factory.h"
 #include "editor_adv_object_visitor.h"
 #include "spell_set.h"
@@ -35,6 +36,12 @@ VA(0x00572730, 0x136)
 std::auto_ptr<t_abstract_adv_object> t_editor_conservatory::clone() const
 {
 	return std::auto_ptr<t_abstract_adv_object>(new t_editor_conservatory(*this));
+}
+
+// Evidence: folded with the equal function of t_editor_random_town at 0x00574890.
+t_town_type t_editor_conservatory::get_alignment() const
+{
+	return t_town_type(get_model().get_qualified_type().major_subtype());
 }
 
 // The spells came with version 1. Nobody looks whether they could be read.

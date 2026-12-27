@@ -157,8 +157,8 @@ with a string (the order in which the template's members are defined), the loops
 | `edit_gateway` | `0x51d8f0` | 18 | 3,527 | 10 | 2,428 | 5 | 1,007 | 5 |
 | `edit_random_monster` | `0x52ffd0` | 34 | 5,892 | 20 | 4,588 | 6 | 1,062 | 10 |
 | `army_troops_dialog` | `0x44ec60` | 41 | 6,781 | 28 | 5,422 | 2 | 442 | 10 |
-| `edit_carryover_hero` | `0x515940` | 29 | 7,216 | 21 | 5,963 | 3 | 1,101 | 8 |
-| `edit_conservatory` | `0x517650` | 39 | 7,807 | 29 | 6,631 | 4 | 972 | 16 |
+| `edit_carryover_hero` | `0x515940` | 32 | 7,842 | 21 | 5,963 | 6 | 1,727 | 9 |
+| `edit_conservatory` | `0x5178d0` | 36 | 7,181 | 29 | 6,631 | 1 | 346 | 15 |
 | `edit_quest_site` | `0x52c8e0` | 69 | 8,918 | 35 | 6,488 | 18 | 1,948 | 23 |
 | `edit_global_event` | `0x51e390` | 67 | 11,596 | 27 | 7,417 | 27 | 3,768 | 25 |
 | `edit_garrisoned_adv_object` | `0x51a640` | 69 | 11,636 | 40 | 8,181 | 13 | 2,485 | 41 |

@@ -6582,9 +6582,9 @@ rva	tier	kind	unit	name	proof
 0x1174d0	B	inline	edit_carryover_hero	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02::virtual_55	type information: slot 55 of the table; the member's name is ours
 0x117610	A	init	edit_carryover_hero	edit_carryover_hero$tinit1	the table of initializers; of template statics
 0x117630	A	inline	edit_carryover_hero	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02::{deleting destructor}	type information: a slot of its table
-0x117650	C	inline	edit_conservatory	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x1177b0	-	inline	edit_conservatory	-	-
-0x117820	B	inline	edit_conservatory	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x117650	C	inline	edit_carryover_hero	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x1177b0	-	inline	edit_carryover_hero	-	-
+0x117820	B	inline	edit_carryover_hero	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_abstract_scriptable_hero@@$02@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
 0x1178d0	A	ordinary	edit_conservatory	t_spells_pane@`edit_conservatory`::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
 0x1178e0	-	ordinary	edit_conservatory	-	-
 0x117920	-	ordinary	edit_conservatory	-	-

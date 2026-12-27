@@ -294,6 +294,11 @@ source = "src/campaign_editor/edit_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "edit_gateway"
+source = "src/campaign_editor/edit_gateway.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "editor_adv_object"
 source = "src/campaign_editor/editor_adv_object.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"

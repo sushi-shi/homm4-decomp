@@ -6,3 +6,4 @@ rva	kind	unit	name
 0x1c2850	function	-	?GetMessageMap@t_focus_rect_static@@MBEPBUAFX_MSGMAP@@XZ
 0x342878	data	-	??_7?$t_typed_import_text_error@Vt_editor_gateway@@V?$t_typed_import_text_error@Vt_editor_adv_object@@Vt_import_text_error@@@@@@6B@
 0x252730	function	-	_malloc
+0x11d8f0	function	edit_gateway	?GetMessageMap@t_gateway_properties_dialog@?%C:\Work\campaign_editor\edit_gateway.cpp456826267@@MBEPBUAFX_MSGMAP@@XZ

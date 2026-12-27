@@ -1,6 +1,6 @@
 // The numbers of the editor's own commands. The names are ours: the original header is lost. A
 // command of a menu has the name of its item; the commands of MFC's own range have MFC's names,
-// from afxres.h. Dialogs and controls still stand as numbers in the script.
+// from afxres.h. The script itself still has numbers for dialogs and controls.
 #ifndef RESOURCE_H
 #define RESOURCE_H
 
@@ -8,6 +8,14 @@
 #define IDI_CHECK_LISTBOX_UNCHECKED                  278
 #define IDI_CHECK_LISTBOX_CHECKED                    279
 #define IDI_CHECK_LISTBOX_DISABLED                   280
+
+// Dialogs, and the controls that the sources name. Developer Studio counts them on by itself, so a
+// number can belong to controls of several dialogs.
+#define IDD_GATEWAY_PROPERTIES                       319
+
+#define IDC_NAME                                     1028
+#define IDC_RANDOM_NAME                              1182
+#define IDC_CUSTOM_NAME                              1183
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

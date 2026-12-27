@@ -151,7 +151,7 @@ The order that came out of the first 15 objects:
 | object | at | functions | bytes | ordinary | bytes | templates | bytes | unnamed |
 |:--|:--|--:|--:|--:|--:|--:|--:|--:|
 | `edit_adv_object` | `0x4e71d0` | 33 | 1,407 | 5 | 619 | 27 | 756 | 1 |
-| `edit_gateway` | `0x51d550` | 18 | 3,527 | 10 | 2,428 | 5 | 1,007 | 5 |
+| `edit_gateway` | `0x51d8f0` | 18 | 3,527 | 10 | 2,428 | 5 | 1,007 | 5 |
 | `edit_random_monster` | `0x52ffd0` | 34 | 5,892 | 20 | 4,588 | 6 | 1,062 | 10 |
 | `army_troops_dialog` | `0x44ec60` | 41 | 6,781 | 28 | 5,422 | 2 | 442 | 10 |
 | `edit_carryover_hero` | `0x515940` | 29 | 7,216 | 21 | 5,963 | 3 | 1,101 | 8 |

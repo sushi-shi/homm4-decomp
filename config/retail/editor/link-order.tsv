@@ -113,7 +113,7 @@ edit_conservatory	0x117650	-	class
 edit_creature_stack	0x1195a0	-	class
 edit_deletion_marker	0x119f00	-	class
 edit_garrisoned_adv_object	0x11a640	-	class
-edit_gateway	0x11d550	-	class
+edit_gateway	0x11d8f0	-	class
 edit_global_event	0x11e390	-	class
 edit_hero	0x1212c0	-	class
 edit_linked_object	0x1278d0	-	class

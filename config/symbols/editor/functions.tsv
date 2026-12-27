@@ -6713,12 +6713,12 @@ rva	tier	kind	unit	name	proof
 0x11d480	-	init	edit_garrisoned_adv_object	-	-
 0x11d4d0	A	inline	edit_garrisoned_adv_object	?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_garrisoned_adv_object@@$03::{deleting destructor}	type information: a slot of its table
 0x11d4f0	-	inline	edit_garrisoned_adv_object	-	-
-0x11d550	C	inline	edit_gateway	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_garrisoned_adv_object@@$03@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
-0x11d6b0	-	inline	edit_gateway	-	-
-0x11d720	B	inline	edit_gateway	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_garrisoned_adv_object@@$03@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x11d7d0	B	inline	edit_gateway	?$t_built_in_event_list_dialog@$03::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
-0x11d800	A	inline	edit_gateway	?$t_built_in_event_list_dialog@$03::{deleting destructor}	type information: a slot of its table
-0x11d820	-	ordinary	edit_gateway	-	-
+0x11d550	C	inline	edit_garrisoned_adv_object	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_garrisoned_adv_object@@$03@@Vruntime_error@std::{constructor or destructor}	type information: it sets the table of the class
+0x11d6b0	-	inline	edit_garrisoned_adv_object	-	-
+0x11d720	B	inline	edit_garrisoned_adv_object	?$t_constructor_failure@V?$t_complex_scriptable_built_in_event_list_dialog@Vt_editor_garrisoned_adv_object@@$03@@Vruntime_error@std::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x11d7d0	B	inline	edit_garrisoned_adv_object	?$t_built_in_event_list_dialog@$03::{constructor}	type information: it sets the table of the class, and a caller asks operator new for memory first
+0x11d800	A	inline	edit_garrisoned_adv_object	?$t_built_in_event_list_dialog@$03::{deleting destructor}	type information: a slot of its table
+0x11d820	-	ordinary	edit_garrisoned_adv_object	-	-
 0x11d8f0	A	ordinary	edit_gateway	t_gateway_properties_dialog@`edit_gateway`::GetMessageMap	type information: slot 10 of the table, CDialog's GetMessageMap by MFC's table
 0x11d900	-	ordinary	edit_gateway	-	-
 0x11dbf0	A	inline	edit_gateway	t_gateway_properties_dialog@`edit_gateway`::{deleting destructor}	type information: a slot of its table

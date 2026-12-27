@@ -9,6 +9,7 @@
 #include "metatile_texture_cache.h"
 #include "random.h"
 #include "static_vector.h"
+#include "vc6_algorithm.h"
 
 class t_metatile_map::t_impl
 {
@@ -146,7 +147,7 @@ void t_metatile_map::t_impl::randomize_metatile_data(i32 seed)
 
 	for (i32 i = 0; i < ordinals.size(); i++)
 		ordinals[i] = i;
-	std::random_shuffle(ordinals.begin(), ordinals.end(), random_number_generator);
+	vc6_random_shuffle(ordinals.begin(), ordinals.end(), random_number_generator);
 
 	std::vector<t_metatile_data>::iterator metatile_data;
 

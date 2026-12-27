@@ -259,6 +259,11 @@ source = "src/game/default_heroes.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "dialog_template_data"
+source = "src/campaign_editor/dialog_template_data.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "dib_section"
 source = "src/game/dib_section.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -417,6 +422,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 unit = "metatile_texture_cache"
 source = "src/game/metatile_texture_cache.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "mfc_control_item_insert_failure"
+source = "src/campaign_editor/mfc_control_item_insert_failure.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
 unit = "mini_map_renderer"

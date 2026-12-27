@@ -149,6 +149,11 @@ source = "src/game/adv_object_type.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "ai_data_property_page"
+source = "src/campaign_editor/ai_data_property_page.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "animation"
 source = "src/game/animation.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
@@ -186,6 +191,11 @@ flags = "editor_o2_ob2_mt_gx_gr"
 [[unit]]
 unit = "artifact_slot"
 source = "src/campaign_editor/artifact_slot.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
+unit = "bad_type_dialog"
+source = "src/campaign_editor/bad_type_dialog.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]

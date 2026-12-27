@@ -326,6 +326,7 @@ rva	size	kind	name	unit	evidence
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_os_file@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_rect_list_cache@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_counted_ptr@Vt_shared_file@@@@QAE@XZ	-	body
+0xc570	0x16	function	??1?$t_handler_1@W4t_ai_importance@@@@QAE@XZ	-	body
 0xc570	0x16	function	??1?$t_handler_2@W4t_artifact_type@@AA_N@@QAE@XZ	-	body
 0xc570	0x16	function	??1t_cached_ptr_base@@QAE@XZ	-	body
 0xc570	0x16	function	??1t_counted_ptr_base@@QAE@XZ	-	body
@@ -617,7 +618,7 @@ rva	size	kind	name	unit	evidence
 0x15750	0x75	function	??1t_sequence_info@t_adv_actor_model@@QAE@XZ	-	body
 0x157d0	0x1e	function	??_G?$t_actor_model@Vt_adv_actor_model_definition@@@@UAEPAXI@Z	-	name
 0x157f0	0x1e	function	??_Gt_footprint@@UAEPAXI@Z	-	name
-0x15810	0x116	function	??0t_adv_actor_model@@QAE@V?$t_cached_ptr@Vt_adv_actor_model_definition@@@@@Z	-	body
+0x15810	0x116	function	??0t_adv_actor_model@@QAE@V?$t_cached_ptr@Vt_adv_actor_model_definition@@@@@Z	-	referent
 0x15930	0xe4	function	??1t_adv_actor_model@@UAE@XZ	-	body
 0x15a20	0x12	function	?get_size@t_adv_actor_model@@UBE?AUt_map_point_2d@@XZ	-	body
 0x15a40	0x20	function	?is_left_edge_trigger@t_adv_actor_model@@UBE_NABUt_map_point_2d@@@Z	-	body
@@ -749,7 +750,7 @@ rva	size	kind	name	unit	evidence
 0x1a110	0x8	function	??_Et_cache_data@?%c:\work\campaign_editor\adv_actor_model_cache.cpp@@WBA@AEPAXI@Z	-	referent
 0x1a130	0x8	function	??_E?$t_abstract_resource_cache_data@Vt_adv_actor_model_definition@@@@WBA@AEPAXI@Z	-	referent
 0x1a140	0x15	function	_$E15	adv_actor_model_definition	body
-0x1a160	0x3ff	function	?read@@YI_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAVt_adv_actor_model_definition@@@Z	-	body
+0x1a160	0x3ff	function	?read@@YI_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@AAVt_adv_actor_model_definition@@@Z	-	referent
 0x1a560	0x14	function	??_F?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ	-	body
 0x1a560	0x14	function	??_F?$vector@EV?$allocator@E@std@@@std@@QAEXXZ	-	body
 0x1a560	0x14	function	??_F?$vector@V?$t_cached_ptr@Vt_metatile_texture@@@@V?$allocator@V?$t_cached_ptr@Vt_metatile_texture@@@@@std@@@std@@QAEXXZ	-	body
@@ -1283,6 +1284,9 @@ rva	size	kind	name	unit	evidence
 0x4e390	0x50	function	?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHABV12@@Z	-	body
 0x4e3e0	0x20	function	_$E141	adv_object_type	body
 0x4e540	0x1e	function	??_GCComboBox@@UAEPAXI@Z	-	referent
+0x4e560	0x1e	function	??_Gt_ai_data_property_page@@UAEPAXI@Z	-	referent
+0x4e580	0x7c	function	??1t_ai_data_property_page@@UAE@XZ	-	body
+0x4e710	0x20	function	_$E216	ai_data_property_page	body
 0x4e750	0x3f	function	??0t_animation_24@@QAE@XZ	-	referent
 0x4e790	0x379	function	?read@t_animation_24@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	-	referent
 0x4eb10	0xcb	function	??0t_animation@@QAE@ABVt_animation_24@@@Z	-	referent
@@ -1400,8 +1404,12 @@ rva	size	kind	name	unit	evidence
 0x54aa0	0x20	function	_$E212	artifact_slot	body
 0x54dd0	0x1e	function	??_Gt_keyword_replacer@@UAEPAXI@Z	-	referent
 0x55150	0x1e	function	??_GCStatic@@UAEPAXI@Z	-	referent
+0x55170	0x1e	function	??_Gt_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@UAEPAXI@Z	-	referent
+0x55190	0x6b	function	??1t_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@UAE@XZ	-	body
 0x55780	0xf5	function	?insert@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@@Z	-	referent
+0x55880	0x28	function	??0?$_Tree@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@2@U_Kfn@?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@Ut_string_insensitive_less@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@ABUt_string_insensitive_less@@_NABV?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@1@@Z	-	referent
 0x558b0	0x117	function	??0?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@0@Z	-	body
+0x559d0	0x20	function	_$E222	bad_type_dialog	body
 0x559f0	0x221	function	?read@t_bitmap_group_24@@QAE_NAAV?$basic_streambuf@DU?$char_traits@D@std@@@std@@PAVt_progress_handler@@@Z	-	body
 0x55c20	0x32	function	??0t_bitmap_layer@@QAE@XZ	-	body
 0x55c60	0x1e4	function	??0t_bitmap_group@@QAE@ABVt_bitmap_group_24@@@Z	-	body
@@ -5920,7 +5928,7 @@ rva	size	kind	name	unit	evidence
 0x1c4780	0xb6	function	?get_class_weight@@YIHW4t_hero_class@@ABV?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@@Z	-	body
 0x1c4840	0xbd	function	?get_best_class@@YI?AW4t_hero_class@@ABV?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@@Z	-	body
 0x1c4900	0x43	function	?is_spellcaster@@YI_NW4t_hero_class@@@Z	-	body
-0x1c4950	0x280	function	?get_type_keyword@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@_N1@Z	-	body
+0x1c4950	0x280	function	?get_type_keyword@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_town_type@@_N1@Z	-	referent
 0x1c4bd0	0x64	function	?compute_default_experience_level@@YIHW4t_hero_class@@ABV?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@@Z	-	body
 0x1c4c40	0x13	function	?capacity@?$vector@Ut_skill@@V?$allocator@Ut_skill@@@std@@@std@@QBEIXZ	-	body
 0x1c4c60	0x97	function	??A?$t_enum_map@W4t_hero_class@@@@QBE?AW4t_hero_class@@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z	-	referent
@@ -7155,7 +7163,7 @@ rva	size	kind	name	unit	evidence
 0x237b50	0x20	function	_$E19	streambuf_operators	body
 0x237bd0	0x8f	function	?export_text@@YIXAAV?$basic_ostream@DU?$char_traits@D@std@@@std@@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z	-	referent
 0x237c60	0x1fc	function	?import_text@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV?$basic_istream@DU?$char_traits@D@std@@@2@@Z	-	referent
-0x238930	0x3e	function	?string_insensitive_compare@@YIHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	-	referent
+0x238930	0x3e	function	?string_insensitive_compare@@YIHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z	-	body
 0x238970	0x41	function	?string_insensitive_compare@@YIHABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z	-	body
 0x2389c0	0x20	function	_$E19	string_insensitive_compare	body
 0x2389e0	0x1bd	function	?create_index_vector@t_string_table@@CI?AV?$vector@IV?$allocator@I@std@@@std@@ABVt_table@@@Z	-	body
@@ -7756,6 +7764,21 @@ rva	size	kind	name	unit	evidence
 0x2ca723	0x52	function	?DDX_Text@@YGXPAVCDataExchange@@HAAVCString@@@Z	-	referent
 0x2ca7c7	0x91	function	?DDX_Radio@@YGXPAVCDataExchange@@HAAH@Z	-	referent
 0x2ca858	0x4c	function	?DDX_Control@@YGXPAVCDataExchange@@HAAVCWnd@@@Z	-	referent
+0x2d0735	0x6	function	?GetMessageMap@CPropertyPage@@MBEPBUAFX_MSGMAP@@XZ	-	referent
+0x2d07a6	0x49	function	??0CPropertyPage@@QAE@XZ	-	referent
+0x2d088a	0x58	function	??1CPropertyPage@@UAE@XZ	-	referent
+0x2d0aad	0xc	function	?OnApply@CPropertyPage@@UAEHXZ	-	referent
+0x2d0ab9	0x8	function	?OnReset@CPropertyPage@@UAEXXZ	-	referent
+0x2d0ac1	0x1	function	?OnCancel@CPropertyPage@@UAEXXZ	-	referent
+0x2d0ac1	0x1	function	?OnOK@CPropertyPage@@UAEXXZ	-	referent
+0x2d0ac2	0x1a	function	?OnSetActive@CPropertyPage@@UAEHXZ	-	referent
+0x2d0adc	0xe	function	?OnKillActive@CPropertyPage@@UAEHXZ	-	referent
+0x2d0aea	0x3	function	?OnWizardBack@CPropertyPage@@UAEJXZ	-	referent
+0x2d0aea	0x3	function	?OnWizardNext@CPropertyPage@@UAEJXZ	-	referent
+0x2d0aed	0x4	function	?OnQueryCancel@CPropertyPage@@UAEHXZ	-	referent
+0x2d0aed	0x4	function	?OnWizardFinish@CPropertyPage@@UAEHXZ	-	referent
+0x2d0b8d	0x175	function	?OnNotify@CPropertyPage@@MAEHIJPAJ@Z	-	referent
+0x2d0d02	0xe	function	?PreTranslateMessage@CPropertyPage@@MAEHPAUtagMSG@@@Z	-	referent
 0x2d18dd	0x38	function	??1CStatic@@UAE@XZ	-	referent
 0x2d1937	0x38	function	??1CButton@@UAE@XZ	-	referent
 0x2d196f	0x2e	function	?OnChildNotify@CButton@@MAEHIIJPAJ@Z	-	referent
@@ -7787,6 +7810,7 @@ rva	size	kind	name	unit	evidence
 0x2d55e1	0x5b	function	?OnChildNotify@CCheckListBox@@MAEHIIJPAJ@Z	-	referent
 0x2d8670	0x6	function	?GetRuntimeClass@CGdiObject@@UBEPAUCRuntimeClass@@XZ	-	referent
 0x2d8f27	0x26	function	?AfxGetModuleState@@YGPAVAFX_MODULE_STATE@@XZ	-	referent
+0x2d8ff7	0x6	function	?GetRuntimeClass@CPropertyPage@@UBEPAUCRuntimeClass@@XZ	-	referent
 0x2d9003	0x6	function	?GetRuntimeClass@CDialog@@UBEPAUCRuntimeClass@@XZ	-	referent
 0x2d9009	0x6	function	?GetRuntimeClass@CStatic@@UBEPAUCRuntimeClass@@XZ	-	referent
 0x2d900f	0x6	function	?GetRuntimeClass@CButton@@UBEPAUCRuntimeClass@@XZ	-	referent
@@ -7931,6 +7955,7 @@ rva	size	kind	name	unit	evidence
 0x320ffc	0x0	data	??_7?$t_abstract_cache_data@Vt_table@@@@6B@	-	referent
 0x321014	0x0	data	??_7?$t_abstract_resource_cache_data@Vt_table@@@@6Bt_abstract_resource_cache_base@@@	-	referent
 0x32102c	0x0	data	??_7?$t_abstract_resource_cache_data@Vt_table@@@@6B?$t_abstract_cache_data@Vt_table@@@@@	-	referent
+0x321048	0x0	data	??_7t_ai_data_property_page@@6B@	-	referent
 0x32113c	0x0	data	??_7CComboBox@@6B@	-	referent
 0x321210	0x0	data	?prefix@?$t_resource_traits@Vt_animation_24@@@@2QBDB	-	referent
 0x321224	0x0	data	??_7t_animation@@6B@	-	referent
@@ -7952,7 +7977,10 @@ rva	size	kind	name	unit	evidence
 0x32238c	0x0	data	??_7?$t_abstract_cache@Vt_bitmap_layer@@@@6B@	-	referent
 0x322394	0x0	data	??_7out_of_range@std@@6B@	-	referent
 0x3223a4	0x0	data	??_7logic_error@std@@6B@	-	referent
+0x3223b0	0x0	data	?messageMap@t_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@1UAFX_MSGMAP@@B	-	referent
+0x3223b8	0x0	data	?_messageEntries@t_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@0QBUAFX_MSGMAP_ENTRY@@B	-	referent
 0x32241c	0x0	data	??_7t_keyword_replacer@@6B@	-	referent
+0x322428	0x0	data	??_7t_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@6B@	-	referent
 0x3224fc	0x0	data	??_7CStatic@@6B@	-	referent
 0x3225c0	0x0	data	?prefix@?$t_resource_traits@Vt_bitmap_group_24@@@@2QBDB	-	referent
 0x3225d0	0x0	data	??_7t_bitmap_group@@6B@	-	referent
@@ -9092,6 +9120,7 @@ rva	size	kind	name	unit	evidence
 0x35ea60	0x0	data	??_R3facet@locale@std@@8	-	referent
 0x35ea70	0x0	data	??_R4facet@locale@std@@6B@	-	referent
 0x35eae8	0x0	data	??_R1A@?0A@A@CDialog@@8	-	referent
+0x35eb00	0x0	data	??_R1A@?0A@A@CPropertyPage@@8	-	referent
 0x35f2d4	0x0	data	??_R2?$t_abstract_cache@Vt_table@@@@8	-	referent
 0x35f2e0	0x0	data	??_R3?$t_abstract_cache@Vt_table@@@@8	-	referent
 0x35f2f0	0x0	data	??_R4?$t_abstract_cache@Vt_table@@@@6B@	-	referent
@@ -9114,6 +9143,10 @@ rva	size	kind	name	unit	evidence
 0x35f478	0x0	data	??_R2?$t_abstract_resource_cache_data@Vt_table@@@@8	-	referent
 0x35f4a0	0x0	data	??_R3?$t_abstract_resource_cache_data@Vt_table@@@@8	-	referent
 0x35f4b0	0x0	data	??_R4?$t_abstract_resource_cache_data@Vt_table@@@@6B?$t_abstract_cache_data@Vt_table@@@@@	-	referent
+0x35f4c8	0x0	data	??_R1A@?0A@A@t_ai_data_property_page@@8	-	referent
+0x35f4e0	0x0	data	??_R2t_ai_data_property_page@@8	-	referent
+0x35f500	0x0	data	??_R3t_ai_data_property_page@@8	-	referent
+0x35f510	0x0	data	??_R4t_ai_data_property_page@@6B@	-	referent
 0x35f528	0x0	data	??_R1A@?0A@A@CComboBox@@8	-	referent
 0x35f540	0x0	data	??_R2CComboBox@@8	-	referent
 0x35f558	0x0	data	??_R3CComboBox@@8	-	referent
@@ -9171,6 +9204,10 @@ rva	size	kind	name	unit	evidence
 0x35fc48	0x0	data	??_R2t_keyword_replacer@@8	-	referent
 0x35fc50	0x0	data	??_R3t_keyword_replacer@@8	-	referent
 0x35fc60	0x0	data	??_R4t_keyword_replacer@@6B@	-	referent
+0x35fc78	0x0	data	??_R1A@?0A@A@t_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@8	-	referent
+0x35fc90	0x0	data	??_R2t_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@8	-	referent
+0x35fca8	0x0	data	??_R3t_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@8	-	referent
+0x35fcb8	0x0	data	??_R4t_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@6B@	-	referent
 0x35fcd0	0x0	data	??_R1A@?0A@A@CStatic@@8	-	referent
 0x35fce8	0x0	data	??_R2CStatic@@8	-	referent
 0x35fd00	0x0	data	??_R3CStatic@@8	-	referent
@@ -11532,6 +11569,7 @@ rva	size	kind	name	unit	evidence
 0x3dec80	0x0	data	??_R0?AV?$codecvt@DDH@std@@@8	-	referent
 0x3deca0	0x0	data	??_C@_01FKHJ@C?$AA@	-	referent
 0x3deca8	0x0	data	??_R0?AVCDialog@@@8	-	referent
+0x3decc0	0x0	data	??_R0?AVCPropertyPage@@@8	-	referent
 0x3df3f8	0x0	data	??_R0?AV?$t_abstract_cache@Vt_table@@@@@8	-	referent
 0x3df428	0x0	data	??_R0?AV?$t_pointer_cache@Vt_table@@@@@8	-	referent
 0x3df454	0x0	data	??_C@_0BB@LPEK@adventure?5object?$AA@	-	referent
@@ -11978,7 +12016,9 @@ rva	size	kind	name	unit	evidence
 0x3e0bec	0x0	data	??_C@_05HBEB@arena?$AA@	-	referent
 0x3e0bf4	0x0	data	??_C@_07GBP@academy?$AA@	-	referent
 0x3e0bfc	0x0	data	??_C@_05OJGC@abbey?$AA@	-	referent
+0x3e0c08	0x0	data	??_R0?AVt_ai_data_property_page@@@8	-	referent
 0x3e0c30	0x0	data	??_R0?AVCComboBox@@@8	-	referent
+0x3e0c48	0x0	data	??_C@_0BJ@GLBE@properties_ai_importance?$AA@	-	referent
 0x3e0c68	0x0	data	??_R0?AVt_animation_base@@@8	-	referent
 0x3e0c88	0x0	data	??_R0?AV?$vector@V?$t_shared_ptr@Vt_bitmap_layer@@@@V?$allocator@V?$t_shared_ptr@Vt_bitmap_layer@@@@@std@@@std@@@8	-	referent
 0x3e0d00	0x0	data	??_R0?AVt_bitmap_group_base@@@8	-	referent
@@ -12279,7 +12319,13 @@ rva	size	kind	name	unit	evidence
 0x3e2350	0x0	data	??_C@_0BL@HMNC@invalid?5bitset?$DMN?$DO?5position?$AA@	-	referent
 0x3e236c	0x0	data	_?k_names@?1??get_artifact_slot_name@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4t_artifact_slot@@@Z@4QBQBVt_external_string@@B	artifact_slot	referent
 0x3e23a8	0x0	data	??_R0?AVt_keyword_replacer@@@8	-	referent
+0x3e23cc	0x0	data	??_C@_0M@DOOI@?$CFmodel_name?$AA@	-	referent
+0x3e23d8	0x0	data	??_C@_0P@LBGP@?$CFin_model_type?$AA@	-	referent
+0x3e23e8	0x0	data	??_C@_0O@JNHD@?$CFin_file_type?$AA@	-	referent
+0x3e23f8	0x0	data	??_C@_01PJCK@?4?$AA@	-	referent
+0x3e2400	0x0	data	??_R0?AVt_bad_type_in_file_dialog@?%c:\work\campaign_editor\bad_type_dialog.cpp@@@8	-	referent
 0x3e2460	0x0	data	??_R0?AVCStatic@@@8	-	referent
+0x3e2478	0x0	data	??_C@_0BA@EIHF@bad_type_dialog?$AA@	-	referent
 0x3e2488	0x0	data	??_R0?AVt_scaled_bitmap_group_cache_data@?%c:\work\campaign_editor\bitmap_group_cache.cpp@@@8	-	referent
 0x3e24f8	0x0	data	??_R0?AVt_bitmap_group_cache@@@8	-	referent
 0x3e2520	0x0	data	??_R0?AV?$t_abstract_cache_data@Vt_bitmap_group@@@@@8	-	referent

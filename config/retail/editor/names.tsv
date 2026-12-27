@@ -22,3 +22,4 @@ rva	kind	unit	name
 0x51c00	function	-	?GetMessageMap@t_artifact_list_dialog@@MBEPBUAFX_MSGMAP@@XZ
 0x1195a0	function	edit_creature_stack	?GetMessageMap@t_creature_stack_properties_dialog@?%C:\Work\campaign_editor\edit_creature_stack.cpp1454626701@@MBEPBUAFX_MSGMAP@@XZ
 0x131a30	function	edit_school	?GetMessageMap@t_school_properties_dialog@?%C:\Work\campaign_editor\edit_school.cpp1510614096@@MBEPBUAFX_MSGMAP@@XZ
+0x54fc0	function	bad_type_dialog	?GetMessageMap@t_bad_type_in_file_dialog@?%C:\Work\campaign_editor\bad_type_dialog.cpp2266819848@@MBEPBUAFX_MSGMAP@@XZ

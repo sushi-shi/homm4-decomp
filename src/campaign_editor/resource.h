@@ -28,10 +28,12 @@
 #define IDD_LINKED_OBJECT_PROPERTIES                 360
 #define IDD_RANDOM_ALTAR_PROPERTIES                  361
 #define IDD_OBELISK_MARKER_PROPERTIES                364
+#define IDD_BAD_TYPE                                 374
 #define IDD_OWNABLE_OWNER                            383
 #define IDD_LINKED_OBJECT_LINK                       392
 #define IDD_PATROL_INFO                              400
 #define IDD_NEW_MAP                                  403
+#define IDD_AI_DATA_PROPERTY_PAGE                    408
 #define IDD_ENTER_STRING                             412
 
 #define IDC_NEW_MAP_SMALL                            1000
@@ -85,8 +87,12 @@
 #define IDC_SKILLS                                   1261
 #define IDC_OBELISK_MARKER_RADIUS                    1264
 #define IDC_CREATE_ARTIFACT_AMOUNT_LABEL             1278
+#define IDC_YES_ALL                                  1280
+#define IDC_BAD_TYPE_MESSAGE                         1281
+#define IDC_BAD_TYPE_ICON                            1282
 #define IDC_NEW_CAMPAIGN_SINGLE_SCENARIO             1363
 #define IDC_NEW_CAMPAIGN_MULTI_SCENARIO              1364
+#define IDC_AI_IMPORTANCE                            1380
 #define IDC_ENTER_STRING_PROMPT                      1398
 #define IDC_ENTER_STRING_TEXT                        1399
 

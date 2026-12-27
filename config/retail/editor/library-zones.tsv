@@ -12,6 +12,7 @@ start	lib	what
 0x27461c	imports	twelve jumps through the import table
 0x274664	libcpmt	the C++ runtime
 0x280045	toolkit	the classes SEC*, packed without padding as MFC is
+0x2b7800	ctl3d	CTL3D32S.LIB of Visual C++, which MFC asks for: every function on a multiple of 16, filled up with int 3
 0x2baf37	nafxcw	appmodul and ppgpict: objects that only the toolkit asked for
 0x2bafbe	libcmt	ungetwc, fgetwc, strtod, mbsicmp, _filwbuf, cfin: asked for behind the toolkit
 0x2bb590	toolkit	SECWndPlugIn and SECMemDC of the namespace stingray::foundation, every function on a multiple of 16

@@ -11,20 +11,20 @@ namespaces).
 
 ## Where it stands
 
-On 27 December 2026 4,274 of 14,161 functions were exact, 35.1% of the code: 2,811 in the units shared with the game, 1,463 in the
+On 27 December 2026 4,653 of 14,161 functions were exact, 37.26% of the code: 2,838 in the units shared with the game, 1,815 in the
 editor's own objects. 1,253 of these are the texts of `campaign_editor_strings`, one short function for each.
 
 | the editor's own | objects | begun | functions | exact |
 |:--|--:|--:|--:|--:|
-| small own objects without templates | 77 | 9 | 1,389 | 115 |
+| small own objects without templates | 77 | 18 | 1,389 | 203 |
 | common bases and controls | 2 | 1 | 39 | 23 |
-| dialogs | 15 | 1 | 1,463 | 33 |
-| the editor's map objects | 24 | 3 | 2,569 | 39 |
+| dialogs | 15 | 2 | 1,463 | 45 |
+| the editor's map objects | 24 | 8 | 2,569 | 205 |
 | map window, its tools and palettes | 13 | 0 | 1,101 | 0 |
 | program, document and frames | 4 | 1 | 1,745 | 1,253 |
-| script editor | 6 | 0 | 2,124 | 0 |
-| without a name | 57 | 0 | 700 | 0 |
-| **all** | **198** | **15** | **11,130** | **1,463** |
+| script editor | 6 | 2 | 2,124 | 22 |
+| without a name | 57 | 10 | 700 | 62 |
+| **all** | **198** | **42** | **11,130** | **1,813** |
 
 [13 functions of the shared units](editor-image.md) are open and have their causes there. The table counts all functions of an
 object, also those that templates and the compiler make by themselves. The state of today: `homm4 --image editor status`.
@@ -38,17 +38,13 @@ object, also those that templates and the compiler make by themselves. The state
    members of a dialog in `dialogs.tsv` there.
 3. **Read [the leads](leads.md#the-campaign-editor)** before a new object: they say what was tried and what a class is known to hold.
 
-The order that came out of the first 15 objects:
+What is settled: the script events and their actions and expressions, the bases of the map objects, the factory function of a class
+with a string (the order in which the template's members are defined), the loops of `dialog_template_data`. The order from here:
 
-1. **The events of the script editor**, headers first: `t_editor_script_event` and `t_editor_ownable_event<...>`. The scriptable
-   map objects hold a vector of them, so shipyard, windmill, lighthouse, hero, army and town wait for these headers.
-2. **The bases of the map objects**: ownable, ownable stationary, scriptable. Then the small map objects, which share one pattern.
-3. **The factory function of a class with a string** (89.9% in three objects). It comes back in every such class, so one answer
-   settles many functions.
-4. **The loops of `dialog_template_data`**: one cause for three functions. Every dialog is built by this object.
-5. **The dialogs**, `edit_gateway` first (read already, see the leads). Each needs its map object in front of it.
-6. **The map window and the program with its document**, then the two large files of the script editor, which are mostly templates.
-7. **The link** can begin at any time: [its plan](editor-image.md) takes from the player's own file what has no source yet. The
+1. **The map objects**, small ones first; a dialog needs its map object in front of it.
+2. **The dialogs**, small ones first. `edit_gateway` shows the pattern of all of them.
+3. **The map window and the program with its document**, then the two large files of the script editor, which are mostly templates.
+4. **The link** can begin at any time: [its plan](editor-image.md) takes from the player's own file what has no source yet. The
    toolkit, a bought library of 1,983 functions, [is a job of its own](objective-toolkit.md).
 
 ## small own objects without templates

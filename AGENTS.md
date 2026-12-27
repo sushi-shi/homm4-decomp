@@ -33,6 +33,8 @@ its type may not: a player would see it.
   here, and reformatted code conflicts with it.
 - Test without a window and without sound, with a time limit:
   [Build and run](docs/porting.md#build-and-run).
+- A page links to files of this branch only. Link another branch as a whole, and
+  only where the text is about that branch.
 
 ## Where changes go
 
@@ -41,6 +43,7 @@ Small improvements and fixes that Windows can use belong on
 `decomp-complete-3.0` first. The generated `source-complete-3.0` is the
 byte-exact reference.
 
-The [publication commands](https://github.com/sushi-shi/homm4-decomp/blob/decomp-complete-3.0/docs/tooling/ripple.md)
-run from a checkout of `decomp-complete-3.0`. The engine branch comes in with
-`tools/standard_cxx.py merge` and `tools/after_merge.sh`.
+`homm4 ripple` carries changes between the branches. It runs from a checkout of
+`decomp-complete-3.0`, which has its description in `docs/tooling/ripple.md`.
+The engine branch comes in with `tools/standard_cxx.py merge` and
+`tools/after_merge.sh`.

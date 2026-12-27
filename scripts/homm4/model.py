@@ -219,7 +219,11 @@ def main(argv: list[str] | None = None) -> int:
              for rva, name in imported.items() if rva in functions and rva not in taken and ("-", plain(name)) not in named]
     taken |= imported.keys()
     rows += [(rva, "function", "-", "retail", name) for rva, name in tables.smartheap().items() if rva not in taken]
-    rows += [(rva, "function", "-", "runtime", name) for rva, name in tables.runtime().items() if rva not in taken]
+    # The bytes of a short function of the runtime fit several places: then our objects say which one it is.
+    runtime = tables.runtime()
+    fits = Counter(runtime.values())
+    rows += [(rva, "function", "-", "runtime", name) for rva, name in runtime.items()
+             if rva not in taken and not (fits[name] > 1 and ("-", plain(name)) in named)]
     rows += [(rva, "data", "-", "symbols", name) for rva, name in tables.data_names().items() if rva not in taken]
     places = defaultdict(set)
     for rva, _, scope, origin, name in rows:

@@ -26,3 +26,4 @@ rva	kind	unit	name
 0x247360	function	-	?GetMessageMap@t_timed_event_list_dialog_base@@MBEPBUAFX_MSGMAP@@XZ
 0x1bf0f0	function	-	?GetMessageMap@t_eraser_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ
 0x1bd970	function	-	?GetMessageMap@t_elevation_tool_options_dialog@@MBEPBUAFX_MSGMAP@@XZ
+0x217660	function	-	?GetMessageMap@t_portrait_control@@MBEPBUAFX_MSGMAP@@XZ

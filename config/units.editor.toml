@@ -829,6 +829,11 @@ source = "src/game/player_color.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "portrait_control"
+source = "src/campaign_editor/portrait_control.cpp"
+flags = "editor_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "random_monster_experience"
 source = "src/game/random_monster_experience.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"

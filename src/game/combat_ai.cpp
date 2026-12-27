@@ -449,7 +449,9 @@ double t_combat_ai::get_zoc_change_weight(int damage, t_combat_creature const& t
 
 	t_combat_creature_list const&          creatures = battlefield.get_data_cache().get_creature_interferes_with_list(target);
 	t_combat_creature_list::const_iterator iter;
-	int                                    remaining; // not set, see above
+	// Not set in the original, see above. The register held the address of the target there, and the engine says so: a
+	// newer compiler may take any number, or none, for a variable without a value.
+	int remaining = reinterpret_cast<int>(&target);
 
 	for (iter = creatures.begin(); iter != creatures.end(); iter++)
 	{

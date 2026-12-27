@@ -24,11 +24,17 @@ Prints the counts by library and compiler beside those of the program's Rich hea
     MFC's CRuntimeClass     the size of an object, for a class with DECLARE_DYNAMIC
     library-zones.tsv       which of the table's functions are the toolkit's own code
 
-    class        size  bases          slots  own  first     derived
-    SECWorkbook  524   SECMDIFrameWnd  209    60   0x285876  t_main_frame
+    class        size  bases          slots  own  first     derived       start     end       header   object
+    SECWorkbook  524   SECMDIFrameWnd  107    60   0x285876  t_main_frame  0x28590a  0x287250  secwb.h  8
 
 `own` of the `slots` functions of its first table stand in the toolkit's stretches, the others are MFC's; `derived` are the
 classes of the program itself that name it as a base.
+
+`start` and `end` say where the class's code stands: the largest group of functions that it alone wrote, which are the virtual
+functions that no base has and the handlers of its message map, without the short ones that LINK may have folded with another
+class's. The toolkit is packed, so no padding shows where an object of the library ends. `object` numbers what is known to be
+one object, in the order of the addresses: classes whose stretches overlap, a class inside another, and classes of one header
+(toolkit-headers.tsv, from the vendor's published class reference). Two numbers can still be one object.
 
 It writes the virtual tables too, slot by slot (toolkit-virtuals.tsv):
 
@@ -56,6 +62,13 @@ TABLE = tables.RETAIL / "library-objects.tsv"
 ZONES = tables.RETAIL / "library-zones.tsv"
 CLASSES = tables.RETAIL / "toolkit-classes.tsv"
 VIRTUALS = tables.RETAIL / "toolkit-virtuals.tsv"
+HEADERS = tables.RETAIL / "toolkit-headers.tsv"
+#: A function shorter than this may be one that LINK folded with an equal one of another class.
+LONG = 32
+#: Functions of one class that are farther apart than this are not taken as one stretch.
+APART = 0x800
+#: MFC's entry of a message map: message, code, first and last id, signature, handler.
+MESSAGE = struct.Struct("<6I")
 TOOLKIT = "toolkit"
 #: How the toolkit's classes begin, also inside a namespace or another class: `Splitter@SECDockBar@@`.
 PREFIXES = ("SEC", "Scx")
@@ -178,10 +191,79 @@ def virtuals(program: Pe) -> list[list]:
     return rows
 
 
+def handlers(program: Pe, function: int) -> list[int]:
+    """The handlers of the message map that a GetMessageMap returns: `mov eax, offset map; ret`."""
+    code = program.read(function, 6)
+    if code[0] != 0xB8 or code[5] != 0xC3:
+        return []
+    _, entries = struct.unpack("<II", program.read(struct.unpack_from("<I", code, 1)[0] - program.base, 8))
+    found, at = [], entries - program.base
+    while (entry := MESSAGE.unpack(program.read(at, MESSAGE.size)))[4] or entry[5]:
+        found.append(entry[5] - program.base)
+        at += MESSAGE.size
+    return found
+
+
+def stretches_of(program: Pe, slots: list[list], inside) -> dict[str, tuple[int, int]]:
+    """Class -> where the functions stand that it alone wrote."""
+    size = {function.rva: function.size for function in tables.functions()}
+    wrote = defaultdict(set)
+    for class_, _, rva, _, member, code in slots:
+        if class_ == code:
+            wrote[int(rva, 16)].add(class_)
+            if "GetMessageMap" in member:
+                for handler in handlers(program, int(rva, 16)):
+                    wrote[handler].add(class_)
+    by_class = defaultdict(list)
+    for rva, owners in wrote.items():
+        if len(owners) == 1 and size.get(rva, 0) >= LONG and inside(rva):
+            by_class[next(iter(owners))].append(rva)
+    found = {}
+    for class_, functions in by_class.items():
+        groups = [[]]
+        for rva in sorted(functions):
+            if groups[-1] and rva - groups[-1][-1] - size[groups[-1][-1]] > APART:
+                groups.append([])
+            groups[-1].append(rva)
+        best = max(groups, key=lambda group: sum(size[rva] for rva in group))
+        found[class_] = (best[0], best[-1] + size[best[-1]])
+    return found
+
+
+#: Scopes of a class name that are namespaces, not classes.
+NAMESPACES = {"nsSysCommandEx", "foundation", "stingray"}
+
+
+def objects(where: dict[str, tuple[int, int]], headers: dict[str, str]) -> dict[str, int]:
+    """Class -> the number of what is known to be one object, by address.
+
+    An object's code is one stretch, so the classes of one header own everything between them; a class whose stretch begins
+    inside that of the classes before it is theirs; a class inside another class has the number of that one.
+    """
+    outer = {class_: scopes[0] for class_ in where
+             if (scopes := [scope for scope in class_.split("@")[1:] if scope not in NAMESPACES]) and scopes[0] in where}
+    spans = defaultdict(lambda: [1 << 32, 0, []])
+    for class_, (start, stop) in where.items():
+        if class_ not in outer:
+            span = spans[headers.get(class_, class_)]
+            span[0], span[1] = min(span[0], start), max(span[1], stop)
+            span[2].append(class_)
+    numbers, end, count = {}, 0, 0
+    for start, stop, members in sorted(spans.values()):
+        if not count or start >= end:
+            count, end = count + 1, 0
+        end = max(end, stop)
+        numbers |= dict.fromkeys(members, count)
+    return numbers | {class_: numbers[top] for class_, top in outer.items()}
+
+
 def classes(program: Pe, end: int) -> list[list]:
     """Rows of toolkit-classes.tsv."""
     types, sizes = Types(program), runtime_classes(program)
     stretches = [(start, stop) for lib, start, stop in zones(end) if lib == TOOLKIT]
+    headers = {row["class"]: row["header"] for row in tables.rows(HEADERS)}
+    where = stretches_of(program, virtuals(program), lambda rva: any(start <= rva < stop for start, stop in stretches))
+    numbers = objects(where, headers)
     slots, derived = first_tables(program, types), defaultdict(list)
     for class_ in types.bases:
         if not of_toolkit(class_):
@@ -197,8 +279,10 @@ def classes(program: Pe, end: int) -> list[list]:
         size, base = sizes.get(class_.partition("@")[0], ("-", "-"))
         bases = " ".join(found.class_.rstrip("@") for found in types.direct(class_)) if class_ in types.bases else base
         own = [rva for rva in slots.get(class_, ()) if any(start <= rva < stop for start, stop in stretches)]
+        start, stop = where.get(plain, (0, 0))
         rows.append([plain, size, bases or "-", len(slots.get(class_, ())), len(own), f"{min(own):#x}" if own else "-",
-                     " ".join(sorted(derived[class_])) or "-"])
+                     " ".join(sorted(derived[class_])) or "-", f"{start:#x}" if stop else "-", f"{stop:#x}" if stop else "-",
+                     headers.get(plain, "-"), numbers.get(plain, "-")])
     return rows
 
 
@@ -228,11 +312,13 @@ def main(argv: list[str] | None = None) -> int:
     end = eh.Band(program).start
     if args.classes:
         rows = classes(program, end)
-        tsv.write(CLASSES, ["class", "size", "bases", "slots", "own", "first", "derived"], rows,
+        tsv.write(CLASSES, ["class", "size", "bases", "slots", "own", "first", "derived", "start", "end", "header", "object"], rows,
                   f"Written by `homm4 library-objects --classes` from {Path(image.pin()['path']).name}. Do not edit.\n\n"
                   "The classes of the toolkit, as the program's type information, MFC's records of DECLARE_DYNAMIC (`size`) and\n"
                   "library-zones.tsv show them. `own` of the `slots` functions of the class's first virtual table stand in the\n"
-                  "toolkit's stretches, the lowest at `first`. `derived`: the classes of the program itself that name it as a base.")
+                  "toolkit's stretches, the lowest at `first`. `derived`: the classes of the program itself that name it as a base.\n"
+                  "`start`, `end`: where the functions stand that the class alone wrote. `header`: toolkit-headers.tsv. `object`: what is\n"
+                  "known to be one object of the library, numbered by address; two numbers can still be one object.")
         slots = virtuals(program)
         tsv.write(VIRTUALS, ["class", "slot", "rva", "introduced", "member", "code"], slots,
                   f"Written by `homm4 library-objects --classes` from {Path(image.pin()['path']).name}. Do not edit.\n\n"
@@ -243,7 +329,8 @@ def main(argv: list[str] | None = None) -> int:
               f"{sum(row[4] != '-' for row in slots):,} with MFC's name, {sum(of_toolkit(row[3]) for row in slots):,} introduced by the toolkit")
         used = [row for row in rows if row[6] != "-"]
         print(f"[library-objects] wrote {CLASSES.relative_to(ROOT)}: {len(rows)} classes, {sum(row[1] != '-' for row in rows)} with a "
-              f"size, {len(used)} with a class of the program derived from them")
+              f"size, {len(used)} with a class of the program derived from them, {sum(row[7] != '-' for row in rows)} with a "
+              f"stretch of code in {max(row[10] for row in rows if row[10] != '-')} known objects")
         return 0
     found = libraries.placed(program, program.text.rva, end)
     rows = stretches(found, tables.functions(), end)

@@ -22,6 +22,9 @@ game files.
 | --- | --- |
 | `decomp-complete-3.0` | The reconstruction, its evidence and tools |
 | [`source-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/source-complete-3.0) | The same source without the tools, [generated](docs/tooling/clean-source.md) from this branch |
+| [`engine-complete-3.0`](https://github.com/sushi-shi/homm4-decomp/tree/engine-complete-3.0) | Small C++ improvements and optional bug fixes. The game plays the same, and saves and maps stay compatible. |
+
+They are merged in that order, so a fix made here reaches the others.
 
 ## Getting started
 

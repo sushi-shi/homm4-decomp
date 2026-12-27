@@ -15,3 +15,4 @@ rva	kind	unit	name
 0x131ec0	function	edit_shrine	?GetMessageMap@t_shrine_properties_dialog_base@?%C:\Work\campaign_editor\edit_shrine.cpp1706419519@@MBEPBUAFX_MSGMAP@@XZ
 0x22ba80	function	select_spell	?GetMessageMap@t_select_spell_dialog@?%C:\Work\campaign_editor\select_spell.cpp2526116668@@MBEPBUAFX_MSGMAP@@XZ
 0x22b610	function	select_skill	?GetMessageMap@t_select_skill_dialog@?%C:\Work\campaign_editor\select_skill.cpp1791619065@@MBEPBUAFX_MSGMAP@@XZ
+0x1be3e0	function	enter_string	?GetMessageMap@t_enter_string_dialog@?%C:\Work\campaign_editor\enter_string.cpp233909932@@MBEPBUAFX_MSGMAP@@XZ

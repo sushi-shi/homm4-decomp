@@ -26,6 +26,7 @@
 #define IDD_OWNABLE_OWNER                            383
 #define IDD_LINKED_OBJECT_LINK                       392
 #define IDD_PATROL_INFO                              400
+#define IDD_ENTER_STRING                             412
 
 #define IDC_SPELLS                                   1017
 #define IDC_OWNER_NO_PLAYER                          1020
@@ -60,6 +61,8 @@
 #define IDC_LINK_PLAYER_COLOR                        1260
 #define IDC_SKILLS                                   1261
 #define IDC_OBELISK_MARKER_RADIUS                    1264
+#define IDC_ENTER_STRING_PROMPT                      1398
+#define IDC_ENTER_STRING_TEXT                        1399
 
 #define ID_VIEW_TILE_GRID                            32771
 #define ID_TOOLS_SELECTION_TOOL                      32786

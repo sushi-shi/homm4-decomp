@@ -544,6 +544,11 @@ source = "src/campaign_editor/editor_windmill.cpp"
 flags = "editor_own_o2_ob2_mt_gx_gr"
 
 [[unit]]
+unit = "enter_string"
+source = "src/campaign_editor/enter_string.cpp"
+flags = "editor_own_o2_ob2_mt_gx_gr"
+
+[[unit]]
 unit = "enum_map"
 source = "src/game/enum_map.cpp"
 flags = "editor_o2_ob2_mt_gx_gr"
